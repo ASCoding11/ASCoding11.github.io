@@ -240,6 +240,7 @@
     { k: 'ko', n: 'Tumble Trials', d: 'tumble-trials', room: ROOM },
     { k: 'dw', n: 'Deepword', d: 'deepword', room: ROOM },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', room: ROOM },
+    { k: 'ku', n: 'Keyed Up', d: 'keyed-up', room: ROOM },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', room: ROOM },
     { k: 'lh', n: 'Tower Defense', d: 'lanternhold', room: ROOM },
     { k: 'bf', n: 'Bed Battles', d: 'bunkfall', room: ROOM },

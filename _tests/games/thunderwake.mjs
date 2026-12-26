@@ -18,6 +18,11 @@ const blow = t => t.eval(() => { const P = TW.G.player; P.safe = 0; P.hp = P.hpM
 const choose = async (t, what) => { await paused(t); await tap(t, 'Settings'); await tap(t, what); await tap(t, 'Back'); await t.press('.pane .go'); await t.run(200); };
 // stands him beside something to find, looking at it, and presses E for as long as a chest takes; gives back the silver it brought
 const open = async (t, id) => { const had = await t.eval(id => { const f = TW.Finds.here.find(f => f.id === id), P = TW.G.player; P.place(f.pos.x, null, f.pos.z - 1.3, 0); TW.Cam.snap(0, -0.1); return TW.save.silver; }, id); await t.run(300); await t.key('e', 800); await t.run(200); return await t.eval(() => TW.save.silver) - had; };
+// a blow nobody gets up from; one after another of those who came for him tonight, felled as they come; and how a night ended
+const down = t => t.eval(() => { const P = TW.G.player; P.god = false; P.safe = 0; P.hurt(9999, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: P.cpos.clone() }); });
+const fell = async (t, n, done = () => false) => { for (let i = 0, k = 0; i < 300 && k < n && !await t.eval(done); i++) { k += await t.eval(() => { const f = TW.G.foes.find(f => f.alive && f.tag === 'h'); if (f) { f.untouch = false; f.hp = 1; f.shield = null; f.hurt(99, { kind: 'strike', dir: new THREE.Vector3(0, 0, 1), at: f.aim.clone(), from: f.pos.clone() }); } return f && !f.alive ? 1 : 0; }); await t.run(250); } };
+const night = async (t, hour, n) => { await opens(t, 'the long night'); await t.eval(h => { TW.G.level.hour(h); TW.G.player.god = true; }, hour); await fell(t, n); await down(t); await t.needs(() => TW.Menu.at === 'end', 6000, 'he is down and the night goes on'); return t.eval(() => [...[...document.querySelectorAll('.end .row b')].slice(0, 2).map(b => +b.textContent), document.querySelector('.end small').textContent !== '', JSON.parse(localStorage['thunderwake:save']).best.hold]); };
+const LENT = 'a rune lent after the third hour of the long night counts at once, and is gone when the night is', NIGHTS = 'a worse night leaves the best one alone, and one more felled in the same hour beats it', SLIP = 'a blow dodged at the last moment does no harm, slows time and feeds the hammer', SNEAK = 'whoever Thrym’s people see is walked back, behind their backs nobody is, and a hound with ox keeps quiet';
 const HURT = 'Hard hurts more than Easy, and after a fall the same blow a little less', FOUND = 'a carved stone and a chest pay once, and stay found', CHAPTERS = 'chapters open one after the other, and keep their best time', THROW = 'the hammer comes back when called, through whoever is in its way, and each lightning costs a spark', TIME = 'the time of a chapter counts what was played before opening the game again';
 
 export default {
@@ -90,6 +95,35 @@ export default {
       await from(t, 1, 4); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw'); await t.run(20000); const before = await t.eval(() => TW.G.time); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw after opening the game again');
       await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the chapter does not end'); const [after, kept] = await t.eval(() => [TW.G.time, JSON.parse(localStorage['thunderwake:save']).done[1].t]); t.check(kept > before + after - 1, `${Math.round(before)} s played, then ${Math.round(after)} s after opening the game again, and the time kept is ${Math.round(kept)} s`);
     },
+    [LENT]: async t => {
+      // (all are cut but two that can be lent, and one of those is easy to see)
+      const all = await t.eval(() => TW.Runes.LIST.flatMap(g => g[1].map(r => r[0]))), cut = Object.fromEntries(all.filter(id => !['back', 'back2', 'feet'].includes(id)).map(id => [id, 1])); await keep(t, { v: 1, ch: 1, done: {}, cpc: 1, cp: 0, runes: cut }); await t.load(true);
+      const now = () => t.eval(() => [['back', 'feet'].filter(TW.Runes.has), TW.G.player.hpMax]), saved = () => t.eval(() => Object.keys(JSON.parse(localStorage['thunderwake:save']).runes).sort()); await tap(t, 'The long night'); await opens(t, 'the long night'); const [, hp] = await now(); await t.eval(() => { TW.G.level.hour(3); TW.G.player.god = true; });
+      await fell(t, 99, () => !!TW.Kit.choice); await t.needs(() => !!TW.Kit.choice, 100, 'the third hour is over and nothing is lent'); t.same(await t.eval(() => TW.G.level.hour()), 3, 'the hour after which a rune is lent'); await t.seen('#choice'); const [left, right] = await t.eval(() => [TW.Kit.choice.a, TW.Kit.choice.b]), want = await t.eval(() => TW.Runes.by('back')[1]); t.check(left === want || right === want, `${left} and ${right} are offered, not ${want}`);
+      await t.page.mouse.click(683, 384, { button: left === want ? 'left' : 'right' }); await t.run(800); t.same(await now(), [['back'], hp * 1.25], 'what he has of the two, and his health, after borrowing Broad back'); await down(t); await t.needs(() => TW.Menu.at === 'end', 6000, 'he is down and the night goes on'); t.same(await saved(), Object.keys(cut).sort(), 'the runes in the save after the night'); await t.press('.end .go'); await opens(t, 'the next night'); t.same(await now(), [[], hp], 'what he has of the two, and his health, the night after');
+    },
+    [NIGHTS]: async t => {
+      await keep(t, { v: 1, ch: 1, done: {}, cpc: 1, cp: 0, best: { hold: { h: 2, k: 1 } } }); await t.load(true); await tap(t, 'The long night'); t.same(await night(t, 1, 3), [1, 3, false, { h: 2, k: 1 }], 'hour, felled, “best yet” and the best night kept, after an hour less with more felled');
+      await t.press('.end .go'); t.same(await night(t, 2, 2), [2, 2, true, { h: 2, k: 2 }], 'the same after the same hour with one more felled'); await t.load(true); t.same((await t.eval(() => [...document.querySelectorAll('.list *')].map(e => e.textContent).find(s => /^\D*2\D+2\D*$/.test(s)))) !== undefined, true, 'whether the title shows the new best night');
+    },
+    [SLIP]: async t => {
+      await tap(t, 'Practice yard'); await opens(t, 'the practice yard'); await t.needs(() => TW.Foes.alive('w') > 0, 15000, 'nobody came to practise on');
+      const meet = async dodge => {
+        await t.eval(() => { const P = TW.G.player, f = window.__f = window.__f || TW.G.foes.find(f => f.alive && f.tag === 'w' && !f.D.hurl); TW.G.foes.forEach(g => { if (g !== f) g.stag = 1e6; }); f.hp = f.hpMax = 1e5; f.att = null; f.wait = 0; P.place(f.pos.x, null, f.pos.z - 1.5, 0); TW.Cam.snap(0, -0.1); P.safe = 0; P.hp = P.hpMax; P.hammer.n = 1; P.belt = 0; });
+        // (his arm goes up, hangs there, and comes down)
+        await t.needs(() => __f.att && __f.att.said && __f.att.hold <= .05, 9000, 'he never strikes'); if (dodge) await t.page.keyboard.down('c'); let slow = 1; for (let i = 0; i < 15; i++) { await t.run(33); slow = Math.min(slow, await t.eval(() => TW.G.scale)); } if (dodge) await t.page.keyboard.up('c'); const r = await t.eval(() => { const P = TW.G.player; return [P.hpMax - P.hp, P.hammer.n - 1, P.belt]; }); await t.run(1500); return [...r, slow];
+      };
+      const hit = await meet(false), slip = await meet(true); t.check(hit[0] > 3, `standing still, the blow takes ${hit[0]}`); t.same(slip[0], 0, 'what the same blow takes when he dodges it'); t.check(slip[1] > hit[1] + .3 && slip[2] > hit[2], `the hammer gets ${slip[1].toFixed(2)} and the belt ${slip[2].toFixed(2)} from the dodge, ${hit[1].toFixed(2)} and ${hit[2].toFixed(2)} without`); t.check(slip[3] < .7, `time runs at ${slip[3].toFixed(2)} after the dodge`);
+    },
+    [SNEAK]: async t => {
+      await from(t, 3, 2); await skip(t, () => !TW.G.cine && TW.G.player.sneak, 15000, 'he never gets to sneak'); const found = async ms => { let most = 0, ox; for (let i = 0; i < ms; i += 250) { await t.run(250); const [k, n] = await t.eval(() => TW.G.level.peek()); most = Math.max(most, k); ox = n; } return [most, ox]; }, stand = (x, z) => t.eval(([x, z]) => { TW.G.player.place(x, null, z, 0); TW.Cam.snap(0, -0.1); }, [x, z]);
+      // one of them, who stands on his way and looks to one side; the others look at nothing
+      await t.eval(() => { TW.G.level.watchers().forEach((m, i) => { m.off = i > 0; m.stop(); m.script = () => { m.stop(); m.aimYaw = 0; m.yaw = m.want = -Math.PI / 2; if (!i) { m.pos.x = 27; m.pos.z = 1; } return true; }; }); }); await stand(30.4, 1); t.same(await found(3000), [0, 3], 'how far he is found out, behind somebody’s back, and the ox he has'); await stand(23.6, 1); await t.needs(() => TW.G.player.frozen, 6000, 'he stands in plain view and nobody minds');
+      await t.needs(() => !TW.G.player.frozen && !TW.G.cine, 9000, 'they never let go of him'); const [x, z, dead] = await t.eval(() => { const P = TW.G.player, k = TW.Kit.spot('kitchen'); return [P.pos.x - k.x, P.pos.z - k.z, P.dead || !!TW.Menu.failing]; }); t.check(x < 0 && x > -6 && Math.abs(z) < 1, `he was walked back to ${x.toFixed(1)}, ${z.toFixed(1)} from the kitchen door`); t.same(dead, false, 'whether being seen is the end of him');
+      // four metres from a hound, and far from the other two
+      await t.eval(() => { TW.G.level.watchers().forEach(m => { m.off = true; }); }); const by = await t.eval(() => { const [a, ...b] = ['d0', 'd1', 'd2'].map(TW.Kit.spot); for (let i = 0; i < 40; i++) { const x = a.x + 4 * Math.sin(i * .157), z = a.z + 4 * Math.cos(i * .157); if (TW.W.navOk(x, z) && b.every(b => Math.hypot(b.x - x, b.z - z) > 7)) return [x, z]; } }); t.check(by, 'there is nowhere to stand by the first hound'); await t.run(2500);
+      await stand(...by); await t.needs(() => TW.G.level.peek()[0] > 0, 4000, 'the hound does not mind him'); await t.key('e', 60); await t.run(2500); t.same(await found(3000), [0, 2], 'how far he is found out, beside a hound with a leg of ox, and the ox he has left');
+    },
   },
 
   known: [{ test: TIME, has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before the game was opened again' }],
@@ -109,6 +143,19 @@ export default {
     { name: 'the hammer does not listen', file: 'js/hero.js', find: 'if (fl.o.keep && fl.call())', put: 'if (false)', test: THROW },
     { name: 'on its way back it hurts nobody', file: 'js/hammer.js', find: "TH.backDmg, 'back'); for (i = 0; i < (e.length || 0); i++) strike(e[i]);", put: "TH.backDmg, 'back');", test: THROW },
     { name: 'lightning is free', file: 'js/hero.js', find: 'if (!P.free) P.hammer.n = Math.max(0, P.hammer.n - 1);', put: '', test: THROW },
+    { name: 'a lent rune stays', file: 'js/runes.js', find: 'N.giveBack = function () { N.lent = {}; apply(); };', put: 'N.giveBack = function () {};', test: LENT },
+    { name: 'a lent rune is a gift', file: 'js/runes.js', find: 'N.lent[id] = 1; settle();', put: 'TW.save.runes[id] = 1; settle();', test: LENT },
+    { name: 'a lent rune does nothing', file: 'js/runes.js', find: 'Object.assign({}, TW.save.runes, N.lent)', put: 'Object.assign({}, TW.save.runes)', test: LENT },
+    { name: 'nothing is lent', file: 'js/levels/hold.js', find: 'else if (h % 3 === 0)', put: 'else if (h % 5 === 0)', test: LENT },
+    { name: 'the last night is the best', file: 'js/levels/hold.js', find: 'up = !b || hour > b.h || hour === b.h && felled > b.k;', put: 'up = true;', test: NIGHTS },
+    { name: 'only a later hour is better', file: 'js/levels/hold.js', find: ' || hour === b.h && felled > b.k;', put: ';', test: NIGHTS },
+    { name: 'there is no dodging', file: 'js/hero.js', find: "if (hit('dodge') && ready.dodge", put: "if (false && ready.dodge", test: SLIP },
+    { name: 'a dodge feeds nothing', file: 'js/hero.js', find: 'P.earn(P.can.bolt ? .5 : 0, 70);', put: '', test: SLIP },
+    { name: 'a dodge slows nothing', file: 'js/hero.js', find: 'TW.slow(.3, .6); Cam.punch(-5);', put: 'Cam.punch(-5);', test: SLIP },
+    { name: 'they have eyes in the back', file: 'js/levels/ch3.js', find: 'if (d < m.see && a < .85 &&', put: 'if (d < m.see &&', test: SNEAK },
+    { name: 'seen and left where he is', file: 'js/levels/ch3.js', find: 'P.place(home.x, null, home.z, home.yaw);', put: '', test: SNEAK },
+    { name: 'ox does not quiet a hound', file: 'js/levels/ch3.js', find: 'if (b.fed) return; var d', put: 'var d', test: SNEAK },
+    { name: 'the ox never runs out', file: 'js/levels/ch3.js', find: 'legs--; b.fed = true;', put: 'b.fed = true;', test: SNEAK },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'still = G.paused || G.slide && G.slide.hold;', put: 'still = false;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(TW.save));', put: '' },
   ],

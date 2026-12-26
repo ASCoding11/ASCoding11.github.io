@@ -19,8 +19,9 @@
  */
 (function () {
 'use strict';
-const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)) }; if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '4', TAU = Math.PI * 2, { clamp } = MK;
+const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)), rgb: (c) => (T ? new T.Color(c).convertSRGBToLinear().toArray() : null), linear: true };      // (rgb: for a game that does not load modelkit.js)
+if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '5', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
@@ -32,6 +33,7 @@ const OWN = {
   kit: { box: [1.35, 0.005, 0.965, 1.565], box2: [0.092, 0.0, 0.59, 1.0], top: [0.4998, 0.4775, 0.046, 0.178] },      // a footballer
   hoops: { box: [1.35, 0.005, 0.9, 1.55], box2: [0.092, 0.0, 0.66, 0.975], top: [0.4998, 0.4736, 0.0545, 0.178], vest: true, builds: true, hem: [0.075, 0.014] },      // a basketball player
   soldier: {},      // a combat uniform, with no kit picture (WWII: Frontline cuts it to its own figure: ironveil/js/real.js)
+  golf: {},     // a golfer: a buttoned short-sleeved shirt, long trousers, white shoes. No kit picture: two dyes (Golf Tour paints the rest)
   swim: {}      // a bare swimmer in trunks, with no kit picture (Dark Splash paints its own suits on him: hush-pools/real.js)
 };
 // The heads: whose hair looks like which of MK.human's styles, and `b` how much beard (0-1). own: in this folder, else in Longspur's

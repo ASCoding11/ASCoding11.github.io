@@ -61,7 +61,12 @@ def hoops_trim(p):
 # a swimmer (Sports_Male_01): bare chest, arms, legs and feet, and printed trunks, which are all the game has to cover
 TRUNKS = both(either(box(0, 0, .29, .16), box(.71, 0, 1, .16)), no(skinned))
 
+# a golfer (Male_Adult_11): a short-sleeved buttoned shirt, long trousers and leather shoes. The jeans are painted afresh
+# from their own folds as smooth golf trousers, and the shoes white. The game colours the shirt (`a`) and trousers (`b`).
+GOLF_SHIRT = both(either(isle('arm'), isle('trunk')), no(skinned)); GOLF_LEGS = both(isle('leg'), no(skinned))
+
 CAST = {
+    'golf': {'src': 'Adults/Male_Adult_11', 'only': 'body', 'ops': {'body': [flatten(GOLF_LEGS, cuts=(255,), wide=9, fine=0.45), flatten(GOLF_SHIRT), _c.recolour(isle('foot'), (226, 223, 216), 1.0, 0.45)]}, 'a': GOLF_SHIRT, 'b': GOLF_LEGS},
     # a swimmer: the game paints the wetsuit on him itself (hush-pools/figures.js); only the print comes off his trunks
     'swim': {'src': 'Professions/Sports_Male_01', 'only': 'body', 'bare': 1, 'neck': 0.032,      # (cut where the other men's necks are, or some heads leave a gap behind)
              'ops': {'body': [flatten(TRUNKS)]}, 'a': TRUNKS},

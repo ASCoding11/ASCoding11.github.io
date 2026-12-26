@@ -106,6 +106,20 @@
     if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
     return a + d * u;
   };
+  // the same for a clip that spins right round: counted on from its first frame, past a whole turn, and still true when the
+  // body leans over in a kick (the way the hips' front points is not)
+  A.turned = function (c, t) {
+    var i, j, x;
+    if (!c.tw) {
+      var pi = A.idx.pelvis, a = quatAt(c, 0, pi), last = 0; c.tw = new Float32Array(c.n);
+      for (i = 0; i < c.n; i++) {
+        var b = quatAt(c, i, pi), d = 2 * Math.atan2(b[2] * a[3] - b[3] * a[2] - b[0] * a[1] + b[1] * a[0], b[0] * a[0] + b[1] * a[1] + b[2] * a[2] + b[3] * a[3]) - last;
+        last += d - 2 * Math.PI * Math.round(d / (2 * Math.PI)); c.tw[i] = c.hd[0] + last;
+      }
+    }
+    x = frameAt(c, t); i = Math.min(c.n - 1, Math.floor(x)); j = Math.min(c.n - 1, i + 1);
+    return c.tw[i] + (c.tw[j] - c.tw[i]) * (x - i);
+  };
   A.copy = function (dst, src) { dst.q.set(src.q); dst.p.set(src.p); return dst; };
   // weighted sum: zero(), add(pose, w)..., then norm()
   A.zero = function (d) { d.q.fill(0); d.p.fill(0); d.w = 0; return d; };
@@ -124,6 +138,15 @@
     for (k = 0; k < NB * 4; k += 4) { var l = Math.sqrt(q[k] * q[k] + q[k + 1] * q[k + 1] + q[k + 2] * q[k + 2] + q[k + 3] * q[k + 3]); if (l > 1e-9) { l = 1 / l; q[k] *= l; q[k + 1] *= l; q[k + 2] *= l; q[k + 3] *= l; } else { q[k] = q[k + 1] = q[k + 2] = 0; q[k + 3] = 1; } }
     if (d.w > 0) { d.p[0] /= d.w; d.p[1] /= d.w; d.p[2] /= d.w; }
     d.w = 1; return d;
+  };
+  // q turned toward f by u, round the same side every time: `was` keeps last frame's q and f. three's own slerp takes the
+  // shortest way afresh each call, so when one of them moves and they come half a turn apart, it swaps side and the limb jumps
+  A.toward = function (q, f, u, was) {
+    if (was.q ? q.dot(was.q) < 0 : q.dot(f) < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+    if (was.q) { if (f.dot(was.f) < 0) f.set(-f.x, -f.y, -f.z, -f.w); was.q.copy(q); was.f.copy(f); } else { was.q = q.clone(); was.f = f.clone(); }
+    var d = q.dot(f); if (Math.abs(d) > 0.9995) return q.slerp(f, u);
+    var th = Math.acos(d), s = Math.sin(th), a = Math.sin((1 - u) * th) / s, b = Math.sin(u * th) / s;
+    return q.set(q.x * a + f.x * b, q.y * a + f.y * b, q.z * a + f.z * b, q.w * a + f.w * b);
   };
   // dst moves toward src by w (per joint times mask[j] when given; the hips by w times mask of the pelvis)
   A.mix = function (d, s, w, mask) {

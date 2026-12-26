@@ -22,7 +22,7 @@
     up: ['updraft', 'Updraft'], ph: ['odd-one-out', 'Props vs Hunters'], ko: ['tumble-trials', 'Tumble Trials'], dw: ['deepword', 'Deepword'],
     pf: ['puffer-party', 'Puffer Party'], bs: ['blockstorm', 'Blockstorm'], lh: ['lanternhold', 'Tower Defense'], bf: ['bunkfall', 'Bed Battles'],
     hp: ['hush-pools', 'Dark Splash'], vq: ['sky-duel', 'Sky Duel'], qg: ['putterby', 'Putt Putt'], kf: ['kerfuffle', 'Smash Dudes'], rs: ['rimshot', 'Rimshot'], gk: ['glidepuck', 'Glidepuck'], vb: ['sandspike', 'Sandspike'], td: ['tread-duel', 'Tank Duel'], rg: ['ringout', 'Sumo Duel'], tv: ['trivium', 'Trivium'],
-    dz: ['drop-zone', 'Battle Royale'], gd: ['lunge-line', 'Lokop']
+    dz: ['drop-zone', 'Battle Royale'], gd: ['lunge-line', 'Lokop'], ku: ['keyed-up', 'Keyed Up']
   };
   var ES = { 'Hot right now': 'Lo más jugado ahora', 'The games people are in right now.': 'Los juegos en los que hay gente ahora mismo.', 'playing': 'jugando', 'surging': 'subiendo' };
   function es() { try { return !!(window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es'); } catch (e) { return false; } }

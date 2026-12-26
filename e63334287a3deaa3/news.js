@@ -117,6 +117,27 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.239', title: 'Golf Tour: a real-looking golfer', kind: 'feature',
+     cover: 'A lifelike golfer', tags: ['Golf Tour'], items: [
+      'Your golfer is now a lifelike person, with a real face, hands and clothes.',
+      'Both hands wrap the grip through the whole swing, glove on the lead hand.',
+      'Wardrobe tops, hats, course colours and every Locker outfit still fit him.',
+      'Same swing, same shots: only the look has changed.']},
+    {date: '2026-12-26', version: '2.238.1', title: 'Handwriting Typewriter: see exactly which letter it\'s asking about', kind: 'fix',
+     items: [
+      'When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.']},
+    {date: '2026-12-26', version: '2.238', title: 'Keyed Up: race your friends by typing', kind: 'game',
+     games: ['Keyed Up'], img: 'm/thumbs/keyed-up.jpg', items: [
+      'Everyone types the same passage, and every letter drives your little keycap car across the desk.',
+      'Race up to 7 friends with an invite link, jump into a Quick race, or practice against computer racers.',
+      'Take the one-minute typing test to find your speed, your slowest keys and your handicap.',
+      'Turn on Handicap race and slower typists get a head start, so anyone can win.']},
+    {date: '2026-12-25', version: '2.237.1', title: 'Handwriting Typewriter: far better at reading photos of your writing', kind: 'fix',
+     items: [
+      'A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.',
+      'Photograph a page of notes written in separate letters and it types out what it says, ready for you to correct.',
+      'Letters it isn\'t sure about show in red and stay out of your set until you fix them.',
+      'It all happens on your device, so your photo is never sent anywhere.']},
     {date: '2026-12-25', version: '2.237', title: 'Blitzline: lifelike players', kind: 'feature',
      cover: 'Lifelike players', tags: ['Blitzline'], items: [
       'All twenty-two on the field are now real-looking athletes, with faces behind the masks and proper hands.',

@@ -31,7 +31,7 @@
     'The picture was lost': 'Se perdió la imagen', 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir; tu último punto de control está guardado.', 'Your device took back the graphics memory the game was using. Reload the page to carry on.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir.', 'Reload the page': 'Recargar la página',
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',
     // ---- settings
-    'Graphics': 'Gráficos', 'Auto': 'Automático', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Look speed': 'Velocidad de la mira', 'Field of view': 'Campo de visión', 'Volume': 'Volumen',
+    'Graphics': 'Gráficos', 'Auto': 'Automático', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Look speed': 'Velocidad de la mira', 'Aiming speed': 'Velocidad al apuntar', 'Field of view': 'Campo de visión', 'Volume': 'Volumen',
     'Invert look up and down': 'Invertir mirar arriba y abajo', 'Blood effects': 'Efectos de sangre', 'Music': 'Música', 'Camera shake': 'Temblor de cámara', 'Vibration': 'Vibración', 'Brightness': 'Brillo', 'Full': 'Completo', 'Half': 'A medias', 'Off': 'Sin temblor', 'Softer flashes': 'Destellos más suaves', 'Language': 'Idioma', 'A change to Graphics takes effect when the page is opened again.': 'El cambio de Gráficos se aplica al volver a abrir la página.',
     'Difficulty': 'Dificultad', 'Recruit: they miss more, hit softer': 'Recluta: fallan más y hacen menos daño', 'Regular': 'Normal', 'Veteran: they miss less, hit harder': 'Veterano: fallan menos y hacen más daño',
     // ---- keys and new actions
@@ -211,6 +211,7 @@
     'Into the yard and keep your head down. They will try the west side now.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste.',
     'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.': 'Al corral, y con la cabeza agachada. Ahora probarán por el oeste. Reyes, Abbott: una puerta cada uno.',
     'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.': 'Otro tanque, entrando por la carretera del este. No te dejes ver desde el camino hasta que se pare.',
+    'Two more in the west field. Deal with them before the tank gets here.': 'Dos más en el campo del oeste. Acaba con ellos antes de que llegue el tanque.',
     'That is both of them! And there is the relief column, on the north road. Go and meet them.': '¡Ya son los dos! Y ahí está la columna de relevo, en la carretera del norte. Ve a su encuentro.',
     'You go back to the square.': 'Vuelves a la plaza.',
     'The relief column came up the north road at eight. The crossroads held, and their armour never got through.': 'La columna de relevo llegó por la carretera del norte a las ocho. El cruce resistió, y sus blindados nunca pasaron.',
