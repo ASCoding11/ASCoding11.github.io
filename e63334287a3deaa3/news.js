@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.241', title: 'Faces that blink, look around and breathe hard', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.',
+      'New skin, eyes and hair up close, and no more line around the neck.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
     {date: '2026-12-26', version: '2.240.6', title: 'Leaf Sweep: a proper arm', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.',

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Faces that blink, look around and breathe hard": "Caras que parpadean, miran alrededor y jadean",
+    "Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.": "Los jugadores, golfistas y soldados de los juegos 3D realistas ya no están congelados: parpadean, mueven los ojos y respiran fuerte al correr.",
+    "New skin, eyes and hair up close, and no more line around the neck.": "Piel, ojos y pelo nuevos de cerca, y sin la línea alrededor del cuello.",
+    "In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.": "En Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline y Warzone.",
     "Leaf Sweep: a proper arm": "Leaf Sweep: un brazo de verdad",
     "Leaf Sweep": "Leaf Sweep",
     "Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.": "Ahora tu brazo se dobla por el codo y la muñeca al coger hojas, en vez de salir recto como un tubo.",
