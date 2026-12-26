@@ -372,6 +372,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A hard landing is seen from behind** (poses `land3Hit` then `land3`, mixed by `LIVE.land3` in `js/bird.js` on `S.softT`): pressed into it for the first third of a second, then held down with the front
   boot out to one side, knee and fist to the other, and the free arm swept low behind. Narrow, or with that arm flung out at shoulder height (arm directions are in the body's frame, not the bowed
   back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
+* **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
+  together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
 * **A burst of the jets is the jets' own flame** (`S.flare`), never a flash left behind in the air. After a dive the view comes up by itself (`SR.Cam.level(pitch, seconds)`), so the landing is
   seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.

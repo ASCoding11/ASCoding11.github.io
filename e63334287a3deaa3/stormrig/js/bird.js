@@ -48,6 +48,22 @@
       // coming down hard: pressed right into it, then up to the held shape (S.softT: seconds since the boots met the ground)
       land3: function (T1) { var k = gndW ? 1 - M.smooth(M.inv(.05, .30, S.softT)) : 0; AN.copy(T1, PO.land3); if (k > .001) AN.mix(T1, PO.land3Hit, k); } }, WALL = .24;
     var act = {}; ['land3', 'load', 'crouchUp', 'leap', 'wind', 'beam', 'storm', 'drink', 'paint', 'volley', 'dive', 'brace', 'stand', 'ease', 'push', 'drag', 'slump', 'hitF', 'hitB', 'hitL', 'hitR', 'flail', 'struggle', 'jolt', 'fall', 'skid', 'blow', 'wall'].forEach(function (n) { act[n] = actor.layer(n, { pose: LIVE[n] || PO[n], rate: 7 }); });
+    // A hard landing lies with whatever it landed on: fist, feet and knee were made for flat ground, so on a slope the whole
+    // drawing is turned about the soles to the slope (drawing only). A ledge or a wall beside him is not a slope: the gentler
+    // of the two sides is taken, and none at all where they disagree
+    var lieQ = new THREE.Quaternion(), lieN = new V3(), lieG = new THREE.Vector2(), lieK = 0, LIE = .5;
+    function lieDown(dt, w) {
+      lieK = M.damp(lieK, w, 30, dt);
+      if (lieK < .002) { actor.lie = actor.plane = null; return; }
+      var x = P.pos.x, z = P.pos.z, y = W.floor(x, P.pos.y + .6, z).y;
+      function side(dx, dz) { var a = (W.floor(x + dx, y + .6, z + dz).y - y) / LIE, b = (y - W.floor(x - dx, y + .6, z - dz).y) / LIE; return a * b > 0 ? Math.abs(a) < Math.abs(b) ? a : b : 0; }
+      // and his arms are thrown out, and one leg back, most of a metre: with a wall there the drawing moves off it (between two walls the side pushes cancel)
+      var s = Math.sin(actor.root.rotation.y), c = Math.cos(actor.root.rotation.y);
+      function push(dx, dz) { var h = W.ray(x, y + .2, z, dx, 0, dz, 1.2); return h && h.box ? M.clamp(.78 - h.t, 0, .28) : 0; }
+      actor.nudge = (push(c, -s) - push(-c, s)) * lieK; actor.nudgeZ = push(-s, -c) * lieK;
+      var gx = side(LIE, 0), gz = side(0, LIE), k = Math.min(1, .7 / Math.max(.001, Math.hypot(gx, gz))) * lieK;
+      actor.plane = lieG.set(gx * k, gz * k); lieN.set(-gx * k, 1, -gz * k).normalize().applyAxisAngle(UP, -actor.root.rotation.y); actor.lie = lieQ.setFromUnitVectors(UP, lieN);
+    }
     function show(n, w, rate, up) { var l = act[n]; l.to = w; if (rate) l.rate = rate; l.mask = up ? SR.Chars.MASK.upper : null; l.space = null; }
 
     // ---------------------------------------------------------------- the body's own weight
@@ -383,6 +399,7 @@
       S.reT += dt; S.catchT = Math.max(0, (S.catchT || 0) - dt); if (S.catchT > 0) brakeK = M.damp(brakeK, .9, 14, dt); for (var hi = 0; hi < 4; hi++) { var hn = HITS[hi], hw = S.reP === hn && S.reT < .75 && !S.tmb ? S.reK * (fly ? .55 : gnd ? .8 : 1) * (S.reT < .10 ? 1 : Math.exp(-(S.reT - .10) * 6.5)) : 0; show(hn, hw, hw > act[hn].w ? 26 : 9, gnd); } show('flail', S.tmb && S.tmb.t < S.tmb.d * .8 ? .95 : 0, 11); show('struggle', P.grip ? 1 : 0, 10); show('wind', S.beam > 0 && !S.beamOn ? 1 : 0, 6, gnd); show('beam', S.beamOn ? 1 : 0, 13, gnd); show('storm', S.storm > 0 && S.drink <= 0 ? 1 : 0, 6, gnd); show('drink', S.drink > .12 ? 1 : 0, 14, gnd); show('paint', S.painting ? 1 : 0, 7, gnd || fly); S.volShow = Math.max(0, (S.volShow || 0) - dt); show('volley', S.volShow > .1 && !fly ? 1 : 0, 9, gnd); show('dive', P.mode === 'dive' && S.diveT > .12 && feet < .35 ? 1 : 0, 11, gnd); var bt = S.mv === 'blow' ? .26 : .34; show('blow', S.lunge || S.blow < bt ? 1 : 0, S.blow < bt ? 26 : 4.6); show('wall', S.wlK > .02 && !gnd ? S.wl && S.wl.t >= 0 && S.wl.t < WALL + .12 ? 1 : S.wlK : 0, 30); act.skid.pose = S.skidS < 0 ? PO.skidL : PO.skid; show('skid', gnd && S.skidT > 0 ? M.sat(S.skidT / .14) : 0, S.skidT > .14 ? 17 : 8); show('brace', S.coil >= 0 && !fly && !gnd ? .85 : 0, 6); show('stand', P.pose === 'stand' ? 1 : 0, 3); show('jolt', P.pose === 'jolt' ? 1 : 0, 20); show('fall', P.pose === 'fall' ? 1 : 0, 6); show('ease', gnd && P.pose === 'ease' && !P.slump ? .72 : 0, 3); show('push', P.push && !P.push.up && !(S.storm > 0) ? 1 : 0, 6); show('drag', P.lame && !P.slump ? .92 : 0, 3, true); show('slump', P.slump ? 1 : 0, 2.2); if (P.slump) actor.noFootIK = true;
       var hs2 = gnd ? Math.hypot(P.v.x, P.v.z) : 0, mv = hs2 > .3 ? Math.atan2(P.v.x, P.v.z) : bodyYaw; actor.noGive = S.load > 0 || S.launchT > 0 || S.hardT > 0; actor.drive({ speed: hs2, dir: M.wrap(mv - bodyYaw), strafe: firing || S.shoveT > 0 ? 1 : 0, ready: firing || S.fightT > 0 ? 1 : 0, stealth: 0, sprint: hs2 > 7 ? 1 : 0, turnRate: tr, accel: az * .3 });
       var ap = Cam.pitch, ay = M.wrap(Cam.yaw - bodyYaw); if (fly) { ap = .55; ay = M.clamp(ay, -.6, .6); } else if (gnd && !firing) { ap *= .4; ay = M.clamp(ay, -.9, .9) * .4; } actor.attend = M.damp(actor.attend || 0, P.watch ? .8 : 0, 5, dt); if (P.watch) { var wt = actor.toward(P.watch); ap = wt[0]; ay = wt[1]; } actor.aimW = S.hardT > 0 || P.mode === 'dive' || S.beam > 0 ? .3 : 1; actor.setAim(M.clamp(ap, -.9, .9), M.clamp(ay, -1.1, 1.1));
+      lieDown(dt, gnd && !P.dead && !fly ? act.land3.w : 0);
       // the arms
       arm('l', dt); arm('r', dt); actor.fists.l = M.damp(actor.fists.l, S.armW > .3 || boostK > .5 || hard || S.beam > 0 || S.blow < .3 ? .95 : 0, S.blow < .3 ? 30 : 12, dt); actor.fists.r = M.damp(actor.fists.r, S.armW > .3 || boostK > .5 || hard || S.beam > 0 || S.storm > 0 || P.mode === 'dive' || S.blow < .3 ? .95 : 0, S.blow < .3 ? 30 : 12, dt);
       // what opens
