@@ -1,1 +1,30 @@
 # 3D model files an owner has approved, one path per line from the repo's root. Claude adds one only when an owner says so.
+# The photo-real people for the realistic games (Arjun, 26 December 2026: "Photo-real people from Longspur"): peoplekit/
+e63334287a3deaa3/peoplekit/assets/b_kit.glb
+e63334287a3deaa3/peoplekit/assets/b_kit_s.glb
+e63334287a3deaa3/peoplekit/assets/h_afro.glb
+e63334287a3deaa3/peoplekit/assets/h_afro_s.glb
+e63334287a3deaa3/peoplekit/assets/h_blond.glb
+e63334287a3deaa3/peoplekit/assets/h_blond_s.glb
+e63334287a3deaa3/peoplekit/assets/h_buzz.glb
+e63334287a3deaa3/peoplekit/assets/h_buzz_s.glb
+e63334287a3deaa3/peoplekit/assets/h_crop.glb
+e63334287a3deaa3/peoplekit/assets/h_crop_s.glb
+e63334287a3deaa3/peoplekit/assets/h_fair.glb
+e63334287a3deaa3/peoplekit/assets/h_fair_s.glb
+e63334287a3deaa3/peoplekit/assets/h_fringe.glb
+e63334287a3deaa3/peoplekit/assets/h_fringe_s.glb
+e63334287a3deaa3/peoplekit/assets/h_goatee.glb
+e63334287a3deaa3/peoplekit/assets/h_goatee_s.glb
+e63334287a3deaa3/peoplekit/assets/h_locs.glb
+e63334287a3deaa3/peoplekit/assets/h_locs_s.glb
+e63334287a3deaa3/peoplekit/assets/h_quiff.glb
+e63334287a3deaa3/peoplekit/assets/h_quiff_s.glb
+e63334287a3deaa3/peoplekit/assets/h_short.glb
+e63334287a3deaa3/peoplekit/assets/h_short_s.glb
+e63334287a3deaa3/peoplekit/assets/h_sleek.glb
+e63334287a3deaa3/peoplekit/assets/h_sleek_s.glb
+e63334287a3deaa3/peoplekit/assets/h_stubble.glb
+e63334287a3deaa3/peoplekit/assets/h_stubble_s.glb
+e63334287a3deaa3/peoplekit/assets/h_waves.glb
+e63334287a3deaa3/peoplekit/assets/h_waves_s.glb

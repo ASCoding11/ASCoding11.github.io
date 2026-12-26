@@ -344,6 +344,7 @@ document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { ea
 <script src="../autores.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
+<script src="../peoplekit/people.js"></script> <!-- the photo-real people (_docs/site/peoplekit.md); without their files the players are modelkit.js ones -->
 <script>
 /*
  * Pitchside: original eleven-a-side football (soccer) against the computer, in 3D from a high sideline camera like a TV
@@ -644,10 +645,13 @@ function buildGoal(s) {
 buildGoal(1); buildGoal(-1);
 
 // ---------- players ----------
-// Each player is one MK.human (../modelkit.js): a single skinned mesh with a kit picture for the shirt and shorts, so a
-// player is one draw call. Looks are fixed by team and shirt number, so every club always fields the same eleven.
+// Each player is one photo-real person (RealPeople.human, ../peoplekit/people.js): a single skinned mesh with a kit picture for the
+// shirt and shorts, so a player is one draw call. If those files can't be had he is an MK.human (../modelkit.js) with the same look. Looks are fixed by team and shirt number, so every club always fields the same eleven.
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4', '#6e452c'];
 const HAIRS = ['fade', 'short', 'side', 'buzz', 'afro', 'short', 'locs', 'flat', 'bun', 'fade', 'side', 'long', 'bald'], HAIRC = ['#17110d', '#2e1d12', '#17110d', '#5a3a20', '#b98d4f', '#17110d', '#7a4b26'];
+const FACES = ['fair', 'stubble', 'crop', 'blond', 'buzz', 'fringe', 'sleek', 'short', 'goatee', 'quiff', 'locs', 'afro', 'h_curly', 'suit', 'vest'];
+const people = window.RealPeople ? RealPeople.load({ bodies: ['kit'], heads: FACES, small: !HIGH }).catch((e) => console.warn(e)) : null, real = () => !!people && RealPeople.ready;
+const human = (o) => real() ? RealPeople.human(o) : slim(MK.human(o));
 const kits = {};
 // A big picture goes to the graphics chip as soon as it is painted, and then its canvas is emptied: 22 kits and the grass were 110 MB, held twice.
 // Whatever makes the chip forget (webglcontextrestored) has to call repaint(). solid: nothing in it is see-through, so it can go the way a
@@ -706,6 +710,11 @@ function slim(rig) {
   rig.small = false; rig.mesh.onBeforeShadow = () => geo.setDrawRange(ix.length, out.length); rig.mesh.onBeforeRender = () => rig.small ? geo.setDrawRange(ix.length, out.length) : geo.setDrawRange(0, ix.length);
   return rig;
 }
+// a club's eighteen faces, shared out so that hardly anyone has a twin (skin, hair and beard drawn as buildMesh draws them)
+const faces = {}; function faceOf(ti, k) {
+  if (!faces[ti]) { const used = {}; faces[ti] = squadOf(ti).map((c, i) => { const R = MK.rand(ti * 97 + i * 31 + 7), at = (a) => a[Math.floor(R() * a.length)]; for (let q = 0; q < 4; q++) R(); const skin = at(SKIN); at(HAIRC); return RealPeople.pick(skin, HAIRS[(ti * 5 + i) % HAIRS.length], R() < 0.35 ? 0.4 + R() * 0.5 : 0, ti * 11 + i, used); }); }
+  return faces[ti][k];
+}
 function buildMesh(t, team, k, gk, fine) { // fine: one man close up, for the Locker
   const D = LKF.dress ? LKF.dress(t, team, gk) : null, ti = TEAMS.indexOf(t), name = squadOf(ti)[k].n, R = MK.rand(ti * 97 + k * 31 + 7), pickR = (a) => a[Math.floor(R() * a.length)], col = gk ? D && D.gk || GK_KIT[team] : t.c, c2 = gk ? '#1b1d24' : t.c2, num = String(NUMS[k]);
   const h = gk ? 1.88 + R() * 0.06 : 1.72 + R() * 0.17, big = 0.96 + R() * 0.1, boot = pickR(['#15171b', '#15171b', '#f2f2ee', '#1f5fd6', '#d8ff3a', '#ff4fa0']);
@@ -715,18 +724,19 @@ function buildMesh(t, team, k, gk, fine) { // fine: one man close up, for the Lo
     socks: { c: gk ? col : t.so, h: 0.86, trim: gk ? '#1b1d24' : t.so === t.c2 ? t.c : t.c2 }, shoes: { c: boot, sole: '#e6e8ea', trim: boot === '#15171b' ? '#ffffff' : '#15171b', high: 0.35 }, gloves: gk ? '#f4f4f0' : null, bands: [!gk && R() < 0.2 ? '#ffffff' : null, k === 4 ? '#ffd24a' : null],
     low: !HIGH && !fine, rim: 0.42, rimColor: '#e6f0ff', extra: gk ? (add, J) => { for (const s of [1, -1]) add(MK.paint(MK.at(MK.ball(0.019 * h, 0.036 * h, 0.034 * h, 8), s * J.shX, J.wrist - 0.046 * h, 0.003 * h), '#f4f4f0', { r: 0.8 }), s > 0 ? 'haL' : 'haR'); } : null
   };
-  if (D) D.wear(o); const rig = MK.human(o); if (D) D.done(rig); if (fine) return rig;
-  rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.who = [t, team, k]; rig.cyc = rig.cyc0 = R() * 6;
+  if (real()) { o.extra = null; o.head = faceOf(ti, k); } const own = o.extra; if (D) D.wear(o); o.ownShoes = o.extra !== own; // (a look brings its own boots; a real hand needs no padding under the glove)
+  const rig = fine && !real() ? MK.human(o) : human(o); if (D) D.done(rig); if (fine) return rig;
+  if (rig.real) rig.shadow(HIGH); rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.who = [t, team, k]; rig.cyc = rig.cyc0 = R() * 6;
   scene.add(rig.g);
-  return slim(rig);
+  return rig;
 }
 // the referee and his two assistants, in black; an assistant's flag is part of his hand, so each is one draw call. They
 // only follow the play and signal: nothing in the simulation looks at them
 const officials = [];
 function official(i) {
-  const rig = MK.human({ h: 1.8 + i * 0.03, detail: 0, skin: SKIN[(i * 3 + 1) % SKIN.length], hair: { style: ['short', 'fade', 'side'][i], color: '#17110d' }, face: {}, top: { kind: 'tee', c: '#1c1e24', trim: '#c6ff3d', cuff: '#c6ff3d', slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: '#1c1e24', len: 0.17, flare: 1.04 }, socks: { c: '#1c1e24', h: 0.86, trim: '#c6ff3d' }, shoes: { c: '#15171b', sole: '#e6e8ea', trim: '#ffffff', high: 0.35 }, low: true, rim: 0.42, rimColor: '#e6f0ff',
+  const rig = human({ h: 1.8 + i * 0.03, detail: 0, head: real() ? ['vest', 'short', 'suit'][i] : null, map: null, skin: SKIN[(i * 3 + 1) % SKIN.length], hair: { style: ['short', 'fade', 'side'][i], color: '#17110d' }, face: {}, top: { kind: 'tee', c: '#1c1e24', trim: '#c6ff3d', cuff: '#c6ff3d', slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: '#1c1e24', len: 0.17, flare: 1.04 }, socks: { c: '#1c1e24', h: 0.86, trim: '#c6ff3d' }, shoes: { c: '#15171b', sole: '#e6e8ea', trim: '#ffffff', high: 0.35 }, low: !(HIGH && real()), rim: 0.42, rimColor: '#e6f0ff',
     extra: i ? (add, J) => { const y = J.wrist - 0.08, x = -J.shX; add(MK.paint(MK.tube([[x, y + 0.06, 0.02], [x, y - 0.5, 0.02]], 0.012, 5), '#f4f4f0'), 'haR'); add(MK.paint(MK.at(new THREE.BoxGeometry(0.015, 0.3, 0.38).deleteAttribute('uv'), x, y - 0.34, 0.21), (px, py, pz) => (py < y - 0.34) === (pz < 0.21) ? '#ffd24a' : '#ff4d3a', { r: 0.8 }), 'haR'); } : null });
-  rig.mesh.castShadow = HIGH && !i; rig.h = rig.H; rig.P = {}; rig.cyc = i; slim(rig); scene.add(rig.g);
+  rig.mesh.castShadow = HIGH && !i; rig.h = rig.H; rig.P = {}; rig.cyc = i; scene.add(rig.g);
   return { i: 22 + i, team: -1, k: i, role: 'REF', m: rig, x: 0, z: i ? (i === 1 ? -1 : 1) * (W2 + 1) : 8, vx: 0, vz: 0, face: 0, ph: 0, stun: 0, slide: 0, dive: 0, fall: 0, head: 0, reach: 0, kickT: 0, celebrate: 0, sig: 0, out: false, fPrev: null };
 }
 const cardM = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.012), new THREE.MeshBasicMaterial({ color: 0xffd400 })); cardM.visible = false; scene.add(cardM);
@@ -2491,6 +2501,7 @@ function lighten() {
   const k = camera.projectionMatrix.elements[5] * canvas.height / 2, c = ballS.center;
   for (const p of G.all) {
     const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(m.g.position.x, 1, m.g.position.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL);
+    if (m.real) { m.size(px); if (m.extra) m.extra.castShadow = m.mesh.castShadow; }
     ballS.radius = 2.8; if (HIGH) m.mesh.castShadow = !(p.role === 'REF' && p.k) && view.intersectsSphere(ballS);
   }
   for (const s of stands) s.all.visible = !s.off && view.intersectsBox(s.box);
@@ -2659,6 +2670,7 @@ async function run(it) { // works through a list of small steps
 }
 function* building(teams) {
   yield wait(0); // the page first
+  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
   for (let i = 0; i < 3; i++) { officials.push(official(i)); yield; }
   while (!letters.in && !STAGE.rush && performance.now() - letters.t < 1500) yield wait(16);
   yield* getReady(teams);
