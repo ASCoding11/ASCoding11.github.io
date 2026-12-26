@@ -469,7 +469,7 @@
     for (i = T; i < S.props.length; i++) {
       var b = S.props[i], hit = null, near = PIE.wide, at; if (b.x >= GONE) continue; b.age += DT; at = pieAt(b);
       S.ps.forEach(function (q) { if (q.i === b.by || q.off || q.down > 0 || q.y > PIE.over) return; var d = Math.hypot(q.x - at.x, q.z - at.z); if (d < near) { near = d; hit = q; } });
-      if (hit && PIE.shield && slot(S, hit.i) & 1) { put(S, hit.i, slot(S, hit.i) & 6); hit.vx += Math.cos(b.down * Math.PI) * 1.5; hit.vz += Math.sin(b.down * Math.PI) * 1.5; S.ev.push({ k: 'clash', p: hit.i, by: b.by }); }
+      if (hit && PIE.shield && slot(S, hit.i) & 1) { put(S, hit.i, slot(S, hit.i) & 6); hit.vx += Math.cos(b.down * Math.PI) * 1.5; hit.vz += Math.sin(b.down * Math.PI) * 1.5; hit.ouch = Math.max(hit.ouch, 0.4); S.ev.push({ k: 'clash', p: hit.i, by: b.by }); }
       else if (hit) { hit.goo = PIE.goo; hit.by = b.by; put(S, hit.i, slot(S, hit.i) & 1 | 6); hit.ouch = 0.5; hit.vx += Math.cos(b.down * Math.PI) * 2; hit.vz += Math.sin(b.down * Math.PI) * 2; S.ev.push({ k: 'pied', p: hit.i, by: b.by }); }
       else if (b.age < PIE.far) continue; else S.ev.push({ k: 'plop', x: at.x, z: at.z });
       S.props[i] = { x: GONE, z: 0, k: 6, down: 0, age: 0, by: -1 };
