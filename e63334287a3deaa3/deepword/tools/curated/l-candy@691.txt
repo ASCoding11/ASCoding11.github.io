@@ -62,8 +62,6 @@ ritter sport
 freddo
 kitkat chunky
 
-[lure]
-
 [gem]
 # A king with a number after his name, the bar whose whole name is a number, Salzburg's composer in marzipan,
 # the comic-strip kid on the gum wrapper, the supermarket caterpillar cake of sweets, New York's street, the
@@ -822,6 +820,10 @@ Syros loukoumi
 Geroskipou loukoumi
 Afyon lokumu
 Safranbolu lokumu
+three musketeers
+five star
+four fingers
+One bar
 
 [drop]
 # "mars" inside another word, and a nickname that borrows a brand.

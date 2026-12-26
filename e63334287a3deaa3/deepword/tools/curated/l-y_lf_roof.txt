@@ -95,7 +95,7 @@ Gable end
 Ridge
 Ridgeline
 Dormer
-Roof window
+Roof window|velux|velux window
 Solar water heater|solar hot water
 Wind turbine
 Weathercock|weather rooster
@@ -670,3 +670,9 @@ SOS sign
 Big letters
 Company logo
 Smiley face
+Drainpipe
+Flashing|lead flashing
+Satellite dish|sky dish
+Santa|father christmas
+Air conditioner|air conditioning
+Vent|Air vent|Extractor vent|extractor

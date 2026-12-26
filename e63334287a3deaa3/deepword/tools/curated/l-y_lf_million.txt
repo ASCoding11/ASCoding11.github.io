@@ -35,6 +35,7 @@ Go to Disney World
 Buy a pool
 Cry
 --- 30
+Move
 
 [lure]
 Start a business
@@ -100,7 +101,7 @@ Buy a pontoon boat
 Buy a houseboat
 Buy a submarine
 Buy a plane
-Buy a private plane
+Buy a private plane|private jet
 Buy a hot air balloon
 Buy a race car
 Buy a limo
@@ -114,7 +115,7 @@ Buy an apartment
 Buy an apartment building
 Buy a duplex
 Buy rental property
-Buy real estate
+Buy real estate|buy property
 Buy a ranch
 Buy a vineyard
 Buy a winery
@@ -201,7 +202,7 @@ Buy every console
 Buy a VR headset
 Buy a gaming chair
 Buy a gaming setup
-Buy a home theater
+Buy a home theater|home cinema
 Buy a projector
 Buy a sound system
 Buy speakers
@@ -325,11 +326,11 @@ Buy school supplies for kids
 Buy a school
 Buy a stadium
 Buy a basketball team
-Buy a football team
+Buy a football team|buy a football club
 Buy a soccer team
 Buy a baseball team
 Buy a hockey team
-Buy season tickets
+Buy season tickets|season ticket
 Buy courtside seats
 Buy World Series tickets
 Buy World Cup tickets
@@ -423,7 +424,7 @@ Go around the world
 Travel the world
 Backpack through Europe
 Road trip across America
-Take a world cruise
+Take a world cruise|world cruise
 Take a cruise around the world
 Take a helicopter tour
 Take a private jet
@@ -448,7 +449,7 @@ Hire a nanny
 Hire a gardener
 Hire a pool guy
 Hire a housekeeper
-Hire a cleaning lady
+Hire a cleaning lady|hire a cleaner
 Hire a personal assistant
 Hire a stylist
 Hire a tutor
@@ -498,7 +499,7 @@ Give money to my coworkers
 Give my boss a piece
 Give it all away
 Give back to my community
-Give to the poor
+Give to the poor|help the poor
 Give to veterans
 Give to the Red Cross
 Donate to UNICEF
@@ -564,7 +565,7 @@ Build a zoo
 Build a farm
 Build a greenhouse
 Build a garden
-Build an animal sanctuary
+Build an animal sanctuary|open an animal sanctuary
 Build a horse barn
 Open a dog shelter
 Open a cat cafe
@@ -797,7 +798,7 @@ Help the environment
 Help endangered animals
 Help my church
 Adopt a cat
-Adopt a pet
+Adopt a pet|adopt animals
 Adopt all the shelter dogs
 Adopt a child
 Sponsor a child
@@ -821,7 +822,7 @@ Set up a trust
 Start an emergency fund
 Spend it all
 Blow it all
-Go on a shopping spree
+Go on a shopping spree|shopping spree
 Go to the mall
 Shop at Target
 Shop at Walmart
@@ -907,10 +908,23 @@ Fix up my house
 Add a pool to my house
 Add a room to my house
 Get a new roof
-Build a new kitchen
+Build a new kitchen|new kitchen
 Redo my kitchen
 Redo my bathroom
 Landscape my yard
 Fix the car
 Get a new transmission
 Repair the roof
+Buy toys
+Buy a games console|games console
+Treat my parents
+Buy a mansion|buy a big house
+Move|move house
+Go on vacation|go on holiday
+Go to Disney World|disney world
+Go on a cruise|cruise
+Give it to family|give some to family
+Buy a dog|get a dog
+Buy candy|buy sweets
+Buy a PS5|ps5
+Buy a pool|swimming pool

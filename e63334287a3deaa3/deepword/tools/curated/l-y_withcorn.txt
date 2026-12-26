@@ -290,6 +290,8 @@ Corn crisps
 Cornbread sticks
 Honey cornbread
 Buttermilk cornbread
+crunchy nut cornflakes|crunchy nut
+popcorn|butterkist|toffee popcorn
 
 [drop]
 mogolla

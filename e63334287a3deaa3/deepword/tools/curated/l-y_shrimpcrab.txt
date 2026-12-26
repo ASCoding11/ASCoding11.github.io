@@ -40,3 +40,19 @@ lobster newberg
 
 [drop]
 boudin with crawfish
+
+[add]
+garlic shrimp|garlic butter prawns
+shrimp fried rice|prawn fried rice
+shrimp linguine|prawn linguine
+shrimp tempura|tempura prawns
+kung pao shrimp|kung po prawns
+shrimp dumplings|prawn dumplings
+shrimp skewers|prawn skewers
+shrimp etouffee|etouffee
+tom yum goong|tom yum
+King prawn chow mein|prawn chow mein
+shrimp pad thai|pad thai|prawn pad thai
+butterfly shrimp|butterfly prawns
+Shrimp noodles|prawn noodles
+Prawn laksa|laksa

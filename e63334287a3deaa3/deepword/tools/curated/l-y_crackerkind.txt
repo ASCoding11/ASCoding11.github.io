@@ -76,7 +76,7 @@ Krackawheat
 Bath Oliver
 Cornish wafer
 Hi-Bake
-Digestive crackers
+Digestive crackers|digestive
 Zwieback
 Paximadi
 Dakos
@@ -243,7 +243,7 @@ Mary's Gone Crackers Super Seed
 Flackers
 Flax crackers
 Chia crackers
-Seed crackers
+Seed crackers|Seeded crackers|seeded cracker
 Seedy crackers
 Sunflower seed crackers
 Pumpkin seed crackers
@@ -893,3 +893,11 @@ Chinese prawn crackers
 Korean shrimp crackers
 
 Agua e sal crackers|Bolacha de agua e sal|Biscoito agua e sal
+Poppy seed crackers|poppy seed
+Cracotte|cracottes
+Doriano
+Charcoal crackers
+Cheese Melts
+Butter Puffs
+whole wheat|wholemeal
+water crackers|table water

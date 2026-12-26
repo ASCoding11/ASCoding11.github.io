@@ -45,3 +45,37 @@ Bonneville Speedway
 Zandvoort
 Knoxville Raceway
 Lime Rock Park
+
+[add]
+Thruxton
+Phillip Island
+Santa Pod
+Donington Park|donington
+Goodwood Circuit|goodwood
+Snetterton Motor Racing Circuit|snetterton
+Knockhill Racing Circuit|knockhill
+Castle Combe Circuit|castle combe
+Croft Circuit|croft
+Aintree Motor Racing Circuit|aintree
+Hockenheimring|hockenheim
+Indianapolis Motor Speedway|indy 500
+Circuit of the Americas|austin
+Yas Marina Circuit|yas marina|abu dhabi
+Bahrain International Circuit|bahrain
+Jeddah Corniche Circuit|jeddah
+Albert Park Circuit|albert park|melbourne
+Marina Bay Street Circuit|marina bay|singapore
+Circuit de Barcelona-Catalunya|barcelona|catalunya
+Baku City Circuit|baku
+Autódromo Hermanos Rodríguez|mexico city
+Las Vegas Motor Speedway|las vegas
+Miami International Autodrome|miami
+Losail International Circuit|losail|qatar
+Shanghai International Circuit|shanghai
+Sepang International Circuit|sepang
+Snaefell Mountain Course|isle of man tt|tt course
+Mugello Circuit|mugello
+TT Circuit Assen|assen
+Jerez-Ángel Nieto Circuit|jerez
+Autódromo Internacional do Algarve|portimao
+Circuit Gilles Villeneuve|montreal

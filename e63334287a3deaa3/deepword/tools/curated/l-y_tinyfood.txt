@@ -43,3 +43,13 @@ capers
 orzo
 acini di pepe
 pomegranate seeds
+
+[add]
+Cress|mustard cress
+Jelly tots
+Crumb|crumbs
+Canape
+Silver balls
+Cocoa Pops
+peas|petit pois
+macarons|Macaroon|macaron

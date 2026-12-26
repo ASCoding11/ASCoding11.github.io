@@ -45,7 +45,7 @@ butterscotch budino
 
 [add]
 Vanilla bean pudding
-Vanilla bean mousse
+Vanilla bean mousse|Vanilla mousse
 Vanilla bean trifle
 Vanilla bean panna cotta
 Vanilla bean flan
@@ -753,3 +753,6 @@ Tomato mousse
 Pea mousse
 Mushroom mousse
 Chicken mousse
+sago pudding|sago
+Angel Delight
+Black pudding

@@ -900,3 +900,5 @@ Ortho-k lenses
 Bifocal contacts
 Sclera contacts|special effects contacts
 Cosmetic contacts
+goggles|swimming goggles
+peephole|spyhole

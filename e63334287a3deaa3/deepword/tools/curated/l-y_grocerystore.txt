@@ -384,3 +384,15 @@ Dia supermarket
 Netto supermarket
 Jumbo supermarket
 Plazas supermarket
+Booker
+McColl's|mccolls
+Somerfield
+Home Bargains
+B&M|b and m|b & m
+Jack Fulton's|jack fultons
+The Food Warehouse|food warehouse
+Corner shop
+sainsbury's|sainos
+marks & spencer|markies
+Premier Stores|premier
+Dunnes Stores|dunnes

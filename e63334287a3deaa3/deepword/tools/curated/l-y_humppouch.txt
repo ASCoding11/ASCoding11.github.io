@@ -39,3 +39,20 @@ Bilby
 Marsupial frog
 Echidna
 Frigatebird
+
+[add]
+Proboscis monkey
+Deer
+Baboon
+Mandrill
+Warthog
+Swordfish
+Sawfish
+Aardvark
+Blobfish
+Axolotl
+Bullfrog
+Peacock
+Flamingo
+Dumbo octopus
+Snail

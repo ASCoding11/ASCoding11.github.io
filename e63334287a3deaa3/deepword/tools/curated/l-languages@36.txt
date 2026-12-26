@@ -123,6 +123,7 @@ khmer language
 lao language
 malayalam language
 kannada language
+Mirpuri
 
 [drop]
 # Feed answers that are not Asian languages. Portuguese (East Timor, Macau) and Greek (Cyprus) stay.

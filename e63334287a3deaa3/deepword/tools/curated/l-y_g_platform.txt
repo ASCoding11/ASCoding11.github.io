@@ -43,3 +43,14 @@ Earthworm Jim
 Bubble Bobble
 Psychonauts
 Vib-Ribbon
+
+[add]
+Conker's Bad Fur Day|conker
+Limbo
+Inside
+Obby
+Super Mario 64|mario 64
+Sackboy: A Big Adventure|sackboy
+Yoshi's Island|yoshi
+Ori and the Blind Forest|ori
+Super Mario Bros. Wonder|mario wonder

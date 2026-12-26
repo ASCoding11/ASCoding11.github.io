@@ -137,8 +137,6 @@ ras malai
 pickled herring
 thin mints
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 ice cream|ice creams|vanilla ice cream|chocolate ice cream|strawberry ice cream|mint chocolate chip|mint chip ice cream|neapolitan ice cream|cookies and cream|tub of ice cream|dondurma
@@ -1015,7 +1013,4 @@ Cold chicken sandwich
 Cold ham sandwich
 Cold cut sub
 Cold cucumber kimchi
-
-[drop]
-
-[show]
+Dessert|desserts

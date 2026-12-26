@@ -1957,6 +1957,9 @@ Sound intensity meter
 Frost point hygrometer
 Lyman-alpha hygrometer
 measuring cup|jug
+Arthroscope
+Gastroscope
+Colonoscope
 [drop]
 # Not an instrument: labels for whole families of equipment, a kind of testing, a record on paper, an experiment,
 # a toy, a circuit board, a telescope camera, a wheel-nut tag, a plating test cell, a buoy network, a transformer,
