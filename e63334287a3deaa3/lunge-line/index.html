@@ -1407,8 +1407,9 @@ function advance(S, w, T) {
 }
 
 // ---------------------------------------------------------------------
-// The bot. It only sets the same buttons a player presses. It sees the opponent's sword height a reaction
-// time late (`react`), and the levels differ only in the numbers in BOT.
+// The bot. It only sets the same buttons a player presses. Everything it knows about the other fencer is a
+// reaction time old (`react`; levels that make plans carry the position forward from their late speed),
+// while its own state, the ground and the swords lying about are live. The levels differ only in the numbers in BOT.
 // ---------------------------------------------------------------------
 // Easy is a clumsy beginner: it sees you late, pauses for long stretches, stops before it strikes (tele), often holds the
 // wrong height, sometimes walks onto a held blade (blunder), is slow to chase a runner (chase), never parries, disarms,
@@ -1416,24 +1417,101 @@ function advance(S, w, T) {
 // Normal and Hard. Tuned against a scripted novice (see the README): the novice beats Easy about 9 times in 10 and Normal about half the time.
 const BOT = {
   easy: {evade: 0.03, react: 34, aggr: 0.016, parry: 0, disarm: 0, feint: 0, throwP: 0, dodge: 0, match: 0.3, hop: 0.75, lunge: 0.08, roll: 0, unarmed: 0.2, mash: 0.12, finish: 0.35, wobble: 0.03,
-    tele: 22, idle: 0.01, idleLen: 60, blunder: 0.004, chase: 0.5, kick: 0, face: 34, wrongH: 0.012, guardKick: 0, hang: 45},
-  normal: {evade: 0.15, react: 26, aggr: 0.035, parry: 0.0, disarm: 0.004, feint: 0.0, throwP: 0.0, dodge: 0.35, match: 0.55, hop: 0.85, lunge: 0.2, roll: 0.15, unarmed: 0.4, mash: 0.25, finish: 0.6, wobble: 0.04,
-    tele: 10, idle: 0.004, idleLen: 40, blunder: 0, chase: 0.8, kick: 0.004, face: 16, wrongH: 0, guardKick: 0.25, hang: 12},
-  hard: {evade: 0.35, react: 12, aggr: 0.08, parry: 0.15, disarm: 0.02, feint: 0.01, throwP: 0.004, dodge: 0.7, match: 0.82, hop: 0.97, lunge: 0.45, roll: 0.4, unarmed: 0.75, mash: 0.6, finish: 0.9, wobble: 0.02,
-    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.012, face: 7, wrongH: 0, guardKick: 0.6, hang: 5},
-  expert: {evade: 0.5, react: 6, aggr: 0.16, parry: 0.5, disarm: 0.05, feint: 0.03, throwP: 0.008, dodge: 0.95, match: 0.97, hop: 1, lunge: 0.7, roll: 0.7, unarmed: 0.95, mash: 0.95, finish: 1, wobble: 0.005,
-    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.025, face: 2, wrongH: 0, guardKick: 0.9, hang: 2}
+    tele: 22, idle: 0.01, idleLen: 60, blunder: 0.004, chase: 0.5, kick: 0, face: 34, wrongH: 0.012, guardKick: 0, hang: 45, plans: 0},
+  normal: {evade: 0.15, react: 5, aggr: 0.035, parry: 0.0, disarm: 0.004, feint: 0.0, throwP: 0.0, dodge: 0.35, match: 0.78, hop: 0.85, lunge: 0.2, roll: 0.15, unarmed: 0.4, mash: 0.25, finish: 0.6, wobble: 0.04,
+    tele: 10, idle: 0.004, idleLen: 40, blunder: 0, chase: 0.8, kick: 0.004, face: 16, wrongH: 0, guardKick: 0.25, hang: 12,
+    plans: 1, punish: 0.6, parryO: 0.5, seize: 0.5, setup: 0.12, habit: 0},
+  hard: {evade: 0.35, react: 5, aggr: 0.08, parry: 0.15, disarm: 0.02, feint: 0.01, throwP: 0.004, dodge: 0.7, match: 0.82, hop: 0.97, lunge: 0.45, roll: 0.4, unarmed: 0.75, mash: 0.6, finish: 0.9, wobble: 0.02,
+    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.012, face: 7, wrongH: 0, guardKick: 0.6, hang: 5,
+    plans: 2, punish: 0.85, parryO: 0.8, seize: 0.75, setup: 0.5, habit: 0.6},
+  expert: {evade: 0.7, react: 4, aggr: 0.08, parry: 0.2, disarm: 0.1, feint: 0.03, throwP: 0.02, dodge: 0.95, match: 0.85, hop: 1, lunge: 0.7, roll: 0.7, unarmed: 0.95, mash: 0.95, finish: 1, wobble: 0.005,
+    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.025, face: 2, wrongH: 0, guardKick: 0.9, hang: 2,
+    plans: 2, punish: 1, parryO: 0.7, seize: 1, setup: 0.9, habit: 0.9}
 };
+// [BOT CHOICES (pure: what they are told in, a choice out; tests/bots-check.js runs this block on its own)
+const BOTC = (() => {
+  // how long each move leaves you open, in ticks (the calm numbers in BASE_T)
+  const LEN = {thrust: 15, lunge: 17, recoil: 11, lungeRecoil: 16, stag: 24, disarm: 12, thrustHit: 8, lungeHit: 10, sweepHit: 21};
+  // the other fencer as last seen (v), carried forward by the late speed
+  function guess(v, late, x0, x1) {
+    const x = v.x + v.vx * Math.min(late, 12) * 0.7;
+    return Math.max(x0, Math.min(x1, x));
+  }
+  // An opening to punish, judged from what was seen `late` ticks ago: how many ticks of it are left, or 0.
+  // o: {s, t, kd, arm, al}; st: the ST names; back: their back is turned
+  function opening(o, late, st, back) {
+    if (!o.al) return 0;
+    const now = o.t + late;
+    if (o.s === st.STAG) return Math.max(0, LEN.stag - now);
+    if (o.s === st.RECOIL) return Math.max(0, (o.kd || LEN.recoil) - now);
+    if (o.s === st.DISARM) return Math.max(0, LEN.disarm - now);
+    if (o.s === st.THRUST && now > LEN.thrustHit) return Math.max(0, LEN.thrust - now);
+    if (o.s === st.LUNGE && now > LEN.lungeHit) return Math.max(0, LEN.lunge - now);
+    if (o.s === st.THROW) return Math.max(0, 10 - now);
+    if (back || !o.arm) return 30;
+    return 0;
+  }
+  // Is an attack seen still on its way? 'thrust' (one to block or parry), 'kick' or ''
+  function threat(o, late, st) {
+    const now = o.t + late;
+    if (o.s === st.THRUST && now <= LEN.thrustHit) return 'thrust';
+    if (o.s === st.LUNGE && now <= LEN.lungeHit) return 'thrust';
+    if (o.s === st.SWEEP && now <= LEN.sweepHit) return 'kick';
+    return '';
+  }
+  // How a runner gets past someone in the way: 'over' needs headroom, 'under' a guard that isn't low, else 'fight'.
+  // bad: {over, under}, how often each has ended badly lately (more than the other: try something else)
+  function road(headroom, guard, bad) {
+    const over = headroom && bad.over <= bad.under + 1, under = guard >= 1 && bad.under <= bad.over + 1;
+    if (over && under) return guard === 2 || bad.under < bad.over ? 'under' : 'over';
+    return over ? 'over' : under ? 'under' : 'fight';
+  }
+  // The height to strike at, two steps from their guard if there is one (nobody can follow two steps in time)
+  function strikeAt(guard) { return guard === 0 ? 2 : guard === 2 ? 0 : 2; }
+  // A feint before the strike: where to show the sword first, when their guard is at `guard` and ours at `mine`
+  function feintAt(guard, mine) { return guard === 1 ? (mine === 2 ? 2 : 0) : 1; }
+  // Their favourite of the last few attack heights (or -1): at least 3 of the same, and more than half
+  function favourite(list) {
+    for (let h = 0; h < 3; h++) { let n = 0; for (const x of list) if (x === h) n++; if (n >= 3 && n * 2 > list.length) return h; }
+    return -1;
+  }
+  return {LEN, guess, opening, threat, road, strikeAt, feintAt, favourite};
+})();
+// BOT CHOICES]
 function botMem(seed, level) { return {r: (seed >>> 0) || 1, lv: level, hist: [], want: 1, wait: 0, plan: 0, pt: 0, lastU: 0, lastD: 0, jumpT: 0, rollT: 0, throwT: 0, prev: 0,
-  idle: 0, tele: 0, blT: 0, wf: 0, kickT: 0, kk: 0, hangT: 0, pickT: 0}; }
+  idle: 0, tele: 0, blT: 0, wf: 0, kickT: 0, kk: 0, hangT: 0, pickT: 0, room: -1, at: -1, eid: 0, open: -1, atk: -1, job: '', jt: 0, jh: 0, jw: 0,
+  seenH: -1, gh: -1, openId: 0, openOn: 0, next: 0, road: '', bad: {over: 0, under: 0}, past: [], tally: [],
+  seenS: -1, seenT: 0, seenGnd: true, fin: false, finId: -1, defId: -1, punId: -1, swingAt: -1, mh: -1, mok: true, mt: 0, uaT: 0, ua: false, dsw: 0, dok: false,
+  n: {punish: 0, defend: 0, feint: 0, habit: 0}}; }
+// drop every half-made plan (a death, a new stage, a new round)
+function botForget(m) { m.job = ''; m.jt = 0; m.plan = 0; m.kickT = 0; m.throwT = 0; m.tele = 0; m.idle = 0; m.blT = 0; m.road = ''; m.ev = null; m.bored = 0; m.openOn = 0; m.gh = -1; m.leapD = 0; m.swingAt = -1; m.uaT = 0; }
 function brand(m) { m.r = (Math.imul(m.r ^ (m.r >>> 15), 1 | m.r) + 0x6D2B79F5) | 0; let t = m.r; t = Math.imul(t ^ (t >>> 7), 61 | t) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 function botInput(S, w, i, m) {
   const B = BOT[m.lv] || BOT.normal, T = tuning(S.cfg);
-  const p = S.p[i], o = S.p[1 - i];
-  // remember what the opponent looked like, to react to it late
-  m.hist.push({h: o.h, s: o.s, arm: o.arm, x: o.x, y: o.y, gnd: o.gnd, cr: o.cr, al: alive(o), t: o.t});
+  const p = S.p[i], live = S.p[1 - i];
+  // a new stage or a new match: nothing remembered from before still holds
+  if (S.room !== m.room || S.t < m.at) { m.room = S.room; m.hist.length = 0; botForget(m); }
+  m.at = S.t;
+  // remember what the opponent looked like, to react to it late: this is the only place the bot reads them
+  m.hist.push({h: live.h, ah: live.ah, s: live.s, arm: live.arm, x: live.x, y: live.y, vx: live.vx, vy: live.vy, f: live.f, gnd: live.gnd, cr: live.cr, t: live.t,
+    kd: live.kd, ey: live.ey, al: alive(live)});
   if (m.hist.length > 40) m.hist.shift();
-  const seen = m.hist[Math.max(0, m.hist.length - 1 - B.react)];
+  const late = Math.min(B.react, m.hist.length - 1), seen = m.hist[m.hist.length - 1 - late];
+  // a level that makes plans also carries their position forward from how fast they were going, as a person would guess
+  const o = B.plans && seen.al && seen.s !== ST.HANG ? Object.assign({}, seen, {x: BOTC.guess(seen, late, w.st[S.room].x0 + HW, w.st[S.room].x1 - HW)}) : seen;
+  // did they just start something new? (each move counts once, however long it takes)
+  if (o.s !== m.seenS || o.t < m.seenT) { m.eid++; m.fresh = true; } else m.fresh = false;
+  m.seenS = o.s; m.seenT = o.t;
+  if (B.habit && o.al) {
+    // the heights of their last few attacks, and how they last got past: over or under
+    if (m.fresh && (o.s === ST.THRUST || o.s === ST.LUNGE)) { m.tally.push(o.ah); if (m.tally.length > 8) m.tally.shift(); }
+    const esc = m.fresh && o.s === ST.ROLL ? 'under' : m.seenGnd && !o.gnd && o.vy < -2 && Math.abs(o.x - p.x) < 120 ? 'over' : '';
+    if (esc) { m.past.push(esc); if (m.past.length > 8) m.past.shift(); }
+  }
+  m.seenGnd = o.gnd;
+  // a way past that got us killed is remembered; one that worked is forgiven
+  if (!alive(p) && m.road && m.road !== 'fight') m.bad[m.road]++;
+  if (!alive(p) || !o.al) botForget(m);
   let b = 0;
   const press = k => { b |= k; };
   const prevHeld = m.prev;
@@ -1455,8 +1533,8 @@ function botInput(S, w, i, m) {
     } else m.pushT = 0;
     m.px = p.x;
     // Turn to face the opponent (a one-tick press turns on the spot), after a level-dependent moment.
-    const q = S.p[1 - i];
-    if (alive(p) && alive(q) && p.s === ST.IDLE && p.gnd && !(b & (K.L | K.R)) && Math.abs(q.x - p.x) < 300 && Math.abs(q.y - p.y) < 50 && p.f * (q.x - p.x) < 0 && !m.idle) {
+    const q = o;
+    if (alive(p) && q.al && p.s === ST.IDLE && p.gnd && !(b & (K.L | K.R)) && Math.abs(q.x - p.x) < 300 && Math.abs(q.y - p.y) < 50 && p.f * (q.x - p.x) < 0 && !m.idle) {
       if (++m.wf > B.face) { b |= q.x > p.x ? K.R : K.L; m.wf = 0; }
     } else m.wf = 0;
     if (p.s === ST.HANG) b &= ~(K.L | K.R);   // hanging: never let go by accident
@@ -1470,7 +1548,7 @@ function botInput(S, w, i, m) {
   if (p.s === ST.HANG) {
     m.tele = 0; m.idle = 0;
     if (++m.hangT > B.hang) {
-      if (alive(o) && o.gnd && o.y > p.ey + 30 && groundTopAt(S, w, p.x) !== null) tapD(); else tapU();
+      if (o.al && o.gnd && o.y > p.ey + 30 && groundTopAt(S, w, p.x) !== null) tapD(); else tapU();
     }
     return out();
   } else m.hangT = 0;
@@ -1478,9 +1556,9 @@ function botInput(S, w, i, m) {
   // a beginner's habits: a long pause now and then, and a visible stop before each strike
   if (m.tele > 0) { if (--m.tele === 0 && p.s === ST.IDLE) tapA(); return out(); }
   if (m.idle > 0) { m.idle--; return out(); }
-  if (B.idle && alive(S.p[1 - i]) && brand(m) < B.idle) { m.idle = Math.round(B.idleLen * (0.5 + brand(m))); return out(); }
+  if (B.idle && o.al && brand(m) < B.idle) { m.idle = Math.round(B.idleLen * (0.5 + brand(m))); return out(); }
   const goal = i === 0 ? 1 : -1, runner = S.adv === i;
-  const oA = alive(o), dx = o.x - p.x, adx = Math.abs(dx), toO = dx > 0 ? 1 : dx < 0 ? -1 : p.f;
+  const oA = o.al, dx = o.x - p.x, adx = Math.abs(dx), toO = dx > 0 ? 1 : dx < 0 ? -1 : p.f;
   // Is there a drop, a pit or a wall just ahead in direction dir?
   // The runner's own end pit is the way to win, not a hazard.
   const goalPit = x => runner && inGoal(w, i, x);
@@ -1551,7 +1629,8 @@ function botInput(S, w, i, m) {
   }
   // opponent down: finish them
   if (o.s === ST.KD) {
-    if (brand(m) < B.finish) {
+    if (B.plans && m.finId !== m.eid) { m.finId = m.eid; m.fin = brand(m) < B.finish; }
+    if (B.plans ? m.fin : brand(m) < B.finish) {
       if (adx > (p.arm ? 34 : 22)) wantDir(toO); else if (p.f === toO) tapA(); else moveTo(toO);
     }
     if (!p.arm) { const sw = nearestSword(S, w, p); if (sw && Math.abs(sw.x - p.x) < 14) press(K.D); }
@@ -1585,7 +1664,7 @@ function botInput(S, w, i, m) {
   }
   // The runner would rather get past than fight: over the top where there's headroom, under a mid or high
   // guard with a roll. Decided once per approach.
-  if (runner && p.arm && o.arm && goal * dx > 0 && adx < 170 && adx > 60 && p.gnd && o.gnd) {
+  if (!B.plans && runner && p.arm && o.arm && goal * dx > 0 && adx < 170 && adx > 60 && p.gnd && o.gnd) {
     if (m.ev == null) m.ev = brand(m) < B.evade ? 1 : 0;
     if (m.ev) {
       const room = ceilAt(w, p.x + goal * 50, p.y);
@@ -1600,16 +1679,18 @@ function botInput(S, w, i, m) {
   if (runner && goal * dx < -30 && (adx > 60 || p.f === goal)) { wantDir(goal); return out(); }
   if (!p.arm) return unarmedBot(S, w, i, m, B, T, p, o, seen, b, press, tapA, tapJ, tapD, wantDir, out, runner, goal);
   // ---- armed ----
-  const oh = seen.al ? (seen.cr ? 0 : seen.h) : o.h, oarm = seen.arm;
+  const oh = o.cr ? 0 : o.h;
   // Easy telegraphs: it stops for a moment, then strikes
   const strike = () => { if (B.tele && p.s === ST.IDLE) { m.tele = B.tele; b &= ~(K.L | K.R); } else tapA(); };
   // a sword thrown at us: hold it high to knock it away, or duck under it
   if (B.dodge && p.gnd) {
-    for (const sw of S.sw) if (sw.fl && sw.ow !== i && (sw.vx > 0 ? 1 : -1) * (p.x - sw.x) > 0 && Math.abs(p.x - sw.x) < 170 && brand(m) < B.dodge) {
+    for (const sw of S.sw) if (sw.fl && sw.ow !== i && sw.t >= B.react && (sw.vx > 0 ? 1 : -1) * (p.x - sw.x) > 0 && Math.abs(p.x - sw.x) < 170) {
+      if (B.plans) { if (m.dsw !== sw.id) { m.dsw = sw.id; m.dok = brand(m) < B.dodge; } if (!m.dok) continue; } else if (!(brand(m) < B.dodge)) continue;
       if (p.h < 2) tapU(); else if (p.h === 3) tapD();
       return out();
     }
   }
+  if (B.plans) return armedPlans(S, w, i, m, B, o, late, p, tapU, tapD, tapA, press, moveTo, wantDir, out, runner, goal, bold, gapAhead, strike);
   if (!o.arm) {
     // they have no sword: close in at mid height (low if they're crouched or kicking), thrust when in reach
     const tgtH = o.cr || o.s === ST.SWEEP ? 0 : !o.gnd ? 2 : 1;
@@ -1621,7 +1702,7 @@ function botInput(S, w, i, m) {
   // a throw from range sometimes
   if (S.cfg.thr && adx > 170 && adx < 420 && o.h !== 2 && !o.cr && p.gnd && brand(m) < B.throwP && p.f === toO) { m.throwT = 12; return out(); }
   // a kick coming (they've dropped into the wind-up): a low sword stops it
-  if (seen.s === ST.SWEEP && adx < 110 && p.h !== 0 && brand(m) < B.guardKick) { stanceTo(p, 0, tapU, tapD); return out(); }
+  if (o.s === ST.SWEEP && adx < 110 && p.h !== 0 && brand(m) < B.guardKick) { stanceTo(p, 0, tapU, tapD); return out(); }
   // our own sliding kick under a middle or high guard: crouch (down with the sword low), then attack
   if (m.kickT > 0) {
     m.kickT--;
@@ -1680,6 +1761,140 @@ function botInput(S, w, i, m) {
   if (runner && goal * dx < 0) wantDir(goal);
   return out();
 }
+// Both fencers armed or theirs gone, for the levels that make plans (BOT.plans): decide, then carry it through
+// until it's done, something more urgent comes up or its time runs out. Most urgent first.
+function armedPlans(S, w, i, m, B, o, late, p, tapU, tapD, tapA, press, moveTo, wantDir, out, runner, goal, bold, gapAhead, strike) {
+  const dx = o.x - p.x, adx = Math.abs(dx), toO = dx > 0 ? 1 : dx < 0 ? -1 : p.f;
+  const set = h => stanceTo(p, h, tapU, tapD);
+  const theirs = o.cr ? 0 : Math.min(o.h, 2);
+  const firm = () => gapAhead(toO, 110) !== 'pit';   // room for a lunge or a sliding kick
+  if (m.jt > 0 && --m.jt === 0) m.job = '';
+  // 1. an attack seen while it can still be met: take its height (a fresh change of height parries), or go low against a kick
+  const th = BOTC.threat(o, late, ST);
+  if (th && adx < 110 && m.defId !== m.eid) {
+    m.defId = m.eid;
+    if (brand(m) < (th === 'kick' ? B.guardKick : B.parryO)) { m.job = 'guard'; m.jh = th === 'kick' ? 0 : o.ah; m.jt = 12; m.plan = 0; m.kickT = 0; m.n.defend++; }
+  }
+  if (m.job === 'guard') { if (p.h !== m.jh) set(m.jh); return out(); }
+  // 2. an opening: a miss, a recoil, a stagger, a turned back, a sword raised to throw
+  const left = o.arm ? Math.max(BOTC.opening(o, late, ST, o.gnd && o.f === toO), o.h === 3 ? 20 : 0) : 0;
+  if (left > 2 && adx < 110 && m.punId !== m.eid) {
+    m.punId = m.eid;
+    if (brand(m) < B.punish) { m.job = 'punish'; m.jt = Math.min(left, 30) + 8; m.plan = 0; m.kickT = 0; m.n.punish++; }
+  }
+  if (m.job === 'punish') {
+    if (p.f !== toO) { moveTo(toO); return out(); }
+    if (o.s === ST.IDLE && p.h === theirs) set(BOTC.strikeAt(theirs));
+    else if (adx <= 68) strike();
+    else { moveTo(toO); if (adx < 100 && Math.abs(p.vx) > 2.6 && firm()) tapA(); }
+    return out();
+  }
+  if (!o.arm) {
+    // they have no sword: close in at mid height (low if they're crouched or kicking), thrust when in reach
+    const h = o.cr || o.s === ST.SWEEP ? 0 : !o.gnd ? 2 : 1;
+    set(h);
+    if (adx > 52) wantDir(toO);
+    else if (p.f === toO) { if (m.swingAt < 0) m.swingAt = S.t + BOTC_wait(m, B.aggr * 4); if (S.t >= m.swingAt) { strike(); m.swingAt = -1; } }
+    return out();
+  }
+  // our own sliding kick: crouch (down with the sword low), then attack
+  if (m.kickT > 0) {
+    m.kickT--;
+    if (p.h > 0 && !p.cr) { tapD(); return out(); }
+    press(K.D); if (p.cr) { tapA(); m.kk = 1; m.kickT = 0; }
+    return out();
+  }
+  // 3. running with someone in the way: over, under or through, picked once each time they meet
+  if (runner && goal * dx > 0 && adx < 170) {
+    if (!m.road && adx > 60 && p.gnd && o.gnd) {
+      const room = ceilAt(w, p.x + goal * 50, p.y);
+      m.head = room === null || p.y - room > 130;
+      m.road = brand(m) < B.seize && brand(m) < 0.3 + B.evade ? BOTC.road(m.head, theirs, m.bad) : 'fight';
+      m.rt = S.t;
+    }
+    if (m.road && m.road !== 'fight' && S.t - m.rt < 150) {
+      if (m.road === 'over' && p.gnd && adx < 92 && adx > 66 && !gapAhead(goal, 40)) { press(goal > 0 ? K.R : K.L); tapJ2(p, m, press); m.leapD = goal; return out(); }
+      if (m.road === 'under' && p.gnd && adx < 105 && Math.abs(p.vx) > 2.4 && gapAhead(goal, 110) !== 'pit') { press(goal > 0 ? K.R : K.L); tapD(); m.roll = 1; return out(); }
+      if (adx >= 66) { wantDir(goal); if (p.h !== 2 && m.road === 'over') set(2); return out(); }
+    }
+  } else if (m.road) {
+    if (runner && goal * dx < 0 && m.road !== 'fight' && m.bad[m.road] > 0) m.bad[m.road]--;
+    if (adx > 200 || goal * dx < 0 || !runner) m.road = '';
+  }
+  // 4. defending: stay between the runner and their end, and let them do the jumping when there's a gap between us
+  // (only with room to stop: just landed beside the next gap, it's safer to jump on)
+  const stops = Math.abs(p.vx) < 0.5 || gapAhead(p.vx > 0 ? 1 : -1, Math.abs(p.vx) * 4 + 6) !== 'pit';
+  if (!runner && stops && S.adv === 1 - i && goal * dx > 0 && adx > 90 && adx < 240 && !bold && p.gnd && gapAhead(toO, Math.min(adx - 40, 110)) === 'pit') {
+    if (p.h !== theirs) set(theirs);
+    return out();
+  }
+  if (adx > 120) {
+    wantDir(toO);
+    // on the way in, the guard they've favoured (or over/under for the way they like to get past)
+    let h = theirs;
+    if (B.habit && adx < 200) {
+      if (m.gh < 0) {
+        const fav = BOTC.favourite(m.tally), n = m.past.filter(x => x === 'over').length;
+        const lean = !runner && m.past.length >= 3 ? (n * 2 > m.past.length ? 2 : 0) : -1;
+        m.gh = (fav >= 0 || lean >= 0) && brand(m) < B.habit ? (fav >= 0 ? fav : lean) : 3;
+        if (m.gh < 3) m.n.habit++;
+      }
+      if (m.gh < 3) h = m.gh;
+    }
+    if (p.h !== h) set(h);
+    return out();
+  }
+  m.gh = -1;
+  if (p.f !== toO) return out();   // turn round first (out() does it)
+  // 5. a set-up in progress
+  if (m.job === 'feint') {
+    if (m.jt > m.jw) set(m.jh);
+    else if (p.h !== m.sh) set(m.sh);
+    else if (adx <= 70) { strike(); m.job = ''; m.n.feint++; }
+    else moveTo(toO);
+    return out();
+  }
+  if (m.plan === 1) {
+    m.pt--;
+    if (m.pt > 4) { if (p.h === m.want) { if (p.h > 0) tapD(); else tapU(); } }
+    else if (p.h !== m.want) set(m.want);
+    if (m.pt <= 0) m.plan = 0;
+    return out();
+  }
+  // a long standoff with matched blades (nobody touched for 6 s): every couple of seconds, switch height to break it
+  if (bold && adx < 90 && p.h === o.h && o.h < 3 && (m.bored % 150) === 75) { set(p.h === 1 ? (brand(m) < 0.5 ? 0 : 2) : 1); return out(); }
+  const open = p.h !== o.h && o.h < 3 && o.s !== ST.ROLL && !o.cr;
+  if (open && adx <= 100 && o.s === ST.IDLE) {
+    // their guard is somewhere else: strike after a moment (the moment is picked once)
+    if (m.swingAt < 0) m.swingAt = S.t + BOTC_wait(m, B.aggr * 2.2);
+    if (S.t >= m.swingAt) {
+      if (adx <= 66) { strike(); m.swingAt = -1; return out(); }
+      if (B.lunge && !B.tele && firm()) { moveTo(toO); if (Math.abs(p.vx) > 2.6) { tapA(); m.swingAt = -1; } return out(); }
+    }
+  } else m.swingAt = -1;
+  // every so often, make something happen: a feint and a strike, a disarm, a kick under a high guard, a way through
+  if (adx < 100 && p.gnd && p.s === ST.IDLE && o.s === ST.IDLE && S.t >= m.next) {
+    m.next = S.t + 30 + ((brand(m) * 40) | 0);
+    if (brand(m) < B.setup) {
+      const r = brand(m), mine = p.h < 3 ? p.h : 1;
+      if (r < 0.4) { m.job = 'feint'; m.jh = BOTC.feintAt(theirs, mine); m.sh = 3 - m.jh - theirs; m.jw = 30; m.jt = 30 + 10 + ((brand(m) * 8) | 0); return out(); }
+      if (r < 0.65 && adx < 72 && theirs === mine) { m.plan = 1; m.pt = 8; m.want = p.h; return out(); }
+      if (r < 0.85 && theirs >= 1 && adx > 44 && adx < 96 && firm()) { m.kickT = 20; return out(); }
+      if (runner && goal * dx > 0 && theirs >= 1 && firm()) { m.road = 'under'; m.rt = S.t; }
+    }
+  }
+  // defend: match their height, deciding once each time it changes (and again a moment later if it wasn't matched)
+  if (theirs !== m.mh || S.t >= m.mt) { m.mh = theirs; m.mt = S.t + 20; m.mok = brand(m) < B.match; }
+  if (p.h !== theirs && m.mok && o.h < 3) set(theirs);
+  // spacing: close in to striking range, but don't back off (that would turn our back)
+  if (adx > 78) moveTo(toO);
+  else if (adx > 60 && brand(m) < B.wobble) moveTo(toO);
+  if (runner && goal * dx < 0) wantDir(goal);
+  return out();
+}
+// how many ticks until a chance of `rate` a tick would have come up: picked once, so the bot commits to it
+function BOTC_wait(m, rate) { return Math.floor(Math.log(1 - brand(m)) / Math.log(1 - Math.min(0.9, rate))); }
+function tapJ2(p, m, press) { if (!(m.prev & K.J)) press(K.J); }
 function onPlat(S, w, x, y) {
   for (const g of w.plats) if (x >= g.x0 && x <= g.x1 && Math.abs(g.y - y) < 3) return true;
   return false;
@@ -1716,8 +1931,9 @@ function unarmedBot(S, w, i, m, B, T, p, o, seen, b, press, tapA, tapJ, tapD, wa
   }
   // they're armed and we aren't: read their height (late) and pick the counter, or keep away
   if (runner && goal * dx < 0) { wantDir(goal); return out(); }
-  const oh = seen.h;
-  if (brand(m) < B.unarmed) {
+  const oh = o.h;
+  if (B.plans && S.t >= m.uaT) { m.uaT = S.t + 30; m.ua = brand(m) < B.unarmed; }
+  if (B.plans ? m.ua : brand(m) < B.unarmed) {
     if (oh === 0 && adx < 120 && adx > 70 && p.gnd) { moveTo(toO); tapJ(); return out(); }        // dive kick over a low guard
     if (!p.gnd && p.f === toO && adx < 70 && p.vy > -1 && o.h !== 2) { tapA(); return out(); }
     if ((oh === 2 || oh === 1) && adx < 95 && adx > 46 && p.gnd) {                                 // sweep under a mid or high guard
