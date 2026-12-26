@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/stackfall/es.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open Styles while they are not public (see README) -->
@@ -278,6 +279,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 <script>
 (function(){
 'use strict';
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}};
 function readNum(k){const v=parseInt(store.get(k),10);return Number.isFinite(v)&&v>0?Math.min(v,1e12):0}
@@ -840,7 +843,7 @@ function renderClassic(g,dt){
   for(let i=0;i<LY.nNext&&i<g.queue.length;i++){const t=g.queue[i];drawMini(t,LY.next.x+LY.next.w/2,LY.next.y+c*0.9+LY.next.slot*(i+0.5),i===0?LY.next.mini*1.15:LY.next.mini,tiles,t)}
   drawStats(g,bestNow);
   // well
-  const sx=shake>0?(Math.random()-0.5)*shake:0,sy=shake>0?shake*0.6:0;
+  const sx=shake>0&&!CALM?(Math.random()-0.5)*shake:0,sy=shake>0&&!CALM?shake*0.6:0;
   ctx.save();ctx.translate(sx,sy);
   ctx.drawImage(boardBg,bx-WPAD,by-WPAD,10*c+2*WPAD,20*c+2*WPAD);
   const res=g.phase==='resolving',p=res?g.clearT/CLEAR_MS:0;
@@ -928,7 +931,7 @@ function renderSand(g,now){
         for(let xx=0;xx<B;xx++)pix[row+xx]=(xx===0&&yy!==B1?crest:xx===B1&&yy!==0?seam:rowLut)[base+ps[o+xx]]}}
   }
   SV.ctx.putImageData(SV.img,0,0);
-  const sx=shake>0?(Math.random()-0.5)*shake:0,sy=shake>0?shake*0.6:0;
+  const sx=shake>0&&!CALM?(Math.random()-0.5)*shake:0,sy=shake>0&&!CALM?shake*0.6:0;
   ctx.save();ctx.translate(sx,sy);
   ctx.drawImage(boardBg,bx-WPAD,by-WPAD,10*c+2*WPAD,20*c+2*WPAD);
   ctx.imageSmoothingEnabled=false;ctx.drawImage(SV.cv,bx,by,10*c,20*c);ctx.imageSmoothingEnabled=true;

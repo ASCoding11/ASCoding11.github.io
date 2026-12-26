@@ -4535,11 +4535,11 @@ function perceptionStep(e,t,dt,dist){
   const pts=[_tc,new V3(t.pos.x,t.pos.y+h*.9,t.pos.z),new V3(t.pos.x,t.pos.y+.12,t.pos.z)];if(!pts.some(p=>lineClear(_eye,p)))return;
   const p=perceive(_eye,b.headYaw,b.headPitch,t,e);if(!p||!p.n)return;
   const vis=visibility(p),size=clamp(Math.sqrt(p.area)/26,0,1.4),center=1-.5*clamp(Math.hypot(p.ox,p.oy),0,1),moving=clock-t.moveT<.7;
-  let rate=Math.pow(vis,1.3)*size*center*D.k;if(moving)rate+=D.motion*clamp(size*1.5,.25,1.2);
+  let rate=Math.pow(vis,1.3)*size*center*D.k;const plain=rate*dt>.25;if(moving)rate+=D.motion*clamp(size*1.5,.25,1.2);
   b.sus=clamp(b.sus+rate*dt,0,1.2);b.seenT=clock;b.lastVis=vis;
   b.visSum+=vis;b.visN++;b.closest=Math.min(b.closest,dist);
   if(p.area>b.bestArea){b.bestArea=p.area;b.bestImg=perceiveImage();b.bestVis=vis}
-  if(b.sus>.35&&b.state!=='investigate'&&b.state!=='peer')investigate(e,centerOf(t),(1.2-b.sus)*4);
+  if((b.sus>.35||plain)&&b.state!=='investigate'&&b.state!=='peer')investigate(e,centerOf(t),(1.2-b.sus)*4);
   if(b.sus>=1)aiFound(e,t);
 }
 function aiFound(e,t){
@@ -5319,7 +5319,7 @@ for(const [id,key,num] of [['setMode','mode',false],['setHide','hide',true],['se
 $('startRound').onclick=()=>{if(G.host&&G.rs&&G.rs.ph==='lobby'&&liveIds().length>=2)setRS(newRound(G.rs))};
 $('lobbyReady').onclick=toggleReady;
 $('lobbyMin').onclick=()=>{$('lobby').classList.toggle('min');$('lobbyMin').textContent=$('lobby').classList.contains('min')?'Show':'Hide'};
-const copyInvite=(msgEl)=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+const copyInvite=(msgEl)=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('lobbyInvite').onclick=()=>copyInvite('lobbyMsg');$('copyInvite').onclick=()=>copyInvite('inviteMsg');
 segSet($('shapeSeg'),myShape);segSet($('sizeSeg'),mySize);
 $('shapeSeg').onclick=ev=>{const b=ev.target.closest('button');if(b){setMyShape(+b.dataset.v);segSet($('shapeSeg'),myShape);sfx('ui')}};

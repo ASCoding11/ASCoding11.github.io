@@ -80,6 +80,7 @@
     if (shopIsOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;       // so does a rewarded ad (tycoon-ads.js)
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (T.combo(e)) return;     // Cmd+C is the browser's, not the crew's
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
     if (e.code === 'Escape') { if (!$('wipe').hidden) askWipe(false); else if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) { if ($('lgAsk').hidden) $('legacy').hidden = true; else askCamp(false); } else if (!$('hall').hidden) $('hall').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('badges').hidden) closeBadges(); else if (!$('jobs').hidden) closeJobs(); }
@@ -96,6 +97,7 @@
   addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
   function letGo() { keys = {}; stick = null; mouse = null; $('joy').hidden = true; }
   addEventListener('blur', letGo);
+  T.cmdKey(function () { keys = {}; });
   document.addEventListener('tycoon:shop', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   // a rewarded ad (tycoon-ads.js) pauses the camp and its sound while it plays
   document.addEventListener('tycoon:ad', function (e) {
@@ -1183,7 +1185,7 @@
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
   $('bSet').addEventListener('click', function () { A.init(); A.ui(); syncSettings(); $('settings').hidden = false; });
   $('sClose').addEventListener('click', closeSettings);
-  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); syncSettings(); });
+  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); T.warm(THREE, renderer, W.scene, W.camera); syncSettings(); });
   $('sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.sci = b.dataset.n === '1'; T.sci = S().set.sci; cashKey = ''; goalKey = ''; labelKeys = {}; syncSettings(); });
   // one switch for all the sound: the speaker button (computers), M, or Settings (phones)
   function setMute(m) { S().set.mute = !!m; A.setMute(m); $('bMute').setAttribute('aria-pressed', m ? 'true' : 'false'); syncSettings(); save(); }
@@ -1299,6 +1301,7 @@
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   if (!firstVisit && S().tut > 0) startGame(true);
-  T.labels();
+  T.labels(); T.trackpad();
+  T.warm(THREE, renderer, W.scene, W.camera);
   requestAnimationFrame(frame);
 })();

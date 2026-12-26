@@ -335,7 +335,7 @@
     // a vault's root peaks just under a metre below the top: the clip tucks the feet up about that far, so they clear it
     p.trav = { kind: kind, from: p.pos.clone(), to: new T.Vector3(to.x, toY, to.z), dur: dur, top: Math.max(p.pos.y, toY, overY == null ? -1e9 : overY - 0.9),
       n: new T.Vector3(n.x, 0, n.z).normalize(), face: f, grip: new T.Vector3(p.pos.x + n.x * f, edgeY, p.pos.z + n.z * f) };
-    p.yaw = Math.atan2(n.x, n.z);
+    p.trav.yaw = Math.atan2(n.x, n.z);   // (he turns to it as he goes: stepTraverse)
     if (kind === 'vault') { p.actor.playFull('vault', { fade: 0.08, speed: 1.1 / dur }); p.actor.move('vaultLean', { speed: 1 / dur }); }
     else p.actor.move(kind === 'climb' ? 'climb' : 'mantle', { speed: (kind === 'climb' ? 0.95 : 0.6) / dur });
     p.reload = null;
@@ -345,7 +345,7 @@
   P.climb = function (p, n, top, face) { var H = top - p.pos.y; startTraverse(p, H <= TU.vaultMax ? 'climbLow' : 'climb', n, p.pos.clone().addScaledVector(n, face + 0.45), top, 0.6, null, face); };
   function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
-    var t = p.trav, u = Math.min(1, p.st / t.dur);
+    var t = p.trav, u = Math.min(1, p.st / t.dur); p.yaw = M.approachAngle(p.yaw, t.yaw, 15, dt);
     if (t.kind === 'vault') {
       // across: the clip's feet are tucked highest at about 0.42, so the body is just past the near side then
       // (steady up to there, keeping the run-up's speed, then easing out down the far side)
@@ -567,8 +567,8 @@
     c.peek = M.approach(c.peek, peekT, c.low ? 6 : 4.6, dt);
     if (!c.low && c.edge && c.peek > 0) {
       if (!c.anchor) { c.anchor = p.pos.clone(); c.lean = 0.55 + coverRoom(p, p.pos, c, c.edge); }
-      var base = c.anchor;
-      p.pos.x = base.x + tan.x * c.edge * c.lean * c.peek + c.n.x * 0.15 * c.peek; p.pos.z = base.z + tan.z * c.edge * c.lean * c.peek + c.n.z * 0.15 * c.peek;
+      var base = c.anchor, lk = M.smooth(c.peek);
+      p.pos.x = base.x + tan.x * c.edge * c.lean * lk + c.n.x * 0.15 * lk; p.pos.z = base.z + tan.z * c.edge * c.lean * lk + c.n.z * 0.15 * lk;
     } else if (c.peek <= 0) c.anchor = null;
     // blind fire: firing without aiming from cover
     c.blind = c.low && I.down('fire') && !p.aiming && gun;
@@ -841,7 +841,7 @@
     // soft lock: turn to the nearest enemy in front, and step in so that the blow lands. He closes whatever is left beyond
     // arm's length (up to 2 m) while the arm comes round, and the blow waits for the step rather than hit the air
     // (towards whoever the stick is pushed at, or, standing, whoever you look at; with nobody there, straight ahead)
-    var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed || withGun ? 0.82 : Math.max(0.85, reach * 0.7);
+    var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed ? 0.76 : withGun ? 0.82 : Math.max(0.85, reach * 0.7);
     var ctr = p.countered && p.counterT > 0 && p.slip && p.slip.alive && !p.slip.down ? p.slip : null;
     var tgt = move === 'stomp' ? down : ctr && ctr.pos.distanceTo(p.pos) < stand + 3 ? ctr : foeFor(p, stand + 2, way, 1.9), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
     if (tgt && gap > 0 && md.hit) speed = Math.max(speed * 0.5, Math.min(speed, md.hit[0] / (gap / 8.5)));
@@ -864,19 +864,19 @@
   }
   function stepMelee(p, dt) {
     var m = p.melee; m.t += dt * m.speed;
-    var hw = m.def.hit;
+    var hw = m.def.hit, at = hw && RP.Chars.contactT(m.def);   // at: when the fist is on him
     // where the blow should land: the victim's head for punches (chest for a body shot), tracked while it flies
     if (m.tgt && m.tgt.actor && (m.move === 'stomp' || !m.tgt.actor.rag)) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
     else p.actor.strikeAt = null;
-    if (hw && m.t < hw[0] && p.state === 'move') {
-      var g = m.tgt, left = (hw[0] - m.t) / m.speed;
+    if (hw && m.t < at && p.state === 'move') {
+      var g = m.tgt, left = (at - m.t) / m.speed;
       if (g && g.alive) {   // the step in, after him if he moves
         var gx = g.pos.x - p.pos.x, gz = g.pos.z - p.pos.z, gd = Math.hypot(gx, gz) || 1, far = gd - m.stand; m.face = Math.atan2(gx, gz);
         if (far > 0.01) { var v = Math.min(9, far / Math.max(left, dt)); W.move(p.pos, gx / gd * v * dt, gz / gd * v * dt, p.radius, 1.7); }
       } else if (m.move === 'runPunch') W.move(p.pos, Math.sin(p.yaw) * 5 * dt, Math.cos(p.yaw) * 5 * dt, p.radius, 1.7);
       m.turn = Math.max(9, Math.abs(M.wrap(m.face - p.yaw)) / Math.max(dt, left * 0.6));   // round to him before it lands, however far round he is
     }
-    if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
+    if (hw && !m.hit && m.t >= at && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
       var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus, { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
       if (e) {
@@ -1030,7 +1030,8 @@
     var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind && !p.lob ? (1 - p.cover.peek) : 0;
     var covT = Math.min(cb * (p.cover && p.cover.low ? 0.1 : 0.15), p._covMax == null ? 1 : p._covMax);
     p._covOff = M.damp(p._covOff || 0, covT, covT < (p._covOff || 0) ? 20 : 8, dt);
-    if (p._covOff > 0.002 && p.cover) a.root.position.addScaledVector(p.cover.n, -p._covOff);
+    if (p.cover) (p._covN || (p._covN = new T.Vector3())).copy(p.cover.n);   // (kept for the moment after he has left it)
+    if (p._covOff > 0.002 && p._covN) a.root.position.addScaledVector(p._covN, -p._covOff);
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
       // breaststroke when moving (body tipped forward, arms and legs sweeping), treading water when still

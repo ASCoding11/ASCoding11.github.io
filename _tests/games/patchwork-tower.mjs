@@ -17,6 +17,14 @@ const kicks = async t => {
 };
 const walk = async (t, c) => { for (let i = 0; i < 5; i++) { const at = await G(t, () => __pt.g.p.c); if (at === c) return; await tap(t, at < c ? 'right' : 'left'); } };
 const HARDER = 'every floor is harder than the last, and no window is ever walled in', ARROW = 'a red arrow shows where a brick will fall, and one step aside is enough', BATS = 'from the second floor bats cross a row: an arrow first, and only that row is in danger', KEYS = 'a press during a fix is not lost, and a held arrow goes on to the edge';
+const COCOA = 'cocoa comes by itself, goes away if nobody takes it, and wears off', TIME = 'when the minute is over the floor goes on and still pays for finishing it', TOP = 'the gargoyle rests shorter on higher floors, and from floor 12 on nothing gets faster', LOOK = 'a look from the wardrobe is still on after opening the game again', LEAVE = 'a new best is kept when you leave in the pause';
+// a brick just over Rivet; the lives after it
+const brick = async t => { await G(t, () => { const g = __pt.g; g.bricks.push({ x: g.p.x, y: g.p.y - 30, oy: g.p.y - 30, v: 76 }); }); await t.run(500); return (await has(t))[1]; };
+// how fast everything is on this floor, come to from the one before: the gargoyle's walk, its rest after a kick, a brick and a bat
+const speeds = async (t, n) => {
+  if (n > 1) { await G(t, n => { __pt.g.level = n - 1; }, n); await next(t); } await quiet(t); await G(t, () => { const g = __pt.g; g.p.inv = 99; g.garg.x = __pt.cx(0); g.garg.tc = 4; g.garg.mode = 'walk'; }); const x = () => G(t, () => __pt.g.garg.x), a = await x(); await t.run(300); const walk = await x() - a;
+  await G(t, () => { const g = __pt.g; g.batT = 0.01; g.garg.mode = 'stomp'; g.garg.t = 0.01; }); await t.run(50); const [rest, y, b] = await G(t, () => { const g = __pt.g; return [g.garg.mode === 'wait' && g.garg.t, g.bricks[0].y, g.bats[0] ? g.bats[0].v : 0]; }); await t.run(200); return { walk, rest, fall: await G(t, () => __pt.g.bricks[0].y) - y, bat: b };
+};
 
 export default {
   ready: () => window.__pt && __pt.g.state === 'title',
@@ -58,14 +66,31 @@ export default {
     [BATS]: async t => {
       const come = () => G(t, () => { __pt.g.batT = 0.01; }), bat = () => G(t, () => { const b = __pt.g.bats[0]; return b && { r: b.r, x: b.x }; }); await begin(t); await quiet(t); await come(); await t.run(3000); t.same(await G(t, () => __pt.g.bats.length), 0, 'bats on the first floor');
       const clear = async () => { await quiet(t); await G(t, () => { const g = __pt.g; g.blockV.forEach(r => r.fill(false)); g.blockH.forEach(r => r.fill(false)); }); }, row = async r => { for (let i = 0; i < 4; i++) { const at = await G(t, () => __pt.g.p.r); if (at === r) return; await tap(t, at < r ? 'down' : 'up'); } };
-      await next(t); for (const hit of [false, true]) { await clear(); await come(); await t.run(700); const b = await bat(); t.need(b, 'no bat on the second floor'); t.check(b.x < 0 || b.x > 240, 'the bat is there before its arrow has been'); await row(hit ? b.r : b.r ? b.r - 1 : 1); await G(t, () => { __pt.g.p.inv = 0; }); await t.needs(() => __pt.g.lives < 3 || !__pt.g.bats.length, 8000, 'the bat never crossed'); t.same((await has(t))[1], hit ? 2 : 3, hit ? 'lives after a bat in Rivet’s row' : 'lives after a bat in the row beside'); }
+      await next(t); for (const hit of [false, true]) { await clear(); await come(); await t.run(700); const b = await bat(); t.need(b, 'no bat on the second floor'); await G(t, () => { __pt.g.batT = 99; }); t.check(b.x < 0 || b.x > 240, 'the bat is there before its arrow has been'); await row(hit ? b.r : b.r ? b.r - 1 : 1); await G(t, () => { __pt.g.p.inv = 0; }); await t.needs(() => __pt.g.lives < 3 || !__pt.g.bats.length, 8000, 'the bat never crossed'); t.same((await has(t))[1], hit ? 2 : 3, hit ? 'lives after a bat in Rivet’s row' : 'lives after a bat in the row beside'); }
     },
     [KEYS]: async t => {
       const at = () => G(t, () => [__pt.g.p.r, __pt.g.p.c]); await begin(t); await quiet(t, [[3, 2, 1], [3, 3, 1], [0, 0, 1]]); await G(t, () => { const g = __pt.g; g.blockV.forEach(r => r.fill(false)); g.blockH.forEach(r => r.fill(false)); });
       await t.key('Space', 34); await t.key('ArrowRight', 34); t.same([await at(), await G(t, () => __pt.g.score)], [[3, 2], 0], 'where Rivet is, and points, while he still mends'); await t.run(500); t.same([await at(), await G(t, () => __pt.g.score)], [[3, 3], 100], 'where he is, and points, after that');
       await t.key('ArrowLeft', 1600); t.same(await at(), [3, 0], 'where a held arrow takes him'); await t.run(300); await t.key('ArrowUp', 150); await t.run(600); t.same(await at(), [2, 0], 'and a short press');
     },
+    [COCOA]: async t => {
+      await begin(t); await quiet(t, [[3, 2, 2], [0, 0, 1]]); await G(t, () => { __pt.g.cocoaT = 0.05; }); await t.run(200); const at = await G(t, () => __pt.g.cocoa && [__pt.g.cocoa.r, __pt.g.cocoa.c]); t.need(at, 'no cocoa came'); t.check(at.join() !== '3,2', 'the cocoa came where Rivet stands'); await t.run(5000); t.check(await G(t, () => !!__pt.g.cocoa), 'the cocoa was gone after five seconds'); await t.needs(() => !__pt.g.cocoa, 4000, 'the cocoa never went away'); t.same(await has(t), [0, 3], 'points and lives without taking it');
+      await G(t, () => { const g = __pt.g; g.cocoaT = 99; g.p.inv = 0; g.cocoa = { r: 3, c: 2, t: 7 }; }); await t.run(4300); const [from] = await has(t); await tap(t, 'fix'); t.same(await G(t, () => [__pt.g.win[3][2], __pt.g.score]), [1, from + 100], 'the dark window and points after one fix, more than four seconds after the cocoa'); t.same(await brick(t), 3, 'lives after a brick five seconds after the cocoa'); await t.run(1200); t.same(await brick(t), 2, 'lives after a brick more than six seconds after it');
+    },
+    [TIME]: async t => {
+      await begin(t); await quiet(t, [[3, 2, 1], [3, 1, 1]]); await G(t, () => { __pt.g.timeLeft = 0.3; }); await t.run(3000); t.same(await G(t, () => [__pt.g.state, __pt.g.lives, __pt.g.score]), ['play', 3, 0], 'the floor, lives and points when the minute has been over for some seconds'); await tap(t, 'fix'); await tap(t, 'left'); await tap(t, 'fix'); t.same(await G(t, () => [__pt.g.state, __pt.g.score]), ['clear', 700], 'the floor, and points: two windows and 500'); await t.needs(() => __pt.g.state === 'play' && __pt.g.level === 2, 4000, 'the next floor never came');
+    },
+    [TOP]: async t => {
+      await begin(t); const s = {}; for (const n of [1, 4, 8, 11, 12, 20]) s[n] = await speeds(t, n); t.check(s[1].rest > s[4].rest + .1 && s[4].rest > s[8].rest + .1, `the rest between kicks on floors 1, 4 and 8: ${[1, 4, 8].map(n => s[n].rest.toFixed(2)).join(', ')} seconds`);
+      for (const k of ['walk', 'fall', 'bat']) { t.check(s[12][k] > s[11][k] + .5, `${k}: no faster on floor 12 (${s[12][k].toFixed(1)}) than on 11 (${s[11][k].toFixed(1)})`); t.check(Math.abs(s[20][k] - s[12][k]) < .5, `${k}: ${s[12][k].toFixed(1)} on floor 12 and ${s[20][k].toFixed(1)} on floor 20`); } t.check(Math.abs(s[20].rest - s[12].rest) < .02, `the rest between kicks is ${s[12].rest.toFixed(2)} seconds on floor 12 and ${s[20].rest.toFixed(2)} on floor 20`);
+    },
+    [LOOK]: { spec: { query: '?wardrobe=1' }, test: async t => {
+      const open = async () => { await t.press('#bWr'); await t.press('#ptWrTabs button:nth-child(2)'); return t.text('#ptWrName'); }, none = await open(); await t.press('#ptWrGrid .it:nth-child(3)'); const hat = await t.text('#ptWrName'); t.check(hat && hat !== none, `the hat chosen is called “${hat}”, no hat “${none}”`); await t.press('#ptWrDone');
+      await t.load(true); t.same(await open(), hat, 'the hat after opening the game again'); t.same(await t.eval(() => document.querySelector('#ptWrGrid .it[aria-pressed=true] span').textContent), hat, 'the hat marked in the list'); await t.press('#ptWrDone'); await begin(t);
+    } },
+    [LEAVE]: async t => { await begin(t); await quiet(t, [[3, 2, 1], [0, 0, 1]]); await tap(t, 'fix'); const [n] = await has(t); t.need(n > 0, 'a fix scored nothing'); await t.key('p'); t.need(await G(t, () => __pt.paused), 'it did not pause'); await t.load(true); const b = await G(t, () => __pt.best); t.check(b === n, `left in the pause with ${n} points, and the best is ${b}`); },
   },
+  known: [{ test: LEAVE, has: 'left in the pause with', bug: 'pass your best in the middle of a floor, then go back to the Back Room in the pause or close the page: the new best is not kept' }],
   breaks: [
     { name: 'dark windows take one fix', find: 'now=p.fixAll?0:was-1', put: 'now=0', test: 'a cracked window takes one fix, a dark one two, and planters and shutters block the way' },
     { name: 'the pad does nothing', find: 'pad.addEventListener(\'pointerdown\',e=>{e.preventDefault();if(padId!==null)return;', put: "pad.addEventListener('pointerdown',e=>{return;", test: 'a cracked window takes one fix, a dark one two, and planters and shutters block the way', size: 'phone' },
@@ -81,6 +106,15 @@ export default {
     { name: 'bats come without an arrow', find: 'v:38+L*5,w:BAT_WARN', put: 'v:38+L*5,w:0', test: BATS },
     { name: 'a press during a fix is lost', find: 'p.buf=k;p.bufT=BUF;return}', put: 'return}', test: KEYS },
     { name: 'a held arrow hops once', find: 'if(k&&g.held[k]>=REPEAT&&p.rest<=0)', put: "if(k==='fix'&&g.held[k]>=REPEAT&&p.rest<=0)", test: KEYS },
+    { name: 'cocoa never comes', find: 'g.cocoa={r:r,c:c,t:7}', put: 'g.cocoaT=9', test: COCOA },
+    { name: 'cocoa waits for ever', find: 'else if(g.cocoa.t<=0){g.cocoa=null;', put: 'else if(false){', test: COCOA },
+    { name: 'one-tap repairs never wear off', find: 'if(p.gold>0)p.gold-=dt;', put: '', test: COCOA },
+    { name: 'cocoa keeps Rivet safe for good', find: 'if(p.inv>0)p.inv-=dt;', put: '', test: COCOA },
+    { name: 'the minute over ends the game', find: 'g.timeLeft=Math.max(0,g.timeLeft-dt);', put: "g.timeLeft=Math.max(0,g.timeLeft-dt);if(!g.timeLeft){g.state='over';g.ev.push('over');return}", test: TIME },
+    { name: 'a late floor takes points away', find: 'g.timeLeft=Math.max(0,g.timeLeft-dt);', put: 'g.timeLeft-=dt;', test: TIME },
+    { name: 'high floors get ever faster', find: 'L=Math.min(g.level,TOP_LEVEL)', put: 'L=g.level', test: TOP },
+    { name: 'the gargoyle rests as long on every floor', find: 'Math.max(0.35,1.5-L*0.13)', put: '1.3', test: TOP },
+    { name: 'a look is not saved', file: 'wardrobe.js', find: "store.set('patchwork-look', JSON.stringify(worn))", put: '0', test: LOOK },
     { name: 'the pause does not stop the floor', find: 'paused=v;$(\'bPause\')', put: "paused=v&&0;$('bPause')" },
   ],
 };

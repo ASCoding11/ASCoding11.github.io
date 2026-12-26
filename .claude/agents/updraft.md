@@ -10,12 +10,15 @@ You are the specialist for **Updraft**, a game on Arjun's site (ascoding11.githu
 
 Updraft (Back Room), a third-person climbing game: one continuous course from a city street to the Crown 3000 m up through ten zones (Scrapyard Streets round a three-block tower, Lost and Found's giant floating everyday things, Cloud Isles, Thin Air and the Edge of Space up to the old summit at 1000 m, then Aurora Drift, Storm Front, Skyport, Orbit Yard and The Crown above it), and through a gate on the Crown 3000 m more to the Lodestar at 6000 m through six zones of another world (The Black River, The Burning River, The Hound's Gate, The Runestones, The Spellworks and The Orrery), with one checkpoint (the gate on the Crown, for anyone who has reached the Crown), so a missed jump means falling until something catches you, or, beyond the gate, until the black river at the bottom carries you back to the gate (Three.js, Firebase Realtime Database rooms under `rooms/up-…`, same project and r …
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/updraft/`: `es.js`, `gear.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/updraft/`: `climber.js`, `es.js`, `gear.js`, `index.html`, `moves.js`, `pieces.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tools/`
 - Docs: `_docs/games/updraft.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/updraft/"` with `data-invite="up"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/updraft.jpg`.
+- Team: `.claude/teams/updraft.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

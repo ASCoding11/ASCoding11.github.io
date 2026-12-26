@@ -8,8 +8,8 @@ const tap = async (t, words) => { await t.needs(w => { document.querySelectorAll
 // one press of jump skips a scene to a slide, the next one goes on from there
 const skip = async (t, done, ms, say) => { await t.run(300); for (let n = 0; n < ms && !await t.eval(done); n += 750) { if (t.touch) await t.finger('touchStart', [await t.mid('#touch [data-act=jump]')]); else await t.page.keyboard.down(' '); await t.run(50); if (t.touch) await t.finger('touchEnd'); else await t.page.keyboard.up(' '); await t.until(done, 700); } await t.needs(done, 100, say); await t.run(100); };
 const keep = (t, o) => t.eval(o => { localStorage['threeline:save'] = JSON.stringify(o); }, o);
-// a saved game at a save point, gone on with from the title
-const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TL.Menu.id, TL.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
+// a saved game at a save point, five seconds in, gone on with from the title
+const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ct: 5, at: { [ch]: cp }, tm: { [ch]: 5 }, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TL.Menu.id, TL.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
 const back = async t => { await t.needs(() => !TL.Menu.failing && TL.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['threeline:save']); return [s.cpc, s.cp]; });
 const paused = async t => { await (t.touch ? t.press('#touch [data-act=pause]') : t.key('Escape')); await t.run(200); };
@@ -27,7 +27,7 @@ export default {
   now: () => [TL.G.time.toFixed(1), TL.G.player.cpos.x.toFixed(1), TL.G.player.cpos.z.toFixed(1)],
   play: async t => {
     const p = await t.eval(() => [TL.G.player.cpos.x, TL.G.player.cpos.z, TL.Cam.yaw]);
-    if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y - 45, 700); await t.drag(260, 420, 320, 420, 300); } else { await t.key('w', 700); await t.page.mouse.click(600, 380); await t.page.mouse.move(760, 380); await t.run(1000); }
+    if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y - 45, 700); await t.drag(260, 420, 320, 420, 300); } else { await t.key('s', 700); await t.page.mouse.click(600, 380); await t.page.mouse.move(760, 380); await t.run(1000); }
     const q = await t.eval(() => [TL.G.player.cpos.x, TL.G.player.cpos.z, TL.Cam.yaw]); t.check(Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.5, 'he did not walk'); t.check(Math.abs(p[2] - q[2]) > 0.05, 'the view did not turn');
     await (t.touch ? t.press('#touch [data-act=jump]') : t.key(' ', 100)); t.check(await t.until(() => TL.G.player.b.mode === 'air', 400), 'he did not jump'); await t.run(1200);
   },
@@ -35,7 +35,7 @@ export default {
   more: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 30, y - 30, 500); } else await t.key('d', 500); },
   restart: async t => { await paused(t); await tap(t, 'Restart from the last save point'); await opens(t, 'the save point'); },
   fresh: () => TL.G.time < 1 && TL.Kit.i === 0 && TL.G.cine,
-  toSave: async t => { await paused(t); await tap(t, 'Settings'); await t.fits('the settings'); await tap(t, 'Hard'); await tap(t, 'Back'); await t.press('.pane .go'); },
+  toSave: async t => { await paused(t); await tap(t, 'Settings'); await t.fits('the settings'); await tap(t, 'Hard'); await tap(t, 'Back'); await t.press('.pane .go'); await t.eval(() => TL.Menu.checkpoint(1)); },   // (nothing is written before the first save point)
   saves: ['threeline:save', 'threeline:settings'], saved: () => [TL.save.ch, TL.save.cpc, TL.save.cp, TL.settings.difficulty],
 
   rules: {
@@ -76,25 +76,30 @@ export default {
       await t.needs(() => TL.G.foes.filter(f => f.alive && f.c.distanceTo(TL.G.player.c) < 15).length > 1, 9000, 'nobody comes to fight'); await t.eval(() => { window.__all = 0; TL.on('together', () => __all++); TL.Team.k = 0.5; }); await t.key('g'); await t.run(200); t.same(await t.eval(() => __all), 0, 'thrown with the lines half full'); const hurt = () => __near.reduce((n, f) => n + Math.max(0, f.hp), 0);
       await t.eval(() => { TL.Team.k = 1; window.__near = TL.G.foes.filter(f => f.alive && f.c.distanceTo(TL.G.player.c) < 15); }); const a = await t.eval(hurt); await t.key('g'); await t.run(300); t.same(await t.eval(() => [__all, TL.Team.k < 0.5]), [1, true], 'thrown with full lines, and the lines empty after it'); await t.run(2500); const b = await t.eval(hurt); t.check(b < a / 2, `all three together left ${Math.round(b)} of ${Math.round(a)}`);
     },
+    'an older chapter played again leaves Continue where the story was': async t => {
+      await keep(t, { v: 1, ch: 3, done: { 1: { t: 600 }, 2: { t: 700 } }, cpc: 3, cp: 2 }); await t.load(true); const kept3 = () => t.eval(() => { const s = JSON.parse(localStorage['threeline:save']); return [s.ch, s.cpc, s.cp]; });
+      await t.eval(() => [...document.querySelectorAll('.list button')].find(b => b.textContent === 'Chapters').click()); await t.press('.chs button:nth-of-type(1)'); await opens(t, 'Chapter 1'); t.same(await t.eval(() => TL.Menu.id), 1, 'the chapter that opens'); t.same(await kept3(), [3, 3, 2], 'the story’s place once the older chapter is open');
+      await t.eval(() => TL.Menu.checkpoint(1)); t.same(await kept3(), [3, 3, 2], 'the story’s place after a save point in the older chapter'); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TL.Menu.id, TL.Menu.cp]), [3, 2], 'the chapter and the save point Continue leads to');
+    },
     'the time of a chapter counts what was played before a reload': async t => {
       await from(t, 1, 4); await t.run(20000); await t.eval(() => TL.Menu.checkpoint(7)); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TL.Menu.at === 'end', 30000, 'the last scene of chapter 1 does not end it');
-      const s = await t.eval(() => JSON.parse(localStorage['threeline:save']).done[1].t); t.check(s > 20, `more than 20 s played, and the time kept is ${Math.round(s)} s`);
+      const s = await t.eval(() => JSON.parse(localStorage['threeline:save']).done[1].t); t.check(s > 25, `5 s saved and more than 20 s played, and the time kept is ${Math.round(s)} s`);
     },
   },
 
-  known: [{ test: 'the time of a chapter counts what was played before a reload', has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before a reload' }],
-
   breaks: [
-    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 'TL.save.ch = Math.max(TL.save.ch, Math.min(5, id + 1));', put: '', test: 'the end of chapter 1 opens chapter 2' },
+    { name: 'an older chapter takes the story’s place', file: 'js/menu.js', find: 'if (N.story) { s.cpc = id; s.cp = cp; s.ct = t; }', put: '{ s.cpc = id; s.cp = cp; s.ct = t; }', test: 'an older chapter played again leaves Continue where the story was' },
+    { name: 'the time before a reload is lost', file: 'js/menu.js', find: 'N.whole = !cp || t > 0; N.time = t;', put: 'N.whole = true; N.time = 0;', test: 'the time of a chapter counts what was played before a reload' },
+    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 's.ch = Math.max(s.ch, Math.min(5, id + 1));', put: '', test: 'the end of chapter 1 opens chapter 2' },
     { name: 'the time never runs out', file: 'js/kit.js', find: 'if (K.timer.t <= 0) { K.timer = null; if (o.lost)', put: 'if (0) { K.timer = null; if (o.lost)', test: 'the falling wall: too late, and you start again; tied back in time, on it goes' },
-    { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'return N.play(N.id, N.cp || 0); };', put: 'return N.play(N.id, 0); };', test: 'the falling wall: too late, and you start again; tied back in time, on it goes' },
+    { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'return N.play(N.id, N.cp || 0, N.how, true); };', put: 'return N.play(N.id, 0, N.how, true); };', test: 'the falling wall: too late, and you start again; tied back in time, on it goes' },
     { name: 'a line holds an arm’s length off the wall', file: 'js/lines.js', find: 'x: px + w.x * .04, y: y, z: pz + w.z * .04', put: 'x: px + w.x * 2, y: y, z: pz + w.z * 2', test: 'a line holds to a wall, never to thin air' },
     { name: 'a dodge in time gives nothing', file: 'js/fight.js', find: 'if (H.edge > 0 && !o.noEdge) { dmg *= 2;', put: 'if (H.edge > 0 && !o.noEdge) {', test: 'a blow dodged in the last moment does not hurt, and the next one counts double' },
     { name: 'every blow after a dodge counts double', file: 'js/fight.js', find: "if (kind === 'strike') kind = 'finish'; H.edge = 0; }", put: "if (kind === 'strike') kind = 'finish'; H.edge = 99; }", test: 'a blow dodged in the last moment does not hurt, and the next one counts double' },
     { name: 'mending costs nothing', file: 'js/fight.js', find: 'H.th -= 1; H.hp = Math.min(H.hpMax, H.hp + 35);', put: 'H.hp = Math.min(H.hpMax, H.hp + 35);', test: 'a thread mends: not without one, and not without a scratch' },
     { name: 'a thread is spent on nothing', file: 'js/fight.js', find: 'if (H.th < 1 || H.hp >= H.hpMax || H.dead)', put: 'if (H.th < 1 || H.dead)', test: 'a thread mends: not without one, and not without a scratch' },
     { name: 'free swing always with Dez', file: 'js/menu.js', find: 'TL.freeRun = { who: who, st: st };', put: "TL.freeRun = { who: 'dez', st: st };", test: 'free swing: the hero and the city you pick, and the story is left where it was' },
-    { name: 'free swing loses the save point', file: 'js/menu.js', find: 'if (num) { TL.save.cpc = id; TL.save.cp = cp || 0; TL.writeSave(); }', put: 'TL.save.cpc = num ? id : 0; TL.save.cp = cp || 0; TL.writeSave();', test: 'free swing: the hero and the city you pick, and the story is left where it was' },
+    { name: 'free swing loses the save point', file: 'js/menu.js', find: 'if (!on) begun(id, cp || 0, how);', put: 'if (!on) begun(id, cp || 0, how); if (!num) { TL.save.cpc = TL.save.cp = 0; TL.writeSave(); }', test: 'free swing: the hero and the city you pick, and the story is left where it was' },
     { name: 'the keys change no hero', file: 'js/mates.js', find: "if (In.pressed(k)) Tm.swap(['marlow', 'dez', 'pip'][i]);", put: '', test: 'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines' },
     { name: 'all three together whenever you like', file: 'js/mates.js', find: "if (Tm.k < 1 && !force) { TL.emit('notYet'); return; }", put: '', test: 'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused) { TL.Cam.turn(In.look); acc += dt;', put: '{ TL.Cam.turn(In.look); acc += G.paused ? real : dt;' },

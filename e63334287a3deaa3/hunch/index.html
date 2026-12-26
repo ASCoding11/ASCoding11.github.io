@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/hunch/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hunch</title>
+<meta name="description" content="Hunch: Guess the five-letter word in six tries. One new word a day, plus unlimited practice. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/hunch/">
 <meta name="referrer" content="no-referrer">
@@ -350,7 +352,8 @@ function solvedAt(b){const i=G.guesses.indexOf(G.ans[b]);return i}
 function allSolved(){for(let b=0;b<BOARDS;b++)if(solvedAt(b)<0)return false;return true}
 
 function saveProgress(){
-  if(G.mode==='daily')ls.set(SLUG+':day',{d:G.day,g:G.guesses,hard:G.hard,t0:G.t0});
+  if(G.mode==='daily'){const p=ls.get(SLUG+':day',null);if(p&&p.d>G.day&&p.d<=todayKey())return;   // never over a newer day's puzzle, open in another tab
+    ls.set(SLUG+':day',{d:G.day,g:G.guesses,hard:G.hard,t0:G.t0})}
   else ls.set(SLUG+':free',{a:G.ans,g:G.guesses,hard:G.hard,n:G.freeN});
 }
 function startDaily(){
@@ -394,17 +397,23 @@ function loadRec(){
 }
 // The streak still counts only if its last win was today or yesterday.
 function liveStreak(o,today){if(!o.streak)return 0;const t=today||todayKey();const r=o.days[o.last];return (o.last===t||o.last===keyAdd(t,-1))&&r&&r.win?o.streak:0}
+// days won in a row up to the newest one
+function inARow(o){let n=0,d=o.last;while(o.days[d]&&o.days[d].win){n++;d=keyAdd(d,-1)}return n}
 function recordDaily(){
   const o=loadRec(),d=G.day;
   if(o.days[d]&&o.days[d].done)return o;   // already counted (another tab, or a reload)
+  const late=o.last>d&&o.last<=keyAdd(todayKey(),1);   // a newer day is in already, from another tab
   const tries=G.guesses.length,time=G.t0?Math.min(86400,Math.round((Date.now()-G.t0)/1000)):null;
   o.days[d]={done:true,win:G.win,score:G.win?tries:null,tries:tries,time:time};
   if(BOARDS>1)o.days[d].boards=G.ans.filter((a,b)=>solvedAt(b)>=0).length;
   if(G.hard)o.days[d].hard=true;
   o.played++;
-  if(G.win){o.wins++;const y=o.days[keyAdd(d,-1)];o.streak=(y&&y.win&&o.last===keyAdd(d,-1))?o.streak+1:1;o.maxStreak=Math.max(o.maxStreak,o.streak)}
+  if(G.win)o.wins++;
+  if(late)o.streak=Math.max(o.streak,inARow(o));
+  else if(G.win){const y=o.days[keyAdd(d,-1)];o.streak=(y&&y.win&&o.last===keyAdd(d,-1))?o.streak+1:1}
   else o.streak=0;
-  o.last=d;
+  o.maxStreak=Math.max(o.maxStreak,o.streak);
+  if(!late)o.last=d;
   const dk=G.win?String(tries):'x';o.dist[dk]=(o.dist[dk]||0)+1;
   const cut=keyAdd(d,-KEEP_DAYS);for(const k in o.days)if(!(k>cut))delete o.days[k];
   ls.set('daily:'+SLUG,o);
@@ -565,7 +574,9 @@ function submit(){
   },(LEN-1)*STEP+DUR+20);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let endedAt=0;   // when the open puzzle was finished
 function onEnd(){
+  endedAt=Date.now();
   if(G.mode==='daily')recordDaily();
   const n=G.guesses.length;
   if(G.win)toast(BOARDS>1?(n<=6?'Brilliant!':n<=8?'Well done!':'Phew!'):(['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][n-1]||'Solved!'),1600);
@@ -683,11 +694,12 @@ $('hardSw').onclick=()=>{
 $('hcSw').onclick=()=>{S.hc=!S.hc;ls.set(SLUG+':settings',S);render()};
 
 // ---- countdown to the next puzzle, and a new day while the page is open ----
+// The next day's puzzle waits while one is half done, and for a minute after one is finished past midnight, so its ending can be read.
 function tick(){
   const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
   const s=Math.max(0,Math.floor((mid-now)/1000));
   $('cd').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
-  if(G.mode==='daily'&&!TODAY_TEST&&G.day&&G.day!==todayKey()&&!G.busy){closeModals();startDaily();toast('A new puzzle is ready',2000)}
+  if(G.mode==='daily'&&!TODAY_TEST&&G.day&&G.day!==todayKey()&&!G.busy&&(G.done?Date.now()-endedAt>60000&&!anyModal():!G.guesses.length&&!G.cur)){closeModals();startDaily();toast('A new puzzle is ready',2000)}
 }
 setInterval(tick,1000);
 

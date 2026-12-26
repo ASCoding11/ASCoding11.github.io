@@ -160,7 +160,6 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Props vs Hunters (`odd-one-out`) | Roblox prop hunt | robux | 7 | 62 | 85 | $0.39 | $6.99 |
 | Puffer Party (`puffer-party`) | Roblox Word Bomb | robux | 7 | 32 | 74 | $0.39 | $5.99 |
 | Putt Putt (`putterby`) | Golf Clash | golfgems | 5 | 0 | 62 | $0.29 | $5.99 |
-| Quizstream (`quizstream`) | class quiz games | usd | 3 | 0 | 28 | $0.29 | $1.99 |
 | Rampline (`rampline`) | Hot Wheels Unleashed / Trackmania | usd | 8 | 102 | 96 | $0.29 | $4.99 |
 | Rimshot (`rimshot`) | NBA 2K | vc | 6 | 0 | 60 | $0.39 | $5.99 |
 | Rumble Karts (`rumble-karts`) | Disney Speedstorm (kart racer) | tokens | 9 | 80 | 102 | $0.59 | $11.99 |

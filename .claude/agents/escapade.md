@@ -8,14 +8,17 @@ You are the specialist for **Escapade**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Escapade (Back Room), a 3D escape-room obby (Three.js, Firebase Realtime Database rooms under `rooms/er-…`, same project and rules as Rumble Karts; Quick match uses `rooms/er-pub-1` to `er-pub-4`; invite links go through the home page as `#er-<code>`; rooms hold up to 12). **Worlds:** six worlds of eight levels (48), each level a themed set of rooms with one way out, harder world by world. World 1, Breakout (Detention, Lab Rats, Hot Kitchen, Toy Box, Down the Drain, The Vault, Orbit Station, The Warden), is built into `index.html`, unchanged.
+Escapade (Back Room), a 3D escape-room obby (Three.js, Firebase Realtime Database rooms under `rooms/er-…`, same project and rules as Rumble Karts; Quick match uses `rooms/er-pub-1` to `er-pub-4`; invite links go through the home page as `#er-<code>`; rooms hold up to 12).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/escapade/`: `es.js`, `index.html`, `preview.jpg`, `wardrobe.js`, `worlds/`
+- Folder: `e63334287a3deaa3/escapade/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `wardrobe.js`, `worlds/`
 - Docs: `_docs/games/escapade.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/escapade/"` with `data-invite="er"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/escapade.jpg`.
+- Team: `.claude/teams/escapade.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

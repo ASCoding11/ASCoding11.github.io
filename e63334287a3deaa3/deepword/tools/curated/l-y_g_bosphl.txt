@@ -44,3 +44,14 @@ Elfreth's Alley
 Make Way for Ducklings
 Mapparium
 Acorn Street
+
+[add]
+Swan Boats
+Boston Duck Tours|duck tour|duck boats
+Boston Tea Party Museum|Tea Party Museum
+Cheers|Cheers bar
+Quincy Market|Faneuil
+National Constitution Center|Constitution Center
+Cheers|Cheers pub
+equestrian statue of Paul Revere|Paul Revere statue
+Boston Tea Party Museum|tea party ship

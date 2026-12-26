@@ -35,10 +35,17 @@ Firework
 Bad Guy
 Don't Start Now
 --- 30
+Cha Cha Slide
+Walking on Sunshine
 
 [gem]
-Walking on Sunshine
 Dancing in the Street
 Summer of '69
 Vacation
 Under the Boardwalk
+
+[add]
+Agadoo
+Summer Holiday
+Kung Fu Fighting
+Reach

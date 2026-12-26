@@ -120,7 +120,7 @@ Power pull
 Edge pull
 Back crossover
 Forward crossover
-Snowplow stop
+Snowplow stop|snowplough|snowplow
 Hockey stop
 T-stop
 Stop
@@ -128,7 +128,7 @@ Stroke
 Push off
 Pushing
 Skating forward
-Skating backward
+Skating backward|backwards
 Backward skating
 Step
 Choctaw turn
@@ -808,3 +808,8 @@ Judging scandal
 Salt Lake scandal
 Age limit
 Age minimum
+Barrier
+program|programme
+gold medal|gold
+resurfacing|resurfacer
+penguin aid|penguin|skate aid

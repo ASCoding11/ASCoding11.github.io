@@ -43,3 +43,26 @@ corned beef
 bone broth
 kale chips
 hard boiled eggs
+
+[add]
+Rice pudding
+Hotpot|hot pot|lancashire hotpot
+Gammon
+Mulled wine
+Fudge
+Risotto
+Roast potatoes
+Sausages
+Cake
+Crisps
+Onion bhajis|bhajis
+Yorkshire puddings|yorkshire pudding
+Chicken thighs
+Pork belly
+Crackling
+Eggs
+dal|dhal
+french fries|frozen chips|oven chips
+chicken korma|korma
+chicken|roast chicken|whole chicken
+lamb tagine|tagine

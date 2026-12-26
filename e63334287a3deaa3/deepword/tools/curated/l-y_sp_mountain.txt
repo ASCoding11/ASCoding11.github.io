@@ -121,7 +121,7 @@ ice sculpting
 yooner
 skiblading|snowblading|skiblades
 backcountry skiing
-off piste skiing
+off piste skiing|off piste
 skinning|uphill skiing
 randonnee skiing|randonnee
 nordic skiing
@@ -176,7 +176,7 @@ free climbing
 speed climbing
 solo climbing
 glacier travel
-summiting|summit hike
+summiting|summit hike|summit
 night hiking
 sunrise hike
 full moon hike
@@ -669,3 +669,7 @@ climbing Mount Yotei
 climbing Mount Ontake
 climbing Mount Tateyama
 climbing Mount Haleakala|haleakala sunrise
+zip lining|zip line
+horseback riding|horse riding
+wingsuit flying|wingsuit
+gondola ride|cable car

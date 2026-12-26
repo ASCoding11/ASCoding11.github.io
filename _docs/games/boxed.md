@@ -41,6 +41,22 @@ share picture of the game and its guide, and `e63334287a3deaa3/m/thumbs/boxed.jp
 Retake both if the look changes, and make its WebP copies (`preview-1280.webp`, `preview-1920.webp`, which the home
 page shows; see `index.html`) again.
 
+**Share card:** at the end of the Daily five (Share result) and for a player on a live game's final results (Share
+my result; the host gets no button) a small sheet opens with a result card: a 1080 × 1350 PNG drawn in the browser
+on a canvas, always dark whatever the theme. `drawShareCard(canvas, d)` draws it from numbers only (Daily: day
+number, points, right out of five, the five results as green, red or grey squares with their bands, and the streak
+from 2 days up; live: place, number of players, points, number right) and `makeShareCard` waits for the page's own
+fonts and turns it into the picture. It shows no names, not even the player's own, and nothing is sent anywhere:
+Boxed only hands the picture and the text to the device's own share sheet (`shareSend`, `navigator.share`), a
+download (`boxed-<day>.png` or `boxed-live.png`) or the clipboard (`shareCopy`; if that fails the text is shown in a
+box to select). The link on the card and at the end of the text is ascoding11.com/boxed (`SHARE_URL`, `SHARE_ADDR`).
+The sheet (`shareSheet`, `openShare`, `closeShare`) is built once at the end of `<body>`, outside the screens, so
+the live game's screen can be drawn again under it; for the same reason the final results are only drawn again when
+they change, and the click on Share my result is handled on `#stage` (`liveShare`). If the canvas can't draw, the
+sheet still shares and copies the text.
+
+**Spanish (December 2026):** `boxed/es.js`, loaded in the head after `lang.js`, holds every Spanish line; Boxed follows the site's language setting and has no switch of its own. `lang.js` translates the words on screen as they appear, matching the whole text of each piece (`{name}` patterns for the parts with numbers), so a new or reworded line needs its es.js entry, and a word that must be translated by itself (a topic name) needs its own element. `LT()` is only for the share card's canvas, the share text and the picture's label; the open share sheet is built again on `backroom:lang`. Never translated: player names, team names and game codes (`data-noi18n`), the problem text itself (the sheet gets `data-noi18n` while it holds it), contest names, the Boxed name, and the page's title (the analytics tracker sends it). Nothing translated is stored or sent to the database.
+
 **On a phone** (`pointer:coarse`; a computer keeps its own behaviour): Next problem opens at the top of the new
 problem (`toProblem()`; Practice starts at the sheet, below its chips), and the browser may not shift the page when
 the problem text arrives late (`overflow-anchor:none` on `#solo`). The AIME typing box sits at the bottom of the

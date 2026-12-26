@@ -153,7 +153,7 @@ form.answer input:disabled{opacity:.55}
 .log .t{grid-row:1/span 2;grid-column:2;align-self:center;text-align:right;font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
 .log .t span{display:block;font-size:12px;opacity:.8}
 .share{display:flex;flex-direction:column;gap:10px}
-.share textarea{width:100%;resize:none;background:rgba(0,8,14,.55);border:1px solid var(--panel-edge);border-radius:12px;padding:12px 14px;font-family:var(--f-mono);font-size:14px;color:var(--ink);line-height:1.5}
+.share textarea{box-sizing:border-box;width:100%;resize:none;background:rgba(0,8,14,.55);border:1px solid var(--panel-edge);border-radius:12px;padding:12px 14px;font-family:var(--f-mono);font-size:14px;color:var(--ink);line-height:1.5}
 
 /* Depth gauge */
 .gauge{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 76px);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:50px;z-index:2;pointer-events:none}
@@ -1398,6 +1398,7 @@ function loadStore(){ try{ let s=JSON.parse(localStorage.getItem(STORE_KEY)); if
 function saveStore(s){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(s)); }catch(e){} }
 function streakOf(store){
   let n=0; const d=new Date();
+  if(!store.days[todayStr(d)]) d.setDate(d.getDate()-1);   // today's dive still to come: the streak up to yesterday stands
   while(store.days[todayStr(d)]){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
@@ -1576,7 +1577,7 @@ function renderArchive(){
 function endDive(){
   const store=loadStore();
   if(S.pack){ const prev=store.packs[S.pack.id]; store.packs[S.pack.id]=Math.max(prev||0,S.pts); saveStore(store); }
-  else if(S.mode==="daily"){ store.days[todayStr()]={pts:S.pts,results:S.results}; saveStore(store); }
+  else if(S.mode==="daily"){ store.days[S.date]={pts:S.pts,results:S.results}; saveStore(store); }
   else if(S.mode==="archive"){ store.archive=store.archive||{}; store.archive[S.date]={pts:S.pts,results:S.results}; saveStore(store); }
   renderEnd(S.pack?"pack":S.mode, S.pts, S.results, S.pack&&S.pack.name, S.date);
 }
@@ -1587,7 +1588,7 @@ function countUp(el, to){
 }
 function renderEnd(mode, pts, results, packName, ds){
   const depth=pts*10; setTarget(depth);
-  $("endLabel").textContent = mode==="daily" ? `Daily Dive #${diveNumber()} complete` : mode==="archive" ? `Archive · Dive #${diveNumber(ds)} complete` : mode==="pack" ? `${packName} pack complete` : "Unlimited dive complete";
+  $("endLabel").textContent = mode==="daily" ? `Daily Dive #${diveNumber(ds)} complete` : mode==="archive" ? `Archive · Dive #${diveNumber(ds)} complete` : mode==="pack" ? `${packName} pack complete` : "Unlimited dive complete";
   countUp($("finalDepth"), depth);
   $("finalZone").textContent = zoneOf(depth);
   $("finalPts").textContent = `${pts} of ${ROUNDS*100} points`;
@@ -1596,7 +1597,7 @@ function renderEnd(mode, pts, results, packName, ds){
     return `<li><span class="q">Name ${esc(r.prompt)}</span><span class="a">${r.answer?esc(r.answer):"No answer"}</span><span class="t" style="color:${t?t.color:"var(--miss)"}">+${r.pts}<span>${t?t.name:"Time's up"}</span></span></li>`;
   }).join("");
   const grid = results.map(r=>r.tier>=0?TIERS[r.tier].emoji:"❌").join("");
-  const head = mode==="daily" ? `Abyssal Dive #${diveNumber()}` : mode==="archive" ? `Abyssal Dive #${diveNumber(ds)} (archive)` : mode==="pack" ? `Abyssal · ${packName} pack` : "Abyssal Unlimited";
+  const head = mode==="daily" ? `Abyssal Dive #${diveNumber(ds)}` : mode==="archive" ? `Abyssal Dive #${diveNumber(ds)} (archive)` : mode==="pack" ? `Abyssal · ${packName} pack` : "Abyssal Unlimited";
   $("shareText").value = `${head}: ${fmt(depth)} m\n${zoneOf(depth)} ${grid}`;
   $("copyBtn").textContent="Copy result";
   show("end"); showAd("adOver");

@@ -23,7 +23,7 @@
 
 /* ---------- colours: the home page's, unless Light is picked ---------- */
 :root{
-  --head:"Inter Tight",var(--body);
+  --head:"Inter Tight","Inter Tight Fallback",var(--body);
   --display:var(--head);          /* anything still set in site.css's tall display face gets the home page's instead */
   --maroon:#800000; --orange:#E77500; --orange-hi:#F58025; --red:#E0353D;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -98,7 +98,11 @@ header{border-bottom:1px solid var(--line);padding-bottom:40px}
 .kicker{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 16px}
 .kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(245,128,37,.18)}
 h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-transform:none;margin:0 0 0 -.03em;text-wrap:balance}
-.intro{max-width:60ch;font-size:clamp(17px,1.45vw,19px);line-height:1.55;color:var(--ink-2);margin:20px 0 0}
+.intro{max-width:36em;font-size:clamp(17px,1.45vw,19px);line-height:1.55;color:var(--ink-2);margin:20px 0 0}
+/* links to each project, under the intro (Web Development Projects and Productivity); names only on a narrow screen */
+.jump{margin-top:32px}
+.project[id]{scroll-margin-top:24px}
+@media (max-width:640px){.jump .related{grid-template-columns:1fr 1fr}.jump .related span{display:none}}
 .crumbs{font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);margin:0 0 14px}
 .crumbs a{color:var(--ink-2);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
@@ -116,14 +120,15 @@ h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-tran
 @media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.025)}}
 .ticker b{font-family:var(--head);font-weight:700;letter-spacing:-.01em}
 .body{padding:26px 26px 28px}
-.body h3{font:700 clamp(28px,3vw,36px)/1.02 var(--head);letter-spacing:-.035em;text-transform:none}
+.body h2,.body h3{font:700 clamp(28px,3vw,36px)/1.02 var(--head);letter-spacing:-.035em;text-transform:none}
+.body h2{text-wrap:wrap}
 .tags li{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:transparent;padding:6px 9px}
 .feats{color:var(--ink-2)}
 .feats b{color:var(--ink);font-weight:600}
 .feats li::marker{color:var(--accent)}
 .step{border-radius:16px;padding:18px 20px}
 .step .n{font:500 12px/1 var(--mono);letter-spacing:.08em}
-.step h4{font:600 19px/1.2 var(--head);letter-spacing:-.02em;text-transform:none;margin:10px 0 6px}
+.step h3,.step h4{font:600 19px/1.2 var(--head);letter-spacing:-.02em;text-transform:none;margin:10px 0 6px}
 .empty{border:1px dashed var(--ink-3);border-radius:20px}
 .empty h3{font:700 clamp(26px,3vw,34px)/1.05 var(--head);letter-spacing:-.03em;text-transform:none}
 
@@ -159,3 +164,12 @@ footer{margin-top:64px;padding-top:22px}
 }
 
 @media (prefers-reduced-motion: reduce){.shot img,.nav a,.btn,.related a{transition:none}@media (hover:hover) and (pointer:fine){.shot:hover img{transform:none}}}
+
+/* On paper: dark ink on white whatever the theme, no menus or buttons, and nothing cut in half by a page break. */
+@media print{
+  :root:root:root:root{color-scheme:light; --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA; --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --up:#0B6B3B; --down:#B42318; --tape:#FFFFFF; --tape-ink:#101214; --lift:none; --glow-a:transparent; --glow-b:transparent;}
+  html:root body{background:#FFFFFF !important; color:var(--ink)}
+  .topbar,.btn,.toast,.skip{display:none !important}
+  h1,h2,h3,h4{break-after:avoid}
+  img,svg,figure,tr,blockquote{break-inside:avoid}
+}

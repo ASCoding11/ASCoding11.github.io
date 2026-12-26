@@ -104,7 +104,7 @@ Form a scab
 Bruise
 Build muscle memory
 Keep your balance
-Stand up straight
+Stand up straight|standing
 Lean into a turn
 Shift your weight
 Get pins and needles
@@ -183,7 +183,7 @@ Bite into food
 Cut your food
 Butter your toast
 Stir your drink
-Sip your drink
+Sip your drink|drinking
 Slurp
 Blow on your coffee
 Take a sip of water
@@ -204,13 +204,13 @@ Hug back
 Shake hands
 High five
 Fist bump
-Wave hello
+Wave hello|waving|wave
 Wave goodbye
 Say goodbye
 Say good morning
 Say good night
 Say please
-Say sorry
+Say sorry|saying sorry
 Say excuse me
 Say you're welcome
 Say I love you too
@@ -223,7 +223,7 @@ Say "okay"
 Mumble
 Whisper in a quiet place
 Talk louder in a noisy place
-Talk to yourself
+Talk to yourself|talking to yourself
 Talk with your hands
 Make eye contact
 Look away when shy
@@ -242,7 +242,7 @@ Rub your chin
 Stroke your beard
 Rest your chin on your hand
 Put your hands in your pockets
-Play with your hair
+Play with your hair|playing with your hair
 Tuck your hair behind your ear
 Run your fingers through your hair
 Flip your hair
@@ -257,17 +257,17 @@ Chew your lip
 Pick at your skin
 Pick at your nails
 Peel a label off a bottle
-Tap your fingers
+Tap your fingers|tapping
 Drum on the table
 Tap your pen
-Jiggle your leg
+Jiggle your leg|leg shaking
 Swing your legs
 Rock back and forth
 Rock in your chair
 Lean back in your chair
 Spin in a chair
 Click your tongue
-Whistle
+Whistle|whistling
 Sing in the shower
 Hum a tune
 Tap along to the beat
@@ -289,7 +289,7 @@ Recognize a voice
 Recognize your mom's voice
 Read a word
 Read a clock
-Read a stop sign
+Read a stop sign|reading signs
 Understand your own language
 Do simple math
 Add two plus two
@@ -298,7 +298,7 @@ Count to ten
 Recite your phone number
 Type your password
 Type on your phone
-Text
+Text|texting
 Swipe on your phone
 Unlock your phone
 Open an app
@@ -319,7 +319,7 @@ Lock the car
 Close the fridge
 Open the fridge
 Look in the fridge
-Turn on the light
+Turn on the light|turning off the lights|turning on the lights
 Flip a light switch
 Turn on the TV
 Change the channel
@@ -548,7 +548,7 @@ Lean in to hear
 Cup your ear
 Tilt your head to listen
 Hold your phone to your ear
-Pace while on the phone
+Pace while on the phone|pacing
 Doodle on the phone
 Say "hello" when you answer
 Say "bye" before hanging up
@@ -725,3 +725,32 @@ Jump when your team scores
 Groan when your team loses
 Bite your nails during a close game
 Hold your breath during a penalty kick
+Cry when upset|crying
+Make tea|making tea|put the kettle on
+Sing|singing
+heartbeat|your heart beating
+scratch|scratching|itch
+fidget|fidgeting
+bite your nails|biting your nails|biting nails|nail biting
+laugh|laughing
+sleep|sleeping
+drive|driving
+ride a bike|riding a bike
+scroll on your phone|scrolling
+brush your teeth|brushing teeth|brushing your teeth
+get dressed|getting dressed
+twirl your hair|twirling your hair|twirling hair
+shrug|shrugging
+knee jerk|reflex
+smile|smiling
+type|typing
+wash your hands|washing hands|washing your hands
+tie your shoes|tying shoelaces|tying your laces|tie your shoelaces
+lock the door|locking the door
+say thank you|saying thank you
+nod|nodding
+roll your eyes|rolling your eyes
+doodle|doodling
+sit up straight|sitting
+eat|eating
+check your phone|checking your phone|checking my phone

@@ -17,7 +17,15 @@ calls `onStale` and shows a "Play here" card that loads the newer save. `T.tabOk
 save or spend. `T.menu(box)` keeps an open panel fresh without rebuilding it: `patch(html)` puts new words, prices
 and disabled buttons into what is already there (false when the rows themselves changed), `redraw(fn)` rebuilds but
 keeps the scroll and the keyboard's place, and `held()` is true while a finger or the mouse is down on it, when a
-game should wait.
+game should wait. `T.trackpad()`, called once beside `T.labels()`, keeps a laptop trackpad's pinch (page zoom) and sideways
+swipe (browser back) from leaving the game; a row that can still scroll sideways does, and phones are left alone.
+`T.zoomBy(e)` turns a wheel event into a zoom factor: about 10% for a mouse's notch, much less for a trackpad's
+small steps. `T.combo(e)` is true for a letter pressed with Cmd or Ctrl: that is the browser's (Cmd+C copies), so a game's
+keydown returns there. `T.cmdKey(fn)` runs the game's own "let go of every key" when Cmd goes down and when it comes
+up, because a Mac never says that a letter was let go while Cmd is down and the player would walk on alone.
+`T.letter(e, 'wasde')` says which letter was pressed, given the letters the game reads. A letter the game does not read
+counts by its place, so WASD stay side by side on a French or Russian keyboard and work with Caps Lock; use it in keydown
+and keyup alike, or a key can stick. (The Woodshop reads every key by its place, `e.code`.)
 
 **One mixer for all three games.** `T.mix(ctx, { sfx, music, amb })` is what every sound goes through: buses for effects,
 music and ambience, squared sliders, a mute over everything, a dip in the music under big moments (`duck`), and a limiter
@@ -38,7 +46,10 @@ the notch and the home bar take. `T.skipHidden(scene)` keeps three.js from placi
 half of that work late in the Woodshop and the Garage). `T.watchGL(canvas, save, fresh)` is for the two games drawn in 3D:
 when a phone takes the graphics away from a page in the background it saves, and loads the page again if they are not back
 after six seconds of somebody looking (with `fresh` as soon as they are back, for what was painted only on the graphics
-card), once a minute at most.
+card), once a minute at most. `T.warm(THREE, renderer, scene, camera)` gets every material in the scene, hidden
+ones too, ready before play, so looking or walking round for the first time never stops the picture. Both 3D games call
+it once at the end of `game.js` and again when the quality setting changes, always after `applyQuality()`. Something
+whose material is first made later, during play, still costs one short stop the first time it is seen.
 
 `node e63334287a3deaa3/tycoon-test.js` runs the tests for this file and `tycoon-shop.js` (283 checks).
 

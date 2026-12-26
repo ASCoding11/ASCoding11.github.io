@@ -115,6 +115,7 @@ copperhead
 caracal
 serval
 mink
+Snake
 
 [lure]
 # The night animals from every wildlife programme: they feel like a clever pick and half the room has the same idea.
@@ -140,8 +141,6 @@ night monkey
 tuatara
 oilbird
 flashlight fish
-
-[deep]
 
 [add]
 # ---- more spellings for animals the list has
@@ -1645,7 +1644,5 @@ Leaf toed gecko
 Big bend gecko
 Ocellated gecko
 Common wall gecko
-
-[drop]
-
-[show]
+Snake
+Shrew

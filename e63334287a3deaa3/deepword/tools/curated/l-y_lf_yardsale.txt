@@ -35,6 +35,10 @@ Money
 Plates
 Dresser
 --- 30
+Silverware
+Knickknacks
+Junk
+Cups
 
 [lure]
 Puzzles with missing pieces
@@ -55,3 +59,19 @@ Hidden treasure
 Beanie Babies
 Fondue pot
 Box marked free
+
+[add]
+Kitchenware|kitchen stuff
+Tupperware
+TV|television
+Picture frames|frames
+Stuffed animals|stuffed toys
+Comic books|comics
+Cassette tapes|cassettes
+Camera|old camera
+Silverware|Cutlery
+Knickknacks|Bric-a-brac|bric a brac
+Fishing poles|Fishing rod|fishing rods
+Dishes|China
+Cups|cup
+Junk|clutter

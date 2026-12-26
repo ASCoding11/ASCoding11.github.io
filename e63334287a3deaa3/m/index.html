@@ -2,11 +2,13 @@
 <html lang="en" class="br-look">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Games</title>
+<meta name="description" content="All the ASCoding games on your phone: racing, shooters, parkour, party games, sports and puzzles. Free, with touch controls.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/m/">
 <meta name="referrer" content="no-referrer">
@@ -243,8 +245,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['boostball','Boostball','Rocket-car soccer with a giant ball.',1],
       ['rampline','Rampline','Stunt time trials, online boards and a track builder.',1],
       ['flipline','Flip Rider','Neon stunt bike, one button: hold to ride, hold in the air to flip.',1],
-      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1],
-      ['quizstream','Quizstream','Slipstream with your class\'s own questions. Right answers boost you.',1]
+      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1]
     ],'cars'],
     ['Shoot, build and outlast',[
       ['shell-crackers','Shell Crackers','First-person egg shooter. Crack the most shells before the clock runs out.',1],

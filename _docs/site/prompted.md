@@ -7,7 +7,9 @@ the student's browser under `prompted:v1`). Students add schools with a plan and
 to pull out each prompt with its word or character limit and whether it's optional (`parsePrompts` in the page),
 write drafts with a live count, save and restore versions, and start new essays from existing drafts. A reuse map
 groups similar prompts across schools by kind (Why us, academic interest, community, and so on). Backups download as
-JSON; all drafts download as one .txt. Once there's a school the page drops its intro and leads with the overview
+JSON; all drafts download as one .txt. Restoring one is in "Your data", and also on the start screen while there are no
+schools (`#heroRestore`), so a student on a new computer can bring their work over; both use the same file picker and
+`restoreMsg` puts any problem next to the button that was pressed. Once there's a school the page drops its intro and leads with the overview
 (`body.in-use`); a school's prompts can be folded away (`shut`, and submitted schools start folded); example schools
 carry `sample` so "Clear the example" removes only them. `tidy` checks saved data and backups before they're shown,
 two tabs are put together field by field (`takeIn` and `weave`, on the `storage` event and again before each save) against
@@ -37,3 +39,18 @@ cover it. Every box you type in is 16px on touch screens, so an iPhone does not 
 **Motion (December 2026):** windows and the messages at the bottom come in with a fade and small rise (0.22 s,
 `@starting-style`, styles only) and close at once, so nothing covers the list while it redraws. Off with reduced motion;
 a browser without `@starting-style` just shows them.
+
+**Reading a pasted page.** `parsePrompts()` finds each prompt with its limit (numbers or words, words or characters), a
+limit set for a group ("each", "choose one") and one-line questions. A line that has no limit of its own and doesn't ask
+anything is probably the page's menu or footer: it comes back with `on: false`, so the dialog lists it last, unchecked and
+without the group's limit. `on` and `likely` are only for the dialog and are never saved.
+
+**Typing a top 50 school by hand.** "Add any other school" checks the name against the library (`libMatch()`: short name,
+full name, id, or the start of only one full name) and, if it's there, offers its ready-made prompts. It never blocks the
+name, and it isn't shown when editing.
+
+**Keyboard place.** `render()` rebuilds the lists, so it puts the focus back on the same button (`keepPlace()`), or that
+school's Edit button, or the overview heading. New buttons inside the lists need `data-act` and `data-id` for this.
+
+**Printing** leaves out the controls and prints the list in dark ink on white. With an essay open, only that essay prints, at
+its full length. The dark theme's colours sit inside `@media screen`, so they never reach the paper.

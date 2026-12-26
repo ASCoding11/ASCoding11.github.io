@@ -8,15 +8,16 @@ You are the specialist for **Yardstick**, a game on Arjun's site (ascoding11.git
 
 ## What it is
 
-Yardstick (Back Room, a daily puzzle under Estimation on the Daily Puzzles page): judge real-life sizes by eye. Two silhouettes stand on one ground line at the same scale: the blue **reference** with its real size given, and the yellow **target**, which starts at an arbitrary size. The player stretches the target until it looks right next to the reference and locks it in; no number is ever typed. Then the real size is drawn over the guess as a green outline, with both measurements, the score, a fact and the source. Five rounds a day (the same for everyone), up to 100 points each; after the fifth: the total out of 500, the five rounds, a share text and a gallery of the day's five targets at one true scale (tap a name to zoom to it). **Unlimited** is practice: random pairs for ever, optionally from one category, never saved to the daily record.
+Yardstick (Back Room, a daily puzzle under Estimation on the Daily Puzzles page): judge real-life sizes by eye. Two silhouettes stand on one ground line at the same scale: the blue **reference** with its real size given, and the yellow **target**, which starts at an arbitrary size. The player stretches the target until it looks right next to the reference and locks it in; no number is ever typed. Then the real size is drawn over the guess as a green outline, with both measurements, the score, a fact and the source. Five rounds a day (the same for everyone), up to 100 points each; after the fifth: the total out of 500, the five rounds, a share text and a gallery of the day's five targets at one true scale (tap a name to zoom to it).
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/yardstick/`: `check.js`, `es.js`, `index.html`, `make.js`, `objects.js`, `pairs.js`, `pathgeom.js`, `preview.jpg`, `source.js`
+- Folder: `e63334287a3deaa3/yardstick/`: `check.js`, `es.js`, `index.html`, `locker.js`, `make.js`, `objects.js`, `pairs.js`, `pathgeom.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `source.js`
 - Docs: `_docs/games/yardstick.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/yardstick.jpg`.
+- Team: `.claude/teams/yardstick.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

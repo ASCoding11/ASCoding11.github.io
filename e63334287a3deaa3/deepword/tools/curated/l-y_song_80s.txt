@@ -33,6 +33,9 @@ Celebration
 Total Eclipse of the Heart
 Man in the Mirror
 9 to 5
+Like a Virgin
+--- 30
+Last Christmas
 
 [gem]
 Walk Like an Egyptian
@@ -41,3 +44,8 @@ Come On Eileen
 99 Luftballons
 Safety Dance
 Karma Chameleon
+
+[add]
+Like a Virgin
+Relax
+Agadoo

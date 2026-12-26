@@ -83,3 +83,14 @@ steamed chicken with chinese sausage
 tacos de moronga en salsa
 ternera en salsa
 worlds longest hot dog
+
+[add]
+Cocktail sausages
+Sausage rolls
+Sandwiches|sandwich
+Beer
+Kebabs|kebab
+chips|crisps
+mixed nuts|nuts
+charcuterie board|meat and cheese board
+veggie tray|veg platter|veggie platter

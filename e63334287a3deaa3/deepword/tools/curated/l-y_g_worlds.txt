@@ -86,7 +86,7 @@ challenge level
 challenge room
 trial level
 time trial
-speedrun level
+speedrun level|speed run
 gauntlet
 arena
 battle arena
@@ -250,7 +250,7 @@ lock and key level
 collectathon level
 hub world castle
 peach's castle
-lobby world
+lobby world|lobby
 tutorial island
 starting village|starting town
 home base
@@ -654,9 +654,9 @@ sparring room
 shooting range
 firing range
 target range
-obstacle course
+obstacle course|obby
 assault course
-parkour level
+parkour level|parkour
 free running level
 climbing wall
 rooftop chase
@@ -789,3 +789,9 @@ north pole level
 south pole level
 penguin level
 polar world
+Racing level|racing
+Backrooms|The Backrooms
+water level|underwater
+puzzle level|puzzle
+candy land|sweet world
+survival level|survival

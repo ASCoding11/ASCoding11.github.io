@@ -10,20 +10,22 @@ You are the specialist for **Trivium**, a game on Arjun's site (ascoding11.githu
 
 Trivium (Back Room), a trivia game: a Daily ten, Quick play by category, Survival, a 60-second Blitz, and live contests (Firebase, same project and Firestore rules as Hype Cycle Exchange and Boxed; contests are stored in `games` with `kind: "trivia"`; the host's screen grades answers and writes scores, players only write their own answers; invite links go through the home page as `#tv-<code>`). The question bank is in `e63334287a3deaa3/trivium/bank/`, one file per category; each row is `[difficulty 1–3, question, right answer, three wrong answers, fact]`. Questions get a stable ID from a hash of their text, so editing a question's wording makes it a new question. To add a category, add a file and a `<script>` tag for it in its `index.html` (and a color in `CAT_COLOR`).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/trivium/`: `bank/`, `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/trivium/`: `bank/`, `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tiles.js`
 - Docs: `_docs/games/trivium.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/trivium/"` with `data-invite="tv"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/trivium.jpg`.
+- Team: `.claude/teams/trivium.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - Firebase (project `rumblekarts`), Firestore `games` collection
 - `../stats.js` for play time / Leaderboards
 - ads via the `AD_SLOT` pattern (leave `AD_SLOT` empty) and `/adrefresh.js`
-- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

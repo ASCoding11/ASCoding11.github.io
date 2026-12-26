@@ -32,6 +32,7 @@ patch
 rookie of the year
 participation trophy
 most improved player
+world cup
 
 [gem]
 green jacket
@@ -44,7 +45,7 @@ letterman jacket
 [add]
 Olympic gold|Olympic gold medal
 Paralympic medal
-World Series trophy
+World Series trophy|World Series
 Championship ring|championship rings
 Super Bowl ring
 World Series ring
@@ -171,14 +172,14 @@ Golden Glove award
 Best Young Player Award
 FIFA Fair Play Trophy
 The Best FIFA Men's Player|FIFA World Player of the Year
-FIFA Puskas Award|Puskas Award
+FIFA Puskas Award|Puskas Award|Puskas
 Kopa Trophy
 Yashin Trophy
 Gerd Muller Trophy
 Ballon d'Or Feminin
 Golden Boy|Golden Boy Award
 European Golden Shoe|Golden Shoe
-Premier League trophy
+Premier League trophy|Premier League
 Premier League Golden Boot
 Premier League Golden Glove
 Premier League Player of the Month
@@ -188,7 +189,7 @@ FWA Footballer of the Year
 FA Cup
 League Cup|Carabao Cup|EFL Cup
 Community Shield|FA Community Shield
-Champions League trophy|UEFA Champions League|Big Ears
+Champions League trophy|UEFA Champions League|Big Ears|Champions League
 Europa League
 Conference League
 UEFA Super Cup
@@ -218,7 +219,7 @@ Hermann Trophy|MAC Hermann Trophy
 Treble
 Double
 Golden Boot award
-Wimbledon trophy|Gentlemen's Singles Trophy
+Wimbledon trophy|Gentlemen's Singles Trophy|Wimbledon
 Venus Rosewater Dish
 Norman Brookes Challenge Cup
 Daphne Akhurst Memorial Cup
@@ -388,10 +389,10 @@ Five-wicket haul|fifer
 Century
 Honours board
 Hat-trick ball
-Laureus World Sportsman of the Year|Laureus Award
+Laureus World Sportsman of the Year|Laureus Award|Laureus
 Laureus Sportswoman of the Year
 Laureus Team of the Year
-BBC Sports Personality of the Year
+BBC Sports Personality of the Year|Sports Personality of the Year|SPOTY
 Sports Illustrated Sportsperson of the Year
 AP Athlete of the Year
 AP Male Athlete of the Year
@@ -496,7 +497,7 @@ Rosette ribbon
 Prize ribbon
 Cup|loving cup
 Silver cup
-Silver plate|salver
+Silver plate|salver|plate
 Silver bowl
 Tankard
 Quaich
@@ -787,6 +788,9 @@ The International Aegis|Aegis of Champions
 Dota 2 Aegis
 CS major trophy
 Rolex Grand Slam
+Lonsdale Belt
+super bowl trophy|Super Bowl
+ashes urn|urn
 
 [drop]
 engraving

@@ -656,3 +656,5 @@ Blue mauve
 Indigo purple
 Indigo violet
 Navy purple
+Puce
+Blurple

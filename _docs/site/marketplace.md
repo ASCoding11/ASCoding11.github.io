@@ -3,7 +3,10 @@
 `marketplace/` · [All notes](../../README.md)
 
 `marketplace/` and `functions/_market.js` (with `functions/api/market/[action].js`): the Marketplace, a public page
-in the site's top bar where people sell second-hand things. Sellers post an item (title, asking price, category,
+where people sell second-hand things. It was in the site's top bar until 25 Dec 2026 (owner decision after a
+first-visit review: it comes out of the menu until it has real listings); now the home page's footer and the About
+page link to it, and its own page still shows it in the bar. To put it back, add the link after Engineering Projects
+in every page's `<nav class="nav">` and in `.claude/scripts/gen_play_pages.py`. Sellers post an item (title, asking price, category,
 condition, a rough area, up to three photos and private contact details); each buyer gets their own haggling thread
 with the seller (offer, counter, accept, decline, withdraw; offering the asking price is an instant deal), and the
 listing's card shows how many offers are open and the best one. When a price is agreed the listing is reserved
@@ -71,9 +74,19 @@ memory by each Cloudflare instance until `marketMeta/board` says a listing chang
 goes through `commit`, which updates it), so opening Browse costs one Firestore read instead of one per listing. After
 changing a listing by hand in the Firebase console, it can take ten minutes to show.
 
+**No street addresses** (25 Dec 2026, after a first-visit review found a listing showing a full address): "Roughly
+where" is meant to be a town, a neighbourhood or a school. `streetAddress` in `functions/_market.js` spots a house
+number followed by a street name ("12 Example St"); a new listing or an edit with one is refused, and a listing that
+is already up shows "Area hidden" to everyone but its seller (`roughArea`), on the list, on its own page and in My
+deals. Cross streets ("10th Ave and 25th St") and "5 min from Main St" pass. It only checks the area box, since a
+description can say things like "1 terabyte hard drive".
+
 Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
 screen, on computers too. A title gets two lines on a card in Browse and all of its lines in My deals. A new spot that
 shows something a person typed needs the same.
+
+While the listings load, `#view` is kept as tall as one row of them (`min-height:354px`), so the fold-outs under it
+don't jump down when they arrive. If a card gets taller or shorter, change that number to match.

@@ -168,6 +168,7 @@ test('emerald checkout: consumable, captains only while closed, price checked, s
   assert.equal(p['metadata[sku]'], 'emeralds_7'); assert.equal(p['metadata[uid]'], CAP); assert.equal(p['metadata[kind]'], 'emeralds');
   assert.equal(p['custom_text[submit][message]'], checkout.FINAL_TEXT, 'all sales are final, shown on Stripe before paying');
   assert.match(checkout.FINAL_TEXT, /^All sales are final\. No refunds\./); assert.ok(checkout.FINAL_TEXT.length <= 1200);
+  assert.ok(!('locale' in p), 'no language sent: Stripe follows the browser');
   assert.equal(p['consent_collection[terms_of_service]'], undefined, 'no consent_collection (needs dashboard setup)');
   assert.ok(p.success_url.endsWith('&session={CHECKOUT_SESSION_ID}')); assert.ok(p.success_url.includes('purchase=success'));
   W.st.prices.emeralds_80.unit_amount = 899;
@@ -177,6 +178,12 @@ test('emerald checkout: consumable, captains only while closed, price checked, s
   assert.equal((await call(checkout, 'POST', 'checkout', { as: CAP, body: { sku: 'emeralds_80', back } })).status, 409);
   CATALOG.PUBLIC = true;
   assert.equal((await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back } })).status, 200);
+  // The site in Spanish: Stripe's page is too. Any other language given is ignored.
+  await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back, lang: 'es' } });
+  const es = W.st.sessions.at(-1).params; assert.equal(es.locale, 'es-419'); assert.equal(es['custom_text[submit][message]'], checkout.FINAL_TEXT_ES);
+  assert.match(checkout.FINAL_TEXT_ES, /^Todas las ventas son definitivas\. No hay reembolsos\./);
+  await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back, lang: 'xx' } });
+  const xx = W.st.sessions.at(-1).params; assert.ok(!('locale' in xx)); assert.equal(xx['custom_text[submit][message]'], checkout.FINAL_TEXT);
   assert.equal((await call(checkout, 'POST', 'checkout', { body: { sku: 'emeralds_39', back } })).status, 401);
   assert.equal((await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back: 'https://evil.example/' } })).status, 400);
   CATALOG.PUBLIC = false;
@@ -686,8 +693,8 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/wallet.js', 'enabled: false,', 'enabled: true,'], ['e63334287a3deaa3/miles.js', "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1',", "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1', 'someoneElse12345',"],
     ['functions/_catalog.js', '"CHEST_PRICE": 71', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
     ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', rbx: 299", "name: 'Auto-Run', rbx: 199"],
-    ['e63334287a3deaa3/shop/catalog/quizstream.js', "game: 'quizstream', name: 'Quizstream'", "game: 'quizstream', live: true, name: 'Quizstream'"],
-    ['e63334287a3deaa3/shop/catalog/quizstream.js', 'livery: [0.49, 0.99, 1.49, 1.99, 2.99]', 'livery: [0.49, 0.99, 1.49, 1.99, 3.99]'],
+    ['e63334287a3deaa3/shop/catalog/wet-paint.js', "game: 'wet-paint', name: 'Wet Paint'", "game: 'wet-paint', live: true, name: 'Wet Paint'"],
+    ['e63334287a3deaa3/shop/catalog/glidepuck.js', 'puck: [0.49, 0.99, 1.49, 1.99, 2.99]', 'puck: [0.49, 0.99, 1.49, 1.99, 3.99]'],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
     ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],
@@ -1025,6 +1032,19 @@ test('attack: Google rotates its keys: a new kid is fetched again (at most once 
   assert.ok(await ask(await k1.token(ALICE)));
   resetKeyCache();
 });
+test('Google’s sign-in keys can’t be reached: checkout and what you own say try again, and nothing is started', async () => {
+  world(); CATALOG.PUBLIC = true; resetKeyCache();
+  const real = globalThis.fetch, h = { Authorization: 'Bearer ' + await keys.token(ALICE), Origin: 'https://ascoding11.com' };
+  globalThis.fetch = async () => { throw new TypeError('network down'); };
+  try {
+    for (const r of [await checkout.onRequestPost({ request: new Request('https://ascoding11.com/api/checkout', { method: 'POST', headers: h, body: JSON.stringify({ sku: 'emeralds_7', back: 'https://ascoding11.com/' }) }), env }),
+      await owned.onRequestGet({ request: new Request('https://ascoding11.com/api/owned', { headers: h }), env })]) {
+      assert.equal(r.status, 502); assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://ascoding11.com');
+      const d = await r.json(); assert.match(d.error, /check your sign-in/); assert.equal(d.reason, 'server');
+    }
+    assert.equal(W.st.sessions.length, 0);
+  } finally { globalThis.fetch = real; resetKeyCache(); CATALOG.PUBLIC = false; }
+});
 test('a renamed or removed item stays in the wallet (not silently dropped by the next purchase)', async () => {
   world(); CATALOG.PUBLIC = true;
   seed(ALICE, { balance: 500, owned: { 'retired-item': 5 } });
@@ -1040,15 +1060,15 @@ async function ownedOf(uids, extra) {
 }
 test('public owned list: wallet items, gifts and item-shop skus; captains own everything; nothing private; negative = nothing', async () => {
   world(); CATALOG.PUBLIC = true;
-  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1 } }); seed(BOB, {});
+  seed(ALICE, { balance: 1000, owned: { [ITEM_RARE]: 1, 'ty:heartwood:x2': 1 } }); seed(BOB, {});
   await call(gift, 'POST', 'wallet/gift', { as: ALICE, body: { what: DROP, to: BOB, note: 'secret note' } });
   const GOT = Object.keys(doc('wallets/' + BOB).owned)[0];
-  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5 } }), v: 1 });
+  W.fs.docs.set('entitlements/' + BOB, { fields: encFields({ items: { boostball_flame: 5, deepword_unlimited: 5 } }), v: 1 });
   const C = 'carolCCCCCCCCCCCCCCCCCCCCCC3';
   const r = await ownedOf([BOB, ALICE, CAP, C].join(','));
   assert.equal(r.status, 200);
-  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE]);
-  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase');
+  assert.deepEqual(r.data.players[ALICE], [ITEM_RARE], 'only what others can see: no tycoon perks');
+  assert.deepEqual(r.data.players[BOB], ['boostball_flame', GOT].sort(), 'a gift counts, and so does an item-shop purchase, but no pass');
   assert.equal(r.data.players[CAP], '*'); assert.deepEqual(r.data.players[C], []);
   assert.ok(r.data.give.length > 0 && r.data.give.every(id => CATALOG.ITEMS[id][3]));
   const text = JSON.stringify(r.data);

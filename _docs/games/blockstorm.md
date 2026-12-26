@@ -9,7 +9,8 @@ edge. Free-for-all (most kills when the clock runs out) or capture the flag (Blu
 captures). Everyone starts a match with the same Common guns and kills unlock the next rarity (`TIER_KILLS`: Rare at
 5, Epic 10, Legendary 20, Mythic 30); a storm core on the middle tower gives a full shield and +30% damage for 15 s.
 The Shop (all free, new guns every day from a seeded generator) and Loadouts are the original game's and are saved
-in this browser only (`blockstorm_profile`); they don't change the guns used in matches.
+in this browser only (`blockstorm_profile`); they don't change the guns used in matches. `mendProfile` checks the save as it is read: a part that
+can't be read goes back to how a new player has it and the rest stays (one bad part used to leave the menu empty).
 
 **What changed in the port:** the original's online play went through public MQTT relays (HiveMQ and EMQX, with
 mqtt.js from jsdelivr), a lobby hub and an "online now" list on those relays, and an owner account (a
@@ -95,7 +96,7 @@ shows under it). A gun skin changes only the body, grip and trim of the same gun
 own gun and on the gun others see. Hits never depend on what is drawn.  **Spanish** (lang.js): its words are in
 `blockstorm/es.js` (the menus are rebuilt as HTML and translated by lang.js as they appear); the flag and Storm Core
 lines the host sends to the room stay English on the wire and each page shows them in its own language, and gun,
-set, bot and loadout names stay as they are.
+set and bot names stay as they are. The four default loadout names (Starter, Loadout 2 to 4) are shown in Spanish by `loLabel()`, while the saved name stays in English and a name the player typed is never translated.
 
 **Phones (December 2026):** the sniper's black scope is drawn over the HUD, so while it's up `updateCrosshair()` puts
 `scoped` on `#hud` and the touch buttons, health bars and gun slots go on top of it (touch only). Under 480 px tall the

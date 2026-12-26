@@ -13,8 +13,7 @@ export default {
   playing: () => __dw.G.scene === 'dive' && __dw.D.on && !__dw.G.paused,
   now: () => [__dw.D.i, __dw.D.total, document.querySelector('#airN').textContent],
   play: async t => { for (const place of [1, 4]) { await answer(t, place); await next(t); } },
-  noPause: ['phone'],                        // only Esc opens it: see the bug list
-  pause: async t => { t.air = +await t.text('#airN'); await t.key('Escape'); }, paused: () => __dw.G.paused,
+  pause: async t => { t.air = +await t.text('#airN'); await t.press('#pauseBtn'); }, paused: () => __dw.G.paused,
   resume: async t => { await t.run(4000); await t.press('#resume'); await t.run(50); const n = +await t.text('#airN'); t.check(n >= t.air - 1, `the air went on during the pause, from ${t.air} to ${n} seconds`); },
   more: async t => { await answer(t, 11); await next(t); },
   restart: async t => { await rest(t, 1); await t.fits('results'); await t.press('#rAgain'); await asked(t); },
@@ -46,6 +45,37 @@ export default {
       await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a country in Africa'); }); await next(t); await asked(t);
       await send(t, 'Nigerja'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“Nigerja” was refused'); t.same(await t.text('#rAns'), 'Nigeria', 'what “Nigerja” was read as'); t.check(await t.eval(() => __dw.D.pts[1]) >= 10, 'it gave no points');
     },
+    'a past dive asks that day’s questions and counts for nothing, and a missed day ends the streak': { spec: { flags: { 'deepword:days': '{"20261216":900,"20261217":600,"20261219":300}', 'deepword:best': '900', 'deepword:dives': '3' } }, test: async t => {
+      const menu = async () => [await t.text('#mStreak'), await t.text('#mBest'), await t.text('#mDives'), await t.text('#daily')], kept = () => t.eval(() => ['days', 'best', 'dives', 'last', 'today'].map(k => localStorage.getItem('deepword:' + k)));
+      const was = await menu(), had = await kept(); t.same(was, ['1', '900 m', '3', 'Daily Dive'], 'the menu, with the 18th missed'); await t.press('#pastBox summary'); await t.press('#pastList li:nth-child(1) button'); await asked(t);
+      t.same(await t.eval(() => __dw.D.picks), await t.eval(() => __dw.picksFor('20261219')), 'the questions of yesterday’s dive'); t.check(await t.eval(() => __dw.D.picks.join() !== __dw.picksFor('20261220').join()), 'yesterday’s dive asks today’s questions'); await rest(t, 1);
+      t.same([await t.text('#rDepth'), await t.text('#rStreak'), await t.text('#rBest')], ['1,200 m', '1', '900 m'], 'depth, streak and best on the results'); t.same(await kept(), had, 'what is saved after it'); await t.press('#rMenu'); await t.run(200); t.same(await menu(), was, 'the menu after it');
+    } },
+    'a practice topic asks only that topic, eight different questions, and the next dive too': async t => {
+      const asks = () => t.eval(() => { const l = __dw.D.picks.map(i => __dw.P[i]); return [l.length, new Set(l).size, [...new Set(l.map(p => p.cat))].sort().join()]; }); await t.press('#practice'); await asked(t); t.same((await asks())[2].split(',').length, 8, 'topics in a dive on any topic'); await t.press('#quit');
+      await t.page.selectOption('#pTopic', 'animals'); await t.press('#practice'); await asked(t); t.same([await asks(), await t.text('#pcat')], [[8, 8, 'animals'], 'Animals'], 'the questions, how many different ones, their topics, and the topic on the card'); await answer(t, 1); await t.eval(() => { __dw.D.i = 6; }); await next(t); await rest(t, 1); await t.press('#rAgain'); await asked(t); t.same(await asks(), [8, 8, 'animals'], 'the same of the next dive');
+    },
+    'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does': async t => {
+      const air = async () => +await t.text('#airN'), held = async (why, go) => { const a = await air(); await go(); t.check(await t.eval(() => __dw.G.paused), `${why} does not pause`); await t.press('#resume'); await t.run(50); const b = await air(); t.check(b >= a - 1, `${why}: the air went from ${a} to ${b}`); };
+      const leave = async () => { await t.eval(() => __clk.away(true)); await t.run(20000); await t.eval(() => __clk.away(false)); await t.run(300); };
+      await t.press('#practice'); await asked(t); await held('the Pause button', async () => { await t.press('#pauseBtn'); await t.run(9000); }); if (!t.touch) await held('Esc', async () => { await t.key('Escape'); await t.run(9000); }); await held('leaving the app', leave);
+      await t.press('#helpBtn'); await held('leaving the app with How to play open', leave); t.same([await t.seen('#help'), await t.seen('#helpBtn')], [false, true], 'How to play and its button after that');
+      await answer(t, 1); await leave(); t.check(await t.eval(() => !__dw.G.paused && __dw.D.state === 'reveal'), 'leaving with the answer up pauses, though no air is used');
+      await t.press('#quit'); await t.press('#daily'); await asked(t); t.check(!await t.seen('#pauseBtn'), 'the Daily has a Pause button'); await t.eval(() => __clk.away(true)); await t.run(5000); await t.eval(() => __clk.away(false)); await t.run(300); t.check(await t.eval(() => !__dw.G.paused), 'the Daily paused');
+    },
+    'a near miss offers what you may have meant, and pressing it gives the full points': async t => {
+      await t.press('#practice'); await answer(t, 1); await t.eval(() => { const d = __dw, i = d.P.findIndex(p => p.q === 'Name a country in Africa'); d.D.picks[1] = d.D.picks[2] = i; }); await next(t); await asked(t); await send(t, 'Lesotho'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“Lesotho” was not taken'); const full = await t.eval(() => __dw.D.pts[1]); t.check(full > 10, `“Lesotho” is worth ${full}`); await next(t); await asked(t);
+      await send(t, 'Resotho'); await t.run(1500); t.same([await t.eval(() => [__dw.D.state, __dw.D.ans.length]), await t.text('#ansHint .sugg')], [['typing', 2], 'Lesotho'], 'after “Resotho”: still asking, two answers given, and the button'); await t.press('#ansHint .sugg'); await t.needs(() => __dw.D.state === 'reveal', 3000, 'pressing what you meant does nothing'); t.same([await t.text('#rAns'), await t.eval(() => __dw.D.pts[2])], ['Lesotho', full], 'the answer and its points');
+    },
+    'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins': async t => {
+      // the waits between rounds and the rounds nobody answers, cut short
+      const hurry = async (ph, words) => { await t.needs(ph => { const { B } = __dw; if (B.ph !== ph && B.rs) B.rs.dur = Math.min(B.rs.dur, 300); return B.ph === ph; }, 9000, words, ph); }, judged = async () => { await hurry('reveal', 'the round was never judged'); return t.eval(() => [__dw.B.rs.pl.map(u => __dw.B.rs.pf[u] || 0).sort().join(''), document.querySelector('#bAlive').textContent]); };
+      const quiet = async puffs => { await hurry('round', 'no question came'); await t.eval(puffs => { const { B } = __dw; for (const u in B.bots) B.bots[u] = { a: '', t: 0, done: true }; if (puffs) for (const u of B.rs.pl) B.rs.pf[u] = puffs; }, puffs); };
+      await t.page.fill('#name', 'Wren'); await t.page.fill('#room', 'solo'); await t.press('#joinRoom'); await t.needs(() => __dw.G.scene === 'lobby' && __dw.B.host, 12000, 'could not get into a room of your own'); await t.press('#startBrawl'); await quiet(); t.same(await judged(), ['1111', '4 swimming'], 'the puffs of all four, and how many are left, after a round nobody answers');
+      await quiet(2); t.same(await judged(), ['2222', '4 swimming'], 'the same when all four would pop at once'); await quiet();
+      await send(t, await t.eval(() => __dw.entriesOf(__dw.makePrompt(__dw.B.rs.pr))[0].raw), '#bAns', '#bSend'); t.same(await judged(), ['2333', '1 swimming'], 'the same when only you answer'); await hurry('over', 'one is left and the match goes on'); t.same([await t.text('#oTitle'), await t.text('#oList li:first-child .a'), await t.eval(() => document.querySelectorAll('#oList li').length)], ['You win!', 'Wren', 4], 'the results: title, first name, how many');
+      await t.press('#rematch'); await quiet(); t.same(await t.eval(() => [__dw.B.rs.rn, __dw.B.rs.pl.length, __dw.B.rs.out.length, Object.keys(__dw.B.rs.pf).length]), [1, 4, 0, 0], 'the rematch: round, players, popped, puffed');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dw.G.scene === 'lobby', 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -66,7 +96,20 @@ export default {
     { name: 'the air never runs out', find: 'if(left<=0)submitDive(true);', put: '', test: 'a wrong answer costs nothing, no answer in 30 seconds scores nothing' },
     { name: 'spelling has to be perfect', find: 'function guess(', put: 'function guess(){return null}function guess0(', test: 'a small slip in a well-known answer still counts' },
     { name: 'the same answer counts twice', find: "if(first[e.n]){res[s.u]={a:e.raw,w:'dup'};continue}", put: '', test: 'online' },
+    { name: 'a past dive counts as today’s', find: 'if(D.daily){\n    const days=', put: 'if(true){\n    const days=', test: 'a past dive asks that day’s questions and counts for nothing, and a missed day ends the streak' },
+    { name: 'a missed day keeps the streak', find: 'while(days[dayKey(d)]){n++;', put: 'while(n<Object.keys(days).length){n++;', test: 'a past dive asks that day’s questions and counts for nothing, and a missed day ends the streak' },
+    { name: 'a past dive asks today’s questions', find: 'opts.day?picksFor(opts.day)', put: 'opts.day?picksFor(day)', test: 'a past dive asks that day’s questions and counts for nothing, and a missed day ends the streak' },
+    { name: 'the next dive forgets the topic', find: 'startDive(false,{cat:D.cat})', put: 'startDive(false)', test: 'a practice topic asks only that topic, eight different questions, and the next dive too' },
+    { name: 'the topic is not asked for', find: "startDive(false,{cat:$('pTopic').value})", put: 'startDive(false)', test: 'a practice topic asks only that topic, eight different questions, and the next dive too' },
+    { name: 'a suggestion you press is only typed in', find: "$('ans').value=e.raw;submitDive(false,e)", put: "$('ans').value=e.raw", test: 'a near miss offers what you may have meant, and pressing it gives the full points' },
+    { name: 'everyone can pop at once', find: 'if(popped.length===alive.length&&alive.length>1)', put: 'if(false)', test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
+    { name: 'silence costs nothing', find: "if(res[u].w!=='ok'){pf[u]", put: "if(res[u].w!=='ok'&&res[u].w!=='none'){pf[u]", test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
     { name: 'the dive in progress is not kept', find: "if(D.daily)store.set('today',", put: "if(D.daily)store.set('todayy'," },
     { name: 'the pause does not stop the air', find: 'D.deadline=performance.now()+D.left;', put: '' },
+    { name: 'the Pause button does nothing', find: "$('pauseBtn').addEventListener('click',pauseDive);", put: '', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+    { name: 'the Daily gets a Pause button', find: "name!=='dive'||G.mode!=='practice';", put: "name!=='dive';", test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+    { name: 'leaving the app is no pause', find: "document.addEventListener('visibilitychange',pauseAway);", put: '', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+    { name: 'leaving with How to play open loses its button', find: "if(!$('help').hidden)closeHelp();pauseDive()", put: 'pauseDive()', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+    { name: 'leaving pauses with the answer up', find: "||D.state==='reveal')return;", put: ')return;', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
   ],
 };

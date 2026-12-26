@@ -172,8 +172,6 @@ sheepshead
 stargazer
 psychedelic frogfish
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Blue rock whiting
@@ -190,6 +188,9 @@ Flying gurnard
 beluga sturgeon|great sturgeon|giant sturgeon|european sturgeon
 Pink snapper
 Atlantic spadefish|spadefish
+clownfish|nemo
+stingray|ray
+pleco|plec
 
 [drop]
 # Spellings prompts.js hung on the wrong fish (each let a different fish in under an everyday name).
@@ -231,5 +232,3 @@ brown moray eel|greek
 tomtate|seize
 tomtate|caesar
 black triggerfish|niger head
-
-[show]

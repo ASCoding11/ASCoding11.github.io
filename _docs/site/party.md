@@ -9,7 +9,7 @@ member's browser opens that game in a new room (`#<prefix>-p<6 random characters
 Boostball, Slither Snake, Slipstream, Sky Duel, Blockstorm, Tumble Trials, Battle Royale's modes, Deepword and
 Puffer Party add no bots there (each game's `isPartyRoom`/`partyRoom`), so keep that pattern if you change
 `playTogether` or `rand`. Back returns everyone to the party. Party invite links are `/#pt-<code>`: the home page
-holds them until the Back Room code is entered, then joins the party instead of opening a game. Works on the phone
+opens the Back Room straight away and joins the party instead of opening a game. Works on the phone
 version too (`m/index.html` loads `party.js`, lends it its `openGame`, and sends `#pt-` invites to the party instead
 of Rumble Karts), and both after the home-page reveal (the home page's `reveal()` loads `party.js` from the Back
 Room folder and lends it `openGame` through `window.BackRoom`) and on the Back Room page opened directly (a
@@ -57,8 +57,8 @@ list). Supported games (December 2026: every game on the Back Room page): the on
 (Shell Crackers, Rumble Karts, Slipstream, Boostball (6 max), Slither Snake, Showdown, Backrooms 1v1–4v4,
 Chromaflage, Spire, Turbo Trail, Escapade, Updraft, Props vs Hunters, Tumble Trials, Battle Royale, Blockstorm,
 Tower Defense, Bed Battles, Dark Splash, Sky Duel, Lokop, Deepword, Puffer Party, Putt Putt, Smash Dudes, the
-two-player duels, Scribble Live and Golf Tour; Golf Tour's join button is `#onGo`, given in `ids`). Quizstream and
-Trivium get their room code from the host's screen, so they're `host: 1` rows: Play together opens the game for
+two-player duels, Scribble Live and Golf Tour; Golf Tour's join button is `#onGo`, given in `ids`). Trivium
+gets its room code from the host's screen, so it's a `host: 1` row: Play together opens the game for
 everyone and one of them hosts and shares the code in Party chat. Every other game (the solo games and the daily
 puzzles) is a `solo: 1` row: Play together just opens it for everyone, each playing their own, with no room, no name
 filled in and no Online "join my game" advert (`Party.games`, which social.js and playingnow.js read for rooms,

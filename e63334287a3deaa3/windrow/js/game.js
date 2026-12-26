@@ -52,17 +52,26 @@
   // a story played for the first time starts from its plan's `start` (merged into a fresh save)
   var START0 = { up: { rake: 1, rakePush: 1 }, tool: 1, seen: { grab: 1, bin: 1, chute: 1, shop: 1 } };
   function applyStart(s) { var st0 = PLAN.start || START0; for (var k2 in st0) { var v = st0[k2]; if (v && typeof v === 'object' && !Array.isArray(v) && s[k2] && typeof s[k2] === 'object') { for (var k3 in v) s[k2][k3] = v[k3]; } else s[k2] = v; } }
+  /* A damaged save: a part that is missing or is not the kind of thing it should be (a word where a number goes, a list
+     where named parts go) starts again as in a fresh save, and everything else is kept. */
+  function kind(a, b) { return a === null || (typeof a === 'number' ? typeof b === 'number' && b >= 0 && isFinite(b) : typeof a === typeof b && b !== null && Array.isArray(a) === Array.isArray(b)); }
+  function take(to, from) { for (var k0 in to) if (from[k0] != null && kind(to[k0], from[k0])) to[k0] = from[k0]; }
+  function numbers(list, start) { for (var i0 = 0; i0 < A.length; i0++) if (!kind(0, list[i0])) list[i0] = start[i0]; return list; }
+  function level(id, v, start) { var u0 = upById(id); return kind(0, v) ? Math.min(Math.floor(v), u0 ? u0.costs.length : 1) : start; }
   var state = fresh();
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 1) { var f = fresh(); for (var k in f) if (raw[k] != null) state[k] = raw[k];
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 1) { var f = fresh(), k; if (STORY !== 'main') applyStart(f); for (k in state) if (!kind(state[k], raw[k])) state[k] = f[k]; else if (raw[k] != null) state[k] = raw[k];
     // nobody loses an ability: a rake bought before push was split off could push
     if (raw.up && raw.up.rakePush == null && raw.up.rake) state.up.rakePush = 1;
-    for (k in f.up) if (state.up[k] == null) state.up[k] = 0; for (k in f.set) if (state.set[k] == null) state.set[k] = f.set[k]; } } catch (e) {}
+    for (k in f.up) state.up[k] = level(k, state.up[k], f.up[k]); for (k in f.set) if (state.set[k] == null || !kind(f.set[k], state.set[k])) state.set[k] = f.set[k];
+    if (state.pos && !(typeof state.pos.x === 'number' && typeof state.pos.z === 'number' && typeof state.pos.yaw === 'number')) state.pos = null;
+    if (!Array.isArray(state.leaves)) state.leaves = null; } } catch (e) {}
   // a story never played before: its start, and the settings the player already chose in the Walled Gardens
-  if (STORY !== 'main' && !(raw && raw.v === 1)) { applyStart(state); try { var mainSave = JSON.parse(localStorage.getItem(WR.saveKey('main')) || 'null'); if (mainSave && mainSave.set) for (k in state.set) if (mainSave.set[k] != null) state.set[k] = mainSave.set[k]; } catch (e) {} }
+  if (STORY !== 'main' && !(raw && raw.v === 1)) { applyStart(state); try { var mainSave = JSON.parse(localStorage.getItem(WR.saveKey('main')) || 'null'); if (mainSave && mainSave.set) take(state.set, mainSave.set); } catch (e) {} }
+  if (!WR.QUALITY[state.set.q]) state.set.q = null;
   // a save from before the Front Yard existed has five gardens: it keeps them as they were and gets the yard, open, as a sixth
-  ['unlocked', 'done', 'bagUnits', 'gone'].forEach(function (key) { if (!Array.isArray(state[key])) state[key] = fresh()[key]; while (state[key].length < A.length) state[key].push(key === 'unlocked' && A[state[key].length].open ? 1 : 0); });
-  if (STORY !== 'main') { if (!state.story || typeof state.story !== 'object') state.story = {}; if (!Array.isArray(state.nets)) state.nets = [];
-    WR.CHUTES.forEach(function (c, i) { if (c.kind === 'net' && !state.nets[i]) state.nets[i] = { n: 0, u: zeros() }; if (state.nets[i] && state.nets[i].u) while (state.nets[i].u.length < A.length) state.nets[i].u.push(0); }); }
+  ['unlocked', 'done', 'bagUnits', 'gone'].forEach(function (key) { numbers(state[key], fresh()[key]); });
+  if (STORY !== 'main') WR.CHUTES.forEach(function (c, i) { var nt = state.nets[i]; if (c.kind !== 'net') { state.nets[i] = null; return; }
+    if (!nt || !kind(0, nt.n) || !Array.isArray(nt.u)) state.nets[i] = { n: 0, u: zeros() }; else numbers(nt.u, zeros()); });
   /* Steady hands (the upgrade id `hold`: keep grabbing while the button is held) was taken out, so every handful is its
      own click or tap. Whoever had it gets its 120 acorns back, once; `up.hold` stays in the save, always 0. */
   var holdBack = 0; if (state.up.hold) { holdBack = 120; state.acorns += holdBack; state.up.hold = 0; }
@@ -81,6 +90,8 @@
 
   /* ---------- scene ---------- */
   var canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+  // asking whether each shader built waits for the graphics driver: only worth it while working on the game
+  renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   renderer.autoClear = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // colours are authored as screen colours and lit in linear light; bright things roll off instead of clipping
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = PLAN.look.exposure;
@@ -106,9 +117,9 @@
   if (state.pos && !WR.solidAt(state.pos.x, state.pos.z)) { p.x = state.pos.x; p.z = state.pos.z; p.yaw = state.pos.yaw || 0; }
   function resize() { var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = vm.cam.aspect = w / h; camera.fov = w < h ? 84 : 72; camera.updateProjectionMatrix(); vm.cam.updateProjectionMatrix(); needRender = true; }
   var needRender = true;
-  function onGone(ar, w, how, idx) {
+  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is on the heap by the glove now, on its way to the sack)
     dirty = true;
-    if (how === 'bag') { state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
+    if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx), leaves.X.px[idx], leaves.X.py[idx], leaves.X.pz[idx]); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }
     else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3 && c) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
@@ -130,7 +141,7 @@
     toast: function (html, big, secs) { toast(html, big, secs); }, say: function (text, secs) { say(text, secs); }, pay: function (units, mult) { return pay(units, mult || 1); },
     isOpen: function (i) { return isOpen(i); }, save: function () { save(); }, changed: function () { dirty = true; }, refresh: function () { hudStatic(); hudT = 0; },
     // how many leaves of the area you are in still fit in the sack
-    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill) / leaves.fill[curArea] + 1e-6)); },
+    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill - leaves.coming()) / leaves.fill[curArea] + 1e-6)); },
     // open an area for free, as clearing the area with `opens` does
     open: function (ai) { openFree(ai, false); },
     // change the light: as world.setLook (sun, hemi, ambient, fog, sky, far) plus exposure
@@ -295,7 +306,7 @@
   function nextTool(d) { for (var i = 1; i <= NT; i++) { var t = (tool + d * i + NT * 3) % NT; if (owns(t)) { setTool(t); return; } } }
   // the story's tools: their models (in front of the camera, or out in the garden), shown while they are in hand
   XT.forEach(function (t) { t.view = t.model ? t.model(WR.vmKit, vm, scene) : null; if (t.view) { if (!t.view.parent) vm.scene.add(t.view); t.view.visible = false; } });
-  if (tool >= NT || (tool >= 3 && !owns(tool))) tool = state.tool = 0;
+  if (!owns(tool)) tool = state.tool = 0;
   // their tool-bar slots (4 and 5): the plan's name and, if it has one, its icon (the inside of a 24 by 24 svg)
   function slotLabels() { XT.forEach(function (t, k) { var b = document.querySelector('.slot[data-tool="' + (3 + k) + '"]'); if (!b) return; b.querySelector('span').textContent = T(t.name); if (t.icon) b.querySelector('svg').innerHTML = t.icon; }); }
   slotLabels();
@@ -322,7 +333,7 @@
       if (fwd.y < -0.05) d = Math.min(maxD, Math.max(0.45, (p.y + p.eye) / -fwd.y * Math.hypot(fwd.x, fwd.z)));
       var tx = p.x + fx2 * d, tz = p.z + fz2 * d;
       vm.ring.visible = true; vm.ring.position.set(tx, 0.04, tz); vm.setRing(reach);
-      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill) / per + 1e-6);
+      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill - leaves.coming()) / per + 1e-6);
       grabT -= dt;
       if (grabQ && grabT <= 0) {
         grabQ = false; grabT = GRAB_GAP;
@@ -333,14 +344,15 @@
           // the circle always takes at least the one leaf nearest its middle, so the very first grab is never empty-handed
           var last = leaves.alive[curArea] <= 24, took = leaves.scoop(tx, tz, reach, Math.min(room, 400), p.x, p.z, last);
           if (!took) took = leaves.scoop(tx, tz, 0.45, 1, p.x, p.z, last);
-          if (took) { handAnim = 1; Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
+          if (took) { handAnim = 1; vm.grab.start(took);
+            // crumbs and dust jump where the leaves were
+            for (var cq2 = 0, cn = Math.min(6, 1 + took / 6); cq2 < cn; cq2++) fx.spawn(tx + (Math.random() - .5) * reach * 1.2, .06, tz + (Math.random() - .5) * reach * 1.2, (Math.random() - .5) * .9, .7 + Math.random() * .8, (Math.random() - .5) * .9, .5, A[curArea].pal[(Math.random() * 5) | 0], .07, 0.02);
+            Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
           else Au.miss();
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      var sw = 0;
-      vm.rh.position.set(0.17 - handAnim * 0.04, -0.19 - (using ? 0.04 : 0) + sw * 0.025 + (raise - 1) * 0.3, -0.5 - (using ? 0.08 : 0) - sw * 0.04);
-      vm.sack.position.y = -0.4 + handAnim * 0.025 + (raise - 1) * 0.3;
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, reach, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground
@@ -379,7 +391,7 @@
       vm.blower.position.set(0.2 + Math.sin(toolT * 47) * 0.004 * blowAnim, -0.27 + (raise - 1) * 0.3 + Math.sin(toolT * 61) * 0.004 * blowAnim, -0.52 + blowAnim * 0.02);
     }
     if (tool !== 2) vm.wind(dt, false);
-    vm.hands.position.y = tool === 0 ? Math.sin(p.bob) * 0.008 : 0;
+    if (tool !== 0) { if (vm.grab.target.on) vm.grab.clear(); vm.hands.position.y = 0; }
   }
   var raked = 0, strokeHits = 0, grabQ = false, grabT = 0;
   function flipRake() {
@@ -450,7 +462,7 @@
     state.bagFill = 0; bagDirty = true; var amt = pay(units, full ? 1.2 : 1); Au.bin(); Au.coin();
     toast(T('+{n} acorns', { n: Math.round(amt) }) + (full ? ' · ' + T('full sack bonus') : ''));
     state.seen.bin = 1; hudStatic(); hudT = 0;
-    vm.refresh(); checkDone(); save();
+    vm.refresh(true); checkDone(); save();
   }
   function unlock(ai) {
     var a = A[ai]; if (state.unlocked[ai] || state.acorns < a.cost) { Au.no(); return false; }
@@ -598,7 +610,7 @@
     showOv(); Au.click(); if (!ov.length) resume();
   }
   function pause() { if (!playing()) return; open('pause'); }
-  function resume() { ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
+  function resume() { WR.fillHands(); ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
     if (holdBack) { toast(T('Steady hands is gone: every handful is one click or tap now.') + '<small>' + T('You get its {n} acorns back.', { n: holdBack }) + '</small>', true, 7); holdBack = 0; } }
   $('playBtn').addEventListener('click', function () { world.refreshSigns(openView()); resume(); });
   $('resumeBtn').addEventListener('click', function () { closeTop(); });
@@ -764,7 +776,7 @@
   }
 
   /* ---------- the frame ---------- */
-  var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
+  var resHeld = false, last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
   function update(dt) {
     if (autoDrive) { p.yaw += dt * 0.9; keys.add('KeyW'); mouseUse = true; }
@@ -773,7 +785,7 @@
     if (PLAN.tick) PLAN.tick(dt, ctx);
     keeper(dt);
     holdPrompt(dt);
-    leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
+    leaves.step(dt, bagPos, vm.grab.target); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });
     Au.frame(dt, leaves.moved, scraping, blowing, state.up.power);
     state.secs += dt; saveT += dt; if (dirty && saveT > 8) save();
@@ -786,14 +798,19 @@
   }
   function frame(now) {
     requestAnimationFrame(frame); PAD.poll();
-    var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
+    var ms = now - last, full = Math.min(0.15, ms / 1000), parts = Math.ceil(full / 0.05 - 1e-6), dt = Math.min(0.05, full); last = now; frameN++;
+    // a menu draws nothing, which autores.js would read as a fast computer: it is told not to judge those frames
+    var still = inGame && !playing(); if (window.AutoRes && still !== resHeld) { resHeld = still; AutoRes.hold(still); }
     if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (WR.onFrame) WR.onFrame(dt);   // looks that move (locker.js)
     if (playing()) {
-      update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
+      // under 20 pictures a second the game is stepped two or three times a picture (never more than 0.05 s at once),
+      // so it runs at the same speed as on a quick computer; below about 7 a second it does slow down
+      for (var s = 0, sdt = full / parts; s < parts && playing(); s++) { update(sdt); if (PLAN.animate) PLAN.animate(sdt, ctx); }
+      draw();
       avgMs += (ms - avgMs) * 0.03;
       // still slow after the resolution has already dropped, and the player never chose: use fewer leaves
-      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += dt; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
+      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += full; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
     } else if (!inGame) {
       if (frameN % 2 === 0) { var tc = PLAN.titleCam;
         if (typeof tc === 'function') tc(now, camera); else { var a = now * tc.speed; camera.position.set(tc.x + Math.sin(a) * tc.sx, tc.y, tc.z + Math.cos(a) * tc.sz); camera.lookAt(tc.at[0], tc.at[1], tc.at[2]); }
@@ -814,7 +831,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
   // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
   var t0 = performance.now();
-  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); setTimeout(gloves, 60); } })();
+  // then the gloves, one shape at a time (hands.js)
+  function gloves() { if (WR.fillHands(true)) setTimeout(gloves, 30); }
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },

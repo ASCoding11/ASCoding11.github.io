@@ -8,13 +8,16 @@ You are the specialist for **Poopdle**, a game on Arjun's site (ascoding11.githu
 
 ## What it is
 
-Poopdle (Back Room, Nico's idea; archived on 10 Dec 2026 and brought back, cleaned up, on 15 Dec 2026), a daily word ladder like Weaver: change one letter at a time from the day's start word to POOP, every step a real word. **`words.js`** has 3,074 four-letter words: 1,873 everyday words (start words and hint words) and 1,201 rarer ones that are accepted too. Built once from sindresorhus/word-list and pyspellchecker's English list (both MIT), ordered by wordfreq frequency, then checked by hand: no names, abbreviations, swearing, slurs or grown-up words.
+Poopdle (Back Room, Nico's idea; archived on 10 Dec 2026 and brought back, cleaned up, on 15 Dec 2026), a daily word ladder like Weaver: change one letter at a time from the day's start word to POOP, every step a real word.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/poopdle/`: `es.js`, `index.html`, `ladder.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `words.js`
+- Folder: `e63334287a3deaa3/poopdle/`: `es.js`, `index.html`, `ladder.js`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `words.js`
 - Docs: `_docs/games/poopdle.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/poopdle.jpg`.
+- Team: `.claude/teams/poopdle.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

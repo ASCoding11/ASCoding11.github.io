@@ -70,3 +70,9 @@ Aisle button through `BackRoomAisles.inviteBtn`), `index.html` (home page: loads
 sessionStorage `aisle:inv` until the Back Room opens), `m/index.html` (same for the phone page),
 `e63334287a3deaa3/index.html` (a `<script defer>`) and the admin page (the tab, loading `captains.js` and
 `aisles.js` with `data-admin`).
+
+**Spanish.** Every line a player can read on these screens has its Spanish in one list near the top of `aisles.js`
+(`es()`, added to `lang.js`). New or changed text needs its own line there; `_tests/aisles-spanish.test.js` fails when one
+is missing. Colours and emblems carry their Spanish name as the last item in `COLS` and `EMB`; an Aisle saves only the
+position in those lists, so never reorder them. An open Aisles window is drawn again when the language changes. The admin
+table stays in English, and "Aisle" stays "Aisle" in Spanish.

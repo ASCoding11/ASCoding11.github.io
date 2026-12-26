@@ -250,8 +250,6 @@ cinema paradiso
 my neighbor totoro
 dangal
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 Baby Geniuses
@@ -681,7 +679,7 @@ Boyz n the Hood
 Brazil
 Breaking Away
 Bridesmaids
-Bridget Jones's Diary
+Bridget Jones's Diary|bridget jones
 Bridget Jones The Edge of Reason
 Bugsy
 Bull Durham
@@ -3123,3 +3121,6 @@ Kalki 2898 AD
 1000 Miles from Home
 1992
 2073
+Trainspotting
+Fahrenheit 451
+The Number 23

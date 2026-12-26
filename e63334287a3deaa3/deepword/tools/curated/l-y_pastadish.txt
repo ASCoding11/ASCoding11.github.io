@@ -115,7 +115,7 @@ Canned ravioli
 Canned spaghetti
 Spaghetti hoops
 Alphabetti spaghetti
-Pasta n Sauce
+Pasta n Sauce|pasta and sauce
 Ramen mac and cheese
 Buffalo mac and cheese
 Bacon mac and cheese
@@ -649,7 +649,7 @@ Lentil bolognese
 Vegetarian bolognese
 Turkey bolognese
 Chicken bolognese
-Spaghetti with marinara and meatballs
+Spaghetti with marinara and meatballs|meatballs and spaghetti
 Spaghetti alla Vesuviana
 Pasta alla Vesuviana
 Pasta Vesuvio
@@ -686,6 +686,8 @@ Slow cooker lasagna
 Instant Pot pasta
 One pan pasta
 Pasta e piselli napoletana
+spaghetti alle vongole|vongole
+Pasta al pomodoro|pomodoro
 
 [drop]
 spatini sauce

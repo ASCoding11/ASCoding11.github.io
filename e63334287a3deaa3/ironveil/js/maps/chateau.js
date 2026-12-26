@@ -259,13 +259,13 @@
 
   let godByMe = false, rumbleT = 0;      // not part of the saved state
   MO.missions.register({
+    figures: ['c'],      // (Marcel, in the film that opens it: main.js)
     id: 'chateau', num: 7, seed: 8123, title: 'The Château', place: 'Normandy, 13 June 1944', stamp: 'Château de Mérival, Normandy. 13 June 1944, 01:50',
     line: 'Raid their corps headquarters in a château behind the line: blow the general\'s safe, take the plans, silence their radio and get out.',
     mood: 'moon', edge: 74, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[9, 1.9, 8, -1, 4.2, -14], [-28, 1.8, -52, -6, 3.5, -30], [30.5, 1.8, -15.5, 44, 2.6, -27]],
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
-    via: [[-34, -64], [-17, -31.5], [-17, -27.5], [0, -12.5], [0, -21], [21.5, -20], [28, -20], [49, -20], [58, -20], [0, 62]],
     mapNotes: [[-6, -22, 'House'], [16, -21, 'Study'], [37, -5, 'Signals office'], [38, -17.2, 'Stable yard'], [-34, -66, 'Breach'], [58.5, -24.5, 'Back gate'], [0, 4, 'Forecourt'], [37, 37, 'Huts'], [-40, 6, 'Garden'], [-14, -48, 'Lawn']],
     build: (b, L, rnd) => {
       const HX = [-19.4, -12.65, -12.35, -5.65, -5.35, 5.35, 5.65, 12.35, 12.65, 19.4];      // the rooms' inner faces, west to east

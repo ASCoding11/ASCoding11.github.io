@@ -52,14 +52,16 @@ at the top, so you always see your character.
   beards, hats, plaid shirts, aprons, capes; a person is one draw: the limbs are
   bones and the shapes on them are joined into one skinned mesh, `whole`; people made of the same pieces share it and only
   the colours are their own, so call `M.refold(p)` when one goes; your own axe head stays apart for the gold axe), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
-  planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced),
+  planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced;
+  all forklifts share one set of shapes, `FORK`, so never drop one),
   `house.js` (the treehouse's rules, no DOM, loads in node), `treehouse.js` (the old maple and the drawing of every
   piece, `M.house`), `boat.js` (the river boat's rules, no DOM, loads in node), `river.js` (the giant trees' and the
   log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
   them plainer shapes, `world.js` (the scene, the ground of each area: an 8 m tile painted once by `groundMat`, soft patches with blades of grass, snow or
-  small stones; rimmed paths with round ends, all in two draws; flowers in drifts, `BLOOMS`, never on a path or a pad;
+  small stones; each area also has a `rim-<id>` mesh, its own picture fading out 1.2 to 3.4 m over the neighbours (`rimShape`), and lies 3 mm lower than the area before it so corners stack cleanly; none on the south side, where the stream is, and none on low quality;
+  rimmed paths with round ends, all in two draws; flowers in drifts, `BLOOMS`, never on a path or a pad;
   the group plazas
   and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
   for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
@@ -69,7 +71,8 @@ at the top, so you always see your character.
   played through the shared mixer, `T.mix` in `_docs/site/tycoon.md`: the crew's chops are quieter the faster they come) and
   `game.js` (input, HUD, labels, bubbles, toasts, cards, saving, shop and ad buttons) and `looks.js` (the 14 looks,
   all in the drops once they are on sale; fetched only for a player who may see them, see Looks under Tycoon perks).
-  `es.js` is the Spanish. Nothing is downloaded.
+  `es.js` is the Spanish. Nothing is downloaded. `T.warm` (tycoon.js) gets every material ready before play, so
+  walking round, the first pile and a new shed never stop the picture.
 - **Simulation.** `core.step(dt, {mx, mz})` runs on a fixed 1/30 s clock (`Tycoon.stepper`); tests step at 0.1 s.
   Events go to `core.ev` (hit, fell, take, drop, stock, sell, served, bank, pay, unlock, hire, slack, wake, full,
   boost, lup, legacy, star, door, hall …; take/drop/stock/sell carry the wood as `sp`), and `game.js`/`world.js`
@@ -223,14 +226,18 @@ at the top, so you always see your character.
     to 6 minutes from day 4 on (16 to 23 minutes before, from day 8 on), and spends about 100 of 640 minutes over
     there. `test.js` plays every level of the log run.
 - **Pacing.** Costs from the hills on are set with a walker that plays like a kid (one second to react, 15% standing
-  about) for three 12-minute visits a day: the first 15 minutes, then something to buy at least about every 10
-  minutes for the first 3 hours, and everything built in about two weeks of visits (day 13). The things to do by
-  hand that came after those prices (treehouse, boat, big orders) made it shorter: a scripted player who never
-  dawdles, spends the seeds, builds the treehouse and loads the boat plants starwood, the last thing to build, on
-  day 6.9 to 7.9 (six seeds, 24 December 2026; Frost Ridge day 3, Ember Canyon day 5). With every pass bought after
-  the first day that is day 2.1. Real children will take longer; nobody has measured how much. A save made before
-  these prices (`bal` missing) pays the old price for every pad it could already see, less what it had paid in
-  (`oldPrices`, `D.OLDC`), and keeps the Legacy it had already earned in its camp (`lg0`).
+  about) for three 12-minute visits a day: the first 15 minutes, then something to buy at least about every 10 minutes
+  for the first 3 hours, and everything built in about two weeks of visits (day 13). Measured again on 25 December
+  2026 with a scripted player who does the things to do by hand as well (treehouse, boat, big orders, log runs, seeds)
+  for three 12-minute visits a day, and starts a new camp when the game suggests it: Frost Ridge on day 5, Ember
+  Canyon on day 10, starwood (the pad `star`) on day 16 to 17 and the lodge, the last thing to build, a few hours
+  later. A player who only starts a camp once it doubles the prices gets to starwood on day 21. The longest wait for
+  something new inside a visit (a pad, a house, a present, an order, a badge, a camp) is about 4 and a half minutes,
+  days 10 to 24. A starwood pad at half the price brings it to day 15 and leaves that wait as it is, so the price
+  stayed. (These notes said day 6.9 to 7.9 before; neither this code nor the code of 24 December gives that with this
+  player.) Real children will take longer; nobody has measured how much. A save made before these prices (`bal`
+  missing) pays the old price for every pad it could already see, less what it had paid in (`oldPrices`, `D.OLDC`),
+  and keeps the Legacy it had already earned in its camp (`lg0`).
 - **Big orders** (`D.ORDER`, `core.S.ord`, saved as `ord`). Late in a camp the away pay buys everything it can at
   the start of a visit and the next pad is a day of saving away, so once the workshop stands somebody always wants
   so many pieces ("Order for the school: +$2.1M 84/120", the pieces sold so far, in the second line of the goal
@@ -249,6 +256,9 @@ at the top, so you always see your character.
   the test player has the workshop after 9 minutes instead of 12½, the Autumn Hills after 20 instead of over 25, and
   has sold almost twice as much after 40.) It keeps its word: it stays with one pad until that is
   bought, until you can pay for the other and not for this one, or for half a minute.
+- **The goal box keeps clear of the buttons.** It stays in the middle, so its width is the window less twice the row at the
+  top right (`456px` in `#goal`'s `max-width`). A wider row needs a bigger number; `_tests/games/heartwood.mjs` checks
+  it with the Crew button out, which a new camp doesn't have yet.
 - **One box, two lines.** The goal box (`#goal`) is the goal with a bar that carries its own words ("$4.7T to go"),
   and under it one more line, whichever matters now (`secondLine` in `game.js`): a floor of the Makers' House
   waiting for somebody, before all else; the treehouse, the river boat or a job while you are in the middle of it
@@ -396,7 +406,7 @@ at the top, so you always see your character.
   (customers 20% sooner, 6) and Good name (+25% on every sale, 25 levels, the long one). Starting a new camp blooms
   the screen violet with the points, swaps the camp behind it, then a banner says what everything sells for now and
   the card comes back if an upgrade is affordable. The scripted player starts its first new camp after 21 to 25
-  minutes of play and has started twelve or so when it plants starwood, after four and a half hours.
+  minutes of play and has started about 16 when it plants starwood, after some ten hours of play (Pacing, above).
 - **Celebrations.** Three sizes, so the big moments stand out (`W.celebrate`): small (a level of an upgrade: a ring
   and a few sparks), medium (a new building or a helper: confetti, two rings and a little knock on the camera) and
   large (a new area, a new wood or a Legacy: three rings, three rounds of confetti, a rumble, a fanfare and the
@@ -483,7 +493,8 @@ at the top, so you always see your character.
   ad, was neither free nor worth it.) The welcome card's "Watch ad: +25%" (`#wAd`, always after "Collect" and
   smaller) shows only when `TycoonAds.ready('away')`, grants a quarter of the away amount (`TycoonAds.AWAY`) through
   `core.grant(amount, 'ad')` and hides. On `tycoon:ad` with `playing`, the game pauses (no steps), mutes and drops
-  input. The keyboard is ignored while `TycoonAds.isOpen()`.
+  input. The keyboard is ignored while `TycoonAds.isOpen()`. A letter with Cmd or Ctrl is left to the
+  browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey` in `tycoon.js`).
 - **Tests.** `node e63334287a3deaa3/heartwood/test.js` runs 150 tests. They cover:
   - over the river (the way there, seeds, which planting brings a new kind, chopping, every level of the log run,
     time away, a new camp, broken saves) and choosing the next big order (the four sorts, late ones, friends and

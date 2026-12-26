@@ -41,3 +41,13 @@ Some Like It Hot
 The Great Escape
 Safety Last!
 Roman Holiday
+
+[add]
+The Italian Job
+Whisky Galore|Whisky Galore!
+Nosferatu
+12 Angry Men|Twelve Angry Men
+Bonnie and Clyde
+Doctor Zhivago|Dr Zhivago
+Carry On|Carry On films|a Carry On film
+Butch Cassidy and the Sundance Kid|Butch Cassidy

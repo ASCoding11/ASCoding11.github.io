@@ -63,7 +63,7 @@ Electric quiz board
 Electroscope
 Van de Graaff generator
 Leyden jar
-Static electricity balloon
+Static electricity balloon|balloon hair|balloon on hair
 Bending water with a comb
 Salt and pepper separation
 Magnetic slime
@@ -154,7 +154,7 @@ Grow mold
 Mold on fruit
 Mold on cheese
 Which bread molds fastest
-Hand washing and bacteria
+Hand washing and bacteria|germs hand washing
 Germs on doorknobs
 Bacteria on hands
 Hand sanitizer test
@@ -438,7 +438,7 @@ Melting chocolate
 Melting crayons
 Melting butter
 Which candy dissolves fastest
-Dissolving sugar
+Dissolving sugar|dissolving|dissolving salt
 Dissolving Skittles
 Skittles rainbow
 M&M experiment
@@ -892,3 +892,9 @@ Water usage
 Water conservation
 Leaky faucet
 Water footprint
+Growing cress|cress
+Tooth in cola|teeth in coke|tooth in coke
+bean plant|bean in a jar|bean in jar
+celery and food coloring|celery food colouring|celery experiment
+bridge|bridge building
+heart rate and exercise|heart rate

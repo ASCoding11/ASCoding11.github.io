@@ -385,8 +385,14 @@ crowbar has its own swing, `SWING`, see Body and animation), the pump of the Pum
 Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the case hopping out, `gunAct`; other
 players' too, from their shot events), a reload motion for each kind (`RELOAD_ST`: magazine out, magazine in, rack;
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
-and a swing up from below when an item is taken out (`userData.sw`). Reloads show for you and for bots only, since a
-reload is not sent. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
+and a swap when another item is taken out (`userData.sw`, 1 to 0 in 0.22 s, over before `switchT` lets you fire): for its
+first part (`SW_IN`) the old gun still shows (`gq`; `gd` is the one drawn) and goes over the right shoulder, a one-handed gun to the hip (`GSTOW`),
+the new one comes from its own place, and the left hand lets go and lands last. Healing items and the crowbar swing up from below. Reloads show for you and for bots only, since a
+reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
+magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
+with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
+gun over that number just keeps its magazine). `RL_POLE` turns the elbow outward meanwhile, or the upper arm sinks into the chest. With reduced motion
+the hand stays on the gun and only the gun moves. `FLASH[id]` is the size of the muzzle flash and the length of its tongue (shotguns wide and
 short, rifles and snipers long, SMGs a flicker; the big ones add a dimmer glow), `TR_TL` how long each family's
 tracer is, `shell` the spent case (a bit from the shared pool, only within 30 m; shotgun shells are red, the Heavy
 Pistol keeps its cases), and `PUNCH[id]` widens your view by up to 1.7° for a moment with each of your own shots
@@ -425,18 +431,52 @@ numbers in `index.html` (no files to load) taken from the site's MotionKit; whos
 `motionkit/CREDITS.md`. `GAIT` is a walk, a jog and a sprint: the path of the foot seen from the hip, how low the hips
 are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
 is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
-it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step, not `LEG_L`, which is only for crawling). The legs
+it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
 turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
 legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
-running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
-still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
+running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
+sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
+
+**Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
+(`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
+knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also
+sideways and turning on the spot, the hips ride over the lower knee, and on a slope the body lies along it. The height is set by
+the hit area for a downed player (0.55 m, the head 0.6 m, 1.35 m ahead): keep the two together. Whoever picks somebody up goes down on
+one knee, bent over them (`u.rk`, `kneelBy`). Nothing new is sent for it: online, a person of your own team is taken to be
+picking somebody up after standing still for half a second, facing them; other teams' bots online stay upright, because the area a
+shot can hit does too. In a match on one machine that area follows the kneeling body (`hitboxes`), so a shot at the head you see
+is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
+Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
+The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
+  A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
+  shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
+  there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
+
+**Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
+and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
+dances until the lobby (`cheerPose`). The leap and the two dances are motion capture from MotionKit (`jumpHigh`,
+`danceSilly`, `danceChicken`), kept as rows of numbers in `cheer.js`; the match's seed picks the dance, so every screen shows the
+same one. A victory pose from the Locker comes first. `cheerCamera` brings the view round to the front of them, to the side
+with the most room and no team-mate in the way (walled in on all sides it stays behind; far off, or with a wall on the way round, it
+cuts), with confetti
+(one instanced mesh, 150 strips, 70 on Fast and touch screens). `camTarget` gives everyone out of the match the winner to look at. The
+end screen waits 4.6 s (`cheerWait`; 2.8 s when nobody dances or a panel is up already) and, on a wide screen, stands on the left with the
+winner beside it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu (`cheering`), and the rest of the HUD is hidden
+(`#hud.cheer`). A winner still in the plane or the air keeps the controls until they land; one who is down watches the team-mate who won.
+In Duos and Trios the "Knocked out" panel waits 1.8 s after the last of your team (`sqGone`), so the last fight ends with the dance.
+Knocked out, half a second on your own fall and then the view turns to whoever did it and closes in on them if they are in sight
+(`killCam`, until 2.9 s), with their name showing through walls; the message says the weapon and the distance, and the end screen
+also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out. The
+modes with rounds have no such end screen, so they say the weapon and the distance only.
+Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
+result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
 
 **Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
 round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
@@ -544,6 +584,24 @@ lowest level that passes (`landFit`), so a piece is never placed underground; on
 they always were. The rule that a piece isn't built where it would trap someone is unchanged and counts the skirt.
 Every browser has the same land, so everyone agrees which pieces are allowed and nothing new is sent.
 
+**Builds on roofs, indoors and upstairs (December 2026, map version 7):** a skirt used to run from any raised wall down to
+the bare land. On a roof that went through the whole building, so 99% of rooftop walls and every upstairs one were refused,
+and a second-storey wall sealed the door cut in the wall below it. Now only the lowest wall the land allows has a skirt: none
+where a wall could stand one level below (`skirtOf`, foot `LOW`, 1.5 m, or more above the land). That asks the land and never
+what is built, so a broken lower wall leaves a hole and a late joiner gets the same builds. A wall is stopped only by what
+stands between 1.5 m and 3.65 m above its foot and more than 0.3 m from its ends: it may cross a crate or a roof's edge, run
+into a ceiling and end inside a building's outer wall. A ramp may go over something low that stays under its slope
+(`rampClears`), not over a crate that would block its foot. Nothing up to 1.3 m across (a trunk, a post) stops any build. A
+building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor above. A page on version 6
+doesn't share matches with one on 7.
+
+**Which ramp you get (December 2026):** `playerBuildSpec` only picks the piece, so none of this is a rule and the map version
+stays. On a ramp already (`rampUnderfoot`), the next one joins its top. It used to round your height down when you were low on a
+ramp, so running up also built a ramp a level too low at every step, at double the scrap. From the bare ground, `rampMeets`
+walks ahead over the land and asks whether you would end up on the ramp (a foot more than a step up, one over your head and a
+cliff all say no); if not, `rampNear` looks for one you would: the one leading up to that foot, or the next one up the hill.
+What is left out of reach is mostly cliffs, and land where every lower ramp would be buried (`landOk`).
+
 **Bots on the land:** `buildNav()` cuts the island into 4 m cells and closes the ones that are cliff, inside a
 building, or filled by a boulder, the dam's wall or the foot of a stair; when the straight line to a goal crosses a
 closed cell (`landClear`), `landPath()` finds a way round (A*, run only when a bot picks a goal) and hands back a
@@ -551,6 +609,21 @@ few corners to walk through. Deep water costs three times as much as land and hi
 two places to wander to, a bot usually takes the higher. Held up by a trunk or a corner, a bot steps to one side,
 then the other, before giving up. In stepped bots-only matches (tests only: `__dz.step`, `STUCK_LOG`) no bot gave up
 on a goal.
+
+**Bots indoors (on the island, in practice and online, `inOn`):** `inPath()` looks for a way through one building over a 2 m grid (A*). Every
+step is tried with the rules a body moves by (`inWalk`: walls, stairs, headroom, one jump over a low wall, a drop to the floor
+below), so what it finds can be walked. Steps are remembered (`inN`), worked out a few at a time while the bots are on the plane
+(`inWarm`), and forgotten round a piece of the map or a build that breaks or goes up (`inTouch`). A building's balconies and
+landings count as part of it (`inBld`). With no way there, the bot leaves that thing alone for 25 s. Caught indoors it looks for a
+way again (`inAgain`); out on the land it first breaks the build in its way, as ever, or a row of walls in front of a door keeps
+bots out for good. When a boulder stands before the only door (the building at x 100-108, z 192-200) no step starts there: the bot goes up to
+the door the old way, breaks what is in it, and the look begins just inside. Bots reach for a chest only from its own floor (the
+check used to be flat, and a roof over a chest was no roof). A bot sticks to the loot it
+is going for unless something else is a good deal nearer, and with the storm about to move it stays well inside the next circle:
+both used to have it turning round on the spot. Over whole matches of 11 bots, the time spent stuck went from 24% (8 matches) to
+about 0.2% (26 matches; none at all in the last 8). They also find more guns, so matches with bots are a bit harder. Online (Duos and Trios) only
+the host's browser works this out, as with everything bots do, and nothing about it is sent: the others get the bots' positions as ever. When the
+host leaves, the next one starts looking afresh.
 
 **Maps:** `buildMapBg` draws the minimap and the big map from the land itself: sea by depth, sand, grass that pales
 with height, rock on steep faces, tracks and paving from the control map, lit from the north-west so slopes read,

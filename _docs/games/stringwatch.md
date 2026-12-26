@@ -95,6 +95,9 @@ prefers-reduced-motion), `stringwatch-captions` (sound captions, 1 or 0; nothing
 Leaderboards show Furthest night survived), `add('shifts', 1)` when caught. Controls: A / D hold the lights, Q / E
 the shutters, W the vent, S or Space the cameras (1–8 or ← → to pick), C hold to crank, L Lights up, Esc or P pause,
 M sound; touch screens get the same as buttons along the bottom. Its Spanish is in `stringwatch/es.js`.
+Words painted on papers, posters, signs and labels go through `SW.words` (`surfaces.js`), which asks `lang.js` for the
+Spanish and squeezes it if it is wider than the spot; English is drawn exactly as before. They are painted once, when
+the game loads, so a language change shows on them the next time the game is opened.
 `?shot=office|cam|cam8|cams|hud` on localhost sets up a scene for the card pictures, and `window.__sw` (only in
 automated browsers or with `?shot`) exposes the state for tests; its `startNight()` builds the whole theatre first.
 

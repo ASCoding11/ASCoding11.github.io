@@ -701,3 +701,12 @@ Shields
 Leather shields
 Crest
 Coat of arms
+Overalls
+Fire extinguisher|extinguisher|extinguishers
+Couch|sofa
+Fire hydrant|hydrant
+Jaws of Life|cutting tools|cutting equipment
+Flashlight|torch
+Garage doors|big doors
+Reflective vest|hi vis|high vis|hi vis jacket
+Fire pants|fire trousers

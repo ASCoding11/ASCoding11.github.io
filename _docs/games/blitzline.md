@@ -59,7 +59,7 @@ kicks, intentional grounding, facemask, roughing, kick-catch interference and ru
 [controls.js](../site/controls.md) (`GPAD`, because `PAD` is the field's border). Its buttons change with the moment too, so `pollPad` asks
 `GPAD.me` what was pressed, on the play screen as well; the shared script does the other screens. `HINTS` holds the wording for each, with
 `{a}` where the player's own controller names the button, `iconTex` draws those names over the receivers and `table` puts them in How to play. **Drawing**: 22 players cost about the same as the old 16 because linemen,
-linebackers and the kicker use the low-detail body with half-size kit textures (rigs are built one a frame, `rigQ`).
+linebackers and the kicker use the low-detail body with half-size kit textures (`farMan()`).
 
 **Storage**: `localStorage['blitzline:save']` (`mine`, `opp`, `diff`, `len`, `qlen`, `pen`, `rec` wins and losses by
 difficulty, `mute`). **Difficulty** (`DIFFS`: Rookie, Pro, All-Star) scales the computer's speed, tackling,
@@ -100,10 +100,48 @@ stadium is one bowl with rounded corners swept round the field (`bowl()`, `sweep
 boards, a roof, light towers, a sky with stars and a big screen with the score (`drawJumbo`). Its fans (about 14,000
 on computers, 8,000 on phones) are `MK.crowd` with `far: true`, one draw call of little pictures that stand and wave
 when `roar()` plays; each sideline has benches and players in the colours of whoever is playing (`sideline()`).
-About 51 draw calls and 300,000 triangles on computers (it was 387 and 60,000), and 40 and 96,000 on phones.
+About 71 draw calls and 200,000 triangles on computers, shadows included (it was 350,000 before `slim()`), and 40
+and 96,000 on phones.
+
+**Loading** (December 2026): the menu is plain HTML and shows before the scripts are in; a small script under it fills
+in the record and the sound button and remembers a button pressed that early (`soon`), which is pressed again at the
+end of the main script. Behind it `building()` asks the browser for the shaders (`askShaders()`), waits up to 1.5 s
+for the lettering, paints the field (`paintField()`, a generator), then makes the sidelines and the 22 men in steps of
+about 10 ms (`run()`, `STAGE`), gets every shader ready one by one (`shaders()`) and draws each thing once onto a
+picture of 4 dots nobody sees (`drawOnce()`); only then does `arrive()` show the field behind the menu. The other men
+of the two teams (28 more, for kicks and other formations) are made after that in small steps by `nextRig()`, never
+while a play is live, kickoff men first (`queueRigs()`); one needed sooner is made on the spot by `getMesh()`. `nextRig()`
+works 2 ms in one picture, or 6 on a computer that draws slowly (`frameMs`); with more than that a busy computer
+stutters through the coin toss. Kick off starts at once if the field and nearly all the 22 are there. Before
+that, or with other teams, it waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()` calls
+`allNow()`, which makes the rest at once. Anything new that is drawn in a game should be in the scene when
+`drawOnce()` runs, or its first showing is a hitch. Every wait for the graphics chip has a limit of about a second, so
+one that never answers can't keep a player out.
+
+**What is kept**: field, sidelines, men and kits stay for the next game; those of teams no longer playing are thrown
+away (`freeRigs()`, `layField()`). `send()` gives a kit or the field to the graphics chip and empties its canvas (they
+were 130 MB, held twice), so nothing may draw on that canvas later: paint a new one, as `repaint()` does when the
+lettering comes late or the browser loses its graphics. Only the game's own kits and field go premultiplied (`solid`),
+never a look's: some of those glow where the picture is see-through and would come out dark. The Locker has its own
+renderer, so it asks `kitTex()` for a copy that keeps its canvas (`fine`, a name ending in `+`), and paints its own
+field with `drawField()`.
+
+**Second bodies**: `slim()` (computers only) gives every body two more lists of triangles over the same points: a
+coarse one for anyone under `SMALL` drawn pixels tall, and one for every shadow. They are made once the field is up
+(`toSlim`, `nextRig()`); until then a man is drawn in full. Three things must stay as they are, because each showed
+when it was wrong: the thin parts lying on the body (belt, cuffs, socks) and the head keep every triangle, the coarse
+leg stops at the top of its sock, and the helmet's lining is in the shadow list (a shadow is drawn from the far side
+of a shape, and an open shell has none). `lighten()` runs after the camera moves, picks who gets which, and leaves out
+the shadow of anyone who is out of the picture together with his shadow.
+
+**Drawing order**: the field, the ground around it and the sky are drawn last (`renderOrder` 1 to 3), only where
+nothing covers them. A paused game is drawn twice and then not at all; whatever changes the picture while it is paused
+has to call `stir()` (clicks, keys, a resize and new looks do). `G.simT` counts the seconds played, for the speed
+check only.
 
 **Saved in this browser only**: `blitzline:save`
-(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). **Stats** (stats.js):
+(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). A part that can't be read goes
+back to how a new player has it as the game opens, and the rest stays. **Stats** (stats.js):
 `add('wins')` and `max('beat', 1 to 3)` for a win, `add('tds')` for each of your touchdowns.
 
 **On touch screens** (`body.touch`): a stick at the bottom left and buttons at the bottom right that change with the
@@ -128,3 +166,9 @@ sets up scenes for pictures.
 
 **Phones held sideways (December 2026):** the hint bar sits at the bottom edge between the stick and the buttons (it used
 to lie across the receivers), and the final screen keeps Play again and Menu stuck to the bottom while the stats scroll.
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of Game setup. A new message, play name or official's call needs its line there. Lines the game puts
+together from pieces (the down and distance, the hint bar, the call before the snap, the clock) go through `WORDS` in `index.html`,
+which looks the pieces up in `es.js`. Shotgun, Singleback, I-Form, team names and the signs painted in the stadium stay in English. The
+coach's pick label sits on the play's drawing, so keep it to one line. The controller's button list has its own words at the end of `es.js`.

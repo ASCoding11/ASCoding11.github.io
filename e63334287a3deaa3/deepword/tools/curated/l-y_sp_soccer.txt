@@ -43,3 +43,16 @@ Jairzinho
 Garrincha
 Jay-Jay Okocha
 Lev Yashin
+
+[add]
+George Best
+Eric Cantona
+Bukayo Saka
+Cole Palmer|Palmer
+Raheem Sterling|Sterling
+Declan Rice
+Jack Grealish|Grealish
+Alessia Russo
+Xavi
+Kaka
+Kylian Mbappé|Kylian

@@ -34,6 +34,9 @@ Marsh hawk
 Beach mouse
 Bush baby
 --- 30
+Sea lion
+Seahorse
+Sea turtle
 
 [gem]
 Rock hyrax
@@ -45,3 +48,12 @@ Garden eel
 
 [add]
 pig
+Sea lion
+Seahorse
+Sea otter
+Sea turtle
+Sea eagle
+Sea urchin
+Moorhen
+Seagull
+Sea cucumber

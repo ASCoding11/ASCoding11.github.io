@@ -28,6 +28,8 @@ The Princess Diaries
 A Good Girl's Guide to Murder
 Paper Towns
 Uglies
+Harry Potter
+Diary of a Wimpy Kid
 
 [gem]
 Monster
@@ -139,7 +141,7 @@ Northern Lights
 The Hobbit
 The Lord of the Rings
 The Fellowship of the Ring
-The Chronicles of Narnia
+The Chronicles of Narnia|narnia
 A Wrinkle in Time
 The Westing Game
 Bridge to Terabithia
@@ -718,3 +720,5 @@ Bruiser
 Gathering Blue
 Wildcard
 Skyhunter
+Diary of a Wimpy Kid
+Girl Online

@@ -855,3 +855,9 @@ Wail
 Weep
 Cry
 Bawl
+rainbow|a rainbow
+cooking an egg|boiled egg|boiling an egg
+commercial|advert|adverts
+popsicle|ice lolly
+race|100m race|100m|100 metres
+red light|traffic lights

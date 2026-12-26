@@ -98,7 +98,7 @@
      A page builds one map as it opens (?map=<id>, the hamlet if none), so changing it opens the page again (changeMap). */
   MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.36, 0.36, 0.27], hemiI: 1.7, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
     zen: [0.13, 0.23, 0.42], hor: [0.4, 0.46, 0.52], cloudA: [0.2, 0.22, 0.26], cloudB: [0.8, 0.79, 0.77], rim: [1.0, 0.92, 0.8], halo: [1.0, 0.92, 0.78], band: [0, 0, 0], below: [0.05, 0.055, 0.06], cover: 0.14, rain: 0, rainVol: 0.12, wet: 0.08 });      // a dry morning with high cloud
-  /* The hamlet's own night, with more light on the soldiers. The campaign hides men in the dark on purpose; here the bots see through it, and
+  /* The hamlet's own night, with more light on the soldiers. Made from `night` (Night Drop itself has `storm`, so its light can change without this one); the bots see in the dark, and
      at 25 m a man was about 10 levels of 255 from what stood behind him; now about 30, as on the day map. Both sides are lit alike. */
   { const N = MO.sky.MOODS[MO.missions.byId.nightdrop.mood] || MO.sky.MOODS.night; MO.sky.MOODS.nightmp = Object.assign({}, N, { fig: N.fig.map((v) => v * 14) }); }
   const MAPS = {
@@ -110,14 +110,14 @@
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', saysMp = (v) => { if (v === undefined) return { m: 'hamlet', md: '' }; const q = String(v).split('+'), m = mapOf(q[0]); return m && (q.length === 1 || (q.length === 2 && q[1] === 'hold')) ? { m: m, md: q[1] || '' } : { m: '?', md: '' }; }, other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
-     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
+     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one: 0.75 of the fifth that leaves keep, tex.js `shine`). */
   /* The masses inside a crown and a hedge were smooth balls to look at, by day: now each is broken into clumps of leaves, dark deep between them, and in a
      tree with gaps, so the sky and the leaves behind show through from below (25 December 2026). A hedge has no gaps: nobody sees through one, as before. */
   const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
     diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
   function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
     m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''))
-      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.15;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
   /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
      drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
   const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
@@ -269,7 +269,7 @@
   /* once a second, by a timer: drawing stops in a hidden tab, and a player must not fall out of the room for looking at another one */
   let actT = performance.now(), overAt = 0, autoT = 0; ['keydown', 'pointerdown', 'pointermove', 'mousemove', 'touchstart', 'touchmove', 'wheel'].forEach((k) => addEventListener(k, () => { actT = performance.now(); }, { capture: true, passive: true }));
   function beat() {
-    if (!Net.refs) return; const now = performance.now(), idle = (now - actT) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
+    if (!Net.refs) return; const now = performance.now(), idle = (now - Math.max(actT, MO.input.padAt)) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
     if (MP.state === 'match') { endCheck(); if (idle > TV.afk && foes()) { note('You were away, so you left the match.'); UI.toTitle(); } return; }
     if (!Net.pub) return;
     if (idle > TV.afkRoom) { leaveRoom(); err(T('You were away, so you left the room.')); return; }
@@ -420,7 +420,9 @@
   MP.boom = (n, x, y, z) => { if (MP.state === 'match' && round && round.bt) MP.bots.boom(n.by || Net.uid, x, y, z); };
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
   MP.blast = (n) => { const by = n.by || Net.uid; if (MP.state !== 'match' || protectT > 0) return 0; if (by !== Net.uid && teamOf(by) === me.tm) return 0; lastBy = { uid: by, how: 'grenade', t: MO.time }; return TV.blast; };
-  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
+  /* your grenade leaves your hand: the others are sent the throw, rounded, and each page flies it for itself, so yours flies the rounded one too */
+  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state !== 'match' || !round) return; const p = n.p, w = n.v; p.set(r2(p.x), r2(p.y), r2(p.z)); w.set(r2(w.x), r2(w.y), r2(w.z));
+    Net.ev({ k: 'g', r: round.id, x: p.x, y: p.y, z: p.z, vx: w.x, vy: w.y, vz: w.z }); });
 
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
@@ -639,7 +641,7 @@
 
   /* ------------------------------------------------------------------ the lobby */
   const mine = ['mp-lobby', 'mp-over'];
-  function show(id) { mine.forEach((s) => $(s).classList.toggle('on', s === id)); }
+  function show(id) { mine.forEach((s) => { const e = $(s); if (e) e.classList.toggle('on', s === id); }); }      // (not built yet when the page can't start, no 3D graphics say: main.js still has to say so, not stop here)
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   let came = false, aloneNote = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };

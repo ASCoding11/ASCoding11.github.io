@@ -344,6 +344,27 @@
     // the scene places itself anew every frame, so everything under it is worked out anew too: nothing that comes back is ever in an old place
     scene.matrixAutoUpdate = true; scene.updateMatrixWorld = function (force) { walk(scene, force); };
   };
+  // Every material in the scene made ready at once, so turning round for the first time never stops the picture while the
+  // graphics card builds one. Hidden things count too. Two that the shadows use can't be asked for that way: the one for
+  // things with a picture on them (signs, posters) and the one for many of a thing drawn at once (piles, crowds). So two
+  // specks under the ground cast one shadow each. Their materials are kept: throwing them away would throw away what they
+  // made ready.
+  var specks = null;
+  T.warm = function (THREE, renderer, scene, camera) {
+    try {
+      if (renderer.shadowMap.enabled && !specks) {
+        var tx = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), geo = new THREE.PlaneGeometry(1e-4, 1e-4); tx.needsUpdate = true;
+        specks = [new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx })), new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)];
+        specks[0].customDepthMaterial = new THREE.MeshDepthMaterial({ map: tx });
+        specks.forEach(function (s) {
+          s.castShadow = true; s.frustumCulled = false; s.position.y = -50;
+          s.onAfterShadow = function () { setTimeout(function () { scene.remove(s); }, 0); };
+          scene.add(s);
+        });
+      }
+      renderer.compile(scene, camera);
+    } catch (e) {}
+  };
   var notchEl = null;
   T.notch = function () {
     var doc = root.document, k = 'env(safe-area-inset-';
@@ -461,6 +482,47 @@
     };
   };
 
+  /* A laptop's trackpad sends its gestures as wheel events. T.trackpad() keeps two of them in the game: a pinch would zoom the whole
+     page, and a sideways swipe would send the browser back, out of the game. A row that really scrolls sideways still does, and phones
+     are left alone. Call it once everything is loaded. */
+  T.canSide = function (el, dx) {
+    for (; el && el.nodeType === 1; el = el.parentNode) {
+      var room = el.scrollWidth - el.clientWidth;
+      if (room > 1 && /auto|scroll/.test(root.getComputedStyle(el).overflowX) && (dx > 0 ? el.scrollLeft < room - 1 : el.scrollLeft > 0)) return true;
+    }
+    return false;
+  };
+  T.trackpad = function () {
+    var doc = root.document; if (!doc || (root.matchMedia && !root.matchMedia('(any-pointer:fine)').matches)) return;
+    function stop(e) { if (e.cancelable) e.preventDefault(); }
+    root.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !T.canSide(e.target, e.deltaX))) stop(e);
+    }, { passive: false });
+    if (!('ontouchend' in doc)) ['gesturestart', 'gesturechange'].forEach(function (k) { doc.addEventListener(k, stop, { passive: false }); });   // (Safari's own pinch)
+    doc.documentElement.style.overscrollBehaviorX = 'none';
+  };
+  /* A letter pressed with Cmd (or Ctrl) is the browser's: Cmd+C copies. T.combo(e) says so, and a game leaves that key alone. A Mac also
+     never says that a letter was let go while Cmd is down, so a walking key would stay down for ever: T.cmdKey(fn) runs fn, the game's
+     own "let go of every key", when Cmd goes down and when it comes up. */
+  T.combo = function (e) { return !!(e.metaKey || e.ctrlKey); };
+  T.cmdKey = function (fn) {
+    ['keydown', 'keyup'].forEach(function (k) { root.addEventListener(k, function (e) { if (e.key === 'Meta' || e.key === 'OS') fn(); }, true); });
+  };
+  /* Which letter was pressed. `used` holds the letters the game reads ('wasde'). A letter it does not read counts by its place, named as on
+     a US keyboard: W, A, S and D stay side by side on a French keyboard (where they are Z, Q, S and D) and on a Russian one, and a Mac's
+     Option, which turns W into another sign, cannot leave a walking key down. Every other key comes back as e.key, in small letters. */
+  T.letter = function (e, used) {
+    var k = String(e.key || '').toLowerCase(), at = /^Key([A-Z])$/.exec(e.code || '');
+    if (k.length === 1 && used.indexOf(k) >= 0) return k;
+    at = at ? at[1].toLowerCase() : '';
+    return at && used.indexOf(at) >= 0 ? at : k;
+  };
+  /* How much a wheel event zooms (over 1 = further away). A mouse's notch is about 10%, as ever; a trackpad sends dozens of tiny steps a
+     second, so each one counts for its size, and a pinch (ctrlKey) for more. */
+  T.zoomBy = function (e) {
+    var d = (+e.deltaY || 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1) * (e.ctrlKey ? 0.01 : 0.00095);
+    return Math.exp(Math.max(-0.115, Math.min(0.115, d)));
+  };
   /* The names a screen reader says (aria-label) and the hints (title) of buttons inside data-noi18n, which lang.js leaves alone because
      the words on them change all the time. Names a game puts together itself are left as they are. Call it once everything is loaded. */
   T.labels = function () {

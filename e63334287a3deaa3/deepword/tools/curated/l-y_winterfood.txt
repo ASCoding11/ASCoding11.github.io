@@ -45,3 +45,26 @@ fondue
 chicken and dumplings
 hot pot
 beef bourguignon
+
+[add]
+Mulled wine
+Broth
+Roast dinner|roast|sunday roast
+Sausage and mash|bangers and mash
+Pie
+Rice pudding
+Bovril
+Ovaltine
+Horlicks
+Hot toddy
+Whisky|whiskey
+Mince pies|mince pie
+Christmas pudding
+Toast
+Crumpets|crumpet
+Scotch broth
+Toad in the hole
+Hot blackcurrant|hot ribena
+apple crisp|crumble
+baked potato|jacket potato
+apple cider|hot cider

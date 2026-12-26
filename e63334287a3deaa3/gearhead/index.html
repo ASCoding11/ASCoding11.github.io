@@ -178,6 +178,8 @@ input[type=range]{width:160px;accent-color:var(--ink)}
 #panel.look .card{width:min(430px,48vw)}
 body.studio :is(#till,#found,#boosts,#hObj,#guide,#prompt,#mAd,#mBoost,#touch,#mHint){visibility:hidden}
 #panel.look #tabs{flex-wrap:nowrap;overflow-x:auto}
+/* a mouse can't swipe a row of tabs: on a computer the narrow menu shows them all, in two rows */
+@media (min-width:701px) and (min-height:501px){#panel.look #tabs{flex-wrap:wrap;overflow:visible;gap:0 1px;padding:8px 6px 0}#panel.look #tabs button,#panel.look #tabs button.ico{padding:8px 6px;font-size:13px;gap:4px}}
 @media (max-width:700px) and (orientation:portrait){#panel.look{align-items:flex-end}#panel.look .card{width:100%;max-height:56%}}
 #title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
 #title .hero h1{font-size:46px;line-height:1}
@@ -336,6 +338,8 @@ b.red,.ds b.red{color:#e8455b}
 @media (max-height:500px){.mb.adb .tv{display:none}}
 @media (max-width:1000px){.mb .l{display:none}.mb{padding:0 9px}}
 @media (max-width:1240px){#obj{min-width:0}#gRow{font-size:12.5px}}
+/* half a computer's screen: the job's words keep at least 190 px, and the way there takes the line under them when that leaves it no room */
+@media (min-width:701px) and (max-width:1000px) and (min-height:501px){#jRow{flex-wrap:wrap;gap:2px 8px}#jRow #jobLn{flex:1 1 190px}#guide{margin-left:auto}}
 @media (max-width:700px){
   #hTR .mb[data-tab=biz]{display:none}
   #obj{min-width:0}
@@ -508,7 +512,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 #gnGo svg{width:13px;height:13px}
 .fask{flex-direction:column;align-items:stretch}
 @media (max-height:430px){.acts.col.fask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:stretch}.fask .btn{font-size:13px;padding:8px 10px;white-space:normal}}
-#gNext{font-size:12px;line-height:1.25;font-weight:800;color:var(--ink-2);padding:0 2px}
+#gNext{font-size:12px;line-height:1.25;font-weight:800;color:var(--ink-2);padding:0 2px}#gNext.can{color:#23703b}
 #objRow[hidden]~#gNext[hidden]~#jRow{border-top:0;padding-top:0}
 /* the button the goal is about (light() in game.js), and the row it wants in the panel */
 .here{animation:here 1s ease-in-out infinite!important;box-shadow:0 0 0 4px #2fd384!important}

@@ -1262,6 +1262,8 @@ Leg bones
 Arm bones
 Coccygeal bone
 Sacral bone
+Glutes|bum muscle
+Heart|ticker
 
 [drop]
 # The same bone or muscle the hand-written list already has (now a spelling, see [add]).

@@ -45,3 +45,9 @@ Axolotl
 Stick insect
 Whale
 Skink
+
+[add]
+Ladybug|ladybird
+Woodlouse|wood louse
+Deer|stag
+Shrimp|prawn

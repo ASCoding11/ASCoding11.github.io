@@ -9,6 +9,7 @@
 <script src="/e63334287a3deaa3/gameshop.js" data-game="showdown" data-name="Showdown" data-items="sd-seat sd-back sd-felt sd-win" data-locker="#wdOpen" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Showdown</title>
+<meta name="description" content="Showdown: No-limit Texas Hold'em for up to 8 players, with friends or bots. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/showdown/">
 <meta name="referrer" content="no-referrer">
@@ -1824,7 +1825,7 @@ function enterTable(label){
   G.barH=0;layout();setSide(G.side);render(true);
 }
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);store.set('av',myAv)}
-function updateFoot(){const st=store.get('pstats',null);$('foot').innerHTML=(st&&st.h?'Practice: '+fmt(st.h)+' hands played, biggest pot won '+fmt(st.big)+' · ':'')+'Play chips only · <a href="/privacy.html">Privacy</a>'}
+function updateFoot(){const st=store.get('pstats',null);$('foot').innerHTML=(st&&st.h?'Practice: '+fmt(st.h)+(st.h===1?' hand':' hands')+' played, biggest pot won '+fmt(st.big)+' · ':'')+'Play chips only · <a href="/privacy.html">Privacy</a>'}
 function leave(){
   $('leaveDlg').hidden=true;
   if(G.mode==='online'){Net.leave();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}

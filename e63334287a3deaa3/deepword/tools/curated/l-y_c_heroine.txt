@@ -291,3 +291,10 @@ Atomic Betty
 Jem
 Linka
 Mary Jane
+Beryl the Peril
+Buffy|Buffy the Vampire Slayer
+Xena|Xena Warrior Princess
+Kitty Pryde|Shadowcat
+Hope Pym|Hope van Dyne
+Betty Cooper|Betty
+Veronica Lodge|Veronica

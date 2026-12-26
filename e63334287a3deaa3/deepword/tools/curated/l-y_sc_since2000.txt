@@ -35,6 +35,7 @@ Pop It
 Amazon Prime
 Discord
 --- 30
+WhatsApp
 
 [gem]
 Wikipedia
@@ -680,7 +681,7 @@ QLED TV
 Curved TV
 Streaming stick
 Roku Express
-True wireless earbuds
+True wireless earbuds|wireless earbuds
 Hearing aid over the counter
 Smart display
 Apple Pencil Pro
@@ -767,3 +768,11 @@ Flipgrid
 Remind app
 Google Jamboard
 Chromebook cart
+Minecraft
+Tassimo
+Wii|Nintendo Wii
+Nintendo Switch|Switch
+Alexa|Echo
+Rainbow Loom|loom bands
+Prime drink|Prime energy drink
+Dyson bladeless fan|Dyson fan

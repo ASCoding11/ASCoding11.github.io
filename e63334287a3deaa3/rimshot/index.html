@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/rimshot/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2661,7 +2662,9 @@ var FX = [], POPS = [];
 // who is on fire (3 baskets in a row), the net's spring, the ball's trail, the arena flash and the crowd's cameras.
 var LOOK = { fire: [0, 0], net: 0, netV: 0, trail: [], tq: -1, tby: -1, flash: 0, flashC: '255,255,255', cams: [], jw: '', jc: '#fff', jt: 0, beam: null };
 function lookReset() { LOOK.beam = null; LOOK.fire = [0, 0]; LOOK.net = LOOK.netV = 0; LOOK.trail.length = 0; LOOK.tq = -1; LOOK.tby = -1; LOOK.flash = 0; LOOK.cams.length = 0; LOOK.jt = 0; }
-function arenaFlash(a, rgb) { LOOK.flash = Math.max(LOOK.flash, a); LOOK.flashC = rgb || '255,255,255'; }
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+var CALM = !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function arenaFlash(a, rgb) { if (CALM) return; LOOK.flash = Math.max(LOOK.flash, a); LOOK.flashC = rgb || '255,255,255'; }
 function jumbo(word, col) { LOOK.jw = word; LOOK.jc = col || '#fff'; LOOK.jt = 1.8; }
 
 // ---------------------------------------------------------------- ballers: poses
@@ -3791,7 +3794,7 @@ function render(dt) {
   }
   V.x0 = V.cx - V.vw / 2;
   V.shake = Math.max(0, V.shake - dt * 1.7);
-  var q = V.shake * V.shake * 13; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
+  var q = CALM ? 0 : V.shake * V.shake * 13; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
   var court = G.cfg ? G.cfg.court : save.court;
   if (BG.court !== court) buildBg();
   g.fillStyle = BG.T.bg; g.fillRect(0, 0, V.W, V.H);

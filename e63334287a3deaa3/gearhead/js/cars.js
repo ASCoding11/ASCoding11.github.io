@@ -151,8 +151,8 @@
             if (rolling >= ROLL || cars.some(function (u) { return Math.abs(u.x - v.x) < GAP && Math.abs(u.z - v.z) < 2; })) { placeAt(v, t); v.hop = { out: false, k: 0 }; v.g.visible = false; } else rolling++;
           }
           cars.push(v);
-          if (c.vip) { var tag = M.label(256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
-          if (c.lucky) { var lt = M.label(320, 110, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 26); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#ffb31f'); g.addColorStop(0.5, '#fff27a'); g.addColorStop(1, '#ffb31f'); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#8a3a00'; x.font = '900 56px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('★ ' + (window.BackRoomLang ? BackRoomLang.t('LUCKY') : 'LUCKY') + ' ★', w / 2, 74, w - 30); }); lt.scale.set(2.4, 0.82, 1); lt.position.y = c.vip ? 3.3 : 2.7; v.g.add(lt); v.luckyTag = lt; }
+          if (c.vip) { var tag = M.sign('vip', 256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
+          if (c.lucky) { var word = window.BackRoomLang ? BackRoomLang.t('LUCKY') : 'LUCKY', lt = M.sign('lucky ' + word, 320, 110, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 26); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#ffb31f'); g.addColorStop(0.5, '#fff27a'); g.addColorStop(1, '#ffb31f'); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#8a3a00'; x.font = '900 56px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('★ ' + word + ' ★', w / 2, 74, w - 30); }); lt.scale.set(2.4, 0.82, 1); lt.position.y = c.vip ? 3.3 : 2.7; v.g.add(lt); v.luckyTag = lt; }
         }
         if (t.key !== v.key) { v.key = t.key; go(v, t, rolling); if (v.path.length && !v.hop) rolling++; }
         v.c = c;
@@ -335,7 +335,8 @@
         var k = 'd' + i + keyOf(c); want[k] = 1;
         if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 10 ? 0.27 : i >= 2 && i < 6 ? 0.3 : world.floorAt(p.x, p.z) || 0.12, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
       });
-      core.allCars().filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()).forEach(function (c, i) {
+      var shown = core.onShow(); world.galLight(Math.min(6, shown.length));
+      shown.forEach(function (c, i) {
         var k = 'g' + i + keyOf(c); want[k] = 1;
         if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.GAL[i]; g.position.set(p.x, (p.y || 0) + 0.3, p.z); g.rotation.y = p.yaw != null ? p.yaw : 0.5; root.add(g); disp[k] = g; }
       });

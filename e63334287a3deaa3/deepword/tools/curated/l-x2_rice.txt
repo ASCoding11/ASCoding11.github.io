@@ -1333,3 +1333,5 @@ stuffed peppers|stuffed bell peppers
 stuffed cabbage|stuffed cabbage rolls|cabbage rolls
 koshari|kushari|egyptian koshari
 Champagne risotto
+Curry|chicken curry
+Rice Krispies treats|rice krispie cakes

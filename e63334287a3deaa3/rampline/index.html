@@ -1975,7 +1975,9 @@ const OVERLAYS=['menu','tracks','mine','pause','results','dlg','sheet','comm'];
 function showOverlay(id){G.overlay=id;for(const o of OVERLAYS)$(o).hidden=o!==id;document.body.classList.toggle('racing',G.mode==='race'&&!id)}
 function banner(text,t){const b=$('banner');b.textContent=text;b.classList.add('show');G.bannerT=t||1}
 function clearBanner(){const b=$('banner');b.style.transition='none';b.classList.remove('show');b.textContent='';G.bannerT=0;void b.offsetWidth;b.style.transition=''}
-function flash(){const f=$('flash');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0})}
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function flash(){if(CALM)return;const f=$('flash');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0})}
 function dialog(title,bodyNodes,btns){
   $('dlgTitle').textContent=title;const b=$('dlgBody');b.textContent='';(Array.isArray(bodyNodes)?bodyNodes:[bodyNodes]).forEach(n=>n&&b.appendChild(typeof n==='string'?Object.assign(document.createElement('p'),{className:'sub',textContent:n}):n));
   const bb=$('dlgBtns');bb.textContent='';const prev=G.overlay;
@@ -2167,7 +2169,9 @@ function camFollow(p,f,u,car,dt){
 }
 // the faster you go, the wider the view (and a boost kicks it out a little more); with speed effects off it stays put
 const FOV0=64;
-function fovFor(sp,car){return set.fx?FOV0+clamp((sp-8)*0.36,0,24)+(car&&car.boost>0?5:0):FOV0}
+// speed effects start off when the device asks for less movement, until the player picks for themselves
+function fxOn(){return CALM&&!set.fxPick?0:set.fx}
+function fovFor(sp,car){return fxOn()?FOV0+clamp((sp-8)*0.36,0,24)+(car&&car.boost>0?5:0):FOV0}
 // speed lines: thin streaks rushing past the edges of the view, fading in above about 90 km/h
 const SL=64,slPos=new Float32Array(SL*6),slSeed=new Float32Array(SL*3);
 const slGeo=new THREE.BufferGeometry();slGeo.setAttribute('position',new THREE.BufferAttribute(slPos,3));
@@ -2175,7 +2179,7 @@ const slMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity
 const speedLines=new THREE.LineSegments(slGeo,slMat);speedLines.frustumCulled=false;speedLines.renderOrder=20;camera.add(speedLines);scene.add(camera);
 for(let i=0;i<SL;i++){slSeed[i*3]=Math.random()*Math.PI*2;slSeed[i*3+1]=2+Math.random()*2;slSeed[i*3+2]=Math.random()}
 function speedLinesStep(sp,dt,on){
-  const k=on&&set.fx?clamp((sp-25)/30,0,1):0;slMat.opacity+=(k*0.45-slMat.opacity)*Math.min(1,dt*6);speedLines.visible=slMat.opacity>0.01;if(!speedLines.visible)return;
+  const k=on&&fxOn()?clamp((sp-25)/30,0,1):0;slMat.opacity+=(k*0.45-slMat.opacity)*Math.min(1,dt*6);speedLines.visible=slMat.opacity>0.01;if(!speedLines.visible)return;
   const L0=1.5+sp*0.06;
   for(let i=0;i<SL;i++){let z=slSeed[i*3+2];z-=dt*sp/40;if(z<0)z+=1;slSeed[i*3+2]=z;
     const a=slSeed[i*3],r=slSeed[i*3+1],x=Math.cos(a)*r*1.5,y=Math.sin(a)*r*.9,zz=-2-z*16,o=i*6,L=Math.min(L0,-zz*.22); // short enough that a streak stays near the edge and never crosses the car
@@ -2350,9 +2354,9 @@ function renderSegs(){
   document.querySelectorAll('#gfxSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===set.gfx)));
   document.querySelectorAll('#camSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===set.cam)));
   document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===set.ghost)));
-  document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fx===(set.fx?1:0))));
+  document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fx===(fxOn()?1:0))));
 }
-document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.fx=+b.dataset.fx;saveSet();renderSegs()}));
+document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.fx=+b.dataset.fx;set.fxPick=1;saveSet();renderSegs()}));
 document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderSegs();applyQuality();rebuildCars()}));
 document.querySelectorAll('#camSeg button').forEach(b=>b.addEventListener('click',()=>{set.cam=+b.dataset.c;saveSet();renderSegs()}));
 document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.ghost=+b.dataset.g;saveSet();renderSegs();
@@ -2491,10 +2495,19 @@ $('edCheck').addEventListener('click',()=>{const v=edCheck();const ul=document.c
   if(!v.errors.length&&!v.warns.length){const li=document.createElement('li');li.textContent='One start, one finish, everything joined. Go and test drive it!';ul.appendChild(li)}
   dialog('Track check',[ul,'A track needs exactly one Start and one Finish, joined by road. Ramps count as joined to road a few tiles ahead of them. Every checkpoint must be passed, in any order, before the finish counts.'],[{t:'OK'}]);
 });
-function edPush(){ED.undo.push(JSON.stringify(ED.track.pieces));if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
+// each step back holds the pieces and the look of the track
+function edSnap(){return JSON.stringify({look:ED.track.theme|0,pieces:ED.track.pieces})}
+function edPush(){ED.undo.push(edSnap());if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
 function edApply(){edRebuild();slotSave();ED.hover=null}
-function edUndo(){if(!ED.undo.length)return;ED.sel=new Set();ED.redo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.undo.pop());edApply();sfx.click()}
-function edRedo(){if(!ED.redo.length)return;ED.sel=new Set();ED.undo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.redo.pop());edApply();sfx.click()}
+function edLook(){$('edTheme').value=String(ED.track.theme|0);applyTheme(ED.track.theme|0);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)}
+function edStep(from,to){
+  if(!from.length)return;
+  ED.sel=new Set();to.push(edSnap());
+  const s=JSON.parse(from.pop()),look=s.look!==(ED.track.theme|0);
+  ED.track.pieces=s.pieces;ED.track.theme=s.look;edApply();if(look)edLook();sfx.click();
+}
+function edUndo(){edStep(ED.undo,ED.redo)}
+function edRedo(){edStep(ED.redo,ED.undo)}
 $('edUndo').addEventListener('click',edUndo);$('edRedo').addEventListener('click',edRedo);
 $('edName').addEventListener('input',()=>{ED.track.name=RL.cleanName($('edName').value)||'Untitled';slotSave()});
 $('edBack').addEventListener('click',()=>{slotSave();toMenu('mine')});
@@ -2595,7 +2608,7 @@ $('edMoveB').addEventListener('click',()=>{if(ED.paste)return;edMove()});
 $('edCopyB').addEventListener('click',()=>{if(edCopy(false))edPaste(false)});
 $('edDelB').addEventListener('click',()=>edDeleteSel());
 $('edDoneB').addEventListener('click',()=>{if(!edCancelPaste()){ED.sel=new Set();edSelChanged()}});
-$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();applyTheme(ED.track.theme);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)});
+$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();edLook()});
 // pointer: left click places (or selects), left-drag with the arrow tool draws a box, middle-drag looks round, right-drag
 // pans, right-click deletes, wheel zooms, Shift + wheel changes the build height; touch: tap places, one finger looks
 // round, two fingers pan and pinch

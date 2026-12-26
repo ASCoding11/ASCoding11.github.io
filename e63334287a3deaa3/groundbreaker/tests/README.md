@@ -15,10 +15,13 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
 - `node tests/fight.js`: he gets to whoever he looks at (and not through a wall), blows come from where they look like they come from, fists can meet, somebody
   beaten is beaten, thrown he goes through walls, and he can be seen through the dust. Ten seconds. `PORT=` compares with another copy.
-- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, no limb that jumps
+- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, arms and legs that keep moving in the dive, arms up and legs folded in a small jump, a runner's arms in one at a run, hands and feet that keep moving in a hover, in flight and in a stagger, a stance of his own and a guard near an enemy with both feet on the street, nothing left on from a jump after a retry, legs that follow the arms into a turn, a boost and a climb with shapes of their own, upright soon after pulling up, frames from flat to upright after being knocked away, no limb that jumps
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
+- `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from
+  one frame to the next. Ten seconds. `PORT=` compares with another copy.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
+- `node tests/saves.js`: the saved place and the best times, by the real menus, in seconds: an older chapter never takes the story's place, a slip loses nothing, and saves from before open as they did.
 - `node tests/camera.js [chapters] [walls|bot]`: he is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
   be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). While he holds something up in a scene he must be seen too, with nothing drawn over him. About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.

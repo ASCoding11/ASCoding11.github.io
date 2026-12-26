@@ -50,7 +50,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You're the host now": 'Ahora eres el anfitrión',
   // lobby
   'Hide': 'Ocultar', 'Show': 'Mostrar', 'Round settings': 'Ajustes de ronda', 'Mode': 'Modo', 'Classic': 'Clásico', 'Infection': 'Infección',
-  'Map': 'Mapa', 'Seekers': 'Buscadores', 'Auto': 'Auto', 'Squeaks': 'Chillidos', 'Off': 'No', 'Start round': 'Empezar ronda',
+  'Map': 'Mapa', 'Daily rotation': 'Rotación diaria', 'Seekers': 'Buscadores', 'Auto': 'Auto', 'Squeaks': 'Chillidos', 'Off': 'No', 'Start round': 'Empezar ronda',
   'Host starts': 'Empieza el anfitrión', 'Copy invite': 'Copiar invitación', 'While you wait, walk around and press': 'Mientras esperas, camina y pulsa',
   'to try the paint studio.': 'para probar el taller de pintura.', 'Public lobby': 'Sala pública', 'Room {r}': 'Sala {r}',
   'Anyone pressing Quick match can join': 'Cualquiera que pulse Partida rápida puede entrar', 'Invite link: {u}': 'Invitación: {u}',
@@ -108,7 +108,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Could not reach the game server. Check your connection, or play a practice mode.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega una práctica.',
   'Signing in to the game server timed out. Check your connection, or play a practice mode.': 'Se agotó el tiempo para entrar al servidor. Revisa tu conexión o juega una práctica.',
   'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba otro código.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+  'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
   // pause
   'Language': 'Idioma', '{a} found {b}': '{a} atrapó a {b}', 'host': 'anfitrión', '{n} joined': '{n} entró', '{n} left': '{n} se fue', "I'm hidden, start the search": 'Ya me escondí, empieza la búsqueda',
   'Paused': 'Pausa', 'Resume': 'Seguir', 'Copy invite link': 'Copiar invitación', 'Back to lobby': 'Volver a la sala', 'Leave': 'Salir',

@@ -51,7 +51,7 @@ The Walking Dead
 Hellboy
 Sin City
 The Dark Knight Returns
-Batman Year One
+Batman Year One|Year One
 The Killing Joke
 Batman The Long Halloween
 Batman Hush
@@ -521,3 +521,12 @@ Star vs the Forces of Evil comic
 Batman The Animated Series comic
 Infinity War comic
 Adventure Time comic
+Saga
+Judge Dredd
+300
+Bunty
+Whizzer and Chips
+The Topper|Topper
+The Beezer|Beezer
+Dan Dare
+Commando|Commando comics

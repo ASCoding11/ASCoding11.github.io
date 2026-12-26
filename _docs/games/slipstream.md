@@ -90,8 +90,7 @@ qualifying. Not modelled: safety car, fuel, weather, a point for the fastest lap
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 
-**Driving help** (`aid`, saved as `ss:aid`, all off to begin with, except the racing line on a first visit on a phone; switches in the menu and on the pause screen, no
-effect in Quizstream): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
+**Driving help** (`aid`, saved as `ss:aid`, all off to begin with, except the racing line on a first visit on a phone; switches in the menu and on the pause screen): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
 brake (`aidLine`, one mesh); *Brake help* slows the car to the speed the next corners allow and *Steering help*
 pulls it toward the line (`aidInput`). The last two are for single player only and mark the car `aided`: its laps
 and races set no leaderboard times and leave no ghost.
@@ -133,7 +132,7 @@ fog is given the `fog` colour as it ends up on screen (`onScreen`). Shadows fall
 (`world.shadowDir`); each car's shadow has the car's shape and is moved the same way in `syncCarMeshes`.
 
 **Scenery** (December 2026; `scenery.js` is the toolkit, `places.js` the places, both loaded after `../carkit.js`):
-every circuit, Quizstream's speedway included, has its own surroundings: sky and light (`look`), hills or mountains
+every circuit has its own surroundings: sky and light (`look`), hills or mountains
 (`land`), sea, river or lake (`water`), a city, landmarks and trees. `buildWorld` makes the road, barriers, fence
 and masts, then calls `SlipstreamScenery.build`. In `places.js`, `mark(...)` is a landmark drawn in code (shapes in
 the spirit of a place, with no real names or logos) and `P[<track id>]` is a circuit; `K.ahead` puts things in view
@@ -177,7 +176,7 @@ team and car number that all share the same points and gives each part its own s
 matt); each wheel is one mesh; every body uses the one `MAT.paint` material and every wheel `MAT.wheel`. On
 computers both are `MK.mat` standard materials with soft reflections of the circuit's sky (`carEnv`, floodlights at
 night); on touch screens they stay the plain Phong and Lambert ones with no reflections. `lodCar` swaps a car more
-than about 45 m away (on touch screens every car but yours) to the simple body and wheels, except in Quizstream and
+than about 45 m away (on touch screens every car but yours) to the simple body and wheels, except
 for cars dressed by the Garage. The car's size on the road, its hitbox and its handling are unchanged. A car is
 about 10 draw calls (it was 21), so a full grid in view went from about 650 to about 420. The helmet, rear light,
 boost flame, DRS flap and steering wheel stay separate meshes because the game moves or recolours them.
@@ -185,7 +184,7 @@ boost flame, DRS flap and steering wheel stay separate meshes because the game m
 all the bodies, one for each corner's wheels, and so on, with each car's place and colours as numbers beside the shape. A
 grid is about 90 draw calls instead of 310 and looks the same. Such a car still has its own `c.mesh`, but only as places to
 read (`blank`: no shapes or paints of its own), so a new part of a car has to go into `packCars` as well as `makeCarMesh`.
-Your own car, a car dressed by the Garage (`single`), Quizstream and every computer still use a mesh for each car.
+Your own car, a car dressed by the Garage (`single`) and every car on a computer still use a mesh for each car.
 
 **Dust, smoke and sparks** (`fxCar`, `fxStep`) are one pool of points in one draw call (520 on computers, 260 on
 touch screens): dust on grass and gravel, wheelspin smoke when pulling away, a wisp under heavy braking, sparks at
@@ -253,9 +252,9 @@ bots, the collisions or the timing. It has Spanish (`slipstream/es.js`, through 
 box and dash are marked `data-noi18n` and translated with `T()` in the page, and the menu and pause screen have the
 EN | ES switch).
 
-**Quizstream** (`../quizstream/`, the next entry) is this game opened with `?quiz=1`: only then it loads
-`../quizstream/quiz.js`, and the hooks for it (`QUIZ_ON`, `if(QUIZ)`, the car's `qb` in `physics`) do nothing
-otherwise.
+**Quiz mode is gone.** Quizstream, the class quiz version, was this game opened with `?quiz=1`; it was deleted in December 2026
+(see [Archived games](archived-games.md)). Its hooks (`if(QUIZ)`, `QUIZ_ON`, both constants that are never true) are still in
+`index.html` and do nothing; its track, its cars and its files are gone.
 
 **Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick steers, RT and LT are throttle and brake as far as
 they are pressed (`PAD.value`), A boost, X or RB DRS, Y camera, View back onto the track, D-pad up the pit stop, D-pad sideways the next
@@ -275,10 +274,12 @@ ring as a corner comes near and turns red when it is time (`cueBrake`, the same 
 everything a quarter of a second late and only brakes on red gets round clean. Somebody's very first visit on a phone starts with
 the racing line switched on (no `ss:` key saved yet); everybody else keeps what they had. Notes sit in the sky (upright) or above the
 steering pad (sideways), never on your car, and the sideways speed panel is smaller. All of that CSS hangs on `body.own`, which
-Quizstream doesn't get, and the code on `!QUIZ_ON`, so Quizstream is as it was. Computers keep their camera and layout.
+is always on. Computers keep their camera and layout.
 
 **On every screen:** the car's body leans on its wheels (`carLean`, `mesh.sprung`: worked out from how speed and heading change, for
 every car, only the picture), an arrow by your position shows a place won or lost (`posNews`), and the results open at your own row.
 
 **Tests:** `node _tests/run.mjs slipstream` (`_tests/games/slipstream.mjs`), which also puts two players in a room.
 How fast it loads and runs on a slow phone, and the limits it has to stay under: [phone-speed.md](../site/phone-speed.md).
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, its distance doesn't change with a slipstream boost, the view stays one width at any speed (72 degrees, before the cockpit and tall-screen extras) and the Grand Prix flag icon doesn't wave (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

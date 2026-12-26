@@ -35,6 +35,7 @@ Play 20 questions
 Watch TV
 Stretch
 --- 30
+Play word games
 
 [lure]
 Drink coffee
@@ -262,7 +263,7 @@ Play Fortnite
 Play Tetris
 Play a Game Boy
 Play a handheld game
-Play phone games
+Play phone games|play on phone
 Play Candy Crush
 Play Wordle
 Play chess
@@ -343,7 +344,7 @@ Make friendship bracelets
 Make lanyards
 Fold paper airplanes
 Do origami
-Do a puzzle book
+Do a puzzle book|puzzle book
 Do a maze book
 Do dot to dot
 Do a coloring book
@@ -369,7 +370,7 @@ Watch Instagram reels
 Browse the internet
 Online shop
 Check social media
-Play on a tablet
+Play on a tablet|play on tablet
 Use a hotspot
 Look for cell service
 Lose signal
@@ -425,7 +426,7 @@ Put on lip balm
 Use hand sanitizer
 Take motion sickness pills
 Take medicine
-Feel sick
+Feel sick|be sick
 Throw up
 Use a barf bag
 Crack the window
@@ -462,7 +463,7 @@ Read license plates
 Make words from license plates
 Play the license plate alphabet
 Look for vanity plates
-Spot a yellow car
+Spot a yellow car|yellow car
 Play punch buggy
 Play Padiddle
 Count horses
@@ -625,7 +626,7 @@ Ask each other questions
 Get to know each other
 Play conversation cards
 Learn family history
-Quiz each other
+Quiz each other|quiz
 Practice spelling words
 Learn the states
 Practice multiplication
@@ -731,3 +732,20 @@ Charge devices
 Plug in the phone
 Run the battery down
 Fight over the outlet
+Pub cricket|car cricket
+Play word games|word games
+Sing|sing songs
+Talk|chat
+Fight with siblings|fight
+Ask are we there yet|are we there yet
+Eat candy|eat sweets
+Drink water|drink
+Watch movies|watch a film
+Watch YouTube|Watch videos
+Play video games|video games
+License plate game|number plate game
+Carpool karaoke|karaoke
+Stop for the bathroom|stop for a wee|go to the toilet
+Look at the map|map reading
+Do crossword puzzles|crossword
+I spy|eye spy

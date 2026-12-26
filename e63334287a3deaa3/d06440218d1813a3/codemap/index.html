@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code map</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<!-- The viewer (viewer.js, viewer.css) is this site's own: see _docs/site/code-map.md. It may load only its own two
+     files and the admin page's fonts, runs no inline code, and can't contact any site, this one included. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="viewer.css?v=20261225c">
+</head>
+<body>
+<p id="wait" role="status">Opening the map…</p>
+<div id="app" hidden>
+  <header class="top">
+    <div class="ttl"><h1>Code map</h1><span id="done" class="done" hidden></span><p id="sum"></p><p id="loc" hidden></p></div>
+    <div id="find">
+      <label class="vh" for="q">Search the map</label>
+      <input id="q" type="search" placeholder="Search a file, a game or a word" autocomplete="off" spellcheck="false">
+      <ul id="hits" hidden></ul>
+    </div>
+    <button type="button" class="sm" id="tour">Take the tour</button>
+  </header>
+  <p id="flag" hidden></p>
+  <main>
+    <div id="board" tabindex="-1"></div>
+    <aside id="panel" aria-label="About what is chosen"></aside>
+  </main>
+</div>
+<script src="viewer.js?v=20261225d"></script>
+</body>
+</html>

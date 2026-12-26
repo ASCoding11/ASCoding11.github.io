@@ -161,7 +161,7 @@ Gummy watermelon slices
 Gummy bananas
 Gummy butterflies
 Gummy octopus
-Gummy fried eggs
+Gummy fried eggs|fried eggs
 Gummy soda bottles
 Gummy sour cola bottles
 Gummy lips
@@ -355,7 +355,7 @@ Lychee jelly
 Fruit gummies
 Fruittella Duo Stix
 Jelly Tots
-Randoms
+Randoms|rowntrees randoms
 Fizzy cola bottles
 Fizzy dummies
 Fizzy belts
@@ -505,6 +505,16 @@ Big League Chew Watermelon
 Gushers Strawberry Splash
 Gushers Mouth Mixers
 fun dip|lik m aid
+Millions
+Fruit winder
+Maynards
+Shrimps|foam shrimps
+Pineapple cubes
+Acid drops
+dip dab|sherbet dip dab
+chupa chups lollipop|chupa chups
+Bassett's Jelly Babies|bassetts
+Haribo Rainbow Strips|rainbow strips
 
 [drop]
 sees nuts and chews

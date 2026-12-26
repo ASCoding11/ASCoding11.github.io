@@ -35,13 +35,19 @@ pasta
 avocado
 string cheese
 --- 30
+Toast fingers
+Fromage frais
+rusks
+cheesy puffs
+Fruit puree
+jello
+Rice cakes
 
 [gem]
 teething biscuits
 gerber
 squash
 prunes
-rusks
 mum-mums
 
 [add]
@@ -121,7 +127,7 @@ Mini pancakes
 Banana pancakes
 Oat pancakes
 Toast
-Toast fingers|toast soldiers
+Toast fingers|toast soldiers|soldiers
 Buttered toast
 Peanut butter toast
 Avocado toast
@@ -174,7 +180,7 @@ Pureed turkey
 Pureed squash
 Pureed spinach
 Pureed green beans
-Fruit puree
+Fruit puree|pureed fruit
 Vegetable puree
 Meat puree
 Stage 1 baby food
@@ -319,7 +325,7 @@ Popcorn chicken
 Dino nuggets
 Chicken drumstick
 Chicken thighs
-Ground beef
+Ground beef|mince
 Ground turkey
 Meatloaf
 Pulled pork
@@ -482,3 +488,10 @@ Coconut milk
 Rice milk
 Hemp milk
 Cashew milk
+Organix
+Dairylea
+baby food|pureed veg|pureed vegetables|jar food
+rusks|farleys
+cheesy puffs|wotsits|baby wotsits
+jello|jelly
+rice|baby rice

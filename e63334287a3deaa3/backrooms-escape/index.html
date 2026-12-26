@@ -5,6 +5,7 @@
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms Escape</title>
+<meta name="description" content="Backrooms Escape: Find five tapes and reach the exit before something finds you. A horror maze that changes every run. Free to play in your browser.">
 <script>
 // The slow makings (the pictures of the rooms, the skins of the entity and your hand) start now, in three workers, while the rest of
 // the page is still on its way. make.js says what they are; what is finished waits in BRWORK.out until the game puts it on.
@@ -848,7 +849,6 @@ function* runSteps(seed) {
   for (const g of [exitG, ...tapes, ...waters]) { g.updateMatrix(); g.matrixWorldNeedsUpdate = true; } // (they never move after this)
   yield* dressLevel(seed);
   G.t = 0; G.tapes = 0; G.unlocked = false; G.walked = 0; G.listenCd = 0; G.listenT = 0; G.catchT = 0; G.intro = RM ? 0 : 0.8; G.chaseAmt = 0;
-  G.diff = DIFFS[SET.diff] || DIFFS[1];
   G.pulse = 0; G.near = 0; G.evT = 22 + r() * 12; G.humCut = 0; G.lunge = false;
   LSTART.fill(0); LOFF.fill(0); clk = 0;
   AP.on = false; AP.cell = -1; AP.cd = 20 + r() * 15; appG.visible = false;
@@ -1034,8 +1034,8 @@ function startGame(fresh) {
   toast('You noclipped out of reality<small>Find the five tapes. Don\'t let it see you.</small>', 4);
   if (!RM) { cam.position.set(P.x, 5, P.z); } else SFX.thud();
 }
-function newRunReset() { // the menu's level is played as it is, but the run starts clean
-  G.t = 0; G.walked = 0;
+function newRunReset() { // the menu's level is played as it is, but the run starts clean, on the difficulty chosen by now
+  G.t = 0; G.walked = 0; G.diff = DIFFS[SET.diff] || DIFFS[1];
 }
 $('play').addEventListener('click', () => startGame(false));
 $('again').addEventListener('click', () => startGame(true));

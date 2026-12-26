@@ -69,7 +69,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'No room to turn here': 'No hay lugar para girar aquí', 'Lined up with the {p} nearby': 'Alineado con: {p}', 'Squared up': 'Alineado',
   '−{n} HP · just a {p}': '−{n} HP · era solo: {p}', "You're the host now": 'Ahora eres el anfitrión',
   // lobby
-  'Hide': 'Ocultar', 'Show': 'Mostrar', 'Match settings': 'Ajustes de partida', 'Map': 'Mapa', 'Rounds': 'Rondas', 'Hide time': 'Para esconderse',
+  'Hide': 'Ocultar', 'Show': 'Mostrar', 'Match settings': 'Ajustes de partida', 'Map': 'Mapa', 'Rotate': 'Rotar', 'Rounds': 'Rondas', 'Hide time': 'Para esconderse',
   'Hunt time': 'Para cazar', 'Auto': 'Auto', 'Pings': 'Pings', 'Wrong shot': 'Fallo', 'Free': 'Gratis', 'Prop health': 'Vida del objeto', 'By size': 'Por tamaño',
   'All 100': 'Todos 100', 'Pings come faster (every 10 s) in the last minute.': 'En el último minuto los pings son más seguidos (cada 10 s).',
   'Start match': 'Empezar partida', 'Copy invite': 'Copiar invitación', 'While you wait, walk around and try turning into things.': 'Mientras esperas, camina y prueba convertirte en cosas.',
@@ -121,7 +121,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Could not reach the game server. Check your connection, or play a practice mode.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega una práctica.',
   'Signing in to the game server timed out. Check your connection, or play a practice mode.': 'Se agotó el tiempo para entrar al servidor. Revisa tu conexión o juega una práctica.',
   'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba otro código.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+  'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
   'You were invited to room ph-{c}. Press Play in room to join.': 'Te invitaron a la sala ph-{c}. Pulsa Jugar en sala para entrar.',
   // pause
   'Paused': 'Pausa', 'Resume': 'Seguir', 'Copy invite link': 'Copiar invitación', 'End match': 'Terminar partida', 'Leave': 'Salir',

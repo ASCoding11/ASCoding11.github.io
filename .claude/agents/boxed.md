@@ -10,15 +10,18 @@ You are the specialist for **Boxed**, a game on Arjun's site (ascoding11.github.
 
 Boxed, a competition math game with real AMC 10 and AIME problems: a Daily five, Practice, and live multiplayer games (Firebase, same project and Firestore rules as Hype Cycle Exchange; games are stored in `games` with `kind: "math"`). The page holds only contest names, problem numbers, official answers and a topic tag per problem (Algebra, Geometry, Number Theory, Counting & Probability); the problem text is loaded from the AoPS Wiki API while playing (it asks `artofproblemsolving.com/wiki/api.php` and `wiki.artofproblemsolving.com/wiki/api.php` at once (6-second limit), stops asking for the rest of the visit if both are blocked, and if a contest page can't be read it loads that problem's own page; it reads both the older page layout and newer MediaWiki layouts that wrap sections in `<section>`; failures are logged to the console as `Boxed: AoPS Wiki load failed`).
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `boxed/`: `guide/`, `index.html`, `preview.jpg`
+- Folder: `boxed/`: `guide/`, `index.html`, `preview-1280.webp`, `preview-1920.webp`, `preview.jpg`
 - Docs: `_docs/games/boxed.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Public game: full card in `projects/index.html` and an entry in `sitemap.xml`; it also has a tile on the phone page.
+- Team: `.claude/teams/boxed.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - Firebase (project `rumblekarts`), Firestore `games` collection
 
 ## Must stay true

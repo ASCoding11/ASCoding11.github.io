@@ -56,7 +56,7 @@ Singlet
 Racing singlet
 Running jacket
 Rain jacket
-Running vest
+Running vest|vest
 Gilet
 Base layer
 Thermal top
@@ -87,7 +87,7 @@ Petroleum jelly|vaseline
 Anti chafe balm
 Lip balm
 Chapstick
-Sports tape|kinesiology tape|KT tape
+Sports tape|kinesiology tape|KT tape|tape
 Gaiters
 Trail gaiters
 Microspikes
@@ -287,8 +287,8 @@ Kilometer marker|km marker
 Traffic cones
 Clear bag
 Drop bag
-Duffel bag
-Backpack
+Duffel bag|kit bag
+Backpack|rucksack
 Gym bag
 Sports bag
 Tote bag
@@ -380,7 +380,7 @@ Blinking light
 Reflective band
 Reflective tape
 Reflective jacket
-Hi vis vest
+Hi vis vest|hi vis
 LED armband
 Pepper spray
 Whistle necklace
@@ -793,3 +793,14 @@ Handcycle
 Tether
 Running blade|prosthetic blade
 Racing wheelchair
+Deep Heat
+Jelly babies
+Running top|top
+Kit|PE kit|running kit
+spikes|running spikes
+watch|running watch
+headphones|earphones
+timing chip|chip
+sunscreen|sun cream
+band-aids|plasters
+knee brace|knee support

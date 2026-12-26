@@ -73,7 +73,8 @@ class Rider {
     if (st === 'ground' || st === 'lip') { P.x += clamp(-this.an * 0.0095, -0.24, 0.06); P.la += clamp(this.af * 0.011, -0.20, 0.16); } // pressed down through the bottom of a ramp, tall over the top of it
     if (st !== 'ground' && this.pu > 0) { this.skip(); this.pu = this.pw = this.po = 0; this.lock = null; }
     if (st === 'ground') this.ride(s, P, B, f0, f1, dt, sp, tilt); if (this.slide > 0.01) yaw += F * 1.32 * this.slide;
-    if (st === 'air') this.fly(s, P, B, f0, f1, dt, sp, v); if (st === 'grind' && s.gd) { yaw += s.gd.yaw * TAU * F; this.grind(s, P, B, f0, f1, dt); } if (st === 'lip') yaw += this.lip(s, P, B, f0, f1, dt); else this.inv *= Math.exp(-dt * 14);
+    if (st === 'air') this.fly(s, P, B, f0, f1, dt, sp, v); else if (this.gn && (this.gw = Math.max(0, this.gw - dt * 8)) === 0) this.letGo(); /* a grab still held at touchdown fades out on the ground */
+    if (st === 'grind' && s.gd) { yaw += s.gd.yaw * TAU * F; this.grind(s, P, B, f0, f1, dt); } if (st === 'lip') yaw += this.lip(s, P, B, f0, f1, dt); else this.inv *= Math.exp(-dt * 14);
     this.root(p, f, n, yaw, dt, st); this.springs(P, dt); this.deck(B, dt, sp, v, st, tilt); this.pose(s, P, f0, f1, dt); this.st = st;
   }
   arms(P, fo, fu, ff, bo, bu, bf) { P.fo = fo; P.fu = fu; P.ff = ff; P.bo = bo; P.bu = bu; P.bf = bf; } // hands from their shoulders, in arm lengths: out to the side, up, to the chest's front. Front hand, then back
@@ -180,13 +181,13 @@ class Rider {
   }
   // Grabs: the body folds down to where the hand can hold the deck; TWEAK then turns the lot. The signature ones are shapes of their own.
   grab(s, P, B, f0, f1, dt) {
-    const g = s.grab, on = g && g.d; this.gw = clamp(this.gw + dt * (on ? 7.5 : -8), 0, 1); if (on && this.gn !== g.d) { this.gn = g.d; } if (this.gw <= 0) { this.gt = this.mi = this.miss = 0; this.gn = null; return; } const d = this.gn; if (!d) return; this.gt += dt; const w = smooth(0, 1, this.gw), hold = HOLD[d.n]; P.cm = 1 - 0.6 * w; const mix = (k, v) => { P[k] = lerp(P[k], v, w); }, tw = TWEAK[d.n], F = this.F; P.down = 0;
+    const g = s.grab, on = g && g.d; this.gw = clamp(this.gw + dt * (on ? 7.5 : -8), 0, 1); if (on && this.gn !== g.d) { this.gn = g.d; } if (!on && this.gn && this.gn.pose === 'star' && this.bo.y > 0.02) this.gw = Math.max(this.gw, 0.01); /* feet that are off the board wait for it to come back down */ if (this.gw <= 0) { this.letGo(); return; } const d = this.gn; if (!d) return; this.gt += dt; const w = smooth(0, 1, this.gw), hold = HOLD[d.n]; P.cm = 1 - 0.6 * w; const mix = (k, v) => { P[k] = lerp(P[k], v, w); }, tw = TWEAK[d.n], F = this.F; P.down = 0;
     if (tw) { const b = Math.min(1, w) * (0.92 + 0.08 * Math.sin(this.gt * 3)); this.tw = [tw[0] * b, tw[1] * b * F, tw[2] * b * F]; }
     if (hold) { mix('x', hold.x); mix('pp', hold.p); mix('sp', hold.s); mix('py', hold.y * 0.45); mix('sy', hold.y * 0.8); mix('ht', hold.z); mix('pr', (hold.l || 0)); mix('ha', hold.l ? hold.l * 0.5 : 0); mix('sr', hold.h * (hold.r || 0.16)); const mi = this.mi = clamp((this.mi || 0) + (this.miss > 0.004 ? this.miss * 9 : -0.15) * dt, 0, 0.32); P.x -= mi * 0.5; P.sp += mi * 1.3 * (hold.back ? 0 : 1); P.sr += hold.h * mi * 1.6; /* not quite there: fold a little further */ const o = Math.sin(this.gt * 2.6) * 0.05; // the free arm is up and out for balance
       if (hold.h > 0) this.armsTo(P, w, 0.4, -0.8, 0.2, 0.80, 0.42 + o, -0.18); else this.armsTo(P, w, 0.80, 0.40 + o, 0.10, 0.4, -0.8, 0.2); B.k = 20;
       if (hold.back) { B.t = -0.30 * w; B.y = RIDE + 0.36 * w; B.roll = F * 1.0 * w; f0.y = f1.y = 0; } else B.y = RIDE + 0.03 * w; this.hold = { h: hold.h, a: hold.a, t: hold.t, w }; return; }
     const o = Math.sin(this.gt * 3) * 0.05; B.k = 16; mix('pr', 0); mix('ht', 0); mix('ha', 0);
-    if (d.pose === 'star') { mix('x', 0.98); mix('pp', 0); mix('sp', -0.12); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.86, 0.46 + o, 0, 0.90, 0.36 - o, 0.05); this.free(f0, 0.62, 0.02, 0, w); this.free(f1, -0.62, 0.02, 0, w); this.carry(B, -0.78, 1.50, 0.06, 0.9, 0, w); this.hold = { h: -1, a: 0.16, t: 1, w }; }
+    if (d.pose === 'star') { mix('x', 0.98); mix('pp', 0); mix('sp', -0.12); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.86, 0.46 + o, 0, 0.90, 0.36 - o, 0.05); /* the feet are off the ends before the board swings up between them, and wait there until it is back down */ const wb = smooth(0.3, 1, this.gw), wf = Math.max(smooth(0, 0.5, this.gw), smooth(0.02, 0.3, this.bo.y)); this.free(f0, 0.62, 0.02, 0, wf); this.free(f1, -0.62, 0.02, 0, wf); this.carry(B, -0.78, 1.50, 0.06, 0.9, 0, wb); this.hold = { h: -1, a: 0.16, t: 1, w: wb }; }
     else if (d.pose === 'chair') { mix('x', 0.80); mix('pp', -0.30); mix('sp', 0.10); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.80, 0.10 + o, -0.42, 0.80, 0.10 - o, -0.42); B.t = 0.62 * w; B.y = lerp(RIDE, 0.62, w); B.roll = -F * 1.15 * w; }
     else if (d.pose === 'glide') { mix('x', 0.95); mix('pp', 0.62); mix('sp', 0.10); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.35, 0.85, 0.3, 0.35, 0.85, 0.3); this.free(f0, 0.12, 0.42, -0.60, w); this.free(f1, -0.12, 0.34, -0.66, w); this.carry(B, 0, 1.78, 0.62, 0, 0.25 * F, w); this.hold = { h: 2, a: 0.24, t: 0.4, w }; }
     else if (d.pose === 'tower') { mix('x', 0.985); mix('pp', 0); mix('sp', -0.06); mix('py', 0.1); mix('sy', 0.1); this.armsTo(P, w, 0.16, 0.97 + o * 0.3, 0.05, 0.12, -0.96, 0.02); foot(f0, 0.10, -0.05, 0.1); foot(f1, -0.10, -0.045, 0); }
@@ -269,14 +270,21 @@ class Rider {
     const base = _g.set(this.bP.x * (st === 'ground' || st === 'grind' ? 0 : 0.6), lerp(RIDE + this.bo.y * (st === 'grind' ? 0.7 : 1) * (this.gw > 0 ? 0.4 : 1), 0, rest) + this.deckY(0) * (1 - rest), 0); _h.set(c.hx[0], this.A + this.L * c.hy[0], c.hz[0]).applyQuaternion(lean).add(base); B.hips.position.copy(_h);
     B.hips.quaternion.copy(lean).multiply(_q.setFromAxisAngle(Y, c.py[0])).multiply(_q.setFromAxisAngle(X, c.pp[0])).multiply(_q.setFromAxisAngle(Z, c.pr[0])); const sp = c.sp[0], sy = c.sy[0], sr = c.sr[0]; B.spine.quaternion.setFromEuler(_eu.set(sp * 0.46, sy * 0.42, sr * 0.5, 'YXZ')); B.chest.quaternion.setFromEuler(_eu.set(sp * 0.54, sy * 0.58, sr * 0.5, 'YXZ'));
     const hq = B.hips.quaternion, cq = this.cq || (this.cq = Qn()), cp = this.cp || (this.cp = V()); cq.copy(hq).multiply(B.spine.quaternion); cp.copy(B.chest.position).applyQuaternion(cq); _a.copy(B.spine.position).applyQuaternion(hq); cp.add(_a).add(B.hips.position); cq.multiply(B.chest.quaternion);
-    this.head(s, P, dt, st); if (this.reachUp(feet, dt)) B.hips.position.y -= this.dip;
+    this.head(s, P, dt, st); B.hips.position.y -= this.reachUp(feet, dt);
     for (const i of [0, 1]) this.leg(i ? F < 0 : F > 0, feet[i].p, feet[i].q);
     // arms hang in a frame that turns with the chest but stays upright
     const aq = this.aq || (this.aq = Qn()); aq.copy(lean).multiply(_q.setFromAxisAngle(Y, c.py[0] + sy * 0.92)); for (const l of [true, false]) { const n = l ? 'l' : 'r', sg = l ? 1 : -1, sh = l ? B.shL : B.shR; _a.set(sg * c[n + 'x'][0], c[n + 'y'][0], c[n + 'z'][0]); if (_a.x * sg < 0.05) _a.x = sg * 0.05; const len = _a.length(); if (len > 0.985) _a.multiplyScalar(0.985 / len); if (len < 0.45) _a.multiplyScalar(0.45 / Math.max(0.01, len)); _a.multiplyScalar(this.AL).applyQuaternion(aq); _b.copy(sh.position).applyQuaternion(cq).add(cp); _a.add(_b); _c.set(sg * 0.55, -0.45, -0.75).applyQuaternion(aq); this.arm(l, _b, _a, _c, 1); }
     const h = this.hold; if (h) { this.hold = null; for (const sd of h.h === 2 ? [1, -1] : [h.h]) { const l = sd * F > 0; _a.set(-F * h.t * BW, 0, h.h === 2 ? sd * h.a : h.a).applyQuaternion(this.bQ).add(this.bP); _b.copy((l ? B.shL : B.shR).position).applyQuaternion(cq).add(cp); _c.set(l ? 0.8 : -0.8, 0.1, h.t < 0 ? -0.3 : 0.3).applyQuaternion(aq); this.miss = this.arm(l, _b, _a, _c, h.w); } }
   }
   // The most a leg can stretch: if a foot is out of reach the hips come down to it rather than the foot coming off
-  reachUp(feet, dt) { const B = this.rig.B, F = this.F, m = this.L - 0.004; let d = 0; for (const i of [0, 1]) { if (feet[i].w < 1) continue; const th = (i ? F < 0 : F > 0) ? B.thL : B.thR; _a.copy(th.position).applyQuaternion(B.hips.quaternion).add(B.hips.position).sub(feet[i].p); const h2 = _a.x * _a.x + _a.z * _a.z, y = Math.sqrt(Math.max(0.01, m * m - h2)); d = Math.max(d, _a.y - y); } this.dip = Math.max(0, d, (this.dip || 0) * Math.exp(-dt * 13)); return this.dip > 0.0005; }
+  reachUp(feet, dt) {
+    const B = this.rig.B, F = this.F, m = this.L - 0.004, n = 0.2, soft = 0.022; let d = 0, up = 0, room = 9; const g = this.lg || (this.lg = [[0, 0], [0, 0]]);
+    for (const i of [0, 1]) { const th = (i ? F < 0 : F > 0) ? B.thL : B.thR; _a.copy(th.position).applyQuaternion(B.hips.quaternion).add(B.hips.position).sub(feet[i].p); const h2 = g[i][0] = _a.x * _a.x + _a.z * _a.z; g[i][1] = _a.y; if (feet[i].w >= 1) d = Math.max(d, _a.y - Math.sqrt(Math.max(0.01, m * m - h2))); }
+    this.dip = Math.max(0, d, (this.dip || 0) * Math.exp(-dt * 13)); if (this.dip < 0.0005) this.dip = 0;
+    // nor can it fold away to nothing: when the board comes up under a deep crouch it carries the hips up with it, or the shoe would be pushed out through the deck
+    for (const i of [0, 1]) { if (feet[i].w < 1) continue; const h2 = g[i][0], y = g[i][1] - this.dip, o = n * n - h2, lo = o > 0 ? Math.sqrt(o) : -Math.sqrt(-o), x = (y - lo) / soft; if (x < 6) up = Math.max(up, x < -20 ? lo - y : soft * Math.log(1 + Math.exp(-x))); room = Math.min(room, Math.sqrt(Math.max(0.01, m * m - h2)) - y); }
+    return this.dip - Math.min(up, Math.max(0, room));
+  }
   // the ankle, for a foot standing at p (under the ankle), turned by yaw, heel up by pit (about the ball of the foot), rolled on to its outer edge
   ankle(p, yaw, pit, roll, q, out) { const b = (pit >= 0 ? 0.105 : -0.05) * this.k * Math.min(1, Math.abs(pit) * 12), x = roll * 0.055; return out.set(x, 0, b).applyAxisAngle(Y, yaw).add(_h.set(-x, this.A, -b).applyQuaternion(q)).add(p); }
   // a loose foot stays above the deck, kicked ends and all, however it is turned just now. The push comes and goes smoothly as the board passes under.
@@ -318,7 +326,8 @@ class Rider {
   }
 
   // ---- back on the board after a fall ----
-  rise() { this.fall = null; this.has = false; this.snap = 2; this.fresh = 1; this.sk = 0; this.pu = 0; this.end = 0; this.bp = this.by = this.br = 0; this.bo.set(0, 0, 0); this.slide = 0; this.pw = 0; this.idle = 0; this.still = 0; }
+  letGo() { this.gw = this.gt = this.mi = this.miss = 0; this.gn = null; }
+  rise() { this.letGo(); this.fall = null; this.has = false; this.snap = 2; this.fresh = 1; this.sk = 0; this.pu = 0; this.end = 0; this.bp = this.by = this.br = 0; this.bo.set(0, 0, 0); this.slide = 0; this.pw = 0; this.idle = 0; this.still = 0; }
 }
 CG.Rider = Rider;
 const FOOT = [-0.04, 0.04, 0.12], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
@@ -339,6 +348,16 @@ const RODS = [[HL, HR], [HL, WA], [HR, WA], [SL, SR], [SL, NK], [SR, NK], [WA, N
 // how near and how far two points may be, as a share of the distance when standing straight: what the back, neck, knees and ankles allow, and keeping limbs out of each other
 const REACH = [[HL, SL, 0.70, 1.01], [HR, SR, 0.70, 1.01], [HL, SR, 0.76, 1.02], [HR, SL, 0.76, 1.02], [HD, SL, 0.86, 1.12], [HD, SR, 0.86, 1.12], [HD, WA, 0.88, 1.01], [HL, AL, 0.30, 0.995], [HR, AR, 0.30, 0.995], [KL, KR, 0, 3.4], [AL, AR, 0, 4.9], [KL, TL, 0.80, 1.12], [KR, TR, 0.80, 1.12], [SL, PL, 0.30, 0.99], [SR, PR, 0.30, 0.99]];
 const APART = [[KL, KR, 0.13], [AL, AR, 0.12], [KL, AR, 0.12], [KR, AL, 0.12], [PL, WA, 0.17], [PR, WA, 0.17], [EL, WA, 0.17], [ER, WA, 0.17], [KL, NK, 0.26], [KR, NK, 0.26], [KL, SL, 0.24], [KR, SR, 0.24], [HD, KL, 0.2], [HD, KR, 0.2], [HD, PL, 0.15], [HD, PR, 0.15], [PL, PR, 0.09], [EL, HL, 0.16], [ER, HR, 0.16], [PL, HL, 0.14], [PR, HR, 0.14]];
+// the parts of a limb between two points, and the two sides of the back. A ledge's edge can come in between the points, so each is held off edges along its whole length
+const LIMBS = [[SL, EL], [EL, PL], [SR, ER], [ER, PR], [HL, KL], [KL, AL], [HR, KR], [KR, AR], [HL, SL], [HR, SR]];
+// Does an edge cut through the line from (x, y, z) to (x + dx, ...)? Looking along it from both ends, one face is met going in and another coming out, and they meet at the edge. Gives how deep, which way is out (CUT.n), how far along (CUT.t) and the place on the edge
+const CUT = { n: [0, 1, 0], t: 0, x: 0, y: 0, z: 0 };
+function cut(w, x, y, z, dx, dy, dz) {
+  const p = w.ray(x, y, z, dx, dy, dz); if (!p) return 0; const g = p.T.g, t1 = p.t, q = w.ray(x + dx, y + dy, z + dz, -dx, -dy, -dz); if (!q || 1 - q.t <= t1) return 0; const f = q.T.g;
+  const ex = g[1] * f[2] - g[2] * f[1], ey = g[2] * f[0] - g[0] * f[2], ez = g[0] * f[1] - g[1] * f[0]; let nx = ey * dz - ez * dy, ny = ez * dx - ex * dz, nz = ex * dy - ey * dx; const l = Math.hypot(nx, ny, nz); if (l < 0.03) return 0;
+  const o = (nx * (g[0] + f[0]) + ny * (g[1] + f[1]) + nz * (g[2] + f[2]) < 0 ? -1 : 1) / l; nx *= o; ny *= o; nz *= o; const m1 = g[0] * nx + g[1] * ny + g[2] * nz, m2 = f[0] * nx + f[1] * ny + f[2] * nz, d1 = g[0] * dx + g[1] * dy + g[2] * dz, d2 = f[0] * dx + f[1] * dy + f[2] * dz, a = m2 / d2 - m1 / d1; if (!(a > 1e-6)) return 0;
+  const s = (1 - q.t - t1) / a, t = clamp(t1 - s * m1 / d1, 0, 1), n = CUT.n; n[0] = nx; n[1] = ny; n[2] = nz; CUT.t = t; CUT.x = x + dx * t + nx * s; CUT.y = y + dy * t + ny * s; CUT.z = z + dz * t + nz * s; return s;
+}
 // The ground near a point, followed as the point moves over it: a flat patch touching the surface (n, d), or none
 class Patch {
   constructor(flat) { this.n = [0, 1, 0]; this.d = flat; this.on = flat != null; this.k = 0; }
@@ -360,7 +379,7 @@ class Fall {
     for (let i = 0; i < NP; i++) { const j = i * 3, h = this.P[j + 1] - y0 - 0.55, x = this.P[j] - cx, z = this.P[j + 2] - cz; this.U[j] = v.x * keep + L.x * over * h + R.x * off * h + w0 * z; this.U[j + 1] = up; this.U[j + 2] = v.z * keep + L.z * over * h + R.z * off * h - w0 * x; }
     if (kind === 'trip') for (const i of [AL, TL, AR, TR]) { this.U[i * 3] *= 0.45; this.U[i * 3 + 2] *= 0.45; } else if (kind === 'slip') for (const i of [KL, AL, TL, KR, AR, TR]) { this.U[i * 3 + 1] += 1.4; }
     const flat = r.w ? null : was === 'air' ? Math.min(r.y0, p[1]) : p[1]; this.G = []; for (let i = 0; i < NP; i++) this.G.push(new Patch(flat)); this.flat = flat;
-    this.hq = Qn(); this.cq = Qn(); this.front = V(); this.loose = new Loose(r, kind, side, L, R, flat); this.body = {}; for (const n in B) this.body[n] = Qn(); this.ends = [0, 1, 2, 3].map(() => ({ p: V(), q: Qn(), o: V(), g: null })); this.bend = [0, 1, 2, 3].map(() => ({ v: V(), ax: V(), on: false })); this.fl = []; this.hp = V(); this.wall = new Float64Array(NP * 4);
+    this.hq = Qn(); this.cq = Qn(); this.front = V(); this.loose = new Loose(r, kind, side, L, R, flat); this.body = {}; for (const n in B) this.body[n] = Qn(); this.ends = [0, 1, 2, 3].map(() => ({ p: V(), q: Qn(), o: V(), g: null })); this.bend = [0, 1, 2, 3].map(() => ({ v: V(), ax: V(), push: V(), on: false })); this.fl = []; this.hp = V(); this.wall = new Float64Array(NP * 4); this.ease = this.lift = 0; this.was = null; this.edge = LIMBS.map(([a, b]) => ({ a, b, r: Math.min(this.R[a], this.R[b]) * 0.95, n: [0, 1, 0], x: 0, y: 0, z: 0, t: 0, left: 0, push: 0, most: 0, v: 0 }));
   }
   tick(s, p, dt) {
     const r = this.r, cheap = r.detail < 1 || r.S.low, n = Math.max(1, Math.ceil(dt * (cheap ? 60 : 120) - 0.01)), h = dt / n; this.t += dt; if (dt > 0) for (let i = 0; i < n; i++) { this.step(h, cheap ? 4 : 8, p); this.loose.step(h, r.w); } this.dress(dt);
@@ -376,19 +395,37 @@ class Fall {
       if (w && s > 1) { const k = h + R[i] / s, q = w.ray(P[j], P[j + 1], P[j + 2], U[j] * k, U[j + 1] * k, U[j + 2] * k); if (q && q.T.g[1] < 0.75) { const g = q.T.g; this.wt[i] = 0.12; wall[i * 4] = g[0]; wall[i * 4 + 1] = g[1]; wall[i * 4 + 2] = g[2]; wall[i * 4 + 3] = g[0] * q.x + g[1] * q.y + g[2] * q.z; } } // something in the way
       P[j] += U[j] * h; P[j + 1] += U[j + 1] * h; P[j + 2] += U[j + 2] * h; if (w) G[i].find(w, P[j], P[j + 1], P[j + 2]); const n = G[i].n; V0[i] = U[j] * n[0] + U[j + 1] * n[1] + U[j + 2] * n[2]; }
     const press = this.press || (this.press = new Float64Array(NP)), deep = this.deep || (this.deep = new Float64Array(NP)); press.fill(0); // deep: found well inside something, a point is eased out rather than shot out
+    if (w) this.edges(h, w);
     const brace = lerp(0.30, 0.68, 1 - smooth(0.35, 0.75, t)); for (const q of rods) if (q[1] === PL && q[0] === SL || q[1] === PR && q[0] === SR) q[2] = q[3] / 0.99 * brace; // arms hold them off the floor at first, then give
     for (let k = 0; k < its; k++) {
       for (const [a, b, lo, hi] of rods) { const i = a * 3, j = b * 3; let x = P[j] - P[i], y = P[j + 1] - P[i + 1], z = P[j + 2] - P[i + 2]; const d = Math.sqrt(x * x + y * y + z * z) || 1e-6, m = d < lo ? lo : d > hi ? hi : 0; if (!m) continue; const f = (d - m) / d / (LIGHT[a] + LIGHT[b]); x *= f; y *= f; z *= f; P[i] += x * LIGHT[a]; P[i + 1] += y * LIGHT[a]; P[i + 2] += z * LIGHT[a]; P[j] -= x * LIGHT[b]; P[j + 1] -= y * LIGHT[b]; P[j + 2] -= z * LIGHT[b]; }
       this.joints();
       for (let i = 0; i < NP; i++) { const j = i * 3, g = G[i]; if (g.on) { const n = g.n; let d = n[0] * P[j] + n[1] * P[j + 1] + n[2] * P[j + 2] - g.d - R[i]; if (!k) deep[i] = d < -0.06 ? Math.max(0, -V0[i]) * h + 0.015 : 9; const most = press[i] - deep[i]; if (d < 0 && most < 0) { if (d < most) d = most; P[j] -= n[0] * d; P[j + 1] -= n[1] * d; P[j + 2] -= n[2] * d; press[i] -= d; } } if (wall[i * 4 + 3] < 1e8) { const x = wall[i * 4], y = wall[i * 4 + 1], z = wall[i * 4 + 2], d = x * P[j] + y * P[j + 1] + z * P[j + 2] - wall[i * 4 + 3] - R[i] * 0.9; if (d < 0) { P[j] -= x * d; P[j + 1] -= y * d; P[j + 2] -= z * d; } } }
+      if (w) for (const c of this.edge) if (c.left > 0) { const i = c.a * 3, j = c.b * 3, n = c.n, t = c.t, u = 1 - t, d = Math.max(n[0] * (P[i] * u + P[j] * t - c.x) + n[1] * (P[i + 1] * u + P[j + 1] * t - c.y) + n[2] * (P[i + 2] * u + P[j + 2] * t - c.z) - c.r, c.push - c.most); if (d >= 0) continue; const la = LIGHT[c.a] * u, lb = LIGHT[c.b] * t, f = -d / (la * u + lb * t); c.push -= d; for (let q = 0; q < 3; q++) { P[i + q] += n[q] * f * la; P[j + q] += n[q] * f * lb; } }
     }
     // rubbing: skin and cloth drag, shoes grip, and a smooth ramp lets go
     for (let i = 0; i < NP; i++) { const j = i * 3, g = G[i]; if (press[i] > 0) { const n = g.n; let x = P[j] - Q[j], y = P[j + 1] - Q[j + 1], z = P[j + 2] - Q[j + 2]; const d = x * n[0] + y * n[1] + z * n[2]; x -= n[0] * d; y -= n[1] * d; z -= n[2] * d; const l = Math.sqrt(x * x + y * y + z * z), mu = (n[1] < 0.8 ? 0.22 : g.k === 1 ? 0.45 : 1) * (SOLE[i] ? 0.7 : PALM[i] ? 0.4 : 0.55), k = l > 1e-9 ? Math.min(1, mu * press[i] / l) : 0; P[j] -= x * k; P[j + 1] -= y * k; P[j + 2] -= z * k; }
       if (w) { const x = P[j] - Q[j], y = P[j + 1] - Q[j + 1], z = P[j + 2] - Q[j + 2], q = x * x + y * y + z * z > 1e-7 ? w.ray(Q[j], Q[j + 1], Q[j + 2], x, y, z) : null; if (q) { const n = q.T.g; P[j] = q.x + n[0] * 0.012; P[j + 1] = q.y + n[1] * 0.012; P[j + 2] = q.z + n[2] * 0.012; } } // whatever pushed it, nothing goes through a surface
       U[j] = (P[j] - Q[j]) / h; U[j + 1] = (P[j + 1] - Q[j + 1]) / h; U[j + 2] = (P[j + 2] - Q[j + 2]) / h; if (press[i] > 0) { const n = g.n, a = U[j] * n[0] + U[j + 1] * n[1] + U[j + 2] * n[2], m = Math.max(0.3, V0[i]); if (a > m) { U[j] -= n[0] * (a - m); U[j + 1] -= n[1] * (a - m); U[j + 2] -= n[2] * (a - m); } } } // pushed out of the floor, not thrown
+    if (w) for (const c of this.edge) if (c.push > 0) { const i = c.a * 3, j = c.b * 3, n = c.n, t = c.t, u = 1 - t, v = n[0] * (U[i] * u + U[j] * t) + n[1] * (U[i + 1] * u + U[j + 1] * t) + n[2] * (U[i + 2] * u + U[j + 2] * t) - Math.max(0.3, c.v); if (v <= 0) continue; const la = LIGHT[c.a] * u, lb = LIGHT[c.b] * t, f = v / (la * u + lb * t); for (let q = 0; q < 3; q++) { U[i + q] -= n[q] * f * la; U[j + q] -= n[q] * f * lb; } }
     if (this.down > 0.1) for (let i = 0; i < NP; i++) if (U[i * 3 + 1] > 0) U[i * 3 + 1] *= Math.exp(-h * 16); // once down they stay down: no cartwheels
     if (press[HL] + press[HR] + press[WA] + press[SL] + press[SR] > 0) this.down += h;
     const e = Math.hypot(P[0] - p[0], P[2] - p[2]); if (e > 2.2) { const k = Math.exp(-h * 3 * (e - 2.2)); for (let i = 0; i < NP; i++) { U[i * 3] *= k; U[i * 3 + 2] *= k; } } // not so far that the camera loses them
+  }
+  // Find the edges that have come in between the two ends of a limb
+  edges(h, w) {
+    const { P, U } = this;
+    for (const c of this.edge) {
+      const i = c.a * 3, j = c.b * 3, dx = P[j] - P[i], dy = P[j + 1] - P[i + 1], dz = P[j + 2] - P[i + 2], n = c.n; c.push = 0; c.left -= h;
+      // look a little to the side it is moving to, or the side the edge was on, so the skin meets it and not the bone
+      let sx = -n[0], sy = -n[1], sz = -n[2]; if (c.left <= 0) { sx = U[i] + U[j]; sy = U[i + 1] + U[j + 1]; sz = U[i + 2] + U[j + 2]; const l = Math.hypot(sx, sy, sz); if (l > 0.6) { sx /= l; sy /= l; sz /= l; } else { sx = sz = 0; sy = -1; } }
+      for (const k of [c.r * 0.7, 0]) {
+        if (cut(w, P[i] + sx * k, P[i + 1] + sy * k, P[i + 2] + sz * k, dx, dy, dz) > 0) { n[0] = CUT.n[0]; n[1] = CUT.n[1]; n[2] = CUT.n[2]; c.x = CUT.x; c.y = CUT.y; c.z = CUT.z; c.left = 0.1; break; }
+      }
+      if (c.left <= 0) continue;
+      const t = c.t = clamp(((c.x - P[i]) * dx + (c.y - P[i + 1]) * dy + (c.z - P[i + 2]) * dz) / (dx * dx + dy * dy + dz * dz || 1), 0, 1), u = 1 - t; if (t === 0 || t === 1) { c.left = 0; continue; } // slid off the end of it
+      c.v = n[0] * (U[i] * u + U[j] * t) + n[1] * (U[i + 1] * u + U[j + 1] * t) + n[2] * (U[i + 2] * u + U[j + 2] * t); c.most = Math.max(0, -c.v) * h + 0.02; // eased out when it was already deep
+    }
   }
   // what rods can't say: knees fold one way, thighs only go so far back, the back arches less than it folds
   joints() {
@@ -403,9 +440,21 @@ class Fall {
   at(i, v) { const P = this.P, g = this.r.g.position; return v.set(P[i * 3] - g.x, P[i * 3 + 1] - g.y, P[i * 3 + 2] - g.z); }
   // Which way a knee or elbow points. It is remembered, carried round with the limb and only ever swings at the rate a joint can, so a limb that folds the other way sweeps there instead of snapping. Then it is turned as far as it must be to stay off the floor.
   hinge(i, root, tip, l1, l2, want, dt, g, o) {
-    const b = this.bend[i], ax = _a.copy(tip).sub(root), len = clamp(ax.length(), 0.14, l1 + l2 - 0.002); ax.normalize(); if (b.on) b.v.applyQuaternion(_q.setFromUnitVectors(b.ax, ax)); else b.v.copy(want); b.ax.copy(ax); b.v.addScaledVector(ax, -b.v.dot(ax)); if (b.v.lengthSq() < 1e-6) b.v.set(ax.y, -ax.x, 0.01).addScaledVector(ax, -0.01 * ax.z); b.v.normalize();
+    const b = this.bend[i], raw = _p1.copy(tip), was = _p2.copy(b.push); if (b.push.lengthSq() > 0) { b.push.multiplyScalar(Math.max(0, 1 - dt * 2 / b.push.length())); tip.add(b.push); } const ax = _a.copy(tip).sub(root), len = clamp(ax.length(), 0.14, l1 + l2 - 0.002); ax.normalize(); if (b.on) b.v.applyQuaternion(_q.setFromUnitVectors(b.ax, ax)); else b.v.copy(want); b.ax.copy(ax); b.v.addScaledVector(ax, -b.v.dot(ax)); if (b.v.lengthSq() < 1e-6) b.v.set(ax.y, -ax.x, 0.01).addScaledVector(ax, -0.01 * ax.z); b.v.normalize();
     _b.copy(want).addScaledVector(ax, -want.dot(ax)); const sure = Math.min(1, _b.length() * 6); if (b.on && sure > 0.02) { _b.normalize(); const a = Math.atan2(_c.crossVectors(b.v, _b).dot(ax), b.v.dot(_b)); b.v.applyAxisAngle(ax, clamp(a * (1 - Math.exp(-dt * 24)), -dt * (this.up ? 13 : 22), dt * (this.up ? 13 : 22)) * sure); } b.on = true;
     if (g.on) { const n = _d.set(g.n[0], g.n[1], g.n[2]), a = (l1 * l1 - l2 * l2 + len * len) / (2 * len), rad = Math.sqrt(Math.max(1e-6, l1 * l1 - a * a)), h = n.dot(root) + n.dot(ax) * a + n.dot(this.r.g.position) - g.d, up = n.addScaledVector(ax, -n.dot(ax)), ul = up.length(), q = (0.055 - h) / rad; if (ul > 0.05) { up.divideScalar(ul); const c = b.v.dot(up), m = Math.min(1, q / ul); if (c < m) { _c.copy(b.v).addScaledVector(up, -c); if (_c.lengthSq() < 1e-8) _c.crossVectors(ax, up); _c.normalize(); b.v.copy(up).multiplyScalar(m).addScaledVector(_c, Math.sqrt(Math.max(0, 1 - m * m))); } } }
+    // and off any edge between its ends: the joint swings clear of it as fast as it can, and if that isn't enough the hand or foot gives way
+    _v.copy(b.v); if (this.r.w) for (let k = 0; k < 4; k++) {
+      const w = this.r.w, at = this.r.g.position, a = (l1 * l1 - l2 * l2 + len * len) / (2 * len), rad = Math.sqrt(Math.max(1e-6, l1 * l1 - a * a)); _c.copy(root).addScaledVector(ax, a).addScaledVector(b.v, rad); let hit = false;
+      for (const low of [0, 1]) {
+        const p = low ? _c : root, q = low ? tip : _c, s = cut(w, p.x + at.x, p.y + at.y, p.z + at.z, q.x - p.x, q.y - p.y, q.z - p.z); if (!(s > 0.002)) continue; hit = true; _d.set(CUT.n[0], CUT.n[1], CUT.n[2]); const m = Math.min(0.2, (s + 0.02) / Math.max(0.15, low ? 1 - CUT.t : CUT.t));
+        if (low && (k > 1 || rad < 0.03)) { tip.addScaledVector(_d, Math.min(0.12, (s + 0.01) / Math.max(0.25, CUT.t))); continue; } _b.copy(b.v).multiplyScalar(rad).addScaledVector(_d, m); _b.addScaledVector(ax, -_b.dot(ax)); if (_b.lengthSq() < 1e-6) continue; _b.normalize();
+        const turn = Math.atan2(_c.crossVectors(_v, _b).dot(ax), _v.dot(_b)), far = dt * 26; b.v.copy(_v).applyAxisAngle(ax, clamp(turn, -far, far)); break; // no faster than a joint can swing
+      }
+      if (!hit) break;
+    }
+    // how far it gives way comes and goes over a few frames, never all at once
+    b.push.copy(tip).sub(raw).sub(was); const far = dt * (this.up ? 4 : 9), l = b.push.length(); if (l > far) b.push.multiplyScalar(far / l); b.push.add(was); tip.copy(raw).add(b.push);
     return o.copy(b.v);
   }
   // From points to bones
@@ -429,19 +478,21 @@ class Fall {
   rise(dt) {
     const r = this.r, B = r.rig.B, at = r.g.position, g = this.G[HL].on ? this.G[HL] : this.G[HR]; let sp = 0; for (let i = 0; i < 3; i++) sp = Math.max(sp, Math.hypot(this.U[i * 3], this.U[i * 3 + 1], this.U[i * 3 + 2])); if (!this.up) { if (this.t < 0.72 || this.down < 0.2 || !g.on || g.n[1] < 0.85 || (sp > 1.6 && this.t < 0.95) || g.n[0] * at.x + g.n[1] * at.y + g.n[2] * at.z - g.d > 0.5) return; this.up = 0.001; const x = this.P[HD * 3] - this.P[0], z = this.P[HD * 3 + 2] - this.P[2], prone = _a.set(0, 0, 1).applyQuaternion(r.cq).y < 0.1 ? 1 : -1; this.yaw = Math.atan2(x * prone, z * prone);
       if (r.w) { const y = (g.d - g.n[0] * at.x - g.n[2] * at.z) / g.n[1] + 0.5; for (const a of [0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI]) { const b = this.yaw + a; if (!r.w.ray(at.x, y, at.z, Math.sin(b) * 0.85, 0, Math.cos(b) * 0.85)) { this.yaw = b; break; } } } } // face away from a wall to get up
-    this.up = Math.min(1, this.up + dt / 0.5); const u = this.up, w = smooth(0.08, 1, u), wf = smooth(0, 0.72, u), wh = smooth(0.1, 0.6, u), q = this.body, k = r.k, W = r.w, hp = B.hips.position, flat = (x, z) => (g.d - g.n[0] * (x + at.x) - g.n[2] * (z + at.z)) / g.n[1] - at.y;
+    this.up = Math.min(1, this.up + dt / 0.5); const u = this.up, w = smooth(0.08, 1, u), wf = smooth(0, 0.72, u), wh = smooth(0.1, 0.6, u), q = this.body, k = r.k, W = r.w, hp = B.hips.position, flat = (x, z) => (g.d - g.n[0] * (x + at.x) - g.n[2] * (z + at.z)) / g.n[1] - at.y + this.ease;
+    // sliding off a ledge while getting up changes the ground's height at once: the body follows it down (or up) instead of jumping
+    const hip = (n, d) => (d - n[0] * (hp.x + at.x) - n[2] * (hp.z + at.z)) / n[1], o = this.was; if (o) this.ease += hip(o, o[3]) - hip(g.n, g.d); this.ease = clamp(this.ease - clamp(this.ease, -dt * 2.5, dt * 2.5), -1, 1); this.was = [g.n[0], g.n[1], g.n[2], g.d];
     // the ground under where a hand, foot or knee is going (a step or a kerb may be there), and never through a wall to get to it
     const set = (v, h, i) => { let y = flat(v.x, v.z); if (W) { const c = W.ray(at.x + hp.x, at.y + hp.y, at.z + hp.z, v.x - hp.x, 0, v.z - hp.z); if (c && c.T.g[1] < 0.7) { v.x = c.x + c.T.g[0] * 0.08 - at.x; v.z = c.z + c.T.g[2] * 0.08 - at.z; } const e = W.ray(v.x + at.x, at.y + hp.y + 0.12, v.z + at.z, 0, -1.2, 0); if (e) y = e.y - at.y; } const f = this.fl; f[i] = f[i] == null ? y : f[i] + clamp(y - f[i], -dt * 3, dt * 3); if (v.y < Math.max(y, f[i]) + h) v.y = Math.max(y, f[i]) + h; return v; };
     const arc = (p, to, o, u) => { const a = _a.copy(p).sub(o), b = _b.copy(to).sub(o), la = a.length() || 1e-3, lb = b.length(); a.divideScalar(la); b.divideScalar(lb); _q.setFromUnitVectors(a, b); _r.identity().slerp(_q, u); p.copy(a).applyQuaternion(_r).multiplyScalar(lerp(la, lb, u)).add(o); }; // hands and feet swing round the shoulder or hip, never through it
     for (const n of ['hips', 'spine', 'chest', 'neck', 'head']) q[n].copy(B[n].quaternion); this.hp.copy(hp);
     _y0.setFromAxisAngle(Y, this.yaw); const gy = flat(0, 0), place = (x, h, z, o) => o.set(x * k, h * k + gy, z * k).applyQuaternion(_y0), hq = B.hips.quaternion; place(0, 0.51, 0, hp).lerp(this.hp, 1 - w); hp.y = Math.max(hp.y, flat(hp.x, hp.z) + 0.12); hq.copy(_y0).multiply(_r.setFromAxisAngle(X, 0.55)).slerp(q.hips, 1 - w); [['spine', 0.38], ['chest', 0.42], ['neck', -0.35], ['head', -0.35]].forEach(([n, a]) => B[n].quaternion.setFromAxisAngle(X, a).slerp(q[n], 1 - w));
     const cq = r.cq, cp = r.cp, wk = smooth(0, 0.5, u); _s.copy(hq).multiply(B.spine.quaternion); cq.copy(_s).multiply(B.chest.quaternion); cp.copy(B.spine.position).applyQuaternion(hq).add(hp).add(_b.copy(B.chest.position).applyQuaternion(_s));
-    let up = 0; for (const n of ['shL', 'shR', 'neck', 'head']) { if (n === 'head') _b.copy(B.head.position).applyQuaternion(_t.copy(cq).multiply(B.neck.quaternion)).add(_c); else _b.copy(B[n].position).applyQuaternion(cq).add(cp); if (n === 'neck') _c.copy(_b); up = Math.max(up, flat(_b.x, _b.z) + 0.095 - _b.y); } hp.y += up; cp.y += up; // chest and head stay off the floor on the way
+    let up = 0; for (const n of ['shL', 'shR', 'neck', 'head']) { if (n === 'head') _b.copy(B.head.position).applyQuaternion(_t.copy(cq).multiply(B.neck.quaternion)).add(_c); else _b.copy(B[n].position).applyQuaternion(cq).add(cp); if (n === 'neck') _c.copy(_b); up = Math.max(up, flat(_b.x, _b.z) + 0.095 - _b.y); } up = this.lift += clamp(up - this.lift, -dt * 2.5, dt * 2.5); hp.y += up; cp.y += up; // chest and head stay off the floor on the way
     for (const l of [0, 1]) { const e = this.ends[l], h = this.ends[2 + l]; _qf.copy(_y0).multiply(_r.setFromAxisAngle(X, l ? 0.75 : 0)); if (l) place(-0.12, 0.15, -0.30, _pp); else place(0.11, r.A / k, 0.16, _pp); arc(e.p, _pp, _sl.copy((l ? B.thR : B.thL).position).applyQuaternion(hq).add(hp), wf); e.p.y += 0.07 * hump(wf); set(e.p, 0.055, l); e.q.slerp(_qf, wf); e.o.normalize().lerp(_n.set(0, 0.35, 1).applyQuaternion(_y0), wk); e.g = g;
       if (l) place(-0.30, 0.03, 0.30, _pp); else place(0.27, 0.04, 0.40, _pp); arc(h.p, _pp, _sl.copy((l ? B.shR : B.shL).position).applyQuaternion(cq).add(cp), wh); set(h.p, 0.03, 2 + l); h.o.normalize().lerp(_n.set(l ? -0.8 : 0.8, -0.1, -0.6).applyQuaternion(_y0), wk); }
   }
 }
-const _pp = V(), _oo = V(), _sl = V(), _qf = Qn(), _y0 = Qn();
+const _pp = V(), _p1 = V(), _p2 = V(), _v = V(), _oo = V(), _sl = V(), _qf = Qn(), _y0 = Qn();
 // The board on its own: it shoots away, tumbles, and rolls off if it lands on its wheels
 const EDGE = [[0.092, -RIDE, 0.23, 1], [-0.092, -RIDE, 0.23, 1], [0.092, -RIDE, -0.23, 1], [-0.092, -RIDE, -0.23, 1], [0.03, 0.05, BL], [-0.03, 0.05, BL], [0.03, 0.05, -BL], [-0.03, 0.05, -BL], [BW, 0.012, 0.27], [-BW, 0.012, 0.27], [BW, 0.012, -0.27], [-BW, 0.012, -0.27]], EASY = [16, 14.6, 150]; // EASY: how willingly it turns about its width, height and length
 class Loose {

@@ -436,7 +436,7 @@ Fudge sauce
 Raspberry sauce
 Cherry sauce
 Creme anglaise
-Custard sauce
+Custard sauce|Custard
 Vanilla sauce
 Rum sauce
 Brandy butter
@@ -787,6 +787,7 @@ raita|cucumber raita
 salt and pepper|salt|table salt|black pepper|pepper
 ketchup|heinz|heinz ketchup
 bbq sauce|sweet baby rays|sweet baby ray's
+ketchup|red sauce
 
 [drop]
 # Spices, herbs and cooking steps, not condiments or sauces.

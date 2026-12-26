@@ -36,6 +36,10 @@ Stonefish
 Cottonmouth
 Portuguese man o' war
 --- 30
+Frog
+Ant
+Lizard
+Caterpillar
 
 [gem]
 Hooded pitohui
@@ -962,3 +966,11 @@ Green cat snake
 Dog toothed cat snake
 Black headed cat snake
 Puffer
+Frog
+Salamander
+Ant
+Caterpillar
+Lizard
+Funnel-web spider|funnel web
+Sea anemone|anemone
+Monarch butterfly|monarch

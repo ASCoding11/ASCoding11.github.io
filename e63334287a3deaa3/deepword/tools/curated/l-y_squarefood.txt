@@ -94,7 +94,7 @@ Manner wafers
 Sugar wafers
 Wafer cookies
 Petit beurre
-Bourbon biscuit
+Bourbon biscuit|bourbon
 Custard creams
 Nice biscuits
 Malted milk biscuits
@@ -328,3 +328,7 @@ Gibanica
 Banitsa
 Toast
 Milk carton
+Box of chocolates
+gum|chewing gum
+ramen noodles|ramen|instant noodles
+sugar cubes|sugar lump

@@ -108,8 +108,11 @@ test('pressing Pay again goes back to the same Stripe page, or to a new one once
 test('Pay pressed twice at once leaves one page open', async () => {
   const { offer } = await deal();
   const r = await Promise.all([1, 2].map(() => call('pay', BUYER, { offer, back: BACK })));
-  assert.deepEqual(r.map(x => x.status).sort(), [200, 409]);
-  assert.deepEqual(st.sessions.map(s => s.status).sort(), ['expired', 'open']);
+  // Whichever way the two land (the second is told to refresh, or gets the first one's page), only one page can be paid.
+  const open = st.sessions.filter(s => s.status === 'open'), got = r.filter(x => x.status === 200);
+  assert.equal(open.length, 1);
+  assert.ok(got.length >= 1 && r.every(x => x.status === 200 || x.status === 409), JSON.stringify(r));
+  for (const x of got) assert.equal(x.data.url, open[0].url);
 });
 
 test('a second payment for the same deal is recorded and flagged for the owners, not lost', async () => {
@@ -334,6 +337,25 @@ test('a listing from before the explicit-words rule is still checked, and the li
   assert.ok(row('marketListings/' + id).chk);
   await ok(call('listings')); await ok(call('listings'));
   assert.equal(fs.queries.filter(q => q === 'marketListings.status').length, 2);
+});
+
+test('a street address is refused as the rough area, and one already up is hidden from everyone but its seller', async () => {
+  for (const area of ['12 Example St 10001', '4b Sample Avenue', '250 W Sample Rd, Princeton']) {
+    const r = await call('create', SELLER, Object.assign({}, ITEM, { area }));
+    assert.equal(r.status, 400, area); assert.match(r.data.error, /street address/);
+  }
+  for (const area of ['Princeton', 'Chelsea, near 10th Ave and 25th St', '5 min from Nassau St', 'PS 11', 'Avenues New York'])
+    await ok(call('create', SELLER, Object.assign({}, ITEM, { area })));
+  const { id } = await ok(call('create', SELLER, ITEM));
+  assert.equal((await call('edit', SELLER, Object.assign({}, ITEM, { id, area: '12 Example St' }))).status, 400);
+  // posted before the rule: still up, but only its seller sees where
+  fs.docs.get('marketListings/' + id).fields.area = { stringValue: '12 Example St 10001' };
+  resetBoard();
+  assert.equal((await ok(call('listings'))).listings.find(l => l.id === id).area, 'Area hidden');
+  assert.equal((await ok(call('listing?id=' + id, BUYER))).listing.area, 'Area hidden');
+  assert.equal((await ok(call('listing?id=' + id, SELLER))).listing.area, '12 Example St 10001');
+  await ok(call('offer', BUYER, { listing: id, amount: 1500 }));
+  assert.equal((await ok(call('mine', BUYER))).buying[0].item.area, 'Area hidden');
 });
 
 test('limits: calls a minute, listings a day, and the size of what is sent', async () => {

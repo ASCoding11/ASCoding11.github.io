@@ -32,14 +32,21 @@
   MP.toLocal = function (v, out) { var s = this.scale, c = Math.cos(this.yaw), n = Math.sin(this.yaw), x = v.x - this.pos.x, z = v.z - this.pos.z; return out.set((x * c - z * n) / s, (v.y - this.pos.y) / s, (x * n + z * c) / s); };
   MP.pt = function (plate, p, out) { return out.copy(p).applyMatrix4(this.by[plate].m).applyMatrix4(this.group.matrixWorld); };
   MP.dir = function (plate, v, out) { return out.copy(v).transformDirection(this.by[plate].m).transformDirection(this.group.matrixWorld); };
-  // two plates reach for a world point. def.pivot = the root, def.tip of the first = the joint, of the second = the end
-  MP.reach = function (na, nb, target, pole) {
+  var hz = new V3(), hn = new V3(), hm = new T.Matrix4(), hq = new T.Quaternion();
+  // two plates reach for a world point. def.pivot = the root, def.tip of the first = the joint, of the second = the end.
+  // hinge: the joint keeps its axis square to the plane both lie in, as a real one does. Without it a plate takes the shortest way round from how
+  // it was built, which is fine for legs, but spins right round in one picture when it comes to point the opposite way (an arm straight up)
+  function square(d, n, out) { hz.crossVectors(d, n); return out.setFromRotationMatrix(hm.makeBasis(d, n, hz)); }
+  MP.reach = function (na, nb, target, pole, hinge) {
     var A = this.by[na], B = this.by[nb], pa = A.def, pb = B.def, tipA = pa.tipV || (pa.tipV = new V3().fromArray(pa.tip)), tipB = pb.tipV || (pb.tipV = new V3().fromArray(pb.tip)), par = this.by[pa.joint] ? this.by[pa.joint].m : I4;
     m0.copy(par).invert(); a0.copy(target).applyMatrix4(this.inv).applyMatrix4(m0); a1.copy(pole).transformDirection(this.inv).transformDirection(m0);           // target and pole in the parent plate's rest space
-    var L1 = pa.L || (pa.L = pa.pivot.distanceTo(tipA)), L2 = pb.L || (pb.L = tipA.distanceTo(tipB)); a2.subVectors(a0, pa.pivot); var d = M.clamp(a2.length(), Math.abs(L1 - L2) + .01, (L1 + L2) * .9995); a2.normalize(); var x = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - x * x)); a1.addScaledVector(a2, -a1.dot(a2)).normalize();
+    var L1 = pa.L || (pa.L = pa.pivot.distanceTo(tipA)), L2 = pb.L || (pb.L = tipA.distanceTo(tipB)); a2.subVectors(a0, pa.pivot); var d = M.clamp(a2.length(), Math.abs(L1 - L2) + .01, (L1 + L2) * .9995); a2.normalize(); var x = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - x * x)); a1.addScaledVector(a2, -a1.dot(a2)).normalize(); if (hinge) hn.crossVectors(a1, a2);
     a3.copy(pa.pivot).addScaledVector(a2, x).addScaledVector(a1, h);                                          // the knee
     a4.subVectors(tipA, pa.pivot).normalize(); a5.subVectors(a3, pa.pivot).normalize(); A.rot.setFromUnitVectors(a4, a5);
     a4.copy(pa.pivot).addScaledVector(a2, d).sub(a3).applyQuaternion(q0.copy(A.rot).invert()).normalize(); a5.subVectors(tipB, tipA).normalize(); B.rot.setFromUnitVectors(a5, a4);
+    if (!hinge) return; if (!pa.hn) pa.hn = pb.hn = new V3().crossVectors(a4.subVectors(tipA, pa.pivot), a5.subVectors(tipB, tipA)).normalize();   // (how the axis lies in both: across the bend the arm was built with)
+    a4.copy(pa.pivot).addScaledVector(a2, d).sub(a3).normalize(); square(a4, hn, B.rot).multiply(square(a5, pb.hn, hq).invert());
+    a4.subVectors(tipA, pa.pivot).normalize(); a5.subVectors(a3, pa.pivot).normalize(); square(a5, hn, A.rot).multiply(square(a4, pa.hn, hq).invert()); B.rot.premultiply(hq.copy(A.rot).invert());
   };
   MP.trace = function (o, d, maxT, extra, only, skin) { // only(part): just these. skin: a line that starts inside one and is out of it again within this many metres runs free (for the camera)
     var best = maxT, hit = null, P = this.solids; if (!this.inv) return null; a0.copy(o).applyMatrix4(this.inv); a1.copy(d).transformDirection(this.inv); var s = this.scale; extra = (extra || 0) / s;

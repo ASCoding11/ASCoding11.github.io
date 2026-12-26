@@ -35,6 +35,7 @@ Lights
 Wheels
 Kids
 --- 30
+toilet
 
 [lure]
 Life vest
@@ -224,7 +225,7 @@ Stripes on a sleeve
 Cart|trolley
 Beverage cart
 Drink cart
-Duty free cart
+Duty free cart|duty free
 Snack basket
 Snack box
 Meal tray
@@ -642,3 +643,13 @@ Fruit cup
 Applesauce
 Pudding
 Jell-O
+Kids|children
+Flight attendant|air hostess
+Food cart|drinks trolley
+Airplane food|meal|meals|plane food
+Overhead bin|overhead locker|overhead lockers
+Window shade|shutter|window shutter
+Seat back pocket|seat pocket
+Inflatable slide|slide
+Candy|sweets
+Movies|film|films

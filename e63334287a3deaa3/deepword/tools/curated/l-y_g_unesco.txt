@@ -35,6 +35,7 @@ Everglades
 Tower of London
 Victoria Falls
 --- 30
+Auschwitz
 
 [gem]
 Cahokia
@@ -45,3 +46,14 @@ Goreme
 Cinque Terre
 Lalibela
 Ha Long Bay
+
+[add]
+Durham Cathedral and Castle|Durham Cathedral|Durham Castle
+Maritime Greenwich|Greenwich
+Auschwitz|Auschwitz Birkenau
+Ironbridge Gorge|Ironbridge
+Acropolis|Parthenon
+Edinburgh|Old and New Towns of Edinburgh|Edinburgh Old Town
+Heart of Neolithic Orkney|Skara Brae
+Uluru|Ayers Rock
+Dubrovnik|Old Town of Dubrovnik

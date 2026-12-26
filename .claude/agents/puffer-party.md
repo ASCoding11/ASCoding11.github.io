@@ -8,14 +8,18 @@ You are the specialist for **Puffer Party**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Puffer Party (Back Room), a hot-potato category word game for 2 to 12 (one canvas for the sea and the pufferfish, plain elements for the ring and the answer box, no libraries; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `pf`; invite links go through the home page as `#pf-<code>`; Quick match uses `rooms/pf-pub-1` to `pf-pub-4`; in the Parties list as `{ k: 'pf', … max: 12 }`). **Answers** come from Deepword's bank: the page loads `../deepword/prompts.js` (never edits it) and uses the same `norm` (lowercase, accents and punctuation stripped, `&` → "and", a leading "the" dropped), the same list format and the same "keep the first copy" merging as `M()`.
+Puffer Party (Back Room), a hot-potato category word game for 2 to 12 (one canvas for the sea and the pufferfish, plain elements for the ring and the answer box, no libraries; Firebase Realtime Database, same project and rules as Rumble Karts, prefix `pf`; invite links go through the home page as `#pf-<code>`; Quick match uses `rooms/pf-pub-1` to `pf-pub-4`; in the Parties list as `{ k: 'pf', … max: 12 }`).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/puffer-party/`: `es.js`, `index.html`, `preview.jpg`, `wardrobe.js`
+- Folder: `e63334287a3deaa3/puffer-party/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `wardrobe.js`
 - Docs: `_docs/games/puffer-party.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/puffer-party/"` with `data-invite="pf"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/puffer-party.jpg`.
+- Team: `.claude/teams/puffer-party.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -24,6 +28,7 @@ Puffer Party (Back Room), a hot-potato category word game for 2 to 12 (one canva
 - `../stats.js` for play time / Leaderboards
 - `../elo.js` ratings
 - ads via the `AD_SLOT` pattern (leave `AD_SLOT` empty) and `/adrefresh.js`
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 - `../gamechat.js` in-game chat
 - `../party.js` (Parties)
 
@@ -46,6 +51,6 @@ Puffer Party (Back Room), a hot-potato category word game for 2 to 12 (one canva
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

@@ -33,6 +33,7 @@
     'Player': 'Jugador',
     // ---- loadouts ----
     'In matches everyone starts with the same Common guns. Kills during the match unlock better guns: Rare at {a}, Epic at {b}, Legendary at {c}, Mythic at {d}.': 'En las partidas todos empiezan con las mismas armas Comunes. Las bajas durante la partida desbloquean mejores armas: Raras con {a}, Épicas con {b}, Legendarias con {c}, Míticas con {d}.',
+    'Starter': 'Inicial', 'Loadout': 'Equipo', 'Loadout 2': 'Equipo 2', 'Loadout 3': 'Equipo 3', 'Loadout 4': 'Equipo 4',
     'ACTIVE': 'ACTIVO', 'Loadout name': 'Nombre del equipo', 'Active': 'Activo', 'Use this loadout': 'Usar este equipo',
     '{k} · PRIMARY': '{k} · PRINCIPAL', '{k} · BACKUP': '{k} · RESPALDO', '{k} · SNIPER': '{k} · FRANCO', '{k} · HEAVY': '{k} · PESADA',
     'Empty. Tap to pick a gun.': 'Vacío. Toca para elegir un arma.', 'AR · SMG · Shotgun · Plasma': 'Rifle · Subfusil · Escopeta · Plasma',
@@ -78,7 +79,7 @@
     'BLUE TEAM WINS  ·  {a} - {b}': 'GANA AZUL  ·  {a} - {b}', 'RED TEAM WINS  ·  {a} - {b}': 'GANA ROJO  ·  {a} - {b}',
     '{n} kills': '{n} bajas', '1 kills': '1 baja', 'PLAYER': 'JUGADOR', 'KILLS': 'BAJAS', 'DEATHS': 'CAÍDAS', 'BEST STREAK': 'MEJOR RACHA', '(bot)': '(bot)', '(you)': '(tú)',
     'LOBBY': 'SALA', 'PUBLIC LOBBY': 'SALA PÚBLICA', 'ROOM {c}': 'SALA {c}', 'HOST': 'ANFITRIÓN',
-    'Send this link to your friends. After the Back Room code it opens Blockstorm in this room, even after the match has started.': 'Manda este enlace a tus amigos. Después del código del Back Room abre Blockstorm en esta sala, aunque la partida ya haya empezado.',
+    'Send this link to your friends. It opens Blockstorm in this room, even after the match has started.': 'Manda este enlace a tus amigos. Abre Blockstorm en esta sala, aunque la partida ya haya empezado.',
     'Free-for-all: most kills wins': 'Todos contra todos: gana quien tenga más bajas', 'Capture the flag: Blue vs Red': 'Captura la bandera: Azul contra Rojo',
     'Bots in this lobby': 'Bots en esta sala', 'No bots (players only, good for 1v1)': 'Sin bots (solo jugadores, ideal para 1v1)', 'Medium bots': 'Bots medios',
     'Start match': 'Empezar partida',

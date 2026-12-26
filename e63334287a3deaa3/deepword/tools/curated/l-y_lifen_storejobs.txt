@@ -142,7 +142,7 @@ Card shop worker
 Hobby shop worker
 Game master
 Tattoo artist
-Body piercer
+Body piercer|piercer
 Esthetician
 Lash technician
 Eyebrow threader
@@ -708,7 +708,7 @@ Beer clerk
 Bottle shop clerk
 Grocery bagger|bag boy
 Carry-out clerk|carryout clerk
-Cart attendant
+Cart attendant|trolley collector|trolley boy
 Parcel pickup clerk
 Return desk clerk
 Exchange clerk
@@ -724,3 +724,9 @@ Uniform shop clerk
 School uniform fitter
 Dancewear fitter
 Swimwear fitter
+Kiosk attendant
+Maintenance worker|maintenance
+Cashier|checkout assistant|checkout girl|till operator
+Pharmacist|chemist
+Stocker|stockroom assistant|stockroom
+Sales assistant|customer assistant

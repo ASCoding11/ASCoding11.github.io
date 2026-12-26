@@ -38,6 +38,25 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   check(await p.evaluate(() => !dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowLeft', metaKey: true, bubbles: true, cancelable: true }))), 'Cmd and an arrow does not take you back a page');
   await p.evaluate(() => { dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW' })); dispatchEvent(new Event('blur')); }); s = await send([['again', 'KeyW']]); check(s.walk === 0, 'and leaving the window lets go of everything, as before', s.walk);
 
+  /* The browser's own keys, in both layouts: what it would still do with a key is what is not stopped. Then Control and W, which no page can stop: it asks first */
+  const left = (list) => p.evaluate((list) => list.filter(([code, ctrl, repeat]) => dispatchEvent(new KeyboardEvent('keydown', { code, ctrlKey: !!ctrl, repeat: !!repeat, bubbles: true, cancelable: true }))).map((k) => k.join(' ')), list);
+  for (const keys of ['mac', 'classic']) {
+    await p.evaluate((k) => { MO.settings.keys = k; dispatchEvent(new Event('blur')); }, keys);
+    s = await left([['Tab'], ['Tab', 0, 1], ['Space', 0, 1], ['ArrowDown', 0, 1], ['KeyR', 1], ['KeyR', 1, 1], ['KeyF', 1], ['KeyD', 1, 1], ['KeyG', 1]]); check(!s.length, keys + ': a held Tab, Space or arrow, and Control with a letter, stay in the game', s.length ? s : undefined);
+  }
+  await p.evaluate(() => { dispatchEvent(new Event('blur')); MO.input.active = false; }); s = await left([['Tab'], ['KeyR', 1]]); check(s.length === 2, 'in a menu they are the browser\'s again', s); await p.evaluate(() => { MO.input.active = true; dispatchEvent(new Event('blur')); });
+  /* The mouse the same way: the thumb buttons (3 and 4) leave the page, Control and the wheel zoom it, two fingers sideways go back on a Mac */
+  const mouse = (on) => p.evaluate((on) => { MO.input.active = on; const free = [], c = document.querySelector('canvas'), go = (name, e) => { if (c.dispatchEvent(e)) free.push(name); }, o = { bubbles: true, cancelable: true };
+    for (const button of [3, 4]) for (const type of ['mousedown', 'mouseup']) go(type + button, new MouseEvent(type, { ...o, button }));
+    go('wheel ctrl', new WheelEvent('wheel', { ...o, deltaY: 120, ctrlKey: true })); go('wheel sideways', new WheelEvent('wheel', { ...o, deltaX: -200 })); go('pinch', new Event('gesturestart', o)); MO.input.active = true; return free; }, on);
+  s = await mouse(true); check(!s.length, 'the thumb buttons and the wheel stay in the game', s.length ? s : undefined); s = await mouse(false); check(s.length === 7, 'in a menu they are the browser\'s again', s.length === 7 ? undefined : s);
+  let asked = 0; p.on('dialog', (d) => { if (d.type() === 'beforeunload') asked++; d.dismiss().catch(() => {}); });
+  const close = async () => { asked = 0; await p.close({ runBeforeUnload: true }); await new Promise((r) => setTimeout(r, 1200)); return asked; };
+  await p.mouse.click(700, 450); await p.waitForTimeout(700);      // (longer than a double tap of W, which runs)
+  await p.keyboard.down('Control'); await p.keyboard.down('KeyW'); await send([]); s = await send([]); check(s.crouch && s.walk === 1, 'classic: Control crouches and W walks', s);
+  check(await close() === 1 && !p.isClosed(), 'and closing the tab with it asks first'); s = p.isClosed() ? {} : await send([]); check(s.walk === 0, 'you stay: nothing goes on by itself', s.walk);
+  check(await close() === 0 && p.isClosed(), 'with Control up the tab just closes');
+
   check(!errs.length, 'no script errors', errs.length ? errs : undefined);
   await browser.close(); console.log(failed ? failed + ' FAILED' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log('  FAIL ' + String(e).slice(0, 300)); process.exit(1); });

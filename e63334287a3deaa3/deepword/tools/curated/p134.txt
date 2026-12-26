@@ -127,8 +127,6 @@ ajiaco
 mohinga
 senate bean soup
 
-[deep]
-
 [add]
 # ---- the data's doubles folded into the hand-written answer, and more spellings for hand-written answers
 chicken noodle|chicken noodles|chicken noddle|chicken and noodle|chicken and noodles|homemade chicken noodle|chicken noodel|chicken nodle|chicken noodle soup with vegetables|chicken noodle campbells
@@ -408,7 +406,7 @@ Sausage soup|sausage and potato soup|italian sausage soup|sausage and bean soup|
 Steak soup|steak and potato soup|kansas city steak soup|steak
 Kale soup|kale|kale and white bean soup|kale and sausage soup|kale and potato soup
 Zucchini soup|zucchini|courgette soup|cream of zucchini|crema de calabacin|sopa de calabacin|courgette
-Parsnip soup|parsnip|curried parsnip soup|spiced parsnip soup|parsnip and apple soup
+Parsnip soup|parsnip|curried parsnip soup|spiced parsnip soup|parsnip and apple soup|spicy parsnip|spicy parsnip soup
 Roasted red pepper soup|red pepper soup|roasted red pepper|red pepper and tomato soup|roasted red pepper and tomato|red pepper
 Artichoke soup|cream of artichoke|artichoke|cream of artichoke soup
 Stilton and broccoli|broccoli and stilton|broccoli and stilton soup|stilton and broccoli soup|stilton soup
@@ -533,6 +531,10 @@ Red bean soup|hong dou tang|red bean sweet soup|hong dou sha|sweet red bean soup
 Mung bean soup|lu dou tang|green bean soup|ginisang munggo|munggo|monggo soup|moong dal soup|mung bean
 Lemon coriander soup|lemon and coriander soup|lemon cilantro soup|veg lemon coriander soup
 Gundruk soup|gundruk|gundruk ko jhol|gundruk jhol
+Sweet and sour soup|sweet and sour
+chicken soup|chicken
+borscht|beetroot
+crab bisque|crab
 
 [drop]
 # Not soups: the bare word, stock cubes and powders, list and category pages, product names, and Japanese

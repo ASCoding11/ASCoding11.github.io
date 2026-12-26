@@ -117,7 +117,7 @@ Arrivals board
 Departures screen
 Timetable
 Announcement|announcements
-Announcer
+Announcer|tannoy
 PA system|public address system
 Platform clock
 Station clock
@@ -376,7 +376,7 @@ Tour group
 Tour guide
 Interpreter
 Information sign
-Advertisement|ads
+Advertisement|ads|adverts
 Advertising screen
 Posters on the wall
 Movie posters
@@ -506,7 +506,7 @@ Siding
 Branch line
 Main line
 Viaduct
-Level crossing
+Level crossing|crossing
 Crossing lights
 Boom gate
 Trackside
@@ -718,4 +718,5 @@ Grit bin
 Salt spreader
 Snow shovel
 Icicles
-
+Big Issue seller|big issue
+ATM|cash machine

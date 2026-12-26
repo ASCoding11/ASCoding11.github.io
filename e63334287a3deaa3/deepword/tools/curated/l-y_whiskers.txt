@@ -45,3 +45,9 @@ Dugong
 Pig
 Shrew
 Goatfish
+
+[add]
+Mole
+Polecat
+Coypu
+Dog|puppy

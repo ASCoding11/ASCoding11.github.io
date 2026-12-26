@@ -26,7 +26,7 @@
   ];
   window.HotspotHow = function (html) { if (L.get() !== 'es') return html; HOW.forEach(function (p) { html = html.split(p[0]).join(p[1]); }); return html; };
   L.add({
-    '‹ Back': '‹ Volver', 'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}', 'Unlimited': 'Ilimitado', 'Mode': 'Modo',
+    '‹ Back': '‹ Volver', 'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}', 'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Globe': 'Globo terráqueo',
     'Guess': 'Probar', 'Guess a country…': 'Escribe un país…', 'Type a country…': 'Escribe un país…', 'Country name': 'Nombre del país', 'Start typing, then pick a country.': 'Empieza a escribir y elige un país.',
     'No country matches that.': 'Ningún país coincide.', 'Pick one of the suggestions': 'Elige una de las sugerencias', 'You already guessed {c}': 'Ya probaste {c}',
     "Use your phone's keyboard": 'Usar el teclado del celular', 'Globe: drag to turn, pinch or scroll to zoom': 'Globo: arrastra para girar, pellizca o usa la rueda para hacer zoom',

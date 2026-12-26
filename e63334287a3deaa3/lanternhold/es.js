@@ -2,6 +2,7 @@
 // Map names and the Gloom's names stay English (they read as names); towers, descriptions and all the UI are translated.
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
+  'Building the island…': 'Construyendo la isla…',
   'Game board': 'Tablero', 'Lantern: enemies that reach it cost lives': 'Farol: los enemigos que llegan te quitan vidas', 'Wave': 'Oleada', 'Your gold': 'Tu oro',
   'Game speed': 'Velocidad', 'Game speed (F)': 'Velocidad (F)', 'Pause and menu': 'Pausa y menú', 'Menu (Esc)': 'Menú (Esc)', '· endless': '· sin fin',
   'Get ready': 'Prepárate', 'Start wave ▶': 'Empezar oleada ▶', 'Start wave {n} ▶': 'Empezar oleada {n} ▶', 'Send now ▶': 'Enviar ya ▶', 'Ready': 'Listo',
@@ -15,6 +16,13 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Runs the game': 'Lleva la partida', 'host': 'anfitrión', 'Give 50 gold': 'Dar 50 de oro', 'Sent 50 gold': 'Enviaste 50 de oro', 'You': 'Tú', '{n} (you)': '{n} (tú)',
   'The Gloomwarden': 'El Gloomwarden', 'Wave {n} · Boss': 'Oleada {n} · Jefe',
   // towers and Gloom
+  // the tower buttons: what a screen reader says, and the note when the mouse rests on one
+  'Bolt Spire, {n} gold': 'Torre de rayos, {n} de oro', 'Bolt Spire ({n}): Quick single shots. Hits flyers.': 'Torre de rayos ({n}): Disparos rápidos de a uno. Le da a los voladores.',
+  'Thumper, {n} gold': 'Mortero, {n} de oro', 'Thumper ({n}): Lobbed blasts hurt whole groups. Ground only.': 'Mortero ({n}): Explosiones en parábola que dañan grupos enteros. Solo por tierra.',
+  'Frost Bell, {n} gold': 'Campana de hielo, {n} de oro', 'Frost Bell ({n}): Rings out to slow everything near it.': 'Campana de hielo ({n}): Suena y frena todo lo que está cerca.',
+  'Spark Coil, {n} gold': 'Bobina de chispas, {n} de oro', 'Spark Coil ({n}): Lightning that jumps between enemies.': 'Bobina de chispas ({n}): Un rayo que salta entre enemigos.',
+  'Sky Lance, {n} gold': 'Lanza celeste, {n} de oro', 'Sky Lance ({n}): Shoots down flyers. Can\'t hit the ground.': 'Lanza celeste ({n}): Derriba voladores. No le da a nada por tierra.',
+  'Sun Lens, {n} gold': 'Lente solar, {n} de oro', 'Sun Lens ({n}): Long-range beam that ignores armour.': 'Lente solar ({n}): Rayo de largo alcance que ignora la armadura.',
   'Bolt Spire': 'Torre de rayos', 'Quick single shots. Hits flyers.': 'Disparos rápidos de a uno. Le da a los voladores.', 'Fires two bolts at once': 'Dispara dos rayos a la vez',
   'Thumper': 'Mortero', 'Lobbed blasts hurt whole groups. Ground only.': 'Explosiones en parábola que dañan grupos enteros. Solo por tierra.', 'Bigger blast': 'Explosión más grande',
   'Frost Bell': 'Campana de hielo', 'Rings out to slow everything near it.': 'Suena y frena todo lo que está cerca.',
@@ -70,7 +78,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Waves held': 'Oleadas', 'Gloom': 'Gloom', 'Your best': 'Tu récord', 'Keep going (endless)': 'Seguir (sin fin)', 'Play again': 'Jugar otra vez',
   'Back to the room': 'Volver a la sala', 'Waiting for the host to start again…': 'Esperando a que el anfitrión empiece otra vez…',
   'Endless mode keeps the waves coming, each one tougher.': 'El modo sin fin sigue mandando oleadas, cada una más dura.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+  'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
   'You were invited to room {c}. Press Join room.': 'Te invitaron a la sala {c}. Pulsa Entrar a la sala.', 'Still signing in…': 'Todavía iniciando sesión…',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play solo.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega solo.',
   'Could not reach the game server. Check your connection, or play solo.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega solo.',

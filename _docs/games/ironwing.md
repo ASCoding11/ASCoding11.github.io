@@ -379,6 +379,10 @@ shadow under this mission's sun) and the sea's depth round its shore all read th
 you see. Trees are palms, broadleaf trees and a bush from the model files, instanced in 900 m chunks at a distance;
 round the camera every wooded spot gets a tree, thousands of them in one draw, each three flat cards cut from
 pictures of the same models, placed from a fixed 14 m grid so the same tree always stands in the same place.
+Rock (`iwRock` in the ground's shader) is laid on from above where it is flat and from the side where it is a cliff,
+only from the sides that show, with layers of uneven thickness that dip a little and moss on what faces up below a
+snow line. From above only, with evenly spaced layers, the mountains of The Narrows looked like sackcloth. It is
+looked up with `textureLod`: by gradients (`textureGrad`) the same picture took a third to a half longer to draw.
 
 **Weather** (`js/weather.js`): rain streaks that live on the graphics card, as hard as the weather map says under
 the camera, and lightning that lights the cloud from inside, forks to the sea about half the time, is followed by

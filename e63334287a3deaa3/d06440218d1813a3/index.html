@@ -101,7 +101,7 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--panel-2);border:1
 .card h2{font-size:24px;margin:0 0 4px}
 .hint{margin:0 0 12px;font-size:13.5px;color:var(--ink-2)}
 /* Motion Lab: the page in a frame as wide as the window, with room left above and below to scroll by on a phone */
-#t-motion{scroll-margin-top:12px}.ml-bar{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}.ml-bar a{display:inline-flex;align-items:center;text-decoration:none}.ml-bar .sm:hover{color:var(--ink);border-color:var(--accent)}
+#t-motion,#t-map{scroll-margin-top:12px}#p-map{min-height:100vh}.ml-bar p{margin:0 auto 0 0;font-size:14px;color:var(--ink-2)}.ml-bar{align-items:center;display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}.ml-bar a{display:inline-flex;align-items:center;text-decoration:none}.ml-bar .sm:hover{color:var(--ink);border-color:var(--accent)}
 .ml{display:block;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:540px;border:1px solid var(--line);border-radius:12px;background:#dfe3ea}
 @media (max-width:760px){.ml{width:calc(100vw - 16px);margin-left:calc(50% - 50vw + 8px);height:calc(100vh - 190px);height:calc(100dvh - 190px)}}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
@@ -348,6 +348,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <button type="button" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Pricing</button>
         <button type="button" role="tab" id="t-college" aria-controls="p-college" data-tab="college">College</button>
         <button type="button" role="tab" id="t-motion" aria-controls="p-motion" data-tab="motion">Motion Lab</button>
+        <button type="button" role="tab" id="t-map" aria-controls="p-map" data-tab="map">Code map</button>
       </div>
 
       <!-- Stats: the Leaderboards' data (rooms/lb-all/players, written by stats.js inside each game), one read, checked like leaderboard.js. -->
@@ -476,6 +477,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 
       <!-- Motion Lab (../motion-lab/): the owners' animation playground, the page itself in a frame. It loads the first time the tab is opened. -->
       <div role="tabpanel" id="p-motion" aria-labelledby="t-motion" hidden></div>
+      <!-- Code map (codemap/): how the site's shared files fit together, made from the code by .claude/scripts/gen_code_map.mjs and sealed to the admin key. It loads the first time the tab is opened. -->
+      <div role="tabpanel" id="p-map" aria-labelledby="t-map" hidden></div>
     </div>
   </section>
 </div>
@@ -666,13 +669,13 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   };
 
   // ---------- Tabs ----------
-  var TABS=['stats','players','chat','fb','aisles','prices','college','motion'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
+  var TABS=['stats','players','chat','fb','aisles','prices','college','motion','map'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
   function showTab(t){
     tab=t;store('bra:tab',t);
     TABS.forEach(function(x){var b=$('t-'+x),on=x===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege,motion:loadMotion})[t]()}
+    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege,motion:loadMotion,map:loadMap})[t]()}
   }
-  document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;showTab(b.dataset.tab);if(tab==='motion')b.scrollIntoView({block:'start'})});
+  document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;showTab(b.dataset.tab);if(tab==='motion'||tab==='map')b.scrollIntoView({block:'start'})});
   document.querySelector('.tabs').addEventListener('keydown',function(e){
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
     var i=(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(TABS[i]);$('t-'+TABS[i]).focus();
@@ -699,6 +702,30 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     bar.className='ml-bar';b.type='button';b.className='sm';b.textContent='Full screen';b.hidden=!f.requestFullscreen;b.addEventListener('click',function(){f.requestFullscreen().then(function(){f.contentWindow.focus()},function(){})});
     a.className='sm';a.href=src;a.target='_blank';a.rel='noopener';a.textContent='Open on its own';bar.append(b,a);
     f.className='ml';f.title='Motion Lab';f.allow='fullscreen; clipboard-write; autoplay';f.src=src;p.append(bar,f);
+  }
+
+  // ================= Code map (codemap/): the map is opened here with the admin key and handed to the viewer in the frame =================
+  // The line above the map. The map is made by .claude/scripts/gen_code_map.mjs; an older kind of map says so instead of drawing wrong.
+  function mapLine(map){
+    if(!map||map.format!=='ascoding-code-map/1'||!Array.isArray(map.files))return 'The saved map is an older kind. Make it again with .claude/scripts/gen_code_map.mjs.';
+    var d=new Date(map.made+'T12:00:00'),when=isNaN(d)?String(map.made):d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var gaps=(map.gaps||[]).length,code=map.code&&map.code.lines?map.code.lines.toLocaleString('en-US')+' lines of code written so far. ':'';
+    var what=code+'The map: the '+map.files.length+' files the pages and games share, as they were on '+when+'. It doesn\'t update by itself.';
+    return gaps?'Your own code map, with '+gaps+(gaps===1?' thing':' things')+' to tidy (its opening panel says what). '+what:'\u2713 Your own code map, complete. '+what;   // (the tick turns the line green, below)
+  }
+  async function loadMap(){
+    var p=$('p-map'),bar=document.createElement('div'),note=document.createElement('p'),b=document.createElement('button'),f=document.createElement('iframe'),map=null,ready=false;
+    function give(){if(map&&ready)f.contentWindow.postMessage({codemap:map},location.origin)}
+    p.textContent='';bar.className='ml-bar';note.textContent='Opening the map…';note.setAttribute('role','status');bar.append(note,b);p.append(bar);
+    b.type='button';b.className='sm';b.textContent='Full screen';b.hidden=true;b.addEventListener('click',function(){f.requestFullscreen().then(function(){f.contentWindow.focus()},function(){})});
+    try{
+      var r=await fetch('codemap/map.txt',{cache:'no-cache'});if(!r.ok)throw new Error('missing');
+      map=await openBox((await r.text()).trim());
+    }catch(e){loaded.map=0;note.textContent='The map didn\'t open. Check your connection, then open this tab again.';return}
+    note.textContent=mapLine(map);note.style.color=note.textContent.charAt(0)==='\u2713'?'var(--up)':'';   // green when it is complete
+    b.hidden=!f.requestFullscreen;
+    addEventListener('message',function(e){if(e.source===f.contentWindow&&e.origin===location.origin&&e.data&&e.data.codemap==='ready'){ready=true;give()}});
+    f.className='ml';f.title='Code map';f.allow='fullscreen';f.style.background='#04070b';f.src='codemap/';p.append(f);
   }
 
   // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================

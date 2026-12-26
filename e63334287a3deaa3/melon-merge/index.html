@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/melon-merge/es.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open Styles while they are not public (see README) -->
@@ -9,6 +10,7 @@
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melon Merge</title>
+<meta name="description" content="Melon Merge: Drop fruit into the jar and join matching ones, from cherry up to watermelon, before it overflows. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/melon-merge/">
 <meta name="referrer" content="no-referrer">
@@ -219,6 +221,8 @@ html:not(.touch) .touch-only{display:none!important}
 <script>
 (function(){
 'use strict';
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const TEST=!!navigator.webdriver;
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
@@ -1269,7 +1273,7 @@ function drawEndArt(){
 let scoreStr='0',bestStr='0';
 function render(alpha){
   const d=L.dpr,S=L.s*d;
-  const sx=G.shake>0?(Math.random()-.5)*G.shake:0,sy=G.shake>0?(Math.random()-.5)*G.shake:0;
+  const sx=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0,sy=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle='#1b1531';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.drawImage(BG,sx*d,sy*d);
@@ -1358,7 +1362,7 @@ function render(alpha){
   ctx.globalAlpha=1;
   // front glass sheen
   ctx.fillStyle='rgba(255,255,255,.035)';ctx.beginPath();ctx.moveTo(CW*.08,0);ctx.lineTo(CW*.16,0);ctx.lineTo(CW*.05,CH);ctx.lineTo(CW*-.03,CH);ctx.fill();
-  if(G.flash>0){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
+  if(G.flash>0&&!CALM){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
 
   drawHud(t);
 }

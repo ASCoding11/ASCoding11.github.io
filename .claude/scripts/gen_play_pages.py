@@ -3,7 +3,9 @@
 
 Writes play/index.html (the Games hub), play/<slug>/index.html (one page per game with its write-up) and
 play/img/<slug>.jpg (a copy of the game's 560 x 350 phone thumbnail, so the public pages never name the Back Room
-folder) and play/img/<slug>-1280.webp (a copy of its preview-1280.webp, for the big picture on a computer). Each game's Play button goes to /#play=<word>, where 404.html sends the game's typed address, so the
+folder), play/img/<slug>.webp (the same picture at half the download, which the pages show) and play/img/<slug>-1280.webp
+(a copy of its preview-1280.webp, for the big picture on a computer). The .webp needs Pillow (pip install pillow), and only
+when a thumbnail has changed or a game is new. Each game's Play button goes to /#play=<word>, where 404.html sends the game's typed address, so the
 home page opens the game without a "not found" answer on the way. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
 Then make sure every /play/ address is in sitemap.xml and _routes.json (the script prints the list).
 
@@ -11,7 +13,7 @@ The hub's search box and tabs are play/find.js. Each card carries what the searc
 names: today's Back Room name and its old ones) and data-words (its search words and how it's played), both read from
 the lists in the Back Room's gamesearch.js, so rerun this after changing those too.
 """
-import html, json, os, re, shutil
+import filecmp, html, json, os, re, shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PLAY = os.path.join(ROOT, 'play')
@@ -68,7 +70,7 @@ HEAD = '''<!doctype html>
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Development Projects</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a><a href="/marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Apps</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a></nav>
   </div>
 '''
 
@@ -144,9 +146,26 @@ def play_words(games):
     return words
 
 
+def small_picture(g):
+    """Copies the game's 560 x 350 thumbnail (link previews and old browsers use it) and saves it again as WebP, about
+    half the size, for the pages themselves. A thumbnail that hasn't changed keeps the WebP it has."""
+    src = os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg')
+    jpg = os.path.join(PLAY, 'img', g['slug'] + '.jpg')
+    webp = jpg[:-4] + '.webp'
+    if os.path.exists(webp) and os.path.exists(jpg) and filecmp.cmp(src, jpg, shallow=False):
+        return
+    from PIL import Image
+    Image.open(src).convert('RGB').save(webp, 'WEBP', quality=80, method=6)
+    shutil.copyfile(src, jpg)   # last, so a run that stops above tries again next time
+
+
+def webp_source(g):
+    return f'<source type="image/webp" srcset="/play/img/{g["slug"]}.webp">'
+
+
 def card(g):
-    return (f'    <a class="pg-card" href="/play/{g["slug"]}/"><img src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} screenshot" '
-            f'width="560" height="350" loading="lazy"><div><h3>{e(g["name"])}</h3><p>{e(g["tag"])}</p></div></a>\n')
+    return (f'    <a class="pg-card" href="/play/{g["slug"]}/"><picture>{webp_source(g)}<img src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} screenshot" '
+            f'width="560" height="350" loading="lazy"></picture><div><h3>{e(g["name"])}</h3><p>{e(g["tag"])}</p></div></a>\n')
 
 
 def main():
@@ -156,7 +175,7 @@ def main():
     words = play_words(games)
     os.makedirs(os.path.join(PLAY, 'img'), exist_ok=True)
     for g in games:
-        shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
+        small_picture(g)
         # the same picture, sharp enough for the big one at the top of the game's page on a computer
         shutil.copyfile(os.path.join(BR, g['folder'], 'preview-1280.webp'), os.path.join(PLAY, 'img', g['slug'] + '-1280.webp'))
 
@@ -205,7 +224,7 @@ def main():
     <p class="intro">{e(g["tag"])}</p>
     <p class="pg-meta">Players: {e(g["players"])} · Free · Runs in the browser</p>
     <div class="pg-actions"><a class="btn primary" href="/#play={words[g["slug"]]}">Play {e(g["name"])}</a><a class="btn" href="/play/">All games</a></div>
-    <picture><source media="(min-width:700px) and (hover:hover)" type="image/webp" srcset="/play/img/{g["slug"]}-1280.webp"><img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350"></picture>
+    <picture><source media="(min-width:700px) and (hover:hover)" type="image/webp" srcset="/play/img/{g["slug"]}-1280.webp">{webp_source(g)}<img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350"></picture>
   </header>
   <article class="pg-body">
     <h2>About {e(g["name"])}</h2>

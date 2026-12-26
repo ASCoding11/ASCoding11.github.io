@@ -14,12 +14,15 @@
  *    in by itself, and it does nothing when the page has no sign-in (the phone page opened on its
  *    own; inside the home page's phone frame it uses the home page's sign-in).
  *
- *    The prompt. Once per visit (sessionStorage `sv:prompt`, shared by the page and its phone frame), the first time a
- *    hub page finds nobody signed in with Google, a centred card over the page asks them to sign in to save their
+ *    The prompt. Once per visit (sessionStorage `sv:prompt`, shared by the page and its phone frame), when a hub page
+ *    finds nobody signed in with Google, a centred card over the page asks them to sign in to save their
  *    account, skins and records, with "Sign in with Google" (the same SiteAccount.signIn() popup) and "Not now". It
  *    never blocks anything: Not now, Esc, the close button or a click outside close it at once, and the small card
  *    above is there as usual afterwards (with its own 7-day quiet period). It waits while a game is open over the
  *    page (an invite link), closes itself if a game opens, and is never shown while signed in or without SiteAccount.
+ *    Never on arrival (December 2026): a new visitor gets to play first. It waits until they have opened a game and
+ *    are back on a hub page: a game layer that opened and closed on this page, or a hub page opened again later in
+ *    the same visit (sessionStorage `sv:hub`).
  *
  * 2. The save. While someone is signed in with Google, a whitelist of the games' localStorage keys
  *    (KEYS and PREFIXES below: names, skins and colours, bests and records, settings and keybinds)
@@ -340,9 +343,21 @@
     }
     return false;
   }
+  // Not on arrival: a new visitor plays first, and is asked once there is something to save. played: a game has been
+  // open over this page, or this is not the visit's first hub page (they went to a game and came back, or reloaded).
+  var HUB = 'sv:hub', played = false;
+  try { played = sessionStorage.getItem(HUB) === '1'; sessionStorage.setItem(HUB, '1'); } catch (e) {}
+  // back from a game with a page of its own, when the browser kept this page as it was
+  addEventListener('pageshow', function (e) { if (e.persisted) { played = true; maybePrompt(); } });
+  // The Back Room page loaded inside a game's frame (a game that sends its own frame back to the hub): never there, or the
+  // prompt would open in a frame that is about to close and the real page would count as asked. The phone page lives
+  // in the home page's frame on purpose, so it still prompts.
+  var framed = false;
+  try { framed = window.top !== window && !/\/m\/(index\.html)?$/.test(location.pathname); } catch (e) { framed = true; }
   function maybePrompt() {
-    if (modal || modalWait || prompted() || !A || (A.user && A.user())) return;
-    if (gameOpen()) { modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 1000); return; }
+    if (framed || modal || modalWait || prompted() || !A || (A.user && A.user())) return;
+    if (gameOpen()) { played = true; modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 1000); return; }
+    if (!played) { modalWait = setTimeout(function () { modalWait = 0; maybePrompt(); }, 1000); return; }
     try { sessionStorage.setItem(PROMPTED, '1'); } catch (e) { return; }   // no session storage: never risk showing it on every load
     openModal();
   }
@@ -746,7 +761,7 @@
   if (navigator.webdriver) window.__acctNudgeT = {
     PATH: PATH, KEYS: KEYS, PREFIXES: PREFIXES, keyOk: keyOk, enc: enc, dec: dec, hash: hash, cleanNode: cleanNode,
     get state() { return { on: SY.on, uid: SY.uid, busy: SY.busy, lastSave: SY.lastSave, restored: SY.restored, meta: SY.meta, conn: !!SY.conn }; },
-    get card() { return !!card; }, get modal() { return !!modal; }, get status() { return status && status.parentNode ? status.textContent : ''; },
+    get card() { return !!card; }, get modal() { return !!modal; }, get played() { return played; }, get status() { return status && status.parentNode ? status.textContent : ''; },
     check: function () { return check(); }, flush: flush, sync: sync, onUser: onUser, stop: stopSave, place: place,
     get anon() { return ANON ? ANON.uid : ''; }, statsLib: statsLib,
     setLimits: function (v, n) { if (v) MAX_VAL = v; if (n) MAX_NODE = n; }

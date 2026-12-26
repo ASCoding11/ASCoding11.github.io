@@ -545,9 +545,6 @@ leopold
 thelonious
 caspian
 
-[deep]
-# (every hand-written answer of weight 3 to 5 is on the said list)
-
 [add]
 # More names for answers the list has: the nicknames that are short for that one name, and other spellings of it.
 john|johnny|jon|jhon
@@ -5929,6 +5926,9 @@ Mwenye
 Myrddin
 Macaire
 Montell
+Mo
+Lewin
+Tobin
 
 [drop]
 # The data's Pythagoras is a real Greek given name, but these three spellings name the philosopher, not a name.

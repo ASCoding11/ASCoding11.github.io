@@ -28,7 +28,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Levels': 'Niveles', 'medals and best times': 'medallas y mejores tiempos',
   'Online race · up to 12 runners': 'Carrera en línea · hasta 12 corredores', 'Quick race': 'Carrera rápida',
   'room code': 'código de sala', 'Play in room': 'Jugar en la sala', 'Advertisement': 'Publicidad',
-  'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'sum of bests': 'suma de récords',
+  'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'best {t}': 'récord {t}', 'sum of bests': 'suma de récords',
   'Garage': 'Garaje', 'Speed': 'Velocidad', 'Sensitivity': 'Sensibilidad', 'Camera sensitivity': 'Sensibilidad de la cámara',
   'Invert Y': 'Invertir Y', 'Off': 'No', 'On': 'Sí', 'Camera': 'Cámara', 'Follows you': 'Te sigue', 'Free': 'Libre',
   'Best ghost': 'Fantasma del récord', 'Owner perks': 'Ventajas de dueño', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Language': 'Idioma',
@@ -78,7 +78,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'finished · {p} · {t}': 'llegó · {p} · {t}', '· {t} · level best': '· {t} · récord del nivel', 'level best': 'récord del nivel',
   'Unlocked the {n} trail': 'Desbloqueaste la estela {n}', 'Unlocked {n}': 'Desbloqueaste {n}', '· pick it in the Garage': '· elígela en el Garaje',
   'Shift lock on': 'Shift lock activado', 'Shift lock off': 'Shift lock desactivado',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room sr-{r}. Press Play in room to join.': 'Te invitaron a la sala sr-{r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play on your own.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega solo.',

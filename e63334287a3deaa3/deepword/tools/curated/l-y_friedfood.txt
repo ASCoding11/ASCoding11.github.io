@@ -35,6 +35,8 @@ tempura
 cheese curds
 hot dogs
 --- 30
+battered sausage and chips
+scampi and chips
 
 [gem]
 scotch eggs
@@ -43,3 +45,15 @@ green tomatoes
 alligator
 tempura ice cream
 arancini
+
+[add]
+Haggis
+Camembert
+Black pudding
+mozzarella sticks|cheese
+Fried aubergine|aubergine
+Fried zucchini|courgette
+scampi and chips|Scampi
+battered sausage and chips|Battered sausage
+Fried pie|Pies|pie
+shrimp|prawns|king prawns

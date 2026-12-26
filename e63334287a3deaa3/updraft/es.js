@@ -23,7 +23,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Crystal discs grow and shrink. Cross while they are full.': 'Los discos de cristal crecen y se encogen. Cruza mientras están enteros.',
   'Moons circle planets. Everything at once, up to the Lodestar.': 'Las lunas giran alrededor de los planetas. Todo a la vez, hasta la Estrella Guía.',
   '3,000 m': '3.000 m', '3,110 m': '3.110 m', '3,310 m': '3.310 m', '3,600 m': '3.600 m', '3,810 m': '3.810 m', '4,100 m': '4.100 m', '4,300 m': '4.300 m',
-  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '6000 m · the top': '6000 m · la cima',
+  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '3000 m · the top': '3000 m · la cima', '6000 m · the top': '6000 m · la cima',
   'Through the gate': 'Al otro lado de la puerta', 'The climb to the Lodestar is timed from here.': 'La subida hasta la Estrella Guía se cronometra desde aquí.',
   'Fall anywhere on this side and the river brings you back to this bank.': 'Si te caes en cualquier parte de este lado, el río te trae de vuelta a esta orilla.',
   'Back on the bank': 'De vuelta en la orilla', 'The river carried you back to the gate. The clock kept running.': 'El río te llevó de vuelta a la puerta. El reloj siguió corriendo.',
@@ -88,7 +88,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You're in room {c}. Send friends the invite link from the pause menu.": 'Estás en la sala {c}. Manda el enlace de invitación desde el menú de pausa.',
   'Climbing with {n} others.': 'Subiendo con {n} más.', 'Climbing with 1 other.': 'Subiendo con 1 más.',
   'Nobody else here yet; others who press Quick match will join you.': 'Todavía no hay nadie; quienes toquen Partida rápida se unirán a ti.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or climb solo.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o sube solo.',

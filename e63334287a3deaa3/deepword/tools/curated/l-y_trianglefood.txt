@@ -105,3 +105,13 @@ radish cake
 changzhou sesame cake
 huangqiao sesame cake
 sweetie pie
+
+[add]
+Shortbread
+Green triangle|quality street green triangle|chocolate triangle
+cheese triangles|dairylea|dairylea triangles|laughing cow
+cake|cake slice
+pie|pie slice
+quiche|quiche slice
+toast|toast triangles
+ice cream cone|cornetto
