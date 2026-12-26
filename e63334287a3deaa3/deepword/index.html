@@ -19,7 +19,7 @@
 <script src="/e63334287a3deaa3/stats.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" data-after="#lockerBtn|#menu label.sel" data-class="ghost" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="deepword" defer></script>
-<script src="pass.js?v=20261226"></script> <!-- one free Daily Dive a day, the rest with Deepword Unlimited; off until OPEN in that file (read its top) -->
+<script src="pass.js?v=20261226b"></script> <!-- one free Daily Dive a day, the rest with Deepword Unlimited; off until OPEN in that file (read its top) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
 /* Layout: the ocean fills the screen on a canvas and sinks as you score. The menu and the results are open pages
@@ -830,7 +830,7 @@ const AD_CLIENT='ca-pub-1712937102765568';
 const AD_SLOT='';
 // Deepword Unlimited (pass.js): one free Daily Dive a day; Practice and Past dives need the pass. BRAWL_FREE: false puts
 // Blowfish Brawl behind it too. None of it does anything while pass.js's OPEN is false.
-const PASS=window.DeepwordPass||{active:false,can:()=>true};
+const PASS=window.DeepwordPass||{active:false,on:()=>false,can:()=>true};
 const BRAWL_FREE=true;
 
 /* ---------- answers and scoring: start (tools/game.js runs this) ---------- */
@@ -2767,7 +2767,7 @@ function saveName(){myName=cleanName($('name').value);try{localStorage.setItem(N
 // ---- Deepword Unlimited: the screen in front of what the pass opens (pass.js knows who has it) ----
 // want: the dive the player asked for, started as soon as they have the pass. st: offer | wait (paid, the webhook is on
 // its way) | done. run: raised whenever the screen opens or is left, so an answer that comes late does nothing.
-const Unlock={want:null,st:'offer',busy:false,late:false,run:0,
+const Unlock={want:null,st:'offer',busy:false,late:false,back:false,run:0,
   open(want){this.want=want;if(PASS.paid())return this.wait();
     this.st='offer';this.screen();const n=this.run;
     // Firebase is fetched now, so the sign-in window can open straight from the press (phones block it otherwise)
@@ -2821,7 +2821,9 @@ const Unlock={want:null,st:'offer',busy:false,late:false,run:0,
     if(ok)return this.got();
     this.late=true;this.draw();
   },
-  returned(){
+  returned(){ // once, and only when the limit is there for this player (in the preview: a captain, known a moment after the page opens)
+    if(this.back||!PASS.on()||G.scene!=='menu')return;
+    this.back=true;
     if(PASS.back==='success'){this.want={};this.wait()}
     else if(PASS.back==='cancel'){this.open({});this.say('Nothing was charged.')}
   }
@@ -2831,7 +2833,10 @@ $('uGo').addEventListener('click',()=>{ac();Unlock.go()});
 $('uBack').addEventListener('click',()=>toMenu());
 addEventListener('pageshow',e=>{if(e.persisted&&G.scene==='unlock'&&Unlock.busy){Unlock.busy=false;Unlock.draw()}}); // the browser's Back from Stripe
 if(PASS.active){
-  PASS.onChange(()=>{paintLock();if(G.scene==='unlock'&&Unlock.st!=='done'&&!Unlock.busy&&PASS.can())Unlock.got()});
+  PASS.onChange(()=>{paintLock();Unlock.returned();
+    if(G.scene!=='unlock')return;
+    if(!PASS.on())toMenu(); // the captain trying the preview signed out
+    else if(Unlock.st!=='done'&&!Unlock.busy&&PASS.can())Unlock.got()});
   PASS.start({firebase:FIREBASE_CONFIG,sdk:FIREBASE_SDK,onSignIn(){Net.ready=false}}); // a new account: the next online game signs in as it
 }
 
