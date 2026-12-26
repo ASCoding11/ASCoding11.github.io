@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.110', title: 'Marketplace: details you paid for stay on screen', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'On a slow connection, the seller\'s details could vanish for a few seconds after you opened something you had paid for. They stay put now.']},
     {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
      tags: ['Boostball'], items: [
       'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',
