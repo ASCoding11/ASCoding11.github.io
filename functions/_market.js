@@ -311,6 +311,9 @@ function listingFields(body, old) {
   f.chk = RULES;
   return f;
 }
+// Every new listing needs a picture (owner decision, December 2026). One from before that without a picture stays up, and
+// can still be changed and sold; a listing that has a picture can't be left with none.
+const NO_PHOTO = 'Add at least one photo.';
 function photoWrites(id, photos, had) {
   if (!Array.isArray(photos) || photos.length > MAX_PHOTOS) throw new Err(400, 'Up to ' + MAX_PHOTOS + ' photos.');
   const w = photos.map((p, i) => {
@@ -322,11 +325,12 @@ function photoWrites(id, photos, had) {
   return w;
 }
 async function create(env, user, body) {
-  const f = listingFields(body);
+  const f = listingFields(body), photos = body.photos || [];
+  if (!photos.length) throw new Err(400, NO_PHOTO);
   const all = await find(env, 'marketListings', 'seller', user.uid), mine = all.filter(d => d.data.status === 'active' || d.data.status === 'pending');
   if (all.filter(d => d.data.created > Date.now() - 24 * 3600 * 1000).length >= NEW_A_DAY) throw new Err(429, 'You’ve posted ' + NEW_A_DAY + ' things in a day. Try again tomorrow.');
   if (mine.length >= MAX_LISTINGS) throw new Err(400, 'You have ' + MAX_LISTINGS + ' things for sale already. Take one down first.');
-  const id = newId(), now = Date.now(), photos = body.photos || [];
+  const id = newId(), now = Date.now();
   const w = photoWrites(id, photos, 0);
   w.push(put('marketListings', id, Object.assign(f, { seller: user.uid, sellerName: text(user.name, 80) || 'The seller', photos: photos.length,
     status: 'active', feePct: feePct(env), created: now, updated: now, offers: 0, top: 0, deal: '', reports: 0 }), { create: true }));
@@ -345,7 +349,10 @@ async function edit(env, user, body) {
   if (d.data.status !== 'active') throw new Err(409, 'You can only change a listing while it’s for sale.');
   const f = listingFields(body);
   const w = [];
-  if (Array.isArray(body.photos)) { w.push(...photoWrites(d.id, body.photos, d.data.photos)); f.photos = body.photos.length; }
+  if (Array.isArray(body.photos)) {
+    if (!body.photos.length && d.data.photos) throw new Err(400, NO_PHOTO);
+    w.push(...photoWrites(d.id, body.photos, d.data.photos)); f.photos = body.photos.length;
+  }
   f.updated = Date.now();
   w.push(put('marketListings', d.id, f, { merge: true, at: d.at }));
   await save(env, w);

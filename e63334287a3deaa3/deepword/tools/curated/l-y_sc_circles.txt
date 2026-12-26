@@ -645,3 +645,7 @@ Flower pot
 Plant pot top
 Planter
 Wreath on a door
+Cup rim|rim of a cup
+donut|doughnut
+cookie|biscuit
+tire|tyre

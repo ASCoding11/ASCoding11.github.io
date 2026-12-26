@@ -159,7 +159,7 @@ Linked turns
 Railroad tracks
 Snow snake
 Bunny slope
-Beginner slope
+Beginner slope|nursery slope
 Learning area
 Ski lesson
 Private lesson
@@ -599,3 +599,6 @@ Big mountain
 Steep skiing
 Extreme skiing
 Ski base area
+Button lift
+Drag lift
+Piste basher

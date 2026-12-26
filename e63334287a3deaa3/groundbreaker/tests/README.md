@@ -2,6 +2,8 @@
 
 Serve the repo (`python3 -m http.server 8000` from its root), then, from the game's folder:
 
+`node _tests/run.mjs groundbreaker` does **not** run these files, only the short list in `_tests/games/groundbreaker.mjs`. Before merging a change to how anyone moves or fights, run these as well.
+
 - `node tests/play.js "<query>" <picture prefix> <width> <height> <steps.js>`: opens the real page without a clock of its own and moves it a step at a time. The query takes `ch=1..5`, `cp=` (save point), `q=low|medium|high`, `touch`, `ch=yard` (a test ground), `nofoe`.
 - `tests/whole.js` as the steps: a bot plays a chapter from its first second to its end card. It has the same moves as a player but not the same hands, so it shows that a chapter *can* be finished, not that it is fair or fun.
 - `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about half a minute. What a phone does to a game that
@@ -15,7 +17,7 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
 - `node tests/fight.js`: he gets to whoever he looks at (and not through a wall), blows come from where they look like they come from, fists can meet, somebody
   beaten is beaten, thrown he goes through walls, and he can be seen through the dust. Ten seconds. `PORT=` compares with another copy.
-- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, arms and legs that keep moving in the dive, arms up and legs folded in a small jump, a runner's arms in one at a run, hands and feet that keep moving in a hover, in flight and in a stagger, a stance of his own and a guard near an enemy with both feet on the street, nothing left on from a jump after a retry, legs that follow the arms into a turn, a boost and a climb with shapes of their own, upright soon after pulling up, frames from flat to upright after being knocked away, no limb that jumps
+- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, arms and legs that keep moving in the dive, arms up and legs folded in a small jump, a runner's arms in one at a run, hands and feet that keep moving in a hover, in flight and in a stagger, a stance of his own and a guard near an enemy with both feet on the street, nothing left on from a jump after a retry, legs that follow the arms into a turn, a boost and a climb with shapes of their own, ten seconds of steady flight and of the boost in which no shape is held and every hand and foot moves, ten seconds of hovering, climbing and turning in which no shape is held, hands that come together to dust off after a hard landing with nobody about and not with a foe there, upright soon after pulling up, frames from flat to upright after being knocked away, no limb that jumps
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from
   one frame to the next. Ten seconds. `PORT=` compares with another copy. Also puts a wall between you and one of them: he finds the way round, starts nothing until he sees you, and nothing reaches you through it.
@@ -25,7 +27,7 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
 - `node tests/saves.js`: the saved place and the best times, by the real menus, in seconds: an older chapter never takes the story's place, a slip loses nothing, and saves from before open as they did.
 - `node tests/camera.js [chapters] [walls|bot]`: he is stood against walls, on roofs and in the air and the view is swung all the way round, then a bot plays; every frame the camera must
-  be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). While he holds something up in a scene he must be seen too, with nothing drawn over him. About two minutes.
+  be outside every wall, look into none, have nothing between it and him, and have him in the picture (or not draw him, when it is where his head is). While he holds something up in a scene he must be seen too, with nothing drawn over him. "He is out of it" means his middle and his head are both outside the picture: hovering with a wall at his back, his head and shoulders are in it and his middle is under the edge, which is a good picture. About two minutes.
 - `tests/cost.js` as the steps: draw calls, triangles and script time a step.
 - `node tests/es.js`: every string has its Spanish. Run it after changing any words.
 - `python3 tests/sheet.py <prefix> <columns> <width> <names>`: puts pictures side by side.

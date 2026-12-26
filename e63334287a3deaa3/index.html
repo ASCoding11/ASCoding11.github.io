@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty,[data-ping]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
@@ -36,6 +36,9 @@
 @media (min-width:900px){.hold-news{height:800px}[data-school]:empty{height:82px}}
 @media (min-width:1200px){.hold-news{height:852px}}
 .has-sch [data-school]:empty{height:50px}
+[data-ping]:empty{height:111px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+@media (max-width:340px){[data-ping]:empty{height:161px}}
+@media (min-width:700px){[data-ping]:empty{height:62px}}
 .topbar{min-height:67px}
 /* the header's spacing, as games.css has it: that sheet comes with the games section, after the header is on screen */
 header{padding-bottom:32px}
@@ -66,6 +69,7 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
 <script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
 <script src="/e63334287a3deaa3/gamesearch.js?v=20261224a" defer></script> <!-- the game search and the All tab -->
 <script src="/e63334287a3deaa3/school.js" defer></script>
+<script src="/e63334287a3deaa3/ping.js" defer></script> <!-- Check your ping (ping.js) -->
 </head>
 <body>
 <div class="wrap">
@@ -89,6 +93,8 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
     <div data-school></div>
     <!-- English / Español (lang.js fills it in). In the header so the home page's reveal() gets it too. -->
     <div class="br-lang" data-lang-toggle style="margin-top:12px"></div>
+    <!-- Check your ping (ping.js fills it in; see README). In the header so the home page's reveal() gets it too. -->
+    <div data-ping></div>
   </header>
   <div class="hold hold-news" aria-hidden="true"></div>
   <section aria-label="Games" class="br-games">

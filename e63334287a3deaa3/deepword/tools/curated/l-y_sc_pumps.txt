@@ -30,6 +30,7 @@ dryer
 shoes
 Super Soaker
 furnace
+Shower
 
 [gem]
 insulin pump
@@ -202,7 +203,7 @@ Air bed
 Inflatable boat
 Kayak pump
 Stand up paddleboard|paddleboard
-Bouncy castle
+Bouncy castle|inflatable
 Inflatable slide
 Air dancer|tube man
 Reebok Pump
@@ -898,3 +899,10 @@ Flamingo beak
 Whale baleen
 Manta
 Devil ray
+Engine
+Water filter jug|filter jug
+Shower|power shower|electric shower
+Paddling pool
+gas station|petrol station
+dryer|tumble dryer
+motorcycle|motorbike

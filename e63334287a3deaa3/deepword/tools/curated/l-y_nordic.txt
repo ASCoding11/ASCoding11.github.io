@@ -327,7 +327,7 @@ Stuvet hvidkal
 Grydesteg
 Morbradbof
 Stegt and|roast duck
-Flaeskesteg with crackling
+Flaeskesteg with crackling|flaeskesteg
 Risengrod
 Gammeldags aeblekage
 Studenterbrod
@@ -373,3 +373,4 @@ Bostongurka
 Slottsstek
 Rimmad lax
 Lax med dillstuvad potatis
+meatballs|ikea meatballs

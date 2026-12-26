@@ -35,6 +35,8 @@ Dell
 Colgate
 Harley-Davidson
 --- 30
+Cadbury
+Heinz
 
 [lure]
 Walmart
@@ -848,3 +850,8 @@ H P Hood
 Dannon
 Danone
 Siggi's
+Tesco
+Wall's|walls
+Warburtons
+Greggs
+Wetherspoons|wetherspoon

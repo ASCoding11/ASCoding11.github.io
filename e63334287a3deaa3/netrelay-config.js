@@ -10,6 +10,13 @@
  */
 NetRelay.config({ url: 'wss://us-ewr-5c9eb0da.colyseus.cloud' });
 
+// "Show ping in games" (ping.js): only for players who switched it on, and only on a game's page.
+try {
+  if (NetRelay.enabled && !window.PingCheck && localStorage.getItem('ping:v1') === '1' && !document.querySelector('[data-ping]')) {
+    var pingJs = document.createElement('script'); pingJs.src = '/e63334287a3deaa3/ping.js'; document.head.appendChild(pingJs);
+  }
+} catch (e) {}
+
 (function () {
   // The real-time games, by room prefix.
   var RELAY_PREFIXES = {

@@ -43,6 +43,11 @@ shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes ba
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
 whose post stays empty when you come back (`downs`) still counts.
 
+**From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
+without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
+you were facing when it hit. `P.sideOf(x, z)` in `js/player.js` picks the words, and Warzone's death line uses it too.
+Blasts keep their own line: they come from the ground beside you, not from whoever fired.
+
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
 to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it
@@ -640,7 +645,10 @@ salon (now the officers' mess: the long table, a piano, the fireplace), the hall
 up its west side barricaded at its foot, sandbags inside the front door), the operations room (the old dining room:
 the map table, clerks at their desks, filing cabinets, a wall map) and the general's study at the east end (his
 desk, bookcases, a fireplace and the safe); a line of doors (an enfilade) also runs through every room along the
-south side. Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
+south side. The inside walls and ceilings are `plaster_in` (`js/tex.js`), painted plaster that has been looked after:
+smoke-yellowed, a few hairline cracks and chips, and no `wall` number, so none of the outdoor weathering (fallen
+plaster, brick, water runs, bullet pocks) reaches it; outdoor `plaster` made the general's rooms look like a ruin.
+Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
 grid gets through every door. The upper floor is a hollow shell on a floor slab: most of its windows are glazed,
 some lit, and the four with men posted at them (`perch`) are open, so those men see out and can be shot. Round the
 house, inside a 2.6 m park wall: the lawn to the north with cedars and oaks, the walled kitchen garden with its
@@ -789,7 +797,12 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
+(`Q=high` or `medium` for the other presets), which names whatever was built late. **The shadows' shaders come in two sets**
+(26 December 2026; test: `tests/shadows.js`, computer size): three gives them one for each number of lights in the drawing, and with the gun out of
+sight (behind the scope, in a film, shot down in Warzone) the scene has one light fewer. That second set was built in the middle of play, two or three
+of them on Clock Tower at the first look down the scope. `R.warm` now draws the world twice more by itself, very small (`bare`), and has every object
+ask for its shadow shader again (`each`), because three only does that where a figure comes next to something else, so what got built hung on the order
+of things in the scene. It costs about 0.2 s of loading in the cloud's slow software browser. The same goes for sums: the first wound on a man
 needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
 stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
 `part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. **And for people:** the loading screen makes one rifleman, one sergeant
@@ -981,11 +994,15 @@ own (`F.gunSmoke`) on layer 1, so the gun's camera draws it and it rises from th
 aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `weapon.js`) is new every shot: tongues
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
-Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
+Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
+and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
+light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
 squad, the tank's machine guns and Warzone's practice soldiers; Warzone's players and bots have none, only the light) is the same kind of fire at the end
 of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
-round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
+round yellow ball it replaced, which hung in front of his chest (a submachine gunner's is 0.8 of a rifleman's; at 0.75 it
+sat just under that at 20 m and `tests/flash.js` failed every other run); your own men had no flash at all. Only what you see
 moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
 traced it. Test: `tests/flash.js`. From 7 to 8 December 2026 a comment had swallowed the climb and the sideways path,
 so the view only kicked and came back. The M1 plays the M1903's report (the same .30-06 round) with its action
@@ -1325,7 +1342,11 @@ takes its numbers from a stream of its own, or takes the same count on every qua
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
 that rises and falls and ends that round off. The leafy body is shaded like the trees' leaf masses, its leaf cards
 sit on its surface (the lowest hang over the top of the bank), and brambles and weeds grow over the bank's upper
-side. Until then a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
+side. The bank spreads at its foot and runs into the field, and its lower sides are overgrown with tufts of long
+grass that hang away from the hedge. They are planted by `grass()` in `level.js` (from `b.banks`, which `PR.hedge`
+fills), in the same mesh as the field's grass and on numbers of their own, on each side somebody can stand on;
+under snow there are fewer and they are straw. (For a while the bank curved back under itself and had nothing on
+its lower side, so it lay along every hedge like a smooth dark roll.) Before the hedgerows were made this way, a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
 it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluster of leaf masses with leaf cards
 over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
 much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
@@ -1374,6 +1395,13 @@ reloads the same way.
 changed the magazine. Now the old magazine tugs it down as it comes out, it springs back, the new one knocks it up, and if it was
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
+
+**The Thompson is held out to the right while you reload it (26 December 2026; same test).** It was held up across the middle of the
+screen, so for 1.9 seconds the gun and the hands covered 82 to 99% of the part round the crosshair, and the street, the men in it and the
+objective marker with it. Now it is held lower, further out and to the right (one line in `weapon.js`, the start values that `TOMMY_K` and
+`DRAW_K` are added to), and covers 28% of that part at the most while the magazine is changed, and 47% for a moment as the gun swings back.
+You still see the magazine change. The M1's reload covers about 50%. Looks only: times, rounds and the moment they count are as they were.
+`tests/reload.js` measures it with rays from the gun's own camera. Warzone's Thompson is held the same way.
 
 **The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
 waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base

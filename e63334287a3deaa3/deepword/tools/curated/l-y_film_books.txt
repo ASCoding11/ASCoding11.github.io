@@ -35,6 +35,9 @@ The Giver
 Bridge to Terabithia
 The Outsiders
 --- 30
+The Godfather
+The Shining
+It
 
 [gem]
 Hoot
@@ -43,3 +46,19 @@ The Phantom Tollbooth
 Tuck Everlasting
 Millions
 The Mouse and the Motorcycle
+
+[add]
+The Godfather
+Gone Girl
+The Shining
+It
+Misery
+The Green Mile
+The Shawshank Redemption
+Fight Club
+The Silence of the Lambs
+Casino Royale
+Winnie the Pooh
+Bridget Jones's Diary|bridget jones
+The Railway Children
+Schindler's List

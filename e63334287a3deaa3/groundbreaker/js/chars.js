@@ -809,7 +809,7 @@
   AP._idles = function (dt, s, snap) {
     var L = this._ovs, i, o, n = 0;
     for (i = 0; i < L.length; i++) {
-      o = L[i]; o.t += dt; if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
+      o = L[i]; o.t += dt * (o.speed || 1); if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
       o.w = snap ? o.to : M.approach(o.w, o.to, o.to ? o.rate : 3.5, dt); if (o.w > 0 || o.to > 0) L[n++] = o;
     }
     L.length = n;
@@ -825,7 +825,8 @@
     var W = this.stand && !this.held && this.stand.way.wait;
     this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W ? W[0] * (1 + Math.random()) : 8 + Math.random() * 8)) || n) return;
     this._still = 0; this._habitAt = W ? W[1] * (1 + Math.random() * 1.5) : 9 + Math.random() * 14;
-    o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
+    var ask = this.next; this.next = null;   // (the hero can ask for one by name: { clip, t, speed })
+    o = A.clips[ask ? ask.clip : list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: ask ? ask.t : 0, speed: ask ? ask.speed : 1, w: 0, to: 1, rate: 4, once: true });
   };
 
   // ---- 2: the pose, in the library's arrays

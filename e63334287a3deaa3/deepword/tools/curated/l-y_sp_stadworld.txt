@@ -45,3 +45,30 @@ The Gabba
 Morumbi
 Estadio Nacional
 Gelora Bung Karno
+
+[add]
+WACA|waca ground
+M. Chinnaswamy Stadium|chinnaswamy stadium|chinnaswamy
+Sher-e-Bangla National Cricket Stadium|shere bangla
+Kai Tak Stadium|kai tak
+KSU Stadium|mrsool park|al awwal park
+Estadio Monumental|monumental
+Estadio Centenario|centenario
+Moses Mabhida Stadium|moses mabhida
+Newlands Stadium|newlands
+Loftus Versfeld Stadium|loftus
+Suncorp Stadium|suncorp
+Al Bayt Stadium|al bayt
+Education City Stadium|education city
+Khalifa International Stadium|khalifa
+Saitama Stadium 2002|saitama
+Nissan Stadium|yokohama stadium japan|yokohama
+Wankhede Stadium|wankhede
+Neo Química Arena|arena corinthians
+Estadio Akron|akron
+Estadio BBVA|bbva
+Galle International Stadium|galle
+Rungrado 1st of May Stadium|rungrado
+National Stadium, Bukit Jalil|bukit jalil
+King Fahd Sports City|king fahd
+Singapore National Stadium|national stadium singapore

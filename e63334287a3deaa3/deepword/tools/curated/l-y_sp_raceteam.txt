@@ -45,3 +45,41 @@ Chip Ganassi Racing
 Trackhouse Racing
 Jaguar
 March
+
+[add]
+Bentley
+Citroën|citroen
+Mitsubishi
+Mazda
+Hyundai
+Kia
+Lamborghini
+Dodge
+Yamaha
+Suzuki
+Ducati
+KTM
+Kawasaki
+Aprilia
+Mini
+Vauxhall
+Triumph
+Norton
+Acura
+Lexus
+Jordan Grand Prix|jordan
+Peugeot Sport|peugeot
+Subaru Tecnica International|subaru
+Nissan Motorsport|nissan
+Chevrolet|chevy
+Bugatti F1|bugatti
+Chip Ganassi Racing|ganassi
+Hendrick Motorsports|hendrick
+Joe Gibbs Racing|joe gibbs
+Brawn GP|brawn
+Škoda Motorsport|skoda
+Volkswagen Motorsport|volkswagen
+Fiat Auto Rally Team|fiat
+Scuderia Lancia|lancia
+Stewart Grand Prix|stewart
+Cooper Car Company|cooper

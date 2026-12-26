@@ -1190,19 +1190,121 @@ function updatePicks(dt){
 //  Bots. They fly the same plane with the same controls: each frame a
 //  bot only decides where to aim, the throttle and which buttons to press.
 // =====================================================================
-function mkAI(){return {tg:null,t:0,nT:0,nx:0,ny:0,onT:0,cool:false,mslCd:rand(2,6),hurtT:-99,breakT:0,breakDir:1,breakP:0,wp:new V3(rand(-1500,1500),rand(350,650),rand(-1500,1500)),seen:new Set(),boost:false,circT:0,manT:0,manK:0,tailT:0}}
+function mkAI(){return {climb:-9,climbT:0,peakT:0,peak:-9,peakH:0,mode:'',pT:0,born:-1,ring:-1,ringT:0,trip:0,inb:false,laneT:0,top:0,tries:0,noRing:0,nerve:rand(-5,5),losT:0,hid:0,blind:0,crest:0,crestD:1,dry:0,behind:false,
+  tg:null,t:0,nT:0,nx:0,ny:0,onT:0,cool:false,mslCd:rand(2,6),hurtT:-99,breakT:0,breakDir:1,breakP:0,wp:new V3(rand(-1500,1500),rand(350,650),rand(-1500,1500)),seen:new Set(),boost:false,circT:0,manT:0,manK:0,tailT:0}}
 // Fair play for people (the host decides, as for everything bots do): for FRESH seconds after a person spawns no bot
 // picks them as a target unless they have just shot at that bot, a plane in its missile grace or shield is engaged by
 // one bot at most, and in a solo free-for-all only so many bots may hunt the human at once (1 Rookie, 2 Veteran, 3 Ace),
 // so the bots fight each other too.
 const HUNT_CAP=[1,2,3],FRESH=12;
+// What a bot knows is what a player would: where enemies are (the arrows and radar show them), who is smoking
+// (hull under 45), who just hit it, which rings are up, and nothing about an enemy's ammunition or lock.
+// [BOT CHOICES
+const SB=(()=>{
+  const T={SMOKE:45,LOW:[20,24,24],ETA:12,CRUISE:130,REARM_CLEAR:900,ROOKIE_CLEAR:500,DRY:16,ROUND:4,GIVEUP:15,TRIP:20};
+  // who to shoot (lowest wins): today's distance and angle score, then who it is
+  function foe(lv,d,ang,bot,cur,shotMe,hp,mateTail,crowd){
+    let s=d*(1+ang*.6)*(bot?1:.85);
+    if(cur)s*=.85;                  // stick with the current target unless another is clearly better
+    if(shotMe)s*=.75;
+    if(lv>0){if(hp<T.SMOKE)s*=.85;if(mateTail)s*=.65;s*=1+.12*crowd}
+    return s;
+  }
+  // break off to a repair ring? on: already doing it (so it doesn't flicker). beyond: the ring is past the hunter.
+  // finish: a duel with an enemy just as hurt in front of us.
+  function flee(lv,hp,nerve,eta,nearest,beyond,finish,on){
+    if(beyond||finish||hp>T.LOW[lv]+nerve+(on?10:0)||eta>T.ETA+(on?4:0))return false;
+    return lv>0||nearest>T.ROOKIE_CLEAR-(on?150:0);
+  }
+  // fetch missiles (kind 1) or flares (kind 2) when out of them
+  function rearm(lv,kind,msl,flares,hasTg,nearest,ringD,ringAng){
+    if(!(kind===1?msl===0:kind===2&&flares===0))return false;
+    if(lv===0)return !hasTg;
+    return !hasTg||nearest>T.REARM_CLEAR||(ringAng<.6&&ringD<700);
+  }
+  const useful=(kind,hp,msl,flares)=>kind===0?hp<100:kind===1?msl<4:flares<4;
+  return {T,foe,flee,rearm,useful};
+})();
+// BOT CHOICES]
+// Is an enemy of e on a teammate's tail? (2v2)
+function onMate(e,o){
+  if(e.team<0)return false;
+  for(const m of G.ents.values()){if(m===e||m===o||!m.alive||m.team!==e.team)continue;
+    const x=m.pos.x-o.pos.x,y=m.pos.y-o.pos.y,z=m.pos.z-o.pos.z,d=Math.hypot(x,y,z);
+    if(d<500&&o.fwd.x*x+o.fwd.y*y+o.fwd.z*z>d*.9&&m.fwd.x*x+m.fwd.y*y+m.fwd.z*z>0)return true}
+  return false;
+}
+// What is between a bot and its target: 1 a hill (no shot, no lock), 2 a cloud (poor aim, no new lock), 0 clear.
+function sight(a,p,q){
+  const dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z;let worst=0;
+  for(let i=1,n=Math.min(14,Math.max(6,Math.hypot(dx,dz)/110|0));i<n;i++){const u=i/n,over=groundH(p.x+dx*u,p.z+dz*u)-(p.y+dy*u);if(over>worst){worst=over;a.crest=p.y+dy*u+over;a.crestD=Math.max(60,Math.hypot(dx,dz)*u)}}
+  if(worst>0)return 1;
+  if(Math.max(p.y,q.y)<CLOUD_Y0||Math.min(p.y,q.y)>CLOUD_Y1)return 0;
+  for(let i=0;i<cloudBlobs.length;i++){const b=cloudBlobs[i],
+    x=(p.x-b[0])/b[3],y=(p.y-b[1])/b[4],z=(p.z-b[2])/b[5],ex=dx/b[3],ey=dy/b[4],ez=dz/b[5],
+    u=clamp(-(x*ex+y*ey+z*ez)/(ex*ex+ey*ey+ez*ez||1),0,1),cx=x+ex*u,cy=y+ey*u,cz=z+ez*u;
+    if(cx*cx+cy*cy+cz*cz<.8)return 2}
+  return 0;
+}
+// Room to fly on past a ring in one direction, climbing gently: how far the ground sticks up into that path.
+function exitUp(p,sx,sz){let m=-1e9;for(let d=30;d<=420;d+=30)m=Math.max(m,groundH(p.x+sx*d,p.z+sz*d)+20-p.y-.35*Math.max(0,d-60));return m}
+// Most rings sit in a valley or by a peak: the way in is the line with the lowest ground before and after the ring.
+function gate(p){
+  if(!p.gate){let best=1e9;for(let k=0;k<16;k++){const sx=Math.sin(k*Math.PI/8),sz=Math.cos(k*Math.PI/8);let m=exitUp(p,-sx,-sz);
+    for(let d=30;d<=510;d+=30)m=Math.max(m,groundH(p.x+sx*d,p.z+sz*d)-p.y);if(m<best){best=m;p.gate={sx,sz,x:p.x+sx*420,z:p.z+sz*420,up:m}}}}
+  return p.gate;
+}
+// Is the straight line to a ring, and on out the other side, clear of the ground?
+function lane(e,p){
+  const x=p.x-e.pos.x,y=p.y-e.pos.y,z=p.z-e.pos.z,h=Math.hypot(x,z)||1,n=Math.max(2,h/25|0);
+  for(let i=1;i<=n;i++){const u=i/n;if(groundH(e.pos.x+x*u,e.pos.z+z*u)>e.pos.y+y*u-18)return false}
+  return exitUp(p,x/h,z/h)<=Math.max(0,gate(p).up);
+}
+// Can a bot fly this ring at all? Not one walled in at the bottom of a canyon, nor one past where bots turn back for the edge.
+function flyable(p){
+  if(p.fly===undefined){let g=0;for(let k=0;k<16;k++)g+=groundH(p.x+Math.sin(k*Math.PI/8)*200,p.z+Math.cos(k*Math.PI/8)*200)/16;p.fly=g<p.y&&Math.hypot(p.x,p.z)<ARENA_R-420}
+  return p.fly;
+}
+// The nearest ring of one kind that is up and that a bot can fly, as an index into PICKS (-1: none).
+function nearRing(e,kind){
+  const now=netNow();let best=-1,bd=1e9;
+  for(let i=0;i<PICKS.length;i++){const p=PICKS[i];if(p.kind!==kind||now<p.until||!flyable(p))continue;const d=Math.hypot(p.x-e.pos.x,p.y-e.pos.y,p.z-e.pos.z);if(d<bd){bd=d;best=i}}
+  return best;
+}
+function ringDist(e,i){const p=PICKS[i];return Math.hypot(p.x-e.pos.x,p.y-e.pos.y,p.z-e.pos.z)}
+function ringAngle(e,i){const p=PICKS[i],x=p.x-e.pos.x,y=p.y-e.pos.y,z=p.z-e.pos.z;return Math.acos(clamp((e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/(Math.hypot(x,y,z)||1),-1,1))}
+// What to do for the next half second or so: repair, rearm, fight or roam.
+function botPlan(e,a){
+  const lv=e.lvl,tg=a.tg,was=a.mode,wasRing=a.ring;let near=null,nd=1e9,foes=0;
+  for(const o of G.ents.values()){if(!o.alive||!enemies(e,o))continue;foes++;const d=o.pos.distanceTo(e.pos);if(d<nd){nd=d;near=o}}
+  a.mode=tg?'fight':'roam';a.ring=-1;
+  if(G.mode!=='menu'){
+    const hunter=G.time-e.lastHitT<4&&G.ents.get(e.lastHitBy)||near;
+    if(G.time>=a.noRing){
+      const i=nearRing(e,0);
+      if(i>=0&&e.hp<100){
+        const d=ringDist(e,i),p=PICKS[i];let beyond=false,finish=false;
+        if(hunter&&hunter.alive){const x=hunter.pos.x-e.pos.x,y=hunter.pos.y-e.pos.y,z=hunter.pos.z-e.pos.z,h=Math.hypot(x,y,z)||1;
+          beyond=h<600&&h<d&&(x*(p.x-e.pos.x)+y*(p.y-e.pos.y)+z*(p.z-e.pos.z))/(h*d)>.88}
+        if(tg&&foes===1&&tg.hp<SB.T.SMOKE){const x=tg.pos.x-e.pos.x,y=tg.pos.y-e.pos.y,z=tg.pos.z-e.pos.z,h=Math.hypot(x,y,z)||1;
+          finish=h<700&&(e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/h>.76}
+        if(SB.flee(lv,e.hp,a.nerve,d/SB.T.CRUISE,nd,beyond,finish,was==='repair')){a.mode='repair';a.ring=i}
+      }
+      if(a.ring<0)for(let k=1;k<3;k++){const j=nearRing(e,k);if(j>=0&&SB.rearm(lv,k,e.msl,e.flares,!!tg,nd,ringDist(e,j),ringAngle(e,j))){a.mode='rearm';a.ring=j;break}}
+    }
+    if(lv>0&&!tg&&a.ring<0&&G.time>=a.noRing){let bd=1e9;
+      for(let k=0;k<3;k++){if(!SB.useful(k,e.hp,e.msl,e.flares))continue;const j=nearRing(e,k);if(j>=0&&ringDist(e,j)<bd){bd=ringDist(e,j);a.ring=j}}}
+  }
+  if(a.ring!==wasRing){a.inb=false;a.laneT=0;a.ringT=0;a.tries=0}
+}
 function huntersOf(o,e){let n=0;for(const b of G.ents.values())if(b!==e&&b.bot&&b.alive&&b.ai&&b.ai.tg===o)n++;return n}
 function pickTarget(e){
   let best=null,bs=1e9;const solo=!G.online&&G.rs&&G.rs.md===1;
   for(const o of G.ents.values()){if(!o.alive||!enemies(e,o))continue;
     if(!o.bot&&G.time-(o.spawnT||-99)<FRESH&&!(e.lastHitBy===o.id&&G.time-e.lastHitT<4))continue;
     if(o.grace>0||o.shield>0||(solo&&!o.bot)){const n=huntersOf(o,e);if((o.grace>0||o.shield>0)&&n>=1)continue;if(solo&&!o.bot&&n>=HUNT_CAP[e.lvl])continue}
-    T1.copy(o.pos).sub(e.pos);const d=T1.length(),ang=e.fwd.angleTo(T1);const s=d*(1+ang*.6)*(o.bot?1:.85);if(s<bs){bs=s;best=o}}
+    T1.copy(o.pos).sub(e.pos);const d=T1.length(),ang=e.fwd.angleTo(T1);
+    const s=SB.foe(e.lvl,d,ang,o.bot,e.ai.tg===o,o.id===e.lastHitBy&&G.time-e.lastHitT<4,o.hp,onMate(e,o),e.lvl>0&&o.bot?huntersOf(o,e):0);if(s<bs){bs=s;best=o}}
   return best;
 }
 function avoidGround(e,dh,dp,margin){
@@ -1218,47 +1320,79 @@ function avoidGround(e,dh,dp,margin){
   AV.h=dh;AV.p=dp;AV.hit=worst<0;return AV;
 }
 const AV={h:0,p:0,hit:false};
+// The peaks are tall and thin, so look closely along the flight path (the nose, and where the turn is taking it): the
+// steepest climb needed to clear them, or -9 for none.
+function peakAhead(e,h,reach){
+  const sx=Math.sin(h),sz=Math.cos(h);let up=-9;
+  for(let d=30;d<=reach;d+=30){const g=groundH(e.pos.x+sx*d,e.pos.z+sz*d)+45-e.pos.y;if(g>0)up=Math.max(up,g/d)}
+  return up;
+}
 function botThink(e,dt){
   const a=e.ai,D=DIFF[e.lvl],c=e.ctl;a.t-=dt;a.mslCd-=dt;
-  if(a.t<=0||!a.tg||!a.tg.alive||!G.ents.has(a.tg.id)){a.t=1.5+Math.random()*1.5;a.tg=G.phase==='play'||G.mode==='menu'?pickTarget(e):null;a.boost=Math.random()<D.boost}
+  if(a.born!==e.spawnT){a.born=e.spawnT;a.mode='';a.ring=-1;a.peakT=a.pT=a.noRing=a.trip=a.manT=a.breakT=a.circT=a.dry=a.blind=a.hid=a.losT=0;a.tg=null}
+  if(a.t<=0||!a.tg||!a.tg.alive||!G.ents.has(a.tg.id)){const old=a.tg;a.t=1.5+Math.random()*1.5;a.tg=G.phase==='play'||G.mode==='menu'?pickTarget(e):null;a.boost=Math.random()<D.boost;if(a.tg!==old){a.losT=a.blind=a.hid=0;a.pT=0;a.behind=false}}
   const tg=a.tg;let dh=e.h,dp=0,fire=false,thr=D.thr,boost=false;
+  a.pT-=dt;if(a.pT<=0){a.pT=rand(.4,.7);botPlan(e,a)}
+  // a trip to a ring that is taking too long is given up
+  a.trip=a.ring>=0?a.trip+dt:0;if(a.trip>SB.T.TRIP){a.trip=0;a.noRing=G.time+SB.T.GIVEUP;a.ring=-1;a.mode=tg?'fight':'roam'}
+  if(a.ring>=0&&netNow()<PICKS[a.ring].until){a.ring=-1;a.mode=tg?'fight':'roam';a.pT=0}   // somebody has taken it
   if(tg){
     T1.copy(tg.pos).sub(e.pos);const dist=T1.length(),tof=dist/(BULLET_V+e.speed);T1.addScaledVector(tg.vel,tof);
     a.nT-=dt;if(a.nT<=0){a.nT=rand(.35,.8);a.nx=rand(-1,1)*D.aim;a.ny=rand(-1,1)*D.aim}
-    dh=Math.atan2(T1.x,T1.z)+a.nx;dp=Math.atan2(T1.y,Math.hypot(T1.x,T1.z))+a.ny;
+    a.losT-=dt;if(a.losT<=0){a.losT=.25;a.hid=sight(a,e.pos,tg.pos)}
+    const hill=a.hid===1,fog=a.hid===2?2.2:1;a.blind=hill?a.blind+dt:0;
+    dh=Math.atan2(T1.x,T1.z)+a.nx*fog;dp=Math.atan2(T1.y,Math.hypot(T1.x,T1.z))+a.ny*fog;
+    if(a.blind>.2)dp=Math.max(dp,Math.min(.7,Math.atan2(a.crest+90-e.pos.y,a.crestD)));   // over the hill, not into it
     const ang=e.fwd.angleTo(T1);
     if(ang<D.cone+7/Math.max(dist,60)&&dist<D.range){a.onT+=dt;if(a.onT>D.react)fire=true}else a.onT=0;
     if(e.heat>.86)a.cool=true;else if(e.heat<.3)a.cool=false;
-    fire=fire&&!a.cool&&!(tg.shield>0);
+    fire=fire&&!a.cool&&!(tg.shield>0)&&!hill;
     if(dist<150&&ang<.6)thr=.3;else if(dist>650&&a.boost)boost=true;
     // A turn fight: a slower plane turns tighter, so Veterans and Aces ease the throttle off while the target is off
     // the nose. Coming head-on, everyone opens fire a little further out (the gap closes fast).
     const sk=e.lvl/2;
     if(ang>.5&&dist<700)thr=lerp(thr,.42,sk*.85);
     T3.copy(e.pos).sub(tg.pos).divideScalar(Math.max(dist,1));const facing=tg.fwd.dot(T3);
-    if(facing>.93&&ang<D.cone*1.6&&dist<D.range*1.35&&!a.cool&&!(tg.shield>0))fire=true;
+    if(facing>.93&&ang<D.cone*1.6&&dist<D.range*1.35&&!a.cool&&!(tg.shield>0)&&!hill)fire=true;
     // Two planes chasing each other's tails in a flat circle is dull and goes nowhere: after a while in one, break
     // out of it, either a climbing zoom that comes back down on them or a boosted run out and back.
     if(ang>.7&&ang<2.6&&dist<900)a.circT+=dt;else a.circT=Math.max(0,a.circT-dt*2);
     if(a.circT>9-2.5*e.lvl&&a.manT<=0){a.circT=0;a.manT=rand(2.2,3.2);a.manK=Math.random()<.55?0:1}
     // someone sitting on my tail and pointing at me: break before the bullets arrive (Veteran and Ace)
     T3.copy(e.pos).sub(tg.pos);const behind=dist<450&&e.fwd.dot(T3)>dist*.5&&tg.fwd.dot(T3)>dist*.85;
-    if(behind)a.tailT+=dt;else a.tailT=0;
+    if(behind)a.tailT+=dt;else a.tailT=0;a.behind=behind;
+    // Nothing landed either way for a long while: stop circling, run out and come back head-on. (Not an Ace against a person: that made it much deadlier.)
+    if(dist<900&&a.mode==='fight')a.dry+=dt;
+    if(G.time-a.hurtT<.2||(tg.lastHitBy===e.id&&G.time-tg.lastHitT<.2))a.dry=0;
+    if(a.dry>SB.T.DRY&&(tg.bot||e.lvl<2)&&a.manT<=0){a.dry=a.circT=0;a.manT=rand(3.5,5);a.manK=1}
     if(a.tailT>.9-.3*e.lvl&&e.lvl>0&&a.breakT<=0&&Math.random()<D.evade*dt*2){a.breakT=rand(.8,1.4);a.breakDir=Math.random()<.5?1:-1;a.breakP=rand(-.2,.4);if(e.rollCd<=0&&Math.random()<.6)c.roll=-a.breakDir}
     // lock and missile
     T2.copy(tg.pos).sub(e.pos);
-    if(dist<LOCK_RANGE&&e.fwd.angleTo(T2)<LOCK_CONE&&!(tg.grace>0)){if(e.lock.id!==tg.id){e.lock.id=tg.id;e.lock.t=0}e.lock.t+=dt}else e.lock.t=Math.max(0,e.lock.t-dt*2);
-    if(e.lock.t>=LOCK_T&&e.msl>0&&a.mslCd<=0&&dist>170&&Math.random()<D.msl*dt*1.6){fireMissile(e,tg);a.mslCd=rand(5,9)}
-  }else{
+    if(dist<LOCK_RANGE&&e.fwd.angleTo(T2)<LOCK_CONE&&!(tg.grace>0)&&!hill&&(a.hid!==2||(e.lock.id===tg.id&&e.lock.t>=LOCK_T))){if(e.lock.id!==tg.id){e.lock.id=tg.id;e.lock.t=0}e.lock.t+=dt}else e.lock.t=Math.max(0,e.lock.t-dt*2);
+    if(e.lock.t>=LOCK_T&&!hill&&e.msl>0&&a.mslCd<=0&&dist>170&&Math.random()<D.msl*dt*1.6){fireMissile(e,tg);a.mslCd=rand(5,9)}
+  }else if(a.ring<0){
     if(e.pos.distanceTo(a.wp)<260)a.wp.set(rand(-1500,1500),rand(350,650),rand(-1500,1500));
     T1.copy(a.wp).sub(e.pos);dh=Math.atan2(T1.x,T1.z);dp=clamp(Math.atan2(T1.y,Math.hypot(T1.x,T1.z)),-.4,.4);thr=.7;
+  }
+  let goal=1e9;   // how far the point being flown to is
+  if(a.ring>=0){   // to the open side of the ring first, then straight through it
+    const p=PICKS[a.ring],g=gate(p),x=p.x-e.pos.x,z=p.z-e.pos.z,h=Math.hypot(x,z),d=Math.hypot(h,p.y-e.pos.y),y=p.y-e.pos.y;
+    const aim=Math.acos(clamp((e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/(d||1),-1,1));
+    a.laneT-=dt;if(a.laneT<=0){a.laneT=.2;a.top=0;for(let u=.05;u<1;u+=.05)a.top=Math.max(a.top,groundH(e.pos.x+(g.x-e.pos.x)*u,e.pos.z+(g.z-e.pos.z)*u));a.inb=d<650&&aim<(a.inb?1:.7)&&y/(h||1)<.6&&y/(h||1)>-.6&&lane(e,p)}
+    const tx=a.inb?x:g.x-e.pos.x,tz=a.inb?z:g.z-e.pos.z;goal=a.inb?h:Math.hypot(tx,tz);
+    const off=Math.abs(wrapA(Math.atan2(tx,tz)-e.h));
+    dh=Math.atan2(tx,tz);dp=a.inb?clamp(Math.atan2(y,h),-.65,.65):clamp(Math.atan2(Math.max(p.y+110,a.top+170)-e.pos.y,Math.max(150,Math.min(goal,450))),-.45,.6);   // high over any mountain on the way
+    thr=off>.35&&goal<350?.3:a.inb&&d<400?.6:1;boost=a.mode==='repair'&&a.behind&&off<.5&&goal>350;a.manT=a.circT=a.dry=0;
+    if(d<220)a.ringT+=dt;
+    if(a.ringT>SB.T.ROUND){a.ringT=0;a.inb=false;a.laneT=1.5;if(++a.tries>2){a.noRing=G.time+SB.T.GIVEUP;a.ring=-1;a.mode=tg?'fight':'roam'}}
   }
   if(a.manT>0){a.manT-=dt;fire=fire&&a.manK===0;
     if(a.manK===0){dp=a.manT>1.2?.85:dp;thr=1;boost=e.boostM>.3}   // zoom up, then back down onto them
     else{dh=a.manT>1.1?e.h:dh;dp=a.manT>1.1?.05:dp;boost=e.boostM>.2;thr=1}}   // run out, then turn back in
   // being shot at: maybe roll and break away
   if(G.time-a.hurtT<.6&&a.breakT<=0&&Math.random()<D.evade*dt*4){a.breakT=rand(.9,1.6);a.breakDir=Math.random()<.5?1:-1;a.breakP=rand(-.3,.5);c.roll=-a.breakDir}
-  if(a.breakT>0){a.breakT-=dt;dh=e.h+a.breakDir*1.1;dp=a.breakP;fire=false;boost=true}
+  if(a.breakT>0){a.breakT-=dt;dh=e.h+a.breakDir*1.1;dp=a.breakP;fire=false;boost=true;
+    if(a.breakT<=0&&e.lvl>0&&e.speed<105&&a.behind&&a.mode==='fight'){a.manT=rand(2,3);a.manK=1}}   // slow and still tailed: run for speed
   // a missile on the way: a flare while it is still far, a roll as it arrives
   for(const m of G.missiles){
     if(m.to!==e.id)continue;const d=m.pos.distanceTo(e.pos);
@@ -1268,7 +1402,21 @@ function botThink(e,dt){
   const rr=Math.hypot(e.pos.x,e.pos.z);
   if(rr>ARENA_R-420){dh=Math.atan2(-e.pos.x,-e.pos.z);dp=Math.min(dp,.15);fire=false}
   if(e.speed<STALL_OUT+10){thr=1;dp=Math.min(dp,.05)}
-  const av=avoidGround(e,dh,dp,1.15-.12*e.lvl);if(av.hit)fire=fire&&e.lvl===2;
+  // a mountain further ahead than the ground check below looks: start climbing in time
+  const low=a.ring>=0&&a.inb;   // a clear line in and out of a ring: no need to shy away from the ground
+  a.climbT-=dt;if(a.climbT<=0){a.climbT=.35;a.climb=-9;
+    const far=Math.min(961,goal);
+    for(let k=0;k<2;k++){const h=k?dh:e.h,sx=Math.sin(h),sz=Math.cos(h);
+      for(let d=140;d<=980&&d<far;d+=140){const g=groundH(e.pos.x+sx*d,e.pos.z+sz*d);if(g+15>e.pos.y)a.climb=Math.max(a.climb,Math.min(.9,Math.atan2(g+110-e.pos.y,d)))}}}
+  if(a.climb>dp){dp=a.climb;thr=1}
+  a.peakT-=dt;if(a.peakT<=0&&!low){
+    const R=clamp(e.speed*3.2,280,520),u=Math.max(peakAhead(e,e.h,R),peakAhead(e,e.h+clamp(e.yr,-.9,.9)*.7,R));
+    a.peakT=u>-9?.3:.12;a.peak=u;a.peakH=e.h;
+    if(u>.45){let b=u;for(const o of[.6,-.6,1.2,-1.2]){const v=peakAhead(e,e.h+o,R)+Math.abs(o)*.1;if(v<b){b=v;a.peakH=e.h+o}}}   // too steep to climb: round it
+  }
+  if(a.peak>-9&&!low){dp=Math.max(dp,Math.min(1,Math.atan(a.peak)+.12));if(a.peakH!==e.h&&a.peak>.45){dh=a.peakH;boost=false}}
+  const av=avoidGround(e,dh,dp,low?.3:a.climb>-9?1.7:1.15-.12*e.lvl);   // rising ground ahead: leave more room
+  if(av.hit)fire=fire&&e.lvl===2;
   e.aimH=e.h+clamp(wrapA(av.h-e.h),-1.2,1.2);e.aimP=clamp(av.p,-1.1,1.15);
   e.thr+=clamp(thr-e.thr,-dt*.8,dt*.8);c.fire=fire;c.boost=boost;
 }
@@ -2525,7 +2673,7 @@ setSky(0);showMenu();requestAnimationFrame(frame);
 // Shown again, we count as out of touch: everyone else played on, and may have a new host.
 addEventListener('pageshow',e=>{if(e.persisted&&Net.refs){Net.heard=-1e9;Net.check()}});
 // A hook for automated tests only (browsers driven by a test tool say so with navigator.webdriver).
-if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,AIR,LAND,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP};
+if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,AIR,LAND,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP,SB,mkAI,botThink,pickTarget};
 })();
 </script>
 </body>

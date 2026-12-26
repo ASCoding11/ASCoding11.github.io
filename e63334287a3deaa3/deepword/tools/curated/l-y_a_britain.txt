@@ -35,6 +35,7 @@ Crow
 Mole
 Toad
 --- 30
+Hare
 
 [gem]
 Pine marten
@@ -794,3 +795,11 @@ Alpaca
 Llama
 Mule
 Water buffalo
+Field mouse
+Seal
+Dolphin
+Whale
+Newt
+Lizard
+Harbour porpoise|porpoise
+Scottish wildcat|wildcat|wild cat

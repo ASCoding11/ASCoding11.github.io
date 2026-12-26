@@ -230,7 +230,7 @@ Slider hamstring curl
 Razor curl
 Hamstring walkout|bridge walkout
 Copenhagen plank
-Adductor squeeze
+Adductor squeeze|adductor|adductors
 X-band walk
 Quadruped hip extension
 Bird dog
@@ -269,6 +269,9 @@ Rollerskiing
 Kick scooter
 Unicycling
 Pogo stick
+Kicking
+elliptical|cross trainer
+rowing machine|rowing
 
 [drop]
 decline reverse crunch

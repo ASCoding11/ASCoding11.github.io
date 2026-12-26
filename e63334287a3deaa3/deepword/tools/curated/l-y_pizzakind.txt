@@ -54,7 +54,7 @@ Amatriciana pizza
 Cacio e pepe pizza
 Quattro salumi
 Parmigiana pizza
-Prosciutto crudo pizza|crudo pizza
+Prosciutto crudo pizza|crudo pizza|prosciutto|parma ham
 Speck and brie pizza
 Bresaola pizza
 Mortadella and pistachio pizza
@@ -107,9 +107,9 @@ Neo-Neapolitan pizza
 Double crust pizza
 Banana curry pizza|bananpizza
 Paneer tikka pizza
-Tandoori chicken pizza
+Tandoori chicken pizza|tandoori
 Butter chicken pizza
-Chicken tikka pizza
+Chicken tikka pizza|chicken tikka
 Peri peri pizza
 Catupiry pizza|frango com catupiry
 Calabresa pizza
@@ -144,7 +144,7 @@ Soppressata pizza
 Capicola pizza
 Pancetta pizza
 Canadian bacon pizza
-Pulled pork pizza
+Pulled pork pizza|pulled pork
 BBQ pork pizza
 Brisket pizza
 Gyro pizza
@@ -158,7 +158,7 @@ Baked ziti pizza
 Penne vodka pizza
 Chicken alfredo pizza
 Ricotta pizza
-Goat cheese pizza
+Goat cheese pizza|goats cheese|goat's cheese
 Feta pizza
 Blue cheese pizza
 Brie pizza
@@ -297,7 +297,7 @@ Pepperoni and mushroom
 Pepperoni and sausage
 Sausage and peppers pizza
 Sausage and mushroom pizza
-Ham and mushroom pizza
+Ham and mushroom pizza|ham and mushroom
 Bacon cheeseburger pizza
 Chicken bacon pizza
 Chicken pesto pizza
@@ -355,7 +355,7 @@ Ultimate supreme
 Meat feast
 Mighty meaty
 Pepperoni passion
-Texas BBQ pizza
+Texas BBQ pizza|texas bbq
 Spicy Italian pizza
 Chicken supreme
 Hawaiian BBQ pizza
@@ -399,7 +399,7 @@ Pizza campagnola
 Pizza paesana
 Pizza chiena
 Panzerotti|panzerotto
-Plain pizza
+Plain pizza|plain
 Cornmeal crust pizza
 Butter crust pizza
 Red top pizza
@@ -474,7 +474,7 @@ Smoked reindeer pizza
 Dr. Oetker Ristorante
 Wagner pizza
 American Hot
-Fiorentina pizza
+Fiorentina pizza|fiorentina
 La Reine
 Padana pizza
 Meatlovers
@@ -585,6 +585,13 @@ Buffalo ranch pizza
 Bacon cheddar pizza
 Cheesesteak pizza
 Mozzarella pizza
+Hot and spicy|hot n spicy|spicy pizza
+Spicy beef
+bbq chicken|barbecue chicken
+margherita|cheese and tomato
+deep dish|deep pan|chicago deep dish
+Seafood pizza|seafood
+kebab pizza|Doner kebab pizza|doner|donner|donner kebab|doner kebab
 
 [drop]
 dominos pizza group plc

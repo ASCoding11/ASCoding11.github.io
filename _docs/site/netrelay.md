@@ -30,6 +30,8 @@ then looks after those games as it does the ones that were always on Firebase (`
 player who drops is put back whole and is gone after closing the page. That needs the game to get its database from `NetRelay.database(...)` even when the relay is
 off, as they all do. The host's own check of who is really gone (`keepUp`) is still only as good as what each game has.
 
+**Ping:** `netrelay-config.js` also loads `ping.js` on a game's page for players who switched on Show ping in games ([ping.md](ping.md)).
+
 **Moving another game over:** load the three files before its script, change its database line, add its prefix to
 `RELAY_PREFIXES` (`playingnow.js` reads `RELAY_ROOMS` too, so it counts players in relay rooms), and test with two
 browser windows in the same room. Games on the relay can send positions more often than on Firebase, since relay

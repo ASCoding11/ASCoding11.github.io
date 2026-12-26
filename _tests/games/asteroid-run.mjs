@@ -1,4 +1,5 @@
 // Asteroid Run
+import { OWNERS } from '../../functions/_captains.js';
 const shown = () => __ar.G.overlay === 'results';
 // the last 90 m of level 1-1, with the third crystal, run by the game's own checking bot
 const clear = async t => { await t.eval(() => { __ar.G.s.d = 250; __ar.G.hold = 0; __ar.autopilot(true, 6); __ar.advance(30); }); await t.needs(shown, 4000, 'the bot got to the gate, or fell, and there are no results'); await t.eval(() => __ar.autopilot(false)); };
@@ -89,6 +90,12 @@ export default {
       t.check((await t.text('#resUnlock')).includes('Brick'), 'six levels cleared, and the results do not name Brick: ' + await t.text('#resUnlock')); await t.press('#resBtns button'); await t.run(300); t.same(await t.eval(() => [__ar.G.mode, __ar.G.li, Object.keys(__ar.save.lv).length]), ['level', next, 6], 'what the first button of the results opens, its level, and the levels cleared');
       await t.load(true); t.same(await brick(), true, 'Brick can be picked after opening the game again'); await t.press('#mapBtn'); await node(next); t.check(await t.seen('#lvInfo .btn.lime'), 'the level after the fork is shut again after opening the game again');
     },
+    'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours': async t => {
+      const as = id => t.eval(id => __captains.as(id), id), trails = () => t.eval(() => [...document.querySelectorAll('#trails button')].map(b => b.textContent)), soon = () => t.eval(() => /Coming soon/.test(document.querySelector('#menu').textContent)), help = () => t.eval(() => !document.querySelector('#shopHelp').hidden);
+      await save(t, { v: 2, lv: {}, bank: 900, ch: 'pip', own: ['pip'] }); await as(null); await t.press('#chars button.locked'); t.check(/Unlock free/.test(await t.text('#charInfo')), 'a locked runner does not say how it unlocks'); t.same([await soon(), await help(), await t.seen('#trails'), await t.seen('#trailsLabel')], [false, false, false, false], 'anything marked Coming soon, the help about buying, and the trails without one of your own');
+      await as('somebody'); t.same([await soon(), await help(), await t.seen('#trails')], [false, false, false], 'the same for a signed-in player'); t.need(await as(OWNERS[0]), 'the owner is not taken for one'); t.same([await soon(), await help(), (await trails()).length], [true, true, 5], 'the same for an owner'); await as(null); t.same([await soon(), await help(), await t.seen('#trails')], [false, false, false], 'the same after the owner signs out');
+      await t.eval(() => { const s = JSON.parse(localStorage['asteroid-run:save']); s.trails = ['none', 'comet']; localStorage['asteroid-run:save'] = JSON.stringify(s); }); await t.load(true); await as(null); t.same((await trails()).length, 2, 'the trails with one bought before the shop closed'); await t.press('#trails button:nth-child(2)'); await t.load(true); t.same(await t.eval(() => __ar.save.trail), 'comet', 'the trail after opening the game again');
+    },
     'a save from before runners were bought keeps its levels, crystals, runners and best': async t => {
       // (no `own` in it: fourteen levels, 38 crystals and 9 from Endless)
       const lv = {}; for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]) lv[i] = { c: i < 13 ? 7 : 1, t: 20 + i, n: 2 }; await save(t, { v: 1, lv, bank: 9, ch: 'moppet', best: 812, runs: 30 });
@@ -97,6 +104,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'everyone sees the closed crystal shop', find: 'const shopShown=()=>SHOP_OPEN||', put: 'const shopShown=()=>true||', test: 'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours' },
+    { name: 'a trail you own is hidden too', find: 'shopShown()||save.trails.includes(t.id)', put: "shopShown()||t.id==='none'", test: 'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours' },
     { name: 'a level is not saved', find: 'n:(e.n||0)+1};saveNow();', put: 'n:(e.n||0)+1};', test: 'the gate clears the level, keeps the best time and opens the next' },
     { name: 'the last time is the best', find: 'const newBest=!e.t||s.t<e.t;', put: 'const newBest=true;', test: 'a slower time does not replace the best' },
     { name: 'tries are not counted', find: "if(G.mode==='level'){G.tries++;startLevel(G.li,true);return}", put: "if(G.mode==='level'){startLevel(G.li);return}", test: 'a fall puts you back at the start and counts a try' },

@@ -311,7 +311,7 @@ Plants vs Zombies 3
 Boom Beach Frontlines
 Football Manager Mobile
 Online Soccer Manager
-Head Ball 2
+Head Ball 2|head ball
 Soccer Stars
 Score Match
 NBA Live Mobile
@@ -822,3 +822,7 @@ Sausage Man
 Super Sus
 Goose Goose Duck
 Suspects Mystery Mansion
+Ludo
+Rocket League Sideswipe
+Adopt Me!|adopt me
+PUBG Mobile|pubg

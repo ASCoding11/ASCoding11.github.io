@@ -236,8 +236,8 @@ upgraded power still finds a ball speed; with every level at 0 the game plays ex
 `fairwild:career` (`{ v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }`, localStorage
 only, so a player could edit it).
 
-**Buying XP is not switched on:** `XP_PACKS.enabled` is false, the Get more XP packs say Coming soon and `buyXp`
-does nothing. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
+**Buying XP is not switched on:** `XP_PACKS.enabled` is false and `buyXp` does nothing. Until it is true only the
+owners see the Get more XP packs (`#packBox`, saying Coming soon); everyone else sees nothing for sale. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
 adding the XP, and the career would then need to live on the server too; nothing for that is built yet, and prices
 are the owners' call.
 

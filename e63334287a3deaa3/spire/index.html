@@ -457,7 +457,7 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
             <li><b>Go up.</b> A gold arrow floats over the next platform. Walk into a truss and keep pushing to climb it.</li>
             <li><b>Checkpoints</b>: every landing between sections saves your place. Red, or a long fall, puts you back on it.</li>
             <li><b>Watch for</b> ice (you slide), launch pads (they throw you where the arrows point), gusts (wait for a lull) and gold <b>shortcuts</b> (quicker but harder).</li>
-            <li><b>Coins</b> buy hats; levelling up unlocks more.</li>
+            <li id="hatShopHelp" hidden><b>Coins</b> buy hats; levelling up unlocks more.</li>
             <li><b>Racing</b>: once someone reaches the top the clock runs twice as fast.</li>
             <li><b>Obby</b>: 49 stages over seven worlds, saved as you go. <b>Practice</b>: any section on its own.</li>
             <li class="kbonly"><b>More keys</b>: R goes back to your checkpoint, the wheel zooms, V is first person, Shift keeps you facing the camera's way. Change them under Settings, Controls.</li>
@@ -3046,11 +3046,15 @@ function hatIcon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x
 // The hat shop is closed for now (the owner's call): the four coin hats can't be bought, hats already bought stay yours to wear, level hats
 // still unlock by level, and coins still add up. Set this to true to open buying again.
 const HAT_SHOP_OPEN=false;
+// While it is closed, the coin hats you don't own (marked Soon) and the help line about buying show only to the site's owners, as for
+// everything on sale before January 1. Everyone else sees the hats they own and the ones that unlock by level.
+const hatShopShown=()=>HAT_SHOP_OPEN||!!(window.BackRoomCaptains&&BackRoomCaptains.captain&&BackRoomCaptains.captain());
 function hatMsg(html){const m=$('hatMsg');m.hidden=!html;m.innerHTML=html||''}
 function wearHat(id){myHat=id;store.set('hat',id);if(G.av)G.av.setHat(id);if(Net.refs)Net.upd({k:id});renderHats()}
 function renderHats(){
-  const box=$('hats');box.innerHTML='';
+  const box=$('hats'),shop=hatShopShown();box.innerHTML='';$('hatShopHelp').hidden=!shop;
   for(const h of HATS){
+    if(h.coins&&!shop&&!hatOwned(h))continue;
     const own=hatOwned(h),b=document.createElement('button'),lbl=T(h.n)+(own?'':h.coins?(HAT_SHOP_OPEN?T(', {c} coins',{c:h.coins}):', '+T('Coming soon')):T(', level {l}',{l:h.lv}));
     b.type='button';b.className=own?'':'locked';b.setAttribute('aria-pressed',String(h.id===myHat));b.setAttribute('aria-label',lbl);b.title=lbl;
     b.innerHTML=hatIcon(h.id)+(own?'':'<small>'+(h.coins?(HAT_SHOP_OPEN?'<i class="coin"></i>'+h.coins:esc(T('Soon'))):'Lv '+h.lv)+'</small>');
@@ -3174,7 +3178,7 @@ $('guideSeg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;guid
 // Owner perks (captains only): every hat for free; Off plays like everyone else (captains.js perks('spire')).
 const renderPerk=()=>{const C=window.BackRoomCaptains,r=$('perkRow');r.hidden=!(C&&C.captain&&C.captain()&&C.perksOn);if(r.hidden)return;const on=C.perksOn('spire');for(const b of $('perkSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v==='1'===on))};
 $('perkSeg').onclick=ev=>{const b=ev.target.closest('button'),C=window.BackRoomCaptains;if(!b||!C||!C.setPerks)return;C.setPerks('spire',b.dataset.v==='1');renderPerk();sfx('ui')};
-if(window.BackRoomCaptains&&BackRoomCaptains.onChange){BackRoomCaptains.onChange(renderPerk);if(BackRoomCaptains.onPerks)BackRoomCaptains.onPerks(renderPerk)}
+if(window.BackRoomCaptains&&BackRoomCaptains.onChange){BackRoomCaptains.onChange(()=>{renderPerk();hatMsg('');renderHats()});if(BackRoomCaptains.onPerks)BackRoomCaptains.onPerks(renderPerk)}
 renderPerk();
 $('gfxSeg').onclick=ev=>{const q=ev.target.dataset&&ev.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);renderGfx();applyQuality()};
 // Pretty turns on the sun's shadows (every material needs rebuilding for that), the finer clouds and more particles.

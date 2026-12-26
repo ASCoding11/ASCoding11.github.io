@@ -157,9 +157,9 @@ Dmitriy Muserskiy
 Bartosz Kurek
 Matt Anderson
 Maxwell Holt
-Reilly Opelka
-Ivo Karlovic
-John Isner
+Reilly Opelka|opelka
+Ivo Karlovic|karlovic
+John Isner|isner
 Jon Rauch
 Sean Hjelle
 Chris Young
@@ -180,7 +180,7 @@ Big John Studd
 Choi Hong-man|Hong Man Choi
 Semmy Schilt
 Stefan Struve
-Nikolai Valuev
+Nikolai Valuev|valuev
 Tyson Fury
 Hafthor Bjornsson|The Mountain
 Zdeno Chara
@@ -269,3 +269,5 @@ Juwan Howard
 Tristan Thompson
 Stromile Swift
 Shareef Abdur-Rahim
+Yao Ming|yao
+Wilt Chamberlain|wilt

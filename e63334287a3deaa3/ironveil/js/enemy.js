@@ -584,7 +584,7 @@
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.8 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* he fires from outside your view: what that leaves of his chance to hit (T.unseen), and the mark at the edge of the picture that says from where */
     fromUnseen() {
@@ -611,7 +611,7 @@
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
       if (F.shotAt) F.shotAt(this);
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.8 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
        when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always

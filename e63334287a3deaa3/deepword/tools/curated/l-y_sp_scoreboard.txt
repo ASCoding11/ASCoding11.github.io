@@ -33,6 +33,9 @@ strikes
 numbers
 crowd
 bonus
+Runs
+--- 30
+Overs
 
 [gem]
 pitch speed
@@ -98,11 +101,11 @@ betting odds
 point spread
 over under
 moneyline
-sponsor logo
+sponsor logo|sponsor|sponsors
 network logo
 countdown clock
 highlights
-slow motion replay
+slow motion replay|slow motion|slow mo
 instant replay
 telestrator
 graphics
@@ -779,3 +782,13 @@ qualifiers
 dnf|did not finish
 dns
 dq|disqualified
+Runs
+Wickets
+Overs
+Yards
+time|timer
+ads|advert|adverts
+stoppage time|injury time
+aggregate score|aggregate
+player's picture|player photo
+pitch speed|speed

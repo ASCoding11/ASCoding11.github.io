@@ -538,6 +538,7 @@ Tempe Malang
 Apel Malang
 Nasi pecel Blitar
 Tahu Kediri
+char kway teow|kway teow
 
 [drop]
 ba mee kiew

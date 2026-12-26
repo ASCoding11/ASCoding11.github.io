@@ -79,11 +79,17 @@ why) before changing it.
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
 - **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
-  between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
-  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
+  between (`cruiseB`, `boostB`), mixed by `blown()` in `hero.js`: the back, each arm and the legs have a gust of their own, about one a second.
+  The legs scissor from the hip between the two ends (a thigh going forward while its shin goes back leaves the foot where it was).
+  `tests/moves.js` flies ten seconds of each and checks how long one shape is held and how far each hand and foot goes. Hanging still has three:
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on a gust each for his trunk, his left arm, his right arm
+  and his legs, so they are never all at rest together,
   so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
   for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
-  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). The climb from a
+  hover (`swept()`) and the wind on a turn (`blown()`) work the same way: one shape laid over another on four separate gusts. Never put
+  `M.smooth` round a gust, it flattens both ends and he stops there. After a hard landing with nobody about he dusts himself off: `DUST` in
+  `hero.js` is handed to `actor.next` once, at `touchdown`, and is dropped if a foe comes or he moves. Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
@@ -126,6 +132,7 @@ why) before changing it.
   and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
   on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
+  The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
 - **The Tally never freeze between blows** (December 2026; `own` and `pair` in `js/foe.js`, `collectorFly2` and the like in
   `js/poses.js`): each kind has two poses for flying at you, hanging in the air and standing in the street, and drifts between
   them. Back, left arm, right arm and legs each drift on a clock of their own, so there is no moment when all of him is still.

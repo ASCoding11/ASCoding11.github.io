@@ -43,7 +43,7 @@ Max Weinberg
 
 [add]
 Benny Greb
-Tony Royster Jr
+Tony Royster Jr|tony royster
 Aaron Spears
 Thomas Pridgen
 Chris Coleman
@@ -171,6 +171,9 @@ George Hurley
 Robo
 Chuck Biscuits
 Byron McMackin
+Animal|the muppets drummer|animal from the muppets
+Phil Rudd
+Ringo Starr|ringo
 
 [drop]
 thomas danneberg

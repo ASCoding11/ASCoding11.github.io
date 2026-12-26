@@ -54,7 +54,7 @@ Time capsule
 [add]
 Can of soup|can of beans
 Can of paint
-Can of soda
+Can of soda|can of pop
 Bag of chips
 Bag of candy
 Bag of chips at a party
@@ -132,7 +132,7 @@ Birthday card
 Valentine
 Wedding invitation
 Invitation
-Greeting card
+Greeting card|greetings card
 Pop up book
 Magazine
 Comic book
@@ -736,3 +736,6 @@ Sealed bag
 Sealed envelope
 Wax seal
 Seal
+Chips|packet of crisps
+Zipper|Zip
+Yogurt|Yoghurt

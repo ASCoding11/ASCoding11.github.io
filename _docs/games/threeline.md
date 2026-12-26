@@ -120,6 +120,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
   dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
   and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.
+  On those steps he keeps his guard whole: arms up (`walk` 0) and chest side-on (`blade`), because his head looks back over that shoulder. The
+  walk and the run stepped sideways hold the hips about 20 degrees apart, so his pace between them eases (`_gs` in `chars.js`); let it jump and
+  his whole body twitches as he stops. `tests/foes.js` holds both, and only that file: the short run doesn't.
 - **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
   only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
