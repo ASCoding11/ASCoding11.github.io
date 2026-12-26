@@ -188,6 +188,9 @@
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
     MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.trunk = A.mask(function (n) { return MASK.upper[A.idx[n]] && !ARMRE.test(n) ? 1 : 0; });
+    MASK.armL = A.mask(function (n) { return ARMRE.test(n) && /_l$/.test(n) ? 1 : 0; });
+    MASK.armR = A.mask(function (n) { return ARMRE.test(n) && /_r$/.test(n) ? 1 : 0; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
