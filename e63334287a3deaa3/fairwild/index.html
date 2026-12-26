@@ -395,9 +395,11 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
     <div id="upStats"></div>
     <div class="lbl">Your clubs</div>
     <div id="upClubs"></div>
-    <div class="lbl">Get more XP</div>
-    <div class="packs" id="upPacks"></div>
-    <p class="sub" id="packNote">Buying XP isn't switched on yet. For now, every point comes from playing.</p>
+    <div id="packBox" hidden>
+      <div class="lbl">Get more XP</div>
+      <div class="packs" id="upPacks"></div>
+      <p class="sub" id="packNote">Buying XP isn't switched on yet. For now, every point comes from playing.</p>
+    </div>
     <div class="row"><button class="btn pri" id="shopDone">Done</button></div>
   </div>
 </div>
@@ -6543,7 +6545,10 @@ function openShop(back) {
   }
   $('upStats').innerHTML = UPG.map((u) => upHTML(u, false)).join('');
   $('upClubs').innerHTML = SETS.map((u) => upHTML(u, true)).join('');
-  $('upPacks').innerHTML = XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
+  // Until buying is switched on, only the owners see the packs: nobody else is shown anything for sale.
+  const packs = XP_PACKS.enabled || own;
+  $('packBox').hidden = !packs;
+  $('upPacks').innerHTML = !packs ? '' : XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
   $('packNote').hidden = XP_PACKS.enabled;
   if ($('shop').hidden) showScreen('shop', back || screenBack || 'title');
 }
