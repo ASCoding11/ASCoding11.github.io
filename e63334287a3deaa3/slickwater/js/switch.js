@@ -163,7 +163,7 @@
   function mateFrame(m, dt) {
     var a = m.actor; if (m.car && m.car.g) { a.root.position.copy(m.pos); a.root.position.add(m.car.g.position).sub(m.car.pos); a.root.rotation.set(m.car.rpitch || 0, m.car.ryaw == null ? m.car.yaw : m.car.ryaw, m.car.rroll || 0, 'YXZ'); a.update(dt); return; }
     a.root.position.copy(m.rpos || m.pos); a.root.rotation.set(0, m.ryaw != null ? m.ryaw : m.yaw, 0); var one = m.def.oneHand, f = m.foe && m.model && !(m.atCover && !m.peek); a.setIdle(m.down > 0 ? 'cower' : m.crouch && m.speed < 0.3 ? 'hide' : null); a.setUpper(f ? one ? 'aimPistol' : 'aimIdle' : m.model ? one ? 'holdPistol' : 'holdRifle' : null, 0.2);
-    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: m.foe ? 1 : 0, ready: m.foe ? 1 : 0, stealth: m.crouch || 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0 });
+    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: m.foe ? 1 : 0, ready: m.foe ? 1 : 0, stealth: m.crouch || 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0, goal: m.want || 0 });
     if (f) { m.foe.actor.chest(_c); a.chest(_d); var up = Math.atan2(_c.y - _d.y, Math.hypot(_c.x - _d.x, _c.z - _d.z)); a.setAim(up, 0); a.weaponAim = 1; a.weaponPitch = up; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; }
     a.update(dt);
   }

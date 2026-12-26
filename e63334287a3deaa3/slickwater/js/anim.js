@@ -66,6 +66,7 @@
       for (i = 0; i < c.c.length; i++) { rotation(); for (f = 0; f < n; f++) q.set(R, (f * NB + c.c[i]) * 4); }
       for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) { rotation(); q.set(R, (f * NB + c.a[i]) * 4); }
       for (i = 0; i < n * 3; i++, off += 2) p[i] = dv.getInt16(off, true) * ps;
+      calm(q, n, n > 1 ? (n - 1) / c.dur : 0, !!c.loop, c.a, c.hit != null ? /^(hand|ball)_/ : c.speed > 0.05 ? /^(hand|ball|lowerarm|upperarm|clavicle|neck|Head)/ : /./);
       A.clips[name] = { name: name, n: n, dur: c.dur, loop: !!c.loop, q: q, p: p, speed: c.speed || 0, stride: c.stride ? Math.hypot(c.stride[0], c.stride[1]) : 0,
         strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, hand: c.hand || null, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
     });
@@ -78,6 +79,33 @@
       for (var f = 0; f < c.n; f++) { var v = rot(quatAt(c, f, pi), ax); hd[f] = Math.atan2(v[0], -v[1]); }
       c.hd = hd;
     });
+  }
+  // A capture now and then loses a hand or a toe for a moment, and the joint snaps over in one frame: a wrist while somebody gets up, a toe in a leap. A joint whose turning speed changes by more
+  // than SNAP (rad/s) from one frame to the next is evened out there, over a few frames before and after, until it no longer does. All else stays as it was recorded; fingers are left alone, and so are
+  // the legs of a walk (its feet would slide) and the arm that strikes (it is meant to be sudden).
+  var SNAP = 20;
+  function calm(q, n, fps, loop, moving, which) {
+    if (n < 6 || !(fps > 1)) return; var W = NB * 4, last = n - 1, v = new Float32Array(n * 3), i, f, r, bad, m, o, k;
+    function at(f) { return loop ? (f % last + last) % last : f < 0 ? 0 : f > last ? last : f; }
+    for (i = 0; i < moving.length; i++) {
+      var nm = A.bones[moving[i]]; if (/^(thumb|index|middle|ring|pinky)/.test(nm) || !which.test(nm)) continue; o = moving[i] * 4;
+      for (r = 0; r < 40; r++) {
+        for (f = 0; f < last; f++) turn(q, f * W + o, (f + 1) * W + o, fps, v, f * 3); bad = [];
+        for (f = loop ? 0 : 1; f < last; f++) { k = (loop ? (f + last - 1) % last : f - 1) * 3; if (Math.hypot(v[f * 3] - v[k], v[f * 3 + 1] - v[k + 1], v[f * 3 + 2] - v[k + 2]) > SNAP) bad.push(f); }
+        if (!bad.length) break; var near = {}; bad.forEach(function (b) { for (m = -2; m <= 2; m++) { var g = at(b + m); if (loop || g > 0 && g < last) near[g] = 1; } });
+        for (k in near) between(q, at(+k - 1) * W + o, at(+k + 1) * W + o, k * W + o); if (loop) for (m = 0; m < 4; m++) q[last * W + o + m] = q[o + m];
+      }
+    }
+  }
+  // how fast a joint turns from the rotation at a to the one at b (rad/s, three numbers into v)
+  function turn(q, a, b, fps, v, to) {
+    var x0 = -q[a], y0 = -q[a + 1], z0 = -q[a + 2], w0 = q[a + 3], x1 = q[b], y1 = q[b + 1], z1 = q[b + 2], w1 = q[b + 3], x = w0 * x1 + x0 * w1 + y0 * z1 - z0 * y1, y = w0 * y1 - x0 * z1 + y0 * w1 + z0 * x1, z = w0 * z1 + x0 * y1 - y0 * x1 + z0 * w1, w = w0 * w1 - x0 * x1 - y0 * y1 - z0 * z1;
+    if (w < 0) { x = -x; y = -y; z = -z; w = -w; } var s = Math.hypot(x, y, z), k = s > 1e-6 ? 2 * Math.atan2(s, w) / s * fps : 2 * fps; v[to] = x * k; v[to + 1] = y * k; v[to + 2] = z * k;
+  }
+  // the rotation at o goes half of the way to the middle between those at a and b
+  function between(q, a, b, o) {
+    var s = q[a] * q[b] + q[a + 1] * q[b + 1] + q[a + 2] * q[b + 2] + q[a + 3] * q[b + 3] < 0 ? -1 : 1, m = [0, 0, 0, 0], l = 0, k, d = 0; for (k = 0; k < 4; k++) { m[k] = q[a + k] + q[b + k] * s; l += m[k] * m[k]; } l = 1 / (Math.sqrt(l) || 1);
+    for (k = 0; k < 4; k++) { m[k] *= l; d += m[k] * q[o + k]; } d = d < 0 ? -1 : 1; for (l = 0, k = 0; k < 4; k++) { m[k] = m[k] * d + q[o + k]; l += m[k] * m[k]; } l = 1 / (Math.sqrt(l) || 1); for (k = 0; k < 4; k++) q[o + k] = m[k] * l;
   }
   function quatAt(c, f, b) { var o = (f * NB + b) * 4; return [c.q[o], c.q[o + 1], c.q[o + 2], c.q[o + 3]]; }
   function inv(q) { return [-q[0], -q[1], -q[2], q[3]]; }

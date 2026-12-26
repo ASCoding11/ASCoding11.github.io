@@ -9,7 +9,7 @@ const T = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'applicatio
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), gap = 1.15, W = o.w * o.cols, p = await b.newPage({ viewport: { width: W, height: o.h } }); p.setDefaultTimeout(400000);
   p.on('pageerror', e => console.log('ERR', e.message)); const bodies = [...new Set(o.rows.map(r => r[1] || 'civm1'))], imgs = [];
   for (const body of bodies) {
-    await p.goto(`http://localhost:${srv.address().port}/e63334287a3deaa3/slickwater/tests/people.html?test=1&q=${o.q}&fov=${2 * Math.atan(o.h / W * o.cols * gap / 2 / o.d) * 57.2958}&gap=${gap}&x=${o.d}&y=${o.y}&z=${(o.cols - 1) / 2}&yaw=${o.turn}&who=${Array(o.cols).fill(body)}${o.lib ? '&lib=/_lib' : ''}&light=${o.light || 'day'}`);
+    await p.goto(`http://localhost:${srv.address().port}/e63334287a3deaa3/slickwater/tests/people.html?test=1&q=${o.q}&fov=${2 * Math.atan(o.h / W * o.cols * gap / 2 / o.d) * 57.2958}&gap=${gap}&x=${o.d}&y=${o.y}&z=${(o.cols - 1) / 2}&yaw=${o.turn}&who=${Array(o.cols).fill(body)}${o.lib ? "&lib=/_lib" + (fs.existsSync(o.lib + ".pack") ? ".pack" : "") : ""}&light=${o.light || 'day'}`);
     await p.waitForFunction(() => window.__ready && window.__film); await p.addStyleTag({ content: '#i{display:none}' });
     for (const [i, r] of o.rows.entries()) if ((r[1] || 'civm1') === body) {
       const l = await p.evaluate(a => window.__film(...a), [r[0], r[2], r[3], o.gl]); await p.waitForTimeout(100); await p.waitForFunction(() => window.__ready); imgs[i] = [(await p.screenshot({ type: 'png' })).toString('base64'), (r[4] ? r[4] + ' · ' : '') + l + ' · ' + body];

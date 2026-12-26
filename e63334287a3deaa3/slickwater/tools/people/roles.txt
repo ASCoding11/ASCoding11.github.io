@@ -41,7 +41,7 @@ all moves: head=34 armsOut=46 hipSway=46
 standing: my_idleF stance=46 lean=52
 walk: my_briskF stride=46 bounce=54 armSwing=44 lift=54 lean=51
 run: my_runF lean=54 lift=55 elbows=58 armSwing=46
-sprint: my_fleeF lean=54 elbows=55
+sprint: my_sprint armsOut=42 hipSway=54 stance=46 lean=50 elbows=54
 running jump: my_leap twist=40 bend=40 [arms=my_runF]
 punches: my_jab snap=58 | my_cross snap=58 | my_hook snap=55 | my_uppercut snap=55
 

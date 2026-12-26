@@ -301,7 +301,7 @@
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
-    e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
+    e.want = speed; e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
     // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
     // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
     var sx = 0, sz = 0, side = 0;
@@ -702,7 +702,7 @@
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(g.out === 'yield' ? (RP.Anim.clips.handsUp ? 'handsUp' : 'cower') : low ? 'hide' : g.asleep && RP.Anim.clips.sleep ? 'sleep' : null);
-      a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: g.out === 'run' ? 1 : 0, turnRate: 0 });
+      a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: g.out === 'run' ? 1 : 0, turnRate: 0, goal: g.want || 0 });
       if (g.fol && g.fol.on && up !== 'aimIdle' && up !== 'aimPistol') { a.setAim(0.08, 0); a.weaponAim = 0; a.weaponPitch = 0; }   // (on the stairs he looks where he goes, not up at you)
       else if (g.state === 'combat' && g.lastSeen) {
         var e = g.actor.chest(_m), t = RP.G.player.actor.chest(_d), dy = t.y - e.y, dh = Math.hypot(t.x - e.x, t.z - e.z);
@@ -714,7 +714,7 @@
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.root.visible = RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
-      a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
+      a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0, goal: c.want || 0 });
       a.update(dt);
     });
   };

@@ -12,7 +12,7 @@
  *       st.speed (m/s along the ground), st.dir (move direction relative to facing, rad, +left),
  *       st.strafe (0..1: facing the aim while moving any way vs. turning to the way of travel), st.ready (0..1: weapon or
  *       fists up, so the knees bend), st.stealth (0..1: crouched), st.sprint (0..1), st.turnRate (rad/s), st.accel
- *       (m/s^2 forward, for lean)
+ *       (m/s^2 forward, for lean), st.want (m/s they mean to reach; optional: a run then starts with a lean and a push)
  *   a.setIdle(name|null, fade)       what someone does standing or squatting still: null (their own way of standing),
  *                                    'chat' (talk, listen, phone: see CHAT), 'cower', 'hide' (down behind low cover) ...
  *   a.setUpper(name|null, fade)      what the hands do with the weapon: holdRifle (low ready), sprintRifle (port arms),
@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -1131,13 +1131,15 @@
     this._slope = snap || s < 0.3 || this.airborne ? M.damp(this._slope || 0, 0, 8, dt) : M.damp(this._slope || 0, M.clamp(dy0 / Math.max(0.004, s * dt), -1.2, 1.2), 5, dt);
     var stairs = M.smooth((Math.abs(this._slope) - 0.2) / 0.3) * (this._slope < 0 ? 0.65 : 0.22);
     // the clips, speeds and cycle length of this frame's gait
+    // (whoever sets off at a run leans and pushes off at once, not only when the speed is there: st.want is how fast they mean to go)
+    var ahead = s > 0.05 && st.want > s + 0.3 ? Math.min(st.want, 6) - s : 0; this._ahead = snap ? 0 : M.damp(this._ahead || 0, ahead, 14, dt); var sb = s + this._ahead * 0.5;
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], sb / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
@@ -1154,7 +1156,7 @@
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
       this._vb = vb;
     }
-    this._mW = snap ? mW : M.approach(this._mW, mW, 6, dt);
+    this._mW = snap ? mW : M.approach(this._mW, mW, 6 + 1.6 * this._ahead, dt);
     this._warp = snap ? warpT * D : M.dampAngle(this._warp, warpT * D, 10, dt);
     // aim offset
     var ka = snap ? 1 : 1 - Math.exp(-dt * 16);
@@ -1165,7 +1167,7 @@
     if (snap || dt <= 0 || dt > 0.12) { B.s = s; B.yaw = yaw; B.pitch = B.pv = B.roll = B.rv = B.dip = B.dv = B.look = B.a = B.w = 0; }
     else {
       var mixA = 1 - Math.exp(-dt * 40), n = Math.ceil(dt * 90), h = dt / n; B.a += (M.clamp((s - B.s) / dt, -14, 14) - B.a) * mixA; B.w += (M.clamp(M.wrap(yaw - B.yaw) / dt, -8, 8) - B.w) * mixA; B.s = s; B.yaw = yaw;
-      B.top = Math.max(s, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
+      B.top = Math.max(s, ahead ? st.want * 0.9 : 0, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
       for (i = 0; i < n; i++) {
         B.pv += ((tp - B.pitch) * 190 - B.pv * 13) * h; B.pitch += B.pv * h; B.rv += ((tr - B.roll) * 150 - B.rv * 15) * h; B.roll += B.rv * h; B.dv += ((td - B.dip) * 210 - B.dv * 17) * h; B.dip += B.dv * h;
       }

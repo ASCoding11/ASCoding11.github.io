@@ -192,7 +192,7 @@
     if (!a.isPlayer && dt > 0) {
       var yw = a.root.rotation.y, v = a.st.speed || 0, L = a._last || (a._last = { y: yw, v: v, t: 0, a: 0 }), sm = 1 - Math.exp(-dt * 7);
       if (a._snap || a._fresh > 0) { L.t = L.a = 0; } else { L.t += (M.clamp(M.wrap(yw - L.y) / dt, -4, 4) - L.t) * sm; L.a += (M.clamp((v - L.v) / dt, -9, 9) - L.a) * sm; }
-      L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a;
+      L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a; a.st.want = L.a > 0.5 ? a.st.goal || 0 : 0;   // (goal: how fast they mean to go, from whoever drives them)
     }
     step(a, dt); var c = a._carry, k;
     if (a._speak > 0) a._speak -= dt; if (a._speak > 0 || a._spW > 0) { a._spW = M.approach(a._spW || 0, a._speak > 0 && !a.dead ? 1 : 0, 2.5, dt); a._spT = (a._spT || Math.random() * 6) + dt; }
