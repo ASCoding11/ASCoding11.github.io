@@ -3496,9 +3496,10 @@ const camoAt=(x,y,z)=>{const f=Math.sin(x*7.3+y*3.1)+Math.sin(y*8.7-z*6.2+1.7)+M
 function bagCamo(B,st,cols){for(let o=st;o<B.c.length;o+=18){let x=0,y=0,z=0;_col.setHex(cols[0]);if(Math.abs(B.c[o]-_col.r)+Math.abs(B.c[o+1]-_col.g)+Math.abs(B.c[o+2]-_col.b)>.01)continue;   // (skin, hair and hands stay as they are)
   for(let k=0;k<18;k+=3){x+=B.p[o+k];y+=B.p[o+k+1];z+=B.p[o+k+2]}_col.setHex(cols[camoAt(x/6,y/6,z/6)]);for(let k=0;k<18;k+=3){B.c[o+k]=_col.r;B.c[o+k+1]=_col.g;B.c[o+k+2]=_col.b}}}
 // The outfit leg: the standard leg's shape (the same rounded column and shoe), cut into ten bands up its length so an outfit
-// can colour them, without the two ends nobody sees. Each call gives a geometry
+// can colour them, closed at the top and without the bottom end nobody sees (the boot covers it). Each call gives a geometry
 // with its own per-leg colours for n legs; the shape is shared.
 let FIT_LEG_SHAPE=null;
+const HIP_A=.131,HIP_B=.151,HIP_R=.14,HIP_P=2.6,hipR=t=>(Math.abs(Math.cos(t)/HIP_A)**HIP_P+Math.abs(Math.sin(t)/HIP_B)**HIP_P)**(-1/HIP_P);   // the thigh's cross-section at the hip joint: a rounded square, this wide and this deep
 function fitLegGeo(n){
   if(!FIT_LEG_SHAPE){
     const g=SHP.leg,raw=g.userData.raw,P=g.attributes.position.array,N=g.attributes.normal.array,sh=[],pos=[],nor=[],zm=[],cell={f:'',i:0,j:0};
@@ -3507,9 +3508,16 @@ function fitLegGeo(n){
     for(let q=0;q<P.length/18;q++){segCell(g,q,cell);if(cell.f[0]==='y')continue;const b=cell.j,side=cell.f==='x+'?0:cell.f==='x-'?1:cell.f==='z+'?2:3,h=(side*7+cell.i*13+b*5)%11;
       let cx=0,cy=0,cz=0;for(let k=0;k<18;k+=3){cx+=raw[q*18+k]/6;cy+=raw[q*18+k+1]/6;cz+=raw[q*18+k+2]/6}
       const spot=b>2&&b<9&&(h===0||h===4||h===7)?1+(side+cell.i+b)%3:0,cam=b<3?3:camoAt(cx*.3,cy*.9-.43,cz*.3);
-      for(let k=0;k<6;k++){const o=q*18+k*3;v.set(P[o],P[o+1],P[o+2]).applyMatrix4(m);{const d=clamp((-.735-v.y)/.12,0,1),w=1-.3*d;pos.push(v.x*legTx(v.y)*w,Math.max(v.y,-.735+.03*d),v.z*legTz(v.y)*w)}   // (the hem hangs over the boot)
-        v.set(N[o],N[o+1],N[o+2]).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);zm.push(KIT[b],TWO[b],spot,cam);
+      for(let k=0;k<6;k++){const o=q*18+k*3;v.set(P[o],P[o+1],P[o+2]).applyMatrix4(m);const up=v.y>0;{const d=clamp((-.735-v.y)/.12,0,1),w=1-.3*d;
+          if(up){const t=Math.atan2(v.z,v.x),r=hipR(t);pos.push(r*Math.cos(t),0,r*Math.sin(t))}else pos.push(v.x*legTx(v.y)*w,Math.max(v.y,-.735+.03*d),v.z*legTz(v.y)*w)}   // (the hem hangs over the boot)
+        v.set(N[o],N[o+1],N[o+2]).applyMatrix3(nm).normalize();if(up)v.y=0,v.normalize();nor.push(v.x,v.y,v.z);zm.push(KIT[b],TWO[b],spot,cam);
         const y=P[o+1]*.86*1.12-.43,z=P[o+2];sh.push(1-.2*ease((y+.2)/.2)-.14*ease((.1-Math.abs(y+.44))/.1)*ease(z/.3)-.22*ease((-.62-y)/.12))}}   // shade: the top, behind the knee, the hem over the boot
+    // the top of the thigh: closed and rounded about the hip joint (where the leg turns), so however far a leg swings or
+    // steps aside there is no open end of a trouser leg under the belt. Its foot overlaps the column a little.
+    {const RING=16,UP=[[-.02,.995],[0,1],[.055,.92],[.105,.66],[.14,0]],at=(i,k)=>{const t=i/RING*2*Math.PI,[y,w]=UP[k],r=hipR(t),c=Math.cos(t),s=Math.sin(t),x=r*c,z=r*s;
+        v.set(Math.sign(c)*Math.abs(x/HIP_A)**(HIP_P-1)/HIP_A*w,Math.max(0,y)/HIP_R**2,Math.sign(s)*Math.abs(z/HIP_B)**(HIP_P-1)/HIP_B*w);if(!w)v.set(0,1,0);v.normalize();
+        pos.push(x*w,y,z*w);nor.push(v.x,v.y,v.z);zm.push(KIT[9],TWO[9],0,camoAt(x*.3,y*.9-.43,z*.3));sh.push(.8)};
+      for(let k=0;k<UP.length-1;k++)for(let i=0;i<RING;i++){at(i,k);at(i,k+1);at(i+1,k);if(UP[k+1][1]){at(i+1,k);at(i,k+1);at(i+1,k+1)}}}
     // the boot (SHP.boot): an ankle, a toe out in front, a tongue and laces, and a paler sole a little wider than all of it
     {const b=SHP.boot;for(let i=0;i<b.part.length;i++){pos.push(b.pos[i*3],b.pos[i*3+1],b.pos[i*3+2]);nor.push(b.nor[i*3],b.nor[i*3+1],b.nor[i*3+2]);zm.push(4,4,4,4);sh.push([1,2.1,.8][b.part[i]])}}
     FIT_LEG_SHAPE={pos:new THREE.Float32BufferAttribute(pos,3),nor:new THREE.Float32BufferAttribute(nor,3),col:new THREE.Float32BufferAttribute(sh.flatMap(k=>[k,k,k]),3),zm:new THREE.Float32BufferAttribute(zm,4)};
@@ -7608,7 +7616,7 @@ const GAIT=[
   {v:5.9,d:.205,a:.243,b:-.409,up:[.004,.001,.001,.005,.012,.034,.058],x:[-.409,-.512,-.547,-.562,-.495,-.377,-.254,-.129,.012,.171,.327,.451,.448,.356,.243],y:[.058,.127,.223,.344,.411,.42,.39,.327,.262,.214,.181,.15,.104,.046,.004],h:[.058,.081,.089,.079,.062,.043,.029,.02,.023,.036],
     cy:[.25,.11,-.05,-.17,-.26,-.29,-.25,-.11,.04,.17,.26,.29],hy:[.12,.21,.17,.08,0,-.07,-.16,-.2,-.15,-.07,.01,.05],cr:[.06,.14,.17,.15,.11,.04,-.05,-.15,-.17,-.15,-.11,-.03],
     al:[-.37,.08,.38,.58,.19,-.24,-.61,-.99,-1.3,-1.46,-1.29,-.92],el:[1.54,1.67,1.86,1.98,1.84,1.39,.94,.92,1.05,1.18,1.31,1.45],am:-.5}];
-const LANE=.56,LIFT=.06,FEET=[0,0,0,0,0,0],LEG_U=.86,THIGH=.4215,SHIN=.4414,KNEE_0=.1625,THIGH_0=.0831,AX_X=new V3(1,0,0),_lq=new THREE.Quaternion(),_le=new THREE.Euler(),GX={g:GAIT[0],n:GAIT[0],k:0,d:.5,a:0,b:0},_ft=[0,0];
+const LANE=.44,FEET=[0,0,0,0,0,0],LEG_U=.86,THIGH=.4215,SHIN=.4414,KNEE_0=.1625,THIGH_0=.0831,AX_X=new V3(1,0,0),_lq=new THREE.Quaternion(),_le=new THREE.Euler(),GX={g:GAIT[0],n:GAIT[0],k:0,d:.5,a:0,b:0},_ft=[0,0];
 function gaitMix(v){const i=v<GAIT[1].v?0:1,g=GAIT[i],n=GAIT[i+1],k=clamp((v-g.v)/(n.v-g.v),0,1);GX.g=g;GX.n=n;GX.k=k;GX.d=g.d+(n.d-g.d)*k;GX.a=g.a+(n.a-g.a)*k;GX.b=g.b+(n.b-g.b)*k;return GX}
 function tabCR(T,q,loop){const n=loop?T.length:T.length-1,f=q*n,i=Math.min(f|0,n-1);return loop?crom(T[(i+n-1)%n],T[i],T[(i+1)%n],T[(i+2)%n],f-i):crom(T[i?i-1:0],T[i],T[i+1],T[Math.min(i+2,n)],f-i)}
 function gaitTab(id,q,loop){const a=tabCR(GX.g[id],q,loop);return GX.k?a+(tabCR(GX.n[id],q,loop)-a)*GX.k:a}
@@ -7895,7 +7903,7 @@ function poseModel(e,dt){
   let A=u.sA,cf=u.cf==null?1:u.cf,cl=u.cl||0;
   // (gv: the speed the legs have got to; am: how long the steps are, shorter below a walk, backward and sideways)
   u.gv=(u.gv||0)+(sp-(u.gv||0))*kA;const bk=u.bk_=cf<(u.bk_?-.1:-.3)?1:0,gn=Math.hypot(cf,cl)||1;
-  {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8)*(.45+.55*Math.min(1,Math.abs(cf)/gn/.6)))*(1-(u.tip_||0))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
+  {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8))*(1-(u.tip_||0))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
   const lc=Math.cos(u.lt_),ls=Math.sin(u.lt_),gF=(cf*lc+cl*ls)/gn,gX=(cl*lc-cf*ls)/gn,gs=gaitMix(Math.max(u.gv,.4*sp)),short=(1-.2*u.bw)*(1-.4*Math.abs(gX));let am=Math.min(1,Math.sqrt(Math.max(u.gv,.4*sp)/1.4))*short;
   if(e.onGround&&sp>.05&&!lo)e.walk+=dt*sp*2*Math.PI*gs.d/((gs.a-gs.b)*LEG_U*BS*Math.max(am,.15));
   am=Math.min(1,Math.sqrt(u.gv/1.4))*short;
@@ -7909,7 +7917,8 @@ function poseModel(e,dt){
   else if(e.onGround){
     const p0=((ph/(2*Math.PI))%1+1)%1,tp=u.tip_>.05&&sp<.6,fF=tp?0:gF,fX=tp?cl:gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
     // stepping sideways both feet would go along one line and through each other, so each has its own lane, LANE apart
-    // across the way it goes (going at a slant the hips already give some of that), and the foot swinging past lifts higher.
+    // across the way it goes (going at a slant the hips already give some of that). A wider lane, or the passing foot lifted
+    // higher, brought the knee up over the belt.
     // (lx, lf: how far the right foot's lane is moved out and forward, the left one's the other way. u.stag: which of the
     // two is in front; only going at a slant picks it, so going left and right again never swaps them over. It all stays
     // put under a planted foot and eases when the direction changes)
@@ -7917,7 +7926,7 @@ function poseModel(e,dt){
     const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=1-Math.exp(-dt*14);
     u.lx=(u.lx||0)+(o*Math.abs(xl)-(u.lx||0))*eo;u.lf=(u.lf||0)+(o*Math.abs(sl)*(u.stag||-1)-(u.lf||0))*eo;
     const ox=u.lx*lc-u.lf*ls,of=u.lf*lc+u.lx*ls,side=Math.min(1,Math.hypot(u.lx,u.lf)/(LANE/2));let more=0;
-    for(let j=0;j<2;j++){const q=(p0+j*.5)%1,f=gaitLeg(q),x=f[0]*am*LEG_U,n=j?1:-1,X=x*fX+n*ox,F=x*fF+n*of,up=f[1]*am*(1-.45*u.bw)*LEG_U+(q>gs.d?side*LIFT*Math.sin(Math.PI*(q-gs.d)/(1-gs.d))**2:0),h=LEG_U-dr-up;
+    for(let j=0;j<2;j++){const q=(p0+j*.5)%1,f=gaitLeg(q),x=f[0]*am*LEG_U,n=j?1:-1,X=x*fX+n*ox,F=x*fF+n*of,up=f[1]*am*(1-.45*u.bw)*LEG_U,h=LEG_U-dr-up;
       FEET[3*j]=X;FEET[3*j+1]=F;FEET[3*j+2]=h;more=Math.max(more,h-Math.sqrt(Math.max(0,LEG_U*LEG_U-X*X-F*F)))}
     more*=side;   // (the hips come down as far as the legs need to reach their lanes, so a planted foot isn't pulled off its spot)
     for(let j=0;j<2;j++)legTo(j?L1:L0,FEET[3*j],FEET[3*j+1],FEET[3*j+2]-more,u.pit,u.lt_);

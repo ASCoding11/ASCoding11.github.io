@@ -191,6 +191,19 @@ export default {
         await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
       for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
     },
+    'running any way, no open trouser leg shows under the belt': async t => {
+      await field(t); await t.run(600);
+      // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
+      for (const keys of [['KeyA'], ['KeyD'], ['KeyW'], ['KeyW', 'KeyD'], ['KeyS', 'KeyA']]) { await t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys); await t.run(500); let gap = 0;
+        for (let i = 0; i < 24; i++) { await t.run(34); gap = Math.max(gap, await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(); let worst = 0;
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv), c = new V().applyMatrix4(A), top = Array(8).fill(-9);
+            for (let n = 0; n < P.count; n++) { if (P.getY(n) < -.3) continue; const v = new V().fromBufferAttribute(P, n).applyMatrix4(A), k = Math.floor((Math.atan2(v.z - c.z, v.x - c.x) / (2 * Math.PI) + 1) * 8) % 8; if (v.y > top[k]) top[k] = v.y; }
+            worst = Math.max(worst, .826 - Math.min(...top)); }
+          return worst; })); }
+        t.check(gap < 0.005, `the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open, running with ${keys.join(' ')}`); }
+      await t.eval(() => { __dz.keys.clear(); });
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -234,6 +247,7 @@ export default {
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
+    { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],

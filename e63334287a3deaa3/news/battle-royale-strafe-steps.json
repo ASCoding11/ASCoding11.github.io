@@ -3,11 +3,13 @@
   "title": "Battle Royale: cleaner sidesteps",
   "tags": ["Battle Royale"],
   "items": [
-    "Stepping sideways, your feet now step past each other instead of going through each other."
+    "Stepping sideways, your feet now step past each other instead of going through each other.",
+    "No more gaps under the belt while running: the tops of the legs stay joined to the hips."
   ],
   "es": {
     "Battle Royale: cleaner sidesteps": "Battle Royale: pasos de lado más limpios",
     "Battle Royale": "Battle Royale",
-    "Stepping sideways, your feet now step past each other instead of going through each other.": "Al moverte de lado, los pies ahora se cruzan sin atravesarse."
+    "Stepping sideways, your feet now step past each other instead of going through each other.": "Al moverte de lado, los pies ahora se cruzan sin atravesarse.",
+    "No more gaps under the belt while running: the tops of the legs stay joined to the hips.": "Ya no se ven huecos bajo el cinturón al correr: las piernas quedan unidas a las caderas."
   }
 }

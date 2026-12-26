@@ -432,10 +432,12 @@ numbers in `index.html` (no files to load) taken from the site's MotionKit; whos
 are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
 is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
 it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
-turn up to 46 degrees toward the way the body is moving (21 degrees stepping straight sideways) and step sideways
+turn up to 46 degrees toward the way the body is moving, sideways too, and step sideways
 or backward for the rest (`u.lt_`). Sideways and at a slant each foot has its own lane, `LANE` apart across the way it
-goes, and the swinging foot lifts `LIFT` higher, so the two never go through each other; straight forward and back have
-no lanes. The hips come down as far as the legs need to reach them, so planted feet don't slide. A quick change of
+goes, so the feet step past each other; straight forward and back have no lanes. A wider lane, or lifting the passing
+foot higher, pushed the knee up over the belt, so the boots can still brush. The hips come down as far as the legs need
+to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the
+joint it turns on: with an open end, a leg swung or stepped aside showed a hole under the belt. A quick change of
 direction can still brush the boots for a moment. `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
