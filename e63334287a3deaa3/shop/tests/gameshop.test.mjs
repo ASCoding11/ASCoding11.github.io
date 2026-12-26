@@ -83,7 +83,7 @@ async function locker(browser, game) {
   };
   const shown = (page, s) => page.evaluate(s => [...document.querySelectorAll(s)].filter(e => e.getClientRects().length).length, s);
   const as = (page, uid) => page.evaluate(u => window.__captains.as(u), uid);
-  const press = async page => { await page.waitForSelector(btn, { state: 'attached', timeout: 25000 }); if (btn !== '#kit') await page.evaluate(s => document.querySelector(s).click(), btn); await page.waitForTimeout(600); };
+  const press = async page => { await page.waitForSelector(btn, { state: 'attached', timeout: 25000 }); if (btn !== '#kit') await page.evaluate(s => document.querySelector(s).click(), btn); await page.waitForFunction(s => [...document.querySelectorAll(s)].some(e => e.getClientRects().length), tiles, { timeout: 20000 }).catch(() => {}); await page.waitForTimeout(600); };   // one press; a game may still be loading its map when it comes
   try {
     // payments off: a player sees neither the shop nor the locker, even one who has won something
     let page = await visit(false); await as(page, WINNER); await page.waitForTimeout(700);
