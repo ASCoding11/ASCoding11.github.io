@@ -1,4 +1,4 @@
-# Grand Burglary: next session starts here (25 December 2026)
+# Grand Burglary: next session starts here (26 December 2026)
 
 For a session that has only this repository. The longer notes are `_docs/games/slickwater-handoff.md` (what is left in the
 city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules). The game lies in
@@ -11,6 +11,19 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **On a phone, before it is on the site:** Cloudflare puts every push of the branch at `https://claude-ecstatic-allen-1pgd6h.ascoding11-github-io.pages.dev`. Open the admin page at that address (not on
   ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
   6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
+
+- `main` was merged in on the night of 25 December. Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
+
+## New since the evening of 25 December
+
+- **Any scene can be skipped** with Space (Skip on a phone): a plain slide with two or three lines, Space again goes on (`js/story/skip.js`; the lines with a `!` in `js/story/lines/*.js`; Settings > Story scenes > Short version
+  shows the slide by itself). `tests/skip-check.js` compares each scene watched and skipped, `SKIP=1 node tests/story-play.js <mission> 0` plays a mission with all of them skipped.
+- **Moves:** joints that snapped are evened out when clips are unpacked (`js/anim.js`), people lean into a start (`st.want` in `js/chars.js`), Mara sprints. `tests/strip.js`, `moves.js` and `acts.js` make film strips. Nobody has seen them move on a real graphics card.
+- **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
+- **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
+- **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
+- **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
+- **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
 ## Rules to keep
 

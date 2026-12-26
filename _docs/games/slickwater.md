@@ -63,7 +63,9 @@ wear, phone, radio, hints }`, every part's own corner through `RP.part(name, def
 is in `js/es/<part>.js`, one entry for every string.
 `story.cur.cp` (since 25 December 2026; older saves have none and still load) is the last checkpoint of the job you are in: where, health,
 what you carried, the time taken. A phone's browser may load the page anew in the middle of a job; Continue goes on from there, as Try again
-does. `tests/resume-check.js` loads the page anew in all 16.
+does. `tests/resume-check.js` loads the page anew in all 16. `cp.two` is what the other of the two had on them and where they were left, because a step
+may change you over (`K.be`): Try again put the one you play back without a bullet. The save is written after the step's `enter`, so what that puts in the
+job's own corner of the save is there too (`tests/pockets-check.js`).
 
 **Story scenes can be skipped** (an owner, December 2026: "press space to skip and get the important parts"). In a scene that holds
 you E goes to the next line and Space skips all of it: the world stands still, a plain slide says the important part in one to four
