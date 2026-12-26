@@ -1407,26 +1407,27 @@ function advance(S, w, T) {
 }
 
 // ---------------------------------------------------------------------
-// The bot. It only sets the same buttons a player presses. Everything it knows about the other fencer is a
-// reaction time old (`react`; levels that make plans carry the position forward from their late speed),
-// while its own state, the ground and the swords lying about are live. The levels differ only in the numbers in BOT.
+// The bot. It only sets the same buttons a player presses. Normal and Hard (`plans`) know the other fencer only as
+// they were a reaction time ago (`react`), carried forward from that late speed; Easy and Expert play as they always
+// have: late on the other's height, live on where they are. A bot's own state, the ground and the swords lying about
+// are live for all four. The levels differ only in the numbers in BOT.
 // ---------------------------------------------------------------------
 // Easy is a clumsy beginner: it sees you late, pauses for long stretches, stops before it strikes (tele), often holds the
 // wrong height, sometimes walks onto a held blade (blunder), is slow to chase a runner (chase), never parries, disarms,
-// throws or dodges a throw, and takes a while to turn round (face). Normal is about the old Easy (a little slower to react, with a short stop before it strikes); Hard and Expert are the old
-// Normal and Hard. Tuned against a scripted novice (see the README): the novice beats Easy about 9 times in 10 and Normal about half the time.
+// throws or dodges a throw, and takes a while to turn round (face). Normal and Hard make plans: they hit back
+// at a missed strike, guard, take the space after a kill, and Hard also feints and learns your habits. Expert is the old
+// Hard and makes no plans. Tuned against scripted novice and ordinary players: the numbers are in the notes.
 const BOT = {
   easy: {evade: 0.03, react: 34, aggr: 0.016, parry: 0, disarm: 0, feint: 0, throwP: 0, dodge: 0, match: 0.3, hop: 0.75, lunge: 0.08, roll: 0, unarmed: 0.2, mash: 0.12, finish: 0.35, wobble: 0.03,
     tele: 22, idle: 0.01, idleLen: 60, blunder: 0.004, chase: 0.5, kick: 0, face: 34, wrongH: 0.012, guardKick: 0, hang: 45, plans: 0},
-  normal: {evade: 0.15, react: 5, aggr: 0.035, parry: 0.0, disarm: 0.004, feint: 0.0, throwP: 0.0, dodge: 0.35, match: 0.78, hop: 0.85, lunge: 0.2, roll: 0.15, unarmed: 0.4, mash: 0.25, finish: 0.6, wobble: 0.04,
+  normal: {evade: 0.5, react: 8, aggr: 0.035, parry: 0.0, disarm: 0.004, feint: 0.0, throwP: 0.0, dodge: 0.35, match: 0.66, hop: 0.85, lunge: 0.2, roll: 0.15, unarmed: 0.4, mash: 0.25, finish: 0.6, wobble: 0.04,
     tele: 10, idle: 0.004, idleLen: 40, blunder: 0, chase: 0.8, kick: 0.004, face: 16, wrongH: 0, guardKick: 0.25, hang: 12,
-    plans: 1, punish: 0.6, parryO: 0.5, seize: 0.5, setup: 0.12, habit: 0},
+    plans: 1, punish: 0.4, parryO: 0.5, seize: 1, setup: 0.12, habit: 0},
   hard: {evade: 0.35, react: 5, aggr: 0.08, parry: 0.15, disarm: 0.02, feint: 0.01, throwP: 0.004, dodge: 0.7, match: 0.82, hop: 0.97, lunge: 0.45, roll: 0.4, unarmed: 0.75, mash: 0.6, finish: 0.9, wobble: 0.02,
     tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.012, face: 7, wrongH: 0, guardKick: 0.6, hang: 5,
     plans: 2, punish: 0.85, parryO: 0.8, seize: 0.75, setup: 0.5, habit: 0.6},
-  expert: {evade: 0.7, react: 4, aggr: 0.08, parry: 0.2, disarm: 0.1, feint: 0.03, throwP: 0.02, dodge: 0.95, match: 0.85, hop: 1, lunge: 0.7, roll: 0.7, unarmed: 0.95, mash: 0.95, finish: 1, wobble: 0.005,
-    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.025, face: 2, wrongH: 0, guardKick: 0.9, hang: 2,
-    plans: 2, punish: 1, parryO: 0.7, seize: 1, setup: 0.9, habit: 0.9}
+  expert: {evade: 0.5, react: 6, aggr: 0.16, parry: 0.5, disarm: 0.05, feint: 0.03, throwP: 0.008, dodge: 0.95, match: 0.97, hop: 1, lunge: 0.7, roll: 0.7, unarmed: 0.95, mash: 0.95, finish: 1, wobble: 0.005,
+    tele: 0, idle: 0, idleLen: 0, blunder: 0, chase: 1, kick: 0.025, face: 2, wrongH: 0, guardKick: 0.9, hang: 2, plans: 0}
 };
 // [BOT CHOICES (pure: what they are told in, a choice out; tests/bots-check.js runs this block on its own)
 const BOTC = (() => {
@@ -1481,24 +1482,25 @@ const BOTC = (() => {
 function botMem(seed, level) { return {r: (seed >>> 0) || 1, lv: level, hist: [], want: 1, wait: 0, plan: 0, pt: 0, lastU: 0, lastD: 0, jumpT: 0, rollT: 0, throwT: 0, prev: 0,
   idle: 0, tele: 0, blT: 0, wf: 0, kickT: 0, kk: 0, hangT: 0, pickT: 0, room: -1, at: -1, eid: 0, open: -1, atk: -1, job: '', jt: 0, jh: 0, jw: 0,
   seenH: -1, gh: -1, openId: 0, openOn: 0, next: 0, road: '', bad: {over: 0, under: 0}, past: [], tally: [],
-  seenS: -1, seenT: 0, seenGnd: true, fin: false, finId: -1, defId: -1, punId: -1, swingAt: -1, mh: -1, mok: true, mt: 0, uaT: 0, ua: false, dsw: 0, dok: false,
+  seenS: -1, seenT: 0, seenGnd: true, fin: false, finId: -1, defId: -1, punId: -1, swingAt: -1, mh: -1, mok: true, mt: 0, uaT: 0, ua: false, stuck: 0, dsw: 0, dok: false,
   n: {punish: 0, defend: 0, feint: 0, habit: 0}}; }
 // drop every half-made plan (a death, a new stage, a new round)
-function botForget(m) { m.job = ''; m.jt = 0; m.plan = 0; m.kickT = 0; m.throwT = 0; m.tele = 0; m.idle = 0; m.blT = 0; m.road = ''; m.ev = null; m.bored = 0; m.openOn = 0; m.gh = -1; m.leapD = 0; m.swingAt = -1; m.uaT = 0; }
+function botForget(m) { m.job = ''; m.jt = 0; m.plan = 0; m.kickT = 0; m.throwT = 0; m.tele = 0; m.idle = 0; m.blT = 0; m.road = ''; m.ev = null; m.bored = 0; m.openOn = 0; m.gh = -1; m.leapD = 0; m.swingAt = -1; m.uaT = 0; m.stuck = 0; }
 function brand(m) { m.r = (Math.imul(m.r ^ (m.r >>> 15), 1 | m.r) + 0x6D2B79F5) | 0; let t = m.r; t = Math.imul(t ^ (t >>> 7), 61 | t) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 function botInput(S, w, i, m) {
   const B = BOT[m.lv] || BOT.normal, T = tuning(S.cfg);
   const p = S.p[i], live = S.p[1 - i];
   // a new stage or a new match: nothing remembered from before still holds
-  if (S.room !== m.room || S.t < m.at) { m.room = S.room; m.hist.length = 0; botForget(m); }
+  if (B.plans && (S.room !== m.room || S.t < m.at)) { m.room = S.room; m.hist.length = 0; botForget(m); }
   m.at = S.t;
   // remember what the opponent looked like, to react to it late: this is the only place the bot reads them
   m.hist.push({h: live.h, ah: live.ah, s: live.s, arm: live.arm, x: live.x, y: live.y, vx: live.vx, vy: live.vy, f: live.f, gnd: live.gnd, cr: live.cr, t: live.t,
     kd: live.kd, ey: live.ey, al: alive(live)});
   if (m.hist.length > 40) m.hist.shift();
   const late = Math.min(B.react, m.hist.length - 1), seen = m.hist[m.hist.length - 1 - late];
-  // a level that makes plans also carries their position forward from how fast they were going, as a person would guess
-  const o = B.plans && seen.al && seen.s !== ST.HANG ? Object.assign({}, seen, {x: BOTC.guess(seen, late, w.st[S.room].x0 + HW, w.st[S.room].x1 - HW)}) : seen;
+  // A level that makes plans knows only that late look, with the position carried forward from their speed, as a person would guess.
+  // Easy and Expert play as they always have: late on sword height and kicks, live on where the other fencer is.
+  const o = !B.plans ? m.hist[m.hist.length - 1] : seen.al && seen.s !== ST.HANG ? Object.assign({}, seen, {x: BOTC.guess(seen, late, w.st[S.room].x0 + HW, w.st[S.room].x1 - HW)}) : seen;
   // did they just start something new? (each move counts once, however long it takes)
   if (o.s !== m.seenS || o.t < m.seenT) { m.eid++; m.fresh = true; } else m.fresh = false;
   m.seenS = o.s; m.seenT = o.t;
@@ -1511,7 +1513,7 @@ function botInput(S, w, i, m) {
   m.seenGnd = o.gnd;
   // a way past that got us killed is remembered; one that worked is forgiven
   if (!alive(p) && m.road && m.road !== 'fight') m.bad[m.road]++;
-  if (!alive(p) || !o.al) botForget(m);
+  if (B.plans && (!alive(p) || !o.al)) botForget(m);
   let b = 0;
   const press = k => { b |= k; };
   const prevHeld = m.prev;
@@ -1679,12 +1681,12 @@ function botInput(S, w, i, m) {
   if (runner && goal * dx < -30 && (adx > 60 || p.f === goal)) { wantDir(goal); return out(); }
   if (!p.arm) return unarmedBot(S, w, i, m, B, T, p, o, seen, b, press, tapA, tapJ, tapD, wantDir, out, runner, goal);
   // ---- armed ----
-  const oh = o.cr ? 0 : o.h;
+  const oh = seen.al ? (seen.cr ? 0 : seen.h) : o.h;
   // Easy telegraphs: it stops for a moment, then strikes
   const strike = () => { if (B.tele && p.s === ST.IDLE) { m.tele = B.tele; b &= ~(K.L | K.R); } else tapA(); };
   // a sword thrown at us: hold it high to knock it away, or duck under it
   if (B.dodge && p.gnd) {
-    for (const sw of S.sw) if (sw.fl && sw.ow !== i && sw.t >= B.react && (sw.vx > 0 ? 1 : -1) * (p.x - sw.x) > 0 && Math.abs(p.x - sw.x) < 170) {
+    for (const sw of S.sw) if (sw.fl && sw.ow !== i && (!B.plans || sw.t >= B.react) && (sw.vx > 0 ? 1 : -1) * (p.x - sw.x) > 0 && Math.abs(p.x - sw.x) < 170) {
       if (B.plans) { if (m.dsw !== sw.id) { m.dsw = sw.id; m.dok = brand(m) < B.dodge; } if (!m.dok) continue; } else if (!(brand(m) < B.dodge)) continue;
       if (p.h < 2) tapU(); else if (p.h === 3) tapD();
       return out();
@@ -1702,7 +1704,7 @@ function botInput(S, w, i, m) {
   // a throw from range sometimes
   if (S.cfg.thr && adx > 170 && adx < 420 && o.h !== 2 && !o.cr && p.gnd && brand(m) < B.throwP && p.f === toO) { m.throwT = 12; return out(); }
   // a kick coming (they've dropped into the wind-up): a low sword stops it
-  if (o.s === ST.SWEEP && adx < 110 && p.h !== 0 && brand(m) < B.guardKick) { stanceTo(p, 0, tapU, tapD); return out(); }
+  if (seen.s === ST.SWEEP && adx < 110 && p.h !== 0 && brand(m) < B.guardKick) { stanceTo(p, 0, tapU, tapD); return out(); }
   // our own sliding kick under a middle or high guard: crouch (down with the sword low), then attack
   if (m.kickT > 0) {
     m.kickT--;
@@ -1931,7 +1933,7 @@ function unarmedBot(S, w, i, m, B, T, p, o, seen, b, press, tapA, tapJ, tapD, wa
   }
   // they're armed and we aren't: read their height (late) and pick the counter, or keep away
   if (runner && goal * dx < 0) { wantDir(goal); return out(); }
-  const oh = o.h;
+  const oh = B.plans ? o.h : seen.h;
   if (B.plans && S.t >= m.uaT) { m.uaT = S.t + 30; m.ua = brand(m) < B.unarmed; }
   if (B.plans ? m.ua : brand(m) < B.unarmed) {
     if (oh === 0 && adx < 120 && adx > 70 && p.gnd) { moveTo(toO); tapJ(); return out(); }        // dive kick over a low guard
@@ -1941,6 +1943,9 @@ function unarmedBot(S, w, i, m, B, T, p, o, seen, b, press, tapA, tapJ, tapD, wa
     }
     if (runner && adx < 110 && adx > 60 && p.gnd && (oh >= 1) && brand(m) < B.roll * 0.2 && Math.abs(p.vx) > 2.4) { moveTo(toO); tapD(); m.roll = 1; return out(); }
   }
+  // cornered, with nowhere left to back off to: after a few seconds, rush in and punch
+  if (B.plans && adx < 110 && p.gnd && Math.abs(p.vx) < 0.5) m.stuck++; else if (adx > 130) m.stuck = 0;
+  if (B.plans && m.stuck > 180) { if (adx > 26) moveTo(toO); else if (p.f === toO) { tapA(); if (brand(m) < 0.02) m.stuck = 0; } return out(); }
   if (adx < 110) moveTo(-toO); else if (adx > 160) moveTo(toO);
   return out();
 }

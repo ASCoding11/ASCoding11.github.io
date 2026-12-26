@@ -40,9 +40,12 @@ function match(k, l0, l1, each) {
   }
   return {S, w, m};
 }
-// no looking at the other fencer as they are now: change them, and the buttons stay the same
+// Normal and Hard don't look at the other fencer as they are now: change them, and the buttons stay the same.
+// (Easy and Expert make no plans and keep their older rules, late only on sword height and kicks, so they aren't held to this.)
+const PLANS = LEVELS.filter(lv => C.BOT[lv].plans);
+ok(PLANS.join() === 'normal,hard', 'only Normal and Hard make plans');
 const copy = m => JSON.parse(JSON.stringify(m));
-for (const lv of LEVELS) {
+for (const lv of PLANS) {
   let tried = 0, differ = 0;
   for (let k = 1; k <= 3; k++) match(k, lv, lv, (S, w, m, t) => {
     if (t % 13 || S.win >= 0) return;
@@ -63,7 +66,7 @@ for (const lv of LEVELS) {
   let feintOk = 0, stale = 0;
   for (let k = 1; k <= 12; k++) {
     const was = [0, 0], fe = [0, 0], due = [0, 0];
-    const r = match(k, lv, lv === 'easy' ? 'easy' : lv, (S, w, m) => {
+    const r = match(k, lv, lv, (S, w, m) => {
       for (let i = 0; i < 2; i++) {
         const s = S.p[i].s;
         if (s !== was[i]) { if (s === ST.THRUST || s === ST.LUNGE) mv.thrust++; else if (s === ST.ROLL) mv.roll++; else if (s === ST.SWEEP) mv.sweep++; }
@@ -76,10 +79,10 @@ for (const lv of LEVELS) {
     });
     for (const m of r.m) for (const key in n) n[key] += m.n[key];
   }
-  if (lv === 'easy') ok(!n.punish && !n.defend && !n.feint && !n.habit, 'easy makes none of the new plans ' + JSON.stringify(n));
+  if (!C.BOT[lv].plans) ok(!n.punish && !n.defend && !n.feint && !n.habit, lv + ' makes none of the new plans ' + JSON.stringify(n));
   else ok(n.punish > 0 && n.defend > 0, lv + ' punishes and defends ' + JSON.stringify(n));
   if (lv === 'normal') ok(n.habit === 0, 'normal keeps no tally of habits');
-  if (lv === 'hard' || lv === 'expert') ok(n.feint > 0 && n.habit > 0, lv + ' feints and reads habits ' + JSON.stringify(n));
+  if (lv === 'hard') ok(n.feint > 0 && n.habit > 0, lv + ' feints and reads habits ' + JSON.stringify(n));
   if (n.feint) ok(feintOk >= n.feint * 0.4, lv + ': the strike after a feint really comes out (' + feintOk + ' of ' + n.feint + ')');
   ok(mv.thrust > 0, lv + ' thrusts');
   if (lv !== 'easy') ok(mv.roll > 0 && mv.sweep > 0, lv + ' rolls and kicks ' + JSON.stringify(mv));
