@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Asteroid Run, Spire and Flip Rider: only looks you can get now": "Asteroid Run, Spire y Flip Rider: solo estilos que puedes conseguir ya",
+    "Asteroid Run": "Asteroid Run",
+    "Spire": "Spire",
+    "Flip Rider": "Flip Rider",
+    "The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.": "Los corredores, estelas, gorros y vehículos que se ven son los que tienes o puedes ganar jugando hoy.",
+    "Everything you own is still yours to wear or ride.": "Todo lo que tienes sigue siendo tuyo para usarlo.",
     "Golf Tour: a cleaner upgrade shop": "Golf Tour: una tienda de mejoras más clara",
     "Golf Tour": "Golf Tour",
     "The upgrade shop shows only what you can get right now, with the XP you earn by playing.": "La tienda de mejoras muestra solo lo que puedes conseguir ahora, con la XP que ganas jugando.",

@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.116', title: 'Asteroid Run, Spire and Flip Rider: only looks you can get now', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider'], items: [
+      'The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.',
+      'Everything you own is still yours to wear or ride.']},
     {date: '2026-12-25', version: '2.233.115', title: 'Golf Tour: a cleaner upgrade shop', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'The upgrade shop shows only what you can get right now, with the XP you earn by playing.']},
