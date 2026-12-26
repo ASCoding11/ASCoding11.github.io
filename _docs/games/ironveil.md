@@ -1366,6 +1366,11 @@ The bolt stays back until then. With rounds left in it, the old clip springs out
 count (1.26 s) are what they were. Broken off, the clip hand goes to the grip in 0.14 s, as the other hands do. Warzone's M1
 reloads the same way.
 
+**The Thompson moves while you reload it (26 December 2026; same test).** It hung still in the air for 1.9 seconds while the left hand
+changed the magazine. Now the old magazine tugs it down as it comes out, it springs back, the new one knocks it up, and if it was
+run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
+the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
