@@ -7655,10 +7655,39 @@ function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
 function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
   return clamp(Math.atan((slopeY(e,u,x+fx,z+fz)-slopeY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
 function fitFeet(e,u,m,pit,more){m.updateMatrix();
-  for(let j=0;j<2;j++){const L=u.legs[j],x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
+  for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_,x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
     L.ank=ankleFor(e,u,m,L);
     for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.3,1.15);
-      const down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,u.lt_);L.ank=ankleFor(e,u,m,L)}}}
+      const down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
+// Standing, turning on the spot and coming to a stop: each foot holds its own spot on the ground and the way it points, the
+// hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
+// P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
+// It runs after headKeep and only moves legs (and lowers the hips as far as they must), from the gait's FEET.
+const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
+function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
+  let P=u.pl;if(!on){if(!P||!(P.w>0))return false;if(!e.onGround||e.st!=='ground'){P.w=0;return false}P.w-=dt/PL_OUT;P.s=-1;if(P.w<=0)return false}
+  m.updateMatrix();for(let j=0;j<2;j++){_sv.set(u.legs[j].position.x,LEG_U,0).applyMatrix4(m.matrix);_plx[j]=_sv.x;_plz[j]=_sv.z}
+  if(on){
+    if(!P||!(P.w>0)||Math.hypot(P.a[0].x-_plx[0],P.a[0].z-_plz[0])>1){   // (starting: each foot where it is now; one that is in the air is put down)
+      const fy=ey-u.lt_,c=Math.cos(fy),n=Math.sin(fy);P=u.pl={w:1,s:-1,t:0,T:.12,a:[0,1].map(j=>{const x=FEET[3*j]*BS,f=FEET[3*j+1]*BS;return{x:_plx[j]+x*c-f*n,z:_plz[j]-x*n-f*c,yaw:fy,up:0}}),from:{x:0,z:0,yaw:0,up:0}};
+      for(let j=0;j<2;j++){const up=LEG_U-(FEET[3*j+2]-stood);if(up>.04&&(P.s<0||up>P.from.up)){P.s=j;Object.assign(P.from,P.a[j],{up})}}}
+    P.w=Math.min(1,P.w+dt/PL_OUT);
+    const off=j=>Math.abs(wrapAng(ey-P.a[j].yaw)),gap=j=>Math.hypot(P.a[j].x-_plx[j],P.a[j].z-_plz[j]),still=Math.abs(yr)<.4&&sp<.1;
+    if(P.s<0){   // (which foot next: the one most left behind; turning on the spot, the one on the side you turn to goes first)
+      let best=-1,most=1;for(const j of yr>0?[0,1]:[1,0]){const r=Math.max(off(j)/(still?.12:PL_TWIST),gap(j)/(still?.05:.17));if(r>most*1.02){most=r;best=j}}
+      if(best>=0){P.s=best;P.t=0;P.T=clamp(.45/Math.max(Math.abs(yr),.1),.075,sp>.1?.1:.16);Object.assign(P.from,P.a[best],{up:0})}}
+    if(P.s>=0){const j=P.s,a=P.a[j],F=P.from;P.t=Math.min(1,P.t+dt/P.T);const q=sm01((P.t-.15)/.7),to=ey+clamp(yr*P.T*.7,-.5,.5),lead=(1-q)*P.T;
+      a.x=F.x+(_plx[j]+e.vel.x*lead-F.x)*q;a.z=F.z+(_plz[j]+e.vel.z*lead-F.z)*q;a.yaw=F.yaw+wrapAng(to-F.yaw)*q;a.up=Math.max(F.up*(1-q),Math.sqrt(Math.max(0,Math.sin(Math.PI*P.t)))*PL_UP);if(P.t>=1){a.up=0;P.s=-1}}
+    for(let j=0;j<2;j++)if(j!==P.s){const a=P.a[j],d=wrapAng(ey-a.yaw);if(Math.abs(d)>PL_MOST){const by=d-Math.sign(d)*PL_MOST,c=Math.cos(by),n=Math.sin(by),x=a.x-e.pos.x,z=a.z-e.pos.z;a.x=e.pos.x+x*c+z*n;a.z=e.pos.z-x*n+z*c;a.yaw+=by}}}   // (a whip round: the foot left furthest behind is swung along)
+  const w=sm01(P.w),gy=ey-u.lt_,tn=u.tn||(u.tn=[0,0]);
+  for(let j=0;j<2;j++){const a=P.a[j],L=u.legs[j],yaw=gy+wrapAng(a.yaw-gy)*w,c=Math.cos(yaw),n=Math.sin(yaw),dx=(a.x-_plx[j])/BS,dz=(a.z-_plz[j])/BS,hg=FEET[3*j+2]-stood;
+    const x=FEET[3*j]=FEET[3*j]*(1-w)+(dx*c-dz*n)*w,f=FEET[3*j+1]=FEET[3*j+1]*(1-w)+(-dx*n-dz*c)*w,h=FEET[3*j+2]=hg*(1-w)+((u.landT>0?hg:LEG_U)-a.up)*w;
+    // as on a slope: where the leg cannot reach, its top comes down into the body and then it is drawn a little longer
+    const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f)),down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);
+    tn[j]=ey-yaw;L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,tn[j])}
+  m.updateMatrix();
+  for(const L of u.legs){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0);L.ank+=(clamp(-Math.atan2(t.y-y,Math.hypot(t.x-x,t.z-z)),-1.3,1.3)-L.ank)*w}   // (the shoe level: a bent knee must not dip its toe)
+  return true}
 // x to the right, f forward, h down from the hip (the figure's own units), in the leg's own frame, which is turned by `turn` (to the right) from the body's
 function legTo(L,x,f,h,pit,turn){
   let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
@@ -7876,7 +7905,7 @@ function poseModel(e,dt){
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
-  for(const l of u.legs){l.position.y=.86;l.scale.y=1;l.ank=0}   // (fitFeet changes them on a slope)
+  for(const l of u.legs){l.position.y=.86;l.scale.y=1;l.ank=0}u.tn=null;   // (fitFeet changes them on a slope)
   if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
@@ -7952,20 +7981,17 @@ function poseModel(e,dt){
   let A=u.sA,cf=u.cf==null?1:u.cf,cl=u.cl||0;
   // (gv: the speed the legs have got to; am: how long the steps are, shorter below a walk, backward and sideways)
   u.gv=(u.gv||0)+(sp-(u.gv||0))*kA;const bk=u.bk_=cf<(u.bk_?-.1:-.3)?1:0,gn=Math.hypot(cf,cl)||1;
-  {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8))*(1-(u.tip_||0))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
+  {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
   const lc=Math.cos(u.lt_),ls=Math.sin(u.lt_),gF=(cf*lc+cl*ls)/gn,gX=(cl*lc-cf*ls)/gn,gs=gaitMix(Math.max(u.gv,.4*sp)),short=(1-.2*u.bw)*(1-.4*Math.abs(gX));let am=Math.min(1,Math.sqrt(Math.max(u.gv,.4*sp)/1.4))*short;
   if(e.onGround&&sp>.05&&!lo)e.walk+=dt*sp*2*Math.PI*gs.d/((gs.a-gs.b)*LEG_U*BS*Math.max(am,.15));
   am=Math.min(1,Math.sqrt(u.gv/1.4))*short;
-  // turning on the spot: small sideways steps, as many as the turn needs, instead of the feet sliding round
-  u.tip_=(u.tip_||0)+((e.onGround&&sp<.6&&Math.abs(yr)>.5&&!RM?1:0)-(u.tip_||0))*k8;
-  if(u.tip_>.05&&!lo){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));am=Math.max(am,.4*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
   u.lk=u.dk>0?6:lo?8:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
   let stood=-1;   // (how far the hips came down, when the legs are the standing or running ones)
   if(lo)lowBody(e,u,dt,ey,yr,fwd,lat,0);
   else if(e.onGround){
-    const p0=((ph/(2*Math.PI))%1+1)%1,tp=u.tip_>.05&&sp<.6,fF=tp?0:gF,fX=tp?cl:gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
+    const p0=((ph/(2*Math.PI))%1+1)%1,fF=gF,fX=gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
     // stepping sideways both feet would go along one line and through each other, so each has its own lane, LANE apart
     // across the way it goes (going at a slant the hips already give some of that). The passing foot is lifted less than
     // going straight: with the lanes, a knee raised as high as running forward brought the thigh up in front of the belt.
@@ -8065,6 +8091,8 @@ function poseModel(e,dt){
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
+  const pl=stood>=0&&!(u.lxEw>0)&&!RM&&!far,on=pl&&e.onGround&&e.st==='ground'&&(sp<.6||sp<3&&u.acc<-6||sp<1.2&&!!u.pl&&u.pl.w>=1);
+  if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
   if(slope&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the

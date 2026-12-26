@@ -291,6 +291,23 @@ export default {
       await along('running up the stairs', '__stair', 'up');
       await along('running down the stairs', '__stair', 'down');
     },
+    'turning on the spot, the feet stay where they are and step round, and the view is not held back': async t => {
+      await field(t); await t.eval(() => { __dz.keys.clear(); __dz.player.yaw = 0; __dz.player.vel.set(0, 0, 0); }); await t.run(800);
+      // a quarter turn to each side at 90 degrees a second: the middle of each drawn sole, frame after frame
+      for (const way of [1, -1]) {
+        const rows = [];
+        for (let i = 0; i < 84; i++) { await t.eval(([way, i]) => { if (i < 60) __dz.player.yaw += way * Math.PI / 120; }, [way, i]); await t.run(17);
+          rows.push(await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true);
+            return { off: Math.abs(Math.atan2(Math.sin(m.rotation.y - p.yaw), Math.cos(m.rotation.y - p.yaw))), feet: m.userData.legs.map(L => { L.updateMatrix(); const a = L.ank || 0, k = -L.k, y1 = -.095, z1 = -.02,
+              ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
+              const v = new V(0, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+              return [v.x, v.z, v.y - p.pos.y]; }) }; })); }
+        let slid = 0, up = 0;
+        for (let i = 1; i < rows.length; i++) { const q = rows[i].feet, r = rows[i - 1].feet, j = q[0][2] <= q[1][2] ? 0 : 1; slid += Math.hypot(q[j][0] - r[j][0], q[j][1] - r[j][1]); up = Math.max(up, Math.abs(q[0][2] - q[1][2])); }
+        const off = Math.max(...rows.map(r => r.off)), side = way > 0 ? 'left' : 'right';
+        t.check(slid < .19 && up > .03 && off < .001, `turning ${side} on the spot, the planted shoe slid ${(slid * 100).toFixed(0)} cm in a quarter turn, a foot came up ${(up * 100).toFixed(0)} cm, and the figure was ${off.toFixed(3)} rad behind the view`);
+      }
+    },
     'a jump gathers the knees over the top and reaches down to land': async t => {
       await field(t); await t.run(600);
       // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
@@ -363,6 +380,7 @@ export default {
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
     { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
+    { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },

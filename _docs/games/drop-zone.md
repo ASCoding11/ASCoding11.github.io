@@ -479,6 +479,13 @@ Everyone gets it from `tryBuild` noting `owner.builtAt`: you, bots, and other pl
 `BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build mode itself is not sent). It is
 drawing only. Reduced motion keeps the pose without the throw.
 
+**Feet on the spot (December 2026):** standing, turning and coming to a stop, each foot holds its own spot on the ground and
+the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view at once; the hips twist over the feet up to
+`PL_TWIST` (50 degrees), then the feet step round one after the other. A whip round swings the foot left furthest behind along
+(`PL_MOST`). Planting starts while still braking and fades into the run in `PL_OUT` seconds, so nothing waits for it. It only
+moves legs: hit boxes, the head, speeds and what is sent are as before. Off with reduced motion, past 70 m, down, crawling,
+kneeling and in the air. `u.tn` is each leg's own twist, which `fitFeet` uses on a slope.
+
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
 knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also
