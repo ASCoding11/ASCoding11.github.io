@@ -85,6 +85,10 @@ Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and
 browser, with `python3 -m http.server 8962` running from the repo root: `node e63334287a3deaa3/shop/tests/marketpage.test.mjs`
 (buying from the list to the seller's details, cancelled, declined card, tab closed after paying, signed out).
 
+**Two answers for one listing:** the page asks for a listing once before the sign-in is known and again after it, and the two
+can come back in either order. `showItem` draws only the newest one (`asked`); a late signed-out answer used to hide the
+seller's details from someone who had paid, until the next refresh. `loadMine` drops an answer meant for someone else.
+
 **Back from Stripe's page:** browsers can bring the page back from memory just as it was left, so `goStripe` turns its
 button on again when that happens (`pageshow`). Without it Pay stayed off until the page was loaded again.
 

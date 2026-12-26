@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Marketplace: details you paid for stay on screen",
+  "tags": ["Marketplace"],
+  "items": [
+    "On a slow connection, the seller's details could vanish for a few seconds after you opened something you had paid for. They stay put now."
+  ],
+  "es": {
+    "Marketplace: details you paid for stay on screen": "Marketplace: los datos que pagaste se quedan en pantalla",
+    "Marketplace": "Marketplace",
+    "On a slow connection, the seller's details could vanish for a few seconds after you opened something you had paid for. They stay put now.": "Con una conexión lenta, los datos del vendedor podían desaparecer unos segundos al abrir algo que ya habías pagado. Ahora se quedan en su lugar."
+  }
+}
