@@ -456,7 +456,7 @@ Gosling|baby goose
 Ewe|female sheep
 Ram|male sheep
 Goatfish|red mullet
-Redbreast|robin red breast
+european robin|redbreast|robin red breast
 # The names the drops above took off the wrong animal, given to the right one.
 Kelpie|australian kelpie
 needlefish|northern needlefish

@@ -48,7 +48,6 @@ Shkoder
 Prizren
 
 [add]
-Chisinau
 Istanbul
 Edirne
 Nesebar|nessebar
