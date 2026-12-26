@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.238', title: 'Keyed Up: race your friends by typing', kind: 'game',
+     games: ['Keyed Up'], img: 'm/thumbs/keyed-up.jpg', items: [
+      'Everyone types the same passage, and every letter drives your little keycap car across the desk.',
+      'Race up to 7 friends with an invite link, jump into a Quick race, or practice against computer racers.',
+      'Take the one-minute typing test to find your speed, your slowest keys and your handicap.',
+      'Turn on Handicap race and slower typists get a head start, so anyone can win.']},
     {date: '2026-12-25', version: '2.237.1', title: 'Handwriting Typewriter: far better at reading photos of your writing', kind: 'fix',
      items: [
       'A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.',

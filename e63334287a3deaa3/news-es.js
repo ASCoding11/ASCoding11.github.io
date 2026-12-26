@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Keyed Up: race your friends by typing": "Keyed Up: compite con tus amigos escribiendo",
+    "Everyone types the same passage, and every letter drives your little keycap car across the desk.": "Todos escriben el mismo texto, y cada letra hace avanzar tu autito hecho de una tecla por el escritorio.",
+    "Race up to 7 friends with an invite link, jump into a Quick race, or practice against computer racers.": "Compite con hasta 7 amigos con un enlace de invitación, entra a una Carrera rápida o practica contra la computadora.",
+    "Take the one-minute typing test to find your speed, your slowest keys and your handicap.": "Haz la prueba de escritura de un minuto para conocer tu velocidad, tus teclas más lentas y tu ventaja de salida.",
+    "Turn on Handicap race and slower typists get a head start, so anyone can win.": "Activa la Carrera con ventaja y quien escribe más lento sale más adelante, así cualquiera puede ganar.",
     "Handwriting Typewriter: far better at reading photos of your writing": "Handwriting Typewriter: lee mucho mejor las fotos de tu letra",
     "A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.": "Un nuevo lector encuentra y reconoce tus letras, aunque haya sombras, renglones, poca luz o se vea la mesa en la foto.",
     "Photograph a page of notes written in separate letters and it types out what it says, ready for you to correct.": "Haz una foto de una página de apuntes en letra suelta y escribe lo que dice, listo para que lo corrijas.",
