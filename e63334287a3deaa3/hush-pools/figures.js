@@ -3,6 +3,7 @@
  * and pose value; this file only makes the shapes, so nothing here can change how the game plays or what the monster hears.
  *
  *   const F = DarkFigures(THREE, { LAMPU, GLSL_LAMPS, low })     the working lamps' uniforms and shader code from index.html
+ *   F.real                                  the photo-real swimmers (real.js): load(small), ready, loading(), textures()
  *   F.swimmer(colour, mine, look)   { g, cm: { color, emissive }, pose(o, dt), dispose() }; look: what they wear (locker.js), or nothing
  *   F.monsterSteps()    F.monster() in steps: the last one returns it
  *   F.monster()         the same pivots poseMonster has always turned (hip, knee, neck, jaw ...), as bones in one skin
@@ -16,10 +17,11 @@ window.DarkFigures = function (THREE, D) {
   'use strict';
   const MK = window.MK; MK.linear = false;
   const PI = Math.PI, TAU = PI * 2, { clamp, lerp, smooth, bump } = MK, low = !!D.low;
+  const real = window.DarkReal ? window.DarkReal(THREE, MK) : { ready: false, load() {}, loading: () => false, textures: () => [] };
   // ---- the wet material: painted colour and gloss, the working lamps (with a wet highlight), a rim so shapes separate
   // from the dark. surf = gloss (as roughness), how much of the swimmer's own colour, glow.
   function wet(o) {
-    const m = new THREE.MeshPhongMaterial({ vertexColors: true, skinning: !!o.skin, shininess: 46, specular: o.specular || 0x5a6a66 });
+    const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 46, specular: o.specular || 0x5a6a66 });
     const u = Object.assign({ uRim: { value: new THREE.Color(o.rim || 0) }, uTeam: { value: new THREE.Color(o.team || '#ffffff') } }, D.LAMPU);
     m.userData.u = u; if (o.flesh) m.defines = { FLESH: 1 };
     m.onBeforeCompile = (sh) => {
@@ -71,7 +73,7 @@ window.DarkFigures = function (THREE, D) {
     for (const [q, w] of parts) MK.bind(q, w);
     const G = MK.join(parts.map((p) => p[0])), mesh = new THREE.SkinnedMesh(G, mat);
     g.add(mesh); g.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(bones), new THREE.Matrix4());
-    G.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, cy, 0), r);
+    G.boundingSphere = mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, cy, 0), r);   // (the mesh's own too: or three measures every point of it)
     mesh.tris = G.index.count / 3; return mesh;
   }
 
@@ -97,8 +99,8 @@ window.DarkFigures = function (THREE, D) {
         put(MK.band([T0(0.742, 0.1105, 0.0765, 0.0675), T0(0.757, 0.1125, 0.0760, 0.0690)], 0, 1, 0.003, { seg: [8, 12, 18][det] }), PALE, 0.45, 'chest');
         for (const s of [-1, 1]) put(MK.band([{ x: s * J.shX, y: J.sh - 0.10 * H, w: 0.0335 * H, f: 0.0365 * H }, { x: s * J.shX, y: J.sh - 0.115 * H, w: 0.0325 * H, f: 0.0355 * H }], 0, 1, 0.003, { seg: 10 }), PALE, 0.45, s > 0 ? 'shL' : 'shR');
       },
-      belt() { // belt, a mesh bag for pebbles on the left hip and a clip on the right
-        put(MK.band([T0(0.556, 0.0975, 0.0625, 0.0680), T0(0.574, 0.0935, 0.0620, 0.0645)], 0, 1, 0.005, { seg: 18 }), WEB, 0.7, 'hips');
+      belt(painted) { // belt, a mesh bag for pebbles on the left hip and a clip on the right
+        if (!painted) put(MK.band([T0(0.556, 0.0975, 0.0625, 0.0680), T0(0.574, 0.0935, 0.0620, 0.0645)], 0, 1, 0.005, { seg: 18 }), WEB, 0.7, 'hips');
         put(MK.at(MK.box(0.05, 0.034, 0.014, 0.005), 0, 0.565 * H, 0.066 * H), '#6a7472', 0.3, 'hips');
         put(MK.at(MK.loft([{ y: 0.075, w: 0.034, f: 0.024 }, { y: 0.05, w: 0.043, f: 0.034 }, { y: 0.0, w: 0.056, f: 0.042 }, { y: -0.045, w: 0.050, f: 0.038 }, { y: -0.07, w: 0.030, f: 0.024 }], { seg: det ? 12 : 8, sub: 1 }), 0.098 * H, 0.525 * H, -0.02, 0, 0.5, 0.12), (x, y) => (y > 0.55 * H ? WEB : Math.sin(y * 210) * Math.sin(x * 160) > 0 ? '#59635c' : '#39423d'), 0.8, 'hips');
         put(MK.at(MK.tube([[0, 0.05, 0], [0, -0.09, 0.004]], [0.016, 0.016], 8), -0.103 * H, 0.525 * H, 0.012, 0.1, 0, -0.1), '#8d2f26', 0.45, 'hips');
@@ -112,9 +114,11 @@ window.DarkFigures = function (THREE, D) {
       hair: { style: 'cap', color: TEAM }, face: { eyes: EYES[h % 3], brow: 0.05, brows: '#2a1d16' },
       top: { kind: 'long', tuck: true, paint: (x, y, z) => (Math.abs(x) > 0.062 && y < 0.775 && y > 0.6 && Math.abs(z) < 0.05 ? INK : y > 0.835 ? INK : TEAM), sleeve: TEAM, cuff: INK },
       bottom: { kind: 'tights', c: TEAM }, legs: [INK, INK], gloves: null, shoes: { c: INK, sole: '#394241', high: 1 },
-      extra: (add, J) => { const q = kitOf(add, J, det); q.goggles(); q.strips(); q.belt(); }
+      extra: (add, J) => { const q = kitOf(add, J, det); q.goggles(); if (!J.real) q.strips(); q.belt(J.real); }   // (on a photo-real body the strips and the band are paint)
     };
     if (look && window.SplashLooks.suit) window.SplashLooks.suit(o, look, { det, kitOf, colour, TEAM, INK, WEB, PALE, skin });
+    // a photo-real swimmer once the files are in; bare feet in the plain wetsuit
+    if (real.ready) { if (!(look && look.outfit)) o.shoes = { none: 1 }; return real.human(o, colour, !(look && look.outfit)); }
     return MK.human(o);
   }
   // pink -> white, with the mask in surf.y
@@ -123,8 +127,8 @@ window.DarkFigures = function (THREE, D) {
     for (let i = 0; i < C.length; i += 3) { const r = C[i], g = C[i + 1], b = C[i + 2], v = Math.max(r, b); if (v > 0.02 && g < v * 0.5 && Math.abs(r - b) < v * 0.35) { const k = clamp(1 - g / v * 2, 0, 1); S[i + 1] = k; C[i] = C[i + 2] = v; C[i + 1] = lerp(g, v, k); S[i] = Math.min(S[i], 0.62); } }
   }
   function swimmer(colour, me, look) {
-    const LK = window.SplashLooks, det = low ? (me ? 1 : 0) : me ? 2 : 1, rig = suit(colour, det, look), P = {}, m = rig.mesh.material; teamMask(rig.mesh.geometry);
-    const S = { g: rig.g, rig, cm: { color: m.userData.u.uTeam.value, emissive: m.emissive }, ph: 0, t: Math.random() * 9, air: 0, land: 0, lastY: 0, tris: rig.tris };
+    const LK = window.SplashLooks, det = low ? (me ? 1 : 0) : me ? 2 : 1, rig = suit(colour, det, look), P = {}, m = rig.mesh.material; if (!rig.real) teamMask(rig.mesh.geometry);
+    const S = { g: rig.g, rig, real: !!rig.real, cm: { color: m.userData.u.uTeam.value, emissive: m.emissive }, ph: 0, t: Math.random() * 9, air: 0, land: 0, lastY: 0, tris: rig.tris };
     // o: { speed, air, inW, down, crouch, held, vy } -> the pose
     S.pose = (o, dt) => {
       for (const k in P) P[k] = 0; const t = (S.t += dt), sp = o.speed || 0; let k = 1 - Math.exp(-dt * 14);
@@ -299,5 +303,5 @@ window.DarkFigures = function (THREE, D) {
     flare: () => MK.join([P(MK.turn([[0, -0.15], [0.03, -0.15], [0.032, -0.145], [0.032, 0.09], [0, 0.09]], 10), '#b13327', 0.5, { e: 0.5 }), P(MK.turn([[0.0326, -0.06], [0.033, -0.055], [0.033, -0.02], [0.0326, -0.015]], 10), '#e6dfc8', 0.6, { e: 0.4 }), P(MK.at(MK.ball(0.034, 0.05, 0.034, 8), 0, 0.115, 0), '#ffd9a0', 0.9, { e: 3 })])
   };
   function monster() { const steps = monsterSteps(); let r; while (!(r = steps.next()).done); return r.value; }
-  return { swimmer, monster, monsterSteps, props, mat: () => wet({}), wet };
+  return { swimmer, real, monster, monsterSteps, props, mat: () => wet({}), wet };
 };
