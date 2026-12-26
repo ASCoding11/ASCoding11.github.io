@@ -101,7 +101,7 @@ there were other rounds.
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
-- **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+- **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
@@ -114,6 +114,13 @@ there were other rounds.
   are in `DARK` in `show.js`; Do As I Say is left out because you have to see who is doing what, and Selfie, Pie, Beach Ball, Scarf, Fans, Ah-Choo!
   and See-Saw because you have to see one thing coming. From the second show on, one round in the middle has it, next to the windy one. Names over
   friends' heads are off while it is dark, or they would give everybody away.
+- **at Sea** (`'sea'`, always the sixth in `TWISTS`): the room rolls from side to side every 3.2 seconds and everybody on
+  their feet slides to the low side, about 0.75 m each way. A hop halves it; sitting down or being on somebody keeps you
+  where you are. The roll comes from the round's clock (`SQ.heel`), so every phone has the same one and nothing extra is
+  sent, and the room is level again for the photo. It goes with the rounds in `ROLL` in `show.js`; Pie Fight is left out
+  because it turned into a lottery. From the third show on, between a third and half of the shows have one round at sea. The picture tilts
+  a couple of degrees, only during play and never with reduced motion. More people fall off the edge than on land, about
+  as many as in a gale, most of all in the cake round.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
@@ -140,7 +147,7 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Beach Ball's `down` is only sent as falling or landed on purpose; `bounce` in `draw.js` runs the fall on its own clock.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are 26 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are 27 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files

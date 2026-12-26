@@ -33,7 +33,8 @@
   };
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' },
     wind: { n: 'in a Gale', tip: 'A big fan blows everybody along. It swaps sides every photo.' },
-    dark: { n: 'in the Dark', tip: 'The lights are off until the flash. Look for the eyes.' } };
+    dark: { n: 'in the Dark', tip: 'The lights are off until the flash. Look for the eyes.' },
+    sea: { n: 'at Sea', tip: 'The whole room rolls and you slide with it. Hop to stay put.' } };
   function title(p) { return ABOUT[p.kind].n + (p.tw ? ' ' + TW[p.tw].n : ''); }
 
   // What a show is made of. Every round is another kind until all of them have been on; the kinds you haven't played for longest come first (had: what this phone
@@ -41,9 +42,10 @@
   // A first show of five also takes three of the four kinds that are furthest from a class photo (FAR), one of them straight after it, so nobody goes home thinking it is all one game.
   // The last round counts double, and most of the time it has a twist: the big fan, the lights going out, or ice or the moon for the kinds in SLIDE. From your second
   // show on, one round in the middle has the fan and another is in the dark. DARK: the kinds that can be played by the light of their own eyes (Do as You're Told can't:
-  // you have to see the floor). WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
-  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5, pano: 12 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding', 'pano'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding', 'pano'];
-  function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
+  // you have to see the floor). WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). ROLL: the kinds that work on a rolling ship (it makes Pie Fight a lottery). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5, pano: 12 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding', 'pano'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding', 'pano'],
+    ROLL = ['class', 'hide', 'selfie', 'cake', 'stools', 'pile', 'ball', 'scarf'];
+  function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ROLL.indexOf(k) >= 0 ? ['sea', 'sea'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
   function plan(seed, rounds, had) {
     var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
@@ -54,13 +56,15 @@
     // a later show always gets its gale, so it needs a round that suits the wind
     var calm = function (k) { return WINDY.indexOf(k) < 0; }; if (had.length && rounds > 2 && rounds < l.length && l.slice(0, rounds).every(calm)) { var j = rounds; while (calm(l[j])) j++; l.splice(rounds - 1, 0, l.splice(j, 1)[0]); }
     out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
-    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind'][Math.floor(rand() * 3)], dbl: false, shots: 4 });
+    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind', 'sea'][Math.floor(rand() * 4)], dbl: false, shots: 4 });
     // and it needs it in the middle: if it's first or last, it changes places with the one next to it
     var n = out.length, windy = function (p) { return !p.tw && WINDY.indexOf(p.kind) >= 0; }; if (had.length && n > 2 && !out.slice(1, -1).some(windy)) { if (windy(out[n - 1])) out.splice(n - 2, 2, out[n - 1], out[n - 2]); else if (windy(out[0])) out.splice(0, 2, out[1], out[0]); }
     last = out[out.length - 1]; last.dbl = true; if (!last.tw) last.tw = twist(last.kind, rand);
     var mid = had.length ? out.slice(1, -1).filter(windy) : []; if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'wind';
     // and the lights go out in one of the others, unless that's the ending
     if (had.length && last.tw !== 'dark') { mid = out.slice(1, -1).filter(function (p) { return !p.tw && DARK.indexOf(p.kind) >= 0; }); if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'dark'; }
+    // from the third show on, every other show also goes to sea
+    if (had.length > 5 && last.tw !== 'sea' && rand() < 0.5) { mid = out.slice(1, -1).filter(function (p) { return !p.tw && ROLL.indexOf(p.kind) >= 0; }); if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'sea'; }
     return out;
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
@@ -156,7 +160,8 @@
     { n: 'Power cut at number nine', by: 'The fuse has gone. The cake has not', kind: 'cake', tw: 'dark', seats: 5, skill: 0.35, own: 'Never get caught moving', of: 5, want: function (M) { return pics(M, function (r) { return r.by !== 99; }); } },
     { n: 'The cat on the see-saw', by: 'The park keeper. It is not his cat', kind: 'seesaw', seats: 5, skill: 0.45, own: 'Be up high in 4 photos', of: 4, want: function (M) { return pics(M, function (r) { return r.pts > 0; }); } },
     { n: 'Two families, one arch', by: 'The vicar. Both mothers have paid him', kind: 'wedding', seats: 6, skill: 0.5, own: 'Be in 3 photos that your family wins', of: 3, want: function (M) { return pics(M, function (r) { return r.pts > 100; }); } },
-    { n: 'Coach party, ten minutes', by: 'The coach driver. The engine is still running', kind: 'pano', seats: 4, skill: 0.5, own: 'Be in all four bits of 2 panoramas', of: 2, want: function (M) { return pics(M, function (r) { return r.by === SQ.PANO.n; }); } }
+    { n: 'Coach party, ten minutes', by: 'The coach driver. The engine is still running', kind: 'pano', seats: 4, skill: 0.5, own: 'Be in all four bits of 2 panoramas', of: 2, want: function (M) { return pics(M, function (r) { return r.by === SQ.PANO.n; }); } },
+    { n: 'Cruise staff photo', by: 'The purser, who said it would be flat today', kind: 'class', tw: 'sea', seats: 5, skill: 0.4, own: 'Be seen in 5 of 6 photos', of: 5, want: function (M) { return pics(M, function (r) { return r.see > 0.5; }); } }
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 
