@@ -26,11 +26,9 @@ Mark each line when it is merged.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
-**Usage limit** (Arjun, December 2026): this whole project must stay under 50% of Arjun's weekly usage. Claude can't see
-that meter, so it works to a small team, reports what each game cost, and starts the next game only while Arjun's own
-reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask for the reading.
+**Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
-**The team for each game,** small to save usage:
+**The team for each game** (more people where the work splits cleanly, up to the sizes in the `agent-team` skill):
 
 | Who | Model | Job |
 |---|---|---|
@@ -39,7 +37,9 @@ reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask f
 | `checker` | Haiku | plays the same matches before and after and reports the numbers |
 | `reviewer` | Opus | one read at the end, only when bots play in online rooms or the change is large |
 
-A lead joins only if a game fails its numbers twice. One measuring run before and one after, with the limits written first.
+A lead joins if a game fails its numbers twice, or when two games run at once and need one. Measure before and after, with
+the limits written first and never moved. Two games at once share the machine's two browsers, one each, and the second
+game's team works in its own worktree.
 
 **What bots choose between, by kind of game** (each game's plan keeps only what fits it):
 
