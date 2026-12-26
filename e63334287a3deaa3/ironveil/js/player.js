@@ -35,6 +35,8 @@
     P.cap = P.hp = TP.hp; wound = healing = false; blood = wet = 0; SPL.forEach((q) => { q.w = 0; }); };
   P.mend = () => { if (!P.alive) return; P.cap = P.hp = TP.hp; wound = healing = saved = false; };      // a checkpoint: whole again, the worn-down cap too, as coming back in at it would be (mission.js)
   P.chest = () => MO.lerp(1, 0.42, P.proneK);      // how high above his feet a blast has to reach to find him: lying down, no higher than his eyes, so what hides him covers him
+  /* which side a place is on, as he is facing now (for the line on both games' death screens: mission.js, mp.js) */
+  P.sideOf = (x, z) => { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(x - P.pos.x, z - P.pos.z)), a = Math.abs(rel); return a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right'; };
   P.damage = (n, fx, fz, how) => {      // (how: who or what it was, for the line on the death screen: mission.js BY)
     if (!P.alive || P.god) return; const heavy = n >= TP.heavy;
     if (!heavy && MO.time < guardUntil) return;      // just hit: for a moment (Difficulty) the next bullet does not count, so a burst from two men is not a death in a blink
@@ -147,7 +149,9 @@
       // crosses the sights at the same rate), times 0.8 to steady it. This follows the Field of view setting.
       const W = MO.weapon, adsFov = aimFov(S.fov, W.zoom), adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360);      // (a gun with its own zoom, the M1 rifle, narrows it more)
       // behind a scope the view is W.scope times narrower, so the same rule gives 0.8 / W.scope
-      const zoomK = MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0), sens = 0.0021 * S.sens * zoomK * ((MO.touch || MO.input.padOn()) && !MO.mp ? aimHelp(dt, zoomK) : 1);
+      const zoomK = MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0);
+      // "Aiming speed" in the settings (aimSens, 1 as it comes) is on top of that, and only as far as the gun is up
+      const sens = 0.0021 * S.sens * zoomK * (1 + (S.aimSens - 1) * P.aimK) * ((MO.touch || MO.input.padOn()) && !MO.mp ? aimHelp(dt, zoomK) : 1);
       P.yaw -= I.lx * sens; P.pitch = MO.clamp(P.pitch - I.ly * sens * (S.invertY ? -1 : 1), -1.45, 1.45);
       // climb or vault (above): Jump at something too high to step onto, or forward into an edge while in the air
       if (!man && P.proneK < 0.5 && rollT <= 0 && (I.jumpP || (!P.grounded && I.my > 0.5 && P.vel.y < 2.5))) {

@@ -167,6 +167,7 @@
     { k: 'gd', n: 'Lokop', d: 'lunge-line', max: 8, nk: 'lungeline:name' },
     { k: 'dw', n: 'Deepword', d: 'deepword', max: 12, nk: 'deepword-name' },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', max: 12, nk: 'pufferparty:name' },
+    { k: 'ku', n: 'Keyed Up', d: 'keyed-up', max: 8, nk: 'keyedup:name' },
     { k: 'qg', n: 'Putt Putt', d: 'putterby', max: 8, nk: 'putterby:name' },
     { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },

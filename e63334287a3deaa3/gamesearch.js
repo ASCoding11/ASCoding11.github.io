@@ -93,6 +93,7 @@
     'odd-one-out': 'prop hunt hide seek hiding disguise hunters',
     'showdown': 'poker cards card game holdem casino chips betting',
     'puffer-party': 'words category party pufferfish',
+    'keyed-up': 'typing type speed test wpm words per minute keyboard race handicap',
     'putterby': 'mini golf minigolf putt putting sports',
     'sketchy': 'draw drawing guess pictures art',
     'stackfall': 'falling blocks tetromino lines sand',
@@ -184,6 +185,7 @@
     'asteroid-run': ['run 3', 'subway surfers', 'temple run'],
     'rollaway': ['slope game', 'going balls'],
     'showdown': ['world series of poker', 'zynga poker'],
+    'keyed-up': ['typeracer', 'type racer', 'nitro type', 'monkeytype', 'typing club'],
     'puffer-party': ['bomb party', 'jklm', 'jackbox', 'scattergories'],
     'sketchy': ['skribbl', 'skribbl io', 'pictionary', 'gartic phone', 'jackbox'],
     'stackfall': ['tetris', 'sandtris'],
@@ -221,7 +223,7 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',

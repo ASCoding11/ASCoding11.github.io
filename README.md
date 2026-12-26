@@ -48,6 +48,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Tumble Trials](_docs/games/tumble-trials.md) `e63334287a3deaa3/tumble-trials/`: a knockout party show for up to 16 players
 - [Deepword](_docs/games/deepword.md) `e63334287a3deaa3/deepword/`: a daily "rarest answer" word game with a multiplayer mode, Blowfish Brawl *(long: search it)*
 - [Puffer Party](_docs/games/puffer-party.md) `e63334287a3deaa3/puffer-party/`: a hot-potato category word game for 2 to 12
+- [Keyed Up](_docs/games/keyed-up.md) `e63334287a3deaa3/keyed-up/`: a typing race for 2 to 8, with a typing test that gives a handicap
 - [Putt Putt](_docs/games/putterby.md) `e63334287a3deaa3/putterby/`: online mini golf for 1 to 8 players in a toy-town garden
 - [Mainstream](_docs/games/mainstream.md) `e63334287a3deaa3/mainstream/`: a daily puzzle: Deepword turned upside down, the most common answer wins
 - [Lokop](_docs/games/lunge-line.md) `e63334287a3deaa3/lunge-line/`: an 8-bit side-on sword tug-of-war for two

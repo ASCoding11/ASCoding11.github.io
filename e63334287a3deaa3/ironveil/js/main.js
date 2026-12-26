@@ -52,6 +52,7 @@
       await later(() => { MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.72); if (!ahead) ui(); });
       // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay). A mission that also
       // shows somebody else says so (figures: ['c'], Marcel), or he is made the moment he walks in and the picture stops for it
+      await MO.real.load();      // (the photo-real bodies and faces: real.js. If they can't be had, everybody is made in code)
       const v = MO.missions.current.views[0]; for (const k of ['r', 's', 'f'].concat((!MO.mp && MO.missions.current.figures) || [])) await later(() => { figs.push(MO.enemies.actor(k, v[3] + figs.length * 0.8, v[5])); bootStep(0.72 + 0.06 * figs.length); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
@@ -192,7 +193,7 @@
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); MO.R.easeForget(); });      // (Auto chosen again looks at the computer afresh)
-    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
+    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-asens').value = S.aimSens; $('s-asens').addEventListener('input', (e) => { S.aimSens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
