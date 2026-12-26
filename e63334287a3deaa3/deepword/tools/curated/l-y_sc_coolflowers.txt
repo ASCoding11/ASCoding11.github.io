@@ -319,7 +319,7 @@ Orchid cactus
 Hoya|wax plant
 Bridal veil
 Bouvardia
-Sweet scabious
+Sweet scabious|scabious
 Godetia|clarkia
 Mexican petunia|ruellia
 Mexican sage
@@ -433,3 +433,8 @@ Passion fruit flower
 Kiwi flower
 Buckwheat flower
 Radish flower
+lily|white lily
+lupine|lupin
+cherry blossom|blossom
+baby's breath|gypsophila
+coneflower|echinacea

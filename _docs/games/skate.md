@@ -105,13 +105,18 @@ Nothing is for sale.
 - **Bodies** (December 2026: realistic; the plain white figures of before are gone, and the Outfit row is back). `body.js`
   sculpts each person and their clothes as smooth surfaces (distance fields, meshed once per look and kept):
   `CC_BODY.sculpt`, put on the `MK.human` bones by `rig`; `freeze` makes a still one. Trousers, tops, hems and shoes are
-  their own volumes, so nothing shows through when a back bends. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
+  their own volumes, so nothing shows through when a back bends. A sleeve and the body of a top meet on one shared
+  armhole line, where each edge dives under the other; `q.lit` keeps where the cloth would be without the dive, and the light
+  and shade are worked out from there, so the join doesn't show as a dark torn edge. Cloth is drawn from the inside too, darker
+  (`INSIDE` in `crew.js`), so an open armhole shows shirt and not sky; linings turned in at a hem are left out. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
   outfits, the cloth, skin and hair shader, the board, and people to stand around: `CG.bystander(seed, pose, low)`
   with `CG.personMat(low)`. Ids, order and stats of crew, decks and outfits are saved and sent online: never change them.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
   skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
   `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
-  turning. `reachUp` lifts the hips when the board comes up under them (a grab, the top of an ollie), so a shoe is never
+  turning, right to the tip of the deck: it checks both edges and the toe of the sole (`SHOE`, `WIDE`), because a turning
+  board meets an edge of the shoe before its middle. The Impossible turns `over` off, so there the back foot itself rises a
+  little (`f1.fy`) while the board wraps round it. `reachUp` lifts the hips when the board comes up under them (a grab, the top of an ollie), so a shoe is never
   pushed down through the deck; in the Starfish (`pose: 'star'`) the feet leave the ends before the board swings up and wait
   for it to come back down (`bo.y`). `letGo` clears the grab: it fades out on the ground when it was still held at touchdown,
   and is gone when the skater gets up from a fall. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the

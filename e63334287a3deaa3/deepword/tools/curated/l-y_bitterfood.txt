@@ -49,7 +49,7 @@ orange marmalade
 olive pip
 
 [add]
-Beer|ale|lager
+Beer|ale|lager|ipa|pale ale
 Guinness|stout
 Campari
 Aperol

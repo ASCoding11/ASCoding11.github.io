@@ -759,7 +759,7 @@ Jar lid
 Can lid
 Paint can
 Soup can
-Tin can
+Tin can|tin
 Coffee can
 Pringles can
 Oatmeal container
@@ -826,3 +826,7 @@ Wax paper
 Cash register roll
 Receipt paper
 Toilet paper down the stairs
+cheese wheel|cheese
+hula hoop|hoop
+eyes|your eyes
+tire|tyre

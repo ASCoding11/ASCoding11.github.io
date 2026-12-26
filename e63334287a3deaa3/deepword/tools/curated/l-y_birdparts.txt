@@ -438,7 +438,7 @@ Swallow whole
 Swallow stones
 Cough up pellets|cast pellets
 Spit up
-Feed its chicks
+Feed its chicks|Feed chicks|feeding chicks
 Feed its young
 Teach its young to fly
 Carry food
@@ -833,3 +833,8 @@ Camouflage itself
 Blend in
 Freeze in place
 Point its bill up
+Poo|pooing
+Fly|flying
+Sing|singing
+Peck|pecking
+Build a nest|nest

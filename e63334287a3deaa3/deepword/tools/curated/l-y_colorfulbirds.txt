@@ -29,6 +29,8 @@ Painted bunting
 Quetzal
 Pheasant
 Rooster
+Woodpecker
+Blue tit
 
 [gem]
 Lilac-breasted roller
@@ -191,3 +193,14 @@ seychelles sunbird
 
 [add]
 Marvellous spatuletail|marvelous spatuletail
+Bullfinch
+Blue tit
+Great tit
+Chaffinch
+Green woodpecker
+Woodpecker
+Waxwing
+Yellowhammer
+Mallard|mallard duck
+Greenfinch
+Rooster|cockerel

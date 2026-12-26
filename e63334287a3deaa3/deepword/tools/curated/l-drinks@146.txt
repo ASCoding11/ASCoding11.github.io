@@ -1,6 +1,6 @@
 prompt: 146 | Name a drink that starts with C
 # List "drinks", filter ^c. Every line here starts with C as written. The list already holds the C drinks of
-# many countries, so this file ranks the ordinary ones and picks the deep finds. Nothing alcoholic.
+# many countries, so this file ranks the ordinary ones and picks the deep finds.
 
 [said]
 coke

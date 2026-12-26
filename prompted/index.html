@@ -274,7 +274,10 @@ dialog[open] .toast{bottom:84px}
   dialog[open] *{max-height:none}
   dialog[open] .tools{display:none !important}
   dialog[open] textarea{field-sizing:content; height:auto !important; min-height:0; border:0; padding:0; resize:none; overflow:visible}
+  .onpaper{display:block; white-space:pre-wrap; overflow-wrap:anywhere}
+  .onpaper + textarea{display:none !important}
 }
+@media screen{ .onpaper{display:none} }
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -1110,6 +1113,19 @@ $('#edDelete').addEventListener('click', () => {
   S.essays.splice(idx, 1); cur = null; save(); $('#dlgEd').close(); render();
   toast('Prompt deleted.', 'Undo', () => { S.essays.splice(Math.min(idx, S.essays.length), 0, gone); save(); render(); });
 });
+// Firefox and older Safari can't stretch a box to fit its words (field-sizing), so on paper a draft stopped after a few lines.
+// There, each box prints from a plain copy of its text, which is gone again once the page has printed.
+if (!CSS.supports('field-sizing', 'content')) {
+  const clear = () => document.querySelectorAll('.onpaper').forEach(e => e.remove());
+  addEventListener('beforeprint', () => {
+    clear();
+    document.querySelectorAll('dialog[open] textarea').forEach(t => {
+      if (!t.value) return;
+      const d = document.createElement('div'); d.className = 'onpaper'; d.textContent = t.value; t.before(d);
+    });
+  });
+  addEventListener('afterprint', clear);
+}
 $('#dlgEd').addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') { ev.preventDefault(); $('#edSnap').click(); } });
 $('#dlgEd').addEventListener('close', () => {
   clearTimeout(saveT); saveT = null;

@@ -13,6 +13,7 @@ import * as wallet from '../../../functions/api/wallet/index.js';
 import * as buy from '../../../functions/api/wallet/buy.js';
 import * as chest from '../../../functions/api/wallet/chest.js';
 import * as reroll from '../../../functions/api/wallet/reroll.js';
+import * as tycoon from '../../../functions/api/wallet/tycoon.js';
 import * as gift from '../../../functions/api/wallet/gift.js';
 import * as owned from '../../../functions/api/owned.js';
 import * as pricesApi from '../../../functions/api/prices.js';
@@ -43,7 +44,7 @@ async function livePrice(change, t) {
   resetPricesCache();
 }
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, st)(u, o);
-const ROUTES = { 'checkout': checkout, 'wallet': wallet, 'wallet/buy': buy, 'wallet/chest': chest, 'wallet/gift': gift, 'wallet/reroll': reroll, 'wallet/seen': seen, 'owned': owned, 'prices': pricesApi };
+const ROUTES = { 'checkout': checkout, 'wallet': wallet, 'wallet/buy': buy, 'wallet/chest': chest, 'wallet/gift': gift, 'wallet/reroll': reroll, 'wallet/tycoon': tycoon, 'wallet/seen': seen, 'owned': owned, 'prices': pricesApi };
 const apiCalls = [];
 const ALICE = 'aliceAAAAAAAAAAAAAAAAAAAAAA1', BOB = 'bobBBBBBBBBBBBBBBBBBBBBBBBB2', CAP = OWNERS[0];
 const seed = (uid, w) => fs.docs.set('wallets/' + uid, { fields: encFields(Object.assign({ balance: 0, owned: {}, recent: [], notices: [], reqs: {}, created: 1, updated: 1 }, w)), v: 1 });
@@ -53,7 +54,8 @@ const errors = [];
 async function open(viewport, o) {
   // Open to everyone means real payments (a made-up live key); the captains' preview is the Stripe sandbox, as on the site.
   env.STRIPE_SECRET_KEY = o.paymentsOn ? FAKE_SK.replace('_test_', '_live_') : FAKE_SK;
-  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  // o.memory: the full browser, which keeps a page in memory for its Back button as a player's does (the test default never does).
+  const browser = await chromium.launch(Object.assign({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }, o.memory && { channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] }));
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: viewport.width < 600, isMobile: viewport.width < 600 });
   // Nothing real: no database, no Google, no analytics, no fonts.
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());

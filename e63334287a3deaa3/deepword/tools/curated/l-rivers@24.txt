@@ -133,6 +133,7 @@ dordogne river
 arno river
 adige river
 guadalquivir river
+Humber
 
 [drop]
 # The data feed lets in the Rio Grande, which players mean as the US-Mexico river.

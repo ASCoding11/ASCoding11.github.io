@@ -59,7 +59,7 @@ Gold coins
 Rolls of coins
 Coin tray
 Cash drawer
-Cash register
+Cash register|till
 Cash box
 Cash tray
 Cash trolley
@@ -78,7 +78,7 @@ Teller stamp
 Teller station
 Teller cage
 Glass partition
-Security screen
+Security screen|glass screen
 Plexiglass shield
 Pass through drawer
 Speaker grille
@@ -268,7 +268,7 @@ Countertop
 Writing table
 Check writing desk
 Deposit slip holder
-Brochure rack
+Brochure rack|leaflet rack
 Brochure stand
 Literature rack
 Free lollipops
@@ -571,3 +571,12 @@ Charity jar
 Donation jar
 Fundraiser poster
 Local events flyer
+Paying-in machine|paying in machine
+Rope barrier
+Money|notes
+Tellers|bank teller
+Manager|bank manager
+Safe deposit box|deposit box
+Pens|pen on a string
+Deposit slip|paying in slips|paying in slip|paying-in slips
+Water cooler|Water machine

@@ -50,3 +50,23 @@ Hamster wheel
 Aquarium gravel
 Filter
 Sugar glider
+
+[add]
+Straw
+Litter tray
+Pet chews|chew|chews
+Poo bags
+Mirror
+Pet carrier|carrier
+Fish|tropical fish
+Turtles|terrapin
+Bird seed|seed
+Wood shavings|sawdust
+Fish tanks|tank
+Leash|lead
+Dog beds|bed|dog basket|basket
+Treats|biscuits
+Rabbit hutch|Hutch
+Hamster ball|Exercise ball
+Dog shampoo|shampoo
+Air pump|Pump

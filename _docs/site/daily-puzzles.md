@@ -19,7 +19,7 @@ icon, `cat`: word, geo, logic, est (Estimation) or soccer, a one-line blurb, `re
 Play together (Puffer Party, `chip` in place of a daily status). Covers only show for `ready:true` games, and
 "Coming soon" ones are listed under each category; flip `ready` when a game's folder lands. For each game it reads
 the shared record `daily:<slug>` (written by the game when a daily ends: `{ v:1,
-days:{YYYYMMDD:{done,win,score,tries,time}}, played, wins, streak, maxStreak, last, dist }`) and shows today's
+days:{YYYYMMDD:{done,win,score,tries,time}}, played, wins, streak, maxStreak, last, dist, was? }`) and shows today's
 status (Not played, Solved in N / in m:ss, Done, or Missed) and the game's 🔥 streak (only while its last win was
 today or yesterday). Deepword is read from its own `deepword:` keys. The summary counts today's finished puzzles,
 the overall streak (days in a row, ending today or yesterday, with at least one daily done, worked out from every
@@ -59,6 +59,8 @@ their puzzle covers on the Back Room and phone pages, and this page, are the way
   and `last` alone (`late` in `finish`). `Daily.put` won't save an older day's puzzle over a newer one in `<slug>:day`,
   unless that one is from a day that hasn't come here yet (begun further east, before a flight), or today's would never be kept.
   A game with totals of its own (Thereabouts) has to check for the older day as well.
+- A win that starts a new streak writes down the one that ended, in the record: `was: { n, last }`, how long it was and its last day.
+  Only 60 days are kept, so when the day in between is won late, `row` can't count further back than that and adds `was.n` instead.
 - `<slug>:day` holds one day only, so closing or reloading the page after midnight does open the new day.
 
 The pages load these shared scripts as `kit.js?v=<date>` (`geo.js`, `six.js` and `sem.js` too). Raise the date in every page that loads

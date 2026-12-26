@@ -119,7 +119,7 @@
     "It's taking longer than usual. Reload this page in a minute. If it still isn't here, use Help with a payment below and we'll sort it out.": 'Está tardando más de lo normal. Recarga esta página en un minuto. Si todavía no aparece, usa Ayuda con un pago aquí abajo y lo resolvemos.',
     'The shop isn’t open yet.': 'La tienda todavía no está abierta.',
     'You’ve already paid for this. It can take a minute to show up here.': 'Ya pagaste esto. Puede tardar un minuto en aparecer aquí.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Prueba de nuevo en un minuto.',
-    'Couldn’t start checkout. Try again in a minute.': 'No se pudo abrir el pago. Prueba de nuevo en un minuto.', 'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos toques. Espera un minuto y prueba de nuevo.',
+    'Couldn’t start checkout. Try again in a minute.': 'No se pudo abrir el pago. Prueba de nuevo en un minuto.', 'Couldn’t check your sign-in. Try again in a minute.': 'No pudimos comprobar tu sesión. Prueba de nuevo en un minuto.', 'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos toques. Espera un minuto y prueba de nuevo.',
     'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.': 'Tu navegador bloqueó la ventana para entrar. Permite las ventanas emergentes de este sitio y prueba de nuevo.',
     "Couldn't reach Google. Check your connection and try again.": 'No se pudo conectar con Google. Revisa tu conexión y prueba de nuevo.', "Sign-in didn't work. Please try again.": 'No se pudo entrar. Prueba de nuevo.',
     "Couldn't load sign-in. Check your connection.": 'No se pudo cargar el inicio de sesión. Revisa tu conexión.',

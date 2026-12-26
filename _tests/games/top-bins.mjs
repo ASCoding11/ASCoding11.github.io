@@ -110,7 +110,7 @@ export default {
     { name: 'the win % is the number of wins', file: KIT, find: 'Math.round(100 * o.wins / o.played)', put: 'o.wins', test: STATS },
     { name: 'the bar of today is not marked', file: KIT, find: "(k === mine ? ' class=\"me\"' : '')", put: "''", test: STATS },
     { name: 'the stats do not open at the end', find: 'setTimeout(K.openStats,1400)', put: '', test: STATS },
-    { name: 'a missed day keeps the streak', file: KIT, find: 'if (o.streak && o.last !== t && o.last !== y)', put: 'if (false)', test: MISSED },
+    { name: 'a missed day keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0; }', put: 'true ? o.streak : 0; }', test: MISSED },
     { name: 'the best streak is the last one', file: KIT, find: 'o.maxStreak = Math.max(o.maxStreak, o.streak);', put: 'o.maxStreak = o.streak;', test: MISSED },
     { name: 'the names found are not kept', find: "if(mode==='daily')K.store.set(dayKeyS(),S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },

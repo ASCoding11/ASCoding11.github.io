@@ -43,3 +43,10 @@ Helio Gracie
 Teddy Riner
 Kayla Harrison
 Morihei Ueshiba
+
+[add]
+Steven Seagal
+Conor McGregor|mcgregor
+Jon Jones
+Jean-Claude Van Damme|van damme
+Molly McCann|meatball molly

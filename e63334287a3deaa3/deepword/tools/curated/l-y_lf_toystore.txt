@@ -50,3 +50,9 @@ Lite-Brite
 Lincoln Logs
 Pogo stick
 Etch A Sketch
+
+[add]
+Stuffed animals|cuddly toys|soft toys
+Cash register|till
+Employees|shop assistant
+Shopping bags|bags

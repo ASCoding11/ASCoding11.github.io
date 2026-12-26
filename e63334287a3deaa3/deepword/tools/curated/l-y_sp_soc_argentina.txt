@@ -53,3 +53,13 @@ benjamin cremaschi
 sebastian lletget
 marcelo djalo
 jorge bava
+
+[add]
+Alexis Mac Allister|mac allister
+Lautaro Martínez|lautaro
+Lisandro Martínez|licha
+Rodrigo De Paul|de paul
+Osvaldo Ardiles|ossie ardiles
+Ricardo Villa|ricky villa
+Alfredo Di Stéfano|di stefano
+Giovani Lo Celso|lo celso

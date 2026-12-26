@@ -13,7 +13,7 @@ const CODE = 'BV1-eyJ2IjoxLCJuYW1lIjoiVGVzdCBzdGVwcyIsInRyYWNrIjoiZm9sZCIsInN0YX
 const put = (t, all) => t.page.addInitScript(all => { if (!sessionStorage.__put) { sessionStorage.__put = 1; for (const k in all) localStorage[k] = JSON.stringify(all[k]); } }, all).then(() => t.load(true));
 const near = (t, got, want, by, words) => t.check(Math.abs(got - want) <= by, `${words}: ${(+got).toFixed(2)}, and not about ${(+want).toFixed(2)}`);
 const results = t => t.needs(() => !document.querySelector('#results').hidden, 4000, 'no results at the end of the level');
-const LAST = 'a pause just after the end of a level does not lose the results', ALL = 'all six levels can be finished', PARTS = 'a pad throws you by itself, a ring only at a press, and gates change your speed, your size and which way you fall';
+const LAST = 'a pause just after the end of a level does not lose the results', ALL = 'all six levels can be finished', DISCS = 'all three gold discs of every level can be taken in one run', PARTS = 'a pad throws you by itself, a ring only at a press, and gates change your speed, your size and which way you fall';
 const BLOCKS = 'a block carries you, its side and a hole end the attempt, and the results count attempts, jumps and time', SETTINGS = 'the volumes, the delay and Reduced effects stay as you set them', LEFT = 'a best counts when you leave or restart from the pause card';
 // runs on: is the attempt still going past x?
 const over = async (t, x) => { await t.until(x => __bv.GAME.S.dead || __bv.GAME.S.x > x, 9000, x); return t.eval(() => !__bv.GAME.S.dead); };
@@ -87,6 +87,10 @@ export default {
       for (let i = 0; i < n; i++) { const [far, won] = await t.eval(i => { const { BV } = __bv, L = BV.compile(BV.LEVELS[i]), way = [80, 500].reduce((p, cap) => (p && p.ok ? p : BV.solve(L, { every: 16, cap })), null); return [way.ok ? 100 : Math.floor(way.bestX / L.endX * 100), way.ok && __bv.runFake(i, way.inputs, 60).won]; }, i); t.need(won, `level ${i + 1}: ${far < 100 ? `no way past ${far}%` : 'the way through it does not end it'}`); }
       await t.load(true); t.same(await t.eval(() => [...document.querySelectorAll('.lv .bar i')].map(e => e.style.width)), Array(n).fill('100%'), 'how far each level is on the menu');
     },
+    [DISCS]: async t => {
+      const n = await t.eval(() => __bv.BV.LEVELS.length);   // the same solver, giving up on a way as soon as it has gone past a disc without it
+      for (let i = 0; i < n; i++) { const [x, all, got] = await t.eval(i => { const { BV } = __bv, L = BV.compile(BV.LEVELS[i]), way = BV.solve(L, { every: 16, cap: 500, keys: true, prune: S => L.keys.some((k, j) => S.x > k.x + 2 && !(S.keys >> j & 1)) }), run = way.ok && __bv.runFake(i, way.inputs, 60); return [Math.round(way.bestX), L.keys.length, run && run.won ? run.keys : -1]; }, i); t.same(all, 3, `how many discs level ${i + 1} has`); t.need(got === 7, `level ${i + 1}: ${got < 0 ? `no way with every disc past ${x}` : `the way with every disc took only ${got} of 7`}`); }
+    },
     [PARTS]: async t => {
       await built(t, [['c', 0, 300, 9], ['p', 20.5, 0, 0, 1], ['p', 44.5, 0, 0, 1], ['r', 47.5, 3.4, 0], ['p', 68.5, 0, 0, 1], ['r', 71.5, 3.4, 0], ['g', 92, 's', 2], ['g', 108, 's', 1], ['g', 116, 'z', 1], ['g', 132, 'z', 0], ['g', 140, 'g', -1], ['g', 156, 'g', 1]]);
       await t.eval(() => { window.__way = []; const f = () => { const { x, y, n } = __bv.GAME.S; __way.push([x, y, n]); requestAnimationFrame(f); }; f(); }); for (const x of [6, 70.8, 118]) { await at(t, x, 'in a level with nothing to run into'); await t.key(' ', 50); } await at(t, 170, 'in a level with nothing to run into');
@@ -115,10 +119,11 @@ export default {
   },
   known: [
     { test: LEFT, has: 'in the pause card', bug: 'a best percent is lost when you press Back to levels, Restart or Practice in the pause card, or close the page, before you crash (R in play keeps it)' },
-    { test: SIDES, has: 'ends on top of it', bug: 'hit the upper half of the side of a block and you are lifted on top, up to 1.9 higher, and the attempt goes on' },
   ],
   breaks: [
-    { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: '', test: HOLE },
+    { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: 'if (s.floor) { S.y = s.y1 + hs; S.vy = 0; S.grounded = true; continue; }', test: HOLE },
+    { name: 'a hop into the side of a wall lifts you on top', find: "if (px + hs <= s.x0 && Math.min(pt, pb) > Math.max(0.25, hs)) { die(S, 'wall'); return; }   // met", put: '// met', test: SIDES },
+    { name: 'a disc over a wall too high to clear with it', find: '................\n................\n.k..............\n................\n.....#..........\n.....#..........\n..p..#', put: '................\n.k..............\n................\n.....#..........\n.....#..........\n.....#..........\n..p..#', test: DISCS },
     { name: 'rings do nothing', find: 'if (fresh && s.id !== S.lastRing', put: 'if (false && s.id !== S.lastRing', test: ALL },
     { name: 'the end of a level comes too late', find: 'if (S.x >= L.endX) S.won = 1;', put: 'if (S.x >= L.endX + 1e4) S.won = 1;', test: ALL },
     { name: 'pads do nothing', find: 'else { S.vy = s.up * k.padV; if', put: 'else { if', test: PARTS },

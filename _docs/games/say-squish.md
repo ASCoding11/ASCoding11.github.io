@@ -46,7 +46,9 @@ there were other rounds.
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
 - **Pie Fight**: the frame is the whole stage and there are five quick photos. Each trolley holds one pie: touch it to pick the pie
   up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
-  face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. Hopping into
+  face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. A blocked pie still
+  counts as a knock (`ouch` 0.4): `mend` in `net.js` only takes a shove from the host when something says there was one, and without it a friend's
+  screen showed them up to a step away from where the host had them for about a second. Hopping into
   somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
 - **Beach Ball**: two teams, a towel each (Dots on the left, Stripes on the right), one big ball and five photos. Hop into the ball to boot it at the
   other towel, or walk into it to roll it. Running into a fast one lays you flat. At the flash, everyone standing on their own towel gets 100 if the ball

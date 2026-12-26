@@ -1,4 +1,4 @@
-// POST /api/checkout  { sku, back }  with "Authorization: Bearer <Firebase ID token>" from a Google sign-in.
+// POST /api/checkout  { sku, back, lang }  with "Authorization: Bearer <Firebase ID token>" from a Google sign-in.
 // Starts a Stripe-hosted Checkout for one item and returns { url } to send the player to. The item is the active
 // Stripe price whose lookup key is the sku; back is the page to return to (on one of the site's own addresses).
 // The six emerald packs (emeralds_7 … emeralds_4000, functions/_catalog.js) are consumables: bought as often as
@@ -18,9 +18,13 @@ import { passOf } from '../_passes.js';
 // Shown on Stripe's page above the Pay button (custom_text.submit, plain text, Stripe allows up to 1,200 characters).
 // All sales are final: the site never offers a refund; a refund the owners make by hand in Stripe, or a chargeback,
 // takes the emeralds back (stripe-webhook.js). Players who need help use Payment help in the shop.
-export const FINAL_TEXT = 'All sales are final. No refunds. Need help with a payment? Use Payment help in the Back Room shop.';
+export const FINAL_TEXT = 'All sales are final. No refunds. Need help with a payment? Use Payment help in the Back Room shop. Terms: ascoding11.com/terms';
 // The same for a pass, whose buyers may not have the shop (it can be closed while a pass is on sale).
-export const PASS_TEXT = 'Paid once, not a subscription. All sales are final. No refunds. Need help with a payment? Write to us on the Contact page at ascoding11.com/contact.';
+export const PASS_TEXT = 'Paid once, not a subscription. All sales are final. No refunds. Need help with a payment? Write to us on the Contact page at ascoding11.com/contact. Terms: ascoding11.com/terms';
+// The same two for a player whose site is in Spanish (the page sends lang: 'es'); Stripe's own words follow with locale.
+// Everybody else gets Stripe's page in their browser's language, as Stripe does by itself.
+export const FINAL_TEXT_ES = 'Todas las ventas son definitivas. No hay reembolsos. ¿Problemas con un pago? Usa Ayuda con un pago en la tienda del Back Room. Términos (en inglés): ascoding11.com/terms';
+export const PASS_TEXT_ES = 'Un solo pago, no es una suscripción. Todas las ventas son definitivas. No hay reembolsos. ¿Problemas con un pago? Escríbenos en la página de contacto: ascoding11.com/contact. Términos (en inglés): ascoding11.com/terms';
 
 class Stop extends Error { constructor(more, message) { super(message); this.more = more; } }
 const owns = () => new Stop({ owned: true }, 'You already own this.');
@@ -28,7 +32,7 @@ const paidFor = () => new Stop({ reason: 'paid' }, 'You’ve already paid for th
 const expire = (env, id) => stripe(env, 'POST', 'checkout/sessions/' + id + '/expire');
 
 // The one payment page this player has for this pass or item -> its address. terms is everything the page was made with
-// (price and return page): the page still open is used again when they are the same, and closed for a new one when not.
+// (price, return page and Spanish): the page still open is used again when they are the same, and closed for a new one when not.
 // If Stripe can't say how the last page stands, this stops (the player tries again): another page could charge them twice.
 async function onePage(env, uid, sku, terms, make) {
   const now = await buying(env, uid, sku);
@@ -79,6 +83,7 @@ export async function onRequestPost({ request, env }) {
   try { back = new URL(String(body.back || '')); } catch (e) { return json({ error: 'Bad return page.' }, 400, h); }
   if (!allowedOrigin(back.origin, env)) return json({ error: 'Bad return page.' }, 400, h);
   back.hash = '';
+  const es = body.lang === 'es', locale = es ? 'es-419' : undefined;   // Latin American Spanish, like the site's
 
   const E = Object.prototype.hasOwnProperty.call(CATALOG.EMERALDS, sku) ? CATALOG.EMERALDS[sku] : null;
   if (E) {
@@ -96,7 +101,8 @@ export async function onRequestPost({ request, env }) {
         customer_email: user.email || undefined,
         metadata: { uid: user.uid, sku, kind: 'emeralds' },
         payment_intent_data: { metadata: { uid: user.uid, sku, kind: 'emeralds' } },
-        custom_text: { submit: { message: FINAL_TEXT } },
+        locale,
+        custom_text: { submit: { message: es ? FINAL_TEXT_ES : FINAL_TEXT } },
         success_url: ret('success'),
         cancel_url: ret('cancel')
       });
@@ -108,7 +114,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     let line, price = null;
-    if (pass) line = { price_data: { currency: pass.currency, unit_amount: pass.cents, product_data: { name: pass.name, description: pass.about } }, quantity: 1 };
+    if (pass) line = { price_data: { currency: pass.currency, unit_amount: pass.cents, product_data: { name: pass.name, description: es ? pass.aboutEs : pass.about } }, quantity: 1 };
     else {
       const prices = await stripe(env, 'GET', 'prices', { lookup_keys: [sku], active: 'true' });
       price = prices.data && prices.data[0];
@@ -116,7 +122,7 @@ export async function onRequestPost({ request, env }) {
       line = { price: price.id, quantity: 1 };
     }
     const ret = (k) => { const u = new URL(back); u.searchParams.set('purchase', k); u.searchParams.set('sku', sku); return u.toString(); };
-    const terms = [price ? price.id : pass.currency + pass.cents, back].join(' ');
+    const terms = [price ? price.id : pass.currency + pass.cents, back, ...(es ? ['es'] : [])].join(' ');
     const url = await onePage(env, user.uid, sku, terms, () => stripe(env, 'POST', 'checkout/sessions', {
       mode: 'payment',
       line_items: [line],
@@ -124,7 +130,8 @@ export async function onRequestPost({ request, env }) {
       customer_email: user.email || undefined,
       metadata: { uid: user.uid, sku },
       payment_intent_data: { metadata: { uid: user.uid, sku } },
-      custom_text: { submit: { message: pass ? PASS_TEXT : FINAL_TEXT } },
+      locale,
+      custom_text: { submit: { message: pass ? (es ? PASS_TEXT_ES : PASS_TEXT) : es ? FINAL_TEXT_ES : FINAL_TEXT } },
       success_url: ret('success'),
       cancel_url: ret('cancel')
     }));
