@@ -1,0 +1,81 @@
+// node tests/bots-check.js
+// Loads the pure BOT CHOICES block out of index.html and checks each rule on its own.
+const fs=require('fs'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const m=src.match(/\/\/ \[BOT CHOICES\n([\s\S]*?)\/\/ BOT CHOICES\]/);
+if(!m)throw new Error('BOT CHOICES block not found');
+const SB=new Function(m[1]+'return SB')();
+let fails=0,n=0;const ok=(name,c)=>{n++;if(!c){fails++;console.log('FAIL',name)}};
+
+// ---- what it notices
+const o=x=>Object.assign({d:30,cos:1,clear:true,armed:true,hit:false,shot:false,noise:false},x);
+ok('sees an enemy in front',SB.sense(o())==='seen');
+ok('not one behind it',SB.sense(o({cos:-1}))===null);
+ok('front is 120 degrees wide',SB.sense(o({cos:.55}))==='seen'&&SB.sense(o({cos:.45}))===null);
+ok('all round when very close',SB.sense(o({d:5,cos:-1}))==='seen');
+ok('not through a wall',SB.sense(o({clear:false}))===null);
+ok('70 m with a gun, 12 m without',SB.sense(o({d:71}))===null&&SB.sense(o({armed:false,d:13}))===null&&SB.sense(o({armed:false,d:11}))==='seen');
+ok('hears a shot within 60 m',SB.sense(o({clear:false,shot:true,d:59}))==='heard'&&SB.sense(o({clear:false,shot:true,d:61}))===null);
+ok('hears running or building within 15 m',SB.sense(o({clear:false,noise:true,d:14}))==='heard'&&SB.sense(o({clear:false,noise:true,d:16}))===null);
+ok('feels a hit',SB.sense(o({clear:false,cos:-1,hit:true}))==='felt');
+
+// ---- memory never holds where a hidden enemy is now
+const rnd=()=>.9,mem=new Map();
+SB.note(mem,'a','seen',{x:10,y:0,z:10},20,0,rnd);
+const hidden={get x(){throw new Error('read')},get y(){throw new Error('read')},get z(){throw new Error('read')}};
+let threw=false;try{SB.note(mem,'a',null,hidden,50,3,rnd)}catch(e){threw=true}
+ok('nothing noticed: its position is not even read',!threw);
+ok('the spot stays where it was last seen',mem.get('a').x===10&&mem.get('a').z===10&&mem.get('a').t===0);
+const c0=SB.choose({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:SB.spot(mem,new Map(),null,0,0),down:null,canHeal:false,retreats:0});
+ok('it goes to that spot',c0.act==='search'&&c0.spot.x===10&&c0.spot.z===10);
+SB.note(mem,'b','heard',{x:40,y:0,z:0},40,0,rnd);
+ok('a sound gives a rough spot',mem.get('b').x!==40&&Math.abs(mem.get('b').x-40)<=6&&!mem.get('b').seen);
+SB.note(mem,'c','heard',{x:5,y:0,z:0},2,0,rnd);ok('rougher far off than near',Math.abs(mem.get('c').x-5)<Math.abs(mem.get('b').x-40));
+SB.note(mem,'a','heard',{x:12,y:0,z:10},5,1,rnd);ok('a fresh sighting beats a sound',mem.get('a').x===10);
+SB.forget(mem,7.9);ok('still remembered before 8 s',mem.has('a'));
+SB.forget(mem,8.1);ok('forgotten after 8 s',!mem.has('a'));
+
+// ---- a team-mate's news
+const mine=new Map(),mate=new Map([['e',{id:'e',x:1,y:0,z:2,t:5,kind:'seen',seen:true}]]);
+SB.share(mine,mate,6);ok('a mate shares what it saw',mine.get('e')&&mine.get('e').x===1&&mine.get('e').seen);
+const old=new Map();SB.share(old,mate,20);ok('stale news is not passed on',!old.size);
+
+// ---- picking a target
+const t=(id,x)=>Object.assign({id,d:30,dn:false,weak:false,hitUs:false,mateOn:false,crowd:false,through:false},x);
+const pick=(l,cur)=>SB.pick(l,cur).id;
+ok('nearer',pick([t('a'),t('b',{d:20})])==='b');
+ok('the one that hit us',pick([t('a',{d:22}),t('b',{hitUs:true})])==='b');
+ok('the visibly weak one',pick([t('a',{d:24}),t('b',{weak:true})])==='b');
+ok('the one a mate is on',pick([t('a',{d:25}),t('b',{mateOn:true})])==='b');
+ok('keeps its target on a near tie',pick([t('a',{d:27}),t('b')],'b')==='b');
+ok('a third bot looks elsewhere',pick([t('a',{d:15,crowd:true}),t('b')])==='b');
+ok('but still fights a lone crowded one',pick([t('a',{crowd:true})])==='a');
+ok('leaves the downed while someone stands',pick([t('a',{d:5,dn:true,weak:true}),t('b',{d:50})])==='b');
+ok('takes the downed when nobody stands',pick([t('a',{dn:true})])==='a');
+const sm=new Map([['h',{id:'h',x:5,z:0,seen:false}],['s',{id:'s',x:40,z:0,seen:true}]]);
+ok('looks for one it saw before one it heard',SB.spot(sm,new Map(),null,0,0).id==='s');
+ok('only goes so far when told to',SB.spot(sm,new Map(),null,0,0,null,.01)===null);
+sm.get('s').done=true;ok('gives up a spot once looked at',SB.spot(sm,new Map(),null,0,0).id==='h');
+
+// ---- what to do
+const v=x=>Object.assign({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:null,down:null,unseen:null,canHeal:false,retreats:0,retreating:false},x);
+const act=x=>SB.choose(v(x)).act,foe={id:'a',d:30,weak:false},seenSpot={x:1,z:1,seen:true},heard={x:1,z:1,seen:false};
+ok('storm first',act({storm:true,foe,hp:10,canHeal:true,hit:true})==='storm');
+ok('breaks away when hurt and losing',act({foe,hp:30,canHeal:true,hit:true})==='retreat');
+ok('fights on with nothing to heal with',act({foe,hp:30,hit:true})==='fight');
+ok('fights on against a weak enemy',act({foe:{id:'a',d:30,weak:true},hp:30,canHeal:true,hit:true})==='fight');
+ok('fights on close up',act({foe:{id:'a',d:7,weak:false},hp:30,canHeal:true,hit:true})==='fight');
+ok('at most two retreats a fight',act({foe,hp:30,canHeal:true,hit:true,retreats:2})==='fight');
+ok('stays away until patched up',act({hp:60,canHeal:true,retreating:true,retreats:1})==='retreat');
+ok('then comes back',act({hp:90,canHeal:true,retreating:true,retreats:1,foe})==='fight');
+ok('turns on a shooter it cannot see',act({hit:true,unseen:heard})==='threat');
+ok('picks a mate up',act({down:{watched:false},foe})==='revive');
+ok('clears the enemy by the mate first',act({down:{watched:true},foe})==='fight');
+ok('fights who it sees',SB.choose(v({foe})).target==='a');
+ok('searches where it last saw them',act({spot:seenSpot,hp:30})==='search');
+ok('goes to look at a sound when healthy',act({spot:heard})==='heard');
+ok('leaves a sound alone when hurt',act({spot:heard,hp:50})==='go');
+ok('or with no gun',act({spot:heard,armed:false})==='go'&&act({spot:seenSpot,armed:false})==='go');
+ok('otherwise goes about its business',act({})==='go');
+
+console.log(fails?fails+' of '+n+' failed':'all '+n+' checks passed');process.exit(fails?1:0);
