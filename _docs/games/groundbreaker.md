@@ -126,6 +126,12 @@ why) before changing it.
   and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
   on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
+- **The Tally never freeze between blows** (December 2026; `own` and `pair` in `js/foe.js`, `collectorFly2` and the like in
+  `js/poses.js`): each kind has two poses for flying at you, hanging in the air and standing in the street, and drifts between
+  them. Back, left arm, right arm and legs each drift on a clock of their own, so there is no moment when all of him is still.
+  On the street the weight goes from one foot to the other: the hips move and the legs are worked out so the feet stay put.
+  Only how it looks: speed, aim and blows are the same. `tests/foes.js` fails if one shape is held for longer than .6 s flying
+  or .9 s waiting, or if a foot slides more than 3 cm.
 - **Walls count for the Tally too** (December 2026; `look`, `route`, `follow` in `js/foe.js`): five times a second a foe who is
   coming at you checks whether he can see you. If not, he finds the shortest way to somewhere he can (round a corner, level
   with you, or up over the roofs) and goes there. He starts no blow until he sees you, and a palm, a stamp or the pulling line
