@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.237.1', title: 'Handwriting Typewriter: far better at reading photos of your writing', kind: 'fix',
+     items: [
+      'A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.',
+      'Photograph a page of notes written in separate letters and it types out what it says, ready for you to correct.',
+      'Letters it isn\'t sure about show in red and stay out of your set until you fix them.',
+      'It all happens on your device, so your photo is never sent anywhere.']},
     {date: '2026-12-25', version: '2.237', title: 'Blitzline: lifelike players', kind: 'feature',
      cover: 'Lifelike players', tags: ['Blitzline'], items: [
       'All twenty-two on the field are now real-looking athletes, with faces behind the masks and proper hands.',
