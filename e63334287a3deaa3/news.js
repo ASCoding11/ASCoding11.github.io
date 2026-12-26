@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240.6', title: 'Leaf Sweep: a proper arm', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.',
+      'Every Locker outfit bends with it.']},
     {date: '2026-12-26', version: '2.240.5', title: 'Lokop: computer players that hit back', kind: 'fix',
      tags: ['Lokop'], items: [
       'Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.',

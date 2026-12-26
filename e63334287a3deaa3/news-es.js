@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: a proper arm": "Leaf Sweep: un brazo de verdad",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.": "Ahora tu brazo se dobla por el codo y la muñeca al coger hojas, en vez de salir recto como un tubo.",
+    "Every Locker outfit bends with it.": "Todos los trajes del Vestuario se doblan con él.",
     "Lokop: computer players that hit back": "Lokop: bots que devuelven el golpe",
     "Lokop": "Lokop",
     "Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.": "Los bots de Normal y Difícil ahora castigan tus golpes fallados, se cubren más y eligen cuándo correr y cuándo pelear.",
