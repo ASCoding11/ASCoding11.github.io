@@ -49,7 +49,7 @@
 
   // ------------------------------------------------------------------ the footbridge of Independence Plaza over Harrison Street: a deck of concrete and brick on four pairs of posts, cars and people go under it
   S('mBrgC', { kind: 0, tex: 'concrete', wall: '#8f8a80', rough: 0.95, grit: 0.8 }); S('mBrgB', { kind: 0, tex: 'brick', wall: '#7d5a48', rough: 0.95, bw: 0.22, grit: 0.7 });
-  S('mBrgH', { kind: 0, tex: 'stucco', wall: '#3c4d2a', rough: 1, grit: 1 });
+  S('mBrgH', { leaf: 1, kind: 0, tex: 'stucco', wall: '#3c4d2a', rough: 1, grit: 1 });
   L.add('harrisonBridge', { local: true, x: 189.4, z: 4842.9, near: 90, high: 7, cut: [[189.4, 4842.9, 1.5]], shell: function (k) {
     var yaw = 0.3395, w = 9.5, d = 30.3, u = 4.95, t = 5.85; k.at(189.4, 4842.9, yaw); k.box(0, 0, w, d, u, t, 'mBrgC', PU); k.solid2(0, 0, w / 2, d / 2, u, t);
     [-1, 1].forEach(function (s) { k.box(s * (w / 2 - 0.15), 0, 0.3, d, t, t + 1.15, 'mBrgB', P0); k.box(s * (w / 2 - 0.15), 0, 0.44, d, t + 1.15, t + 1.3, 'mBrgC', PU); k.solid2(s * (w / 2 - 0.15), 0, 0.15, d / 2, t, t + 1.3);

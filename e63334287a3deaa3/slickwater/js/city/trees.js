@@ -217,8 +217,8 @@
   F.NOT = new Proxy({}, { get: function (t, k) { return place(k); }, has: function (t, k) { return !!place(k); }, set: function (t, k, v) { place(k, !!v); return true; }, deleteProperty: function (t, k) { place(k, false); return true; } });
   F.no = function (x, z) { if (bit(Math.round(x), Math.round(z))) return true; return !!(RP.Props && RP.Props.lane && RP.Props.lane(x, z)); };   // (nor in a lane)
   // wide: how far its leaves reach from the middle, where that is known (the real trees: tools/city/treesbin.py)
-  F.addTree = function (set, kind, x, y, z, yaw, H, dark, wood, wide) {
-    if (F.no(x, z)) return; var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1), sw = wide ? clamp(wide / ((K.w + K.cr * 0.35) * (m === kind ? 1 : 0.5)), s * 0.62, s * 1.6) : s * (1 + (hh(x, z, 3) - 0.5) * 0.12); return set.add(m + (wood || ''), x, y, z, yaw, sw, s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
+  F.addTree = function (set, kind, x, y, z, yaw, H, dark, wood, wide, sure) {   // sure: whoever asks knows that nothing is in its way
+    if (!sure && F.no(x, z)) return; var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1), sw = wide ? clamp(wide / ((K.w + K.cr * 0.35) * (m === kind ? 1 : 0.5)), s * 0.62, s * 1.6) : s * (1 + (hh(x, z, 3) - 0.5) * 0.12); return set.add(m + (wood || ''), x, y, z, yaw, sw, s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
   };
   // a tree in the way of something you use, a step aside: by its place in whole metres
   var NUDGE = { '24,3420': [1.5, -2], '24,3419': [1.5, -2] };   // (the fire ladder of the houses on Bleecker Street, landmarks' rows516)

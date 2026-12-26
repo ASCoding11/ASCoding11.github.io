@@ -29,6 +29,9 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   now (`trips` in `Game.go`). `tests/pockets-check.js`.
 - **The cars in the pound, Bastion's yard and back yards are the city's own** (`Lot.car` in `js/sets/kit.js` hands them to `RP.Parked.stand`): the same shapes as at the kerb, and you can take, push and shoot them. The crude
   ones built in `js/sets/models.js` are gone but for the tow lorry, the boat and the cart. The first thing a new player sees is that pound. The city's trees are kept out of it (`clear` in `js/sets/pound.js`).
+- **Hedges, bushes and trees that belong to a building have leaves.** 2,400 hedges, 650 bushes and 60 trees on about 600 buildings were plain green boxes and lumps. `k.box`, `k.shrub`, `V.slab` and a closed `k.lathe` in a look
+  with `leaf: 1` now plant the streets' own hedge and bushes instead, `k.tree(kind, x, y, z, height)` a real tree, both with the building's close work and gone with it (`K.leaves` and `plant` in `js/city/landmarks.js`).
+  The inside of a clipped hedge shone pale between its leaves, on Park Avenue too: it is bark to the shader now (`js/city/medians.js`). Still lumps: the terraces high up on the Spiral, the court of VIA 57, Liberty Island (all only seen from far off).
 - **The title of a job** goes under the goal's plate and not over the map in low windows (`under` in `js/hud.js`, `tests/title-check.js`). **Guards** have a heavier walk of their own.
 - **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.

@@ -79,7 +79,7 @@
 
   // ------------------------------------------------------------------ small pieces, in the front's frame
   V.slab = function (k, x0, x1, y0, y1, z1, s, o) {   // from the wall (or o.z0) out to z1: its face, its two ends, its top and (o.under) its underside
-    o = o || {}; var z0 = o.z0 || 0, p = { plain: true }; k.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], s, o.win ? { u: 0 } : p);
+    o = o || {}; var z0 = o.z0 || 0, p = { plain: true }; if (k.hedge(x0 / 2 + x1 / 2, z0 / 2 + z1 / 2, x1 - x0, z1 - z0, y0, y1, s)) return k; k.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], s, o.win ? { u: 0 } : p);
     if (!o.noEnds) { k.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], s, p); k.quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], s, p); }
     if (o.top !== false) k.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], s, p); if (o.under) k.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], s, p); return k;
   };

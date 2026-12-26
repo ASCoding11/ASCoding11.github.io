@@ -31,7 +31,7 @@
         }); k.at();
       } });
   }
-  S('lnLeaf', { kind: 0, tex: 'stucco', wall: '#4c6336', rough: 1, grit: 1 });
+  S('lnLeaf', { leaf: 1, kind: 0, tex: 'stucco', wall: '#4c6336', rough: 1, grit: 1 });
   // Sixth Avenue, the whole block front between 22nd and 23rd: brick over a pale two-floor base of shops, a taller wing along 23rd Street
   newer('sixthBlock', { x: 331.4, z: 1788.2, base: 'lnPale', bay: 9.6, every: 3, name: 'THE CARDIGAN', door: 11.5, shops: ['TILE & ERROR', 'OAT CUISINE', 'LAMP CHOPS', 'SOCK EXCHANGE', 'THE DAILY GRIND', 'PEDAL TO THE METTLE', 'PILLOW TALK', 'WOK THIS WAY'], high: 40, parts: [
     [[343.4, 1809, 343.4, 1828.7, 288.3, 1828.7, 288.3, 1768.4, 311.3, 1768.4, 311.3, 1788.6, 305.2, 1788.6, 305.2, 1809], 0, 31.9, [north(288.3, 311.3, 1768.4), west(1768.4, 1828.7, 288.3), south(288.3, 343.4, 1828.7)], 'lnBr', 8],

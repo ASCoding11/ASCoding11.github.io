@@ -29,6 +29,8 @@
  *   k.arch(u, v, w, h, n)             an arched opening for face(): middle, foot, width, height to the springing
  *   k.poly(points, style, o)          a flat piece in space (o.n: the way it faces) · k.quad(a, b, c, d, style, o)
  *   k.at(x, z, yaw, y)                from here on x and z are measured from there (+z is its front); k.at() ends it
+ *   k.leaves(x, z, w, d, y0, y1, yaw)   leaves all over a clipped hedge of this size, close by (box, shrub, a lathe that closes at its top and the village kit's slab do it by themselves for a style with leaf: 1)
+ *   k.tree(kind, x, y, z, height, wide)   one of the City's own trees (trees.js: plane locust pear oak ginkgo cherry elm), close by; wide: how far its leaves reach
  *   k.flood = [colour, at the foot, at the top, y0, y1]     the floodlights at night on what follows (null: none)
  *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into (in the world's x and z, whatever k.at says; in a shell or a detail)
  */
@@ -53,7 +55,7 @@
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
   L.style = function (name, o, from) {
-    var f = here(), W = scope(f), was = W[name], s = Object.create(D), b = from ? W[from] : D, k, v; s.file = f; for (k in D) { v = o[k] == null ? b[k] : o[k]; if (v !== D[k]) s[k] = v; } s.top = o.top ? 1 : 0;   // (12,000 looks: each keeps only what is its own, or they take 11 MB)
+    var f = here(), W = scope(f), was = W[name], s = Object.create(D), b = from ? W[from] : D, k, v; s.file = f; for (k in D) { v = o[k] == null ? b[k] : o[k]; if (v !== D[k]) s[k] = v; } s.top = o.top ? 1 : 0; if (o.leaf || b.leaf) s.leaf = 1;   // (12,000 looks: each keeps only what is its own, or they take 11 MB)
    
     if (was && (!f || was.file === f)) { if (from !== name) { L.same.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
@@ -139,9 +141,33 @@
   };
   K.rect = function (x0, z0, x1, z1) { return [x0, z0, x1, z0, x1, z1, x0, z1]; };
   K.box = function (x, z, w, d, y0, y1, s, o) {
+    if (this.hedge(x, z, w, d, y0, y1, s, o && o.yaw)) return this;
     o = Object.assign({ e: 0.2 }, o || {}); var c = Math.cos(o.yaw || 0), q = Math.sin(o.yaw || 0), P = [[-w, -d], [w, -d], [w, d], [-w, d]].reduce(function (a, p) { a.push(x + (p[0] * c + p[1] * q) / 2, z + (-p[0] * q + p[1] * c) / 2); return a; }, []);
     if (o.top === undefined) o.top = s; this.prism(P, y0, y1, s, o); if (o.under) this.cap(P, y0, s, { down: true }); return this;
   };
+  // where leaves go: [x, z, long, short, foot, top, yaw, round, how far beyond that], in the world's metres; planted once the close work of the house stands
+  K.leaves = function (x, z, w, d, y0, y1, yaw, round) {
+    if (!this.green || y1 - y0 < 0.15 || Math.min(Math.abs(w), Math.abs(d)) < 0.25) return false; var m = this.m, t = yaw || 0, a, b; if (m) { a = x * m[2] + z * m[3]; b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y0 += m[4]; y1 += m[4]; t += Math.atan2(m[3], m[2]); }
+    w = Math.abs(w); d = Math.abs(d); this.green.push([x, z, Math.max(w, d), Math.min(w, d), y0, y1, w >= d ? t : t + Math.PI / 2, round, this.take ? 0.16 : 0.04]); return true;
+  };
+  // true: a hedge with leaves of its own, so whoever asks has nothing to build (a shell builds its box all the same, that is what is seen from afar)
+  K.hedge = function (x, z, w, d, y0, y1, s, yaw) { return !!(this.green && this.own[s] && this.own[s].leaf) && this.leaves(x, z, w, d, y0, y1, yaw) && !this.take; };
+  K.tree = function (kind, x, y, z, H, wide) { if (!this.green) return this; var m = this.m, a, b; if (m) { a = x * m[2] + z * m[3]; b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; } this.green.push([x, z, H, wide || 0, y, y + H, 0, kind, 0]); return this; };
+  // (clipped hedge comes in pieces of 1.2 by 0.5 by 0.6 m, medians.js: as many side by side, end to end and one on the other as it takes, bigger ones for a whole bed)
+  function plant(o, G) {
+    var Q = RP.Pool; if (!Q || !Q.set || !Q.id || Q.id.hedge == null || !G.length) return; var S = Q.set();
+    G.forEach(function (g) {
+      var h = g[5] - g[4] + 0.03, c = Math.cos(g[6]), q = Math.sin(g[6]), e = Math.abs(Math.sin(g[0] * 12.9 + g[1] * 78.2) * 43758.5) % 1, r = g[2] / 2 * (g[8] > 0.1 ? 1.18 : 1), t; if (typeof g[7] === 'string') { RP.Flora.addTree(S, g[7], g[0], g[4], g[1], e * 6.3, g[2], 1, '', g[3], true); return; }
+      if (g[7]) { if (r >= 0.7) { S.add('bush', g[0], g[4], g[1], e * 6.3, r / 1.1, h / 1.6); return; } t = Math.max(1, Math.round(h / (2.6 * r))); for (var u = 0; u < t; u++) S.add('box', g[0], g[4] + u * h / t * 0.94, g[1], e * 6.3 + u * 2, r / 0.43 * (1 - 0.5 * u / t), h / t / 0.84); return; }   // (a tall slim one: a few on top of each other, each a little smaller)
+      var L = g[2] + g[8], D = g[3] + g[8], s = Math.max(0.5, Math.min(2, D / Math.max(1, Math.round(D / 0.55)) / 0.5)); while (L * D / (0.6 * s * s) > 90) s *= 1.15; s = Math.min(s, L / 1.2);
+      var n = Math.max(1, Math.ceil(L / (1.2 * s) - 0.05)), w = Math.max(1, Math.round(D / (0.5 * s))), m = Math.max(1, Math.round(h / (0.75 * s))), i, j, k, x, z;
+      for (k = 0; k < m; k++) for (j = 0; j < w; j++) for (i = 0; i < n; i++) {
+        if (k < m - 1 && i && j && i < n - 1 && j < w - 1) continue; e = (e * 7.13 + 0.37) % 1; x = n > 1 ? (i / (n - 1) - 0.5) * (L - 1.2 * s) : 0; z = w > 1 ? (j / (w - 1) - 0.5) * (D - 0.5 * s) : 0;
+        S.add('hedge', g[0] + x * c + z * q, g[4] + k * h / m, g[1] - x * q + z * c, g[6] + (e < 0.5 ? Math.PI : 0), s, h / m / 0.6, Q.tint(0.92 + e * 0.16, 0.94 + e * 0.12, 0.92));
+      }
+    });
+    if (S.n) { Q.put('hedges ' + o.id, S); o.leafy = true; }
+  }
   function tri2(P, holes) {
     var c = [], h = [], i; for (i = 0; i < P.length; i += 2) c.push(new T.Vector2(P[i], P[i + 1])); (holes || []).forEach(function (q) { var a = []; for (var j = 0; j < q.length; j += 2) a.push(new T.Vector2(q[j], q[j + 1])); h.push(a); });
     return T.ShapeUtils.triangulateShape(c, h);
@@ -199,6 +225,7 @@
   };
   K.lathe = function (x, z, prof, n, s, o) {
     o = o || {}; var i, j, a0 = o.a0 || 0, a1 = o.a1 == null ? a0 + Math.PI * 2 : o.a1, sq = o.sq || 1, tw = o.turn || 0; if (typeof n !== 'number') n = 12; var v = 0, plain = o.win ? 0 : 1, R0 = o.ru || Math.max.apply(null, prof.map(function (p) { return p[0]; }));
+    if (this.green && this.own[s] && this.own[s].leaf && R0 >= 0.2 && prof[prof.length - 1][0] < R0 / 2 && this.leaves(x, z, R0 * 2, R0 * 2, prof[0][1], prof[prof.length - 1][1], 0, true) && !this.take) return this;
     for (j = 0; j + 1 < prof.length; j++) {
       var A = prof[j], B = prof[j + 1], h = Math.hypot(B[0] - A[0], B[1] - A[1]); if (h < 1e-4) continue; var nr = (B[1] - A[1]) / h, ny = -(B[0] - A[0]) / h, uw = o.win ? o.win : R0 * (a1 - a0);
       for (i = 0; i < n; i++) {
@@ -214,6 +241,7 @@
   };
   // a clipped bush: its foot at y, r metres round, h high, soft all over and a little uneven (n sides: 9 n triangles)
   K.shrub = function (x, z, y, r, h, s, n) {
+    if (this.green && this.own[s || 'hedge'].leaf && this.leaves(x, z, r * 2, r * 2, y, y + h, 0, true) && !this.take) { r *= 0.84; h *= 0.9; }   // (the heart of it: from farther off than its leaves are drawn there is still a bush)
     n = n || 10; var P = [[0.3, 0, -0.6], [0.82, 0.14, -0.45], [1, 0.4, 0], [0.93, 0.66, 0.4], [0.62, 0.9, 0.8], [0, 1, 1]], m = P.length, b = this.n, d = x * 7.3 + z * 3.1, i, j, a, w, e, k;
     for (j = 0; j < m; j++) for (i = 0; i <= n; i++) {
       a = i / n * Math.PI * 2; w = P[j][0] * r * (1 + 0.07 * Math.sin(a * 3 + d + j * 1.9) + 0.05 * Math.sin(a * 5 - d * 2 + j)); e = Math.sqrt(1 - P[j][2] * P[j][2]);
@@ -478,8 +506,8 @@
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
   function number(o, k) { if (o.detail && o.i === MAXN - 1) { if (free.length) o.i = k.i = free.pop(); else if (!L.full) { L.full = true; console.error('landmarks: no numbers left, ' + o.id); } } }
   function shell(k, o, j) {
-    var n = k.X.length; o.i = k.i = MAXN - 1; k.take = function () { number(o, k); }; k.lm = o; k.own = scope(o.file); k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
-    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = null; o.tris = (k.X.length - n) / 3; o.on = true; if (!(o.hot >= 0)) { o.hot = 2; ring[2].push(o); }
+    var n = k.X.length; o.i = k.i = MAXN - 1; k.take = function () { number(o, k); }; k.lm = o; k.own = scope(o.file); k.solids = o.boxes = []; k.green = o.green = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
+    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = k.green = null; if (!o.green.length) o.green = null; o.tris = (k.X.length - n) / 3; o.on = true; if (!(o.hot >= 0)) { o.hot = 2; ring[2].push(o); }
   }
   // what is solid, by squares of 128 m
   function cells(list) {
@@ -487,7 +515,7 @@
   }
   function drop(m) { var h = m.userData.thin; if (h) { thins.splice(thins.indexOf(h), 1); h.near.dispose(); h.list.forEach(function (o) { if (o.home === h) o.home = null; }); }   // (what still points at it keeps all its lists in memory)
     L.root.remove(m); m.geometry.dispose(); }
-  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; o.bare = false; }   // a detail, and what was solid in it
+  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.leafy) { RP.Pool.drop('hedges ' + o.id); o.leafy = false; } if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; o.bare = false; }   // a detail, and what was solid in it
   // What one part has made by hand no other part's list makes again (o.rows: the list a group is made from, one line for each of its cuts and details); between two lists the first wins
   function once() {
     var H = {}, W = {}, out = function (r) { return r[3] && r[3].length > 5 && typeof r[3][0] === 'number' ? r[3] : null; }, q = function (x, z) { return Math.floor(x / 8) + ',' + Math.floor(z / 8); };
@@ -534,7 +562,7 @@
   function close(o) { return R.qname === 'low' ? o.near * 0.6 : o.near; }   // metres from which its close work is there (on Low nearer: fewer to build and to draw)
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) { job.k.free(); job = null; }
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.hit = o.cityRoofs = o.tops = o.low = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.hit = o.green = o.cityRoofs = o.tops = o.low = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
@@ -548,7 +576,7 @@
       if (k.n) { if (!job.steps) job.steps = k.made(['position', 'index']); var made = job.steps.next(); if (!made.done) return; q.mesh = mesh(k, false, false, made.value); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; k.free(); job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.bare = true;   /* (nothing to see of it, only solid: until its square goes) */ near(o.i, true); o.dtris = k.X.length / 3; k.free(); job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.bare = true;   /* (nothing to see of it, only solid: until its square goes) */ near(o.i, true); o.dtris = k.X.length / 3; plant(o, k.green.concat(o.green || [])); k.free(); job = null;
   }
   // the landmarks whose own middle lies within r of a place (for whoever asks often: there are thousands)
   var grid = null, nGrid = -1;
@@ -581,13 +609,13 @@
     if (!all) for (var c2 = 2; c2 >= 0; c2--) for (var each = [16, 4, 1][c2], l = ring[c2], i = l.length - 1 - (turn & each - 1); i >= 0; i -= each) if (o = l[i]) { if (o.on) look(o); rate(o); }
     for (i = 0, e = far || L.now ? 99 : 2; i < thins.length && e; i++) if (thins[i].dirty) { compose(thins[i]); e--; }
     if (!job && sq && (!best || sd < 400)) job = { q: sq, k: new Kit(null, 0), n: 0 };   // (what you stand before comes before whole squares far away)
-    if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
+    if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; job.k.green = []; }
     if (job) { RP.sys.bit('houses', build, 1); if (!job && L.now && ++now < 40) L.frame(); else now = 0; } else now = 0;   // (L.now: all of them at once, for pictures and behind the dark picture)
   };
-  // builds one by itself and throws it away: { shell, detail: triangles, top: metres, box: [x0, z0, x1, z1] of the shell, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
+  // builds one by itself and throws it away: { shell, detail: triangles, top: metres, box: [x0, z0, x1, z1] of the shell, ms: the slowest piece, error, green: its hedges }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {
-    var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
-      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j < k.n * 3; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
+    var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null, green: [] }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
+      k = new Kit(o, 0); k.green = r.green; F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids; else { r.top = 0; r.box = [1e9, 1e9, -1e9, -1e9]; for (var j = 0; j < k.n * 3; j += 3) { r.top = Math.max(r.top, k.P[j + 1]); r.box = [Math.min(r.box[0], k.P[j]), Math.min(r.box[1], k.P[j + 2]), Math.max(r.box[2], k.P[j]), Math.max(r.box[3], k.P[j + 2])]; } }
       for (var i = 0; i < k.n * 3; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };
