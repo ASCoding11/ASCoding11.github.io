@@ -25,17 +25,19 @@
        match is won or lost by the people in it. `worth`: what such a bot counts for beside a person; the other side's aim comes down by as much as
        the people's side is short of people (lvOf), so four friends meet the full level and one with three bots beside him has as fair a fight. Close up (from `close[1]` metres,
        wholly at `close[0]`) that is given back against a person, not against his bots: a man a few steps away is always dangerous. */
-    level: [{ hit: 0.55, duel: 0.94, hold: 1.05, react: 1.5, slow: 0.3, gaze: [6, 11, 1.2, 2.0], alone: true }, { hit: 0.6, duel: 0.95, hold: 0.97, react: 1.4 }, { hit: 0.63, duel: 1.28, hold: 1.03, react: 1.3, pairs: true, back: 25, cover: { hp: 55, r: 11, t: [4, 7.5] } }],
+    level: [{ hit: 0.55, duel: 0.94, hold: 1.05, react: 1.5, slow: 0.3, gaze: [6, 11, 1.2, 2.0], alone: true }, { hit: 0.6, duel: 0.95, hold: 0.97, react: 1.4, duck: [1.7, 2.3] }, { hit: 0.63, duel: 1.28, hold: 1.03, react: 1.3, pairs: true, back: 25, duck: [1.3, 1.9], cover: { hp: 55, r: 11, t: [4, 7.5] } }],
     /* what they DO on a level, so that it shows in Strongpoints and one against one too (aim alone didn't carry it). Easy: `slow` more seconds before the
        first round at somebody; every gaze[0..1] seconds of walking they stop and look round for gaze[2..3], unless they are on their way to take a strongpoint; `alone`, never two of them go for
        the same strongpoint while they hold one. Hard: `pairs`, they go for a place in twos; `back`, for this many seconds they come back for one they lost;
        `cover`, hurt below hp they get behind something within r metres for t seconds, and come out again. `duel`: their aim one against one, times this (nobody else is
        there to make the difference, so the levels lie further apart; two against two half of it); `hold`: the same for Strongpoints. `dark`: the same in
        Team Deathmatch at the hamlet on every level: the fights there are further apart, where the player hits less than they do.
+       `duck`: the seconds before he runs from a grenade of the other side's (not set: he never does); how near he has to be, TB.nade below.
        `few`: small teams. Two and three a side with bots beside you, where the other side's aim came down too little (one man short is a bigger share of a small team),
        and one against one: times this, in Team Deathmatch and in Strongpoints. `crowd`: with `n` of his side on a person already, and nearer than he is, a man looks at that person as if
        `look` times as far off, so he takes somebody else in sight, and rests `rest` times as long between bursts if there is nobody; not from within `near` metres. */
     mate: { hit: 0.225, react: 1.6 }, worth: 0.195, few: { 1: [1, 0.65], 2: [0.82, 0.8], 3: [0.9, 0.93] }, crowd: { n: 2, near: 9, look: 1.8, rest: 2.5 }, dark: 0.93, close: [5, 12], away: 25, lonely: 30,
+    nade: { see: 6.5, hear: 5, in: 6, out: 7 },      // metres from a live grenade: he sees it, hears it bounce, runs from it (`in`: as far as it hurts), and once running, clear only from `out`
     far: [35, 8],                   // from this many metres their aim falls off faster (to about a third every so many metres more), and they come closer instead of shooting it out
     regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
   };
@@ -63,7 +65,7 @@
     return L;
   }
   const make = (i, tm) => ({ i: i, uid: 'b' + i, tm: tm, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, hp: 100, up: false, low: false, sp: 0, gun: i % 4 === 1 ? 1 : 0, sn: 0, ex: 0, ey: 0, ez: 0, life: 0, k: 0, d: 0,
-    backT: R() * 1.5, safeT: 0, hurtT: 9, foe: '', seeT: 0, wait: 0, shots: 0, fireT: 0, lookT: R() * 0.4, path: null, pathT: 0, side: 1, sideT: 0, goal: -1, hideT: 0, hid: 0, gazeT: 3 + R() * 5, stuck: 0, seenX: 0, seenZ: 0, seenT: -99, aimT: 0 });
+    nades: [], to: '', backT: R() * 1.5, safeT: 0, hurtT: 9, foe: '', seeT: 0, wait: 0, shots: 0, fireT: 0, lookT: R() * 0.4, path: null, pathT: 0, side: 1, sideT: 0, goal: -1, hideT: 0, hid: 0, gazeT: 3 + R() * 5, stuck: 0, seenX: 0, seenZ: 0, seenT: -99, aimT: 0 });
 
   /* who should be here: each side's bots, by their number. A judge who has just taken over begins from what the room last said of them. */
   function roster() {
@@ -73,7 +75,7 @@
       const b = make(i, t), o = X.bots.get(b.uid), s = o && o.snaps[o.snaps.length - 1];
       if (s) { b.x = s.x; b.y = s.y; b.z = s.z; b.yaw = s.h; b.up = !!(o.f & 16); b.hp = o.hp || 100; b.life = o.life; b.sn = Math.max(0, o.sn); b.k = o.k; b.d = o.d; b.backT = b.up ? 0 : 3; } B.list.push(b); }
   }
-  function comeIn(b, L) { const p = X.spawnAt(b.tm, L.filter((m) => m.up && m.tm !== b.tm)); b.x = p.x; b.z = p.z; b.y = 0; b.yaw = p.yaw; b.pitch = 0; b.hp = 100; b.up = true; b.life++; b.safeT = X.TV.protect; b.path = null; b.pathT = 0; b.foe = ''; b.seenT = -99; b.hurtT = 9; b.goal = -1; b.hideT = 0; b.hid = 0; }
+  function comeIn(b, L) { const p = X.spawnAt(b.tm, L.filter((m) => m.up && m.tm !== b.tm)); b.x = p.x; b.z = p.z; b.y = 0; b.yaw = p.yaw; b.pitch = 0; b.hp = 100; b.up = true; b.life++; b.safeT = X.TV.protect; b.path = null; b.pathT = 0; b.foe = ''; b.seenT = -99; b.hurtT = 9; b.goal = -1; b.hideT = 0; b.hid = 0; b.nades.length = 0; b.to = ''; }
   const eye = (b) => b.y + (b.low ? 1.1 : 1.6);
   const clear = (b, m) => MO.phys.los(b.x, eye(b), b.z, m.x, m.y + (m.low ? 0.7 : 1.25), m.z);
   /* he would be one too many on a person: TB.crowd.n of his side are on him already and nearer (all the people on one side, and somebody there playing; not from a few steps away) */
@@ -102,6 +104,36 @@
       if (d < bd && MO.phys.walkable(x, z) && !MO.phys.los(x, 1.5, z, m.x, m.y + 1.5, m.z)) { bd = d; best = { x: x, z: z }; } }
     if (!best) return false; const p = MO.phys.path(b.x, b.z, best.x, best.z); if (!p || !p.length || p.length > 14) return false; b.path = p; b.pathT = 9; b.hideT = range(C.t); b.hid = b.life; b.seenX = m.x; b.seenZ = m.z; b.foe = ''; b.low = false; return true;
   }
+  /* A LIVE GRENADE of the other side's (Regular and Hard; on Easy nobody moves). He knows of one he has seen near him, in front, or heard bounce close by, never how long it has
+     left. Once he knows, and has taken it in (`duck`), he runs from it until it goes off or he is clear, and does not shoot. Returns the ones he is running from, or null. */
+  let live = false;      // is any grenade in the air or on the ground: with none, nothing below runs
+  function duck(b, m, dt) {
+    const N = TB.nade, wait = B.ways(b).duck, K = b.nades; for (let i = K.length - 1; i >= 0; i--) if (!K[i].n.on || K[i].n.no !== K[i].no) K.splice(i, 1);      // (they are used again: `no` says which throw it was)
+    if (wait) for (const n of MO.actions.nades) { if (!n.on || K.some((k) => k.n === n) || X.teamOf(n.by || Net.uid) === b.tm) continue; const dx = n.p.x - b.x, dz = n.p.z - b.z, d = Math.hypot(dx, dz);
+      if (!(n.bounces && d < N.hear) && !(d < N.see && Math.abs(wrap(Math.atan2(-dx, -dz) - b.yaw)) <= 1.25 && MO.phys.los(b.x, eye(b), b.z, n.p.x, n.p.y + 0.1, n.p.z))) continue;
+      K.push({ n: n, no: n.no, t: range(wait), x: 1e9, z: 1e9 }); }      // (t: until he has taken this one in)
+    const bare = (k) => { const p = k.n.p; return MO.phys.los(p.x, p.y + 0.3, p.z, b.x, b.y + 0.9, b.z); }, known = K.filter((k) => (k.t -= dt) <= 0), near = known.filter((k) => Math.hypot(k.n.p.x - b.x, k.n.p.z - b.z) < (b.to ? N.out : N.in) && (b.to || bare(k)));
+    if (!near.length) { if (b.to) { b.to = ''; b.path = null; b.pathT = 0; } return null; }
+    const there = b.to === 'spot' && (b.hideT > 0 || !(b.path && b.path.length)); if (there && !near.some(bare)) return m || b.hideT > 0 ? null : near;      // behind a wall from it: he waits there for the bang, fights, or takes cover from a man, but does not walk back out to it
+    if (!b.to || there || known.some((k) => k.x === 1e9 || k.n.bounces && Math.hypot(k.n.p.x - k.x, k.n.p.z - k.z) > 1.5)) spot(b, known);      // (again for another one, or if it has rolled on)
+    return near;
+  }
+  /* where to run: of 16 spots 5 to 8 m off with a short way there, the one furthest from every grenade he knows of (a wall between counts as further) and not past one */
+  function spot(b, K) {
+    const P = MO.phys, L = []; for (const k of K) { k.x = k.n.p.x; k.z = k.n.p.z; }
+    for (let i = 0; i < 16; i++) { const a = i * Math.PI / 4 + (i >> 3) * 0.4, r = i < 8 ? 5.5 : 8, cx = Math.cos(a), cz = Math.sin(a), x = b.x + cx * r, z = b.z + cz * r; if (!P.walkable(x, z)) continue; let v = 1e9;
+      for (const k of K) { const p = k.n.p, dx = p.x - b.x, dz = p.z - b.z, past = (cx * dx + cz * dz) / (Math.hypot(dx, dz) || 1) > 0.5; v = Math.min(v, Math.hypot(x - p.x, z - p.z) + (P.los(p.x, p.y + 0.3, p.z, x, b.y + 0.9, z) ? 0 : 6) - (past ? 4 : 0)); }
+      if (v >= TB.nade.in) L.push({ x: x, z: z, v: v }); }
+    L.sort((p, q) => q.v - p.v);
+    for (let i = 0; i < L.length && i < 4; i++) { const way = P.path(b.x, b.z, L[i].x, L[i].z); let l = 0, x = b.x, z = b.z; for (const q of way || []) { l += Math.hypot(q.x - x, q.z - z); x = q.x; z = q.z; } if (l > 0 && l < 11) { b.path = way; b.to = 'spot'; return; } }
+    b.path = null; b.to = 'off';      // (no good spot: straight away from it)
+  }
+  function flee(b, near, dt) {
+    b.foe = ''; b.hideT = 0; b.low = false; b.pitch = 0; const p = b.path && b.path[0]; let dx = 0, dz = 0;
+    if (p) { dx = p.x - b.x; dz = p.z - b.z; } else if (b.to === 'spot') { b.low = true; return; } else for (const k of near) { const x = b.x - k.n.p.x, z = b.z - k.n.p.z, q = x * x + z * z || 1; dx += x / q; dz += z / q; }
+    const d = Math.hypot(dx, dz); if (p && d < 0.5) { b.path.shift(); return; }
+    turn(b, Math.atan2(-dx, -dz), dt, 1.5); if (!step(b, dx, dz, p ? Math.min(TB.run, d / dt) : TB.run, dt)) step(b, -dz, dx, TB.run, dt);
+  }
   function step(b, dx, dz, v, dt) {      // one step, along a wall if it must
     const l = Math.hypot(dx, dz); if (l < 1e-4) return false; const W = MO.phys.walkable, m = v * dt / l, x = b.x + dx * m, z = b.z + dz * m;
     if (W(x, z) || !W(b.x, b.z)) { b.x = x; b.z = z; } else if (W(x, b.z)) b.x = x; else if (W(b.x, z)) b.z = z; else return false; return true;
@@ -120,9 +152,10 @@
     if (!b.up) { b.sp = 0; if ((b.backT -= dt) <= 0) comeIn(b, L); return; }
     b.safeT = Math.max(0, b.safeT - dt); b.hurtT += dt; if (b.hurtT > TB.regen[0]) b.hp = Math.min(100, b.hp + TB.regen[1] * dt); b.fireT -= dt; b.wait -= dt; b.pathT -= dt; b.sideT -= dt;
     const x0 = b.x, z0 = b.z; let m = b.foe ? L.find((q) => q.uid === b.foe && q.up) : null; if ((b.lookT -= dt) <= 0) { b.lookT = 0.25 + R() * 0.15; m = look(b, L); } else if (!m) b.foe = '';
-    const Y = B.ways(b); if (m && Y.cover && b.hid !== b.life && b.hp < Y.cover.hp && b.hurtT < 1) hide(b, m, Y.cover);
+    const Y = B.ways(b), run = live || b.nades.length ? duck(b, m, dt) : null; if (run) { m = null; b.foe = ''; b.hideT = 0; } if (m && Y.cover && b.hid !== b.life && b.hp < Y.cover.hp && b.hurtT < 1) hide(b, m, Y.cover);
     if (b.hideT > 0) { b.hideT -= dt; if (m && Math.hypot(m.x - b.x, m.z - b.z) < 7 || b.hideT <= 0 || m && !(b.path && b.path.length) && clear(b, m)) { b.hideT = 0; b.path = null; b.seenT = MO.time; } else { m = null; b.foe = ''; } }
-    if (m) { const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz) || 1, off = turn(b, Math.atan2(-dx, -dz), dt), G = b.gun ? TB.rifle : TB.smg; b.pitch = clamp(Math.atan2(m.y + 1.2 - eye(b), d), -1, 1);
+    if (run) flee(b, run, dt);
+    else if (m) { const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz) || 1, off = turn(b, Math.atan2(-dx, -dz), dt), G = b.gun ? TB.rifle : TB.smg; b.pitch = clamp(Math.atan2(m.y + 1.2 - eye(b), d), -1, 1);
       b.low = d > 24 && d < TB.far[0] && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
       const f = !b.gun && d > 22 || d > TB.far[0] ? 0.7 : d < 6 ? -0.6 : 0; const E = d > 16 && MP.hold && MP.hold.on() ? MP.hold.pull(b) : null; if (E) { b.low = false; if (!step(b, E.x + E.z * b.side * E.side, E.z - E.x * b.side * E.side, TB.walk * 0.85, dt)) b.side = b.side ? -b.side : 1; }      // (bound for a place that stands empty: he goes on towards it as he shoots)
       else if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
@@ -151,7 +184,7 @@
   B.update = (dt) => {      // (B.hold: the tests stop their thinking with it)
     const r = X.round(); if (!B.on() || r.st !== 'play') { if (B.list.length) B.clear(); return; } if (r.id !== roundId) { B.list = []; roundId = r.id; }
     if (!Net.judge()) { if (B.list.length) { B.list = []; Net.upd({ b: null, bc: null }); } mineT = -1e9; return; } const now = performance.now(); if (now - mineT > 1000) { mineT = now; roster(); }
-    dt = Math.min(dt, 0.3); searched = false; const L = men(); mans = [0, 0]; for (const m of L) if (!m.bot) mans[m.tm]++; awake(L); meet(L); const n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
+    dt = Math.min(dt, 0.3); searched = false; const L = men(); mans = [0, 0]; for (const m of L) if (!m.bot) mans[m.tm]++; awake(L); meet(L); live = MO.actions.nades.some((q) => q.on); const n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
   };
   B.clear = () => { const had = B.list.length; B.list = []; roundId = ''; mineT = -1e9; if (had) Net.upd({ b: null, bc: null }); };
 })();
