@@ -117,6 +117,53 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.235', title: 'Pitchside: real-looking players', kind: 'feature',
+     cover: 'Real-looking players', tags: ['Pitchside'], items: [
+      'Every player, keeper and referee now has a lifelike face, hair, hands and build.',
+      'Fifteen different faces, so your eleven no longer look like brothers.',
+      'Shirts and shorts crease like cloth, and every club kit, name and number is still there.',
+      'Every Locker kit, pair of boots and goal celebration works on the new players.']},
+    {date: '2026-12-25', version: '2.234.2', title: 'Leaf Sweep: bend down and grab the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.',
+      'Keep clicking and you stay down, raking up a bigger handful before it goes in.',
+      'The gloves have proper separate fingers.']},
+    {date: '2026-12-25', version: '2.234.1', title: 'Sky Duel pilots know the mountains', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!',
+      'Hide behind a mountain or a cloud: bots can\'t shoot or lock on through a hill, and they aim worse through cloud.',
+      'They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.']},
+    {date: '2026-12-25', version: '2.234', title: 'Check your ping, and see it while you play', kind: 'feature',
+     tags: ['Ping'], items: [
+      'Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.',
+      'Switch on Show ping in games and it stays in a corner of the real-time online games while you play.']},
+    {date: '2026-12-25', version: '2.233.118', title: 'Home page: the wind tunnel shapes go all the way to the top', kind: 'fix',
+     items: [
+      'On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.']},
+    {date: '2026-12-25', version: '2.233.117', title: 'Deepword: every big question is checked', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'The last 332 of the 2,032 biggest questions are done: we typed 21,000 normal guesses, then added the fair ones they refused.',
+      'About 1,000 answers are new, like QR code for something invented in the last 100 years, dough balls at a pizza place and Gone Girl for a movie that was a book first.',
+      'Another 1,180 spellings and other names count too.']},
+    {date: '2026-12-25', version: '2.233.116', title: 'Asteroid Run, Spire and Flip Rider: only looks you can get now', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider'], items: [
+      'The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.',
+      'Everything you own is still yours to wear or ride.']},
+    {date: '2026-12-25', version: '2.233.115', title: 'Golf Tour: a cleaner upgrade shop', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'The upgrade shop shows only what you can get right now, with the XP you earn by playing.']},
+    {date: '2026-12-25', version: '2.233.114', title: 'Marketplace: see it before you buy it', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Every new Marketplace listing now needs at least one photo.',
+      'Changing a listing no longer drops its photos if you open the photo picker and close it again.']},
+    {date: '2026-12-25', version: '2.233.113', title: 'Sharper storm chasers in Blockstorm', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'Bots go for the flag in capture the flag and run it home, so keep someone back to guard yours.',
+      'They turn on whoever is shooting them, look where they last saw you, and duck behind cover when they\'re hurt.',
+      'They race you to a ready storm core, and shove when you\'re standing near an edge.']},
+    {date: '2026-12-25', version: '2.233.112', title: 'Marketplace: sellers see that payouts need a US bank', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Setting up payouts now says up front that sellers have to be in the United States.']},
     {date: '2026-12-25', version: '2.233.111', title: 'The Marketplace is in Spanish too', kind: 'fix',
      tags: ['Marketplace'], items: [
       'Listings, offers, paying, My deals and every message now follow your language. So does Stripe\'s payment page.',

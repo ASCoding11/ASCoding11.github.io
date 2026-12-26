@@ -162,7 +162,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "Finish setting up payouts": "Termina de configurar los cobros",
   "Set up payouts": "Configurar los cobros",
   "Continue with Stripe": "Continuar con Stripe",
-  "Before you can agree a price, tell Stripe where to send your money (a bank account or debit card). It takes a few minutes, and this site never sees those details.": "Antes de acordar un precio, dile a Stripe adónde enviar tu dinero (una cuenta bancaria o tarjeta de débito). Toma unos minutos, y este sitio nunca ve esos datos.",
+  "Before you can agree a price, tell Stripe where to send your money (a US bank account or debit card, since sellers have to be in the United States). It takes a few minutes, and this site never sees those details.": "Antes de acordar un precio, dile a Stripe adónde enviar tu dinero (una cuenta bancaria o tarjeta de débito de EE. UU., porque quien vende tiene que estar en Estados Unidos). Toma unos minutos, y este sitio nunca ve esos datos.",
 
   // Refunds and disputes
   "{p} was refunded to your card. It can take up to 10 days to show up.": "Se reembolsaron {p} a tu tarjeta. Pueden tardar hasta 10 días en aparecer.",
@@ -236,6 +236,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "Leave out phone numbers, emails, links and usernames. Nothing explicit.": "No pongas teléfonos, correos, enlaces ni nombres de usuario. Nada explícito.",
   "Photos (up to {n})": "Fotos (hasta {n})",
   "Choosing new photos replaces the ones below.": "Si eliges fotos nuevas, reemplazan a las de abajo.",
+  "Add at least one. The first one is the cover. No explicit photos.": "Agrega al menos una. La primera es la portada. Nada de fotos explícitas.",
   "The first one is the cover. No explicit photos.": "La primera es la portada. Nada de fotos explícitas.",
   "How the buyer reaches you": "Cómo te contacta el comprador",
   "e.g. Text 555-0100, or an email": "p. ej. mensaje al 555-0100, o un correo",
@@ -288,6 +289,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "Leave out your street address. A town, a neighbourhood or a school is enough.": "No pongas tu dirección. Basta con una ciudad, un barrio o una escuela.",
   "Nothing explicit can be sold or written here: no sexual or adult items, services, pictures or language.": "Aquí no se puede vender ni escribir nada explícito: nada de artículos, servicios, imágenes o lenguaje sexuales o para adultos.",
   "Leave out phone numbers, emails, links and usernames. You and the other person get each other’s details once the item is paid for.": "No pongas teléfonos, correos, enlaces ni nombres de usuario. Cada uno recibe los datos del otro cuando el artículo está pagado.",
+  "Add at least one photo.": "Agrega al menos una foto.",
   "Up to {n} photos.": "Hasta {n} fotos.",
   "That photo didn’t work. Try another one.": "Esa foto no funcionó. Prueba con otra.",
   "You’ve posted {n} things in a day. Try again tomorrow.": "Publicaste {n} cosas en un día. Inténtalo de nuevo mañana.",

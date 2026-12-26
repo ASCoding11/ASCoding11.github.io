@@ -498,7 +498,11 @@ man is still in its casemate. If they see you before the guns go, the alarm soun
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
 (`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
 left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
-test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
+test: `tests/pauses.js`), where there used to be nobody at all. The men a gun brings do not wait for the bang:
+from the second gun on they set off while its charge burns (14 s), once nobody has been on you for 2 s (`burn` and `st.sent`, `next` in
+`js/maps/battery.js`, 26 December 2026), and are not sent again when it goes up; two men come during the last gun's fuse. That took the
+longest stretch with nobody to fight from about 35 s a gun to about 16 (same test). The first gun still brings them with its bang: until then
+they may not know you are there. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
@@ -636,7 +640,10 @@ salon (now the officers' mess: the long table, a piano, the fireplace), the hall
 up its west side barricaded at its foot, sandbags inside the front door), the operations room (the old dining room:
 the map table, clerks at their desks, filing cabinets, a wall map) and the general's study at the east end (his
 desk, bookcases, a fireplace and the safe); a line of doors (an enfilade) also runs through every room along the
-south side. Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
+south side. The inside walls and ceilings are `plaster_in` (`js/tex.js`), painted plaster that has been looked after:
+smoke-yellowed, a few hairline cracks and chips, and no `wall` number, so none of the outdoor weathering (fallen
+plaster, brick, water runs, bullet pocks) reaches it; outdoor `plaster` made the general's rooms look like a ruin.
+Doorways are 2 m wide and centred on whole metres and the inner walls stand on half metres, so the path
 grid gets through every door. The upper floor is a hollow shell on a floor slab: most of its windows are glazed,
 some lit, and the four with men posted at them (`perch`) are open, so those men see out and can be shot. Round the
 house, inside a 2.6 m park wall: the lawn to the north with cedars and oaks, the walled kitchen garden with its
@@ -785,7 +792,12 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
+(`Q=high` or `medium` for the other presets), which names whatever was built late. **The shadows' shaders come in two sets**
+(26 December 2026; test: `tests/shadows.js`, computer size): three gives them one for each number of lights in the drawing, and with the gun out of
+sight (behind the scope, in a film, shot down in Warzone) the scene has one light fewer. That second set was built in the middle of play, two or three
+of them on Clock Tower at the first look down the scope. `R.warm` now draws the world twice more by itself, very small (`bare`), and has every object
+ask for its shadow shader again (`each`), because three only does that where a figure comes next to something else, so what got built hung on the order
+of things in the scene. It costs about 0.2 s of loading in the cloud's slow software browser. The same goes for sums: the first wound on a man
 needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
 stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
 `part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. **And for people:** the loading screen makes one rifleman, one sergeant
@@ -1321,7 +1333,11 @@ takes its numbers from a stream of its own, or takes the same count on every qua
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
 that rises and falls and ends that round off. The leafy body is shaded like the trees' leaf masses, its leaf cards
 sit on its surface (the lowest hang over the top of the bank), and brambles and weeds grow over the bank's upper
-side. Until then a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
+side. The bank spreads at its foot and runs into the field, and its lower sides are overgrown with tufts of long
+grass that hang away from the hedge. They are planted by `grass()` in `level.js` (from `b.banks`, which `PR.hedge`
+fills), in the same mesh as the field's grass and on numbers of their own, on each side somebody can stand on;
+under snow there are fewer and they are straw. (For a while the bank curved back under itself and had nothing on
+its lower side, so it lay along every hedge like a smooth dark roll.) Before the hedgerows were made this way, a hedgerow was a flat-sided box of leaves on a box of grass, with leaf cards scattered over it, so
 it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluster of leaf masses with leaf cards
 over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
 much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
@@ -1471,6 +1487,10 @@ old game keeps only its look speed and blood setting (old mission progress does 
 missions no longer exist). The language is the Back Room's `lang:v1`.
 What Auto graphics came down to on this computer is kept apart, in `ironveil:auto` (see "Speed"); losing it costs
 nothing.
+
+**Settings on a computer:** from 1000 px wide the Settings card is up to 1060 px across and its menus are as wide as
+their longest choice, so none is cut off, in Spanish either (`tests/settings-words.js`, the campaign and Warzone, which
+share this screen). A longer choice, or a longer name beside a menu, has to pass it too. Narrower screens are unchanged.
 
 **Controls:** two key layouts, chosen in Settings (`settings.keys`): **Mac** (the default on Macs, for trackpads):
 hold Left Shift to aim (right click works too), hold Left Control to sprint (Control+click on a Mac arrives as a

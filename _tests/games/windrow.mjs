@@ -1,5 +1,5 @@
 // Leaf Sweep
-const grab = async t => { if (t.touch) await t.press('#tUse'); else await t.page.mouse.click(683, 384); await t.run(350); };
+const grab = async t => { if (t.touch) await t.press('#tUse'); else await t.page.mouse.click(683, 384); await t.run(600); };   // (the leaves count as the hand closes on them, half a second after the click)
 const info = t => t.eval(() => { const i = WR.test.info(), s = WR.test.state(); return { ...i, left: i.alive[WR.YARD], units: s.bagUnits[WR.YARD] }; }), stand = (t, x, z) => t.eval(([x, z]) => { const p = WR.test.p; p.x = x; p.z = z; p.vx = p.vz = 0; }, [x, z]);
 const atBin = async t => { await stand(t, 1.2, 18.2); await t.run(400); }, use = t => (t.touch ? t.press('#tAct') : t.key('e'));
 // look down at this leaf from a step away
@@ -39,7 +39,7 @@ export default {
   rules: {
     'one handful a click, and the bin pays for it': async t => {
       await t.press('#playBtn'); await t.eval(() => { WR.test.p.pitch = -0.9; }); await t.run(200); const a = await info(t); await grab(t); const b = await info(t); t.check(b.left < a.left && b.bag > 0, `one click: leaves in the yard ${a.left} to ${b.left}, sack ${b.bag}`);
-      await t.page.mouse.down(); await t.run(1500); await t.page.mouse.up(); const c = await info(t); await t.run(400); t.check(c.left < b.left && a.left - c.left <= (a.left - b.left) * 6 + 6, `holding the button took ${b.left - c.left} leaves, one click took ${a.left - b.left}`); await t.page.mouse.down(); await t.run(400); const d = await info(t); await t.run(1200); t.same((await info(t)).left, d.left, 'leaves left after holding the button longer'); await t.page.mouse.up();
+      await t.page.mouse.down(); await t.run(1500); await t.page.mouse.up(); const c = await info(t); await t.run(400); t.check(c.left < b.left && a.left - c.left <= (a.left - b.left) * 6 + 6, `holding the button took ${b.left - c.left} leaves, one click took ${a.left - b.left}`); await t.page.mouse.down(); await t.run(700); const d = await info(t); await t.run(1200); t.same((await info(t)).left, d.left, 'leaves left after holding the button longer'); await t.page.mouse.up();
       await atBin(t); const e = await info(t); t.same(e.prompt, 'Empty your sack', 'the prompt at the bin'); await t.key('e'); const f = await info(t); t.same([f.bag, +f.acorns.toFixed(4)], [0, +e.units.toFixed(4)], 'the sack and the acorns after emptying it'); t.check(e.units > 0, 'nothing was in the sack');
     },
     'every glove has its shape once play starts': async t => {
@@ -59,7 +59,7 @@ export default {
       await t.press('#playBtn'); await t.run(200);
       // all but two leaves have been paid for already
       const two = await t.eval(() => { const X = WR.test.ctx.X, a = X.firstOf[WR.YARD], n = X.counts[WR.YARD], ok = []; for (let i = a; i < a + n; i++) if (ok.length < 2 && Math.abs(X.px[i]) < 2 && X.pz[i] > 19 && X.pz[i] < 20.5) ok.push(i); for (let i = a; i < a + n; i++) if (!ok.includes(i)) X.collect(i, 'test'); return ok; }); t.need(two.length === 2, 'no two leaves in the middle of the yard');
-      await t.run(300); t.same(await t.text('#arLeft'), '2 leaves left', 'leaves left on screen'); for (const i of two) { await lookAt(t, i); await t.run(100); await grab(t); } t.same((await info(t)).left, 0, 'leaves left'); t.same(await t.eval(() => WR.test.state().unlocked[0]), 0, 'the next garden before the sack is emptied');
+      await t.run(300); t.same(await t.text('#arLeft'), '2 leaves left', 'leaves left on screen'); for (const i of two) { await lookAt(t, i); await t.run(100); await grab(t); } await t.run(500); t.same((await info(t)).left, 0, 'leaves left'); t.same(await t.eval(() => WR.test.state().unlocked[0]), 0, 'the next garden before the sack is emptied');
       await atBin(t); await use(t); await t.run(500); t.same(await t.eval(() => { const s = WR.test.state(); return [s.done[WR.YARD], s.unlocked[0], Math.round(s.acorns * 100) / 100]; }), [1, 1, 150], 'yard clear, next garden open, acorns (the yard’s 120 and 30 for finishing)');
       await t.load(true); t.same(await t.eval(() => { const s = WR.test.state(); return [s.done[WR.YARD], s.unlocked[0], Math.round(s.acorns), WR.test.info().alive[WR.YARD]]; }), [1, 1, 150, 0], 'after opening the game again'); await t.press('#playBtn'); await stand(t, 0, 17.2); await t.run(1500); await t.key('w', 900); t.check(await t.eval(() => WR.test.p.z < 15.5), 'the open gate can’t be walked through');
     },

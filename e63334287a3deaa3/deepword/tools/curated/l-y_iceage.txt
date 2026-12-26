@@ -256,7 +256,7 @@ Neanderthal|neanderthals
 Homo erectus
 Denisovan
 Homo floresiensis|hobbit
-Early humans|cro magnon
+Early humans|cro magnon|Human|humans|cavemen|caveman
 Kangaroo
 Wallaby
 Koala
@@ -873,4 +873,6 @@ Hoopoe
 Bee eater
 Roller
 Common kingfisher
-
+Saber-toothed tiger|sabre tooth tiger|sabre toothed tiger|sabretooth
+Giant sloth|ground sloth
+Straight-tusked elephant|elephant

@@ -31,6 +31,7 @@ Little Green Men
 Wookiee
 Goku
 Megamind
+Predator
 
 [gem]
 Zim
@@ -39,3 +40,21 @@ Kang and Kodos
 Jawa
 Gonzo
 Oh
+
+[add]
+Xenomorph
+Predator
+Time Lord
+Alf
+Paul
+Roger
+Prawns|prawn
+Headcrab
+Covenant
+Elite
+Grunt
+Asari
+Krogan
+Martians from Mars Attacks!|mars attacks
+Little Green Men|aliens from toy story|aliens toy story|green alien
+Tharg the Mighty|tharg

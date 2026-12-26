@@ -1011,3 +1011,5 @@ Full contact
 Semi contact
 Knockdown karate
 Bare knuckle
+Grade
+Headlock|head lock

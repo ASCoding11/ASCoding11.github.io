@@ -289,3 +289,6 @@ philippine porcupine
 kakapo
 stock dove
 bushpig
+
+[add]
+Dog|police dog|guide dog

@@ -869,3 +869,9 @@ Hoverboard scooter
 Electric unicycle
 Onewheel
 Self balancing scooter
+dog|pet microchip
+video game console|games console
+hotel key card|key card
+elevator|lift
+cash register|till
+vacuum|hoover

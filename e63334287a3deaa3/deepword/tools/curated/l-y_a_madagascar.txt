@@ -120,7 +120,7 @@ Fanaloka
 Spotted fanaloka
 Malagasy ring tailed mongoose
 Broad striped mongoose
-Giant striped mongoose
+Giant striped mongoose|mongoose
 Grandidier's mongoose|Grandidiers mongoose
 Durrell's vontsira|Durrells vontsira
 Brown tailed vontsira
@@ -390,7 +390,7 @@ Brookesia superciliaris
 Stump tailed chameleon
 Leaf chameleon
 Spiny tailed iguana
-Madagascar iguana
+Madagascar iguana|iguana
 Collared iguanid
 Oplurus
 Madagascar swift
@@ -715,3 +715,8 @@ Pachypanchax
 Rheocles
 Malagasy rainbowfish
 Malagasy killifish
+Parrot
+Millipede
+Madagascar flying fox|flying fox
+Malagasy civet|civet
+Madagascar fish eagle|fish eagle

@@ -120,8 +120,6 @@ tete de moine
 pule cheese
 epoisses
 
-[deep]
-
 [add]
 Cabri ariegeois
 Coeur d'Arras
@@ -980,6 +978,7 @@ Cracked pepper cheddar
 Fenugreek cheese|fenugreek gouda
 Coffee cheese|kaffeost
 Ash-ripened goat cheese|ash goat cheese
+Bavarian smoked|bavarian smoked cheese
 
 [drop]
 # Dishes and other dairy that are not a cheese.

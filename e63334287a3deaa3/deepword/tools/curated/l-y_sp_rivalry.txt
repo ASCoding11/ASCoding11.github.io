@@ -195,9 +195,9 @@ Yale vs Princeton
 Cornell vs Harvard
 Lehigh vs Lafayette
 Grambling vs Southern
-England vs Germany
-England vs Scotland
-England vs Argentina
+England vs Germany|england and germany
+England vs Scotland|england and scotland
+England vs Argentina|england and argentina
 Germany vs Netherlands
 Netherlands vs Belgium
 Spain vs Portugal
@@ -211,7 +211,7 @@ Iran vs Iraq
 Egypt vs Algeria
 Ghana vs Nigeria
 Australia vs New Zealand
-India vs Pakistan
+India vs Pakistan|india pakistan
 India vs Australia
 England vs India
 Australia vs South Africa
@@ -233,7 +233,7 @@ Chelsea vs Tottenham
 Chelsea vs Liverpool
 Tottenham vs West Ham
 West Ham vs Millwall
-Leeds vs Manchester United
+Leeds vs Manchester United|leeds and manchester united
 Leeds vs Chelsea
 Aberdeen vs Rangers
 Napoli vs Juventus
@@ -250,7 +250,7 @@ Toronto vs Montreal
 Orlando vs Tampa Bay
 Atlanta vs Orlando
 Federer vs Djokovic
-Nadal vs Djokovic
+Nadal vs Djokovic|nadal and djokovic|djokovic and nadal
 Sampras vs Agassi
 Connors vs McEnroe
 Borg vs Connors
@@ -284,7 +284,7 @@ Gatti vs Ward
 Morales vs Barrera
 Canelo vs Golovkin
 Fury vs Wilder
-Fury vs Usyk
+Fury vs Usyk|fury and usyk
 Joshua vs Usyk
 Louis vs Schmeling
 Dempsey vs Tunney
@@ -311,7 +311,7 @@ Ric Flair vs Dusty Rhodes
 Hogan vs Savage
 Edge vs Christian
 Rock vs Cena
-Hamilton vs Rosberg
+Hamilton vs Rosberg|hamilton and rosberg
 Schumacher vs Hakkinen
 Schumacher vs Hill
 Schumacher vs Villeneuve
@@ -331,7 +331,7 @@ Rossi vs Marquez
 Rossi vs Biaggi
 Rossi vs Lorenzo
 Kevin Harvick vs Jeff Gordon
-Tiger Woods vs Phil Mickelson
+Tiger Woods vs Phil Mickelson|tiger and phil
 Nicklaus vs Palmer
 Nicklaus vs Watson
 Rory vs Brooks
@@ -340,7 +340,7 @@ Ryder Cup
 Solheim Cup
 Presidents Cup
 USA vs Europe golf
-Coe vs Ovett
+Coe vs Ovett|coe and ovett
 Bolt vs Gatlin
 Bolt vs Blake
 Carl Lewis vs Ben Johnson
@@ -578,7 +578,7 @@ clasico regiomontano|Monterrey vs Tigres
 riyadh derby|Al Hilal vs Al Nassr
 super match|Seoul vs Suwon
 oxford vs cambridge|The Boat Race|Oxford vs Cambridge Boat Race
-Tyne-Wear derby|Newcastle vs Sunderland
+Tyne-Wear derby|Newcastle vs Sunderland|sunderland newcastle
 Le Crunch|England vs France rugby
 Fla-Flu|Flamengo vs Fluminense
 Gre-Nal|Gremio vs Internacional
@@ -589,7 +589,30 @@ Hull derby|Hull FC vs Hull KR
 State of Origin|Queensland vs New South Wales|Blues vs Maroons
 Bledisloe Cup|All Blacks vs Wallabies
 Collingwood vs Essendon|Anzac Day match
-Hunt vs Lauda|Lauda vs Hunt
+Hunt vs Lauda|Lauda vs Hunt|hunt and lauda|lauda and hunt
+Eubank vs Benn|eubank and benn|eubank benn|benn and eubank
+Arsenal vs Tottenham|arsenal and tottenham|arsenal and spurs
+Man City vs Man United|city and united
+Merseyside derby|liverpool and everton
+Liverpool vs Manchester United|liverpool and manchester united|liverpool and man united|north west derby
+Celtic vs Rangers|celtic and rangers|old firm derby
+El Clásico|real madrid and barcelona|barcelona and madrid|barcelona and real madrid
+Messi vs Ronaldo|messi and ronaldo|ronaldo and messi
+Federer vs Nadal|federer and nadal
+Borg vs McEnroe|borg and mcenroe
+Ali vs Frazier|ali and frazier
+Hamilton vs Verstappen|hamilton and verstappen
+Senna vs Prost|senna and prost|prost and senna
+Oxford vs Cambridge|oxford and cambridge
+The Ashes|england and australia
+Argentina vs Brazil|brazil and argentina
+Yankees vs Red Sox|red sox and yankees
+Lakers vs Celtics|lakers and celtics
+Packers vs Bears|packers and bears
+Cowboys vs Eagles|cowboys and eagles
+Derby della Madonnina|inter and milan|milan derby
+derby della Capitale|roma lazio
+Superclásico|el superclasico|boca vs river
 
 [drop]
 1982 irish greyhound derby

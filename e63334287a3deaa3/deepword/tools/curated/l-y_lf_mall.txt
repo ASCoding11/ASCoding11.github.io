@@ -59,3 +59,38 @@ Gumball machines
 [drop]
 peep show box
 boxed wine bladder
+
+[add]
+Pharmacy|chemist
+Primark
+Marks & Spencer|marks and spencer|m&s
+Greggs
+Coffee shop|cafe
+Restaurant
+Lights
+Supermarket
+Bank
+Optician|opticians
+Queues|queue
+Information desk|help point|help desk
+Window displays|shop window|shop windows
+Movie theater|cinema
+Bathroom|toilets|loo|loos
+You are here map|map
+Cash register|till
+ATM|cash machine|cashpoint
+Santa|santas grotto|santa's grotto
+Stand selling phone cases|phone case stall
+Play area|soft play
+Clothes|clothes shop|clothing store
+Shoes|shoe shop
+Phone store|phone shop
+Jewelry|jewellers|jeweller|jewellery
+Janitor|cleaner
+Trash cans|bins|bin
+Skylight|glass roof
+Hair salon|hairdresser|hairdressers
+Nail salon|nail bar
+Kids|children
+Shopping cart|trolley
+Strollers|pushchair

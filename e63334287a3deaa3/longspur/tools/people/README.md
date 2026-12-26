@@ -24,6 +24,9 @@ body or its head, then bump `VERSION` in `../../js/people.js`. The working files
 `/tmp/longspur-people`), one folder a kind; `zones.jpg` there shows what each dye will colour (red the first, blue the
 second), which is the thing to look at after changing a rule.
 
+`../../../peoplekit/tools/` uses these scripts too, with its own cast (`CAST_DIR`), for the people in other games. Two rules
+in a cast are only for it: `bw` (how strongly the second dye takes, point by point) and `zone` (which garment a point is on).
+
 ## Files
 
 - `cast.py`: who is in the cast. Per kind: the avatar (`src`), which half to make (`only`), the two dye rules (`a`, `b`:

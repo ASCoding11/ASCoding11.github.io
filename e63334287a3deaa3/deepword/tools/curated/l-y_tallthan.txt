@@ -49,7 +49,7 @@ Right whale
 Bowhead whale
 Whale shark
 Basking shark
-Ocean sunfish
+Ocean sunfish|sunfish|mola
 Southern elephant seal
 Northern elephant seal
 Dromornis
@@ -260,3 +260,4 @@ Cuvieronius
 Anancus
 Amebelodon
 Primelephas
+Crane

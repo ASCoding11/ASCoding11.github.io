@@ -429,6 +429,15 @@ Prügeltorte|prugeltorte
 trdelnik
 Raguolis
 Bankūkas|bankukas
+Muffin
+Genoise|genoise sponge
+Sponge
+Lemon drizzle
+Black forest gateau
+Funfetti
+Vanilla
+Colin the Caterpillar
+Coffee and walnut
 
 [drop]
 # Not cakes: pancakes are made in a pan from batter, and Asian rice cakes are rice dumplings or puffed rice.

@@ -40,3 +40,10 @@ St Kilda
 Achill Island
 Foula
 Eel Pie Island
+
+[add]
+Inner Farne
+Isle of Rum|rum
+Hilbre Island|hilbre
+Lewis and Harris|harris|isle of harris
+Canvey Island|canvey

@@ -41,3 +41,14 @@ gourd
 pinata
 Russian nesting doll
 didgeridoo
+
+[add]
+Eggshell|egg shell
+Profiterole
+egg|chocolate egg|kinder egg
+tin can|tin
+hose|hosepipe
+bell pepper|pepper
+tire|tyre
+Russian nesting doll|russian doll
+cannoli shell|cannoli

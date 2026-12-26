@@ -98,6 +98,17 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       vec3 under = mix(vec3(0.07, 0.065, 0.06), mix(vec3(0.2, 0.085, 0.05), vec3(0.16, 0.11, 0.08), bid) * (0.6 + 0.7 * bid), mort) * (0.7 + 0.5 * f);
       s.alb = mix(c * (1.0 - 0.45 * edge), under, gone) * (1.0 - 0.7 * crack);
       s.h = 0.62 + 0.08 * f - gone * (0.45 - 0.12 * mort) - crack * 0.3 + edge * 0.04; s.r = 0.88 + 0.1 * f; s.ao = 1.0 - 0.35 * gone * (1.0 - 0.5 * mort) - 0.4 * crack;` },
+    /* plaster in a room somebody lives in (December 2026): whole, painted, a little uneven from the trowel and yellowed
+       in places by smoke, with a few hairline cracks and small chips down to the white undercoat. The one above is for the
+       outside of a house in a war: used indoors it gave a general's rooms holes down to the brick */
+    plaster_in: { tile: 3, bump: 0.8, src: `
+      float n = fbm(uv, vec2(3.0), 5), f = fbm(uv, vec2(40.0), 4), tr = fbm(uv + 0.37, vec2(16.0, 9.0), 4);
+      float crack = smoothstep(0.95, 0.99, ridge(uv + 0.13, vec2(3.0), 4)) * smoothstep(0.52, 0.66, fbm(uv + 0.7, vec2(2.0), 3));
+      float cm = fbm(uv + 0.41, vec2(9.0), 4), chip = smoothstep(0.775, 0.79, cm), lip = smoothstep(0.70, 0.72, cm) - chip;
+      vec3 c = vec3(0.36, 0.325, 0.265) * (0.84 + 0.2 * n) * (0.94 + 0.1 * f) * (1.0 - 0.1 * smoothstep(0.45, 0.75, tr));
+      c = mix(c, c * vec3(0.86, 0.76, 0.6), 0.55 * smoothstep(0.48, 0.75, fbm(uv + 0.6, vec2(2.0, 3.0), 4)));
+      s.alb = mix(c * (1.0 - 0.25 * lip), vec3(0.42, 0.4, 0.36) * (0.8 + 0.3 * f), chip) * (1.0 - 0.5 * crack);
+      s.h = 0.6 + 0.1 * tr + 0.03 * f - 0.09 * chip - 0.12 * crack; s.r = 0.8 + 0.1 * f; s.ao = 1.0 - 0.3 * crack;` },
     planks: { tile: 2, bump: 1.8, src: `
       float pl = floor(uv.x * 10.0), fx = fract(uv.x * 10.0), id = hash(vec2(pl, 9.0));
       float g = fbm(vec2(uv.x, uv.y + id), vec2(80.0, 3.0), 5), fine = pn(vec2(uv.x, uv.y + id) * vec2(320.0, 6.0), vec2(320.0, 6.0));
@@ -546,7 +557,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4, grime: 0.4, dust: 0.12 },
     /* wall: what the material is to a building, for the wear (see the weathering layer): 1 plaster, 2 stone, 3 wood, 4
        concrete, 5 a roof */
-    stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
+    stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, plaster_in: { f: 'plaster_in', wet: 0, grime: 0.35, dust: 0.3, snow: 0 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
     planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
     /* painted wood (shutters, doors): one material for every colour, the paint's colour in the vertex colour (vtint: see
        patchStd; MO.props passes it as a colour of the paint's own brightness), faded and peeling to grey wood */

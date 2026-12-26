@@ -263,3 +263,24 @@ icee
 warm vinaigrette
 submarino
 cough drops
+
+[add]
+Beer
+Wine
+Whisky|whiskey
+Vodka
+Champagne
+Gin
+Rum
+Sauce
+Brown sauce|hp sauce
+Calpol
+Laundry detergent|detergent
+Cough syrup|cough mixture
+Pills|tablets
+Nail polish|nail varnish
+Sunscreen|suncream|sun cream|sun lotion
+Contact solution|contact lens solution
+Body wash|Shower gel
+Dish soap|Washing up liquid|fairy liquid
+White-out|Tippex|tipp ex

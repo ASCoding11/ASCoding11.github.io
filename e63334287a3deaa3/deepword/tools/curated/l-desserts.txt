@@ -430,7 +430,7 @@ Topsy turvy cake
 Barbie cake|doll cake
 Castle cake
 Train cake
-Caterpillar cake
+Caterpillar cake|Colin the Caterpillar
 Hedgehog cake
 Fault line cake
 Geode cake
@@ -2509,6 +2509,11 @@ Cherry crunch
 Cherry yum yum
 Crazy cake
 Cream wafers
+fruit salad|fruit cocktail
+muffin|muffins
+sponge cake|sponge
+funfetti cake|funfetti
+vanilla cake|vanilla
 
 [drop]
 # Savoury dishes the data put on a dessert list: meat and fish pies, pasties, savoury pastries and soups.

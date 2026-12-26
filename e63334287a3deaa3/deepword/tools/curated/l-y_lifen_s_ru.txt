@@ -66,3 +66,7 @@ pleskac
 lavrinovic
 latkovskis
 muhadow
+
+[add]
+Novikov
+Kwiatkowski

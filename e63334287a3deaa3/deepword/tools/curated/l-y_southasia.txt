@@ -381,6 +381,11 @@ Nepali chicken curry
 Kalo dal
 Masyaura
 Momo achar
+Sambol|sambal
+Onion bhaji|bhaji|onion bhajee
+lentils|dhal|dahl
+hilsa curry|hilsa
+curry|vegetable curry
 
 [drop]
 roti unyil

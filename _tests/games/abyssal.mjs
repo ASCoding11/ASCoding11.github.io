@@ -8,6 +8,9 @@ const STREAK = 'the streak of the last days is on the menu before today\'s dive'
 // something typed that is close to an answer, but not close enough to be put right by itself
 const near = t => t.eval(() => { const p = S.prompts[S.i]; for (const r of p.recs) { const d = r.display; if (!/^[a-z]{6,8}$/i.test(d)) continue; for (let i = 1; i < d.length - 2; i++) { const s = d.slice(0, i) + d.slice(i + 2), l = lookup(p, s); if (!l.rec && l.suggest && l.suggest[0] === r) return [s, d, TIERS[r.tier].pts]; } } return null; });
 const log = t => t.eval(() => [...document.querySelectorAll('#log li')].map(l => [l.querySelector('.a').textContent, l.querySelector('.t').firstChild.textContent]));
+// the time of this prompt runs out (its first twenty seconds are taken off)
+const late = async t => { await t.eval(() => { S.tStart -= 20000; }); await t.run(5500); };
+const LEFT = 'a dive left halfway counts for nothing, and the next one begins at the surface', ALIAS = 'another name for the same thing counts as that answer, in capitals and with “the” in front too', SINK = 'you sink with every answer and not with a miss, and each stretch of the sea has its own name', PICKS = 'after every prompt you see what most people say and what hardly anyone says';
 
 export default {
   ready: () => typeof S === 'object' && !document.querySelector('#home').hidden,
@@ -51,8 +54,39 @@ export default {
       const row = () => t.eval(() => { const l = document.querySelector('#archiveList li:nth-child(2)'); return [(/([\d,]+) m$/.exec(l.querySelector('.l span').textContent) || [])[1] || null, l.querySelector('button').textContent]; }), again = '#archiveList li:nth-child(2) button';
       await go(t, 'archive'); t.same(await row(), [null, 'Play'], 'a day before you dived it'); await t.press(again); const q = await prompts(t); await dive(t, 7, 4); const d = (await depth(t))[0].slice(0, -1); await t.load(true); t.same(await t.eval(() => document.querySelector('#todayBox').hidden), true, 'today’s dive still to be made'); await go(t, 'archive'); t.same(await row(), [d, 'Replay'], 'that day in the archive, the game opened again'); for (const n of ['second', 'third']) { await t.press(again); t.same(await prompts(t), q, `the prompts of that day the ${n} time`); await go(t, 'archive'); }
     },
+    [LEFT]: async t => {
+      const menu = () => t.eval(() => [document.querySelector('#todayBox').hidden, document.querySelector('#startSub').textContent]), was = await menu(), at = async () => [await t.text('#roundLabel'), await t.eval(() => [S.pts, document.querySelector('#reveal').hidden])];
+      await t.press('#startBtn'); const q = await prompts(t), first = await at(); await dive(t, 2, 5); await say(t, await rare(t, 0)); await t.run(300); t.need(await t.eval(() => S.pts > 100 && document.querySelector('#reveal').hidden), 'the third answer should still be on its way down');
+      await t.press('#markBtn'); t.same(await menu(), was, 'the menu after leaving in the middle of the third answer'); await t.press('#startBtn'); await t.run(4000); t.same(await at(), first, 'which prompt you are at, your points, and whether no answer is shown, four seconds into the next dive'); t.check(JSON.stringify(await prompts(t)) === JSON.stringify(q), 'today’s dive has other prompts the second time');
+      await dive(t, 7, 0); t.same(await t.eval(() => S.results.length), 7, 'answers in the dive'); const sum = (await log(t)).reduce((s, [, p]) => s + +p, 0); t.same(await depth(t), [(sum * 10).toLocaleString('en-US') + 'm', `${sum} of 700 points`], 'the depth at the end, against the seven answers of this dive');
+    },
+    [ALIAS]: async t => {
+      // (from the list as it is written, "Name/Other name|Next": the other name must be no typing mistake of the first)
+      const find = () => t.eval(() => { const p = S.prompts[S.i], all = p.t.flatMap(g => String(g || '').split('|')).filter(e => !e.trim().endsWith('?')).map(e => e.split('/').map(a => a.trim())), n = k => canon(norm(k)); for (const [a, b] of all) if (b && /^[a-z .]{5,}$/i.test(b) && !p.keepArticle && !p.strip && dlev(n(a), n(b), 9) > 4 && all.flat().filter(o => n(o) === n(b)).length === 1) return [a, b]; return null; });
+      await t.press('#startBtn'); let a = await find(); for (let i = 0; i < 5 && !a; i++) { await dive(t, 1, 0); a = await find(); } t.need(a, 'no answer with another name in these prompts'); const [first, other] = a, had = await t.eval(() => S.pts), pts = await t.eval(a => TIERS[S.prompts[S.i].recs.find(r => r.display === a).tier].pts, first);
+      await say(t, 'The ' + other.toUpperCase()); t.same(await t.eval(() => [S.answered, S.pts]), [true, had + pts], `whether “The ${other.toUpperCase()}” is taken, and your points`); await sunk(t); t.same([(await t.text('#tierName')).split(' · ')[0], await t.seen('#autoNote')], [first, false], 'what it was taken for, and whether it was called a mistake');
+    },
+    [SINK]: async t => {
+      const seen = [], look = async () => [await t.text('#depthRead'), await t.text('#zoneRead'), await t.eval(() => parseFloat(document.querySelector('#marker').style.top))], m = n => n.toLocaleString('en-US') + ' m', note = async when => { await t.run(1000); const d = await t.eval(() => S.pts * 10), [read, zone, mark] = await look(); t.same([read, Math.abs(mark - d / 70) < 0.1], [m(d), true], `the depth on the screen ${when}, and whether the mark on the scale is there`); seen.push([d, zone]); };
+      await t.press('#startBtn'); await note('at the start'); for (const tier of [0, 2, 5, 5]) { await say(t, await t.eval(k => { const l = S.prompts[S.i].recs; return (l.find(r => r.tier === k) || l.find(r => r.tier === 4)).display; }, tier)); await sunk(t); await note(`after answer ${seen.length}`); await next(t); }
+      const deep = await look(); await late(t); await sunk(t); await t.run(400); t.same(await look(), deep, 'the depth after a prompt without an answer'); await next(t); for (let i = 0; i < 2; i++) { await dive(t, 1, 5); await note(`after answer ${5 + i}`); }
+      const part = d => [200, 1000, 4000, 6000].filter(b => d >= b).length; for (const [d, z] of seen) for (const [e, y] of seen) t.check((part(d) === part(e)) === (z === y), `at ${m(d)} you are in the ${z}, and at ${m(e)} in the ${y}`); t.check(new Set(seen.map(x => x[1])).size > 3, 'the dive went through too few parts of the sea: ' + seen.join(' | ')); t.same(await t.text('#finalZone'), seen.at(-1)[1], 'the part of the sea at the end');
+    },
+    [PICKS]: async t => {
+      // the names in the line, each of which must be an answer of that kind, and what is left over
+      const picks = () => t.eval(() => ['#popPicks', '#deepPicks'].map((id, i) => { const p = S.prompts[S.i], kind = i ? (p.byTier[5].length ? 5 : 4) : 0, l = p.recs.filter(r => r.tier === kind).map(r => r.display).sort((a, b) => b.length - a.length); let s = document.querySelector(id).textContent, n = 0; for (const d of l) if (s.includes(d)) { s = s.replace(d, ''); n++; } return [n, s.replace(/[, ]/g, '')]; })), good = [[3, ''], [3, '']];
+      await t.press('#startBtn'); t.same(await t.seen('#popPicks'), false, 'whether the picks are there before you answer'); await say(t, await rare(t, 0)); await sunk(t); t.same([await t.seen('#popPicks'), await picks()], [true, good], 'popular picks and deep cuts after an answer: how many, and names that do not belong there'); await next(t); t.same(await t.seen('#popPicks'), false, 'whether they are gone with the next prompt'); await late(t); await sunk(t); t.same([await t.seen('#popPicks'), await picks()], [true, good], 'popular picks and deep cuts when the time was up');
+    },
   },
   breaks: [
+    { name: 'the points of the dive you left come along', find: 'S.i=0; S.results=[]; S.pts=0;', put: 'S.i=0; S.results=[];', test: LEFT },
+    { name: 'the answer you left behind still comes up', find: 'clearTimeout(S.revealTimer);', put: '', test: LEFT },
+    { name: 'only the first name counts', find: 'const keys=aliases.map(key).filter(Boolean);', put: 'const keys=aliases.slice(0,1).map(key).filter(Boolean);', test: ALIAS },
+    { name: '“the” in front is a mistake', find: 'return keep ? n : n.replace(/^(the|a|an) /,"");', put: 'return n;', test: ALIAS },
+    { name: 'you stay at the surface', find: '  setTarget(S.pts*10);', put: '', test: SINK },
+    { name: 'the sea has no name for the deep part', find: 'm<4000?"Midnight Zone":', put: 'm<7000?"Midnight Zone":', test: SINK },
+    { name: 'the deep cuts are what everyone says', find: 'const deep = p.byTier[5].length ? p.byTier[5] : p.byTier[4];', put: 'const deep = p.byTier[0];', test: PICKS },
+    { name: 'the picks of the first prompt stay', find: '$("popPicks").textContent = p.byTier', put: '$("popPicks").textContent = S.prompts[0].byTier', test: PICKS },
     { name: 'a worse dive in a pack takes the best away', find: 'Math.max(prev||0,S.pts)', put: 'S.pts', test: 'a themed pack asks its own seven prompts and keeps the deepest dive you made in it' },
     { name: 'packs ask what every dive asks', find: 'map(i=>S.pack.prompts[i])', put: 'map(i=>PROMPTS[i])', test: 'a themed pack asks its own seven prompts and keeps the deepest dive you made in it' },
     { name: 'the second Enter only asks again', find: 'if(S.sug && S.sug.raw===raw) return acceptAnswer', put: 'if(false) return acceptAnswer', test: 'a near miss asks what you meant, and Enter once more or a click takes it' },

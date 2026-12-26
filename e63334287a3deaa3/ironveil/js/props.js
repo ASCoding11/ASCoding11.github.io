@@ -70,13 +70,14 @@
     const end = (al) => { const d = MO.clamp((len / 2 - Math.abs(al)) / E, 0, 1); return Math.sqrt(d * (2 - d)); };      // a quarter circle
     const f = (al, cx, up) => 1 + rough * (0.75 * (MO.fbm(al * 0.42 + o + cx * 0.7, up * 0.7 + o2, 3) - 0.44) + 0.5 * (MO.fbm(al * 1.9 + o2 + cx * 1.3, up * 1.3 + o, 2) - 0.375));
     const top = (al) => rough * hh * 0.45 * (MO.fbm(al * 0.2 + o3, 3.3, 3) - 0.44);      // the line of the top, rising and falling along it
-    const at = (al, cx, up, out) => { const k = f(al, cx, up) * end(al) * (out || 1); return [cx * w * k, up * hh * k + top(al) * Math.max(0, up) * end(al)]; };
+    // (a hedge's bank, half = 'bank', spreads at its foot and runs into the ground: a round one curved back under itself and lay on the grass like a roll)
+    const at = (al, cx, up, out) => { const k = f(al, cx, up) * end(al) * (out || 1), wide = half === 'bank' && up < 0 ? Math.sign(cx) * (1 - 0.5 * up) : cx; return [wide * w * k, up * hh * k + top(al) * Math.max(0, up) * end(al)]; };
     const g = half ? new THREE.CylinderGeometry(1, 1, len, rad, seg, true, PI / 2 - 0.6, PI + 1.2) : new THREE.CylinderGeometry(1, 1, len, rad, seg, true), p = g.attributes.position, V = new THREE.Vector3();
     for (let k = 0; k < p.count; k++) { V.fromBufferAttribute(p, k);
       const cx = V.x, up = -V.z, al = MO.clamp(V.y, -len / 2, len / 2), r = at(al, cx, up), e = f(al, cx, up), tip = 1 - end(al);
       p.setXYZ(k, r[0], r[1], al);
       if (foliage) leafy(g, k, V.set(r[0] * 2, r[1] * 2, al), cx / w, up / hh, Math.sign(al) * tip * 2.5, 0.9, (0.5 + 0.7 * MO.clamp((e - 0.8) / 0.45, 0, 1)) * (0.7 + 0.3 * Math.max(0, up)));
-      else leafy(g, k, V.set(r[0] * 3, r[1] * 3, al * 1.5), cx / w, up / hh, Math.sign(al) * tip * 2.5, 0.3, (0.45 + 0.55 * MO.clamp((up + 0.35) / 0.9, 0, 1)) * (0.75 + 0.9 * (e - 1)) * (0.6 + 0.8 * MO.fbm(al * 0.7 + o3, cx * 1.5 + up, 2))); }
+      else leafy(g, k, V.set(r[0] * 3, r[1] * 3, al * 1.5), cx / w, half === 'bank' ? Math.max(up, 0.35 - up * 2.2) / hh : up / hh, Math.sign(al) * tip * 2.5, 0.3, (half === 'bank' ? 1.05 - 0.5 * MO.clamp((up + 0.35) / 0.9, 0, 1) : 0.45 + 0.55 * MO.clamp((up + 0.35) / 0.9, 0, 1)) * (0.75 + 0.9 * (e - 1)) * (0.6 + 0.8 * MO.fbm(al * 0.7 + o3, cx * 1.5 + up, 2))); }
     return { g: g, at: at };
   }
   PR.hedge = (b, x1, z1, x2, z2, h, t) => {
@@ -87,9 +88,11 @@
     // drawn exactly as before, so nothing built after a hedge moves
     const q = MO.rng((Math.imul(Math.round(mx * 10), 73856093) ^ Math.imul(Math.round(mz * 10), 19349663) ^ Math.round(len * 100)) >>> 0);
     const cy = 0.95 + (h - 1.35) / 2, hh = (h - 1.35) / 2 + 0.15;      // (both shapes first, so they are the same on every quality)
-    const bank = mound(len + 0.6, t * 0.56, 0.78, q, 0.6, Math.ceil(len / (LOW ? 2.4 : 0.9)), LOW ? 4 : 8, false, true);
+    const bank = mound(len + 0.6, t * 0.56, 0.78, q, 0.6, Math.ceil(len / (LOW ? 2.4 : 0.9)), LOW ? 4 : 8, false, 'bank');
     const body = mound(len + 0.3, t * 0.33, hh, q, 1, Math.ceil(len / (LOW ? 1.2 : 0.6)), LOW ? 6 : 9, true);
-    b.add(bank.g, 'grass', xf(mx, 0.3, mz, 0, a, 0), 0.42);
+    b.add(bank.g, 'grass', xf(mx, 0.3, mz, 0, a, 0), 0.72);
+    // the long grass on it is planted with the rest of the grass (grass() in level.js)
+    (b.banks = b.banks || []).push({ len: len, w: t * 0.56, at: (al, cx, up, out) => { const r = bank.at(al, cx, up, out); return [mx + ax * al + dxn * r[0], Math.max(0, 0.3 + r[1]), mz + az * al + dzn * r[0]]; }, a: Math.atan2(dzn, dxn) });
     for (let i = 0, nb = Math.ceil(len * (LOW ? 2.5 : 6)); i < nb; i++) {      // brambles and weeds over the bank's upper side
       const side = i & 1 ? 1 : -1, al = (q() - 0.5) * len, th = 0.25 + q() * 0.85, cx = side * Math.cos(th), up = Math.sin(th), r = bank.at(al, cx, up, 1.03);
       const sz = (0.55 + q() * 0.45) * (LOW ? 1.4 : 1), y = 0.3 + r[1];

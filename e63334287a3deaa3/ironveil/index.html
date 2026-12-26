@@ -11,8 +11,11 @@
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
 /* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
-   its own. The browser's flag is one for both ('ironveil:preview'). */
+   its own. The browser's flag is one for both ('ironveil:preview'). While it is true nothing is counted (stats.js, the tracker). */
 window.WZ_PREVIEW = true;
+/* Warzone is listed on the admin page only, but whoever has its address (ascoding11.com/warzone) gets the lobby without
+   the flag, to type a room's code or open a room. false: only the flag or an invite link opens it, as before 26 December 2026. */
+window.WZ_BY_ADDRESS = true;
 /* THE LOCKER (looks and the shop: js/looks.js, js/locker.js). false: only the site's captains (../captains.js) can see it,
    and everything in it is free for them to try. True opens it to everyone, together with `live: true` in
    ../shop/catalog/ironveil.js or warzone.js (README, WWII: Frontline, Locker: the one step). [Frontline, Warzone] */
@@ -26,6 +29,7 @@ window.IV_MP = window.IV_WZ === true;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
+  if (window.IV_MP && window.WZ_BY_ADDRESS) return;      // whoever has WWII Frontline: Warzone's address: the same, the lobby and nothing else of the game
   if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
@@ -309,6 +313,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns,#dead .card>.t-btns{position:sticky;bottom:-22px;z-index:1;margin:12px -28px -22px;padding:8px 28px 14px;background:#0b0d0f}
 /* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
 @media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}#s-diff,#s-keys{max-width:72%}}
+@media (min-width:1000px){#settings .card{width:min(1060px,100%)}#s-diff,#s-keys{max-width:none}}      /* (a computer: room for the longest choice, in Spanish too) */
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}

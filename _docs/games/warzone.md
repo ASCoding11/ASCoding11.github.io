@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/warzone/` · [All notes](../../README.md)
 
-WWII Frontline: Warzone (formerly Warzone; **preview, admin page only**: the admin page's "WWII Frontline: Warzone
+WWII Frontline: Warzone (formerly Warzone; **preview: listed on the admin page only, open to anyone with its address, ascoding11.com/warzone**: the admin page's "WWII Frontline: Warzone
 (preview)" button; first built as "WWII: Frontline Versus"), a separate game made from WWII: Frontline's soldiers,
 guns and map: Team Deathmatch for two to eight players (Able and Baker) on Night Drop's hamlet. The host picks the
 size in the room, 1v1, 2v2, 3v3 or 4v4 (kept in the host's `players/<uid>.sz`, which the others follow, and
@@ -17,15 +17,18 @@ With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Warzone
 `../netsmooth.js`, `../colyseus.js`, `../netrelay.js`, `../netrelay-config.js` and `js/mp.js`, and shows a lobby
 where the campaign has its title (the campaign's menu is not reachable from it).
 
-**Who can open it:** anyone holding the preview flag, and anyone who opens an invite link (`…/warzone/#mo-1234`), so
-that an admin can bring friends in; such a visitor gets the lobby and the match and nothing of the campaign. Like
-the flag itself this is page-only gating, not security.
+**Who can open it (Arjun, 26 December 2026):** it is listed on the admin page and nowhere else, but anyone who has the
+address **ascoding11.com/warzone** gets in, admin or not, and types a room's code or opens a room (`WZ_BY_ADDRESS` in
+`ironveil/index.html`). `/warzone/index.html` at the site's root is a small page that sends them on, with an invite's code
+if there is one (`/warzone#mo-1234`). Such a visitor gets the lobby and the match and nothing of the campaign. Keep the
+address out of everything players see: no card, phone row, `GO` line in `404.html`, sitemap entry or What's new entry,
+and nothing is counted (`WZ_PREVIEW` stays true). Like the flag itself this is page-only gating, not security.
 
 **Rooms** are on the game relay only (prefix `mo` in `netrelay-config.js`; `rooms/mo-<code>`: `players/<uid>` =
 `{n, tm, j, sz, ts, rid, k, d, s}` plus `ck` (what he wears), `aw` (his tab is hidden) and `e` (his own last hits,
 grenades and falls, numbered); `round` = `{id, st, t0, sc, lim, mv}`, where `mv` is the player moved over when one
 side was empty at the start), signed in anonymously to the shared Firebase project like the other online games;
-nothing is written to the Firebase database, there is no card, phone row, typed address, leaderboard or What's new
+nothing is written to the Firebase database, there is no card, phone row, leaderboard or What's new
 entry, and the Back Room's invite-link list does not know the prefix (the link goes straight to the game's own
 page).
 
@@ -162,6 +165,10 @@ Deathmatch stays the first choice. Three places, A, B and C (`SPOTS`): stand in 
 in it and it becomes yours, and every place held is worth a point every few seconds. First to 180, or the most after
 nine minutes; kills count in the table only. The judge's page keeps the places and writes them on its own entry
 (`players/<uid>.pl` = `[[owner, how far], ...]`, `plc` its time), and the next judge goes on from there.
+
+Their letters over the map are the game's own marks (`js/hud.js`, `H.update`). On a computer, when two places line up
+the farther letter moves up over the nearer one (down, if the compass is in the way) instead of being printed on it;
+the nearest never moves. Phones and Frontline's own marks are as they were. Test: `versus-marks.js`.
 
 **Older pages:** such a round stands at `rooms/mo-<code>/round/hold/<map>` with `md: 'hold'`, and the host's entry
 says `mp: '<map>+hold'`, a map an older page doesn't know, so it tells its player to reload; new pages say `hv: 1`,

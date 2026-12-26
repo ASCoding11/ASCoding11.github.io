@@ -150,6 +150,12 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
 Alone, there are 27 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
+## Secret dares
+
+From the second round on, every person gets a dare of their own for bonus points: 100, or 200 in the double round. It is on their card, in a small strip while they play (with how many photos they have so far), and on the marks page, where everyone finds out who had been doing what. There are seven: stand beside somebody, get in front of somebody, be in the air, be nearest the front or the back, be furthest left or right. Which ones a round can have, and in how many photos, is in `DARES` in `show.js`: the ones that happen by themselves in that round, or can't be done there, are left out. Panorama has none, bots have none, and nobody gets the same kind twice running.
+
+**Nothing about a dare is sent.** Every screen works them out from the show's seed, the seats and the photos, which are sent anyway, in whole hundredths so that rounding can't make two screens disagree. So don't use anything only one phone knows (where somebody is right now, say) to choose or to check one. Somebody who leaves keeps their seat's `uid`, so no dare changes in the middle of a round; a friend who takes over a bot's seat on a card can change whom a dare is about, on that card only.
+
 ## Files
 
 Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so it opens quickly on a phone.
@@ -198,6 +204,13 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 - If the relay can't be reached it says so and stays on the menu. It does not switch to Firebase by itself: half the
   room would end up somewhere else.
 
+**Which rounds** (December 2026): the host can press Pick in the lobby and choose up to five rounds, played in the order they
+were pressed. Nobody has to: with none picked it is the usual surprise mix. The list opens inside the lobby sheet
+(`#pick`), not as its own page, because any change to the room sends other pages back to the lobby, so it would shut each
+time somebody joined. `picks` in `game.js` goes to `Sh.make` as `only` and is emptied after every start. Picked rounds run
+at full length, the last one still counts double and gets a twist, and the Rounds row hides because the picks decide how
+many there are. Nothing new is sent: friends get the finished list of rounds as they always did, and only read that the host picks.
+
 ## Saved on this phone
 
 `saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
@@ -211,7 +224,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's and the see-saw's rules one by one.
   `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
+  `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|down` (real
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute,
   `hand` about two and a half and `kinds` about three and a half; run two at a time.

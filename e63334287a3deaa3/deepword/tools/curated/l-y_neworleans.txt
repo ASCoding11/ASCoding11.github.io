@@ -672,3 +672,5 @@ Seafood stew
 Catfish stew
 Chicken sauce
 Muffaletta|muffalata
+alligator|gator
+snoball|Snowball

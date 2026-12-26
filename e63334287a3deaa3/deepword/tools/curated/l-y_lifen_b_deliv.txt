@@ -35,6 +35,10 @@ Hertz
 Lime
 Bird
 --- 30
+Royal Mail
+DPD
+Deliveroo
+Just Eat
 
 [lure]
 Chewy
@@ -354,7 +358,7 @@ Colissimo
 Chronopost
 Mondial Relay
 CollectPlus
-APC Overnight
+APC Overnight|apc
 CitySprint
 Gophr
 Stuart
@@ -502,7 +506,7 @@ FirstGroup|First Bus
 Go-Ahead
 Transdev
 Keolis
-Scottish Citylink
+Scottish Citylink|citylink|city link
 Bus Eireann
 Dublin Bus
 Translink
@@ -578,3 +582,4 @@ Thai Lion Air
 Batik Air
 Citilink
 Scoot Airlines
+Morrisons

@@ -37,3 +37,6 @@ Noctule
 Wrinkle-faced bat
 Tube-nosed bat
 Disk-winged bat
+
+[add]
+Spectral bat|false vampire bat
