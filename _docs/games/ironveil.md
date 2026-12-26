@@ -404,7 +404,11 @@ their colliders are part of the map. Its props are in `props.js` (track, goods w
 wagons in rakes, a steam engine and tender, the engine shed, a water tower, a signal box, a buffer stop, sleeper
 piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
 a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
-`loco_black` and `tank_grey`). The `planks` texture ignores tints, so `planks_dark`'s tint has never done anything.
+`loco_black` and `tank_grey`). A material's colour (`c`) only shows
+where its texture sets `s.tint`, which starts at 0: the `planks` texture sets none, so `planks_dark`'s colour has
+never done anything, and the coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
+stone. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
+with the black in it.
 Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
 once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
 takes `o.open`, an open dark back, for the truck you escape in. Once you are in it you can't be hurt (`P.god`, set
@@ -995,7 +999,7 @@ aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `w
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
 Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
-and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+and of a soldier's shot is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
 0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
 light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
@@ -1268,8 +1272,10 @@ the weathering layer reads it on every material that is part of a building (`wal
 stone, 3 wood, 4 concrete, 5 a roof): plaster washed a colour of its own and fallen away to the brick, bursts of
 bullet pocks, damp rising to a ragged tide line, mud splashed up the foot, stains hanging from the eaves, big
 stains, moss low down and on north faces, lichen on roofs, and on a burnt building soot in tongues up the walls (the
-relief from how a height changes across the screen, `wBump`). The stone is rubble masonry of mixed sizes with dark
-joints set back, not rounded cobbles in pale joints. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
+laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
+broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
+shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
@@ -1414,11 +1420,16 @@ different for each round. Times, rounds, sounds and stopping with a shot are wha
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
 Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
-over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its markers stay put.
+over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its letters don't make way for radio lines.
 
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
+used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while
+the two share a place: words first, then goal markers (the compass still has them), then names, the nearer man's first. The one that moves instead is a Warzone letter over
+the name of a man of yours: both stay, because the name is all that says he is a friend. `layout` finds the words five times a second. It is drawing only, and touch screens are as they were.
 
 **Where the sounds are made (25 December 2026; test: `tests/sounds.js`).** The 188 sounds take about two seconds of sums once Deploy has been pressed (only then is
 the sample rate known). They used to be done between the frames, in bites of up to 50 ms, so the first seconds of every mission stuttered. Now `js/audio.js` starts

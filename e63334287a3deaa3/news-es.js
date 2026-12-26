@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: lifelike players": "Blitzline: jugadores realistas",
+    "Lifelike players": "Jugadores realistas",
+    "Blitzline": "Blitzline",
+    "All twenty-two on the field are now real-looking athletes, with faces behind the masks and proper hands.": "Los veintidós del campo son ahora atletas de aspecto real, con cara tras la rejilla y manos de verdad.",
+    "Linemen are built broad and heavy, receivers long and lean.": "Los linieros son anchos y pesados; los receptores, espigados y ligeros.",
+    "Jerseys fold like real cloth, over shoulder pads and tight game trousers.": "Las camisetas se pliegan como tela de verdad, sobre las hombreras y los pantalones ajustados.",
+    "Your Locker uniforms, helmets, cleats and touchdown celebrations all carry over.": "Tus uniformes, cascos, botines y festejos del Vestuario se conservan.",
+    "Fastbreak: players who look like people": "Fastbreak: jugadores que parecen personas",
+    "Lifelike players": "Jugadores de carne y hueso",
+    "Fastbreak": "Fastbreak",
+    "All the players on both teams and benches now have true-to-life faces, hair, hands and bodies.": "Todos los jugadores de ambos equipos y banquillos tienen ahora caras, pelo, manos y cuerpos realistas.",
+    "Sleeveless jerseys, shorts, socks and high-tops in every team's colours, with headbands, arm sleeves and wristbands.": "Camisetas sin mangas, pantalones cortos, calcetines y zapatillas altas con los colores de cada equipo, además de cintas, mangas y muñequeras.",
+    "Guards are slim and centers are broad, and the tallest still tower over everyone.": "Los bases son delgados y los pívots corpulentos, y los más altos siguen sacando una cabeza a todos.",
+    "Locker jerseys, shoes and celebrations all carry over to the new players.": "Las camisetas, las zapatillas y los festejos del Vestuario funcionan con los nuevos jugadores.",
     "Pitchside: real-looking players": "Pitchside: jugadores de aspecto real",
     "Real-looking players": "Jugadores de aspecto real",
     "Pitchside": "Pitchside",
