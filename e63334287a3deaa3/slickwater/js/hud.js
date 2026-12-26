@@ -158,11 +158,16 @@
   }
   // '{switch}' in the words under a job is the key or button that does it here, whatever the player has put it on
   H.keyed = function (s) { var pad = RP.In.lastDevice === 'pad'; return again(s || '').replace(/\{(\w+)\}/g, function (m, a) { return pad && a === 'horn' ? RP.In.padName(10) : t(RP.In.label(a, pad)) || m; }); };
+  // a low window: the job's title goes under the goal's plate, never behind it (22: the line over a new goal, which may still be sliding open)
+  function under() {
+    var c = H.el.card, e = H.el.objective, d; c.style.marginTop = ''; if (RP.touch || !e.classList.contains('on')) return;
+    d = e.offsetParent.offsetTop + e.offsetTop + e.offsetHeight - parseFloat(getComputedStyle(e).paddingTop) + (e.classList.contains('new') ? 22 : 0) + 20 - c.offsetTop; if (d > 0) c.style.marginTop = d + 'px';
+  }
   function setObjective(text, sub, lead) {
     var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; if (text) txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
     if (text) { txt(e.children[1], again(text)); txt(e.children[2], H.keyed(sub)); }   // (nothing next: the last words fade away as they stand)
-    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); if (text) snug(); H._rects = null;
+    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); if (text) snug(); H._rects = null; if (H.cardT > 0) under();
   }
   H.objective = function (text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
@@ -189,7 +194,7 @@
   H.card = function (kicker, title, place, secs) {
     var c = H.el.card; H.cardWas = [kicker || '', title || '', place || '']; H.cardWas.forEach(function (w, i) { txt(c.children[i], again(w)); });
     c.children[3].innerHTML = ended ? RP.Menu.medals(ended) : ''; cls(c, 'done', !!ended); ended = '';   // (a job that is done shows its medals, at the wheel as well)
-    cls(c, 'on', true); H.cardT = secs || 5;
+    cls(c, 'on', true); H.cardT = secs || 5; under();
   };
   function renderSubs() {
     H._rects = null;   // (the arrow over the goal keeps off the subtitles)

@@ -60,7 +60,7 @@ punches: my_jab snap=46 weight=56 armsOut=48 | my_cross power=58 follow=54 weigh
 character: guard
 all moves: head=22 twist=28 hipSway=30 bend=26
 standing: my_idle stance=60 lean=47 armsOut=51
-walk: my_walk armSwing=36 bounce=42 armsOut=51 elbows=47 lean=48
+walk: walkSure weight=60 armsOut=54 lean=46 head=26 twist=34 hipSway=34
 run: run armSwing=42 bounce=42 elbows=56
 
 # ---- City Patrol: at home on their own street, arms kept clear of the belt

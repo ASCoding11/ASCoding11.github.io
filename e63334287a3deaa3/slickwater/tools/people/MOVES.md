@@ -8,6 +8,7 @@ nothing to choose. What MotionKit adds is sliders, feet put back on the ground, 
 |---|---|---|
 | Stand | ours, through its sliders | same takes; a character each |
 | Walk, brisk, cool, stroll, slow, flee | ours, through MotionKit | same captures, planted feet (below) |
+| Guards' round | MotionKit `walkSure`, heavier | slower (1.1 m/s), arms held off the belt; the plain walk through sliders looked like everybody's (26 December 2026) |
 | Run (men) | MotionKit `run` for Jonah and guards | upright and natural; women's `runF` stays |
 | Aim, crouch and step while moving | ours, through MotionKit | planted feet |
 | Hurt walk, crouch forwards and back | ours, untouched | MotionKit made no real difference |
@@ -45,6 +46,6 @@ something a player will notice. What a player can notice is that people no longe
 - Joints that snapped over in one frame (a wrist while getting up or falling forward, a toe in the leap and in `flee`) are evened out as the clips are read: `calm` in
   `js/anim.js`. Left alone on purpose: the legs of a walk or run (its feet would slide) and the arm that strikes.
 - `jonah.leap` sinks 3 cm.
-- Guards and the young still differ from the plain walk only slightly.
+- The young still differ from the plain walk only slightly.
 - `young` is the loose, bouncy walk of the brief's teenager. Every body in the game is an adult.
 - In the far crowd (`js/crowd.js`) everybody still shares one walk for men and one for women.
