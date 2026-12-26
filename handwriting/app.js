@@ -348,14 +348,20 @@ const fits = () => { const B = R.P.boxes.filter(b => b.n > R.P.U * R.P.U * .03),
 function view() {
   const c = $('photo'), { cv, P, sel } = R; c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(cv, 0, 0);
   const k = cv.width / (c.clientWidth || cv.width), fs = Math.max((c.clientWidth < 500 ? 9 : 13) * k, P.U * .4); x.font = `600 ${fs}px Lexend,sans-serif`; x.textBaseline = 'bottom';
-  P.boxes.forEach((b, i) => {
-    const col = !b.ch ? '#777' : doubt(b) ? '#d2210f' : '#1546b8', on = i === sel; x.strokeStyle = col; x.lineWidth = (on ? 3.5 : 1.3) * k; x.strokeRect(b.x0 - 2, b.y0 - 2, b.x1 - b.x0 + 4, b.y1 - b.y0 + 4);
-    if (on) { x.fillStyle = '#ffd40055'; x.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); }
-    if (b.ch) { const w = x.measureText(b.ch).width + 6 * k; x.fillStyle = col; x.fillRect(b.x0 - 2, b.y0 - 2 - fs * 1.05, w, fs * 1.05); x.fillStyle = '#fff'; x.fillText(b.ch, b.x0 - 2 + 3 * k, b.y0 - 2); }
-  });
+  const one = (b, on) => {
+    const col = !b.ch ? '#777' : doubt(b) ? '#d2210f' : '#1546b8', g = on ? 4 * k : 2, box = [b.x0 - g, b.y0 - g, b.x1 - b.x0 + g * 2, b.y1 - b.y0 + g * 2];
+    if (on) { x.fillStyle = '#ffd40044'; x.fillRect(...box); x.strokeStyle = '#1d1400'; x.lineWidth = 8 * k; x.strokeRect(...box); x.strokeStyle = '#ffd400'; x.lineWidth = 4.5 * k; x.strokeRect(...box); }
+    else { x.strokeStyle = col; x.lineWidth = 1.3 * k; x.strokeRect(...box); }
+    if (b.ch) { const X = box[0], Y = box[1] - (on ? 4 * k : 0), w = x.measureText(b.ch).width + 6 * k; x.fillStyle = col; x.fillRect(X, Y - fs * 1.05, w, fs * 1.05); x.fillStyle = '#fff'; x.fillText(b.ch, X + 3 * k, Y); }
+  };
+  P.boxes.forEach((b, i) => i !== sel && one(b)); if (P.boxes[sel]) one(P.boxes[sel], true); // the letter being asked about goes on top
   if (R.drag) { const [a, b, d, e] = R.drag; x.strokeStyle = '#1546b8'; x.lineWidth = 3 * k; x.setLineDash([10 * k, 6 * k]); x.strokeRect(a, b, d - a, e - b); x.setLineDash([]); }
   const b = P.boxes[sel], z = $('zoom').getContext('2d'); z.fillStyle = '#fff'; z.fillRect(0, 0, 192, 192);
-  if (b) { const m = Math.max(b.x1 - b.x0, b.y1 - b.y0) * 1.35, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; z.drawImage(cv, cx - m / 2, cy - m / 2, m, m, 0, 0, 192, 192); }
+  if (b) { // the close-up: a box around the letter being asked about, and its neighbours faded
+    const m = Math.max(b.x1 - b.x0, b.y1 - b.y0, P.U) * 1.7, q = 192 / m, X = (b.x0 + b.x1 - m) / 2, Y = (b.y0 + b.y1 - m) / 2, B = [(b.x0 - X) * q - 7, (b.y0 - Y) * q - 7, (b.x1 - b.x0) * q + 14, (b.y1 - b.y0) * q + 14];
+    z.drawImage(cv, X, Y, m, m, 0, 0, 192, 192); z.fillStyle = '#ffffff99'; z.beginPath(); z.rect(0, 0, 192, 192); z.rect(...B); z.fill('evenodd');
+    z.strokeStyle = '#1d1400'; z.lineWidth = 9; z.strokeRect(...B); z.strokeStyle = '#ffd400'; z.lineWidth = 5; z.strokeRect(...B);
+  }
   if (document.activeElement !== $('ch') || $('ch').value !== (b?.ch || '')) $('ch').value = b?.ch || '';
   const n = P.boxes.filter(q => !doubt(q)).length, d = P.boxes.filter(q => q.ch && doubt(q)).length, un = P.boxes.length - n - d;
   $('count').textContent = n + d ? `${n} letter${n === 1 ? '' : 's'} recognised${d ? `. ${d} in red ${d === 1 ? 'is' : 'are'} not certain and won't be saved unless you fix ${d === 1 ? 'it' : 'them'}` : ''}${un ? `. ${un} grey mark${un === 1 ? '' : 's'} will be left out` : ''}.${R.own ? ' If the words below are wrong, correct them and press Match letters.' : ''}` : `${P.boxes.length} marks found. Say what the photo says and press Match letters, or tap a mark and type its letter.`;
