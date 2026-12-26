@@ -157,6 +157,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   from the idle clip, whose boots wander). The moment he aims again he is back in the ready stance, so the warning is as long as before. Not where the
   crouch is meant (low cover, a hatch, a rope), and not the stoker, whose lance never lets up. Past the near distance the feet are only placed like
   this for a man standing easy. Drawing only: aim, shot and damage timing are not touched.
+  A blow or a start takes the stance away over about a fifth of a second (never in one picture, or the feet jump), and on Low a man who has been out of it for a second has his legs handed back to the clip and costs nothing more.
 - **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
   never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
   well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.

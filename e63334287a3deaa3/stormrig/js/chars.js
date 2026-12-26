@@ -1076,7 +1076,12 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && (SR.R && SR.R.q && SR.R.q.shadow || this.easy || this._eased))) this._legs(dt, free);   // (a man standing easy has his feet placed further off too)
+    // (a man standing easy has his feet placed further off too, where the quality would leave them to the clip. A second after he is out of
+    // the stance they are handed back to the clip, too slowly to see, and nothing more is worked out for him)
+    var far = lod === 1 && !(SR.R && SR.R.q && SR.R.q.shadow);
+    this._offT = this.easy || this._easyW ? 0 : (this._offT || 0) + dt; this._letLegs = far && !!this._eased && this._offT > 1;
+    if (lod === 0 || (lod === 1 && (!far || this.easy || this._eased))) this._legs(dt, free);
+    if (this._eased && this._letLegs && !this._ikw) this._eased = false;
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
     if (this.handAt && lod < 2) this._reachOut(dt);
@@ -1096,9 +1101,10 @@
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
-    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
-    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
+    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle') || this._letLegs), kd = this._ikd;
+    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, this._letLegs ? 2 : this._easyW > 0.5 ? 4 : 9, dt); var iw = M.smooth(this._ikw);
     if (!on) {
+      this._easeF = 0;
       var lies = !this.tread && !!b.foot_l && !!this.moveOf('getUp');
       this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!(this.tread || lies) || !b.foot_l) return; iw = 0; }
       for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
@@ -1111,7 +1117,9 @@
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
     // standing easy (a.easy, a man who is waiting): left foot a little forward, both turned out, a shoulder's width apart
-    var ez = this._easyW = snap || !this.easy && !this._easyW ? this.easy || 0 : M.approach(this._easyW || 0, this.easy || 0, 5, dt), eas = this.dead ? 0 : ez * free * (1 - M.smooth(mW / 0.3));
+    var ez = this._easyW = snap || !this.easy && !this._easyW ? this.easy || 0 : M.approach(this._easyW || 0, this.easy || 0, 5, dt), eas;
+    // (a blow or a start takes the stance away over a fifth of a second, never from one picture to the next: the feet would jump)
+    var ef = free * (1 - M.smooth(mW / 0.3)); ef = this._easeF = snap || this._easeF == null ? ef : M.approach(this._easeF, ef, 5, dt); eas = this.dead ? 0 : ez * ef;
     if (eas > 0.001) {
       this._eased = true;
       // (the places are his own, not the idle clip's: its boots wander and go up on a toe, and a locked foot would keep
