@@ -1057,7 +1057,8 @@
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
     // is turned; behind a rifle the neck comes forward and the cheek down onto the stock. At ease the clips' own looking
     // about is left alone, unless there is somebody to attend to (a.attend, 0..1)
-    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0) * (1 - this._strikeW * 0.5);
+    // (nor is a man standing easy between shots: the gun is down but he is still watching whoever he shot at)
+    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0, 0.9 * (this._easyW || 0)) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;

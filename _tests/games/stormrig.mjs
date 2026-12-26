@@ -115,12 +115,13 @@ export default {
         // held where he is; how far he leans forward, how high his head is and how high the end of his rifle is
         SR.on('drawn', () => { const m = window.__man; if (!m) return; m.spot = { x: m.pos.x, z: m.pos.z, low: false }; m.spotT = 99; const b = m.a.bones, y = m.a.root.rotation.y; b.pelvis.getWorldPosition(w); b.neck_01.getWorldPosition(v).sub(w);
           const hip = b.pelvis.getWorldPosition(w).y - m.pos.y, d = b.foot_l.getWorldPosition(v).clone().sub(b.foot_r.getWorldPosition(w));
-          window.__at = { hip, wide: d.x * Math.cos(y) - d.z * Math.sin(y), fore: d.x * Math.sin(y) + d.z * Math.cos(y), head: b.Head.getWorldPosition(v).y - m.pos.y, muzzle: m.gun.userData.muzzle.getWorldPosition(v).y - m.pos.y, aim: m.aimT, burst: m.burst }; }); });
+          window.__at = { hip, wide: d.x * Math.cos(y) - d.z * Math.sin(y), fore: d.x * Math.sin(y) + d.z * Math.cos(y), head: b.Head.getWorldPosition(v).y - m.pos.y, muzzle: m.gun.userData.muzzle.getWorldPosition(v).y - m.pos.y, aim: m.aimT, burst: m.burst, look: m.a._headFwd.clone().applyQuaternion(b.Head.getWorldQuaternion(new THREE.Quaternion())).angleTo(P.cpos.clone().sub(b.Head.getWorldPosition(w))) * 180 / Math.PI }; }); });
       const until = async (f, msg) => { for (let i = 0; i < 200; i++) { await t.run(30); if (await t.eval(f)) return; } t.check(false, msg); };
       for (const [kind, weapon] of [['lampman', 'carbine'], ['foreman', 'flare']]) {
         await t.eval(([k, w]) => { __at = null; __stand(k, w); }, [kind, weapon]); await t.run(1500); await t.eval(() => { __man.fireT = 0; }); await until(() => __at.burst > 0, `the ${kind} never fires`); await until(() => !__at.burst, `the ${kind} never stops firing`); await t.eval(() => { __man.fireT = 99; });
         await t.run(2500); const a = await t.eval(() => __at); t.check(a.hip > .86 && a.head > 1.53, `long after the shot the ${kind} is still in his crouch: hips at ${a.hip.toFixed(2)} m, head at ${a.head.toFixed(2)} m`);
         t.check(a.wide > .22 && a.wide < .45 && a.fore > .08 && a.fore < .23, `the ${kind} stands badly: feet ${a.wide.toFixed(2)} m apart, the left ${a.fore.toFixed(2)} m ahead`);
+        let look = 0; for (let i = 0; i < 8; i++) { await t.run(400); look = Math.max(look, await t.eval(() => __at.look)); } t.check(look < 14, `standing easy the ${kind} looks away from whoever he is shooting at, by ${look.toFixed(0)} degrees`);
         await t.eval(() => { __man.fireT = 0; }); await until(() => __at.aim > 0, `the ${kind} never aims again`); await t.run(230); const b = await t.eval(() => __at);
         t.check(b.aim > 0 && b.muzzle > 1.36, `the ${kind}'s warning comes late: a quarter of a second into the aim his gun is at ${b.muzzle.toFixed(2)} m`);
       }
@@ -232,6 +233,7 @@ export default {
     { name: 'a run stops without weight', file: 'js/chars.js', find: 'drop -= this._give.x * free;', put: '', test: 'a run pulls up with weight: the knees give, the chest goes on, then it stands up again' },
     { name: 'the flying suit stands like a dummy', file: 'js/bird.js', find: 'actor.atRest = true;', put: '', test: 'left standing, the flying suit is alive: its weight goes from boot to boot, the boots stay put, and it holds still on the pause screen' },
     { name: 'a man who has fired stays in his crouch', file: 'js/foes.js', find: ' ready *= 1 - a.easy;', put: '', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
+    { name: 'a man standing easy looks about him', file: 'js/chars.js', find: '0.9 * (this._easyW || 0)', put: '0', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
