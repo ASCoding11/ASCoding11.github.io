@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.234.1', title: 'Sky Duel pilots know the mountains', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!',
+      'Hide behind a mountain or a cloud: bots can\'t shoot or lock on through a hill, and they aim worse through cloud.',
+      'They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.']},
     {date: '2026-12-25', version: '2.234', title: 'Check your ping, and see it while you play', kind: 'feature',
      tags: ['Ping'], items: [
       'Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.',

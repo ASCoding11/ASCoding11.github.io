@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sky Duel pilots know the mountains": "Los pilotos de Sky Duel conocen las montañas",
+    "Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!": "Los bots dañados se retiran a por un anillo de reparación, y los que se quedan sin misiles o bengalas van a por más. ¡Llega antes que ellos!",
+    "Hide behind a mountain or a cloud: bots can't shoot or lock on through a hill, and they aim worse through cloud.": "Escóndete tras una montaña o una nube: los bots no pueden disparar ni fijarte a través de una colina, y apuntan peor entre las nubes.",
+    "They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.": "Suben antes para pasar las cumbres y dejan de dar vueltas sin fin, así que más combates terminan en el aire.",
+    "Sky Duel": "Sky Duel",
     "Check your ping, and see it while you play": "Mide tu ping y míralo mientras juegas",
     "Ping": "Ping",
     "Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.": "Toca Medir ping arriba en el Back Room para ver qué tan rápido llegas a nuestro servidor de juegos y qué significa el número.",
