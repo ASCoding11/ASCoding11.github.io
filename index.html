@@ -95,7 +95,7 @@
 })();</script>
 <link rel="stylesheet" href="site.css">
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
-<meta name="theme-color" content="#08090B"> <!-- the home page's own dark ground; the script at the bottom keeps it in step with the theme -->
+<meta name="theme-color" content="#7A0A12"> <!-- the home page's own dark ground; the script at the bottom keeps it in step with the theme -->
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -191,7 +191,7 @@ body:has(.hero) .nav a[aria-current="page"]{color:#FFF6E5;background:transparent
 @media (max-width:1100px) and (max-height:500px){body:has(.hero) .topbar{padding-block:6px;row-gap:2px}}
 /* phones: the links stay on one line, which slides sideways when it is longer than the screen (it runs to the screen's right edge, so a cut-off word shows there is more) */
 @media (max-width:740px){
-  body:has(.hero) .topbar .nav{flex:0 0 calc(100% + 22px);min-width:0;margin:0 -16px 0 -6px;padding-right:16px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  body:has(.hero) .topbar .nav{flex:0 0 calc(100% + 22px);min-width:0;margin:0 -16px 0 -6px;padding-right:16px;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}   /* the fade says there is more to the right */
   body:has(.hero) .topbar .nav::-webkit-scrollbar{display:none}
   body:has(.hero) .nav a{flex:none;padding:12px 7px;font-size:13.5px;white-space:nowrap}
 }
@@ -438,7 +438,7 @@ section#work .tabs button:focus-visible{outline:3px solid currentColor;outline-o
   .bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 1}
   .bento .b-ar svg.sch{right:14px;top:14px;width:min(62%,250px)}
   .bento .b-jd{--h:.58;--cy:.55}
-  .bento .b-td{--w:.78;--h:.75;--cx:.61}
+  .bento .b-td{--w:.78;--h:.75;--cx:.61;--cy:.42}   /* higher than on a computer, so the satellite at the top of the picture clears the caption strip */
 }
 @media (max-width:560px){
   .bento{grid-template-columns:minmax(0,1fr)}
