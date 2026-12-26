@@ -422,7 +422,9 @@ they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the g
 5 under a glider, 6 down) and `u.gk` for the item in the hands, which goes along with the right hand meanwhile. The
 arms are left alone during a crowbar swing. A new way of moving needs its own `u.lk`, or it snaps in. The stride's length
 and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
-the leading leg) that comes down on the leading foot. It is drawing only, the same for you, bots and other players;
+the leading leg) that comes down on the leading foot. The legs of a jump on foot follow how fast the body is rising or
+falling (`T`, `R` in `animModel`): the knees gather over the top and the legs reach down on the way to the ground. The
+thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
 

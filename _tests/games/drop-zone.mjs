@@ -224,6 +224,17 @@ export default {
         t.check(twist > 0.2 && tilt > 0.1 && knees > 0.5, `${name} on ${who2} hardly shows: twist ${twist.toFixed(2)}, head tilt ${tilt.toFixed(2)}, knees ${knees.toFixed(2)}`); await t.run(600);
       }
     },
+    'a jump gathers the knees over the top and reaches down to land': async t => {
+      await field(t); await t.run(600);
+      // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
+      await t.eval(() => { __dz.keys.clear(); __dz.keys.add('Space'); }); await t.run(34); await t.eval(() => { __dz.keys.clear(); });
+      const rows = [];
+      for (let i = 0; i < 24; i++) { rows.push(await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const foot = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld).y - p.pos.y; });
+        return [p.onGround ? 1 : 0, p.vel.y, Math.min(...foot)]; })); await t.run(34); }
+      const air = rows.filter(r => !r[0]), top = Math.max(0, ...air.filter(r => Math.abs(r[1]) < 2).map(r => r[2])), low = Math.min(9, ...air.filter(r => r[1] < -6).map(r => r[2]));
+      t.check(top > 0.15 && low < 0.1, `over the top of a jump the lower foot was drawn up ${(top * 100).toFixed(0)} cm, and coming down it reached to ${(low * 100).toFixed(0)} cm`);
+    },
     'running any way, no open trouser leg shows under the belt': async t => {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
@@ -283,6 +294,7 @@ export default {
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'a hit carries the head out of its box', find: 'const HEAD_OFF=.1,', put: 'const HEAD_OFF=9,', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },

@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: livelier jumps",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight."
+  ],
+  "es": {
+    "Battle Royale: livelier jumps": "Battle Royale: saltos con más vida",
+    "Battle Royale": "Battle Royale",
+    "Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight.": "Los saltos ahora se mueven: las rodillas se recogen arriba y las piernas se estiran para aterrizar, en vez de colgar rectas."
+  }
+}
