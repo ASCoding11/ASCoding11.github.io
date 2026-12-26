@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "The Marketplace is in Spanish too",
+  "tags": [
+    "Marketplace"
+  ],
+  "items": [
+    "Listings, offers, paying, My deals and every message now follow your language. So does Stripe's payment page.",
+    "What people type themselves stays as they wrote it."
+  ],
+  "es": {
+    "The Marketplace is in Spanish too": "El Marketplace también está en español",
+    "Marketplace": "Marketplace",
+    "Listings, offers, paying, My deals and every message now follow your language. So does Stripe's payment page.": "Las publicaciones, las ofertas, el pago, Mis tratos y todos los mensajes ahora siguen tu idioma. La página de pago de Stripe también.",
+    "What people type themselves stays as they wrote it.": "Lo que escribe la gente se queda como lo escribió."
+  }
+}
