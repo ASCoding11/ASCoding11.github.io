@@ -4856,8 +4856,8 @@ function netInit() {
     return withTimeout(new Promise(function (r) { var un = a.onAuthStateChanged(function () { un(); r(); }); }).then(function () { return a.currentUser || a.signInAnonymously(); }), 25000, NET_BLOCKED);
   }).then(function () {
     NET.uid = firebase.auth().currentUser.uid; NET.db = firebase.database();
-    if (window.NetRelay && NetRelay.enabled && window.RELAY_ROOMS && window.Colyseus) {
-      try { NET.db = NetRelay.database(NET.db, window.RELAY_ROOMS); NET.relay = !!window.RELAY_ROOMS('rs-test'); } catch (e) { NET.db = firebase.database(); NET.relay = false; }
+    if (window.NetRelay && window.RELAY_ROOMS && (window.Colyseus || !NetRelay.enabled)) {      // (switched off, it gives Firebase back)
+      try { NET.db = NetRelay.database(NET.db, window.RELAY_ROOMS); NET.relay = NetRelay.enabled && !!window.RELAY_ROOMS('rs-test'); } catch (e) { NET.db = firebase.database(); NET.relay = false; }
     }
     return new Promise(function (res) { setTimeout(res, 3000); NET.db.ref('.info/serverTimeOffset').once('value', function (sn) { NET.offset = sn.val() || 0; res(); }); });
   }).then(function () { NET.ready = true; NET.db.ref('.info/serverTimeOffset').on('value', function (sn) { NET.offset = sn.val() || 0; }); });

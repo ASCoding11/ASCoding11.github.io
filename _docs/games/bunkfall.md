@@ -6,7 +6,8 @@ Bed Battles (formerly Bunkfall; Back Room), an original team bed-defence game on
 players (the page, plus `pix.js`, `sleepers.js`, `isles.js` and `gear.js` for everything you see (each starts with a
 list of what it offers), the site's three.js r187 build `/lib/three/r187/three.min.js` with `../autores.js`, the
 model maker `../modelkit.js`, `../netsmooth.js` for other players, Web Audio, rooms under `rooms/bf-<code>` through
-the game relay (`bf` is in `RELAY_PREFIXES` in `netrelay-config.js`; Firebase when the relay is off), same project
+the game relay (`bf` is in `RELAY_PREFIXES` in `netrelay-config.js`; it has **no way back to Firebase**: the
+database's rules refuse its entry and its `m/<round>` blocks and beds, so with the relay off joining says "The database refused the room"), same project
 and rules as the other Back Room games; invite links go through the home page as `#bf-<code>`; Party and Online know
 it as `bf`). The name, the pajama-and-nightcap sleepers, the islands, items and sounds are all our own; nothing
 comes from any other block game. The page starts with a six-line style brief (bright daytime sky, grassy islands on

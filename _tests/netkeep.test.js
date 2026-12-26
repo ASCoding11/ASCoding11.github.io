@@ -22,7 +22,7 @@ function read(v) {
 }
 // One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once, and stays on top of
 // what the server has until the server answers. The server answers at once too, unless r.slow is set: then r.answer() does.
-function room(rules) {
+function room(rules, off) {
   const r = { v: null, writes: [], up: true, slow: false, sending: [], seen: [], conn: [], clock: 1e6, timers: [], hide: [], order: [], end: false };       // v: what the server has; end: takes it away itself when this page goes
   const copy = v => JSON.parse(JSON.stringify(v === undefined ? null : v));
   const tell = () => { const v = r.sending.reduce((v, w) => kept(w.turn(v)), r.v); r.seen.slice().forEach(f => f({ val: () => read(copy(v)) })); };
@@ -54,6 +54,7 @@ function room(rules) {
     on(kind, f) { r.seen.push(f); if (r.v) tell(); return f; }
     off(kind, f) { r.seen = r.seen.filter(g => g !== f); }
     onDisconnect() { const say = (kind, on) => () => { r.end = on; r.order.push(kind); return Promise.resolve(); }; return { remove: say('ask', true), cancel: say('cancel', false) }; }
+    get key() { return 'me'; } get parent() { return { key: 'players', parent: { key: r.room } }; }
     get root() { return { child: () => ({ on: (k, f) => { r.conn.push(f); f({ val: () => r.up }); return f; }, off() {} }) }; }
   }
   r.me = new Ref();
@@ -65,7 +66,8 @@ function room(rules) {
     setInterval: () => 0, clearInterval() {}, Promise, JSON, Object, Array, Date: { now: () => r.clock }, Math, String,
     firebase: { database: Object.assign(() => r.db, { ServerValue: { TIMESTAMP: { '.sv': 'timestamp' } } }) } };
   G.addEventListener = (k, f) => { if (k === 'pagehide') r.hide.push(f); }; G.removeEventListener = (k, f) => { r.hide = r.hide.filter(g => g !== f); };
-  G.window = G; vm.runInNewContext(CODE, G);
+  r.room = 'tw-test'; G.firebase.database.Reference = Ref; if (off) G.NetRelay = { database: db => db };
+  G.window = G; vm.runInNewContext(CODE, G); if (off) G.NetRelay.database(r.db);
   r.leave = bye => G.NetKeep.leave(r.me, null, bye);
   r.keep = () => G.NetKeep.hold(r.me); r.brief = v => G.NetKeep.brief(r.me, v);
   r.size = () => JSON.stringify(r.writes[r.writes.length - 1].v).length;
@@ -358,6 +360,24 @@ test('an event for a few seconds: the server is asked to clean it up before it i
   const r = room(); r.brief({ type: 'h' }); await answers(); assert.equal(r.order.join(' '), 'ask set'); assert.equal(r.v.type, 'h'); assert.equal(r.end, true);
   r.wait(4000); await answers(); assert.equal(r.v.type, 'h', 'gone before everybody could read it');
   r.wait(2000); await answers(); assert.equal(r.v, null); assert.equal(r.end, false); assert.equal(r.order.join(' '), 'ask set remove cancel');
+});
+
+// A game on the game relay, with the relay switched off: it knows nothing of hold(), and only asks Firebase for the clean-up as it asks the relay.
+const joins = async r => { await r.me.set(base()); r.me.onDisconnect().remove(); await answers(); }, clears = r => { r.me.onDisconnect().cancel(); r.me.remove(); };
+test('a relay game with the relay off: back whole after a cut, and the server cleans up again', async () => {
+  const r = room(null, true); await joins(r); r.line(false); r.gone(); r.end = false; r.me.update({ x: 7 }); r.line(true); r.wait(2000); await answers();
+  assert.equal(r.v.n, base().n); assert.equal(r.v.x, 7); assert.equal(r.end, true, 'nobody asked for the clean-up again');
+});
+test('a relay game with the relay off: leaving takes the entry out before the clean-up is called off, so a closing page leaves nothing', async () => {
+  const r = room(null, true); await joins(r); r.order.length = 0; clears(r); await answers();
+  assert.equal(r.v, null); assert.equal(r.end, true, 'called off too early'); r.wait(1); await answers(); assert.equal(r.order.join(' '), 'remove cancel');
+  r.line(false); r.line(true); r.wait(5000); await answers(); assert.equal(r.v, null, 'came back after leaving');
+});
+test('a relay game with the relay off: leaving and joining again at once keeps the new clean-up', async () => {
+  const r = room(null, true); await joins(r); clears(r); await joins(r); r.wait(1); await answers(); assert.equal(r.v.n, base().n); assert.equal(r.end, true);
+});
+test('a relay game with the relay off: ratings and queues are not held', async () => {
+  const r = room(null, true); r.room = 'br-queue'; await joins(r); r.line(false); r.gone(); r.line(true); r.wait(5000); await answers(); assert.equal(r.v, null);
 });
 
 test('leaving because of something else, such as a full room: gone at once, without a goodbye', async () => {

@@ -247,6 +247,7 @@
       if (up && been) { clearTimeout(backT); sent = 0; back(); }
       been = true;
     });
+    me._held = me._held || 1;        // (this one is held already: see standIn)
     me.onDisconnect().remove();
 
     // A connection can die without saying so, and a browser may take a minute to notice. Tell the player after a few
@@ -264,7 +265,7 @@
 
     return function stop() {
       if (!on) return;
-      on = false; clearInterval(watchT); clearTimeout(backT);
+      on = false; me._held = 0; clearInterval(watchT); clearTimeout(backT);
       me.off('value', seen); conn.off('value', state);
       me.set = set; me.update = update;
       if (wait) { wait.res(); wait = null; }
@@ -331,7 +332,9 @@
     }
     Object.keys(node).forEach(function (k) { v[k] = node[k]; });
     var sent = me.set(v);
+    me._held = 1;                    // not hold() yet (see standIn)
     var gone = me.onDisconnect().remove(); if (gone) gone.catch(function () {});      // the page may close while it is still looking
+    me._held = 0;
     me.set = wait(set); me.update = wait(update);
     return sent.then(function () {
       // no answer to the second look: in, as the first count said
@@ -358,5 +361,37 @@
     return isObj(m.v) ? m : null;
   }
 
-  G.NetKeep = { line: line, quiet: quiet, hold: hold, leave: leave, enter: enter, alone: alone, carry: carry, carried: carried, brief: brief };
+  // The games on the game relay don't call hold(): the relay keeps a player's place itself. With the relay switched off, or one
+  // game taken off it (netrelay-config.js), their rooms are straight on Firebase and they need it just as much. Every one of
+  // them asks, once it is in, for its entry to go when the connection ends, and takes that back when it leaves. So on
+  // Firebase's own refs that is where hold() starts and stops. The relay's refs are another kind: with the relay on, nothing
+  // changes. SHARED: what isn't a game's room (the Online list, ratings, queues) looks after itself.
+  var SHARED = /^(ol|lb|pt|elo)-|-(queue|ratings)$/, asked = {};      // asked: how often each entry's clean-up was asked for
+  function standIn() {
+    var D = G.firebase && G.firebase.database, P = D && D.Reference && D.Reference.prototype, real = P && P.onDisconnect;
+    if (!real || P._standIn) return;
+    P._standIn = true;
+    P.onDisconnect = function () {
+      var me = this, od = real.call(me), room = me.parent && me.parent.key === 'players' && me.parent.parent, remove = od.remove, cancel = od.cancel;
+      if (!room || SHARED.test(room.key)) return od;
+      var id = room.key + '/' + me.key;
+      od.remove = function (cb) { asked[id] = (asked[id] || 0) + 1; if (!me._held) { me._held = 1; me._held = hold(me); } return remove.call(od, cb); };
+      // They cancel first and take the entry out after it. A page that is closing may get only the first of the two out, and
+      // that would leave the entry there for ever. So the cancel waits its turn; not needed if they joined again meanwhile.
+      od.cancel = function (cb) {
+        var stop = me._held, at = asked[id]; me._held = 0; if (typeof stop === 'function') stop();
+        return new Promise(function (ok) { setTimeout(function () { ok(asked[id] === at ? cancel.call(od, cb) : null); }, 0); });
+      };
+      return od;
+    };
+  }
+  function relay() {                 // (netrelay-config.js calls this when it finds this file there already)
+    var R = G.NetRelay, open = R && R.database;
+    if (!open || open._standIn) return;
+    R.database = function () { standIn(); return open.apply(R, arguments); };      // (Firebase itself is there by then)
+    R.database._standIn = true; standIn();
+  }
+  relay();
+
+  G.NetKeep = { relay: relay, line: line, quiet: quiet, hold: hold, leave: leave, enter: enter, alone: alone, carry: carry, carried: carried, brief: brief };
 })(typeof window !== 'undefined' ? window : globalThis);

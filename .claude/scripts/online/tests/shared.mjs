@@ -1,6 +1,6 @@
 // The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
 import { GAMES } from '../games.mjs';
-import { test, sleep, until, view, says, newPlayer, openGame, join } from '../test.mjs';
+import { test, sleep, until, view, says, newPlayer, openGame, join, roomOf } from '../test.mjs';
 import { BR } from '../lab.mjs';
 
 // Spire sends only what changes, so a player whose entry was removed used to come back without a name.
@@ -96,6 +96,17 @@ for (const [game, send] of [['kerfuffle', 'KERFUFFLE.Net.send'], ['sandspike', '
   const events = async () => Object.keys((await lab.db('GET', `rooms/${room}/events`)).v || {}).length, say = p => p.eval(f => new Function(`${f}({ type: 'zz' })`)(), send);
   await say(a); ok(await until(async () => await events() === 1, 3000), 'the event never arrived'); ok(await until(async () => !await events(), 9000), 'still there after nine seconds, with the page open');
   await say(b); ok(await until(async () => await events() === 1, 3000), 'the second event never arrived'); b.line.cut(); await b.page.goto('about:blank'); ok(await until(async () => !await events(), 20000), 'left behind for good'); ok(await until(async () => !(await nodes())[b.uid], 20000), 'Ben is still in the room');
+});
+// The relay's off switch (netrelay-config.js with no address): those games are then straight on Firebase, and netkeep.js looks after them there too.
+// Rimshot loads netkeep.js before netrelay.js, the others after it.
+for (const game of ['putterby', 'spire', 'rimshot']) test(`${game}: with the relay switched off, a player who drops comes back whole and is gone after closing`, { players: 0 }, async ({ lab, code, ok }) => {
+  const g = GAMES[game], room = roomOf(game, code), seats = async () => (await lab.db('GET', `rooms/${room}/players`)).v || {}, keys = v => Object.keys(v || {}).sort().join(' ');
+  const patch = { [`/${BR}/netrelay-config.js`]: t => { const off = t.replace(/url: 'wss[^']*'/, "url: ''"); if (off === t) throw new Error('no address to blank'); return off; }, ...(g.patch && { [`/${BR}/${game}/`]: g.patch }) };
+  let b; for (const name of ['Ann', 'Ben']) { b = await lab.player({ name, patch }); await openGame(b, game); ok(await join(b, code, name), name + ' could not get in'); }
+  await sleep(2500); const all = await seats(), id = Object.keys(all).find(k => all[k].n === 'Ben'), was = keys(all[id]);
+  ok(id, 'Ben has no seat on Firebase'); b.line.cut(); ok(await until(async () => !(await seats())[id], 90000, 1000), 'the server never noticed that Ben was gone');
+  await sleep(4000); b.line.restore(); ok(await until(async () => keys((await seats())[id]) === was, 20000, 500), 'came back as: ' + keys((await seats())[id]) + ' instead of ' + was);
+  await b.leave(); ok(await until(async () => !(await seats())[id], 20000, 500), 'left behind for good');
 });
 // The games straight on Firebase: back in the menu after a match, the page needs no connection. The free plan has a hundred for the whole site.
 for (const game of ['sandspike', 'showdown', 'tread-duel', 'fairwild']) test(`${game}: the connection closes after leaving the room, and opens again for a save and for the next room`, { game, players: 0 }, async ({ lab, code, ok }) => {

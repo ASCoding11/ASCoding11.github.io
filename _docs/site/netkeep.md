@@ -20,6 +20,7 @@ Keeps a player in their online room through a bad connection, and tells them whe
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
   of a queue of old positions, and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
   Firebase's tries afresh every 8 seconds at first (they get up to half a minute apart by themselves), so players are back within seconds of the signal.
+  The games on the game relay don't call it: their entry isn't on Firebase. If their room ever is (the relay's off switch, see `netrelay.md`), `standIn` calls it for them.
 - **`NetKeep.leave(me, stop, bye)`**, for the same games, when a player leaves the room: it stops `hold()` (`stop` is what that returned) and takes
   the entry away. With `bye` the entry first says `bye: 1`, so the others know the player left on purpose and don't wait to see whether they come
   back. The goodbye and the removal must not be sent straight after each other: Firebase may hand both to the other pages as one change, and then they only see

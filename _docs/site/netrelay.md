@@ -23,8 +23,12 @@ still sign in with Firebase, and the relay checks their sign-in token. Relay roo
 they last while someone is in them and 2 minutes after; games that keep data in their room for days (Quarry's
 worlds) must stay on Firebase. `colyseus.js` is the Colyseus browser library (MIT).
 
-**Off switch:** blank the `url` in `netrelay-config.js` and every game goes back to Firebase at once. **One game
-back to Firebase:** take its prefix out of `RELAY_PREFIXES` (for Rumble Karts, set `RELAY_RUMBLE_KARTS` to false).
+**Off switch:** blank the `url` in `netrelay-config.js` and every game but Bed Battles goes back to Firebase at once (Bed Battles keeps its blocks and beds
+where the database's rules let nobody write, so it says the room was refused until the relay is back). **One game
+back to Firebase:** take its prefix out of `RELAY_PREFIXES` (for Rumble Karts, set `RELAY_RUMBLE_KARTS` to false). Either way `netkeep.js`
+then looks after those games as it does the ones that were always on Firebase (`standIn` there): their `me.onDisconnect().remove()` starts `NetKeep.hold(me)`, so a
+player who drops is put back whole and is gone after closing the page. That needs the game to get its database from `NetRelay.database(...)` even when the relay is
+off, as they all do. The host's own check of who is really gone (`keepUp`) is still only as good as what each game has.
 
 **Moving another game over:** load the three files before its script, change its database line, add its prefix to
 `RELAY_PREFIXES` (`playingnow.js` reads `RELAY_ROOMS` too, so it counts players in relay rooms), and test with two
