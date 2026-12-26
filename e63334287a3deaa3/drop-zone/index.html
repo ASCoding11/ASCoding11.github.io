@@ -8323,10 +8323,24 @@ function windFx(dt){
   windIM.instanceMatrix.needsUpdate=true;windIM.instanceColor.needsUpdate=true}
 /* ---------- main loop ---------- */
 let last=performance.now(),cpuMs=0,frameN=0,hudCheer=0;
+// A solo match that is paused stands still, so after a second (the camera has settled, any banner has gone) its last
+// picture stays up and nothing is worked out or drawn. Anything pressed or changed on the pause screen, a new window size or a lost and
+// regained graphics card draws it again for a while (longer after a setting: new Graphics take a moment to settle).
+let stillT=0,isStill=false;
+function holdStill(raw){
+  stillT=state==='playing'&&paused&&!online?stillT+raw:0;
+  const on=stillT>1&&!(bannerTimer>0);if(on!==isStill){isStill=on;if(window.AutoRes)AutoRes.hold(on)}
+  return on;
+}
+for(const ev of['pointerdown','click','input','keydown','keyup','resize'])addEventListener(ev,()=>{stillT=Math.min(stillT,0)},true);
+addEventListener('change',()=>{stillT=-3},true);
+document.addEventListener('backroom:lang',()=>{stillT=Math.min(stillT,0)});
+renderer.domElement.addEventListener('webglcontextrestored',()=>{stillT=-3});
 function frame(now){
   frameN++;
   const t0=performance.now();
   const raw=Math.min(1,Math.max(0,(now-last)/1000)),dt=Math.min(.05,raw);last=now;
+  if(holdStill(raw)){requestAnimationFrame(frame);return}
   const running=state!=='menu'&&(!paused||online);
   if(running){
     if(practice){pClock+=raw*1000;practiceTick(raw)}

@@ -263,6 +263,17 @@ the changed fields, about 50 bytes each, 10–12 a second while moving), so it p
 Each browser is trusted for its own health and hits, so it isn't cheat-proof. A test hook (`window.__dz`) exists
 only when `navigator.webdriver` is set.
 
+**Loading and pausing (December 2026):** the longest freeze while loading was the page making the island and its
+surfaces in one go. It makes the same ones with less work: noise reads its grid of random values from a table kept for
+each seed (`latOf`, used by `pnoise`, `detailPx` and `KIT_TEX`), the shapes of a building are added in plain numbers
+instead of a new object for each corner (`bagAdd`), and the island's meshes are collected in growing number arrays
+(`Nums`, `bagPacked`) instead of long lists. Any change here must leave the textures and the island exactly as they are,
+to the last number: every map, cover spot and bot path comes from them. A solo match that is paused stops working and
+drawing after a second, once any banner has gone (`holdStill`), so the sea and the storm stand still behind the pause
+menu. A key, a click, a setting, a new window size, the language or a graphics card that comes back draws it again for
+a while. Anything new that changes the picture while paused has to set `stillT` back too. An online match never stops.
+`check.mjs drop-zone` (`_docs/site/computer-speed.md`) fails if it draws while paused again.
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): every player's cap is a pilgrim hat, built into the same
 body geometry (`bodyGeo`), so no extra draw calls; the game reads the one Turkey Week switch on the Back Room page
 (see `events.js` below) once, when it loads, and has no button of its own.
@@ -324,7 +335,8 @@ told to reload. To add a weapon: a row in `WEAP` (with `fam` and `col`), its id 
 `GUN_GEO` (with the end of its barrel, which goes into `GUN_TIP`), a rarity-band position in `RTAG`, a sound in
 `sfxShot`, and optionally `TR_W`, `FLASH`, `KICK`, `PUNCH`, `RECOIL` and `RELOAD_ST`; then raise `MAPV`. Bots pick
 and use weapons by family. `ICONS` holds a small picture of every weapon, the crowbar, the two heal models and the
-three build pieces, drawn once at load from the same geometry the game uses (`makeIcons`).
+three build pieces, drawn from the same geometry the game uses (`makeIcons`). Each one is drawn the first time something
+asks for it, so read them through `iconUrl(k)`, never `ICONS[k]`; `iconsRest` draws the others one at a time after load.
 
 **Aiming (November 2026):** holding Aim is different for every weapon, set by four fields in its `WEAP` row: `fov`
 (the zoom; the normal view is 72), `ad` and `as` (how far behind and to the side the camera sits; the normal view is
@@ -404,7 +416,7 @@ Floor loot is the same model, turning about its own middle (`GUN_MID`) and nearl
 glow in the rarity colour with a clearer ring; past 75 m a weapon is only its glow. The rarity band on a held weapon
 is a cut-edged sleeve to match the bodies (`RTAG`, drawn by `rarIM` as before).
 
-**Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `ICONS` (so it is the item's
+**Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
 real model: the ten weapons, the crowbar, a first-aid box for Bandage and Medkit, a bottle for the two shields, and
 the three build pieces), with the rounds loaded or the count in the top right corner, the name underneath (a
 weapon's whole name, or just its type where the slot is too narrow) and the rarity as a bar along the bottom
