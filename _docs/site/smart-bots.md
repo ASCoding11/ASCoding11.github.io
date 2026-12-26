@@ -17,7 +17,7 @@ Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
-   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline, WWII: Ironwing, WWII Frontline: Warzone.
+   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone.
 3. **Sports and duels:** Boostball, Rimshot, Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
    Pitchside, Golf Tour.
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
@@ -26,11 +26,9 @@ Mark each line when it is merged.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
-**Usage limit** (Arjun, December 2026): this whole project must stay under 50% of Arjun's weekly usage. Claude can't see
-that meter, so it works to a small team, reports what each game cost, and starts the next game only while Arjun's own
-reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask for the reading.
+**Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
-**The team for each game,** small to save usage:
+**The team for each game** (more people where the work splits cleanly, up to the sizes in the `agent-team` skill):
 
 | Who | Model | Job |
 |---|---|---|
@@ -39,7 +37,9 @@ reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask f
 | `checker` | Haiku | plays the same matches before and after and reports the numbers |
 | `reviewer` | Opus | one read at the end, only when bots play in online rooms or the change is large |
 
-A lead joins only if a game fails its numbers twice. One measuring run before and one after, with the limits written first.
+A lead joins if a game fails its numbers twice, or when two games run at once and need one. Measure before and after, with
+the limits written first and never moved. Two games at once share the machine's two browsers, one each, and the second
+game's team works in its own worktree.
 
 **What bots choose between, by kind of game** (each game's plan keeps only what fits it):
 
