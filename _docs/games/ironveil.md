@@ -10,8 +10,8 @@ itself once `IV_PREVIEW` is false; the card, phone row, typed addresses and What
 opens, the way pull request #454 did it. Back Room folder; the folder keeps the working title `ironveil`, and the
 display name is `MO.GAME_NAME` in `js/core.js`), a single-player first-person Second World War shooter.
 
-**Rebuilt from scratch** so that everything is made in code when the page opens: there are no model, texture or
-sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
+**Rebuilt from scratch** so that everything but the soldiers' bodies and faces (see The photo-real soldiers) is made
+in code when the page opens: there are no other model, texture or sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
 with its own `es.js`; Web Audio; no Firebase, nothing online. The approach (part-list geometry merged per material,
 textures baked on the graphics card, an HDR render with bloom and tone mapping, a wet ground with a mirrored
 reflection, a separate camera for the gun, effects on fixed budgets, synthesised sound) follows the techniques
@@ -757,6 +757,21 @@ trucks and flak guns are a dark field grey too, `paint_field` 0x4a4d42 in `tex.j
 December 2026, which the moon turned a pale toy blue, and `paint_grey` is still his kit, the mast, the lockers, the
 bollards and the searchlight.
 
+**The photo-real soldiers (26 December 2026, Arjun: the shared people in every realistic 3D game).** `js/real.js`
+(`MO.real`), for the campaign and Warzone. The uniform, boots and hands are one avatar body of the shared people kit
+(`soldier`, `_docs/site/peoplekit.md`), and so are the faces that show: the squad's (`stubble`, `crop`, `fair`), the
+enemy sergeant's above his scarf (`goatee`) and Marcel's (`h_dark`, with the `duster` body as his coat; those two files
+are only fetched for a mission whose `figures` has `c`). Everything worn over them (helmet, mask, vest, pads, pouches, the
+winter smocks, mittens and leggings) and every weapon are still the ones made in code, and so are the skeleton, the
+poses, the ragdoll, the wounds and the hit zones: nothing about how the game plays knows which body is drawn. `cut()` stands the avatar in the
+game's rest pose with its fists closed, moves every joint to where `enemy.js` has it (`EN.J`) and brings its width at each
+height and side to `body.js`'s figure, which is what the kit is cut to, so **`body.js` stays: it is the measure for the
+fit and the fallback**. The cloth is the kit's own camouflage laid on by where a point is at rest, shaded by the avatar's creases
+(`real_kit_camo_e/f`, `real_kit_snow_e`, `real_kit_olive_w`); boots, gloves and mud are vertex colours. A figure is as many draw calls as
+before, give or take one for a face. The far copy uses the avatar's middle size and the shadow its smallest, drawn in by 1.6 cm so
+the kit keeps its own shadow. The files come before the figures are built (`main.js` waits up to 25 s); if they don't,
+`MO.real.on` stays false and everybody is made in code as before. `?coded` shows that. Small pictures on Low.
+
 **Files** (plain scripts on one `window.MO` namespace, loaded in this order by `index.html`): `js/title.js` (the
 loading screen and the title menu, first of all: see Hurt, the HUD and the menus), `js/core.js` (maths, seeded
 random, events, `MO.T` for words, settings and save), `geo.js` (`MO.Builder`: parts with a baked transform and
@@ -1056,7 +1071,7 @@ round through the men it strikes: a rifle round goes on into a man behind with a
 (`MO.TUNE.wounds.pierce`), a Thompson round only through an arm or a leg; a headshot still always kills. With Blood
 effects off: dust off the cloth, grey holes, no stains, drops or pools. It also stops `fx.js` drawing its old round
 red puff for a `'flesh'` impact), `body.js` (the soldier under the kit, December 2026: shirt, sleeves, trousers,
-boots, gloved and bare hands with fingers and a modelled head, each lofted from rings of points with creases in the
+boots, gloved and bare hands with fingers and a modelled head, since 26 December 2026 only the fallback and the measure `real.js` cuts the photo-real body to; each lofted from rings of points with creases in the
 cloth itself, strongest at the elbow, the knee and over the boot; its header says how, and `weld()` in it shares the
 corners of a finished figure), `arms.js` (the weapons soldiers carry, as everyone else sees them: a bolt-action
 rifle for the enemy, a self-loading one for ours and a submachine gun, each stock one lofted piece; grips, muzzle
