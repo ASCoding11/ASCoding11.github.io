@@ -46,7 +46,9 @@ export default {
     // the same race for both, and the first to the last portal wins it in both windows
     then: async (a, b, both) => {
       a.need(await both(14000, async () => await a.eval(() => __sr.G.rs && __sr.G.t > 2.5 && __sr.G.t < 60) && await b.eval(() => __sr.G.rs && __sr.G.t > 2.5)), 'the race did not start in both windows'); const r = t => t.eval(() => [__sr.G.rs.id, __sr.G.rs.cs, __sr.G.li]); a.same(await r(b), await r(a), 'the race in the second window');
-      await a.eval(() => { const G = __sr.G; G.ci = G.rs.cs.length - 1; __sr.enterLevel(G.rs.cs[G.ci]); }); await both(9500, () => a.eval(() => __sr.G.t > 10.5)); await a.eval(() => { const { G, me } = __sr, p = G.W.portal; Object.assign(me, { x: p.x, y: p.y - 2.2, z: p.z, vx: 0, vy: 0, vz: 0 }); });
+      await a.eval(() => { const G = __sr.G; G.ci = G.rs.cs.length - 1; __sr.enterLevel(G.rs.cs[G.ci]); });
+      const least = 1 + await a.eval(() => __sr.G.rs.cs.reduce((t, c) => t + __sr.MEDALS[c][0] / 2, 0)); await both(least * 1000, () => a.eval(s => __sr.G.t > s, least));   // (a finish in under half the gold times doesn't count)
+      await a.eval(() => { const { G, me } = __sr, p = G.W.portal; Object.assign(me, { x: p.x, y: p.y - 2.2, z: p.z, vx: 0, vy: 0, vz: 0 }); });
       await both(1500); for (const t of [a, b]) a.same(await t.eval(() => __sr.G.rs.fin.map(f => f[2])), ['Tester0'], `who has finished, in the ${t === a ? 'first' : 'second'} window`);
     },
   },

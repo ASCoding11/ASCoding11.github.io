@@ -92,6 +92,7 @@
     "You're in a hand. Leaving folds it, and you'll keep your stack if you come back to this room soon.": 'Estás en una mano. Si sales la tiras, y conservas tus fichas si vuelves pronto a esta sala.',
     "You're in a hand. Leaving ends this practice session.": 'Estás en una mano. Si sales termina esta práctica.',
     'Player': 'Jugador', 'Net': 'Neto', 'Net counts rebuys. Everyone starts with {a} play chips.': 'El neto cuenta las recompras. Todos empiezan con {a} fichas de juego.',
+    'Nobody else is at this table yet': 'Todavía no hay nadie más en esta mesa',
     'Say hi to the table.': 'Saluda a la mesa.', 'Invite link copied': 'Invitación copiada', 'Public table {n}': 'Mesa pública {n}',
     'You were invited to room sd-{c}. Press Play in room to join.': 'Te invitaron a la sala sd-{c}. Pulsa Jugar en sala para entrar.',
     'Still signing in…': 'Todavía iniciando sesión…',

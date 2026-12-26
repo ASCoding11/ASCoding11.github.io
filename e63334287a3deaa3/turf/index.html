@@ -2281,8 +2281,8 @@ Net.optP=[radios('hMode','m',()=>Net.cfg&&Net.cfg.m,v=>{if(Net.host){Net.cfg.m=v
 function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
 const busy=on=>{for(const i of['quick','joinRoom','play'])$(i).disabled=on};
 async function joinPrivate(){
-  initAudio();saveName();const code=cleanRoom($('room').value)||['patch','stitch','felt','loop','thread','snip'][Math.floor(Math.random()*6)]+'-'+Math.floor(100+Math.random()*900);$('room').value=code;store.set('room',code);
-  busy(true);setMsg('Connecting…');try{Net.leave();await Net.join('pa-'+code,false);setMsg('');goHud()}catch(e){menu();setMsg(e.message||String(e),true)}finally{busy(false)}
+  initAudio();saveName();const typed=cleanRoom($('room').value),code=typed||['patch','stitch','felt','loop','thread','snip'][Math.floor(Math.random()*6)]+'-'+Math.floor(100+Math.random()*900);$('room').value=code;store.set('room',code);
+  busy(true);setMsg('Connecting…');try{Net.leave();await Net.join('pa-'+code,false);setMsg('');goHud();if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.room?Net.others.size:-1)}catch(e){menu();setMsg(e.message||String(e),true)}finally{busy(false)}
 }
 async function quickMatch(){
   initAudio();saveName();busy(true);setMsg('Finding an arena…');

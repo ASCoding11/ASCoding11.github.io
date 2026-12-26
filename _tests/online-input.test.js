@@ -27,8 +27,7 @@ test('Bunkfall: scores are numbers, and a round can not ask for thousands of bot
 });
 
 test('Trivium: contest numbers are numbers and a name is text', () => {
-  const l = line('trivium/index.html', 'players = q.docs.map(');
-  const rows = new Function('q', 'let players;' + l.trim() + ';return players')({ docs: [{ id: 'a', data: () => ({ name: POISON, id: 'z' }) }, { id: 'b', data: () => ({ name: 'Bo' }) }] });
+  const f = 'trivium/index.html', rows = new Function('q', line(f, 'const num = v =>') + fn(f, 'function readPlayer(') + fn(f, 'function named(') + ';return named(q.docs.map(readPlayer))')({ docs: [{ id: 'a', data: () => ({ name: POISON, id: 'z' }) }, { id: 'b', data: () => ({ name: 'Bo' }) }] });
   assert.deepEqual(rows.map(p => [p.id, p.name]), [['a', 'Player'], ['b', 'Bo']]);
   const s = src('trivium/index.html');
   for (const raw of ["((r.counts || [])[i] || 0)", 'b: r.of || 0', 'right: s.right || 0']) assert.ok(!s.includes(raw), raw);

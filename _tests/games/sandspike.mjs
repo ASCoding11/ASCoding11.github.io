@@ -46,6 +46,7 @@ export default {
     },
   },
   online: {
+    stays: 60000,   // a match waits 45 seconds for a player whose page went away
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
     players: () => 1 + (__ss.N.opp ? 1 : 0),
     then: async (a, b, both) => {

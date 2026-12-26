@@ -583,6 +583,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../netkeep.js" defer></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../peoplekit/people.js"></script> <!-- the photo-real people (_docs/site/peoplekit.md) -->
 <script src="person.js"></script> <!-- the golfer as one of them; without their files he is the figure built below -->
@@ -5164,7 +5165,8 @@ function makeRound(courseId, mode, diff, opt) {
   if (opt.local && opt.local.length > 1) { rd.local = { ps: opt.local.map((n, i) => ({ n, c: LCOL[i], sc: [], st: 0, b: null, prev: null, done: 0 })), cur: 0, order: opt.local.map((_, i) => i) }; rd.scores = rd.local.ps[0].sc; }
   return rd;
 }
-function saveRound() { netPub(); if (GS.round && (GS.round.match || GS.round.prac)) return; if (!TEST || QS.get('save')) store.set('round', GS.round ? Object.assign({}, GS.round, { strokes: GS.strokes, ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null, plug: GS.plugLie ? 1 : 0 }) : null); }
+function saveRound() { netPub(); keepMatch(); if (GS.round && (GS.round.match || GS.round.prac)) return; if (!TEST || QS.get('save')) store.set('round', GS.round ? Object.assign({}, GS.round, { strokes: GS.strokes, ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null, plug: GS.plugLie ? 1 : 0 }) : null); }
+const roundLen = (cfg) => cfg.mode === '18' ? 18 : cfg.mode === 'q3' ? COURSE_BY[cfg.course].quick.length : 9;
 const modeName = (m, c) => m === '18' ? '18 holes' : m === 'f9' ? 'Front nine' : m === 'b9' ? 'Back nine' : 'Quick 3 (holes ' + c.quick.join(', ') + ')';
 
 function sunOver(course, H) {
@@ -5283,7 +5285,7 @@ function layAhead() { // called once a frame: some milliseconds of the work that
   if (!ms) return;
   const w = wanted(); if (!w || H && H.key === holeKey(w[0], w[1])) { if (!soonest) return; } else if (lay(w[0], w[1]).H && !busy) return;
   const t0 = performance.now(); while (layStep() && performance.now() - t0 < ms);
-  if (soonest && laid(soonest.c, soonest.num)) { const fn = soonest.fn; soonest = null; $('loading').hidden = true; fn(); } else if (!H && laying && laying.H) titleScene();
+  if (soonest && laid(soonest.c, soonest.num)) { const fn = soonest.fn; soonest = null; $('loading').hidden = true; fn(); } else if (!H && laying && laying.H) titleScene(true);
 }
 // do something that needs a hole: at once if it is there, or else behind the loading screen as soon as it is
 function soon(c, num, fn) { if (laid(c, num)) { fn(); return; } soonest = { c, num, fn }; $('loading').hidden = false; }
@@ -5347,7 +5349,7 @@ function holeOut(pickedUp, conceded) {
   r.i++; r.strokes = 0; r.ball = null; r.prev = null; r.plug = 0;
   if (roundOver(r)) { if (!r.match) store.set('round', null); finishRound(); }
   else if (!r.match) store.set('round', TEST && !QS.get('save') ? null : Object.assign({}, r));
-  netPub(); hud();
+  netPub(); keepMatch(); hud();
 }
 function totalToPar() { const r = GS.round, c = COURSE_BY[r.course]; let t = 0; r.scores.forEach((s, i) => { if (s != null) t += s - c.holes[r.holes[i] - 1][0]; }); return t; }
 function finishRound() {
@@ -6598,7 +6600,7 @@ const FIREBASE_CONFIG = {
   appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
 };
 const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const PREFIX = 'gt', MAX_ROOM = 8, LIVE_MS = 15000;
+const PREFIX = 'gt', MAX_ROOM = 8, LIVE_MS = 15000, GONE_MS = 60000;
 const NET_BLOCKED = 'Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play on your own.';
 const COLORS = ['#e8b84a', '#d9452f', '#4aa3df', '#7fd18b', '#c07ad9', '#f08a3c', '#f4f2ea', '#3fc4b4'];
 function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
@@ -6606,7 +6608,7 @@ function loadScript(src) { return new Promise((res, rej) => { const s = document
 function cleanName(s) { s = String(s == null ? '' : s).replace(/[<>&"'\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); try { if (s && window.NameFilter) s = NameFilter.clean(s); } catch (e) {} return s; }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function setMsg(t, err) { $('netMsg').textContent = t || ''; $('netMsg').classList.toggle('err', !!err); }
-const MP = { name: cleanName(store.get('name', '')) || '', color: COLORS.indexOf(store.get('color', '')) >= 0 ? store.get('color', '') : COLORS[Math.floor(Math.random() * COLORS.length)], hostUid: '', cfg: null, baseId: 0, started: 0, hb: 0, mStr: '', paid: 0 };
+const MP = { name: cleanName(store.get('name', '')) || '', color: COLORS.indexOf(store.get('color', '')) >= 0 ? store.get('color', '') : COLORS[Math.floor(Math.random() * COLORS.length)], hostUid: '', cfg: null, started: 0, hb: 0, mStr: '', paid: 0, seen: new Map() };
 const Net = {
   ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(),
   now() { return Date.now() + this.offset; },
@@ -6634,9 +6636,9 @@ const Net = {
     this.room = room; this.others.clear();
     this.refs = { players: roomRef.child('players'), me: roomRef.child('players/' + this.uid) };
     this.j = Math.round(this.now());
-    try { await withTimeout(this.refs.me.set(myNode()), 10000, NET_BLOCKED); }
-    catch (e) { this.refs = null; this.room = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'permission denied') + '). They need to allow rooms/gt-… the same way they allow the other games\' rooms.'); }
-    this.refs.me.onDisconnect().remove();
+    try { await withTimeout(window.NetKeep && NetKeep.enter ? NetKeep.enter(this.refs, this.uid, myNode(), MAX_ROOM, this.now(), LIVE_MS) : this.refs.me.set(myNode()), 10000, NET_BLOCKED); }
+    catch (e) { this.refs = null; this.room = null; throw new Error(e.full ? 'That room is full (' + MAX_ROOM + ' players). Try another code.' : e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'permission denied') + '). They need to allow rooms/gt-… the same way they allow the other games\' rooms.'); }
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) { this.others.delete(s.key); netChanged(); } });
@@ -6646,7 +6648,7 @@ const Net = {
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   elect() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.live(k)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
   leave() {
-    if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { const r = this.refs; try { r.players.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, inMatch()); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
     this.refs = null; this.room = null; this.others.clear();
     MP.hostUid = ''; MP.cfg = null; MP.mStr = ''; clearInterval(MP.hb); MP.hb = 0;
     try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -6675,6 +6677,8 @@ function onNode(uid, v) {
     lv: typeof v.lv === 'string' ? v.lv.slice(0, 12) : '', mi: Number.isInteger(+v.mi) ? +v.mi : 0, hi: n(v.hi, 0, 18) | 0, st: n(v.st, 0, 20) | 0,
     sc: typeof v.sc === 'string' ? v.sc.slice(0, 60).split(',').map((x) => x === '' ? null : clamp(parseInt(x, 10) || 0, 1, 20)).slice(0, 18) : [],
     bx: n(v.bx, -3000, 3000), bz: n(v.bz, -3000, 3000), m: typeof v.m === 'string' ? v.m : '' });
+  const o = Net.others.get(uid), r = GS.round; if (r && r.match && o.mi === r.match.id) MP.seen.set(uid, o);
+  if (v.bye && r && r.match && MP.seen.has(uid) && MP.seen.get(uid).hi < r.holes.length) MP.seen.delete(uid);   // left on purpose: nobody waits for them
   netChanged();
 }
 function netChanged() {
@@ -6684,14 +6688,20 @@ function netChanged() {
     MP.hostUid = h;
     if (h === Net.uid) { if (!MP.cfg) MP.cfg = { id: 0, course: SET.course, mode: SET.mode, diff: SET.diff, even: 0, seed: 1, t: 0 }; netPub(); }
   }
+  // back after losing the connection: whoever ran the room meanwhile may have started a newer match, and that one stands
+  if (amHost()) for (const [k, o] of Net.others) {
+    const c = o.m && Net.live(k) ? cleanCfg(o.m) : null;
+    if (c && c.t > MP.cfg.t && c.t < Net.now() + 5000) { MP.cfg = c; netPub(); }
+  }
   if (!amHost()) {
     const o = Net.others.get(MP.hostUid);
     if (o && o.m && o.m !== MP.mStr) {
       const c = cleanCfg(o.m);
       if (c) {
-        MP.mStr = o.m; MP.cfg = c;
-        // a match the host started after we came in starts for us too, if we are waiting in the lobby
-        if (c.id && c.id !== MP.baseId && c.id !== MP.started && !$('online').hidden && !GS.round) startMatch(c);
+        const was = MP.cfg && MP.cfg.id; MP.mStr = o.m; MP.cfg = c;
+        // a match the host started after we came in starts for us too, if we are waiting in the lobby; for an older one,
+        // which may be over by now, the lobby has a button
+        if (c.id && c.id !== was && c.t > Net.j && c.id !== MP.started && !$('online').hidden && !GS.round) startMatch(c);
       }
     }
   }
@@ -6699,13 +6709,18 @@ function netChanged() {
   renderLB();
   if (!$('end').hidden && GS.round && GS.round.match) renderMatchEnd();
 }
-// everyone in this match (me first), with their card
+// everyone in this match (me first), with their card. A player who finished stays in the standings after they leave; one whose
+// connection is gone is waited for a minute (away), and one who gave up or left on purpose is out at once.
 function matchPlayers() {
   const r = GS.round; if (!r || !r.match) return [];
   const c = COURSE_BY[r.course], par = r.holes.map((h) => c.holes[h - 1][0]);
   const tpOf = (sc) => sc.reduce((t, s, i) => s != null && i < par.length ? t + s - par[i] : t, 0), sum = (sc) => sc.reduce((t, s) => t + (s || 0), 0);
   const a = [{ me: 1, n: MP.name || 'You', c: MP.color, hi: r.i, sc: r.scores.slice(), bx: GS.ball.x, bz: GS.ball.z }];
-  for (const [k, o] of Net.others) if (o.mi === r.match.id && Net.live(k)) a.push({ uid: k, n: o.n, c: o.c, hi: Math.min(o.hi, r.holes.length), sc: o.sc, bx: o.bx, bz: o.bz });
+  for (const [k, o] of MP.seen) {
+    const q = Net.others.get(k), here = Net.live(k), away = !(here && q.mi === r.match.id);
+    if (o.mi !== r.match.id || (away && o.hi < r.holes.length && (here || Net.now() - o.ts > GONE_MS))) continue;
+    a.push({ uid: k, n: o.n, c: o.c, hi: Math.min(o.hi, r.holes.length), sc: o.sc, bx: o.bx, bz: o.bz, away });
+  }
   a.forEach((p) => { p.tp = tpOf(p.sc); p.tot = sum(p.sc); p.done = p.hi >= r.holes.length; });
   a.sort((x, y) => x.tp - y.tp || y.hi - x.hi || (y.me || 0) - (x.me || 0));
   return a;
@@ -6741,7 +6756,7 @@ function renderLB() {
   if (!inMatch() || $('hud').hidden) { lb.hidden = true; $('shotinfo').style.top = ''; return; }
   const ps = matchPlayers(), r = GS.round, show = ps.slice(0, 4);
   if (!show.some((p) => p.me)) show[3] = ps.find((p) => p.me);
-  lb.innerHTML = `<div class="lt">Match · ${r.even ? 'Even field' : 'Own stats'}</div>` + show.map((p) => `<div class="lr${p.me ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${toParStr(p.tp)}</em><small>${p.done ? 'F' : 'Thru ' + p.hi}</small></div>`).join('') + (ps.length > 4 ? `<div class="more">+${ps.length - 4} more</div>` : '');
+  lb.innerHTML = `<div class="lt">Match · ${r.even ? 'Even field' : 'Own stats'}</div>` + show.map((p) => `<div class="lr${p.me ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${toParStr(p.tp)}</em><small>${p.done ? 'F' : p.away ? 'Away' : 'Thru ' + p.hi}</small></div>`).join('') + (ps.length > 4 ? `<div class="more">+${ps.length - 4} more</div>` : '');
   lbPlace(lb);
 }
 function renderLobby() {
@@ -6762,11 +6777,14 @@ function renderLobby() {
     seg($('mDiff'), [['amateur', 'Amateur'], ['pro', 'Pro'], ['tour', 'Tour']], MP.cfg.diff, (v) => { MP.cfg.diff = v; netPub(); renderLobby(); });
     seg($('mStats'), [[0, 'Own stats'], [1, 'Even field']], MP.cfg.even, (v) => { MP.cfg.even = v; netPub(); renderLobby(); });
   }
-  const live = cfg && cfg.id && cfg.id !== MP.started && ps.some((p) => !p.me && p.mi === cfg.id);
-  const what = cfg ? `${COURSE_BY[cfg.course].name}, ${modeName(cfg.mode, COURSE_BY[cfg.course]).toLowerCase()} on ${DIFFS[cfg.diff].n}. ${cfg.even ? 'Even field: upgrades are off, everyone plays stock clubs and skills.' : 'Own stats: everyone brings their own upgrades.'}` : '';
-  $('mInfo').textContent = host ? what + (ps.length < 2 ? ' Send the invite link, or start on your own and others can join in.' : '') : live ? 'A match is under way: ' + what + ' Join in from the first hole.' : cfg ? 'Waiting for the host to start. Next up: ' + what : 'Waiting for the host…';
+  const kept = cfg && matchKept(cfg), over = kept && kept.i >= roundLen(cfg);      // our own card in this match, from before a reload
+  const live = cfg && cfg.id && cfg.id !== MP.started && !over && ps.some((p) => !p.me && p.mi === cfg.id);
+  MP.carry = !!(live && kept);
+  // In pieces, a text of its own each: lang.js finds the Spanish of whole texts, never of a long line put together here.
+  const what = cfg ? [COURSE_BY[cfg.course].name, ', ', modeName(cfg.mode, COURSE_BY[cfg.course]).toLowerCase(), ' on ', DIFFS[cfg.diff].n, '. ', cfg.even ? 'Even field: upgrades are off, everyone plays stock clubs and skills.' : 'Own stats: everyone brings their own upgrades.'] : [];
+  $('mInfo').replaceChildren(...(host ? [...what, ps.length < 2 ? ' Send the invite link, or start on your own and others can join in.' : ''] : live ? ['A match is under way: ', ...what, kept ? ` Carry on from hole ${kept.i + 1} of your card.` : ' Join in from the first hole.'] : cfg ? ['Waiting for the host to start. Next up: ', ...what] : ['Waiting for the host…']));
   $('onStart').hidden = !host && !live;
-  $('onStart').textContent = host ? 'Start match' : 'Join the match';
+  $('onStart').textContent = host && !MP.carry ? 'Start match' : MP.carry ? 'Carry on' : 'Join the match';
 }
 async function joinRoom() {
   const name = cleanName($('name').value); if (!name) { setMsg('Type a name first.', true); $('name').focus(); return; }
@@ -6781,7 +6799,6 @@ async function joinRoom() {
     // wait briefly for the room's players, so a match already running is seen as running, not as new
     await new Promise((r) => setTimeout(r, 900));
     netChanged();
-    MP.baseId = MP.cfg ? MP.cfg.id : 0;
     MP.hb = setInterval(() => { netPub(); netChanged(); }, 4000);
     setMsg(''); renderLobby();
   } catch (e) { Net.leave(); setMsg(e.message || String(e), true); }
@@ -6791,16 +6808,27 @@ function openOnline() {
   $('name').value = MP.name; if (!$('room').value) $('room').value = store.get('room', '') || '';
   renderLobby(); showScreen('online', 'title');
 }
+// This tab keeps your card for the match you are in, so a reload brings you back to the hole and the shot you were on.
+function keepMatch() {
+  const r = GS.round; if (!inMatch()) return;
+  const st = GS.mode === 'done' ? 0 : GS.strokes;      // (done: this hole is on the card already)
+  try { sessionStorage.setItem('fairwild:match', JSON.stringify({ id: r.match.id, room: r.match.room, i: r.i, scores: r.scores, strokes: st, ball: st ? { x: GS.ball.x, z: GS.ball.z } : null, plug: st && GS.plugLie ? 1 : 0, xp: r.xp })); } catch (e) {}
+}
+function matchKept(c) { try { const k = JSON.parse(sessionStorage.getItem('fairwild:match')); return k && c && c.id && k.id === c.id && k.room === Net.room && Array.isArray(k.scores) ? k : null; } catch (e) { return null; } }
 function startMatch(c) {
+  const k = matchKept(c);
   MP.started = c.id; MP.paid = 0; MP.bonus = "";
-  newRound(c.course, c.mode, c.diff, { seed: c.seed, match: c.id, even: c.even });
+  MP.seen = new Map([...Net.others].filter(([, o]) => o.mi === c.id));
+  if (!k) return newRound(c.course, c.mode, c.diff, { seed: c.seed, match: c.id, even: c.even });
+  GS.round = Object.assign(makeRound(c.course, c.mode, c.diff, { seed: c.seed, match: c.id, even: c.even }), { i: k.i, scores: k.scores, strokes: k.strokes, ball: k.ball, plug: k.plug, xp: k.xp });
+  startHole(false); netPub();
 }
 $('onGo').onclick = joinRoom;
 $('room').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
 $('onBack').onclick = () => showScreen('title');
 $('onLeave').onclick = () => { Net.leave(); renderLobby(); };
 $('onStart').onclick = () => {
-  if (amHost()) { MP.cfg = Object.assign({}, MP.cfg, { id: 1 + Math.floor(Math.random() * 999999999), seed: Math.floor(Math.random() * 4294967295), t: Math.round(Net.now()) }); netPub(); startMatch(MP.cfg); }
+  if (amHost() && !MP.carry) { MP.cfg = Object.assign({}, MP.cfg, { id: 1 + Math.floor(Math.random() * 999999999), seed: Math.floor(Math.random() * 4294967295), t: Math.round(Net.now()) }); netPub(); startMatch(MP.cfg); }
   else if (MP.cfg && MP.cfg.id) startMatch(MP.cfg);
 };
 $('copyInvite').onclick = () => { const t = $('inviteLink').textContent; try { navigator.clipboard.writeText(t).then(() => { $('copyInvite').textContent = 'Copied'; setTimeout(() => { $('copyInvite').textContent = 'Copy'; }, 1500); }); } catch (e) {} };
@@ -6809,7 +6837,7 @@ function renderMatchEnd() {
   const r = GS.round, ps = matchPlayers(), all = ps.every((p) => p.done);
   // level scores share a place, as on any golf leaderboard: T1, T1, 3
   const place = (p) => { const n = ps.filter((q) => q.tp < p.tp).length + 1; return (ps.filter((q) => q.tp === p.tp).length > 1 ? 'T' : '') + n; };
-  const rows = ps.map((p) => `<tr${p.me ? ' class="tot"' : ''}><td>${place(p)}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.done ? p.tot : '…'}</td><td>${toParStr(p.tp)}</td><td>${p.done ? 'Finished' : 'Thru ' + p.hi}</td></tr>`).join('');
+  const rows = ps.map((p) => `<tr${p.me ? ' class="tot"' : ''}><td>${place(p)}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.done ? p.tot : '…'}</td><td>${toParStr(p.tp)}</td><td>${p.done ? 'Finished' : (p.away ? 'Away, thru ' : 'Thru ') + p.hi}</td></tr>`).join('');
   let bonus = '';
   if (all && ps.length > 1 && !MP.paid) {
     MP.paid = 1;
@@ -6835,14 +6863,14 @@ document.addEventListener('backroom:lang', () => {
 if (ES()) $('swingBtn').setAttribute('aria-label', LT('Swing'));
 
 // ---------- start ----------
-function titleScene() {
+function titleScene(behind) {   // behind: the first hole is laid while a menu is up already
   GS.round = null; // the title circles the green of whatever hole is there: the one you just left, or the one you will play next
   if (!H) buildHole(...wanted()); else buildHole(H.course, H.num);
   setPin(H.pins[0]);
   GS.ball.x = 0; GS.ball.z = 0; GS.ball.y = H.h(0, 0);
   ball.visible = false; peg.visible = false; ring.visible = ringDot.visible = false; aimDots.count = 0; trailGeo.setDrawRange(0, 0);
   GS.titleT = Math.random() * 6; snapCam = true;
-  openTitle();
+  if (!behind || !$('title').hidden) openTitle();   // (someone who has opened another screen by then, or came by an invite, stays there)
 }
 function boot() {
   $('loading').hidden = true;

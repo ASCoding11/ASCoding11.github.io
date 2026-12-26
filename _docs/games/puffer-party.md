@@ -61,7 +61,10 @@ the live player with the highest `he` carrying a valid state, else whoever joine
 (`lobby`, `count`, `turn`, `pop`, `over`), plans the bots' answers and timing into the state (`ba`, `bt`, so a new
 host can carry on mid-turn), judges attempts (`judgeAttempt`; an answer stamped up to 0.4 s after the fuse still
 counts, and the host waits 0.7 s before popping) and turns down a bad one with `nk`; players who leave are out
-(`dropLeavers`). The rules are pure functions (`acceptAnswer`, `popTurn`, `afterPop`, `newMatchRS`). Guests rebuild
+(`dropLeavers`). A page picks a host and runs the turns only while it is in touch with the database (`Net.inTouch`:
+something it sent was answered in the last 8 s). Somebody whose phone locks, drops or reloads keeps their lives for 15 s
+(`gone`, `AWAY_MS`; their turn still runs out and costs one); **Leave** writes `bye: 1` just before the entry goes, and
+that counts at once. The rules are pure functions (`acceptAnswer`, `popTurn`, `afterPop`, `newMatchRS`). Guests rebuild
 every round state with `cleanRS` (known fields only, ids checked, numbers clamped, the category key must exist), so
 a new field must be added there too; names and answers are only ever set as text. A background tab keeps its node
 fresh, and if it's the host keeps the turns moving, with a one-second timer. Bots fill the room to 4 when the box is

@@ -2694,8 +2694,15 @@ let evSeq = 0;
 // lobby-2 … lobby-6, the way the other games' Quick match moves to the next public room.
 const MAX_ROOM = 12;
 const Net = {
-  online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0,
+  online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0, evs: new Map(),
   away: 0, left: 0,   // practice: time spent out of the app, which the round's clock leaves out (it stands still from `left`)
+  // Whoever sends an event takes it away again after 5 s; the last ones of somebody who has left are still here. One
+  // player (the first by id) clears those, so they don't pile up in a room that is never empty.
+  sweep() {
+    if ([...karts.values()].some(k => !k.ai && k.id < this.uid)) return;
+    const t = performance.now(); let n = 0;
+    for (const [k, at] of this.evs) if (t - at > 20000 && n++ < 20) { this.evs.delete(k); this.refs.events.child(k).remove().catch(() => {}); }
+  },
   now() { return this.online ? Date.now() + this.offset : (this.left || Date.now()) - this.away; },
   send(e) {
     if (!this.online) { e.id = 'L' + (++evSeq); e.t = this.now(); handleEvent(e); return; }
@@ -2728,10 +2735,10 @@ const Net = {
     this.refs = { room: roomRef, players: roomRef.child('players'), events: roomRef.child('events'), round: roomRef.child('round'), me: roomRef.child('players/' + this.uid) };
     this.online = true; this.room = room;
     try {
-      await this.refs.me.set(this.stateOf({ name, color, x: 0, z: 0, h: 0, fwd: 0, steerIn: 0, hp: 100, shield: 0, turbo: 0, dead: true, score: 0 }));
+      await (window.NetKeep && NetKeep.enter ? NetKeep.enter(this.refs, this.uid, this.stateOf({ name, color, x: 0, z: 0, h: 0, fwd: 0, steerIn: 0, hp: 100, shield: 0, turbo: 0, dead: true, score: 0 }), MAX_ROOM, this.now()) : this.refs.me.set(this.stateOf({ name, color, x: 0, z: 0, h: 0, fwd: 0, steerIn: 0, hp: 100, shield: 0, turbo: 0, dead: true, score: 0 })));
     } catch (err) {
-      this.online = false;
-      throw new Error('The database rules blocked the game. In the Firebase console, open Realtime Database → Rules, paste in the Rumble Karts rules, click Publish, then try again.');
+      this.online = false; this.refs = null;
+      throw new Error(err.full ? 'Room is full (' + MAX_ROOM + ' karts). Try another code.' : 'The database rules blocked the game. In the Firebase console, open Realtime Database → Rules, paste in the Rumble Karts rules, click Publish, then try again.');
     }
     this.refs.me.onDisconnect().remove();
     this.joinT = this.now();
@@ -2763,11 +2770,12 @@ const Net = {
     r.players.on('child_added', upsert);
     r.players.on('child_changed', upsert);
     r.players.on('child_removed', s => { const k = karts.get(s.key); if (k && !k.local) k.dispose(); });
+    this.evs.clear(); r.events.on('child_added', s => this.evs.set(s.key, performance.now())); r.events.on('child_removed', s => this.evs.delete(s.key));
     r.events.on('child_added', s => {
       const e = s.val(); if (!e || typeof e.t !== 'number' || e.t < this.joinT - 1500) return;
       e.id = s.key; handleEvent(e);
     });
-    r.round.on('value', s => { S.round = this.cleanRound(s.val()); });
+    r.round.on('value', s => { const v = s.val(); S.round = this.cleanRound(v); if (v && v.ends > this.now() + ROUND_MS + 600000) this.bumpRound(); });   // (an end that never comes is replaced at once)
   },
   // The round record is shared by the whole room: only a whole round number and real times are used, and it never ends later than a full round from now.
   cleanRound(v) {
@@ -3220,7 +3228,7 @@ function updateRound() {
   if (S.mode === 'attract') { S.phase = 'play'; return; }
   const now = Net.now();
   if (S.mode === 'offline') { if (!S.round || now > S.round.ends + INTER_MS) S.round = { id: (S.round ? S.round.id : 0) + 1, ends: now + ROUND_MS, st: now, m: S.selMode }; }
-  else if (Net.online && now - Net.roundT > 1000) { Net.roundT = now; if (!S.round || now > S.round.ends + INTER_MS) Net.bumpRound(); }
+  else if (Net.online && now - Net.roundT > 1000) { Net.roundT = now; Net.sweep(); if (!S.round || now > S.round.ends + INTER_MS) Net.bumpRound(); }
   if (!S.round) { S.phase = 'wait'; return; }
   if (S.round.id !== S.lastRoundId) { S.lastRoundId = S.round.id; onNewRound(); }
   const ph = now < S.round.ends ? 'play' : 'results';
@@ -3611,7 +3619,7 @@ $('#bMute').addEventListener('click', toggleMute);
 addEventListener('pagehide', () => Net.disconnect());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k of karts.values()) drawLabel(k.label); });
 
-window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world };   // handy for debugging in the console
+if (navigator.webdriver) window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world };   // for tests, in automated browsers only, as in the other games
 startAttract();
 requestAnimationFrame(frame);
 })();

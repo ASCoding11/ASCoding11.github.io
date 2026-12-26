@@ -134,7 +134,7 @@ ones party.js fills in. Rooms are `rooms/vb-<code>` in the shared Firebase Realt
 and SDK loading, the same rules): each browser writes only its own node `players/<uid>`, which must carry `n`, `c`
 (a colour string), `x`, `z`, `h` and `ts` for the shared rules (`c`, `x`, `z` and `h` mean nothing here; the game's
 own fields are `ch`, the player picked, `j`, the join time, and `hs`, `s` or `g` below), and one-off messages go in
-`events/<push>`, which must carry a `type` string (removed after 5 s): `'h'` a touch and `'s'` a serve from the
+`events/<push>`, which must carry a `type` string (removed after 5 s, or by the server if the page goes first, `NetKeep.brief`): `'h'` a touch and `'s'` a serve from the
 guest, `'rm'` a rematch request. Two players at most. Invites are `#vb-<code>` (the root `index.html` invite chain,
 `data-invite="vb"` on the Back Room card, `PREFIX` on the phone page; party.js, social.js, hot.js and playingnow.js
 list it too); opened with one, the page fills in the code and points at Join, and while in a room the address shows
@@ -158,9 +158,24 @@ host's player is drawn on the guest the same way. Corrections to the ball ease o
 served by `step()`), `S.mirror` (`point()` only sets phase `'wait'`), and `hit`, `serve` and `ballStep` are
 exported; offline, 200 bot matches run headless give identical results before and after. Online there's no
 slow-motion beat (the host's clock has to keep pace), the pause screen doesn't stop the match (Menu there leaves the
-room), a hidden host tab keeps running on a timer, and if the other player leaves you go back to the room. Online
+room), a hidden host tab keeps running on a timer. Online
 matches don't count for the Leaderboards or the record against the bot. Touch controls and both players' keys work
-online as they do against the bot. gamechat.js is loaded for party chat.
+online as they do against the bot. gamechat.js is loaded for party chat. `hs.g` names the match's guest; the host takes
+touches only from them, and only ones their player could make (`fairTouch()`: on their side, the ball where it was, within reach).
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`N.mate`, `N.seat`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The rally that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A point the page was still holding back (`N.pend`) counts after the reload, in the score and in the statistics. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Looks** (`sandspike/locker.js`, the shared Locker, fetched only for someone who may see it): 60 outfits, balls,
 beaches, spike effects and celebrations, drawn with `look2d.js` through the `LKS` hooks in `index.html` (all null

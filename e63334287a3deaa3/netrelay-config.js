@@ -36,3 +36,11 @@ try {
     return m ? Object.prototype.hasOwnProperty.call(RELAY_PREFIXES, m[1]) : RELAY_RUMBLE_KARTS && id.length > 0;
   };
 })();
+
+// The "Connection lost. Reconnecting…" notice (netkeep.js, beside this file), for every game that loads this one.
+(function () {
+  var me = document.currentScript;
+  if (window.NetKeep) { if (NetKeep.relay) NetKeep.relay(); return; }
+  if (!me || !/\/netrelay-config\.js/.test(me.src)) return;
+  var s = document.createElement('script'); s.src = me.src.replace(/netrelay-config\.js.*$/, 'netkeep.js'); s.async = true; document.head.appendChild(s);
+})();

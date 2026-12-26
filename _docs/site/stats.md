@@ -81,6 +81,14 @@ day, b: {<folder>: {<stat>: best}}, tc: {<folder>: seconds this browser ever cou
 id, g, d}, hw: [[uid, {<folder>: seconds}]…] (last committed totals, 4 accounts), v1, lk, lkd}`), `lbs:dev` (this
 browser's device id) and `lbs:uid` (the account it last published under).
 
+**The connection (December 2026).** Firebase allows a limited number of connections at once for the whole site (100 on its free
+plan), so a page keeps one only while it uses it. The hidden side frame that saves play time goes offline 5 seconds after each
+save (`rest()`) and back online for the next one (`wake()`); while `BackRoomStats.conn()` has lent it to the leaderboards or a
+game's records it stays open for 45 seconds (`LEND_MS`), so call `conn()` again before each new read instead of keeping what it
+gave you. When stats.js borrows a relay game's own database object, `netrelay.js` does the same for it (its notes). A save made
+while the page closes may now need to connect first and not finish; the batch then waits in the browser for the next publish, as
+it always did when the page was not connected.
+
 **Before this version** the browser kept running totals in `lbs:v1` (`{g: {<folder>: {s, <stat>}}, d, ds, dy}`),
 shared by every account used in that browser; on the first load of this version its bests become `b` and its seconds
 are folded in once, into the account in `lbs:uid` keeping the larger (the old rule), or added to the first account
