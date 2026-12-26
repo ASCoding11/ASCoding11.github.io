@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside and Fastbreak so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -16,6 +16,15 @@ picked by skin, hair and beard), `a` and `b` (dyes, for Longspur's bodies), `see
 (the game brings its own in `extra`). `RealPeople.pick(skin, style, beard, seed, used)` chooses a face; pass one `used`
 object for a whole team so that few look alike. **Always keep the game's old people as the fallback**: ask
 `RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
+
+**The bodies.** `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
+socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a kit picture goes on it). `hoops` also:
+edges its arm holes and neck in `top.trim` (the arm holes are a band marked at three fifths of the kit mask, `aw` in the
+cast); paints `socks.h` up the shin and, with `shoes.high` over 0.7, a collar round the ankle (left out with `ownShoes`);
+draws the shorts down and lets them out (`hem`); takes `o.build`'s arm, leg and shoulder as well as chest (`builds`); and
+shows `o.sleeve` from the middle of the upper arm, one arm or both. On every body `face.band` is a headband painted on
+the head, so it costs no draw call. A dark player needs a dark head: the tint only goes so far, so Fastbreak picks its
+heads by skin tone itself instead of with `pick()`.
 
 **The rig** adds `size(px)` (call it with how tall the person is on screen, every frame: it picks one of three levels of
 detail), `shadow(cast, receive)`, and `real: true`. `dispose()` frees the person's own things only: the mesh is shared by everyone
@@ -34,5 +43,6 @@ each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `p
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
 measurements in `uBox`, `uBox2` and `uTop`.
 
-**Weight.** A body is about 170 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
+**Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
+Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones.
