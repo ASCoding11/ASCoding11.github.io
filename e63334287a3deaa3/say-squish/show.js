@@ -30,6 +30,7 @@
     seesaw: { n: 'See-Saw', go: 'Only whoever is up high gets in!', tip: 'Run to the light end. The cat keeps changing its mind.' },
     sneeze: { n: 'Ah-Choo!', go: 'Somebody is about to sneeze. Stay in the photo, but not next to them.', tip: 'Watch the noses. When one goes red, run, or jump on their head to stop it. If it’s you, tell nobody and get close.' },
     fans: { n: 'Biggest Fan', go: 'Get your photo taken right beside your idol.', tip: 'Turn up late: hang about and you get caught. Somebody wants a photo with you too, so keep moving.' },
+    hats: { n: 'Too Many Hats', go: 'Wear the most hats when it flashes!', tip: 'Walk over a hat to put it on. Bump into people fast to knock theirs off. The more you wear, the slower you go.' },
     camera: { n: 'Bad Photographer', go: 'Chase the frame! Whoever has the camera is trying to cut you out.', tip: 'Your turn with it? Steer the picture away from everybody, then jump to take it. You score for each person who isn’t in it.' }
   };
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' },
@@ -46,7 +47,7 @@
   // you have to see the floor). WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). ROLL: the kinds that work on a rolling ship (it makes Pie Fight a lottery). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
   // Bad Photographer is the exception, at 45 to 60: everybody has to have the camera equally often, so the rules work out its photos from how many are playing (CAM.shots).
   // It isn't in SLIDE or ROLL: nobody can keep up with the picture on ice, and at sea they are carried out of it.
-  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5, pano: 12, camera: 8 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding', 'pano', 'camera'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie', 'camera'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding', 'pano', 'camera'],
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5, pano: 12, camera: 8, hats: 5 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding', 'pano', 'camera', 'hats'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie', 'camera'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding', 'pano', 'camera'],
     ROLL = ['class', 'hide', 'selfie', 'cake', 'stools', 'pile', 'ball', 'scarf'];
   function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ROLL.indexOf(k) >= 0 ? ['sea', 'sea'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
@@ -83,7 +84,7 @@
   // From the second round on, everybody who isn't a bot has a small private dare for extra points. Nobody sends one: it comes from the show's number, the round
   // and the seat, so every screen works out the same one. Which dares a kind can have, and in how many photos, was measured: rare by accident, easy on purpose.
   var DARES = { class: 'air2 block2 beside3', hide: 'air2 block2 front left right', orders: 'air2 block2 beside3 front back left right', selfie: 'air2 block2', cake: 'air2 beside3 front back left right', stools: 'air3 beside3 front left right',
-    pile: 'air2 block2 beside3 front', pie: 'air2 beside3 front back left right', ball: 'air3 front back left right', scarf: 'air2 front right', ducks: 'air2 front', fans: 'air2 front', sneeze: 'air2 front', seesaw: 'air3', wedding: 'air2 beside3 front' };
+    pile: 'air2 block2 beside3 front', pie: 'air2 beside3 front back left right', ball: 'air3 front back left right', scarf: 'air2 front right', ducks: 'air2 front', fans: 'air2 front', sneeze: 'air2 front', seesaw: 'air3', wedding: 'air2 beside3 front', hats: 'air2 front' };
   var DARE_SAY = { air: ['be in the air', 'In the air'], block: ['get in front of', 'In front of'], beside: ['stand right next to', 'Next to'], front: ['be the nearest to the camera', 'Nearest the camera'], back: ['be the furthest back and still be seen', 'Furthest back, still seen'], left: ['be the furthest left', 'Furthest left'], right: ['be the furthest right', 'Furthest right'] };
   function luck(M, at, i, w) { return SQ.rng((M.seed + at * 7919 + i * 104729 + w * 1299709) >>> 0)(); }
   function dareKind(M, at, i) {
@@ -122,7 +123,7 @@
   function ranks(M) { var s = M.S && M.ph === 'play' ? M.S.ps.map(function (p) { return p.sum; }) : M.sums; return s.map(function (v, i) { return { i: i, sum: v, rank: 1 + s.filter(function (o) { return o > v; }).length }; }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }); }
 
   // ------------------------------------------------------------------ prizes. Everybody gets at most one, and as many people as possible get something
-  var AW = { photo: 'Most Photogenic', mat: 'Human Doormat', menace: 'Total Menace', shy: 'Camera Shy', flyer: 'Frequent Flyer', star: 'Star Hog', wall: 'Best Wall', hopper: 'Never Stood Still', calm: 'Perfectly Behaved', cake: 'Cake Thief', seat: 'Best Seat in the House', tower: 'Top of the Pile', carry: 'Load-Bearing Friend', pie: 'Best Throwing Arm', ball: 'Biggest Boot', scarf: 'Human Tripwire', ducks: 'Mother Duck', fans: 'Number One Fan', sneeze: 'Biggest Sneeze', seesaw: 'Friend in High Places', wedding: 'Guest of Honour', pano: 'In Four Places at Once', camera: 'Worst Photographer' };
+  var AW = { photo: 'Most Photogenic', mat: 'Human Doormat', menace: 'Total Menace', shy: 'Camera Shy', flyer: 'Frequent Flyer', star: 'Star Hog', wall: 'Best Wall', hopper: 'Never Stood Still', calm: 'Perfectly Behaved', cake: 'Cake Thief', seat: 'Best Seat in the House', tower: 'Top of the Pile', carry: 'Load-Bearing Friend', pie: 'Best Throwing Arm', ball: 'Biggest Boot', scarf: 'Human Tripwire', ducks: 'Mother Duck', fans: 'Number One Fan', sneeze: 'Biggest Sneeze', seesaw: 'Friend in High Places', wedding: 'Guest of Honour', pano: 'In Four Places at Once', camera: 'Worst Photographer', hats: 'Mad Hatter' };
   /* The photos for looking at. A Panorama is taken in strips: only its last one is kept here, with all of them in `wide` (left to right) and everybody's points added up in `sum`. */
   function photos(M) {
     var g = function (p) { return p.r * 100 + Math.floor(p.s / SQ.PANO.n); };
@@ -163,10 +164,10 @@
     function lim(v) { return SQ.clamp(v, -900, 900) / 100; }
     var p = { kind: SQ.NAMES[h[0]], r: h[1], s: h[2], shots: h[3], order: SQ.ORDERS[h[4]] || '', hold: h[5], frame: { x: lim(h[6]), y: lim(h[7]), w: SQ.clamp(h[8] / 100, 0.5, 9), h: SQ.clamp(h[9] / 100, 0.5, 9) }, star: h[11] < 0 ? null : { x: lim(h[10]), z: lim(h[11]) }, tw: SQ.TWISTS[h[12]] || '', half: SQ.clamp(h[13] / 100, 1, 4), at: [], rows: [], props: [] };
     l.forEach(function (q) { var v = q.split(',').map(f36); p.at.push({ x: lim(v[0]), y: lim(v[1]), z: lim(v[2]), flat: v[3] / 100, down: v[4] / 100, side: v[5] < 0 ? -1 : 1, off: v[6] ? 1 : 0, smile: SQ.clamp(v[7] / 50, 0, 1), held: v[8] / 20, ouch: v[9] / 50, air: !!v[10], vx: v[11] / 10, face: 1 }); p.rows.push({ see: SQ.clamp(v[12] / 100, 0, 1), out: v[13] / 100, by: v[14] | 0, smile: SQ.clamp(v[7] / 50, 0, 1), star: !!v[15], pts: v[16] | 0 }); });
-    if (a[2]) a[2].split(';').slice(0, 12).forEach(function (q) { var v = q.split(',').map(f36); p.props.push({ x: lim(v[0]), z: lim(v[1]), k: SQ.clamp(v[2], 0, 11), down: v[2] === 6 ? v[3] / 100 : v[3] }); }); if (a[3]) { var w = a[3].split(','), v = w.slice(1).map(f36); if (/^[a-z]{1,8}$/.test(w[0]) && v[1] < l.length && v[2] < l.length) p.cap = { k: w[0], i: v[0] | 0, a: v[1] | 0, b: v[2] | 0, v: SQ.clamp(v[3], -99, 99) / 10 }; } return p;
+    if (a[2]) a[2].split(';').slice(0, 12).forEach(function (q) { var v = q.split(',').map(f36); p.props.push({ x: lim(v[0]), z: lim(v[1]), k: SQ.clamp(v[2], 0, 13), down: v[2] === 6 ? v[3] / 100 : v[3] }); }); if (a[3]) { var w = a[3].split(','), v = w.slice(1).map(f36); if (/^[a-z]{1,8}$/.test(w[0]) && v[1] < l.length && v[2] < l.length) p.cap = { k: w[0], i: v[0] | 0, a: v[1] | 0, b: v[2] | 0, v: SQ.clamp(v[3], -99, 99) / 10 }; } return p;
   }
 
-  // ------------------------------------------------------------------ on your own: twenty-eight jobs, three ticks each. need: half (finish in the top half), win, and one of its own
+  // ------------------------------------------------------------------ on your own: twenty-nine jobs, three ticks each. need: half (finish in the top half), win, and one of its own
   // want(M): how far you are, of `of`
   function pics(M, f) { return M.pics.filter(function (p) { return f(p.rows[0], p.at[0], p); }).length; }
   var JOBS = [
@@ -197,7 +198,8 @@
     { n: 'Two families, one arch', by: 'The vicar. Both mothers have paid him', kind: 'wedding', seats: 6, skill: 0.5, own: 'Be in 3 photos that your family wins', of: 3, want: function (M) { return pics(M, function (r) { return r.pts > 100; }); } },
     { n: 'Coach party, ten minutes', by: 'The coach driver. The engine is still running', kind: 'pano', seats: 4, skill: 0.5, own: 'Be in all four bits of 2 panoramas', of: 2, want: function (M) { return pics(M, function (r) { return r.by === SQ.PANO.n; }); } },
     { n: 'Cruise staff photo', by: 'The purser, who said it would be flat today', kind: 'class', tw: 'sea', seats: 5, skill: 0.4, own: 'Be seen in 5 of 6 photos', of: 5, want: function (M) { return pics(M, function (r) { return r.see > 0.5; }); } },
-    { n: 'The photographer is off sick', by: 'The agency. Just take it in turns, they said', kind: 'camera', seats: 4, skill: 0.4, own: 'Cut 3 people out of your own photos', of: 3, want: function (M) { return M.pics.reduce(function (n, p) { return n + (p.hold === 0 ? SQ.missed(p) : 0); }, 0); } }
+    { n: 'The photographer is off sick', by: 'The agency. Just take it in turns, they said', kind: 'camera', seats: 4, skill: 0.4, own: 'Cut 3 people out of your own photos', of: 3, want: function (M) { return M.pics.reduce(function (n, p) { return n + (p.hold === 0 ? SQ.missed(p) : 0); }, 0); } },
+    { n: 'Opening day at the hat shop', by: 'The hatter. None of these are paid for', kind: 'hats', seats: 5, skill: 0.45, own: 'Wear the most hats in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } }
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 

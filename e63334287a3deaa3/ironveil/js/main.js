@@ -193,7 +193,7 @@
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); MO.R.easeForget(); });      // (Auto chosen again looks at the computer afresh)
-    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
+    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-asens').value = S.aimSens; $('s-asens').addEventListener('input', (e) => { S.aimSens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });

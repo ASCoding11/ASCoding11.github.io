@@ -40,7 +40,7 @@
     'tumble-trials': ['Tumble Trials', 'tumble-trials'], 'chromaflage': ['Chromaflage', 'chromaflage'],
     'odd-one-out': ['Props vs Hunters', 'odd-one-out'], 'puffer-party': ['Puffer Party', 'puffer-party'],
     'deepword': ['Deepword', 'deepword'], 'lunge-line': ['Lokop', 'lokop'], 'sky-duel': ['Sky Duel', 'sky-duel'],
-    'hush-pools': ['Dark Splash', 'blackwade']
+    'hush-pools': ['Dark Splash', 'blackwade'], 'keyed-up': ['Keyed Up', 'keyed-up']
   };
   var SITE = 'ascoding11.com';
 

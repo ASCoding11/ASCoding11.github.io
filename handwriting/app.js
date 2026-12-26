@@ -293,12 +293,12 @@ $('in').onchange = async e => {
 };
 
 function show(v) { for (const k of ['write', 'letters']) { $('v-' + k).hidden = k !== v; $('t-' + k).setAttribute('aria-selected', k === v); } if (v === 'write') draw(); scrollTo(0, 0); }
-$('t-write').onclick = () => show('write'); $('t-letters').onclick = () => show('letters'); $('add1').onclick = () => show('letters');
+$('t-write').onclick = () => show('write'); $('t-letters').onclick = $('add1').onclick = () => { show('letters'); reader().catch(() => {}); };
 
 // ---------- photo ----------
-let R = null, refs = null, kind = 'sheet', undo = [];
+let R = null, refs = null, kind = 'sheet', undo = [], said = ''; // said: what the reader made of the photo, until someone has checked it
 function eg() {
-  $('eg').innerHTML = kind === 'own' ? lineSvg(['milk, bread, eggs', 'call Priya at 6', 'library books!']) + '<p>Fill the frame with the writing, in good light. A few lines at a time works better than a full page.</p>' : lineSvg(PROMPT[kind].split('\n')) + `<p>Copy these rows onto paper with a dark pen, in your normal writing${kind === 'sheet' ? ', with a clear gap between letters' : ''}. Then photograph it from straight above.</p>`;
+  $('eg').innerHTML = kind === 'own' ? lineSvg(['milk, bread, eggs', 'call Priya at 6', 'library books!']) + '<p>The words are read for you, and you can fix any mistakes. A few lines at a time works better than a full page.</p>' : lineSvg(PROMPT[kind].split('\n')) + `<p>Copy these rows onto paper with a dark pen, in your normal writing${kind === 'sheet' ? ', with a clear gap between letters' : ''}. Then photograph it, with the whole sheet or just the writing in the picture.</p>`;
 }
 $('kinds').onchange = e => { kind = e.target.value; eg(); };
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); };
@@ -318,14 +318,17 @@ async function addFile(f) {
   show('write'); text.focus(); document.execCommand('insertText', false, t.replace(/\r\n?/g, '\n'));
 }
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(q => q.type.startsWith('image/')); if (f && !$('v-letters').hidden) { e.preventDefault(); load(f); } });
+// The letter reader is only fetched when it is needed. Going to the Letters tab starts it, so it is there by the time a photo is.
+let coming = null;
+const reader = () => coming ||= ['reader-data.js', 'reader.js'].reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { s.remove(); coming = null; no('reader'); }; document.head.append(s); })), Promise.resolve());
 async function load(f) {
   $('err').textContent = ''; const u = URL.createObjectURL(f), im = new Image();
   try {
     await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; });
-    const k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), c = Vision.mk(Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k));
+    const k = Math.min(1, 3600 / Math.max(im.naturalWidth, im.naturalHeight)), c = Vision.mk(Math.round(im.naturalWidth * k), Math.round(im.naturalHeight * k));
     c.getContext('2d', { willReadFrequently: true }).drawImage(im, 0, 0, c.width, c.height);
-    $('says').value = PROMPT[kind]; $('pick').value = 100; begin(c);
-  } catch (e) { console.warn(e); $('err').textContent = 'That picture could not be opened. Try a JPEG or PNG, or take a screenshot of it.'; }
+    $('says').value = PROMPT[kind]; said = ''; $('pick').value = 100; await reader(); begin(c, { fresh: true });
+  } catch (e) { console.warn(e); $('err').textContent = e === 'reader' ? 'The letter reader did not load. Check your internet connection and try again.' : 'That picture could not be opened. Try a JPEG or PNG, or take a screenshot of it.'; }
   URL.revokeObjectURL(u);
 }
 function begin(cv, opt = {}) {
@@ -333,40 +336,49 @@ function begin(cv, opt = {}) {
     refs ||= Vision.refs(SAMPLE);
     R = Vision.read(cv, { pick: $('pick').value / 100, ...opt }); $('ruled').checked = R.lines; R.sel = 0; undo = [];
     $('start').hidden = $('mine').hidden = true; $('review').hidden = false; $('toast').hidden = true;
-    if ($('says').value.trim()) R.P.boxes = Vision.align(R.I, R.P, $('says').value, refs);
+    const t = $('says').value.trim(), own = !t || t === said; if (!own) R.P.boxes = Vision.align(R.I, R.P, t);
+    // Nothing to go by, or the photo says something other than the page asked for: read it
+    R.own = own || (opt.fresh && !fits()); if (R.own) { const g = Vision.guess(R.I, R.P, kind === 'sheet'); R.P.boxes = g.boxes; $('says').value = said = g.text; }
     R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); if (!opt.stay) scrollTo(0, 0);
     if (!R.P.boxes.length) toast('No writing found. Try a clearer photo, or change Ink pickup.');
   }, 30);
 }
-const doubt = b => !b.ch || b.e > 1.15 || [...b.ch].length > 1;
+const doubt = b => !b.ch || b.e > (R.own ? .25 : SURE) || [...b.ch].length > 1, SURE = 1.6; // e is 0 when certain; over SURE (stricter while nobody has checked the words) a letter is shown in red and not saved
+const fits = () => { const B = R.P.boxes.filter(b => b.n > R.P.U * R.P.U * .03), n = B.filter(b => !doubt(b)).length; return !B.length || n > B.length * .6; };
 function view() {
   const c = $('photo'), { cv, P, sel } = R; c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(cv, 0, 0);
   const k = cv.width / (c.clientWidth || cv.width), fs = Math.max((c.clientWidth < 500 ? 9 : 13) * k, P.U * .4); x.font = `600 ${fs}px Lexend,sans-serif`; x.textBaseline = 'bottom';
-  P.boxes.forEach((b, i) => {
-    const col = !b.ch ? '#777' : doubt(b) ? '#d2210f' : '#1546b8', on = i === sel; x.strokeStyle = col; x.lineWidth = (on ? 3.5 : 1.3) * k; x.strokeRect(b.x0 - 2, b.y0 - 2, b.x1 - b.x0 + 4, b.y1 - b.y0 + 4);
-    if (on) { x.fillStyle = '#ffd40055'; x.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); }
-    if (b.ch) { const w = x.measureText(b.ch).width + 6 * k; x.fillStyle = col; x.fillRect(b.x0 - 2, b.y0 - 2 - fs * 1.05, w, fs * 1.05); x.fillStyle = '#fff'; x.fillText(b.ch, b.x0 - 2 + 3 * k, b.y0 - 2); }
-  });
+  const one = (b, on) => {
+    const col = !b.ch ? '#777' : doubt(b) ? '#d2210f' : '#1546b8', g = on ? 4 * k : 2, box = [b.x0 - g, b.y0 - g, b.x1 - b.x0 + g * 2, b.y1 - b.y0 + g * 2];
+    if (on) { x.fillStyle = '#ffd40044'; x.fillRect(...box); x.strokeStyle = '#1d1400'; x.lineWidth = 8 * k; x.strokeRect(...box); x.strokeStyle = '#ffd400'; x.lineWidth = 4.5 * k; x.strokeRect(...box); }
+    else { x.strokeStyle = col; x.lineWidth = 1.3 * k; x.strokeRect(...box); }
+    if (b.ch) { const X = box[0], Y = box[1] - (on ? 4 * k : 0), w = x.measureText(b.ch).width + 6 * k; x.fillStyle = col; x.fillRect(X, Y - fs * 1.05, w, fs * 1.05); x.fillStyle = '#fff'; x.fillText(b.ch, X + 3 * k, Y); }
+  };
+  P.boxes.forEach((b, i) => i !== sel && one(b)); if (P.boxes[sel]) one(P.boxes[sel], true); // the letter being asked about goes on top
   if (R.drag) { const [a, b, d, e] = R.drag; x.strokeStyle = '#1546b8'; x.lineWidth = 3 * k; x.setLineDash([10 * k, 6 * k]); x.strokeRect(a, b, d - a, e - b); x.setLineDash([]); }
   const b = P.boxes[sel], z = $('zoom').getContext('2d'); z.fillStyle = '#fff'; z.fillRect(0, 0, 192, 192);
-  if (b) { const m = Math.max(b.x1 - b.x0, b.y1 - b.y0) * 1.35, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; z.drawImage(cv, cx - m / 2, cy - m / 2, m, m, 0, 0, 192, 192); }
+  if (b) { // the close-up: a box around the letter being asked about, and its neighbours faded
+    const m = Math.max(b.x1 - b.x0, b.y1 - b.y0, P.U) * 1.7, q = 192 / m, X = (b.x0 + b.x1 - m) / 2, Y = (b.y0 + b.y1 - m) / 2, B = [(b.x0 - X) * q - 7, (b.y0 - Y) * q - 7, (b.x1 - b.x0) * q + 14, (b.y1 - b.y0) * q + 14];
+    z.drawImage(cv, X, Y, m, m, 0, 0, 192, 192); z.fillStyle = '#ffffff99'; z.beginPath(); z.rect(0, 0, 192, 192); z.rect(...B); z.fill('evenodd');
+    z.strokeStyle = '#1d1400'; z.lineWidth = 9; z.strokeRect(...B); z.strokeStyle = '#ffd400'; z.lineWidth = 5; z.strokeRect(...B);
+  }
   if (document.activeElement !== $('ch') || $('ch').value !== (b?.ch || '')) $('ch').value = b?.ch || '';
-  const n = P.boxes.filter(q => q.ch).length, d = P.boxes.filter(q => q.ch && doubt(q)).length, un = P.boxes.length - n;
-  $('count').textContent = n ? `${n} letters matched${d ? `, ${d} in red to check` : ''}${un ? `. ${un} grey marks will be left out` : ''}.` : `${P.boxes.length} marks found. Say what the photo says and press Match letters, or tap a mark and type its letter.`;
+  const n = P.boxes.filter(q => !doubt(q)).length, d = P.boxes.filter(q => q.ch && doubt(q)).length, un = P.boxes.length - n - d;
+  $('count').textContent = n + d ? `${n} letter${n === 1 ? '' : 's'} recognised${d ? `. ${d} in red ${d === 1 ? 'is' : 'are'} not certain and won't be saved unless you fix ${d === 1 ? 'it' : 'them'}` : ''}${un ? `. ${un} grey mark${un === 1 ? '' : 's'} will be left out` : ''}.${R.own ? ' If the words below are wrong, correct them and press Match letters.' : ''}` : `${P.boxes.length} marks found. Say what the photo says and press Match letters, or tap a mark and type its letter.`;
   for (const i of ['prev', 'next', 'drop', 'join', 'cut']) $(i).disabled = !b; $('undo').disabled = !undo.length;
   $('keep').disabled = !n; $('keep').textContent = n ? `Save ${n} letters` : 'Save letters';
 }
-const keepUndo = lab => { undo.push({ b: R.P.boxes.map(q => ({ ...q })), sel: R.sel, lab: lab ? R.P.lab.slice() : null }); if (undo.length > 12) undo.shift(); };
-$('undo').onclick = () => { const u = undo.pop(); if (u) { R.P.boxes = u.b; R.sel = u.sel; if (u.lab) R.P.lab = u.lab; view(); } };
+const keepUndo = lab => { undo.push({ own: R.own, said, b: R.P.boxes.map(q => ({ ...q })), sel: R.sel, lab: lab ? R.P.lab.slice() : null }); if (undo.length > 12) undo.shift(); };
+$('undo').onclick = () => { const u = undo.pop(); if (u) { R.P.boxes = u.b; R.sel = u.sel; R.own = u.own; said = u.said; if (u.lab) { R.P.lab = u.lab; R.P.ready = null; } view(); } };
 const go = n => { const m = R.P.boxes.length; if (m) { R.sel = (R.sel + n + m) % m; view(); $('ch').select(); } };
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
 $('ch').onfocus = () => $('ch').select();
-$('ch').oninput = e => { const b = R.P.boxes[R.sel]; if (!b || e.isComposing) return; const c = [...$('ch').value.trim()].pop() || ''; keepUndo(); b.ch = same[c] || c; b.e = 0; c ? go(1) : view(); };
+$('ch').oninput = e => { const b = R.P.boxes[R.sel]; if (!b || e.isComposing) return; const c = [...$('ch').value.trim()].pop() || ''; keepUndo(); b.ch = same[c] || c; b.e = 0; if (!c) b.e = 9; c ? go(1) : view(); };
 $('ch').onkeydown = e => { if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } };
 $('drop').onclick = () => { keepUndo(); R.P.boxes.splice(R.sel, 1); R.sel = Math.min(R.sel, Math.max(0, R.P.boxes.length - 1)); view(); };
 $('join').onclick = () => { const B = R.P.boxes, b = B[R.sel], n = B[R.sel + 1]; if (!n || n.line !== b.line) return toast('There is nothing next to it to join.'); keepUndo(); B.splice(R.sel, 2, { ...Vision.join(b, n), e: 0 }); view(); };
 $('cut').onclick = () => { const b = R.P.boxes[R.sel]; keepUndo(true); const s = Vision.split(R.I, R.P, b, .5); if (!s) { undo.pop(); return toast('This one is too small to split.'); } const c = [...b.ch]; s[0].ch = c[0] || ''; s[1].ch = c.slice(1).join(''); R.P.boxes.splice(R.sel, 1, ...s); view(); };
-$('match').onclick = () => { if (!$('says').value.trim()) return toast('Type what the photo says first.'); keepUndo(true); R.P.boxes = Vision.align(R.I, R.P, $('says').value, refs); R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); };
+$('match').onclick = () => { if (!$('says').value.trim()) return toast('Type what the photo says first.'); keepUndo(true); R.P.boxes = Vision.align(R.I, R.P, $('says').value); R.own = false; said = ''; R.sel = Math.max(0, R.P.boxes.findIndex(doubt)); view(); };
 const ph = $('photo'), at = e => { const r = ph.getBoundingClientRect(); return [(e.clientX - r.left) * ph.width / r.width, (e.clientY - r.top) * ph.height / r.height]; };
 let cropping = false; const setCrop = v => { cropping = v; ph.classList.toggle('crop', v); $('crop').setAttribute('aria-pressed', v); if (v) toast('Drag a box around the part to keep.'); };
 $('crop').onclick = () => setCrop(!cropping);
@@ -380,7 +392,7 @@ $('ruled').onchange = () => begin(R.cv, { straight: true, lines: $('ruled').chec
 const close = () => { R = null; $('review').hidden = true; $('start').hidden = $('mine').hidden = false; scrollTo(0, 0); };
 $('cancel').onclick = close;
 $('keep').onclick = () => {
-  const B = R.P.boxes.filter(b => b.ch), M = Vision.metrics(B, refs), ks = new Set(); let n = 0;
+  const B = R.P.boxes.filter(b => !doubt(b)), M = Vision.metrics(B, refs), ks = new Set(); let n = 0;
   for (const b of B) { const g = Vision.glyph(R.I, R.P, b, M); if (g?.c.length) { push1(b.ch, g); ks.add(b.ch); n++; } }
   keepHand(); refresh(); close(); show('write'); toast(`Saved ${n} letters. The page is in your handwriting now.`);
 };
