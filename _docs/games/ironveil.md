@@ -399,7 +399,11 @@ their colliders are part of the map. Its props are in `props.js` (track, goods w
 wagons in rakes, a steam engine and tender, the engine shed, a water tower, a signal box, a buffer stop, sleeper
 piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
 a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
-`loco_black` and `tank_grey`). The `planks` texture ignores tints, so `planks_dark`'s tint has never done anything.
+`loco_black` and `tank_grey`). A material's colour (`c`) only shows
+where its texture sets `s.tint`, which starts at 0: the `planks` texture sets none, so `planks_dark`'s colour has
+never done anything, and the coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
+stone. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
+with the black in it.
 Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
 once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
 takes `o.open`, an open dark back, for the truck you escape in. Once you are in it you can't be hurt (`P.god`, set
@@ -990,7 +994,7 @@ aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `w
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
 Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
-and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+and of a soldier's shot is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
 0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
 light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
@@ -1263,8 +1267,10 @@ the weathering layer reads it on every material that is part of a building (`wal
 stone, 3 wood, 4 concrete, 5 a roof): plaster washed a colour of its own and fallen away to the brick, bursts of
 bullet pocks, damp rising to a ragged tide line, mud splashed up the foot, stains hanging from the eaves, big
 stains, moss low down and on north faces, lichen on roofs, and on a burnt building soot in tongues up the walls (the
-relief from how a height changes across the screen, `wBump`). The stone is rubble masonry of mixed sizes with dark
-joints set back, not rounded cobbles in pale joints. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
+laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
+broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
+shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
