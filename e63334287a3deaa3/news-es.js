@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every gold disc in Geometry Run is in reach": "Todos los discos de oro de Geometry Run están a tu alcance",
+    "The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.": "El segundo disco de oro de Kite Weather te llevaba directo contra una pared. Ahora el disco y la pared están un bloque más abajo, así que puedes tomarlo y aun así terminar el nivel.",
     "Deepword: 1,100 more everyday answers count": "Deepword: ya cuentan 1100 respuestas normales más",
     "Deepword": "Deepword",
     "Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 21 700 respuestas normales y añadimos las justas que rechazaban.",

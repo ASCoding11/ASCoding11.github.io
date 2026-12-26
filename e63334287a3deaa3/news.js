@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.107', title: 'Every gold disc in Geometry Run is in reach', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.']},
     {date: '2026-12-25', version: '2.233.106', title: 'Deepword: 1,100 more everyday answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       'Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.',
