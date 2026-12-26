@@ -312,6 +312,7 @@ body.embed .tabs{margin-top:8px}
   // server (functions/) or wallet.js answers, needs its Spanish here too.
   if (window.BackRoomLang) BackRoomLang.add({
     'All sales are final. No refunds.': 'Todas las ventas son definitivas. No hay reembolsos.',
+    'Under 18? Ask a parent or guardian before you buy.': '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar.', 'Terms': 'Términos',
     'Payment help': 'Ayuda con un pago', 'Your emeralds haven’t arrived yet.': 'Tus esmeraldas todavía no llegaron.',
     'Tell us what happened and we’ll email you. We only use your email to answer this. Don’t put card numbers or passwords here.':
       'Cuéntanos qué pasó y te escribiremos por email. Solo usamos tu email para responderte. No pongas números de tarjeta ni contraseñas.',
@@ -653,6 +654,9 @@ body.embed .tabs{margin-top:8px}
       t.appendChild(el('p', 'note', S ? 'Packs of emeralds for real money. You pay on Stripe’s own page' + (IN ? ' in a new tab' : ' and come back here') + '; the emeralds arrive a few seconds later. Buying needs a Google sign-in.' : 'Packs of emeralds for real money. Not available yet.'));
       gridOf(t, (W.EMERALD_PACKS || []).map(packCard));
       if (S) {
+        // Who may buy, and the rules, before anyone pays (the same line as Deepword's buy screen). A new tab, so a game isn't left.
+        var ru = el('p', 'note'), tl = el('a', '', 'Terms'); tl.href = '/terms/'; tl.target = '_blank'; tl.rel = 'noopener'; tl.setAttribute('data-terms', '');
+        ru.appendChild(el('span', '', 'Under 18? Ask a parent or guardian before you buy.')); ru.appendChild(document.createTextNode(' · ')); ru.appendChild(tl); t.appendChild(ru);
         var ph = el('p', 'payhelp');
         if (late) ph.appendChild(el('span', 'late', 'Your emeralds haven’t arrived yet.'));
         var lb = el('button', 'linkbtn', 'Payment help'); lb.type = 'button'; lb.setAttribute('data-payhelp', ''); ph.appendChild(lb);
