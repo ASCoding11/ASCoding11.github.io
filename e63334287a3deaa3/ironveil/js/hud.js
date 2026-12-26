@@ -323,7 +323,7 @@
        (On a computer, in the campaign, the line is at the foot of the picture, and a marker that would lie over it stands just above it.)
        Nor does one stand on the compass, whose own labels are at the same height on a phone held sideways: it comes down under it, or, with no room between it and the radio, waits (the compass has it) */
     const cb = MO.touch && !MO.mp ? lay.top + h : -1e9, cl = lay.left - w / 2, cr = cl + w, bb = lay.bb;
-    const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
+    const seen = [], flags = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
@@ -332,7 +332,11 @@
       if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = (m.want ? 0.95 : MO.clamp(dist / 14, 0.25, 0.9)) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
       const ds = m.foe ? '' : Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
-      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt && !m.want ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt && !m.want ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); else if (MO.mp && !MO.touch) flags.push({ k: k, x: mx, y: my, at: my, r: dist }); }
+    // Warzone's letters stay whole: of two in line, the nearer place keeps its height and the farther stands over it (under it where it would be up on the compass), and slides there
+    flags.sort((a, b) => a.r - b.r); flags.forEach((a, i) => { const move = (by) => { a.at = a.y; for (let n = 0; n < 3; n++) for (let j = 0; j < i; j++) { const b = flags[j]; if (Math.abs(a.x - b.x) < 44 && Math.abs(a.at - b.at) < 54) a.at = b.at + by; } };
+      move(-54); if (a.at < a.y && a.at - 34 < lay.top + h) move(54);
+      const k = a.k, to = a.at - a.y; k.lift = k.lift === undefined ? to : k.lift + (to - k.lift) * Math.min(1, dt * 14); if (Math.abs(k.lift) > 0.2) k.d.style.transform = 'translate(' + (a.x - 20).toFixed(1) + 'px,' + (a.y - 34 + k.lift).toFixed(1) + 'px)'; });
     // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
     const rm = !MO.mp && MO.jobs && MO.jobs.mark; if (rm) for (const a of seen) { const near = Math.abs(a.x - rm.x) < (a.w + rm.w) / 2 + 12 && a.y - 38 < rm.y + 10 && a.y + 22 > rm.y - 10; a.under = near; if (near && Math.abs(a.x - rm.x) < rm.w / 2 + 12 && Math.abs(a.y - 8 - rm.y) < 20) a.k.d.style.display = 'none'; }      // (the man who runs for help comes first, for as long as he runs: a goal behind his mark keeps only its diamond too, or waits if that is under it. The compass has it)
     seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = !!a.under; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
