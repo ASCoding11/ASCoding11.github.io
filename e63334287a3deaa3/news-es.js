@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smash Dudes: computer players that pick their moments": "Smash Dudes: rivales de la máquina que eligen su momento",
+    "Smash Dudes": "Smash Dudes",
+    "Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you're nearly out.": "En Normal y Difícil, la máquina ahora castiga un agarre fallado o un golpe lento, encadena sus golpes y busca el KO cuando estás a punto de caer.",
+    "They shield or dodge shots, geysers and charged Smashes, and Hard ones jump out after you at the edge.": "Bloquea o esquiva disparos, géiseres y Smash cargados, y en Difícil salta a por ti en el borde.",
+    "Normal and Hard are tougher than before. Easy is still easy, and computers no longer all gang up on one person.": "Normal y Difícil son más duros que antes. Fácil sigue siendo fácil, y la máquina ya no se junta toda contra una sola persona.",
     "Backrooms practice: the Entity has to find you now": "Práctica de Backrooms: ahora la Entidad tiene que encontrarte",
     "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.": "En práctica, la Entidad se guía por lo que ve y oye. Si te pierde de vista, tiene que buscarte.",

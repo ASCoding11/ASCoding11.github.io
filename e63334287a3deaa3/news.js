@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240.4', title: 'Smash Dudes: computer players that pick their moments', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you\'re nearly out.',
+      'They shield or dodge shots, geysers and charged Smashes, and Hard ones jump out after you at the edge.',
+      'Normal and Hard are tougher than before. Easy is still easy, and computers no longer all gang up on one person.']},
     {date: '2026-12-26', version: '2.240.3', title: 'Backrooms practice: the Entity has to find you now', kind: 'fix',
      tags: ['Backrooms 1v1–4v4'], items: [
       'In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.',
