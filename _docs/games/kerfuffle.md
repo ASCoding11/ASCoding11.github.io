@@ -91,7 +91,7 @@ geysers, runes, a charged Smash, a Super), use an opening (a missed grab or big 
 someone the next hit would send out, follow up a hit, go out after someone at the edge (Hard; Normal now and then).
 Badly hurt ones shoot and shield more. They skip anyone still protected after a knockout, and at most two go for the
 same person. They act only on what has been on screen for their level's reaction time, and each chance is rolled once
-per event (`botOnce`, `botEpisode`), never every step. Easy uses only the two target rules, so it plays as before.
+per event (`botWatch` counts events each step, `botOnce` rolls), never every step. Easy uses only the two target rules, so it plays as before.
 Plans end by themselves and are forgotten on a knockout. Nothing about them is sent online or saved. A scripted
 player's wins, before and after: 1v1 Easy 93% and 93%, Normal 34% and 26%, Hard 15% and 9%. Check with
 `node e63334287a3deaa3/kerfuffle/tests/bots-check.js`.
