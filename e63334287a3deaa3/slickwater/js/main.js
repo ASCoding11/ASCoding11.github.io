@@ -59,12 +59,13 @@
   }
   // in play a street can still be on its way: a weak signal, a slow phone, a fast car. Without this you drove on over water and through the houses. The game stands still until it is
   // there: 0.3 s in the picture, after that behind the dark. A file that has not come in ninety seconds with a connection is not there: on without it. (tests that step the game by hand ask for it: RP.waits)
-  var gapT = 0, halted = false, never = {};
+  // Whoever goes to another app in the middle of it has their place kept, and comes back to the pause screen, not to a car at full speed (gone)
+  var gapT = 0, halted = false, gone = false, never = {};
   function lacks(x, z) { return RP.City.listed(x, z) && !RP.City.at(x, z) && !never[RP.City.key(x, z)]; }
   function short() { return lacks(focus.x, focus.z) || lacks(focus.x + focus.vx * 0.7, focus.z + focus.vz * 0.7); }
   function gap(dt) {
     if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (focus.y < -4 || !short()) { gapT = 0; return false; }
-    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; var h = halted = {}; G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { if (halted !== h) return;   /* (sent somewhere else meanwhile) */ [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); halted = G.loading = false; acc = 0; sound(); dark(false); }); return true;
+    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; var h = halted = {}; gone = false; G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { if (halted !== h) return;   /* (sent somewhere else meanwhile) */ [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); halted = G.loading = false; acc = 0; sound(); dark(false); if (gone) pause(true); gone = false; }); return true;
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
@@ -150,7 +151,7 @@
   function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { var q = $('view').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
   function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused || !!halted); }
-  document.addEventListener('visibilitychange', function () { sound(); if (document.hidden && G.running && !G.paused && !G.loading && !RP.test) pause(true); });
+  document.addEventListener('visibilitychange', function () { sound(); if (!document.hidden || !G.running || G.paused || RP.test && !RP.waits) return; if (halted) { gone = true; Game.keep(); } else if (!G.loading && !RP.test) pause(true); });
   function pause(on) {
     if (!G.running || G.over || G.loading) return; G.paused = on; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); if (on) { RP.Menu.pauseText(); Game.keep(); } showScreen(on ? 'pause' : null); if (on) unlockPointer(); else lockPointer();
   }

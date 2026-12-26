@@ -33,6 +33,8 @@
     if (!p.inv.fists) RP.Player.give(p, 'fists', 0); if (!p.inv.coin) RP.Player.give(p, 'coin', 6); if (!p.inv[p.throwId]) p.throwId = 'coin'; p.prevW = 'fists'; RP.Player.equip(p, p.inv[k.cur] ? k.cur : 'fists', true);
   }
   function free(p) { return p.alive && !p.vehicle && p.state === 'move' && p.onGround && !p.swap && !p.takedown; }
+  // what the one you are not has on them, and where they were left: a copy, for a checkpoint (js/missions.js); pockets(o) puts it back
+  S.pockets = function (o) { var w = other(S.who()); if (o) two()[w] = JSON.parse(JSON.stringify(o)); else return JSON.parse(JSON.stringify(state(w))); };
   function round(at) { var p = G.player; return Math.hypot(at.x - p.pos.x, at.z - p.pos.z); }
   // somebody the story has put there to stand for them
   function stand(w) { var a = RP.Talk && RP.Talk.as && RP.Talk.as[w]; return a && a.actor && a.pos && a.alive !== false ? a : null; }
