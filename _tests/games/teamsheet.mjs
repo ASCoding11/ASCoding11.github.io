@@ -7,6 +7,7 @@ const guessed = t => t.eval(() => __game.S.g.map(i => FBK.PL[i].name)), lit = t 
 const type = async (t, s) => { await t.press('#pick input'); await t.run(400); await t.page.keyboard.type(s); await t.run(50); };
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const HINTS = 'the hints are true, and the other ten stand where they played', FREE = 'Unlimited has a streak of its own and keeps a teamsheet half done', STATS = 'the stats show how it has gone, and sharing gives no name away', ARROWS = 'a name can be chosen from the list with the arrow keys or a click', EXACT = 'the name lit up in the list is the one Enter takes, whatever was typed';
+const MATCH = 'over every line-up stand its team and its final, and the eleven stand in the formation it names', DAILY = 'every gap comes round once before any comes again, and each day keeps its own guesses', LOSS = 'a loss shows the whole team, and the stats and what you share say that it was one', MORNING = 'a teamsheet left open overnight makes way for the new one, unless it was begun';
 export default guessGame('teamsheet', {
   max: 5, answer: () => __game.cur().p.name, end: ['Teamsheet complete', 'The missing starter was'],
   hint: async (t, n) => t.same(await t.eval(() => [document.querySelectorAll('#hints .tag').length, [...document.querySelectorAll('.pl span')].filter(e => e.textContent === '???').length, document.querySelectorAll('.pl').length, document.querySelector('#left').textContent]), [n, 1, 11, `· ${5 - n} guesses left`], `hints, gaps, players and guesses left after ${n} wrong names`),
@@ -39,6 +40,33 @@ export default guessGame('teamsheet', {
       const first = l[1]; l = await list('rob'); await t.press('.sugg li:nth-child(3)'); await t.run(300); t.same([await guessed(t), await t.eval(() => document.querySelector('#pick input').value)], [[first, l[2]], ''], 'the names guessed after a click on the third, and what is left in the box');
     },
     [EXACT]: async t => { await type(t, 'Ronaldo'); await t.key('ArrowDown'); const n = await lit(t); t.need(n && n !== 'Cristiano Ronaldo', `the second name for “Ronaldo” is ${n}`); await t.key('Enter'); await t.run(300); t.same(await guessed(t), [n], 'the name guessed with a full name typed and another one lit up'); },
+    [MATCH]: async t => {
+      await mode(t, 'unl'); const [n, bad] = await t.eval(() => {
+        const bad = [], text = s => document.querySelector(s).textContent, paint = c => { const e = document.createElement('i'); e.style.background = c; return e.style.backgroundColor; };
+        __game.LU.forEach((l, i) => {
+          const k = __game.POOL.findIndex(x => x[0] === i), who = `${l.team} ${l.year}: `; if (k < 0) return bad.push(who + 'nobody can be missing'); localStorage['teamsheet:unlcur'] = JSON.stringify({ k, g: [], done: false, win: false }); __game.load();
+          const over = text('.match'), left = [l.team, l.vs, String(l.year), l.score].filter(w => !over.includes(w)); if (left.length) bad.push(`${who}“${over}” leaves out ${left}`);
+          const lines = [...document.querySelectorAll('.pitch .line')].reverse().map(e => e.querySelectorAll('.pl').length), f = text('#form'); if (lines.join('-') !== '1-' + f || lines.reduce((a, b) => a + b) !== 11) bad.push(`${who}${lines.join('-')} on the pitch, and it says ${f}`);
+          const shirt = paint(l.club ? FOOTBALL.CLUBS[l.club][2] : l.c[0]), odd = [...document.querySelectorAll('.pl:not(.q) .sh')].filter(e => e.style.backgroundColor !== shirt).length; if (odd) bad.push(`${who}${odd} shirts of another colour`);
+        }); return [__game.LU.length, bad];
+      }); t.need(n > 20, `only ${n} line-ups`); t.same(bad.slice(0, 3), [], 'line-ups that are not right');
+    },
+    [DAILY]: async t => {
+      const url = t.url, day = async d => { t.url = `${url}?day=202612${d}`; await t.load(); return [await t.eval(() => __game.S.k), await guessed(t), +(await t.text('#meta')).match(/#(\d+)/)[1]]; }, [a, , no] = await day(20), w = (await others(t)).slice(0, 2); for (const n of w) await name(t, n);
+      const b = await day(21); t.check(b[0] !== a, 'the next day has the same gap'); t.same(b.slice(1), [[], no + 1], 'the guesses and the number of the teamsheet the next day, after one half done'); const x = (await others(t))[3]; await name(t, x); t.same(await day(20), [a, w, no], 'the gap, the guesses and the number of the day before'); t.same(await day(21), [b[0], [x], no + 1], 'the same of the day after, opened again');
+      const [again, first] = await t.eval(() => { const n = __game.POOL.length, l = Array.from({ length: n }, (_, i) => FBK.dailyIndex(n, 'teamsheet', FBK.addDays('20261220', i))); return [n - new Set(l).size, l.slice(0, 2)]; }); t.same(first, [a, b[0]], 'the gaps of these two days in the list'); t.same(again, 0, 'gaps that have to wait while others come twice');
+    },
+    [LOSS]: { spec: { flags: { ...seen('teamsheet'), 'daily:teamsheet': JSON.stringify({ v: 1, days: { 20261218: { done: true, win: true, score: 1, tries: 1 } }, played: 5, wins: 5, streak: 5, maxStreak: 5, last: '20261218', dist: { 1: 5 } }) } }, test: async t => {
+      const a = await who(t), w = (await others(t)).slice(0, 5), stats = () => t.eval(() => { const b = [...document.querySelectorAll('#fbD i')]; return [['#fbP', '#fbW', '#fbS', '#fbM'].map(s => +document.querySelector(s).textContent), b.map(e => +e.textContent), b.findIndex(e => e.classList.contains('me'))]; }), WHAT = 'played, won in a hundred, streak, best streak; how often in 1 to 5 guesses and not at all; and today’s bar: ';
+      await t.press('#fbStats'); t.same(await stats(), [[5, 100, 0, 5], [5, 0, 0, 0, 0, 0], -1], WHAT + 'after a day missed'); await t.press('#fbSt .x'); const team = await t.eval(() => [...document.querySelectorAll('.pl span')].map(e => e.textContent)); for (const n of w) await name(t, n);
+      t.same(await t.eval(() => [...document.querySelectorAll('.pl span')].map(e => e.textContent)), team.map(n => (n === '???' ? a : n)), 'the players on the pitch after a loss'); t.same([...await t.text('#res .sq')].join(''), '🟥🟥🟥🟥🟥', 'the squares under his name'); await t.needs(() => !document.querySelector('#fbSt').hidden, 4000, 'the stats did not open by themselves'); const want = [[6, 83, 0, 5], [5, 0, 0, 0, 0, 1], 5]; t.same(await stats(), want, WHAT + 'after the loss');
+      const text = await share(t, '#fbShare2'), l = text.split('\n'); t.check(/ X\/5$/.test(l[0]) && l[1] === '🟥🟥🟥🟥🟥', `a loss is shared as ${JSON.stringify(text)}`); t.same([a, ...w].filter(n => text.includes(n)), [], 'names given away'); await t.load(true); await t.press('#fbStats'); t.same(await stats(), want, WHAT + 'after opening the game again');
+    } },
+    [MORNING]: { spec: { flags: seen('teamsheet'), date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+      const night = async () => { await t.eval(() => { __clk.away(true); }); await t.run(15000); await t.eval(() => { __clk.away(false); }); await t.run(300); return [(await t.text('#meta')).match(/Dec \d+/)[0], await t.eval(() => __game.S.k), await guessed(t)]; }, a = await t.eval(() => __game.S.k);
+      const w = (await others(t))[0], b = await night(); t.check(b[0] === 'Dec 21' && b[1] !== a, `after a night away nobody had begun it, and the teamsheet is ${b[1] === a ? 'still the old one' : 'another'}, of ${b[0]}`);
+      await t.load(true); await name(t, w); t.same(await night(), ['Dec 20', a, [w]], 'the day, the gap and the guesses of a teamsheet that was begun, after a night away');
+    } },
   },
   breaks: [
     { name: 'the arrow keys choose, and a whole name typed goes first', file: '../football-data/kit.js', find: 'if (moved && !ul.hidden', put: 'if (false', test: EXACT },
@@ -54,5 +82,16 @@ export default guessGame('teamsheet', {
     { name: 'the squares shared have no gaps', find: "+'⬜'.repeat(Math.max(0,MAX-st.g.length))", put: '', test: STATS },
     { name: 'Enter takes the first name', file: KIT, find: 'if (moved && !ul.hidden && list[hi]) return choose(list[hi]);', put: 'if (list[0]) return choose(list[0]);', test: ARROWS },
     { name: 'a click on a name does nothing', file: KIT, find: "if (li) choose(list[+li.getAttribute('data-i')]);", put: '', test: ARROWS },
+    { name: 'the team is said to have played itself', find: "l.comp+' '+l.year+' v '+l.vs", put: "l.comp+' '+l.year+' v '+l.team", test: MATCH },
+    { name: 'a formation that is not how they stand', file: 'lineups.js', find: "score: 'won 1–0', f: '3-4-2-1'", put: "score: 'won 1–0', f: '3-4-3'", test: MATCH },
+    { name: 'clubs play in their second colour', find: '[K.club(l.club)[2],K.club(l.club)[3]]', put: '[K.club(l.club)[3],K.club(l.club)[2]]', test: MATCH },
+    { name: 'gaps are drawn, not dealt out', file: KIT, find: 'return permCache[ck][((d % n) + n) % n];', put: 'return Math.floor(mulberry32(d)() * n);', test: DAILY },
+    { name: 'there is room for one day only', find: "()=>SLUG+':day:'+K.day()", put: "()=>SLUG+':day:'", test: DAILY },
+    { name: 'after a loss he is still missing', find: 'show=!hid||S.done', put: 'show=!hid||S.win', test: LOSS },
+    { name: 'a loss counts as won in five', find: "dist:S.win?n:'X'", put: 'dist:n', test: LOSS },
+    { name: 'a loss is shared as won in five', find: "(st.win?st.g.length:'X')+'/'+MAX", put: "st.g.length+'/'+MAX", test: LOSS },
+    { name: 'a missed day keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0; }', put: 'true ? o.streak : 0; }', test: LOSS },
+    { name: 'yesterday’s teamsheet stays', file: KIT, find: "document.addEventListener('visibilitychange', function () { if (!document.hidden) turnDay(); });", put: '', test: MORNING },
+    { name: 'the morning takes a teamsheet that was begun', file: KIT, find: "(todayDone() || !store.get(cfg.slug + ':day:' + puzzleDay, null))", put: '(true)', test: MORNING },
   ],
 });
