@@ -531,6 +531,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   time until a dive hits: the legs swing through in the last fifth of a second.
   No arm turns faster than 40 degrees in a sixtieth of a second (`_quickest`), and an elbow or a forearm that would change sides swings round (`elbow`, `m.f` in `setHandWorld`). Men hold their guns properly
   out to 45 m on every quality. A test: load a script with `HOOK=` that compares each bone with the picture before.
+* **Pulling up has weight** (`_give` in chars.js): when anybody on the ground brakes at 8 m/s² or more, the knees give, the back rounds forward and the pack and limbs carry on, then it stands again in about
+  half a second. Picture only, the stop is as quick as before. A sprint gives the suit about 15 cm, a walking pace next to nothing. Not the heavy suit, which has springs of its own.
 * **A blow has a wind-up you can see, and lands when the arm is out**: `at` in `MOVES` is the moment in the clip when the fist is furthest, for a clip whose own mark is late. The Kettle's shoulders draw back
   first (`actor.flex`). The Hermit's claws gather speed (`a.go`), and `stepTo()` makes its feet step to where they belong; `stepTo(true)` puts them there at once, only behind a cut.
 * **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.

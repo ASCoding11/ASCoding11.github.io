@@ -422,7 +422,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._give = { x: 0, v: 0 }; this._pace = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -856,6 +856,11 @@
     var pitchT = M.clamp((st.accel || 0) * 0.025 + this._spw * 0.03, -0.18, 0.25);
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     this._breath += dt;
+    // pulling up: the weight goes on after the feet have stopped, down into the knees and forward through the chest, and comes back
+    // (only real braking, 8 m/s² and more; not the heavy suit, which has springs of its own in kettle.js)
+    var lost = (this._pace || 0) - s, gv = this._give; this._pace = s;
+    if (dt > 0 && lost > 8 * dt && lost < 6 && !snap && !this.airborne && !this.noFootIK && this.sink == null && !this.dead) { gv.v = Math.min(3.4, gv.v + lost * 0.48); this._jz.v = Math.min(12, this._jz.v + lost * 0.9); this._fl = 1; }
+    for (var gn = Math.ceil(dt * 60), gk = 0; gk < gn; gk++) M.spring(gv, 0, 9, 0.7, dt / gn);
   };
 
   // the idle's stand-ins: fades, and the small habits of someone standing with nothing to do
@@ -1003,6 +1008,7 @@
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
       if (this._limp > 0.01) { var lm = this._limp * free, lq = this._limpC; rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, (-0.07 * lq + 0.01) * lm)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, (-0.15 * lq - 0.05) * lm)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, (0.06 + 0.08 * lq) * lm)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXF, 0.13 * lq * lm)); }
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
+      var gb = this._give.x * free; if (Math.abs(gb) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, gb * 1.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -gb * 0.7)); }   // (pulling up: the back gives over the knees, the face stays up)
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
@@ -1148,6 +1154,7 @@
     if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
+    drop -= this._give.x * free;   // (pulling up, above)
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
     if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
     drop *= free; drop = Math.max(-0.45, drop);
