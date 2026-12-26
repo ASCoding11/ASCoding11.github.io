@@ -191,6 +191,19 @@ export default {
         await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
       for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
     },
+    'stepping sideways, no thigh comes up in front of the belt': async t => {
+      await field(t); await t.run(600);
+      // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
+      for (const key of ['KeyA', 'KeyD']) { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); let most = 0;
+        for (let i = 0; i < 24; i++) { await t.run(34); most = Math.max(most, await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const g = m.children.find(c => c.isSkinnedMesh).geometry, B = g.attributes.position, belt = []; for (let n = 0; n < B.count; n++) if (g.attributes.skinIndex.getY(n) === 0 && g.attributes.skinWeight.getY(n) > .999 && B.getY(n) > .82 && B.getY(n) < .97) belt.push([B.getX(n), B.getZ(n)]);
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(), tris = [];
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv); for (let n = 0; n < P.count; n += 3) if (Math.max(P.getY(n), P.getY(n + 1), P.getY(n + 2)) > -.3) tris.push([0, 1, 2].map(o => new V().fromBufferAttribute(P, n + o).applyMatrix4(A))); }
+          let hid = 0, all = 0; for (let i = -10; i <= 10; i++) { const x = i * .03, z = Math.min(...belt.filter(q => Math.abs(q[0] - x) < .03).map(q => q[1])); for (let j = 0; j < 5; j++) { const y = .84 + j * .027; all++;
+            if (tris.some(([a, b, c]) => { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y), u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; return u >= 0 && v >= 0 && u + v <= 1 && u * a.z + v * b.z + (1 - u - v) * c.z < z - .003; })) hid++; } }
+          return hid / all; })); }
+        await t.eval(() => { __dz.keys.clear(); }); await t.run(600); t.check(most < 0.23, `a thigh covered ${Math.round(most * 100)}% of the belt's front (${key})`); }
+    },
     'running any way, no open trouser leg shows under the belt': async t => {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
@@ -247,6 +260,7 @@ export default {
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
+    { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
