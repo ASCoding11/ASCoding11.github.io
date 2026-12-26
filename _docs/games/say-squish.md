@@ -224,6 +224,7 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's and the see-saw's rules one by one.
   `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
+  `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute,

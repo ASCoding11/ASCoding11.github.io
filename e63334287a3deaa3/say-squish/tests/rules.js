@@ -1,6 +1,6 @@
 // Say Squish!: the rules, played by bots in node. No page and no network. From the repo root, any of these can run side by side:
 //   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds
-// shows: whole shows for 2 to 8 people. text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
+// shows: whole shows for 2 to 8 people, and the secret dares (SAY=1 prints how often each is done by accident and on purpose). text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
 // words: captions, prizes, the solo jobs. moves: hands, feet and hats: feet don't slide, nothing flies off, and a photo looks the same on every phone.
 const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), Mv = require('../move.js'), part = process.argv[2] || 'all'; let bad = 0;
 const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; return v; }, want = p => part === 'all' || part === p;
