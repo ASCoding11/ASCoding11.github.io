@@ -45,3 +45,13 @@ pressure-treated wood
 purpleheart
 cork
 reclaimed barn wood
+
+[add]
+Railway sleeper|sleeper
+Joist
+Skirting board
+logs|tree trunk
+lumber|stack of wood
+planer|plane
+circular saw|saw blade|sawmill blade
+ax|axe

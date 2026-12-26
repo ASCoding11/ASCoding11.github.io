@@ -192,7 +192,7 @@ Shopping cart return
 Hand cart
 Rickshaw
 Pedicab
-Trolley
+Trolley|Luggage trolley
 Mine cart
 Railroad handcar
 Hay wagon
@@ -802,3 +802,12 @@ Inflation needle
 Ball pump
 Basketball pump
 Football pump
+Roundabout
+Drawing pin
+Lawn mower|mower
+Vacuum|hoover|vacuum cleaner
+People|your brother
+Sled|Sledge
+Broom|brush
+Light switch|switch
+Doorbell|bell

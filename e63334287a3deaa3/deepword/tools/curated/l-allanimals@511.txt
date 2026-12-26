@@ -159,6 +159,8 @@ vermilion flycatcher
 amethyst python
 lemon shark
 coral snake
+great white shark
+african grey
 
 [drop]
 # A person's or a place's name, not a colour.

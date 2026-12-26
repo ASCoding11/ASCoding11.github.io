@@ -45,3 +45,12 @@ Ernő Rubik
 Robert Moog
 Alice Ball
 Max Born
+
+[add]
+Jethro Tull|tull
+John Snow|snow
+Abraham Darby|darby
+Georg Ohm|ohm
+Wolfgang Pauli|pauli
+Karl Benz|benz
+Steve Jobs|jobs

@@ -350,9 +350,6 @@ numbat
 tamandua
 dhole
 
-[deep]
-# (every hand-written answer of weight 3 to 5 in this list is an everyday animal and is on the said list above)
-
 [drop]
 # Spellings the data hung on another animal: these are what people mean by them (the [add] lines take them)
 Atlantic mackerel|joey
@@ -1797,3 +1794,5 @@ Caspian Tiger
 Barbary Lion
 African Leopard
 Indian Leopard
+cow|moo cow
+pig|piggy

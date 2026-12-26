@@ -51,7 +51,7 @@ potato bread roll|potato bread rolls
 # ---- fries and chips
 Fries|chips
 Shoestring potatoes
-Matchstick fries
+Matchstick fries|matchsticks
 Thick-cut fries
 Steak-cut fries
 Seasoned fries
@@ -1475,3 +1475,4 @@ Aardappelkroketjes
 Aardappelpannenkoek
 Aardappelsoep
 Jachtschotel
+Potato waffles|waffles

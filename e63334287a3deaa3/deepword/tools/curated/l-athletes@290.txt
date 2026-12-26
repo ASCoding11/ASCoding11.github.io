@@ -1,0 +1,12 @@
+prompt: 290 | Name a famous athlete
+
+[add]
+Chris Hoy
+Jonny Wilkinson
+Steve Redgrave
+Valentino Rossi
+Phil Taylor
+Ronnie O'Sullivan
+Nigel Mansell
+Lester Piggott
+Eddie the Eagle

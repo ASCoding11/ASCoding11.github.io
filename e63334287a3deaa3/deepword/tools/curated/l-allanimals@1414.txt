@@ -36,3 +36,10 @@ Banana spider
 Pea crab
 Cherry shrimp
 Olive baboon
+
+[add]
+Chicken turtle
+Mandarin duck
+Mealworm
+Oystercatcher
+Vinegar fly

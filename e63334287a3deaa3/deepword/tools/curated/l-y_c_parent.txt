@@ -45,7 +45,7 @@ Caroline Ingalls
 
 [add]
 Peter Griffin
-Lois Griffin
+Lois Griffin|lois
 Stan Smith
 Francine Smith
 Cleveland Brown
@@ -108,7 +108,7 @@ Logan Roy
 John Dutton
 Ned Stark|eddard stark
 Catelyn Stark
-Cersei Lannister
+Cersei Lannister|cersei
 Tywin Lannister
 Daenerys Targaryen|mother of dragons
 Rick Grimes
@@ -531,3 +531,20 @@ William (Danny the Champion of the World)|danny's father
 Bob Ewell
 Tom Robinson
 Grandmamma (The Witches)|grandmamma
+Kris Jenner
+Jim Royle
+Barbara Royle
+Del Boy
+Pam Shipman
+Mick Shipman
+Dot Cotton
+Peggy Mitchell
+Pat Butcher
+Deirdre Barlow
+Ma Boswell|nellie boswell
+Hyacinth Bucket|hyacinth
+Agnes Brown
+Sharon Osbourne
+Gloria Pritchett|gloria
+Morticia Addams|morticia
+Wilma Flintstone|wilma

@@ -55,6 +55,8 @@ Kit Kat
 Slurpee
 Slim Jim
 Hershey's
+Halfords
+Kwik Fit
 
 [lure]
 Cumberland Farms
@@ -665,3 +667,13 @@ BJs|bj s wholesale
 Tesco
 Asda
 David Seeds|davids sunflower seeds
+Halfords
+Kwik Fit|kwik-fit
+National Tyres|national tyres and autocare
+ATS Euromaster|ats
+Avon Tyres|avon
+Yuasa
+Autoglass
+Holts
+Comma|comma oil
+Duckhams

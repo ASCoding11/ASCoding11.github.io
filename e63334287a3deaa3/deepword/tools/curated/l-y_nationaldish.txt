@@ -486,7 +486,7 @@ Shepherd's pie
 Cottage pie
 Bangers and mash
 Toad in the hole
-Full English breakfast
+Full English breakfast|full english
 Beef Wellington
 Cornish pasty
 Ploughman's lunch
@@ -760,6 +760,7 @@ Kebab
 Kokoretsi
 Mageiritsa
 Bacalhau
+cawl|welsh cawl
 
 [drop]
 bondiola sandwich

@@ -312,3 +312,5 @@ Abbottabad Cantonment
 Mardan Cantonment
 Sargodha Cantonment
 Bahawalpur Cantonment
+Sheikhupura
+Attock

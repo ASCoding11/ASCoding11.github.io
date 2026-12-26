@@ -54,7 +54,7 @@ Crab race
 Wheelbarrow relay
 Leapfrog
 Three legged relay
-Baton pass
+Baton pass|baton
 100 meter dash|100m dash
 200 meter dash|200m
 50 yard dash|50 yard
@@ -386,10 +386,10 @@ Torch relay
 Olympic torch run
 Opening ceremony
 Closing ceremony
-Medal ceremony
+Medal ceremony|medals
 Ribbon ceremony
 Ribbons|winning a ribbon
-Team cheer
+Team cheer|cheering
 Chant contest
 Spirit stick
 Face paint|face painting station
@@ -499,7 +499,7 @@ Agility test
 Mile test
 Pogo jumping
 Hopper ball race
-Space hopper race
+Space hopper race|space hopper
 Bouncy ball race
 Kangaroo ball race
 Pogo hop
@@ -561,7 +561,7 @@ Running race
 Skipping relay
 Galloping race
 Hop on one foot race
-Hopping relay
+Hopping relay|hopping|hop
 Sack relay
 Gunny sack race
 Burlap sack race
@@ -752,3 +752,14 @@ Mud run
 Mud slide
 Glow run
 Neon run
+Bean bag race
+Throwing
+Dressing up race
+Jumping
+Sponge throw
+Football
+Walking race
+Slow bike race
+Balancing
+javelin throw|javelin
+sprint|100 metres

@@ -391,6 +391,7 @@
   function priceChip(it) { return it.mg ? MANGO + ' ' + it.mg : GEM + ' ' + it.em; }
   function balStr(m) {
     if (SV.captain) return L('Captain: free');
+    if (m < 0) return '−' + balStr(-m);                  // below zero after a refund
     var e = Math.floor(m / MPE), r = m - e * MPE;
     return r ? (e ? emStr(e) + ' ' : '') + mgStr(r) : emStr(e);
   }
@@ -501,7 +502,7 @@
     }
     if (!SV.ready) h += '<div class="ts-gate"><p>' + esc(L('Opening your wallet…')) + '</p></div>';
     else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
-    else if (!goods && !qb) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
+    else if (!goods && !qb) h += '<div class="ts-gate"><p>' + esc(L(SV.error)) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
     else if (qb) h += quickHtml();
     else {
       // Signed out: everything is here to look at, at its price; a price asks for a sign-in when it is tapped.
@@ -609,7 +610,7 @@
       render();
       if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Tap + for emeralds.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
-      else msg(e.message, true);
+      else msg(L(e.message), true);
     });
   }
 
@@ -752,6 +753,13 @@
     '2x Boost: 10 minutes': 'Potenciador x2: 10 minutos',
     'Buy now': 'Comprar ya', 'You need {n} more.': 'Te faltan {n}.', 'That costs more than our biggest cash pack right now.': 'Eso cuesta más que nuestro paquete de dinero más grande por ahora.',
     'See the shop': 'Ver la tienda', 'Pays for it right away. Any cash left over is yours.': 'Lo paga al instante. El dinero que sobre es tuyo.',
-    'Buy for {p}': 'Comprar por {p}', 'More options': 'Más opciones'
+    'Buy for {p}': 'Comprar por {p}', 'More options': 'Más opciones',
+    // what the server answers when it sells nothing (functions/_wallet.js)
+    'The price just changed. Check the new price and try again.': 'El precio acaba de cambiar. Mira el nuevo precio e inténtalo de nuevo.',
+    'Your wallet is below zero after a refund or chargeback. Buy emeralds to top it up first.': 'Tu saldo está por debajo de cero después de un reembolso o una disputa. Primero compra esmeraldas para reponerlo.',
+    'You already own this.': 'Ya lo tienes.', 'Open the game to collect what you already bought first.': 'Primero abre el juego para recoger lo que ya compraste.', 'That was already done.': 'Eso ya se hizo.',
+    'Couldn’t check your sign-in. Try again in a minute.': 'No pudimos comprobar tu sesión. Inténtalo en un minuto.', 'Buying needs a Google sign-in.': 'Para comprar hay que iniciar sesión con Google.',
+    'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos clics seguidos. Espera un minuto e inténtalo de nuevo.', 'The shop is busy. Try again in a moment.': 'La tienda está ocupada. Inténtalo en un momento.',
+    'Bad request.': 'Algo salió mal con el pedido.', 'Unknown item.': 'Eso ya no está en la tienda.', 'Unknown game.': 'Algo salió mal con el pedido.'
   });
 })();

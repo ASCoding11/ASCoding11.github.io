@@ -388,3 +388,10 @@ Floriano
 Timon EC
 Sao Paulo Railway
 Americano-SP
+Atletico Goianiense
+Paraná Clube|parana
+Atlético Mineiro|galo
+Flamengo|fla
+Fluminense|flu
+Corinthians|timao
+Palmeiras|verdao

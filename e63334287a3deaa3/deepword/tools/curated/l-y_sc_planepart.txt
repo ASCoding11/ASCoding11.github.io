@@ -247,7 +247,7 @@ First officer's seat
 Observer seat
 Cockpit door lock
 Peephole
-Galley cart|trolley
+Galley cart|trolley|drinks trolley
 Galley oven
 Coffee maker
 Water heater|hot water boiler
@@ -586,7 +586,7 @@ Sky mall magazine|SkyMall
 Advertisement
 Seat number
 Row number
-Seat recline button
+Seat recline button|recline button
 Footrest
 Legrest
 Leg room|legroom
@@ -682,3 +682,10 @@ Ceiling panel
 Ceiling lights
 Exit placard
 Fire detector
+overhead bin|overhead locker
+inflatable slide|slide
+flight attendant|air hostess|stewardess
+cargo hold|hold
+jet engine|jet
+window shade|blind|shutter
+life vest|life jacket

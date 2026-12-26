@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Terms and Contact pages are in Spanish too": "Las páginas de Términos y Contacto también están en español",
+    "Site": "Sitio",
+    "Pick EN or ES at the top of either page. They start in the language you already use on the site.": "Elige EN o ES arriba en cualquiera de las dos. Empiezan en el idioma que ya usas en el sitio.",
+    "Every gold disc in Geometry Run is in reach": "Todos los discos de oro de Geometry Run están a tu alcance",
+    "The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.": "El segundo disco de oro de Kite Weather te llevaba directo contra una pared. Ahora el disco y la pared están un bloque más abajo, así que puedes tomarlo y aun así terminar el nivel.",
+    "Deepword: 1,100 more everyday answers count": "Deepword: ya cuentan 1100 respuestas normales más",
+    "Deepword": "Deepword",
+    "Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 21 700 respuestas normales y añadimos las justas que rechazaban.",
+    "New ones include Oppenheimer for a movie based on a true story, In da Club for a hit from the 2000s and Dirty Harry for a 1970s movie.": "Entre las nuevas están Oppenheimer como película basada en una historia real, In da Club como éxito de los 2000 y Dirty Harry como película de los 70.",
+    "Last names are enough for athletes with short ones, like Rose, Shaw and Wade.": "Basta con el apellido para los deportistas que lo tienen corto, como Rose, Shaw y Wade.",
     "Handwriting: tables line up": "Handwriting: las tablas quedan alineadas",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",

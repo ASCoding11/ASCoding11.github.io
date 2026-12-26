@@ -242,8 +242,8 @@ Resistor
 Inductor
 Coil
 Solenoid
-Spool
-Thread spool
+Spool|reel
+Thread spool|cotton reel
 Spool of wire
 Cable spool
 Bobbin
@@ -335,7 +335,7 @@ Subwoofer tube
 Bluetooth speaker cylinder
 Amazon Echo
 Mac Pro trash can
-Thermos flask
+Thermos flask|flask
 Sports bottle
 Shaker bottle
 Protein shaker
@@ -349,7 +349,7 @@ Milk bottle
 Glass bottle
 Plastic bottle
 Bottle of water
-Salt container
+Salt container|salt pot
 Oatmeal canister
 Quaker oats container
 Coffee canister
@@ -658,6 +658,12 @@ Tube of toothpaste
 Tube of glue
 Tube of mascara
 Tube of sunscreen
+Wheel
+toilet paper roll|toilet roll|loo roll
+paper towel roll|kitchen roll
+can|tin|drinks can|tin of beans
+trash can|bin
+Pringles can|pringles tube
 
 [drop]
 sponge

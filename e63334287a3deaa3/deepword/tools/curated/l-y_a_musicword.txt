@@ -840,3 +840,6 @@ Record
 Playback
 Listening
 Listening map
+Stave
+Softly
+practice|practise

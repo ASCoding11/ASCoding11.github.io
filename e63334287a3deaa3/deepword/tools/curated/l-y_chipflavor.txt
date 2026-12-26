@@ -359,7 +359,7 @@ Serrano
 Hatch chile
 Green chile
 Red chile
-Chili
+Chili|Chilli
 Chili pepper
 Sweet chili pepper
 Thai sweet chili
@@ -387,7 +387,7 @@ Pepper crab
 Black pepper crab
 Sweet and spicy chili
 Spicy salt
-Salt and chili
+Salt and chili|Salt and chilli
 Salt and pepper squid
 Spicy squid
 Prawn cocktail flavour
@@ -596,7 +596,7 @@ Gorgonzola
 Brie
 Brie and cranberry
 Camembert
-Goat cheese
+Goat cheese|Goat's cheese
 Halloumi
 Paneer
 Paneer tikka
@@ -633,6 +633,12 @@ Jalapeno lime
 Lime jalapeno
 Jalapeno salt
 Salsa con queso
+cheese and onion|cheddar and onion
+Ham and mustard
+salt and pepper|salt and black pepper
+sweet chili|thai sweet chilli
+cheddar|mature cheddar
+balsamic vinegar|Salt and balsamic vinegar|sea salt and balsamic vinegar
 
 [drop]
 bluebird chips
