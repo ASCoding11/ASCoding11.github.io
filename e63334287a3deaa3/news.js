@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.106', title: 'Deepword: 1,100 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.',
+      'New ones include Oppenheimer for a movie based on a true story, In da Club for a hit from the 2000s and Dirty Harry for a 1970s movie.',
+      'Last names are enough for athletes with short ones, like Rose, Shaw and Wade.']},
     {date: '2026-12-25', version: '2.233.105', title: 'Handwriting: tables line up', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'Paste a table and its columns line up in your handwriting.',
