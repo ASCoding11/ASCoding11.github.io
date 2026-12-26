@@ -16,6 +16,7 @@ node .claude/scripts/online/run.mjs spire coil         only these; STEPS=drop30,
 node .claude/scripts/online/test.mjs                   the tests in tests/: one for each fault that was fixed
 node .claude/scripts/online/test.mjs shared "tab"      only the file "shared", and in it the tests with "tab" in the title (big or small letters)
 OLD=<folder> node .claude/scripts/online/test.mjs ...  also the tests of an old open page with a new one (a git worktree of the version before)
+RELAY=off node ...                                     the site with the game relay switched off (netrelay.md), so every room is on Firebase
 SITE_ROOT=<folder> node ...                            tests another copy of the site: a new test should fail on the copy from before its fix
 ```
 

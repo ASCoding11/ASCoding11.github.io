@@ -28,7 +28,7 @@ where the database's rules let nobody write, so it says the room was refused unt
 back to Firebase:** take its prefix out of `RELAY_PREFIXES` (for Rumble Karts, set `RELAY_RUMBLE_KARTS` to false). Either way `netkeep.js`
 then looks after those games as it does the ones that were always on Firebase (`standIn` there): their `me.onDisconnect().remove()` starts `NetKeep.hold(me)`, so a
 player who drops is put back whole and is gone after closing the page. That needs the game to get its database from `NetRelay.database(...)` even when the relay is
-off, as they all do. The host's own check of who is really gone (`keepUp`) is still only as good as what each game has.
+off, as they all do. `RELAY=off` in front of the online tests (`online-tests.md`) runs all of them that way; Bed Battles' tests fail then, as said above. The host's own check of who is really gone (`keepUp`) is still only as good as what each game has.
 
 **Ping:** `netrelay-config.js` also loads `ping.js` on a game's page for players who switched on Show ping in games ([ping.md](ping.md)).
 

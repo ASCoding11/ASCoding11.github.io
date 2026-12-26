@@ -17,6 +17,9 @@ import os from 'node:os'; import path from 'node:path'; import tls from 'node:tl
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 export const HERE = import.meta.dirname, ROOT = path.resolve(process.env.SITE_ROOT || path.join(HERE, '../../..')), BR = 'e63334287a3deaa3';
+// RELAY=off: the site with the relay's off switch used (netrelay-config.js without an address), so every room is on Firebase.
+export const RELAY_OFF = process.env.RELAY === 'off';
+export const noRelay = t => { const off = t.replace(/url: 'wss[^']*'/, "url: ''"); if (off === t) throw new Error('no address to blank'); return off; };
 export const CACHE = process.env.ONLINE_CACHE || path.join(os.homedir(), '.cache/ascoding-online');
 export const SITE = 'https://ascoding11.com';
 const NS = 'rumblekarts-default-rtdb', PROJECT = 'rumblekarts';
@@ -85,11 +88,12 @@ async function bootLab({ firestore = false, quiet = true } = {}) {
     rules = await lab.db('PUT', '.settings/rules', text).catch(e => ({ ok: false, v: String(e.message || e) })); if (rules.ok || rules.status === 400) break; await sleep(500);
   }
   if (!rules.ok) { kids.forEach(k => k.kill('SIGKILL')); throw new Error(`the database refused rules.json: ${rules.status || ''} ${JSON.stringify(rules.v)}`); }
-  lab.peek = async (room, p = '') => (await (await fetch(`http://127.0.0.1:${lab.relayPort}/peek?room=${encodeURIComponent(room)}&path=${encodeURIComponent(p)}`, { headers: { Authorization: 'Bearer ' + idToken('lab') } })).json()).v;
+  lab.peek = async (room, p = '') => RELAY_OFF ? (await lab.db('GET', ['rooms', room, p].filter(Boolean).join('/'))).v : (await (await fetch(`http://127.0.0.1:${lab.relayPort}/peek?room=${encodeURIComponent(room)}&path=${encodeURIComponent(p)}`, { headers: { Authorization: 'Bearer ' + idToken('lab') } })).json()).v;
   lab.player = o => makePlayer(lab, o);
   // Somebody who isn't a browser: writes whatever it likes into a room as its own account. For full rooms and for cheats.
   const sdk = createRequire(path.join(gs, 'package.json'))('@colyseus/sdk'), shim = fs.readFileSync(path.join(ROOT, BR, 'netrelay.js'), 'utf8');
   lab.stranger = (on, room, uid = 'x' + crypto.randomBytes(13).toString('hex')) => {
+    if (RELAY_OFF) on = 'fb';
     if (on === 'fb') return { uid, set: (p, v) => lab.db('PUT', `rooms/${room}/${p}`, v, uid), update: (p, v) => lab.db('PATCH', `rooms/${room}/${p}`, v, uid), remove: p => lab.db('DELETE', `rooms/${room}/${p}`, undefined, uid), get: async p => (await lab.db('GET', `rooms/${room}/${p}`, undefined, uid)).v, close: async () => {} };
     const win = { Colyseus: sdk }; new Function('window', shim)(win); win.NetRelay.config({ url: 'ws://127.0.0.1:' + lab.relayPort, getToken: () => idToken(uid) });
     const db = win.NetRelay.database({ ref: () => null }, () => true), ref = p => db.ref(`rooms/${room}/${p}`), say = q => q.then(() => ({ ok: true }), e => ({ ok: false, why: String(e.message || e) }));
@@ -157,7 +161,7 @@ function makeProxy(lab, line, root, patch) {
       if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
       if (!p.startsWith(root()) || !fs.existsSync(p)) { r.writeHead(404); return r.end(); }
       r.writeHead(200, { 'Content-Type': TYPES[path.extname(p).slice(1).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-      const fix = patch(url.pathname); if (fix) return r.end(fix(fs.readFileSync(p, 'utf8')));
+      const fix = patch(url.pathname) || (RELAY_OFF && url.pathname === `/${BR}/netrelay-config.js` && noRelay); if (fix) return r.end(fix(fs.readFileSync(p, 'utf8')));
       return fs.createReadStream(p).pipe(r);
     }
     if (/^(identitytoolkit|securetoken)\.googleapis\.com$/.test(host)) {

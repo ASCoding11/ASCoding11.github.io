@@ -1,7 +1,7 @@
 // The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
 import { GAMES } from '../games.mjs';
 import { test, sleep, until, view, says, newPlayer, openGame, join, roomOf } from '../test.mjs';
-import { BR } from '../lab.mjs';
+import { BR, noRelay } from '../lab.mjs';
 
 // Spire sends only what changes, so a player whose entry was removed used to come back without a name.
 for (const [game, on] of [['spire', 'relay'], ['puffer-party', 'Firebase']]) {
@@ -101,7 +101,7 @@ for (const [game, send] of [['kerfuffle', 'KERFUFFLE.Net.send'], ['sandspike', '
 // Rimshot loads netkeep.js before netrelay.js, the others after it.
 for (const game of ['putterby', 'spire', 'rimshot']) test(`${game}: with the relay switched off, a player who drops comes back whole and is gone after closing`, { players: 0 }, async ({ lab, code, ok }) => {
   const g = GAMES[game], room = roomOf(game, code), seats = async () => (await lab.db('GET', `rooms/${room}/players`)).v || {}, keys = v => Object.keys(v || {}).sort().join(' ');
-  const patch = { [`/${BR}/netrelay-config.js`]: t => { const off = t.replace(/url: 'wss[^']*'/, "url: ''"); if (off === t) throw new Error('no address to blank'); return off; }, ...(g.patch && { [`/${BR}/${game}/`]: g.patch }) };
+  const patch = { [`/${BR}/netrelay-config.js`]: noRelay, ...(g.patch && { [`/${BR}/${game}/`]: g.patch }) };
   let b; for (const name of ['Ann', 'Ben']) { b = await lab.player({ name, patch }); await openGame(b, game); ok(await join(b, code, name), name + ' could not get in'); }
   await sleep(2500); const all = await seats(), id = Object.keys(all).find(k => all[k].n === 'Ben'), was = keys(all[id]);
   ok(id, 'Ben has no seat on Firebase'); b.line.cut(); ok(await until(async () => !(await seats())[id], 90000, 1000), 'the server never noticed that Ben was gone');
