@@ -235,7 +235,7 @@
       return o;
     },
     // days won in a row up to the newest one
-    row: function (o) { var n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; },
+    row: function (o) { var n = 0, all = 0, d = o.last, was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); },   // `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
     // time for the next day's puzzle? Not in the middle of one, nor in the minute after its ending shows or with a window open: it is still being read or shared
     due: function (k, done, begun) { if (!done) endedAt = Date.now(); return k !== today() && (done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !begun); },
     // saves the day's puzzle as it is played, but never over a newer day's: another tab may have moved on already
@@ -250,7 +250,8 @@
       o.played++;
       if (res.win) o.wins++;
       if (late) o.streak = Math.max(o.streak, Daily.row(o));
-      else if (res.win) o.streak = (o.days[prev] && o.days[prev].win && o.streak > 0) ? o.streak + 1 : 1;
+      else if (res.win && o.days[prev] && o.days[prev].win && o.streak > 0) o.streak++;
+      else if (res.win) { if (o.streak > 0) o.was = { n: o.streak, last: o.last }; o.streak = 1; }
       else o.streak = 0;
       o.maxStreak = Math.max(o.maxStreak, o.streak);
       if (!late) o.last = k;
