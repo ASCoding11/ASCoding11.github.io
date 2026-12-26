@@ -353,7 +353,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   tag (`GET /api/wallet` says `test: true`; the key itself is never sent).
 - **All sales are final; Payment help.** The site never offers a refund: "All sales are final. No refunds." is shown
   under each emerald pack's Buy button in the shop and on Stripe's own page above the Pay button
-  (`custom_text.submit.message`, `FINAL_TEXT` in `functions/api/checkout.js`; Stripe's `consent_collection` is not
+  (`custom_text.submit.message`, `FINAL_TEXT` and, in Spanish, `FINAL_TEXT_ES` in `functions/api/checkout.js`, with the
+  address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
   checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
