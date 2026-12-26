@@ -2694,19 +2694,20 @@ function renderPast(){
 // for the day (no onDisconnect), which is what lets everyone count them.
 // A diver's stored answer (an answer's first spelling) -> its entry in the prompt, or null
 function slotEntry(p,slot){const n=norm(slot);return n?byN(p).get(n)||mapOf(p).get(n)||null:null}
-const Daily={ref:null,ok:false,day:'',total:0,
+const Daily={ok:false,day:'',total:0,
   // a diver's node only counts when it was written around its own day (within two days of its noon, for every time zone):
   // a device with a wrong date, or a test, can write to another day's room
   ofDay(v){const d=this.day,t=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6),12);return !!v&&typeof v.a==='string'&&Math.abs(+v.ts-t)<2*864e5},
   async connect(day){
     this.day=day;this.ok=false;this.total=0;
-    try{await Net.init();if(D.day!==day||!D.daily)return;this.ref=Net.db.ref('rooms/'+PREFIX+'-daily-'+day+'/players/'+Net.uid);this.ok=true;this.write()}
+    try{await Net.init();if(D.day!==day||!D.daily)return;this.ok=true;this.write()}
     catch(e){this.ok=false;toast('Offline: playing without the divers count',2600)}
   },
   write(){
-    if(!this.ok||!this.ref)return;
+    if(!this.ok)return;
     const o=Net.base();o.a=D.ans.join(';').slice(0,400);
-    this.ref.set(o).catch(()=>{this.ok=false});
+    // asked for afresh every time: that opens the connection again if it was closed meanwhile (netkeep.js)
+    Net.db.ref('rooms/'+PREFIX+'-daily-'+this.day+'/players/'+Net.uid).set(o).catch(()=>{this.ok=false});
   },
   // Count what everyone answered for prompt i: {k: divers who said `ans` (you included), n: divers who answered it, rare: text}
   async counts(i,ans){
@@ -2736,7 +2737,7 @@ const Daily={ref:null,ok:false,day:'',total:0,
     for(const a of rows){const d=depth(a);if(d>me)deeper++;else if(d<me)shallower++}
     return{others:rows.length,deeper,shallower};
   },
-  disconnect(){this.ref=null;this.ok=false}
+  disconnect(){this.ok=false}
 };
 
 // ---- pause (practice only) ----

@@ -57,12 +57,13 @@ function room(rules) {
     get root() { return { child: () => ({ on: (k, f) => { r.conn.push(f); f({ val: () => r.up }); return f; }, off() {} }) }; }
   }
   r.me = new Ref();
+  r.db = { goOffline() {}, goOnline() {} };
   r.line = up => { r.up = up; r.conn.forEach(f => f({ val: () => up })); if (up) tell(); };
   r.gone = () => { r.v = null; tell(); };
   r.wait = ms => { r.clock += ms; const due = r.timers.filter(t => t.at <= r.clock); r.timers = r.timers.filter(t => t.at > r.clock); due.forEach(t => t.f()); };
   const G = { setTimeout: (f, ms) => { r.timers.push({ f, at: r.clock + (ms || 0) }); return f; }, clearTimeout: f => { r.timers = r.timers.filter(t => t.f !== f); },
     setInterval: () => 0, clearInterval() {}, Promise, JSON, Object, Array, Date: { now: () => r.clock }, Math, String,
-    firebase: { database: Object.assign(() => ({ goOffline() {}, goOnline() {} }), { ServerValue: { TIMESTAMP: { '.sv': 'timestamp' } } }) } };
+    firebase: { database: Object.assign(() => r.db, { ServerValue: { TIMESTAMP: { '.sv': 'timestamp' } } }) } };
   G.addEventListener = (k, f) => { if (k === 'pagehide') r.hide.push(f); }; G.removeEventListener = (k, f) => { r.hide = r.hide.filter(g => g !== f); };
   G.window = G; vm.runInNewContext(CODE, G);
   r.leave = bye => G.NetKeep.leave(r.me, null, bye);
@@ -437,4 +438,36 @@ test('joining: a refused entry is an error, as before, and no answer about the r
   assert.match(String(a.full), /PERMISSION_DENIED/); assert.equal(a.me.set, set);
   const v = seats(here(4)), b = v.page('b', 4).join(); await b.go(); assert.equal(b.full, undefined);
   v.timers.forEach(f => f()); await answers(); assert.equal(b.full, false);
+});
+
+// The page's own connection to Firebase. asked: the answers it is still waiting for.
+function wired() {
+  const r = room(), log = [], asked = []; let open = true;
+  r.me.set(base());
+  r.db = { goOffline() { open = false; log.push('closed'); }, goOnline() { open = true; log.push('open'); },
+    ref(p) { if (p !== 'rooms/none/players/none') log.push(p + (open ? '' : ' while closed'));
+      return { onDisconnect: () => ({ cancel: () => new Promise(ok => asked.push(ok)) }) }; } };
+  return Object.assign(r, { log, answer1: async () => { asked.splice(0).forEach(f => f()); await answers(); }, asked });
+}
+test('the connection: closed a while after the last room was left, open again before the next question', async () => {
+  const r = wired(), stop = r.keep();
+  r.wait(60000); await r.answer1(); assert.deepStrictEqual(r.log, []);                        // in a room: never
+  stop(); r.wait(19000); await r.answer1(); assert.deepStrictEqual(r.log, []);
+  r.wait(1500); assert.deepStrictEqual(r.log, []); await r.answer1(); assert.deepStrictEqual(r.log, ['closed']);
+  r.db.ref('a'); assert.deepStrictEqual(r.log, ['closed', 'open', 'a']);
+  r.wait(15000); r.db.ref('b'); r.wait(15000); await r.answer1(); assert.deepStrictEqual(r.log.slice(3), ['b']);      // each question starts the wait again
+  r.wait(6000); await r.answer1(); assert.deepStrictEqual(r.log.slice(4), ['closed']);
+  r.db.ref('c'); const again = r.keep(); r.wait(60000); await r.answer1(); assert.deepStrictEqual(r.log.slice(5), ['open', 'c']);     // back in a room
+  again();
+});
+test('the connection: closes too when the first room was full, so there never was a room', async () => {
+  const r = wired(); r.leave(); r.wait(19000); await r.answer1(); assert.deepStrictEqual(r.log, []);
+  r.wait(1500); await r.answer1(); assert.deepStrictEqual(r.log, ['closed']);
+});
+test('the connection: stays open while a save has no answer yet, and when somebody joins at that moment', async () => {
+  const r = wired(); r.keep()();
+  r.wait(20000); assert.strictEqual(r.asked.length, 1); r.wait(9000); await r.answer1(); assert.deepStrictEqual(r.log, []);     // a slow answer
+  r.wait(20000); r.db.ref('join'); await r.answer1(); assert.deepStrictEqual(r.log, ['join']);                                  // asked for something meanwhile
+  r.wait(20000); const stop = r.keep(); await r.answer1(); assert.deepStrictEqual(r.log, ['join']);                            // in a room meanwhile
+  stop(); r.wait(20000); await r.answer1(); assert.deepStrictEqual(r.log, ['join', 'closed']);
 });

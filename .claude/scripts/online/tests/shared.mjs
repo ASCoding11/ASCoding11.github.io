@@ -1,4 +1,5 @@
 // The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
+import { GAMES } from '../games.mjs';
 import { test, sleep, until, view, says, newPlayer, openGame, join } from '../test.mjs';
 import { BR } from '../lab.mjs';
 
@@ -89,4 +90,14 @@ test('spire: saving play time during a match does not leave a database connectio
   ok(await saveTime(p, 'spire', 65), 'the time was not saved'); const one = await saved(lab, 'spire'); ok(one, 'the time is not in the database'); ok(await until(() => !open.size, 35000), 'the connection is still open 35 seconds after the save');
   ok(await saveTime(p, 'spire', 70), 'the second save did not go through'); ok(await saved(lab, 'spire') !== one, 'the second save is not in the database'); ok((await view(p)).who[b.uid] === 'Ben' && (await view(b)).who[p.uid] === 'Ann', 'they no longer see each other');
   p.line.stall(); const late = saveTime(p, 'spire', 80); await sleep(24000); p.line.restore(); ok(await late, 'a save made in a dead spot never went through'); ok(await until(() => !open.size, 60000), 'the connection stayed open after the dead spot');
+});
+// The games straight on Firebase: back in the menu after a match, the page needs no connection. The free plan has a hundred for the whole site.
+for (const game of ['sandspike', 'showdown', 'tread-duel', 'fairwild']) test(`${game}: the connection closes after leaving the room, and opens again for a save and for the next room`, { game, players: 0 }, async ({ lab, code, ok }) => {
+  const a = await newPlayer(lab, game, { name: 'Ann' }), b = await newPlayer(lab, game, { name: 'Ben' }), open = fbLines(b), others = fbLines(a);
+  for (const q of [a, b]) { await openGame(q, game); ok(await join(q, code), 'could not join'); }
+  const seen = async () => [(await view(a)).who, (await view(b)).who], both = async () => { const [x, y] = await seen(); return Object.values(x).includes('Ben') && Object.values(y).includes('Ann'); };
+  ok(await until(both, 15000), 'they do not see each other: ' + JSON.stringify(await seen())); await sleep(25000); ok(open.size === 1 && await both(), 'the connection of somebody in a room was closed');
+  await b.eval(h => { const H = window[h]; H.menu ? H.menu() : (H.Net || H.NET || H.N).leave(); }, GAMES[game].hook); ok(await until(() => !open.size, 32000), 'still open 32 seconds after leaving'); ok(others.size === 1, 'Ann, still in the room, lost her connection too');
+  ok(await saveTime(b, game, 65), 'the time was not saved'); ok(await saved(lab, game), 'the time is not in the database'); ok(await until(() => !open.size, 32000), 'still open after the save');
+  ok(await join(b, code), 'Ben could not come back in'); ok(await until(both, 15000), 'they do not see each other after Ben came back'); await sleep(22000); ok(open.size === 1 && await both(), 'closed although Ben is in a room again');
 });

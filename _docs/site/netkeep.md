@@ -25,6 +25,10 @@ Keeps a player in their online room through a bad connection, and tells them whe
   back. The goodbye and the removal must not be sent straight after each other: Firebase may hand both to the other pages as one change, and then they only see
   somebody gone, as with a lost connection. So `leave()` waits for the goodbye to arrive and a quarter of a second more (`BYE_MS`), takes the entry
   away at once if the page closes, and leaves it alone if the player is back in the room by then. `bye` is `true`, or the fields to write (Glidepuck: `{ bye: 1, rd: -1 }`).
+- **The connection closes after the last room.** Firebase's free plan allows a hundred connections at once for the whole site, and somebody back in the
+  menu needs none. From the first `hold()` or `leave()` on, the page's own connection is closed 20 seconds (`REST_MS`) after the last room was left and the last
+  `ref()` was asked for, once the server has answered everything before it. The next `db.ref(…)` opens it again. So in these games ask for a new
+  `ref()` each time: one kept from before doesn't wake the connection, and what is written to it waits. Pages with `netrelay.js` do this there instead.
 - **`NetKeep.enter(refs, uid, node, max, now, live)`**, for every game with more than two seats, on the game relay too: writes the player's first entry in
   place of `refs.me.set(node)`. Counting the room before joining isn't enough: two people who press Join for the last seat at the same moment each count
   the room without the other. So the entry gets the server's own time (`sa`), the page then reads the room once more, and only the one who came last steps

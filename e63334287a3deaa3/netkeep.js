@@ -139,7 +139,30 @@
   }
   function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) { if (b[k] === null || b[k] === undefined) delete o[k]; else o[k] = b[k]; } return o; }
 
+  // Firebase's free plan allows a hundred connections at once, for the whole site, and a page that is back in its menu after a
+  // match needs none. So from the first room on, the page's connection is closed when nobody here is in a room and nothing has
+  // been asked for REST_MS. The next ref() opens it, before anything is sent. (The pages with netrelay.js do this themselves.)
+  var REST_MS = 20000, rooms = 0, uses = 0, restT = 0, asleep = false, base = null, baseRef = null;
+  function awake() { uses++; clearTimeout(restT); if (asleep) { asleep = false; base.goOnline(); } }
+  function idle() { clearTimeout(restT); if (base && !rooms) restT = setTimeout(rest, REST_MS); }
+  // A save may still be on its way over a bad line, and closing would leave it waiting. The server answers in order, so one
+  // harmless question first: with its answer, everything before it has been answered too. A slow answer: try again later.
+  function rest() {
+    var at = Date.now(), n = uses, then = function () {
+      if (n !== uses || rooms) return;
+      if (Date.now() - at > 3000) idle(); else { asleep = true; base.goOffline(); }
+    };
+    baseRef.call(base, 'rooms/none/players/none').onDisconnect().cancel().then(then, then);
+  }
+  function wire() {
+    if (base || G.NetRelay || G.Party || !G.firebase) return;
+    var db = G.firebase.database();
+    if (db && db.ref) { base = db; baseRef = db.ref; db.ref = function () { awake(); idle(); return baseRef.apply(db, arguments); }; }
+  }
+  function busy() { rooms++; wire(); awake(); }
+
   function hold(me) {
+    busy();
     // Firebase's own signal, asked for from me: a page with netrelay.js would get the game relay's from its database object.
     var on = true, conn = me.root.child('.info/connected'), online = true, been = false;
     var last = null;                 // the entry as it was when it was last whole
@@ -244,6 +267,7 @@
       me.set = set; me.update = update;
       if (wait) { wait.res(); wait = null; }
       quiet();
+      rooms--; idle();
     };
   }
 
@@ -261,6 +285,7 @@
       if (no === true || !last || last.bye) out();     // no bye in it any more: this page is back in the room already (true: it was refused)
     }
     if (stop) stop();
+    wire(); idle();          // also after a room that was full: that page never got as far as hold()
     if (!bye) { out(); return; }
     me.update(bye === true ? { bye: 1 } : bye).then(function () { setTimeout(go, BYE_MS); }, function () { go(true); });
     me.on('value', look);
