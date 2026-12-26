@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.236', title: 'Fastbreak: players who look like people', kind: 'feature',
+     cover: 'Lifelike players', tags: ['Fastbreak'], items: [
+      'All the players on both teams and benches now have true-to-life faces, hair, hands and bodies.',
+      'Sleeveless jerseys, shorts, socks and high-tops in every team\'s colours, with headbands, arm sleeves and wristbands.',
+      'Guards are slim and centers are broad, and the tallest still tower over everyone.',
+      'Locker jerseys, shoes and celebrations all carry over to the new players.']},
     {date: '2026-12-25', version: '2.235', title: 'Pitchside: real-looking players', kind: 'feature',
      cover: 'Real-looking players', tags: ['Pitchside'], items: [
       'Every player, keeper and referee now has a lifelike face, hair, hands and build.',
