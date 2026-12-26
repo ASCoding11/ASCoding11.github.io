@@ -1438,6 +1438,8 @@ different for each round. Times, rounds, sounds and stopping with a shot are wha
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
+On a computer the goal, the ammunition and the radio line also stand on a soft dark patch (26 December 2026), because the rim alone was not enough: on
+the brightest snow the speaker's name had a contrast of 1.1 to 1 and the spare rounds 1.0, now 4.2 and 3.6. Its shadow spreads as far as it blurs, or the edge of the box shows. No goal, no patch; Warzone has it too.
 Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
 over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its letters don't make way for radio lines.
 
