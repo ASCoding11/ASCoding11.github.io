@@ -45,3 +45,12 @@ Lacewing
 Sloth
 Moray eel
 Aphid
+
+[drop]
+Housefly|green bottle fly
+Housefly|bottle fly
+
+[add]
+Greenbottle|green bottle fly|green bottle|bottle fly
+Aphid|greenfly
+Green tree python|python

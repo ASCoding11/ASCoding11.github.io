@@ -32,6 +32,9 @@ crisp air
 hay
 mushrooms
 migration
+Conkers
+Halloween
+--- 30
 
 [gem]
 harvest moon
@@ -42,3 +45,21 @@ chrysanthemums
 salmon run
 deer antlers
 spider webs
+
+[add]
+Conkers
+Blackberries
+Mist
+Clocks go back
+Halloween
+Bonfire night
+Fireworks
+Sycamore seeds|helicopter seeds|helicopters
+Cobwebs
+Nuts
+Apple picking
+Sloes
+Thanksgiving
+cold weather|cold
+earlier sunsets|dark evenings|dark nights|dark mornings
+birds flying south|birds migrating

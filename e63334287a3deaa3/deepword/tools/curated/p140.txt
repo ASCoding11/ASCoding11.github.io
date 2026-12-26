@@ -104,8 +104,6 @@ russian caravan
 hojicha
 kashmiri chai
 
-[deep]
-
 [add]
 # ---- the data's doubles folded in, and more spellings for answers the list already has
 green tea|green teas|grean tea|gren tea|ocha|o cha|japanese green tea|chinese green tea|green tea with honey|lemon green tea|decaf green tea|hot green tea|iced green tea|te verde|thé vert|gruner tee|nokcha|lu cha
@@ -927,6 +925,7 @@ Lemon mint tea
 Orange ginger tea
 Pear ginger tea
 Apple ginger tea
+Lemon and ginger
 
 [drop]
 # Doubles of answers the list already has under the short name (their names come back above as spellings).

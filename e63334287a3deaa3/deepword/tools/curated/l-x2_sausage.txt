@@ -694,7 +694,7 @@ Hot soppressata
 Sweet soppressata
 Calabrese salami
 Toscano salami
-Milano salami
+Milano salami|salame milano
 Napoli salami
 Felino salami
 Fennel salami
@@ -1469,3 +1469,6 @@ Sobrassada de Menorca
 Camallot
 Patatera
 Morcon iberico
+Peperami|pepperami
+Billy Bear ham|billy bear
+Ham|wafer thin ham

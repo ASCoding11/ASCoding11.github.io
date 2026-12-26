@@ -51,7 +51,7 @@ Medium boiled
 Jammy eggs|jammy egg
 Sous vide eggs|sous vide egg
 Oeufs en cocotte|eggs en cocotte
-Microwaved egg|microwave eggs
+Microwaved egg|microwave eggs|microwaved
 Air fried eggs
 Egg muffin
 Egg McMuffin|mcmuffin
@@ -774,3 +774,4 @@ Duck egg omelette
 Quail eggs
 Eggs diavolo
 Huevos con salsa verde
+Tortilla espanola|tortilla

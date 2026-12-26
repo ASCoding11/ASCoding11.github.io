@@ -538,3 +538,8 @@ Rainbow trout
 Bluegill
 Largemouth bass|black bass
 Snakehead
+Asian hornet
+Wild boar|boar
+Koi|koi carp
+Japanese serow|serow
+Green pheasant|pheasant

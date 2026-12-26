@@ -35,6 +35,8 @@ TV
 action figure
 frisbee
 --- 30
+Box
+Bowl
 
 [gem]
 guitar pick
@@ -99,7 +101,7 @@ Squeeze pouch|baby food pouch
 Juice pouch|capri sun
 Tic Tac box
 Chip clip|bag clip
-Electric kettle
+Electric kettle|kettle
 Air fryer
 # Bathroom and getting dressed.
 Lotion bottle
@@ -126,7 +128,7 @@ Crocs
 Jelly shoes
 Rain poncho
 Raincoat
-Rain boots
+Rain boots|wellies|wellington boots
 Clear backpack
 Sunglasses
 Swim cap
@@ -362,7 +364,7 @@ Toy box
 Toy chest
 Bath toy
 Sand pail
-Beach spade
+Beach spade|spade
 Sand sifter
 Water table
 Squirt toy
@@ -536,3 +538,25 @@ Sports drink bottle
 Squeeze water bottle
 Collapsible water bottle
 Hydration bladder|camelbak
+Box|plastic box
+Bowl
+Jug
+Yoghurt pot|yogurt pot
+Milk bottle
+Lid
+Football
+Wheelie bin
+Garden furniture
+Window frame|window frames
+Drainpipe
+plastic bag|carrier bag
+laundry basket|washing basket
+kiddie pool|paddling pool
+clothespin|clothes peg|clothes pegs
+plastic wrap|cling film
+trash can|bin
+plastic knife|knife
+glasses|glasses frames
+bottle cap|bottle top
+trash bag|bin bag|bin bags
+milk crate|crate

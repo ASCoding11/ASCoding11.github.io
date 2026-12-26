@@ -39,3 +39,22 @@ Henry David Thoreau
 Alexander Graham Bell
 Zora Neale Hurston
 Haley Joel Osment
+
+[add]
+David Lloyd George|lloyd george
+Samuel L. Jackson
+Michael J. Fox
+Mary-Kate Olsen
+Daniel Day-Lewis
+Joseph Gordon-Levitt
+Jean-Claude Van Damme
+Lee Harvey Oswald
+John Wilkes Booth
+George W. Bush
+Catherine Zeta-Jones
+Olivia Newton-John
+Susan B. Anthony
+Hugh Fearnley-Whittingstall
+John Fitzgerald Kennedy|john f kennedy|jfk
+Arthur Conan Doyle|sir arthur conan doyle
+Lyndon Baines Johnson|lyndon b johnson

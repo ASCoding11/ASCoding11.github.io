@@ -681,3 +681,16 @@ Butterfly chair
 Papasan cushion
 Floor chair
 Gaming chair floor
+Eggs
+Flour
+Cake mixture|mixture
+Leaflet
+Clothes|washing
+Pants|trousers
+Sweater|jumper
+Napkin|serviette
+Chair|deck chair
+Paper airplane|paper plane
+Handkerchief|hankie
+Stroller|pushchair|buggy|pram
+Page corner|Corner

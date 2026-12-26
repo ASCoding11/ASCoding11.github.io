@@ -252,10 +252,14 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
 
   // ---------- one listing ----------
+  // The page asks once before the sign-in is known and again after it. Only the newest answer counts: a slow signed-out one
+  // would hide the seller's details from someone who has paid.
+  var asked = 0;
   function showItem(id, quiet) {
+    var n = ++asked, stale = function () { return n !== asked || route.now !== 'item' || route.id !== id; };
     if (!quiet || !item || item.listing.id !== id) { item = null; view.innerHTML = '<p class="note">Loading…</p>'; }
-    return call('listing?id=' + id).then(function (d) { item = d; if (route.now === 'item' && route.id === id) drawItem(); }, function (e) {
-      if (quiet && item) return;
+    return call('listing?id=' + id).then(function (d) { if (!stale()) { item = d; drawItem(); } }, function (e) {
+      if (stale() || (quiet && item)) return;
       view.innerHTML = '<a class="back" href="#">← All listings</a><div class="empty"><h3>Can’t show this one</h3><p>' + esc(e.message) + '</p></div>';
     });
   }
@@ -335,7 +339,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
   // ---------- my deals ----------
   function loadMine() {
     if (!me) { mineData = null; badge(); return Promise.resolve(null); }
-    return call('mine').then(function (d) { mineData = d; badge(); return d; });
+    var who = me.uid;
+    return call('mine').then(function (d) { if (!me || me.uid !== who) return null; mineData = d; badge(); return d; });   // null: someone else signed in meanwhile
   }
   function badge() {
     var n = 0, b = document.getElementById('badge');
@@ -561,7 +566,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (route.now !== 'item' && route.now !== 'deals' && ++ticks % 3) return;   // elsewhere only the badge changes: once a minute
     var a = document.activeElement, typing = a && view.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
     if (route.now === 'item' && item && !typing) showItem(route.id, true);
-    if (me) loadMine().then(function () { if (route.now === 'deals' && !typing) drawDeals(); }, function () {});
+    if (me) loadMine().then(function () { if (route.now === 'deals' && mineData && !typing) drawDeals(); }, function () {});
   }, 20000);
 
   // Back from Stripe: ?paid=<offer> after paying, ?unpaid=<offer> after cancelling, ?payouts=return after setting up payouts.

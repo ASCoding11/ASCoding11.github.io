@@ -715,3 +715,16 @@ Love letter
 Breakup note
 Signed yearbook
 Autograph
+School bag|bag
+Football boots
+Crisp packets|crisp packet
+Goggles
+Swimming kit|swimming costume
+PE kit|sports kit
+Books|exercise books
+Gym shoes|trainers
+Moldy sandwich|old sandwich
+Trash|rubbish
+Class schedule|timetable
+Sweater|Jumper
+Candy|Sweets

@@ -96,8 +96,6 @@ biscochito
 hamantaschen
 pfeffernusse
 
-[deep]
-
 [add]
 # ---- the data's doubles folded in, and more spellings for answers the list already has
 chocolate chip|chocolate chip cookie|choc chip|choc chip cookie|chocolate chips|chocolatechip|chocolate chip cookie dough cookie|toll house|toll house cookie|tollhouse|tollhouse cookie|nestle toll house|chocolate chip walnut|chocolate chip pecan|chocolate chip sea salt|brown butter chocolate chip|choclate chip|chocolate chp|chocolat chip|chocochip|semi sweet chocolate chip|milk chocolate chip|mini chocolate chip
@@ -401,8 +399,8 @@ Morning Coffee biscuit
 Coconut ring
 Iced gem
 Wagon Wheel
-Penguin biscuit
-Club biscuit
+Penguin biscuit|penguin
+Club biscuit|club
 Fox's Crunch Cream
 Chocolate finger
 Chocolate chip Hobnob
@@ -996,6 +994,10 @@ Puddle cookie
 Pan-banging cookie
 Bakery-style cookie
 Tea cookie
+Maryland cookie|maryland|maryland cookies
+Millie's Cookie|millies cookie
+Subway cookie
+shortbread|shortcake
 
 [drop]
 # Not cookies: the bare word (which also swallowed "cracker" and "biscuit"), a dog treat, cakes built from

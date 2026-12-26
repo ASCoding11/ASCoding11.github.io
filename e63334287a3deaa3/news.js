@@ -117,6 +117,29 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.110', title: 'Marketplace: details you paid for stay on screen', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'On a slow connection, the seller\'s details could vanish for a few seconds after you opened something you had paid for. They stay put now.']},
+    {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',
+      'Meet head-on with both cars at top speed and both of you are out.']},
+    {date: '2026-12-25', version: '2.233.108', title: 'The Terms and Contact pages are in Spanish too', kind: 'fix',
+     tags: ['Site'], items: [
+      'Pick EN or ES at the top of either page. They start in the language you already use on the site.']},
+    {date: '2026-12-25', version: '2.233.107', title: 'Every gold disc in Geometry Run is in reach', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.']},
+    {date: '2026-12-25', version: '2.233.106', title: 'Deepword: 1,100 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.',
+      'New ones include Oppenheimer for a movie based on a true story, In da Club for a hit from the 2000s and Dirty Harry for a 1970s movie.',
+      'Last names are enough for athletes with short ones, like Rose, Shaw and Wade.']},
+    {date: '2026-12-25', version: '2.233.105', title: 'Handwriting: tables line up', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Paste a table and its columns line up in your handwriting.',
+      'Square and arrow bullets from Word show up instead of leaving a gap.',
+      'Drop a .txt file on the page and its words are written out for you.']},
     {date: '2026-12-25', version: '2.233.104', title: 'Geometry Run: walls are walls', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.',

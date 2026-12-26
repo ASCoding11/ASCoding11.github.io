@@ -93,6 +93,9 @@
   const CLIP_K = [[0.4, 0.12, -0.21, 0.12, -0.5, -0.3, -0.5, 1], [0.7, 0.045, 0.045, 0.045, -0.12, -0.22, -0.32], [0.88, 0.008, 0.05, 0.008, 0.1, -0.05, -0.08], [1.03, 0, 0.026, 0, 0.03, 0, 0, 1], [1.12, 0, 0.022, 0, 0, 0, 0], [1.26, 0, 0, 0, 0, 0, 0, 1]];
   const HAND_K = [[0.94, 0, 0, 0, 0, 0, 0, 1], [1.1, 0.01, 0.002, 0, 0, 0, 0], [1.26, 0.01, 0.005, 0, 0.06, 0, 0, 1], [1.31, 0.011, 0.007, 0, 0.05, 0, 0, 1], [1.42, 0.055, 0.05, 0.03, 0.12, -0.12, -0.35], [1.66, 0.13, -0.2, 0.14, -0.3, -0.3, -0.5, 1]];
   const RIFLE_K = [[0.3, 0, 0, 0, 0, 0, 0, 1], [0.6, 0, -0.008, 0.004, -0.045, 0.015, 0.03], [0.92, -0.006, 0.002, 0, 0.012, 0.03, 0.05], [1.06, -0.004, -0.001, 0, 0.004, 0.02, 0.04], [1.26, 0, -0.016, 0.002, 0.035, 0, -0.015], [1.36, -0.002, 0.003, 0, -0.012, 0.012, 0.03], [1.6, 0, -0.003, 0, -0.01, 0.005, 0.01], [1.95, 0, 0, 0, 0, 0, 0, 1]];
+  // the Thompson: the magazine tugs it down as it comes out and it springs back, it waits a little turned, the new one knocks it up; then, if it was run dry (DRAW_K), it rolls its right side up and jerks as the bolt is drawn
+  const TOMMY_K = [[0.2, 0, 0, 0, 0, 0, 0, 1], [0.44, 0, -0.004, 0, 0.01, 0, -0.02], [0.56, -0.002, -0.025, 0.003, -0.065, 0.012, -0.07], [0.74, 0, 0.007, 0, 0.026, 0.015, 0.02], [1.05, 0.002, -0.004, 0, -0.008, 0.03, 0.045], [1.3, 0, -0.007, 0, -0.018, 0.015, 0.01], [1.4, 0, 0.02, 0, 0.045, 0, 0.045], [1.56, 0, -0.003, 0, -0.006, 0, 0], [1.75, 0, 0, 0, 0, 0, 0, 1]];
+  const DRAW_K = [[1.6, 0, 0, 0, 0, 0, 0, 1], [1.9, 0.012, -0.006, -0.012, -0.07, -0.05, 0.34], [2.03, 0.012, -0.012, 0.03, -0.02, -0.06, 0.38], [2.12, 0.008, -0.004, -0.008, -0.085, -0.035, 0.27], [2.42, 0, 0, 0, 0, 0, 0, 1]];
   function way(K, t, o) {
     let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
     const a = K[i], b = K[i + 1], p = K[i - 1], n = K[i + 2], h = b[0] - a[0], u = MO.sat((t - a[0]) / h), u2 = u * u, u3 = u2 * u;
@@ -388,7 +391,7 @@
            Q in the middle of a fight, for a gun you did not know was empty, is what gets you shot). Nothing in either: say where more is.
            Not in Warzone */
         else if (solo && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
-          else if (noneT <= 0) { noneT = 3; MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
+          else if (noneT <= 0) { noneT = 3; const n = MO.hud.box ? MO.hud.box() : 0; if (n) MO.hud.msg(MO.T('Out of ammunition. There is a box {n} m away.', { n: n })); else MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
@@ -478,6 +481,7 @@
       } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
                           // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
         tiltR = -0.55 * down; tiltP = 0.42 * down; tiltY = 0.22 * down; drop = -0.045 * down; rx = -0.07 * down;
+        for (const K of rEmpty ? [TOMMY_K, DRAW_K] : [TOMMY_K]) { way(K, t, W6); rx += W6[0]; drop -= W6[1]; rz += W6[2]; tiltP += W6[3]; tiltY += W6[4]; tiltR += W6[5]; }
         const out = E((t - 0.42) / 0.24), back = E((t - 0.98) / 0.36), away = out * (1 - back), seat = Math.sin(Math.PI * MO.sat((t - 1.3) / 0.16));
         my = -0.21 * away + 0.006 * seat; mrx = 0.32 * away; MP.set(magBase.x, magBase.y + my, magBase.z + 0.045 * away * away);
         grab = E((t - 0.1) / 0.26) * (1 - E((t - 1.5) / 0.3));

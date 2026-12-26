@@ -35,6 +35,8 @@ chicken noodle soup
 pie
 salad
 --- 30
+Spaghetti bolognese
+Roast dinner
 
 [gem]
 bubble and squeak
@@ -49,3 +51,24 @@ frittata
 [drop]
 dole whip nachos
 happy pizza
+
+[add]
+Takeaway|takeaways
+Spaghetti bolognese|bolognese|spag bol
+Cottage pie
+Roast dinner|sunday dinner|sunday roast
+Sausages|cold sausages
+Fish cakes|fish cake
+Potato cakes|potato cake
+Risotto
+Trifle
+Rice pudding
+Kedgeree
+Ratatouille
+Crumble
+Yorkshire puddings|yorkshire pudding
+Kebab
+Pork pie
+chinese food|chinese
+chicken|roast chicken
+french fries|chips

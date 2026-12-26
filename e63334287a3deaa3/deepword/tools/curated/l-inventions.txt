@@ -210,8 +210,6 @@ cats eye
 bubble wrap
 sundial
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 light bulb|lightbulbs|light bulbs|electric lightbulb|electric light bulb|incandescent light bulb|incandescent bulb|bulb|the light bulb|the lightbulb
@@ -3502,3 +3500,4 @@ Candle warmer
 Cable organizer
 Toy microscope
 Travel toothbrush
+Safety lamp

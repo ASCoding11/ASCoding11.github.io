@@ -560,7 +560,7 @@
     exitWhen: (M) => phase(M.state_()) >= 4,
     marks: (M) => [
       { x: -17, z: -30.4, y: 2.6, label: MO.T('Kitchen door'), get hide() { return phase(M.state_()) !== 0; } }
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     shade: (x, z) => z < -64.4,      // the woods outside the wall: nobody on the lawn makes you out there (enemy.js). Until 24 December 2026 the first patrol saw you through the breach two to four seconds after you got control, before Dunning had said to keep low
     // until the safe goes up the men of the house and its front keep their posts: a call or a shot puts them on their guard and no
     // more (enemy.js), save for one a room away once you are in the house. A man who sees you himself still fights. Until 25

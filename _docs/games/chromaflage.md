@@ -189,7 +189,8 @@ robot claw), each still one merged mesh, a paint splash when the wearer catches 
 droplets that flies outward and is gone within 0.6 s, and a small SPLAT! above the caught hider's head) and a caught
 animation for the hider they catch (it hops and pops along its own up direction, spinning only when it was upright),
 all drawn by `kit.js`, which the page fetches only when this player may open the Seeker kit (a button under the body
-choices on the menu opens a screen with a model of you as a seeker) or someone in the room wears a kit; for everyone
+choices on the menu opens a screen with a model of you as a seeker; pressed while the map is still loading, it opens
+as soon as the map is up) or someone in the room wears a kit; for everyone
 else it never loads and every hook (`if(CK)`) does nothing. Seekers only: hats and tools are added inside the seeker
 gear (`Avatar.gear` and `Avatar.gun`), which the page shows only while a body is a seeker, and the two effects start
 only once the host has marked a hider found, are drawn under `fxRoot` for at most 1.2 s and leave no marks, so

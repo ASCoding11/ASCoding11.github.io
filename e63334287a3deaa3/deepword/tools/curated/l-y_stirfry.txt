@@ -31,6 +31,7 @@ oil
 bean sprouts
 bok choy
 teriyaki sauce
+Veggies
 
 [gem]
 water chestnuts
@@ -609,7 +610,7 @@ Crispy pork belly
 Siu yuk
 Ground beef strips
 Meat
-Veggies|vegetables
+Veggies|vegetables|veg
 Greens
 Herbs
 Spices
@@ -782,3 +783,4 @@ Nori
 Hijiki
 Dulse
 Spirulina
+chili flakes|Chilli|chillies

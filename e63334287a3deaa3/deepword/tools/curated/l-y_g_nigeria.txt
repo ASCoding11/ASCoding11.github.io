@@ -34,3 +34,8 @@ Nsukka
 Lokoja
 Osogbo
 Yenagoa
+
+[add]
+Ogbomosho
+Sagamu
+Benin City|benin

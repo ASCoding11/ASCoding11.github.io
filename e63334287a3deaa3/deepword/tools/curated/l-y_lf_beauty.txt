@@ -601,3 +601,12 @@ comedone extractor
 pimple popper tool
 oil-absorbing sheets
 Beautyblender cleanser
+Blush|blusher
+False eyelashes|false lashes
+Nail polish|nail varnish
+Press-on nails|false nails
+Sunscreen|sun cream
+Self-tanner|fake tan
+Curling iron|curling tongs
+Hair ties|hair bobble|bobble
+Baby powder|talc

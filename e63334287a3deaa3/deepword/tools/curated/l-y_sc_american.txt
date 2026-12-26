@@ -116,3 +116,6 @@ margret rey
 telford taylor
 josh sawyer
 dan gillmor
+
+[add]
+John Harvey Kellogg|kellogg
