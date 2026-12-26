@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: the computer shoots at the buzzer": "Fastbreak: la computadora tira sobre la bocina",
+    "When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.": "Cuando un cuarto está por terminar, los jugadores de la computadora ahora lanzan desde cualquier lugar en vez de botar hasta que se acabe el tiempo.",
+    "If they're ahead in the last quarter, they still hold on to it.": "Si van ganando en el último cuarto, siguen guardando el balón.",
+    "Fastbreak": "Fastbreak",
     "Handwriting now reads whole words from your photos": "Handwriting ahora lee palabras enteras de tus fotos",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",

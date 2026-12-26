@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.2', title: 'Fastbreak: the computer shoots at the buzzer', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.',
+      'If they\'re ahead in the last quarter, they still hold on to it.']},
     {date: '2026-12-26', version: '2.242.1', title: 'Handwriting now reads whole words from your photos', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.',
