@@ -35,7 +35,7 @@ Games band) and orange (`--spark` `#E77500`: the block the browser preview stand
 seal, the Play button's disc, the 3 px reading-progress line, the globe's ring and the tunnel's fast air). Words on
 orange are always navy `#14213D`, in both themes (5.3:1); paper on the navy field is 14.2:1. The smoke lines are the
 cover's picture: a mid navy-grey, oxblood where the air is slowed, orange where it speeds up (`--wind`, `--wind-slow`,
-`--wind-fast`, hex only; `--wind-w` is their width, 1.4 px, and `--wind-a`, .85, the strength of the grey ones). The
+`--wind-fast`, hex only; `--wind-w` is their width, 1.9 px, and `--wind-a`, .95, the strength of the grey ones). The
 six games are prints (see **The game pictures in the hero**). Elsewhere structure still comes from hairlines
 (`--line`), white space and type size: no gradients (the one exception is the navy scrim under the Engineering
 captions), 6 px corners on pictures and buttons (4 px on the prints), and two soft shadows, under the prints and under
