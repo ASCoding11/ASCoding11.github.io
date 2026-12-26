@@ -20,6 +20,8 @@ function read(v) {
   for (const k of ks) o[k] = read(v[k]);
   return o;
 }
+// An update may name a part by its path. A set may not: Firebase throws.
+function plainKeys(v) { if (obj(v)) for (const k in v) { if (/[.#$/[\]]/.test(k) && k !== '.sv') throw new Error('set failed: invalid key ' + k); plainKeys(v[k]); } }
 // One entry of a Firebase room, as the browser's library shows it: a write is seen by the page at once, and stays on top of
 // what the server has until the server answers. The server answers at once too, unless r.slow is set: then r.answer() does.
 function room(rules, off) {
@@ -37,7 +39,7 @@ function room(rules, off) {
     else { tell(); w.no(new Error('PERMISSION_DENIED')); }
   };
   class Ref {
-    set(v) { v = copy(v); return write('set', v, () => v); }
+    set(v) { plainKeys(v); v = copy(v); return write('set', v, () => v); }
     remove() { return write('remove', null, () => null); }
     update(v) {
       v = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copy(x)]));
@@ -124,6 +126,28 @@ test('after a lost connection it goes back whole, with what happened meanwhile',
   assert.strictEqual(r.v.x, 7); assert.strictEqual(r.v.vk, 'someone'); assert.strictEqual(r.v.n, 'Ann');
 });
 
+test('a game that writes its events by path: after a lost connection they go back in their place', async () => {
+  const r = room(), hit = n => ({ i: n, k: 'hit' });
+  r.me.set({ ...base(), ev: { e0: hit(0), e1: hit(1) } }); r.keep();
+  r.me.update({ 'ev/e2': hit(2), x: 1 });
+  r.line(false); r.v = null;
+  r.me.update({ 'ev/e3': hit(3), 'ev/e0': null, x: 2 });
+  r.line(true); await answers();
+  assert.strictEqual(r.writes[r.writes.length - 1].kind, 'set');
+  assert.deepStrictEqual(r.v.ev, { e1: hit(1), e2: hit(2), e3: hit(3) }); assert.strictEqual(r.v.x, 2);
+});
+test('a game that writes its events by path: taken away with one on its way, and refused with the entry still there', async () => {
+  const r = room(site), hit = n => ({ i: n, k: 'hit' });
+  r.me.set(base()); r.keep(); r.slow = true;
+  r.me.update({ 'ev/e1': hit(1), ts: 2 }); r.gone(); r.me.update({ 'ev/e2': hit(2), ts: 3 }); r.wait(2000);
+  while (r.sending.length) { r.answer(); await answers(); }
+  assert.deepStrictEqual(r.v.ev, { e1: hit(1), e2: hit(2) }); assert.strictEqual(r.v.n, 'Ann');
+
+  let no = 1;
+  const q = room(() => no !== 0 || !++no); q.me.set(base()); q.keep(); no = 0;
+  q.me.update({ 'ev/e4': hit(4), ts: 2 }); await answers();
+  assert.deepStrictEqual(q.v.ev, { e4: hit(4) });
+});
 test('if the rules refuse the short form, the game\'s own goes out instead', async () => {
   const r = room((kind, v) => kind === 'set' || !Object.keys(v).some(k => k.includes('/')));
   const v = Object.assign(base(), { g: { a: 1, b: 2 } });

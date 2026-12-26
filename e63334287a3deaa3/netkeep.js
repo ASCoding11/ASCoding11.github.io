@@ -139,7 +139,18 @@
     if (all) Object.keys(was).forEach(function (k) { if (!(k in v) && !none(was[k])) out[at + k] = null; });
     return out;
   }
-  function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) { if (b[k] === null || b[k] === undefined) delete o[k]; else o[k] = b[k]; } return o; }
+  // b on top of a, as a new object. An update may name a part by its path ('ev/e5'), which a set refuses: it goes to its place.
+  function mix(a, b) {
+    var o = {}, k, v, i, part;
+    for (k in a) o[k] = a[k];
+    for (k in b) {
+      v = b[k]; i = k.indexOf('/');
+      if (i > 0) { part = {}; part[k.slice(i + 1)] = v; k = k.slice(0, i); v = mix(isObj(o[k]) ? o[k] : {}, part); }
+      if (v === null || v === undefined) delete o[k]; else o[k] = v;
+    }
+    return o;
+  }
+  function find(v, at) { at.split('/').forEach(function (k) { v = isObj(v) && k in v ? v[k] : null; }); return v; }
 
   // Firebase's free plan allows a hundred connections at once, for the whole site, and a page that is back in its menu after a
   // match needs none. So from the first room on, the page's connection is closed when nobody here is in a room and nothing has
@@ -202,7 +213,7 @@
         if (!on || !online) throw e;
         if (at !== era || !was && !all) return;
         var there = !!was, o = {}, k;
-        if (!all) for (k in v) o[k] = k in newest ? newest[k] : null;
+        if (!all) for (k in v) o[k] = find(newest, k);
         return (all ? entire(newest) : update.call(me, o)).then(function () { if (there) refused++; });
       });
     }

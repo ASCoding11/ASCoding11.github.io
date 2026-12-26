@@ -18,7 +18,7 @@ Keeps a player in their online room through a bad connection, and tells them whe
   Tank Duel, Sumo Duel, Sandspike and Golf Tour. Called right after joining instead of `me.onDisconnect().remove()`; it returns a function that the
   game calls first thing when it leaves (`refs.keep`). It asks for the on-disconnect removal again on every reconnect (Firebase forgets it after one use, which left
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
-  of a queue of old positions, and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
+  of a queue of old positions (a part the game names by its path, `'ev/e5'`, goes to its place in it: Firebase takes a path in an update, never in a set), and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
   Firebase's tries afresh every 8 seconds at first (they get up to half a minute apart by themselves), so players are back within seconds of the signal.
   The games on the game relay don't call it: their entry isn't on Firebase. If their room ever is (the relay's off switch, see `netrelay.md`), `standIn` calls it for them.
 - **`NetKeep.leave(me, stop, bye)`**, for the same games, when a player leaves the room: it stops `hold()` (`stop` is what that returned) and takes
