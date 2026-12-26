@@ -214,6 +214,26 @@ export default {
     t.check(Math.abs(fallen) <= .03, 'after a fall a lifted man stands ' + (fallen * 100).toFixed(0) + ' cm off the ground');
     },
 
+    'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts': async t => {
+      await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
+      await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function () { const m = man.apply(this, arguments); __men.push(m); return m; }; });
+      await t.press('.list .go'); await opens(t, 'Continue');
+      await t.eval(() => { let sd = 11; Math.random = () => { sd = (sd + 0x6D2B79F5) | 0; let x = Math.imul(sd ^ (sd >>> 15), 1 | sd); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+        const P = SR.G.player, meshes = [], rc = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0); P.hurt = () => {}; SR.G.level.root.updateMatrixWorld(true); SR.G.level.root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.material.transparent) meshes.push(o); });
+        const men = __men.slice(), w = window.__w = { n: 0, men: men.length, sunk: 0, who: '', off: 0, far: 0 }, from = men.map(m => m.pos.clone()); let f = 0;
+        SR.on('drawn', () => { f++; const s = f / 60, c = from[Math.floor(s / 10) % 3 * 2], a = s * .9; P.place(c.x + Math.sin(a) * 24, c.y + 7, c.z + Math.cos(a) * 24, a + Math.PI); if (f % 30) return;
+          men.forEach((m, i) => { if (!m.alive || m.rag || m.fall) return; w.n++; w.far = Math.max(w.far, m.pos.distanceTo(from[i])); if (m.pos.y < 8.6) w.off++;
+            rc.set(new THREE.Vector3(m.pos.x, m.pos.y + 1.2, m.pos.z), down); const hit = rc.intersectObjects(meshes, false).find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible) return false; return true; });
+            const d = hit ? hit.point.y - m.pos.y : 0; if (d > w.sunk) { w.sunk = d; w.who = m.pos.x.toFixed(1) + ', ' + m.pos.z.toFixed(1); } }); }); });
+      await t.run(30000);
+      const w = await t.eval(() => __w);
+      t.same(w.men, 6, 'the men on the masts');
+      t.check(w.n > 300, 'the watch was not measured: ' + w.n);
+      t.check(w.sunk <= .05, 'a man of the watch stands ' + (w.sunk * 100).toFixed(0) + ' cm in the drawn ground at ' + w.who);
+      t.same(w.off, 0, 'times a man of the watch was off his deck');
+      t.check(w.far > .5, 'no man of the watch ever shifts to shoot');
+    },
+
     'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm': async t => {
       await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
       await t.eval(() => { const b = SR.G.level.peek().b, P = SR.G.player, q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), m = new THREE.Matrix4(), last = {}; let sd = 7, a = 0;
@@ -265,7 +285,8 @@ export default {
     { name: 'a man standing easy looks about him', file: 'js/chars.js', find: '0.9 * (this._easyW || 0)', put: '0', test: 'a man who has fired his gun stands up out of his crouch, and is back in it with the gun up as quickly as before' },
     { name: 'a lifted man floats away from his post', file: 'js/foes.js', find: '* M.sat(2.5 - Math.hypot(this.pos.x - this.post[0], this.pos.z - this.post[1]))', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
   { name: 'a man keeps his lift after a fall', file: 'js/foes.js', find: 'this.lift = 0; gy = g.y;', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
-  { name: 'a man on a mast stands in the rock', file: 'js/levels/eye.js', find: 'if (i === 1) posts[1] = [-4.3, -1.5];', put: '', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
+  { name: 'the men of the watch walk where they like', file: 'js/levels/eye.js', find: ', area: t.deck(j, P0) }); m.o.off = false;', put: ' }); m.o.off = false;', test: 'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts' },
+  { name: 'a man on a mast stands in the rock', file: 'js/levels/eye.js', find: '[[4.13, 3.7], [-4.78, -1.22]]', put: '[[4.13, 3.7], [-3.4, -4.2]]', test: 'the men posted on a storm mast stand on the deck that is drawn, not in a heap of rock on it' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },

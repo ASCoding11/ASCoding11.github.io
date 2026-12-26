@@ -112,9 +112,7 @@
     function cageBox() { W.addBox({ x: sheers.p.x, z: sheers.p.z, y0: 3.2, y1: 5.5, hx: 1.4, hz: 1.1, yaw: sheers.yaw, mat: 'metal', cover: 1 }); }
     function all(on) { ['beam', 'sprat', 'storm', 'dash', 'fly', 'melee', 'fire', 'jump'].forEach(function (k) { P.can[k] = !!on; }); }
     function goal(s, p, o) { SR.Hud.goal(s, o && o.n); if (p) SR.Hud.mark('goal', p, o); else SR.Hud.unmark('goal'); }
-    function man(kind, s, o) { var y = s[1]; if (y == null || y < 4) y = W.ground(s[0], s[2], y == null ? 1e3 : 4.4, .5).y;
-      // (three of the flat roofs are drawn a hand above the box you stand on)
-      if (['roof0', 'roof2', 'roof3'].some(function (n) { var r = L.spots[n]; return r && r[0] === s[0] && r[2] === s[2]; })) (o = o || {}).lift = .14; var m = SR.Foes.man(kind, s[0], y, s[2], Object.assign({ yaw: s[3] || 0 }, o)); men.push(m); return m; }
+    function man(kind, s, o) { var y = s[1]; if (y == null || y < 4) y = W.ground(s[0], s[2], y == null ? 1e3 : 4.4, .5).y; var m = SR.Foes.man(kind, s[0], y, s[2], Object.assign({ yaw: s[3] || 0 }, o)); men.push(m); return m; }
     function near(p, d) { return Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < d; }
     // everybody in a list, down to so many left, with the count on the goal
     function until(list, left, text, of) { var last = -1; return function () { var l = list(), n = K.marks(l), all = of || l.length; if (n !== last) { last = n; if (text) SR.Hud.goal(text, { n: all - n, of: all }); } return n <= left; }; }   // of: how many there are in all (none: as many as are on the list)
