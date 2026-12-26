@@ -10,8 +10,8 @@ itself once `IV_PREVIEW` is false; the card, phone row, typed addresses and What
 opens, the way pull request #454 did it. Back Room folder; the folder keeps the working title `ironveil`, and the
 display name is `MO.GAME_NAME` in `js/core.js`), a single-player first-person Second World War shooter.
 
-**Rebuilt from scratch** so that everything is made in code when the page opens: there are no model, texture or
-sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
+**Rebuilt from scratch** so that everything but the soldiers' bodies and faces (see The photo-real soldiers) is made
+in code when the page opens: there are no other model, texture or sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
 with its own `es.js`; Web Audio; no Firebase, nothing online. The approach (part-list geometry merged per material,
 textures baked on the graphics card, an HDR render with bloom and tone mapping, a wet ground with a mirrored
 reflection, a separate camera for the gun, effects on fixed budgets, synthesised sound) follows the techniques
@@ -404,7 +404,11 @@ their colliders are part of the map. Its props are in `props.js` (track, goods w
 wagons in rakes, a steam engine and tender, the engine shed, a water tower, a signal box, a buffer stop, sleeper
 piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
 a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
-`loco_black` and `tank_grey`). The `planks` texture ignores tints, so `planks_dark`'s tint has never done anything.
+`loco_black` and `tank_grey`). A material's colour (`c`) only shows
+where its texture sets `s.tint`, which starts at 0: the `planks` texture sets none, so `planks_dark`'s colour has
+never done anything, and the coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
+stone. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
+with the black in it.
 Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
 once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
 takes `o.open`, an open dark back, for the truck you escape in. Once you are in it you can't be hurt (`P.god`, set
@@ -556,7 +560,8 @@ is left there. You come in with Hale and Marsh, the Thompson in your hands and t
 to hold it until a relief column comes up the north road. It is the first mission where you defend instead of
 raiding, and the first with armour. The village: two roads 7 m wide cross at a square (a well, a tree, a signpost),
 and terraces of houses (the town's `row()`, as in The Clocktower) front them 6 m out from each road's centre line,
-with gaps between the rows for lanes; in the village the setts run from house front to house front, and out of it
+with gaps between the rows for lanes; in the village the setts (`cobble` in `js/tex.js`: squared stones laid in 22 rows to 3 m, each row with its own height and
+  stone widths, earth packed into some joints; until December 2026 cracked-glass shapes that read as crazy paving) run from house front to house front, and out of it
 the roads are earth and gravel. A barricade of sandbags with a cart behind it closes the south road at z 11.5, with
 five steel hedgehogs 14 m further out; the bakery (a two-room `PR.farmhouse` with its door on the barricade side)
 stands just behind it on the east side of the street. Gardens (low walls, two sheds, apple trees) lie behind the
@@ -752,6 +757,21 @@ so the enemy looked like ghosts) with charcoal and grey kit, and no markings but
 trucks and flak guns are a dark field grey too, `paint_field` 0x4a4d42 in `tex.js`: they were `paint_grey` until
 December 2026, which the moon turned a pale toy blue, and `paint_grey` is still his kit, the mast, the lockers, the
 bollards and the searchlight.
+
+**The photo-real soldiers (26 December 2026, Arjun: the shared people in every realistic 3D game).** `js/real.js`
+(`MO.real`), for the campaign and Warzone. The uniform, boots and hands are one avatar body of the shared people kit
+(`soldier`, `_docs/site/peoplekit.md`), and so are the faces that show: the squad's (`stubble`, `crop`, `fair`), the
+enemy sergeant's above his scarf (`goatee`) and Marcel's (`h_dark`, with the `duster` body as his coat; those two files
+are only fetched for a mission whose `figures` has `c`). Everything worn over them (helmet, mask, vest, pads, pouches, the
+winter smocks, mittens and leggings) and every weapon are still the ones made in code, and so are the skeleton, the
+poses, the ragdoll, the wounds and the hit zones: nothing about how the game plays knows which body is drawn. `cut()` stands the avatar in the
+game's rest pose with its fists closed, moves every joint to where `enemy.js` has it (`EN.J`) and brings its width at each
+height and side to `body.js`'s figure, which is what the kit is cut to, so **`body.js` stays: it is the measure for the
+fit and the fallback**. The cloth is the kit's own camouflage laid on by where a point is at rest, shaded by the avatar's creases
+(`real_kit_camo_e/f`, `real_kit_snow_e`, `real_kit_olive_w`); boots, gloves and mud are vertex colours. A figure is as many draw calls as
+before, give or take one for a face. The far copy uses the avatar's middle size and the shadow its smallest, drawn in by 1.6 cm so
+the kit keeps its own shadow. The files come before the figures are built (`main.js` waits up to 25 s); if they don't,
+`MO.real.on` stays false and everybody is made in code as before. `?coded` shows that. Small pictures on Low.
 
 **Files** (plain scripts on one `window.MO` namespace, loaded in this order by `index.html`): `js/title.js` (the
 loading screen and the title menu, first of all: see Hurt, the HUD and the menus), `js/core.js` (maths, seeded
@@ -995,7 +1015,7 @@ aimed, none from a short burst. The muzzle flash (25 December 2026, `burn` in `w
 of uneven length round a small white-hot core, and a ragged flame thrown forward, orange at the edges; aimed it is
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
 Thompson). Until then it was a round yellow glow that covered what you shot at. The smoke of a shot, of a hot barrel
-and of a hit is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
+and of a soldier's shot is as bright as the place it hangs in (26 December 2026, `F.dusk` in `fx.js`: 1 in a day mission, about
 0.4 in the Railyard, from the same light sum as `F.lit`), and in the campaign a third thinner when you aim. It was one
 light grey everywhere, so in the dark a burst put a white ball over the front sight. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
@@ -1052,7 +1072,7 @@ round through the men it strikes: a rifle round goes on into a man behind with a
 (`MO.TUNE.wounds.pierce`), a Thompson round only through an arm or a leg; a headshot still always kills. With Blood
 effects off: dust off the cloth, grey holes, no stains, drops or pools. It also stops `fx.js` drawing its old round
 red puff for a `'flesh'` impact), `body.js` (the soldier under the kit, December 2026: shirt, sleeves, trousers,
-boots, gloved and bare hands with fingers and a modelled head, each lofted from rings of points with creases in the
+boots, gloved and bare hands with fingers and a modelled head, since 26 December 2026 only the fallback and the measure `real.js` cuts the photo-real body to; each lofted from rings of points with creases in the
 cloth itself, strongest at the elbow, the knee and over the boot; its header says how, and `weld()` in it shares the
 corners of a finished figure), `arms.js` (the weapons soldiers carry, as everyone else sees them: a bolt-action
 rifle for the enemy, a self-loading one for ours and a submachine gun, each stock one lofted piece; grips, muzzle
@@ -1268,8 +1288,10 @@ the weathering layer reads it on every material that is part of a building (`wal
 stone, 3 wood, 4 concrete, 5 a roof): plaster washed a colour of its own and fallen away to the brick, bursts of
 bullet pocks, damp rising to a ragged tide line, mud splashed up the foot, stains hanging from the eaves, big
 stains, moss low down and on north faces, lichen on roofs, and on a burnt building soot in tongues up the walls (the
-relief from how a height changes across the screen, `wBump`). The stone is rubble masonry of mixed sizes with dark
-joints set back, not rounded cobbles in pale joints. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
+laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
+broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
+shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
