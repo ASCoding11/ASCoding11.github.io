@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var T = THREE, M = TL.M, G = TL.G, W = TL.W, Cam = TL.Cam, V3 = T.Vector3, Q4 = T.Quaternion, UP = new V3(0, 1, 0), v0 = new V3(), v1 = new V3(), v2 = new V3(), v3 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), q3 = new Q4(), m4 = new T.Matrix4(), HPI = Math.PI / 2;
-  var LAY = ['down', 'low', 'up', 'downP', 'lowP', 'upP', 'downM', 'lowM', 'upM', 'push', 'rise', 'riseP', 'riseM', 'stride', 'float', 'fall', 'sky', 'reach', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite', 'cock', 'swingKick', 'blow', 'blowR', 'sweep', 'sweepR', 'spike', 'pull', 'cast', 'hold', 'slam', 'slamUp', 'haul', 'sat', 'flipSet', 'tuckOut', 'layoutSet', 'layoutIn', 'twistSet', 'twistOut'];
+  var LAY = ['down', 'low', 'up', 'downP', 'lowP', 'upP', 'downM', 'lowM', 'upM', 'push', 'rise', 'riseP', 'riseM', 'stride', 'float', 'fall', 'sky', 'reach', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite', 'cock', 'swingKick', 'blow', 'blowR', 'sweep', 'sweepR', 'spike', 'pull', 'heave', 'cast', 'hold', 'slam', 'slamUp', 'haul', 'sat', 'flipSet', 'tuckOut', 'layoutSet', 'layoutIn', 'twistSet', 'twistOut'];
   // a turn in the air: thrown, pulled in tight, opened out again. One shape held all the way round looks like a statue being spun
   var TURNS = { tuck: ['flipSet', 'tuck', 'tuckOut'], layout: ['layoutSet', 'layoutIn', 'layout'], twist: ['twistSet', 'twist', 'twistOut'] };
   // how each of them carries it: which shapes, how they spin on a good kick, how hard they lean, how fast they change shape, how fast they tread the air in a long fall (rounds a second), how early they kick out of the bottom of a swing, how their limbs follow (flow.js):

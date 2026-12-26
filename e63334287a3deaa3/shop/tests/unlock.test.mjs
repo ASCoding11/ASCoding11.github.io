@@ -63,7 +63,7 @@ await run([
     await shot(page, 'unlock-en');
     await go(page); await says(page, /Get Unlimited · \$3\.99/); await go(page); await atStripe(page);
     const p = pay(); await p.send(); await page.goto(p.url);
-    await says(page, /got Unlimited/); assert.ok(has(ALICE)); assert.equal(st.sessions.length, 1);
+    await says(page, /got Unlimited/); assert.ok(has(ALICE)); assert.equal(st.sessions.length, 1); assert.ok(!('locale' in st.sessions[0].params));
     await page.goto(GAME); await page.locator('#practice').click(); await page.waitForSelector('#unlock', { state: 'hidden' });
     await browser.close();
   }],
@@ -109,7 +109,7 @@ await run([
     const t = await text(page); await shot(page, 'unlock-es');
     assert.doesNotMatch(t, /\b(the|your|Get|Paid|Practice|sales|Under|Help|Terms|Back|Keep)\b/, t);
     assert.match(t, /Todas las ventas/);
-    await go(page); await atStripe(page); pay(); await page.goto(GAME); await page.locator('#practice').click(); await page.waitForFunction(() => /3[.,]99/.test(document.querySelector('#uGo').innerText)); await go(page);
+    await go(page); await atStripe(page); assert.equal(st.sessions[0].params.locale, 'es-419', 'Stripe asked for in Spanish'); pay(); await page.goto(GAME); await page.locator('#practice').click(); await page.waitForFunction(() => /3[.,]99/.test(document.querySelector('#uGo').innerText)); await go(page);
     await page.waitForFunction(() => document.querySelector('#uGo').hidden); assert.doesNotMatch(await text(page), /\b(Almost|Adding|account|your)\b/);
     await browser.close();
   }],

@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: walls are walls": "Geometry Run: los muros son muros",
+    "Geometry Run": "Geometry Run",
+    "Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.": "Saltar contra el lado de un bloque alto ahora termina la partida. Antes podías darle por arriba y aparecer encima.",
+    "Clockwork Curtain's finale has a clear way in, so you can fly straight into it from the floor.": "El final de Clockwork Curtain tiene la entrada despejada, así que puedes entrar volando desde el suelo.",
+    "Long essays print in full": "Los ensayos largos se imprimen completos",
+    "Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.": "Al imprimir un borrador de Prompted en Firefox o en un Safari antiguo, ahora salen todas las líneas y todas tus notas, en vez de cortarse tras las primeras.",
+    "Open Prompted": "Abrir Prompted",
+    "Daily streaks: long ones hold too": "Rachas diarias: las largas también aguantan",
+    "Daily puzzles": "Puzles diarios",
+    "A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday's puzzle in one tab after winning today's in another.": "Una racha de más de 58 días en un puzle diario ya no se queda en 60 si terminas el puzle de ayer en una pestaña después de ganar el de hoy en otra.",
     "Web Apps loads faster on sharp screens": "Web Apps carga más rápido en pantallas nítidas",
     "Web Apps": "Web Apps",
     "On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.": "En un MacBook u otra pantalla Retina, la página Web Apps ahora ocupa cerca de un tercio menos de descarga y se ve igual.",

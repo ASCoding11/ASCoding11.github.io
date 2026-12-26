@@ -101,7 +101,7 @@
   // ---------- Buying ----------
   function buy(u, still) {   // still(): false once the player has left the screen, and then the page stays where it is
     var b = new URL(location.origin + location.pathname); if (preview) b.searchParams.set('unlimited', 'preview');
-    return call('checkout', u, { sku: SKU, back: b.toString() }).then(function (d) {
+    return call('checkout', u, { sku: SKU, back: b.toString(), lang: window.BackRoomLang ? BackRoomLang.get() : undefined }).then(function (d) {
       if (!/^https:\/\/checkout\.stripe\.com\//.test(d.url || '')) throw new Error('Something went wrong. Try again in a minute.');
       if (still && !still()) return;
       try { (window.top || window).location.href = d.url; } catch (e) { location.href = d.url; }   // a game open inside the Back Room page uses the whole tab

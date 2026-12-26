@@ -325,7 +325,9 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   Pricing tab (Firestore `prices/live`, see the admin page below) win over these until they're removed. Tests:
   `node e63334287a3deaa3/shop/tests/server.test.mjs` (the functions with Stripe and Firestore faked) and, with
   `python3 -m http.server 8962` running from the repo root, `node e63334287a3deaa3/shop/tests/shop.test.mjs` (the
-  shop in Playwright, its API answered by the real functions over the fakes) and
+  shop in Playwright, its API answered by the real functions over the fakes),
+  `node e63334287a3deaa3/shop/tests/packs.test.mjs` (every emerald pack bought start to finish: signed out, cancelled,
+  declined card, the browser's Back button, tab closed after paying, paid twice, refund, another computer) and
   `node e63334287a3deaa3/shop/tests/pricing.test.mjs` (the admin page's Pricing tab, the same way).
 - **Buying emeralds.** The shop's emerald packs have a Buy button that calls `BackRoomWallet.buyEmeralds(id)`, which
   uses `store.js`'s `Store.buy('emeralds_7')` (and so on): Google sign-in, then `/api/checkout`, which for the six
@@ -348,12 +350,14 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   transaction with the order, worked out as a target so a repeated or out-of-order event changes nothing twice and a
   won dispute gives them back. The balance may go below zero: such a wallet can't buy, open chests or send gifts
   (`reason: 'negative'`) and counts as owning nothing in `/api/owned?uids=` until emeralds top it up; items already
-  bought stay in the wallet. The shop waits for that ledger line and then shows the new balance. Whether money is
+  bought stay in the wallet. The balance bar shows such a wallet as 0, so the shop also says how far below zero it is
+  (`below()`, `owed()`), before a pack is bought and in the message after. The shop waits for that ledger line and then shows the new balance. Whether money is
   real is decided only by the Stripe key in Cloudflare: with a test key (`sk_test_…`) the shop shows a "Test mode"
   tag (`GET /api/wallet` says `test: true`; the key itself is never sent).
 - **All sales are final; Payment help.** The site never offers a refund: "All sales are final. No refunds." is shown
   under each emerald pack's Buy button in the shop and on Stripe's own page above the Pay button
-  (`custom_text.submit.message`, `FINAL_TEXT` in `functions/api/checkout.js`; Stripe's `consent_collection` is not
+  (`custom_text.submit.message`, `FINAL_TEXT` and, in Spanish, `FINAL_TEXT_ES` in `functions/api/checkout.js`, with the
+  address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
   checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
