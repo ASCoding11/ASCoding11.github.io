@@ -18,8 +18,8 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline, Fastbreak (done, #2027),
-   Pitchside, Golf Tour (studied, left as it is: see below).
+3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
+   Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
@@ -85,6 +85,16 @@ commit for 0.4 s weakened Normal and Hard past their limits. Expert alone stayed
 
 Golf Tour (26 December 2026): its computer golfers don't play shots. Their scores are drawn to suit their level, so
 there are no choices to improve.
+
+Blitzline (26 December 2026): one real gap. The defence never notices a repeated play: Quick Slants every down on Pro won
+64% of 250 games between computers. Leaning towards calls that hold a play seen 3 or more times in the last 8 cut its
+yards a play from 7.2 to 6.1, but its wins only to 58%, short of the 10 points asked for (a limit tighter than the noise,
+about 11). Not built. Coverage, blocking and receivers looked sound.
+
+Pitchside (26 December 2026): one real gap, on World Class. Sprinting straight at goal, doing a skill move as a defender
+closes and shooting from about 11 m won a scripted player 83% of 96 matches, because only the two pressers ever meet the
+ball. Sending the nearest defender across cut that to 54%, but made World Class about 1.2 goals a match harder for an
+ordinary scripted player (25 wins in 48 down to 14). Not built: how hard World Class should be is an owner's choice.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
