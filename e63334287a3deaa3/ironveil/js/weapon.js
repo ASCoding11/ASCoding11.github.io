@@ -48,7 +48,7 @@
      'r'), kept for askT seconds and done as soon as the hands are free: after a swap, a swing, a throw or the bolt. F and G also leave a reload
      off, at once: what has gone in stays in. A swing in the middle of the bolt's cycle leaves the bolt to be worked after it (owe). */
   let askT = 0, owe = false, fade = 0;      // fade: 1 to 0 while the hands and the gun ease back from a reload (or the bolt) left off, from where they were (LP)
-  const FADE = 0.14, LP = { r: 0, p: 0, y: 0, d: 0, x: 0, z: 0, g: 0, rg: 0, mrx: 0, lift: 0, back: 0, out: false, hv: new THREE.Vector3(), cq: new THREE.Quaternion() };
+  const FADE = 0.14, LP = { r: 0, p: 0, y: 0, d: 0, x: 0, z: 0, g: 0, rg: 0, mrx: 0, lift: 0, back: 0, out: false, rnd: 0, hv: new THREE.Vector3(), cq: new THREE.Quaternion() };
   W.asked = '';
   /* Fire, by thumb or by mouse (not in Warzone). Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
      came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
@@ -207,7 +207,7 @@
     W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; tap = 0; W.asked = ''; askT = 0; owe = false; fade = 0; W.shooting = false; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
-      if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; if (s.M.chand) s.M.chand.visible = false; s.M.root.visible = false; } });
+      if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = s.M.ahand.visible = false; if (s.M.chand) s.M.chand.visible = false; s.M.root.visible = false; } });
     if (ST[LO[0]].M) use(LO[0]);
   };
   /* a pouch from the fallen: rounds for both guns */
@@ -342,14 +342,22 @@
      Off the grip the right hand is a second model, a fist closed round the knob (M.bhand, its origin the knob's centre), and
      the grip hand is hidden while it is out. On its way the fist goes from the middle of the grip hand's fist (M.grip) in a
      small arc out to the right, so it never passes through the stock. */
-  const LIFT = 1.35, DRAW = 0.075, ROUND = new THREE.Vector3(-0.012, 0.02, -0.012), LOW = new THREE.Vector3(0.03, -0.1, 0.05);      // ROUND: where the fist holds a cartridge; LOW: down by the belt, out of view
-  const kv = new THREE.Vector3(), hv = new THREE.Vector3(), h0 = new THREE.Vector3(), gv = new THREE.Vector3(), bhE = new THREE.Euler();
+  const LIFT = 1.35, DRAW = 0.075, LOW = new THREE.Vector3(0.03, -0.1, 0.05);      // LOW: down by the belt, out of view
+  const kv = new THREE.Vector3(), hv = new THREE.Vector3(), gv = new THREE.Vector3();
   function knob(out, lift, back) {       // the knob's centre, the bolt lifted and drawn back by these
     const a = lift * LIFT, c = Math.cos(a), s = Math.sin(a), k = M.knob;
     return out.set(k.x * c - k.y * s + M.bore.x, k.x * s + k.y * c + M.bore.y, k.z + M.bore.z + back * DRAW);
   }
   function reach(out, to, k) { return out.copy(M.grip).lerp(to, k).add(gv.set(0.022, -0.012, 0).multiplyScalar(Math.sin(Math.PI * k))); }
-  function held(out) { return out.copy(ROUND).multiplyScalar(SC.handScale).applyEuler(bhE.fromArray(SC.boltHand)); }      // the cartridge in the fist, from the fist's origin
+  /* A reload, one round at a time. ROUND_K: a round's way up from the belt and down into the open action, from where it ends
+     (SEAT, from the bore's height); the hand holding it (M.ahand) goes with it, lets go at 0.42 s and lifts away. OPEN_K,
+     LOAD_K and SHUT_K: what the bolt and the thumb do to the rifle meanwhile, on top of SC.rlPose. */
+  const SEAT = new THREE.Vector3(0.002, 0.004, -0.016), aq = new THREE.Quaternion(), av = new THREE.Vector3();
+  const ROUND_K = [[0.12, 0.05, -0.205, 0.075, -0.4, 0.9, -0.5, 1], [0.25, 0.042, -0.02, 0.03, 0.35, 0.8, -0.4], [0.34, 0.010, 0.018, 0.002, 0.08, 0.12, -0.1], [0.42, 0, 0, 0, 0, 0, 0, 1], [0.56, 0.030, 0.022, 0.016, 0.1, 0.3, -0.3, 1]];
+  const OPEN_K = [[0, 0, 0, 0, 0, 0, 0, 1], [0.17, 0, -0.004, 0, 0.012, 0, -0.018], [0.28, 0.002, 0.005, 0.002, 0.02, -0.01, 0.085], [0.39, 0, -0.005, 0.026, -0.04, 0.008, 0.03], [0.5, 0, 0, 0.004, -0.004, 0, 0.008]];
+  const LOAD_K = [[0, 0, 0, 0, 0, 0, 0], [0.16, 0.002, -0.008, 0.003, -0.032, 0.014, 0.036], [0.33, 0, -0.002, 0, 0.004, 0, 0.01], [0.42, -0.002, -0.017, 0.004, -0.046, 0.01, -0.062], [0.5, 0.001, 0.003, 0, 0.014, -0.004, 0.018], [0.56, 0, 0, 0, 0, 0, 0]];
+  const SHUT_K = [[0, 0, 0, 0, 0, 0, 0, 1], [0.12, 0, -0.003, 0.005, -0.006, 0, 0.012], [0.25, 0, 0.004, -0.024, 0.034, 0.005, 0.02], [0.33, -0.001, -0.008, -0.006, -0.022, 0, -0.08], [0.45, 0, 0.001, 0, 0.008, 0, 0.012], [0.56, 0, 0, 0, 0, 0, 0, 1], [0.7, 0, 0, 0, 0, 0, 0, 1]];
+  function roundHand(t) { way(ROUND_K, t, W6); av.set(W6[0], W6[1] + M.bore.y, W6[2]).add(SEAT); aq.setFromEuler(CE.set(W6[3], W6[4], W6[5])); }      // where the round is, and its hand
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; noneT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
@@ -406,7 +414,7 @@
     let clipT = 0, chOut = false, keep = false;      // the rifle: how far into its reload; its clip hand is the one to see; the bolt is held back
     let lx = 0, ly = 0, lz = 0, my = 0, mrx = 0, tiltR = 0, tiltP = 0, drop = 0, tiltY = 0, rx = 0, rz = 0, magOn = true, grab = 0, rgrab = 0;
     // the bolt gun: the bolt worked by hand after each shot, and its reload a round at a time; the right hand does both
-    let bLift = G.bolt && S.open ? 1 : 0, bBack = bLift, hand = 0, roundOn = false;
+    let bLift = G.bolt && S.open ? 1 : 0, bBack = bLift, hand = 0, roundOn = false, aOut = false;
     if (G.bolt && M.knob) {
       const E = MO.smoother; let out = false;
       if (cyc >= 0) {
@@ -424,6 +432,7 @@
         reach(hv, knob(kv, bLift, bBack), hand); out = hand > 0.02;
       } else if (fade > 0 && !W.reloading) {                // left off: the fist back to the grip from wherever it was, and the bolt with it
         const k = E(fade); bLift += (LP.lift - bLift) * k; bBack += (LP.back - bBack) * k; hv.copy(M.grip).lerp(LP.hv, k); out = LP.out && k > 0.04;
+        if (LP.rnd) { aOut = out; out = false; roundOn = aOut && LP.rnd > 1; av.copy(S.rBase).add(CLIP_GRIP).lerp(LP.hv, k); aq.set(0, 0, 0, 1).slerp(LP.cq, k); }
       } else if (W.reloading && rl) {
         rl.t += dt; rl.T += dt; const t = rl.t;
         let tk = E(rl.T / 0.3);
@@ -433,29 +442,34 @@
           reach(hv, knob(kv, bLift, bBack), hand); out = hand > 0.02;
           if (t >= 0.5) { rl.ph = 'round'; rl.t = 0; rl.s1 = false; S.open = true; rl.p0 = hv.clone(); }
         } else if (rl.ph === 'round') {     // down out of sight for a round, up over the opening, press it in
-          bLift = 1; bBack = 1; hand = 1; out = true; if (!rl.p0) rl.p0 = knob(new THREE.Vector3(), 1, 1);
-          kv.copy(M.grip).add(LOW);
-          h0.set(0.011, M.bore.y + 0.021, -0.016).sub(held(gv));                        // the round's base at the right of the open action, where the scope doesn't hide it
-          if (t < 0.16) hv.copy(rl.p0).lerp(kv, E(t / 0.16));
-          else if (t < 0.34) hv.copy(kv).lerp(h0, E((t - 0.16) / 0.18));
-          else { const pr = E((t - 0.34) / 0.08); hv.copy(h0); hv.x -= 0.009 * pr; hv.y -= 0.017 * pr; if (t > 0.44) { hv.y += 0.02 * E((t - 0.44) / 0.12); hv.x += 0.01 * E((t - 0.44) / 0.12); } }      // pressed down and in
+          bLift = 1; bBack = 1; hand = 1; if (!rl.p0) rl.p0 = M.grip.clone();      // (the bolt was open already: straight from the grip)
+          aOut = !!rl.q0 || t >= 0.12; out = !aOut;
+          if (t < 0.12) { roundHand(0.12); const k = E(t / 0.12); if (rl.q0) { av.lerp(rl.p0, 1 - k); aq.slerp(rl.q0, 1 - k); } else hv.copy(rl.p0).lerp(kv.copy(M.grip).add(LOW), k); }
+          else roundHand(t);
           roundOn = t > 0.12 && !rl.in;
           if (t >= 0.42 && !rl.in) { rl.in = true; S.ammo++; S.reserve--; A && A.play('mag_in', { vol: 0.45, pitch: 1.5 }); sp.kp.v -= 0.25; }
-          if (t >= 0.56) { rl.t = 0; rl.in = false; rl.p0 = hv.clone(); if (rl.stop || S.ammo >= G.mag || S.reserve <= 0) rl.ph = 'close'; }
+          if (t >= 0.56) { rl.t = 0; rl.in = false; rl.p0 = av.clone(); rl.q0 = aq.clone(); rl.k = 0.8 + Math.random() * 0.4; if (rl.stop || S.ammo >= G.mag || S.reserve <= 0) rl.ph = 'close'; }
         } else {                            // the hand to the knob; forward and down; back to the grip
           bLift = 1 - E((t - 0.25) / 0.08); bBack = 1 - E((t - 0.12) / 0.13); hand = 1 - E((t - 0.34) / 0.2);
           if (!rl.s1 && t > 0.12) { rl.s1 = true; A && A.play('bolt_down', { vol: 0.8 }); }
-          knob(kv, bLift, bBack); if (t < 0.12) hv.copy(rl.p0).lerp(kv, E(t / 0.12)); else reach(hv, kv, hand); out = hand > 0.02;
+          knob(kv, bLift, bBack); reach(hv, kv, hand); out = hand > 0.02;
+          if (t < 0.12) { const k = E(t / 0.12); aOut = t < 0.07; out = !aOut; av.copy(kv).add(gv.set(-0.03, 0.004, -0.015)).lerp(rl.p0, 1 - k); aq.setFromEuler(CE.fromArray(SC.boltHand)).slerp(rl.q0, 1 - k); hv.copy(av).sub(gv); }      // (the open hand closes to a fist on the way)
           tk *= 1 - E((t - 0.3) / 0.3);
           if (t >= 0.62) { W.reloading = false; rl = null; S.open = false; }
         }
         const q = SC.rlPose; tiltR = q.roll * tk; tiltP = q.pitch * tk; tiltY = q.yaw * tk; drop = -q.y * tk; rx = q.x * tk; rz = q.z * tk;
+        if (rl) {      // the rifle gives to the hand working on it, a little differently for each round
+          const ph = rl.ph, n = ph === 'round' ? rl.k || 1 : 1, m = rl.m || (rl.m = [0, 0, 0, 0, 0, 0]), f = 1 - Math.exp(-dt * 30);
+          way(ph === 'open' ? OPEN_K : ph === 'round' ? LOAD_K : SHUT_K, rl.t, W6); for (let i = 0; i < 6; i++) m[i] += (W6[i] * n - m[i]) * f;
+          rx += m[0]; drop -= m[1]; rz += m[2]; tiltP += m[3]; tiltY += m[4]; tiltR += m[5];
+        }
       }
-      if (cyc >= 0 || W.reloading) { LP.lift = bLift; LP.back = bBack; LP.out = out; LP.hv.copy(hv); }
-      M.rhand.visible = !out; M.bhand.visible = out;
+      if (cyc >= 0 || W.reloading) { LP.lift = bLift; LP.back = bBack; LP.out = out || aOut; LP.rnd = aOut ? roundOn ? 2 : 1 : 0; LP.hv.copy(aOut ? av : hv); LP.cq.copy(aq); }
+      M.rhand.visible = !out && !aOut; M.bhand.visible = out; M.ahand.visible = aOut;
       if (out) { M.bhand.position.copy(hv); M.bhand.rotation.fromArray(SC.boltHand); M.bhand.scale.setScalar(SC.handScale); }
       M.bolt.rotation.z = bLift * LIFT; M.bolt.position.z = M.bore.z + bBack * DRAW;
-      M.mag.visible = roundOn; if (roundOn) M.mag.position.copy(hv).add(held(gv));
+      if (aOut) { M.ahand.position.copy(av); M.ahand.quaternion.copy(aq); M.ahand.scale.setScalar(SC.handScale); }
+      M.mag.visible = roundOn; if (roundOn) { M.mag.position.copy(av); M.mag.quaternion.copy(aq); }
     } else if (W.reloading) {
       // reload timeline. The left hand changes its hold for it: `grab` turns it from the fore-end (0) to a hold round the
       // magazine or clip (1), and LH is where its palm is then; MP is where the magazine or clip is (all in the gun's frame)

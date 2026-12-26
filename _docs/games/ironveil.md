@@ -1371,6 +1371,13 @@ changed the magazine. Now the old magazine tugs it down as it comes out, it spri
 run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
 the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
 
+**The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
+waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base
+(`buildRoundHand` in `gunmodel.js`, shown as `M.ahand`): it fetches each round from the belt, presses it in and goes back for
+the next, then takes the knob as a fist (`bhand`). Only ever one of `rhand`, `bhand` and `ahand` shows. In `weapon.js`,
+`ROUND_K` is the round's way in, and `OPEN_K`, `LOAD_K` and `SHUT_K` are what the bolt and the thumb do to the rifle, a little
+different for each round. Times, rounds, sounds and stopping with a shot are what they were. Warzone's M1903 looks the same.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
