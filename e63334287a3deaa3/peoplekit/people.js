@@ -20,7 +20,7 @@
 (function () {
 'use strict';
 const T = window.THREE, MK = window.MK; if (!T || !MK || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '1', TAU = Math.PI * 2, { clamp } = MK;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '2', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
@@ -87,6 +87,22 @@ function join(bk, hk, fingers) {
   return (joined[key] = { g, ranges, keep });
 }
 
+// The person's mesh with what the game hangs on him (e, already taken back to where the modelled figure has it) joined to it, so that he
+// stays one draw call with a helmet on (o.oneMesh). The geometry is his own, not shared.
+function weld(J, e) {
+  const a = J.g.attributes, n = a.position.count, E = e.attributes, m = E.position.count, g = new T.BufferGeometry(), col = E.color, srf = E.surf, uv = E.uv;
+  const add = (name, k, Type, norm, fill) => { const old = a[name], A = new Type((n + m) * k); if (old) A.set(old.array); for (let i = 0; i < m; i++) for (let c = 0; c < k; c++) A[(n + i) * k + c] = fill(i, c); g.setAttribute(name, new T.BufferAttribute(A, k, norm)); };
+  const unit = (v, top) => Math.round(clamp(v, 0, 1) * top);
+  add('position', 3, Float32Array, false, (i, c) => E.position.getComponent(i, c)); add('normal', 4, Int8Array, true, (i, c) => (c < 3 ? E.normal.getComponent(i, c) * 127 : 0));
+  add('uv', 2, Uint16Array, true, (i, c) => unit(uv ? uv.getComponent(i, c) : c ? 0.02 : 0.5, 65535)); add('aMat', 4, Uint8Array, true, () => 0); add('aPart', 4, Uint8Array, false, (i, c) => (c ? 0 : 250));
+  add('skinIndex', 4, Uint8Array, false, (i, c) => E.skinIndex.getComponent(i, c)); add('skinWeight', 4, Uint8Array, true, (i, c) => unit(E.skinWeight.getComponent(i, c), 255));
+  add('aTint', 3, Uint16Array, true, (i, c) => unit(col ? col.getComponent(i, c) : 1, 65535)); add('aSurf', 3, Uint8Array, true, (i, c) => unit((srf ? srf.getComponent(i, c) : c ? 0 : 0.8) * (c === 2 ? 0.5 : 1), 255));
+  const old = J.g.index.array, own = e.index.array, I = [], ranges = [];
+  for (const [start, count, bare] of J.ranges) { const at = I.length; for (let i = start; i < start + bare; i++) I.push(old[i]); for (let i = 0; i < own.length; i++) I.push(own[i] + n); const skin = I.length - at; for (let i = start + bare; i < start + count; i++) I.push(old[i]); ranges.push([at, I.length - at, skin]); }
+  g.setIndex(new T.BufferAttribute(n + m > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1)); g.boundingSphere = J.g.boundingSphere; e.dispose();
+  return { g, ranges };
+}
+
 // ---------- how a person is shaded ----------
 // The pictures: colour.rgb cloth and skin, colour.a the cloth that takes the first dye (on `kit`: that takes the kit picture); normal.rg
 // the surface's tilt, normal.b its gloss, normal.a the second dye (on `kit`: a half for socks, full for boots). On hair colour.a is how
@@ -95,12 +111,16 @@ function join(bk, hk, fingers) {
 const PRE = `
 uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uA, uB2, uSleeve, uCuff, uTrim, uSock, uSockT, uShoe, uSole, uGlove, uBandL, uBandR, uLegL, uLegR;
 uniform vec4 uOn, uOn2, uSh, uEl, uHand, uBox, uBox2, uTop; varying vec4 vMat; varying float vPart; varying vec3 vRest;
+uniform vec4 uTrou, uBelt, uArmL, uArmR; uniform vec3 uStripe; varying vec3 vTint, vSurf; float rpGlow = 0.0, rpMetal = 0.0;
 vec3 rpN = vec3(0.5, 0.5, 0.1); float rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0; vec2 rpKit = vec2(0.5, 0.02);
 float rpLit(vec3 c) { return clamp(dot(c, vec3(0.3333)) / 0.617, 0.0, 1.6); }`;
 const MAP = `
  vec2 rpUv = vMapUv, rdx = dFdx(vMapUv), rdy = dFdy(vMapUv); vec4 rc, rn;
  if (vPart < 50.0) { rc = textureGrad(uBodyC, vMapUv, rdx, rdy); rn = textureGrad(uBodyN, vMapUv, rdx, rdy); } else { rc = textureGrad(uHeadC, vMapUv, rdx, rdy); rn = textureGrad(uHeadN, vMapUv, rdx, rdy); }
- if (vPart > 150.0) { if (rc.a < 0.4) discard; rpHair = 1.0; rpRough = 0.72; diffuseColor.rgb = rc.rgb; }
+ if (vPart > 230.0) {      // what the game hangs on him, in one mesh with him (o.oneMesh): its own colour on the game's picture, and its own shine and glow
+  vec4 tx = textureGrad(map, vMapUv, rdx, rdy); diffuseColor = vec4(tx.rgb * vTint, tx.a); rpRough = vSurf.x; rpMetal = vSurf.y; rpGlow = vSurf.z * 2.0; rpN.b = 1.0; rpKit = vMapUv;
+ }
+ else if (vPart > 150.0) { if (rc.a < 0.4) discard; rpHair = 1.0; rpRough = 0.72; diffuseColor.rgb = rc.rgb; }
  else {
   rn.xyz = mix(rn.xyz, vec3(0.5, 0.5, 0.1), vMat.y); rc.rgb = mix(rc.rgb, uFlat, vMat.y); rpN = rn.xyz; rpEye = vMat.z; rpSkin = vMat.x;
   vec3 col = rc.rgb * mix(vec3(1.0), vPart < 50.0 ? uSkinB : uSkinH, vMat.x) * (1.0 - 0.42 * vMat.z);
@@ -119,6 +139,12 @@ const MAP = `
     float cuff = smoothstep(uTop.w - 0.0015, uTop.w + 0.0015, ut); if (sleeve > 0.5) { cl = mix(uSleeve, uCuff, cuff * uOn2.w); al = 1.0; rpKit = vec2(0.5, 0.02); }
     col = mix(col, cl * shade, kit); diffuseColor.a = mix(1.0, al, kit * (1.0 - ring)); rpRough = 0.82; if (al < 1.0 && ring < 0.5) rpKit.y = max(rpKit.y, 0.06);
    }
+   if (uTrou.x > 0.5 && p.y < 0.995 && abs(p.x) < 0.3 && sock + boot < 0.5) {      // long tight trousers instead of shorts and bare knees: the shirt tucked in, a belt, a stripe down the outside
+    float shd = kit > 0.5 ? shade : mix(1.0, clamp(dot(rc.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333)), 0.6, 1.25), 0.35), down = 0.912 - p.y; vec3 tc = p.x > 0.0 ? uLegL : uLegR;
+    if (uTrou.y > 0.5 && abs(p.x) - 0.088 - down * 0.053 > 0.032 && abs(p.z - down * 0.04) < 0.018 && p.y < 0.955 && p.y > 0.3) { tc = uStripe; rpGlow = uTrou.z; }
+    if (uBelt.w > 0.5 && p.y > 0.973) tc = uBelt.rgb;
+    col = mix(tc * shd, col, sock + boot); diffuseColor.a = 1.0; rpKit = vec2(0.5, 0.02); rpRough = 0.62; rpSkin = 0.0; rpN.xy = mix(rpN.xy, vec2(0.5), 1.0 - kit);
+   }
    float st = smoothstep(uBox2.z - 0.185, uBox2.z - 0.182, p.y) * (1.0 - smoothstep(uBox2.z - 0.155, uBox2.z - 0.152, p.y));
    col = mix(col, mix(uSock, uSockT, st * uOn.w) * shade, sock); col = mix(col, mix(uShoe, uSole, 1.0 - smoothstep(0.034, 0.04, p.y)) * shade, boot); if (boot > 0.5) { if (uOn.z > 0.5) discard; rpRough = 0.5; }
    // skin that is covered: long sleeves, gloves, wristbands, tights. The cloth takes the shape of the arm, so all it needs is the light and shade of the skin's picture
@@ -126,6 +152,7 @@ const MAP = `
    float wr = smoothstep(0.93, 0.945, ft) * arm * bare, fr = arm * bare * (1.0 - wr); vec3 cv = col; float cvd = 0.0;
    if (uOn.x > 0.5 && fr > 0.5) { cv = mix(uSleeve, uCuff, smoothstep(0.86, 0.865, ft) * uOn2.w) * sl; cvd = 1.0; }
    vec4 bd = p.x > 0.0 ? vec4(uBandL, uOn2.x) : vec4(uBandR, uOn2.y); if (bd.w > 0.5 && fr > 0.5) { float t = smoothstep(0.70, 0.71, ft) * (1.0 - smoothstep(0.90, 0.91, ft)); cv = mix(cv, bd.rgb * sl, t); cvd = max(cvd, t); }
+   vec4 am = p.x > 0.0 ? uArmL : uArmR; if (am.w > 0.5 && fr > 0.5) { cv = am.rgb * sl; cvd = 1.0; }      // a sleeve on one arm or both, in its own colour
    if (uOn.y > 0.5 && wr > 0.5) { cv = uGlove * sl; cvd = 1.0; }
    float leg = bare * step(p.y, 0.85) * step(0.2, p.y); vec4 lg = p.x > 0.0 ? vec4(uLegL, uSh.w) : vec4(uLegR, uEl.w); if (lg.w > 0.5 && leg > 0.5) { cv = lg.rgb * sl; cvd = 1.0; }
    col = cv; rpSkin *= 1.0 - max(cvd, clamp(kit + sock + boot, 0.0, 1.0)); rpN.xy = mix(rpN.xy, vec2(0.5), cvd * 0.5);
@@ -139,21 +166,44 @@ const MAP = `
 `;
 const NMAP = T.ShaderChunk.normal_fragment_maps.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;', 'vec3 mapN = vec3( rpN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) );');
 if (NMAP === T.ShaderChunk.normal_fragment_maps) console.warn('peoplekit: the normal map patch found nothing to edit');
+// more shape, for those who ask (a football player). Both work on the figure as it was modelled (arms out at a slant), by where a point is,
+// so nothing comes apart. uGirth: metres more on the arms, the belly and the thighs. uPads: shoulder, thigh and knee pads under the cloth
+const SHAPE = `
+ if (uCapR.x > 0.0 && aPart.x > 50.0 && aPart.x < 230.0) {      // under a helmet: whatever of his head or hair would come through it is drawn in (the face is left alone)
+  vec3 q = position - vec3(0.0, uCap.xy);
+  if (q.y > -0.05 && (q.y > 0.025 || q.z < -0.02)) transformed -= q * (1.0 - 1.0 / max(1.0, length(q / uCapR)));
+ }
+ if (uTrou.x > 0.5 && aPart.x < 50.0 && aMat.w > 0.75) {      // long trousers are tight: the loose legs of the shorts are drawn in round each thigh
+  float down = 0.912 - position.y, k = 0.21 * smoothstep(0.86, 0.6, position.y); vec2 c = vec2(sign(position.x) * (0.088 + down * 0.053), down * 0.04);
+  transformed.xz -= (position.xz - c) * k;
+ }
+ if (aPart.x < 50.0 && (uPads > 0.0 || any(notEqual(uGirth, vec3(0.0))))) {
+  float x = abs(position.x), y = position.y, sx = sign(position.x);
+  transformed += normal * (uGirth.x * smoothstep(0.23, 0.31, x) * (1.0 - smoothstep(0.48, 0.56, x)) * step(0.85, y)
+   + uGirth.y * (1.0 - smoothstep(0.19, 0.26, x)) * smoothstep(0.88, 1.02, y) * (1.0 - smoothstep(1.2, 1.36, y))
+   + uGirth.z * (1.0 - smoothstep(0.24, 0.3, x)) * smoothstep(0.42, 0.58, y) * (1.0 - smoothstep(0.84, 0.97, y)));
+  float sh = smoothstep(1.27, 1.42, y) * (1.0 - smoothstep(0.26, 0.37, x));
+  transformed.y += uPads * 0.052 * sh * smoothstep(0.06, 0.17, x) * smoothstep(1.34, 1.46, y) * (1.0 - smoothstep(1.52, 1.565, y));
+  transformed.x += sx * uPads * 0.04 * sh * smoothstep(0.12, 0.22, x);
+  transformed.z += clamp(position.z * 20.0, -1.0, 1.0) * uPads * 0.034 * sh * (1.0 - smoothstep(1.46, 1.53, y)) * (1.0 - smoothstep(0.2, 0.28, x));
+  transformed.z += uPads * 0.011 * smoothstep(0.02, 0.06, position.z) * (smoothstep(0.6, 0.68, y) * (1.0 - smoothstep(0.76, 0.86, y)) + 0.7 * smoothstep(0.46, 0.5, y) * (1.0 - smoothstep(0.53, 0.58, y)));
+ }`;
 function material(o, body, head, u) {
   const low = !!o.low, kit = !!OWN[u.bodyKey], p = { map: o.map || (kit ? plain(o.top, o.bottom) : blank()), side: T.DoubleSide, shadowSide: T.BackSide }; if (!low) { p.normalMap = body.nrm; p.metalness = 0; p.roughness = 1; }
   const m = low ? new T.MeshLambertMaterial(p) : new T.MeshStandardMaterial(p), rim = low ? 0 : o.rim || 0, rc = MK.rgb(o.rimColor || '#cfe2ff').map((v) => v.toFixed(4)).join(','); if (kit) m.defines = Object.assign(m.defines || {}, { RP_KIT: '' }); m.userData.u = u.uni;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u.uni);
-    s.vertexShader = 'attribute vec4 aMat; attribute vec4 aPart; uniform float uFat; varying vec4 vMat; varying float vPart; varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = aMat; vPart = aPart.x; vRest = position; if (aPart.x < 50.0) transformed += normal * uFat * (1.0 - aMat.x * 0.4) * smoothstep(0.1, 0.4, position.y);');
+    s.vertexShader = 'attribute vec3 aTint, aSurf; uniform vec2 uCap; uniform vec3 uCapR; uniform vec4 uTrou; varying vec3 vTint, vSurf; attribute vec4 aMat; attribute vec4 aPart; uniform float uFat, uPads; uniform vec3 uGirth; varying vec4 vMat; varying float vPart; varying vec3 vRest;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = aTint; vSurf = aSurf; vMat = aMat; vPart = aPart.x; vRest = position; if (aPart.x < 50.0) transformed += normal * uFat * (1.0 - aMat.x * 0.4) * smoothstep(0.1, 0.4, position.y);' + SHAPE);
     s.fragmentShader = PRE + '\n' + s.fragmentShader
       .replace('#include <map_fragment>', MAP)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rpRough;')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = rpMetal;')
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if (rpHair > 0.5) normal = nonPerturbedNormal = normalize(vNormal);')      // hair is lit as one round head of it, whichever way a card faces
       .replace('#include <normal_fragment_maps>', 'if (rpHair < 0.5) {\n' + NMAP + '\n}')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(0.3, 1.0, max(max(rpSkin, rpEye), rpN.b)); if (rpHair > 0.5) { material.specularColor *= 0.35; material.specularF90 = 0.12; }')
       .replace('#include <lights_fragment_begin>', ['#include <lights_fragment_begin>',
         low ? '' : '#if NUM_DIR_LIGHTS > 0\n { float nl = dot(normal, directLight.direction), band = smoothstep(-0.5, 0.25, nl) * (1.0 - smoothstep(0.0, 0.75, nl)); reflectedLight.directDiffuse += directLight.color * RECIPROCAL_PI * material.diffuseColor * vec3(1.0, 0.3, 0.18) * band * rpSkin * 0.28; }\n#endif'].join('\n'))      // light carries on a little way past the edge of a shadow on skin, and comes out red
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (rim ? '\n { float rf = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0); totalEmissiveRadiance += (diffuseColor.rgb * 0.7 + 0.12 * (1.0 - rpHair)) * vec3(' + rc + ') * (rf * rf * rf * ' + (rim * 0.6).toFixed(3) + ' * (0.35 + 0.65 * clamp(normal.y * 0.5 + 0.5, 0.0, 1.0))); }' : ''));
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * rpGlow;' + (rim ? '\n { float rf = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0); totalEmissiveRadiance += (diffuseColor.rgb * 0.7 + 0.12 * (1.0 - rpHair)) * vec3(' + rc + ') * (rf * rf * rf * ' + (rim * 0.6).toFixed(3) + ' * (0.35 + 0.65 * clamp(normal.y * 0.5 + 0.5, 0.0, 1.0))); }' : ''));
   };
   m.customProgramCacheKey = () => 'rp1:' + (low ? 'l' : 's') + rim + rc;
   return m;
@@ -174,39 +224,44 @@ RP.pick = function (skin, style, beard, seed, used) {
 
 // ---------- one person ----------
 const v3 = (c) => { const q = MK.rgb(c || '#ffffff'); return new T.Vector3(q[0], q[1], q[2]); }, dye = (c) => v3(c).multiplyScalar(1 / 0.617), IDENT = new T.Matrix4(), M1 = new T.Matrix4(), M2 = new T.Matrix4(), V1 = new T.Vector3();
-// Takes MK.human's options. Also: body, head (names; else picked), a and b (the two dyes of a body that is not `kit`), seed, fingers, ownShoes (the game brings its own shoes in extra())
+// Takes MK.human's options. Also: body, head (names; else picked), a and b (the two dyes of a body that is not `kit`), seed, fingers, ownShoes (the game brings its own shoes in extra());
+// and on `kit`: trousers { stripe, belt, glow } (long trousers in the legs' colour), armSleeves [left, right] (a colour or nothing), oneMesh (extra() is joined into his own mesh: one draw call), pads (0-1.5), girth [arms, belly, thighs] in metres, helmet [up, forward, half width, half height, half depth] (the inside of a hard hat, as shares of his height, from the middle of his skull)
 RP.human = function (o) {
   o = Object.assign({ h: 1.8, skin: '#c68a62' }, o); const bk = o.body || 'kit', hk = o.head || RP.pick(o.skin, (o.hair || {}).style || 'short', (o.face || {}).beard, o.seed), body = RP.body[bk], head = RP.head[hk], bi = body.info, hi = head.info, H = o.h, s = H / (bi.woman ? 1.72 : 1.8);
   const J = join(bk, hk, o.fingers), top = o.top || {}, bot = o.bottom || {}, so = o.socks || {}, sh = o.shoes || {}, bands = o.bands || [], legs = o.legs || (bot.kind === 'tights' || bot.kind === 'pants' ? [bot.c, bot.c] : []), sk = MK.rgb(o.skin), bt = lin(bi.tone), ht = lin(hi.tone);
   // the skin: the head's own, taken most of the way to the colour asked for, and the hands and legs to match
+  const tr = o.trousers, arms = o.armSleeves || [], four = (c, w) => { const v = v3(c); return new T.Vector4(v.x, v.y, v.z, w == null ? on(c) : w); };
   const tint = sk.map((c, i) => { const r = clamp(c / ht[i], 0.35, 1.5); return 1 + (r - 1) * 0.8; }), th = lin(hi.throat || hi.tone), at = body.made, val = (x) => ({ value: x }), on = (x) => (x ? 1 : 0);
   const uni = { uBodyC: val(body.map), uBodyN: val(body.nrm), uHeadC: val(head.map), uHeadN: val(head.nrm), uSkinH: val(new T.Vector3(...tint)), uSkinB: val(new T.Vector3(...tint.map((t, i) => t * ht[i] / bt[i]))), uFlat: val(new T.Vector3(...th)), uFat: val(((o.build && o.build.chest || 1) - 1) * 0.12),
     uA: val(dye(o.a)), uB2: val(dye(o.b)), uSleeve: val(v3(o.sleeve && o.sleeve[0] || top.sleeve || top.c)), uCuff: val(v3(top.cuff || top.c)), uTrim: val(v3(top.trim || top.c)), uSock: val(v3(so.c)), uSockT: val(v3(so.trim || so.c)), uShoe: val(v3(sh.c)), uSole: val(v3(sh.sole)), uGlove: val(v3(o.gloves)), uBandL: val(v3(bands[0])), uBandR: val(v3(bands[1])), uLegL: val(v3(legs[0])), uLegR: val(v3(legs[1])),
     uOn: val(new T.Vector4(on(top.kind === 'long' || o.sleeve), on(o.gloves), on(o.ownShoes), on(so.trim))), uOn2: val(new T.Vector4(on(bands[0]), on(bands[1]), on(top.trim), on(top.cuff))),
     uSh: val(new T.Vector4(at.shL.x, at.shL.y, at.shL.z, on(legs[0]))), uEl: val(new T.Vector4(at.elL.x, at.elL.y, at.elL.z, on(legs[1]))), uHand: val(new T.Vector4(at.haL.x, at.haL.y, at.haL.z, 0)),
-    uBox: val(new T.Vector4(1.35, 0.005, 0.965, 1.565)), uBox2: val(new T.Vector4(0.092, 0.0, 0.59, 1.0)), uTop: val(new T.Vector4(0.4998, 0.4775, 0.046, 0.178)) };
+    uBox: val(new T.Vector4(1.35, 0.005, 0.965, 1.565)), uBox2: val(new T.Vector4(0.092, 0.0, 0.59, 1.0)), uTop: val(new T.Vector4(0.4998, 0.4775, 0.046, 0.178)),
+    uTrou: val(new T.Vector4(on(tr), on(tr && tr.stripe), tr && tr.glow || 0, 0)), uStripe: val(v3(tr && tr.stripe)), uBelt: val(four(tr && tr.belt)), uArmL: val(four(arms[0])), uArmR: val(four(arms[1])), uPads: val(o.pads || 0), uCap: val(new T.Vector2(...(o.helmet ? [body.at.head.y + hi.eyes[1] - 0.008 + o.helmet[0] * 1.8, o.helmet[1] * 1.8] : [0, 0]))), uCapR: val(new T.Vector3(...(o.helmet ? o.helmet.slice(2).map((v) => v * 1.8) : [0, 0, 0]))), uGirth: val(new T.Vector3(...(o.girth || [0, 0, 0]))) };
   const g = new T.Group(), root = new T.Group(), B = {}; g.add(root);
   const bones = J.keep.map((i) => { const j = body.joints[i], b = new T.Bone(); b.name = j.name; b.position.copy(j.p).multiplyScalar(s); b.quaternion.copy(j.q); B[j.name] = b; return b; });
   J.keep.forEach((i, k) => { const up = body.joints[i].up; (up < 0 ? root : B[body.joints[up].name]).add(bones[k]); });
   // a person's size is in the joints and the bind matrices, not in a scale on the figure, so strides and reaches see a body of that height
   const S = new T.Matrix4().makeScale(s, s, s), skel = new T.Skeleton(bones, J.keep.map((i) => S.clone().multiply(body.ibm[i]))), sphere = new T.Sphere(new T.Vector3(0, H * 0.5, 0), H * 0.95);
-  const mat = material(o, body, head, { bodyKey: bk, uni }), geo = J.g, mesh = new T.SkinnedMesh(geo, mat); mesh.bind(skel, IDENT); mesh.boundingSphere = sphere; g.add(mesh);
+  let geo = J.g, ranges = J.ranges;
+  const mat = material(o, body, head, { bodyKey: bk, uni }), mesh = new T.SkinnedMesh(geo, mat); mesh.bind(skel, IDENT); mesh.boundingSphere = sphere; g.add(mesh);
   const A = body.at, hy = A.head.y + hi.eyes[1] - 0.008, Jm = { hip: A.thL.y, hipX: A.thL.x, knee: A.knL.y, ankle: A.ftL.y, waist: A.spine.y, chest: A.chest.y, neck: A.neck.y, headJ: A.head.y, sh: A.shL.y, shX: A.shL.x, elbow: A.elL.y, wrist: A.haL.y, head: hy }; for (const k in Jm) Jm[k] *= s;
-  const rig = { g, root, B, mesh, H, s, real: true, body: bk, face: hk, level: 0, hipY: bi.hipY * s, thigh: bi.thigh * s, shin: bi.shin * s, cur: {}, tris: J.ranges[0][1] / 3, u: uni, skull: hi.skull, J: Object.keys(Jm).reduce((q, n) => { q[n] = Jm[n] / H; return q; }, { headK: 1 }), eyeY: (A.head.y + hi.eyes[1]) * s };
-  mesh.onBeforeRender = () => { const r = J.ranges[rig.level]; geo.setDrawRange(r[0], r[1]); }; mesh.onBeforeShadow = () => { const r = J.ranges[2]; geo.setDrawRange(r[0], r[2]); };
+  const rig = { g, root, B, mesh, H, s, real: true, body: bk, face: hk, level: 0, hipY: bi.hipY * s, thigh: bi.thigh * s, shin: bi.shin * s, cur: {}, tris: ranges[0][1] / 3, u: uni, skull: hi.skull, J: Object.keys(Jm).reduce((q, n) => { q[n] = Jm[n] / H; return q; }, { headK: 1 }), eyeY: (A.head.y + hi.eyes[1]) * s };
+  mesh.onBeforeRender = () => { const r = ranges[rig.level]; geo.setDrawRange(r[0], r[1]); }; mesh.onBeforeShadow = () => { const r = ranges[2]; geo.setDrawRange(r[0], r[2]); };
   if (o.extra) { // what the game hangs on a person, made where he stands at rest in metres (as for MK.human): taken back to where the modelled figure has it
     const L = []; o.extra((e, bone) => { MK.bind(e, typeof bone === 'string' ? MK.bones.indexOf(bone) : bone); L.push(e); return e; }, Object.assign({ headK: 1 }, Jm));
     if (L.length) { const e = MK.join(L), P = e.attributes.position, N = e.attributes.normal, SI = e.attributes.skinIndex, SW = e.attributes.skinWeight, el = M1.elements;
       for (let i = 0; i < P.count; i++) { for (let k = 0; k < 16; k++) el[k] = 0; for (let c = 0; c < 4; c++) { const w = SW.getComponent(i, c); if (w <= 0) continue; const a = body.A[J.keep[SI.getComponent(i, c)]].elements; for (let k = 0; k < 16; k++) el[k] += a[k] * w; }
         M2.copy(M1).invert(); V1.set(P.getX(i) / s, P.getY(i) / s, P.getZ(i) / s).applyMatrix4(M2); P.setXYZ(i, V1.x, V1.y, V1.z); V1.set(N.getX(i), N.getY(i), N.getZ(i)).transformDirection(M2); N.setXYZ(i, V1.x, V1.y, V1.z); }
-      const x = rig.extra = new T.SkinnedMesh(e, MK.mat({ skin: true, low: o.low, rim: o.rim, rimColor: o.rimColor })); x.bind(skel, IDENT); x.boundingSphere = e.boundingSphere = sphere; g.add(x); }
+      if (o.oneMesh) { const w = weld(J, e); geo = mesh.geometry = w.g; ranges = w.ranges; rig.tris = ranges[0][1] / 3; }
+      else { const x = rig.extra = new T.SkinnedMesh(e, MK.mat({ skin: true, low: o.low, rim: o.rim, rimColor: o.rimColor })); x.bind(skel, IDENT); x.boundingSphere = e.boundingSphere = sphere; g.add(x); } }
   }
   rig.hand = (left) => { const h = left ? B.haL : B.haR; if (!h.grip) { h.grip = new T.Object3D(); h.grip.position.set((left ? -0.0126 : 0.0126) * H, -0.0378 * H, -0.0046 * H); h.add(h.grip); } return h.grip; };      // a point in the curl of the fingers
   // px: how tall he is on the screen. Which size of mesh that needs (with a little give, so nobody flickers between two)
   rig.size = (px) => { const k = rig.level, a = k < 1 ? 330 : 370, b = k < 2 ? 100 : 112; rig.level = px > a ? 0 : px > b ? 1 : 2; };
   rig.shadow = (c, r) => { mesh.castShadow = c; mesh.receiveShadow = r == null ? c : r; if (rig.extra) { rig.extra.castShadow = c; rig.extra.receiveShadow = mesh.receiveShadow; } };
   // (the mesh itself stays: others wear it, and the next man will)
-  rig.dispose = () => { mat.dispose(); if (rig.extra) { rig.extra.geometry.dispose(); rig.extra.material.dispose(); } skel.dispose(); };
+  rig.dispose = () => { mat.dispose(); if (geo !== J.g) geo.dispose(); if (rig.extra) { rig.extra.geometry.dispose(); rig.extra.material.dispose(); } skel.dispose(); };
   return rig;
 };
 })();

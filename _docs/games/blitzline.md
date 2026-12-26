@@ -3,8 +3,8 @@
 `e63334287a3deaa3/blitzline/` · [All notes](../../README.md)
 
 Blitzline (Back Room, Arcade section), original eleven-on-eleven American football against the computer, in 3D under
-stadium lights (one file, three.js from `/lib/three/r187/` + `../autores.js` + `../modelkit.js`, Web Audio, no
-Firebase except stats.js). The name, the six teams (Saltmarsh Gulls, Ironvale Forge, Brightwater Otters, Redrock
+stadium lights (one file, three.js from `/lib/three/r187/` + `../autores.js` + `../modelkit.js` +
+`../peoplekit/people.js`, Web Audio, no Firebase except stats.js). The name, the six teams (Saltmarsh Gulls, Ironvale Forge, Brightwater Otters, Redrock
 Rattlers, Northpine Moose, Volt City Meteors), plays, art, sounds and numbers are ours; no real league, team, player
 or logo. Rebuilt in December 2026 from an arcade game (eight a side, alternating drives, a touchdown worth 7) into a
 football sim.
@@ -59,7 +59,7 @@ kicks, intentional grounding, facemask, roughing, kick-catch interference and ru
 [controls.js](../site/controls.md) (`GPAD`, because `PAD` is the field's border). Its buttons change with the moment too, so `pollPad` asks
 `GPAD.me` what was pressed, on the play screen as well; the shared script does the other screens. `HINTS` holds the wording for each, with
 `{a}` where the player's own controller names the button, `iconTex` draws those names over the receivers and `table` puts them in How to play. **Drawing**: 22 players cost about the same as the old 16 because linemen,
-linebackers and the kicker use the low-detail body with half-size kit textures (`farMan()`).
+linebackers and the kicker use half-size kit textures (`farMan()`; the fallback players a low-detail body too).
 
 **Storage**: `localStorage['blitzline:save']` (`mine`, `opp`, `diff`, `len`, `qlen`, `pen`, `rec` wins and losses by
 difficulty, `mute`). **Difficulty** (`DIFFS`: Rookie, Pro, All-Star) scales the computer's speed, tackling,
@@ -80,11 +80,17 @@ sound, scene and screen functions; set `G.log = []` to collect every play. Two l
 out at 63% completions, 7.2 yards an attempt, 3% picked off, 6.4% of dropbacks sacked, 4.6 yards a carry, 42% of
 third downs made, 23.5 points and 3.6 penalties a team per 60 minutes, close to the professional game.
 
-**The look** (December 2026): players are `MK.human` rigs from `../modelkit.js` with football kit on (`buildMesh`):
-shoulder pads are the body's own rings pushed out (`torso`), the helmet is a shell whose paint, stripe and team
-badge (`LOGO`) share the kit texture with the shirt and number (`kitTex`), and the face mask, chin strap, thigh
-pads, trouser stripe and towel are `extra` parts. A player is one skinned mesh and one draw call (it was 13), about
-8,400 triangles on computers and 4,000 on phones, and looks the same every game (seeded by team and number).
+**The look** (December 2026): players are the photo-real people of [peoplekit](../site/peoplekit.md) (`buildMesh`):
+its `kit` body and ten of its heads (`FACES`, none with loose hair; `faceOf()` picks by team and number, no two alike
+in a team until the ten run out). The game shapes them for football with the kit's options: shoulder, thigh and knee
+pads (`pads`), extra arm, belly and thigh for linemen and linebackers and less for receivers and backs (`girth`),
+long tight trousers with a belt and stripe (`trousers`), sleeves arm by arm (`armSleeves`), and `helmet`, which draws
+in whatever of a head would come through the shell. The helmet's paint, stripe and team badge (`LOGO`) share the kit
+texture with the shirt and number (`kitTex`, numbers 1.16 times bigger on the real chest), and the helmet, face mask,
+chin strap, visor and towel are `extra` parts joined into his own mesh (`oneMesh`), so a player is still one draw call.
+They look the same every game. Phones and slow computers take the half-size pictures (`small`); `building()` waits up
+to 12 seconds for the files and carries on with the old `MK.human` players (from `../modelkit.js`, same kit, about
+8,400 triangles on computers and 4,000 on phones) if they are blocked or late.
 `animatePlayers()` fills in a pose from what the simulation says he is doing and eases to it: a run cycle matched to
 his speed, three-point and two-point stances before the snap, defensive backs backpedalling while facing the
 quarterback, the quarterback dropping back with both hands on the ball (`p.df` is only the way he is drawn facing;
@@ -100,8 +106,8 @@ stadium is one bowl with rounded corners swept round the field (`bowl()`, `sweep
 boards, a roof, light towers, a sky with stars and a big screen with the score (`drawJumbo`). Its fans (about 14,000
 on computers, 8,000 on phones) are `MK.crowd` with `far: true`, one draw call of little pictures that stand and wave
 when `roar()` plays; each sideline has benches and players in the colours of whoever is playing (`sideline()`).
-About 71 draw calls and 200,000 triangles on computers, shadows included (it was 350,000 before `slim()`), and 40
-and 96,000 on phones.
+Over a match it averages about 65 draw calls and 155,000 triangles on computers, shadows included, and 45 and 73,000
+on phones (the code-made players were 187,000 and 113,000).
 
 **Loading** (December 2026): the menu is plain HTML and shows before the scripts are in; a small script under it fills
 in the record and the sound button and remembers a button pressed that early (`soon`), which is pressed again at the
@@ -126,13 +132,16 @@ never a look's: some of those glow where the picture is see-through and would co
 renderer, so it asks `kitTex()` for a copy that keeps its canvas (`fine`, a name ending in `+`), and paints its own
 field with `drawField()`.
 
-**Second bodies**: `slim()` (computers only) gives every body two more lists of triangles over the same points: a
+**Sizes**: `lighten()` runs after the camera moves (on phones too), tells each photo-real player how tall he is on
+screen (`size(px)`, one of peoplekit's three levels) and, on computers, leaves out the shadow of anyone who is out of
+the picture together with his shadow.
+
+**Second bodies** (only the old `MK.human` fallback players): `slim()` (computers only) gives every body two more lists of triangles over the same points: a
 coarse one for anyone under `SMALL` drawn pixels tall, and one for every shadow. They are made once the field is up
 (`toSlim`, `nextRig()`); until then a man is drawn in full. Three things must stay as they are, because each showed
 when it was wrong: the thin parts lying on the body (belt, cuffs, socks) and the head keep every triangle, the coarse
 leg stops at the top of its sock, and the helmet's lining is in the shadow list (a shadow is drawn from the far side
-of a shape, and an open shell has none). `lighten()` runs after the camera moves, picks who gets which, and leaves out
-the shadow of anyone who is out of the picture together with his shadow.
+of a shape, and an open shell has none). `lighten()` picks who gets which.
 
 **Drawing order**: the field, the ground around it and the sky are drawn last (`renderOrder` 1 to 3), only where
 nothing covers them. A paused game is drawn twice and then not at all; whatever changes the picture while it is paused

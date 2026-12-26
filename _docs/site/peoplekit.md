@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside and Blitzline so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -14,7 +14,12 @@ to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options a
 `MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
 picked by skin, hair and beard), `a` and `b` (dyes, for Longspur's bodies), `seed`, `fingers` (jointed fingers), `ownShoes`
 (the game brings its own in `extra`). `RealPeople.pick(skin, style, beard, seed, used)` chooses a face; pass one `used`
-object for a whole team so that few look alike. **Always keep the game's old people as the fallback**: ask
+object for a whole team so that few look alike.
+**For armoured sports, on `kit`** (Blitzline is the example): `trousers { stripe, belt, glow }` (long tight trousers in the
+`legs` colour instead of shorts), `armSleeves [left, right]`, `pads` (0 to 1.5: shoulder, thigh and knee pads under the
+cloth), `girth [arms, belly, thighs]` in metres, `helmet [up, forward, half width, half height, half depth]` (shares of
+his height, from the middle of the skull: head and hair outside that ellipsoid are drawn in above and behind the face)
+and `oneMesh` (`extra` is welded into his own mesh, so there is no second draw call and no `rig.extra`). **Always keep the game's old people as the fallback**: ask
 `RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
 
 **The rig** adds `size(px)` (call it with how tall the person is on screen, every frame: it picks one of three levels of
@@ -35,4 +40,4 @@ each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `p
 measurements in `uBox`, `uBox2` and `uTop`.
 
 **Weight.** A body is about 170 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
-triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
+triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones; Blitzline one body and 10 heads.
