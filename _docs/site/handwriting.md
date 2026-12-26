@@ -67,7 +67,7 @@ into letters first, so writing that touches or leans together beat it. This one 
   the letter reader alone: 26% to 65% on the pages used to set `Words.tune`, 34% to 61% on the pages kept aside. Photos whose words we know
   (the alphabet, practice sentences) don't use it and score the same as before.
 - Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 0.5): about 4 letters in
-  10, of which about 9% are wrong on real pages. The letter reader alone got about 30% wrong there.
+  10, of which about 9% are wrong on real pages. The letter reader alone, at its own limit of 0.25, saved 3 in 10 and got about 25% wrong.
 - To train it again, everything is in the project files, `handwriting/training/words/` (`corpus.py` text, `lines.py` practice rows, `mkl.py` makes
   them, `wtrain.py` trains, `wexport.py` writes `words-data.js`, `rd.js` and `bag.js` score real photos). Two and a half hours on 4 cores.
 
