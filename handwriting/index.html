@@ -159,7 +159,7 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
           <label><input type="radio" name="k" value="own">Something I already wrote<small>A note, list or letter. The words are read for you. Joined-up cursive mostly doesn't work.</small></label>
         </fieldset>
         <div class="row"><label class="btn go" for="file">Take or choose a photo</label><input type="file" id="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div>
-        <p class="small" style="margin-top:12px">You can also drop or paste a picture here. Your photo never leaves this device: only the letter shapes are kept, in this browser.</p>
+        <p class="small" style="margin-top:12px">You can also drop or paste a picture here. Your photo stays on this device unless you choose Read with Claude. Only the letter shapes are kept, in this browser.</p>
         <p class="bad" id="err" role="alert"></p>
       </div>
       <div class="eg" id="eg"></div>
@@ -170,7 +170,8 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
         <h2 style="margin:0">Check the letters</h2>
         <p class="small" id="count" style="margin:0"></p>
         <label>What the photo says<textarea id="says" rows="4" placeholder="Type the words in the photo, one row per line"></textarea></label>
-        <div class="row"><button id="match">Match letters</button></div>
+        <div class="row"><button id="match">Match letters</button><button id="claude" hidden aria-describedby="cnote">Read with Claude</button></div>
+        <p class="small" id="cnote" style="margin:0" hidden>Messy writing? Claude, an AI made by Anthropic, reads it better. Pressing the button sends this photo to it. <a href="../privacy.html">Privacy</a></p>
         <div class="pick"><canvas id="zoom" width="192" height="192"></canvas><label>This letter is<input type="text" id="ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
         <div class="row"><button id="prev">Back</button><button id="next">Next</button><button id="drop">Remove</button><button id="join">Join next</button><button id="cut">Split</button><button id="undo" disabled>Undo</button></div>
         <details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Fix the photo</summary>
