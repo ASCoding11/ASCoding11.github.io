@@ -45,3 +45,11 @@ Sloth
 Nutria
 Anaconda
 Swamp rabbit
+
+[add]
+Retriever
+Spaniel
+Otterhound|otter hound
+Platypus|duck billed platypus
+Irish water spaniel|water spaniel
+Deer|stag

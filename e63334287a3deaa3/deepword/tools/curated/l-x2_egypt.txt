@@ -450,7 +450,7 @@ Eloquent peasant
 Instructions of ptahhotep
 Instruction of amenemope
 Great hymn to the aten
-Mask of tutankhamun|tutankhamun's mask|death mask of tutankhamun
+Mask of tutankhamun|tutankhamun's mask|death mask of tutankhamun|death mask
 Nefertiti bust
 Seated scribe
 Statue of khafre
@@ -542,7 +542,7 @@ Heka sceptre
 Nekhakha|flail
 Khopesh
 Composite bow
-War chariot
+War chariot|chariot
 Medjay
 Nubian archers
 Felucca
@@ -1942,3 +1942,5 @@ Mummy of a fish
 Mummy of a snake
 Mummy of a shrew
 Mummy of a scarab
+Tomb
+Temple

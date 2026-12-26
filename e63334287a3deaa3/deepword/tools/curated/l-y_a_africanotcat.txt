@@ -42,3 +42,6 @@ Bongo
 Honey badger
 Gerenuk
 Fennec fox
+
+[add]
+Camel|dromedary

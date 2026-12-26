@@ -193,8 +193,6 @@ butter tea
 milo dinosaur
 guaraná jesus
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 coke|coca-cola classic|coke classic|original coke|regular coke|coke original|cocacola classic|koka kola|coka cola|coca cola original|coke can|a coke
@@ -378,7 +376,7 @@ Black tea|english breakfast tea|english breakfast|ceylon tea|assam tea|darjeelin
 Herbal tea|tisane|herb tea|herbal infusion|infusion
 Iced coffee|ice coffee|iced coffee with milk|dunkin iced coffee|mcdonalds iced coffee|cafe frio
 Ginger beer|jamaican ginger beer|old jamaica ginger beer|spicy ginger beer
-Lemon water|water with lemon|hot lemon water|lemon infused water
+Lemon water|water with lemon|hot lemon water|lemon infused water|hot water and lemon|hot lemon
 Hot water|warm water|boiled water|bai kai shui|kai shui
 Flavored water|flavoured water|infused water|fruit infused water
 Cucumber water|spa water
@@ -2178,6 +2176,32 @@ Coconut pineapple water
 Cranberry orange spritzer
 Citrus spritzer
 Cold brew with milk
+Hot toddy
+Irish coffee
+tea|brew
+Cocktail
+Cava
+Chardonnay
+Cabernet Sauvignon|cabernet
+Claret
+Chablis
+Chianti
+Cognac
+Campari
+Cointreau
+Cosmopolitan
+Cuba libre
+Caipirinha
+Curacao
+Calvados
+Cherry brandy
+Creme de menthe
+Cream liqueur
+Carling
+Corona
+Carlsberg
+Coors
+coke|coca
 
 [drop]
 # Not a drink: a company, and a description from a dictionary.

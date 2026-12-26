@@ -1777,3 +1777,6 @@ Format string
 F string
 Printf format
 Placeholder text
+Run
+Execute
+Command

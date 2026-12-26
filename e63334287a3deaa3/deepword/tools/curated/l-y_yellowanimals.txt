@@ -142,7 +142,7 @@ Golden retriever
 Yellow lab|yellow labrador|labrador retriever
 Cocker spaniel
 Syrian hamster
-Cape golden mole
+Cape golden mole|golden mole
 Golden-mantled ground squirrel
 Golden-bellied mangabey
 Golden-headed lion tamarin
@@ -273,6 +273,8 @@ Golden crab
 Lioness
 Golden mantled tree kangaroo|golden-mantled tree-kangaroo
 Yellow-cheeked gibbon|buff-cheeked gibbon
+Haflinger
+Golden Labrador|golden lab
 
 [drop]
 canary islands quail

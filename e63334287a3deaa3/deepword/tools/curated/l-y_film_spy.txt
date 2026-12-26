@@ -31,6 +31,7 @@ Black Widow
 Spy Kids 3-D: Game Over
 Bridge of Spies
 Totally Spies! The Movie
+James Bond
 
 [gem]
 Harriet the Spy
@@ -243,3 +244,7 @@ Ring of Spies
 Spy Smasher Returns
 Embassy
 Russian Roulette
+James Bond|007
+Mission: Impossible – Ghost Protocol|ghost protocol
+Mission: Impossible – Fallout|fallout
+Mission: Impossible – Dead Reckoning Part One|dead reckoning

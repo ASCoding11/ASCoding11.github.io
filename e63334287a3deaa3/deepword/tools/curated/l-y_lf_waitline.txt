@@ -55,3 +55,34 @@ The water fountain
 The diving board
 Communion
 A haunted house
+
+[add]
+Alton Towers
+Shop|shops
+Boxing Day sales
+Takeaway
+Canteen
+Chip shop|chippy
+Greggs
+Bar|pub
+Check in|check-in
+The tip|tip|recycling centre
+London Eye
+Wimbledon
+Queen's lying in state|queen's coffin
+Concert|gig
+Football tickets|football match
+Amusement park|theme park
+Bathroom|loo|toilets|ladies toilets
+An ATM|cash machine
+Checkout|till|supermarket till
+An ice cream truck|ice cream van
+Lunch|school dinner
+Movies|cinema
+Santa|santa's grotto|father christmas
+Airplane|boarding|plane
+A taxi|taxi
+Emergency room|a and e
+Gas|petrol
+Doctor|gp appointment
+Pool|Swimming pool

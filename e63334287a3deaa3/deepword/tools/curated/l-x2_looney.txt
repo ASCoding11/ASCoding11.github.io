@@ -545,7 +545,7 @@ Ruff
 Reddy
 Pixie
 Dixie
-Snooper
+Snooper|snooper and blabber
 Breezly Bruin
 Droop-a-Long
 Clyde
@@ -842,3 +842,6 @@ Jet Screamer
 Didi
 Rudy 2
 Chester the Terrier
+Smurf|smurfs
+Tom|tom and jerry
+Grape Ape|great grape ape

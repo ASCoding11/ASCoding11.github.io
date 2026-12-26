@@ -312,6 +312,7 @@ body.embed .tabs{margin-top:8px}
   // server (functions/) or wallet.js answers, needs its Spanish here too.
   if (window.BackRoomLang) BackRoomLang.add({
     'All sales are final. No refunds.': 'Todas las ventas son definitivas. No hay reembolsos.',
+    'Under 18? Ask a parent or guardian before you buy.': '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar.', 'Terms': 'Términos',
     'Payment help': 'Ayuda con un pago', 'Your emeralds haven’t arrived yet.': 'Tus esmeraldas todavía no llegaron.',
     'Tell us what happened and we’ll email you. We only use your email to answer this. Don’t put card numbers or passwords here.':
       'Cuéntanos qué pasó y te escribiremos por email. Solo usamos tu email para responderte. No pongas números de tarjeta ni contraseñas.',
@@ -392,7 +393,14 @@ body.embed .tabs{margin-top:8px}
     'Couldn’t load your items.': 'No se pudieron cargar tus cosas.', 'Couldn’t read the prices. Try again in a minute.': 'No se pudieron leer los precios. Inténtalo en un minuto.', 'This pack isn’t set up right yet.': 'Este paquete todavía no está bien configurado.',
     'You’ve already paid for this. It can take a minute to show up here.': 'Ya pagaste esto. Puede tardar un minuto en aparecer aquí.', 'Sign in with Google to buy items.': 'Inicia sesión con Google para comprar.', 'Sign in with Google to see your items.': 'Inicia sesión con Google para ver tus cosas.',
     'Something went wrong.': 'Algo salió mal.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Inténtalo en un minuto.', 'The shop is busy. Try again in a moment.': 'La tienda está ocupada. Inténtalo en un momento.',
-    'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos clics seguidos. Espera un minuto e inténtalo de nuevo.', 'Too many requests. Wait a minute and try again.': 'Son demasiados pedidos. Espera un minuto e inténtalo de nuevo.'
+    'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos clics seguidos. Espera un minuto e inténtalo de nuevo.', 'Too many requests. Wait a minute and try again.': 'Son demasiados pedidos. Espera un minuto e inténtalo de nuevo.',
+    'The price just changed. Check the new price and try again.': 'El precio acaba de cambiar. Mira el nuevo precio e inténtalo de nuevo.', 'That was already done.': 'Eso ya se hizo.', 'You already own this.': 'Ya lo tienes.',
+    'Your wallet is below zero after a refund or chargeback. Buy emeralds to top it up first.': 'Tu saldo está por debajo de cero después de un reembolso o una disputa. Primero compra esmeraldas para reponerlo.',
+    'Looks can’t be picked one by one: they come from chests and drops.': 'Las skins no se eligen una por una: salen de los cofres.', 'Chests come in 1, 5 or 10.': 'Los cofres vienen de a 1, 5 o 10.',
+    'That duplicate paid mangos back, and they have to go back before a reroll.': 'Lo repetido te devolvió mangos, y hay que devolverlos antes de cambiarlo.', 'You’ve used this month’s reroll. The next one comes on the 1st.': 'Ya usaste el cambio de este mes. El próximo llega el día 1.',
+    'Pick who to send it to.': 'Elige a quién enviárselo.', 'You can’t send a gift to yourself.': 'No puedes enviarte un regalo a ti mismo.', 'Unknown game.': 'Algo salió mal con el pedido.', 'Open the game to collect what you already bought first.': 'Primero abre el juego para recoger lo que ya compraste.', 'Captains already own everything.': 'Los capitanes ya lo tienen todo.', 'A note can be at most {n} characters.': 'La nota puede tener {n} caracteres como máximo.',
+    'Emeralds are bought with Buy emeralds.': 'Las esmeraldas se consiguen en Comprar esmeraldas.', '{n} needs to open the shop once, signed in with Google, before they can get gifts.': '{n} tiene que abrir la tienda una vez, con su cuenta de Google, para poder recibir regalos.',
+    'That’s the most gifts you can send today. Try again tomorrow.': 'Ya enviaste todos los regalos que puedes por hoy. Inténtalo mañana.', '{n} has had a lot of gifts today. Try again tomorrow.': '{n} ya recibió muchos regalos hoy. Inténtalo mañana.'
   });
   // Dates in Spanish when the page is; in English they follow the browser, as before.
   function dateLang() { var L = window.BackRoomLang; return L && L.get() === 'es' ? L.locale() : undefined; }
@@ -646,6 +654,9 @@ body.embed .tabs{margin-top:8px}
       t.appendChild(el('p', 'note', S ? 'Packs of emeralds for real money. You pay on Stripe’s own page' + (IN ? ' in a new tab' : ' and come back here') + '; the emeralds arrive a few seconds later. Buying needs a Google sign-in.' : 'Packs of emeralds for real money. Not available yet.'));
       gridOf(t, (W.EMERALD_PACKS || []).map(packCard));
       if (S) {
+        // Who may buy, and the rules, before anyone pays (the same line as Deepword's buy screen). A new tab, so a game isn't left.
+        var ru = el('p', 'note'), tl = el('a', '', 'Terms'); tl.href = '/terms/'; tl.target = '_blank'; tl.rel = 'noopener'; tl.setAttribute('data-terms', '');
+        ru.appendChild(el('span', '', 'Under 18? Ask a parent or guardian before you buy.')); ru.appendChild(document.createTextNode(' · ')); ru.appendChild(tl); t.appendChild(ru);
         var ph = el('p', 'payhelp');
         if (late) ph.appendChild(el('span', 'late', 'Your emeralds haven’t arrived yet.'));
         var lb = el('button', 'linkbtn', 'Payment help'); lb.type = 'button'; lb.setAttribute('data-payhelp', ''); ph.appendChild(lb);

@@ -99,7 +99,7 @@ Sunda pangolin
 Bengal slow loris
 Pygmy slow loris
 Slow loris
-Rhesus macaque
+Rhesus macaque|macaque
 Assam macaque
 Stump-tailed macaque
 Northern pig-tailed macaque
@@ -401,3 +401,12 @@ Asian barred owlet
 Collared owlet
 Oriental bay owl
 Eurasian hobby
+Chinese cobra|cobra
+Ox
+Fox
+Turtle
+Golden snub-nosed monkey|golden monkey
+Chinese giant salamander|giant salamander
+Chinese alligator|alligator
+Asiatic black bear|black bear
+Yangtze river dolphin|river dolphin

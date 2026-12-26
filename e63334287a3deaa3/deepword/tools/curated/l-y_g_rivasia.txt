@@ -33,3 +33,8 @@ Amu Darya
 Kinabatangan
 Shinano
 Godavari
+
+[add]
+Kaveri|cauvery
+Ural River|ural
+Xi River|xi

@@ -247,7 +247,7 @@ Mars bar
 Maltesers
 Aero
 Crunchie
-Cadbury flake|flake
+Cadbury flake|flake|Chocolate flake
 After eight
 Terrys chocolate orange|chocolate orange
 Ghirardelli
@@ -351,6 +351,16 @@ Microfoam
 Cocoa dusting
 Cinnamon dusting
 Nutmeg dusting
+Whisky|whiskey
+Rum
+Brandy
+Baileys|baileys irish cream|irish cream
+Chocolate buttons|buttons
+cocoa powder|cocoa|chocolate powder|drinking chocolate
+cookies|biscuit|biscuits
+sweetener|canderel
+Demerara sugar|demerara
+foam|froth|frothed milk|milk froth
 
 [drop]
 anchovy butter
