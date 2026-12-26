@@ -50,6 +50,13 @@ head goes down and forward with the hand, the hand is on the ground only a momen
   few leaves slip off, copies only), goes into the mouth of the sack, opens there and comes out empty. About 1.5 s for one
   click, in parts (`LONG`, `REACH` to `BACK`). Its poses on the ground turn with the view, so it looks the same however
   steeply you look. The fingers of the open glove are shaped apart (`openGeo` in `hands.js`) and come together as it closes.
+- **The arm** (`reachArm` in `hands.js`, `bendArm` in `grab.js`) is one sleeve on a chain of bones, from the cuff round
+  the elbow to a shoulder off the picture. Arjun called the old one, a straight tube from cuff to edge, "so weird": the
+  wrist folded as if broken, the tube came through the cuff, there was no elbow and it stretched. So the forearm is
+  always `FORE` long, the elbow swings out to the side (up over the sack, so the forearm comes down to the mouth), and the
+  wrist turns `limit` at most: past that the hand comes round about what it holds. Locker outfits: `parts` in `locker.js`
+  must copy `skinIndex` and `skinWeight`, and what an outfit hangs at the wrist lies along the forearm. Check outfits 8, 9
+  and 10 (wide cuffs) after any change to the arm.
 - **It is only a picture**: which leaves are taken is settled at the click. They lie where they are until the hand comes
   for them and count as it closes, about 0.45 s after a click, a little later (at most 1.15 s) if the hand was at the sack.
   `step` in `leaves.js` draws them in (`vm.grab.target`: `rake`, how far the hand has closed, for how long, and where its
