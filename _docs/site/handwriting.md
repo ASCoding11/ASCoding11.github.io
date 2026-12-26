@@ -23,10 +23,10 @@ orange and ballpoint blue look (it doesn't load `site.css`, `pages.css` or `them
 - `opentype.min.js`: opentype.js 1.3.4 (MIT), our own copy, loaded only when someone saves a font.
 
 Saved in localStorage only: `hw:hand` (`{letter: [shapes]}`, 8 versions at most, newest first) and `hw:doc` (the text and paper settings). Keep
-both readable. The photo is never saved or sent. "Save a copy of my letters" makes `my-letters.json` (`app: 'handwriting'`, `v: 1`), which
+both readable. The photo is never saved, and only sent if the visitor presses Read with Claude. "Save a copy of my letters" makes `my-letters.json` (`app: 'handwriting'`, `v: 1`), which
 "Load letters from a file" checks before using.
 
-**The letter reader** (December 2026) is a small neural network of our own, and it runs in the visitor's browser: no photo leaves the device.
+**The letter reader** (December 2026) is a small neural network of our own, and it runs in the visitor's browser: no photo leaves the device for it.
 It looks at one mark (a 32 × 32 picture, plus how high, low and wide it is against the line it stands on) and gives a score to each of the 83
 characters on the letter sheet, and to "not a letter". `reader-data.js` holds its numbers and how often English letters follow each other.
 `reader.js` runs it: `kernel` is a few hundred bytes of WebAssembly, and `slow` does the same sums in plain JavaScript for browsers without it.
@@ -50,6 +50,18 @@ Separate letters work; joined-up cursive mostly doesn't, and the page says so. I
 
 **Pop-up names:** both pop-ups (`#dlg` for a letter, `#sure` for deleting them all) take their spoken name from their own
 heading through `aria-labelledby`. A new pop-up needs the same.
+
+**Read with Claude** (Arjun, December 2026): a button that sends the photo to Claude to read the words, for messy notes our own reader gets wrong.
+`align` then finds the letters with those words, as if the visitor had typed them. It shows only for "Something I already wrote" (or a photo that
+turned out to be something else), and only when `GET /api/handwriting` says `on`, so it is hidden until the key is set and on any copy of the
+site without it.
+
+- `functions/api/handwriting.js` is the server side: it runs on ascoding11.com only, and holds the limits (8 a day for each visitor, 40 a day for
+  the site) and the wording sent to Claude. Counts are in Firestore `limits/handwriting-<day>`, written by the server only.
+- It needs `ANTHROPIC_API_KEY` in Cloudflare (Settings, Variables and secrets). `HANDWRITING_DAILY` changes the site's daily number, and `0`
+  switches it off. `FIREBASE_SERVICE_ACCOUNT` is already there for the shop. Each press costs a few cents.
+- It is the only thing on the page that sends a photo anywhere. Keep it a separate press, and keep `privacy.html` and the note by the button true.
+- Check it with `node --test _tests/handwriting-claude.test.js`, which stands in for Claude and Firestore.
 
 **Chosen ink:** the ring around it is an `outline`, the same property the keyboard focus ring uses, so focus on the chosen ink is
 drawn as a `box-shadow` outside that ring. Without it, tabbing to the chosen ink shows nothing.

@@ -2867,6 +2867,7 @@ function tryBuild(s,owner,quiet,oid){
   clearBodies(pc);
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
   if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
+  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building)
   return true;
 }
 // Change a piece's shape to ed (0: whole again). Refused if no tile would be left. Tiles that come back can land on a
@@ -5328,7 +5329,7 @@ function damageEntity(e,amt,head,shooterId,pt,wkey){
   amt=Math.max(1,Math.round(amt));
   let sd=0;if(e.sh>0&&wkey!=='storm'){sd=Math.min(e.sh,amt);e.sh-=sd}
   {const by=shooterId&&wkey!=='storm'?(shooterId===myId()?player:entById(shooterId)):null;if(by&&by!==e){if(pt)hurtFx(e,by.pos,amt,head,pt,wkey,shooterId);if(e===player)hitFrom(shooterId,by.pos,amt)}}
-  e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtT=2;
+  e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtAt=performance.now();
   if(e===player){hurtA=Math.min(.8,hurtA+.16+amt/250);if(wkey!=='storm')sfxHurt()}
   if(e.ai&&shooterId){e.ai.threat=shooterId;e.ai.hurt=2.5}
   if(e.hp<=0){e.hp=0;
@@ -5871,6 +5872,122 @@ function enemyOf(b){
     const d=e.pos.distanceTo(b.pos);if(d<bd){bd=d;best=e}}
   return best?{e:best,d:bd}:null;
 }
+// What a bot may know and what it does about it, in Solo and Zone Wars. Pure: nothing here reaches for the game, so tests/bots-check.js runs
+// this block on its own. A bot knows of an enemy only by seeing it, hearing it or being hit by it, and
+// what it can't see it remembers as a spot, never where that enemy is now.
+// [BOT CHOICES
+const SB={
+  MEM:8,SHOT:60,NOISE:15,
+  // how this bot notices one enemy this look. d: metres; cos: how far in front (1 dead ahead); clear: nothing between
+  sense(o){
+    if(o.clear&&o.d<(o.armed?70:12)&&(o.d<6||o.cos>.5))return'seen';
+    if(o.hit)return'felt';
+    if((o.shot&&o.d<SB.SHOT)||(o.noise&&o.d<SB.NOISE))return'heard';
+    return null;
+  },
+  // keep what was noticed. p is read only for something noticed; a sound or a hit gives a rough spot, rougher far off
+  note(mem,id,kind,p,d,now,rnd){
+    let m=mem.get(id);if(!kind)return m;
+    if(kind==='seen'){if(!m){m={id};mem.set(id,m)}m.x=p.x;m.y=p.y;m.z=p.z;m.t=now;m.kind=kind;m.seen=true;m.done=false;return m}
+    if(m&&m.kind==='seen'&&now-m.t<1.5)return m;
+    const er=Math.min(10,d*.15),x=p.x+(rnd()*2-1)*er,z=p.z+(rnd()*2-1)*er;
+    if(!m){m={id,seen:false,done:false};mem.set(id,m);m.x=x;m.z=z;m.y=p.y}
+    else if(m.kind==='seen'||Math.hypot(m.x-x,m.z-z)>12){m.x=x;m.z=z;m.y=p.y;m.done=false}
+    m.t=now;m.kind=kind;return m;
+  },
+  forget(mem,now){for(const[id,m]of mem)if(now-m.t>SB.MEM)mem.delete(id)},
+  // which of the enemies in sight to fight: near, hit us lately, hit by us lately; the present one wins near-ties;
+  // a third bot looks elsewhere (crowd)
+  pick(list,cur){
+    let best=null,bs=1e9;
+    for(const c of list){const s=c.d-(c.hitUs?15:0)-(c.weak?10:0)+(c.through?15:0)+(c.crowd&&c.id!==cur?30:0)-(c.id===cur?6:0);if(s<bs){bs=s;best=c}}
+    return best;
+  },
+  // which remembered enemy to go and look for: one it saw before one it only heard, then the nearest; sticks with its choice.
+  // far: how far it will go for one (unset: any distance)
+  spot(mem,seenNow,cur,x,z,safe,far){
+    let best=null,bs=1e9;
+    for(const[id,m]of mem){if(m.done||seenNow.has(id)||(safe&&!safe(m)))continue;const d=Math.hypot(m.x-x,m.z-z);if(far&&d>far)continue;const s=d+(m.seen?0:80)-(id===cur?15:0);if(s<bs){bs=s;best=m}}
+    return best;
+  },
+  // what to do, most urgent first
+  choose(v){
+    if(v.storm)return{act:'storm'};
+    const press=v.foe&&(v.foe.weak||v.foe.d<8);
+    if(v.canHeal&&!press&&(v.retreating?v.hp<v.nerve+30:v.retreats<2&&v.hp<v.nerve&&(v.hit||!!v.foe)))return{act:'retreat'};
+    if(v.hit&&!v.foe&&v.unseen&&v.armed)return{act:'threat',spot:v.unseen};
+    if(v.foe)return{act:'fight',target:v.foe.id};
+    if(v.spot&&v.armed&&v.spot.seen)return{act:'search',spot:v.spot};
+    if(v.spot&&v.armed&&v.hp>=v.nerve+25)return{act:'heard',spot:v.spot};
+    return{act:'go'};
+  }
+};
+// BOT CHOICES]
+// what this bot sees, hears and feels now (into ai.mem); hands back the enemies it can fight at this moment
+function botLook(b,t,armed){
+  const ai=b.ai,mem=ai.mem||(ai.mem=new Map()),now=performance.now(),seen=new Map(),up=new Set(),eye=b.pos.clone().add(new V3(0,1.6,0)),fx=-Math.sin(b.yaw),fz=-Math.cos(b.yaw);
+  SB.forget(mem,t);
+  for(const e of ents){if(e===b||!e.alive||!e.present||e.st==='bus'||e.st==='out'||e.st==='dead')continue;if(e===player&&!inMatch)continue;
+    const id=sqId(e);if(e.dummy)continue;up.add(id);
+    const d=e.pos.distanceTo(b.pos),hit=ai.threat===id&&ai.hurt>1.8;if(d>70&&!hit)continue;
+    const dx=e.pos.x-b.pos.x,dz=e.pos.z-b.pos.z,cos=(fx*dx+fz*dz)/(Math.hypot(dx,dz)||1),look=d<(armed?70:12)&&(d<6||cos>.5);
+    const c=look||(armed&&d<35&&mem.has(id))?e.pos.clone().add(new V3(0,1.2,0)):null,clear=look&&lineClear(eye,c);
+    const kind=SB.sense({d,cos,clear,armed,hit,shot:now-(e.shotAt||-1e9)<700,noise:d<SB.NOISE&&((e.vel&&Math.hypot(e.vel.x,e.vel.z)>4.6)||now-(e.swAt||-1e9)<700||now-(e.builtAt||-1e9)<700)});
+    const known=mem.has(id),m=SB.note(mem,id,kind,e.pos,d,t,Math.random);
+    if(m){if(e.lastBy===b.id&&now-(e.hurtAt||-1e9)<700)m.hitAt=t;if(ai.threat===id&&ai.hurt>0)m.hurtUs=t}
+    if(kind==='seen')seen.set(id,{e,d,through:false});
+    // close, behind something that breaks (a build, a wall, a tree), and seen a moment ago or heard moving there now: shoot through it
+    else if(known&&armed&&d<35&&m&&t-m.t<1.5&&(m.kind==='seen'||d<SB.NOISE)){const v=c.clone().sub(eye),L=v.length();v.divideScalar(L);const hr=raycast(arr(eye),arr(v),L,null,false),h=hr.hit;
+      if(h&&(h.kind==='piece'||(GM==='br'&&mpAt(h.s,arr(eye.clone().addScaledVector(v,hr.t))))))seen.set(id,{e,d,through:true})}
+  }
+  for(const id of mem.keys())if(!up.has(id))mem.delete(id);   // (out of the match: nobody to look for)
+  return seen;
+}
+// look, then settle what to do; sets ai.act and ai.target (only ever somebody it can fight this moment) and seenT
+function botDecide(b,t,armed,storm,safe){
+  const ai=b.ai,seen=botLook(b,t,armed),mem=ai.mem,solo=GM==='br';
+  const list=[];for(const[id,s]of seen){const m=mem.get(id)||{},late=v=>solo&&t-(v===undefined?-1e9:v)<SB.MEM;let n=0;
+    for(const o of bots.values())if(o!==b&&o.alive&&o.ai&&o.ai.target===s.e)n++;
+    list.push({id,d:s.d,through:s.through,weak:late(m.hitAt),hitUs:late(m.hurtUs),crowd:solo&&n>=2})}   // (in Zone Wars, simply the nearest: a handful of players, and ganging up was too much)
+  const foe=SB.pick(list,ai.tid),spot=SB.spot(mem,seen,ai.spotId,b.pos.x,b.pos.z,safe,solo?30:0);   // (solo: only nearby, or every shot pulls the whole lobby together and leaves few to meet)
+  if(!mem.size&&ai.hurt<=0)ai.retreats=0;
+  const hit=ai.hurt>0&&!!ai.threat;
+  const c=SB.choose({storm,hp:b.hp+b.sh,nerve:35+clamp((ai.aimErr-.085)/.05,0,1)*14,hit,armed,foe,spot,unseen:hit&&!seen.has(ai.threat)&&mem.has(ai.threat)&&(!safe||safe(mem.get(ai.threat)))?mem.get(ai.threat):null,
+    canHeal:b.inv.some(s=>s&&HEALS[s.t]&&canHeal(b,HEALS[s.t])),retreats:(ai.retreats|0)+(solo?1:0),retreating:ai.act==='retreat'&&t<ai.retUntil});
+  const was=ai.act;ai.act=c.act;
+  const s=foe&&c.act!=='retreat'?seen.get(foe.id):null;
+  if(s){if(ai.tid!==foe.id)ai.seenT=0;ai.tid=foe.id;ai.target=s.e;ai.tDist=s.d;ai.seenT+=s.through?.25:.4}
+  else{ai.target=null;ai.seenT=0;ai.tid=null}
+  if(c.act==='retreat'&&(was!=='retreat'||t>=ai.retUntil)){ai.retreats=(ai.retreats|0)+1;ai.retUntil=t+6;botRetreat(b,foe?seen.get(foe.id).e.pos:hit?mem.get(ai.threat):spot,safe)}
+  return c;
+}
+// Duos, Trios, Box Fights and Creative's sparring bots: simply the nearest enemy in sight, wherever it is (measured: with the
+// choices above, more bots died in the storm in Trios and Box Fights got slower and harder). land: trees and walls break too
+function botNearest(b,range,armed,land){
+  const ai=b.ai,en=enemyOf(b);ai.target=null;
+  if(en&&en.d<range){const a=b.pos.clone().add(new V3(0,1.6,0)),c=en.e.pos.clone().add(new V3(0,1.2,0));
+    if(lineClear(a,c)){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.4;return en}
+    // close, behind something that breaks: shoot through it
+    if(armed&&en.d<35){const d=c.clone().sub(a),L=d.length();d.divideScalar(L);const hr=raycast(arr(a),arr(d),L,null,false),h=hr.hit;
+      if(h&&(h.kind==='piece'||(land&&mpAt(h.s,arr(a.clone().addScaledVector(d,hr.t)))))){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.25;return en}}}
+  ai.seenT=0;return en;
+}
+// a piece of wall between the bot and (x,z)
+function botWall(b,f){const dir=Math.abs(f.x)>Math.abs(f.z)?(f.x>0?0:2):(f.z>0?1:3);const s=landFit(wallSpec(Math.floor(b.pos.x/4),Math.floor(b.pos.z/4),dir,Math.max(0,Math.floor((b.pos.y+.4)/4))));
+  const ok=tryBuild(s,b);if(ok){b.mats-=COST;sendEv({k:'b',s},b)}b.ai.buildCd=8+Math.random()*6;return ok}
+// hurt and losing: get something between itself and that spot (its own wall, else the nearest cover, else just away)
+function botRetreat(b,from,safe){
+  const ai=b.ai;if(!from){setGoal(b,null);return}
+  const dx=from.x-b.pos.x,dz=from.z-b.pos.z,L=Math.hypot(dx,dz)||1;
+  if(b.mats>=COST&&ai.buildCd<=0&&b.onGround&&botWall(b,{x:dx/L,z:dz/L})){setGoal(b,null);return}
+  const away=Math.atan2(-dz,-dx),eye=new V3(from.x,(from.y===undefined?b.pos.y:from.y)+1.6,from.z);let go=null;
+  for(const a of [0,.7,-.7,1.4,-1.4,2.2,-2.2]){const x=clamp(b.pos.x+Math.cos(away+a)*9,10,MAP-10),z=clamp(b.pos.z+Math.sin(away+a)*9,10,MAP-10);
+    if(!landClear(b.pos.x,b.pos.z,x,z)||(safe&&!safe({x,z})))continue;if(!go)go={x,z};if(!lineClear(eye,new V3(x,groundAt(x,z,b.pos.y+1)+1.2,z))){go={x,z};break}}
+  if(!go){go={x:clamp(b.pos.x-dx/L*10,10,MAP-10),z:clamp(b.pos.z-dz/L*10,10,MAP-10)};if(safe&&!safe(go))go={x:b.pos.x,z:b.pos.z}}
+  go.cover=true;setGoal(b,go);
+}
+// head for a remembered spot
+function botSeek(b,m){const ai=b.ai,g=ai.goal;ai.spotId=m.id;if(!g||g.spot!==m.id||Math.hypot(g.x-m.x,g.z-m.z)>4){ai.lookT=0;setGoal(b,{x:m.x,z:m.z,spot:m.id})}}
 function botPickWeapon(b,d){
   let bi=-1,bs=-1;b.inv.forEach((s,i)=>{if(!s||!WEAP[s.t])return;const w=WEAP[s.t];if(s.n<=0&&b.ammo[w.am]<=0)return;
     let sc=(s.r|0)*.3+(d<12?(w.fam==='sg'?3:w.fam==='sm'?2.5:1):d>70?(w.fam==='sr'?3:w.fam==='ar'?2.5:.5):(w.fam==='ar'?3:w.fam==='sm'?2:w.fam==='pi'?1.5:1));
@@ -6039,24 +6156,24 @@ const goalKey=g=>g&&(g.chest?'c'+g.chest.id:g.item?'i'+g.item.id:'');
 function botThink(b,t){
   const ai=b.ai,S=stormAt(t);
   const hasGun=b.inv.some(s=>s&&WEAP[s.t]&&(s.n>0||b.ammo[WEAP[s.t].am]>0));
-  // targets: nearest enemy in sight
-  const en=enemyOf(b);ai.target=null;
-  if(en&&en.d<(hasGun?70:12)){const a=b.pos.clone().add(new V3(0,1.6,0)),c=en.e.pos.clone().add(new V3(0,1.2,0));if(lineClear(a,c)){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.4}
-    // close, behind something that breaks (a build, a wall, a tree): shoot through it
-    else if(hasGun&&en.d<35){const d=c.clone().sub(a),L=d.length();d.divideScalar(L);const hr=raycast(arr(a),arr(d),L,null,false),h=hr.hit;
-      if(h&&(h.kind==='piece'||mpAt(h.s,arr(a.clone().addScaledVector(d,hr.t))))){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.25}else ai.seenT=0}
-    else ai.seenT=0}else ai.seenT=0;
+  if(SQ)botNearest(b,hasGun?70:12,hasGun,true);
   // the storm comes first
   const dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
   // (with the storm about to move: well into the next circle before anything else, and no loot outside it, or the bot walks to and fro over the line)
-  const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5;
-  if(dS>S.r-6||(late&&dN>S.nr-well)){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
+  const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>(SQ||Math.hypot(q.x-S.x,q.z-S.z)<S.r-2)&&(!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5);
+  const storm=dS>S.r-6||(late&&dN>S.nr-well);
+  const c0=SQ?{act:storm?'storm':ai.target?'fight':'go'}:botDecide(b,t,hasGun,storm,q=>Math.hypot(q.x-S.x,q.z-S.z)<S.r-7&&(!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-well));
+  if(c0.act==='storm'){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
   if(hasGun&&!heldW(b))botPickWeapon(b,30);
-  if(ai.target&&hasGun){setGoal(b,null);return}
+  if(c0.act==='retreat')return;
+  if(c0.act==='fight'&&hasGun){setGoal(b,null);return}
+  if(c0.act==='threat'||c0.act==='search'||c0.act==='heard'){botSeek(b,c0.spot);return}
+  if(ai.goal&&(ai.goal.spot||ai.goal.cover))setGoal(b,null);
   if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>4)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
-  // loot nearby
-  const it=nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&(WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt'),inOn());
+  // loot nearby (with no gun, a gun before anything else; not in Duos and Trios)
+  const near=want=>nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&want(it),inOn());
+  const it=(!hasGun&&!SQ&&near(it=>WEAP[it.t]))||near(it=>WEAP[it.t]||HEALS[it.t]||isAmmo(it.t)||it.t==='mt');
   const c=nearestChest(b,hasGun?50:120,c=>safe(c)&&!bad('c'+c.id),inOn());
   const pick=c&&(!it||Math.hypot(c.x-b.pos.x,c.z-b.pos.z)<Math.hypot(it.x-b.pos.x,it.z-b.pos.z))?{x:c.x,z:c.z,chest:c}:it?{x:it.x,z:it.z,item:it}:null;
   if(pick){const o=ai.goal,k=goalKey(o);if(goalKey(pick)===k)return;
@@ -6067,7 +6184,7 @@ function botThink(b,t){
     if(terrainH(g2.x,g2.z)>terrainH(g1.x,g1.z)&&Math.random()<.7)g1=g2;if(terrainH(g1.x,g1.z)<0)g1=g2;setGoal(b,g1);ai.wander=8+Math.random()*8}   // (of two places to go, usually the higher: bots like a hill)
 }
 // no getting there: leave that goal alone for a while and go somewhere else first
-function botElse(b){const ai=b.ai,k=goalKey(ai.goal);if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
+function botElse(b){const ai=b.ai,k=goalKey(ai.goal);const sp=ai.goal&&ai.goal.spot&&ai.mem.get(ai.goal.spot);if(sp)sp.done=true;if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
 function updateBot(b,dt,t){
   if(b.dummy){dummyTick(b,dt);return}   // Creative's practice targets just stand there
   if(b.prac&&!b.alive){pracTick(b,dt);return}   // (and its sparring bots come back)
@@ -6083,6 +6200,11 @@ function updateBot(b,dt,t){
   if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive)){const m=sqDownMate(b,1.9);if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;b.vel.z*=.3;b.yaw=yawTo(m.pos.x-b.pos.x,m.pos.z-b.pos.z);sqReviving(b,dt,true);moveEntity(b,dt);stormDamage(b,dt,t);return}b.revT=0}
   let mx=0,mz=0,spd=SPEED*.92*(wading(b)?.72:1);
   const tg=ai.target&&ai.target.alive?ai.target:null;
+  // the next step along the way to its goal (and the jumps and second looks that go with being indoors)
+  const along=()=>{while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<(ai.path[0].in?.35:1.3)&&!(ai.path[0].in&&b.pos.y-ai.path[0].y>1.2))ai.path.shift();
+    if(ai.path.length&&ai.path[0].in){const w=ai.path[0];if(w.j&&b.blocked&&b.onGround&&ai.jumpCd<=0){b.vel.y=JUMP;b.onGround=false;ai.jumpCd=.5}
+      if(b.onGround&&Math.abs(w.y-b.pos.y)>2.4){if((ai.lost=(ai.lost||0)+dt)>(w.d?2.5:.5)){ai.lost=0;setGoal(b,ai.goal)}}else ai.lost=0}   // (on another floor than it meant to be: look again)
+    return ai.goal?(ai.path.length?ai.path[0]:ai.goal):null};
   if(tg){
     const d=b.pos.distanceTo(tg.pos);
     const has=botPickWeapon(b,d);
@@ -6093,22 +6215,22 @@ function updateBot(b,dt,t){
     ai.strafeT-=dt;if(ai.strafeT<=0){ai.strafeT=.6+Math.random()*1.2;ai.strafe=Math.random()<.5?-1:1}
     const r=rightOf(b.yaw),f=fwdOf(b.yaw,0);const want=has?(heldW(b)&&heldW(b).fam==='sg'?6:heldW(b)&&heldW(b).fam==='sr'?50:18):1.6;
     const fw=d>want+4?1:d<want-3?-.6:0;mx=f.x*fw+r.x*ai.strafe*.8;mz=f.z*fw+r.z*ai.strafe*.8;
+    // caught outside the storm's line: run for it, shooting back over the shoulder (not in Duos and Trios)
+    if(!SQ&&ai.goal&&ai.goal.storm){const wp=along();if(wp){const dx=wp.x-b.pos.x,dz=wp.z-b.pos.z,D_=Math.hypot(dx,dz);if(D_>1.2){mx=dx/D_;mz=dz/D_}}}
     if(ai.seenT>ai.react&&(has||d<CROW.range+.5)){const w=heldW(b),s=heldItem(b);
       if(!w||d<(w.range||3)){if(w&&s.n<=0)startReload(b);else if(b.cd<=0&&b.reloadT<=0&&b.switchT<=0){botShoot(b,w,s);if(w){s.n--;b.cd=w.rate*2.1+.1}else b.cd=CROW.rate*1.5}}}
     // under fire with scrap: throw up a wall toward the shooter now and then
-    if(ai.hurt>0&&b.mats>=COST&&ai.buildCd<=0&&Math.random()<(online?.006:.36*dt)){const dir=Math.abs(f.x)>Math.abs(f.z)?(f.x>0?0:2):(f.z>0?1:3);const s=landFit(wallSpec(Math.floor(b.pos.x/4),Math.floor(b.pos.z/4),dir,Math.max(0,Math.floor((b.pos.y+.4)/4))));
-      if(tryBuild(s,b)){b.mats-=COST;sendEv({k:'b',s},b)}ai.buildCd=8+Math.random()*6}
+    if(ai.hurt>0&&b.mats>=COST&&ai.buildCd<=0&&Math.random()<(online?.006:.36*dt))botWall(b,f);
   }else{
     // heal when it's quiet
-    if(b.useT<=0&&ai.healCd<=0&&(b.hp<70||b.sh<50)){const i=b.inv.findIndex(s=>s&&HEALS[s.t]&&canHeal(b,HEALS[s.t]));if(i>=0){selectSlot(b,i);b.useT=HEALS[b.inv[i].t].use;b.useSlot=i;ai.healCd=1}}
+    if(b.useT<=0&&ai.healCd<=0&&(b.hp<70||b.sh<50)&&!(ai.goal&&ai.goal.cover&&t<ai.retUntil-4.5&&Math.hypot(ai.goal.x-b.pos.x,ai.goal.z-b.pos.z)>2)){const i=b.inv.findIndex(s=>s&&HEALS[s.t]&&canHeal(b,HEALS[s.t]));if(i>=0){selectSlot(b,i);b.useT=HEALS[b.inv[i].t].use;b.useSlot=i;ai.healCd=1}}
     if(b.useT>0)spd*=.45;
-    if(ai.goal){while(ai.path.length&&Math.hypot(ai.path[0].x-b.pos.x,ai.path[0].z-b.pos.z)<(ai.path[0].in?.35:1.3)&&!(ai.path[0].in&&b.pos.y-ai.path[0].y>1.2))ai.path.shift();
-      if(ai.path.length&&ai.path[0].in){const w=ai.path[0];if(w.j&&b.blocked&&b.onGround&&ai.jumpCd<=0){b.vel.y=JUMP;b.onGround=false;ai.jumpCd=.5}
-        if(b.onGround&&Math.abs(w.y-b.pos.y)>2.4){if((ai.lost=(ai.lost||0)+dt)>(w.d?2.5:.5)){ai.lost=0;setGoal(b,ai.goal)}}else ai.lost=0}   // (on another floor than it meant to be: look again)
+    if(ai.goal){along();
      if(ai.goal){
       const wp=ai.path.length?ai.path[0]:ai.goal,dx=wp.x-b.pos.x,dz=wp.z-b.pos.z,D_=Math.hypot(dx,dz),L=ai.path.length?99:D_;
       if(D_>1.2||ai.path.length){mx=dx/(D_||1);mz=dz/(D_||1);b.yaw=wrapAng(b.yaw+wrapAng(yawTo(dx,dz)-b.yaw)*Math.min(1,dt*6));b.pitch*=.9}
       if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
+      else if(ai.goal.spot&&L<2.5){mx=mz=0;b.yaw=wrapAng(b.yaw+dt*3.4);if((ai.lookT+=dt)>1.8){const m=ai.mem.get(ai.goal.spot);if(m)m.done=true;setGoal(b,null)}}   // (where it last knew of them: a look all round, then on)
       else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
       else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
@@ -6659,14 +6781,19 @@ function spawnAt(e,i){
 // a bot's mind in a mode: no loot, no Drifter; it goes for the nearest enemy (and, in Zone Wars, stays out of the storm)
 function modeBrain(b){const r=Math.random;b.ai={goal:null,think:r()*.4,target:null,seenT:0,react:.9+r()*.6,aimErr:.085+r()*.05,strafe:1,strafeT:0,stuck:0,jumpCd:0,buildCd:2+r()*4,hurt:0,threat:null,lastPos:b.pos.clone(),wander:0,healCd:0,path:[],bad:new Map()}}
 function botThinkM(b,t){
-  const ai=b.ai,en=enemyOf(b);ai.target=null;
-  if(en&&en.d<70){const a=b.pos.clone().add(new V3(0,1.6,0)),c=en.e.pos.clone().add(new V3(0,1.2,0));
-    if(lineClear(a,c)){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.4}
-    else if(en.d<35){const d=c.clone().sub(a),L=d.length();d.divideScalar(L);const hr=raycast(arr(a),arr(d),L,null,false),h=hr.hit;
-      if(h&&h.kind==='piece'){ai.target=en.e;ai.tDist=en.d;ai.seenT+=.25}else ai.seenT=0}
-    else ai.seenT=0}else ai.seenT=0;
-  if(GM==='zw'){const S=stormAt(t),dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
-    if(dS>S.r-3||(S.showNext&&dN>S.nr-2&&S.left<10)){if(dS>S.r-1)ai.target=null;if(!ai.goal||!ai.goal.storm){const tx=S.showNext&&S.left<10?S.nx:S.x,tz=S.showNext&&S.left<10?S.nz:S.z,a=Math.random()*6.283,rr=Math.random()*Math.max(1,(S.showNext&&S.left<10?S.nr:S.r)*.4);setGoal(b,{x:tx+Math.cos(a)*rr,z:tz+Math.sin(a)*rr,storm:true})}return}}
+  if(b.prac||GM!=='zw'){botThinkP(b);return}   // Box Fights, and Creative's sparring partners: straight at the nearest
+  const ai=b.ai,S=stormAt(t),dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
+  const c=botDecide(b,t,true,dS>S.r-3||(S.showNext&&dN>S.nr-2&&S.left<10),q=>Math.hypot(q.x-S.x,q.z-S.z)<S.r-4);
+  if(c.act==='storm'){if(!ai.goal||!ai.goal.storm){const tx=S.showNext&&S.left<10?S.nx:S.x,tz=S.showNext&&S.left<10?S.nz:S.z,a=Math.random()*6.283,rr=Math.random()*Math.max(1,(S.showNext&&S.left<10?S.nr:S.r)*.4);setGoal(b,{x:tx+Math.cos(a)*rr,z:tz+Math.sin(a)*rr,storm:true})}return}
+  if(c.act==='retreat')return;
+  if(c.act==='fight'){setGoal(b,null);return}
+  if(c.act==='threat'||c.act==='search'||c.act==='heard'){botSeek(b,c.spot);return}
+  // nothing to go on: sweep over to the other side, then the middle, so a round never stands still
+  const g=ai.goal;if(!g||g.storm||g.spot||g.cover||Math.hypot(g.x-b.pos.x,g.z-b.pos.z)<3||(ai.wander-=.4)<0){const A=ARENA.zw,over=(ai.sweeps=(ai.sweeps|0)+1)&1,a=Math.random()*6.283,d=Math.random()*(over?6:12);
+    setGoal(b,{x:(over?2*A.cx-b.pos.x:A.cx)+Math.cos(a)*d,z:(over?2*A.cz-b.pos.z:A.cz)+Math.sin(a)*d});ai.wander=4+Math.random()*3}
+}
+function botThinkP(b){
+  const ai=b.ai,en=botNearest(b,70,true,false);
   if(ai.target){setGoal(b,null);return}
   if(en){const g=ai.goal;if(!g||g.storm||Math.hypot(g.x-en.e.pos.x,g.z-en.e.pos.z)>5||(ai.wander-=.4)<0){setGoal(b,{x:en.e.pos.x,z:en.e.pos.z});ai.wander=3}}
   else if(!ai.goal||Math.hypot(ai.goal.x-b.pos.x,ai.goal.z-b.pos.z)<3){const A=ARENA[GM]||ARENA.zw,a=Math.random()*6.283,d=Math.random()*12;setGoal(b,{x:A.cx+Math.cos(a)*d,z:A.cz+Math.sin(a)*d})}
