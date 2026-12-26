@@ -925,6 +925,10 @@ const MAT=new THREE.MeshLambertMaterial({vertexColors:true});
 // sides (so no geometry needs UVs), fine speckle everywhere plus broad soft patches on upward faces like grass and roofs.
 // It uses each mesh's own coordinates, so it stays put on the map and moves with a player's body. It is compiled in only
 // while MAT.defines.FINE is set (see lookSync), so Fast graphics run the plain shader.
+// The random value (lhash) at every corner of a repeating grid of px x py cells, one grid kept for each seed.
+const LATS=[];
+function latOf(px,py,sd){const L=LATS[sd];if(L&&L.px===px&&L.py===py)return L.t;const t=new Float64Array(px*py);for(let j=0;j<py;j++)for(let i=0;i<px;i++)t[j*px+i]=lhash(i,j,sd);LATS[sd]={px,py,t};return t}
+let detailPx=null;   // the picture's pixels, kept so the plain sky can read them without asking the graphics card
 const detailTex=(()=>{
   const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N);
   let sd=1234567;const rnd=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);
@@ -933,7 +937,7 @@ const detailTex=(()=>{
     const fx=x/N*16,fy=y/N*16,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=lo[(iy%16)*17+ix%16],b=lo[(iy%16)*17+(ix+1)%16],cc=lo[((iy+1)%16)*17+ix%16],d=lo[((iy+1)%16)*17+(ix+1)%16];
     const o=(y*N+x)*4;im.data[o]=rnd()*255;im.data[o+1]=(a+(b-a)*sx+(cc-a)*sy+(a-b-cc+d)*sx*sy)*255;im.data[o+2]=0;im.data[o+3]=255;
   }
-  g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+  detailPx=im.data;g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
 })();
 // The building kit's surfaces: one small array texture with a layer per material (TX), each a 2 m tile drawn here in
 // code and laid on in metres, so planks, bricks and ribs are the same size on every wall. A layer is mostly a pale
@@ -944,9 +948,15 @@ const KIT_TEX=(()=>{
   if(!renderer.capabilities.isWebGL2||!THREE.DataTexture2DArray)return null;
   const N=matchMedia('(pointer: coarse)').matches?128:256,K=256/N,h=lhash,o=[0,0,0,1];
   const set=(s,r,g,b,a)=>{o[0]=s*(r==null?1:r);o[1]=s*(g==null?1:g);o[2]=s*(b==null?1:b);o[3]=a==null?1:a};
-  const sm=(x,y,c,sd)=>pnoise(x/c,y/c,256/c,256/c,sd);     // smooth noise that tiles, c pixels a cell (the tile is 256 across here)
+  // smooth noise that tiles, c pixels a cell (the tile is 256 across here). At whole pixels, which is nearly always, how far
+  // along its cell a pixel is comes out of a small table (SU, one for each cell size); the sum is pnoise's own, so the picture is the same
+  const SU={};for(const c of [8,16,32,64,128]){const t=SU[c]=new Float64Array(c);for(let i=0;i<c;i++){const f=i/c;t[i]=f*f*(3-2*f)}}
+  const sm=(x,y,c,sd)=>{if(x!==(x|0)||y!==(y|0))return pnoise(x/c,y/c,256/c,256/c,sd);
+    const p=256/c,t=latOf(p,p,sd),U=SU[c],i=((x&255)/c)|0,j=((y&255)/c)|0,i1=i+1===p?0:i+1,J=j*p,K1=(j+1===p?0:j+1)*p,u=U[x&(c-1)],v=U[y&(c-1)],a=t[J+i],b=t[J+i1],d=t[K1+i],e=t[K1+i1];
+    return a+(b-a)*u+(d-a)*v+(a-b-d+e)*u*v};
   // how far (x,y) is from the nearest edge between scattered cells c pixels across, for cracks
-  const cells=(x,y,c,sd)=>{const n=256/c,X=x/c,Y=y/c,ix=Math.floor(X),iy=Math.floor(Y);let p=9,q=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+n)%n,b=(iy+j+n)%n,d=Math.hypot(X-ix-i-.15-.7*h(a,b,sd),Y-iy-j-.15-.7*h(a,b,sd+1));if(d<p){q=p;p=d}else if(d<q)q=d}return(q-p)*c*.5};
+  const cells=(x,y,c,sd)=>{const n=256/c,X=x/c,Y=y/c,ix=Math.floor(X),iy=Math.floor(Y),A=latOf(n,n,sd),B=latOf(n,n,sd+1);let p=9,q=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+n)%n,b=(iy+j+n)%n,dx=X-ix-i-.15-.7*A[b*n+a],dy=Y-iy-j-.15-.7*B[b*n+a],d=Math.sqrt(dx*dx+dy*dy);if(d<p){q=p;p=d}else if(d<q)q=d}return(q-p)*c*.5};
+  const LF=new Float64Array(14*14*5);for(let b=0;b<14;b++)for(let a=0;a<14;a++){const q=(b*14+a)*5,t=h(a,b,53)*6.2832;LF[q]=h(a,b,52);LF[q+1]=Math.cos(t);LF[q+2]=Math.sin(t);LF[q+3]=.6*h(a,b,54);LF[q+4]=.6*h(a,b,55)}   // each leaf's height, turn and place
   const F=[
     // upright boards 25 cm wide: a dark joint, grain, nail heads, the odd butt joint
     (x,y)=>{const b=x>>5,fx=x&31,t=.84+.16*h(b,3,1),gr=.96+.04*h(x,b,2)+.04*(sm(x*4,y,32,3)-.5);
@@ -994,7 +1004,7 @@ const KIT_TEX=(()=>{
     (x,y)=>{const w=x+28*(sm(x,y,64,49)-.5),f=((w%22)+22)%22/22;set((.62+.38*Math.pow(Math.sin(f*3.1416),.6))*(.88+.12*h(x>>2,y>>4,50))*(.95+.1*(sm(x,y,32,51)-.5)))},
     // leaves: small rounded leaves lying over each other every which way, each lit at its tip and dark where it goes under the next
     (x,y)=>{let top=-1,v=.62;const X=x/18.2857,Y=y/18.2857,ix=Math.floor(X),iy=Math.floor(Y);
-      for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+14)%14,b=(iy+j+14)%14,z=h(a,b,52);if(z<top)continue;const t=h(a,b,53)*6.2832,dx=X-(ix+i+.2+.6*h(a,b,54)),dy=Y-(iy+j+.2+.6*h(a,b,55)),u=dx*Math.cos(t)+dy*Math.sin(t),w=dy*Math.cos(t)-dx*Math.sin(t),e=u*u*.95+w*w*(2.6+1.3*u);
+      for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+14)%14,b=(iy+j+14)%14,r=(b*14+a)*5,z=LF[r];if(z<top)continue;const ct=LF[r+1],st=LF[r+2],dx=X-(ix+i+.2+LF[r+3]),dy=Y-(iy+j+.2+LF[r+4]),u=dx*ct+dy*st,w=dy*ct-dx*st,e=u*u*.95+w*w*(2.6+1.3*u);
         if(e<1){top=z;v=(.8+.13*z+.13*u)*(e>.72?.86:1)*(Math.abs(w)<.05&&e<.6?1.07:1)}}
       set(v*(.95+.1*(sm(x,y,64,56)-.5)))}
   ];
@@ -1068,6 +1078,14 @@ const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new V3(),_p=new V3(),
 
 // A bag of triangles (positions, normals, colours) that becomes one mesh.
 function Bag(){return{p:[],n:[],c:[]}}
+// Nums: a list of numbers that grows like an array, kept as the 32-bit numbers the graphics card gets. The island's chunks use it:
+// they take some 700,000 corners while the game loads, and plain arrays that long are slow to grow and have to be converted afterwards.
+class Nums{
+  constructor(){this.v=new Float32Array(6144);this.length=0}
+  room(n){const o=this.length,e=o+n;if(e>this.v.length){const v=new Float32Array(Math.max(e,this.v.length*2));v.set(this.v);this.v=v}this.length=e;return o}   // makes room for n more and says where they start
+  push(a,b,c){const o=this.room(3),v=this.v;v[o]=a;v[o+1]=b;v[o+2]=c}
+}
+const numsOf=l=>l instanceof Nums?l.v.subarray(0,l.length):l;
 // While a place is being built (grp()), everything it adds is moved by OFX, OFZ metres (a multiple of 4, so the grid holds)
 // and raised by OFY: the height of the pad the place stands on, or of the land under a single tree or rock (onLand()).
 let OFX=0,OFZ=0,OFY=0;
@@ -1076,7 +1094,7 @@ let OFX=0,OFZ=0,OFY=0;
 // that is drawn with a breakable piece but must not count toward its size (which decides what it touches and holds up).
 // TINT is a building's own slight colour cast, so two of the same kind don't look stamped.
 let LAY=0,COVER=0,DECO=0,TINT=null,BW=0;   // BW 1: a body part bodyRig leaves alone (the neck, the head and its hair); 2: part of an arm (sleeve, hand)
-const _nm3=new THREE.Matrix3(),_bv=new V3();
+const _nm3=new THREE.Matrix3(),_bv=new V3(),FLATG=new WeakMap();   // FLATG: shapes that share corners, written out once with a corner for every triangle
 function bagPart(B,count){const P=curMP;if(!P)return;const start=B.p.length/3,l=P.parts[P.parts.length-1];if(l&&l.B===B&&l.start+l.count===start)l.count+=count;else P.parts.push({B,start,count})}
 // SIDES: a flat face takes its pattern (KIT_TEX) from the side it faces. The corners of a smooth shape face different ways, which would smear
 // the pattern across a triangle, so there each triangle's side is worked out once and sent along as a fraction on the layer's number.
@@ -1084,18 +1102,37 @@ function sideOf(g){if(g.userData.side)return g.userData.side;const p=g.attribute
   for(let i=0;i<n;i++){const o=i*9,ax=p[o+3]-p[o],ay=p[o+4]-p[o+1],az=p[o+5]-p[o+2],bx=p[o+6]-p[o],by=p[o+7]-p[o+1],bz=p[o+8]-p[o+2],x=Math.abs(ay*bz-az*by),y=Math.abs(az*bx-ax*bz),z=Math.abs(ax*by-ay*bx);s[i]=y>x&&y>z?.3:x>z?.15:.45}
   return g.userData.side=s}
 function bagAdd(B,geo,m,hex,shade){
-  const g=geo.index?geo.toNonIndexed():geo,pos=g.attributes.position,nor=g.attributes.normal;
-  const nm=_nm3.getNormalMatrix(m);_col.setHex(hex);if(shade)_col.multiplyScalar(shade);if(TINT&&B.a){_col.r*=TINT[0];_col.g*=TINT[1];_col.b*=TINT[2]}
-  const v=_bv,P=curMP,grow=P&&!DECO,k=g.userData.k,side=k&&B.a&&LAY?sideOf(g):null;   // k: a shade for each corner; side: which way its surface pattern is laid on (smooth shapes, see SIDES)
+  let g=geo;if(geo.index){g=FLATG.get(geo);if(!g)FLATG.set(geo,g=geo.toNonIndexed())}
+  const pos=g.attributes.position,pa=pos.array,na=g.attributes.normal.array,n=pos.count,e=m.elements;
+  const nm=_nm3.getNormalMatrix(m).elements;_col.setHex(hex);if(shade)_col.multiplyScalar(shade);if(TINT&&B.a){_col.r*=TINT[0];_col.g*=TINT[1];_col.b*=TINT[2]}
+  const P=curMP,grow=P&&!DECO,k=g.userData.k,side=k&&B.a&&LAY?sideOf(g):null;   // k: a shade for each corner; side: which way its surface pattern is laid on (smooth shapes, see SIDES)
   bagPart(B,pos.count);
   if(B.pt)B.pt.push(B.p.length/3,pos.count,m.elements[12],m.elements[13],m.elements[14],BW);   // a body's parts, for bodyRig
-  for(let i=0;i<pos.count;i++){
-    v.fromBufferAttribute(pos,i).applyMatrix4(m);B.p.push(v.x+OFX,v.y+OFY,v.z+OFZ);if(grow)mpGrow(P,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ);
-    const ly=v.y;
-    v.fromBufferAttribute(nor,i).applyMatrix3(nm).normalize();B.n.push(v.x,v.y,v.z);
-    if(k){const o=i*3;B.c.push(Math.min(1,_col.r*k[o]),Math.min(1,_col.g*k[o+1]),Math.min(1,_col.b*k[o+2]))}else B.c.push(_col.r,_col.g,_col.b);
-    if(B.a)B.a.push(side?LAY+side[i/3|0]:LAY,Math.abs(v.y)>.5?9:ly,COVER);
+  // written out in plain numbers (the same sums three.js does for a point and for a direction): start-up comes through here for every corner of the island
+  const cr=_col.r,cg=_col.g,cb=_col.b;
+  if(B.p instanceof Nums){bagPacked(B,pa,na,n,e,nm,cr,cg,cb,k,side);if(grow&&n)mpGrow(P,BB6[0],BB6[1],BB6[2],BB6[3],BB6[4],BB6[5]);return}
+  for(let i=0;i<n;i++){
+    const o=i*3,x=pa[o],y=pa[o+1],z=pa[o+2],w=1/(e[3]*x+e[7]*y+e[11]*z+e[15]),ly=(e[1]*x+e[5]*y+e[9]*z+e[13])*w,X=(e[0]*x+e[4]*y+e[8]*z+e[12])*w+OFX,Y=ly+OFY,Z=(e[2]*x+e[6]*y+e[10]*z+e[14])*w+OFZ;
+    B.p.push(X,Y,Z);if(grow)mpGrow(P,X,Y,Z,X,Y,Z);
+    const u=na[o],v=na[o+1],q=na[o+2],nx=nm[0]*u+nm[3]*v+nm[6]*q,ny=nm[1]*u+nm[4]*v+nm[7]*q,nz=nm[2]*u+nm[5]*v+nm[8]*q,l=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1),sy=ny*l;B.n.push(nx*l,sy,nz*l);
+    if(k)B.c.push(Math.min(1,cr*k[o]),Math.min(1,cg*k[o+1]),Math.min(1,cb*k[o+2]));else B.c.push(cr,cg,cb);
+    if(B.a)B.a.push(side?LAY+side[i/3|0]:LAY,Math.abs(sy)>.5?9:ly,COVER);
   }
+}
+// The same for one of the island's chunks, which keep their numbers packed. BB6: how far the shape reached, low x y z then high.
+const BB6=new Float64Array(6);
+function bagPacked(B,pa,na,n,e,nm,cr,cg,cb,k,side){
+  const at=B.p.room(n*3);B.n.room(n*3);B.c.room(n*3);B.a.room(n*3);const VP=B.p.v,VN=B.n.v,VC=B.c.v,VA=B.a.v,lay=LAY,cov=COVER,ox=OFX,oy=OFY,oz=OFZ;
+  const e0=e[0],e1=e[1],e2=e[2],e3=e[3],e4=e[4],e5=e[5],e6=e[6],e7=e[7],e8=e[8],e9=e[9],e10=e[10],e11=e[11],e12=e[12],e13=e[13],e14=e[14],e15=e[15],m0=nm[0],m1=nm[1],m2=nm[2],m3=nm[3],m4=nm[4],m5=nm[5],m6=nm[6],m7=nm[7],m8=nm[8];
+  let ax=1/0,ay=1/0,az=1/0,bx=-1/0,by=-1/0,bz=-1/0;
+  for(let i=0;i<n;i++){
+    const o=i*3,t=at+o,x=pa[o],y=pa[o+1],z=pa[o+2],w=1/(e3*x+e7*y+e11*z+e15),ly=(e1*x+e5*y+e9*z+e13)*w,X=(e0*x+e4*y+e8*z+e12)*w+ox,Y=ly+oy,Z=(e2*x+e6*y+e10*z+e14)*w+oz;
+    VP[t]=X;VP[t+1]=Y;VP[t+2]=Z;if(X<ax)ax=X;if(X>bx)bx=X;if(Y<ay)ay=Y;if(Y>by)by=Y;if(Z<az)az=Z;if(Z>bz)bz=Z;
+    const u=na[o],v=na[o+1],q=na[o+2],nx=m0*u+m3*v+m6*q,ny=m1*u+m4*v+m7*q,nz=m2*u+m5*v+m8*q,l=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1),sy=ny*l;VN[t]=nx*l;VN[t+1]=sy;VN[t+2]=nz*l;
+    if(k){VC[t]=Math.min(1,cr*k[o]);VC[t+1]=Math.min(1,cg*k[o+1]);VC[t+2]=Math.min(1,cb*k[o+2])}else{VC[t]=cr;VC[t+1]=cg;VC[t+2]=cb}
+    VA[t]=side?lay+side[i/3|0]:lay;VA[t+1]=Math.abs(sy)>.5?9:ly;VA[t+2]=cov;
+  }
+  BB6[0]=ax;BB6[1]=ay;BB6[2]=az;BB6[3]=bx;BB6[4]=by;BB6[5]=bz;
 }
 /* Dressing a body. Outfits are written as boxes at rough places (R, L and X in OUTFITS); on a body each piece gets a shape by what it is
    for (pieceKind: a belt, a coat skirt, a cap, a brim, a helmet, a beard) and is remembered as something others can lie on (HOSTS). A thin
@@ -1145,7 +1182,7 @@ function bagPiece(B,k,cx,cy,cz,sx,sy,sz,hex,ry,shade){const on=onBody(B,cx,cy,cz
   if(Math.min(sx,sy,sz)<=.06&&k===KD.small&&sy>.06&&lieOn(B,st,cx,cy,cz,sx*1.22,sy*1.22,sz*1.22))return;
   if(Math.min(sx,sy,sz)>.07)hostAdd(k,cx,cy,cz,sx,sy,sz)}
 function torsoOf(B,hex){_q.set(0,0,0,1);_m4.compose(_p.set(0,1.22,0),_q,_s.set(.7*1.12,.72*1.12,.42*1.12));bagAdd(B,SHP.torso(2,2,1),_m4,hex);hostAdd(KD.torso,0,1.22,0,.7,.72,.42)}
-function bagGeo(B){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));if(B.a)g.setAttribute('dzA',new THREE.Float32BufferAttribute(B.a,3));g.computeBoundingSphere();g.computeBoundingBox();return g}
+function bagGeo(B){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(numsOf(B.p),3));g.setAttribute('normal',new THREE.Float32BufferAttribute(numsOf(B.n),3));g.setAttribute('color',new THREE.Float32BufferAttribute(numsOf(B.c),3));if(B.a)g.setAttribute('dzA',new THREE.Float32BufferAttribute(numsOf(B.a),3));g.computeBoundingSphere();g.computeBoundingBox();return g}
 
 /* ---------- the land: one height function that everything uses ---------- */
 // Gullrock Isle is a grid of heights, one every TS metres, reaching TM metres past the 240 m square on every side (the sea
@@ -1266,7 +1303,7 @@ designLand();
 
 /* ---------- the static island: merged geometry in chunks, solid boxes in a spatial hash ---------- */
 const CH=4,CHS=MAP/CH;
-const chunks=[];for(let i=0;i<CH*CH;i++){const B=Bag();B.a=[];chunks.push(B)}
+const chunks=[];for(let i=0;i<CH*CH;i++)chunks.push({p:new Nums(),n:new Nums(),c:new Nums(),a:new Nums()})
 // ---- breakable map pieces ----
 // Most of the island can be shot apart. Each breakable thing (a 4 m cell of a building's wall with its trim and parapet,
 // a 4 x 4 m cell of a floor or roof, a partition, a tree, a rock, a car, a crate, a fence section, a railing…) is a piece:
@@ -1957,31 +1994,41 @@ function segDist(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz;let t=L?
 // than a soft gradient; it softens with distance so it doesn't shimmer. Paving joints are drawn by the shader on the
 // 4 m grid. Pretty adds the 47 m read, a second, finer layer of detail and strata on the cliffs; Fast reads two textures a pixel and takes its
 // broad variation from a value stored at each corner of the ground instead.
-function pnoise(x,y,px,py,sd){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),i0=((i%px)+px)%px,i1=(i0+1)%px,j0=((j%py)+py)%py,j1=(j0+1)%py,
-  a=lhash(i0,j0,sd),b=lhash(i1,j0,sd),c=lhash(i0,j1,sd),d=lhash(i1,j1,sd);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+// (the pictures ask for this millions of times while the game loads, so each grid's corner values are worked out once, see latOf)
+function pnoise(x,y,px,py,sd){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),i0=((i%px)+px)%px,i1=i0+1===px?0:i0+1,j0=((j%py)+py)%py,j1=j0+1===py?0:j0+1,
+  t=latOf(px,py,sd),J0=j0*px,J1=j1*px,a=t[J0+i0],b=t[J0+i1],c=t[J1+i0],d=t[J1+i1];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 function landDetail(N){
   const out=new Uint8Array(N*N*4),f=new Float32Array(N*N),rnd=mulberry(77123),S=N/512;
   const W=(x,y)=>(((y%N)+N)%N)*N+(((x%N)+N)%N);
   const store=(ch,gain)=>{for(let i=0;i<N*N;i++){const v=128+f[i]*gain;out[i*4+ch]=v<0?0:v>255?255:v}};
-  const fill=fn=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)f[y*N+x]=fn(x/N,y/N)};
+  // Each picture starts as a few layers added up: noise() is pnoise over the whole picture (the same sums), with what a
+  // column, a row and a grid square share worked out once instead of at every pixel; speck() is a random speckle.
+  const sum=new Float64Array(N*N),X0=new Int32Array(N),X1=new Int32Array(N),U=new Float64Array(N);
+  const noise=(px,py,sd,w)=>{const t=latOf(px,py,sd);
+    for(let x=0;x<N;x++){const q=x/N*px,i=Math.floor(q),q1=q-i;U[x]=q1*q1*(3-2*q1);X0[x]=i;X1[x]=i+1===px?0:i+1}
+    for(let y=0,k=0;y<N;y++){const q=y/N*py,j=Math.floor(q),q1=q-j,v=q1*q1*(3-2*q1),J0=j*px,J1=(j+1===py?0:j+1)*px;
+      for(let x=0;x<N;){const i=X0[x],a=t[J0+i],b=t[J0+X1[x]],c=t[J1+i],d=t[J1+X1[x]],ba=b-a,ca=(c-a)*v,m=a-b-c+d;
+        for(;x<N&&X0[x]===i;x++,k++){const u=U[x];sum[k]+=(a+ba*u+ca+m*u*v-.5)*w}}}};
+  const speck=w=>{for(let i=0;i<N*N;i++)sum[i]+=(rnd()-.5)*w};
+  const fill=()=>{for(let i=0;i<N*N;i++){f[i]=sum[i];sum[i]=0}};
   // grass: soft blotches, then thousands of short blades, light and dark
-  fill((u,v)=>(pnoise(u*6,v*6,6,6,21)-.5)*.42+(pnoise(u*14,v*14,14,14,22)-.5)*.3+(pnoise(u*40,v*40,40,40,23)-.5)*.24);
+  noise(6,6,21,.42);noise(14,14,22,.3);noise(40,40,23,.24);fill();
   for(let k=0,n=N*N/26;k<n;k++){const x0=rnd()*N,y0=rnd()*N,len=(3+rnd()*7)*S,an=rnd()*6.283,val=(rnd()<.5?-1:1)*(.1+rnd()*.3),sx=Math.sin(an),cy=Math.cos(an);
     for(let t=0;t<len;t++)f[W(Math.round(x0+sx*t),Math.round(y0-cy*t))]+=val*(1-t/len*.6)}
   store(0,150);
   // grain: speckle, small stones with a dark rim
-  fill((u,v)=>(rnd()-.5)*.5+(pnoise(u*26,v*26,26,26,31)-.5)*.5+(pnoise(u*5,v*5,5,5,32)-.5)*.3);
+  speck(.5);noise(26,26,31,.5);noise(5,5,32,.3);fill();
   // (two in five of them drawn, fainter and with a softer rim: at 300 the even sprinkle read as polka dots on dirt; the
   // same numbers are drawn either way, so the rest of the texture is unchanged)
   for(let k=0;k<300;k++){const x0=rnd()*N|0,y0=rnd()*N|0,r=(1.6+rnd()*4)*S,lt=.25+rnd()*.35;if(k%5>1)continue;
     for(let y=-Math.ceil(r)-1;y<=r+1;y++)for(let x=-Math.ceil(r)-1;x<=r+1;x++){const d=Math.sqrt(x*x+y*y);if(d<r)f[W(x0+x,y0+y)]+=(lt*.5-(d/r)*.1+(y/r)*-.08-f[W(x0+x,y0+y)])*.6;else if(d<r+1.2)f[W(x0+x,y0+y)]-=.12}}
   store(1,170);
   // rock: layers along one way, a few cracks across them
-  fill((u,v)=>(pnoise(u*3,v*22,3,22,41)-.5)*.9+(pnoise(u*9,v*46,9,46,42)-.5)*.5+(pnoise(u*30,v*30,30,30,43)-.5)*.3+(rnd()-.5)*.12);
+  noise(3,22,41,.9);noise(9,46,42,.5);noise(30,30,43,.3);speck(.12);fill();
   for(let k=0;k<26;k++){let x=rnd()*N,y=rnd()*N;const len=(30+rnd()*90)*S;for(let t=0;t<len;t++){x+=(rnd()-.5)*1.6;y+=1;f[W(Math.round(x),Math.round(y))]-=.5;f[W(Math.round(x)+1,Math.round(y))]-=.2}}
   store(2,150);
   // concrete: fine speckle, soft stains, hairline cracks
-  fill((u,v)=>(rnd()-.5)*.26+(pnoise(u*9,v*9,9,9,51)-.5)*.34+(pnoise(u*3,v*3,3,3,52)-.5)*.2);
+  speck(.26);noise(9,9,51,.34);noise(3,3,52,.2);fill();
   for(let k=0;k<10;k++){let x=rnd()*N,y=rnd()*N,an=rnd()*6.283;const len=(40+rnd()*120)*S;for(let t=0;t<len;t++){an+=(rnd()-.5)*.5;x+=Math.cos(an);y+=Math.sin(an);f[W(Math.round(x),Math.round(y))]-=.45}}
   store(3,170);
   const t=new THREE.DataTexture(out,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
@@ -2092,13 +2139,13 @@ function waterGeo(x0,z0,x1,z1,cell,level,far,deep){
 let groundMesh=null,seaMesh=null,lakeMesh=null,staticMeshes=[],cloudMesh=null,GMAT=null;
 function landGeo(){
   const n=TN,pos=new Float32Array(n*n*3),nor=new Float32Array(n*n*3),col=new Float32Array(n*n*3),mac=new Float32Array(n*n),idx=new Uint16Array((n-1)*(n-1)*6);
-  const H_=(i,j)=>TH[(j<0?0:j>n-1?n-1:j)*n+(i<0?0:i>n-1?n-1:i)];
+  const H_=(i,j)=>TH[(j<0?0:j>n-1?n-1:j)*n+(i<0?0:i>n-1?n-1:i)],RO=LAND_RING.map(([a,b])=>b*n+a);   // RO: the ring as steps through TH, for corners away from the edge
   const sl=Math.hypot(SUN_V[0],SUN_V[2]),sx=SUN_V[0]/sl,sz=SUN_V[2]/sl,sy=SUN_V[1]/sl;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=j*n+i,x=i*TS-TM,z=j*TS-TM,h=TH[o];
     pos[o*3]=x;pos[o*3+1]=h;pos[o*3+2]=z;
     const hx=(H_(i+1,j)-H_(i-1,j))/(2*TS),hz=(H_(i,j+1)-H_(i,j-1))/(2*TS),l=Math.sqrt(hx*hx+hz*hz+1);nor[o*3]=-hx/l;nor[o*3+1]=1/l;nor[o*3+2]=-hz/l;
     // hollows: how far this corner is below the average of the land 4 m and 8 m around it
-    let av=0;for(const [a,b] of LAND_RING)av+=H_(i+a,j+b);av/=LAND_RING.length;
+    let av=0;if(i>3&&j>3&&i<n-4&&j<n-4)for(let k=0;k<RO.length;k++)av+=TH[o+RO[k]];else for(const [a,b] of LAND_RING)av+=H_(i+a,j+b);av/=LAND_RING.length;
     const ao=clamp(1-(av-h)*.09,.64,1.06);
     // sun: walk toward it; the nearer the land comes to the ray, the deeper the shade
     let lit=1;for(let k=1;k<=22&&lit>0;k++){const d=k*2.2,c=(h+.5+d*sy-terrainH(x+sx*d,z+sz*d))/d;if(c<lit*.22)lit=Math.max(0,c/.22)}
@@ -2210,25 +2257,26 @@ skyDome.material.onBeforeCompile=sh=>{sh.uniforms.sSun={value:SUN_V_N()};sh.unif
 function SUN_V_N(){return new THREE.Vector3(SUN_V[0],SUN_V[1],SUN_V[2]).normalize()}
 // The dome's sums in script, for the plain look's baked sky (clouds still, and no small bright sun disc, which corners
 // this far apart can't draw; the sun's warm halo is there). out: [r,g,b]
-let skyTexD=null;
-function skySample(dx,dy,dz,out){
-  if(!skyTexD){const c=detailTex.image;skyTexD=c.getContext('2d').getImageData(0,0,c.width,c.height).data}
+// skySampler() readies what every direction shares and gives back the function that colours one of them
+function skySampler(){
   const N=detailTex.image.width,G=(u,v)=>{u=(u%1+1)%1*N-.5;v=(1-(v%1+1)%1)*N-.5;const i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j,
-    at=(a,b)=>skyTexD[((((b%N)+N)%N)*N+(((a%N)+N)%N))*4+1]/255;
+    at=(a,b)=>detailPx[((((b%N)+N)%N)*N+(((a%N)+N)%N))*4+1]/255;
     return at(i,j)*(1-fu)*(1-fv)+at(i+1,j)*fu*(1-fv)+at(i,j+1)*(1-fu)*fv+at(i+1,j+1)*fu*fv};
-  const S=SUN_V_N(),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},mx=(c,d,k)=>{c[0]+=(d[0]-c[0])*k;c[1]+=(d[1]-c[1])*k;c[2]+=(d[2]-c[2])*k};
-  const y=dy,h=Math.max(y,0),s=Math.max(dx*S.x+dy*S.y+dz*S.z,0),s4=s**4;
-  const c=[.69,.86,.94];mx(c,[.45,.71,.93],ss(0,.16,h));mx(c,[.17,.43,.82],ss(.1,.8,h));mx(c,[.87,.95,.98],(1-ss(0,.07,Math.abs(y)))*.55);
-  mx(c,[1,.95,.84],s4*(1-ss(0,.45,h))*.45);const g=s**24*.22;c[0]+=g;c[1]+=g*.9;c[2]+=g*.7;
-  const px=dx/(dy+.25),pz=dz/(dy+.25),cn=G(px*.17,pz*.17)*.66+G(px*.5+.31,pz*.5+.17)*.34,ck=ss(.53,.68,cn)*ss(.06,.3,y);   // (softer edges than the Pretty clouds: corners can't draw a crisp edge)
-  const w=Math.min(1,ss(.57,.72,cn)*.8+s*s*s*.3);mx(c,[.78+.22*w,.85+.15*w,.94+.04*w],ck*.92);
-  const sk=new THREE.Color(SKY);mx(c,[sk.r,sk.g,sk.b],1-ss(-.02,0,y));
-  out[0]=c[0];out[1]=c[1];out[2]=c[2];return out;
+  const S=SUN_V_N(),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},mx=(c,d,k)=>{c[0]+=(d[0]-c[0])*k;c[1]+=(d[1]-c[1])*k;c[2]+=(d[2]-c[2])*k},sk=new THREE.Color(SKY);
+  return(dx,dy,dz,out)=>{
+    const y=dy,h=Math.max(y,0),s=Math.max(dx*S.x+dy*S.y+dz*S.z,0),s4=s**4;
+    const c=[.69,.86,.94];mx(c,[.45,.71,.93],ss(0,.16,h));mx(c,[.17,.43,.82],ss(.1,.8,h));mx(c,[.87,.95,.98],(1-ss(0,.07,Math.abs(y)))*.55);
+    mx(c,[1,.95,.84],s4*(1-ss(0,.45,h))*.45);const g=s**24*.22;c[0]+=g;c[1]+=g*.9;c[2]+=g*.7;
+    const px=dx/(dy+.25),pz=dz/(dy+.25),cn=G(px*.17,pz*.17)*.66+G(px*.5+.31,pz*.5+.17)*.34,ck=ss(.53,.68,cn)*ss(.06,.3,y);   // (softer edges than the Pretty clouds: corners can't draw a crisp edge)
+    const w=Math.min(1,ss(.57,.72,cn)*.8+s*s*s*.3);mx(c,[.78+.22*w,.85+.15*w,.94+.04*w],ck*.92);
+    mx(c,[sk.r,sk.g,sk.b],1-ss(-.02,0,y));
+    out[0]=c[0];out[1]=c[1];out[2]=c[2];return out;
+  };
 }
 // the baked dome: 160 corners round, rings closer together near the horizon where the colour changes fastest
 function skyLoGeo(){
   const R=690,NA=160,el=[-12,-3,-1,0,.6,1.4,2.4,3.6,5];for(let e=6.5;e<=60;e+=1.8)el.push(e);for(const e of [65,72,80,90])el.push(e);
-  const pos=[],col=[],idx=[],o=[0,0,0];
+  const pos=[],col=[],idx=[],o=[0,0,0],skySample=skySampler();
   for(let j=0;j<el.length;j++){const a=el[j]*Math.PI/180,cy=Math.sin(a),cr=Math.cos(a);
     for(let i=0;i<=NA;i++){const b=i/NA*Math.PI*2,x=Math.cos(b)*cr,z=Math.sin(b)*cr;pos.push(x*R,cy*R,z*R);skySample(x,cy,z,o);col.push(o[0],o[1],o[2])}}
   for(let j=0;j<el.length-1;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i,b=a+NA+1;idx.push(a,a+1,b,a+1,b+1,b)}
@@ -3366,18 +3414,21 @@ const GUN_GEO=(()=>{const o={},TIP=0xff8a3a,DK=0x2a2d34,K=0x1b1d22,M=0x5a606b,L=
 const GUN_MID={};for(const k of WIDS){const b=GUN_GEO[k].boundingBox;GUN_MID[k]=new THREE.Matrix4().makeTranslation(0,-(b.min.y+b.max.y)/2,-(b.min.z+b.max.z)/2)}   // floor loot turns about the middle of the model
 const RTAG={pi:[.145,-.2,.112,.117,.04],hc:[.16,-.21,.084,.104,.04],sm:[.155,.115,.122,.157,.05],ds:[.155,.105,.127,.162,.05],sg:[.14,.135,.132,.177,.05],
   as:[.16,.115,.147,.202,.05],ar:[.155,.135,.117,.162,.05],hr:[.15,.135,.122,.172,.05],sr:[.145,.125,.107,.142,.05],ss:[.145,.1,.102,.132,.05]};
-// ---- Icons. Every weapon, the crowbar, the two kinds of heal and the three build pieces are drawn once, when the page loads, from
-// the same geometry the game uses (so an icon can't drift from its model), side on with a little turn, onto a small transparent
-// picture: ICONS[key] is a data URL, used by the hotbar. 18 tiny renders, a few milliseconds.
-const ICONS={};
+// ---- Icons. Every weapon, the crowbar, the two kinds of heal and the three build pieces are drawn once from the same geometry the
+// game uses (so an icon can't drift from its model), side on with a little turn, onto a small transparent picture: ICONS[key] is a
+// data URL, used by the hotbar. Read it through iconUrl(key), which draws one that isn't there yet. The rest are drawn one at a time
+// while the menu is up (iconsRest, started at the end): all 18 at once held the page still for 150 ms before the menu came up.
+const ICONS={},iconJobs=new Map();let iconEnd=null;
+function iconUrl(k){const f=iconJobs.get(k);if(f){iconJobs.delete(k);try{f()}catch(e){}if(!iconJobs.size&&iconEnd){iconEnd();iconEnd=null}}return ICONS[k]}
+function iconsRest(){const k=iconJobs.keys().next();if(k.done)return;iconUrl(k.value);setTimeout(iconsRest,40)}
 (function makeIcons(){
   try{
     const W=192,HH=96,rt=new THREE.WebGLRenderTarget(W,HH),sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,.5,-.5,.1,40);
     sc.add(new THREE.HemisphereLight(0xffffff,0x9aa0aa,1));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(4,6,-3);sc.add(dl);
     const mat=new THREE.MeshLambertMaterial({vertexColors:true}),buf=new Uint8Array(W*HH*4),cv=document.createElement('canvas');cv.width=W;cv.height=HH;
-    const g=cv.getContext('2d'),img=g.createImageData(W,HH),bb=new THREE.Box3(),oc=new THREE.Color(),oa=renderer.getClearAlpha();renderer.getClearColor(oc);
-    renderer.setClearColor(0x000000,0);
-    const shot=(key,geo,m,ry,rx,rz)=>{
+    const g=cv.getContext('2d'),img=g.createImageData(W,HH),bb=new THREE.Box3(),oc=new THREE.Color();
+    const draw=(key,geo,m,ry,rx,rz)=>{
+      const oa=renderer.getClearAlpha(),ot=renderer.getRenderTarget();renderer.getClearColor(oc);renderer.setClearColor(0x000000,0);
       const mesh=new THREE.Mesh(geo,m||mat);mesh.rotation.set(rx||0,ry||0,rz||0,'YXZ');sc.add(mesh);mesh.updateMatrixWorld(true);
       // the box of the turned model, from its own points
       bb.makeEmpty();const ps=geo.attributes.position,v=new V3();for(let i=0;i<ps.count;i++)bb.expandByPoint(v.fromBufferAttribute(ps,i).applyMatrix4(mesh.matrixWorld));
@@ -3386,10 +3437,12 @@ const ICONS={};
       renderer.setRenderTarget(rt);renderer.clear();renderer.render(sc,cam);renderer.readRenderTargetPixels(rt,0,0,W,HH,buf);
       for(let y=0;y<HH;y++)img.data.set(buf.subarray((HH-1-y)*W*4,(HH-y)*W*4),y*W*4);
       g.putImageData(img,0,0);ICONS[key]=cv.toDataURL('image/png');sc.remove(mesh);
+      renderer.setRenderTarget(ot);renderer.setClearColor(oc,oa);
     };
+    const shot=(key,...a)=>iconJobs.set(key,()=>draw(key,...a));
     for(const k in GUN_GEO)shot(k,GUN_GEO[k],null,k==='hp'||k==='sh'?-.9:-.32,0,k==='cb'?.5:0);
     shot('wall',geoPWall,plyMat,-.95,0,0);shot('floor',geoPFloor,plyMat,-.7,0,.5);shot('ramp',geoPRamp,plyMat,-Math.PI/2+.5,-Math.PI/4,0);
-    renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);rt.dispose();mat.dispose();
+    iconEnd=()=>{rt.dispose();mat.dispose()};
   }catch(e){}   // no icons is not worth a broken page: the hotbar falls back to names only
 })();
 // The glider, held by its two handles: its origin is between the handles, which are where the hands are while gliding
@@ -7016,8 +7069,8 @@ const TL_ITEMS=[...WIDS,'bd','mk','sf','sj',''];
 function openTools(){if(GM!=='cr'||!inMatch||state!=='playing'||lobbyShown)return;if(paused){paused=false;$('pause').hidden=true}toolsOpen=true;clearInput();renderTools();$('tools').hidden=false;if(document.pointerLockElement)document.exitPointerLock()}
 function closeTools(quiet){if(!toolsOpen)return;toolsOpen=false;$('tools').hidden=true;if(!quiet)requestLock(true)}
 const iconKey=t=>WEAP[t]?t:HEALS[t]?(HEALS[t].sh?'sh':'hp'):'';
-function tlButton(t,extra){const b=document.createElement('button');b.type='button';b.className='tl-item';const ik=iconKey(t);
-  b.innerHTML=`<i style="${ik&&ICONS[ik]?'background-image:url('+ICONS[ik]+')':''}"></i>${extra||''}<span>${t?esc(WEAP[t]?WEAP[t].short:HEALS[t].short):'Empty'}</span>`;return b}
+function tlButton(t,extra){const b=document.createElement('button');b.type='button';b.className='tl-item';const ik=iconKey(t),iu=ik&&iconUrl(ik);
+  b.innerHTML=`<i style="${iu?'background-image:url('+iu+')':''}"></i>${extra||''}<span>${t?esc(WEAP[t]?WEAP[t].short:HEALS[t].short):'Empty'}</span>`;return b}
 function renderTools(){
   if(!toolsOpen)return;
   const sl=$('tlSlots');sl.innerHTML='';crLoad.forEach((t,i)=>{const b=tlButton(t,`<b>${i+1}</b>`);b.setAttribute('aria-pressed',String(i===tlSlot));b.addEventListener('click',()=>{tlSlot=i;renderTools()});sl.appendChild(b)});
@@ -7312,7 +7365,7 @@ const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%6
 const tagEls=[];
 function tagEl(i){while(tagEls.length<=i){const d=document.createElement('div');d.className='ntag';d.hidden=true;hud.tags.appendChild(d);tagEls.push(d)}return tagEls[i]}
 // the picture in a hotbar slot: only set when it changes (the pictures are long data URLs)
-function slotIcon(el,k){if(el._ik===k)return;el._ik=k;el.querySelector('.ic').style.backgroundImage=k&&ICONS[k]?'url('+ICONS[k]+')':'none'}
+function slotIcon(el,k){if(el._ik===k)return;el._ik=k;const u=k&&iconUrl(k);el.querySelector('.ic').style.backgroundImage=u?'url('+u+')':'none'}
 function slotLabel(s){if(!s)return[touchUI?'–':T('Empty'),''];const d=WEAP[s.t]||HEALS[s.t];return[T(WEAP[s.t]?d.name:touchUI?d.short:d.name.replace('Shield ','Sh. ')),WEAP[s.t]?s.n+'':'×'+s.n]}
 // a weapon's whole name if it fits its slot, else just its type (so the slot always says what kind of gun it is)
 function fitSlotName(el,it){if(it&&WEAP[it.t]&&el.scrollWidth>el.clientWidth+.5){const sh=WEAP[it.t].short;el.textContent=T(sh);
@@ -8783,6 +8836,7 @@ setSens(sens);
 })();
 // The minimap's island picture takes ~30 ms to draw: do it while the menu is up, not on the first frame of a match.
 setTimeout(()=>{if(!mapBg)buildMapBg()},400);
+setTimeout(iconsRest,600);   // the item pictures nobody has asked for yet, one at a time
 
 // Test hook for automated browser tests only (navigator.webdriver is set by Playwright and similar tools).
 if(navigator.webdriver)window.__dz={rampMeets,cheerTarget,cheerT,cheerC,get gotMe(){return gotMe},get confIM(){return confIM},get state(){return state},get online(){return online},get MS(){return MS},set MS(v){MS=v},get curMatch(){return curMatch},get roster(){return roster},get inMatch(){return inMatch},
