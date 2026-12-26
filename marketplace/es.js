@@ -162,7 +162,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "Finish setting up payouts": "Termina de configurar los cobros",
   "Set up payouts": "Configurar los cobros",
   "Continue with Stripe": "Continuar con Stripe",
-  "Before you can agree a price, tell Stripe where to send your money (a bank account or debit card). It takes a few minutes, and this site never sees those details.": "Antes de acordar un precio, dile a Stripe adónde enviar tu dinero (una cuenta bancaria o tarjeta de débito). Toma unos minutos, y este sitio nunca ve esos datos.",
+  "Before you can agree a price, tell Stripe where to send your money (a US bank account or debit card, since sellers have to be in the United States). It takes a few minutes, and this site never sees those details.": "Antes de acordar un precio, dile a Stripe adónde enviar tu dinero (una cuenta bancaria o tarjeta de débito de EE. UU., porque quien vende tiene que estar en Estados Unidos). Toma unos minutos, y este sitio nunca ve esos datos.",
 
   // Refunds and disputes
   "{p} was refunded to your card. It can take up to 10 days to show up.": "Se reembolsaron {p} a tu tarjeta. Pueden tardar hasta 10 días en aparecer.",

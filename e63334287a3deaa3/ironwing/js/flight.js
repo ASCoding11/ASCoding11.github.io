@@ -382,6 +382,7 @@
   }
 
   // ---------------------------------------------------------------- ground, decks and crashes
+  const NOSE = 16 * deg;      // a second: how quickly the nose comes down onto its wheel after touchdown
   function contact(dt, c) {
     const decks = IW.units.decks(), x = P.pos.x, z = P.pos.z;
     let deck = null, surf = -1e9;
@@ -431,7 +432,7 @@
     // sit level on the wheels: wings flat, nose between level and a rotation attitude
     const p = Math.asin(IW.clamp(fwd.y, -1, 1));
     const maxP = P.speed > F.rotateSpeed ? 14 * deg : 0;
-    if (p < -1 * deg || p > maxP) { const want = IW.clamp(p, -1 * deg, maxP); const yaw = Math.atan2(fwd.x, fwd.z); const roll = bankAngle(); P.q.setFromEuler(new THREE.Euler(-want, yaw, roll * 0.5, 'YXZ')); P.w.p = 0; }
+    if (p < -1 * deg || p > maxP) { const want = p > maxP ? Math.max(maxP, p - NOSE * dt) : -1 * deg; const yaw = Math.atan2(fwd.x, fwd.z); const roll = bankAngle(); P.q.setFromEuler(new THREE.Euler(-want, yaw, roll * Math.exp(-9 * dt), 'YXZ')); P.w.p = 0; }      // (the nose comes down as the speed goes, and the wings settle: both used to be flat from one frame to the next)
     // stopped on the deck: refuel, rearm and repair
     if (P.landed && Math.abs(along) < 1.2 && P.throttle < 0.05) startRearm(deck);
   }
@@ -566,13 +567,14 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push(new V3(l0.x, l0.y, l0.z).multiplyScalar(u * u * u).addScaledVector(c1, 3 * u * u * t).addScaledVector(c2, 3 * u * t * t).addScaledVector(F0, t * t * t)); }
     for (let i = 1; i <= 30; i++) pts.push(F0.clone().lerp(Tz, i / 30));
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
+    const tan = pts.map((q, i) => pts[Math.min(i + 1, pts.length - 1)].clone().sub(pts[Math.max(i - 1, 0)]).normalize());      // where the path points at each of them
+    path = { d, pts, len, tan, s: 0, t: 0, q0: P.q.clone(), turn: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: null };
     P.state = 'autoland'; P.gearWant = 1; P.flapsWant = 1; P.autolanded = true;
     IW.hud.toast('Auto-land: on approach'); IW.emit('autoland'); return true;
   }
   function endAutoland() {
     cutFade(0); landHold = -99; P.state = 'fly'; P.autolanded = false; P.gearWant = I.pressed('gear') ? 0 : 1; P.flapsWant = 0.5; P.flapsIn = !P.gearWant; P.throttle = Math.max(P.throttle, 0.8);
-    IW.camera.reset(); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
+    IW.camera.reset(true); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
   }
   function autolandStep(dt) {
     const A = path, d = A.d, L = A.len[A.len.length - 1];
@@ -586,13 +588,14 @@
     const far = L - A.s > 2400; A.v = IW.damp(A.v, far ? 105 : T.autoland.speed - (A.s > L - 1700 ? 8 : 0), far ? 0.5 : 0.35, dt); A.s = Math.min(L, A.s + A.v * dt);
     let i = 1; while (i < A.len.length - 1 && A.len[i] < A.s) i++;
     const t = (A.s - A.len[i - 1]) / Math.max(0.01, A.len[i] - A.len[i - 1]);
-    const lp = A.pts[i - 1].clone().lerp(A.pts[i], t), tang = A.pts[i].clone().sub(A.pts[i - 1]).normalize();
+    const lp = A.pts[i - 1].clone().lerp(A.pts[i], t), tang = A.tan[i - 1].clone().lerp(A.tan[i], t).normalize();      // (the direction of the straight piece it is on changed all at once at every joint, and a wing dipped 34 degrees for one frame)
     P.pos.copy(d.toWorld(lp.x, lp.y, lp.z));
     const wt = d.dirToWorld(tang);
     P.vel.copy(wt).multiplyScalar(A.v).add(d.vel);
-    const yaw = Math.atan2(wt.x, wt.z), dy = IW.wrapPi(yaw - A.yaw) / dt; A.yaw = yaw;
-    const bank = IW.clamp(Math.atan(dy * A.v / T.g), -0.6, 0.6), pit = Math.asin(IW.clamp(wt.y, -1, 1)) + 4 * deg;
+    const yaw = Math.atan2(wt.x, wt.z), dy = A.yaw === null || cut ? 0 : IW.wrapPi(yaw - A.yaw) / dt; A.yaw = yaw; A.turn = cut ? 0 : IW.damp(A.turn, dy, 4, dt);
+    const bank = IW.clamp(Math.atan(A.turn * A.v / T.g), -0.6, 0.6), pit = Math.asin(IW.clamp(wt.y, -1, 1)) + 4 * deg;
     P.q.setFromEuler(new THREE.Euler(-pit, yaw, -bank, 'YXZ'));
+    if (cut) A.q0 = null; else if (A.q0 && A.t < 1.2) { const k = A.t / 1.2; P.q.copy(A.q0.clone().slerp(P.q, k * k * (3 - 2 * k))); }      // from however you were flying into the approach
     P.throttle = far ? 0.8 : 0.45; P.rpm = IW.damp(P.rpm, P.throttle, 1.5, dt); P.speed = A.v;
     if (cut) { P.prev.copy(P.pos); P.prevQ.copy(P.q); P.render.copy(P.pos); P.renderQ.copy(P.q); P.trailSt = {}; IW.camera.reset(); }
     if (A.s >= L - 0.5) {
@@ -633,7 +636,11 @@
   // ---------------------------------------------------------------- camera
   const C = IW.camera = { aim: new V3(0, 0, 1), look: { yaw: 0, pitch: 0 }, fov: T.cam.fov, pos: new V3() };
   let cy = 0, cp = 0, freeLook = false, chaseQ = new Q();
-  C.reset = function () {
+  /* who points the view changes in flight: the mouse, the nose (auto-land, rearming, the stick), the wreck. The view swings from the one to the other in SWING seconds
+     instead of jumping. seen: who it was; null after a cut (a new place), where it does jump. */
+  const SWING = 0.7, was = new V3(), swing = new Q(), none = new Q(), tqS = new Q(); let seen = null, swung = 1, upK = 0;
+  C.reset = function (stay) {      // stay: the same place in the same flight, no cut
+    if (!stay) { seen = null; swung = 1; }
     mouseStick.x = mouseStick.y = 0; I.mdx = I.mdy = 0; freeLook = false;
     const f = P.fwd(); cy = Math.atan2(f.x, f.z); cp = Math.asin(IW.clamp(f.y, -1, 1)) + (P.grounded ? 4 * deg : 0);
     C.aim.set(Math.sin(cy) * Math.cos(cp), Math.sin(cp), Math.cos(cy) * Math.cos(cp)); handAim.copy(C.aim);
@@ -657,6 +664,7 @@
     const holding = IW.input.held('look') || freeLook;
     if (!holding) { C.look.yaw = IW.damp(C.look.yaw, 0, 5, dt); C.look.pitch = IW.damp(C.look.pitch, 0, 5, dt); }
     const aimMode = !IW.touch && IW.S.control !== 'direct' && P.state !== 'autoland' && P.state !== 'rearm' && P.alive;
+    const who = aimMode ? 'aim' : P.state === 'dead' ? 'dead' : 'nose'; if (who === 'nose' && seen === 'aim') chaseQ.copy(P.renderQ);      // (nobody kept it up while the mouse pointed the view: it was where the nose had been at the last take-off)
     let dir;
     const f = new V3(0, 0, 1).applyQuaternion(P.renderQ);
     if (aimMode) dir = C.aim.clone();
@@ -671,8 +679,14 @@
       const by = Math.atan2(dir.x, dir.z) + C.look.yaw, bp = IW.clamp(Math.asin(IW.clamp(dir.y, -1, 1)) + C.look.pitch, -1.5, 1.5);
       dir = new V3(Math.sin(by) * Math.cos(bp), Math.sin(bp), Math.cos(by) * Math.cos(bp));
     }
+    if (who === 'dead' && seen) dir.copy(was.lerp(dir, 1 - Math.exp(-4 * dt)).normalize());      // after the wreck, wherever it goes
+    else {
+      if (seen && who !== seen) { swing.setFromUnitVectors(dir, was); swung = 0; }
+      if (swung < 1) { swung = Math.min(1, swung + dt / SWING); dir.applyQuaternion(tqS.copy(none).slerp(swing, 1 - swung * swung * (3 - 2 * swung))); }
+    }
+    upK = seen ? IW.damp(upK, aimMode ? 0 : 0.25, 5, dt) : aimMode ? 0 : 0.25; seen = who; was.copy(dir);
     let upW = new V3(0, 1, 0);
-    if (!aimMode) upW.lerp(new V3(0, 1, 0).applyQuaternion(P.renderQ), 0.25).normalize();
+    if (upK > 1e-3) upW.lerp(new V3(0, 1, 0).applyQuaternion(P.renderQ), upK).normalize();
     const side = new V3().crossVectors(dir, upW).normalize(), camUp = new V3().crossVectors(side, dir).normalize();
     const far = IW.touch && (innerHeight > innerWidth ? T.cam.tall : T.cam.side) || [T.cam.dist, T.cam.up], dist = far[0] + Math.min(6, P.speed * 0.02);
     const want = R.clone().addScaledVector(dir, -dist).addScaledVector(camUp, far[1]);
