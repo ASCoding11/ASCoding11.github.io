@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.240', title: 'Dark Splash: lifelike swimmers', kind: 'feature',
+     cover: 'Real-looking swimmers', tags: ['Dark Splash'], items: [
+      'Swimmers now have lifelike faces, hands and bare feet under their caps and goggles.',
+      'Each team colour has its own face, and the lamps catch every teammate like before.',
+      'Your Locker outfits, hats, lights and charms all come along.']},
     {date: '2026-12-26', version: '2.239', title: 'Golf Tour: a real-looking golfer', kind: 'feature',
      cover: 'A lifelike golfer', tags: ['Golf Tour'], items: [
       'Your golfer is now a lifelike person, with a real face, hands and clothes.',

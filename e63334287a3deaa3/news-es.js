@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: lifelike swimmers": "Dark Splash: nadadores realistas",
+    "Real-looking swimmers": "Nadadores realistas",
+    "Dark Splash": "Dark Splash",
+    "Swimmers now have lifelike faces, hands and bare feet under their caps and goggles.": "Los nadadores tienen ahora cara, manos y pies descalzos realistas bajo el gorro y las gafas.",
+    "Each team colour has its own face, and the lamps catch every teammate like before.": "Cada color de equipo tiene su propia cara, y las lámparas iluminan a tus compañeros como antes.",
+    "Your Locker outfits, hats, lights and charms all come along.": "Tus trajes, sombreros, luces y amuletos del Vestuario siguen contigo.",
     "Golf Tour: a real-looking golfer": "Golf Tour: un golfista de aspecto real",
     "A lifelike golfer": "Un golfista muy real",
     "Golf Tour": "Golf Tour",
