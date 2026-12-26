@@ -281,6 +281,43 @@ export default {
       for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
     },
 
+    'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 734, -1.57); });
+      await t.run(600);
+      const stand = async x => {
+        await t.eval(x => { const P = SR.G.player; P.place(x, 3.2, 741, 0); SR.Cam.snap(0, -.1); }, x); await t.run(900);
+        return t.eval(() => { const P = SR.G.player, A = P.actor, v = new THREE.Vector3(); A.root.updateMatrixWorld(true);
+          return { pos: P.pos.y, cam: P.cpos.y, root: A.root.position.y, feet: ['foot_l', 'foot_r'].map(n => A.bones[n].getWorldPosition(v).y) }; });
+      };
+      const off = await stand(420), on = await stand(415.7), how = 'on ' + JSON.stringify(on) + ', off ' + JSON.stringify(off);
+      t.check(Math.abs(on.pos - off.pos) < .001 && Math.abs(on.cam - off.cam) < .005, 'you or the camera have moved: ' + how);
+      t.check(Math.abs(on.root - off.root - .13) < .01, 'you are sunk in the paving: ' + how);
+      for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i] - .13) < .03, 'your feet are not on it: ' + how);
+      // over the kerb a centimetre or two at a time, and down on to it from a metre up: never a jump, and never through
+      const r = await t.eval(() => { const P = SR.G.player, W = SR.W; let jump = 0, through = 0, last = null;
+        for (let x = 416.8; x > 415.6; x -= .02) { P.pos.x = P.pp.x = x; P.draw(1, 0); const y = P.actor.root.position.y; if (last !== null) jump = Math.max(jump, Math.abs(y - last)); last = y; }
+        last = null; for (let y = 4.4; y >= 3.2; y -= .02) { const d = y + W.rise(415.7, y, 741); through = Math.max(through, 3.33 - d); if (last !== null) jump = Math.max(jump, Math.abs(d - last)); last = d; }
+        return { jump: jump, through: through }; });
+      t.check(r.jump < .03 && r.through < .001, 'it pops or he goes through it: ' + JSON.stringify(r));
+      // the shot leaves from where it did, not from where the fist is now drawn
+      const shot = async x => {   // the middle one of a second's shots (the two fists take turns, and each moves as it fires)
+        await stand(x); await t.eval(() => { const C = SR.Combat; window.__sh = []; if (!C.__s) { C.__s = C.shoot; C.shoot = function (o) { window.__sh.push(o.p.y); return C.__s.apply(this, arguments); }; } });
+        await t.page.mouse.down(); await t.run(1500); await t.page.mouse.up(); return t.eval(() => window.__sh.sort((a, b) => a - b)[window.__sh.length >> 1] ?? null);
+      };
+      const s0 = await shot(420), s1 = await shot(415.7);
+      t.check(s0 !== null && s1 !== null && Math.abs(s0 - s1) < .07, 'the shot starts somewhere else: ' + s0 + ' and ' + s1);
+      // a man knocked flat on it: the lowest his hips, chest and head ever get, against the top of the paving
+      await t.eval(() => { const G = SR.G, m = G.foes.find(f => f.a && f.alive && f.wn !== undefined && !f.friend && f.pos.y < 4); window.__man = m; G.player.place(428, 3.2, 734, -1.57);
+        m.ghost = m.hush = m.o.hush = false; m.pos.set(415.7, 3.2, 735.5); m.pp.copy(m.pos); m.vel.set(0, 0, 0); m.speed = 0; m.path = null; });
+      await t.run(300);
+      await t.eval(() => { const m = window.__man; m.hurt(9999, { kind: 'punch', dir: new THREE.Vector3(0, 0, 1), from: new THREE.Vector3(415.7, 4, 734) }); });
+      let low = 9;
+      for (let i = 0; i < 12; i++) { await t.run(500); low = Math.min(low, await t.eval(() => { const a = window.__man.a, v = new THREE.Vector3(); a.root.updateMatrixWorld(true);
+        return Math.min(...[['pelvis', .12], ['spine_03', .13], ['Head', .1]].map(([n, r]) => { a.bones[n].getWorldPosition(v); return v.x > 415 && v.x < 416.3 ? v.y - r - 3.33 : 9; })); })); }
+      t.check(low > -.09 && low < .06, 'the fallen man is not lying on it: ' + low);
+    },
+
     'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
@@ -386,6 +423,9 @@ export default {
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
+    { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
+    { name: 'a fallen man sinks into the harbour paving', file: 'js/rag.js', find: 'return any ? q : p;', put: 'return p;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
+    { name: 'the shot leaves from the fist as it is drawn on the paving', file: 'js/bird.js', find: 'out.y -= P.up || 0; return out;', put: 'return out;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
     { name: 'the take-off has no push', file: 'js/bird.js', find: "show('leap', S.leap > 0 && !gnd ? 1 : 0", put: "show('leap', 0", test: 'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame' },
     { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },

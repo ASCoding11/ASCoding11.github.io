@@ -128,7 +128,7 @@
       var p = P.pos, g = W.floor(p.x, p.y + .6, p.z, fl); setMode('ground'); p.y = g.water ? p.y : g.y; var hard = into > 15 || dive, hs = Math.hypot(P.vel.x, P.vel.z), keen = wish.lengthSq() > .1, slip = !hard && hs > (keen ? 12.5 : 8.5), kv = dive ? .15 : hard ? Math.min(.4, 9 / hs) : slip || keen ? Math.min(.92, 20 / hs) : .6; P.vel.x *= kv; P.vel.z *= kv; P.vel.y = 0; S.softT = 0; S.slid = hs * kv > 5; if (slip) {   // (fast enough it slides; at a run it runs on)
         S.skidT = M.clamp(hs * .034, .34, .7); S.skidS = -S.skidS || 1; A().play('scrape', { vol: .8 }); Cam.kick(-.03); SR.haptic('land', .6); }
       if (!hard) { F.puff(p.x, p.y + .05, p.z, 4, { s0: .3, s1: 1.4, speed: 1.6, area: .3 }); A().play('landS'); Cam.kick(-.02); return; }
-      S.hardT = dive ? .72 : .6; var r = dive ? TF.slamR : 5; F.ring(p.x, p.y + .12, p.z, .6, r * 1.15, .5, [.62, .58, .5], { look: 1, a: .65 }); if (dive) F.ring(p.x, p.y + .2, p.z, .4, r * .9, .28, [1.6, 3, 6], { a: .5 }); F.chips(p.x, p.y + .1, p.z, 0, 1, 0, dive ? 26 : 12, [.17, .155, .14], { speed: 9, size: 1.4 }); F.puff(p.x, p.y + .1, p.z, dive ? 16 : 9, { s0: .6, s1: 3.6, speed: 5, col: [.42, .39, .35], area: .6 }); if (!g.water) F.mark(p.x, p.y, p.z, lieX(p, 1, 0), 1, lieX(p, 0, 1), dive ? 6 : 3, dive ? -.6 : -.4, 40, g.mat); Cam.kick(-.10, 0, .02); Cam.shake(dive ? .75 : .45); Cam.punch(dive ? 10 : 5); SR.haptic('land'); A().play(dive ? 'slam' : 'landH'); SR.hitstop(dive ? .07 : .03);
+      S.hardT = dive ? .72 : .6; var r = dive ? TF.slamR : 5; F.ring(p.x, p.y + .12, p.z, .6, r * 1.15, .5, [.62, .58, .5], { look: 1, a: .65 }); if (dive) F.ring(p.x, p.y + .2, p.z, .4, r * .9, .28, [1.6, 3, 6], { a: .5 }); F.chips(p.x, p.y + .1, p.z, 0, 1, 0, dive ? 26 : 12, [.17, .155, .14], { speed: 9, size: 1.4 }); F.puff(p.x, p.y + .1, p.z, dive ? 16 : 9, { s0: .6, s1: 3.6, speed: 5, col: [.42, .39, .35], area: .6 }); if (!g.water) F.mark(p.x, p.y + W.rise(p.x, p.y, p.z), p.z, lieX(p, 1, 0), 1, lieX(p, 0, 1), dive ? 6 : 3, dive ? -.6 : -.4, 40, g.mat); Cam.kick(-.10, 0, .02); Cam.shake(dive ? .75 : .45); Cam.punch(dive ? 10 : 5); SR.haptic('land'); A().play(dive ? 'slam' : 'landH'); SR.hitstop(dive ? .07 : .03);
       if (dive) { Cam.level(-.20, .62); F.arcs(p.x, p.y + .5, p.z, 3, 6); F.light(P.cpos, 40, .4, [.5, .75, 1], 26); C.blast(v0.copy(p).setY(p.y + .4), TF.slamR, TF.slam, { kind: 'dive', force: 15, los: false }); P.charge = Math.min(P.chargeMax, P.charge + .12); } else C.blast(v0.copy(p).setY(p.y + .4), 4, 24, { kind: 'slam', force: 8 }); SR.emit('landed', into, dive);
     }
 
@@ -283,7 +283,7 @@
 
     // ---------------------------------------------------------------- weapons
     var o1 = new V3(), d1 = new V3();
-    function muzzle(s, out) { return out.copy(suit.fist[s]); }
+    function muzzle(s, out) { out.copy(suit.fist[s]); out.y -= P.up || 0; return out; }   // (from where the fist is, not where it is drawn on the paving)
     function weapons(dt, on, hit, ask) {
       // a press is remembered until the body is free for it (ask: In.want), a click shorter than the arm takes to come up fires all the same
       if (hit('fire')) S.tap = .4; S.tap = Math.max(0, (S.tap || 0) - dt);
@@ -321,7 +321,7 @@
     // the Big Light
     function stepBeam(dt) {
       S.beam += dt; var t = S.beam, big = P.big > 1 ? P.big : 1; if (!S.beamOn) { if (t > TF.beamWind * (big > 1 ? .55 : 1)) { S.beamOn = true; S.beamT = 0; A().play('beamFire'); Cam.shake(.6); Cam.punch(13); Cam.kick(.05); SR.hitstop(.05); if (SR.settings.flashes) SR.R.flash.set(.16, .13, .08); SR.haptic('boom'); if (big > 1) { Cam.punch(9); F.light(suit.lens, 180, .7, [.7, .85, 1], 90); A().play('thunder'); } if (!grounded()) P.vel.addScaledVector(Cam.fwd, -9); } return; }
-      S.beamT += dt; o1.copy(suit.lens); var near = C.aim.foe ? null : C.near(.055); d1.subVectors(P.beamAt || (near ? near.aim || near.c : C.aim.p), o1);   // (it bends up to three degrees toward somebody)
+      S.beamT += dt; o1.copy(suit.lens); o1.y -= P.up || 0; var near = C.aim.foe ? null : C.near(.055); d1.subVectors(P.beamAt || (near ? near.aim || near.c : C.aim.p), o1);   // (it bends up to three degrees toward somebody)
       if (d1.length() < 3 || d1.normalize().dot(Cam.fwd) < .5 && !P.beamAt) d1.copy(Cam.fwd); S.beamD = S.beamD || new V3(); if (S.beamT <= dt * 1.5) S.beamD.copy(d1); S.beamD.lerp(d1, 1 - Math.exp(-13 * dt)).normalize(); if (!grounded()) P.vel.addScaledVector(S.beamD, -5 * dt);
       S.burnT = (S.burnT || 0) - dt; var hot = S.burnT <= 0 ? 3 : 0; if (hot) S.burnT = .03; var ex = C.pierce(o1, S.beamD, TF.beamLen, 1.15 * big, function (f, ft, part) { v2.copy(o1).addScaledVector(S.beamD, ft); C.hit(f, TF.beamDps * dt, { kind: 'beam', from: o1, dir: S.beamD.clone(), at: v2.clone(), force: 7, part: part, tick: true }); if (hot-- > 0) burn(v2, S.beamD, (f.trace ? 1 : .6) * (big > 1 ? 1.5 : 1)); });
       S.beamOpen = ex.t > TF.beamLen - 1;   // nothing in its way
@@ -379,7 +379,8 @@
     // ================================================================ how it looks, every frame
     var fwdN = new V3(), trail = {}, streakT = 0, jetCol = [1.2, 2.5, 6], wind = null, jets = null, coilS = null, beamS = null, seaS = null, wake = null;
     P.draw = function (al, dt, real) {
-      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); pos.y += grounded() ? suit.lift : 0; P.cpos.set(pos.x, pos.y + HIP, pos.z); var gnd = grounded(), fly = P.mode === 'fly', fast = M.sat((P.v.length() - 24) / (TF.boost - 24)); P.fast = M.damp(P.fast, fly ? fast : fast * .4, 5, dt); P.lagK = fly ? .016 : .024;
+      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); var up = actor.up = P.up = W.rise(pos.x, pos.y, pos.z); pos.y += grounded() ? suit.lift : 0; P.cpos.set(pos.x, pos.y + HIP, pos.z); pos.y += up;   // (drawn up onto the paving: the camera and everything that is worked out from him stay where they were)
+      var gnd = grounded(), fly = P.mode === 'fly', fast = M.sat((P.v.length() - 24) / (TF.boost - 24)); P.fast = M.damp(P.fast, fly ? fast : fast * .4, 5, dt); P.lagK = fly ? .016 : .024;
       // acceleration, felt in the body's own frame
       if (dt > 0) { v0.subVectors(P.v, pv).divideScalar(Math.max(dt, 1 / 120)); pv.copy(P.v); if (v0.lengthSq() < 4e4) acc.lerp(v0, 1 - Math.exp(-dt * 14)); }
       var sy = Math.sin(bodyYaw), cyy = Math.cos(bodyYaw), az = acc.x * sy + acc.z * cyy, ax = acc.x * -cyy + acc.z * sy, vz = P.v.x * sy + P.v.z * cyy, vx = P.v.x * -cyy + P.v.z * sy;
@@ -455,7 +456,7 @@
         var on = !gnd && P.v.length() > 17 && !P.dead && !(P.dark >= 1); if (on && !trail.l) { trail.l = F.trail({ col: [.55, 1.15, 2.8], w: .042, life: .42, n: 30, gap: .012, near: 5 }); trail.r = F.trail({ col: [.55, 1.15, 2.8], w: .042, life: .42, n: 30, gap: .012, near: 5 }); trail.vl = F.trail({ col: [.8, .85, .92], w: .07, life: .55, n: 26, look: 2, a: .28, gap: .02 }); trail.vr = F.trail({ col: [.8, .85, .92], w: .07, life: .55, n: 26, look: 2, a: .28, gap: .02 }); } if (on) { var vk = M.sat(fast * .6 + Math.abs(sb.x) * .9 - .25); trail.l.add(j.l.x, j.l.y, j.l.z, .55 - .2 * fast); trail.r.add(j.r.x, j.r.y, j.r.z, .55 - .2 * fast); trail.vl.add(j.bl.x, j.bl.y, j.bl.z, vk); trail.vr.add(j.br.x, j.br.y, j.br.z, vk); } else if (trail.l) { for (var n in trail) trail[n].end(); trail = {}; }
         if (P.hp < P.hpMax * .35 && Math.random() < dt * 9) { F.puff(P.cpos.x, P.cpos.y + .2, P.cpos.z, 1, { s0: .2, s1: 1.4, col: [.12, .12, .12], a: .5 }); if (Math.random() < .3) F.arcs(P.cpos.x + M.rnd(-.3, .3), P.cpos.y + M.rnd(-.3, .5), P.cpos.z, .5, 1); }
       }
-      if (gnd || P.height < 14) F.blob(actor.root.position.x, P.pos.y - (gnd ? 0 : P.height), actor.root.position.z, 1.15 + (gnd ? 0 : P.height * .12), gnd ? 1.86 : 0, 1.15, actor);
+      if (gnd || P.height < 14) F.blob(actor.root.position.x, P.pos.y - (gnd ? 0 : P.height) + (gnd ? P.up : 0), actor.root.position.z, 1.15 + (gnd ? 0 : P.height * .12), gnd ? 1.86 : 0, 1.15, actor);
       function fl2water() { return fl0.water; }
     }
     var fl0 = {}, LENS = [0, .28, 1.2, 3.6]; // jets and the Big Light are drawn with the other ribbons
