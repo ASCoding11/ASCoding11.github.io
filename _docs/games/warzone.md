@@ -163,6 +163,10 @@ in it and it becomes yours, and every place held is worth a point every few seco
 nine minutes; kills count in the table only. The judge's page keeps the places and writes them on its own entry
 (`players/<uid>.pl` = `[[owner, how far], ...]`, `plc` its time), and the next judge goes on from there.
 
+Their letters over the map are the game's own marks (`js/hud.js`, `H.update`). On a computer, when two places line up
+the farther letter moves up over the nearer one (down, if the compass is in the way) instead of being printed on it;
+the nearest never moves. Phones and Frontline's own marks are as they were. Test: `versus-marks.js`.
+
 **Older pages:** such a round stands at `rooms/mo-<code>/round/hold/<map>` with `md: 'hold'`, and the host's entry
 says `mp: '<map>+hold'`, a map an older page doesn't know, so it tells its player to reload; new pages say `hv: 1`,
 and the lobby names whoever has an old copy. The bots split up over the places, defend what they hold, and the side
