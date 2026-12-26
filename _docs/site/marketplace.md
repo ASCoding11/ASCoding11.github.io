@@ -7,10 +7,14 @@ where people sell second-hand things. It was in the site's top bar until 25 Dec 
 first-visit review: it comes out of the menu until it has real listings); now the home page's footer and the About
 page link to it, and its own page still shows it in the bar. To put it back, add the link after Engineering Projects
 in every page's `<nav class="nav">` and in `.claude/scripts/gen_play_pages.py`. Sellers post an item (title, asking price, category,
-condition, a rough area, up to three photos and private contact details); each buyer gets their own haggling thread
+condition, a rough area, one to three photos and private contact details); each buyer gets their own haggling thread
 with the seller (offer, counter, accept, decline, withdraw; offering the asking price is an instant deal), and the
 listing's card shows how many offers are open and the best one. When a price is agreed the listing is reserved
 ("Sale pending") and the buyer pays it on Stripe's page.
+
+**Every new listing needs at least one photo** (owner decision, December 2026): the page asks for it and `create` in
+`functions/_market.js` refuses a listing without one. Listings from before that without a photo stay up and can still be
+changed and sold; `edit` never lets a listing that has photos lose the last one.
 
 **Nobody sees who they are dealing with until the payment has gone through**: buyers show as "Buyer 1", "Buyer 2" to
 the seller, the seller has no name at all, and listings and offer notes with phone numbers, emails, links or
