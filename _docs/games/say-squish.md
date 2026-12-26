@@ -150,6 +150,12 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
 Alone, there are 27 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
+## Secret dares
+
+From the second round on, every person gets a dare of their own for bonus points: 100, or 200 in the double round. It is on their card, in a small strip while they play (with how many photos they have so far), and on the marks page, where everyone finds out who had been doing what. There are seven: stand beside somebody, get in front of somebody, be in the air, be nearest the front or the back, be furthest left or right. Which ones a round can have, and in how many photos, is in `DARES` in `show.js`: the ones that happen by themselves in that round, or can't be done there, are left out. Panorama has none, bots have none, and nobody gets the same kind twice running.
+
+**Nothing about a dare is sent.** Every screen works them out from the show's seed, the seats and the photos, which are sent anyway, in whole hundredths so that rounding can't make two screens disagree. So don't use anything only one phone knows (where somebody is right now, say) to choose or to check one. Somebody who leaves keeps their seat's `uid`, so no dare changes in the middle of a round; a friend who takes over a bot's seat on a card can change whom a dare is about, on that card only.
+
 ## Files
 
 Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so it opens quickly on a phone.
