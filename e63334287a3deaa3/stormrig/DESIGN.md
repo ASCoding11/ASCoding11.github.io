@@ -374,6 +374,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
+* **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
+  driven down behind the hips, and only then gathers a knee. From a run it takes a moment longer to lie flat.
+  It leaves the ground on the same frame as before.
 * **Men stand on the paving.** The strip of paving raised round the harbour square is drawn but is not in
   what stops you, so a man on it used to stand ankle-deep. He is now drawn up on it. Where he is, what he
   runs into and how he shoots are as before.

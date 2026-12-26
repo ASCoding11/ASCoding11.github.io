@@ -277,6 +277,21 @@ export default {
       for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
     },
 
+    'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
+      await t.run(600);
+      const read = () => t.eval(() => { const P = SR.G.player, A = P.actor, V = THREE.Vector3; A.root.updateMatrixWorld(true);
+        const p = n => A.bones[n].getWorldPosition(new V()), bent = s => Math.round(180 - p('thigh_' + s).sub(p('calf_' + s)).angleTo(p('foot_' + s).sub(p('calf_' + s))) * 57.3);
+        return { mode: P.mode, l: bent('l'), r: bent('r') }; });
+      await t.eval(() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' })));
+      await t.run(167); const off = await read();
+      await t.run(166); const push = await read();
+      await t.eval(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' })));
+      t.check(off.mode === 'air', 'he has not left the ground a sixth of a second after the press: ' + JSON.stringify(off));
+      t.check(push.l < 35 && push.r < 38, 'he goes up folded, not pushing off: knees bent ' + JSON.stringify(push));
+    },
+
     'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts': async t => {
       await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
       await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function () { const m = man.apply(this, arguments); __men.push(m); return m; }; });
@@ -366,6 +381,7 @@ export default {
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
+    { name: 'the take-off has no push', file: 'js/bird.js', find: "show('leap', S.leap > 0 && !gnd ? 1 : 0", put: "show('leap', 0", test: 'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame' },
     { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
