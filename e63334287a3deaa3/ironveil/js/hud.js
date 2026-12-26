@@ -28,7 +28,8 @@
   };
   H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); if (on) { rd.t = 0; rd.chk = 0; }      // (the radar: drawn on the first frame back)
     el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; el.touch.classList.remove('map'); document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
-  H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
+  let msgAt = -9;
+  H.msg = (t) => { msgAt = MO.time; const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
   H.objective = (label, title, done, total, word) => {      // (label, "Objective", is no longer shown: the objective speaks for itself)
     if (last.ot !== title) { last.ot = title; el['h-objt'].textContent = title; el['h-obj'].classList.remove('flash'); void el['h-obj'].offsetWidth; el['h-obj'].classList.add('flash'); }
@@ -189,6 +190,17 @@
     for (const h of HINTS) if (!(seen[h.id] > 0) && !(h.did && d[h.did]) && hasLine(h) && h.on(c)) { hintShow(h); break; }
   }
 
+  /* Down to the last magazine for the gun in your hands, with a box of ammunition about (a mission's mark with `ammo`): the box's marker lights up, in the
+     world, on the compass and on the radar, and a notice says once how far it is (`said`: the mission has a line of its own for it). Until 26 December 2026
+     that marker was as faint as it is for a man with full pouches, and with nothing left the game sent you to the fallen, past the box. H.box: metres to the nearest one, 0 for none */
+  let shortOn = false, shortT = 0, shortSaid = false;
+  H.box = () => { const P = MO.player.pos; let b = 0; for (const k of marks) if (k.m.ammo && !k.m.hide) { const d = Math.max(1, Math.round(Math.hypot(k.m.x - P.x, k.m.z - P.z))); if (!b || d < b) b = d; } return b; };
+  function runningOut(dt, P, W) {
+    if ((shortT -= dt) > 0) return; shortT = 0.25; const left = W.ammo + W.reserve, few = Math.max(W.mag, 12); shortOn = P.alive && left <= few; if (left > few * 1.5) shortSaid = false;
+    let own = false; for (const k of marks) if (k.m.ammo) { const w = shortOn && !k.m.hide; if (w && k.m.said) own = true; if (k.m.want !== w) { k.m.want = w; k.d.classList.toggle('want', w); } }
+    if (!shortOn || shortSaid || own || MO.time - msgAt < 3) return; const n = H.box(); if (n > 3) { shortSaid = true; MO.hud.msg(MO.T('Low on ammunition. There is a box {n} m away.', { n: n })); }
+  }
+
   /* The radar (December 2026): a small round map in a corner (bottom left on a computer, under the objective on a phone),
      turned so that up is the way you face, redrawn about 15 times a second. The layout is the same boxes that stop you
      (walls, buildings, hedges, fences: what is over head height or under half a metre is left out), baked once into a
@@ -234,7 +246,7 @@
     for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
       if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
       g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
-      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !m.foe && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
+      g.fillStyle = m.col || (m.opt && !m.want ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !m.foe && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
     g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
   }
   function radar(dt) {
@@ -267,7 +279,7 @@
     // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
     const hp = Math.round(P.hp), cap = Math.round(P.cap || 100), hk = hp + '/' + cap;
     if (last.hp !== hk) { last.hp = hk; const e = el['h-hp']; e.classList.toggle('on', hp < cap); e.classList.toggle('worn', hp >= cap && cap < 100); e.classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; el['h-hpc'].style.left = cap + '%'; }
-    radar(dt);
+    runningOut(dt, P, W); radar(dt);
     /* the crosshair: the gap is as wide as the cone the next round can go in (W.spread, weapon.js), in this view on this screen; it opens fast, closes a little
        slower, and hides when aiming. Until 25 December 2026 it was 520 px to the unit everywhere: over twice too wide on a phone, and too small in the air */
     const gw = Math.max(4, (W.spread || 0.03) * MO.R.vh / 2 / Math.tan(MO.R.camera.fov * Math.PI / 360) / (MO.uiK || 1)); gap = MO.damp(gap, gw, gw > gap ? 40 : 16, dt); const g = gap; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
@@ -291,7 +303,8 @@
     let cn = 0, stale = cw !== w || ch !== h || cpr !== pr || Math.abs(heading - cHead) > 0.03;
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
       const q = cm[cn] || (cm[cn] = {}), x = w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, dist = Math.round(Math.hypot(dx, dz)); cn++;
-      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.foe ? m.label : m.label + ' ' + dist + 'm'; stale = true; }
+      const col = m.col || (m.want ? '#fff3cf' : undefined);
+      if (q.m !== m || q.dist !== dist || q.col !== col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = col; q.lb = m.label; q.t = m.foe ? m.label : m.label + ' ' + dist + 'm'; stale = true; }
       if (!(Math.abs(q.x - x) < 0.1)) { q.x = x; stale = true; } }
     if (cn !== cLast) { cLast = cn; stale = true; }
     if (stale && w > 0) { const g = cctx; cHead = heading; if (cw !== w || ch !== h || cpr !== pr) { cw = w; ch = h; cpr = pr; el.compass.width = w * pr; el.compass.height = h * pr; }
@@ -317,9 +330,9 @@
       if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
       const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = !MO.touch || bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
       if (my - 34 < cb && mx + hw > cl && mx - hw < cr) { my = cb + 34; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) { k.d.style.display = 'none'; continue; } }
-      k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
+      k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = (m.want ? 0.95 : MO.clamp(dist / 14, 0.25, 0.9)) * (1 - 0.7 * P.aimK) * MO.lerp(0.4, 1, MO.sat((Math.hypot(mx - vw / 2, my - vh / 2) - 30) / 50));      // (fainter where the crosshair is: what you look at to go there is what you shoot at)
       const ds = m.foe ? '' : Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
-      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+      if (!m.col || m.foe) seen.push({ k: k, x: mx, y: my, r: (m.opt && !m.want ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
     // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
     const rm = !MO.mp && MO.jobs && MO.jobs.mark; if (rm) for (const a of seen) { const near = Math.abs(a.x - rm.x) < (a.w + rm.w) / 2 + 12 && a.y - 38 < rm.y + 10 && a.y + 22 > rm.y - 10; a.under = near; if (near && Math.abs(a.x - rm.x) < rm.w / 2 + 12 && Math.abs(a.y - 8 - rm.y) < 20) a.k.d.style.display = 'none'; }      // (the man who runs for help comes first, for as long as he runs: a goal behind his mark keeps only its diamond too, or waits if that is under it. The compass has it)
     seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = !!a.under; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }

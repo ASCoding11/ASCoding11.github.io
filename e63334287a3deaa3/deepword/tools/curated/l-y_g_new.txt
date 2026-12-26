@@ -91,7 +91,7 @@ Resident Evil Village
 Resident Evil 4 Remake
 Resident Evil Requiem
 Dark Souls III
-Sekiro: Shadows Die Twice
+Sekiro: Shadows Die Twice|sekiro
 Elden Ring
 Elden Ring Nightreign
 Nioh
@@ -405,7 +405,7 @@ FIFA 20
 FIFA 21
 FIFA 22
 FIFA 23
-EA Sports FC 26
+EA Sports FC 26|ea fc 26|fc 26
 eFootball 2025
 Football Manager 2024
 Football Manager 26
@@ -504,7 +504,7 @@ Starbase
 Everspace 2
 Starfield: Shattered Space
 Kingdom Come: Deliverance
-Kingdom Come: Deliverance II
+Kingdom Come: Deliverance II|kingdom come deliverance 2
 Mount & Blade II: Bannerlord
 Chivalry 2
 For the King
@@ -664,3 +664,12 @@ Bayonetta Origins
 No More Heroes III
 Sonic Dream Team
 Sonic Rumble
+Clair Obscur: Expedition 33|clair obscur|expedition 33
+Arc Raiders
+Grand Theft Auto VI|gta 6|gta vi
+EA Sports FC 25|ea fc 25|fc 25
+Pokémon Sword|pokemon sword and shield
+Hollow Knight: Silksong|silksong
+Untitled Goose Game|goose game
+PUBG Mobile|pubg
+Uncharted 4: A Thief's End|uncharted 4

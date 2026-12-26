@@ -453,7 +453,7 @@ Hidden room
 Sliding panel
 Peephole
 Spy hole
-Portrait with moving eyes
+Portrait with moving eyes|moving eyes
 Paintings that watch you
 Banister
 Bannisters
@@ -1717,6 +1717,3 @@ Anthill
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 # Stairs are not a door: move them from creaky door to staircase (added back under [add]).
 creaky door|stairs|creaky stairs
-
-[show]
-# A better name to show for an answer: answer|Shown Name

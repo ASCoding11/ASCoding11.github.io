@@ -3139,13 +3139,26 @@ function netBump(v,a,n,rel,hit,ts){
   bumpPush(v,_v1,rel,hit,a);
   if(v===me&&rel>6)sfx('bump',v.pos,Math.min(1,rel/25));
 }
+// Does car x, going xv, take out car y? _v1 points from the second car of the pair to the first: s is 1 when x is the first.
+function wrecks(x,xv,y,yv,s,now){
+  carAxes(x);
+  return xv.length()>=SUPER-1&&-_f.dot(_v1)*s>.55&&_v2.subVectors(xv,yv).dot(_v1)*s<-14&&!(y.demoGuard>now);
+}
 function carCar(a,o,now){
   if(a.demo>0||o.demo>0||o.active===false)return;
   const av=a.bv||a.vel,ov=o.bv||o.vel,pen=carTouch(a,o,_kV.subVectors(ov,av),H_STEP);
   if(!pen)return;
   if(a.team!==o.team&&!(mode==='attract')){
     carAxes(a);_v1.subVectors(a.pos,o.pos).normalize();   // a demolition is still judged middle to middle
-    if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}
+    if(online){if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}}
+    else{
+      // Both ways at once, by the speeds before any bump: your car is handled first, so a rival judged on its own turn
+      // had already been slowed by hitting you and could never take you out. Head-on at top speed, both are out.
+      const oOut=wrecks(a,av,o,ov,1,now),aOut=wrecks(o,ov,a,av,-1,now);
+      if(oOut){o.demoGuard=now+1500;demolish(o,a,true)}
+      if(aOut){a.demoGuard=now+1500;demolish(a,o,true)}
+      if(oOut||aOut)return;
+    }
   }
   _v1.copy(_kN);
   a.pos.addScaledVector(_v1,pen*(o.remote?1:.5));

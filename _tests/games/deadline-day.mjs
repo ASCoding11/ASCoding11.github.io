@@ -53,7 +53,7 @@ export default guessGame('deadline-day', {
     { name: 'capital letters are not understood', file: KIT, find: "String(s == null ? '' : s).toLowerCase()", put: "String(s == null ? '' : s)", test: TYPED },
     { name: 'the arrow keys choose nothing', file: KIT, find: 'if (moved && !ul.hidden && list[hi]) return choose(list[hi]);', put: '', test: TYPED },
     { name: 'an unknown name costs a guess', file: KIT, find: 'if (list.length === 1) return choose(list[0]);', put: 'return choose(playerItems[0]);', test: TYPED },
-    { name: 'a missed day keeps the streak', file: KIT, find: "{ o.streak = 0; store.set('daily:' + slug, o); }", put: '{ }', test: STATS },
+    { name: 'a missed day keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0; }', put: 'true ? o.streak : 0; }', test: STATS },
     { name: 'the shared result gives the name away', find: "' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", put: "' '+t.p.name+' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", test: STATS },
     { name: 'the stats forget how many guesses it took', file: KIT, find: "if (res.dist != null) o.dist[", put: "if (0) o.dist[", test: STATS },
   ],

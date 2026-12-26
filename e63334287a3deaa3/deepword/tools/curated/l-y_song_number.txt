@@ -59,7 +59,7 @@ FourFiveSeconds|four five seconds|4 5 seconds
 12:51|12 51
 Twelve Thirty
 15 Step
-Seventeen
+Seventeen|17
 18
 19 You + Me|19 you and me|19 you me
 Twentysomething|20 something
@@ -253,6 +253,17 @@ One Bad Apple
 Five O'Clock World|five oclock world
 Questions 67 and 68
 One Tin Soldier
+5 6 7 8
+Four Seasons in One Day
+26 Miles
+6 Underground
+Number One
+Fifteen|15
+2 Become 1|two become one
+4 Minutes|four minutes
+A Thousand Miles|1000 miles
+Three Times a Lady|once twice three times a lady
+22|feeling 22
 
 [drop]
 twenty foreplay

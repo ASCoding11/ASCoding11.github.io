@@ -35,6 +35,9 @@ My Neighbor Totoro
 Flashdance
 Short Circuit
 --- 30
+Die Hard
+The Terminator
+The Shining
 
 [gem]
 Willow
@@ -43,3 +46,25 @@ WarGames
 Flight of the Navigator
 Explorers
 Batteries Not Included
+
+[add]
+Die Hard
+The Terminator
+Aliens
+Predator
+RoboCop
+The Shining
+Police Academy
+Stand by Me
+Rain Man
+Scarface
+Full Metal Jacket
+Platoon
+When Harry Met Sally
+Raging Bull
+Blade Runner
+The Blues Brothers
+Lethal Weapon
+Beverly Hills Cop
+Fatal Attraction
+Withnail and I

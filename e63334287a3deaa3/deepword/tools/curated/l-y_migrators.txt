@@ -423,3 +423,5 @@ lava shearwater
 
 [add]
 Christmas Island red crab|christmas island crab
+Penguin|emperor penguin
+Spiny lobster|lobster

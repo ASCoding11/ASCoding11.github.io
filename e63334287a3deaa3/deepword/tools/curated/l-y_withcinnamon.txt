@@ -545,6 +545,7 @@ Fruit loaf
 Curry
 gum|big red
 oatmeal|porridge
+apple cider|cider
 
 [drop]
 zaatar spice

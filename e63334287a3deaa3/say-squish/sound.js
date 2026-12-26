@@ -35,6 +35,8 @@
     phone: function (v, r) { tone('square', 880 * r, 880 * r, 0.05 * v, 0.06); tone('square', 1320 * r, 1320 * r, 0.05 * v, 0.09, 0.07); },
     // the big fan: it starts up, then it blows
     fan: function (v) { tone('sawtooth', 38, 118, 0.07 * v, 0.75, 0, 0.12); tone('triangle', 76, 236, 0.09 * v, 0.75, 0, 0.12); hiss('bandpass', 260, 900, 1, 0.12 * v, 0.6, 0, 0.3); },
+    // the ship leans over: old wood, then water along the side
+    creak: function (v) { wob(tone('sawtooth', 96, 74, 0.035 * v, 0.5, 0, 0.12), 23, 12, 0.5); hiss('bandpass', 300, 620, 0.8, 0.13 * v, 1.2, 0.1, 0.4); },
     whoosh: function (v) { hiss('bandpass', 420, 1150, 0.7, 0.34 * v, 1.15, 0, 0.22); hiss('bandpass', 1500, 700, 5, 0.1 * v, 1, 0.12, 0.3); var o = tone('triangle', 236, 216, 0.05 * v, 1.2, 0, 0.05); wob(o, 17, 9, 1.2); },
     // a pie off the trolley, through the air, into a face, into another pie, onto the floor; a trolley filled again; one pinched
     pie: function (v, r) { tone('triangle', 420 * r, 840 * r, 0.2 * v, 0.09); tone('triangle', 1050 * r, 1050 * r, 0.08 * v, 0.12, 0.08); }, trip: function (v, r) { tone('triangle', 392 * r, 175 * r, 0.32 * v, 0.2); tone('sawtooth', 784 * r, 330 * r, 0.06 * v, 0.12); tone('sine', 135 * r, 58 * r, 0.42 * v, 0.18); },
@@ -56,6 +58,7 @@
     dodge: function (v, r) { tone('sine', 520 * r, 1250 * r, 0.2 * v, 0.17); hiss('bandpass', 900, 2800, 1.2, 0.2 * v, 0.16, 0, 0.03); tone('triangle', 330 * r, 150 * r, 0.16 * v, 0.2, 0.16); },
     up: function (v, r) { tone('triangle', 392 * r, 588 * r, 0.2 * v, 0.12); tone('sine', 784 * r, 784 * r, 0.09 * v, 0.14, 0.09); tone('sine', 150, 90, 0.25 * v, 0.09); },
     three: function (v) { tone('square', 660, 660, 0.07 * v, 0.09); tone('sine', 660, 660, 0.18 * v, 0.12); }, one: function (v) { tone('square', 990, 990, 0.07 * v, 0.16); tone('sine', 990, 990, 0.2 * v, 0.2); },
+    click: function (v) { hiss('highpass', 3200, 0, 0.7, 0.3 * v, 0.016); hiss('bandpass', 2300, 1200, 1, 0.26 * v, 0.03, 0.045); },
     snap: function (v) { hiss('highpass', 2500, 0, 0.7, 0.5 * v, 0.022); hiss('bandpass', 1800, 900, 1, 0.5 * v, 0.045, 0.07); tone('sine', 5200, 9000, 0.025 * v, 0.5, 0.05, 0.05); hiss('highpass', 5000, 2500, 0.5, 0.16 * v, 0.3); },
     order: function (v) { var o = tone('sine', 2100, 2300, 0.12 * v, 0.22); wob(o, 32, 160, 0.25); o = tone('sine', 2300, 2150, 0.12 * v, 0.3, 0.26); wob(o, 32, 160, 0.6); },
     good: function (v) { [523, 659, 784].forEach(function (f, i) { tone('triangle', f, f, 0.16 * v, 0.2, i * 0.07); }); }, star: function (v) { [784, 988, 1175, 1568].forEach(function (f, i) { tone('triangle', f, f, 0.15 * v, 0.26, i * 0.065); tone('sine', f * 2, f * 2, 0.05 * v, 0.2, i * 0.065); }); },
@@ -71,7 +74,7 @@
   function shake(ms) { if (buzz && !mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
 
   // ------------------------------------------------------------------ the band: tuba on the beat, squeezebox off it, a whistled tune on top
-  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, pie: -2, ball: 1, scarf: -1, ducks: 4, wedding: 1, fans: 2, sneeze: 0, seesaw: 3, ice: 3, moon: -5, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
+  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, pie: -2, ball: 1, scarf: -1, ducks: 4, wedding: 1, pano: 4, fans: 2, sneeze: 0, seesaw: 3, ice: 3, moon: -5, sea: -6, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
   function hz(n) { return 261.6 * Math.pow(2, n / 12); }
   function bar() {
     if (!A || !band.k || A.state !== 'running') return; if (band.t < A.currentTime) band.t = A.currentTime + 0.05;

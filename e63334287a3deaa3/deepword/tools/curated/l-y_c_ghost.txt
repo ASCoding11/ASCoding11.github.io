@@ -48,7 +48,7 @@ Predator
 Pennywise|it
 Chucky
 Freddy Krueger
-Jason Voorhees
+Jason Voorhees|jason
 Pinhead
 Samara Morgan|samara
 Kayako
@@ -412,3 +412,10 @@ Leviathan
 Wampa
 Rancor
 Sarlacc
+Pac-Man ghosts|pac man ghost
+Grotbags
+Michael Myers
+Marley's ghost|marley
+Mildred Hubble|the worst witch
+Meg|meg and mog
+Jabberwock|jabberwocky

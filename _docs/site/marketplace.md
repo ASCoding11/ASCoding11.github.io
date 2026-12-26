@@ -81,7 +81,21 @@ is already up shows "Area hidden" to everyone but its seller (`roughArea`), on t
 deals. Cross streets ("10th Ave and 25th St") and "5 min from Main St" pass. It only checks the area box, since a
 description can say things like "1 terabyte hard drive".
 
-Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
+Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked). The page itself, in a
+browser, with `python3 -m http.server 8962` running from the repo root: `node e63334287a3deaa3/shop/tests/marketpage.test.mjs`
+(buying from the list to the seller's details, cancelled, declined card, tab closed after paying, signed out).
+
+**Spanish:** `marketplace/es.js` has every line of the page and every refusal `functions/_market.js` sends, and `pay` asks for
+Stripe's page in Spanish when the site is. What people typed (titles, descriptions, notes, contact details) is marked
+`data-noi18n` and never translated. A line joined up in code is listed there as it ends up on the page, with `{n}` or `{p}` for
+the parts that change; reword one and its row in `es.js` has to change too (`pageses.test.mjs` and `marketpage.test.mjs` say so).
+
+**Two answers for one listing:** the page asks for a listing once before the sign-in is known and again after it, and the two
+can come back in either order. `showItem` draws only the newest one (`asked`); a late signed-out answer used to hide the
+seller's details from someone who had paid, until the next refresh. `loadMine` drops an answer meant for someone else.
+
+**Back from Stripe's page:** browsers can bring the page back from memory just as it was left, so `goStripe` turns its
+button on again when that happens (`pageshow`). Without it Pay stayed off until the page was loaded again.
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the

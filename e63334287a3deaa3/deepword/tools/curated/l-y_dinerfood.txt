@@ -43,3 +43,12 @@ corned beef hash
 monte cristo
 egg cream
 blue plate special
+
+[add]
+Coke|coca cola|cola
+Lemonade
+Full English|full english breakfast|fry up|all day breakfast
+Beans on toast
+french fries|chips
+chili|chilli
+tea|cup of tea

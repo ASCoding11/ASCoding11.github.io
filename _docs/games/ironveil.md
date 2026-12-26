@@ -953,7 +953,8 @@ while the bolt is worked, are in `MO.TUNE.scope`. Springs, recoil, aiming, a rel
 instant-hit shots. In a reload the hands turn to hold what they carry (the hand models are shaped round the gun, so
 moved without turning they showed the palm the wrong way round): the Thompson's left hand takes the magazine by its
 side, pulls it down and away and pushes a full one home; the M1's right hand leaves the grip for a clip at the belt,
-brings it over the opening and presses it in. A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
+brings it over the opening and presses it in (since 26 December 2026 with a hand of its own for it, see "The M1's
+reload"). A shot kicks the gun in the hands (`rc` in `weapon.js`: snapped back
 and up at once, then sprung home; about 3.5 cm and 3.3 degrees for the Thompson, 6.5 cm and 6.5 degrees for the
 rifles, `vk` per gun, 0.6 of it when aimed; the Thompson's own `hk` is used instead in the campaign since 25 December
 2026, since at 2.1 cm, 1.1 aimed, it hardly stirred while it fired, and in Warzone it is as it was; each round a little different; until December 2026 a shot moved the gun
@@ -1354,6 +1355,29 @@ did not change.
 snow round you was flat white with nothing in it. At 22 (`compound.js`) it is still the brightest thing on the map, and the
 snow, the grass and the men in it keep their shape. When and how it finds you did not change.
 
+**The M1's reload (26 December 2026; test: `tests/reload.js`).** The hand that brought the clip was the one off the grip, trigger
+finger and all: it held nothing you could see and its fingers went through the side of the rifle. Now the rifle has a second
+right hand with a clip in it (`buildClipHand` in `gunmodel.js`, shown as `M.chand`; the M1903's `bhand` is the same idea), which takes over
+while both are out of sight at the belt: palm to the clip's right side, thumb on the cartridges, and the thumb pushes it in. The
+clip itself (`buildClip`) has its eight rounds and its steel. Where the clip, the hand and the rifle go is three lists of keys
+in `weapon.js` (`CLIP_K`, `HAND_K`, `RIFLE_K`), with one smooth curve through each (`way()`), so nothing halts half-way: the rifle sags
+while the hand is away, gives under the thumb and jumps as the bolt slams, and the hand snatches itself clear just before that.
+The bolt stays back until then. With rounds left in it, the old clip springs out first. The time (2.45 s) and when the rounds
+count (1.26 s) are what they were. Broken off, the clip hand goes to the grip in 0.14 s, as the other hands do. Warzone's M1
+reloads the same way.
+
+**The Thompson moves while you reload it (26 December 2026; same test).** It hung still in the air for 1.9 seconds while the left hand
+changed the magazine. Now the old magazine tugs it down as it comes out, it springs back, the new one knocks it up, and if it was
+run dry it rolls its right side up and jerks as the bolt is drawn. Two lists of keys in `weapon.js` (`TOMMY_K`, and `DRAW_K` for
+the bolt), added to where the gun is held. Times and rounds are what they were, and Warzone's Thompson moves the same way.
+
+**The M1903's rounds come up in a hand (26 December 2026; same test).** Its reload hung still for up to 3.4 seconds while a closed fist
+waited beside the rifle and each round floated in by itself. Now there is a third right hand, holding a round by its base
+(`buildRoundHand` in `gunmodel.js`, shown as `M.ahand`): it fetches each round from the belt, presses it in and goes back for
+the next, then takes the knob as a fist (`bhand`). Only ever one of `rhand`, `bhand` and `ahand` shows. In `weapon.js`,
+`ROUND_K` is the round's way in, and `OPEN_K`, `LOAD_K` and `SHUT_K` are what the bolt and the thumb do to the rifle, a little
+different for each round. Times, rounds, sounds and stopping with a shot are what they were. Warzone's M1903 looks the same.
+
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
@@ -1617,6 +1641,12 @@ the ninth takes the place of the one furthest from you (there used to be no nint
 Warzone calls it without a height and keeps the old behaviour. The Clocktower has a box of ammunition in the belfry (`BOX`):
 the rifle has 30 rounds and nobody falls near enough up there to leave you more. At 10 rounds or fewer its marker comes up and
 Dunning says once where it is.
+Since 26 December 2026 the other missions' boxes do as much (test: `tests/ammo.js`). A box is a mark with `ammo: true` in its mission's
+`marks`. When the gun in your hands is down to its last magazine (12 rounds for the rifles), that mark lights up in the world, on the
+compass and on the radar, and one notice says how far the nearest box is (`runningOut()` in `hud.js`; it can say so again once you have
+filled up). With nothing in either gun, the click that says so names the box too, if there is one (`MO.hud.box()`), and the fallen only if
+there is none. Before that, the box stayed as faint as it is for a man with full pouches: in Bridge at Dawn the scripted player ran his
+Thompson dry 6 m from one. `said: true` marks a box its mission has a line of its own for (the belfry's).
 
 **What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
 men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
@@ -1661,11 +1691,13 @@ because you are alone there until the first gun. Its soldiers now find you a qua
 or one death where there were two.
 
 **A press on Fire is a round (24 December 2026 by thumb, 25 December 2026 with a mouse or Enter; tests: `phone.js thumbs`,
-`tests/clicks.js`).** Never in Warzone (`MO.mp`: people fight people there). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
+`tests/clicks.js`).** In Warzone too since 26 December 2026, but only on a computer (`kept`, `js/weapon.js`; see `warzone.md`). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
 `TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
 before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
 (`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
-(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+(half a second by thumb). A button still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade
+in hand, or the M1's one round gone; 26 December 2026), so you can get to cover while you reload; a new click on an empty gun
+does, and reloads it. No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
 clicked six times a second, fired three rounds a second, not its five.
 
 **F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,

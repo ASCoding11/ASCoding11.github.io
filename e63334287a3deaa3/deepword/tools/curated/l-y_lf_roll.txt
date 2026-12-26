@@ -709,3 +709,15 @@ Black pudding roll
 Square sausage roll|lorne sausage roll
 Scotch pie roll
 Fishcake bap
+Linoleum|lino
+Sticking plaster|plaster
+Food bags|freezer bags
+Poo bags|dog poo bags
+Fruit Winders|fruit winder
+Toilet paper|loo roll|loo paper
+Wax paper|greaseproof paper
+Trash bags|bin bags
+Tape|sellotape
+Film|camera film
+Receipt paper|till roll
+Yarn|cotton|wool

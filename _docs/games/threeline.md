@@ -111,12 +111,26 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   tied, and comes back after. The tremble before a blow is still the cue to dodge. The hips of each guard are lowered to match its bent knees:
   change the legs and the feet leave the street. `stand.mine` turns each man's shoulders and arms a little differently, so two of a kind never
   stand alike. A thrower faces you from as far as he throws (26 m), not only from close by.
+- **Specials and the hammer end moving** (December 2026). Each hero's special is a list of poses in time (`path` in `js/fight.js`): Marlow and
+  Pip sink into it and come up again, Dez skids low out of the last kick. From the moment it has landed (`closing`) the rest is only for show: a
+  jump, a line, a blow or a step cuts it short, so the player never waits for it. The big man walks out of his hammer blow (`step` on the move,
+  `js/foes.js` and `js/chars.js`) instead of standing spread out where it landed; his warning time and the hit are unchanged.
+- **A waiting thrower who bumps into something** gives up that step after .3 s (running enemies keep 1 s) and looks at up to four places before
+  he waits again, so he no longer stands there for over a second. `tests/moves.js` holds all of this; try other luck with `SEED=2 node tests/moves.js`.
+  While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
+  dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
+  and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.
+- **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
+  only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
   ribs. Whoever joins a fight comes over the edge of the roof (`come` in `js/kit.js`, `leap` in `js/foes.js`) and can be hit on the way
   down but not before he is over it. In a fight the camera stands higher and, left alone, a little round to the side, so the hero's
   back does not hide who is being hit; it comes down when it has no room. Nothing hangs across the middle of a roof for the same reason.
+- **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
+  that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
+  arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.
@@ -139,6 +153,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
   ground, and the three run into each other. One shape held all the way round looked like a statue being spun. The test does each turn
   off a running jump: no shape may be held for more than 0.2 s (it was up to 0.63 s), and no limb may jerk.
+- **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
+  line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
+  the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.
 - **Arcs clear the street** (December 2026; `swing` in `js/body.js`): an arc that would end in the ground is drawn in, its hub sliding down
   the line toward him, until it just clears it. He keeps all his speed; he used to lose a quarter of it on the first swing of the game.
   A hurdle also needs room to stand on top (`W.blocked`): under chapter 5's upside-down street a house's "roof" is what it hangs from.

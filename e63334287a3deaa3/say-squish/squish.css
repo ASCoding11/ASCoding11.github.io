@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #3f6f
 .snap{background:#fffdf7;padding:12px 12px 10px;border-radius:6px;box-shadow:0 14px 34px rgba(43,33,64,.45);width:min(100%,430px);transform:rotate(-1.6deg);animation:drop .42s cubic-bezier(.2,1.35,.4,1)}
 @keyframes drop{from{transform:translateY(70%) rotate(9deg) scale(.7);opacity:0}}
 .pic{position:relative;overflow:hidden;border-radius:3px;background:var(--slate)}.pic canvas{display:block;width:100%;height:auto}
+.snap.wide{width:min(100%,600px)}
 .snap p{font-size:23px;line-height:1.12;text-align:center;padding:9px 4px 2px;min-height:58px;display:grid;place-items:center}
 .pt{position:absolute;right:-6px;top:-18px;transform:rotate(7deg);background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:6px 13px 7px;font:400 27px/1 var(--d);text-align:center;animation:stamp .3s .75s cubic-bezier(.2,1.8,.4,1) backwards}
 .pt small{display:block;font:400 17px/1 var(--h);color:var(--ink2)}.pt.zero{background:#ded5e6}.pt.star{background:var(--star)}.pt.star small{color:var(--ink)}

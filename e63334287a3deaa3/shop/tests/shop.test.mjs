@@ -241,6 +241,8 @@ for (const [sz, vp] of SIZES.concat([['phone-sideways', { width: 844, height: 39
     await openShop(page, {}); await tab(page, 'emeralds');
     const finals = await page.$$eval('.pack button[data-emerald]', bs => bs.map(b => (b.nextElementSibling && b.nextElementSibling.className === 'final' && b.nextElementSibling.textContent) || ''));
     assert.equal(finals.length, 6); finals.forEach(f => assert.equal(f, 'All sales are final. No refunds.'));
+    const terms = await page.$eval('[data-terms]', a => ({ href: new URL(a.href).pathname, blank: a.target, line: a.parentElement.textContent }));
+    assert.deepEqual(terms, { href: '/terms/', blank: '_blank', line: 'Under 18? Ask a parent or guardian before you buy. · Terms' });
     await page.locator('[data-payhelp]').first().scrollIntoViewIfNeeded();
     assert.equal(await page.isVisible('[data-payhelp]'), true);
     assert.deepEqual(await noOverlap(page), []);
@@ -289,6 +291,7 @@ test('Spanish: the new shop words follow the Back Room language', async () => {
   await openShop(page, {}); await tab(page, 'emeralds');
   await page.waitForFunction(() => document.querySelector('.pack .final') && document.querySelector('.pack .final').textContent === 'Todas las ventas son definitivas. No hay reembolsos.');
   assert.equal((await page.textContent('[data-payhelp]')).trim(), 'Ayuda con un pago');
+  assert.equal(await page.$eval('[data-terms]', a => a.parentElement.textContent), '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar. · Términos');
   await page.click('[data-payhelp]');
   await page.fill('#hmail', 'x'); await page.click('#hyes');
   await page.waitForFunction(() => document.getElementById('herr').textContent === 'Escribe un email válido para que podamos responderte.');

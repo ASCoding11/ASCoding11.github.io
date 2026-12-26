@@ -13,6 +13,11 @@ only Arjun before), to match About.
 
 **It is a draft in our own words, not legal advice**: the owners should review it, and keep it in step with
 `privacy.html`, the Marketplace rules and the shop whenever those change (update its "Last updated" date too). It is
-not in `sitemap.xml` or `_routes.json`; add `/terms/` to both if it should be indexed with an ascoding11.com
-canonical. Counted in analytics as `terms`. `privacy.html` also has sections for Prompted, buying items, the
+in `_routes.json` (so its canonical link points at ascoding11.com) but not in `sitemap.xml`; add it there if it
+should be indexed. Counted in analytics as `terms`. `privacy.html` also has sections for Prompted, buying items, the
 Marketplace and children (added with the terms, same caveat).
+
+English and Spanish: the page loads `lang.js`, `/pages-es.js` (the top menu and footer) and `terms/es.js`, with an
+EN | ES switch under the intro. The Spanish says it is a translation and that the original is in English. **When you
+change a line here, change it in `es.js` too, with the date**; `shop/tests/pageses.test.mjs` says which lines no longer
+match (a line that doesn't match shows in English).

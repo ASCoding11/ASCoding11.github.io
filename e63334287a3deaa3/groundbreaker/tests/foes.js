@@ -31,7 +31,23 @@ const { chromium } = require('playwright');
     });
     clear();
     const near = (A, C) => Math.min(...A.flatMap(a => C.map(c => unlike(a, c)))); out.apart = []; KINDS.forEach((a, i) => KINDS.slice(i + 1).forEach(c => ['street', 'air', 'fly'].forEach(w => out.apart.push([a + ' and ' + c + ', ' + w, near(own[a][w], own[c][w])]))));
-    KINDS.forEach(k => { out.kind[k].flyAir = near(own[k].fly, own[k].air); delete out.kind[k].fly.set; }); return out;
+    KINDS.forEach(k => { out.kind[k].flyAir = near(own[k].fly, own[k].air); delete out.kind[k].fly.set; }); /* A tall wall between the two of you: he has to find the way round it, start nothing until he can see you, and not reach you through it. */
+    const wallAt = (dz, hx, hz) => GB.W.addBox({ x: X, z: Z + dz, hx, hz, y0: floor - 1, y1: floor + 70, mat: 'stone', kind: 'house' }), hurt0 = P.hurt; let dmg = 0; P.hurt = n => { dmg += n; };
+    const seen = f => GB.W.los(f.c.x, f.c.y, f.c.z, P.cpos.x, P.cpos.y, P.cpos.z) || GB.W.los(f.c.x, f.c.y + 1, f.c.z, P.cpos.x, P.cpos.y + .7, P.cpos.z), stay = () => { P.pos.set(X, floor, Z); P.vel.set(0, 0, 0); }; out.wall = {};
+    ['collector', 'clerk'].forEach(kind => { clear(); hero(0); const w = wallAt(6, 14, 1.5), f = man(kind, 0, 12, { acts: kind === 'clerk' ? ['mark'] : ['palm', 'levy'] }), r = out.wall[kind] = { first: 99, blind: 0, acts: 0 }; f.wait = .2; let was = f.st;
+      for (let i = 0; i < 60 * 10; i++) { stay(); const s0 = seen(f); tick(); if (seen(f) && r.first > 90) r.first = i / 60; if (f.st === 'wind' && was !== 'wind') { r.acts++; if (!s0 && !seen(f)) r.blind++; } was = f.st; } w.off = true; });
+    { clear(); hero(0); const w = wallAt(1.5, 6, .2), f = man('collector', 0, 3, { acts: ['palm'] }); w.off = true; f.wait = 0; let i = 0; for (; i < 240 && f.st !== 'wind'; i++) { stay(); tick(); } w.off = false; out.wall.began = f.st === 'wind'; dmg = 0; for (i = 0; i < 60; i++) { stay(); if (f.st === 'come') f.wait = 99; tick(); } out.wall.palm = dmg;
+      w.off = true; clear(); hero(0); const g = man('collector', 0, 9); for (i = 0; i < 20; i++) { stay(); tick(); } w.off = false; g.levy = 1.2; let pull = 0; for (i = 0; i < 60; i++) { stay(); tick(); pull = Math.max(pull, Math.hypot(P.vel.x, P.vel.z)); } out.wall.pull = pull; w.off = true; g.levy = 0; for (i = 0; i < 20; i++) { stay(); tick(); } g.levy = 1.2; pull = 0; for (i = 0; i < 20; i++) { stay(); tick(); pull = Math.max(pull, Math.hypot(P.vel.x, P.vel.z)); } out.wall.open = pull; clear(); }
+    // their blows: from the first of the warning to the end of the recovery, how long the hands and feet stay within 6 cm of one shape, and whether the line is hauled in with one hand and then the other
+    clear(); out.blow = {}; const rnd0 = Math.random; let seed = 5; Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647; P.hurt = () => {};
+    for (const [kind, acts] of [['collector', ['palm', 'reckon', 'levy']], ['clerk', ['palm', 'reckon', 'levy', 'mark']], ['assessor', ['palm', 'reckon', 'levy']]]) { const w = out.blow[kind] = { wind: 0, hit: 0, seen: 0, right: -9, left: -9 };
+      for (const act of acts) for (const h of [0, 40]) { clear(); hero(h); const f = GB.Foe(kind, { x: X, y: floor + h, z: Z + 7, yaw: Math.PI, acts: [act] }), rec = []; let went = 0, more = act === 'levy' ? 15 : 0;
+        for (let i = 0; i < 900; i++) { P.pos.set(X, floor + h, Z); P.vel.set(0, 0, 0); tick(); const on = f.st === 'wind' || f.st === 'hit'; if (on) went = 1; else if (went && !more--) break; if (on) { f.actor.root.updateMatrixWorld(true); rec.push([f.st, ['hand_l', 'hand_r', 'foot_l', 'foot_r'].map(b => f.actor.bones.pelvis.worldToLocal(wp(f, b)))]); }
+          if (went && act === 'levy' && f.st !== 'wind') { const d = wp(f, 'hand_r').sub(wp(f, 'hand_l')), a = (d.x * Math.sin(f.yaw) + d.z * Math.cos(f.yaw)) / f.k.scale; w.right = Math.max(w.right, a); w.left = Math.max(w.left, -a); } }
+        if (rec.length) w.seen++; for (let i = 0; i < rec.length; i++) { let j = i; while (j < rec.length && rec[j][0] === rec[i][0] && rec[j][1].every((v, n) => v.distanceTo(rec[i][1][n]) < .06)) j++; w[rec[i][0]] = Math.max(w[rec[i][0]], (j - i) / 60); } } }
+    Math.random = rnd0; clear();
+    P.hurt = hurt0;
+    return out;
   });
   const ok = (v, lo, hi, what, unit) => { n++; const good = v >= lo && v <= hi; if (!good) bad++; console.log((good ? 'ok   ' : 'BAD  ') + what + ' ' + (+v).toFixed(2) + ' ' + unit + (good ? '' : '  (wanted ' + lo + ' to ' + hi + ')')); };
   r.apart.forEach(([w, v]) => ok(v, 9, 180, w + ': least they differ by', 'degrees a limb'));
@@ -39,5 +55,8 @@ const { chromium } = require('playwright');
     ok(o.street.least, 4, 200, k + ' on the street: hands and head in the stillest second go', 'cm'); ok(o.air.least, 4, 200, k + ' in the air: hands and head in the stillest second go', 'cm'); ok(o.street.lo, -2, 1.5, k + ' on the street: lower foot at its lowest', 'cm'); ok(o.street.hi, -2, 1.5, k + ' on the street: lower foot at its highest', 'cm');
     ok(o.back, -4, 4, k + ' backing away from you on the street: lower foot at its highest', 'cm'); ok(o.up, 10, 24, k + ' comes up after you when you are 20 m up, to', 'm');
     ok(o.air.twin, 3, 90, k + ': two side by side differ by', 'degrees a limb'); ok(o.flyAir, 12, 180, k + ' coming at you is unlike waiting by', 'degrees a limb'); ok(o.fly.end, 10, 180, k + ' lets go of that when it stops, by', 'degrees a limb'); ok(Math.max(o.street.snap, o.air.snap, o.fly.snap), 0, 12, k + ': most a limb turns in a frame', 'degrees'); }
+  for (const kind of ['collector', 'clerk']) { const w = r.wall[kind]; ok(w.first, 0, 6, `${kind}: a building between you, finds the way round to where he can see you in`, 's'); ok(w.blind, 0, 0, `${kind}: attacks started without seeing you`, ''); ok(w.acts, 1, 20, `${kind}: and does attack once round it`, ''); }
+  ok(r.wall.began ? r.wall.palm : -1, 0, 0, 'a palm swung as a wall comes between you: damage', ''); ok(r.wall.pull, 0, .5, 'the pulling line through a wall: moves you at', 'm/s'); ok(r.wall.open, 1, 60, 'the pulling line in the open: moves you at', 'm/s');
+  for (const kind in r.blow) { const w = r.blow[kind]; ok(w.seen, kind === 'clerk' ? 8 : 6, 8, `${kind}: blows seen, on the street and in the air`, ''); ok(w.wind, 0, .25, `${kind}: longest one shape is held while warning you`, 's'); ok(w.hit, 0, .25, `${kind}: longest one shape is held after the blow`, 's'); ok(w.right, .3, 1.6, `${kind} hauling the line in: right hand ahead of the left by`, 'm'); ok(w.left, .3, 1.6, `${kind} hauling the line in: then left ahead of the right by`, 'm'); }
   console.log(`${n - bad} ok, ${bad} BAD`); await b.close(); process.exit(bad ? 1 : 0);
 })();

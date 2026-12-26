@@ -23,6 +23,7 @@
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' },
     wedding: { n: 'Wedding Crush', go: 'Two families, one small photo. Get more of yours in it.', tip: 'Level? The family with somebody nearest the middle wins. Barge them out, or land on their heads.' },
+    pano: { n: 'Panorama', go: 'The camera sweeps past. Run with it and be in the picture again!', tip: 'Every extra you is worth more. Four of you is a full set.' },
     ball: { n: 'Beach Ball', go: 'Two teams, two towels. Boot the ball onto theirs.', tip: 'Whoever has the ball at the flash gets no photo. Stay on your own towel to score.' },
     scarf: { n: 'One Scarf', go: 'Two of you, one scarf. Trip everybody else.', tip: 'Walk apart to pull it tight. Hop over the other scarves. Tangled? Keep hopping to get loose.' },
     ducks: { n: 'Ducks in a Row', go: 'Ducklings follow whoever they meet first.', tip: 'Longest line in the picture wins. Fall over and yours run off, so stay on your feet.' },
@@ -32,7 +33,8 @@
   };
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' },
     wind: { n: 'in a Gale', tip: 'A big fan blows everybody along. It swaps sides every photo.' },
-    dark: { n: 'in the Dark', tip: 'The lights are off until the flash. Look for the eyes.' } };
+    dark: { n: 'in the Dark', tip: 'The lights are off until the flash. Look for the eyes.' },
+    sea: { n: 'at Sea', tip: 'The whole room rolls and you slide with it. Hop to stay put.' } };
   function title(p) { return ABOUT[p.kind].n + (p.tw ? ' ' + TW[p.tw].n : ''); }
 
   // What a show is made of. Every round is another kind until all of them have been on; the kinds you haven't played for longest come first (had: what this phone
@@ -40,26 +42,29 @@
   // A first show of five also takes three of the four kinds that are furthest from a class photo (FAR), one of them straight after it, so nobody goes home thinking it is all one game.
   // The last round counts double, and most of the time it has a twist: the big fan, the lights going out, or ice or the moon for the kinds in SLIDE. From your second
   // show on, one round in the middle has the fan and another is in the dark. DARK: the kinds that can be played by the light of their own eyes (Do as You're Told can't:
-  // you have to see the floor). WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
-  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding'];
-  function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
+  // you have to see the floor). WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). ROLL: the kinds that work on a rolling ship (it makes Pie Fight a lottery). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5, ball: 5, scarf: 5, ducks: 5, fans: 5, sneeze: 5, seesaw: 5, wedding: 5, pano: 12 }, FAR = ['cake', 'stools', 'pile', 'pie', 'ball', 'scarf', 'ducks', 'fans', 'sneeze', 'seesaw', 'wedding', 'pano'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'], DARK = ['class', 'hide', 'cake', 'stools', 'pile', 'ducks', 'wedding', 'pano'],
+    ROLL = ['class', 'hide', 'selfie', 'cake', 'stools', 'pile', 'ball', 'scarf'];
+  function twist(k, rand) { var l = (SLIDE.indexOf(k) >= 0 ? ['ice', 'moon'] : []).concat(WINDY.indexOf(k) >= 0 ? ['wind'] : [], DARK.indexOf(k) >= 0 ? ['dark'] : [], ROLL.indexOf(k) >= 0 ? ['sea', 'sea'] : [], ['']); return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
   function plan(seed, rounds, had) {
     var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
-    // what you haven't had yet comes first, and the ones that play differently before the rest: with 14 kinds and 5 rounds a show, two shows leave four over
+    // what you haven't had yet comes first, and the ones that play differently before the rest: with 16 kinds and 5 rounds a show, two shows leave six over
     l = l.map(function (k, i) { var at = had.lastIndexOf(k); return [at < 0 && FAR.indexOf(k) >= 0 ? -2 : at, i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
     if (!had.length && rounds > 1) { l = l.filter(function (k) { return k !== 'class' && FAR.indexOf(k) < 0; }); var far = shuffle(FAR.slice(), rand), a = far.slice(0, 3); if (a.every(function (k) { return WINDY.indexOf(k) >= 0; })) { far[2] = far[3]; far[3] = a[2]; } l = ['class', far[0]].concat(shuffle([far[1], far[2], l[0]], rand), far[3], l.slice(1)); }
     else if (had.length && rounds > 1 && had.indexOf(l[rounds - 1]) < 0) l = shuffle(l.slice(0, rounds), rand).concat(l.slice(rounds));
     // a later show always gets its gale, so it needs a round that suits the wind
     var calm = function (k) { return WINDY.indexOf(k) < 0; }; if (had.length && rounds > 2 && rounds < l.length && l.slice(0, rounds).every(calm)) { var j = rounds; while (calm(l[j])) j++; l.splice(rounds - 1, 0, l.splice(j, 1)[0]); }
     out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
-    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind'][Math.floor(rand() * 3)], dbl: false, shots: 4 });
+    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind', 'sea'][Math.floor(rand() * 4)], dbl: false, shots: 4 });
     // and it needs it in the middle: if it's first or last, it changes places with the one next to it
     var n = out.length, windy = function (p) { return !p.tw && WINDY.indexOf(p.kind) >= 0; }; if (had.length && n > 2 && !out.slice(1, -1).some(windy)) { if (windy(out[n - 1])) out.splice(n - 2, 2, out[n - 1], out[n - 2]); else if (windy(out[0])) out.splice(0, 2, out[1], out[0]); }
     last = out[out.length - 1]; last.dbl = true; if (!last.tw) last.tw = twist(last.kind, rand);
     var mid = had.length ? out.slice(1, -1).filter(windy) : []; if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'wind';
     // and the lights go out in one of the others, unless that's the ending
     if (had.length && last.tw !== 'dark') { mid = out.slice(1, -1).filter(function (p) { return !p.tw && DARK.indexOf(p.kind) >= 0; }); if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'dark'; }
+    // from the third show on, every other show also goes to sea
+    if (had.length > 5 && last.tw !== 'sea' && rand() < 0.5) { mid = out.slice(1, -1).filter(function (p) { return !p.tw && ROLL.indexOf(p.kind) >= 0; }); if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'sea'; }
     return out;
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
@@ -82,10 +87,19 @@
   function ranks(M) { var s = M.S && M.ph === 'play' ? M.S.ps.map(function (p) { return p.sum; }) : M.sums; return s.map(function (v, i) { return { i: i, sum: v, rank: 1 + s.filter(function (o) { return o > v; }).length }; }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }); }
 
   // ------------------------------------------------------------------ prizes. Everybody gets at most one, and as many people as possible get something
-  var AW = { photo: 'Most Photogenic', mat: 'Human Doormat', menace: 'Total Menace', shy: 'Camera Shy', flyer: 'Frequent Flyer', star: 'Star Hog', wall: 'Best Wall', hopper: 'Never Stood Still', calm: 'Perfectly Behaved', cake: 'Cake Thief', seat: 'Best Seat in the House', tower: 'Top of the Pile', carry: 'Load-Bearing Friend', pie: 'Best Throwing Arm', ball: 'Biggest Boot', scarf: 'Human Tripwire', ducks: 'Mother Duck', fans: 'Number One Fan', sneeze: 'Biggest Sneeze', seesaw: 'Friend in High Places', wedding: 'Guest of Honour' };
+  var AW = { photo: 'Most Photogenic', mat: 'Human Doormat', menace: 'Total Menace', shy: 'Camera Shy', flyer: 'Frequent Flyer', star: 'Star Hog', wall: 'Best Wall', hopper: 'Never Stood Still', calm: 'Perfectly Behaved', cake: 'Cake Thief', seat: 'Best Seat in the House', tower: 'Top of the Pile', carry: 'Load-Bearing Friend', pie: 'Best Throwing Arm', ball: 'Biggest Boot', scarf: 'Human Tripwire', ducks: 'Mother Duck', fans: 'Number One Fan', sneeze: 'Biggest Sneeze', seesaw: 'Friend in High Places', wedding: 'Guest of Honour', pano: 'In Four Places at Once' };
+  /* The photos for looking at. A Panorama is taken in strips: only its last one is kept here, with all of them in `wide` (left to right) and everybody's points added up in `sum`. */
+  function photos(M) {
+    var g = function (p) { return p.r * 100 + Math.floor(p.s / SQ.PANO.n); };
+    return M.pics.filter(function (p) {
+      if (p.kind !== 'pano') return true; var all = M.pics.filter(function (q) { return q.kind === 'pano' && g(q) === g(p); }); if (all.some(function (q) { return q.s > p.s; })) return false;
+      p.wide = all.sort(function (a, b) { return a.frame.x - b.frame.x; }); p.sum = p.rows.map(function (r, i) { var o = {}, k; for (k in r) o[k] = r[k]; o.pts = all.reduce(function (n, q) { return n + (q.rows[i] ? q.rows[i].pts : 0); }, 0); return o; }); return true;
+    });
+  }
   function awards(M) {
     var n = M.seats.length, v = {}, k; for (k in AW) v[k] = M.seats.map(function () { return 0; });
-    M.pics.forEach(function (p) { p.rows.forEach(function (r, i) { if (i >= n) return; if (p.kind === 'ducks') { v.ducks[i] += r.by > 0 ? r.by * 0.5 : 0; return; } if (p.kind === 'fans') { v.fans[i] += r.pts >= SQ.FANS.got ? 1 : 0; return; } if (p.kind === 'wedding') { v.wedding[i] += r.pts > 100 ? 1 : 0; return; } if (p.kind === 'seesaw') { v.seesaw[i] += r.pts / 100; return; } if (p.kind === 'sneeze') { v.sneeze[i] += p.hold > 0 && p.hold >> 3 * i & 1 ? r.pts / 100 : 0; return; } if (SQ.BITS[p.kind]) { var q = p.hold > 0 ? p.hold >> 3 * i & 7 : 0; if (p.kind === 'cake') v.cake[i] += r.pts ? q >> 1 : 0; else if (p.kind !== 'pile') v[p.kind === 'stools' ? 'seat' : p.kind][i] += r.star ? (p.kind === 'ball' ? 2 : 1) : 0; else { v.tower[i] += r.star ? 1 : 0; v.carry[i] += r.by > 0 ? r.by * 0.8 : 0; } return; } if (p.kind !== 'hide') { v.photo[i] += r.see * r.smile; if (r.see < 0.1) v.shy[i]++; } if (r.star && p.kind === 'class') v.star[i]++; if (r.by >= 0 && r.by < n && r.see < 0.5) v.wall[r.by]++; }); });
+    M.pics.forEach(function (p) { p.rows.forEach(function (r, i) { if (i >= n) return; if (p.kind === 'ducks') { v.ducks[i] += r.by > 0 ? r.by * 0.5 : 0; return; } if (p.kind === 'fans') { v.fans[i] += r.pts >= SQ.FANS.got ? 1 : 0; return; } if (p.kind === 'wedding') { v.wedding[i] += r.pts > 100 ? 1 : 0; return; }
+      if (p.kind === 'pano') { v.pano[i] += p.s % SQ.PANO.n === SQ.PANO.n - 1 ? r.by / SQ.PANO.n : 0; return; } if (p.kind === 'seesaw') { v.seesaw[i] += r.pts / 100; return; } if (p.kind === 'sneeze') { v.sneeze[i] += p.hold > 0 && p.hold >> 3 * i & 1 ? r.pts / 100 : 0; return; } if (SQ.BITS[p.kind]) { var q = p.hold > 0 ? p.hold >> 3 * i & 7 : 0; if (p.kind === 'cake') v.cake[i] += r.pts ? q >> 1 : 0; else if (p.kind !== 'pile') v[p.kind === 'stools' ? 'seat' : p.kind][i] += r.star ? (p.kind === 'ball' ? 2 : 1) : 0; else { v.tower[i] += r.star ? 1 : 0; v.carry[i] += r.by > 0 ? r.by * 0.8 : 0; } return; } if (p.kind !== 'hide') { v.photo[i] += r.see * r.smile; if (r.see < 0.1) v.shy[i]++; } if (r.star && p.kind === 'class') v.star[i]++; if (r.by >= 0 && r.by < n && r.see < 0.5) v.wall[r.by]++; }); });
     M.st.forEach(function (s, i) { v.mat[i] = s.flats * 1.6 + s.falls; v.menace[i] = s.got; v.flyer[i] = s.off * 1.5; v.hopper[i] = s.hops * 0.35; v.calm[i] = Math.max(0, 6 - s.hops - s.falls); });
     var all = []; for (k in v) { var top = Math.max.apply(null, v[k]), mean = v[k].reduce(function (a, b) { return a + b; }, 0) / n; if (top < (k === 'photo' ? 0.5 : 2)) continue; v[k].forEach(function (x, i) { if (x === top) all.push({ k: k, i: i, v: (top - mean) / (mean + 1) + (k === 'photo' ? 0.4 : 0) }); }); }
     all.sort(function (a, b) { return b.v - a.v; }); var who = {}, what = {}, out = []; all.forEach(function (q) { if (!who[q.i] && !what[q.k]) { who[q.i] = what[q.k] = 1; out.push([q.k, q.i]); } }); return out;
@@ -145,10 +159,12 @@
     { n: 'Hay fever at the flower show', by: 'The Sunflower Society, judging today', kind: 'sneeze', seats: 4, skill: 0.45, own: 'Stay clear, or stop a sneeze, in 4 photos', of: 4, want: function (M) { return pics(M, function (r, p, i) { return r.pts >= 100; }); } },
     { n: 'Power cut at number nine', by: 'The fuse has gone. The cake has not', kind: 'cake', tw: 'dark', seats: 5, skill: 0.35, own: 'Never get caught moving', of: 5, want: function (M) { return pics(M, function (r) { return r.by !== 99; }); } },
     { n: 'The cat on the see-saw', by: 'The park keeper. It is not his cat', kind: 'seesaw', seats: 5, skill: 0.45, own: 'Be up high in 4 photos', of: 4, want: function (M) { return pics(M, function (r) { return r.pts > 0; }); } },
-    { n: 'Two families, one arch', by: 'The vicar. Both mothers have paid him', kind: 'wedding', seats: 6, skill: 0.5, own: 'Be in 3 photos that your family wins', of: 3, want: function (M) { return pics(M, function (r) { return r.pts > 100; }); } }
+    { n: 'Two families, one arch', by: 'The vicar. Both mothers have paid him', kind: 'wedding', seats: 6, skill: 0.5, own: 'Be in 3 photos that your family wins', of: 3, want: function (M) { return pics(M, function (r) { return r.pts > 100; }); } },
+    { n: 'Coach party, ten minutes', by: 'The coach driver. The engine is still running', kind: 'pano', seats: 4, skill: 0.5, own: 'Be in all four bits of 2 panoramas', of: 2, want: function (M) { return pics(M, function (r) { return r.by === SQ.PANO.n; }); } },
+    { n: 'Cruise staff photo', by: 'The purser, who said it would be flat today', kind: 'class', tw: 'sea', seats: 5, skill: 0.4, own: 'Be seen in 5 of 6 photos', of: 5, want: function (M) { return pics(M, function (r) { return r.see > 0.5; }); } }
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 
-  G.SQShow = { ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
+  G.SQShow = { ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
   if (typeof module === 'object' && module.exports) module.exports = G.SQShow;
 })(typeof window === 'object' ? window : globalThis);

@@ -18,8 +18,8 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so two
-shows never repeat a kind: they bring ten of the fifteen, at least eight of the eleven in `FAR` among them (there is only room for eight), and the third brings the last five. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, then one of the eleven kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+shows never repeat a kind: they bring ten of the sixteen, at least eight of the twelve in `FAR` among them (there is only room for eight), the third brings five more, and the fourth the last one. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, then one of the twelve kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -95,7 +95,13 @@ there were other rounds.
   fair (measured: the bigger family wins 54 to 61%). Level goes to the family with somebody nearest the middle; without that, 30 to 80% of
   photos were draws. A face counts only if the camera can see it, so landing on a head or barging somebody out is worth as much as getting in. The badge
   over the frame shows who is ahead now; it sits above the frame because inside it covered faces. The hats are only drawn: they hide nobody.
-- **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+- **Panorama** (`pano`): one long photo taken in four strips, left to right or right to left, three times over. The camera sweeps from one end of the
+  floor to the other, and whoever keeps up is in the finished photo four times. Your first strip pays 25, your second 50,
+  then 75 and 100, so 250 for all four. Each of the three goes faster than the one before (`PANO.len`), and with fewer than four players all are quicker. Standing still gets one strip at most, and starting at the
+  wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
+  `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
+  wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
+- **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
@@ -108,6 +114,13 @@ there were other rounds.
   are in `DARK` in `show.js`; Do As I Say is left out because you have to see who is doing what, and Selfie, Pie, Beach Ball, Scarf, Fans, Ah-Choo!
   and See-Saw because you have to see one thing coming. From the second show on, one round in the middle has it, next to the windy one. Names over
   friends' heads are off while it is dark, or they would give everybody away.
+- **at Sea** (`'sea'`, always the sixth in `TWISTS`): the room rolls from side to side every 3.2 seconds and everybody on
+  their feet slides to the low side, about 0.75 m each way. A hop halves it; sitting down or being on somebody keeps you
+  where you are. The roll comes from the round's clock (`SQ.heel`), so every phone has the same one and nothing extra is
+  sent, and the room is level again for the photo. It goes with the rounds in `ROLL` in `show.js`; Pie Fight is left out
+  because it turned into a lottery. From the third show on, between a third and half of the shows have one round at sea. The picture tilts
+  a couple of degrees, only during play and never with reduced motion. More people fall off the edge than on land, about
+  as many as in a gale, most of all in the cake round.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
@@ -134,7 +147,7 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Beach Ball's `down` is only sent as falling or landed on purpose; `bounce` in `draw.js` runs the fall on its own clock.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are twenty jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are 27 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
@@ -144,7 +157,7 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
   same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
   so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
-- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw and Wedding Crush each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush and Panorama each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
 - `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on

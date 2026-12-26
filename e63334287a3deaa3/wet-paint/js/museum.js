@@ -326,7 +326,7 @@
     if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
     if (pose && (pose.anim === 'caught' || pose.two) && pose.yaw !== null) { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1 : -1) * (pose.two ? 1.1 : 1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
-    if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
+    if (pose) { me.play(pose.anim === 'reach' && side === 'guard' ? 'arrest' : pose.anim, 0.2); me.rate = 1; }
     else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
     else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.3, 2.6); }
     else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.6, 2); }

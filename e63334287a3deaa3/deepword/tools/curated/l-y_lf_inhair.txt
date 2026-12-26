@@ -635,3 +635,4 @@ Hat|cap
 Hair serum|serum
 Straightener|hair straighteners|straighteners
 Lice shampoo|nit treatment|nit shampoo
+Hairband|band|bands
