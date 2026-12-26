@@ -32,6 +32,9 @@ thunderstorm
 charger
 Pikachu
 car
+power station
+Turbine
+--- 30
 
 [gem]
 Van de Graaff generator
@@ -83,7 +86,7 @@ Galvanic cell
 Voltaic cell
 Electrochemical cell
 Wet cell
-Dry cell
+Dry cell|cell
 Edison battery
 Planté battery
 Bunsen cell
@@ -183,7 +186,7 @@ Micro hydro
 Run of river hydro
 Hydroelectric dam
 Hydro plant
-Tidal barrage
+Tidal barrage|tidal barrier
 Tidal stream generator
 Tidal turbine
 Tidal lagoon
@@ -248,7 +251,7 @@ Peltier module
 Seebeck generator
 Thermopile
 Magneto
-Bike light dynamo
+Bike light dynamo|bike dynamo
 Shake to charge
 Electric guitar pickup
 Regenerative braking
@@ -277,7 +280,7 @@ Proton exchange membrane fuel cell
 Solid oxide fuel cell
 Alkaline fuel cell
 Direct methanol fuel cell
-Rubbing a balloon
+Rubbing a balloon|balloon
 Balloon on hair
 Sliding down a plastic slide
 Trampoline static
@@ -693,3 +696,9 @@ Hubble solar arrays
 Spacecraft fuel cell
 Apollo fuel cell
 Lunar rover battery
+Turbine|turbines
+AAA battery|aaa
+phone battery|phone
+laptop battery|laptop
+static electricity
+solar panel|solar|solar power|solar energy

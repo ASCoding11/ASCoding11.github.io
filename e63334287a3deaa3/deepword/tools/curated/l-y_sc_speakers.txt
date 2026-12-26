@@ -642,7 +642,7 @@ reading pen
 bass amp
 keyboard amp
 acoustic guitar amp
-practice amp
+practice amp|guitar amp
 PA speaker
 stage monitor|monitor wedge
 studio monitor
@@ -760,3 +760,8 @@ announcement system
 bell system
 school bell
 call to prayer speaker
+Games console|game console|console
+airplane|aeroplane|plane
+smartwatch|watch
+ATM|cash machine
+boombox|ghetto blaster

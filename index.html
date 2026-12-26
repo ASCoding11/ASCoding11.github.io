@@ -118,7 +118,7 @@
   color-scheme:dark;
   --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
   --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
-  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight",var(--body);
+  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight","Inter Tight Fallback",var(--body);
   --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
   --shape:#E9EBEE;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -191,7 +191,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .hero-sub b{font-weight:500;color:var(--ink)}
 .hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
 #getapp{min-height:48px;flex:none}
-.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:33ch}
+.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:19.8em}
 .hero-app p b{color:var(--ink);font-weight:600}
 .hero-app .in-app{display:none}
 /* inside the installed app there is nothing to install */
@@ -241,7 +241,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
   .hero-sub{font-size:clamp(19px,5.4vw,34px)}
   .hero-app{flex-wrap:wrap;gap:10px}
   .hero-app p{flex:1 0 100%}
-  .hero-app p{max-width:38ch}
+  .hero-app p{max-width:22.8em}
   .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
   .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
   .aero-bar .l{display:none}
@@ -342,7 +342,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 
 /* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
 .eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
-.eng-head h2{max-width:20ch}
+.eng-head h2{max-width:12.6em}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
 .bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
 .bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
@@ -406,7 +406,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .sites-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:sites-blink 1.8s steps(1,end) infinite}
 @keyframes sites-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
 .sites h2{font-size:clamp(30px,3.4vw,44px);color:#F1F2F4}
-.sites-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
+.sites-text{max-width:24em;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
 .sites-list{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid #1D2025}
 .sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:14px 2px;border-top:1px solid #1D2025;text-decoration:none;color:#A2A8B0;transition:padding .25s var(--ease)}
 .sites-list b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em;color:#F1F2F4}
@@ -432,7 +432,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     radial-gradient(70% 150% at 100% 0%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 62%),
     var(--panel)}
 .br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
-.br-door p{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:17px}
+.br-door p{margin:14px 0 0;max-width:31.2em;color:var(--ink-2);font-size:17px}
 .br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
 /* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
@@ -442,7 +442,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 /* ---------- outreach: one slim band under the games, linking to outreach/. Gone once the Back Room opens here. ---------- */
 .hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:18px;padding:clamp(20px,2.6vw,30px) clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);background:var(--panel)}
 .hm-give .n{font:700 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:-.055em;color:var(--orange-hi)}
-.hm-give p{flex:1 1 320px;margin:0;max-width:60ch;color:var(--ink-2);font-size:17px}
+.hm-give p{flex:1 1 320px;margin:0;max-width:36em;color:var(--ink-2);font-size:17px}
 .hm-give p b{color:var(--ink);font-weight:600}
 @media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
 body:not(:has(.hero)) .hm-give{display:none}
@@ -476,6 +476,19 @@ body:not(:has(.hero)) .hm-film{display:none}
   :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
   :where(a,button,summary,[role="button"]):active{opacity:.65}
 }
+/* On paper: the Light look on white whatever the theme, without the bar or the moving wind */
+@media print{
+  :root:root:root:root:has(.hero){
+    color-scheme:light;
+    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA;
+    --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --shape:#15171A;
+  }
+  html:root body{background:#FFFFFF !important; color:var(--ink)}
+  .topbar,.aero canvas,.toast,.skip{display:none !important}
+  .tabs button,.hm-btn.go,.hp-row b,.hp-row i,.browser .url{color:var(--ink) !important}
+  h1,h2,h3,h4{break-after:avoid}
+  img,svg,figure{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -503,12 +516,12 @@ body:not(:has(.hero)) .hm-film{display:none}
          script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
     <nav class="hero-play" aria-label="Games to try">
       <div class="hp-row">
-        <a href="/play/slipstream/" data-play="slipstream"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Slipstream</b><i>Racing</i></span></a>
-        <a href="/play/shell-crackers/" data-play="shell-crackers"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/updraft/" data-play="updraft"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Updraft</b><i>Obby</i></span></a>
-        <a href="/play/chromaflage/" data-play="chromaflage"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Chromaflage</b><i>Party</i></span></a>
-        <a href="/play/long-hunt/" data-play="longhunt"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Long Hunt</b><i>Shooter</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Blitzline</b><i>Sports</i></span></a>
+        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
       </div>
     </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The

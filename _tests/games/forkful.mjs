@@ -1,4 +1,5 @@
 // Forkful: a chess puzzle a day, and practice
+import { night, ownBreaks, late, midnight, NEXT } from './_daily.mjs';
 const tap = async (t, sq) => { const p = await t.eval(s => __fk.sqCenter(__fk.C.sqOf(s)), sq); await t.tapAt(p.x, p.y); await t.run(60); };
 const move = async (t, uci) => { await tap(t, uci.slice(0, 2)); await tap(t, uci.slice(2, 4)); if (uci[4]) await t.press(`[data-promo=${uci[4]}]`); };
 const ready = t => t.needs(() => !__fk.G.busy, 8000, 'the reply to the move never came');
@@ -23,6 +24,11 @@ export default {
   toSave: async t => { await move(t, await poor(t)); await t.run(200); await ready(t); }, saves: ['forkful:day', 'daily:forkful', 'forkful:prac'], saved: () => [__fk.G.mode, __fk.G.pz.id, __fk.G.ply, __fk.G.mist, localStorage['daily:forkful']],
 
   rules: {
+    ...night('forkful', { at: () => [__fk.G.day, !!__fk.G.done], did: () => [__fk.G.ply, __fk.G.mist, __fk.G.hints], part: async t => { await ready(t); await t.press('#hintBtn'); await t.run(100); }, win: solve }),
+    'a daily that came up by itself at midnight is timed from when the player is back': { spec: late('forkful'), test: async t => {
+      await midnight(t); await t.run(600000); t.same(await t.eval(() => __fk.G.day), NEXT, 'the puzzle after midnight'); await ready(t); await solve(t);
+      const s = await t.eval(d => JSON.parse(localStorage['daily:forkful']).days[d].time, NEXT); t.check(s !== null && s >= 0 && s < 60, `solved in seconds, ten minutes after midnight, it says ${s} seconds`);
+    } },
     'the daily solved without a slip counts once, with its streak': async t => {
       await yesterday(t); await solve(t); t.same([await t.text('#resH'), await t.text('#resLine b')], ['Spotless!', 'Spotless'], 'the result'); t.same(await day(t), [4, 4, 4, true, 0, 1], 'the record after a win with no slips'); await t.load(true); await t.run(300); t.same(await t.text('#resH'), 'Spotless!', 'the result after opening the game again'); t.same(await day(t), [4, 4, 4, true, 0, 1], 'the record after opening the game again');
     },
@@ -41,7 +47,10 @@ export default {
     },
   },
   breaks: [
-    { name: 'the streak starts again every day', file: '../wordplay/kit.js', find: 'o.streak + 1 : 1', put: '1 : 1', test: 'the daily solved without a slip counts once, with its streak' },
+    ...ownBreaks('K.Daily.due(G.day, G.done, ', 'G.ply > 1 || G.mist || G.hints', 'K.Daily.put(SLUG, '),
+    { name: 'the streak starts again every day', file: '../wordplay/kit.js', find: 'o.streak > 0) o.streak++;', put: 'o.streak > 0) o.streak = 1;', test: 'the daily solved without a slip counts once, with its streak' },
+    { name: 'the time counts from midnight', find: 'openDaily(true);', put: 'openDaily();', test: 'a daily that came up by itself at midnight is timed from when the player is back' },
+    { name: 'a puzzle that came up by itself has no time', find: 'asleep = itself === true;', put: 'asleep = false; if (itself) return setup(p);', test: 'a daily that came up by itself at midnight is timed from when the player is back' },
     { name: 'a solution shown counts as solved', find: 'G.busy = false; finish(false); return;', put: 'G.busy = false; finish(true); return;', test: 'showing the solution is not a win, and ends the streak' },
     { name: 'a slip does not lose rating', find: 'const s = win && G.clean ? 1 : 0', put: 'const s = win ? 1 : 0', test: 'practice: a clean win gains rating, a slip loses it' },
     { name: 'another mate is refused', find: 'if (C.uci(m) === want || mates) {', put: 'if (C.uci(m) === want) {', test: 'any mate will do, and a pawn becomes the piece you pick' },

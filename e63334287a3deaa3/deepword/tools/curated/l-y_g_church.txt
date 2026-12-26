@@ -39,3 +39,20 @@ Rosslyn Chapel
 Church of Saint George
 Borgund Stave Church
 Loretto Chapel
+
+[add]
+Liverpool Cathedral
+Southwark Cathedral
+Exeter Cathedral
+Gloucester Cathedral
+Hereford Cathedral
+Ripon Cathedral
+Chester Cathedral
+Truro Cathedral
+Guildford Cathedral
+St Mary Redcliffe
+Lindisfarne Priory|Lindisfarne
+Holyrood Abbey
+Melrose Abbey
+Buckfast Abbey
+Chartres Cathedral|Chartres

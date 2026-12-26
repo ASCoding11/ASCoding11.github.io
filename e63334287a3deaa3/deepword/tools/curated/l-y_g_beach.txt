@@ -32,6 +32,12 @@ Siesta Key
 Hermosa Beach
 Sunset Beach
 Whitehaven Beach
+Bournemouth Beach
+Skegness Beach
+--- 30
+Margate Sands
+Weston-super-Mare Beach
+Whitby Beach
 
 [gem]
 Reynisfjara
@@ -85,3 +91,33 @@ exuma
 whitsundays
 cape sao roque
 cabo penas
+
+[add]
+Bournemouth Beach|Bournemouth
+Skegness Beach|Skegness
+Weston-super-Mare Beach|Weston-super-Mare|Weston
+St Ives Beach|St Ives
+Porthcurno Beach|Porthcurno
+Kynance Cove
+Woolacombe Beach|Woolacombe
+Croyde Bay|Croyde
+Sandbanks Beach|Sandbanks
+Margate Sands|Margate
+Southend Beach|Southend
+Whitby Beach|Whitby
+Cromer Beach|Cromer
+Southwold Beach|Southwold
+Rhossili Bay|Rhossili
+Tenby Beach|Tenby
+Llandudno Beach|Llandudno
+Bamburgh Beach|Bamburgh
+Durdle Door
+Lulworth Cove
+Studland Bay|Studland
+West Wittering|West Wittering Beach
+Perranporth Beach|Perranporth
+Watergate Bay
+Bridlington Beach|Bridlington
+Luskentyre Beach|Luskentyre
+Porthminster Beach
+Fistral Beach|Newquay|Fistral Beach Newquay|Newquay Beach

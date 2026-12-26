@@ -553,7 +553,7 @@ path lights
 fence lights
 shed light
 porch light battery
-battery lamp|cordless lamp|cordless table lamp
+battery lamp|cordless lamp|cordless table lamp|lamp|lamps
 desk lamp cordless
 lava lamp portable
 salt lamp USB
@@ -761,7 +761,7 @@ portable blender|blender bottle electric
 electric jar opener
 electric spice grinder cordless
 cordless hand mixer
-electric pepper mill
+electric pepper mill|pepper mill
 kitchen thermometer probe|wireless meat thermometer|Meater
 candy thermometer digital
 oven thermometer digital
@@ -1661,6 +1661,8 @@ Kardia
 Logitech Crayon
 Active stylus
 Digital stylus
+carbon monoxide detector|carbon monoxide alarm
+fan|hand fan
 
 [drop]
 # Spellings that are moved to the answer they mean (the [add] lines above take them in), and one wrong one: a plain

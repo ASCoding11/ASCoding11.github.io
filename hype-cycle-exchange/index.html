@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/hype-cycle-exchange/es.js"></script> <!-- Hype Cycle Exchange's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hype Cycle Exchange – Free Stock Market Game (Daily Challenge)</title>
 <meta name="description" content="Free stock market simulation game in your browser. Buy or short fictional companies through AI booms, busts and bankruptcies, play a new Daily Challenge every day, or host a live classroom game.">
@@ -292,6 +294,8 @@ body.hosting .act, body.hosting #qtyLabel{display:none!important}
 .crawl{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;height:42px;display:flex;align-items:center}
 .crawl::before{content:"NEWS";position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 14px;background:var(--maroon);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.12em}
 .crawl-track{display:inline-flex;white-space:nowrap;padding-left:84px;animation:crawl var(--dur,40s) linear infinite;will-change:transform}
+html[lang="es"] .crawl::before{content:"NOTICIAS"}
+html[lang="es"] .crawl-track{padding-left:112px}
 .crawl:hover .crawl-track{animation-play-state:paused}
 .crawl-item{font-size:14px;padding-right:28px}
 .crawl-item b{font:600 11.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-right:8px}
@@ -650,7 +654,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
     <section class="panel host" id="hostPanel" hidden aria-label="Host controls">
       <div class="panel-head"><h2>Host controls</h2><span class="label">Players join with this code</span></div>
-      <div class="bigcode" id="hostCode"></div>
+      <div class="bigcode" id="hostCode" data-noi18n></div>
       <div class="host-row">
         <label class="label" for="durSel">Trading window</label>
         <select id="durSel">
@@ -700,7 +704,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
       <div class="col">
         <section class="panel" aria-label="Your account" id="accountPanel">
-          <div class="panel-head"><h2>Your account</h2><span class="label" id="meName"></span></div>
+          <div class="panel-head"><h2>Your account</h2><span class="label" id="meName" data-noi18n></span></div>
           <div class="stats">
             <div class="stat big"><div class="label" id="sAfterLabel">After-tax value (what you'd keep if you sold everything)</div><div class="v" id="sAfter">$10,000.00</div></div>
             <div class="stat"><div class="label">Value before tax</div><div class="v" id="sEquity">$10,000.00</div></div>
@@ -866,6 +870,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     return true;
   }
   const $ = id => document.getElementById(id);
+  const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
   const money = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
   const r2 = v => Math.round(v * 100) / 100;
@@ -1175,7 +1180,8 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       col.classList.remove("shown", "drum");
       col.style.visibility = r ? "" : "hidden";
       if (!r) continue;
-      col.querySelector(".pd-name").textContent = r.name + (r.id === uid ? " (you!)" : "");
+      const nm = document.createElement("span"); nm.setAttribute("data-noi18n", ""); nm.textContent = r.name;
+      col.querySelector(".pd-name").replaceChildren(nm, ...(r.id === uid ? [" (you!)"] : []));
       col.querySelector(".pd-val").textContent = money(r.eq) + " · " + pct(r.eq / START_CASH - 1);
     }
     const i = rows.findIndex(r => r.id === uid), me = $("pdMe");
@@ -1189,7 +1195,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     rows.slice(3).forEach((r, j) => {
       const li = document.createElement("li"); if (r.id === uid) li.className = "me";
       const a = document.createElement("span"); a.className = "rk"; a.textContent = "#" + (j + 4);
-      const n = document.createElement("div"); n.textContent = r.name;
+      const n = document.createElement("div"); n.setAttribute("data-noi18n", ""); n.textContent = r.name;
       const v = document.createElement("span"); v.textContent = money(r.eq);
       const p = document.createElement("span"); p.textContent = pct(r.eq / START_CASH - 1);
       li.append(a, n, v, p); ol.appendChild(li);
@@ -1368,6 +1374,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   // One line that can never overflow: the type shrinks to fit o.max, and is cut with … if that still isn't enough.
   // o: px, max, w (weight), fam, color, align ("left" | "center" | "right"), tab (tabular figures), ls (letter spacing in em), min
   function cardText(c, text, x, y, o){
+    text = LT(String(text));
     let px = o.px, s = String(text == null ? "" : text);
     const min = o.min || Math.max(12, Math.round(o.px * .5));
     const set = () => { c.font = cfont(o.w || 500, px, o.fam || CF.body); setLS(c, o.ls ? px * o.ls : 0); };
@@ -1387,6 +1394,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   // What both cards share: the game's name, a small label, the panel and the band with the address.
   function cardFrame(c, label, band, pill){
+    label = LT(label); pill = pill && LT(pill);
     c.fillStyle = CARD.ground; c.fillRect(0, 0, CARD.w, CARD.h);
     let titleMax = 936;
     if (pill){ // top right, for a streak
@@ -1425,8 +1433,8 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     c.font = cfont(500, 22, CF.body); c.textAlign = "left"; c.textBaseline = "alphabetic";
     let x = xr;
     for (let i = items.length - 1; i >= 0; i--){
-      const w = c.measureText(items[i][0]).width;
-      c.fillStyle = CARD.ink2; c.fillText(items[i][0], x - w, y);
+      const word = LT(items[i][0]), w = c.measureText(word).width;
+      c.fillStyle = CARD.ink2; c.fillText(word, x - w, y);
       c.strokeStyle = items[i][1]; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(x - w - 46, y - 8); c.lineTo(x - w - 14, y - 8); c.stroke();
       x -= w + 46 + 30;
     }
@@ -1456,7 +1464,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   // d: {rank, of, value, ret, edition, taxes}. No names at all: not this player's team, not anyone else's.
   function drawClassCard(c, d){
     const ret = isNum(d.ret) ? d.ret : 0;
-    cardFrame(c, "Class game" + (d.edition ? " · " + d.edition : ""), "A live stock market game for a whole class", "");
+    cardFrame(c, d.edition ? LT("Class game · {edition}", {edition: LT(d.edition)}) : "Class game", "A live stock market game for a whole class", "");
     cardText(c, "#" + d.rank, 540, 600, {w: 700, px: 330, fam: CF.head, tab: true, align: "center", max: 880, min: 110});
     cardText(c, "of " + d.of + (d.of === 1 ? " player" : " players"), 540, 692, {w: 600, px: 56, fam: CF.head, align: "center", max: 880, color: CARD.ink2});
     c.fillStyle = CARD.line; c.fillRect(96, 763, 888, 2);
@@ -1486,7 +1494,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const ov = $("shareOv"), img = $("shImg"), wait = $("shWait"), save = $("shSave"), send = $("shShare"), box = $("shText"), sheet = $("shSheet");
     if (!ov || !img || !wait || !save || !send || !box || !sheet || !o) return false;
     if (shareCur) shareClose(true);
-    const cur = shareCur = {text: String(o.text || ""), name: o.name || "hype-cycle-exchange.png", file: null, url: "", opener: o.opener || document.activeElement, stage: !!o.stage, over: document.body.style.overflow};
+    const cur = shareCur = {o, text: String(o.text || "").split("\n").map(l => LT(l)).join("\n"), name: o.name || "hype-cycle-exchange.png", file: null, url: "", opener: o.opener || document.activeElement, stage: !!o.stage, over: document.body.style.overflow};
     ov.classList.toggle("stage", cur.stage);
     img.hidden = true; img.removeAttribute("src"); img.alt = "";
     wait.hidden = false; wait.textContent = "Drawing your card…";
@@ -1573,6 +1581,12 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   if ($("pdShare")) $("pdShare").addEventListener("click", sharePodium);
 
+  /* ---------- a language change: redraw what lang.js can't translate in place ---------- */
+  document.addEventListener("backroom:lang", () => {
+    document.querySelectorAll("[data-chart]").forEach(box => lineChart(box, ...box._chart));
+    if (shareCur) shareOpenSheet({...shareCur.o, opener: shareCur.opener});
+  });
+
   /* ---------- shared with daily.js ---------- */
   window.HCE = {money, pct, SFX, toast, tradeFx, why, lineChart, share: shareOpenSheet, shareHome: SHARE_HOME,
     hideAll(){ $("landing").hidden = true; $("game").hidden = true; $("clockBox").hidden = true; showNotice(""); },
@@ -1620,7 +1634,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     else if (state.phase === "locked"){ chip.textContent = "Trading closed"; chip.classList.add("closed"); label = rOf(upcoming, ROUNDS) + " · waiting for results"; }
     else if (state.phase === "revealed"){ chip.textContent = "Results"; chip.classList.add("results"); label = rOf(state.round, ROUNDS) + " results are in"; }
     else { chip.textContent = "Final"; chip.classList.add("results"); label = "Game over · final standings"; }
-    $("roundLabel").textContent = (edition() && edition().name ? edition().name + " · " : "") + label + " · Game " + code;
+    // Separate pieces, so lang.js can translate each one.
+    $("roundLabel").textContent = "";
+    $("roundLabel").append(...(edition() && edition().name ? [edition().name, " · "] : []), ...label.split(/(?= · (?:place|waiting))/), " · ", "Game " + code);
     renderBrief();
 
     const open = tradingOpen();
@@ -1765,7 +1781,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const cl = climbs.get(r.id);
       const a = document.createElement("td"); a.className = "rank"; a.textContent = i + 1;
       if (i === 0 && rows.length > 1) a.innerHTML = '<span class="crown" aria-label="first place">★</span>';
-      const b = document.createElement("td"); b.textContent = r.name;
+      const b = document.createElement("td"), nm = document.createElement("span"); nm.setAttribute("data-noi18n", ""); nm.textContent = r.name; b.appendChild(nm);
       if (r.id === uid){ const y = document.createElement("span"); y.className = "you"; y.textContent = "you"; b.appendChild(y); }
       if (cl && cl.until > now){
         tr.classList.add("climb");
@@ -1789,6 +1805,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   let boardSig = "", prevRanks = null;
   const climbs = new Map();
 
+  // Round text (rounds file or database) is shown as written: data-noi18n keeps lang.js off it.
+  const asIs = (tag, text) => { const el = document.createElement(tag); el.setAttribute("data-noi18n", ""); el.textContent = text; return el; };
+
   let crawlSig = "";
   function renderCrawl(){
     const ns = Object.keys(revealed).map(Number).sort((a, b) => b - a);
@@ -1796,15 +1815,15 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const first = str => { const m = String(str || "").match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(str || "")).trim(); };
     if (ns.length){
       const n = ns[0], r = revealed[n];
-      items.push({tag: periods() ? rlabel(n).toUpperCase() : "YEAR " + n, text: (r.title || "").replace(/^(Year|Round) \w+: /, "") + ". " + first(r.macro)});
+      items.push({tag: periods() ? rlabel(n).toUpperCase() : "YEAR " + n, text: (r.title || "").replace(/^(Year|Round) \w+: /, "") + ". " + first(r.macro), raw: true});
       const order = Array.isArray(r.order) ? r.order : SEC.map(s => s.t);
       for (const t of order){
         const mv = r.moves && r.moves[t]; if (!mv || mv.delisted || mv.preIPO) continue;
-        items.push({tag: labelOf(t), chg: mv.pct <= -1 ? "BANKRUPT" : pct(mv.pct), dir: mv.pct >= 0 ? "up" : "down", text: first(mv.story)});
+        items.push({tag: labelOf(t), chg: mv.pct <= -1 ? "BANKRUPT" : pct(mv.pct), dir: mv.pct >= 0 ? "up" : "down", text: first(mv.story), raw: true});
       }
       items.push({tag: "MORE", text: "Open the News tab for every full story."});
     } else if (edition() && Array.isArray(edition().crawl)){
-      edition().crawl.forEach(it => items.push({tag: String(it.tag || "NEWS"), text: String(it.text || "")}));
+      edition().crawl.forEach(it => items.push({tag: String(it.tag || "NEWS"), text: String(it.text || ""), raw: true}));
     } else {
       items.push({tag: "WELCOME", text: "Five companies, one index fund, " + numWord(totalRounds()) + " years of AI booms and busts."});
       if (taxesOn()) items.push({tag: "TAXES", text: "Short-term gains are taxed 30%. Hold 2+ years and pay just 15%."});
@@ -1821,7 +1840,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       if (copy) span.setAttribute("aria-hidden", "true");
       const b = document.createElement("b"); b.textContent = it.tag; span.appendChild(b);
       if (it.chg){ const c = document.createElement("span"); c.className = it.dir; c.textContent = it.chg; span.appendChild(c); }
-      span.appendChild(document.createTextNode(it.text));
+      span.appendChild(it.raw ? asIs("span", it.text) : document.createTextNode(it.text));
       track.appendChild(span);
     }
     const chars = items.reduce((x, it) => x + it.text.length + it.tag.length + 8, 0);
@@ -1860,9 +1879,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
     ns.forEach((n, idx) => {
       const r = revealed[n], sec = document.createElement("div"); sec.className = "round" + (idx === 0 ? " latest" : "");
-      const h = document.createElement("h3"); h.textContent = rn(n) + " · " + (r.title || "").replace(/^(Year|Round) \w+: /, "");
+      const h = document.createElement("h3"); h.append(rn(n), " · ", asIs("span", (r.title || "").replace(/^(Year|Round) \w+: /, "")));
       if (idx === 0){ const tag = document.createElement("span"); tag.className = "newtag"; tag.textContent = "LATEST"; h.appendChild(tag); }
-      const m = document.createElement("p"); m.className = "macro"; m.textContent = r.macro || "";
+      const m = asIs("p", r.macro || ""); m.className = "macro";
       const bw = r.briefing ? briefBlock(r.briefing, "Going in") : null;
       const ul = document.createElement("ul"); ul.className = "moves";
       const order = Array.isArray(r.order) ? r.order : SEC.map(s => s.t);
@@ -1875,7 +1894,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
         if (mv.delisted){ c.classList.add("gone"); c.textContent = "Delisted"; }
         else if (mv.pct <= -1){ c.classList.add("dead"); c.textContent = "Bankrupt"; }
         else { c.classList.add(mv.pct > 0 ? "up" : mv.pct < 0 ? "down" : "flat"); c.textContent = pct(mv.pct); }
-        const p = document.createElement("p"); p.textContent = mv.story || "";
+        const p = document.createElement("p"); p.append(asIs("span", mv.story || "")); // the story is as written; the price line under it translates
         const px = r.prices && r.prices[t];
         if (px != null && !mv.delisted){ const s = document.createElement("span"); s.style.color = "var(--ink-2)"; s.style.fontFamily = "var(--mono)"; s.style.fontSize = "12px"; s.textContent = "  New price $" + Math.max(0, px).toFixed(2); p.appendChild(s); }
         li.append(b, c, p); ul.appendChild(li);
@@ -1888,13 +1907,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   /* ---------- briefings and the end-of-game unmasking ---------- */
   function briefBlock(b, head){
     const wrap = document.createElement("div"); wrap.className = "brief-block";
-    if (head){ const h = document.createElement("div"); h.className = "label"; h.textContent = head + (b.title ? ": " + b.title : ""); wrap.appendChild(h); }
+    if (head){ const h = document.createElement("div"); h.className = "label"; h.append(head, ...(b.title ? [": ", asIs("span", b.title)] : [])); wrap.appendChild(h); }
     if (Array.isArray(b.stats) && b.stats.length){
       const ul = document.createElement("ul"); ul.className = "chips";
-      b.stats.forEach(st => { const li = document.createElement("li"), k = document.createElement("span"), v = document.createElement("b"); k.textContent = st.label; v.textContent = st.value; li.append(k, v); ul.appendChild(li); });
+      b.stats.forEach(st => { const li = document.createElement("li"); li.append(asIs("span", st.label), asIs("b", st.value)); ul.appendChild(li); });
       wrap.appendChild(ul);
     }
-    if (b.text){ const p = document.createElement("p"); p.textContent = b.text; wrap.appendChild(p); }
+    if (b.text) wrap.appendChild(asIs("p", b.text));
     return wrap;
   }
   function renderBrief(){
@@ -1905,13 +1924,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const body = $("briefBody"); body.textContent = "";
     let show = false;
     if (b && b.n === state.round + 1 && (state.phase === "trading" || state.phase === "locked")){
-      $("briefTitle").textContent = "Market briefing · " + rlabel(b.n);
-      $("briefSub").textContent = b.title || "";
+      $("briefTitle").textContent = ""; $("briefTitle").append("Market briefing · ", rlabel(b.n));
+      $("briefSub").textContent = ""; $("briefSub").append(asIs("span", b.title || ""));
       body.appendChild(briefBlock(b, null)); show = true;
     } else if (e && e.intro && state.phase === "lobby"){
       $("briefTitle").textContent = e.name || "About this game";
-      $("briefSub").textContent = e.span || "";
-      const p = document.createElement("p"); p.textContent = e.intro; body.appendChild(p); show = true;
+      $("briefSub").textContent = ""; $("briefSub").append(asIs("span", e.span || ""));
+      body.appendChild(asIs("p", e.intro)); show = true;
     }
     $("briefPanel").hidden = !show;
   }
@@ -1929,11 +1948,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const tr = document.createElement("span"); tr.className = "tr";
       tr.textContent = a > 0 && z != null ? (z <= 0 ? "−100%" : pct(z / a - 1)) : "";
       li.append(who, tr);
-      if (r.blurb){ const p = document.createElement("p"); p.textContent = r.blurb; li.appendChild(p); }
+      if (r.blurb) li.appendChild(asIs("p", r.blurb));
       ul.appendChild(li);
     });
     box.appendChild(ul);
-    if (revealMeta.note){ const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13px;opacity:.8"; p.textContent = revealMeta.note; box.appendChild(p); }
+    if (revealMeta.note){ const p = asIs("p", revealMeta.note); p.style.cssText = "margin:0;font-size:13px;opacity:.8"; box.appendChild(p); }
     return box;
   }
 
@@ -1944,6 +1963,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   // series: [{key, label, color, values:[number|null], fmt}], xLabels: [...]
   function lineChart(box, series, xLabels, opts){
     box.textContent = "";
+    box._chart = [series, xLabels, opts]; box.setAttribute("data-chart", ""); // drawn again on a language change (SVG text isn't translated by itself)
     const W = Math.max(260, Math.round(box.clientWidth || opts.w || 720)), H = opts.h || Math.round(Math.min(340, Math.max(230, W * 0.42))), m = {l: opts.ml || 48, r: 14, t: 12, b: 26};
     const iw = W - m.l - m.r, ih = H - m.t - m.b, n = xLabels.length;
     let hi = 0, lo = Infinity; series.forEach(s => s.values.forEach(v => { if (v != null){ hi = Math.max(hi, v); if (v > 0) lo = Math.min(lo, v); } }));
@@ -1962,14 +1982,14 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       Y = v => m.t + ih - (ih * v) / yMax;
       tickVals = []; for (let k = 0; k <= ticks; k++) tickVals.push((yMax * k) / ticks);
     }
-    const svg = svgEl("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria || "Line chart"}, box);
+    const svg = svgEl("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": LT(opts.aria || "Line chart")}, box);
     for (const v of tickVals){
       const y = Y(v);
       svgEl("line", {class: "grid-l", x1: m.l, x2: W - m.r, y1: y, y2: y}, svg);
-      const t = svgEl("text", {class: "axis-t", x: m.l - 6, y: y + 4, "text-anchor": "end"}, svg); t.textContent = opts.yFmt(v);
+      const t = svgEl("text", {class: "axis-t", x: m.l - 6, y: y + 4, "text-anchor": "end"}, svg); t.textContent = LT(opts.yFmt(v));
     }
     const every = n > 8 && opts.small ? 2 : 1;
-    xLabels.forEach((l, i) => { if (i % every) return; const t = svgEl("text", {class: "axis-t", x: X(i), y: H - 6, "text-anchor": "middle"}, svg); t.textContent = l; });
+    xLabels.forEach((l, i) => { if (i % every) return; const t = svgEl("text", {class: "axis-t", x: X(i), y: H - 6, "text-anchor": "middle"}, svg); t.textContent = LT(l); });
     for (const s of series){
       let d = "", pen = false;
       s.values.forEach((v, i) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
@@ -1988,11 +2008,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       if (!has){ tip.hidden = true; xh.setAttribute("visibility", "hidden"); return; }
       xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
       tip.textContent = "";
-      const hd = document.createElement("div"); hd.className = "label"; hd.textContent = xLabels[i]; tip.appendChild(hd);
+      const hd = document.createElement("div"); hd.className = "label"; hd.textContent = LT(xLabels[i]); tip.appendChild(hd);
       series.filter(s => s.values[i] != null).sort((a, b) => b.values[i] - a.values[i]).forEach(s => {
         const row = document.createElement("div"); row.className = "tr";
-        const a = document.createElement("span"); const sw = document.createElement("i"); sw.style.background = s.color; a.append(sw, s.label);
-        const b = document.createElement("span"); b.textContent = s.fmt(s.values[i], i);
+        const a = document.createElement("span"); const sw = document.createElement("i"); sw.style.background = s.color; a.append(sw, LT(s.label));
+        const b = document.createElement("span"); b.textContent = LT(s.fmt(s.values[i], i));
         row.append(a, b); tip.appendChild(row);
       });
       tip.hidden = false;

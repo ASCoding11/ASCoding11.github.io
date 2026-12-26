@@ -75,16 +75,16 @@ Cornetto
 Calippo
 Solero
 Feast
-Fab lolly
-Zoom lolly
-Rocket lolly
+Fab lolly|fab
+Zoom lolly|zoom
+Rocket lolly|rocket
 Mini Milk
 Funny Feet
 Nobbly Bobbly
 Mr Whippy
-Ice cream oyster
+Ice cream oyster|oyster
 Slider
-Ice cream wafer
+Ice cream wafer|wafer
 Choc ice
 Ice lolly
 Paddle Pop
@@ -436,6 +436,15 @@ Grape sherbet
 Watermelon sherbet
 Strawberry sherbet
 Blue raspberry sherbet
+Tub of ice cream|ice cream tub|tub
+chips|crisps|packet of crisps
+candy|sweets
+soda|can of pop|fizzy drink
+frozen yogurt|frozen yoghurt
+popsicle|orange lolly|cider lolly
+Twister ice cream|twister
+99 flake|chocolate flake|double 99
+cotton candy|candy floss
 
 [drop]
 baked alaska

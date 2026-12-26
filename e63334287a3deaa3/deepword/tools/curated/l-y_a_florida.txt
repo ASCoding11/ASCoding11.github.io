@@ -758,6 +758,16 @@ Parrot
 Cockatiel
 Goldfish
 Koi
+Toad
+Wood stork|stork
+Golden orb weaver|golden orb weaver spider
+Crab
+Marlin
+Manatee|sea cow
+Frog|tree frog
+Roseate spoonbill|spoonbill
+Sandhill crane|crane
+Rhesus macaque|rhesus monkey|monkey
 
 [drop]
 southeastern spanish ibex

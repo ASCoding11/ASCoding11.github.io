@@ -112,7 +112,7 @@ Open only from the admin page.
 - [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
-- [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drifting game
+- [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drift racing game: five rivals on six circuits, plus score runs and online battles
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
 - [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game
 - [Idle Mine Tycoon](_docs/games/motherlode.md) `e63334287a3deaa3/motherlode/`: a single-player idle mining tycoon drawn in 2D as a bright cartoon cross-section of a mine
@@ -152,6 +152,7 @@ What each part of the site is, in the order it was written.
 - `explore/` [notes](_docs/site/explore.md): Explore, real places in 3D to walk or fly around in the browser
 - `index.html` [notes](_docs/site/home-page.md): the home page
 - `pages.css` [notes](_docs/site/pages.md): the look of the public pages beyond the home page
+- `pages-es.js` [notes](_docs/site/lang.md): the Spanish for the top menu and footer of the public pages
 - `theme.js` [notes](_docs/site/theme.md): the site's light/dark switch, with three choices
 - `offline.js` [notes](_docs/site/offline.md): offline mode (with `sw.js` and `offline.html`)
 - `manifest.webmanifest` [notes](_docs/site/manifest.md): the site as an installable app (with `install.js` and `icons/`)

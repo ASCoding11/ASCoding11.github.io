@@ -35,6 +35,9 @@ philly cheesesteak
 coffee
 ramen
 --- 30
+Hog roast
+Bao buns
+boba
 
 [gem]
 arepa
@@ -58,3 +61,13 @@ worcestershire sauce
 yak butter
 frozen vegetable
 frozen noodles
+
+[add]
+Hog roast
+Bao buns|bao
+kebab|doner kebab
+bacon sandwich|bacon butty|bacon roll
+cotton candy|candy floss
+hot dogs|sausage in a bun
+toasted sandwich|toasties|toastie
+boba|bubble tea

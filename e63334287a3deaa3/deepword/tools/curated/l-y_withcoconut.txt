@@ -30,6 +30,8 @@ smoothie
 coconut candy
 coconut donut
 acai bowl
+Korma
+Peshwari naan
 
 [gem]
 haupia
@@ -59,7 +61,7 @@ Thai red curry soup
 Khao soi
 Mohinga
 Ohn no khauk swe
-Panang curry
+Panang curry|panang
 Penang curry
 Yellow curry
 Jungle curry
@@ -385,7 +387,7 @@ Tapioca pearls in coconut milk
 Coconut red bean soup
 Coconut red bean popsicle
 Coconut cream bun
-Coconut snowball
+Coconut snowball|snowball
 Coconut glutinous rice balls
 Coconut milk jelly
 Coconut steamed cake
@@ -406,6 +408,8 @@ Trinidad sweet bread|Coconut sweet bread
 Pani popo|Panipopo
 Oka i'a|Oka
 Sambal kelapa|Coconut sambal
+Korma|chicken korma
+Peshwari naan
 
 [drop]
 coco loko

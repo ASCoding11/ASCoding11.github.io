@@ -358,7 +358,7 @@
     'Team {t} ({names}) was the last team standing.': 'El equipo {t} ({names}) fue el último en pie.',
     '{n} was the last one standing.': '{n} fue el último en pie.',
     'Last team standing out of {n}.': 'Último equipo en pie de {n}.', 'Last one standing out of {n}.': 'Último en pie de {n}.',
-    '{p}{s} of {n}': 'Puesto {p} de {n}', ' · {n} got you': ' · te sacó {n}', ' · the storm got you': ' · te atrapó la tormenta',
+    '{p}{s} of {n}': 'Puesto {p} de {n}', ' · {n} got you': ' · te sacó {n}', 'they had {h} health left': 'le quedaban {h} de vida', 'they had {h} health and {s} shield left': 'le quedaban {h} de vida y {s} de escudo', ' · the storm got you': ' · te atrapó la tormenta',
     'DRAW': 'EMPATE', 'DEFEAT': 'DERROTA', '{t} WINS': '¡GANA {t}!', '{n} WINS': '¡GANA {n}!', 'BLUE': 'AZUL', 'ORANGE': 'NARANJA',
     'Blue {a} – {b} Orange · first to {n}': 'Azul {a} – {b} Naranja · gana con {n}', ' (bot)': ' (bot)',
     'First to {n} round wins': 'Gana quien llegue a {n} rondas',

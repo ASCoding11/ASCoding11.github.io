@@ -125,6 +125,8 @@ through `TX()` (not `T`, which is the tile list here), the runner panel and map 
 and there is an EN | ES switch next to Controls. Wardrobe item names come from `../cosmetics.js` and stay English.
 
 **The crystal shop is closed for now** (`SHOP_OPEN = false` next to `wallet`, the owner's call): runners and trails
-can't be bought with crystals (no "Unlock now" button; trails say "Coming soon"), runners still unlock free by
-playing, what a save owns stays owned, crystals still add up, and the 15-crystal carry-on inside a run is unchanged;
-set it to `true` to open buying again.
+can't be bought with crystals (no "Unlock now" button), runners still unlock free by playing,
+what a save owns stays owned, crystals still add up, and the 15-crystal carry-on inside a run is unchanged; set it to `true` to open buying again. Until then `shopShown()` hides what the shop will sell from everyone but the
+owners (`captains.js`): trails a save doesn't own, the Trail heading when none is owned, and the help line about buying.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, the full-screen flash is off and speed strips don't widen the view (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

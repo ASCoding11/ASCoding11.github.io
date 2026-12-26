@@ -29,6 +29,7 @@ meat
 oreo
 french silk
 mixed berry
+Turkey and ham
 
 [gem]
 mincemeat
@@ -161,7 +162,7 @@ Chicken pot pie
 Steak and ale
 Steak and stilton
 Steak and Guinness|beef and guinness
-Chicken balti
+Chicken balti|balti
 Chicken tikka
 Minced beef
 Mince
@@ -409,6 +410,19 @@ Sloppy joe
 Pepperoni|pizza
 Chicken alfredo
 Chicken enchilada
+Turkey and ham|turkey and ham pie
+Meat and potato pie|meat and potato
+Game pie|game
+Leek pie|leek
+corned beef pie|corned beef
+Sausage pie|sausage
+kidney pie|kidney
+Rabbit pie|rabbit
+Venison pie|venison
+Pheasant pie|pheasant
+Eel pie|eel
+Shepherd's pie|shepherds
+fruit pie|fruit
 
 [drop]
 trenton tomato pie

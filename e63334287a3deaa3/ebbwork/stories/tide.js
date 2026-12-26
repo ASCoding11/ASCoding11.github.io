@@ -682,7 +682,7 @@ quay.look=function(L,w,H,B,grp,opt){return tideLook(L,w,H,B,grp,opt,function(c){
   // stone steps down the face of the quay into the harbour: the tide climbs them
   for(var k=0;k<12;k++){var x0=22.3+k*0.48,y=0.875-k*0.21;B.brick.box(x0,-1.95,3.05,x0+0.48,y-0.04,3.98,0x8f8b83);B.plain.box(x0,y-0.04,3.02,x0+0.5,y,3.98,0x9e9a91)}
   B.wood.box(19.22,-1.95,2.53,19.48,1.25,2.77,0x4a3f33);B.plain.box(19.2,1.25,2.51,19.5,1.31,2.79,0x2b2f33);   // a post out in the harbour for the tide board, where you can see it from the quay
-  plane(c,H.signTex('SALTMOUTH HARBOUR','#1d3557','#f2efe8'),2.4,0.6,28.98,1.9,10.5,-1,0,true);return null})};
+  plane(c,H.signTex(tr('SALTMOUTH HARBOUR'),'#1d3557','#f2efe8'),2.4,0.6,28.98,1.9,10.5,-1,0,true);return null})};
 quay.amb=tideAmb;quay.around=function(B,H,w,o){var qc=0x8f8b83;
   [[-150,0],[30,180]].forEach(function(r){B.brick.box(r[0],-2.4,4,r[1],0.98,7,qc);B.plain.box(r[0],0.98,3.9,r[1],1.1,7,0x9e9a91);B.plain.box(r[0],-2.4,3.98,r[1],-0.95,4,0x26302a);B.plain.box(r[0],-0.95,3.985,r[1],0.45,4,0x4c5244)});
   railX(B.plain,-16,-0.2,4.25,1.1,0x2c383e);railX(B.plain,30.2,46,4.25,1.1,0x2c383e);
@@ -724,7 +724,7 @@ tidemill.vis={side:'e',wall:28,face:28,deep:0x2b3a33,shal:0x5a6a52,bed:0x6b5f4e,
 tidemill.look=function(L,w,H,B,grp,opt){return tideLook(L,w,H,B,grp,opt,function(c){var THREE=root.THREE,cream=0xd9cdb6,k;
   B.roof.pitch(17.7,3.2,24.3,14.3,5.6,2.6,0x4e5560,B.brick,cream,'z',{walls:[18,3.5,24,14],gl:LAY.render});B.brick.box(18,1.3,9,24,5.6,10.5,cream,LAY.render);   // one roof over the mill, which bridges the race
   [17.95,24.05].forEach(function(x){B.plain.box(x-0.06,1.12,8.9,x+0.06,1.36,10.6,0x8b8378)});
-  plane(c,H.signTex('TIDE MILL','#2b3a33','#f1ead2'),1.8,0.45,21,w.groundAt(21,14.2)+2.75,14,0,1,true);
+  plane(c,H.signTex(tr('TIDE MILL'),'#2b3a33','#f1ead2'),1.8,0.45,21,w.groundAt(21,14.2)+2.75,14,0,1,true);
   // the sluice: guide posts, a beam, the gate on its rack, and the winding wheel on a post by the parapet
   B.plain.box(15.05,-1.2,8.82,15.45,3.95,9.0,0x4a4f53);B.plain.box(15.05,-1.2,10.5,15.45,3.95,10.68,0x4a4f53);B.plain.box(15.0,3.95,8.75,15.5,4.2,10.75,0x4a4f53);
   var g=new THREE.Group(),oak=new THREE.MeshLambertMaterial({color:0x6b5236}),ir=c.iron;function add(m,y){m.position.y=y;g.add(m)}
@@ -786,7 +786,7 @@ lifeboat.look=function(L,w,H,B,grp,opt){return tideLook(L,w,H,B,grp,opt,function
   B.plain.box(26,-1.2,6.96,32,1.17,7.3,0x9a968c);B.plain.box(26,-1.2,6.945,32,0.9,6.96,0x5a5a55);   // the low stretch of the sea wall
   [15.25,16.75].forEach(function(x){for(var z=15.4;z>0.6;z-=0.5)B.plain.rod(x,w.groundAt(x,z)+0.06,z,x,w.groundAt(x,z-0.5)+0.06,z-0.5,0.04,0x5d6266)});   // the launching rails
   H.M4.makeRotationZ(Math.PI/2).scale(H.V.set(0.35,1.8,0.35)).setPosition(26,-0.35,14.3);B.plain.geo(H.UNIT.cyl,H.M4,0x3a3d40);B.plain.box(24.9,-0.75,14.0,25.05,0.05,14.6,0xd8b21c);B.plain.box(26.95,-0.75,14.0,27.1,0.05,14.6,0xd8b21c);   // the winch, down in its pit
-  plane(c,H.signTex('LIFEBOAT STATION','#1d3557','#f2efe8'),3.6,0.9,16,5.2,8.5,0,-1,true);
+  plane(c,H.signTex(tr('LIFEBOAT STATION'),'#1d3557','#f2efe8'),3.6,0.9,16,5.2,8.5,0,-1,true);
   // the switch on the back wall, its lever and its lamp
   var sy=w.groundAt(13.6,16.1);B.plain.box(13.38,sy+1.0,16.0,13.82,sy+1.5,16.14,0x6d7378);
   var lev=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.2,0.05),new THREE.MeshLambertMaterial({color:0xc8362b}));lev.geometry.translate(0,0.1,0);lev.position.set(13.6,sy+1.2,16.17);grp.add(lev);

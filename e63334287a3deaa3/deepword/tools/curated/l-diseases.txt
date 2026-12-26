@@ -802,6 +802,17 @@ Necrotizing ulcerative stomatitis
 encephalitis|ensefalitis
 Cellulitis|sellulitis
 Cystitis|sistitis
+norovirus|winter vomiting bug|tummy bug
+cold|sniffles
+Urinary tract infection|water infection
+fifth disease|slapped cheek|slapped cheek syndrome
+Motor neuron diseases|motor neurone disease|MND
+Carpal tunnel syndrome|carpal tunnel
+myalgic encephalomyelitis|ME
+Paget's disease
+Impostor syndrome|imposter syndrome
+Sensory processing disorder
+Mad Hatter disease
 
 [drop]
 # Wrong spellings in the hand-written answers: COPD is not the common cold, and hives are not HIV.

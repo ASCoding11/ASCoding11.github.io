@@ -438,3 +438,11 @@ Flipkart
 Bajaj
 TVS Motor
 Indian Oil
+NHS
+General Motors|gm
+Carphone Warehouse
+Screwfix
+British Gas
+Thames Water
+Royal Bank of Scotland|rbs
+TSB

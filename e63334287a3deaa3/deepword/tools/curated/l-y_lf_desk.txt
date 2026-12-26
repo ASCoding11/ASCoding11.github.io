@@ -637,6 +637,13 @@ Metronome
 Tuning fork
 Harmonica
 Ukulele
+Pencil sharpener|sharpener
+Drawing pins|drawing pin
+Tape|sellotape
+Eraser|rubber
+Cup|cup of tea
+Mouse pad|Mouse mat
+Pen holder|Pen pot
 
 [drop]
 office chair

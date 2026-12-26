@@ -523,15 +523,15 @@ Jeremy Usborne|jez
 Super Hans
 Sophie Chapman
 Alan Johnson
-Will McKenzie
-Simon Cooper
-Jay Cartwright
-Neil Sutherland
+Will McKenzie|Will
+Simon Cooper|Simon
+Jay Cartwright|Jay
+Neil Sutherland|Neil
 Mr Gilbert
 Carli D'Amato
 Charlotte Hinchcliffe
 David Brent
-Gareth Keenan
+Gareth Keenan|Gareth
 Tim Canterbury
 Dawn Tinsley
 Neil Godwin
@@ -547,8 +547,8 @@ Adam Goodman
 Jonny Goodman
 Jim Bell
 Smithy
-Nessa Jenkins
-Uncle Bryn
+Nessa Jenkins|Nessa
+Uncle Bryn|Bryn
 Pam Shipman
 Mick Shipman
 Gwen West
@@ -575,8 +575,8 @@ Arkwright
 Granville
 Captain Mainwaring
 Sergeant Wilson
-Lance Corporal Jones
-Private Pike
+Lance Corporal Jones|Corporal Jones
+Private Pike|Pike
 Private Frazer
 Private Godfrey
 Private Walker
@@ -585,10 +585,10 @@ Norman Stanley Fletcher|fletch
 Lennie Godber
 Mr Mackay
 Mr Barrowclough
-Edina Monsoon|eddy
-Patsy Stone
+Edina Monsoon|eddy|Edina
+Patsy Stone|Patsy
 Saffron Monsoon
-Rene Artois
+Rene Artois|Rene
 Edith Artois
 Yvette
 Officer Crabtree
@@ -1022,3 +1022,28 @@ Bubbles
 Mr Lahey
 Randy
 J Roc
+Victor Meldrew
+Frank Spencer
+Compo
+Vicky Pollard
+Fleabag
+Gavin Shipman|Gavin
+Stacey Shipman|Stacey West|Stacey
+Elaine Benes|Elaine
+George Costanza|George
+Dorothy Zbornak|Dorothy
+Kevin Malone|Kevin
+Gloria Pritchett|Gloria
+Jess Day|Jess
+Rodney Trotter|Rodney
+Howard Wolowitz|Howard
+Sybil Fawlty|Sybil
+Edmund Blackadder|Blackadder
+Frasier Crane|Frasier
+Niles Crane|Niles
+Hawkeye Pierce|Hawkeye
+Jerry Seinfeld|Seinfeld
+Vicar Geraldine Granger|Geraldine
+Father Ted Crilly|Father Ted
+Father Dougal|Dougal|Father Dougal McGuire
+Leonard Hofstadter|Leonard

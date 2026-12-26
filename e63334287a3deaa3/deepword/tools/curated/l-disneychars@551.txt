@@ -1,0 +1,5 @@
+prompt: 551 | Name a Disney character
+
+[add]
+Chip and Dale|chip n dale
+Huey, Dewey and Louie|huey dewey and louie

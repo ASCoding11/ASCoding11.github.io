@@ -183,3 +183,12 @@ Mercury Cyclone
 Plymouth Duster 340
 Dodge Coronet R/T
 AMC Rebel Machine
+Ferrari F8|f8
+Ferrari Portofino|portofino
+Ferrari Roma|roma
+Subaru Impreza|impreza
+Nissan GT-R|skyline
+Ferrari 488|488
+Porsche Carrera|carrera
+Lamborghini Veneno|veneno
+Mercedes SLS AMG|Mercedes SLS|sls

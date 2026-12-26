@@ -150,6 +150,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+- **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
+  never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
+  well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
   On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).
@@ -282,6 +285,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **One press skips a scene** (`scene(what happens, 'its slide')` in mine.js): a new press, half a second in at the earliest, because in the air Space is held to rise. The
   second word names its lines in `SR.GIST` (lines.js), and `SR.slide` (story.js) shows those on a dark page until the next press: at most two, only what the next part
   needs, and nothing the goal says anyway. A scene that is only something to look at has none. While the page is up `tick` in main.js takes no steps, so nothing goes on behind it.
+* **Every figure and word of the HUD has a dark plate under it** (`dark` and `plate` in hud.js), the list of keys at the bottom right too: white spray and lit cloud run right behind them in a chase.
 * **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
   in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
@@ -327,6 +331,29 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
   made from the right's). The way there takes at least .11 s, so wind-up, contact and the frozen moment fall on the same step from any distance: `S.blow` counts down to it and on from it. It
   comes round wide and ends across the body, because from behind a straight punch cannot be seen.
+* **The third punch in a row throws them** (`S.combo`, `S.fin` in bird.js; less than 1.05 s between two): half as much damage again, and `h.thrown` says how hard and how steep instead of the `THROW`
+  table in foes.js. `S.mv` is the picture: `up` from the ground (from the hip, and the hero hops with it: `S.hop` is let down when the next blow cuts it short), `ham` in the air (both fists over the head and down, the whole body whipping forward), `low`
+  for anybody who is lying down already, third or not: a step in and down on one knee. Before `low`, the suit threw itself flat on its face after them.
+* **A wall is met with the boots** (`ahead`, `stepWall`, `onWall`; poses `wallO`, `wallL`, `wallP`). Flat into one at more than 34 m/s used to end in an ordinary hover. The legs now come round for it a
+  fifth of a second before (a ray along the flight; `S.wl.t` counts up to the moment and on from it), the knees fold, the hero stays there for `WALL` seconds and is pushed off. Damage and the time
+  without control are the same as before. Looking away from the wall with the flight key still held turns the push into a start at 44 m/s that way. `onWall` moves the drawn body so that the boots stand
+  on the stone, and lets go of that little by little (`S.wo`): dropped at once, somebody who dies there jumps by 37 cm. `S.wl` has to be gone as soon as the flight is, or a hero who brakes just before
+  a wall hangs in the air with the boots out. A push from something that moves (`P.bump`) does none of this.
+* **Speed goes on after a landing** (`touchdown`, `grind`, `hold`; pose `skid`): down softly at more than 12.5 m/s it is a slide with one boot out in front, slower and with a direction held the run simply goes on,
+  and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing.
+* **In level flight the eyes are on the horizon**: `cruise` and `boost` bend neck and head back about 60 degrees. With 40 the helmet looked down at the water.
+* **A long straight flight is never still** (`breeze` in bird.js, only in mode `fly`): smooth noise rocks, pitches and lifts the drawn body all the time, and every two to four seconds a gust kicks it through
+  the same springs a blow uses. Half as much while aiming, a third with Screen shake off, none while pushing. The head takes 70% of it back out, so the eyes stay level, and turns into a turn before the body
+  does (`hy`). Only the drawing: where the suit is, where it aims and where it is hit do not know about it.
+* **The Kettle in the air** (`up`, `hit`, `P.ride` in kettle.js, poses in poses.js): its own jump goes `hopA` (driven up), `hopB` (tucked), `hopC` (legs down for the ground) by its speed and by how near the ground is, then
+  `thud`. `hopC` is lower in the hips (`p`) so that the soles are at the ground when the body is: with bent legs they were 20 cm above it. A drop off a kerb only takes the pose as it gathers speed. On the hook it is towed (`tow`),
+  thrown by a blow it is `fall`, and where a chapter carries it the chapter says how: `P.ride` = `up` (the shaft, `rocket`), `hang`, `fall` (`plunge`). Without that it stood to attention at 180 m.
+* **A blow shows where it came from in the Kettle too** (`shaken` and `struck` in kettle.js). It takes the flier's poses `hitF`, `hitB`, `hitL`, `hitR` with the upper body (`S.reP`, `S.reT`, `S.reK`: there at once,
+  gone in half a second) and is pushed about half a metre. Which blows do that goes by what they are **before** the armour, the difficulty and the help after failures (`raw`: any fist, spanner or claw, and anything else from 12
+  up), or on Easy a spanner showed nothing. Standing still it is moved as somebody who stands (`S.brace`: the walk gets speed 0), so chars.js keeps one foot on the ground and steps with the other; with the walk's own
+  steps both feet slid the whole way. Not while it punches, charges, slams or boils (a blow never takes a move away), and not in a scene, where it has to stay on its mark. Nothing hits Kit on foot.
+* **The dark patch under somebody lies on the ground, not under the boots** (`ht` in kettle.js and foot.js, `P.height` in bird.js): it stays down, widens and loses the shape of the body as they go up, and is gone at 14 m. The ground is `S.gy`, which the hook's tow sets too.
+* **A hook thrown from inside a wall goes through it** (rays that start in a box do not see it): with an arm flung out in a jump the fist can be in the wall beside you, so `throwHook` starts from the chest then, as `rivet` does.
 * **A punch or a dive at something that moves goes along with it** (`recoil`, `under`, `board` in bird.js). A gunboat makes eleven metres a second. Whoever caught her up from astern
   hung a third of a second behind the gun before the fist landed (the lunge waited for a gap that never closed), and whoever stopped dead after the blow was run over by her cabin. Now the
   gap allows for her speed, the hero comes off the blow backwards and up with her speed in it, a dive over water follows the boat it was meant for and ends on her deck and not in the sea
@@ -405,6 +432,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The Hermit goes round what stands in the stope** (`standing` and `keepOut` in hermit.js): the timbers along the walls, the containers and the
+  frame of the lift, whose four posts count as one block. With one of them right in front of it, it turns off and walks round (`round`, `side`)
+  instead of marching on the spot, so the lift is cover for a moment and no more. A charge into one ends like a charge into the wall.
 * **Its fire is hit from where it can be seen** (`faced` in hermit.js): fists have to be in front of the open doors, or they clank. So that nobody has to know that, the view leads round to it by itself
   while the machine lies there and nobody touches the view (`lead`), and it lies open for eleven and a half seconds, time enough to walk round.
 * **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.
@@ -455,6 +485,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **How big the Breakwater is, is one number**: `scale` in its constructor (2.3 in the fights, 2.1 in chapter 4's scenes; its lamp is 45 m above the sea). `this.z` is that size against the one
   its distances were tuned for (1.7): every distance in metres is multiplied by it, and it takes its time by the square root of it (`quick`), turns and swings its beam slower by it. Bigger
   without that is not bigger, only harder: its beam outran whoever kept a third further off.
+* **The Breakwater moves from its hips.** Before a foot comes up the hips go over the other one, rise over it and fall forward onto the next step (the weight block in `BW.step`). A move
+  adds to that and never sets the ship itself: `hip` (where the hips go), `pitTo`, `rolTo`, `twTo` (how the ship leans and turns), `thrown` (0 to 1: thrown into it, not leaning), `out` (an arm
+  held out for balance) and `jolt` (a blow runs through it). When a claw hits is separate from this and as it was, only the slam stops walking a little sooner; it hits only where the claw you see gets to (`armOn`). Whatever cuts a move short (a stagger, a new try after you fall, the last stage, skipping its entrance) goes through `BW.drop`, so no foot stays in the air and no blow counts as landed already: a new field that a move sets is cleared there too.
+* **Its elbows are hinges.** `MP.reach(upper, lower, hand, pole, true)` in machine.js keeps the joint square to the bend, and `a.pl` in breakwater.js remembers which side the elbow points to.
+  Without either the plates of an arm spin right round when it goes straight out sideways. The rule "the Breakwater moves with its whole weight" measures that.
+* **`BW.snap` breaks an arm or a mast off.** Never give the giant a value of that name, or the game stops when a player breaks one.
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.

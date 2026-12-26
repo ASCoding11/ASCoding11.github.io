@@ -32,6 +32,7 @@ Tony Stark
 Karl Benz
 Robert Fulton
 George Eastman
+Alan Turing
 
 [gem]
 Hedy Lamarr
@@ -59,3 +60,9 @@ prospero intorcetta
 da shi fu
 vaino myllyrinne
 broncho billy anderson
+
+[add]
+Louis Pasteur|Pasteur
+Alan Turing|Turing
+Isambard Kingdom Brunel|Brunel
+John Boyd Dunlop|John Dunlop

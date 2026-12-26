@@ -35,6 +35,7 @@ poison ivy
 crab
 perfume
 --- 30
+Seafood
 
 [gem]
 red dye
@@ -416,7 +417,7 @@ Tea tree oil
 Scented candles
 Potpourri
 Dryer sheets
-Detergent
+Detergent|washing powder
 Dish soap
 Hand sanitizer
 Disinfectant
@@ -509,7 +510,7 @@ Legumes
 Seeds
 Spices
 Herbs
-Insects
+Insects|insect bites
 Bugs
 Chemicals
 Fabrics
@@ -675,3 +676,8 @@ Berries
 Stone fruit
 Nut oils
 Seed oils
+Molluscs|mollusks
+soy|soya
+mold|mould
+sulfites|sulphites
+Band-Aids|plasters

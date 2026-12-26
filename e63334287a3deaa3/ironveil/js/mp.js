@@ -98,7 +98,7 @@
      A page builds one map as it opens (?map=<id>, the hamlet if none), so changing it opens the page again (changeMap). */
   MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.36, 0.36, 0.27], hemiI: 1.7, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
     zen: [0.13, 0.23, 0.42], hor: [0.4, 0.46, 0.52], cloudA: [0.2, 0.22, 0.26], cloudB: [0.8, 0.79, 0.77], rim: [1.0, 0.92, 0.8], halo: [1.0, 0.92, 0.78], band: [0, 0, 0], below: [0.05, 0.055, 0.06], cover: 0.14, rain: 0, rainVol: 0.12, wet: 0.08 });      // a dry morning with high cloud
-  /* The hamlet's own night, with more light on the soldiers. The campaign hides men in the dark on purpose; here the bots see through it, and
+  /* The hamlet's own night, with more light on the soldiers. Made from `night` (Night Drop itself has `storm`, so its light can change without this one); the bots see in the dark, and
      at 25 m a man was about 10 levels of 255 from what stood behind him; now about 30, as on the day map. Both sides are lit alike. */
   { const N = MO.sky.MOODS[MO.missions.byId.nightdrop.mood] || MO.sky.MOODS.night; MO.sky.MOODS.nightmp = Object.assign({}, N, { fig: N.fig.map((v) => v * 14) }); }
   const MAPS = {
@@ -110,14 +110,14 @@
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', saysMp = (v) => { if (v === undefined) return { m: 'hamlet', md: '' }; const q = String(v).split('+'), m = mapOf(q[0]); return m && (q.length === 1 || (q.length === 2 && q[1] === 'hold')) ? { m: m, md: q[1] || '' } : { m: '?', md: '' }; }, other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
-     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
+     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one: 0.75 of the fifth that leaves keep, tex.js `shine`). */
   /* The masses inside a crown and a hedge were smooth balls to look at, by day: now each is broken into clumps of leaves, dark deep between them, and in a
      tree with gaps, so the sky and the leaves behind show through from below (25 December 2026). A hedge has no gaps: nobody sees through one, as before. */
   const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
     diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
   function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
     m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''))
-      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.15;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
   /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
      drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
   const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
@@ -269,7 +269,7 @@
   /* once a second, by a timer: drawing stops in a hidden tab, and a player must not fall out of the room for looking at another one */
   let actT = performance.now(), overAt = 0, autoT = 0; ['keydown', 'pointerdown', 'pointermove', 'mousemove', 'touchstart', 'touchmove', 'wheel'].forEach((k) => addEventListener(k, () => { actT = performance.now(); }, { capture: true, passive: true }));
   function beat() {
-    if (!Net.refs) return; const now = performance.now(), idle = (now - actT) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
+    if (!Net.refs) return; const now = performance.now(), idle = (now - Math.max(actT, MO.input.padAt)) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
     if (MP.state === 'match') { endCheck(); if (idle > TV.afk && foes()) { note('You were away, so you left the match.'); UI.toTitle(); } return; }
     if (!Net.pub) return;
     if (idle > TV.afkRoom) { leaveRoom(); err(T('You were away, so you left the room.')); return; }
@@ -641,7 +641,7 @@
 
   /* ------------------------------------------------------------------ the lobby */
   const mine = ['mp-lobby', 'mp-over'];
-  function show(id) { mine.forEach((s) => $(s).classList.toggle('on', s === id)); }
+  function show(id) { mine.forEach((s) => { const e = $(s); if (e) e.classList.toggle('on', s === id); }); }      // (not built yet when the page can't start, no 3D graphics say: main.js still has to say so, not stop here)
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   let came = false, aloneNote = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
@@ -792,6 +792,9 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
 @media (max-width:460px){#mp-over .mp-r,#mp-board .mp-r{gap:6px}#mp-over .mp-r:not(.hd) em,#mp-board .mp-r:not(.hd) em{min-width:44px}}
 @media (max-height:460px){#mp-over .t-btns{position:sticky;bottom:-24px;margin:8px -4px -22px;padding:8px 4px 14px;background:#0b0d0f;box-shadow:0 24px 0 #0b0d0f;z-index:1}#mp-over .t-btns .btn{min-height:32px;height:32px;font-size:12px;padding:0 14px}#mp-over .card{padding-top:10px}#mp-over .card h2{float:left;font-size:21px;line-height:26px;margin:0 16px 0 0}#mp-over #mp-ol{font-size:17px;line-height:26px;margin:0 0 4px}#mp-over .mp-teams{clear:both;margin-top:4px}#mp-over .mp-r{min-height:21px;margin-top:1px}#mp-over .mp-r.hd{min-height:17px}#mp-over .mp-col h3{margin:0 0 2px;font-size:14px;line-height:18px}#mp-over .rc{margin-top:5px;padding-top:4px;font-size:13px;line-height:17px}#mp-over .rc-bar{margin:3px 0}#mp-over #mp-tip{margin:4px 0 0;font-size:13px;line-height:17px}}
 #mp-over .mp-r:not(.hd) span,#mp-board .mp-r:not(.hd) span{flex:0 1 auto;margin-right:auto}.mp-r .rk-t{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* a wide screen: a name is whole in the lobby too, there is room for a rank beside it, and a rank there is still no room for goes (the badge says it) instead of being cut: its words drop to a second line that is not shown */
+@media (min-width:1000px){#mp-lobby:has(#mp-room:not([hidden])) .card{width:min(800px,100%)}#mp-over .card{width:min(880px,100%)}#mp-board{width:min(860px,86vw)}
+#mp-lobby .mp-r:not(.hd):not(.open) span{flex:0 1 auto;margin-right:auto}.mp-r .rk-t{flex:0 1000000 auto;display:flex;flex-wrap:wrap;height:18px;line-height:18px}.mp-r .rk-t::before{content:'';width:0;height:18px}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };

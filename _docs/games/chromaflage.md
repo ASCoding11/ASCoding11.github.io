@@ -129,7 +129,10 @@ the gap under it is at least as tall as the smallest lying body (`minGap`, the P
 growing, say) moves to the nearest free spot that isn't across a wall (`freeSpot`, `wallBetween`), and a move never
 ends on the far side of a wall. The practice seeker bot "sees" by rendering a small view of you with and without you
 and comparing the colours (`perceive`, delta E), so better paint really does keep you hidden; it sweeps its gaze up
-and down so it can spot hiders high on walls, and furniture blocks its view. Practice hider bots sometimes hang on
+and down so it can spot hiders high on walls, and furniture blocks its view. It looks four times a second and grows
+suspicious the plainer you are. One look at a still hider who stands out plainly (`plain` in `perceptionStep`: over .25
+of suspicion from a single look) sends it over to check; anything fainter has to add up to .35 first, as before. Keep
+both: without `plain`, a bot whose patrol turned it away after one look forgot an unpainted hider. Practice hider bots sometimes hang on
 walls or tuck under furniture. Online rooms follow a daily map rotation: `dayMaps` shuffles all the maps with the
 day number as the seed (days start at midnight US Eastern standard time, `DAY_SHIFT`) and keeps the first three, and
 the map is `dayMaps(now)[floor(now / 15 min) % 3]` (`rotMap`), worked out from the shared server clock (`Net.now`).
@@ -186,7 +189,8 @@ robot claw), each still one merged mesh, a paint splash when the wearer catches 
 droplets that flies outward and is gone within 0.6 s, and a small SPLAT! above the caught hider's head) and a caught
 animation for the hider they catch (it hops and pops along its own up direction, spinning only when it was upright),
 all drawn by `kit.js`, which the page fetches only when this player may open the Seeker kit (a button under the body
-choices on the menu opens a screen with a model of you as a seeker) or someone in the room wears a kit; for everyone
+choices on the menu opens a screen with a model of you as a seeker; pressed while the map is still loading, it opens
+as soon as the map is up) or someone in the room wears a kit; for everyone
 else it never loads and every hook (`if(CK)`) does nothing. Seekers only: hats and tools are added inside the seeker
 gear (`Avatar.gear` and `Avatar.gun`), which the page shows only while a body is a seeker, and the two effects start
 only once the host has marked a hider found, are drawn under `fxRoot` for at most 1.2 s and leave no marks, so

@@ -1486,3 +1486,5 @@ Chicken pot sticker
 Pork pot sticker
 Vegetable pot sticker
 Shrimp pot sticker
+Dolma|stuffed vine leaves
+Suet dumpling|stew dumplings

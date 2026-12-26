@@ -172,7 +172,7 @@ Vintage Inns
 Chef and Brewer
 Ember Inns
 Sizzling Pubs
-Stonehouse Pizza and Carvery
+Stonehouse Pizza and Carvery|stonehouse
 Fayre and Square
 Nicholson's
 O'Neill's
@@ -254,6 +254,8 @@ Pardos Chicken
 Norky's
 Rokys
 Tanta
+The Ivy
+Wimpy
 
 [drop]
 arthur treachers

@@ -28,6 +28,7 @@ Mary Anning
 Jennifer Doudna
 Hypatia
 Dian Fossey
+Edith Cavell
 
 [gem]
 Mary Somerville
@@ -159,3 +160,10 @@ rhianna pratchett
 maha ali
 angela beesley starling
 grand duchess maria pavlovna of russia
+
+[add]
+Maggie Aderin-Pocock|Maggie Aderin|Aderin-Pocock
+Sarah Gilbert
+Kizzmekia Corbett
+Edith Cavell|Cavell
+Sophie Blanchard

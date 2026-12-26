@@ -65,7 +65,33 @@
       // a shade over areas still to open
       var shade = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.basic('#ffffff', { transparent: true, opacity: 0.3, depthWrite: false })); shade.rotation.x = -Math.PI / 2; shade.position.set((r[0] + r[1]) / 2, 0.015, (r[2] + r[3]) / 2); scene.add(shade);
       areaFx[a.id] = { ground: g, shade: shade };
+      // each ground lies a hair lower than the one before it and has a rim that fades out over its neighbours, or two open
+      // areas meet along a ruler line once the fence between them is gone. Not on the south side: the stream runs there
+      g.position.y = -0.003 * ai; g.name = 'ground-' + a.id;
+      var rim = new THREE.Mesh(rimShape(r, 61 + ai), g.material.clone()); rim.material.transparent = rim.material.vertexColors = true; rim.material.depthWrite = false;
+      rim.position.y = g.position.y; rim.renderOrder = -1 - ai; rim.receiveShadow = true; rim.name = 'rim-' + a.id; scene.add(rim); areaFx[a.id].rim = rim;
     });
+    // the rim of one area: a band round its rect, 1.2 to 3.4 m wide, with round corners, its picture carried on from the ground's own
+    function rimShape(r, seed) {
+      var w = r[1] - r[0], d = r[3] - r[2], rnd = rng(seed), at = [], pos = [], uv = [], col = [], ix = [], i, j;
+      [[r[1], r[3], 0, -1, d, 1, 0], [r[1], r[2], -1, 0, w, 0, -1], [r[0], r[2], 0, 1, d, -1, 0]].forEach(function (s, k) {
+        for (i = 0; i <= s[4]; i++) at.push([s[0] + s[2] * i, s[1] + s[3] * i, s[5], s[6]]);
+        if (k < 2) for (i = 1; i < 6; i++) { var a = (k + i / 6) * Math.PI / 2; at.push([s[0] + s[2] * s[4], s[1] + s[3] * s[4], Math.cos(a), -Math.sin(a)]); }
+      });
+      var p1 = rnd() * 6.28, p2 = rnd() * 6.28;
+      at.forEach(function (q, n) {
+        var wide = 2.3 + 0.7 * Math.sin(n * 0.62 + p1) + 0.4 * Math.sin(n * 1.47 + p2);
+        [[0, 1], [0.35, 0.8], [0.7, 0.28], [1, 0]].forEach(function (e) {
+          var px = q[0] + q[2] * wide * e[0], pz = q[1] + q[3] * wide * e[0];
+          pos.push(px, 0, pz); uv.push((px - r[0]) / w, 1 - (pz - r[2]) / d); col.push(1, 1, 1, e[1]);
+        });
+        if (n) for (j = 0; j < 3; j++) { var c = n * 4 + j, b = c - 4; ix.push(b, b + 1, c, c, b + 1, c + 1); }
+      });
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+      geo.setIndex(ix); geo.computeVertexNormals();
+      return geo;
+    }
     // fences: one on every border between two areas (and round the outside), shown until both sides of it are open,
     // so two closed neighbours share a single fence. Built from D.AREAS, so a new area gets its fences by itself.
     // The south edge has none: the stream runs there.
@@ -635,6 +661,7 @@
       sun.shadow.mapSize.set(q === 'high' ? 2048 : 1024, q === 'high' ? 2048 : 1024);
       if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
       deco[0].visible = q !== 'low'; lowQ = q === 'low';
+      for (var id in areaFx) areaFx[id].rim.visible = q !== 'low';   // see-through ground over ground: weak machines skip it
       scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
     };
     W.setGold = setGold; W.setLooks = setLooks;

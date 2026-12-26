@@ -48,17 +48,17 @@ scan a QR code
 
 [add]
 Video chat
-Send a text message
+Send a text message|send a message
 Group chat
-Send a voice note
-Use WhatsApp
-Use Instagram
+Send a voice note|voice notes
+Use WhatsApp|WhatsApp
+Use Instagram|Instagram
 Post on Instagram
 Post a story
 Go live
 Watch Twitch
 Use Discord
-Use Facebook
+Use Facebook|Facebook
 Use Messenger
 Use X
 Tweet
@@ -103,7 +103,7 @@ Use DoorDash
 Use Uber Eats
 Use Instacart
 Call a Lyft
-Get a taxi
+Get a taxi|book a taxi
 Find a parking spot
 Pay for parking
 Find a gas station
@@ -656,7 +656,7 @@ Save money
 Check a paycheck
 Look at bank statements
 Open a bank account
-Use a banking app
+Use a banking app|banking
 Use mobile banking
 Get a text alert
 Check the mail
@@ -867,3 +867,37 @@ Check in safely
 Share an ETA
 Send your location in an emergency
 Get help on the road
+watch live TV|watch TV
+use a stopwatch|stopwatch|use the stopwatch
+take selfies|selfie
+email|check email|send emails
+use social media|social media
+watch TikTok|TikTok
+set an alarm|alarm
+set a timer|timer
+use the calculator|calculator
+use the flashlight|torch|flashlight|use the torch
+use maps|maps|directions
+use GPS|satnav|GPS
+shop online|online shopping|shop
+take notes|make notes
+use a calendar|calendar
+set a reminder|reminder
+use as a compass|compass
+use Siri|ask Siri
+call an Uber|Uber
+count your steps|count steps
+learn a language|Duolingo
+watch Netflix|Netflix
+listen to a podcast|podcasts
+listen to an audiobook|audiobooks
+record video|make videos
+find a lost phone|find my phone
+use as a hotspot|hotspot
+browse the internet|go online
+take pictures|take photos
+use Snapchat|Snapchat
+read|read books
+pay for things|contactless payment
+Google something|look things up
+watch videos|stream

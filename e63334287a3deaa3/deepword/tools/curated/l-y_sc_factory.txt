@@ -45,3 +45,23 @@ rubber ducks
 Legos
 matches
 cardboard boxes
+
+[add]
+Cutlery
+Bags|bag
+Baked beans
+Nappies|diapers|nappy
+Beer
+cans|tins
+cookies|biscuits
+chocolate|sweets
+chips|crisps
+plastic cups|cups
+cardboard boxes|boxes|cardboard
+refrigerators|fridge
+airplanes|aeroplane
+jewelry|jewellery
+frozen pizza|pizza
+soda|fizzy drinks
+toilet paper|toilet roll
+detergent|washing powder|laundry detergent

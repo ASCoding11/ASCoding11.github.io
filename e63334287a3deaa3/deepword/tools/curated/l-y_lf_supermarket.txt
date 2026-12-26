@@ -584,3 +584,17 @@ Balloons bouquet
 Corsages
 Wreaths
 Pinecones
+Games
+Stationery
+Paracetamol|painkillers
+Sunscreen|sun cream|suncream
+Phone top-up|top up
+Toilet paper|loo roll
+Laundry detergent|washing powder
+Paper towels|kitchen roll
+Trash bags|bin bags
+Cleaning supplies|cleaning products
+Bags|carrier bags
+ATM|Cash machine|cashpoint
+Pads|Sanitary towels
+Aluminum foil|Tin foil|foil|aluminium foil

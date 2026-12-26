@@ -506,7 +506,7 @@ Rowing race
 Time trial
 Side by side race
 Bumping race
-Sprint race
+Sprint race|sprint
 Marathon race
 Head of the Fish
 Head of the Hooch
@@ -661,3 +661,6 @@ Hand rail
 Lifejacket whistle
 Paddle signal
 River signals
+Coxless
+Coxed
+Towpath

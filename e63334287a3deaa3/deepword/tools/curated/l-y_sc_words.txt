@@ -881,7 +881,7 @@ geothermal vent
 geotropism
 germanium
 germ theory
-gibbous moon
+gibbous moon|gibbous
 ginkgo
 glacial
 glial cell
@@ -1324,3 +1324,16 @@ turbulence
 twin
 Binary
 B cell
+Phase
+Primate
+Propulsion
+Piston
+Precipitate
+Pivot
+eruption|erupt
+endocrine system|endocrine
+Group
+Bit
+Beta
+Bloodstream
+Brass

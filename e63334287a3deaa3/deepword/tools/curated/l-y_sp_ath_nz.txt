@@ -59,3 +59,7 @@ albert trott
 sydney callaway
 rob quiney
 dirk nannes
+
+[add]
+Susan Devoy
+Irene van Dyk

@@ -166,6 +166,13 @@ however the thumb is held; pushed right up (past `touch.deep`) she does it later
 does it. The setting **Full stick control** (`settings.fullStick`, optional, off, shown on touch screens only) gives
 the plain stick back, for loops and rolls: there the sea is yours to miss.
 
+**Nothing jerks** (December 2026, `play.js smooth`): when something else starts to point the view (the mouse, the nose
+in auto-land and rearming, the wreck), the view swings there in 0.7 s (`SWING`, `C.frame` in `js/flight.js`);
+`C.reset()` is a cut, `C.reset(true)` is not. Auto-land follows its path by the directions at its points (`tan`), eases
+from how you were flying into it (`q0`) and banks by a smoothed turn. After a touchdown the nose comes down at `NOSE`.
+The other aircraft keep the way up they had over the top of a loop and roll upright from there (`orient(dt)` in
+`js/units.js`, `ROLLOUT`); `orient()` without dt sets one level, for a new place.
+
 **Decks and runways** come from `IW.units.decks()` (a carrier's deck moves with the ship): touching down with the
 gear down, sinking slower than `crashVy`, wings within `crashRoll` and slower than `maxRel` over the deck is a
 landing, anything else a crash; a carrier's wires stop you anywhere in its landing zone (the hook reaches `hook`
@@ -379,6 +386,10 @@ shadow under this mission's sun) and the sea's depth round its shore all read th
 you see. Trees are palms, broadleaf trees and a bush from the model files, instanced in 900 m chunks at a distance;
 round the camera every wooded spot gets a tree, thousands of them in one draw, each three flat cards cut from
 pictures of the same models, placed from a fixed 14 m grid so the same tree always stands in the same place.
+Rock (`iwRock` in the ground's shader) is laid on from above where it is flat and from the side where it is a cliff,
+only from the sides that show, with layers of uneven thickness that dip a little and moss on what faces up below a
+snow line. From above only, with evenly spaced layers, the mountains of The Narrows looked like sackcloth. It is
+looked up with `textureLod`: by gradients (`textureGrad`) the same picture took a third to a half longer to draw.
 
 **Weather** (`js/weather.js`): rain streaks that live on the graphics card, as hard as the weather map says under
 the camera, and lightning that lights the cloud from inside, forks to the sea about half the time, is followed by

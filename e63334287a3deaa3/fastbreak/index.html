@@ -43,7 +43,8 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:44px var(--f-d);letter-spacing:.04em;color:var(--acc);background:var(--bg)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:44px var(--f-d);letter-spacing:.04em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
 #back,#pauseB{position:fixed;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--plate2);border:1px solid var(--line);color:var(--ink);text-decoration:none;z-index:30}
@@ -163,7 +164,7 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
 }
 @media (max-width:372px){.tbtn{width:54px;height:54px;font-size:13px}.tbtn.big{width:68px;height:68px}#tb{gap:6px;right:8px}#stick{width:116px!important;height:116px!important;left:12px!important}#sb .ab{font-size:13px;padding:2px 5px}#sb .pts{font-size:19px;min-width:24px}}
 @media (max-height:500px){.tbtn{width:56px;height:56px}.tbtn.big{width:70px;height:70px}#stick{width:116px;height:116px}body.touch #hint{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 450px)}#banner b{font-size:34px}#banner{top:34%}body.touch #banner{top:max(34%,calc(112px + env(safe-area-inset-top)))}body.touch #banner.on~#who{visibility:hidden}} /* the turbo bar cut through the banner's title */
-@media (prefers-reduced-motion:reduce){#banner,.btn,#tag,#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){#banner,.btn,#tag,#toast,#loading{transition:none}}
 </style>
 </head>
 <body>
@@ -189,7 +190,7 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
   <div id="touch"><div id="stick"><div id="knob"></div></div><div id="tb"></div></div>
 </div>
 
-<div id="title" class="screen" hidden>
+<div id="title" class="screen">
   <div class="tw">
     <div id="logo">FAST<i>BREAK</i></div>
     <div class="tag">Five on five, full court, under the arena lights.</div>
@@ -201,6 +202,14 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
     <div class="rec" id="tRec"></div>
   </div>
 </div>
+<script>
+// The menu is up while the game's scripts are still on their way, with what it says about you already right. A button pressed this
+// early is remembered, and pressed again at the end of the main script, when there is somebody to answer
+var soon = '';
+function recordLine(r) { const w = r.rookie[0] + r.pro[0] + r.allstar[0], l = r.rookie[1] + r.pro[1] + r.allstar[1]; return w + l ? 'Your record: ' + w + '–' + l + ' (All-Star ' + r.allstar[0] + '–' + r.allstar[1] + ')' : ''; }
+try { const s = JSON.parse(localStorage.getItem('fastbreak:save')); if (s) { document.getElementById('tSound').textContent = 'Sound: ' + (s.mute ? 'off' : 'on'); if (s.rec) document.getElementById('tRec').textContent = recordLine(s.rec); } } catch (e) {}
+document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { soon = b.id; }; });
+</script>
 <div id="setup" class="screen" hidden>
   <div class="panel">
     <h2>Game setup</h2>
@@ -331,7 +340,7 @@ const SAVE = Object.assign({ v: 1, mine: 0, opp: 1, diff: 'pro', len: 120, rec: 
 function persist() { store.set('save', SAVE); }
 
 // ==core== Everything from here to "==/core==" is the game itself: no page, no 3D. It only calls SFX, roar, burst, banner,
-// toast, showTag, setHint, setButtons, updateHUD, dress, undress, dressArena, showScreen, count, showBreak and endGame (all
+// toast, showTag, setHint, setButtons, updateHUD, dress, handOn, dressArena, showScreen, count, showBreak and endGame (all
 // below), so it can also be run on its own to measure it: load the block with those stubbed, set G.auto and call sim().
 // ---------- teams (all made up) ----------
 const TEAMS = [
@@ -342,6 +351,15 @@ const TEAMS = [
   { n: 'Prairie Bison', ab: 'BIS', c: '#6b4226', c2: '#f1e3c6', s: '#6b4226', style: 'Owns the paint', play: { motion: 2, pnr: 3, iso: 1, post: 5 }, press: 0.02, zone: 0.14 },
   { n: 'Neon Vipers', ab: 'VIP', c: '#5a2d91', c2: '#b8f23a', s: '#5a2d91', style: 'Press and shoot', play: { motion: 4, pnr: 4, iso: 2, post: 0.5 }, press: 0.2, zone: 0.05 }
 ];
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to stop the whole game
+{
+  const team = (v) => Number.isInteger(v) && v >= 0 && v < TEAMS.length, won = (r) => Array.isArray(r) && r.length > 1 && r.every((n) => n >= 0 && Number.isFinite(n));
+  if (!team(SAVE.mine)) SAVE.mine = 0;
+  if (!team(SAVE.opp) || SAVE.opp === SAVE.mine) SAVE.opp = (SAVE.mine + 1) % TEAMS.length;
+  if (!['rookie', 'pro', 'allstar'].includes(SAVE.diff)) SAVE.diff = 'pro';
+  if (!SAVE.rec || typeof SAVE.rec !== 'object' || Array.isArray(SAVE.rec)) SAVE.rec = {};
+  for (const d of ['rookie', 'pro', 'allstar']) if (!won(SAVE.rec[d])) SAVE.rec[d] = [0, 0];
+}
 // What each kind of player is good at, out of 100: threes, mid-range, finishing, free throws, handling, passing,
 // defense, rebounding, shot blocking, steals, speed, dunking.
 const RK = ['three', 'mid', 'rim', 'ft', 'hnd', 'pas', 'def', 'reb', 'blk', 'stl', 'spd', 'dnk'];
@@ -409,9 +427,9 @@ const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const you = (p) => !G.auto && p.i === G.user;
 function mate(team, k) { return G.pl[team * G.n + k]; }
 function holder() { return G.ball.st === 'held' ? G.pl[G.ball.h] : null; }
+function newSquads() { const was = G.sq; G.sq = [makeSquad(G.teams[0]), makeSquad(G.teams[1])]; G.pl = []; handOn(was); }
 function newPlayers() {
-  for (const t of [0, 1]) for (const m of G.sq[t]) if (m.m) { undress(m); }
-  G.sq = [makeSquad(G.teams[0]), makeSquad(G.teams[1])]; G.pl = [];
+  newSquads();
   const start = G.n === 5 ? [0, 1, 2, 3, 4] : [0, 2, 4];
   for (let team = 0; team < 2; team++) start.forEach((id, k) => {
     const p = { i: G.pl.length, team, k, pos: SLOTS[id].p, mem: null, r: null, h: 1.9, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, face: 0, gx: 0, gz: 0, want: 0, jump: 0, stun: 0, fall: 0, stealCd: 0, shoot: null, dunk: null, mv: null, mvCd: 0, mvN: 0, boost: 0,
@@ -1546,7 +1564,10 @@ renderer.toneMappingExposure = 1.0;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.6 : 2));
 renderer.shadowMap.enabled = HIGH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors = LOCAL; // asking whether a shader is right makes the page wait for it: only where the game is worked on
 const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+// pictures drawn since the game was paused (see frame). stir(): something that shows has changed, so draw again
+let quiet = 0; const stir = () => { quiet = 0; };
 const scene = new THREE.Scene();
 const lin = (c) => { const q = MK.rgb(c); return new THREE.Color(q[0], q[1], q[2]); }; // colours are written in sRGB; three.js wants them linear
 scene.background = lin('#1d1526');
@@ -1565,24 +1586,37 @@ function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w / h < 0.9 ? 62 : w / h < 1.4 ? 48 : 40;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); stir();
 }
 addEventListener('resize', resize); resize();
 // Lettering painted before the display font has arrived comes out in a plain one: those pictures are painted again when it lands.
-const FONT = '46px Anton', early = []; let fontIn = !document.fonts || document.fonts.check(FONT);
-if (!fontIn) document.fonts.load(FONT).then(() => { fontIn = true; for (const [t, draw] of early.splice(0)) { const c = t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; } }).catch(() => {});
+// The court and the shirts wait a moment for it (see building). waiting: until when; bare: some were painted without it
+const FONT = '46px Anton', early = []; let fontIn = !document.fonts || document.fonts.check(FONT), waiting = fontIn ? 0 : performance.now() + 1500, bare = false;
+if (!fontIn) document.fonts.load(FONT).then(() => { fontIn = true; waiting = 0; for (const [t, draw] of early.splice(0)) { const c = t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; } if (bare) { bare = false; repaint(); } stir(); }).catch(() => { waiting = 0; });
 function ctex(w, h, draw) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h; let words = false; if (!fontIn) { const f = g.fillText; g.fillText = function () { words = true; f.apply(g, arguments); }; }
   draw(g, w, h);
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; if (words) early.push([t, draw]); return t;
 }
 
+// A big picture goes to the graphics chip once, and the canvas it was painted on is emptied: kept, it held as much memory again.
+// (opaque: nothing in it is see-through, so the browser need not work out every dot again on the way. The floor has see-through dots where two
+// planks meet, and came out darker there.) A graphics chip that starts over has lost them all: they are painted again (repaint)
+const send = (map, opaque) => { map.premultiplyAlpha = opaque; renderer.initTexture(map); map.image.width = map.image.height = 0; return map; };
+function repaint() {
+  const own = G.sq.flat().filter((m) => m.m && m.m.mesh.material.map === kits[TEAMS[m.ti].ab + m.num]);
+  for (const k in kits) if (!k.endsWith('+')) { kits[k].dispose(); delete kits[k]; }
+  for (const m of own) m.m.mesh.material.map = kitTex(TEAMS[m.ti], m.num);
+  if (laid) { laid = null; layCourt(); } stir();
+}
+
 // ---------- the court ----------
 // L: a court look's own paint (locker.js). The lines themselves are the same on every court.
-function drawCourt(home, away, L) {
-  // 2048 x 1088 covers 30.6 x 16.3 m (a 0.95 m apron each side): about 67 px a metre
+const COURT_W = 2048, COURT_H = 1088; // for 30.6 x 16.3 m (a 0.95 m apron each side): about 67 px a metre
+function drawCourt(home, away, L) { return ctex(COURT_W, COURT_H, (g, W, H) => { for (const step of paintCourt(g, W, H, home, away, L)); }); }
+function* paintCourt(g, W, H, home, away, L) { // in small steps, so the page can have a turn in between
   const AW = CL + 0.97, AH = CW + 0.53;
-  return ctex(2048, 1088, (g, W, H) => {
+  {
     const sx = W / (AW * 2), sz = H / (AH * 2);
     const X = (x) => (x + AW) * sx, Z = (z) => (z + AH) * sz;
     // planks: lengthwise boards with a little tone noise
@@ -1590,8 +1624,9 @@ function drawCourt(home, away, L) {
     else for (let y = 0; y < H; y += 9) {
       let x = -Math.random() * 300;
       while (x < W) { const len = rnd(160, 420); g.fillStyle = Math.random() < 0.5 ? PAL.wood : PAL.wood2; g.globalAlpha = 1; g.fillRect(x, y, len, 9); g.fillStyle = 'rgba(0,0,0,' + rnd(0, 0.08) + ')'; g.fillRect(x, y, len, 9); g.fillStyle = 'rgba(60,30,10,.35)'; g.fillRect(x + len - 1, y, 1.5, 9); x += len; }
-      g.fillStyle = 'rgba(60,30,10,.25)'; g.fillRect(0, y + 8, W, 1);
+      g.fillStyle = 'rgba(60,30,10,.25)'; g.fillRect(0, y + 8, W, 1); if (y % 270 === 261) yield;
     }
+    yield;
     // apron in the home colour
     g.fillStyle = L ? L.apron : home.c; g.globalAlpha = L ? 1 : 0.9;
     g.fillRect(0, 0, W, Z(-CW)); g.fillRect(0, Z(CW), W, H - Z(CW)); g.fillRect(0, 0, X(-CL), H); g.fillRect(X(CL), 0, W - X(CL), H);
@@ -1624,6 +1659,7 @@ function drawCourt(home, away, L) {
       // lane marks for free throws, and the throw-in marks on the sidelines and baselines
       for (const v of [-1, 1]) { for (const u of [2.13, 3.05, 3.96, 4.88]) seg(s * (CL - u), v * KEYW, s * (CL - u), v * (KEYW + 0.2)); seg(s * (CL - 8.53), v * CW, s * (CL - 8.53), v * (CW - 0.9)); seg(s * CL, v * (KEYW + 0.91), s * (CL - 0.15), v * (KEYW + 0.91)); }
     }
+    yield;
     // centre logo: a round badge in the home colours, our own design
     g.save(); g.translate(X(0), Z(0)); g.scale(sx / sz, 1);
     g.fillStyle = L ? L.badge[0] : home.c; g.beginPath(); g.arc(0, 0, 1.15 * sz, 0, 7); g.fill();
@@ -1634,16 +1670,24 @@ function drawCourt(home, away, L) {
     g.fillStyle = L ? L.name : 'rgba(255,255,255,.85)'; g.font = '72px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.save(); g.translate(X(0), (Z(CW) + H) / 2); g.fillText(home.n.toUpperCase(), 0, 0); g.restore();
     if (L && L.over) L.over(g, W, H, X, Z, sx, sz);
-  });
+  }
 }
 const floor = new THREE.Mesh(new THREE.PlaneGeometry((CL + 0.97) * 2, (CW + 0.53) * 2), new THREE.MeshStandardMaterial({ color: lin('#dcd2c6'), roughness: 0.62, metalness: 0.0, envMapIntensity: 0.5 }));
-floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+// drawn after everything that stands on it, and the ground beyond it last: no dot is worked out just to be painted over
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = 2; scene.add(floor);
+let laid = null; // what is on the floor now: the two teams, and the court look (locker.js)
+const courtLook = () => LKF.floor && LKF.floor() || null, isLaid = () => !!laid && laid[0] === G.teams[0] && laid[1] === G.teams[1] && laid[2] === courtLook();
+function lay(map, L) { // map: the court, painted
+  const i = early.findIndex((e) => e[0] === map); if (i >= 0) { early.splice(i, 1); bare = true; }
+  if (floor.material.map) floor.material.map.dispose(); floor.material.map = send(map, false); floor.material.needsUpdate = true; laid = [G.teams[0], G.teams[1], L]; stir();
+}
+function layCourt() { if (!isLaid()) { const L = courtLook(); lay(drawCourt(TEAMS[G.teams[0]], TEAMS[G.teams[1]], L), L); } }
 
 // ---------- the arena ----------
 // Everything that never moves is painted and joined into a few meshes; the fans are one instanced mesh (MK.crowd).
 const solid = MK.mat({ low: !HIGH }), still = [];
 const put = (g, c, o) => { still.push(MK.paint(g, c, o)); return g; };
-const ground = MK.at(new THREE.PlaneGeometry(120, 90), 0, -0.01, 0, -Math.PI / 2); if (HIGH) scene.add(LKF.ground = new THREE.Mesh(ground, new THREE.MeshLambertMaterial({ color: lin('#2a2030') }))); else put(ground, '#2a2030');
+const ground = MK.at(new THREE.PlaneGeometry(120, 90), 0, -0.01, 0, -Math.PI / 2); if (HIGH) { scene.add(LKF.ground = new THREE.Mesh(ground, new THREE.MeshLambertMaterial({ color: lin('#2a2030') }))); LKF.ground.renderOrder = 3; } else put(ground, '#2a2030');
 const seats = [], upper = [], rows = HIGH ? 11 : 4; // upper: the rows far enough back for flat fans, two triangles each
 // a stand: rows of steps facing the court, a rail in front, stairs every few metres and a second tier over a ribbon board
 function stand(len, x, z, rotY) {
@@ -1731,7 +1775,7 @@ buildHoop(1); buildHoop(-1);
   nets = new THREE.InstancedMesh(new THREE.LatheGeometry(prof, HIGH ? 20 : 12), nm, 2); nets.frustumCulled = false; for (const r of rims) swing(r, 1, 1);
   scene.add(new THREE.Mesh(MK.join(boards), new THREE.MeshBasicMaterial({ map: boardTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, forceSinglePass: true })), nets);
 }
-{ const m = new THREE.Mesh(MK.join(still), solid); m.castShadow = false; m.receiveShadow = false; scene.add(m); LKF.still = m; }
+{ const m = new THREE.Mesh(MK.join(still), solid); m.castShadow = false; m.receiveShadow = false; m.renderOrder = 1; scene.add(m); LKF.still = m; }
 const CROWD = { shirts: ['#e2672a', '#e2672a', '#14213d', '#d8d2dc', '#a8352c', '#35589c', '#c99b3a', '#2a7f7c', '#5b4a72', '#38303f', '#38303f'], more: { color: 0x6e6a76 } };
 const fans = MK.crowd(seats, CROWD), farFans = MK.crowd(upper, Object.assign({}, CROWD, { far: true }));
 scene.add(fans.mesh, farFans.mesh);
@@ -1743,9 +1787,9 @@ const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#6e452c'];
 const HAIRS = ['fade', 'short', 'afro', 'buzz', 'locs', 'flat', 'bun', 'side', 'bald', 'fade'], HAIRC = ['#17100c', '#17100c', '#2a1a12', '#17100c', '#5a3418', '#b98a45'];
 const BUILDS = [{ arm: 0.98, leg: 0.98, chest: 0.97, waist: 0.96 }, { arm: 1.02, leg: 1, chest: 1.02 }, { arm: 1.16, leg: 1.1, chest: 1.1, waist: 1.08, shoulder: 1.07, neck: 1.12 }];
 const kits = {};
-function kitTex(t, num) {
-  const k = t.ab + num; if (kits[k]) return kits[k];
-  return (kits[k] = MK.kit(HIGH ? 1024 : 512, (g, W, H, A) => {
+function kitTex(t, num, own, later) { // own: a copy that keeps its canvas, for the Locker, which has a renderer of its own. later: only painted, sent when it is asked for again
+  const k = t.ab + num + (own ? '+' : ''), done = () => own || later || !kits[k].image.width ? kits[k] : send(kits[k], true); if (kits[k]) return done(); if (!fontIn) bare = true;
+  kits[k] = MK.kit(HIGH ? 1024 : 512, (g, W, H, A) => {
     const S = A.shirt, L = A.legs, u = W / 1024, i = TEAMS.indexOf(t), F = S.w * 0.75, B = S.w * 0.25;
     g.fillStyle = t.c; g.fillRect(S.x, S.y, S.w, S.h); g.fillRect(L.x, L.y - 60 * u, L.w, L.h + 90 * u);
     // each team's own pattern: chevrons, waves, pinstripes, hoops, blocks or scales
@@ -1770,40 +1814,72 @@ function kitTex(t, num) {
     for (const x of [0, 0.5, 1]) { g.fillStyle = t.c2; g.fillRect(L.w * x - 40 * u, L.y, 80 * u, L.h); g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(L.w * x - 46 * u, L.y, 6 * u, L.h); g.fillRect(L.w * x + 40 * u, L.y, 6 * u, L.h); }
     g.fillStyle = t.c2; g.fillRect(0, L.y + L.h * 0.90, W, L.h * 0.12);
     g.strokeStyle = 'rgba(0,0,0,.13)'; g.lineWidth = 10 * u; for (let q = 0; q < 14; q++) { const x = (40 + q * 73) * u; g.beginPath(); g.moveTo(x, L.y + 20 * u); g.lineTo(x + (q % 2 ? 16 : -16) * u, L.y + L.h * 0.86); g.stroke(); }
-  }, ANISO));
+  }, ANISO);
+  return done();
 }
-function figure(mem) {
+function figure(mem, ours) { // ours: for the game itself. The Locker asks without it
   const t = TEAMS[mem.ti], ti = mem.ti, k = mem.lk, bt = mem.pos < 2 ? 0 : mem.pos === 2 ? 1 : 2, R = MK.rand(ti * 97 + k * 13 + 5), pickR = (a) => a[Math.floor(R() * a.length)];
   const style = HAIRS[(ti * 3 + k) % HAIRS.length], pale = t.s === '#f4f1e8', light = ti === 1 ? '#bfe7f5' : '#f4f1e8';
   return {
     h: mem.h, detail: HIGH ? 1 : 0, build: BUILDS[bt], skin: SKIN[(ti * 2 + k * 5) % 6], hair: { style, color: pickR(HAIRC) }, face: { beard: R() < 0.45 ? 0.5 + R() * 0.5 : 0, band: R() < 0.34 && style !== 'bald' ? t.c2 : null },
-    top: { kind: 'tank', c: t.c, trim: t.c2 }, bottom: { kind: 'shorts', c: t.c, trim: null, len: 0.205, flare: 1.08 }, map: LKF.kit && LKF.kit(mem) || kitTex(t, mem.num),
+    top: { kind: 'tank', c: t.c, trim: t.c2 }, bottom: { kind: 'shorts', c: t.c, trim: null, len: 0.205, flare: 1.08 }, map: LKF.kit && LKF.kit(mem) || kitTex(t, mem.num, !ours),
     socks: { c: light, h: 0.3 + R() * 0.35, trim: t.c2 }, shoes: { c: pale ? '#1b1d24' : k % 3 === 1 ? '#f4f1e8' : t.c2, sole: '#ffffff', trim: t.c, high: 1, lace: '#ffffff' },
     bands: [R() < 0.4 ? t.c2 : null, R() < 0.4 ? t.c2 : null], sleeve: R() < 0.35 ? [R() < 0.5 ? t.c2 : null, null] : null, legs: R() < 0.3 ? [t.c2 === '#f1e3c6' ? '#1b1d24' : t.c2, null] : null,
     low: !HIGH, rim: 0.5, rimColor: '#ffe9cf'
   };
 }
 function buildMesh(mem) {
-  const o = figure(mem), rig = MK.human(LKF.human ? LKF.human(o, mem) : o); if (LKF.rig) LKF.rig(rig, mem);
-  rig.mesh.receiveShadow = HIGH; rig.P = {}; if (HIGH) rig.sh = shapes(rig);
+  const o = figure(mem, true), rig = MK.human(LKF.human ? LKF.human(o, mem) : o); if (LKF.rig) LKF.rig(rig, mem);
+  rig.mesh.receiveShadow = HIGH; rig.P = {}; if (HIGH) rig.sh = shapes(rig); rig.first = rig.mesh.skeleton.bones.map((b) => [b, b.position.clone(), b.quaternion.clone()]);
   scene.add(rig.g);
   return rig;
 }
-// put a squad member's figure on the floor for a spot (made the first time he plays), and take the last one off
+// Making a man takes several milliseconds, so everybody, the bench too, is made before a game starts and stays for the next one: Tip off
+// finds the two teams that play behind the menu already there. handOn gives the new squads the men of the last ones, just as they were
+// on the day they were made; whoever is in neither team now, or on the other side (your team can wear a look), is thrown away
+function handOn(was) {
+  for (const t of [0, 1]) for (const m of was[t]) if (m.m) {
+    const n = G.sq[t].find((q) => q.ti === m.ti && q.id === m.id); if (!n) { undress(m); continue; }
+    const r = n.m = m.m; m.m = null; r.P = {}; r.cur = {}; r.g.position.set(0, 0, 0); r.g.rotation.set(0, 0, 0); r.g.visible = false; for (const [b, p, q] of r.first) { b.position.copy(p); b.quaternion.copy(q); }
+  }
+}
+// One man, in steps of a few milliseconds: his kit painted, sent to the graphics chip, his body, and drawn once where nobody sees it
+function* make(m) {
+  if (m.m) return; for (const later of [true, false]) { if (!(LKF.kit && LKF.kit(m))) kitTex(TEAMS[m.ti], m.num, false, later); yield; }
+  if (m.m || !G.sq.some((q) => q.includes(m))) return; m.m = buildMesh(m); if (!STAGE.up || STAGE.busy) return; // (behind the loading screen everybody is drawn all together)
+  m.m.g.visible = false; yield;
+  if (HIGH && m.m && !m.m.g.visible) { const r = m.m; r.g.visible = true; try { unseen([r.mesh]); } finally { r.g.visible = false; } }
+}
+const missing = (all) => G.sq.flat().filter((m) => !m.m && (all || (SAVE.size === 3 ? [0, 2, 4] : [0, 1, 2, 3, 4]).includes(m.id))); // all: the bench too, not only those who start
+let making = null;
+function bench() { if (!making) { const m = missing(true)[0]; if (!m) return; making = make(m); } if (making.next().done) making = null; } // whoever is not there yet, a step a picture: behind the menu, while paused, during the tip-off and while the ball is dead
+// Draws some things where nobody sees it, onto a picture of 4 dots: a graphics chip leaves part of its work until a thing is first drawn.
+// (isXRRenderTarget: three.js then uses the very shaders it uses for the screen)
+let dot = null; const dotCam = new THREE.PerspectiveCamera(52, 1, 0.2, 200); dotCam.layers.set(1); dotCam.position.set(0, 9, 18); dotCam.lookAt(0, 1, 0); for (const l of [hemi, key, rimLight]) l.layers.enable(1);
+function unseen(some, shadows) {
+  if (!dot) { dot = new THREE.WebGLRenderTarget(4, 4); dot.isXRRenderTarget = true; dot.texture.colorSpace = renderer.outputColorSpace; dot.texture.internalFormat = 'RGBA8'; }
+  const was = some.map((o) => [o.frustumCulled, o.boundingSphere]); for (const o of some) { o.layers.enable(1); o.frustumCulled = false; }
+  renderer.shadowMap.autoUpdate = !!shadows; renderer.setRenderTarget(dot);
+  try { renderer.render(scene, dotCam); } finally { renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = true; some.forEach((o, i) => { o.layers.disable(1); o.frustumCulled = was[i][0]; if (o.isInstancedMesh) o.boundingSphere = was[i][1]; }); } // (three.js measures an instanced mesh the first time it is drawn, and sorts by that: the real first time counts)
+}
+// put a squad member's figure on the floor for a spot (made now if he isn't there yet), and take the last one off
 function dress(p) {
+  if (!STAGE.up) allNow(); // (only a test starts a game this early: kickOff waits)
   if (p.m) p.m.g.visible = false; if (!p.mem.m) p.mem.m = buildMesh(p.mem);
   p.m = p.mem.m; p.m.g.visible = true; p.hs = null;
 }
 function undress(mem) { scene.remove(mem.m.g); mem.m.dispose(); mem.m = null; }
 function dressArena() {
-  for (const k in kits) if (!G.teams.some((i) => k.startsWith(TEAMS[i].ab))) { kits[k].dispose(); delete kits[k]; } // shirts of teams that aren't playing
-  if (floor.material.map) floor.material.map.dispose(); floor.material.map = drawCourt(TEAMS[G.teams[0]], TEAMS[G.teams[1]], LKF.floor && LKF.floor()); floor.material.needsUpdate = true;
+  const worn = new Set(G.sq.flat().map((m) => m.m && m.m.mesh.material.map)); // shirts nobody has on are thrown away (the Locker's: those of teams that aren't playing)
+  for (const k in kits) if (k.endsWith('+') ? !G.teams.some((i) => k.startsWith(TEAMS[i].ab)) : !worn.has(kits[k])) { kits[k].dispose(); delete kits[k]; }
+  layCourt();
   [['A', 0], ['B', 1]].forEach(([k, i]) => { const T = TEAMS[G.teams[i]], e = $('ab' + k); e.textContent = T.ab; e.style.background = T.c; });
   if (LKF.arena) LKF.arena();
 }
 const blobTex = ctex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.5)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const blobs = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.9, 0.9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }), 12);
-blobs.frustumCulled = false; scene.add(blobs); // under the ball, and under everyone's feet where there are no real shadows
+blobs.frustumCulled = false; blobs.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, CW + 0.45), 1); // (three.js sorts see-through things by that sphere: the soft spot goes over the ring)
+scene.add(blobs); // under the ball, and under everyone's feet where there are no real shadows
 const ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.58, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: PAL.acc, transparent: true, opacity: 0.95, depthWrite: false }));
 ring.position.y = 0.02; scene.add(ring);
 const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BR, 18, 12), new THREE.MeshStandardMaterial({ roughness: 0.7, map: ctex(128, 64, (g, W, H) => { g.fillStyle = '#d8661f'; g.fillRect(0, 0, W, H); for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(Math.random() * W, Math.random() * H, 1, 1); } g.strokeStyle = '#2a1408'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.moveTo(W / 4, 0); g.lineTo(W / 4, H); g.moveTo(W * 3 / 4, 0); g.lineTo(W * 3 / 4, H); g.stroke(); g.beginPath(); g.ellipse(W / 2, H / 2, W / 8, H / 2, 0, 0, 7); g.stroke(); }) }));
@@ -1811,7 +1887,7 @@ scene.add(ballMesh);
 // The shadows: a plain round shape inside each limb, all ten players and the ball in one instanced mesh that is only ever
 // drawn into the shadow map, rather than drawing every skinned figure twice.
 const SHP = 13, shade = HIGH ? new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.5, 1, 2, 8), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), SHP * 10 + 1) : null, shM = new THREE.Matrix4();
-if (shade) { shade.castShadow = true; shade.frustumCulled = false; scene.add(shade); }
+if (shade) { shade.castShadow = true; shade.frustumCulled = false; scene.add(shade); let n = 0; shade.onBeforeRender = () => { n = shade.count; shade.count = 0; }; shade.onAfterRender = () => { shade.count = n; }; } // (in the picture itself there is nothing of it to see, so nothing is sent)
 function shapes(rig) { // [bone, its shape's matrix], measured from his own joints
   const H = rig.H, J = rig.J, B = rig.B, L = [], add = (b, y, z, len, w, d) => { const m = new THREE.Matrix4().makeScale(w * H * 2, (len + w * 0.6) * H / 2, (d || w) * H * 2); m.setPosition(0, y * H, z * H); L.push([b, m]); };
   add(B.hips, 0.03, 0, 0.14, 0.085, 0.062); add(B.chest, 0.05, 0, 0.17, 0.088, 0.056); add(B.head, 0.05, 0.005, 0.10, 0.052, 0.06);
@@ -1973,7 +2049,7 @@ const isShoot = (c) => c === 'Space' || c === 'KeyJ', isTurbo = (c) => c === 'Sh
 addEventListener('keydown', (e) => {
   audio(); if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) goBack(); return; }
-  if (G.paused || screenOn) return;
+  if (G.paused || screenOn || STAGE.busy) return;
   if (/Arrow|Space/.test(e.code)) e.preventDefault();
   keys[e.code] = true; keyAxis(); if (e.repeat) return; device('kb');
   const c = e.code;
@@ -1997,7 +2073,7 @@ function callTime() { if (!timeout(0) && G.mode === 'live') toast(G.to[0] < 1 ? 
 {
   const st = $('stick'), kn = $('knob'); let id = null, cx = 0, cy = 0;
   st.addEventListener('pointerdown', (e) => { e.preventDefault(); device('touch'); audio(); id = e.pointerId; st.setPointerCapture(id); const r = st.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; mv(e); });
-  const mv = (e) => { if (e.pointerId !== id) return; const r = st.getBoundingClientRect().width / 2; let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > r) { dx *= r / l; dy *= r / l; } kn.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; const k = l < r * 0.15 ? 0 : 1; input.x = dx / r * k; input.y = -dy / r * k; };
+  const mv = (e) => { if (e.pointerId !== id) return; const r = st.getBoundingClientRect().width / 2; if (!r) return end(e); /* put away under his thumb */ let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > r) { dx *= r / l; dy *= r / l; } kn.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; const k = l < r * 0.15 ? 0 : 1; input.x = dx / r * k; input.y = -dy / r * k; };
   st.addEventListener('pointermove', mv);
   const end = (e) => { if (e.pointerId !== id) return; id = null; kn.style.transform = ''; input.x = input.y = 0; };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
@@ -2012,14 +2088,14 @@ canvas.addEventListener('pointerdown', (e) => {
 // up or guard close, LB screen, RB held picks who gets the pass, right stick dribble moves, D-pad left and right the play, up a timeout,
 // Menu pause. What they do changes with the moment, so it asks PAD.me; on the other screens the shared script moves through the buttons.
 const PAD = Controls.pad({
-  playing: () => !screenOn && !G.paused && !G.title,
+  playing: () => !screenOn && !G.paused && !G.title && !STAGE.busy,
   words: { x: 'Shoot, steal', a: 'Pass, switch', y: 'Lob, jump', b: 'Dribble move', rt: 'Turbo', lt: 'Post up, guard close', lb: 'Screen', rb: 'Hold: pick who gets the pass' },
   table: '#help .keys td:nth-child(3)',
   pause: () => { if (!G.paused) togglePause(); },
   resume: () => { if (screenOn === 'title') $('tPlay').click(); else if (screenOn) { const b = $(screenOn).querySelector('.btn.pri'); if (b) b.click(); } },
   back: () => goBack(),
   first: '#pResume,#hBack,#sGo,#kGo,#oAgain,#tPlay',
-  change: (on) => { if (on) { audio(); device('pad'); } else { padIcons = false; device(hand); } }
+  change: (on) => { stir(); if (on) { audio(); device('pad'); } else { padIcons = false; device(hand); } }
 });
 const pd = { stick: false, flick: false }, PICK_B = ['a', 'b', 'x', 'y'];
 function padPoll() {
@@ -2046,12 +2122,14 @@ function showScreen(id, wait) {
   if (id && DEV !== 'touch') { const f = $(id).querySelector('.btn.pri'); if (f) setTimeout(() => { if (screenOn === id) f.focus({ preventScroll: true }); }, wait || 30); }
 }
 let helpFrom = 'title';
-function openTitle() {
-  G.mode = 'title'; $('hud').hidden = true;
-  const r = SAVE.rec, w = r.rookie[0] + r.pro[0] + r.allstar[0], l = r.rookie[1] + r.pro[1] + r.allstar[1];
-  $('tRec').textContent = w + l ? 'Your record: ' + w + '–' + l + ' (All-Star ' + r.allstar[0] + '–' + r.allstar[1] + ')' : '';
+function openTitle() { titleScreen(); titleScene(); }
+function titleScreen() {
+  G.mode = 'title'; G.title = true; $('hud').hidden = true;
+  $('tRec').textContent = recordLine(SAVE.rec);
   soundLabels(); showScreen('title');
-  // behind the title the computer plays itself with no clock and no fouls
+}
+function titleScene() { // behind the title the computer plays itself with no clock and no fouls
+  if (!STAGE.up) return; // (when everything stands: arrive)
   G.teams = [SAVE.mine, SAVE.opp]; G.diff = 'pro'; G.len = 120; G.n = SAVE.size === 3 ? 3 : 5; G.fouls = false; G.title = true; G.auto = true; G.btnMode = null;
   resetGame(); dressArena(); placeHalf(0); newPoss(0); startInbound(0, 0, CW + 0.45, false); G.mode = 'live'; G.clock = 999;
 }
@@ -2129,16 +2207,18 @@ $('tHelp').onclick = () => openHelp('title');
 $('tSound').onclick = toggleSound; $('pSound').onclick = toggleSound;
 $('sBack').onclick = () => showScreen('title');
 const play = () => { G.auto = false; G.paused = false; startGame(); };
-$('sGo').onclick = play;
+$('sGo').onclick = () => kickOff();
 $('hBack').onclick = () => showScreen(helpFrom);
 $('pResume').onclick = togglePause;
 $('pTime').onclick = () => { togglePause(); callTime(); };
 $('pHelp').onclick = () => openHelp('pause');
 $('pQuit').onclick = () => { G.paused = false; if (AC) AC.resume(); openTitle(); };
 $('pauseB').onclick = togglePause;
-$('oAgain').onclick = play;
+$('oAgain').onclick = () => kickOff();
 $('oMenu').onclick = () => openTitle();
-document.addEventListener('visibilitychange', () => { if (document.hidden && !G.paused && !G.title && /live|dead|ft|tip/.test(G.mode)) togglePause(); });
+document.addEventListener('visibilitychange', () => { stir(); if (document.hidden && !G.paused && !G.title && /live|dead|ft|tip/.test(G.mode)) togglePause(); });
+for (const e of ['click', 'keyup', 'pointerup']) addEventListener(e, stir, true); // (a look put on from the pause menu)
+canvas.addEventListener('webglcontextrestored', repaint);
 
 // ---------- drawing ----------
 const camPos = new THREE.Vector3(0, 9, 18), camLook = new THREE.Vector3(0, 1, 0), tv = new THREE.Vector3(), tl = new THREE.Vector3(), pv = new THREE.Vector3();
@@ -2267,15 +2347,20 @@ function updateCam(dt) {
   key.target.position.set(camLook.x, 0, 0); key.position.set(camLook.x + 4, 24, 10);
 }
 function domAt(el, x, y, z, ox, oy) { pv.set(x, y, z).project(camera); el.style.transform = 'translate(' + Math.round((pv.x + 1) / 2 * innerWidth + ox) + 'px,' + Math.round((1 - pv.y) / 2 * innerHeight + oy) + 'px)'; }
-function tick(dt) { sim(dt); }
+function tick(dt) { if (!G.title) G.simT = (G.simT || 0) + dt; sim(dt); } // simT, for the speed check: seconds played, whatever the game clock does
 let last = performance.now(), acc = 0, frameMs = 16;
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = (now - last) / 1000; last = now; if (dt > 0.1) dt = 0.1; if (dt < 0) dt = 0;
   frameMs = frameMs * 0.95 + dt * 50;
   padPoll(now);
+  if (!STAGE.up || STAGE.busy) return; // nobody to draw yet: only the menus
+  if (G.title || G.paused || /tip|dead|break|over/.test(G.mode)) bench();
   if (!G.paused && !G.freeze) { holdKey(now); acc += dt; while (acc >= STEP) { acc -= STEP; if (G.title) { G.clock = 999; G.shot = Math.max(G.shot, 6); } tick(STEP); } }
   if (!G.paused) { stepParticles(dt); hudTimers(dt); }
+  // paused, nothing moves: two more pictures, then none until something that shows changes (stir) or the game goes on
+  if (!G.paused) quiet = 0; else if (quiet++ > 1) return rest(true);
+  rest(false);
   animatePlayers(G.paused ? 0 : dt);
   const b = G.ball; ballMesh.position.copy(ballAt); ballMesh.rotation.x += dt * (b.st === 'held' ? 6 : 9);
   dummy.position.set(ballAt.x, 0.012, ballAt.z); dummy.scale.setScalar(clamp(1.4 - ballAt.y * 0.15, 0.4, 1.4) * 0.444); dummy.updateMatrix(); dummy.scale.setScalar(1); blobs.count = HIGH ? 1 : G.pl.length + 1; blobs.setMatrixAt(blobs.count - 1, dummy.matrix); blobs.instanceMatrix.needsUpdate = true;
@@ -2285,18 +2370,81 @@ function frame(now) {
   if (!G.title && G.mode !== 'over') overlay(now, dt);
   else { ring.visible = false; $('meter').className = ''; }
   renderer.render(scene, camera);
+  if (curtain) veil(false);
 }
 
 // ---------- start ----------
-function boot() { $('loading').hidden = true; if (SHOT) return shotSetup(SHOT); openTitle(); }
+// The menu is there at once. The court and the ten men behind it are made a few milliseconds at a time, their pictures sent to the graphics
+// chip one by one and every shader made ready, and only then does the picture behind the menu come up; the bench follows (bench). Someone who
+// presses Tip off before that, or picks other teams, waits behind the loading screen while the rest is made in bigger steps.
+// up: it all stands. busy: a game is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
+const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+let curtain = true, resting = false, coverT = 0; // the loading screen is in front; nothing is being drawn
+function veil(on) { const l = $('loading'); clearTimeout(coverT); curtain = on; l.hidden = false; l.className = on ? 'say' : 'off'; if (!on) coverT = setTimeout(() => { l.hidden = true; }, 350); }
+function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), turn = () => STAGE.busy && window.scheduler && scheduler.yield ? scheduler.yield() : wait(0); // (a timer lets everything else go first; with somebody waiting there is nothing else)
+async function run(it) { // works through a list of small steps
+  let t = performance.now();
+  for (let r = it.next(); !r.done; r = it.next()) { if (r.value) await r.value; else if (performance.now() - t > (document.hidden ? 200 : STAGE.ms)) await turn(); else continue; t = performance.now(); }
+}
+function* building() {
+  yield wait(0); // the page first
+  if (!STAGE.rush) yield* askShaders((o) => o !== floor); // (the floor has no picture yet)
+  while (performance.now() < waiting && !STAGE.rush) yield wait(16);
+  yield* getReady();
+  if (!STAGE.rush) { yield* shaders(); yield* drawOnce(); }
+  yield* getReady(); // (whatever a look has changed meanwhile: locker.js comes in late)
+}
+function* getReady() { // what these two teams still have to have made before a game can start, in small steps: the court and those who start
+  if (!isLaid()) {
+    const [h, a] = G.teams, L = courtLook(), words = !fontIn, map = ctex(COURT_W, COURT_H, () => {}); for (const step of paintCourt(map.image.getContext('2d'), COURT_W, COURT_H, TEAMS[h], TEAMS[a], L)) yield;
+    if (isLaid() || L !== courtLook() || words && fontIn) map.dispose(); else { if (words) bare = true; lay(map, L); } yield; // (thrown away if a look or the lettering came in meanwhile: building asks again, or the game)
+  }
+  if (!STAGE.up && !STAGE.rush) renderer.compile(floor, camera, scene);
+  for (const m of missing()) { yield* make(m); if (m.m && !STAGE.up && !STAGE.rush) renderer.compile(m.m.g, camera, scene); yield; }
+}
+// Every shader, one at a time: asked for (most of them right at the start, so the browser makes them while the kits are painted), waited for
+// without holding the page, and then read (a browser that can't make them side by side holds the page at that moment, so it gets a turn after each)
+function* askShaders(which) { const L = []; scene.traverse((o) => { if (o.material && which(o)) L.push(o); }); for (const o of L) { renderer.compile(o, camera, scene); yield; } }
+function* shaders() {
+  yield* askShaders(() => true);
+  yield Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), wait(1000)]); // (no longer than that: from there on the page asks for them one by one)
+  for (const p of [...renderer.info.programs]) { p.getUniforms(); yield; }
+}
+// Everything is drawn once before it is needed (unseen): a few things at a time, with a marker after each lot that the graphics chip has to reach
+// before the next goes in. The page never stands still for it, and after about a second of waiting (a very slow chip, or one that never answers)
+// the rest goes in without.
+function* drawOnce() {
+  const gl = renderer.getContext(), marks = [], list = []; let waits = 200, first = true;
+  const behind = (n) => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n && !STAGE.rush && waits-- > 0; };
+  scene.traverseVisible((o) => { if (o.isMesh || o.isPoints || o.isSprite) list.push(o); });
+  list.sort((a, b) => b.castShadow - a.castShadow || (a.isSkinnedMesh || 0) - (b.isSkinnedMesh || 0)); // the first lot has the shadows in it, so the others can do without
+  while (list.length && !STAGE.rush) {
+    while (behind(STAGE.busy ? 4 : 1)) yield wait(4);
+    unseen(list.splice(0, STAGE.busy ? 16 : 5), first); first = false; marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); yield;
+  }
+  while (!STAGE.busy && behind(0)) yield wait(4); for (const m of marks) gl.deleteSync(m);
+}
+function arrive() { if (STAGE.up) return; STAGE.up = true; if (SHOT) shotSetup(SHOT); else if (!STAGE.busy) titleScene(); }
+function allNow() { STAGE.rush = true; while (!STAGE.it.next().done); STAGE.up = true; }
+// Tip off, and Play again: at once if the men and the court are there (they are, for the two teams behind the menu)
+async function kickOff() { // (the bench can wait: it is made during the tip-off)
+  if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp], same = teams[0] === G.teams[0] && teams[1] === G.teams[1];
+  if (STAGE.up && same && isLaid() && !missing().length) return play();
+  audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); veil(true); rest(true);
+  try { await STAGE.done; making = null; if (!same) { G.teams = teams; newSquads(); } await run(getReady()); } catch (e) { console.error(e); } // (then the game makes the rest itself)
+  STAGE.busy = false; play();
+}
 function shotSetup(kind) {
   if (kind === 'title') return openTitle();
   SAVE.mine = +(QS.get('a') || 0); SAVE.opp = +(QS.get('b') || 1);
   G.auto = false; startGame(); G.tip = null; G.q = 3; placeHalf(0); newPoss(0); startInbound(0, 0, CW + 0.45, false); G.mode = 'live'; G.score = [42, 39]; G.clock = 71;
 }
 if (TEST) window.__fb = { G, SAVE, sim, tick, launchShot, startGame, nextQuarter, startShot, release, passTo, shootDown, shootUp, actionB, switchPlayer, userMove, userPass, callScreen, setPlay, timeout, startFT, newPoss, input, holder, mate, camera, scene, renderer, info: () => renderer.info.render, frameMs: () => frameMs, openTitle, domAt };
+rest(true); if (SHOT) veil(true); else titleScreen(); G.teams = [SAVE.mine, SAVE.opp]; newSquads();
+STAGE.it = building(); STAGE.done = run(STAGE.it).catch((e) => console.error(e)).then(arrive); // (whatever it could not get ready, the game makes when it needs it)
+if (soon) $(soon).click();
 requestAnimationFrame(frame);
-setTimeout(boot, 30);
 </script>
 <script src="/analytics/tracker.js" data-site="fastbreak" defer></script>
 </body>

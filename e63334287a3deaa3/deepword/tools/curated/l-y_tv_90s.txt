@@ -33,6 +33,8 @@ Dragon Ball Z
 Everybody Loves Raymond
 Batman: The Animated Series
 Doug
+Full House
+--- 30
 
 [gem]
 Animaniacs
@@ -460,3 +462,10 @@ Atrapada
 Amor de nadie
 Cenizas y diamantes
 Dias sin luna|días sin luna
+Full House
+Roseanne
+SM:TV Live|SMTV Live|SMTV
+Bernard's Watch
+Big Break
+Get Your Own Back
+Mighty Morphin Power Rangers|Power Rangers

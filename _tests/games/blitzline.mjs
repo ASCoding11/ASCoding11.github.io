@@ -1,5 +1,7 @@
 // Blitzline: American football
-const start = async t => { await t.press('#tPlay'); await t.press('#sGo'); await t.needs(() => __bl.G.mode === 'choice', 3000, 'no coin toss'); await t.press('#askB button'); await t.needs(() => document.querySelector('#askB button'), 3000, 'the coin never landed'); await t.press('#askB button'); await t.needs(() => __bl.G.mode === 'live', 6000, 'nobody kicked off'); };
+// (other teams than those behind the menu are made first, behind the loading screen)
+const toss = t => t.needs(() => __bl.G.mode === 'choice', 5000, 'no coin toss');
+const start = async t => { await t.press('#tPlay'); await t.press('#sGo'); await toss(t); await t.press('#askB button'); await t.needs(() => document.querySelector('#askB button'), 3000, 'the coin never landed'); await t.press('#askB button'); await t.needs(() => __bl.G.mode === 'live', 6000, 'nobody kicked off'); };
 // our ball on this yard line (theirs is 100), this down, and the line to reach
 const ball = async (t, los, down = 1, fd = Math.min(100, los + 10), more = {}) => { await t.eval(([los, down, fd, more]) => { const G = __bl.G; Object.assign(G, { ev: [], kind: 'scrim', poss: 0, los, bx: 0, down, fd, tryFor: false, flag: null, res: null, clkOn: false, clkReady: false, pc: 40 }, more); __bl.SAVE.pen = false; __bl.openCaller(); }, [los, down, fd, more]); await t.needs(() => !document.querySelector('#caller').hidden, 2000, 'the play screen did not open'); };
 const card = async (t, pass) => { await t.eval(pass => { __bl.choosePlay(__bl.PLAYS.find(p => pass ? p.pass && !p.screen : p.run)); }, pass); await t.needs(() => __bl.G.mode === 'presnap', 2000, 'they never lined up'); };
@@ -25,6 +27,13 @@ export default {
   saves: ['blitzline:save'], saved: () => __bl.SAVE.rec,
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('blitzline:save', JSON.stringify(v)), v), is = () => t.eval(() => { const S = __bl.SAVE; return [S.mine, S.opp, S.diff, S.qlen, S.rec.rookie, S.rec.pro, S.rec.allstar]; });
+      await set({ v: 1, mine: 'x', opp: 99, diff: 7, qlen: 'x', rec: { rookie: [4, 1], pro: null, allstar: 'x' } }); await t.load(true); t.same(await is(), [0, 1, 'pro', 4, [4, 1], [0, 0], [0, 0]], 'the bad parts'); await start(t);
+      await set({ v: 1, mine: 3, opp: 2, diff: 'allstar', qlen: 6, rec: null }); await t.load(true); t.same(await is(), [3, 2, 'allstar', 6, [0, 0], [0, 0], [0, 0]], 'a lost record');
+      await set({ v: 1, mine: 3, opp: 2, diff: 'rookie', qlen: 3, rec: { rookie: [12, 1], pro: [30, 14], allstar: [5, 9] } }); await t.load(true); t.same(await is(), [3, 2, 'rookie', 3, [12, 1], [30, 14], [5, 9]], 'a good save'); await start(t);
+      await set({ v: 1, rec: [] }); await t.load(true); t.same(await t.eval(() => JSON.parse(JSON.stringify(__bl.SAVE.rec)).rookie), [0, 0], 'a record that would be lost when it is saved');
+    },
     'a touchdown is six, and the kick after it one': async t => { await start(t); await ball(t, 94); await card(t, false); await snap(t); await t.page.keyboard.down('w'); await t.needs(() => __bl.G.mode === 'dead', 4000, 'he ran for the end zone and nothing happened'); await t.page.keyboard.up('w'); await t.run(50); t.same(await score(t), [6, 0], 'the score after a touchdown'); await t.needs(() => document.querySelector('#askB button'), 5000, 'nobody asked: kick, or go for two?'); await t.press('#askB button'); await kick(t, true); t.same(await score(t), [7, 0], 'the score after the kick'); },
     'a field goal is three, but not past the posts': async t => { await start(t); await ball(t, 80, 4); await t.press('#cards .kick'); await kick(t, true); t.same(await score(t), [3, 0], 'the score after a kick stopped in the green'); await ball(t, 80, 4); await t.press('#cards .kick'); await kick(t, false); t.same(await score(t), [3, 0], 'the score after a kick stopped far out of the green'); await t.needs(() => __bl.G.poss === 1, 4000, 'they did not get the ball after the miss'); },
     'ten yards give four new downs, four tries without them the ball away': async t => {
@@ -54,8 +63,8 @@ export default {
     },
     'the length, the difficulty and the teams you pick are played, and still picked next time': async t => {
       const picks = { '#tMine': 3, '#tOpp': 5, '#sDiff': 3, '#sLen': 1 }, on = () => t.eval(l => l.map(s => [...document.querySelector(s).children].map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i + 1 : 0).filter(Boolean)), Object.keys(picks));
-      await t.press('#tPlay'); for (const s in picks) await t.press(`${s} button:nth-child(${picks[s]})`); const long = await t.text('#sLen button:nth-child(1)'); await t.press('#sGo'); await t.run(300); const clock = await t.text('#clk'); t.check(long.includes(clock), `quarters of “${long}”, and the clock starts at ${clock}`); t.same(await t.eval(() => __bl.G.teams), [2, 4], 'the two teams');
-      await t.load(true); await t.press('#tPlay'); t.same(await on(), Object.values(picks).map(n => [n]), 'what is picked once the game is opened again'); await t.press('#sGo'); await t.run(200); await time(t, 14, 10); await t.needs(() => !document.querySelector('#over').hidden, 3000, 'no results when the time was up'); t.same(await t.eval(() => __bl.SAVE.rec), { rookie: [0, 0], pro: [0, 0], allstar: [1, 0] }, 'the record after a win on All-Star');
+      await t.press('#tPlay'); for (const s in picks) await t.press(`${s} button:nth-child(${picks[s]})`); const long = await t.text('#sLen button:nth-child(1)'); await t.press('#sGo'); await toss(t); await t.run(50); const clock = await t.text('#clk'); t.check(long.includes(clock), `quarters of “${long}”, and the clock starts at ${clock}`); t.same(await t.eval(() => __bl.G.teams), [2, 4], 'the two teams');
+      await t.load(true); await t.press('#tPlay'); t.same(await on(), Object.values(picks).map(n => [n]), 'what is picked once the game is opened again'); await t.press('#sGo'); await toss(t); await time(t, 14, 10); await t.needs(() => !document.querySelector('#over').hidden, 3000, 'no results when the time was up'); t.same(await t.eval(() => __bl.SAVE.rec), { rookie: [0, 0], pro: [0, 0], allstar: [1, 0] }, 'the record after a win on All-Star');
     },
     'three timeouts a half stop the clock, and whoever kicked off gets the ball after the break': async t => {
       const stop = async () => { await t.eval(() => { __bl.G.clkOn = true; }); await t.run(200); await t.key('t'); const c = await t.eval(() => __bl.G.clk); await t.run(700); return [await t.eval(() => __bl.G.to[0]), await t.eval(() => __bl.G.clk) < c]; };
@@ -64,6 +73,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad record in the save is kept', find: 'if (!won(SAVE.rec[d]))', put: 'if (false)', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a list for a record in the save is kept', find: ' || Array.isArray(SAVE.rec)', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good record is wiped with the bad', find: 'if (!won(SAVE.rec[d]))', put: 'if (true)', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'a touchdown is worth seven', find: 'const n = G.tryFor ? 2 : 6; G.score[team] += n;', put: 'const n = G.tryFor ? 2 : 7; G.score[team] += n;', test: 'a touchdown is six, and the kick after it one' },
     { name: 'every kick is good', find: 'K.good = Math.abs(off) < 3.08 && !short;', put: 'K.good = !short;', test: 'a field goal is three, but not past the posts' },
     { name: 'a new first down never comes', find: 'if (r.first) { G.down = 1; setFirstDown(); }', put: 'if (false) {}', test: 'ten yards give four new downs, four tries without them the ball away' },

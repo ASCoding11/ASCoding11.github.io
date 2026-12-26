@@ -325,7 +325,12 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   Pricing tab (Firestore `prices/live`, see the admin page below) win over these until they're removed. Tests:
   `node e63334287a3deaa3/shop/tests/server.test.mjs` (the functions with Stripe and Firestore faked) and, with
   `python3 -m http.server 8962` running from the repo root, `node e63334287a3deaa3/shop/tests/shop.test.mjs` (the
-  shop in Playwright, its API answered by the real functions over the fakes) and
+  shop in Playwright, its API answered by the real functions over the fakes),
+  `node e63334287a3deaa3/shop/tests/tycoonshop.test.mjs` (the three tycoon games' own shop bought from in the real games:
+  passes, cash, a dropped connection, signed out, too few emeralds, below zero; also checks that every reason the server
+  gives for selling nothing has its Spanish),
+  `node e63334287a3deaa3/shop/tests/packs.test.mjs` (every emerald pack bought start to finish: signed out, cancelled,
+  declined card, the browser's Back button, tab closed after paying, paid twice, refund, another computer) and
   `node e63334287a3deaa3/shop/tests/pricing.test.mjs` (the admin page's Pricing tab, the same way).
 - **Buying emeralds.** The shop's emerald packs have a Buy button that calls `BackRoomWallet.buyEmeralds(id)`, which
   uses `store.js`'s `Store.buy('emeralds_7')` (and so on): Google sign-in, then `/api/checkout`, which for the six
@@ -348,15 +353,18 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   transaction with the order, worked out as a target so a repeated or out-of-order event changes nothing twice and a
   won dispute gives them back. The balance may go below zero: such a wallet can't buy, open chests or send gifts
   (`reason: 'negative'`) and counts as owning nothing in `/api/owned?uids=` until emeralds top it up; items already
-  bought stay in the wallet. The shop waits for that ledger line and then shows the new balance. Whether money is
+  bought stay in the wallet. The balance bar shows such a wallet as 0, so the shop also says how far below zero it is
+  (`below()`, `owed()`), before a pack is bought and in the message after. The shop waits for that ledger line and then shows the new balance. Whether money is
   real is decided only by the Stripe key in Cloudflare: with a test key (`sk_test_…`) the shop shows a "Test mode"
   tag (`GET /api/wallet` says `test: true`; the key itself is never sent).
 - **All sales are final; Payment help.** The site never offers a refund: "All sales are final. No refunds." is shown
   under each emerald pack's Buy button in the shop and on Stripe's own page above the Pay button
-  (`custom_text.submit.message`, `FINAL_TEXT` in `functions/api/checkout.js`; Stripe's `consent_collection` is not
+  (`custom_text.submit.message`, `FINAL_TEXT` and, in Spanish, `FINAL_TEXT_ES` in `functions/api/checkout.js`, with the
+  address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
-  checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
+  checklist). Under the packs, before anyone pays, a line tells under 18s to ask a parent and links the Terms (in a new
+  tab, `[data-terms]`). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
   emeralds haven’t arrived yet." when a purchase didn't show up within 45 seconds): their email (required), what
   happened (required, at most 500 characters), and automatically their account id, the Checkout session they came
   back from (if any) and the wallet's last 5 ledger lines (time, change, what, and the Stripe session id for emerald
@@ -364,10 +372,15 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `BackRoomFeedback.send` (loaded on demand; the shop has no suggestion box) as one sealed note starting
   `Payment help:`, so the owners find it on the admin page's Feedback tab and email back one to one; the form says
   "Sent. We'll email you, usually within a few days." One request a day per account in this browser
-  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). The shop now loads
-  `lang.js`: only these new words have Spanish so far (and lang.js's shared words, such as Cancel and Close, follow
-  the language too). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
+  (`localStorage['payhelp:v1']`), on top of feedback.js's own limits (one a minute, five a day). `privacy.html` ("Buying items") says the Payment help form collects an email address, used only
   to answer that request.
+- **Spanish.** The whole shop follows the Back Room language (`lang.js`, `_docs/site/lang.md`). Its table is the
+  `BackRoomLang.add` call in `shop/index.html`; it also holds the server's answers a buyer can see and the ledger
+  lines `functions/_wallet.js` writes ("Bought …", "Gift to …", "Taken back (refund): …"), so a new line in either
+  place needs its Spanish there too. The tycoon games' shop (`tycoon-shop.js`) shows the same answers from a list of its
+  own, so a new answer a tycoon buyer can get goes in both (`tycoonshop.test.mjs` fails when one is missing). Those lines are stored in English and put into Spanish when shown (`why()`).
+  Amounts in words ("1 emerald 11 mangos") come from `BackRoomWallet.format`, which has its own Spanish in
+  `wallet.js`. Item, drop and game names stay in English. The page redraws on `backroom:lang`.
 - **Captains' preview.** While `PAYMENTS.enabled` is false, a captain who opens `shop/` on the live site gets the
   real shop with the server wallet in that browser tab: once `captains.js` confirms the signed-in account is a
   captain, the page sets `sessionStorage['cosmetics:preview']` and opens, with a bar saying it is the captains'
@@ -494,7 +507,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `{ v: 1, players: { uid: '*' | [item ids] }, give: [item ids] }`: `'*'` is a captain (owns everything), the list
   is the wallet's `owned` (gifts included) plus item-shop skus from `entitlements`, empty for an unknown uid or a
   wallet below zero, and `give` the free and earned items anyone may wear (a game hands those out in the browser, so
-  the server can't know). No balance, history, notes or email are ever in it. `e63334287a3deaa3/owned.js` wraps it:
+  the server can't know). No balance, history, notes, email, passes (`functions/_passes.js`) or tycoon
+  perks are ever in it. `e63334287a3deaa3/owned.js` wraps it:
   **to wire it into a game**, add `<script src="../owned.js"></script>` after `cosmetics.js`, call
   `BackRoomOwned.want([uids])` as players join, and wherever the game draws ANOTHER player's skin, accessory or item
   id (never the local player's own, which the page already knows), use it only when
@@ -558,5 +572,10 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   anything a non-captain got from a test payment before this check existed (their `orders` ids start `cs_test_`),
   and delete it. 5. To go live: swap both Stripe values in Cloudflare together for the live key and the live
   webhook's secret (with the same lookup keys on the live prices; while only one is swapped every payment is
-  recorded `unclaimed` with reason `mode` and credits nobody), set `PAYMENTS.enabled: true` in `wallet.js`, run
-  `node e63334287a3deaa3/shop/tools/server-data.js`, and commit `wallet.js` and `functions/_catalog.js` together.
+  recorded `unclaimed` with reason `mode` and credits nobody). Cloudflare gives new values to the site only on its
+  next deployment, so after swapping them retry the latest deployment (Workers & Pages → the site → Deployments) or
+  let the commit below deploy. The Marketplace has no switch of its own: from that deployment on it takes real money.
+  Then set `PAYMENTS.enabled: true` in `wallet.js`, run `node e63334287a3deaa3/shop/tools/server-data.js`, and commit
+  `wallet.js`, `functions/_catalog.js` and `gameshop.js` together (without `gameshop.js` the shop button stays hidden
+  inside games). Browsers may keep the old `wallet.js` and `gameshop.js` for up to 4 hours, so some players see the
+  shop open later than others.

@@ -35,6 +35,8 @@ Backpack
 Socks
 Curtains
 --- 30
+Shelves
+Drawings
 
 [lure]
 Beanbag chair
@@ -49,3 +51,12 @@ Bunk bed
 Dream catcher
 Piggy bank
 Growth chart
+
+[add]
+Shelves|shelf
+Drawings|drawing
+Sweet wrappers|candy wrappers
+Closet|wardrobe
+Board games|games
+Socks|dirty socks
+Stuffed animals|cuddly toys|cuddly toy

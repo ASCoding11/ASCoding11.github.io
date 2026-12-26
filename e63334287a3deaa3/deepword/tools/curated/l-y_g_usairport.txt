@@ -45,3 +45,15 @@ Bob Hope
 Teterboro
 General Mitchell
 Ted Stevens Anchorage
+
+[add]
+LAX|Los Angeles International
+Orlando|Orlando International
+Houston Intercontinental|George Bush
+Baltimore/Washington|Baltimore
+Fort Lauderdale-Hollywood|Fort Lauderdale
+Ted Stevens Anchorage|Anchorage
+Louis Armstrong New Orleans|New Orleans|Louis Armstrong
+Bob Hope|Burbank
+Oakland San Francisco Bay Airport|Oakland
+Cleveland Hopkins International Airport|Cleveland

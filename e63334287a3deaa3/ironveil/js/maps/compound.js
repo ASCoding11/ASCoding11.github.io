@@ -7,7 +7,9 @@
    Inside the fence it is a dug-in position, not an open yard: one machine gun covers the road up to the gate, a
    second, by the north fence, covers the yard and the mast; a head-high trench runs north from behind the huts to
    the bunker's door and comes out on that gun's blind side. Once the alarm is raised Hale and Marsh come in to
-   join you. With both targets down the enemy shells his own compound, so the run to the treeline is under fire.
+   join you. With both targets down the enemy shells his own compound, so the run to the fence is under fire; once you are
+   through it the shells fall behind you and a patrol of four comes in from the woods to cut you off (25 December 2026: until
+   then the last 150 m were a run through empty woods, 41 s without a man in sight).
    The beats, as intended intensity from 0 to 1: woods 0.1 (quiet) > getting in unseen 0.4 > the alarm and the clock 0.7 >
    the bunker 0.7 > its reinforcements 0.8 > the mast 0.8 > the run out under shellfire 0.9. Once the alarm is up it only
    climbs: this one is the sprint of the three, so it has no rest before the end by design.
@@ -17,6 +19,7 @@
   const MO = window.MO, PR = MO.props;
   const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150, BACK = 90;      // s: how long the enemy's guns take to be called, and the least you get when you come back in with them being called
   const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
+  const WOODS = [{ x: -63, z: -44 }, { x: -63, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
   let shells = [];                                                              // what is falling on the compound; not part of the saved state
   /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
   const alarm = (M, st) => { st.called = true; st.clockOn = true; st.clock = CLOCK;
@@ -46,7 +49,6 @@
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
     paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
     mood: 'blizzard',      // December 2026: the winter map (sky.js): snow lying and falling, a cold light, the floodlights full of flakes
-    via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
     ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],
     mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -37.5, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
@@ -128,7 +130,7 @@
         { k: 'r', x: 21, z: -24.5, face: -0.6 },
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
-      L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
+      L.woods = WOODS; L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
 
       // --- December 2026: winter (mood 'snow'), and the yard full of what the last raid left: a lorry still burning, a
       //     staff car burnt out by the gate, a tank knocked out on the road in, craters, sandbags thrown up round the yard,
@@ -164,7 +166,7 @@
     },
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
-      L.search = PR.searchTower(S, TOWER.x, TOWER.z);
+      L.search = PR.searchTower(S, TOWER.x, TOWER.z); L.search.light.intensity = 22;      // (70 until 26 December 2026: on snow it burnt out to flat white, and it holds on you for the whole fight)
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },
@@ -201,7 +203,11 @@
       const L = MO.level, P = MO.player, sl = L.search, A = MO.audio;
       for (const n of L.mg) if (n.s && n.s.alive && n.s.mg) n.g.rotation.y = n.s.h;       // each nest's gun follows its gunner
       // --- with both targets down, shells fall on the compound: a thump far off, then one lands where you were
-      if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; const a = Math.random() * 6.28, r = 2 + Math.random() * 5;
+      //     round you until you are through the fence, and then between you and the compound: there it is the patrol you have to get past
+      const out = P.pos.x < FX0 - 1 || P.pos.x > FX1 + 1 || P.pos.z < FZ0 - 1 || P.pos.z > FZ1 + 1;
+      if (M.exitOpen() && out && !st.cut && Math.hypot(P.pos.x - L.exit.x, P.pos.z - L.exit.z) < 62) { st.cut = true; MO.enemies.wave(3, 1, WOODS); A.play('whistle', { x: L.exit.x - 10, y: 1.6, z: L.exit.z + 24, vol: 1 }); M.say(WHO, 'Patrol in the woods! They mean to cut you off. Get past them.', 3.5); }
+      if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; let a = Math.random() * 6.28, r = 2 + Math.random() * 5;
+        if (out) { a = Math.atan2(-12 - P.pos.z, 1 - P.pos.x) + (Math.random() - 0.5) * 1.2; r = 13 + Math.random() * 8; }      // (from here the compound's middle is that way)
         shells.push({ x: P.pos.x + Math.cos(a) * r, z: P.pos.z + Math.sin(a) * r, t: 2.5 }); A.play('flak', { x: 60, y: 3, z: 60, vol: 0.5, pitch: 0.7 }); } }
       //     (a whistle on the way down, and walls stop it: since 25 December 2026, as in the other missions)
       for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt;

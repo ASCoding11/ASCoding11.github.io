@@ -18,6 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/pages-es.js"></script>
+<script src="es.js"></script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
@@ -98,8 +101,9 @@ textarea.mk-in{min-height:120px;resize:vertical}
 @media (max-width:520px){.deal{grid-template-columns:56px minmax(0,1fr)}.deal .mk-pic{width:56px}.deal .end{grid-column:2}}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 32px));width:max-content;background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast[hidden]{display:none}
-.rules{margin-top:40px;font-size:15px;color:var(--ink-2);max-width:70ch}
+.rules{margin-top:40px;font-size:15px;color:var(--ink-2);max-width:42em}
 .rules summary{cursor:pointer;font-weight:600;color:var(--ink)}
+#view:has(>.note:only-child){min-height:354px}  /* as tall as one row of listings, so the page doesn't jump when they arrive */
 .stack-how{margin-top:40px}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
@@ -116,6 +120,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     <p class="kicker">Buy, sell and haggle</p>
     <h1>Marketplace</h1>
     <p class="intro">Post what you don't need, make an offer on what you want, and settle on a price. You pay by card, and nobody sees who they're dealing with until the item is paid for.</p>
+    <p><span data-lang-toggle></span></p>
   </header>
 
   <section aria-label="Marketplace">
@@ -156,9 +161,12 @@ textarea.mk-in{min-height:120px;resize:vertical}
   var CONDS = { 'new': 'New', likenew: 'Like new', good: 'Good', fair: 'Well used' };
   var cfg = { feePct: 0, cardPct: 2.9, cardFixed: 30, min: 100, max: 500000, maxPhotos: 3 };
   var view = document.getElementById('view'), toastEl = document.getElementById('toast');
-  var me = null, mineData = null, item = null, list = null, picked = null, filters = { q: '', cat: '', sort: 'new' }, toastTimer = 0, drawn = '';
+  var me = null, mineData = null, item = null, list = null, picked = null, shrinking = null, oldPics = '', filters = { q: '', cat: '', sort: 'new' }, toastTimer = 0, drawn = '';
 
   // ---------- helpers ----------
+  // The observer in lang.js translates what lands on the page; only pop-ups and dates need asking.
+  function lang() { return window.BackRoomLang ? BackRoomLang.get() : 'en'; }
+  function T(s) { return window.BackRoomLang ? BackRoomLang.t(s) : s; }
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function usd(c) { return '$' + (c % 100 ? (c / 100).toFixed(2) : (c / 100).toLocaleString('en-US')); }
   function toCents(s) { var n = parseFloat(String(s).replace(/[$,\s]/g, '')); return isFinite(n) ? Math.round(n * 100) : NaN; }
@@ -168,7 +176,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     var s = Math.max(0, (Date.now() - t) / 1000);
     if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago';
     if (s < 86400 * 14) return Math.floor(s / 86400) + ' d ago';
-    return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return new Date(t).toLocaleDateString(lang() === 'es' ? BackRoomLang.locale() : undefined, { month: 'short', day: 'numeric' });
   }
   function toast(msg, keep) {
     clearTimeout(toastTimer);
@@ -238,8 +246,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
       var line = l.status === 'pending' ? 'Sale pending' : l.offers ? l.offers + (l.offers === 1 ? ' offer' : ' offers') + (l.top ? ' · best ' + usd(l.top) : '') : 'No offers yet';
       return '<a class="mk-card" href="#item/' + l.id + '"><span class="mk-pic">' + thumb(l.id, l.photos, l.updated, l.cat) +
         (l.mine ? '<span class="chip go flag">Yours</span>' : l.status === 'pending' ? '<span class="chip flag">Pending</span>' : '') + '</span>' +
-        '<span class="in"><span class="price">' + usd(l.price) + '</span><span class="ttl">' + esc(l.title) + '</span>' +
-        '<span class="meta">' + esc(l.area) + ' · ' + esc(CONDS[l.cond] || '') + '</span><span class="meta">' + line + '</span></span></a>';
+        '<span class="in"><span class="price">' + usd(l.price) + '</span><span class="ttl" data-noi18n>' + esc(l.title) + '</span>' +
+        '<span class="meta"><span data-noi18n>' + esc(l.area) + '</span> · <span>' + esc(CONDS[l.cond] || '') + '</span></span><span class="meta">' + line + '</span></span></a>';
     }).join('');
     var had = document.activeElement && document.activeElement.id === 'fq', pos = had ? document.activeElement.selectionStart : 0;
     view.innerHTML = '<div class="mk-filters"><input id="fq" type="search" placeholder="Search items or places" aria-label="Search" value="' + esc(filters.q) + '">' +
@@ -251,10 +259,14 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
 
   // ---------- one listing ----------
+  // The page asks once before the sign-in is known and again after it. Only the newest answer counts: a slow signed-out one
+  // would hide the seller's details from someone who has paid.
+  var asked = 0;
   function showItem(id, quiet) {
+    var n = ++asked, stale = function () { return n !== asked || route.now !== 'item' || route.id !== id; };
     if (!quiet || !item || item.listing.id !== id) { item = null; view.innerHTML = '<p class="note">Loading…</p>'; }
-    return call('listing?id=' + id).then(function (d) { item = d; if (route.now === 'item' && route.id === id) drawItem(); }, function (e) {
-      if (quiet && item) return;
+    return call('listing?id=' + id).then(function (d) { if (!stale()) { item = d; drawItem(); } }, function (e) {
+      if (stale() || (quiet && item)) return;
       view.innerHTML = '<a class="back" href="#">← All listings</a><div class="empty"><h3>Can’t show this one</h3><p>' + esc(e.message) + '</p></div>';
     });
   }
@@ -262,7 +274,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     var who = function (by) { return by === o.role ? 'You' : o.role === 'buyer' ? 'The seller' : o.label; };
     return '<ul class="hist">' + o.hist.map(function (e) {
       var verb = e.kind === 'accept' ? 'agreed to ' + usd(e.amount) : e.kind === 'decline' ? 'said no' : e.kind === 'withdraw' ? 'backed out' : e.kind === 'paid' ? 'paid ' + usd(e.amount) : 'offered ' + usd(e.amount);
-      return '<li><b>' + esc(who(e.by)) + '</b> ' + verb + '<span class="t">' + ago(e.at) + '</span>' + (e.note ? '<q>' + esc(e.note) + '</q>' : '') + '</li>';
+      return '<li><b>' + esc(who(e.by)) + '</b> ' + verb + '<span class="t">' + ago(e.at) + '</span>' + (e.note ? '<q data-noi18n>' + esc(e.note) + '</q>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   function priceForm(kind, id, label, start) {
@@ -270,7 +282,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       '<input class="mk-in" name="note" maxlength="200" placeholder="Add a note (optional)" aria-label="Note"><button class="btn" type="submit">' + label + '</button></form>';
   }
   function whoBox(o, lead) {
-    return '<p>' + lead + '</p><div class="who"><b>' + esc(o.other.name) + '</b>' + esc(o.other.contact) + '</div>';
+    return '<p>' + lead + '</p><div class="who"><b' + (/^The (buyer|seller)$/.test(o.other.name) ? '' : ' data-noi18n') + '>' + esc(o.other.name) + '</b><span data-noi18n>' + esc(o.other.contact) + '</span></div>';
   }
   // The buyer's side of their own thread.
   function buyerBox(o, l) {
@@ -299,15 +311,15 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function payoutBox(s) {
     if (!s || s.ready) return '';
-    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a bank account or debit card). It takes a few minutes, and this site never sees those details.</p>' +
+    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a US bank account or debit card, since sellers have to be in the United States). It takes a few minutes, and this site never sees those details.</p>' +
       '<div class="row"><button class="btn primary" type="button" data-act="payouts">' + (s.started ? 'Continue with Stripe' : 'Set up payouts') + '</button></div></div>';
   }
   function drawItem() {
     var l = item.listing, o = item.offer, h = '<a class="back" href="#">← All listings</a><div class="mk-item"><div>';
     h += '<div class="mk-pic" id="big">' + thumb(l.id, l.photos, l.updated, l.cat) + '</div>';
     if (l.photos > 1) { h += '<div class="thumbs">'; for (var i = 0; i < l.photos; i++) h += '<button type="button" data-act="photo" data-n="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Photo ' + (i + 1) + '"><img src="' + pic(l.id, i, l.updated) + '" alt=""></button>'; h += '</div>'; }
-    h += '</div><div><div class="price">' + usd(l.price) + '</div><h2>' + esc(l.title) + '</h2><div class="row">' + statusChip(l.status) + '<span class="chip">' + esc(CATS[l.cat] || '') + '</span><span class="chip">' + esc(CONDS[l.cond] || '') + '</span><span class="chip">' + esc(l.area) + '</span></div>' +
-      '<p class="desc">' + (esc(l.desc) || '<span class="meta">No description.</span>') + '</p><p class="meta">Posted ' + ago(l.created) + (l.status === 'active' && l.offers ? ' · ' + l.offers + (l.offers === 1 ? ' open offer' : ' open offers') + (l.top ? ', best ' + usd(l.top) : '') : '') + '</p>';
+    h += '</div><div><div class="price">' + usd(l.price) + '</div><h2 data-noi18n>' + esc(l.title) + '</h2><div class="row">' + statusChip(l.status) + '<span class="chip">' + esc(CATS[l.cat] || '') + '</span><span class="chip">' + esc(CONDS[l.cond] || '') + '</span><span class="chip" data-noi18n>' + esc(l.area) + '</span></div>' +
+      '<p class="desc"' + (l.desc ? ' data-noi18n' : '') + '>' + (esc(l.desc) || '<span class="meta">No description.</span>') + '</p><p class="meta">Posted <span>' + ago(l.created) + '</span>' + (l.status === 'active' && l.offers ? ' · ' + l.offers + (l.offers === 1 ? ' open offer' : ' open offers') + (l.top ? ', best ' + usd(l.top) : '') : '') + '</p>';
 
     if (l.mine) {
       h += payoutBox(item.seller);
@@ -334,7 +346,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
   // ---------- my deals ----------
   function loadMine() {
     if (!me) { mineData = null; badge(); return Promise.resolve(null); }
-    return call('mine').then(function (d) { mineData = d; badge(); return d; });
+    var who = me.uid;
+    return call('mine').then(function (d) { if (!me || me.uid !== who) return null; mineData = d; badge(); return d; });   // null: someone else signed in meanwhile
   }
   function badge() {
     var n = 0, b = document.getElementById('badge');
@@ -358,11 +371,11 @@ textarea.mk-in{min-height:120px;resize:vertical}
       twice: 'This was paid for twice. Refund one payment in Stripe, and reverse its transfer to the seller too.',
       report: 'The buyer reported this after paying.' };
     return '<h2>Needs a look <span class="chip">Owners only</span></h2><div class="deals">' + k.deals.map(function (o) {
-      return '<div class="deal look"><span><span class="ttl">' + esc(o.title) + ' · ' + usd(o.amount) + '</span><span class="meta">' + say[o.flag] + (o.why ? ' “' + esc(o.why) + '”' : '') + '</span></span><span class="end row">' +
+      return '<div class="deal look"><span><span class="ttl" data-noi18n>' + esc(o.title) + ' · ' + usd(o.amount) + '</span><span class="meta">' + say[o.flag] + (o.why ? ' “' + esc(o.why) + '”' : '') + '</span></span><span class="end row">' +
         (o.pi ? '<a class="btn small" href="https://dashboard.stripe.com/payments/' + esc(o.pi) + '" target="_blank" rel="noopener">Open in Stripe</a>' : '') + '<a class="btn small" href="#item/' + o.listing + '">Listing</a>' +
         '<button class="btn small" type="button" data-act="settled" data-id="' + o.id + '" data-flag="' + o.flag + '" data-key="' + esc(o.key) + '">' + (o.flag === 'owed' ? 'Let it go' : 'Dealt with') + '</button></span></div>';
     }).join('') + k.hidden.map(function (l) {
-      return '<div class="deal look"><span><span class="ttl">' + esc(l.title) + ' · ' + usd(l.price) + '</span><span class="meta">Hidden after reports.' + l.why.map(function (w) { return ' “' + esc(w) + '”'; }).join('') + '</span></span><span class="end row">' +
+      return '<div class="deal look"><span><span class="ttl" data-noi18n>' + esc(l.title) + ' · ' + usd(l.price) + '</span><span class="meta">Hidden after reports.' + l.why.map(function (w) { return ' “' + esc(w) + '”'; }).join('') + '</span></span><span class="end row">' +
         '<a class="btn small" href="#item/' + l.id + '">Look at it</a><button class="btn small" type="button" data-act="restore" data-id="' + l.id + '">Put it back up</button></span></div>';
     }).join('') + '</div>';
   }
@@ -373,14 +386,14 @@ textarea.mk-in{min-height:120px;resize:vertical}
         o.status === 'paid' ? 'Paid ' + usd(o.amount) + ' · ' + esc(o.other ? o.other.name : '') : 'Last price ' + usd(o.amount);
       var tag = o.item || o.status === 'paid' ? 'a' : 'div';
       return '<' + tag + ' class="deal"' + (tag === 'a' ? ' href="#item/' + o.listing + '"' : '') + '><span class="mk-pic">' + (o.item ? thumb(o.listing, o.item.photos, o.item.updated) : '<span class="none">Gone</span>') + '</span>' +
-        '<span><span class="ttl" style="display:block">' + esc(o.title) + '</span><span class="meta">' + say + '</span></span><span class="end">' + dealChip(o) + '</span></' + tag + '>';
+        '<span><span class="ttl" style="display:block" data-noi18n>' + esc(o.title) + '</span><span class="meta">' + say + '</span></span><span class="end">' + dealChip(o) + '</span></' + tag + '>';
     }).join('') : '<p class="note">You haven’t made any offers yet. <a href="#">Have a look around.</a></p>') + '</div>';
     var need = {}; d.incoming.forEach(function (o) { if (o.status === 'open' && o.by === 'buyer') need[o.listing] = (need[o.listing] || 0) + 1; });
     h += '<h2>Selling</h2><div class="deals">' + (d.selling.length ? d.selling.map(function (l) {
       var paid = d.incoming.filter(function (o) { return o.listing === l.id && o.status === 'paid'; })[0];
       var say = paid ? 'Sold for ' + usd(paid.amount) + ' to ' + esc(paid.other.name) : l.status === 'pending' ? 'Deal agreed · waiting for payment' :
         usd(l.price) + ' · ' + (l.offers ? l.offers + (l.offers === 1 ? ' open offer' : ' open offers') + (l.top ? ', best ' + usd(l.top) : '') : 'no offers yet');
-      return '<a class="deal" href="#item/' + l.id + '"><span class="mk-pic">' + thumb(l.id, l.photos, l.updated, l.cat) + '</span><span><span class="ttl" style="display:block">' + esc(l.title) + '</span><span class="meta">' + say + '</span></span>' +
+      return '<a class="deal" href="#item/' + l.id + '"><span class="mk-pic">' + thumb(l.id, l.photos, l.updated, l.cat) + '</span><span><span class="ttl" style="display:block" data-noi18n>' + esc(l.title) + '</span><span class="meta">' + say + '</span></span>' +
         '<span class="end">' + (need[l.id] ? '<span class="chip go">' + need[l.id] + ' to answer</span> ' : '') + (paid && paid.money ? dealChip(paid) : statusChip(l.status)) + '</span></a>';
     }).join('') : '<p class="note">You aren’t selling anything yet. <a href="#sell">Post your first item.</a></p>') + '</div>';
     view.innerHTML = h;
@@ -389,7 +402,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   // ---------- sell / edit ----------
   function showSell(id) {
     if (!me) { view.innerHTML = signInBox('Sign in to sell something. Buyers won’t see your name until they’ve paid.'); return; }
-    picked = null;
+    picked = shrinking = null;
     if (!id) return drawSell(null);
     view.innerHTML = '<p class="note">Loading…</p>';
     call('listing?id=' + id).then(function (d) {
@@ -402,6 +415,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     var v = l || { title: '', desc: '', price: 0, cat: 'electronics', cond: 'good', area: '', contact: '' };
     var opts = function (map, cur) { return Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(map[k]) + '</option>'; }).join(''); };
     var old = ''; if (l) for (var i = 0; i < l.photos; i++) old += '<img src="' + pic(l.id, i, l.updated) + '" alt="">';
+    oldPics = old;
     view.innerHTML = '<a class="back" href="#' + (l ? 'item/' + l.id : '') + '">← ' + (l ? 'Back to the listing' : 'All listings') + '</a><h2>' + (l ? 'Edit your listing' : 'Sell something') + '</h2>' +
       '<form class="mk-form" data-form="sell" data-id="' + (l ? l.id : '') + '">' +
       '<label class="wide">What is it?<input class="mk-in" name="title" maxlength="80" required minlength="3" value="' + esc(v.title) + '" placeholder="e.g. TI-84 Plus graphing calculator"></label>' +
@@ -410,7 +424,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       '<label>Category<select class="mk-in" name="cat">' + opts(CATS, v.cat) + '</select></label>' +
       '<label>Condition<select class="mk-in" name="cond">' + opts(CONDS, v.cond) + '</select></label>' +
       '<label class="wide">Description<textarea class="mk-in" name="desc" maxlength="1500" placeholder="What’s included, any marks or faults, why you’re selling.">' + esc(v.desc) + '</textarea><small>Leave out phone numbers, emails, links and usernames. Nothing explicit.</small></label>' +
-      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (l && l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover. No explicit photos.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
+      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (!l ? 'Add at least one. The first one is the cover. No explicit photos.' : l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover. No explicit photos.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
       '<label class="wide">How the buyer reaches you<input class="mk-in" name="contact" maxlength="200" required minlength="3" value="' + esc(v.contact) + '" placeholder="e.g. Text 555-0100, or an email"><small>Private. Only shown to the buyer after they’ve paid, along with your name.</small></label>' +
       '<div class="wide row"><button class="btn primary" type="submit">' + (l ? 'Save changes' : 'Post it') + '</button><span class="meta">By posting you agree to the rules at the bottom of this page.</span></div></form>';
     netLine();
@@ -456,6 +470,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function goStripe(p, el) {
     busy(el, true);
+    // The browser's Back from Stripe's page can bring this page back just as it was left, this button still off.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) busy(el, false); }, { once: true });
     p.then(function (d) { if (d.url) location.href = d.url; else { busy(el, false); toast('You’re all set: payouts are ready.'); route(); } }, function (e) { busy(el, false); toast(e.message); });
   }
   var acts = {
@@ -472,18 +488,18 @@ textarea.mk-in{min-height:120px;resize:vertical}
     accept: function (el) { after(call('respond', { offer: el.dataset.id, action: 'accept' }), el); },
     decline: function (el) { after(call('respond', { offer: el.dataset.id, action: 'decline' }), el); },
     withdraw: function (el) { after(call('respond', { offer: el.dataset.id, action: 'withdraw' }), el); },
-    cancel: function (el) { if (confirm('Call off this deal? The item goes back up for sale.')) after(call('respond', { offer: el.dataset.id, action: 'cancel' }), el); },
-    pay: function (el) { goStripe(call('pay', { offer: el.dataset.id, back: here() }), el); },
+    cancel: function (el) { if (confirm(T('Call off this deal? The item goes back up for sale.'))) after(call('respond', { offer: el.dataset.id, action: 'cancel' }), el); },
+    pay: function (el) { goStripe(call('pay', { offer: el.dataset.id, back: here(), lang: lang() }), el); },
     payouts: function (el) { goStripe(call('payouts', { back: here() }), el); },
     restore: function (el) { owner(call('restore', { id: el.dataset.id }), el, 'It’s back up.'); },
-    settled: function (el) { if (el.dataset.flag !== 'owed' || confirm('Stop trying to take this back from the seller? The site keeps the loss.')) owner(call('settled', { offer: el.dataset.id, flag: el.dataset.flag, key: el.dataset.key }), el, 'Taken off the list.'); },
+    settled: function (el) { if (el.dataset.flag !== 'owed' || confirm(T('Stop trying to take this back from the seller? The site keeps the loss.'))) owner(call('settled', { offer: el.dataset.id, flag: el.dataset.flag, key: el.dataset.key }), el, 'Taken off the list.'); },
     remove: function (el) {
-      if (!confirm('Take this listing down? Any open offers on it are closed.')) return;
+      if (!confirm(T('Take this listing down? Any open offers on it are closed.'))) return;
       busy(el, true);
       call('remove', { id: item.listing.id }).then(function () { list = null; mineData = null; toast('Listing taken down.'); location.hash = '#deals'; }, function (e) { busy(el, false); toast(e.message); });
     },
     report: function (el) {
-      var why = prompt('What’s wrong with this listing?'); if (why === null) return;
+      var why = prompt(T('What’s wrong with this listing?')); if (why === null) return;
       busy(el, true);
       call('report', { id: item.listing.id, reason: why }).then(function () { toast('Thanks. It’s been reported.'); }, function (e) { busy(el, false); toast(e.message); });
     }
@@ -500,8 +516,11 @@ textarea.mk-in{min-height:120px;resize:vertical}
     sell: function (f, btn) {
       var c = toCents(f.price.value); if (!(c >= cfg.min && c <= cfg.max)) return toast('Prices go from ' + usd(cfg.min) + ' to ' + usd(cfg.max) + '.');
       var id = f.dataset.id, body = { title: f.title.value, desc: f.desc.value, price: c, cat: f.cat.value, cond: f.cond.value, area: f.area.value, contact: f.contact.value };
+      // The photos may still be shrinking: wait for them, then post.
+      if (shrinking) { busy(btn, true); shrinking.then(function (ok) { busy(btn, false); if (ok && document.contains(f)) forms.sell(f, btn); }); return; }
+      if (!id && !picked) return toast('Add at least one photo.');
       if (id) body.id = id;
-      if (picked || !id) body.photos = picked || [];
+      if (picked) body.photos = picked;
       busy(btn, true);
       call(id ? 'edit' : 'create', body).then(function (d) { list = null; picked = null; toast(id ? 'Saved.' : 'It’s up for sale.'); location.hash = '#item/' + d.id; loadMine().catch(function () {}); },
         function (e) { busy(btn, false); toast(e.message); });
@@ -529,10 +548,17 @@ textarea.mk-in{min-height:120px;resize:vertical}
     else if (t.name === 'photos' && t.type === 'file') {
       var files = [].slice.call(t.files, 0, cfg.maxPhotos), box = document.getElementById('picks');
       if (t.files.length > cfg.maxPhotos) toast('Only the first ' + cfg.maxPhotos + ' photos are used.');
-      Promise.all(files.map(shrink)).then(function (out) {
-        picked = out;
+      picked = shrinking = null;
+      if (!files.length) { box.innerHTML = oldPics; return; }   // the file window was cancelled: the listing keeps what it has
+      var run = shrinking = Promise.all(files.map(shrink)).then(function (out) {
+        if (shrinking !== run) return false;
+        picked = out; shrinking = null;
         box.innerHTML = out.map(function (b) { return '<img src="data:image/jpeg;base64,' + b + '" alt="">'; }).join('');
-      }, function (err) { picked = null; t.value = ''; toast(err.message); });
+        return true;
+      }, function (err) {
+        if (shrinking === run) { shrinking = null; t.value = ''; box.innerHTML = oldPics; toast(err.message); }
+        return false;
+      });
     }
   });
 
@@ -558,7 +584,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (route.now !== 'item' && route.now !== 'deals' && ++ticks % 3) return;   // elsewhere only the badge changes: once a minute
     var a = document.activeElement, typing = a && view.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
     if (route.now === 'item' && item && !typing) showItem(route.id, true);
-    if (me) loadMine().then(function () { if (route.now === 'deals' && !typing) drawDeals(); }, function () {});
+    if (me) loadMine().then(function () { if (route.now === 'deals' && mineData && !typing) drawDeals(); }, function () {});
   }, 20000);
 
   // Back from Stripe: ?paid=<offer> after paying, ?unpaid=<offer> after cancelling, ?payouts=return after setting up payouts.

@@ -35,6 +35,10 @@ Madara Uchiha
 Beerus
 Jiraiya
 --- 30
+Kamehameha
+Dragon Balls
+Akatsuki
+Hokage
 
 [gem]
 Shenron
@@ -42,3 +46,14 @@ Pakkun
 Buggy
 Killer Bee
 Konohamaru Sarutobi
+
+[add]
+Kamehameha
+Dragon Balls
+Devil Fruit
+Hidden Leaf Village|konoha|leaf village
+Akatsuki
+Hokage
+Gum-Gum Fruit|gum gum fruit
+Obito Uchiha|obito
+Ramen Ichiraku|ichiraku ramen

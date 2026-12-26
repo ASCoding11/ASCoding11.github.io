@@ -120,8 +120,6 @@ docusoap
 roast
 beauty pageant
 
-[deep]
-
 [add]
 # ---- batch additions
 legal procedural
@@ -947,7 +945,7 @@ New Year's Eve special|new years eve special|new years countdown|ball drop|new y
 Election night|election results|election special|presidential debate|election
 Halftime show|half time show|super bowl halftime show
 Opening ceremony|closing ceremony|olympic opening ceremony|olympics opening ceremony
-Court show|judge show|courtroom show|courtroom reality show|tv judge|small claims court show|court tv|judge judy|trial|court
+Court show|judge show|courtroom show|courtroom reality show|tv judge|small claims court show|court tv|judge judy|trial|court|courtroom
 Song contest|eurovision|song competition|eurovision song contest
 # ---- anime and its kinds
 Shonen|shounen|shonen anime|battle anime|action anime
@@ -1740,3 +1738,4 @@ Tie in show
 Licensed show
 Franchise show
 Shared universe show
+Magazine show

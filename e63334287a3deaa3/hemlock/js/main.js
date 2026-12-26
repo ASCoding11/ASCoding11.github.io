@@ -12,7 +12,7 @@
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
   let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
-  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, closeK = 0, closeT = 0, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
   const keys = {}, edge = {}, $id = id => document.getElementById(id);
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
@@ -453,10 +453,14 @@
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
     pivot.set(_ip.x, _ip.y + pivotY, _ip.z);
-    // (climbing out at the top of a tree, rising with the body as it is drawn: rig.js's CLIMB.out)
-    if (s.outT < HK.Rig.CLIMB.out) pivot.addScaledVector(s.outO, 1 - HK.smooth(0, HK.Rig.CLIMB.out, s.outT));
+    // (going up a step, or on or off a tree, with the body as it is drawn: rig.js's stepUp)
+    if (s.drO) pivot.add(s.drP).addScaledVector(s.drO, alpha).addScaledVector(s.drP, -alpha);
+    // toe to toe, your own back would hide whoever you are fighting: the camera steps further out to the side while a foe
+    // is close in front, and a moment after (closeT), so it doesn't rock in and out as you trade blows
+    closeT = mine && s.alive && !bow && !s.sleeping && !s.climb && nearFoe(s, closeT > 0 ? 4 : 3.1) ? 0.9 : Math.max(0, closeT - dt);
+    closeK = damp(closeK, closeT > 0 ? 1 : 0, closeT > 0 ? 5 : 2.5, dt);
     // over the right shoulder, pulled in when something is on that side
-    const side = (s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52) * (tall ? 0.62 : 1) * (1 - hk);
+    const side = (s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52 + 0.46 * closeK) * (tall ? 0.62 : 1) * (1 - hk);
     if (side > 0) {
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
@@ -505,6 +509,16 @@
     aim.copy(_p).addScaledVector(dir, t);
     if (hitName) { _v.copy(hitHead); _v.y += 0.35; _v.project(camera); UI.tag(hitName, (_v.x * 0.5 + 0.5) * window.innerWidth, (-_v.y * 0.5 + 0.5) * window.innerHeight); }
     else UI.tag(null);
+  }
+
+  // someone (or a beast) that can be seen, within r in front of the camera's way of looking
+  function nearFoe(me, r) {
+    const near = l => l.some(o => {
+      if (o === me || !o.alive || o.hidden || o.concealed || o.kind === 'deer') return false;
+      const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z;
+      return dx * dx + dz * dz < r * r && Math.abs(o.pos.y - me.pos.y) < 1.8 && Math.abs(HK.angDiff(Math.atan2(dx, dz), camYaw)) < 1.4;
+    });
+    return near(M.chars) || near(M.animals);
   }
 
   // ------------------------------------------------------------------ the menu's Your look: you, on a start stone

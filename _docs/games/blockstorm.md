@@ -9,7 +9,8 @@ edge. Free-for-all (most kills when the clock runs out) or capture the flag (Blu
 captures). Everyone starts a match with the same Common guns and kills unlock the next rarity (`TIER_KILLS`: Rare at
 5, Epic 10, Legendary 20, Mythic 30); a storm core on the middle tower gives a full shield and +30% damage for 15 s.
 The Shop (all free, new guns every day from a seeded generator) and Loadouts are the original game's and are saved
-in this browser only (`blockstorm_profile`); they don't change the guns used in matches.
+in this browser only (`blockstorm_profile`); they don't change the guns used in matches. `mendProfile` checks the save as it is read: a part that
+can't be read goes back to how a new player has it and the rest stays (one bad part used to leave the menu empty).
 
 **What changed in the port:** the original's online play went through public MQTT relays (HiveMQ and EMQX, with
 mqtt.js from jsdelivr), a lobby hub and an "online now" list on those relays, and an owner account (a
@@ -58,6 +59,24 @@ buttons, and the gun slots at the top are tap targets; the health, gun and clock
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
 
+**Bots:** `updateBot` keeps one mind per bot, `ai.mind`: `fight` (target in sight), `look` (goes where it last saw or felt
+someone, then looks round), `hide` (hurt or caught reloading, breaks line of sight for a few seconds), `core` (goes for a
+ready storm core), `flag` (the capture-the-flag job) and `roam`. A bot being hit turns on the attacker (`botAlert`) but
+only learns roughly where an unseen one is. `foe`, `flee` and `core` and their numbers per level (`BB.T`, indexed Medium,
+Hard, Extreme) are a pure block between `// [BOT CHOICES` and `// BOT CHOICES]`, checked by
+`node e63334287a3deaa3/blockstorm/tests/bots-check.js`; `DIFF` (aim, reaction, turn speed) is separate. Each bot also has
+a little nerve and preferred range of its own. Bots avoid backing off a roof and shove more often when it would send
+someone off it. `followPath` walks the last step from the nearest path node to the point itself (`direct`), which is what
+lets a bot touch a flag. All of this runs only in solo play and on the online host; nothing new is sent or saved.
+The path map (`buildNav`) only links two
+roof nodes if `segClear` finds no wall between them; keep that, or bots stick on the flag forts and capture the flag
+stalls. An attacker fights and roams for a while
+after each start (`BB.T.RAID`, seconds, shorter on harder levels) before it goes for a flag, so games aren't one long
+flag run; `raidTime` sets it at a spawn, when it stops carrying, and when a new online host takes the bots over. Which
+flag job to do is looked at every 1.2 seconds on its own clock (`ai.jobT`), and a bot carrying a flag keeps heading home
+while it fights. A bot whose way to a target is over a roof edge takes the path round for a while (`ai.detourT`), or
+steps along the edge if there is none, rather than standing there. Defenders standing on their flag post is meant. `__bs` also exposes `BB` and `DIFF`.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 
@@ -95,7 +114,7 @@ shows under it). A gun skin changes only the body, grip and trim of the same gun
 own gun and on the gun others see. Hits never depend on what is drawn.  **Spanish** (lang.js): its words are in
 `blockstorm/es.js` (the menus are rebuilt as HTML and translated by lang.js as they appear); the flag and Storm Core
 lines the host sends to the room stay English on the wire and each page shows them in its own language, and gun,
-set, bot and loadout names stay as they are.
+set and bot names stay as they are. The four default loadout names (Starter, Loadout 2 to 4) are shown in Spanish by `loLabel()`, while the saved name stays in English and a name the player typed is never translated.
 
 **Phones (December 2026):** the sniper's black scope is drawn over the HUD, so while it's up `updateCrosshair()` puts
 `scoped` on `#hud` and the touch buttons, health bars and gun slots go on top of it (touch only). Under 480 px tall the

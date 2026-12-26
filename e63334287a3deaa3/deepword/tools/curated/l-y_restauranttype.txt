@@ -35,9 +35,11 @@ greek
 japanese
 bar and grill
 --- 30
+bistro
+pub
+take-out
 
 [gem]
-bistro
 trattoria
 taqueria
 automat
@@ -335,7 +337,7 @@ Movie theater snack bar
 Airport food court
 Rest stop
 Service station cafe
-Motorway services
+Motorway services|services
 Railway buffet
 Train dining car
 Cruise ship buffet
@@ -691,6 +693,10 @@ Chiringuito bar
 Bar de tapas
 Cafe con leche bar
 Churros con chocolate cafe
+Vegan restaurant|vegan cafe
+drive-thru|drive through
+carvery|toby carvery
+pizza place|pizza
 
 [drop]
 dit school of culinary arts and food technology

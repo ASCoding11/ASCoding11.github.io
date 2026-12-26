@@ -44,7 +44,8 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .slant{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:800 44px var(--f-d);letter-spacing:.06em;color:var(--acc);background:var(--bg)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:800 44px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
@@ -229,7 +230,7 @@ body.paused #hud,body.paused #hud *,body.paused #kick{visibility:hidden}
 @media (max-width:760px){#help,#setup{padding-top:calc(62px + env(safe-area-inset-top))}}
 @media (max-width:560px) and (orientation:portrait){body.touch #kick{bottom:calc(180px + env(safe-area-inset-bottom))}}
 body.calling #touch{display:none!important}
-@media (prefers-reduced-motion:reduce){#banner,.card,.btn{transition:none}#coin.spin,#fl{animation:none}}
+@media (prefers-reduced-motion:reduce){#banner,.card,.btn,#loading{transition:none}#coin.spin,#fl{animation:none}}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ body.calling #touch{display:none!important}
   </div>
 </div>
 
-<div id="title" class="screen" hidden>
+<div id="title" class="screen">
   <div class="tw">
     <div id="logo">BLITZ<i>LINE</i></div>
     <div class="tag">Eleven a side under the lights. Call it, snap it, take it to the house.</div>
@@ -275,6 +276,14 @@ body.calling #touch{display:none!important}
     <div class="rec" id="tRec"></div>
   </div>
 </div>
+<script>
+// The menu is up while the game's scripts are still on their way, with what it says about you already right. A button pressed this
+// early is remembered, and pressed again at the end of the main script, when there is somebody to answer
+var soon = '';
+function recordLine(r) { const w = r.rookie[0] + r.pro[0] + r.allstar[0], l = r.rookie[1] + r.pro[1] + r.allstar[1]; return w + l ? 'Your record: ' + w + '–' + l + ' (All-Star ' + r.allstar[0] + '–' + r.allstar[1] + ')' : ''; }
+try { const s = JSON.parse(localStorage.getItem('blitzline:save')); if (s) { document.getElementById('tSound').textContent = 'Sound: ' + (s.mute ? 'off' : 'on'); if (s.rec) document.getElementById('tRec').textContent = recordLine(s.rec); } } catch (e) {}
+document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { soon = b.id; }; });
+</script>
 
 <div id="setup" class="screen" hidden>
   <div class="panel">
@@ -426,6 +435,17 @@ const TEAMS = [
   { n: 'Northpine Moose', ab: 'MOO', c: '#2d6a3e', c2: '#f1ead8', h: '#5a3b22', p: '#f1ead8' },
   { n: 'Volt City Meteors', ab: 'MET', c: '#5b2a8a', c2: '#bdf03c', h: '#bdf03c', p: '#2b1840' }
 ];
+// A part of the save that can't be read goes back to how a new player has it, and the rest stays: one bad part used to stop the whole game
+{
+  const team = (v) => Number.isInteger(v) && v >= 0 && v < TEAMS.length, won = (r) => Array.isArray(r) && r.length > 1 && r.every((n) => n >= 0 && Number.isFinite(n));
+  if (!team(SAVE.mine)) SAVE.mine = 0;
+  if (!team(SAVE.opp) || SAVE.opp === SAVE.mine) SAVE.opp = (SAVE.mine + 1) % TEAMS.length;
+  if (!['rookie', 'pro', 'allstar'].includes(SAVE.diff)) SAVE.diff = 'pro';
+  if (!(SAVE.qlen > 0 && Number.isFinite(SAVE.qlen))) SAVE.qlen = 4;
+  if (!SAVE.rec || typeof SAVE.rec !== 'object' || Array.isArray(SAVE.rec)) SAVE.rec = {};
+  for (const d of ['rookie', 'pro', 'allstar']) if (!won(SAVE.rec[d])) SAVE.rec[d] = [0, 0];
+}
+
 // juke: the chance your juke beats a tackler; help: how much your receivers win a ball a defender is also near (0 none); userTk scales how well your own side tackles and picks passes off;
 // stam: how fast your sprint runs out; fgWin: how wide the green part of the kick meter is
 const DIFFS = {
@@ -524,6 +544,9 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.6 : 2));
 renderer.shadowMap.enabled = HIGH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+renderer.debug.checkShaderErrors = LOCAL; // asking whether a shader is right makes the page wait for it: only where the game is worked on
+// pictures drawn since the match was paused (see frame). stir(): something that shows has changed, so draw again
+let still = 0; const stir = () => { still = 0; };
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(PAL.sky);
 scene.fog = new THREE.Fog(PAL.fog, 95, 260);
@@ -542,13 +565,14 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w / h < 0.9 ? 70 : 52;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); stir();
 }
 window.addEventListener('resize', resize); resize();
 
 // Lettering painted before the display font has arrived comes out in a plain one: those pictures are painted again when it lands.
-const FONT = '800 48px "Saira Condensed"', early = []; let fontIn = !document.fonts || document.fonts.check(FONT);
-if (!fontIn) document.fonts.load(FONT).then(() => { fontIn = true; for (const [t, draw] of early.splice(0)) { const c = t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; } }).catch(() => {});
+// The field and the shirts wait a moment for it (see building). waiting: until when; plain: the field was painted without it
+const FONT = '800 48px "Saira Condensed"', early = []; let fontIn = !document.fonts || document.fonts.check(FONT), waiting = fontIn ? 0 : performance.now() + 1500, plain = false;
+if (!fontIn) document.fonts.load(FONT).then(() => { fontIn = true; waiting = 0; for (const [t, draw] of early.splice(0)) { const c = t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; } if (plain) { plain = false; fieldKey = ''; dressField(); } stir(); }).catch(() => { waiting = 0; });
 function ctex(w, h, draw) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h; let words = false; if (!fontIn) { const f = g.fillText; g.fillText = function () { words = true; f.apply(g, arguments); }; }
   draw(g, w, h);
@@ -557,15 +581,23 @@ function ctex(w, h, draw) {
   return t;
 }
 
+// A big picture goes to the graphics chip once, and the canvas it was painted on is emptied: kept, it held as much memory again.
+// (solid: nothing in it is see-through, so the browser need not work out every dot again on the way. Never for a look's picture, which came out
+// too dark.) A graphics chip that starts over has lost them all: they are painted again (repaint)
+const send = (map, solid) => { map.premultiplyAlpha = solid; renderer.initTexture(map); map.image.width = map.image.height = 0; return map; };
+function repaint() { for (const k in kits) { kits[k].dispose(); delete kits[k]; } for (const k in meshPool) { const [t, r] = k.split(':'); meshPool[k].mesh.material.map = kitOf(TEAMS[t], r); } if (fieldKey) { fieldKey = ''; dressField(); } stir(); }
+
 // ---------- field ----------
 // The field texture also covers a painted surround (PAD yards each side): the white border just outside the sidelines
 // and end lines (out of bounds, like the real six-foot border), then darker turf with the coaching boxes.
 const PAD = 5, FLW = FW * 2 + PAD * 2, FLL = 120 + PAD * 2, TPY = TOUCH ? 12 : 17; // texture pixels a yard
 let fieldMat;
 // L: a stadium look's own paint (locker.js). The lines, numbers and marks are in the same places on every field.
-function drawField(home, away, L) {
-  const W = Math.round(FLW * TPY), H = Math.round(FLL * TPY), S = TPY;
-  return ctex(W, H, (g) => {
+const FIELD_W = Math.round(FLW * TPY), FIELD_H = Math.round(FLL * TPY);
+function drawField(home, away, L) { return ctex(FIELD_W, FIELD_H, (g, W, H) => { for (const step of paintField(g, W, H, home, away, L)); }); }
+function* paintField(g, W, H, home, away, L) { // in small steps, so the page can have a turn in between
+  {
+    const S = TPY;
     const py = (z) => (110 + PAD - z) * S; // z in yards -> pixel row (the far end at the top)
     const px = (x) => (x + FW + PAD) * S;
     const font = (w, n) => w + ' ' + Math.round(n * S) + 'px "Saira Condensed", "Arial Narrow", sans-serif';
@@ -579,7 +611,7 @@ function drawField(home, away, L) {
     if (!L) for (let j = 1; j < 8; j += 2) { g.fillStyle = 'rgba(255,255,255,.028)'; g.fillRect(px(-FW + j * FW / 4), py(110), FW / 4 * S, 120 * S); }
     // grain
     const n = L && L.lit ? 0 : Math.round(W * H / 40);
-    for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 2.5); }
+    for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 2.5); if (i % 6000 === 5999) yield; }
     // end zones: the team colour, diagonal pinstripes and the name
     const ez = (z0, t) => {
       const top = py(z0 + 10), h = 10 * S; if (L && L.lit) return L.lit(g, W, H, px, py, S, z0);
@@ -593,7 +625,7 @@ function drawField(home, away, L) {
       g.lineWidth = 0.5 * S; g.strokeStyle = 'rgba(0,0,0,.45)'; g.strokeText(t.n.split(' ').pop().toUpperCase(), 0, 0.3 * S);
       g.fillStyle = t.c2; g.fillText(t.n.split(' ').pop().toUpperCase(), 0, 0.3 * S); g.restore(); if (L && L.ez) { g.save(); g.beginPath(); g.rect(fx, top, fw, h); g.clip(); L.ez(g, fx, top, fw, h, S, t); g.restore(); }
     };
-    ez(-10, home); ez(100, away); if (L && L.mid) L.mid(g, W, H, px, py, S);
+    yield; ez(-10, home); ez(100, away); yield; if (L && L.mid) L.mid(g, W, H, px, py, S);
     const LINE = L ? L.line : PAL.line; g.strokeStyle = LINE; g.fillStyle = LINE;
     // yard lines (the goal lines twice as wide), hash marks and the one-yard ticks
     for (let z = 0; z <= 100; z += 5) { const gl = z === 0 || z === 100; g.fillRect(fx, py(z) - (gl ? 0.2 : 0.09) * S, fw, (gl ? 0.4 : 0.18) * S); }
@@ -624,17 +656,18 @@ function drawField(home, away, L) {
     g.strokeStyle = L && L.box || '#ffd23f'; g.lineWidth = 0.14 * S; g.setLineDash([0.7 * S, 0.5 * S]);
     for (const x of [-FW - 4, FW + 4]) { g.beginPath(); g.moveTo(px(x), py(25)); g.lineTo(px(x), py(75)); g.stroke(); }
     g.setLineDash([]); if (L && L.over) L.over(g, W, H, px, py, S);
-  });
+  }
 }
 const field = new THREE.Mesh(new THREE.PlaneGeometry(FLW, FLL), new THREE.MeshLambertMaterial({ color: 0xffffff }));
 field.rotation.set(-Math.PI / 2, 0, Math.PI); field.position.set(0, 0, 50); // turned so the canvas top is the far (z = 110) end
 field.receiveShadow = true;
-scene.add(field);
+// drawn after everything that stands in front of it, the ground beyond it next and the sky last: no dot is worked out just to be painted over
+field.renderOrder = 1; scene.add(field);
 fieldMat = field.material;
 // beyond the surround: a dark track all round
 const apron = LKF.apron = new THREE.Mesh(new THREE.PlaneGeometry(130, 200), new THREE.MeshLambertMaterial({ map: ctex(256, 256, (g, W, H) => { g.fillStyle = '#1c3326'; g.fillRect(0, 0, W, H); for (let i = 0; i < 3000; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); } }) }));
 apron.material.map.wrapS = apron.material.map.wrapT = THREE.RepeatWrapping; apron.material.map.repeat.set(14, 22);
-apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.03, 50); apron.receiveShadow = true; scene.add(apron);
+apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.03, 50); apron.receiveShadow = true; apron.renderOrder = 2; scene.add(apron);
 // sky: a dome with a gradient and stars, drawn without fog
 {
   const t = ctex(512, 256, (g, W, H) => {
@@ -643,7 +676,7 @@ apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.03, 50); apron.receive
     for (let i = 0; i < 420; i++) { g.fillStyle = 'rgba(255,255,255,' + rnd(0.2, 0.9).toFixed(2) + ')'; const s = Math.random() < 0.1 ? 2 : 1; g.fillRect(Math.random() * W, Math.random() * H * 0.6, s, s); }
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(420, 24, 12), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false }));
-  sky.position.set(0, -40, 50); sky.renderOrder = -1; scene.add(sky); LKF.sky = sky;
+  sky.position.set(0, -40, 50); sky.renderOrder = 3; scene.add(sky); LKF.sky = sky;
 }
 // the stadium: one bowl swept round the field with rounded corners: a wall with a light board on it, a lower deck, a
 // lit ribbon, an upper deck and a roof. The steps are one mesh and the fans are little pictures (MK.crowd, far), so
@@ -801,7 +834,7 @@ const chain = new THREE.Group();
   chain.userData.a = flag(0); chain.userData.b = flag(10);
   chain.userData.line = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 1), new THREE.MeshBasicMaterial({ color: 0xdddddd })); chain.userData.line.position.y = 0.1; chain.add(chain.userData.line);
   const box = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true })); box.scale.set(1.3, 1.3, 1); box.position.set(0, 3.1, 0); chain.add(box); chain.userData.box = box;
-  chain.userData.tex = [1, 2, 3, 4].map((d) => ctex(64, 64, (g) => { g.fillStyle = '#ff7a1a'; g.fillRect(4, 4, 56, 56); g.fillStyle = '#111'; g.font = '800 50px "Saira Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(d), 32, 36); }));
+  chain.userData.tex = [1, 2, 3, 4].map((d) => ctex(64, 64, (g) => { g.fillStyle = '#ff7a1a'; g.fillRect(4, 4, 56, 56); g.fillStyle = '#111'; g.font = '800 50px "Saira Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(d), 32, 36); })); box.material.map = chain.userData.tex[0];
   chain.position.x = -FW - 3; scene.add(chain);
 }
 function placeChain() {
@@ -866,9 +899,11 @@ const LOGO = [
   (g) => { for (const s of [-1, 1]) { g.moveTo(0, 30); g.lineTo(s * 14, 14); g.lineTo(s * 52, 4); g.lineTo(s * 62, -34); g.lineTo(s * 46, -8); g.lineTo(s * 38, -38); g.lineTo(s * 30, -4); g.lineTo(s * 18, -30); g.lineTo(s * 14, 0); g.lineTo(0, 10); g.closePath(); } },
   (g) => { g.moveTo(58, 0); g.lineTo(30, -22); g.lineTo(26, -8); g.lineTo(-60, -26); g.lineTo(-20, -4); g.lineTo(-62, 6); g.lineTo(-18, 10); g.lineTo(-44, 26); g.lineTo(26, 12); g.lineTo(30, 24); g.closePath(); }
 ];
-const kits = {};
-function kitTex(t, num, far, D) { // far: men who are never close to the camera get a smaller picture. D: what he wears instead (locker.js)
-  const k = t.ab + num + (D ? D.key : ''); if (kits[k]) return kits[k];
+const kits = {}, farMan = (role) => isOL(role) || isDL(role) || isLB(role) || role === 'K';
+// far: men who are never close to the camera get a smaller picture. D: what he wears instead (locker.js). fine: for the Locker, which has a
+// renderer of its own, so that one keeps its canvas
+function kitTex(t, num, far, D, fine) {
+  const k = t.ab + num + (D ? D.key : '') + (fine ? '+' : ''); if (kits[k]) return kits[k];
   const ti = TEAMS.indexOf(t);
   return (kits[k] = MK.kit((HIGH ? 1024 : 512) / (far ? 2 : 1), (g, W, H, A) => {
     const S = A.shirt, u = W / 1024, font = (px) => '800 ' + px * u + 'px "Saira Condensed", "Arial Narrow", sans-serif';
@@ -897,13 +932,46 @@ function kitTex(t, num, far, D) { // far: men who are never close to the camera 
     for (const s of [-1, 1]) { g.save(); g.translate(W * (0.5 + s * 0.235), lerp(y0, y1, 0.53)); g.scale(s * 1.15 * u, 1.5 * u); g.beginPath(); LOGO[ti](g); g.closePath(); g.fillStyle = st; g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 6; g.lineJoin = 'round'; g.stroke(); g.fill(); g.restore(); }
   }, ANISO));
 }
+const kitOf = (t, role) => { const D = LKF.dress ? LKF.dress(t, role) : null, map = kitTex(t, NUMS[role], farMan(role), D); return map.image.width ? send(map, !D) : map; };
+// Every body has two more lists of triangles over the same points, with the points of each part (a sleeve, a shoe) pulled together on a coarse
+// grid, onto the outermost of them, and the smallest parts (fingers, ears) left out. One draws anyone who is small on the screen: his helmet and
+// the thin things on him (belt, cuffs, socks) stay as they are. The other draws every shadow, without what lies flat on something bigger: thinner than a
+// dot of the shadow. Which list to use is set just before each draw, so a man stays one draw call. The lists are made once he stands on the
+// field (nextRig); until then every triangle of him is drawn.
+const toSlim = [];
+function slim(rig) {
+  const geo = rig.mesh.geometry, ix = geo.index.array, P = geo.attributes.position.array, N = geo.attributes.normal.array, U = geo.attributes.uv ? geo.attributes.uv.array : null, n = P.length / 3, up = new Int32Array(n), box = new Map(), H = rig.H, HEAD = 0.86 * H, FAT = 0.03;
+  const part = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+  for (let i = 0; i < n; i++) up[i] = i;
+  for (let t = 0; t < ix.length; t += 3) { const a = part(ix[t]); up[part(ix[t + 1])] = a; up[part(ix[t + 2])] = a; }
+  for (let i = 0; i < n; i++) { const c = up[i] = part(i); let b = box.get(c); if (!b) box.set(c, b = { lo: [9, 9, 9], hi: [-9, -9, -9], n: 0 }); for (let j = 0; j < 3; j++) { b.lo[j] = Math.min(b.lo[j], P[i * 3 + j]); b.hi[j] = Math.max(b.hi[j], P[i * 3 + j]); } }
+  for (let t = 0; t < ix.length; t += 3) box.get(up[ix[t]]).n++;
+  const all = [...box.values()]; for (const b of all) { b.d = b.hi.map((v, j) => v - b.lo[j]); b.v = b.d[0] * b.d[1] * b.d[2]; b.tiny = Math.max(...b.d) < 0.08; b.head = b.lo[1] > HEAD; }
+  const helmet = all.filter((b) => b.head).sort((a, b) => b.v - a.v).slice(0, 2), socks = all.filter((b) => b.lo[1] < 0.1 * H && b.hi[1] > 0.15 * H && b.hi[1] < 0.3 * H); // the helmet and its lining; the socks
+  for (const b of all) { const on = !b.head && all.some((o) => o.v > b.v && !o.head && [0, 1, 2].every((j) => b.lo[j] > o.lo[j] - FAT && b.hi[j] < o.hi[j] + FAT)); b.shade = b.head ? helmet.includes(b) : !on; b.exact = b.head || on && b.n < 110 || socks.includes(b); }
+  const inSock = (i) => socks.length && P[i * 3 + 1] < socks[0].hi[1] - 0.005 && box.get(up[i]).hi[1] > 0.5 * H; // the coarser leg would show through the sock over it
+  const list = (shade) => {
+    const out = [], seen = new Set(), best = new Map(), key = new Float64Array(n), to = new Int32Array(n);
+    for (let i = 0; i < n; i++) {
+      const c = up[i], b = box.get(c), a = i * 3; to[i] = -1; if (b.tiny || shade && !b.shade) continue; to[i] = i; if (b.exact && !shade) continue;
+      const X = P[a] - (b.lo[0] + b.hi[0]) / 2, Y = P[a + 1] - (b.lo[1] + b.hi[1]) / 2, Z = P[a + 2] - (b.lo[2] + b.hi[2]) / 2, x = Math.round(X / 0.05), y = Math.round((P[a + 1] - b.lo[1]) / 0.08), z = Math.round(Z / 0.05), out = Math.abs(X) + 2 * Math.abs(Y) + Math.abs(Z);
+      const k = key[i] = 1 + (((((c * 32 + x + 16) * 32 + y) * 32 + z + 16) * 2 + (N[a] > 0)) * 2 + (N[a + 2] > 0)) * 8 + (U && !shade ? Math.floor(U[i * 2] * 4) : 0), q = best.get(k); if (!q || out > q[1]) best.set(k, [i, out]);
+    }
+    for (let i = 0; i < n; i++) if (key[i]) to[i] = best.get(key[i])[0];
+    for (let t = 0; t < ix.length; t += 3) { const a = to[ix[t]], b = to[ix[t + 1]], c = to[ix[t + 2]]; if (a < 0 || a === b || b === c || a === c || !shade && inSock(ix[t]) && inSock(ix[t + 1]) && inSock(ix[t + 2])) continue; const lo = Math.min(a, b, c), hi = Math.max(a, b, c), k = (lo * n + a + b + c - lo - hi) * n + hi; if (!seen.has(k)) { seen.add(k); out.push(a, b, c); } }
+    return out;
+  };
+  const small = list(false), shade = list(true), f = ix.length, s = small.length, d = shade.length, both = new ix.constructor(f + s + d); both.set(ix); both.set(small, f); both.set(shade, f + s); geo.setIndex(new THREE.BufferAttribute(both, 1));
+  rig.small = false; rig.mesh.onBeforeShadow = () => geo.setDrawRange(f + s, d); rig.mesh.onBeforeRender = () => rig.small ? geo.setDrawRange(f, s) : geo.setDrawRange(0, f);
+  return rig;
+}
 function buildMesh(t, num, role, fine) { // fine: one man close up, for the Locker
   const t0 = t, D = LKF.dress ? LKF.dress(t, role) : null, W = D && D.helmet; if (D && D.t) t = D.t;
-  const ti = TEAMS.indexOf(t0), R = MK.rand(ti * 131 + num * 7 + 3), pickR = (a) => a[Math.floor(R() * a.length)], line = isOL(role) || isDL(role), big = isLB(role) || role === 'TE' || role === 'FB', back = /^(CB|NB|FS|SS|WR|SL|K$)/.test(role), far = line || isLB(role) || role === 'K', det = fine ? 2 : HIGH && !far ? 1 : 0;
+  const ti = TEAMS.indexOf(t0), R = MK.rand(ti * 131 + num * 7 + 3), pickR = (a) => a[Math.floor(R() * a.length)], line = isOL(role) || isDL(role), big = isLB(role) || role === 'TE' || role === 'FB', back = /^(CB|NB|FS|SS|WR|SL|K$)/.test(role), far = farMan(role), det = fine ? 2 : HIGH && !far ? 1 : 0;
   const h = line ? 2.10 + R() * 0.06 : back ? 1.97 + R() * 0.06 : 2.02 + R() * 0.05, dark = pickR(['#16181d', t.c2, '#f1f3ee']);
   const jx = 0.112, b = line ? { shoulder: 1.17, chest: 1.17, waist: 1.24, hip: 1.12, arm: 1.22, leg: 1.16, neck: 1.2 } : big ? { shoulder: 1.13, chest: 1.08, waist: 1.06, hip: 1.04, arm: 1.14, leg: 1.1, neck: 1.12 } : { shoulder: 1.1, chest: 1.02, waist: 1, hip: 1, arm: 1.04, leg: 1.04 };
   const skin = pickR(SKIN), pad = t.p, stripe = t.c2 === t.p ? t.c : t.c2;
-  const map = kitTex(t0, num, far && !fine, D), o = {
+  const map = fine ? kitTex(t0, num, false, D, true) : kitOf(t0, role), o = {
     h, detail: det, build: b, skin, hair: { style: 'bald' }, face: { beard: R() < 0.5 ? 0.6 : 0 },
     // shoulder pads: the chest rings pushed out, up and square
     torso: (r) => { const up = [0, 0, 0, 0, 1.08, 1.26, 1.52, 1.86, 2.0, 1.34], dp = [0, 0, 0, 0, 1.14, 1.30, 1.55, 1.62, 1.5, 1.2]; for (let i = 0; i < 3; i++) { r[i].w *= 0.9; r[i].f *= 0.88; r[i].b *= 0.88; } for (let i = 4; i < 10; i++) { r[i].w *= up[i]; r[i].f *= dp[i]; r[i].b *= dp[i]; } r[6].y += 0.010; r[7].y += 0.014; r[8].y += 0.015; r[9].y += 0.012; r[6].n = 2.7; r[7].n = 2.5; },
@@ -936,11 +1004,12 @@ function buildMesh(t, num, role, fine) { // fine: one man close up, for the Lock
   // where the ball sits when it is tucked away: along the right forearm, against the ribs
   const sock = new THREE.Object3D(); sock.position.set(0.012 * h, -0.115 * h, 0.040 * h); sock.rotation.x = Math.PI / 2 - 0.12; rig.B.elR.add(sock); rig.sock = sock;
   scene.add(rig.g);
-  return rig;
+  if (HIGH) toSlim.push(rig); return rig;
 }
-// every player's model is made once a team and kept. They are made one a frame at the start of a match, not all at once,
-// and the ones for teams that are not playing are thrown away.
-const meshPool = {}; let rigQ = [];
+// Every player's model is made once a team and kept, and the ones for teams that are not playing are thrown away. The 22 who stand behind
+// the menu (the same 22 as at the coin toss) are made before anything is drawn; the other 28 after that, in small steps between pictures (nextRig).
+const meshPool = {}; let rigQ = [], making = null;
+const firstMen = (teams) => Object.keys(FORMS.gun.p).map((r) => [teams[0], r]).concat(alignDefense(DPLAYS[0], FORMS.gun, 65).map(([r]) => [teams[1], r])).filter(([t, r]) => !meshPool[t + ':' + r]);
 function getMesh(teamIdx, role) {
   const k = teamIdx + ':' + role;
   if (meshPool[k]) { scene.add(meshPool[k].g); return meshPool[k]; }
@@ -948,9 +1017,35 @@ function getMesh(teamIdx, role) {
 }
 function freeRigs() {
   for (const k in meshPool) { const [t, r] = k.split(':'); if (G.teams.includes(+t)) continue; const m = meshPool[k], id = m.kit; scene.remove(m.g); m.dispose(); if (kits[id]) { kits[id].dispose(); delete kits[id]; } delete meshPool[k]; }
-  rigQ = []; for (const r in NUMS) for (const t of G.teams) if (!meshPool[t + ':' + r]) rigQ.push([t, r]);
+  for (const k in kits) if (k.endsWith('+')) { kits[k].dispose(); delete kits[k]; } // (the Locker's)
+  queueRigs();
 }
-function nextRig() { const [t, r] = rigQ.pop(), k = t + ':' + r; if (meshPool[k] || !G.teams.includes(t)) return; const m = getMesh(t, r); scene.remove(m.g); const tx = kits[m.kit]; if (tx && renderer.initTexture) renderer.initTexture(tx); }
+function queueRigs() { // whoever is still to be made; the last in the list go first, so those are the men of a kickoff
+  const kick = new Set([...UNIT.kickoff[0], ...UNIT.kickoff[1]].map((u) => u[0])); rigQ = [];
+  for (const late of [false, true]) for (const r in NUMS) if (kick.has(r) === late) for (const t of G.teams) if (!meshPool[t + ':' + r]) rigQ.push([t, r]);
+}
+// One man, in steps of a few milliseconds: his kit painted, sent to the graphics chip, his body, and drawn once where nobody sees it
+function* makeRig(t, r) {
+  const T = TEAMS[t], k = t + ':' + r; if (meshPool[k]) return;
+  kitTex(T, NUMS[r], farMan(r), LKF.dress ? LKF.dress(T, r) : null); yield;
+  kitOf(T, r); yield; // (asked for anew: a look can have changed since)
+  if (meshPool[k]) return; const m = getMesh(t, r); if (!STAGE.up) return; // (behind the loading screen everybody is drawn once, all together)
+  scene.remove(m.g); yield;
+  if (HIGH && meshPool[k] === m && !m.g.parent) { scene.add(m.g); try { unseen([m.mesh]); } finally { scene.remove(m.g); } }
+}
+function nextRig(ms) { // as many steps as fit in this time, at least one
+  const t = performance.now();
+  do { const b = toSlim.pop(); if (b) { if (Object.values(meshPool).includes(b)) slim(b); continue; } if (!making) { const q = rigQ.pop(); if (!q) return; if (!G.teams.includes(q[0])) continue; making = makeRig(...q); } if (making.next().done) making = null; } while (performance.now() - t < ms);
+}
+// Draws some things where nobody sees it, onto a picture of 4 dots: a graphics chip leaves part of its work until a thing is first drawn.
+// (isXRRenderTarget: three.js then uses the very shaders it uses for the screen)
+let dot = null; const dotCam = new THREE.PerspectiveCamera(52, 1, 0.3, 600); dotCam.layers.set(1); dotCam.position.set(0, 20, 0); dotCam.lookAt(0, 0, 50); hemi.layers.enable(1); key.layers.enable(1);
+function unseen(some, shadows) {
+  if (!dot) { dot = new THREE.WebGLRenderTarget(4, 4); dot.isXRRenderTarget = true; dot.texture.colorSpace = renderer.outputColorSpace; dot.texture.internalFormat = 'RGBA8'; }
+  const was = some.map((o) => o.frustumCulled); for (const o of some) { o.layers.enable(1); o.frustumCulled = false; }
+  renderer.shadowMap.autoUpdate = !!shadows; renderer.setRenderTarget(dot);
+  try { renderer.render(scene, dotCam); } finally { renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = true; some.forEach((o, i) => { o.layers.disable(1); o.frustumCulled = was[i]; }); }
+}
 // blob shadows for phones (the computer version has real shadows)
 const blobTex = ctex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const blobs = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }), 24);
@@ -1215,6 +1310,7 @@ function assignBlocks() {
 // ---------- match flow ----------
 const QMIN = { 3: 2, 4: 2.5, 6: 6 }; // the length picked in setup (SAVE.qlen) to minutes a quarter
 function startGame() {
+  if (!STAGE.up) allNow(); // (only a test asks this early: kickOff waits)
   G.teams = [SAVE.mine, SAVE.opp]; G.diff = SAVE.diff; G.qlen = (QMIN[SAVE.qlen] || SAVE.qlen) * 60;
   G.score = [0, 0]; G.st = [freshStats(), freshStats()]; G.q = 1; G.clk = G.qlen; G.clkOn = G.clkReady = false; G.to = [3, 3]; G.warned = false; G.ot = null; G.after = null; G.ev = []; G.over = false; G.tryFor = false; G.untimed = false;
   G.poss = 0; G.los = 35; G.bx = 0; G.down = 1; G.fd = 45; G.play = PLAYS[0]; G.dplay = DPLAYS[0]; G.plays = 0; G.lastCall = [];
@@ -2424,6 +2520,7 @@ function endGame() {
 }
 function tick(dt) {
   if (G.mode === 'title' || G.mode === 'over') return;
+  G.simT = (G.simT || 0) + dt; // for the speed check: seconds played, whatever the match clock does
   if (G.ev.length) { for (const e of G.ev) e.t -= dt; const due = G.ev.filter((e) => e.t <= 0); if (due.length) { G.ev = G.ev.filter((e) => e.t > 0); for (const e of due) e.f(); } }
   clockTick(dt);
   if (G.mode === 'kick') stepKick(dt); else sim(dt);
@@ -2702,7 +2799,7 @@ $('toB').onclick = () => { $('toB').blur(); userTimeout(); };
   st.addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); id = e.pointerId; st.setPointerCapture(id); const r = R(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; mv(e); });
   const mv = (e) => {
     if (e.pointerId !== id) return;
-    const r = R().width / 2; let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy);
+    const r = R().width / 2; if (!r) return end(e); /* put away under his thumb */ let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy);
     if (l > r) { dx *= r / l; dy *= r / l; }
     kn.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
     const k = l < r * 0.15 ? 0 : 1; input.x = dx / r * k; input.y = -dy / r * k;
@@ -2731,7 +2828,7 @@ const GPAD = Controls.pad({
   resume: () => { const s = openScreen(), b = s && s.querySelector('.btn.pri'); if (b) b.click(); },
   back: () => screenBack(),
   first: '#pResume,#hBack,#sGo,#hGo,#oAgain,#tPlay',
-  change: (on) => { if (on) audio(); setDevice(on ? 'pad' : hand); }
+  change: (on) => { stir(); if (on) audio(); setDevice(on ? 'pad' : hand); }
 });
 const pad = { x: 0, y: 0, rx: 0, ry: 0, on: false, sprint: false }, THROW = ['a', 'b', 'x', 'y', 'rb'];
 function pollPad() {
@@ -2766,24 +2863,31 @@ function showScreen(id) {
   if (id) { const f = $(id).querySelector('.btn.pri'); if (f && device !== 'touch') setTimeout(() => f.focus({ preventScroll: id === 'help' }), 30); } else if (document.activeElement) document.activeElement.blur();
 }
 let helpFrom = 'title';
-function openTitle() {
+function openTitle() { titleScreen(); titleScene(); }
+function titleScreen() {
   G.mode = 'title'; $('hud').hidden = true; hideAsk(); hideCaller(); $('kick').hidden = true; G.ev = [];
-  const r = SAVE.rec, w = r.rookie[0] + r.pro[0] + r.allstar[0], l = r.rookie[1] + r.pro[1] + r.allstar[1];
-  $('tRec').textContent = w + l ? 'Your record: ' + w + '–' + l + ' (All-Star ' + r.allstar[0] + '–' + r.allstar[1] + ')' : '';
+  $('tRec').textContent = recordLine(SAVE.rec);
   soundLabels();
   showScreen('title');
-  titleScene();
 }
 let fieldKey = '';
-function dressField() {
-  const h = TM(0), a = TM(1), k = h.ab + a.ab; if (k === fieldKey) return; fieldKey = k;
-  if (field.material.map) field.material.map.dispose(); field.material.map = drawField(h, a, LKF.paint && LKF.paint()); field.material.needsUpdate = true; if (LKF.dressed) LKF.dressed(h, a); sideline(LKF.side ? LKF.side(h) : h, LKF.side ? LKF.side(a) : a);
+const paintOf = () => LKF.paint && LKF.paint() || null; // what a stadium look puts on the field
+function layField(h, a, L, map) { // map: the field, painted
+  const i = early.findIndex((e) => e[0] === map); if (i >= 0) { early.splice(i, 1); plain = true; }
+  fieldKey = h.ab + a.ab; if (field.material.map) field.material.map.dispose(); field.material.map = send(map, !L); field.material.needsUpdate = true; if (LKF.dressed) LKF.dressed(h, a); stir();
 }
-function titleScene() {
-  G.teams = [SAVE.mine, SAVE.opp]; G.poss = 0; G.los = 35; G.bx = 0; G.down = 1; G.tryFor = false; setFirstDown();
+const sidelines = (h, a) => sideline(LKF.side ? LKF.side(h) : h, LKF.side ? LKF.side(a) : a);
+function dressField() {
+  const h = TM(0), a = TM(1), L = paintOf(); if (h.ab + a.ab === fieldKey) return;
+  layField(h, a, L, drawField(h, a, L)); sidelines(h, a);
+}
+function titleScene(teams) {
+  if (!STAGE.up) return; // (when everything stands: arrive)
+  G.teams = teams || [SAVE.mine, SAVE.opp]; G.poss = 0; G.los = 35; G.bx = 0; G.down = 1; G.tryFor = false; setFirstDown();
   G.play = PLAYS[0]; G.dplay = DPLAYS[2];
   dressField();
   setupPlay(); G.mode = 'title'; G.titleT = 0; ring.visible = false; mark.visible = false; icons.forEach((s) => s.visible = false);
+  queueRigs();
 }
 function newMatchScene() {
   dressField(); freeRigs();
@@ -2823,15 +2927,17 @@ $('tHelp').onclick = () => { helpFrom = 'title'; showScreen('help'); };
 $('tSound').onclick = toggleSound; $('pSound').onclick = toggleSound;
 $('sPen').onclick = () => { SAVE.pen = !SAVE.pen; buildSetup(); };
 $('sBack').onclick = () => showScreen('title');
-$('sGo').onclick = () => startGame();
+$('sGo').onclick = () => kickOff();
 $('hBack').onclick = () => showScreen(helpFrom);
 $('pResume').onclick = togglePause;
 $('pHelp').onclick = () => { helpFrom = 'pause'; showScreen('help'); };
 $('pQuit').onclick = () => { G.paused = false; document.body.classList.remove('paused'); if (AC) AC.resume(); clearPlayers(); openTitle(); };
 $('pauseB').onclick = togglePause;
-$('oAgain').onclick = () => startGame();
+$('oAgain').onclick = () => kickOff();
 $('oMenu').onclick = () => openTitle();
-document.addEventListener('visibilitychange', () => { if (document.hidden && !G.paused && !$('hud').hidden) togglePause(); });
+document.addEventListener('visibilitychange', () => { stir(); if (document.hidden && !G.paused && !$('hud').hidden) togglePause(); });
+for (const e of ['click', 'keyup', 'pointerup']) addEventListener(e, stir, true); // (a look put on from the pause menu)
+canvas.addEventListener('webglcontextrestored', repaint);
 
 // ---------- drawing ----------
 const camPos = new THREE.Vector3(0, 14, 10), camLook = new THREE.Vector3(0, 0, 30);
@@ -3022,6 +3128,15 @@ function updateCam(dt) {
   camera.lookAt(camLook);
   key.position.set(camLook.x - 25, 60, camLook.z - 30); key.target.position.copy(camLook);
 }
+// What this frame can do without: the cheap body for anyone whose height on the screen is under SMALL drawn pixels, and the shadow of
+// anyone who is out of the picture together with it (some stadium looks have a low sun and long shadows)
+const view = new THREE.Frustum(), vm = new THREE.Matrix4(), ballS = new THREE.Sphere(), SMALL = 80;
+function lighten() {
+  camera.updateMatrixWorld(); view.setFromProjectionMatrix(vm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  const k = camera.projectionMatrix.elements[5] * canvas.height / 2, c = ballS.center, sun = c.subVectors(key.position, key.target.position), far = 1.3 / Math.max(1, sun.y), sx = sun.x * far, sz = sun.z * far; // half way along a shadow
+  ballS.radius = 3 + Math.hypot(sx, sz);
+  for (const p of G.pl) { const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(p.x, 1, p.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL); c.x -= sx; c.z -= sz; m.mesh.castShadow = view.intersectsSphere(ballS); }
+}
 const ndc = new THREE.Vector3();
 let last = performance.now(), acc = 0, frameMs = 16;
 function frame(now) {
@@ -3030,7 +3145,8 @@ function frame(now) {
   if (dt > 0.1) dt = 0.1;
   frameMs = frameMs * 0.95 + dt * 1000 * 0.05;
   pollPad();
-  if (rigQ.length && G.mode !== 'live') nextRig();
+  if (!STAGE.up || STAGE.busy) return; // nobody to draw yet: only the menus
+  if ((toSlim.length || making || rigQ.length) && G.mode !== 'live') nextRig(frameMs > 25 ? 6 : 2);
   if (!G.paused && !G.freeze) {
     acc += dt;
     while (acc >= STEP) { acc -= STEP; tick(STEP); }
@@ -3038,6 +3154,9 @@ function frame(now) {
     stepParticles(dt); stepFlashes(dt); fans.tick(dt); ribbonTex.offset.x = (ribbonTex.offset.x + dt * 0.012) % 1;
   }
   if (G.noDraw) return; // (tests that only want the match played)
+  // paused, nothing moves: two more pictures, then none until something that shows changes (stir) or the match goes on
+  if (!G.paused) still = 0; else if (still++ > 1) return rest(true);
+  rest(false);
   animatePlayers(G.paused ? 0 : dt);
   drawBall(G.paused ? 0 : dt);
   // ring, icons
@@ -3054,15 +3173,74 @@ function frame(now) {
   $('stamI').style.transform = 'scaleX(' + G.stam.toFixed(3) + ')';
   if (G.mode !== 'title' && G.mode !== 'over') updateHUDLight();
   boundaryGlow(now);
-  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt);
+  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); if (HIGH) lighten();
   renderer.render(scene, camera);
+  if (curtain) cover(false);
 }
 
 // ---------- start ----------
-function boot() {
-  $('loading').hidden = true;
-  if (SHOT) return shotSetup(SHOT);
-  openTitle();
+// The menu is there at once. The field, the sidelines and the 22 men behind it are made a few milliseconds at a time, their pictures sent to the
+// graphics chip one by one and every shader made ready, and only then does the picture behind the menu come up. Someone who presses Kick off
+// before that, or picks other teams, waits behind the loading screen while the rest is made in bigger steps.
+// up: it all stands. busy: a match is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
+const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+let curtain = true, resting = false, coverT = 0; // the loading screen is in front; nothing is being drawn
+function cover(on) { const l = $('loading'); clearTimeout(coverT); curtain = on; l.hidden = false; l.className = on ? 'say' : 'off'; if (!on) coverT = setTimeout(() => { l.hidden = true; }, 350); }
+function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function run(it) { // works through a list of small steps
+  let t = performance.now();
+  for (let r = it.next(); !r.done; r = it.next()) { if (r.value) await r.value; else if (performance.now() - t > (document.hidden ? 200 : STAGE.ms)) await wait(0); else continue; t = performance.now(); }
+}
+function* building() {
+  yield wait(0); // the page first
+  if (!STAGE.rush) yield* askShaders((o) => o !== field); // (the field has no picture yet)
+  while (performance.now() < waiting && !STAGE.rush) yield wait(16);
+  yield* getReady(G.teams);
+  if (!STAGE.rush) { yield* shaders(); yield* drawOnce(); }
+  yield* getReady(G.teams); // (whatever a look has changed meanwhile: locker.js comes in late)
+}
+// what the coin toss between two teams still has to make: how much of it, and then all of it, in small steps
+const toMake = (teams) => firstMen(teams).length + (TEAMS[teams[0]].ab + TEAMS[teams[1]].ab === fieldKey ? 0 : 12);
+function* getReady(teams) {
+  const [h, a] = teams.map((t) => TEAMS[t]), done = () => h.ab + a.ab === fieldKey;
+  if (!done()) { const L = paintOf(), map = ctex(FIELD_W, FIELD_H, () => {}), words = !fontIn; for (const step of paintField(map.image.getContext('2d'), FIELD_W, FIELD_H, h, a, L)) yield; if (done() || L !== paintOf() || words && fontIn) map.dispose(); else { plain = words; layField(h, a, L, map); } yield; } // (thrown away if a look or the lettering came in meanwhile: building asks again, or the match)
+  sidelines(h, a); yield;
+  if (!STAGE.up && !STAGE.rush) renderer.compile(field, camera, scene);
+  for (const [t, r] of firstMen(teams)) { yield* makeRig(t, r); const m = meshPool[t + ':' + r]; if (m && !STAGE.up && !STAGE.rush) renderer.compile(m.g, camera, scene); yield; }
+}
+// Every shader, one at a time: asked for (most of them right at the start, so the browser makes them while the kits are painted), waited for
+// without holding the page, and then read (a browser that can't make them side by side holds the page at that moment, so it gets a turn after each)
+function* askShaders(which) { const L = []; scene.traverse((o) => { if (o.material && which(o)) L.push(o); }); for (const o of L) { renderer.compile(o, camera, scene); yield; } }
+function* shaders() {
+  yield* askShaders(() => true);
+  yield Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), wait(1000)]); // (no longer than that: from there on the page asks for them one by one)
+  for (const p of [...renderer.info.programs]) { p.getUniforms(); yield; }
+}
+// Everything is drawn once before it is needed (unseen): a few things at a time, with a marker after each lot that the graphics chip has to reach
+// before the next goes in. The page never stands still for it, and after about a second of waiting (a very slow chip, or one that never answers)
+// the rest goes in without.
+function* drawOnce() {
+  const gl = renderer.getContext(), marks = [], list = []; let waits = 200, first = true;
+  const behind = (n) => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n && !STAGE.rush && waits-- > 0; };
+  scene.traverseVisible((o) => { if (o.isMesh || o.isPoints || o.isSprite) list.push(o); });
+  list.sort((a, b) => b.castShadow - a.castShadow || (a.isSkinnedMesh || 0) - (b.isSkinnedMesh || 0)); // the first lot has both kinds of shadow in it, so the others can do without
+  while (list.length && !STAGE.rush) {
+    while (behind(STAGE.busy ? 4 : 1)) yield wait(4);
+    unseen(list.splice(0, STAGE.busy ? 16 : 6), first); first = false; marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); yield;
+  }
+  while (behind(0)) yield wait(4); for (const m of marks) gl.deleteSync(m);
+}
+function arrive() { if (STAGE.up) return; STAGE.up = true; for (const k in meshPool) scene.remove(meshPool[k].g); if (SHOT) shotSetup(SHOT); else if (G.mode === 'title') titleScene(G.teams); }
+function allNow() { STAGE.rush = true; while (!STAGE.it.next().done); arrive(); }
+// Kick off, and Play again: at once if the men and the field are there (they are, for the two teams behind the menu)
+async function kickOff() {
+  if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp];
+  if (STAGE.up && toMake(teams) < 5) return startGame();
+  audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); cover(true); rest(true);
+  try { await STAGE.done; clearPlayers(); making = null; G.teams = teams; freeRigs(); await run(getReady(teams)); } catch (e) { console.error(e); } // (then startGame makes the rest itself)
+  STAGE.busy = false;
+  startGame();
 }
 // ?shot=title|pass|run|call|kick|toss on localhost sets up scenes for the card pictures
 function shotSetup(kind) {
@@ -3074,9 +3252,11 @@ function shotSetup(kind) {
   if (kind === 'call') { openCaller(); return; }
   G.mode = 'call'; choosePlay(PLAYS.find((p) => p.id === (QS.get('p') || (kind === 'run' ? 'toss' : 'cross')))); snap();
 }
-if (TEST) window.__bl = { anim: (dt) => { animatePlayers(dt); drawBall(dt); updateCam(dt); fans.tick(dt); stepParticles(dt); }, fans, ballMesh, G, SAVE, sim, tick, snap, throwTo, throwAway, choosePlay, chooseD, startGame, titleScene, openTitle, openCaller, PLAYS, DPLAYS, FORMS, DIFFS, byRole, carrier, input, userAction, userMove, switchPlayer, kickPress, startKick, kickoff, setupKick, afterPlay, setButtons, setHint, kickBar, tryNow, halftime, finalScreen, endGame, caller, choose, setTab, pollPad, throwFlag, fgDist, renderer, camera, scene, camPos, camLook, rigsLeft: () => rigQ.length, info: () => renderer.info.render, frameMs: () => frameMs };
+if (TEST) window.__bl = { anim: (dt) => { animatePlayers(dt); drawBall(dt); updateCam(dt); fans.tick(dt); stepParticles(dt); }, fans, ballMesh, G, SAVE, sim, tick, snap, throwTo, throwAway, choosePlay, chooseD, startGame, titleScene, openTitle, openCaller, PLAYS, DPLAYS, FORMS, DIFFS, byRole, carrier, input, userAction, userMove, switchPlayer, kickPress, startKick, kickoff, setupKick, afterPlay, setButtons, setHint, kickBar, tryNow, halftime, finalScreen, endGame, caller, choose, setTab, pollPad, throwFlag, fgDist, renderer, camera, scene, camPos, camLook, rigsLeft: () => rigQ.length + toSlim.length + (making ? 1 : 0), info: () => renderer.info.render, frameMs: () => frameMs };
+rest(true); if (SHOT) cover(true); else titleScreen(); G.teams = [SAVE.mine, SAVE.opp];
+STAGE.it = building(); STAGE.done = run(STAGE.it).catch((e) => console.error(e)).then(arrive); // (whatever it could not get ready, the match makes when it needs it)
+if (soon) $(soon).click();
 requestAnimationFrame(frame);
-setTimeout(boot, 30);
 </script>
 <script src="/analytics/tracker.js" data-site="blitzline" defer></script>
 </body>

@@ -350,6 +350,12 @@ Tunnel of Trees|m 119 tunnel of trees
 Pen y Clip Tunnel
 Santa Venera Tunnels
 Grand Mare Tunnel
+Channel Tunnel|eurotunnel|channel
+Limehouse Link Tunnel|limehouse link
+Frejus Road Tunnel|frejus tunnel
+Cross-Harbour Tunnel|hong kong cross harbour
+Arlberg Road Tunnel|arlberg
+Ryfylke Tunnel|ryfylke
 
 [drop]
 julius nyerere hydropower station

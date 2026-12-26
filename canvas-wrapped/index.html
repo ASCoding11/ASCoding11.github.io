@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffc52e">
 <title>Canvas Wrapped – Your School Year in Review</title>
-<meta name="description" content="A free year in review for Canvas students: your top courses, peak hour, homework bedtime, closest deadline, the phases of your year and the genre it would be, played as a story with a picture to share.">
+<meta name="description" content="A free year in review for Canvas students: your top courses, peak hour, homework bedtime and closest deadline, played as a story with a picture to share.">
 <link rel="canonical" href="https://ascoding11.github.io/canvas-wrapped/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -202,6 +202,8 @@ label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 }
 /* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
 @supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+/* On paper the coloured cards keep their colours, so the pale words on them can still be read. */
+@media print{*{-webkit-print-color-adjust:exact; print-color-adjust:exact} html,body{background:#FFFFFF !important}}
 </style></head><body ontouchstart="">
 <div id="home">
 <nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>
@@ -583,8 +585,10 @@ function build(){
     $('link').onclick=copyLink;
   }
 }
-function play(d){data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
-function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null)}
+let from=null;/* what opened the story, so closing it goes back there */
+function play(d){if($('story').hidden)from=document.activeElement;data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
+function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null);
+  (from&&from!==document.body&&from.isConnected?from:$('demo')).focus({preventScroll:true})}
 let tick;rail.addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur)mark(i)},90)});
 const fit=new ResizeObserver(()=>{if(!$('story').hidden&&rail.children.length)rail.scrollTo({left:cur*rail.clientWidth,behavior:'instant'})});fit.observe(rail);
 rail.addEventListener('click',e=>{if(e.target.closest('button,a,input,label,img')||String(getSelection()))return;goTo(cur+(e.clientX<innerWidth*.3?-1:1))});
@@ -609,7 +613,9 @@ const school=()=>{let v=$('school').value.trim().replace(/^https?:\/\//i,'').spl
 $('school').value=store('cw-school',undefined,'localStorage')||'';school();$('school').oninput=school;
 const take=text=>{$('err').textContent='';try{const d=load(text);store('cw-data',text);$('paste').value='';play(d)}catch(e){$('err').textContent=e.message;$('connect').scrollIntoView()}};
 addEventListener('paste',e=>{if(e.target.id==='school'||!$('story').hidden)return;const t=e.clipboardData.getData('text');if(t.trim()){e.preventDefault();take(t)}});
-$('paste').oninput=()=>{const t=$('paste').value.trim();if(t.endsWith('}'))take(t)};
+let pause;/* typed or dropped text: wait for a pause, then say what is wrong with it */
+$('paste').oninput=()=>{clearTimeout(pause);const t=$('paste').value.trim();if(t.endsWith('}'))return take(t);$('err').textContent='';
+  if(t)pause=setTimeout(()=>{try{load(t)}catch(e){$('err').textContent=e.message}},800)};
 $('pick').onclick=()=>$('file').click();
 const read=async f=>f&&take(await f.text());
 $('file').onchange=e=>{read(e.target.files[0]);e.target.value=''};

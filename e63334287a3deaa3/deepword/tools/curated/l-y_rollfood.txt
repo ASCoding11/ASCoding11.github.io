@@ -45,3 +45,19 @@ braciole
 lumpia
 dolmas
 strudel
+
+[add]
+Fajita|fajitas
+Jam roly-poly|roly poly
+Chelsea bun
+Lasagne roll-ups|lasagne roll|lasagne rolls
+Rollmops|roll mop
+Liquorice wheel|liquorice wheels
+Brandy snap|brandy snaps
+Wafer curl|wafer curls
+Pain aux raisins
+Beef olives
+cinnamon roll|cinnamon swirl
+wrap|wrap sandwich|bacon wrap
+fruit roll-up|fruit winder|fruit winders
+porchetta roll|Porchetta

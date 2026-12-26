@@ -7,10 +7,14 @@ where people sell second-hand things. It was in the site's top bar until 25 Dec 
 first-visit review: it comes out of the menu until it has real listings); now the home page's footer and the About
 page link to it, and its own page still shows it in the bar. To put it back, add the link after Engineering Projects
 in every page's `<nav class="nav">` and in `.claude/scripts/gen_play_pages.py`. Sellers post an item (title, asking price, category,
-condition, a rough area, up to three photos and private contact details); each buyer gets their own haggling thread
+condition, a rough area, one to three photos and private contact details); each buyer gets their own haggling thread
 with the seller (offer, counter, accept, decline, withdraw; offering the asking price is an instant deal), and the
 listing's card shows how many offers are open and the best one. When a price is agreed the listing is reserved
 ("Sale pending") and the buyer pays it on Stripe's page.
+
+**Every new listing needs at least one photo** (owner decision, December 2026): the page asks for it and `create` in
+`functions/_market.js` refuses a listing without one. Listings from before that without a photo stay up and can still be
+changed and sold; `edit` never lets a listing that has photos lose the last one.
 
 **Nobody sees who they are dealing with until the payment has gone through**: buyers show as "Buyer 1", "Buyer 2" to
 the seller, the seller has no name at all, and listings and offer notes with phone numbers, emails, links or
@@ -26,7 +30,8 @@ Stripe account), `marketReports/{listing}_{uid}` and `marketMeta/board` (see Lim
 creating.
 
 **Money:** sellers are paid through Stripe Connect (Express accounts, set up from the page's "Set up payouts"
-button; a seller must finish it before they can accept or counter). The payment is a destination charge, so Stripe
+button; a seller must finish it before they can accept or counter). The accounts are made for the United States only
+(`country: 'US'` in `payouts`), and the payout box says so. The payment is a destination charge, so Stripe
 passes it straight to the seller and the site never holds it. Out of the seller's payout come the site's cut and
 Stripe's card fee (2.9% + 30¢, which Stripe otherwise bills to the site).
 
@@ -81,9 +86,26 @@ is already up shows "Area hidden" to everyone but its seller (`roughArea`), on t
 deals. Cross streets ("10th Ave and 25th St") and "5 min from Main St" pass. It only checks the area box, since a
 description can say things like "1 terabyte hard drive".
 
-Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
+Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked). The page itself, in a
+browser, with `python3 -m http.server 8962` running from the repo root: `node e63334287a3deaa3/shop/tests/marketpage.test.mjs`
+(buying from the list to the seller's details, cancelled, declined card, tab closed after paying, signed out).
+
+**Spanish:** `marketplace/es.js` has every line of the page and every refusal `functions/_market.js` sends, and `pay` asks for
+Stripe's page in Spanish when the site is. What people typed (titles, descriptions, notes, contact details) is marked
+`data-noi18n` and never translated. A line joined up in code is listed there as it ends up on the page, with `{n}` or `{p}` for
+the parts that change; reword one and its row in `es.js` has to change too (`pageses.test.mjs` and `marketpage.test.mjs` say so).
+
+**Two answers for one listing:** the page asks for a listing once before the sign-in is known and again after it, and the two
+can come back in either order. `showItem` draws only the newest one (`asked`); a late signed-out answer used to hide the
+seller's details from someone who had paid, until the next refresh. `loadMine` drops an answer meant for someone else.
+
+**Back from Stripe's page:** browsers can bring the page back from memory just as it was left, so `goStripe` turns its
+button on again when that happens (`pageshow`). Without it Pay stayed off until the page was loaded again.
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
 screen, on computers too. A title gets two lines on a card in Browse and all of its lines in My deals. A new spot that
 shows something a person typed needs the same.
+
+While the listings load, `#view` is kept as tall as one row of them (`min-height:354px`), so the fold-outs under it
+don't jump down when they arrive. If a card gets taller or shorter, change that number to match.

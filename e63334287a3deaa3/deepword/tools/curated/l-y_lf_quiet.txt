@@ -786,3 +786,11 @@ Fox den
 Bear cave
 Bat cave
 Beehive in winter
+Exam|exam hall
+Sleeping
+Pin drop|a pin drop|pin dropping
+Sleeping baby|baby asleep
+Tiptoeing|tiptoe
+Breathing|breath
+Whisper|a whisper
+Book|a book

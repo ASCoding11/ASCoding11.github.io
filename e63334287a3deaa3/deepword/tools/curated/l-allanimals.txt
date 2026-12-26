@@ -3145,3 +3145,51 @@ hare|hair
 king snake|kign snake
 king vulture|king vulcher
 silver dollar|silver dollar fish
+Soldier ant
+Friarbird|friar bird
+Police dog
+red admiral|admiral butterfly
+Lady Amherst's pheasant|lady amherst pheasant
+major mitchells cockatoo|major mitchell cockatoo
+German Shepherd|shepherd
+rainbowfish|rainbow fish
+moonrat|moon rat
+sun spider|wind spider
+poison arrow frog|arrow frog
+eel|freshwater eel
+Cave spider
+Alsatian|alsatian dog
+Yaffle
+Zonkey|zedonk
+Mexican axolotl
+falkland islands wolf|falkland wolf
+asian black bear|himalayan bear
+Fledgling
+Nestling
+pig|wild hog
+dog|sausage dog|sausage dogs
+Bearded collie
+fallow deer|fallow
+Numbfish
+two toed sloth|two toed
+Retriever
+Racehorse|race horse
+orange tip|Orange tip butterfly
+Mandarin
+Serpent
+Golden Labrador
+Tinfoil barb|tin foil barb
+Platinum arowana
+amberjack|amber fish
+Toy poodle
+Poochon
+vole|vole mouse
+Strawberry frog
+Chocolate Labrador|chocolate lab
+mealworm|meal worm
+Candy striped spider
+peppered moth|pepper moth
+Cheese mite
+Onion fly
+Apple moth
+Chestnut horse

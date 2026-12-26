@@ -239,7 +239,7 @@ Massage table
 Physio table
 Massage therapist
 Physical therapist|physiotherapist
-Fitness instructor
+Fitness instructor|instructor
 Yoga instructor
 Spin instructor
 Group fitness class
@@ -566,7 +566,7 @@ Handstand canes
 Stall bars|swedish ladder
 Climbing frame
 Gym bench
-Gym horse
+Gym horse|horse
 Box horse|vaulting box
 Buck
 Wooden box
@@ -790,3 +790,9 @@ Calm music
 Hot yoga room
 Heated studio
 Humidifier
+Goals
+Balls
+Lycra
+punching bag|punch bag
+basketball hoop|hoops
+reception desk|reception

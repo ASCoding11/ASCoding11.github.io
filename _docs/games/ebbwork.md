@@ -117,6 +117,7 @@ unchanged.
 
 **Storage:** localStorage `ebbwork:v1` only: `{v, coins, gear, load, jobs: {<id>: {stars, best, n, seen}}, set:
 {sens, vol, q, inv}, tut}`; keep `v: 1` and these names working if you change it. Nothing is sent anywhere.
+A part of the save that can't be read goes back to how a new player has it as the game opens, and the rest stays.
 
 **Drawing:** the ground and the water are each one mesh with a vertex at every cell centre. The ground
 (`terrainMat`) is three's own lit material with our patterns added in `onBeforeCompile` (grain, paving joints, and
@@ -427,8 +428,8 @@ windows; one draw call each) that `thawLook` turns into meshes; the snow on the 
 and redrawn as it melts or is shovelled; the fells round each job are `fellsAround`. Lights and skies are `EWEnvs`
 `thaw_grey`, `thaw_bright`, `thaw_sleet`, `thaw_night` and `thaw_moon`. Sounds are made in code (`EWSfx`:
 `thaw_chip`, `thaw_crack`, `thaw_scrape`, `thaw_thump`, `thaw_drip`, `thaw_creak`, `thaw_boom`, `thaw_surge`). The
-Spanish for every line a player reads is in `BackRoomLang.add` at the end of the file; place and job names and the
-signs painted in the world stay English.
+Spanish for every line a player reads is in `BackRoomLang.add` at the end of the file; place and job names stay
+English.
 
 **For a later editor:** Job ids, the story id and the order of `JOBS` are saved progress: never rename or reorder.
 Changing a job's water (snow amounts, `k`, drain rates, `at` times) changes its finish time: rerun a node bot (see
@@ -497,8 +498,8 @@ kinds in `EWLook.kind` (`night_conc`, `night_brick`, `night_col`, `night_car`, a
 draws itself), debris kinds 7 (bottles, `CLOGW` 1.2) and 8 (bags, `CLOGW` 2.0), and tool models for the lifter and
 the bungs.
 
-**Spanish** is at the end of the file (`BackRoomLang.add`); place names and the signs painted in the world stay in
-English. **Tests:** every rule uses the world's clock and `w.rand()`, never `Math.random`, so a node bot plays the
+**Spanish** is at the end of the file (`BackRoomLang.add`); place names stay in English. The signs on walls and
+over the shops go through `opt.T` in `models.js` when a job is built, so give a new sign its Spanish there too (the chapters paint some of their own: `say` in `stories/night.js`, `opt.T` in `stories/thaw.js` and `tr` in `stories/tide.js`). **Tests:** every rule uses the world's clock and `w.rand()`, never `Math.random`, so a node bot plays the
 same jobs; `EWTools.night_bung.set` and `.near` are exported for it.
 
 **Looks:** `locker.js` draws the game's 46 looks (`shop/catalog/ebbwork.js`): 10 pumps (held, put down and out on

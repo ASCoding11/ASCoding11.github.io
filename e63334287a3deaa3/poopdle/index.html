@@ -218,28 +218,43 @@ function countdown() {
 }
 
 // ------------------------------------------------------------------ the daily:poopdle record (read by the Daily hub)
+let endedAt = 0; // when a daily game was last finished on this page
 const Daily = {
   blank: () => ({ v: 1, days: {}, played: 0, wins: 0, streak: 0, maxStreak: 0, last: '', dist: {} }),
-  load() {
+  // the record as it is saved, made safe to read
+  read() {
     let o = store.get('daily:' + SLUG, null);
     if (!o || typeof o !== 'object' || o.v !== 1) o = Daily.blank();
     ['played', 'wins', 'streak', 'maxStreak'].forEach((f) => { o[f] = Math.max(0, +o[f] || 0); });
     if (!o.days || typeof o.days !== 'object') o.days = {};
     if (!o.dist || typeof o.dist !== 'object') o.dist = {};
-    const t = today(), y = addDays(t, -1);
-    if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + SLUG, o); }
     return o;
   },
+  // the record as it counts today. A streak that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open, and be won after midnight
+  load() {
+    const o = Daily.read(), t = today();
+    if (o.last !== t && o.last !== addDays(t, -1) && o.last !== addDays(t, 1)) o.streak = 0; // (a day ahead: played in another time zone)
+    return o;
+  },
+  // days won in a row up to the newest one
+  row(o) { let n = 0, all = 0, d = o.last; const was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); },   // `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
+  // time for the next day's puzzle? Not in the middle of one, nor in the minute after one is finished past midnight: its ending is still being read
+  due(k, done, begun) { return k !== today() && (done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !begun); },
   // res: {win, score (moves over par), tries (moves), time, dist}; called once when a daily game ends
   finish(k, res) {
-    const o = Daily.load();
+    endedAt = Date.now();
+    const o = Daily.read();
     if (o.days[k] && o.days[k].done) return o;
-    const prev = addDays(k, -1);
+    const prev = addDays(k, -1), late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
     o.days[k] = { done: true, win: !!res.win, score: res.score == null ? null : res.score, tries: res.tries == null ? null : res.tries, time: res.time == null ? null : Math.round(res.time) };
     o.played++;
-    if (res.win) { o.wins++; o.streak = (o.days[prev] && o.days[prev].win && o.streak > 0) ? o.streak + 1 : 1; } else o.streak = 0;
+    if (res.win) o.wins++;
+    if (late) o.streak = Math.max(o.streak, Daily.row(o));
+    else if (res.win && o.days[prev] && o.days[prev].win && o.streak > 0) o.streak++;
+    else if (res.win) { if (o.streak > 0) o.was = { n: o.streak, last: o.last }; o.streak = 1; }
+    else o.streak = 0;
     o.maxStreak = Math.max(o.maxStreak, o.streak);
-    if (!o.last || k > o.last) o.last = k;
+    if (!late) o.last = k;
     if (res.dist != null) o.dist[res.dist] = (o.dist[res.dist] || 0) + 1;
     const cut = addDays(today(), -59);
     Object.keys(o.days).forEach((d) => { if (d < cut) delete o.days[d]; });
@@ -379,6 +394,7 @@ const D = () => L.from(st.target).all;
 function save() {
   if (!st) return;
   const o = { day: st.day, target: st.target, start: st.start, words: st.words, moves: st.moves, log: st.log, hints: st.hints, done: st.done, win: st.win, t0: st.t0, t1: st.t1, cue: st.cue };
+  if (st.mode === 'daily') { const s = store.get(SLUG + ':day', null); if (s && s.day > st.day && s.day <= today()) return; } // never over a newer day's puzzle, open in another tab
   store.set(SLUG + ':' + (st.mode === 'daily' ? 'day' : 'free'), o);
 }
 function fresh(mode, start, target, day) {
@@ -590,10 +606,9 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => { const b = e.detail && e.target && e.target.closest && e.target.closest('button'); if (b) b.blur(); });
 setInterval(() => {
   const e = $('nextIn'); if (e) e.textContent = 'Next in ' + countdown();
-  if (st && st.mode === 'daily' && st.day !== today() && !typed) start('daily');
+  if (st && st.mode === 'daily' && Daily.due(st.day, st.done, st.t0) && !typed) start('daily');
 }, 1000);
 
-Daily.load(); // clears a streak that ended before yesterday
 start('daily');
 if (!store.get(SLUG + ':seen', 0)) setTimeout(openHelp, 250);
 document.addEventListener('backroom:lang', () => { if (st) render(); });

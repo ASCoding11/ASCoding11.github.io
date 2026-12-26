@@ -27,3 +27,17 @@ both readable. The photo is never saved or sent. "Save a copy of my letters" mak
 
 Separate letters work; joined-up cursive mostly doesn't, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
 `preview-1920.webp`: make them again if the picture is retaken.
+
+**Pop-up names:** both pop-ups (`#dlg` for a letter, `#sure` for deleting them all) take their spoken name from their own
+heading through `aria-labelledby`. A new pop-up needs the same.
+
+**Chosen ink:** the ring around it is an `outline`, the same property the keyboard focus ring uses, so focus on the chosen ink is
+drawn as a `box-shadow` outside that ring. Without it, tabbing to the chosen ink shows nothing.
+
+**Printing** puts each written page on one sheet of its own with no margin added, and leaves out the controls.
+
+**Tables, bullets and text files:** rows with tabs in them that follow one another are a table: `columns` lines up each column just past
+its widest cell, and a long last cell wraps under itself. A table too wide for the page, or a row on its own, gets 4 spaces for each
+tab. Bullets from Word and other apps are swapped for ones we can draw in `LIKE` (`marks.js`). A `.txt` or `.md` file dropped on the
+page is typed in at the caret (`addFile`, 300 KB at most) and never opens the photo view; a Word or PDF file gets a message saying to
+paste its words instead.

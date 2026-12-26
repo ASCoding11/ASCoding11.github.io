@@ -90,6 +90,11 @@ boar, wolf or hound right in front goes down to it (`main.js`; swords and axes u
 against you), and animals' bites do 0.7 as much in a solo match on Easy (`phone-check.js boar`). A boar left alone
 charges twice and goes away; a blow brings it back (`phone-check.js early`).
 
+**Toe to toe the camera steps further out to the side** (`nearFoe`, `closeK` in `js/main.js`): with a foe within about
+3 m in front it moves from 0.52 m to 0.98 m off your shoulder, and stays there for a moment after, because your own back
+used to hide a third of whoever you were fighting, swing and all. Not with a bow. The reticle stays the middle of the
+screen, so the body still turns to what you aim at.
+
 **Food and sleep have a use before you are hungry or tired** (matches usually end first): safe wild food mends 12
 health (`WILD_HEAL`; the logbook says which is safe), sleep mends 1 a second (`SLEEP_HEAL`; less after three
 quarters of a minute unseen) unless your stomach is empty, and an empty stomach wears you down to 15 and never kills
@@ -165,6 +170,14 @@ climbs, not which tree, so `upTree` works that out: a bot on the branches stays 
 two climbs down, and one still on the ground thinks again. Before December 2026 the match froze if a bot was climbing.
 `node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
 database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
+
+**Nothing jumps from one frame to the next (December 2026).** The game puts people in new places in one step: up onto a
+stone, onto a trunk, off it onto the branches. In `js/rig.js`, `stepUp` draws the body (and `js/main.js` the camera)
+going over there in about a quarter of a second (`drO`, `drP`, `dYaw`), and `pos` is never touched. `carry` does the same
+for a hand or a foot whose place changes at once (stopping dead, taking off, starting a pickup), but never a hand in the
+middle of a blow or a shot, because where a blade goes decides what it hits. `swivel` stops an elbow or a knee flipping
+from one side to the other. `node e63334287a3deaa3/hemlock/tests/jump-check.js` plays three short matches and fails if
+limbs jump again.
 
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and

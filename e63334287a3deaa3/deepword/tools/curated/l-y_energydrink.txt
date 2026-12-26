@@ -540,8 +540,8 @@ Skratch Hydration|skratch
 Tailwind Endurance Fuel|tailwind nutrition
 Precision Fuel and Hydration|precision hydration|pf&h
 Maurten|maurten drink mix
-SiS Go Electrolyte|science in sport|sis go
-High5 Zero|high5|high 5 zero
+SiS Go Electrolyte|science in sport|sis go|sis
+High5 Zero|high5|high 5 zero|high five
 Tailwind Rebuild
 GU Roctane|roctane|gu energy drink mix
 GU Hydration Tabs|gu tabs
@@ -557,7 +557,7 @@ Clif Shot drink mix
 Honey Stinger drink
 Skratch Superfuel
 Hydration tablets|electrolyte tablets
-Electrolyte water|electrolyte drink
+Electrolyte water|electrolyte drink|electrolytes
 Smartwater Alkaline
 Gatorade Bottled Water
 BioSteel Sports Drink|biosteel hydration
@@ -806,3 +806,6 @@ Cloud 9|cloud 9 energy drink|cloud9
 Tzinga|tzinga energy
 Gatorade India
 Nutrabay energy
+Rubicon RAW|rubicon raw energy
+Tenzing
+5-hour energy|5 hour

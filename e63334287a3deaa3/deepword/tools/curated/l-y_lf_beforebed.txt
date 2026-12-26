@@ -147,7 +147,7 @@ Read a comic book|read comics|read manga
 Read the Bible|read scripture
 Read a bedtime story|bedtime story
 Read on a Kindle|kindle
-Listen to a bedtime story
+Listen to a bedtime story|story
 Listen to sleep stories|sleep story
 Listen to ASMR|asmr
 Listen to a meditation app|calm app|headspace
@@ -452,7 +452,7 @@ Floss your teeth again
 Drink herbal tea|herbal tea
 Drink chamomile tea|chamomile tea|chamomile
 Drink golden milk|golden milk|turmeric milk
-Drink hot chocolate|hot cocoa
+Drink hot chocolate|hot cocoa|hot chocolate|cocoa
 Drink decaf
 Drink a glass of wine|nightcap|have a nightcap
 Drink a protein shake|protein shake
@@ -729,3 +729,17 @@ Blow your nose
 Clean your nose
 Use a saline spray
 Check your temperature|take your temperature
+Have a Horlicks|horlicks
+Brush teeth|brush their teeth
+Wash your face|wash
+Take a bath|have a bath
+Put on pajamas|get changed
+Use the bathroom|go to the toilet|have a wee
+Watch TV|watch telly
+Take medicine|take tablets
+Close the curtains|draw the curtains
+Eat a snack|have a snack|supper|have supper
+Pack your bag|pack your school bag|pack school bag
+Use the bathroom|wee|go for a wee|toilet|go to the loo
+Put on pajamas|pyjamas on|put pyjamas on|get pyjamas on|pjs on|put pjs on
+Go on your phone|check their phone

@@ -43,3 +43,30 @@ Barbara Walters
 Meet the Press
 Walter Cronkite
 Rosie O'Donnell
+
+[add]
+Holly Willoughby
+Piers Morgan
+Susanna Reid
+News at Ten
+Newsnight
+Question Time
+Trevor McDonald
+Robert Kilroy-Silk|kilroy
+Trisha Goddard|trisha
+Jerry Springer
+The One Show
+John Craven
+Sky News
+Channel 4 News
+Richard and Judy
+Sunday Politics
+Andrew Marr
+Laura Kuenssberg
+Krishnan Guru-Murthy
+Moira Stuart
+Angela Rippon
+Clive Myrie
+Sophie Raworth
+Lorraine Kelly|lorraine
+BBC Breakfast|breakfast

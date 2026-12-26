@@ -41,10 +41,10 @@
   --warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1;
 }
 /* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
-:root:not([data-theme="light"]){
+@media screen{:root:not([data-theme="light"]){
   --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
   --warn:#F2B35B; --warn-bg:#2E2618; --track:#353940;
-}
+}}
 button{font:inherit;color:inherit}
 button.btn{cursor:pointer;color:var(--ink)}
 button.btn.primary{color:var(--accent-ink)}
@@ -58,6 +58,7 @@ button.btn.primary{color:var(--accent-ink)}
 .hide{display:none!important}
 
 #heroActs{margin-top:20px}
+.hero-restore{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:14px;font-size:14px;color:var(--ink-2)}
 /* once there are schools the page is a tool, not an introduction: the header shrinks and the overview comes up */
 body.in-use header .kicker,body.in-use header .intro{display:none}
 body.in-use header{padding-top:20px;padding-bottom:20px}
@@ -89,6 +90,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
 .msg.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--ink)}
 .msg:empty{display:none}
+#dsHint{margin-top:0}
+#dsHint .btn{display:block;margin-top:8px}
+#hOverview:focus{outline:0}
 .chip{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--ink-2);white-space:nowrap}
 .chip.acc{color:var(--accent);border-color:var(--accent)}
 .chip.warn{color:var(--warn);border-color:var(--warn)}
@@ -259,6 +263,21 @@ dialog[open] .toast{bottom:84px}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
+/* On paper: the schools, prompts and deadlines, without the buttons. With an essay open, that essay alone and in full. */
+@media print{
+  #secData,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
+  .erow,.stat{break-inside:avoid}
+  .erow .p{display:block; -webkit-line-clamp:none; overflow:visible}
+  .stat .s{white-space:normal; overflow:visible}
+  body:has(dialog[open]) > :not(dialog[open]):not(:has(dialog[open])){display:none !important}
+  dialog[open]{position:static; width:auto; max-width:none; height:auto; max-height:none; margin:0; padding:0; border:0; box-shadow:none; overflow:visible}
+  dialog[open] *{max-height:none}
+  dialog[open] .tools{display:none !important}
+  dialog[open] textarea{field-sizing:content; height:auto !important; min-height:0; border:0; padding:0; resize:none; overflow:visible}
+  .onpaper{display:block; white-space:pre-wrap; overflow-wrap:anywhere}
+  .onpaper + textarea{display:none !important}
+}
+@media screen{ .onpaper{display:none} }
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -276,13 +295,15 @@ dialog[open] .toast{bottom:84px}
     <h1>Prompted</h1>
     <p class="intro">Every college's supplement prompts, word limits, drafts and deadlines in one place. Prompted also shows you which prompts ask the same thing, so you can write your best answer once and adapt it.</p>
     <div class="actions" id="heroActs"><button class="btn primary" type="button" data-act="library">Add schools from the top 50</button><button class="btn" type="button" data-act="add-school">Add any other school</button><button class="btn ghost" type="button" data-act="sample">Try it with an example</button></div>
+    <p class="hero-restore" id="heroRestore">Used Prompted on another computer? <button class="btn sm ghost" type="button" data-act="import-json">Restore from backup</button></p>
+    <p class="msg warn" id="heroMsg" role="status"></p>
   </header>
 
   <noscript><p class="msg warn">Prompted needs JavaScript turned on.</p></noscript>
 
   <div id="app">
     <section class="pr-sec hide" id="secOverview" aria-labelledby="hOverview">
-      <h2 id="hOverview">Overview <span class="sub" id="todayLine"></span></h2>
+      <h2 id="hOverview" tabindex="-1">Overview <span class="sub" id="todayLine"></span></h2>
       <div class="banner hide" id="exBanner"><span>You're looking at an <b>example</b>. Try things out, then clear it and add your own schools.</span><button class="btn sm" type="button" data-act="clear-example">Clear the example</button></div>
       <div class="stats" id="stats"></div>
       <div class="grid2">
@@ -295,9 +316,9 @@ dialog[open] .toast{bottom:84px}
       <h2 id="hSchools">Schools <span class="sub" id="schoolsSub">Add each college, then its supplement prompts.</span><span class="end"><button class="btn sm primary" type="button" data-act="library">Add from top 50</button><button class="btn sm" type="button" data-act="add-school">Add any school</button></span></h2>
       <div class="schools" id="schools"></div>
       <div class="how hide" id="howTo" aria-label="How Prompted works">
-        <div class="step"><span class="n">01</span><h4>Add your schools</h4><p>Enter each college with its application plan and deadline.</p></div>
-        <div class="step"><span class="n">02</span><h4>Get the prompts</h4><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
-        <div class="step"><span class="n">03</span><h4>Write and reuse</h4><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
+        <div class="step"><span class="n">01</span><h3>Add your schools</h3><p>Enter each college with its application plan and deadline.</p></div>
+        <div class="step"><span class="n">02</span><h3>Get the prompts</h3><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
+        <div class="step"><span class="n">03</span><h3>Write and reuse</h3><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
       </div>
     </section>
 
@@ -317,7 +338,7 @@ dialog[open] .toast{bottom:84px}
           <button class="btn sm ghost danger" type="button" data-act="erase">Erase everything</button>
           <input type="file" id="importFile" accept=".json,application/json" class="hide">
         </div>
-        <p class="msg" id="dataMsg"></p>
+        <p class="msg" id="dataMsg" role="status"></p>
       </div>
     </section>
   </div>
@@ -332,6 +353,7 @@ dialog[open] .toast{bottom:84px}
     <div class="dlg-h"><h3 id="dsTitle">Add a school</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="dlg-b">
       <label class="f">School name<input type="text" id="dsName" required autocomplete="off" placeholder="e.g. State University"></label>
+      <div class="msg hide" id="dsHint" role="status"></div>
       <div class="row">
         <label class="f">Application plan<select id="dsPlan"></select></label>
         <label class="f">Deadline<input type="date" id="dsDate"></label>
@@ -532,7 +554,24 @@ function sortedSchools(){
 function essayOrder(a, b){ return (b.required - a.required) || (a.order || 0) - (b.order || 0); }
 
 /* ---------- prompt parsing ---------- */
+/* "two hundred and fifty words" -> "250 words". Below ten stays as written, so "in one word" sets no limit. */
+const NUM_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const NUM_RE = new RegExp('\\b(?:(?:a|' + Object.keys(NUM_WORDS).join('|') + '|hundred|thousand)\\b[\\s-]*(?:and\\s+)?)+(?=(?:words?|characters?)\\b)', 'gi');
+function numerals(s){
+  return s.replace(NUM_RE, m => {
+    let t = m.toLowerCase();
+    if ((t.match(/hundred/g) || []).length > 1) t = t.slice(t.lastIndexOf(' and ') + 5); // "between two hundred and three hundred"
+    let total = 0, cur = 0;
+    for (const w of t.split(/[\s-]+/)) {
+      if (NUM_WORDS[w]) cur += NUM_WORDS[w];
+      else if (w === 'hundred') cur = (cur || 1) * 100;
+      else if (w === 'thousand') { total += (cur || 1) * 1000; cur = 0; }
+    }
+    return total + cur >= 10 ? (total + cur) + ' ' : m;
+  });
+}
 function parseLimit(s){
+  s = numerals(s);
   const re = /(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(words?|characters?|chars?)\b/gi;
   let best = null, m;
   while ((m = re.exec(s))) {
@@ -562,17 +601,32 @@ function guessType(p, limit, unit){
 }
 const LEAD = /^\s*(?:\(?\d{1,2}[.):]|[a-h][.)]|[•●▪◦\-*–—]|q\d+[.):]?|prompt\s*\d+[.):]?|question\s*\d+[.):]?|(?:essay\s+)?option\s*(?:\d+|[a-h])\b[.):]?)\s+/i;
 const LIMIT_TXT = /\(?\s*(?:up to|max(?:imum)?(?: of)?|no more than|word limit:?|limit:?)?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(?:words?|characters?|chars?)(?:\s*(?:max(?:imum)?|limit|or (?:fewer|less)|each))?\s*\)?/gi;
+const LIMIT_FILL = /\b(please|enter|write|respond|responses?|answers?|essays?|your|you|the|an?|this|it|each|all|in|of|to|with|for|and|or|is|are|be|should|must|may|can|not|no|exceed|keep|between|about|around|approximately|roughly|under|than|more|fewer|less|at|least|most|using|length|limited?|word|count|max(?:imum)?|min(?:imum)?|required|optional)\b/gi;
 /* A label is a line that is only metadata: "Required – 150 words", "(250 words)", "Optional", "Short answers (35 words each)" */
 function isLabel(s){
   if (/\?/.test(s)) return false;
-  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
+  s = numerals(s);
+  // "Please enter a response between 50 and 250 words.", "Respond in 200-250 words.": a whole sentence that only sets the limit
+  if (parseLimit(s) && wordsIn(s) <= 16 && !s.replace(LIMIT_TXT, ' ').replace(LIMIT_FILL, ' ').replace(/[^a-z]+/gi, ' ').trim()) return true;
+  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b20\d\d\b/g, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
   return wordsIn(rest) <= 1 && wordsIn(s) <= 12;
 }
 const INSTRUCT = /\b(applicants?|the following|all (required )?(prompts|questions)|respond to (each|all|the|both|one|two)|answer (each|all|the|both|one|two))\b/i;
 /* "Please respond to each question in 50 words or fewer": instructions whose limit covers the questions after them */
 const EACH = /\b(respond to|answer|complete) (each|all|both|the following|these)\b/i;
+/* "Choose one of the following prompts (300 words max)": not a prompt; its limit covers every option after it */
+const CHOOSE = /^(?:please\s+)?(?:choose|select|pick|answer|respond to|write about|write on|complete)\s+(?:any\s+|only\s+)?(?:one|two|three|four|\d)\b[^.?!]*\b(?:prompts?|questions?|options?|topics?|following|below)\b/i;
+const isChoose = s => !/\?/.test(s) && wordsIn(s) <= 25 && CHOOSE.test(s) && !/\b(?:tell|describe|explain|share|discuss|reflect)\b/i.test(s);
+const isOr = s => /^[\s\-–—*(]*or[\s\-–—*).:]*$/i.test(s);
+/* Does this line ask for something? A page copied whole also brings its menu, headings and footer. */
+const ASK = /(?:^|[.!:;,)–—]\s*|\bplease\s+|\bto\s+)(?:briefly\s+|optional:?\s+)?(?:tell|describe|explain|reflect|share|write|discuss|list|name|elaborate|consider|imagine|identify|choose|pick|select|give|finish|respond|recall|recount|think|create|summari[sz]e|introduce|teach|design|invent|propose|complete)\b|\b(?:tell|let) us\b/i;
+const asks = s => /\?/.test(s) || (wordsIn(s) >= 4 && ASK.test(s));
 function parsePrompts(raw){
-  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
+    .split('\n').filter(l => !/^\s*\d+\s*\/\s*\d+\s*$/.test(l)).map(l => l.replace(/\s*\*+\s*$/, '')).join('\n'); // a form's "0/250" counter and its * for required
+  let each = false; // the last label said "each" or "short answers", so the lines under it are separate prompts
+  const noteEach = l => { each = isChoose(l) || /\beach\b|short[- ]answers?/i.test(l); };
+  const alone = l => isLabel(l) || isChoose(l) || isOr(l);
   let blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
   blocks = blocks.flatMap(b => {
     const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
@@ -582,7 +636,8 @@ function parsePrompts(raw){
     // label lines ("Required – 150 words", "(250 words)") stand alone, so they never get glued to a prompt
     const res = []; let grp = [];
     for (const l of lines) {
-      if (lines.length > 1 && isLabel(l.replace(LEAD, ''))) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); }
+      const bare = l.replace(LEAD, '');
+      if (alone(bare)) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); if (!isOr(bare)) noteEach(bare); }
       else grp.push(l);
     }
     if (grp.length) res.push(...splitLines(grp));
@@ -603,30 +658,37 @@ function parsePrompts(raw){
       if (cur.length) parts.push(cur.join(' '));
       return parts;
     }
+    // three or more lines that are each a question, or lines under an "each" label that each ask something
+    if (lines.length > 2 && lines.every(l => /\?$/.test(l))) return lines;
+    if (each && lines.length > 1 && lines.every(l => /[.?!]$/.test(l) && asks(l))) return lines;
     return [lines.join(' ')];
   }
   const out = []; let pend = {};
   for (const b0 of blocks) {
     const b = b0.replace(LEAD, '').trim();
-    if (!b) continue;
+    if (!b || isOr(b)) continue;
     const lim = parseLimit(b);
     const opt = /\boptional\b/i.test(b), req = /\brequired\b/i.test(b);
+    if (isChoose(b)) { pend = {lim: lim || pend.lim || null, sticky: true, options: true, optional: opt ? true : pend.optional}; continue; }
     if (isLabel(b)) {
       const prev = out[out.length - 1];
       // "(250 words)" right after a prompt with no limit belongs to that prompt
-      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; continue; }
+      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; prev.on = true; continue; }
       pend = {lim: lim || null, sticky: /\beach\b|short[- ]answers?/i.test(b)};
       if (opt) pend.optional = true; else if (req) pend.optional = false;
       continue;
     }
     if (!/\?/.test(b) && EACH.test(b)) { pend = {lim: lim || null, sticky: true}; continue; }
     if (!lim && !/\?/.test(b) && INSTRUCT.test(b)) continue; // instructions, not a prompt
-    const L = lim || pend.lim || null;
+    const own = !!lim || (!!pend.lim && !pend.options && !pend.sticky) || asks(b);
+      const L = lim || (own ? pend.lim : null) || null;
     const optional = pend.optional != null ? pend.optional : opt;
-    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional});
-    if (!pend.sticky) pend = {};
+    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional, on: own});
+    if (!pend.sticky || (pend.options && lim)) pend = {};
   }
-  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); o.on = true; });
+  // anything that asks nothing and has no limit is most likely the page's own text: still listed, but unticked
+  const some = out.some(o => o.on);
+  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); if (!some) o.on = true; });
   return out;
 }
 
@@ -672,16 +734,27 @@ function essayRow(e, opts = {}){
 }
 
 function render(){
+  const was = document.activeElement, place = was && was !== document.body ? was.dataset : null;
   COUNTED = countedSet();
   const has = S.schools.length > 0;
   document.body.classList.toggle('in-use', has);
   $('#exBanner').classList.toggle('hide', !S.schools.some(s => s.sample));
   $('#heroActs').classList.toggle('hide', has);
+  $('#heroRestore').classList.toggle('hide', has);
+  if (has) $('#heroMsg').textContent = '';
   $('#secOverview').classList.toggle('hide', !has);
   $('#secReuse').classList.toggle('hide', S.essays.length < 2);
   $('#howTo').classList.toggle('hide', has);
   $('#secData').classList.toggle('hide', !has);
   renderOverview(); renderSchools(); renderReuse();
+  if (place && !was.getClientRects().length) keepPlace(place, has);
+}
+/* Drawing the lists again removes the button that was just used, which would send the keyboard back to the top of the page.
+   Go to the same button in the new list, or that school's Edit button, or the nearest starting point. */
+function keepPlace(d, has){
+  const id = d.id && `[data-id="${CSS.escape(d.id)}"]`;
+  const to = (id && ($(`[data-act="${d.act}"]${id}`) || $(`[data-act="edit-school"]${id}`))) || (has ? $('#hOverview') : $('#heroActs button'));
+  if (to) to.focus({preventScroll: true});
 }
 
 function countedOf(sid){ return essaysOf(sid).filter(e => COUNTED.has(e.id)); }
@@ -804,8 +877,31 @@ function openSchool(id){
   $('#dsDelete').classList.toggle('hide', !editingSchool);
   $('#dsName').value = s.name; $('#dsPlan').value = s.plan; $('#dsDate').value = s.deadline || '';
   $('#dsUrl').value = s.url || ''; $('#dsNotes').value = s.notes || ''; $('#dsDone').checked = !!s.done;
-  $('#dlgSchool').showModal(); $('#dsName').focus();
+  dsHint(); $('#dlgSchool').showModal(); $('#dsName').focus();
 }
+/* A top 50 school typed in by hand would start with no prompts, so point to the ready-made one. */
+function libMatch(name){
+  const flat = s => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+  const q = flat(name); if (!LIB || q.length < 2) return null;
+  const same = LIB.schools.find(x => [x.name, x.full, x.id].some(n => flat(n) === q));
+  if (same || !q.includes(' ')) return same || null;
+  const l = LIB.schools.filter(x => flat(x.full).startsWith(q + ' '));   // "Rutgers University" is enough, "University of" isn't
+  return l.length === 1 ? l[0] : null;
+}
+let hintT = 0;
+function dsHint(){
+  clearTimeout(hintT);
+  const x = editingSchool ? null : libMatch($('#dsName').value), h = $('#dsHint');
+  h.classList.toggle('hide', !x);
+  h.innerHTML = !x ? '' : libAdded(x) ? `${esc(x.full)} is already on your list.`
+    : `${esc(x.full)} is in the top 50 list, so its prompts and deadlines can fill in for you. <button class="btn sm" type="button" data-lib="${esc(x.id)}">Get its prompts</button>`;
+}
+$('#dsName').addEventListener('input', () => { clearTimeout(hintT); hintT = setTimeout(dsHint, 350); });   // waits for a pause, so it doesn't flash by mid-word
+$('#dsHint').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-lib]'); if (!b) return;
+  $('#dlgSchool').close(); openLibrary();
+  $('#libQ').value = libEntry(b.dataset.lib).full; renderLib();
+});
 $('#dsPlan').addEventListener('change', () => {
   const sp = editingSchool && editingSchool.lib && libSpecById(editingSchool.lib);
   const hit = sp && sp.plans.find(p => p[0] === $('#dsPlan').value);
@@ -821,6 +917,7 @@ $('#formSchool').addEventListener('submit', ev => {
   if (old) { if (vals.done !== old.done) delete old.shut; Object.assign(old, vals); }
   else { created = Object.assign({id: uid(), c: nextColor(), created: Date.now()}, vals); S.schools.push(created); }
   save(); $('#dlgSchool').close(); render();
+  if (created && document.activeElement === $('#hOverview')) { const b = $(`[data-act="paste"][data-id="${created.id}"]`); if (b) b.focus(); }
   if (created) { toast(`${created.name} added. Next, paste its supplement prompts.`, 'Paste prompts', () => openPaste(created.id)); }
 });
 $('#dsDelete').addEventListener('click', () => {
@@ -848,7 +945,9 @@ function pasteStep(n){
 function updatePasteCount(){
   const k = found.filter(f => f.on).length;
   $('#dpGo').textContent = `Add ${k} prompt${k === 1 ? '' : 's'}`; $('#dpGo').disabled = !k;
-  $('#dpFoundLine').textContent = `Found ${found.length} prompt${found.length === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`;
+  const n = found.filter(f => f.likely !== false).length, more = found.length - n;
+  $('#dpFoundLine').textContent = `Found ${n} prompt${n === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`
+    + (more ? ` ${more} other line${more === 1 ? ' looks' : 's look'} like the page's own text, so ${more === 1 ? "it's at the end, unchecked" : "they're at the end, unchecked"}. Check any that ${more === 1 ? 'is' : 'are'} a prompt.` : '');
 }
 function renderFound(){
   const typeOpts = TYPES.map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('');
@@ -879,6 +978,8 @@ $('#dpBack').addEventListener('click', () => pasteStep(1));
 $('#dpGo').addEventListener('click', () => {
   if (!$('#dpStep1').classList.contains('hide')) {
     found = parsePrompts($('#dpText').value);
+    /* lines that look like the page's own text go last, unchecked */
+    found.forEach(f => { f.likely = f.on; }); found.sort((a, b) => b.likely - a.likely);
     if (!found.length) { $('#dpMsg').textContent = $('#dpText').value.trim() ? "Couldn't find any prompts in that text. Try putting a blank line between prompts, or add them one at a time." : 'Paste the prompts first.'; $('#dpMsg').classList.remove('hide'); return; }
     renderFound(); pasteStep(2); return;
   }
@@ -1012,6 +1113,19 @@ $('#edDelete').addEventListener('click', () => {
   S.essays.splice(idx, 1); cur = null; save(); $('#dlgEd').close(); render();
   toast('Prompt deleted.', 'Undo', () => { S.essays.splice(Math.min(idx, S.essays.length), 0, gone); save(); render(); });
 });
+// Firefox and older Safari can't stretch a box to fit its words (field-sizing), so on paper a draft stopped after a few lines.
+// There, each box prints from a plain copy of its text, which is gone again once the page has printed.
+if (!CSS.supports('field-sizing', 'content')) {
+  const clear = () => document.querySelectorAll('.onpaper').forEach(e => e.remove());
+  addEventListener('beforeprint', () => {
+    clear();
+    document.querySelectorAll('dialog[open] textarea').forEach(t => {
+      if (!t.value) return;
+      const d = document.createElement('div'); d.className = 'onpaper'; d.textContent = t.value; t.before(d);
+    });
+  });
+  addEventListener('afterprint', clear);
+}
 $('#dlgEd').addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') { ev.preventDefault(); $('#edSnap').click(); } });
 $('#dlgEd').addEventListener('close', () => {
   clearTimeout(saveT); saveT = null;
@@ -1056,13 +1170,18 @@ document.addEventListener('click', ev => {
   }
 });
 function dataMsg(t){ $('#dataMsg').textContent = t; }
+// "Your data" is hidden until there's a school, so on the start screen a problem shows under its own Restore button
+function restoreMsg(t){ if (S.schools.length) dataMsg(t); else $('#heroMsg').textContent = t; }
+const countOf = d => `${d.schools.length} ${d.schools.length === 1 ? 'school' : 'schools'} and ${d.essays.length} ${d.essays.length === 1 ? 'prompt' : 'prompts'}`;
 $('#importFile').addEventListener('change', async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
   try {
     const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
-    if (S.schools.length && !confirm(`Replace what's here with the backup (${d.schools.length} schools, ${d.essays.length} prompts)?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`); sayFixed();
-  } catch (e) { dataMsg("That file isn't a Prompted backup."); }
+    const start = !S.schools.length;   // looked at after the file is read: another tab may have added a school meanwhile
+    if (start && !d.schools.length) { restoreMsg('That backup has no schools in it, so there is nothing to restore.'); return; }
+    if (!start && !confirm(`Replace what's here with the backup (${countOf(d)})?`)) return;
+    S = d; const saved = save(); render(); dataMsg(`Restored ${countOf(d)}.`); if (start && saved) toast(`Restored ${countOf(d)}.`); sayFixed();   // a toast would cover save()'s own warning
+  } catch (e) { restoreMsg("That file isn't a Prompted backup. Pick the one named prompted-backup, with a date after it."); }
 });
 function download(name, content, type){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'})); a.download = name;

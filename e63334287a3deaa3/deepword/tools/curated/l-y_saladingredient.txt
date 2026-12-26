@@ -38,3 +38,15 @@ hearts of palm
 pomegranate seeds
 jicama
 sunflower seeds
+
+[add]
+Coleslaw
+Seeds|mixed seeds
+Salad cream
+Mayonnaise|mayo
+French dressing
+carrots|grated carrot
+eggs|boiled egg|boiled eggs
+pickle|gherkin|gherkins
+onions|pickled onions
+lettuce|little gem|little gem lettuce

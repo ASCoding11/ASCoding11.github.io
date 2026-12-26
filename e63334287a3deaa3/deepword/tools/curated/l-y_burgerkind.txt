@@ -717,7 +717,7 @@ Chicken royale
 Chicken big mac
 Chicken whopper
 Chicken fillet burger
-Fish o fillet
+Fish o fillet|fillet o fish
 Filet o fish deluxe
 Fish deluxe
 Big fish
@@ -798,3 +798,4 @@ Krispy kreme burger
 Luther burger with donuts
 Donut cheeseburger
 Cronut burger
+chili burger|Chilli burger

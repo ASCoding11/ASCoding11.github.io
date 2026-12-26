@@ -150,6 +150,9 @@ shawarma
 falafel
 hummus
 kebab
+Prawn crackers
+Prawn toast
+Spare ribs
 
 [lure]
 # The "clever" or daring Asian dishes people pick to stand out.
@@ -267,6 +270,14 @@ Fattoush
 Baklava
 # Spellings people type
 teppanyaki|hibachi|hibachi chicken|hibachi steak
+Prawn crackers|shrimp crackers|prawn cracker
+Black bean beef|beef in black bean sauce|chicken in black bean sauce|black bean sauce
+Crispy chilli beef|crispy beef|crispy shredded beef
+Salt and pepper chips
+Prawn toast|sesame prawn toast|sesame toast|shrimp toast
+Spare ribs|ribs
+kung pao chicken|kung pao
+Egg foo young|foo yung|foo young
 
 [drop]
 # Not dishes: sauces, seasonings, store-bought sweets and snacks, and names that are not food.

@@ -231,7 +231,7 @@
     // plan(t): everyone's timetable, in the order things happen, up to t. Late arrivals to a game replay it from the start.
     function plan(t, most) { var n = 0, p; while (people.length && until(p = soonest()) <= t) { next(p); if (most && ++n >= most) return false; } return true; }
 
-    // take(p): off the timetable. From now on whoever called moves them (p.x, z, yaw, go and p.ctl.anim), until give back(p): on
+    // take(p): off the timetable. From now on whoever called moves them (p.x, z, yaw, go and p.ctl.anim; p.ctl.face to have them turn), until give back(p): on
     // with the round from wherever they are
     function take(p) { if (p.ctl) return p.ctl; hold(p, p.place, -1); p.legs = [{ t0: time, t1: time, t2: Infinity, path: null, len: 0, place: p.place, k: 0 }]; p.leg = p.legs[0]; p.k = 0; p.ox = p.oz = 0; return p.ctl = { anim: null }; }
     function back(p) {
@@ -241,6 +241,9 @@
 
     // a wrong arrest: everyone nearby runs, somewhere out of sight, and then goes on with their day. Not part of the timetable
     var FLEE = 2.9, dark = { x: 0, z: 0 };
+    // ctl.face: which way somebody taken off the timetable is to turn (the collar, a guard's hand on their shoulder). Quickly, half round in
+    // a third of a second, but never from one frame to the next
+    function swing(p, dt) { var d = wrap(p.ctl.face - p.yaw); p.yaw = wrap(p.yaw + clamp(d * (1 - Math.exp(-dt * 16)), -11 * dt, 11 * dt)); if (Math.abs(d) < 0.01) p.ctl.face = null; }
     function panic(x, z, far, but) { c.wild = Math.max(c.wild, 7); people.forEach(function (p) { var dx = p.x - x, dz = p.z - z; if (!p.guard && !p.ctl && !p.gone && p !== but && p.sit < 0.05 && !p.seated && dx * dx + dz * dz < far * far) p.flee = { wait: Math.random() * 0.7, x: x, z: z, pts: null, k: 1, t: 0 }; }); }
     function run(p, dt) {
       var e = p.flee, i, q, best = null, bd = -1, d, dx, dz, w; e.t += dt; if (e.t < e.wait) return;
@@ -333,7 +336,7 @@
       if (c.wild > 0) c.wild -= dt; plan(time); if (dt > 0) { plan(time + 5, 1); floor.warm(0.6); }
       var i, j, p, q, w, x, z, dx, dz, d, r, k, s, live, wx, wz, seat; push.x = push.z = 0;
       for (i = 0; i < people.length; i++) {
-        p = people[i]; if (p.gone) { p.live = false; continue; } if (p.flee && dt > 0) run(p, dt); if (p.ctl) { p.tx = p.x; p.tz = p.z; p.sit = p.lx = p.lz = p.dx = p.dz = 0; p.walk = p.seated = false; p.live = true; continue; }
+        p = people[i]; if (p.gone) { p.live = false; continue; } if (p.flee && dt > 0) run(p, dt); if (p.ctl) { if (typeof p.ctl.face === 'number') swing(p, dt); p.tx = p.x; p.tz = p.z; p.sit = p.lx = p.lz = p.dx = p.dz = 0; p.walk = p.seated = false; p.live = true; continue; }
         w = where(p, time); p.tx = w.x; p.tz = w.z; p.sit = w.sit; p.walk = w.walk; p.want = w.a; p.lx = p.lz = 0;
         if (w.walk) { k = Math.min(1, w.left / 0.8, Math.max(0, p.leg.len - w.left) / 0.8); p.lx = -w.dz * LANE * k; p.lz = w.dx * LANE * k; p.dx = w.dx; p.dz = w.dz; } else p.dx = p.dz = 0;      // keep right
         dx = p.x - me.x; dz = p.z - me.z; live = p.live = p.shown || dx * dx + dz * dz < 200;
@@ -411,7 +414,8 @@
     function act(p, f) {
       var st = p.trip && time < p.trip.held ? 'caught' : p.ctl && p.ctl.anim ? p.ctl.anim : (p.ctl || p.trip) && p.go > 2.42 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
-      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.2, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.6, 2) : 1;
+      if (st === 'reach' && p.guard) st = 'arrest';           // (a guard's hands are never on a picture: that is somebody's collar)
+      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : st === 'arrest' ? 0.16 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.2, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.6, 2) : 1;
     }
     // veil(p, c, me): how much of p to draw. Whoever stands between the camera and the player, or right at the camera, turns see-through; a guard less so
     function veil(p, c, me, y) {

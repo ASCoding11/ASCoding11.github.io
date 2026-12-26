@@ -30,6 +30,7 @@ quaker chewy bars
 pancakes
 clif bar
 meatloaf
+Yogurt with granola
 
 [gem]
 haggis
@@ -320,9 +321,9 @@ Edible cookie dough
 Cookie dough bites
 Ice cream with granola
 Frozen yogurt with granola
-Yogurt with granola
+Yogurt with granola|yoghurt and granola|yogurt and granola
 Greek yogurt with granola
-Granola cup
+Granola cup|granola pot
 Yogurt bowl
 Breakfast bowl
 Granola bowl
@@ -355,7 +356,7 @@ Quaker Chewy Chocolate Chip
 Quaker Chewy S'mores|Quaker Chewy Smores
 Quaker Chewy 25% Less Sugar
 Sunbelt granola bars|Sunbelt
-Kellogg's Nutri-Grain
+Kellogg's Nutri-Grain|nutri grain
 Nutri-Grain bars
 Fiber One bars
 Fiber One Oats and Chocolate
@@ -625,6 +626,9 @@ Healthy breakfast cookies
 Oatmeal energy bars
 Oatmeal fudge
 Oatmeal chocolate fudge bars
+Harvest crunch
+oat clusters|clusters
+oatmeal|oat so simple
 
 [drop]
 hominy porridge

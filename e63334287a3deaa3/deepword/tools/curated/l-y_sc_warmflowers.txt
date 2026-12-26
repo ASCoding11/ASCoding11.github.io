@@ -67,7 +67,7 @@ Red begonia
 Yellow dahlia
 Orange dahlia
 Red amaryllis
-Red anemone
+Red anemone|anemone
 Poppy anemone
 Red ranunculus
 Persian buttercup
@@ -325,7 +325,7 @@ Red passionflower
 Red jade vine
 Coral pea
 Red sweet pea
-Red lupin
+Red lupin|lupin|lupine
 Yellow broom
 Scotch broom
 Spanish broom
@@ -357,7 +357,7 @@ Red maple flower
 Pomegranate flower
 Red camellia japonica
 Yellow rhododendron
-Red rhododendron
+Red rhododendron|rhododendron
 Flame azalea
 Exbury azalea
 Mollis azalea
@@ -394,7 +394,7 @@ Maltese cross
 Jerusalem cross
 Sweet William
 Red dianthus
-Red verbena
+Red verbena|verbena
 Lantana camara
 Red lantana
 Yellow lantana
@@ -812,3 +812,5 @@ Happy Returns daylily
 Ruby Spider daylily
 Primal Scream daylily
 Red Volunteer daylily
+California poppy|Californian poppy
+canola flower|rapeseed

@@ -15,6 +15,8 @@
 <script src="/e63334287a3deaa3/stats.js" data-game="fairwild" data-board-in="#title .tw" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="fairwild" data-name="Golf Tour" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names for online matches -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Golf Tour's Spanish words -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- the site's owners play with every upgrade maxed (see captainMax) -->
 <style>
 /* Golf Tour. A full-screen WebGL view (#view) with the HUD around the edges: the hole card top left, wind and the
@@ -314,12 +316,12 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 
 <div id="hud" hidden>
   <div id="hinfo" class="plate">
-    <div class="h1"><span id="hNum">Hole 1</span><small id="hPar">Par 4 · 365 m</small></div>
-    <div class="h2"><span id="hStroke">Shot 1</span><span id="hTotal" class="tp">E</span><span id="hPin">To pin 352 m</span></div>
-    <div class="h3"><span id="hLie">Tee</span><span id="hElev"></span></div>
+    <div class="h1"><span id="hNum" data-noi18n>Hole 1</span><small id="hPar" data-noi18n>Par 4 · 365 m</small></div>
+    <div class="h2"><span id="hStroke" data-noi18n>Shot 1</span><span id="hTotal" data-noi18n class="tp">E</span><span id="hPin" data-noi18n>To pin 352 m</span></div>
+    <div class="h3"><span id="hLie" data-noi18n>Tee</span><span id="hElev" data-noi18n></span></div>
   </div>
   <div id="lb" class="plate" hidden></div>
-  <div id="shotinfo" class="plate"></div>
+  <div id="shotinfo" data-noi18n class="plate"></div>
   <div id="tr">
     <div id="tools">
       <button class="ib pe" id="bView" aria-label="Look at the target (T)" title="Look at the target (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -331,24 +333,24 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
     <canvas id="mini" class="pe" width="300" height="440" aria-label="Hole map. Tap to aim there."></canvas>
     <button class="ib pe" id="bDrop" aria-label="Take a drop: your ball is unplayable (U)" title="Unplayable lie (U)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 12v6M9 15.5l3 3 3-3M4 21h16"/></svg><span id="bDropT">Drop</span></button>
   </div>
-  <div id="banner"><b id="bnT"></b><span id="bnS"></span></div>
-  <div id="toast"></div>
-  <div id="fly" hidden><b id="flyT"></b><span id="flyS"></span><em id="flyE">Click, tap or press Space to skip</em></div>
+  <div id="banner"><b id="bnT" data-noi18n></b><span id="bnS" data-noi18n></span></div>
+  <div id="toast" data-noi18n></div>
+  <div id="fly" hidden><b id="flyT" data-noi18n></b><span id="flyS" data-noi18n></span><em id="flyE">Click, tap or press Space to skip</em></div>
   <div id="bottom">
     <div id="clubbox" class="plate pe">
       <button class="cb" id="cPrev" aria-label="Previous club (Q)">‹</button>
-      <div class="cn"><b id="cName">Driver</b><span id="cDist">230 m</span></div>
+      <div class="cn"><b id="cName">Driver</b><span id="cDist" data-noi18n>230 m</span></div>
       <button class="cb" id="cNext" aria-label="Next club (E)">›</button>
     </div>
     <div id="meterWrap">
       <button id="caddie" class="plate pe" title="Line the shot up the way your caddie says (V)" hidden></button>
-      <div id="readout"></div>
+      <div id="readout" data-noi18n></div>
       <div id="meter" aria-hidden="true"><div id="mFill"></div><div id="mZone"></div><div id="mHund"></div><div id="mZero"></div><div id="mTip"></div><div id="mSet"></div><div id="mMark"></div></div>
-      <div id="hint">Space or click to start the swing · A/D aim · Q/E club · W/S spin</div>
+      <div id="hint" data-noi18n>Space or click to start the swing · A/D aim · Q/E club · W/S spin</div>
     </div>
     <div id="spinbox" class="plate pe" title="Where you strike the ball: top for less spin and more roll, bottom for more backspin, sides to curve it"><div id="spinBall" aria-label="Spin"><i id="spinDot"></i></div><small>Spin</small></div>
     <div id="aimbox" class="pe"><button class="ab" id="aL" aria-label="Aim left">◀</button><button class="ab" id="aR" aria-label="Aim right">▶</button></div>
-    <button id="swingBtn" class="pe" aria-label="Swing">SWING</button>
+    <button id="swingBtn" data-noi18n class="pe" aria-label="Swing">SWING</button>
   </div>
 </div>
 
@@ -393,9 +395,11 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
     <div id="upStats"></div>
     <div class="lbl">Your clubs</div>
     <div id="upClubs"></div>
-    <div class="lbl">Get more XP</div>
-    <div class="packs" id="upPacks"></div>
-    <p class="sub" id="packNote">Buying XP isn't switched on yet. For now, every point comes from playing.</p>
+    <div id="packBox" hidden>
+      <div class="lbl">Get more XP</div>
+      <div class="packs" id="upPacks"></div>
+      <p class="sub" id="packNote">Buying XP isn't switched on yet. For now, every point comes from playing.</p>
+    </div>
     <div class="row"><button class="btn pri" id="shopDone">Done</button></div>
   </div>
 </div>
@@ -414,7 +418,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
     </div>
     <div id="onLobby" hidden>
       <div class="lbl">Invite friends</div>
-      <div class="invite"><code id="inviteLink"></code><button class="btn" id="copyInvite">Copy</button></div>
+      <div class="invite"><code id="inviteLink" data-noi18n></code><button class="btn" id="copyInvite">Copy</button></div>
       <div class="lbl">In this room</div>
       <div class="plist" id="plist"></div>
       <div id="hostSet">
@@ -615,6 +619,22 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH) document.body.classList.add('touch');
 if (TOUCH) document.getElementById('flyE').textContent = 'Tap to skip';
 const $ = (id) => document.getElementById(id);
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
+// Spanish: lang.js translates fixed text by itself. Text put together here is translated only as it is shown (never what
+// is saved, sent or compared); say() writes it and writes it again when the language changes.
+const say = (el, fn, html) => { if (typeof el === 'string') el = $(el); el.setAttribute('data-say', ''); (el._say = () => { el[html ? 'innerHTML' : 'textContent'] = fn(); })(); };
+const ES = () => !!window.BackRoomLang && BackRoomLang.get() === 'es';
+const ordShow = (n) => ES() ? n + '.º' : ordinal(n);
+const LTpts = (n) => LT(n === 1 ? '{n} point' : '{n} points', { n });
+const LTstrokes = (n) => LT(n === 1 ? '{n} stroke' : '{n} strokes', { n });
+const LTmode = (m, c) => m === '18' ? LT('18 holes') : m === 'f9' ? LT('Front nine') : m === 'b9' ? LT('Back nine') : LT('Quick 3 (holes {list})', { list: c.quick.join(', ') });
+function LTmatch(s) { // matchTxt() stays English, because the code trims and compares it
+  if (!ES()) return s;
+  let m;
+  if ((m = /^(won |lost )?at the (\d+)\w\w$/.exec(s))) return LT(m[1] === 'won ' ? 'won at the {n}th' : m[1] ? 'lost at the {n}th' : 'at the {n}th', { n: m[2] });
+  if ((m = /^(\d+) (up|down)(, dormie)?$/.exec(s))) return `${m[1]} ${m[2] === 'up' ? LT('up') : LT('down')}${m[3] ? LT(', dormie') : ''}`;
+  return LT(s);
+}
 
 // ---------- helpers ----------
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -3548,7 +3568,7 @@ function paintSign(H, c) {
   x.strokeStyle = '#000'; x.globalAlpha = 0.09; for (let i = 0; i < 70; i++) { const y = R() * T; x.lineWidth = 0.6 + R() * 1.6; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(170, y + (R() - 0.5) * 9, 340, y + (R() - 0.5) * 9, W, y + (R() - 0.5) * 7); x.stroke(); } x.globalAlpha = 1;
   x.strokeStyle = c.ink; x.fillStyle = c.ink; x.lineWidth = 5; x.strokeRect(12.5, 12.5, W - 25, T - 25); x.lineWidth = 1.5; x.strokeRect(21, 21, W - 42, T - 42);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.font = '700 27px ' + sans; x.fillText('H O L E', 112, 66); x.font = '800 168px ' + serif; x.fillText(String(H.num), 112, 216);
+  x.font = '700 27px ' + sans; x.fillText(LT('H O L E'), 112, 66); x.font = '800 168px ' + serif; x.fillText(String(H.num), 112, 216);
   x.fillRect(205, 42, 2.5, 196); x.fillRect(372, 42, 2.5, 196);
   x.font = '700 27px ' + sans; x.fillText('P A R', 290, 66); x.font = '800 100px ' + serif; x.fillText(String(H.par), 290, 160); x.font = '700 40px ' + sans; x.fillText(fmtD(H.len), 290, 222);
   x.fillRect(36, 250, W - 72, 2); x.font = '600 25px ' + sans; x.fillText(H.course.name.toUpperCase().split('').join('\u200a'), W / 2, 286);
@@ -4548,7 +4568,7 @@ function wardUI() {
   const set = (k, v) => { if (WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' }); delete WARD.id; delete WARD.n; WARD[k] = v; if (GolfLooks.plain) GolfLooks.plain(); wardUI(); dressGolfer(); };
   seg($('wHat'), WARD_HATS, o.hat, (v) => set('hat', v));
   seg($('wTop'), WARD_TOPS, o.top, (v) => set('top', v));
-  const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
+  const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); say(b, () => { const t = n === 'Green' && ES() ? 'Verde' : n; b.title = t; b.setAttribute('aria-label', t); }); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
   sw($('wHatC'), 'hatC', o.hatC); $('wHatC').hidden = o.hat === 'none';
   sw($('wTopC'), 'topC', o.topC); $('wTopC').hidden = o.top === 'polo';
   sw($('wShirt'), 'shirt', o.shirt); $('wShirtL').textContent = o.top === 'polo' ? 'Polo' : 'Shirt underneath';
@@ -4839,7 +4859,7 @@ function shotResult() {
   }
   GS.ball.y = H.h(GS.ball.x, GS.ball.z) + BR;
   if (s.plug && !pen) { GS.plugLie = true; msg = 'Plugged in the sand'; }
-  if (!c.putter) showShotInfo(`${c.name}: carry ${fmtD(carry)} · total ${fmtD(total)}${pen ? '' : ' · ' + lieName(H.surf(GS.ball.x, GS.ball.z))}${GS.strikeTxt ? ' · ' + GS.strikeTxt : ''}`);
+  if (!c.putter) showShotInfo(LT('{club}: carry {c} · total {t}', { club: LT(c.name), c: fmtD(carry), t: fmtD(total) }) + (pen ? '' : ' · ' + LT(lieName(H.surf(GS.ball.x, GS.ball.z)))) + (GS.strikeTxt ? ' · ' + LT(GS.strikeTxt) : ''));
   if (pen) { toast(pen); sfx('bad'); }
   else if (msg) toast(msg);
   if (GS.strokes >= maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
@@ -4852,13 +4872,13 @@ function nextShot() {
   const r = GS.round;
   if (given()) {
     if (++GS.strokes > maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
-    r.gim = 1; toast(r.fmt === 'match' ? `${fmtShort(distPin())}: that's good, putt conceded` : `${fmtShort(distPin())}: given. One putt added`);
+    r.gim = 1; toast(LT(r.fmt === 'match' ? "{d}: that's good, putt conceded" : '{d}: given. One putt added', { d: fmtShort(distPin()) }));
     return holeOut(false, true);
   }
   if (r.local) return lpTurn();
   if (r.opp) {
     oppPlays();
-    if (r.opp.k === r.opp.h && GS.strokes + 1 > r.opp.h) { toast(`${shortName(r.opp.n)} is in for ${r.opp.h}: the hole is lost`); return holeOut(true); }
+    if (r.opp.k === r.opp.h && GS.strokes + 1 > r.opp.h) { toast(LT('{name} is in for {n}: the hole is lost', { name: shortName(r.opp.n), n: r.opp.h })); return holeOut(true); }
   }
   prepareShot();
 }
@@ -4893,7 +4913,7 @@ function dropLine(p, sand) { // back on the line: the first good lie in the next
 function nearTrunk(x, z) { const L = H.tgrid && H.tgrid.get(Math.floor(x / 10) * 100003 + Math.floor(z / 10)); return !!L && L.some((i) => { const t = H.trees[i], c = TREE_COL[t.type]; return Math.hypot(t.x - x, t.z - z) < ((c.tr || c.cr || 0) * t.sc) + 0.8; }); }
 function reliefList(kind, spot) {
   const r = GS.round, prev = r.prev || { x: 0, z: 0 }, sand = kind === 'lie' && GS.lie === S_SAND, out = [];
-  const where = (p) => `${lieName(H.surf(p.x, p.z))} · ${fmtShort(Math.hypot(GS.pin.x - p.x, GS.pin.z - p.z))} to the pin`;
+  const where = (p) => LT('{lie} · {d} to the pin', { lie: LT(lieName(H.surf(p.x, p.z))), d: fmtShort(Math.hypot(GS.pin.x - p.x, GS.pin.z - p.z)) });
   const side = kind === 'water' ? { x: GS.ball.x, z: GS.ball.z } : dropSide(spot, sand), line = dropLine(spot, sand), far = sand && dropLine(spot, false), pen = kind === 'water' ? 0 : 1;
   if (side) out.push([kind === 'water' ? 'Drop beside the water' : 'Drop within two club-lengths', where(side), side, pen]);
   if (line && Math.hypot(line.x - spot.x, line.z - spot.z) > 3) out.push([`Drop ${fmtShort(Math.hypot(line.x - spot.x, line.z - spot.z))} back on the line`, where(line), line, pen]);
@@ -4906,7 +4926,7 @@ function openRelief(kind, spot) {
   const r = GS.round, m = r.fmt === 'match', L = GS.lie === S_GREEN && kind === 'lie' ? [] : reliefList(kind, spot || GS.ball), box = $('rlList'); box.innerHTML = '';
   $('rlT').textContent = kind === 'water' ? 'In the water' : L.length ? 'Unplayable lie' : 'Concede';
   $('rlS').textContent = kind === 'water' ? 'One penalty stroke. Where do you want to play from?' : L.length ? 'Any ball but one in the water can be called unplayable, for one penalty stroke.' : 'Give the hole and go to the next.';
-  const add = (t, s, fn, pri) => { const b = document.createElement('button'); b.className = 'btn' + (pri ? ' pri' : ''); b.innerHTML = `<span>${esc(t)}</span><small>${esc(s)}</small>`; b.onclick = () => { GS.paused = false; showScreen(null); fn(); }; box.appendChild(b); };
+  const add = (t, s, fn, pri) => { const b = document.createElement('button'); b.className = 'btn' + (pri ? ' pri' : ''); b.innerHTML = `<span>${esc(LT(t))}</span><small>${esc(LT(s))}</small>`; b.onclick = () => { GS.paused = false; showScreen(null); fn(); }; box.appendChild(b); };
   L.forEach(([t, s, p, pen], i) => add(t, s, () => {
     GS.strokes += pen; GS.plugLie = false; GS.ball.x = p.x; GS.ball.z = p.z; snapCam = true;
     if (GS.strokes >= maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
@@ -4978,12 +4998,12 @@ function caddieDone() {
   let t;
   if (CAD.far) {
     const q = CAD.best; if (!q) return;
-    t = { club: q.club, p: 1, yaw: q.yaw, plays: `leaves ${fmtD(q.left)}`, side: side(q.yaw) };
+    t = { club: q.club, p: 1, yaw: q.yaw, plays: () => LT('leaves {d}', { d: fmtD(q.left) }), side: side(q.yaw) };
   } else {
     // the same shot in still air shows what the wind is worth; uphill plays about a metre longer for every metre of climb
     const calm = lookAhead(CAD.club, CAD.yaw, CAD.p, true), up = GS.pin.y - b.y, R0 = (calm.end.x - b.x) * Math.sin(CAD.toPin) + (calm.end.z - b.z) * Math.cos(CAD.toPin), wind = clamp(R0 - (CAD.dp - CAD.err), -90, 90), W = Math.round(wind), U = Math.round(up), sg = (n) => (n > 0 ? '+' : '−') + fmtD(Math.abs(n)).replace(/ .*/, ''), bits = [];
-    if (Math.abs(W) >= 2) bits.push(`wind ${sg(W)}`); if (Math.abs(U) >= 2) bits.push(`${U > 0 ? 'uphill' : 'downhill'} ${sg(U)}`);
-    t = { club: CAD.club, p: CAD.p, yaw: CAD.yaw, plays: CAD.dp < 30 || !bits.length ? '' : `plays ${fmtD(CAD.dp + W + U)} (${bits.join(', ')})`, side: side(CAD.yaw), short: CAD.err > CAD.dp * 0.05 ? CAD.err : 0 };
+    if (Math.abs(W) >= 2) bits.push(['wind {x}', sg(W)]); if (Math.abs(U) >= 2) bits.push([U > 0 ? 'uphill {x}' : 'downhill {x}', sg(U)]);
+    t = { club: CAD.club, p: CAD.p, yaw: CAD.yaw, plays: CAD.dp < 30 || !bits.length ? null : ((d) => () => LT('plays {d} ({bits})', { d, bits: bits.map(([k, x]) => LT(k, { x })).join(', ') }))(fmtD(CAD.dp + W + U)), side: side(CAD.yaw), short: CAD.err > CAD.dp * 0.05 ? CAD.err : 0 };
   }
   CAD.tip = t;
   if (!CAD.fixed && !GS.touched) { GS.club = t.club; if (CADDIE() === 'full') GS.yaw = t.yaw; placeGolfer(); hud(); }
@@ -4992,9 +5012,9 @@ function caddieDone() {
 }
 function caddieLine() {
   const el = $('caddie'), t = CAD.tip; el.hidden = !t || (GS.mode !== 'aim' && GS.mode !== 'swing'); if (el.hidden) return;
-  if (t.putt) { el.innerHTML = t.putt + (READ() !== 'grid' && !linedUp() ? ` <u>Line it up <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>` : ''); return; }
-  const c = CLUBS[t.club], a = Math.abs(t.side), aim = a < Math.max(0.8, CAD.dp * 0.004) ? '' : `${linedUp() ? 'lined up' : 'aim'} ${fmtShort(a)} ${t.side > 0 ? 'left' : 'right'}${CAD.far ? '' : ' of the pin'}`;
-  el.innerHTML = `<b>${c.name}${t.p >= 0.985 ? ', full swing' : ` at ${Math.round(t.p * 100)}%`}</b>${['', t.plays, t.short ? `${fmtD(t.short)} short` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ` <u>Line it up <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>`);
+  if (t.putt) { el.innerHTML = t.putt() + (READ() !== 'grid' && !linedUp() ? ` <u>${LT('Line it up')} <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>` : ''); return; }
+  const c = CLUBS[t.club], a = Math.abs(t.side), aim = a < Math.max(0.8, CAD.dp * 0.004) ? '' : LT((linedUp() ? 'lined up' : 'aim') + ' {d} ' + (t.side > 0 ? 'left' : 'right') + (CAD.far ? '' : ' of the pin'), { d: fmtShort(a) });
+  el.innerHTML = `<b>${LT(c.name)}${t.p >= 0.985 ? LT(', full swing') : LT(' at {n}%', { n: Math.round(t.p * 100) })}</b>${['', t.plays ? t.plays() : '', t.short ? `${fmtD(t.short)} ${LT('short')}` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ` <u>${LT('Line it up')} <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>`);
 }
 const linedUp = () => { const t = CAD.tip; return !t || (GS.club === t.club && Math.abs(Math.sin(GS.yaw - t.yaw)) < 0.004 && (t.rng == null || t.rng === GS.putt)); };
 function caddieTake() { // do as the caddie says
@@ -5040,10 +5060,10 @@ function puttRead() {
   }
   const rngI = Dm <= PUTT_RANGES[0] * 0.96 ? 0 : Dm <= PUTT_RANGES[1] * 0.96 ? 1 : 2, off = Math.sin(yaw - to) * d, a = Math.abs(off), up = (GS.pin.y - GS.ball.y) / Math.max(d, 1);
   const slope = up > 0.006 ? 'Uphill' : up < -0.006 ? 'Downhill' : 'Level', brk = a < 0.03 ? 'straight' : `breaks ${off > 0 ? 'right' : 'left'}`;
-  const len = (m) => SET.units === 'yd' ? Math.round(m * 39.37) + ' in' : Math.round(m * 100) + ' cm';
+  const len = (m) => SET.units === 'yd' ? Math.round(m * 39.37) + ' ' + LT('in') : Math.round(m * 100) + ' cm';
   CAD.dp = d; CAD.far = 0;
   if (!GS.rng) GS.putt = rngI;
-  CAD.tip = { club: PUTTER, yaw, rng: rngI, D: Dm, ok, putt: rd === 'grid' ? `<b>${slope}</b>, ${brk}` : `<b>${slope}, ${brk}</b> · ${a < 0.03 ? 'aim at the hole' : `aim ${len(a)} ${off > 0 ? 'left' : 'right'} of the hole`} · pace for ${fmtShort(Dm)}` };
+  CAD.tip = { club: PUTTER, yaw, rng: rngI, D: Dm, ok, putt: () => rd === 'grid' ? `<b>${LT(slope)}</b>, ${LT(brk)}` : `<b>${LT(slope)}, ${LT(brk)}</b> · ${a < 0.03 ? LT('aim at the hole') : LT(off > 0 ? 'aim {d} left of the hole' : 'aim {d} right of the hole', { d: len(a) })} · ${LT('pace for {d}', { d: fmtShort(Dm) })}` };
   if (rd === 'line' && !GS.aimed && CADDIE() !== 'off') { GS.yaw = yaw; placeGolfer(); }
   hud(); caddieLine();
 }
@@ -5295,8 +5315,8 @@ function startHole(fresh) {
 function startFlyover() {
   GS.mode = 'fly'; GS.flyT = 0; GS.flyDur = clamp(H.len / 85, 3.6, 6.8) * (REDUCED ? 0.6 : 1);
   $('fly').hidden = false;
-  $('flyT').textContent = `Hole ${H.num}`;
-  $('flyS').textContent = `Par ${H.par} · ${fmtD(H.len)} · ${COURSE.name}`;
+  $('flyT').textContent = LT('Hole {n}', { n: H.num });
+  $('flyS').textContent = `${LT('Par {n}', { n: H.par })} · ${fmtD(H.len)} · ${COURSE.name}`;
   ring.visible = ringDot.visible = false;
 }
 function endFlyover() { $('fly').hidden = true; GS.mode = 'aim'; ring.visible = ringDot.visible = true; snapCam = true; if (GS.round && GS.round.local) lpAnnounce(); }
@@ -5309,15 +5329,15 @@ function holeOut(pickedUp, conceded) {
   r.scores[r.i] = GS.strokes;
   GS.mode = 'done'; GS.holeDone = 3.2;
   let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = '';
-  if (r.fmt === 'sf') { const p = sfPts(GS.strokes, H.par); line = `${plural(p, 'point')} · ${sfTotal(r)} for the round`; if (pickedUp) term = 'No points: picked up'; }
+  if (r.fmt === 'sf') { const p = sfPts(GS.strokes, H.par); line = LTpts(p) + ' · ' + LT('{n} for the round', { n: sfTotal(r) }); if (pickedUp) term = 'No points: picked up'; }
   if (o) {
     o.sc[r.i] = o.h; o.k = o.h; const w = Math.sign(o.h - GS.strokes); r.mr.push(w); if (w) o.hon = w < 0 ? 1 : 0;
     const m = matchState(r); if (m.over && !roundOver({ holes: r.holes, i: r.i + 1 })) r.fin = 1;
-    term = w > 0 ? 'Hole won' : w < 0 ? 'Hole lost' : 'Hole halved'; line = `${GS.strokes} to ${o.h} · ` + (m.over ? (m.up ? `You ${m.up > 0 ? 'win' : 'lose'}, ${matchTxt(r).replace(/^(won|lost) /, '')}` : 'The match is halved') : matchTxt(r));
+    term = w > 0 ? 'Hole won' : w < 0 ? 'Hole lost' : 'Hole halved'; line = `${GS.strokes} ${LT('to')} ${o.h}` + ' · ' + (m.over ? (m.up ? LT(m.up > 0 ? 'You win, {r}' : 'You lose, {r}', { r: LTmatch(matchTxt(r).replace(/^(won|lost) /, '')) }) : LT('The match is halved')) : LTmatch(matchTxt(r)));
   }
   const hx = addXp(holeXp(GS.strokes, H.par, pickedUp)); r.xp = (r.xp || 0) + hx;
   if (r.po) line = playoffHole();
-  banner(term, (line || `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round`) + (hx ? ' · +' + hx + ' XP' : ''));
+  banner(term, (line || LTstrokes(GS.strokes) + ' · ' + LT('{n} for the round', { n: toParStr(totalToPar()) })) + (hx ? ' · +' + hx + ' XP' : ''));
   sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
   if (!pickedUp && !conceded) { ball.visible = false; }
   if (!TEST && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
@@ -5341,8 +5361,8 @@ function finishRound() {
 }
 function showEnd() {
   const r = GS.round, c = COURSE_BY[r.course], e = GS.endInfo;
-  $('endT').textContent = e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? 'A tie at the top' : `${e.local[0].n} wins`) + ` · ${e.strokes} strokes` : `${toParStr(e.tp)} · ${e.strokes} strokes`;
-  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (e.local ? `${e.local.length} players on one device.` : r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
+  say('endT', () => (e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? LT('A tie at the top') : `${e.local[0].n} ${LT('wins')}`) : toParStr(e.tp)) + ' · ' + LTstrokes(e.strokes));
+  say('endS', () => `${c.name}, ${LTmode(r.mode, c).toLowerCase()} ${LT('on')} ${LT(DIFFS[r.diff].n)}. ` + (e.local ? LT('{n} players on one device.', { n: e.local.length }) : r.match ? LT(r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? LT('A new best, beating {s}.', { s: e.prev.s }) : LT('Your first round here, so it is your best so far.')) : e.prev ? LT('Your best here is {s} ({p}).', { s: e.prev.s, p: toParStr(e.prev.tp) }) : '') + LT(' You earned {n} XP.', { n: r.xp || 0 }));
   $('endTables').innerHTML = cardHTML(r);
   $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
   $('endMatch').innerHTML = e.local ? `<table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>${r.fmt === 'sf' ? 'Points' : 'To par'}</th></tr>${e.local.map((p, i) => `<tr${i === 0 ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.tot}</td><td>${r.fmt === 'sf' ? p.pts : toParStr(p.tp)}</td></tr>`).join('')}</table>` : '';
@@ -5357,35 +5377,35 @@ function showEnd() {
   if (!TEST && !r.po && window.BackRoomStats) try { BackRoomStats.add('rounds', 1); } catch (e2) {}
 }
 function showFmtEnd(r, e) {
-  const c = COURSE_BY[r.course], what = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. `, xp = ` You earned ${r.xp || 0} XP.`;
+  const c = COURSE_BY[r.course], what = () => `${c.name}, ${LTmode(r.mode, c).toLowerCase()} ${LT('on')} ${LT(DIFFS[r.diff].n)}. `, xp = () => LT(' You earned {n} XP.', { n: r.xp || 0 });
   if (r.fmt === 'sf') {
-    if (e.local) { const top = e.local.filter((p) => p.pts === e.local[0].pts); $('endT').textContent = top.length > 1 ? `A tie on ${top[0].pts} points` : `${e.local[0].n} wins · ${plural(e.local[0].pts, 'point')}`; }
-    else $('endT').textContent = `${plural(sfTotal(r), 'Stableford point')}`;
-    $('endS').textContent = what + `Two points a hole, ${r.holes.length * 2} here, is level par.` + xp;
+    if (e.local) { const top = e.local.filter((p) => p.pts === e.local[0].pts); say('endT', () => top.length > 1 ? LT('A tie on {n} points', { n: top[0].pts }) : `${e.local[0].n} ${LT('wins')} · ` + LTpts(e.local[0].pts)); }
+    else say('endT', () => LT(sfTotal(r) === 1 ? '{n} Stableford point' : '{n} Stableford points', { n: sfTotal(r) }));
+    say('endS', () => what() + LT('Two points a hole, {n} here, is level par.', { n: r.holes.length * 2 }) + xp());
     return;
   }
   const m = matchState(r), t = matchTxt(r, Math.sign(m.up) || 1).replace(/^won /, '');
-  $('endT').textContent = !m.up ? 'Match halved' : r.opp ? `You ${m.up > 0 ? 'win' : 'lose'} ${m.up < 0 ? t.replace(/^(\d+) up$/, '$1 down') : t}` : `${r.local.ps[m.up > 0 ? 0 : 1].n} wins ${t}`;
-  $('endS').textContent = what + (r.opp ? `Match play against ${r.opp.n} (${FIELDS[r.opp.lv].one.toLowerCase()}).` : 'Match play.') + xp + (e.prize ? ` ${e.prize} of it was for winning.` : '');
+  say('endT', () => !m.up ? LT('Match halved') : r.opp ? LT(m.up > 0 ? 'You win {r}' : 'You lose {r}', { r: LTmatch(m.up < 0 ? t.replace(/^(\d+) up$/, '$1 down') : t) }) : `${r.local.ps[m.up > 0 ? 0 : 1].n} ${LT('wins')} ${LTmatch(t)}`);
+  say('endS', () => what() + (r.opp ? LT('Match play against {name} ({kind}).', { name: r.opp.n, kind: LT(FIELDS[r.opp.lv].one).toLowerCase() }) : LT('Match play.')) + xp() + (e.prize ? LT(' {n} of it was for winning.', { n: e.prize }) : ''));
   $('endMatch').innerHTML = '';
   $('endExtra').hidden = !!m.up; $('endExtra').textContent = 'Play extra holes';
 }
 function showTourEnd(r, e) {
-  const T = r.tour, c = COURSE_BY[r.course], rows = tourRows(r), me = rows.find((q) => q.me), rd = e.tp, P = r.po ? '' : `Round ${T.me.length}: ${e.strokes} (${toParStr(rd)}). `;
-  const place = `${me.pos.replace('T', 'tied ')}`.replace(/\d+/, (d) => ordinal(+d));
+  const T = r.tour, c = COURSE_BY[r.course], rows = tourRows(r), me = rows.find((q) => q.me), rd = e.tp, P = () => r.po ? '' : LT('Round {r}: {s} ({p}). ', { r: T.me.length, s: e.strokes, p: toParStr(rd) });
+  const place = () => `${me.pos.replace('T', LT('tied '))}`.replace(/\d+/, (d) => ordShow(+d));
   $('endAgain').textContent = 'New tournament';
   if (T.win != null) {
     const w = T.win === -1 ? null : T.f[T.win];
-    $('endT').textContent = T.out ? 'Missed the cut' : !w ? 'You win the tournament!' : `You finished ${place}`;
-    $('endS').textContent = `${c.name}, ${T.rounds === 1 ? 'one round' : T.rounds + ' rounds'} against a ${FIELDS[T.lv].n.toLowerCase()} field. ${P}` + (T.out ? `The cut fell at ${toParStr(T.cutAt)}. ` : '') + (w ? `${w.n} won at ${toParStr(rows[0].tp)}${T.wonPo ? ' in a play-off' : ''}. ` : T.wonPo ? 'Won in a play-off. ' : '') + (e.prize ? `Prize: ${e.prize} XP. ` : '') + `You earned ${r.xp || 0} XP in all.`;
+    say('endT', () => T.out ? LT('Missed the cut') : !w ? LT('You win the tournament!') : LT('You finished {place}', { place: place() }));
+    say('endS', () => LT('{c}, {n} against a {f} field. ', { c: c.name, n: T.rounds === 1 ? LT('one round') : LT('{n} rounds', { n: T.rounds }), f: LT(FIELDS[T.lv].n).toLowerCase() }) + P() + (T.out ? LT('The cut fell at {p}. ', { p: toParStr(T.cutAt) }) : '') + (w ? LT(T.wonPo ? '{name} won at {p} in a play-off. ' : '{name} won at {p}. ', { name: w.n, p: toParStr(rows[0].tp) }) : T.wonPo ? LT('Won in a play-off. ') : '') + (e.prize ? LT('Prize: {n} XP. ', { n: e.prize }) : '') + LT('You earned {n} XP in all.', { n: r.xp || 0 }));
     if (!TEST || QS.get('save')) store.set('round', null);
   } else if (e.po) {
-    $('endT').textContent = 'Tied for first';
-    $('endS').textContent = `${P}You${e.po.map((j, i) => (i === e.po.length - 1 ? ' and ' : ', ') + T.f[j].n).join('')} are level at ${toParStr(me.tp)}. Sudden death: play the last hole again until somebody wins it.`;
+    say('endT', () => LT('Tied for first'));
+    say('endS', () => P() + LT('You{others} are level at {p}. Sudden death: play the last hole again until somebody wins it.', { others: e.po.map((j, i) => (i === e.po.length - 1 ? LT(' and ') : ', ') + T.f[j].n).join(''), p: toParStr(me.tp) }));
     $('endAgain').textContent = 'Play-off';
   } else {
-    $('endT').textContent = `Round ${T.rd} of ${T.rounds} done · ${place}`;
-    $('endS').textContent = `${P}You are ${toParStr(me.tp)}, ${me.p === 1 ? 'in the lead' : `${me.tp - rows[0].tp} behind ${rows[0].n}`}. ` + (T.rd === 2 && T.rounds === 4 ? `You made the cut (${toParStr(T.cutAt)}). ` : '') + 'Everything is saved, so you can come back for the next round.';
+    say('endT', () => LT('Round {r} of {n} done · {place}', { r: T.rd, n: T.rounds, place: place() }));
+    say('endS', () => P() + LT('You are {p}, {where}. ', { p: toParStr(me.tp), where: me.p === 1 ? LT('in the lead') : LT('{n} behind {name}', { n: me.tp - rows[0].tp, name: rows[0].n }) }) + (T.rd === 2 && T.rounds === 4 ? LT('You made the cut ({p}). ', { p: toParStr(T.cutAt) }) : '') + LT('Everything is saved, so you can come back for the next round.'));
     $('endAgain').textContent = `Start round ${T.rd + 1}`;
   }
   $('endMatch').innerHTML = tourTable(r, 20);
@@ -5484,7 +5504,7 @@ function oppPlays() {
   if (!o.k) o.k = 1;
   while (o.k < o.h && o.st[o.k - 1][0] > distPin()) o.k++;
 }
-const oppTxt = () => { const o = GS.round.opp; if (!o || !o.st) return ''; if (!o.k) return 'on the tee'; const q = o.st[o.k - 1]; return q[0] ? `${plural(o.k, 'shot')}, ${q[1]}, ${fmtShort(q[0])}` : `in for ${o.h}`; };
+const oppTxt = () => { const o = GS.round.opp; if (!o || !o.st) return ''; if (!o.k) return 'on the tee'; const q = o.st[o.k - 1]; return q[0] ? `${LT(o.k === 1 ? '{n} shot' : '{n} shots', { n: o.k })}, ${LT(q[1])}, ${fmtShort(q[0])}` : LT('in for {n}', { n: o.h }); };
 // Tournaments. GS.round.tour = { v, lv (field), rounds, rd (rounds finished), n / par (holes in a round and their par), f: [{ n name, a standard, r: ['454…', …] (a
 // digit a hole, one string a round), out }], me: [[your scores], …], out, cutAt }. The field's cards for a round are drawn
 // when the round starts (from the round's winds, so a windy day is hard for everyone) and shown hole by hole, each golfer
@@ -5540,10 +5560,10 @@ function playoffHole() {
   const r = GS.round, T = r.tour, c = COURSE_BY[r.course], i = r.scores.length - 1, h = holesOf(r)[i], R = rng((r.started & 0xffffff) + i * 733 + 1), mine = r.scores[i];
   const sc = r.po.ids.map((j) => [j, cpuHole(R, T.f[j].a, h.par, h.len, h.wind, 0)]), low = Math.min(mine, ...sc.map((q) => q[1])), left = sc.filter((q) => q[1] === low).map((q) => q[0]);
   r.po.last = sc.map((q) => `${shortName(T.f[q[0]].n)} ${q[1]}`).join(', ');
-  if (mine > low) { T.win = left.length === 1 ? left[0] : left[Math.floor(R() * left.length)]; T.wonPo = 1; return `${r.po.last}. You're out of the play-off`; }
-  if (!left.length) { T.win = -1; T.wonPo = 1; return `${r.po.last}. You win the play-off!`; }
+  if (mine > low) { T.win = left.length === 1 ? left[0] : left[Math.floor(R() * left.length)]; T.wonPo = 1; return `${r.po.last}. ${LT("You're out of the play-off")}`; }
+  if (!left.length) { T.win = -1; T.wonPo = 1; return `${r.po.last}. ${LT('You win the play-off!')}`; }
   r.po.ids = left; r.holes.push(r.holes[i]); r.winds.push(r.winds[i]); r.pins.push((r.pins[i] + 1) % 4);
-  return `${r.po.last}. On to another hole`;
+  return `${r.po.last}. ${LT('On to another hole')}`;
 }
 const TOUR_XP = (p) => p === 1 ? 120 : p <= 3 ? 70 : p <= 10 ? 35 : p <= 20 ? 15 : 0;
 function tourDone(r) {
@@ -5557,7 +5577,7 @@ function tourTable(r, max) {
   const show = rows.filter((q, i) => i < max || q.me);
   const cutRow = T.rounds === 4 && T.rd < 2 && !over ? rows[CUT_TOP - 1] : null, nr = Math.max(...rows.map((q) => q.rs.length));
   return `<table class="sc stand"><tr><th>#</th><th>Player</th><th>To par</th>${live ? '<th>Thru</th>' : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<th>R${i + 1}</th>`).join('')}</tr>` +
-    show.map((q) => `<tr class="${q.me ? 'tot' : ''}${q.out ? ' cut' : ''}${q === cutRow ? ' line' : ''}"><td>${q.pos}</td><td>${esc(q.n)}</td><td>${toParStr(q.tp)}</td>${live ? `<td>${q.thru >= n ? 'F' : q.thru || '–'}</td>` : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<td>${q.rs[i] || ''}</td>`).join('')}</tr>`).join('') + '</table>' +
+    show.map((q) => `<tr class="${q.me ? 'tot' : ''}${q.out ? ' cut' : ''}${q === cutRow ? ' line' : ''}"><td>${q.pos}</td><td${q.me ? '' : ' data-noi18n'}>${esc(q.n)}</td><td>${toParStr(q.tp)}</td>${live ? `<td>${q.thru >= n ? 'F' : q.thru || '–'}</td>` : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<td>${q.rs[i] || ''}</td>`).join('')}</tr>`).join('') + '</table>' +
     (cutRow ? '<p class="sub">The top 20 and ties go on after round 2.</p>' : '');
 }
 
@@ -5590,7 +5610,7 @@ function lpNext() {
   return best;
 }
 function lpDress() { const L = GS.round.local; dressGolfer(new THREE.Color(L.ps[L.cur].c).getHex()); }
-function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(p.n + ' to play', p.st ? `Shot ${p.st + 1} · ${fmtShort(distPin())} to the pin` : `Hole ${H.num} · tee shot`); hud(); }
+function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(LT('{name} to play', { name: p.n }), p.st ? LT('Shot {n} · {d} to the pin', { n: p.st + 1, d: fmtShort(distPin()) }) : LT('Hole {n} · tee shot', { n: H.num })); hud(); }
 function lpTurn() {
   lpSave();
   const L = GS.round.local, n = lpNext(), was = L.cur;
@@ -5611,7 +5631,7 @@ function lpHoleOut(pickedUp, conceded) {
   const r = GS.round, L = r.local, p = L.ps[L.cur], d = GS.strokes - H.par;
   p.sc[r.i] = GS.strokes; p.done = 1; p.st = GS.strokes; p.b = null;
   GS.mode = 'done'; GS.holeDone = 2.8;
-  let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = r.fmt === 'sf' ? `${plural(sfPts(GS.strokes, H.par), 'point')} · ${sfTotal(r, p.sc)} for the round` : '';
+  let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = r.fmt === 'sf' ? LTpts(sfPts(GS.strokes, H.par)) + ' · ' + LT('{n} for the round', { n: sfTotal(r, p.sc) }) : '';
   if (r.fmt === 'match') {
     // the hole is over as soon as the other player can no longer halve it
     const q = L.ps[1 - L.cur];
@@ -5620,13 +5640,13 @@ function lpHoleOut(pickedUp, conceded) {
     if (q.done) {
       const w = Math.sign(L.ps[1].sc[r.i] - L.ps[0].sc[r.i]); r.mr.push(w);
       const m = matchState(r); if (m.over && r.i + 1 < r.holes.length) r.fin = 1;
-      term = w ? `${L.ps[w > 0 ? 0 : 1].n} wins the hole` : 'Hole halved';
-      line = m.over ? (m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} wins the match, ${matchTxt(r, Math.sign(m.up)).replace(/^won /, '')}` : 'The match is halved') : m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} is ${matchTxt(r, Math.sign(m.up))}` : 'All square';
+      term = w ? LT('{name} wins the hole', { name: L.ps[w > 0 ? 0 : 1].n }) : 'Hole halved';
+      line = m.over ? (m.up ? LT('{name} wins the match, {r}', { name: L.ps[m.up > 0 ? 0 : 1].n, r: LTmatch(matchTxt(r, Math.sign(m.up)).replace(/^won /, '')) }) : LT('The match is halved')) : m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} ${LT('is')} ${LTmatch(matchTxt(r, Math.sign(m.up)))}` : LT('All square');
     } else line = `In for ${GS.strokes}`;
   }
   // XP is the device owner's, so only player 1's holes earn it
   const hx = L.cur === 0 ? addXp(holeXp(GS.strokes, H.par, pickedUp)) : 0; r.xp = (r.xp || 0) + hx;
-  banner(r.fmt === 'match' && L.ps.every((q) => q.done) ? term : `${p.n}: ${term}`, (line || `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round`) + (hx ? ' · +' + hx + ' XP' : ''));
+  banner(r.fmt === 'match' && L.ps.every((q) => q.done) ? term : `${p.n}: ${LT(term)}`, (line || LTstrokes(GS.strokes) + ' · ' + LT('{n} for the round', { n: toParStr(totalToPar()) })) + (hx ? ' · +' + hx + ' XP' : ''));
   sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
   if (!pickedUp && !conceded) ball.visible = false;
   if (!TEST && L.cur === 0 && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
@@ -5782,23 +5802,23 @@ function updateDots(dt) {
 }
 
 // ---------- HUD ----------
-function banner(t, s) { $('bnT').textContent = t; $('bnS').textContent = s || ''; $('bnS').hidden = !s; $('banner').classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => $('banner').classList.remove('show'), 2900); }
-function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 3200); }
+function banner(t, s) { $('bnT').textContent = LT(t); $('bnS').textContent = s ? LT(s) : ''; $('bnS').hidden = !s; $('banner').classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => $('banner').classList.remove('show'), 2900); }
+function toast(t) { $('toast').textContent = LT(t); $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 3200); }
 function showShotInfo(t) { $('shotinfo').textContent = t; $('shotinfo').classList.add('show'); clearTimeout(showShotInfo.t); showShotInfo.t = setTimeout(() => $('shotinfo').classList.remove('show'), 4500); }
 function hud() {
   if (!H || !GS.round) return;
   const r = GS.round, c = clubObj();
-  $('hNum').textContent = `Hole ${H.num}`;
-  $('hPar').textContent = `Par ${H.par} · ${fmtD(H.len)}`;
-  $('hStroke').textContent = (r.local ? r.local.ps[r.local.cur].n + ' · ' : '') + (r.prac ? 'Free play' : GS.mode === 'done' ? `${GS.strokes} strokes` : `Shot ${GS.strokes + 1}`);
-  $('hTotal').textContent = r.prac ? 'Practice' : r.fmt === 'sf' ? plural(sfTotal(r), 'point') : r.fmt === 'match' ? (r.local ? (matchState(r).up ? `${r.local.ps[matchState(r).up > 0 ? 0 : 1].n} ${matchTxt(r, Math.sign(matchState(r).up))}` : 'All square') : matchTxt(r)) : r.po ? 'Play-off' : r.tour ? (() => { const me = tourRows(r).find((q) => q.me); return `${me.pos} · ${toParStr(me.tp)}${r.tour.rounds > 1 && innerWidth > 760 ? ` (today ${toParStr(totalToPar())})` : ''}`; })() : 'Round ' + toParStr(totalToPar());
+  $('hNum').textContent = LT('Hole {n}', { n: H.num });
+  $('hPar').textContent = LT('Par {n}', { n: H.par }) + ' · ' + fmtD(H.len);
+  $('hStroke').textContent = (r.local ? r.local.ps[r.local.cur].n + ' · ' : '') + (r.prac ? LT('Free play') : GS.mode === 'done' ? LT('{n} strokes', { n: GS.strokes }) : LT('Shot {n}', { n: GS.strokes + 1 }));
+  $('hTotal').textContent = r.prac ? LT('Practice') : r.fmt === 'sf' ? LTpts(sfTotal(r)) : r.fmt === 'match' ? (r.local ? (matchState(r).up ? `${r.local.ps[matchState(r).up > 0 ? 0 : 1].n} ${LTmatch(matchTxt(r, Math.sign(matchState(r).up)))}` : LT('All square')) : LTmatch(matchTxt(r))) : r.po ? LT('Play-off') : r.tour ? (() => { const me = tourRows(r).find((q) => q.me); return `${me.pos} · ${toParStr(me.tp)}${r.tour.rounds > 1 && innerWidth > 760 ? ' ' + LT('(today {n})', { n: toParStr(totalToPar()) }) : ''}`; })() : LT('Round {n}', { n: toParStr(totalToPar()) });
   const dp = distPin();
-  $('hPin').textContent = 'To pin ' + fmtShort(dp);
-  $('hLie').textContent = 'Lie: ' + (GS.plugLie ? 'Plugged' : lieName(GS.lie));
+  $('hPin').textContent = LT('To pin {d}', { d: fmtShort(dp) });
+  $('hLie').textContent = LT('Lie: {lie}', { lie: LT(GS.plugLie ? 'Plugged' : lieName(GS.lie)) });
   const de = GS.pin.y - GS.ball.y;
-  $('hElev').textContent = Math.abs(de) >= 1 ? ` · Pin ${de > 0 ? '↑' : '↓'} ${fmtShort(Math.abs(de))}` : '';
+  $('hElev').textContent = Math.abs(de) >= 1 ? ` · ${LT('Pin')} ${de > 0 ? '↑' : '↓'} ${fmtShort(Math.abs(de))}` : '';
   $('cName').textContent = c.name;
-  $('cDist').textContent = c.putter ? 'Range ' + fmtShort(PUTT_RANGES[GS.putt]) : fmtD(effCarry(c, GS.lie)) + (liePow(c, GS.lie) < 0.99 ? ' from this lie' : '');
+  $('cDist').textContent = c.putter ? LT('Range {d}', { d: fmtShort(PUTT_RANGES[GS.putt]) }) : fmtD(effCarry(c, GS.lie)) + (liePow(c, GS.lie) < 0.99 ? LT(' from this lie') : '');
   const kmh = GS.wind.s * 3.6;
   $('wSpd').textContent = SET.units === 'yd' ? Math.round(kmh / 1.609) + ' mph' : Math.round(kmh) + ' km/h';
   $('spinbox').style.visibility = c.putter ? 'hidden' : '';
@@ -5824,16 +5844,16 @@ function meterUI() {
   let ro = '';
   const p = GS.ph === 'back' ? GS.p : GS.ph === 'down' ? GS.power : 0;
   if (GS.mode === 'aim' || GS.mode === 'swing') {
-    if (c.putter) ro = GS.ph ? `${Math.round(p * 100)}% · rolls ${fmtShort(p * PUTT_RANGES[GS.putt])} on flat` : `Putt: ${fmtShort(distPin())} to the hole`;
-    else ro = GS.ph ? `${Math.round(p * 100)}% · carries about ${fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6))}` : `Full swing carries ${fmtD(effCarry(c, GS.lie))}`;
+    if (c.putter) ro = GS.ph ? LT('{n}% · rolls {d} on flat', { n: Math.round(p * 100), d: fmtShort(p * PUTT_RANGES[GS.putt]) }) : LT('Putt: {d} to the hole', { d: fmtShort(distPin()) });
+    else ro = GS.ph ? LT('{n}% · carries about {d}', { n: Math.round(p * 100), d: fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6)) }) : LT('Full swing carries {d}', { d: fmtD(effCarry(c, GS.lie)) });
   }
   // the line under the meter names keys, so on a phone this one over it says what to tap at each step
   const how = document.body.classList.contains('touch') && !PAD.on && (GS.mode === 'aim' || GS.mode === 'swing'), step = how && GS.mode === 'swing' && GS.ph;
-  if (how) ro = GS.ph === 'back' ? `${Math.round(p * 100)}% · tap POWER${tp ? ' at the gold mark' : ' to set how hard'}` : GS.ph === 'down' ? `${Math.round(p * 100)}% · tap STRIKE on the white line` : `${c.putter ? 'Putt' : 'Swing'} in 3 taps: start, power, strike`;
+  if (how) ro = GS.ph === 'back' ? LT(tp ? '{n}% · tap POWER at the gold mark' : '{n}% · tap POWER to set how hard', { n: Math.round(p * 100) }) : GS.ph === 'down' ? LT('{n}% · tap STRIKE on the white line', { n: Math.round(p * 100) }) : LT(c.putter ? 'Putt in 3 taps: start, power, strike' : 'Swing in 3 taps: start, power, strike');
   $('readout').textContent = ro; $('readout').classList.toggle('step', !!step);
-  $('hint').textContent = PAD.on && GS.mode === 'aim' ? (c.putter ? `${PAD.name('a')} to putt · left stick aims · D-pad up: putter range · ${PAD.name('x')} line it up` : `${PAD.name('a')} to swing · left stick aims · ${PAD.name('lb')} / ${PAD.name('rb')} club · right stick spin · ${PAD.name('x')} line it up` + (canDrop() ? ` · ${PAD.name('b')} drop` : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? (tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? 'Press as the marker crosses the white line' : GS.mode === 'aim' ? (c.putter ? 'Space or click to putt · A/D aim · R putter range · G grid' : 'Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target' + (canDrop() ? ' · U drop' : '')) : GS.mode === 'flight' ? 'Hold F or press Space to speed up' : '';
+  $('hint').textContent = PAD.on && GS.mode === 'aim' ? (c.putter ? LT('{a} to putt · left stick aims · D-pad up: putter range · {x} line it up', { a: PAD.name('a'), x: PAD.name('x') }) : LT('{a} to swing · left stick aims · {lb} / {rb} club · right stick spin · {x} line it up', { a: PAD.name('a'), lb: PAD.name('lb'), rb: PAD.name('rb'), x: PAD.name('x') }) + (canDrop() ? ' · ' + `${PAD.name('b')} ${LT('drop')}` : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? LT(tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? LT('Press as the marker crosses the white line') : GS.mode === 'aim' ? (c.putter ? LT('Space or click to putt · A/D aim · R putter range · G grid') : LT('Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target') + (canDrop() ? ' · ' + LT('U drop') : '')) : GS.mode === 'flight' ? LT('Hold F or press Space to speed up') : '';
   const sl = GS.mode === 'fly' || GS.mode === 'done' ? 'SKIP' : GS.mode === 'flight' ? 'FASTER' : GS.ph === 'back' ? 'POWER' : GS.ph === 'down' ? 'STRIKE' : clubObj().putter ? 'PUTT' : 'SWING';
-  if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = sl; }
+  if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = LT(sl); }
 }
 function spinUI() { $('spinDot').style.left = (50 + GS.spin.x * 40) + '%'; $('spinDot').style.top = (50 - GS.spin.y * 40) + '%'; }
 function drawMini() {
@@ -5876,7 +5896,7 @@ function cardHTML(r) {
     const extra = [];
     if (r.fmt === 'sf' && !r.local) extra.push(`<tr><td>Points</td>${ch.map(([h, i]) => `<td>${r.scores[i] == null ? '' : sfPts(r.scores[i], c.holes[h - 1][0])}</td>`).join('')}<td>${sfTotal(r, r.scores.map((s, i) => (i >= ch[0][1] && i <= ch[ch.length - 1][1] ? s : null)))}</td></tr>`);
     if (r.opp) extra.push(`<tr class="tot"><td>${esc(shortName(r.opp.n))}</td>${ch.map(([h, i]) => `<td>${cell(r.opp.sc[i], c.holes[h - 1][0])}</td>`).join('')}<td>${ch.some(([, i]) => r.opp.sc[i] != null) ? ch.reduce((t, [, i]) => t + (r.opp.sc[i] || 0), 0) : ''}</td></tr>`);
-    if (r.mr) { const nm = r.opp ? ['You', shortName(r.opp.n)] : r.local.ps.map((p) => p.n); extra.push(`<tr><td>Match</td>${ch.map(([, i]) => { if (i >= r.mr.length) return '<td></td>'; const up = r.mr.slice(0, i + 1).reduce((a, b) => a + b, 0); return `<td class="sub" title="${esc(up ? nm[up > 0 ? 0 : 1] + ' up' : 'All square')}">${up ? (up > 0 ? '+' : '−') + Math.abs(up) : 'AS'}</td>`; }).join('')}<td></td></tr>`); }
+    if (r.mr) { const nm = r.opp ? ['You', shortName(r.opp.n)] : r.local.ps.map((p) => p.n); extra.push(`<tr><td>Match</td>${ch.map(([, i]) => { if (i >= r.mr.length) return '<td></td>'; const up = r.mr.slice(0, i + 1).reduce((a, b) => a + b, 0); return `<td class="sub" title="${esc(up ? `${LT(nm[up > 0 ? 0 : 1])} ${LT('up')}` : LT('All square'))}">${up ? (up > 0 ? '+' : '−') + Math.abs(up) : 'AS'}</td>`; }).join('')}<td></td></tr>`); }
     return `<table class="sc"><tr><th>Hole</th>${head}<th>Tot</th></tr><tr><td class="sub">${SET.units === 'yd' ? 'Yards' : 'Metres'}</td>${lens}<td></td></tr><tr><td>Par</td>${pars}<td>${parT}</td></tr>${rows}${extra.join('')}</table>`;
   }).join('');
 }
@@ -5885,7 +5905,7 @@ function showCard() {
   const c = COURSE_BY[r.course];
   $('cardT').textContent = c.name;
   if (r.prac) return;
-  $('cardS').textContent = `${modeName(r.mode, c)} · ${DIFFS[r.diff].n} · ${r.fmt === 'sf' ? plural(sfTotal(r), 'point') : r.fmt === 'match' && !r.local ? matchTxt(r) : toParStr(totalToPar())} after ${r.scores.filter((s) => s != null).length} ${r.scores.length === 1 ? 'hole' : 'holes'}`;
+  say('cardS', () => `${LTmode(r.mode, c)} · ${LT(DIFFS[r.diff].n)} · ` + LT(r.scores.length === 1 ? '{s} after {n} hole' : '{s} after {n} holes', { s: r.fmt === 'sf' ? LTpts(sfTotal(r)) : r.fmt === 'match' && !r.local ? LTmatch(matchTxt(r)) : toParStr(totalToPar()), n: r.scores.filter((s) => s != null).length }));
   $('cardTables').innerHTML = cardHTML(r) + (r.tour ? `<div class="lbl">Leaderboard</div>${tourTable(r, 99)}` : '');
   showScreen('card');
 }
@@ -5906,13 +5926,13 @@ let pick = { course: SET.course, mode: SET.mode, diff: SET.diff, players: clamp(
 function openSetup(kind) {
   const tour = kind === 'tour'; pick.kind = tour ? 'tour' : '';
   $('sT').textContent = tour ? 'Tournament' : 'New round'; $('sNote').hidden = !tour; $('sGo').textContent = tour ? 'Enter' : 'Tee off'; $('roundSet').hidden = tour; $('tourSet').hidden = !tour;
-  if (tour) { const t = store.get('tours', null); $('sNote').textContent = `You against ${FIELD_N} computer golfers, everyone's score live as you play. A tie for first goes to sudden death.` + (t && t.played ? ` Played ${t.played}, won ${t.wins}${t.best ? `, best finish ${ordinal(t.best)}` : ''}.` : ''); }
+  if (tour) { const t = store.get('tours', null); say('sNote', () => LT("You against {n} computer golfers, everyone's score live as you play. A tie for first goes to sudden death.", { n: FIELD_N }) + (t && t.played ? ' ' + LT('Played {p}, won {w}', { p: t.played, w: t.wins }) + (t.best ? ', ' + LT('best finish {place}', { place: ordShow(t.best) }) : '') + '.' : '')); }
   const best = store.get('best', {});
   const list = $('courseList'); list.innerHTML = '';
   COURSES.forEach((c) => {
     const b = document.createElement('button'); b.className = 'course'; b.setAttribute('aria-pressed', String(c.id === pick.course));
-    const bs = ['18', 'f9', 'b9', 'q3'].map((m) => best[c.id + ':' + m] ? `${m === '18' ? '18' : m === 'f9' ? 'Front' : m === 'b9' ? 'Back' : 'Quick'} ${best[c.id + ':' + m].s} (${toParStr(best[c.id + ':' + m].tp)})` : '').filter(Boolean).join(' · ');
-    b.innerHTML = `<div class="sw" style="background:${c.sw}"></div><div><b>${c.name}</b><span>${c.blurb}</span><em>Par ${c.par} · ${fmtD(c.len)}${bs ? ' · Best: ' + bs : ''}</em></div>`;
+    const bs = () => ['18', 'f9', 'b9', 'q3'].map((m) => best[c.id + ':' + m] ? `${m === '18' ? '18' : LT(m === 'f9' ? 'Front' : m === 'b9' ? 'Back' : 'Quick')} ${best[c.id + ':' + m].s} (${toParStr(best[c.id + ':' + m].tp)})` : '').filter(Boolean).join(' · ');
+    b.innerHTML = `<div class="sw" style="background:${c.sw}"></div><div><b>${c.name}</b><span>${c.blurb}</span><em></em></div>`; say(b.querySelector('em'), () => LT('Par {n}', { n: c.par }) + ' · ' + fmtD(c.len) + (bs() ? ' · ' + LT('Best: {list}', { list: bs() }) : ''));
     b.onclick = () => { pick.course = c.id; [...list.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); seg($('segHoles'), holesItems(), pick.mode, (v) => { pick.mode = v; }); };
     list.appendChild(b);
   });
@@ -5967,8 +5987,8 @@ function openTitle() {
   $('tResume').hidden = !ok;
   $('tNew').classList.toggle('pri', !ok);
   xpLine();
-  if (ok) { const c = COURSE_BY[saved.course]; let tp = 0; saved.scores.forEach((s, i) => { if (s != null) tp += s - c.holes[saved.holes[i] - 1][0]; }); $('resumeInfo').textContent = `${c.name} · ${modeName(saved.mode, c)} · Hole ${saved.holes[saved.i]}${saved.strokes ? ', shot ' + (saved.strokes + 1) : ''}${saved.fmt === 'match' ? ' · ' + (saved.opp ? 'match against ' + saved.opp.n + ', ' + matchTxt(saved).toLowerCase() : 'match play') : saved.po ? ' · tournament play-off' : saved.tour ? ` · tournament${saved.tour.rounds > 1 ? `, round ${saved.tour.rd + 1} of ${saved.tour.rounds}` : ''}` : saved.scores.length ? ' · ' + (saved.fmt === 'sf' ? plural(sfTotal(saved), 'point') : toParStr(tp)) : ''}`; }
-  else $('resumeInfo').textContent = '';
+  if (ok) { const c = COURSE_BY[saved.course]; let tp = 0; saved.scores.forEach((s, i) => { if (s != null) tp += s - c.holes[saved.holes[i] - 1][0]; }); say('resumeInfo', () => `${c.name} · ${LTmode(saved.mode, c)} · ${LT('Hole {n}', { n: saved.holes[saved.i] })}${saved.strokes ? ', ' + LT('shot {n}', { n: saved.strokes + 1 }) : ''}${saved.fmt === 'match' ? ' · ' + (saved.opp ? LT('match against {name}, {r}', { name: saved.opp.n, r: LTmatch(matchTxt(saved)).toLowerCase() }) : LT('match play')) : saved.po ? ' · ' + LT('tournament play-off') : saved.tour ? ' · ' + LT('tournament') + (saved.tour.rounds > 1 ? ', ' + LT('round {r} of {n}', { r: saved.tour.rd + 1, n: saved.tour.rounds }) : '') : saved.scores.length ? ' · ' + (saved.fmt === 'sf' ? LTpts(sfTotal(saved)) : toParStr(tp)) : ''}`); }
+  else say('resumeInfo', () => '');
   showScreen('title');
 }
 function pause() {
@@ -5976,7 +5996,7 @@ function pause() {
   if (GS.mode === 'swing') cancelSwing();
   const c = COURSE_BY[GS.round.course];
   const pr = GS.round.prac; $('pCard').hidden = !!pr; $('pSave').hidden = !!pr || !!GS.round.match;
-  $('pInfo').textContent = `${c.name} · Hole ${H.num} · ${pr ? PRAC[pr].n : GS.round.fmt === 'sf' ? plural(sfTotal(GS.round), 'point') : GS.round.fmt === 'match' ? matchTxt(GS.round) : toParStr(totalToPar())}` + (GS.round.match ? ' · The match keeps going while you are paused.' : '');
+  say('pInfo', () => !GS.round ? '' : `${c.name} · ${LT('Hole {n}', { n: H.num })} · ${pr ? LT(PRAC[pr].n) : GS.round.fmt === 'sf' ? LTpts(sfTotal(GS.round)) : GS.round.fmt === 'match' ? LTmatch(matchTxt(GS.round)) : toParStr(totalToPar())}` + (GS.round.match ? ' · ' + LT('The match keeps going while you are paused.') : ''));
   $('pQuit').textContent = GS.round.match ? 'Leave the match' : pr ? 'Back to the clubhouse' : 'Save and leave'; $('pAbandon').hidden = !!GS.round.match; $('pAbandon').textContent = pr ? 'Practise something else' : GS.round.tour ? 'Withdraw from the tournament' : 'Give up the round';
   GS.paused = true; showScreen('pause');
 }
@@ -6113,7 +6133,7 @@ $('sBack').onclick = () => showScreen('title');
 $('sGo').onclick = () => {
   ensureAudio();
   const old = store.get('round', null);
-  if (old && old.v === 1 && (old.tour || (old.scores && old.scores.length > 2)) && !confirm(old.tour ? 'You have a tournament in progress. Start this and give that one up?' : 'You have a round in progress. Start this and give that one up?')) return;
+  if (old && old.v === 1 && (old.tour || (old.scores && old.scores.length > 2)) && !confirm(old.tour ? LT('You have a tournament in progress. Start this and give that one up?') : LT('You have a round in progress. Start this and give that one up?'))) return;
   const c = COURSE_BY[pick.course]; soon(c, firstOf(c, pick.mode), teeOff);
 };
 function teeOff() {
@@ -6129,7 +6149,7 @@ $('pCard').onclick = () => { showCard(); screenBack = 'pause'; };
 $('pHelp').onclick = () => showScreen('help', 'pause');
 $('pSet').onclick = () => openSettings('pause');
 $('pQuit').onclick = () => { if (GS.round && GS.round.match) { Net.leave(); GS.paused = false; GS.round = null; titleScene(); return; } if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); return; } saveRound(); GS.paused = false; GS.round = null; titleScene(); };
-$('pAbandon').onclick = () => { if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); openPrac(); return; } if (!confirm('Give up this round? It will not be saved.')) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
+$('pAbandon').onclick = () => { if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); openPrac(); return; } if (!confirm(LT('Give up this round? It will not be saved.'))) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
 function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') { showScreen('title'); xpLine(); } else if (screenBack === 'end') { showScreen('end'); $('endXp').textContent = `Balance: ${xpTxt()} XP.`; } else { showScreen(null); GS.paused = false; } }
 $('setDone').onclick = closeScreen;
 $('helpDone').onclick = closeScreen;
@@ -6167,7 +6187,7 @@ function startPrac(kind) {
   GS.round = { v: 1, prac: kind, course: c.id, mode: '18', diff: pick.diff, holes: [num], i: 0, scores: [], strokes: 0, ball: null, prev: null, winds: [{ a: R() * 6.283, s }], pins: [Math.floor(R() * 4)], started: Date.now() };
   GS.pr = { n: 0, list: [], made: 0 };
   startHole(false); pracSpot(true);
-  banner(PRAC[kind].n, kind === 'range' ? c.name : `${c.name} · around the ${ordinal(num)} green`);
+  banner(PRAC[kind].n, kind === 'range' ? c.name : `${c.name} · ` + LT('around the {nth} green', { nth: ordShow(num) }));
 }
 function pracSpot(fresh) {
   const k = GS.round && GS.round.prac; if (!k || GS.mode === 'flight' || GS.mode === 'swing') return;
@@ -6199,13 +6219,13 @@ function pracResult(carry, total) {
 }
 function pracHTML() {
   const P = GS.pr || { list: [] }, k = GS.round.prac, l = P.list[P.list.length - 1], avg = (a) => a.reduce((t, v) => t + v, 0) / a.length;
-  let h = `<div class="lt">${PRAC[k].n}${P.n ? ` · ${plural(P.n, 'ball')}` : ''}</div>`;
+  let h = `<div class="lt">${LT(PRAC[k].n)}${P.n ? ' · ' + LT(P.n === 1 ? '{n} ball' : '{n} balls', { n: P.n }) : ''}</div>`;
   if (!l) return h + '<div class="ln">Hit away: every shot is measured.</div>';
-  const side = Math.abs(l.side) < 1 ? 'dead straight' : `${fmtShort(Math.abs(l.side))} ${l.side > 0 ? 'right' : 'left'}`;
-  if (k === 'putt') return h + `<div class="ln">Made <b>${P.made}</b> of ${P.n}</div><div class="ln">Last: ${l.left ? fmtShort(l.left) + ' away' : 'holed'}</div>`;
-  h += `<div class="ln"><b>${l.name}</b>${l.wet ? ` · ${l.wet}` : ''}<br>carry <b>${fmtD(l.carry)}</b>, total ${fmtD(l.total)}<br>${side} · ${fmtD(l.high)} high<br>${l.rpm.toLocaleString()} rpm</div>`;
-  if (k === 'range') { const a = P.list.filter((q) => q.c === l.c); if (a.length > 1) h += `<div class="ln">Average of ${a.length}: carry ${fmtD(avg(a.map((q) => q.carry)))}</div>`; }
-  else h += `<div class="ln">${l.left ? `<b>${fmtShort(l.left)}</b> from the hole` : '<b>Holed!</b>'} · average ${fmtShort(avg(P.list.map((q) => q.left)))}</div>`;
+  const side = Math.abs(l.side) < 1 ? LT('dead straight') : `${fmtShort(Math.abs(l.side))} ${l.side > 0 ? LT('right') : LT('left')}`;
+  if (k === 'putt') return h + `<div class="ln">${LT('Made {m} of {n}', { m: `<b>${P.made}</b>`, n: P.n })}</div><div class="ln">${LT('Last: {x}', { x: l.left ? `${fmtShort(l.left)} ${LT('away')}` : LT('holed') })}</div>`;
+  h += `<div class="ln"><b>${LT(l.name)}</b>${l.wet ? ' · ' + LT(l.wet) : ''}<br>${LT('carry {c}, total {t}', { c: `<b>${fmtD(l.carry)}</b>`, t: fmtD(l.total) })}<br>${side} · ${`${fmtD(l.high)} ${LT('high')}`}<br>${l.rpm.toLocaleString()} rpm</div>`;
+  if (k === 'range') { const a = P.list.filter((q) => q.c === l.c); if (a.length > 1) h += `<div class="ln">${LT('Average of {n}: carry {d}', { n: a.length, d: fmtD(avg(a.map((q) => q.carry))) })}</div>`; }
+  else h += `<div class="ln">${l.left ? LT('{d} from the hole', { d: `<b>${fmtShort(l.left)}</b>` }) : `<b>${LT('Holed!')}</b>`} · ${LT('average {d}', { d: fmtShort(avg(P.list.map((q) => q.left))) })}</div>`;
   return h;
 }
 
@@ -6434,10 +6454,10 @@ function playback(dt) {
 // a few upgrades come quickly and maxing everything takes a long career (about 20,000 XP; a Pro 18 earns about 300).
 // Saved as fairwild:career { v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }.
 const UPG = [
-  { id: 'pow', n: 'Power', max: 10, base: 40, d: 'Every full swing carries farther, with every club.', fx: (l) => `Carry +${+(1.5 * l).toFixed(1)}%` },
-  { id: 'acc', n: 'Accuracy', max: 10, base: 40, d: 'The swing meter runs slower and the green sweet spot gets wider, so mistimed shots curve less.', fx: (l) => `Meter ${Math.round(2.5 * l)}% slower · sweet spot +${4 * l}%` },
-  { id: 'spin', n: 'Spin control', max: 6, base: 35, d: 'Striking the ball high, low or to the side does more: more backspin to stop it, more curve to shape it.', fx: (l) => `Spin effect +${6 * l}%` },
-  { id: 'rec', n: 'Recovery', max: 6, base: 35, d: 'The rough, deep rough and sand take less off your distance and accuracy.', fx: (l) => `Lie penalties -${7 * l}%` }
+  { id: 'pow', n: 'Power', max: 10, base: 40, d: 'Every full swing carries farther, with every club.', fx: (l) => LT('Carry +{n}%', { n: +(1.5 * l).toFixed(1) }) },
+  { id: 'acc', n: 'Accuracy', max: 10, base: 40, d: 'The swing meter runs slower and the green sweet spot gets wider, so mistimed shots curve less.', fx: (l) => LT('Meter {a}% slower · sweet spot +{b}%', { a: Math.round(2.5 * l), b: 4 * l }) },
+  { id: 'spin', n: 'Spin control', max: 6, base: 35, d: 'Striking the ball high, low or to the side does more: more backspin to stop it, more curve to shape it.', fx: (l) => LT('Spin effect +{n}%', { n: 6 * l }) },
+  { id: 'rec', n: 'Recovery', max: 6, base: 35, d: 'The rough, deep rough and sand take less off your distance and accuracy.', fx: (l) => LT('Lie penalties -{n}%', { n: 7 * l }) }
 ];
 const SETS = [
   { id: 'woods', n: 'Woods', from: 0, to: 2, max: 5, base: 70, d: 'Driver, 3 wood and 5 wood.' },
@@ -6445,7 +6465,7 @@ const SETS = [
   { id: 'wedges', n: 'Wedges', from: 9, to: 12, max: 5, base: 70, d: 'Pitching, gap, sand and lob wedges.' },
   { id: 'putter', n: 'Putter', from: 13, to: 13, max: 5, base: 70, d: 'Your putter.' }
 ];
-SETS.forEach((s) => { s.fx = s.id === 'putter' ? (l) => `Sweet spot +${8 * l}% · putt meter ${4 * l}% slower` : (l) => `Carry +${l}% · sweet spot +${7 * l}%`; });
+SETS.forEach((s) => { s.fx = s.id === 'putter' ? (l) => LT('Sweet spot +{a}% · putt meter {b}% slower', { a: 8 * l, b: 4 * l }) : (l) => LT('Carry +{a}% · sweet spot +{b}%', { a: l, b: 7 * l }); });
 const TIERS = ['Stock', 'Forged', 'Pro', 'Tour', 'Elite', 'Legend'];
 const UPG_ALL = UPG.concat(SETS), UPG_STEP = 1.4, UPG_TAX = 0.03;
 const XP_HOLE = 5, XP_SCORE = { '-1': 15, '0': 5 }, XP_EAGLE = 40, XP_ACE = 100;
@@ -6504,15 +6524,15 @@ function setLevel(id, l) {
   l = clamp(l, 0, u.max); if (l === CAR.lv[id]) return;
   CAR.lv[id] = l; saveCareer(); sfx('cupdrop'); openShop(); xpLine();
 }
-function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
+function xpLine() { const n = owned(); say('xpInfo', () => `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + LT(n === 1 ? '{n} upgrade' : '{n} upgrades', { n }) : ''}</span>`, true); }
 function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
 function upHTML(u, tier) {
   const l = CAR.lv[u.id], cost = upCost(u), maxed = l >= u.max;
   const pick = isCaptain();
-  return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier">${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
-    (pick ? `<div class="lvpick"><button class="btn" data-lv="${u.id}" data-d="-1" aria-label="Lower ${u.n}"${l <= 0 ? ' disabled' : ''}>−</button><span>${l} / ${u.max}</span><button class="btn" data-lv="${u.id}" data-d="1" aria-label="Raise ${u.n}"${maxed ? ' disabled' : ''}>+</button></div>` :
+  return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier" data-noi18n>${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
+    (pick ? `<div class="lvpick"><button class="btn" data-lv="${u.id}" data-d="-1" aria-label="${LT('Lower {x}', { x: LT(u.n) })}"${l <= 0 ? ' disabled' : ''}>−</button><span>${l} / ${u.max}</span><button class="btn" data-lv="${u.id}" data-d="1" aria-label="${LT('Raise {x}', { x: LT(u.n) })}"${maxed ? ' disabled' : ''}>+</button></div>` :
     `<button class="btn${!maxed && canPay(cost) ? ' pri' : ''}" data-up="${u.id}"${maxed || !canPay(cost) ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>`) +
-    `<p>${u.d} <span class="fx">${l ? 'Now: ' + u.fx(l) : 'Not upgraded'}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
+    `<p>${u.d} <span class="fx">${l ? LT('Now: {x}', { x: u.fx(l) }) : LT('Not upgraded')}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
 }
 function openShop(back) {
   $('shopXp').textContent = xpTxt() + ' XP';
@@ -6525,7 +6545,10 @@ function openShop(back) {
   }
   $('upStats').innerHTML = UPG.map((u) => upHTML(u, false)).join('');
   $('upClubs').innerHTML = SETS.map((u) => upHTML(u, true)).join('');
-  $('upPacks').innerHTML = XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
+  // Until buying is switched on, only the owners see the packs: nobody else is shown anything for sale.
+  const packs = XP_PACKS.enabled || own;
+  $('packBox').hidden = !packs;
+  $('upPacks').innerHTML = !packs ? '' : XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
   $('packNote').hidden = XP_PACKS.enabled;
   if ($('shop').hidden) showScreen('shop', back || screenBack || 'title');
 }
@@ -6690,20 +6713,20 @@ function lbPlace(lb) {
 }
 function oppHTML() {
   const r = GS.round, o = r.opp, m = matchState(r);
-  return `<div class="lt">Match · ${m.over ? 'over' : matchTxt(r)}${m.over ? '' : ` · ${m.left} to play`}</div><div class="ln"><b>${esc(shortName(o.n))}</b> ${oppTxt()}</div>`;
+  return `<div class="lt">${LT('Match · {x}', { x: m.over ? LT('over') : LTmatch(matchTxt(r)) })}${m.over ? '' : ' · ' + LT('{n} to play', { n: m.left })}</div><div class="ln"><b data-noi18n>${esc(shortName(o.n))}</b> ${oppTxt()}</div>`;
 }
 function tourHTML() {
   const r = GS.round, T = r.tour, n = T.n, rows = tourRows(r);
   if (r.po) return `<div class="lt">Sudden death</div><div class="ln">${r.po.ids.map((j) => esc(shortName(T.f[j].n))).join(', ')}${r.po.last ? `<br>${esc(r.po.last)}` : ''}</div>`;
   const show = rows.slice(0, 4), me = rows.findIndex((q) => q.me); if (me > 3) show[3] = rows[me];
-  return `<div class="lt">${FIELDS[T.lv].n} field${T.rounds > 1 ? ` · round ${Math.min(T.rd + 1, T.rounds)} of ${T.rounds}` : ''}</div>` + show.map((q) => `<div class="lr${q.me ? ' me' : ''}"><u>${q.pos}</u><b>${esc(q.me ? 'You' : shortName(q.n))}</b><em>${toParStr(q.tp)}</em><small>${q.thru >= n ? 'F' : q.thru ? 'Thru ' + q.thru : '–'}</small></div>`).join('') +
+  return `<div class="lt">${(ES() ? `${LT('Field')} ${LT(FIELDS[T.lv].n)}` : `${FIELDS[T.lv].n} field`)}${T.rounds > 1 ? ' · ' + LT('round {r} of {n}', { r: Math.min(T.rd + 1, T.rounds), n: T.rounds }) : ''}</div>` + show.map((q) => `<div class="lr${q.me ? ' me' : ''}"><u>${q.pos}</u><b${q.me ? '' : ' data-noi18n'}>${esc(q.me ? LT('You') : shortName(q.n))}</b><em>${toParStr(q.tp)}</em><small>${q.thru >= n ? 'F' : q.thru ? 'Thru ' + q.thru : '–'}</small></div>`).join('') +
     (T.rounds === 4 && T.rd < 2 && rows.length >= CUT_TOP ? `<div class="more">Cut ${toParStr(rows[CUT_TOP - 1].tp)}</div>` : '');
 }
 function renderLB() {
   const lb = $('lb');
   if (GS.round && GS.round.local && !$('hud').hidden) {
     const r = GS.round, L = r.local, t = lpTotals().sort((a, b) => r.fmt === 'match' ? a.i - b.i : b.pts - a.pts || a.tp - b.tp || a.i - b.i), ms = r.fmt === 'match' ? matchState(r) : null;
-    lb.innerHTML = `<div class="lt">${ms ? (ms.up ? `${esc(L.ps[ms.up > 0 ? 0 : 1].n)} ${ms.over ? '' : matchTxt(r, Math.sign(ms.up))}` : 'All square') : `${L.ps.length} players · hole ${H.num}`}</div>` + t.map((p) => `<div class="lr${p.i === L.cur ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${r.fmt === 'sf' ? p.pts : r.fmt === 'match' ? '' : toParStr(p.tp)}</em><small>${p.done ? 'In' : p.st ? p.st + (p.st === 1 ? ' shot' : ' shots') : 'Tee'}</small></div>`).join('');
+    lb.innerHTML = `<div class="lt">${ms ? (ms.up ? `${esc(L.ps[ms.up > 0 ? 0 : 1].n)} ${ms.over ? '' : LTmatch(matchTxt(r, Math.sign(ms.up)))}` : LT('All square')) : LT('{n} players · hole {h}', { n: L.ps.length, h: H.num })}</div>` + t.map((p) => `<div class="lr${p.i === L.cur ? ' me' : ''}"><i style="background:${p.c}"></i><b data-noi18n>${esc(p.n)}</b><em>${r.fmt === 'sf' ? p.pts : r.fmt === 'match' ? '' : toParStr(p.tp)}</em><small>${p.done ? 'In' : p.st ? p.st + (p.st === 1 ? ' shot' : ' shots') : 'Tee'}</small></div>`).join('');
     lbPlace(lb);
     return;
   }
@@ -6726,7 +6749,7 @@ function renderLobby() {
   const ps = [{ me: 1, n: MP.name || 'You', c: MP.color, lv: lvStr(), mi: 0, hi: 0, uid: Net.uid }];
   for (const [k, o] of Net.others) if (Net.live(k)) ps.push(Object.assign({ uid: k }, o));
   const cfg = MP.cfg;
-  $('plist').innerHTML = ps.map((p) => `<div class="pl"><i style="background:${p.c}"></i><b>${esc(p.n)}${p.me ? ' (you)' : ''}${p.uid === MP.hostUid ? ' · host' : ''}</b><span>${lvSum(p.lv)} upgrade levels${!p.me && p.mi ? ' · ' + (cfg && p.mi === cfg.id ? 'playing, thru ' + p.hi : 'in a match') : ''}</span></div>`).join('');
+  $('plist').innerHTML = ps.map((p) => `<div class="pl"><i style="background:${p.c}"></i><b data-noi18n>${esc(p.n)}${p.me ? LT(' (you)') : ''}${p.uid === MP.hostUid ? ' · ' + LT('host') : ''}</b><span>${LT('{n} upgrade levels', { n: lvSum(p.lv) })}${!p.me && p.mi ? ' · ' + (cfg && p.mi === cfg.id ? LT('playing, thru {n}', { n: p.hi }) : LT('in a match')) : ''}</span></div>`).join('');
   const host = amHost();
   $('hostSet').hidden = !host;
   if (host) {
@@ -6788,13 +6811,24 @@ function renderMatchEnd() {
     MP.paid = 1;
     const me = ps.find((p) => p.me), beat = ps.filter((p) => !p.me && p.tot > me.tot).length, first = ps.every((p) => p.tot >= me.tot), n = ps.filter((p) => p.tot === me.tot).length;
     // a tie for first is nobody's win: the players level at the top split the win bonus
-    const x = addXp(beat * XP_BEAT + (first ? XP_WIN / n : 0)), forBeat = beat ? ` for beating ${beat} ${beat === 1 ? 'player' : 'players'}` : '';
-    MP.bonus = first && n > 1 ? `You tied for first! +${x} XP${forBeat ? forBeat + ' and' : ' for'} your share of the win bonus.` : x ? `${first ? 'You won! ' : ''}+${x} XP${forBeat}.` : 'No bonus this time.';
+    const x = addXp(beat * XP_BEAT + (first ? XP_WIN / n : 0)), forBeat = () => beat ? LT(beat === 1 ? ' for beating {n} player' : ' for beating {n} players', { n: beat }) : '';
+    MP.bonus = () => first && n > 1 ? LT('You tied for first! +{x} XP{why} your share of the win bonus.', { x, why: beat ? forBeat() + LT(' and') : LT(' for') }) : x ? `${first ? LT('You won! ') : ''}+${x} XP${forBeat()}.` : LT('No bonus this time.');
   }
-  if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus;
-  $('endMatch').innerHTML = `<p>${all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.'}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
+  if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus();
+  $('endMatch').innerHTML = `<p>${LT(all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.')}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
   $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
 }
+
+// the language changed (lang.js): everything this file wrote or painted is written again
+document.addEventListener('backroom:lang', () => {
+  meterUI.sl = null;
+  $('swingBtn').setAttribute('aria-label', LT('Swing'));
+  if (H) { const st = FITC[H.style] ? H.style : 'links'; paintSign(H, FITC[st]); }
+  if (GS.round && H) { hud(); caddieLine(); }
+  if (!$('shop').hidden) openShop();
+  document.querySelectorAll('[data-say]').forEach((el) => el._say());
+});
+if (ES()) $('swingBtn').setAttribute('aria-label', LT('Swing'));
 
 // ---------- start ----------
 function titleScene() {

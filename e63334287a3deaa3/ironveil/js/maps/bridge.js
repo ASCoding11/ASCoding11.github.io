@@ -56,7 +56,7 @@
     line: 'The only bridge for miles that will carry a tank, and it is wired to blow. Cut the wires, then hold the bridge through three counter-attacks.',
     views: [[-25, 1.75, 9, 0, 2.4, -7], [18, 1.7, 1.3, -12, 1.3, -0.6], [-1.5, 1.5, -29, 3, 1.7, -15]],
     paint: paint, reeds: (x, z) => { if (Math.abs(z) < 4.5) return 0; const d = Math.abs(x - riverX(z)) - RW; return d > -1.5 && d < 0.9 ? 1 - Math.abs(d + 0.3) / 1.3 : 0; },
-    par: [540, 780], via: [[-4.75, 0]],      // the one way across, for the path search
+    par: [540, 780],
     mapNotes: [[10, -22, 'Mill'], [13, 8, 'Checkpoint'], [-31, -18, 'Inn'], [-37, 20, 'Orchard'], [-47, -25, 'Barn'], [-5, 40, 'River'], [50, 71, 'Start']],
     build: (b, L, rnd) => {
       // --- the river: its edges, stones along both banks, willows (the reeds are grown with the grass: see reeds below)
@@ -140,7 +140,7 @@
       L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
       L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
     lean: () => (MO.mission.state_().phase === 1 ? 0.25 : 1),      // (squad.js: while you hold the bridge the fight is yours to win: Hale and Marsh used to beat the first attack alone)
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
     bombs: () => shells,
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };
@@ -167,7 +167,9 @@
         if (st.supT <= 0 && P.alive && Math.hypot(P.pos.x - SUP.x - 0.4, P.pos.z - SUP.z) < 2.3 && W.restock()) {
           st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
         // --- the counter-attacks
-        if (!st.waveOn) { st.lull -= dt; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
+        // (the pause is for getting set: loaded, restocked, healed and back at the sandbags, you wait no longer. Until 25 December 2026 it was 17 s whatever you did, and they
+        //  are another 8 s on their way: 25 s of standing there, twice)
+        if (!st.waveOn) { st.lull -= dt; if (st.lull > 1.5 && st.lull < 9 && P.hp >= P.cap - 1 && W.ready() && Math.hypot(P.pos.x - SUP.x, P.pos.z - SUP.z) < 14) st.lull = 1.5; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
         else {
           st.waveT += dt; st.tellT = (st.tellT || 0) - dt;
           if (st.tellT <= 0) { st.tellT = 7; EN.shout(P.pos.x, P.pos.z, 300, P.pos.x, P.pos.z); }      // an assault keeps coming: they don't lose track of you

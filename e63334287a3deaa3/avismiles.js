@@ -29,7 +29,44 @@
   var CONF = /^[A-Za-z0-9-]{6,24}$/;
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  // Numbers and dates follow the site's language (lang.js), like the words below.
+  function fmt(n) { var L = window.BackRoomLang; return L ? L.num(Math.round(n)) : Math.round(n).toLocaleString('en-US'); }
+  function day(t) { var L = window.BackRoomLang; return L ? L.date(t) : new Date(t).toLocaleDateString(); }
+
+  // The Spanish. lang.js swaps each whole line as it's drawn; {n} is a number and {d} a date.
+  (function es(n) {
+    if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
+    var no = 'Your last claim wasn’t approved (we couldn’t match the booking). You can send another.',
+      noEs = 'Tu último pedido no fue aprobado (no encontramos la reserva). Podés mandar otro.',
+      far = 'Avis miles so far: {n}.', farEs = 'Millas Avis hasta ahora: {n}.', L = {
+        'Avis miles': 'Millas Avis',
+        'Booked a car with Avis? Claim bonus miles': '¿Reservaste un auto con Avis? Pedí millas extra',
+        'Booked a car with Avis? Send us the booking and, once we’ve checked it, you get {n} bonus miles. One claim per booking. A booking in a parent’s or guardian’s name for a trip you’re on counts (Avis drivers have to be adults).': '¿Reservaste un auto con Avis? Mandanos la reserva y, cuando la revisemos, te damos {n} millas extra. Un pedido por reserva. También vale una reserva a nombre de tu mamá, tu papá o tu tutor para un viaje en el que vas vos (los conductores de Avis tienen que ser adultos).',
+        'Checking your account…': 'Revisando tu cuenta…',
+        'Your confirmation number, date and note are encrypted so only the site owners can read them, and are used only to check the booking.': 'Tu número de confirmación, la fecha y la nota se cifran para que solo los dueños del sitio puedan leerlos, y se usan solo para revisar la reserva.',
+        'Privacy': 'Privacidad',
+        'Couldn’t connect. Check your connection and try again.': 'No se pudo conectar. Revisá tu conexión y probá de nuevo.',
+        'Sign in with Google first, so the miles stay with your account.': 'Primero iniciá sesión con Google, así las millas quedan en tu cuenta.',
+        'Play any Back Room game first (signed in like this), so your account has miles to add to. Then come back here.': 'Primero jugá a cualquier juego de The Back Room (con esta sesión iniciada), así tu cuenta ya tiene millas a las que sumar. Después volvé acá.',
+        'Your claim from {d} is waiting to be checked. Sending another replaces it.': 'Tu pedido del {d} está esperando revisión. Si mandás otro, lo reemplaza.',
+        'No claims yet.': 'Todavía no hiciste ningún pedido.',
+        'Avis confirmation number': 'Número de confirmación de Avis',
+        'e.g. 12345678US1': 'ej. 12345678US1',
+        'Pick-up date': 'Fecha de retiro',
+        'Anything else? (optional)': '¿Algo más? (opcional)',
+        'Whose name it’s in, where you went…': 'A nombre de quién está, adónde fuiste…',
+        'Send claim': 'Mandar pedido',
+        'Sending…': 'Mandando…',
+        'Enter the confirmation number from your Avis email (letters and numbers, 6 to 24).': 'Escribí el número de confirmación del mail de Avis (letras y números, de 6 a 24).',
+        'Pick the date you picked the car up (or will).': 'Elegí la fecha en que retiraste el auto (o en que lo vas a retirar).',
+        'Sent. We’ll check it and add the miles once it’s approved.': 'Enviado. Lo revisamos y sumamos las millas cuando esté aprobado.',
+        'Couldn’t send it. Check your connection and try again.': 'No se pudo mandar. Revisá tu conexión y probá de nuevo.'
+      };
+    L[far] = farEs;
+    L['Your last claim was approved. ' + far] = 'Tu último pedido fue aprobado. ' + farEs;
+    L[no] = noEs; L[no + ' ' + far] = noEs + ' ' + farEs;
+    window.BackRoomLang.add(L);
+  })(0);
   function num(v) { var n = Number(v); return isFinite(n) ? n : NaN; }
 
   // The sign-in party.js already made on this page (the same account the Online panel shows as "You").
@@ -129,7 +166,7 @@
     // Where the last claim stands: waiting (sent after the last decision), approved or not.
     var act = num(node.act), mt = rs && rs.mt ? num(rs.mt) : 0, granted = rs && rs.m ? rs.m : 0;
     st.className = 'avm-st';
-    if (act > 0 && !(mt >= act)) st.textContent = 'Your claim from ' + new Date(act).toLocaleDateString() + ' is waiting to be checked. Sending another replaces it.';
+    if (act > 0 && !(mt >= act)) st.textContent = 'Your claim from ' + day(act) + ' is waiting to be checked. Sending another replaces it.';
     else if (act > 0 && rs && rs.mr === 1) { st.className = 'avm-st ok'; st.textContent = 'Your last claim was approved. Avis miles so far: ' + fmt(granted) + '.'; }
     else if (act > 0) { st.className = 'avm-st no'; st.textContent = 'Your last claim wasn’t approved (we couldn’t match the booking). You can send another.' + (granted ? ' Avis miles so far: ' + fmt(granted) + '.' : ''); }
     else st.textContent = granted ? 'Avis miles so far: ' + fmt(granted) + '.' : 'No claims yet.';

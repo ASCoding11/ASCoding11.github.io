@@ -35,6 +35,11 @@ brioche
 nutella
 japanese
 --- 30
+waffles
+french toast
+pancakes
+american pancakes
+scotch pancake
 
 [gem]
 dutch baby
@@ -425,7 +430,7 @@ qatayef|atayef
 lahoh|canjeero|laxoox
 chatamari
 bara
-Staffordshire oatcake
+Staffordshire oatcake|oatcake|oatcakes
 latke
 kartoffelpuffer
 reibekuchen
@@ -564,7 +569,7 @@ ice cream crepe
 fruit crepe
 crepes with jam
 crepes with sugar and lemon
-lemon and sugar pancakes
+lemon and sugar pancakes|lemon and sugar pancake|lemon and sugar|sugar and lemon
 Shrove Tuesday pancake
 Pancake Day pancake
 pancake race pancake
@@ -662,3 +667,6 @@ Czech palacinky
 Romanian clatite|clatite
 Russian blini with caviar
 Ukrainian mlyntsi
+Toffee waffle|toffee waffles
+crepes suzette|crepe suzette
+boxty pancake|boxty

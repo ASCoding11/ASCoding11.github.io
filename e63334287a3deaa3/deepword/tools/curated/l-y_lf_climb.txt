@@ -55,3 +55,16 @@ Greased pole
 Mayan pyramid
 Sand dune
 The charts
+
+[add]
+Lamp post|lamppost
+Stile
+Wall bars
+Assault course
+Career ladder
+Church tower
+Jungle gym|climbing frame
+Climbing wall at the gym|climbing wall
+Counter|kitchen counter
+Sand dune|dune
+Furniture|sofa

@@ -35,6 +35,9 @@ strawberries
 butter
 biscuits and gravy
 --- 30
+baked beans
+fried mushrooms
+grilled tomatoes
 
 [gem]
 congee
@@ -198,9 +201,9 @@ country gravy
 chicken fried steak
 corned beef
 breakfast steak
-grilled tomatoes
+grilled tomatoes|tomato|tomatoes
 fried tomatoes
-fried mushrooms
+fried mushrooms|mushrooms|mushroom
 sauteed mushrooms
 sauteed spinach
 black pudding
@@ -349,7 +352,7 @@ bowls
 cups
 mugs
 saucers
-silverware
+silverware|cutlery
 forks
 knives
 spoons
@@ -415,3 +418,10 @@ hot breakfast
 cold breakfast
 free breakfast
 complimentary breakfast
+Kippers|kipper
+Crumpets|crumpet
+Haggis
+Brioche
+Baguette|baguettes
+Kedgeree
+cold cuts|cold meats|cold meat

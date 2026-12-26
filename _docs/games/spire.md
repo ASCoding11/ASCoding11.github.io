@@ -130,8 +130,11 @@ so the hit box, speed and jump are the game's own; an outfit with its own headge
 Everyone else's page only adds `captains.js`, as every hidden wardrobe does.
 
 **The hat shop is closed for now** (`HAT_SHOP_OPEN = false` above `hatMsg`, the owner's call): the four coin hats
-show "Soon" and can't be bought, hats already in `profile.hats` stay wearable, level hats still unlock by level, and
+can't be bought and only the owners see them (`hatShopShown()`, marked "Soon"; the help line about
+buying too), hats already in `profile.hats` stay wearable, level hats still unlock by level, and
 coins still add up; set it to `true` to open buying again.
 
 **Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
 below a dot counts.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the flickering speed lines are off and the view doesn't widen when flying fast (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

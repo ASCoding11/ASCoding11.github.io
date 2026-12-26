@@ -35,12 +35,12 @@ crampons
 foothold
 base camp
 --- 30
+abseil
 
 [gem]
 crux
 piton
 dyno
-abseil
 crevasse
 sherpa
 crimp
@@ -681,7 +681,7 @@ Hut
 Mountain hut
 Refuge|refugio
 Bothy
-Bivy sack|bivvy bag
+Bivy sack|bivvy bag|bivvy|bivi
 Bivy ledge
 Hammock
 Base jump|base jumping
@@ -850,3 +850,8 @@ Persistent slab
 Wet slide
 Loose snow avalanche
 Powder cloud
+Handhold
+Pendulum
+Descender
+Ascent|ascend|ascending
+descent|descend|descending

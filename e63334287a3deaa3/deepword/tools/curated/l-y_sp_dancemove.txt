@@ -35,6 +35,7 @@ head bang
 two-step
 shimmy
 --- 30
+Jump
 
 [gem]
 cabbage patch
@@ -730,3 +731,10 @@ Funky guitar
 Leo walk
 Wrist roll
 Lock|the lock
+Line dance|line dancing
+Lambeth Walk
+Highland fling
+Gay Gordons
+moonwalk|moonwalking
+chicken dance|birdie song|birdie dance
+Jump|jumping

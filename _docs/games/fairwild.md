@@ -236,8 +236,8 @@ upgraded power still finds a ball speed; with every level at 0 the game plays ex
 `fairwild:career` (`{ v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }`, localStorage
 only, so a player could edit it).
 
-**Buying XP is not switched on:** `XP_PACKS.enabled` is false, the Get more XP packs say Coming soon and `buyXp`
-does nothing. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
+**Buying XP is not switched on:** `XP_PACKS.enabled` is false and `buyXp` does nothing. Until it is true only the
+owners see the Get more XP packs (`#packBox`, saying Coming soon); everyone else sees nothing for sale. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
 adding the XP, and the career would then need to live on the server too; nothing for that is built yet, and prices
 are the owners' call.
 
@@ -317,3 +317,11 @@ off until `XP_PACKS.enabled`.
 **Testing:** on localhost `?shot=title|tee|green|approach|flora&c=<course>&h=<hole>` opens a fixed scene for
 screenshots (`flora` lines up that course's plant models, `&m=<page>`), and under WebDriver `window.__fw` exposes
 the state and the simulation; test runs never write the saved round unless the URL has `?save=1`.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`). Fixed text is
+translated on the page by `lang.js`; text built in code, `confirm()` dialogs and canvas signs go through `LT()`, and
+`say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
+the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
+computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
+course names, upgrade tiers, awards and default player names stay in English. In an online lobby the line describing
+the match is still in English. A new line of text needs its entry in `es.js`.

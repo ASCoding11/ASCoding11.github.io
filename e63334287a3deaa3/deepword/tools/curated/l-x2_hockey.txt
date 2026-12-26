@@ -1624,3 +1624,4 @@ Thigh guards
 Goalie pants
 Goalie jock
 Goalie cup
+Mask|face mask

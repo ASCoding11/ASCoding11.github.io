@@ -37,6 +37,10 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Jumping backwards** (`leapBack` in `hero.js`, numbers in `TW.TUNING.hero.back`) is its own move: 0.6 m up and 4 m back with the hammer,
   0.8 m and 5 m without, facing what is in front the whole way. The keys bend it in the air: forwards holds it back. Its two clips
   (`hopB`, `leapB`) are only in this game: `tools/anims/add.py` puts them after Agent 00X's 80. Already running that way, Space is the usual jump.
+- **Nothing jumps between two frames** (December 2026): the hammer poses fade in and out (`throwOut`, `caught`, `slamDown` and the
+  whole-body/upper-body split in `hero.js`), the hand's reach for the hammer ramps, and the shared parts of `chars.js` are the same as
+  Agent 00X's (see `blacktie.md`). The slam starts coming down 2 m above the ground so the hammer lands with his feet: he goes down on
+  one knee and its head is on the ground (`slamDown` in `poses.js`; it used to stop 30 cm above it).
 - **Rules worth keeping:** the hammer coming home bends through whoever is nearest its road, because chapter 1 tells
   players to use it that way; the joke in chapter 3 is Magni's appetite and temper, never the dress; every new start
   clears the fade (`TW.noFade`), or a fall leaves the screen black, so run `tests/falls.js` after touching fades or
@@ -44,3 +48,9 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   at the same save point makes the next try a little easier; roofs are pictures, so the camera is told about them by
   the map (`extra.roofs`); after changing a line in `lines.js`, run `tools/audio/voices.py` and change its Spanish;
   Ctrl is never a control.
+- **A strike is bright where it lands, not all over.** `sky()` in `hammer.js` keeps the whole-screen flash small, and smaller still
+  indoors (`atmos.inside`), because a strike used to white out the fight for a quarter of a second. At its peak the picture
+  averages about 50% bright in the hall and 60% outside; keep it there or lower.
+- **Thrym's tablecloth is lifted 1.2 cm when chapter 3 loads** (`cloth()` in `ch3.js`): it was cut level with the planks and flickered.
+  `tools/world/mound.py` has the fix too, and `cloth()` does nothing once the level is made again. `shade()` keeps the bride's
+  near-white dress from burning out by candlelight, only while seated.

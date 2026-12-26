@@ -35,6 +35,11 @@ Pie
 Fruit
 Steak
 --- 30
+Baking
+Fish and chips
+Roast dinner
+Toast
+French fries
 
 [lure]
 Popcorn at the movies
@@ -58,3 +63,19 @@ Gasoline
 
 [drop]
 lesser twayblade
+
+[add]
+Baking
+Fish and chips
+Roast dinner|sunday roast
+Toast
+Cologne|aftershave
+Laundry|clean washing|washing
+Clean sheets|Fresh sheets
+Candle|scented candle
+Ocean air|The sea|sea
+Gasoline|petrol
+Fried onions|onions frying
+Sunscreen|Sun cream
+French fries|chips
+Baby powder|talcum powder|talc

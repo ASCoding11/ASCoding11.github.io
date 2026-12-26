@@ -26,16 +26,39 @@
     fell: function (v, r) { tone('sine', 110 * r, 45, 0.42 * v, 0.2, 0.12); hiss('lowpass', 500, 120, 1, 0.24 * v, 0.14, 0.12); },
     off: function (v, r) { var o = tone('sawtooth', 620 * r, 150 * r, 0.075 * v, 0.62, 0, 0.04), p = tone('triangle', 625 * r, 150 * r, 0.16 * v, 0.62, 0, 0.04); wob(o, 8, 24, 0.7); wob(p, 8, 24, 0.7); tone('sine', 90, 40, 0.5 * v, 0.2, 0.68); hiss('lowpass', 800, 200, 1, 0.3 * v, 0.2, 0.68); },
     board: function (v) { hiss('bandpass', 900, 500, 1.2, 0.5 * v, 0.06); hiss('lowpass', 600, 150, 1, 0.5 * v, 0.12, 0.14); tone('sine', 150, 70, 0.25 * v, 0.1, 0.14); },
+    gasp: function (v) { hiss('bandpass', 500, 2200, 1.4, 0.35 * v, 0.16); tone('square', 620, 210, 0.09 * v, 0.24, 0.14); tone('sine', 160, 80, 0.2 * v, 0.12, 0.14); },     // a fan caught hanging about
+    ahh: function (v) { [0, 0.32, 0.62].forEach(function (at, i) { hiss('bandpass', 700 + i * 260, 1700 + i * 520, 2.2, (0.2 + i * 0.07) * v, 0.24, at, 0.12); tone('triangle', 250 + i * 70, 330 + i * 105, 0.1 * v, 0.22, at); }); }, // three breaths in, each higher than the last
+    choo: function (v) { hiss('highpass', 5200, 1400, 0.7, 0.75 * v, 0.42); hiss('lowpass', 1500, 160, 0.8, 0.8 * v, 0.34); tone('sawtooth', 520, 130, 0.16 * v, 0.26); tone('sine', 150, 48, 0.5 * v, 0.3); hiss('bandpass', 2600, 900, 1.2, 0.2 * v, 0.5, 0.2); },
+    stifle: function (v) { tone('square', 900, 1500, 0.07 * v, 0.07); hiss('bandpass', 2400, 3400, 5, 0.4 * v, 0.1); tone('sine', 420, 170, 0.18 * v, 0.2, 0.09); },
+    quack: function (v, r) { r = r || 1; tone('sawtooth', 820 * r, 560 * r, 0.1 * v, 0.07); tone('square', 1240 * r, 860 * r, 0.05 * v, 0.06); tone('sawtooth', 760 * r, 500 * r, 0.08 * v, 0.09, 0.1); },
+    spill: function (v) { for (var i = 0; i < 5; i++) { tone('sawtooth', 900 + 130 * (i * 3 % 5), 640 + 90 * (i * 3 % 5), 0.08 * v, 0.06, 0.02 + i * 0.075); } hiss('highpass', 2600, 1500, 0.8, 0.12 * v, 0.3); },
     phone: function (v, r) { tone('square', 880 * r, 880 * r, 0.05 * v, 0.06); tone('square', 1320 * r, 1320 * r, 0.05 * v, 0.09, 0.07); },
+    // the big fan: it starts up, then it blows
+    fan: function (v) { tone('sawtooth', 38, 118, 0.07 * v, 0.75, 0, 0.12); tone('triangle', 76, 236, 0.09 * v, 0.75, 0, 0.12); hiss('bandpass', 260, 900, 1, 0.12 * v, 0.6, 0, 0.3); },
+    // the ship leans over: old wood, then water along the side
+    creak: function (v) { wob(tone('sawtooth', 96, 74, 0.035 * v, 0.5, 0, 0.12), 23, 12, 0.5); hiss('bandpass', 300, 620, 0.8, 0.13 * v, 1.2, 0.1, 0.4); },
+    whoosh: function (v) { hiss('bandpass', 420, 1150, 0.7, 0.34 * v, 1.15, 0, 0.22); hiss('bandpass', 1500, 700, 5, 0.1 * v, 1, 0.12, 0.3); var o = tone('triangle', 236, 216, 0.05 * v, 1.2, 0, 0.05); wob(o, 17, 9, 1.2); },
+    // a pie off the trolley, through the air, into a face, into another pie, onto the floor; a trolley filled again; one pinched
+    pie: function (v, r) { tone('triangle', 420 * r, 840 * r, 0.2 * v, 0.09); tone('triangle', 1050 * r, 1050 * r, 0.08 * v, 0.12, 0.08); }, trip: function (v, r) { tone('triangle', 392 * r, 175 * r, 0.32 * v, 0.2); tone('sawtooth', 784 * r, 330 * r, 0.06 * v, 0.12); tone('sine', 135 * r, 58 * r, 0.42 * v, 0.18); },
+      boot: function (v, r) { tone('sine', 210 * r, 92 * r, 0.5 * v, 0.2); tone('triangle', 520 * r, 200 * r, 0.16 * v, 0.09); hiss('bandpass', 1100 * r, 350 * r, 1.1, 0.25 * v, 0.07); },
+      thud: function (v, r) { tone('sine', 150 * r, 62 * r, 0.45 * v, 0.24); hiss('lowpass', 700 * r, 160 * r, 0.8, 0.3 * v, 0.16); },
+      throw: function (v, r) { hiss('bandpass', 500 * r, 2100 * r, 1.4, 0.45 * v, 0.22); tone('sine', 260 * r, 520 * r, 0.12 * v, 0.16); },
+    pied: function (v, r) { hiss('lowpass', 2400, 260, 4, 0.75 * v, 0.24); tone('sine', 300 * r, 60, 0.4 * v, 0.2); hiss('bandpass', 700, 300, 6, 0.3 * v, 0.22, 0.16); tone('sine', 190 * r, 330 * r, 0.12 * v, 0.12, 0.26); },
+    clash: function (v, r) { tone('square', 900 * r, 640 * r, 0.09 * v, 0.12); tone('triangle', 1340 * r, 1180 * r, 0.14 * v, 0.26, 0.01); hiss('lowpass', 1800, 300, 2, 0.35 * v, 0.14, 0.03); }, plop: function (v, r) { tone('sine', 210 * r, 80, 0.24 * v, 0.13); hiss('lowpass', 900, 250, 2, 0.25 * v, 0.12); },
+    more: function (v) { [784, 1047].forEach(function (f, i) { tone('triangle', f, f, 0.1 * v, 0.14, i * 0.07); }); }, pinch: function (v, r) { tone('triangle', 640 * r, 320 * r, 0.18 * v, 0.1); tone('triangle', 520 * r, 1040 * r, 0.18 * v, 0.12, 0.1); },
     slice: function (v, r) { tone('sine', 480 * r, 760 * r, 0.16 * v, 0.07); tone('triangle', 960 * r, 960 * r, 0.09 * v, 0.1, 0.06); }, splat: function (v, r) { hiss('lowpass', 1400, 220, 3, 0.5 * v, 0.2); tone('sine', 240 * r, 70, 0.3 * v, 0.16); },
     bank: function (v, r) { hiss('bandpass', 700, 400, 1.5, 0.3 * v, 0.06); [659, 880].forEach(function (f, i) { tone('triangle', f, f, 0.16 * v, 0.16, 0.05 + i * 0.08); }); },
     snore: function (v, r) { hiss('bandpass', 170 * r, 330 * r, 5, 0.75 * v, 0.75, 0, 0.35); var o = tone('sawtooth', 58 * r, 74 * r, 0.06 * v, 0.7, 0, 0.35); wob(o, 23, 12, 1.2); tone('sine', 900 * r, 620 * r, 0.035 * v, 0.55, 1.15, 0.12); },
     stir: function (v, r) { hiss('bandpass', 420 * r, 240, 4, 0.8 * v, 0.2, 0, 0.03); var o = tone('sawtooth', 120 * r, 82 * r, 0.09 * v, 0.24); wob(o, 31, 20, 0.3); },
     gasp: function (v) { hiss('bandpass', 700, 3000, 1.4, 0.5 * v, 0.3, 0, 0.2); tone('triangle', 370, 392, 0.14 * v, 0.5, 0.12); tone('triangle', 523, 554, 0.14 * v, 0.5, 0.12); tone('triangle', 740, 784, 0.12 * v, 0.5, 0.12); },
+    plank: function (v, r) { tone('sine', 125 * r, 52, 0.5 * v, 0.22); tone('triangle', 260 * r, 170 * r, 0.2 * v, 0.09); hiss('bandpass', 700, 300, 1.2, 0.3 * v, 0.08); },
+    fling: function (v, r) { tone('sine', 240 * r, 960 * r, 0.3 * v, 0.36); tone('triangle', 480 * r, 1440 * r, 0.08 * v, 0.3); },
+    meow: function (v, r) { tone('triangle', 500 * r, 760 * r, 0.17 * v, 0.12); tone('triangle', 760 * r, 420 * r, 0.17 * v, 0.3, 0.11); },
     thunk: function (v, r) { tone('sine', 190 * r, 80, 0.45 * v, 0.12); tone('triangle', 420 * r, 300 * r, 0.16 * v, 0.06); hiss('bandpass', 1100, 500, 1.4, 0.35 * v, 0.05); }, sat: function (v, r) { var o = tone('triangle', 300 * r, 520 * r, 0.2 * v, 0.24); wob(o, 19, 60, 0.3); hiss('lowpass', 900, 300, 1, 0.15 * v, 0.08); },
     dodge: function (v, r) { tone('sine', 520 * r, 1250 * r, 0.2 * v, 0.17); hiss('bandpass', 900, 2800, 1.2, 0.2 * v, 0.16, 0, 0.03); tone('triangle', 330 * r, 150 * r, 0.16 * v, 0.2, 0.16); },
     up: function (v, r) { tone('triangle', 392 * r, 588 * r, 0.2 * v, 0.12); tone('sine', 784 * r, 784 * r, 0.09 * v, 0.14, 0.09); tone('sine', 150, 90, 0.25 * v, 0.09); },
     three: function (v) { tone('square', 660, 660, 0.07 * v, 0.09); tone('sine', 660, 660, 0.18 * v, 0.12); }, one: function (v) { tone('square', 990, 990, 0.07 * v, 0.16); tone('sine', 990, 990, 0.2 * v, 0.2); },
+    click: function (v) { hiss('highpass', 3200, 0, 0.7, 0.3 * v, 0.016); hiss('bandpass', 2300, 1200, 1, 0.26 * v, 0.03, 0.045); },
     snap: function (v) { hiss('highpass', 2500, 0, 0.7, 0.5 * v, 0.022); hiss('bandpass', 1800, 900, 1, 0.5 * v, 0.045, 0.07); tone('sine', 5200, 9000, 0.025 * v, 0.5, 0.05, 0.05); hiss('highpass', 5000, 2500, 0.5, 0.16 * v, 0.3); },
     order: function (v) { var o = tone('sine', 2100, 2300, 0.12 * v, 0.22); wob(o, 32, 160, 0.25); o = tone('sine', 2300, 2150, 0.12 * v, 0.3, 0.26); wob(o, 32, 160, 0.6); },
     good: function (v) { [523, 659, 784].forEach(function (f, i) { tone('triangle', f, f, 0.16 * v, 0.2, i * 0.07); }); }, star: function (v) { [784, 988, 1175, 1568].forEach(function (f, i) { tone('triangle', f, f, 0.15 * v, 0.26, i * 0.065); tone('sine', f * 2, f * 2, 0.05 * v, 0.2, i * 0.065); }); },
@@ -47,11 +70,11 @@
   };
   function crowd(v, d) { hiss('bandpass', 700, 1300, 0.8, 0.13 * v, d, 0.1, 0.25); hiss('bandpass', 1500, 2200, 1.4, 0.07 * v, d * 0.9, 0.2, 0.3); for (var i = 0; i < 9; i++) hiss('bandpass', 1200 + Math.random() * 900, 0, 2.5, 0.12 * v, 0.03, 0.15 + Math.random() * d); }
   // pitch: how much higher than usual, for a sound that climbs with you
-  function play(n, v, pitch) { if (!A || mute || A.state !== 'running' || !BANK[n]) return; var t = A.currentTime, gap = n === 'bump' || n === 'land' ? 0.07 : 0.03; if (last[n] && t - last[n] < gap) return; last[n] = t; BANK[n](v == null ? 1 : v, (0.92 + Math.random() * 0.16) * (pitch || 1)); }
+  function play(n, v, pitch) { if (!A || mute || A.state !== 'running' || !BANK[n]) return; var t = A.currentTime, gap = n === 'fan' || n === 'whoosh' ? 0.6 : n === 'bump' || n === 'land' ? 0.07 : 0.03; if (last[n] && t - last[n] < gap) return; last[n] = t; BANK[n](v == null ? 1 : v, (0.92 + Math.random() * 0.16) * (pitch || 1)); }
   function shake(ms) { if (buzz && !mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
 
   // ------------------------------------------------------------------ the band: tuba on the beat, squeezebox off it, a whistled tune on top
-  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, ice: 3, moon: -5, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
+  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, pie: -2, ball: 1, scarf: -1, ducks: 4, wedding: 1, pano: 4, fans: 2, sneeze: 0, seesaw: 3, ice: 3, moon: -5, sea: -6, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
   function hz(n) { return 261.6 * Math.pow(2, n / 12); }
   function bar() {
     if (!A || !band.k || A.state !== 'running') return; if (band.t < A.currentTime) band.t = A.currentTime + 0.05;

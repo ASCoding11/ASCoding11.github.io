@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '10';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '11';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -38,12 +38,21 @@
     let deeps = null; W.deep = (x, y, z) => { if (!deeps) deeps = place.areas.filter(a => a[0] === 'water' && a[2] !== undefined && Math.abs(ringArea(a[1][0])) > 5000).map(a => { const r = a[1][0], xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r: a[1], z: a[2], b: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }; }); for (const q of deeps) if (x > q.b[0] && x < q.b[1] && y > q.b[2] && y < q.b[3] && within(q.r, x, y) && W.floor(x, y, z) < q.z - 0.3) return q; return null; };
 
     /* ---------- loading ---------- */
-    const unzip = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
+    const unzip = async (url, heard) => {
+      const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+      const all = +r.headers.get('content-length'); let body = r.body, n = 0;
+      if (heard && all) body = body.pipeThrough(new TransformStream({ transform(c, k) { n += c.byteLength; heard(Math.min(1, n / all)); k.enqueue(c); } }));   // how much has arrived, for the bar
+      return new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    };
     const work = (msg, onStep) => new Promise((ok, bad) => { const w = new Worker(BASE + 'worker.js?v=' + VER); w.onmessage = e => { if (e.data.step !== undefined) { onStep && onStep(e.data.step); return; } w.terminate(); e.data.error ? bad(new Error(e.data.error)) : ok(e.data); }; w.onerror = e => { w.terminate(); bad(new Error(e.message || 'worker')); }; w.postMessage(msg); });
     W.load = async step => {
       const dir = opts.dir, times = W.times = {}, t0 = performance.now(), mark = n => { times[n] = Math.round(performance.now() - t0); };
       step(0.03);
-      const [pj, gb, sb, far, stat] = await Promise.all([fetch(dir + 'place.json?v=' + VER).then(r => r.json()), unzip(dir + 'ground.bin?v=' + VER), unzip(dir + 'sky.bin?v=' + VER), V && V.load(dir, '?v=' + VER), PL.statues ? unzip(dir + 'statues.bin?v=' + VER) : null]); mark('files');
+      // The figures are the biggest file and only the place worker needs them, so nothing else waits. Light detail has its own, plainer file.
+      let got = 0, tell = null;
+      const figures = PL.statues ? unzip(dir + (Q < 1 ? 'statues-lo.bin' : 'statues.bin') + '?v=' + VER, g => { got = g; if (tell) tell(); }) : Promise.resolve(null);
+      figures.catch(() => {});   // a failure is reported below, when the worker asks for them
+      const [pj, gb, sb, far] = await Promise.all([fetch(dir + 'place.json?v=' + VER).then(r => r.json()), unzip(dir + 'ground.bin?v=' + VER), unzip(dir + 'sky.bin?v=' + VER), V && V.load(dir, '?v=' + VER)]); mark('files');
       place = W.place = pj; [X0, X1, Y0, Y1] = pj.world; [gx, gy, gs] = pj.grid;
       const dl = new Int16Array(gb); ground = W.heights = new Float32Array(gx * gy); let left = 0;
       for (let j = 0, k = 0; j < gy; j++) { let v = left += dl[k]; ground[k++] = v / 100; for (let i = 1; i < gx; i++) { v += dl[k]; ground[k++] = v / 100; } }
@@ -51,7 +60,9 @@
       step(0.1);
       const three = new URL(opts.three, location.href).href, sets = (opts.sets || []).map(s => new URL(s, location.href).href + '?v=' + VER);
       let fa = 0, fb = 0; const both = () => step(0.1 + 0.55 * (fa * 0.75 + fb * 0.25));
-      const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q, kinds: PL.kinds }).then(r => { fb = 1; both(); return r; })]);
+      const head = PL.statues ? 0.3 : 0;   // the figures' share of the place's part of the bar
+      tell = () => { fa = head * got; both(); }; tell();
+      const jobs = Promise.all([figures.then(stat => { tell = null; mark('figures'); return work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = head + (0.9 - head) * f; both(); }); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q, kinds: PL.kinds }).then(r => { fb = 1; both(); return r; })]);
       S.rooms(T, PL.rooms); S.walk = PL.walk || 'pave'; S.flags = PL.flags; S.paths = PL.paths; S.turf = PL.turf; S.bed = PL.bed; S.earth = PL.earth; S.bounce = PL.bounce; S.lamplit = PL.lamplit; S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
       U.uWorld.value = new T.Vector4(X0, -Y1, 1 / (X1 - X0), 1 / (Y1 - Y0));
       const sky = new T.DataTexture(new Uint8Array(sb), pj.sky[0], pj.sky[1], T.RedFormat, T.UnsignedByteType); sky.minFilter = sky.magFilter = T.LinearFilter; sky.unpackAlignment = 1; sky.needsUpdate = true; const sk = new Uint8Array(sb), smx = pj.sky[0], smy = pj.sky[1]; W.open = (x, y) => { const i = Math.round((x - X0) / 4), j = Math.round((Y1 - y) / 4); return i < 0 || j < 0 || i >= smx || j >= smy ? 1 : sk[j * smx + i] / 255; }; U.uSkyMap.value = sky;

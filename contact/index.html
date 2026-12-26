@@ -18,6 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/pages-es.js"></script>
+<script src="es.js"></script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
@@ -57,6 +60,7 @@
     <p class="kicker">Contact</p>
     <h1>Get in touch</h1>
     <p class="intro">Found a bug, have an idea for a game or tool, or have a question about the site? Send a message here and we'll read it.</p>
+    <p><span data-lang-toggle></span></p>
   </header>
   <article class="guide">
 <h2>Send a message</h2>
@@ -106,8 +110,7 @@
  * Contact form. Each message is saved exactly like a note from the Back Room's feedback box (see feedback.js and
  * README): one Firestore document in `feedback` (project rumblekarts) = {uid, ts, game: 'site', kind, box}, with
  * box = {msg, name, contact, page} sealed to the admin public key, so it shows on the admin page's Feedback tab
- * with the name and email. The public key and seal below are copied from the Back Room's adminkey.js (so this
- * public page doesn't name the hidden folder); if the admin key is ever replaced, replace PUB here too.
+ * with the name and email. The public key and seal below are copied from the Back Room's adminkey.js; if the admin key is ever replaced, replace PUB here too.
  * Shares feedback.js's manners limit (localStorage fbk:sent: one message a minute, five a day per browser).
  */
 (function () {

@@ -85,7 +85,7 @@ Swim fins|flippers
 Earplugs|ear plugs
 Nose clip
 Mouthguard|mouth guard|gum shield
-Swim goggles
+Swim goggles|goggles
 Snorkel mouthpiece
 Diving mask
 Dry suit|drysuit
@@ -94,7 +94,7 @@ Knee pad
 Elbow pad
 Yoga mat
 Gym mat
-Rubber flooring
+Rubber flooring|playground floor
 Anti fatigue mat
 Welcome mat
 Kitchen mat
@@ -126,13 +126,13 @@ Latex mask
 Gorilla mask
 Rubber pig
 Rubber eraser|pencil eraser|pink eraser
-Pencil top eraser
+Pencil top eraser|pencil topper
 Ink eraser
 Art gum eraser
 Kneaded eraser
 Rubber cement
 Rubber band gun
-Slingshot|catapult band
+Slingshot|catapult band|catapult
 Bungee jump cord
 Bungee strap
 Tie down
@@ -181,7 +181,7 @@ Wheelchair tire
 Treadmill belt
 Escalator handrail
 Conveyor
-Drive belt
+Drive belt|belt
 Serpentine belt
 V belt
 Rubber track
@@ -194,7 +194,7 @@ Door seal
 Window seal
 Car door seal
 Weatherstrip
-Wiper blade
+Wiper blade|wipers|windscreen wipers
 Gasket seal
 O-ring seal
 Rubber washer
@@ -204,7 +204,7 @@ Bike valve
 Ball valve seal
 Flapper|toilet flapper
 Toilet plunger
-Sink stopper
+Sink stopper|stopper
 Drain plug
 Bath plug
 Plug stopper
@@ -723,6 +723,15 @@ Rubber RC car tire
 Toy car tire
 Rubber Lego tire
 Lego tire
+Baby bottle teat|teat|bottle teat
+rubber duck|duck
+hose|hosepipe
+sneakers|trainers
+pacifier|dummy
+mouse pad|mouse mat
+cable insulation|cable
+bungee cord|bungee
+plunger|sink plunger
 
 [drop]
 bumper car

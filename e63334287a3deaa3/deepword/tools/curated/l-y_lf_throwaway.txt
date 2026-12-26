@@ -35,6 +35,8 @@ Plastic wrap
 Spoiled milk
 Toilet paper
 --- 30
+rubbish
+newspaper
 
 [lure]
 Tea bags
@@ -120,7 +122,7 @@ Expired food
 Moldy cheese
 Moldy fruit
 Spoiled meat
-Sour milk
+Sour milk|gone off milk
 Freezer burnt food
 Stale bread
 Stale cereal
@@ -166,13 +168,13 @@ Beer cans
 Aluminum cans
 Tin cans
 Glass bottles
-Glass jars
+Glass jars|jar|jars
 Jam jars
 Baby food jars
 Pickle jar
 Peanut butter jar
 Mayo jar
-Yogurt cups
+Yogurt cups|yoghurt pot|yogurt pot|yoghurt pots
 Pudding cups
 Fruit cups
 Applesauce pouches
@@ -766,3 +768,17 @@ Leaky water bottle
 Old thermos
 Broken thermos
 Cracked cooler
+Moldy bread|mouldy bread|mouldy food|moldy food
+Trash bags|bin bag|bin bags|bin liner
+Banana peel|banana skin|banana skins
+Wrappers|sweet wrapper|sweet wrappers
+Chip bag|crisp packet|crisp packets
+Packaging|packet|packets
+Paper towels|kitchen roll
+Diapers|nappy|nappies
+Underwear|pants|old pants
+Gum|chewing gum
+Tin foil|foil
+Plastic|carrier bag|carrier bags
+Cigarette butts|cigarette|cigarettes
+Cotton swabs|cotton bud|cotton buds

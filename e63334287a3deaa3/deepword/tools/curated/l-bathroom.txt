@@ -109,8 +109,6 @@ shower caddy
 grout
 drain snake
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 disposable razor|disposable razors
@@ -238,7 +236,7 @@ Shower hose|handheld shower|hand shower
 Shower knob|shower handle|shower valve|shower dial|shower controls|hot and cold taps
 Shower bench|shower seat|shower stool|shower chair|bath seat
 Shower mat|non slip mat|nonslip mat|anti slip mat|bath mat for the tub|tub mat
-Tub stopper|drain stopper|stopper|bath plug|sink plug|drain plug|sink stopper|bathtub plug
+Tub stopper|drain stopper|stopper|bath plug|sink plug|drain plug|sink stopper|bathtub plug|plug
 Tub spout|bath spout|bath taps|tub faucet
 Hot tub|jacuzzi|whirlpool|whirlpool tub|spa tub
 Skylight
@@ -1732,3 +1730,4 @@ Water supply line
 Sink drain pipe
 Wax seal
 Plumbers putty
+lotion|cream

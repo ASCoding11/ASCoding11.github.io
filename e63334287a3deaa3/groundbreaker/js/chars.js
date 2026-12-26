@@ -188,6 +188,9 @@
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
     MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.trunk = A.mask(function (n) { return MASK.upper[A.idx[n]] && !ARMRE.test(n) ? 1 : 0; });
+    MASK.armL = A.mask(function (n) { return ARMRE.test(n) && /_l$/.test(n) ? 1 : 0; });
+    MASK.armR = A.mask(function (n) { return ARMRE.test(n) && /_r$/.test(n) ? 1 : 0; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
@@ -307,7 +310,7 @@
     right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
     left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
     haymaker: { dur: 0.86, hit: [0.17, 0.26], go: 0.115, step: true, clip: 'haymaker', c0: 0.08, c1: 1.1, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.12, out: 0.3, soft: 0.34 },
-    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36 },
+    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36, thru: 'hay' },
     hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
@@ -812,12 +815,16 @@
     L.length = n;
     // (the free right hand of the player; a guard with his gun held low only looks about)
     var list = this.isPlayer ? (this.held ? HABITS.guard : HABITS.player) : this.noHabits ? null : HABITS.guard, at = this._upperName;
+    if (this.stand && !this.held) list = this.stand.way.habits;   // (the hero has their own: js/stand.js)
+    this._ease = 0;
     if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {
       this._still = 0; for (i = 0; i < L.length; i++) if (L[i].once) L[i].to = 0;
       return;
     }
-    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = 8 + Math.random() * 8)) || n) return;
-    this._still = 0; this._habitAt = 9 + Math.random() * 14;
+    this._ease = this.airborne ? 0 : 1; this._looks = n ? 0 : 1;
+    var W = this.stand && !this.held && this.stand.way.wait;
+    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W ? W[0] * (1 + Math.random()) : 8 + Math.random() * 8)) || n) return;
+    this._still = 0; this._habitAt = W ? W[1] * (1 + Math.random() * 1.5) : 9 + Math.random() * 14;
     o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
   };
 
@@ -860,7 +867,7 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m); A.sample(m.c, ct, T1);
+        var ct = clipTime(m); A.sample(m.c, ct, T1); if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
         if (d.mask === 'full') A.mix(P, T1, w);
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
@@ -948,6 +955,12 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
+    // how they stand, breathe and look about, and the guard they put up (js/stand.js)
+    if (this.stand) {
+      for (var hit = 0, mv = 0; mv < this.moves.length; mv++) hit = Math.max(hit, this.moves[mv].env);
+      this.stand.frame(dt, free > .7 && mW < .1 && aimNow < .1 ? this._ease : 0, this._looks, this.airborne ? 0 : this._rw * free * (1 - aimNow), mW, hit);
+      this.stand.top(this._turn || (this._turn = function (n, k, a) { var j = b[n]; if (j && Math.abs(a) > 1e-4) rotWorld(j, _q.setFromAxisAngle(k === 0 ? AXL : k === 1 ? AXF : UP, a)); }));
+    }
     // a blow taken
     if (this._hb) this._takeBlow(dt);
     // aim offset over the spine, neck and head
@@ -1033,7 +1046,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : this.stand && this.stand.w > .5 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1067,7 +1080,9 @@
     drop *= free;
     // a blow: the hips go with it and the knees give, over feet that stay
     if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
+    if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (sd && sd.w > .002) sd.hips(this._turn);
     if (!changed) return;
     for (i = 0; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];

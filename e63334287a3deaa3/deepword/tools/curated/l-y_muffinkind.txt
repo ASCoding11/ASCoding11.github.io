@@ -63,7 +63,7 @@ Strawberry banana
 Strawberry rhubarb
 Strawberry lemonade
 Strawberry cheesecake
-Raspberry white chocolate
+Raspberry white chocolate|raspberry and white chocolate
 Raspberry cheesecake
 Blueberry oat
 Blueberry bran
@@ -877,3 +877,13 @@ Buttermilk blueberry
 Buttermilk bran
 Buttermilk corn
 Buttermilk banana
+Breakfast muffin
+McMuffin
+Sausage muffin|sausage mcmuffin
+Fudge
+Smartie|smarties
+lemon poppy seed|lemon and poppy seed
+apple cinnamon|apple and cinnamon
+blueberry|skinny blueberry
+zucchini|courgette
+salted caramel muffins|Salted caramel

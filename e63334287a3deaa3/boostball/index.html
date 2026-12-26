@@ -515,6 +515,7 @@ body.touch #keysMenu,body.touch #keysPause,body.touch #volPause{display:none}   
 'use strict';
 // Spanish (../lang.js, es.js): T() gives the words in the player's language, for text the page can't leave to lang.js.
 const T=window.BackRoomLang?BackRoomLang.t:(s,v)=>s.replace(/\{(\w+)\}/g,(m,n)=>v&&v[n]!=null?v[n]:m);
+const isYou=c=>c===me&&c.name==='You',shownName=c=>isYou(c)?T('You'):c.name; // a player with no name is 'You'; put it in their language on screen only
 // Turkey Week (../events.js): the ball is drawn as a pumpkin with a stem and the grass in autumn colours. Only the
 // drawing changes (the ball's size, bounce and everything sent to the room are the same); the Turkey Week switch on
 // the Back Room page turns it off for this browser. It is read once, here, when the game loads.
@@ -2958,10 +2959,10 @@ function onGoal(v){
   if(sc&&!sc.remote){sc.stats.g++;if(!online)sc.stats.sh=Math.max(sc.stats.sh,sc.stats.g)}   // every goal is a shot, even a dribble over the line (online keeps the old count)
   if(sc&&sc===me&&mode!=='attract'&&window.BackRoomStats){BackRoomStats.add('goals',1);BackRoomStats.max('mgoals',me.stats.g)}
   if(as&&!as.remote)as.stats.a++;
-  const name=sc?sc.name:'';
-  const sub=(v.bz?T('At the buzzer')+' · ':'')+(v.sc?(name||T('Someone'))+(v.as&&as?' · '+T('assist {n}',{n:as.name}):'')+' · '+(v.gs|0)+' km/h':T('Own goal'));
+  const name=sc?shownName(sc):'';
+  const sub=(v.bz?T('At the buzzer')+' · ':'')+(v.sc?(name||T('Someone'))+(v.as&&as?' · '+(isYou(as)?T('assist You'):T('assist {n}',{n:as.name})):'')+' · '+(v.gs|0)+' km/h':T('Own goal'));
   banner('GOAL!',sub,3,t);
-  addFeed(v.sc?T('{n} scored for {t}',{n:name||T('Someone'),t:TN(t)}):T('Own goal for {t}',{t:TN(t)}),'t'+t);
+  addFeed(v.sc?sc&&isYou(sc)?T('You scored for {t}',{t:TN(t)}):T('{n} scored for {t}',{n:name||T('Someone'),t:TN(t)}):T('Own goal for {t}',{t:TN(t)}),'t'+t);
 }
 function endMatch(){
   giftStop();
@@ -3138,13 +3139,26 @@ function netBump(v,a,n,rel,hit,ts){
   bumpPush(v,_v1,rel,hit,a);
   if(v===me&&rel>6)sfx('bump',v.pos,Math.min(1,rel/25));
 }
+// Does car x, going xv, take out car y? _v1 points from the second car of the pair to the first: s is 1 when x is the first.
+function wrecks(x,xv,y,yv,s,now){
+  carAxes(x);
+  return xv.length()>=SUPER-1&&-_f.dot(_v1)*s>.55&&_v2.subVectors(xv,yv).dot(_v1)*s<-14&&!(y.demoGuard>now);
+}
 function carCar(a,o,now){
   if(a.demo>0||o.demo>0||o.active===false)return;
   const av=a.bv||a.vel,ov=o.bv||o.vel,pen=carTouch(a,o,_kV.subVectors(ov,av),H_STEP);
   if(!pen)return;
   if(a.team!==o.team&&!(mode==='attract')){
     carAxes(a);_v1.subVectors(a.pos,o.pos).normalize();   // a demolition is still judged middle to middle
-    if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}
+    if(online){if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}}
+    else{
+      // Both ways at once, by the speeds before any bump: your car is handled first, so a rival judged on its own turn
+      // had already been slowed by hitting you and could never take you out. Head-on at top speed, both are out.
+      const oOut=wrecks(a,av,o,ov,1,now),aOut=wrecks(o,ov,a,av,-1,now);
+      if(oOut){o.demoGuard=now+1500;demolish(o,a,true)}
+      if(aOut){a.demoGuard=now+1500;demolish(a,o,true)}
+      if(oOut||aOut)return;
+    }
   }
   _v1.copy(_kN);
   a.pos.addScaledVector(_v1,pen*(o.remote?1:.5));
@@ -3923,7 +3937,7 @@ function toggleBallCam(){ballCam=!ballCam;store.set('ballcam',ballCam?1:0);sfx('
 let qcT=0;
 function quickChat(i){
   const t=performance.now();if(t-qcT<1200||!me)return;qcT=t;
-  addFeed(me.name+': '+QUICK_CHAT[i],'qc t'+me.team);sfx('chat');
+  addFeed(shownName(me)+': '+QUICK_CHAT[i],'qc t'+me.team);sfx('chat');
   if(online)Net.send({type:'qc',k:i});
 }
 function freeReset(){

@@ -246,3 +246,7 @@ tufa darter
 
 [add]
 Florida panther|panther
+Jaguar
+Caribou|reindeer
+Javelina|peccary
+Wild horse|horse

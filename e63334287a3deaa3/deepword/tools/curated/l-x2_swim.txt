@@ -32,6 +32,7 @@ Deep end
 Shallow end
 Platform
 Starting block
+Swimsuit
 
 [gem]
 Rip entry
@@ -202,7 +203,7 @@ Cold water swimming
 Rip current|riptide
 Waves
 Surf
-Swimming costume|cozzie|togs|bathers
+Swimming costume|cozzie|togs|bathers|costume
 Swim trunks
 Jammers
 Speedo|speedos
@@ -958,3 +959,7 @@ Water resistance
 synchronized swimming|synchronised swimming
 belly flop|bellyflop
 jackknife|jack knife
+Width|widths
+Turn|turns
+Swim cap|swimming cap
+Float|floating

@@ -35,10 +35,14 @@ Survivor
 Takeshi's Castle
 Beat Shazam
 --- 30
+The Chase
+Pointless
+Countdown
+Family Fortunes
+Catchphrase
 
 [gem]
 The Crystal Maze
-Countdown
 Where in the World Is Carmen Sandiego?
 Win, Lose or Draw
 Concentration
@@ -135,7 +139,7 @@ Play Your Cards Right
 Bob's Full House
 Big Break
 Telly Addicts
-Fifteen to One
+Fifteen to One|15 to 1
 Ask the Family
 Call My Bluff
 Going for a Song
@@ -334,6 +338,10 @@ Think Tank
 Answer Smash
 Unbeatable
 Rolling In It
+A Question of Sport
+Winning Combination
+In for a Penny
+The Wheel|michael mcintyre's wheel
 
 [drop]
 not too late show with elmo

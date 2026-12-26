@@ -35,6 +35,7 @@ willow
 table
 mango
 --- 30
+Furniture
 
 [gem]
 rubber
@@ -483,3 +484,4 @@ creeping fig
 [add]
 Fruit
 pine needles|needles
+Furniture|wooden furniture

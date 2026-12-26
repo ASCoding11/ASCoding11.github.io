@@ -49,7 +49,7 @@
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
     tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
-    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3] },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to)
+    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3], stop: [4, 3], go: [5, 3], sent: 3.5 },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to); on his way to you he stops for one of ours for so long, and then goes on for so long before he stops for another (the same); sent: a man whose turn it is to come in for you, or to go round (flank.js), stops for this many times less: long enough for a shot
     hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
@@ -300,6 +300,13 @@
     const P = MO.player, px = P.pos.x, pz = P.pos.z, e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
     for (let i = 0; i < list.length; i++) { const ty = e - list[i] * k; if (MO.phys.los(x, y, z, px, ty, pz)) { if (out) { out.x = px; out.y = ty; out.z = pz; } return true; } }
     return false; };
+  const MZ = new THREE.Vector3(), MUZ = { r: [0.024, 0.81], s: [0.035, 0.42] };      // (how high over the grip and how far ahead of it each weapon's muzzle is: arms.js)
+  EN.muzzle = (s) => { const m = MUZ[s.kind === 's' ? 's' : 'r']; return MZ.set(0, m[0], m[1]).applyMatrix4(s.b.gun.matrixWorld); };
+  /* what you see of a shot: k its size (F.flash), n its smoke. Drawn once he is posed (the end of pose()), because the kick lifts the barrel at once
+     and the flash hung in the air under it */
+  EN.flash = (s, dx, dy, dz, k, n) => { s.shot = [dx, dy, dz, k, n]; };
+  const showShot = (s) => { const o = s.shot, d = _v[3].set(o[0], o[1], o[2]); s.shot = null; if (!s.mg) { s.group.updateMatrixWorld(true); d.set(0, 0, 1).transformDirection(s.b.gun.matrixWorld); }
+    const q = s.muzzle ? s.muzzle() : EN.muzzle(s); MO.fx.light(q.x + d.x * 0.15, q.y + d.y * 0.15, q.z + d.z * 0.15, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.flash(q.x, q.y, q.z, d.x, d.y, d.z, o[3], o[4]); };
   const JO = { aim: false, run: false, face: 0, crouch: false }, FO = { aim: false, face: 0, crouch: false };
   class Soldier {
     constructor(kind, x, z, o) {
@@ -314,6 +321,7 @@
          turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
          aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
          lives he hunts it, not you, unless you come close or hurt him. */
+      this.goT = 0; this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1];      // (until goT he does not stop for one of ours either: he has done that for long enough)
       this.onto = 0;      // (until then he does not stop for one of ours: he is coming round something to get at you, mission 3)
       this.mk = null; this.mkT = 0; this.mkPick = false;      // one of ours he may shoot at instead of you (see the top of this file)
       this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
@@ -420,7 +428,7 @@
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
         if (see) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
-          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
+          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); if (MO.tells) MO.tells.start(this, 1); if (EN.shout(this.x, this.z, 30, px, pz) && MO.tells && !this.sharp) MO.tells.point(this); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
         // --- his mark: the nearest of ours in his sight (and, for a man on a machine gun, in his arc), while he is in a fight
@@ -483,14 +491,16 @@
       if (MO.nerve) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.nerve.tick(this, dt, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = JO.duck; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
-      if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
+      if (mk && mk.alive && this.state === 'combat' && !((this.onto > MO.time || this.goT > MO.time) && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
       const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
+      if (stand && this.path && (this.stopT -= dt * (this.role === 'in' || this.role === 'round' ? T.mate.sent : 1)) <= 0) { this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1]; this.goT = MO.time + T.mate.go[0] + Math.random() * T.mate.go[1]; }      // (until 25 December 2026 he stood there for as long as he saw him: on The Crossroads two of them shot at each other for a minute and a half while you waited; and until that evening the one man sent in for you stood 4 to 7 s, out of your sight, and no other was sent while he did)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
+      const halt = !!MO.tells && MO.tells.hold(this); if (halt) wantAim = false;      // (he starts at the sight of you, or stands and points: tells.js)
       // --- his magazine is empty: he reloads, on one knee if he is not on his way somewhere (drill.js)
       if (MO.drill && MO.drill.tick(this)) { wantAim = false; if ((!this.path || stand) && this.perch === undefined && this.downT < 0) { this.wantCrouch = true; if (this.cover) this.wantDuck = true; } }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
-      if (stand) { /* stays where he is */ }
+      if (stand || halt) { /* stays where he is */ }
       else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
       if (MO.flank && !this.climb) { const g = MO.flank.steer(this, dt, sp, tx, tz, this.path, this.pi, wantAim); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !wantAim) face = g.h; sp = g.sp; } }      // (flank.js: how he takes a corner, sets off and stops)
@@ -554,6 +564,9 @@
       this.group.updateMatrixWorld(true); HV.set(0, 0.13, 0.02).applyMatrix4(this.b.head.matrixWorld); this.hx = HV.x; this.hy = HV.y; this.hz = HV.z;
       HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(this.y + 0.9, this.hy - 0.2);
     }
+    /* where his weapon's muzzle is (as he was last posed), into MZ: for what you see of a shot, the flash, its light, the smoke and the tracer. Where the
+       round itself goes from is worked out in shoot(), as it always was. A nest's gun stands 0.85 m ahead of the post and turns with him (props.js, mgGun) */
+    muzzle() { if (this.mg) return MZ.set(this.x + Math.sin(this.post.face) * 0.85 + Math.sin(this.h) * 0.8, this.y + 1.07, this.z + Math.cos(this.post.face) * 0.85 + Math.cos(this.h) * 0.8); return EN.muzzle(this); }
     shoot(d) {
       EN.firedT = MO.time;      // (somebody fires at YOU: the HUD's 'Under fire')
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45 - this.low(), mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
@@ -566,12 +579,12 @@
       if (open && !good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
       const ox = open ? mx : this.x, oz = open ? mz : this.z;      // into cover: traced from his body, so it stops on the cover even with the muzzle past a corner
       let dx = hx - ox, dy = hy - my, dz = hz - oz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z, wk(this)); }
-      else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(mx, my, mz, ox + dx * far, my + dy * far, oz + dz * far, false);
+      const q = this.muzzle(); if (good) { MO.fx.tracer(q.x, q.y, q.z, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z, wk(this)); }
+      else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(q.x, q.y, q.z, ox + dx * far, my + dy * far, oz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* he fires from outside your view: what that leaves of his chance to hit (T.unseen), and the mark at the edge of the picture that says from where */
     fromUnseen() {
@@ -593,12 +606,12 @@
       let hx = F.x, hy = F.ay, hz = F.z; const open = MO.phys.los(mx, my, mz, hx, hy, hz) || MO.phys.los(mx, my, mz, hx, (hy += 0.4), hz), good = open && Math.random() < p;
       if (!good) { const a = Math.random() * 6.28, r = open ? 0.5 + Math.random() * 1.4 : 0; hx += Math.cos(a) * r; hy += open ? (Math.random() - 0.3) * 1.1 : 0; hz += Math.sin(a) * r; }
       let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); F.hit(this, wk(this)); }
-      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
+      const q = this.muzzle(); if (good) { MO.fx.tracer(q.x, q.y, q.z, hx, hy, hz, false); F.hit(this, wk(this)); }
+      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(q.x, q.y, q.z, mx + dx * far, my + dy * far, mz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
       if (F.shotAt) F.shotAt(this);
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
        when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always
@@ -650,6 +663,7 @@
       this.detail();
       if (!this.alive) { if (this.dr) MO.drill.end(this); if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
+      const tl = MO.tells ? MO.tells.pose(this, dt) : null;      // (looking at you, or about him: tells.js)
       const dr = this.dr ? MO.drill.step(this, dt) : null;      // (working his bolt, or reloading)
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
       // --- how he really moves (a hit's shove too): his speed and its direction in his own frame, and the stride's clock
@@ -681,13 +695,14 @@
       let hX = -0.028 * idle * wt + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + L(L(W0.bob[0], W0.bob[1], runK), W0.bob[2], sprK) * m * bob - 0.012 * aim, L(0.53, W0.creep + 0.01 * bob, G.mv), c) - 0.17 * dk * (1 - 0.5 * G.mv) - 0.045 * onH, hZ = -0.04 * c * (1 + G.mv) - 0.05 * dk;
       let spP = 0.03 + 0.07 * runK + 0.03 * sprK + 0.07 * c + 0.15 * cm + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp + 0.4 * leanF, spY = -BL[1] * aim + 0.12 * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.6, spR = 0.04 * idle * wt - 0.02 * sway - 0.06 * onH * ls;
       let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph0) * (1 - 0.7 * aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + L(0.04, 0.1, runK) * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.4, chR = 0.02 * idle * wt;
+      if (tl) { chY += tl.cy; chP += tl.cp; }
       if (bk > 0 || sit > 0) {
         hpP = L(hpP + 0.25 * bk, -0.45, sit); hpY = L(hpY, 0, sit); hpR = L(hpR - 0.3 * ls * bk, 0, sit);
         spP = L(spP + 0.2 * bk, 0.22 + 0.08 * aim, sit); spY = L(spY, -0.05 * aim, sit); spR = L(spR, 0, sit);
         chP = L(chP + 0.25 * bk, 0.18 + 0.1 * aim, sit); chY = L(chY, -0.12 * aim, sit); chR = L(chR, 0, sit);
         hX = L(hX, 0, sit); hY = L(hY - 0.32 * bk, 0.2, sit); hZ = L(hZ, -0.06, sit); }
-      const look = Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle;
-      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
+      const look = tl ? tl.y : Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle * (MO.tells ? 0.3 : 1);
+      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0) + (tl ? tl.p : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim + (tl ? tl.r : 0);
       // --- what a hit does (react()): the trunk knocked about, the head going with it and lagging, the hips dropped as a knee gives
       const rP = MO.clamp(R[0], -0.7, 0.8), rR = MO.clamp(R[1], -0.6, 0.6), rY = MO.clamp(R[2], -0.7, 0.7), drop = MO.clamp(R[10], -0.05, 0.3);
       const low = this.feet(dt, { G: G, spd: spd, Lc: Lc, beta: beta, betaH: betaH, lp: lp, ls: ls, fk: fk, runK: runK, sprK: sprK, hipT: hpY, hX: hX, hZ: hZ, slow: slow, fresh: fresh || sit > 0, ch: ch, sh: sh }), hy = Math.min(hY - drop, L(low, 9, sit));
@@ -734,7 +749,7 @@
       else for (const s of [-1, 1]) {
         const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, hold = s > 0 ? K.lh : K.rh, he = s > 0 ? K.lhE : K.rhE;
         const qh = _q[4].copy(gq).multiply(qE(_q[5], he[0], he[1], he[2], 'XYZ'));
-        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh);
+        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh); else if (tl && s > 0) MO.tells.hand(this, tl, W, qh, Mc);
         W.sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
         const E = K.elb[s > 0 ? 0 : 1], pole = s > 0 ? _v[6].set(L(0.6, E[0], aim), L(-1, E[1], aim), L(-0.35, E[2], aim)) : _v[6].set(L(-0.7, E[0], aim), L(-1, E[1], aim), L(-0.5, E[2], aim));
         const cl = s === ls ? this.clutch * (1 - aim) : 0;
@@ -744,6 +759,7 @@
         const qb = ik(up, lo, W, ARM[0], ARM[1], pole, -1);
         ha.quaternion.copy(qb).invert().multiply(qcI).multiply(qh);
       }
+      if (this.shot) showShot(this);
     }
     remove() { if (this.wd && MO.wounds) MO.wounds.forget(this); MO.R.scene.remove(this.group); this.sh.skeleton.dispose(); }      // (the skeleton owns a small texture of its bone matrices on the graphics card: without this, every retry left one behind per soldier)
   }
@@ -782,8 +798,8 @@
      from x,z has reached him. He then turns to it and stands ready, and joins in when he sees you himself, is hit, or hears
      you close by (chateau.js: the men in the house) */
   const stays = (s, x, z) => { const m = MO.missions.current; return !!(m && m.stays && m.stays(s, x, z)); };
-  /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
+  /* a shout: soldiers within r of x,z learn where the player was. Gives back how many were told */
+  EN.shout = (x, z, r, px, pz) => { let told = 0; for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; told++; if (MO.tells) MO.tells.start(s, 0.55); } EN.alerted = true; return told; };
   MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) { const st = stays(s, x, z); s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22 && !st, st); } } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */

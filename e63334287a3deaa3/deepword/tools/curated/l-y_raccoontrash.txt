@@ -458,8 +458,8 @@ Sprouts
 Expired food
 Spoiled food
 Rotten eggs
-Rotten fruit
-Rotten vegetables
+Rotten fruit|fruit
+Rotten vegetables|vegetables
 Moldy fruit
 Old pizza
 Old sandwich
@@ -741,3 +741,8 @@ Fortune cookie wrapper
 Takeout menu
 Pizza flyer
 Menu
+Diaper|nappy
+Yogurt cup|yoghurt pot
+Donut|doughnut
+Chips|crisp packet
+Potato peels|Potato peelings

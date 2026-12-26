@@ -35,6 +35,10 @@ A. J. Foyt
 Daniel Ricciardo
 Ross Chastain
 --- 30
+Nigel Mansell
+Jenson Button
+Damon Hill
+James Hunt
 
 [gem]
 Rusty Wallace
@@ -48,3 +52,16 @@ Sébastien Loeb
 
 [drop]
 niki pls
+
+[add]
+James Hunt
+Sébastien Ogier
+Richard Burns
+Tommi Mäkinen|tommi makinen
+Tom Kristensen
+Alex Zanardi
+Matt Neal
+Tom Ingram
+Ash Sutton
+Valentino Rossi
+Carlos Sainz Jr.|carlos sainz

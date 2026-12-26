@@ -20,6 +20,9 @@ it) and the school's address in localStorage `cw-school`. The sample student is 
 bright look (it doesn't load `site.css`, `pages.css` or `theme.js`). Its `preview.jpg` has WebP copies
 `preview-1280.webp` and `preview-1920.webp`: make them again if the picture is retaken. No ads on this page.
 
+Text typed or dropped into the paste box that isn't the data gets the same message as a bad paste, once the typing
+pauses. Closing the story puts the keyboard back on whatever opened it (`from`), or on the sample button.
+
 Course names and titles in the slides wrap even with no spaces in them (`overflow-wrap:anywhere` on `.s p` and `.list span`).
 
 **The longer story (December 2026):** up to 16 slides, and a slide is left out when its numbers aren't there (the
@@ -40,3 +43,6 @@ device has a share sheet) hands over the picture, one line with the student type
 is made in the browser. The last slide has to fit like the others, so its tick boxes sit in one row (`.cks`) and the
 picture is shorter on a small phone. A tick box
 or period change drops the old picture at once (`draw`), so Share and Save can't send what was just unticked.
+
+**Printing** keeps the cards' colours (`print-color-adjust: exact`), because their text is light and would vanish on white
+paper. The page around them prints white.

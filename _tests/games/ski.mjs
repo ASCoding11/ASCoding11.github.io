@@ -16,6 +16,13 @@ const trick = async (t, keys, far) => {
 const pass = async (t, o, side) => { const a = await t.eval(([d, x, side]) => { __pf.jump(d - 1.5); const S = __pf.S, o = __pf.M.solids.find(o => o.d === d && o.x === x); S.x = x + side * (o.R + .28); S.y = __pf.M.surface(S.x, S.d); Object.assign(S, { g: true, rail: null, wob: 0, vy: 0, mult: 5, mT: 5 }); return [S.score, S.dist]; }, [o.d, o.x, side]); await t.run(400); return t.eval(([s, d]) => { const S = __pf.S; return { over: S.over, why: S.why, mult: S.mult, extra: S.score - s - Math.max(0, S.dist - d) }; }, a); };
 const HOP = 'holding Space makes you faster, and letting go jumps, higher the longer it was held', AIR = 'the arrows flip and spin you in the air, Space grabs, and more at once is worth more', TREE = 'a tree ends the run, a brush with one costs the multiplier, and passing close by pays', END = 'the end of a run shows that run\'s numbers';
 
+// one mountain, the same whatever the test's random numbers are: it has logs, a crevasse and all seven places on the first lap
+const MOUNTAIN = { query: '?seed=2' }, on = (t, o) => t.eval(o => { __pf.jump(o.d); const S = __pf.S; Object.assign(S, { x: o.x == null ? S.x : o.x, g: true, rail: null, wob: 0, vy: 0, air: 0, load: 0, crouch: 0, flip: 0, spin: 0, v: o.v, va: o.a || 0, h: o.a || 0, hist: {}, mult: o.mult || 1, mT: o.mult ? 5 : 0 }); S.y = __pf.M.surface(S.x, S.d); }, o);
+// in the air just before the far edge of the crevasse, or over its middle, with this multiplier; what comes of it
+const crevasse = async (t, o) => { const a = await t.eval(o => { __pf.M.ensure(3000); const g = __pf.M.feats.find(f => f.t === 'g'); g.done = 0; __pf.jump(g.d + g.L + 1); const S = __pf.S; Object.assign(S, { x: g.x, d: o.into ? g.d + g.L / 2 : g.d + g.L - 1, y: S.y + 1, g: false, rail: null, air: .1, hi: 0, vx: 0, vd: o.into ? 3 : 12, vh: o.into ? 3 : 12, vy: -4, va: 0, h: 0, flip: 0, spin: 0, ws: 0, wf: 0, grab: null, grabs: {}, wob: 0, mult: o.mult, mT: 5 }); return [S.score, S.dist]; }, o); await t.needs(() => __pf.S.g || __pf.S.over, 3000, 'the skier never came down'); return t.eval(([s, d]) => ({ over: __pf.S.over, why: __pf.S.why, extra: __pf.S.score - s - Math.max(0, Math.floor(__pf.S.dist) - Math.floor(d)) }), a); };
+const RAMP = 'a ramp throws you into the air when you just ride over it', FAR = 'a long jump over a crevasse pays like a short one';
+const LAND = 'a landing a little off scores less, one well off costs the next multiplier, one far off ends the run', RAIL = 'a log is ridden by coming down on it: the longer the slide the more it pays, and letting go of Space hops off', GAP = 'jumping a crevasse pays, falling in ends the run', ICE = 'seven places come round in order, and the ice of the lake turns slowly', LEAVE = 'a new best is kept when you leave a run in the pause';
+
 export default {
   ready: () => window.__pf && __pf.mode === 'title',
   start: t => go(t, 'Ride'), playing: () => __pf.mode === 'play' && !__pf.S.over,
@@ -64,8 +71,47 @@ export default {
       await fall(t); const a = await row(); t.check(a.trick.startsWith(name) && digits(a.trick) === first, `the best trick on the end screen is ${a.trick}, it was ${name} for ${first}`); t.check(Math.abs(a.far - digits(await t.text('#dist'))) < 2 && a.far > 800, `the distance on the end screen is ${a.far}, on the way it was ${await t.text('#dist')}`); t.check(a.fast >= 110 && a.fast <= 113, `the top speed on the end screen is ${a.fast} km/h after 31 m/s`); t.same(a.mult, mult, 'the best multiplier on the end screen');
       await ride(t, 'Ride again'); await fall(t); const b = await row(); t.same([digits(b.trick), b.mult], [0, 1], 'the best trick and multiplier of a second run without one'); t.check(b.far < a.far && b.fast < a.fast, `the second run was ${b.far} m and ${b.fast} km/h, the first ${a.far} and ${a.fast}`);
     },
+    [LAND]: async t => {
+      // a backflip that touches the snow this many degrees short: how it was landed, its points and the multiplier after it
+      const drop = async deg => { await jump(t, -1 + deg / 360); await t.eval(() => { const S = __pf.S; Object.assign(S, { y: S.y - 1.35, vy: -9, hist: {}, mult: 1, mT: 0 }); }); await t.needs(() => __pf.S.g || __pf.S.over, 2000, 'the skier never came down'); await t.run(60); return t.eval(() => { const d = document.querySelector('#trick > div'), S = __pf.S; return { over: S.over, why: S.why, how: d && d.className, pts: d && +(/\+([\d,]+)/.exec(d.textContent) || [0, '0'])[1].replace(/,/g, ''), mult: S.mult }; }); };
+      await ride(t); const good = await drop(0), clean = await drop(18), off = await drop(42); t.same([good, clean, off].map(o => [o.over, o.how, o.mult]), [[false, 'q2', 2], [false, 'q1', 2], [false, 'q0', 1]], 'the run over, the landing and the multiplier, for a flip landed straight, 18 and 42 degrees short'); t.check(good.pts > clean.pts * 1.1 && clean.pts > off.pts * 1.5 && off.pts > 0, `the three were worth ${good.pts}, ${clean.pts} and ${off.pts}`);
+      const bad = await drop(75); t.same([bad.over, bad.why], [true, 'under'], 'the run over, and why, for one 75 degrees short'); await t.needs(() => __pf.mode === 'over', 6000, 'no end screen');
+    },
+    [RAIL]: { spec: MOUNTAIN, test: async t => {
+      await ride(t); t.need(await t.eval(() => { __pf.M.ensure(3000); return __pf.M.feats.some(f => f.t === 'r'); }), 'no log on this mountain');
+      // coming down on the near end of the log; hop: let go of Space on it. What it says, and how much the score and the multiplier went up
+      const slide = async hop => {
+        await on(t, { d: 1900, v: 15 }); const from = await t.eval(() => { const S = __pf.S, r = __pf.M.feats.find(f => f.t === 'r'); Object.assign(S, { x: r.x + r.s * .5, d: r.d + r.c * .5, y: r.y0 + .1, g: false, air: .5, hi: .5, vy: -1, vh: 15, vx: 15 * r.s, vd: 15 * r.c, va: r.a, h: r.a, grabs: {}, grab: null, swIn: 0, railOff: 0 }); return S.score; });
+        await t.needs(() => __pf.S.rail || __pf.S.over, 1000, 'coming down on the log does not get you onto it'); if (hop) { await t.key(' ', 250); t.check(await t.eval(() => !__pf.S.rail && !__pf.S.g && __pf.S.vy > 0), 'letting go of Space does not hop off the log'); }
+        await t.needs(() => !__pf.S.rail, 5000, 'the log never ended'); return t.eval(from => ({ says: document.querySelector('#trick').textContent, got: __pf.S.score - from, mult: __pf.S.mult }), from);
+      };
+      const pts = o => +(/\+([\d,]+)/.exec(o.says) || [0, '0'])[1].replace(/,/g, ''), all = await slide(false), some = await slide(true); t.check(pts(some) > 50 && pts(all) > pts(some) + 50, `the whole log says “${all.says}”, hopping off early “${some.says}”`); t.check(all.got >= pts(all), `“${all.says}”, but the score went up by ${all.got}`); t.same([all.mult, some.mult], [2, 2], 'the multiplier after each');
+    } },
+    [GAP]: { spec: MOUNTAIN, test: async t => {
+      await ride(t); const drop = o => crevasse(t, o); // the last metre of a jump that just clears it, then one into the middle
+      const one = await drop({ mult: 1 }), three = await drop({ mult: 3 }); t.same([one.over, three.over], [false, false], 'the run over after landing on the far side'); t.check(one.extra >= 50, `clearing it paid ${one.extra}`); t.same(three.extra, one.extra * 3, 'what it pays with a multiplier of three');
+      const into = await drop({ mult: 1, into: 1 }); t.same([into.over, into.why], [true, 'gap'], 'the run over, and why, after falling into it'); await t.needs(() => __pf.mode === 'over', 6000, 'no end screen');
+    } },
+    [ICE]: { spec: MOUNTAIN, test: async t => {
+      await ride(t); await t.run(100); const P = await t.eval(() => { __pf.M.ensure(5200); return __pf.M.places.slice(0, 8).map(p => p.d0); }), names = [await t.text('#place')]; for (const d of P.slice(1)) { await on(t, { d: d - 4, v: 18 }); await t.run(400); names.push(await t.text('#place')); }
+      t.same([new Set(names).size, names[7]], [7, names[0]], `how many different places there are, and the one after the last (${names.join(', ')})`);
+      // half a second of carving on a stretch with nothing on it, in this place
+      const carve = async i => { const d = await t.eval(([a, b]) => { for (let d = a + 80; d < b - 60; d += 4) if (!__pf.M.feats.some(f => f.d > d - 40 && f.d < d + 45)) return d; }, [P[i], P[i + 1]]); t.need(d, 'no empty stretch in ' + names[i]); await on(t, { d, v: 18 }); await t.key('ArrowRight', 500); return t.eval(() => __pf.S.va); }, snow = await carve(1), ice = await carve(3);
+      t.check(snow > .1 && ice > 0 && ice < snow * .75, `half a second of carving turns you by ${(snow * 57.3).toFixed(0)} degrees on snow and ${(ice * 57.3).toFixed(0)} on the ice`);
+    } },
+    [RAMP]: { spec: MOUNTAIN, test: async t => {
+      await ride(t); const k = await t.eval(() => { __pf.M.ensure(3000); const k = __pf.M.feats.find(f => f.t === 'k' && f.size === 'm' && f.d > 300); return k && { x: k.x - k.s * 11, d: k.d - k.c * 11, a: k.a, v: 18 }; }); t.need(k, 'no ramp on this mountain'); await on(t, k); await t.needs(() => !__pf.S.g, 3000, 'the ramp never ended'); const [vy, v] = await t.eval(() => [__pf.S.vy, __pf.S.vh]); t.check(vy > 0, `riding over a ramp at 18 metres a second throws you ${vy > 0 ? 'up' : 'down'} at ${Math.abs(vy).toFixed(0)}, with ${v.toFixed(0)} left going forward`);
+    } },
+    [FAR]: { spec: MOUNTAIN, test: async t => {
+      await ride(t); const near = await crevasse(t, { mult: 1 }), from = await t.eval(() => { const g = __pf.M.feats.find(f => f.t === 'g'); g.done = 0; return { x: g.k.x, d: g.k.d - 20, v: 26 }; }); await t.page.keyboard.down(' '); await on(t, from); const [s, d] = await t.eval(() => [__pf.S.score, __pf.S.dist]); await t.needs(d => __pf.S.d > d + 18.6, 4000, 'the lip never came', from.d); await t.page.keyboard.up(' ');
+      await t.needs(() => !__pf.S.g, 500, 'letting go at the lip does not jump'); await t.needs(() => __pf.S.g || __pf.S.over, 6000, 'the jump never came down'); const o = await t.eval(([s, d]) => { const S = __pf.S, g = __pf.M.feats.find(f => f.t === 'g'); return { over: S.over, extra: S.score - s - Math.max(0, Math.floor(S.dist) - Math.floor(d)), past: S.d - g.d - g.L, done: g.done }; }, [s, d]); t.same(o.over, false, 'the run over after a jump from the lip'); t.check(o.done && o.extra >= near.extra, `a jump that lands ${o.past.toFixed(0)} metres past the crevasse pays nothing for clearing it, a short one ${near.extra}`);
+    } },
+    [LEAVE]: async t => { await ride(t); await t.eval(() => { __pf.S.score = 2500; }); await t.run(100); await t.key('Escape'); await go(t, 'Menu'); await t.load(true); await ride(t); await t.run(100); const b = digits(await t.text('#bst')); t.check(b >= 2500, `left a run in the pause at 2500 points, and the best on the next run is ${b}`); },
   },
+  known: [{ test: LEAVE, has: 'left a run in the pause', bug: 'press Menu or Start again in the pause, press R, or close the page, in a run that has passed your best score or distance: the new best is not kept' }],
   breaks: [
+    { name: 'a ramp throws you down behind its edge', file: 'js/core.js', find: 'f = M.sfK ? 0 : e;', put: 'f = e;', test: RAMP },
+    { name: 'a crevasse only pays right behind it', file: 'js/core.js', find: 'if (S.gap && !S.ghost && !S.gap.done) {', put: 'if (S.gap && !S.ghost && !S.gap.done && S.d < S.gap.d + 28) {', test: FAR },
     { name: 'the same trick is worth as much every time', file: 'js/core.js', find: '[1, 0.7, 0.5, 0.35, 0.25]', put: '[1, 1, 1, 1, 1]', test: 'a trick landed straight scores and raises the multiplier; the same again is worth less' },
     { name: 'landing on your head is fine', file: 'js/core.js', find: 'if (big && (fe > P.CRASH_F', put: 'if (big && (false', test: 'a fall ends the run, and the best is kept' },
     { name: 'any run is the best', file: 'js/game.js', find: 'if (run.newS) save.best.s = s;', put: 'save.best.s = s;', test: 'a fall ends the run, and the best is kept' },
@@ -86,6 +132,16 @@ export default {
     { name: 'the top speed is not in km/h', file: 'js/game.js', find: 'num(S.top * 3.6)', put: 'num(S.top)', test: END },
     { name: 'the best multiplier is the last one', file: 'js/game.js', find: "'×' + S.maxMult]", put: "'×' + S.mult]", test: END },
     { name: 'the distance is the farthest ever', file: 'js/game.js', find: "['Distance', num(S.dist) + ' m']", put: "['Distance', num(save.best.d) + ' m']", test: END },
+    { name: 'every landing pays the same', file: 'js/core.js', find: 'const qm = [0.5, 1, 1.25][q]', put: 'const qm = 1', test: LAND },
+    { name: 'a wobbly landing still raises the multiplier', file: 'js/core.js', find: 'if (q && rep > 0.3) S.mult', put: 'if (rep > 0.3) S.mult', test: LAND },
+    { name: 'any landing within a quarter turn is fine', file: 'js/core.js', find: 'CRASH_F: 58 / DEG', put: 'CRASH_F: 90 / DEG', test: LAND },
+    { name: 'a long slide pays no more than a short one', file: 'js/core.js', find: '+ S.railT * 210 +', put: '+', test: RAIL },
+    { name: 'letting go does not hop off a rail', file: 'js/core.js', find: 'if (up || end) {', put: 'if (end) {', test: RAIL },
+    { name: 'a crevasse is solid snow', file: 'js/core.js', find: "return fall(S, 'gap', f)", put: 'continue', test: GAP },
+    { name: 'jumping a crevasse pays nothing', file: 'js/core.js', find: 'const p = 200 * S.mult; S.score += p;', put: 'const p = 200 * S.mult;', test: GAP },
+    { name: 'a crevasse ignores the multiplier', file: 'js/core.js', find: 'const p = 200 * S.mult;', put: 'const p = 200;', test: GAP },
+    { name: 'the mountain stays in its third place', file: 'js/core.js', find: 'this.places.push({ i: this.pi % 7,', put: 'this.places.push({ i: Math.min(2, this.pi),', test: ICE },
+    { name: 'ice is like snow', file: 'js/core.js', find: 'lerp(P.GRIP, P.GRIP_ICE, ice)', put: 'P.GRIP', test: ICE },
     { name: 'the pause does not stop the run', file: 'js/game.js', find: "mode = 'pause'; A.hold(true);", put: "A.hold(true);" },
     { name: 'the save is read as empty', file: 'js/game.js', find: 'if (o && o.v === 1)', put: 'if (false)' },
   ],

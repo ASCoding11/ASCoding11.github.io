@@ -35,6 +35,7 @@ Slip 'N Slide
 water balloons
 squirt gun
 --- 30
+washing clothes
 
 [gem]
 hydroelectric dam
@@ -45,3 +46,21 @@ ice rink
 rice paddies
 power plants
 making jeans
+
+[add]
+Washing up
+Livestock
+Central heating
+Football pitch
+washing clothes|washing
+toilet|flushing
+kiddie pool|paddling pool
+hydroelectric dam|hydroelectric power
+firefighters|fire fighting
+tea|making tea|kettle
+power plants|power station|nuclear power
+Paddy rice|paddy field
+making paper|paper making
+factories|industry
+car radiator|cars
+cooking|boiling

@@ -1,10 +1,12 @@
 // Sky Duel
-// the bots stay out of it; with `tail` one of them flies straight on in front of you, in your sights
+// the bots stay out of it; with `tail` one of them flies straight on in front of you, in your sights, and does not roll
+// (a roll throws off three missiles in four)
 const quiet = (t, tail = false) => t.eval(tail => {
   const { G } = __skd, me = G.me, l = [...G.ents.values()].filter(e => e.bot), b = window.__b = l[0]; for (const e of l) if (!(tail && e === b)) { e.alive = false; e.respT = 1e9; e.mesh.visible = false; }
   me.shield = 0; me.pos.y = Math.max(me.pos.y, 1100); me.p = me.aimP = 0; me.aimH = me.h; if (!tail) return;
-  if (!b.alive) __skd.spawn(b); window.__pin = setInterval(() => { if (!b.alive) return; b.pos.copy(me.pos).addScaledVector(me.fwd, 260); b.h = b.aimH = me.h; b.p = b.aimP = me.p; b.speed = me.speed; b.vel.copy(me.vel); b.shield = b.grace = 0; b.rollT = 0; b.rolling = false; b.flares = 0; b.heat = 1; b.jam = true; }, 16);
+  if (!b.alive) __skd.spawn(b); window.__pin = setInterval(() => { if (!b.alive) return; b.pos.copy(me.pos).addScaledVector(me.fwd, 260); b.h = b.aimH = me.h; b.p = b.aimP = me.p; b.speed = me.speed; b.vel.copy(me.vel); b.shield = b.grace = 0; b.rollT = 0; b.rolling = false; b.rollCd = 9; b.flares = 0; b.heat = 1; b.jam = true; }, 16);
 }, tail);
+const DUEL = 'a duel is flown to the target and time you chose, a foe who crashes from your guns is your kill, and the choices are kept', TEAM = 'in 2v2 the kills of your wingman count too, your guns do not hurt him, and the team wins', EDGE = 'out of the arena you have eight seconds to turn back', FLARE = 'a missile on your tail takes more than half the hull, a flare throws it off';
 const fly = async t => { await t.press('#solo'); await t.needs(() => __skd.G.me && __skd.G.me.alive, 8000, 'your plane never took off'); };
 const ended = t => t.needs(() => !document.querySelector('#end').hidden, 3000, 'the match did not end');
 
@@ -47,6 +49,32 @@ export default {
       t.check(await t.eval(() => { const s = (__p.until - Date.now()) / 1000; return s > 18 && s <= 20; }), 'the ring is not gone for twenty seconds');
     },
     'the match clock stands still while solo is paused': async t => { await fly(t); await quiet(t); await t.run(1000); await t.key('Escape'); await t.needs(() => __skd.G.paused, 1000, 'it did not pause'); await t.run(500); const a = await t.text('#clock'); await t.run(20000); await t.press('#resume'); await t.run(300); t.same(await t.text('#clock'), a, 'the clock after a pause of 20 seconds'); },
+    [DUEL]: async t => {
+      const set = { soloMode: 0, soloLvl: 2, soloKl: 5, soloTl: 180 }; for (const id in set) await t.press(`#${id} [data-v="${set[id]}"]`); await fly(t); t.same(await t.eval(() => [...__skd.G.ents.values()].map(e => (e.bot ? e.lvl : 'you'))), ['you', 2], 'who flies, and the level of the bot'); const c = await t.text('#clock'); t.check(c === '3:00' || c.startsWith('2:5'), `the clock starts at ${c}, not at 3 minutes`);
+      await quiet(t, true); await t.run(200); await t.eval(() => { __skd.G.me.kills = 3; }); await t.page.keyboard.down(' '); await t.needs(() => __b.hp < 60, 5000, 'guns at a plane right in front do nothing'); await t.page.keyboard.up(' '); t.check(await t.eval(() => __b.alive), 'it came down before it could crash');
+      const crash = () => t.eval(() => { clearInterval(__pin); __b.pos.y = __skd.groundH(__b.pos.x, __b.pos.z) - 10; }); await crash(); await t.run(100); t.same(await t.eval(() => [__b.alive, __b.deaths, __skd.G.me.kills, __skd.G.phase]), [false, 1, 4, 'play'], 'the other plane, its losses, your kills and the match after it crashed with your holes in it');
+      await t.eval(() => { __b.respT = 0; }); await t.needs(() => __b.alive, 1000, 'it never came back'); await crash(); await t.run(100); t.same(await t.eval(() => [__b.deaths, __skd.G.me.kills]), [2, 4], 'its losses and your kills after it crashed on its own'); await t.eval(() => { __b.respT = 0; }); await t.needs(() => __b.alive, 1000, 'it never came back'); await t.eval(() => { __skd.kill(__b, 'me', 0); }); await ended(t); t.same(await t.text('#endTitle'), 'Victory', 'the title at the fifth kill');
+      await t.press('#toMenu'); await t.load(true); t.same(await t.eval(set => Object.keys(set).map(id => +document.querySelector(`#${id} .on`).dataset.v), set), Object.values(set), 'mode, level, kills and time on the menu after opening the game again');
+    },
+    [TEAM]: async t => {
+      await t.press('#soloMode [data-v="2"]'); await t.press('#soloKl [data-v="5"]'); await fly(t); await quiet(t); t.same(await t.eval(() => { const l = [...__skd.G.ents.values()], me = __skd.G.me; return [l.length, l.filter(e => e.team === me.team).length]; }), [4, 2], 'planes, and those of your team');
+      // the wingman flies just ahead, in your sights
+      await t.eval(() => { const { G } = __skd, me = G.me, w = window.__w = [...G.ents.values()].find(e => e !== me && e.team === me.team); __skd.spawn(w); window.__pin = setInterval(() => { w.pos.copy(me.pos).addScaledVector(me.fwd, 200); w.h = w.aimH = me.h; w.p = w.aimP = me.p; w.speed = me.speed; w.vel.copy(me.vel); w.shield = w.grace = 0; w.rollT = 0; w.rolling = false; w.heat = 1; w.jam = true; }, 16); });
+      await t.run(200); await t.key(' ', 1500); t.same(await t.eval(() => [__w.hp, __w.alive]), [100, true], 'the hull of your wingman after a second and a half of your guns'); await t.eval(() => { const { G } = __skd; G.me.kills = 2; __w.kills = 2; __b = [...G.ents.values()].find(e => e.team !== G.me.team); __b.deaths = 0; }); await t.run(300); t.same([await t.text('#scoreL'), await t.eval(() => __skd.G.phase)], ['4', 'play'], 'your side of the score with two kills each, and the match');
+      await t.eval(() => { __skd.spawn(__b); __skd.kill(__b, __w.id, 0); }); await ended(t); t.same(await t.text('#endTitle'), 'Victory', 'the title after your wingman’s kill'); t.same(await t.eval(() => [...document.querySelectorAll('#endTable tr')].filter(r => r.querySelector('th[colspan]')).map(r => r.querySelector('.n').textContent).sort()), ['0', '5'], 'the sums of the two teams');
+    },
+    [EDGE]: async t => {
+      const at = x => t.eval(x => { clearInterval(window.__pin); const m = __skd.G.me; m.shield = 0; window.__pin = setInterval(() => { m.pos.set(x, 1200, 0); m.p = m.aimP = 0; }, 16); }, x), up = () => t.eval(() => __skd.G.me.alive); await fly(t); await quiet(t);
+      await at(2450); await t.run(6000); t.check(await up(), 'down after six seconds outside'); await at(1500); await t.run(500); await at(2450); await t.run(6000); t.same(await t.eval(() => __skd.G.me.deaths), 0, 'losses after six seconds outside, a moment inside and six more outside'); await t.run(2600); t.same(await t.eval(() => [__skd.G.me.alive, __skd.G.me.deaths, Math.max(...[...__skd.G.ents.values()].map(e => e.kills))]), [false, 1, 0], 'still flying, your losses, and kills for anyone after eight seconds outside');
+      await t.eval(() => { clearInterval(__pin); }); await t.needs(() => __skd.G.me.alive, 5000, 'you never fly again'); await at(2700); await t.run(200); t.check(!await up(), 'nothing happens far past the edge');
+    },
+    [FLARE]: async t => {
+      await fly(t); await quiet(t); await t.eval(() => { const { G } = __skd, me = G.me, b = __b; __skd.spawn(b); window.__pin = setInterval(() => { me.grace = me.shield = 0; me.p = me.aimP = 0; b.pos.copy(me.pos).addScaledVector(me.fwd, -500); b.h = b.aimH = me.h; b.p = b.aimP = 0; b.speed = me.speed; b.heat = 1; b.jam = true; b.lock.t = 0; }, 16); }); await t.run(300);
+      const shot = () => t.eval(() => { __b.msl = 2; __skd.fireMissile(__b, __skd.G.me); }), gone = () => t.needs(() => !__skd.G.missiles.length, 9000, 'the missile never went'), me = () => t.eval(() => [__skd.G.me.hp, __skd.G.me.flares]); await shot(); await t.run(200); t.same(await t.eval(() => __skd.G.incoming), 1, 'missiles you are warned of'); await gone(); await t.run(50); const [hp, n] = await me(); t.check(hp > 0 && hp < 50 && n > 0, `the hull is at ${hp} after a missile`);
+      // (seven flares in ten work: this one does)
+      await shot(); await t.run(500); await t.eval(() => { window.__r = Math.random; Math.random = () => 0.1; }); await t.key('f'); await t.eval(() => { Math.random = __r; }); await gone(); await t.run(200); t.same(await me(), [hp, n - 1], 'the hull and the flares left after a flare'); t.same(await t.text('#flN'), String(n - 1), 'the flares on the screen');
+      await t.needs(() => !__skd.G.flares.length, 4000, 'the flare never burns out'); await t.eval(() => { __skd.G.me.flares = 0; }); await t.key('f'); t.same(await t.eval(() => [__skd.G.me.flares, __skd.G.flares.length]), [0, 0], 'flares left and in the air after F with none'); await t.run(17000); t.same(await t.eval(() => __skd.G.me.flares), 1, 'flares after seventeen seconds');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
@@ -65,6 +93,17 @@ export default {
     { name: 'planes fly through the ground', find: 'if(e.pos.y<groundH(e.pos.x,e.pos.z)+2.2){', put: 'if(false){', test: 'the ground is fatal, and you fly again three seconds later' },
     { name: 'missiles go without a lock', find: 'me.lock.t>=LOCK_T&&G.tgt&&me.lock.id===G.tgt.id', put: 'G.tgt', test: 'a missile needs a lock, then finds its target' },
     { name: 'a ring is back at once', find: 'PICK_RESPAWN=20000', put: 'PICK_RESPAWN=0', test: 'a green ring repairs the hull and is gone for twenty seconds' },
+    { name: 'a foe who crashes is nobody’s kill', find: "kill(e,G.time-e.lastHitT<6?e.lastHitBy:'',2)", put: "kill(e,'',2)", test: DUEL },
+    { name: 'every crash is your kill', find: "kill(e,G.time-e.lastHitT<6?e.lastHitBy:'',2)", put: "kill(e,e===G.me?'':'me',2)", test: DUEL },
+    { name: 'the kills to win are not the ones chosen', find: 'kl:solo.kl,', put: 'kl:10,', test: DUEL },
+    { name: 'the mode is not kept', find: "store.set('smode',v)", put: '0', test: DUEL },
+    { name: 'your guns hurt your wingman', find: 'if(!t.alive||t===by||!enemies(by,t))continue;', put: 'if(!t.alive||t===by)continue;', test: TEAM },
+    { name: 'only your own kills count in 2v2', find: 'if(e.team===t&&!e.out)s+=e.kills;return s}', put: 'if(e.team===t&&!e.out&&!e.bot)s+=e.kills;return s}', test: TEAM },
+    { name: 'the arena has no edge', find: 'if(rr>ARENA_R){', put: 'if(false){', test: EDGE },
+    { name: 'coming back in does not help', find: 'return}}else e.outT=0;', put: 'return}}', test: EDGE },
+    { name: 'a flare does nothing', find: "m.pos.distanceTo(by.pos)<FLARE_R&&Math.random()<.7", put: 'false', test: FLARE },
+    { name: 'flares are never used up', find: 'e.flares--;dropFlareFx(e);', put: 'dropFlareFx(e);', test: FLARE },
+    { name: 'the missiles of the bots do no harm', find: "emit({t:'h',by:m.by,to:tg.id,d:MSL_DMG,w:1})", put: '0', test: FLARE },
     { name: 'the pause card does not stop the planes', find: 'const sim=!(G.paused&&!G.online);', put: 'const sim=true;', size: 'phone' },
     { name: 'the bots chosen are not kept', find: "store.set('slvl',v)", put: '0' },
   ],

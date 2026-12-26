@@ -56,7 +56,7 @@ Mounted fish
 Photo|photos
 Family photo|family photos|family portrait
 Graduation photo|graduation picture
-Class photo
+Class photo|school photo|school photos
 Team photo
 Holiday photos|vacation photos
 Polaroids|polaroid
@@ -296,7 +296,7 @@ Totem
 Wood carving
 Relief sculpture
 Wall sculpture
-Metal wall art
+Metal wall art|metal art
 Wire art
 String art
 Wall clock art
@@ -312,7 +312,7 @@ Chalk art
 Chalkboard paint
 Cork board|corkboard
 Pinboard
-Memo board
+Memo board|memory board
 Magnetic board
 Notice board
 Message board
@@ -784,3 +784,8 @@ Mud cloth
 Ikat
 Suzani
 Tibetan flags
+Picture frames|photo frame|photo frames
+Deer head|stag head|stags head|stag's head
+Pots and pans|saucepans|saucepan
+Jersey|football shirt|football shirts
+Robe|dressing gown

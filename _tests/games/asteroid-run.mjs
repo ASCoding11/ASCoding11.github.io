@@ -1,8 +1,14 @@
 // Asteroid Run
+import { OWNERS } from '../../functions/_captains.js';
 const shown = () => __ar.G.overlay === 'results';
 // the last 90 m of level 1-1, with the third crystal, run by the game's own checking bot
 const clear = async t => { await t.eval(() => { __ar.G.s.d = 250; __ar.G.hold = 0; __ar.autopilot(true, 6); __ar.advance(30); }); await t.needs(shown, 4000, 'the bot got to the gate, or fell, and there are no results'); await t.eval(() => __ar.autopilot(false)); };
 const save = (t, v) => t.page.addInitScript(v => { if (!sessionStorage.__put) { sessionStorage.__put = 1; localStorage['asteroid-run:save'] = v; } }, JSON.stringify(v)).then(() => t.load(true));
+// Endless on a floor of its own: every row is `fill`, but for the rows [from, to, tile]; no crystals but [row, lane beside the runner]
+const lay = (t, fill, rows = [], gems = []) => t.eval(([fill, rows, gems]) => { const { G, AR } = __ar, W = G.W; W.gen = null; W.cry.length = 0; W.cryAt = {}; for (let r = 0; r < 300; r++) { const q = rows.find(([a, b]) => r >= a && r < b); W.rows[r] = new Uint8Array(W.P).fill(q ? q[2] : fill); W.dk[r] = W.zr[r] = 0; } for (const [r, d] of gems) { const o = { l: AR.laneOf(W, G.s.u + d), r, h: 0.55, id: W.cry.length }; W.cry.push(o); W.cryAt[r] = { a: [o] }; } G.lastRow = -99; }, [fill, rows, gems]);
+const till = (t, m) => t.until(m => __ar.G.s.dead || __ar.G.s.d > m, 20000, m);
+// the end of the level that is open now, from the last full stretch of floor, run by the bot
+const finish = async t => { await t.eval(() => { const { G } = __ar, W = G.W, full = r => [...W.rows[r]].every(x => x === 1); let r = W.fin - 25; while (r > 0 && ![0, 1, 2, 3].every(k => full(r + k))) r--; G.s.d = (r + 1) * W.len / W.fin; G.hold = 0; __ar.autopilot(true); __ar.advance(60); }); await t.needs(shown, 4000, 'the bot is not at the gate'); await t.eval(() => __ar.autopilot(false)); };
 
 export default {
   ready: () => window.__ar && __ar.G.s,
@@ -62,8 +68,44 @@ export default {
       t.same([await t.eval(() => __ar.G.s.got), await gems()], [1, [true, false, true]], 'the crystal of this run, and the crystals of the level on the results'); t.same(await purse(), 9, 'the purse after one more crystal');
       await t.press('#resBtns .row2 .btn'); await clear(t); t.same([await t.eval(() => __ar.G.s.got), await gems(), await purse()], [1, [true, false, true], 9], 'after the same crystal again: this run, the level, the purse'); await t.load(true); t.same(await t.text('#pCr'), '9', 'the purse after opening the game again');
     },
+    'strips, goo, belts and ramps do what they show': async t => {
+      await t.press('#endBtn'); const T = await t.eval(() => __ar.AR.T), dash = async (tile, key) => { await t.key('r'); await lay(t, tile); if (key) await t.page.keyboard.down(key); await t.run(1800); if (key) await t.page.keyboard.up(key); return t.eval(() => { const s = __ar.G.s, P = __ar.G.W.P; return { far: +s.d.toFixed(1), side: +(((s.u - 1.5 + P * 1.5) % P) - P / 2).toFixed(1), dead: s.dead }; }); };
+      const plain = await dash(T.N), quick = await dash(T.S), goo = await dash(T.K), on = await dash(T.VF), back = await dash(T.VB), left = await dash(T.VL), right = await dash(T.VR), step = await dash(T.N, 'ArrowLeft'); t.check(plain.far > 12 && !plain.dead && plain.side === 0, `a second and a half on a plain floor: ${JSON.stringify(plain)}`);
+      t.check(quick.far > plain.far * 1.15 && on.far > plain.far * 1.15, `${plain.far} m on a plain floor, ${quick.far} m on speed strips and ${on.far} m on a belt that runs your way`); t.check(goo.far < plain.far * 0.85 && back.far < plain.far * 0.85, `${plain.far} m on a plain floor, ${goo.far} m in goo and ${back.far} m on a belt that runs against you`);
+      t.check(step.side < -2 && left.side < -2 && right.side > 2, `to the side: ${step.side} tiles with the left key, ${left.side} on a belt to the left, ${right.side} on a belt to the right`);
+      // a hole too long for a jump, without a ramp before it and with one
+      const over = async (tile, jump) => { await t.key('r'); await lay(t, T.N, [[13, 14, tile], [14, 23, T.E]]); if (jump) { await till(t, 20.4); await t.key(' ', 500); } await till(t, 37); return t.eval(() => !__ar.G.s.dead); }; t.same([await over(T.B, false), await over(T.N, true)], [true, false], 'over a long hole with a ramp, and with the biggest jump');
+    },
+    'every runner can do what sets it apart': async t => {
+      const all = await t.eval(() => __ar.AR.CHARS.map(c => c.id)), hole = [[14, 24, 0]]; await save(t, { v: 2, lv: {}, bank: 0, ch: 'pip', own: all });
+      const run = async (who, rows, keys, m, gems) => { await t.eval(() => __ar.toMenu()); await t.press(`#chars button:nth-of-type(${all.indexOf(who) + 1})`); await t.press('#endBtn'); t.need(await t.eval(() => __ar.G.ch.id) === who, `${who} was picked and does not run`); await lay(t, 1, rows, gems); if (keys) await keys(); await till(t, m); return t.eval(() => (__ar.G.s.dead ? 'fell' : 'over')); };
+      const twice = async () => { await till(t, 20); await t.key(' ', 200); await till(t, 27); await t.key(' ', 200); }, hold = async () => { await till(t, 20); await t.key(' ', 1900); }, weave = async () => { await till(t, 20); await t.key('s'); };
+      t.same([await run('pip', hole, twice, 37), await run('twitch', hole, twice, 37)], ['fell', 'over'], 'Pip and Twitch, jump pressed again in the air over a long hole'); t.same([await run('pip', hole, hold, 37), await run('wisp', hole, hold, 37)], ['fell', 'over'], 'Pip and Wisp, jump held all the way over it');
+      const far = m => async () => { await weave(); await till(t, m); await t.key('s'); }; t.same([await run('pip', hole, weave, 37), await run('spool', hole, weave, 37), await run('spool', [...hole, [40, 50, 0]], far(59), 77), await run('spool', [...hole, [110, 120, 0]], far(164), 182)], ['fell', 'over', 'fell', 'over'], 'the ability key before the hole: Pip, Spool, Spool at a second hole soon after, and at one long after');
+      const beside = [[14, 2], [18, -2], [22, 2]], got = []; for (const who of ['pip', 'clink']) { await run(who, [], null, 40, beside); got.push(await t.eval(() => __ar.G.s.got)); } t.same(got, [0, 3], 'crystals two tiles to the side: what Pip and Clink got');
+    },
+    'either level of a fork opens the next one, and the sixth level cleared frees Brick': async t => {
+      const lv = { c: 0, t: 9, n: 1 }, brick = () => t.eval(() => !document.querySelector('#chars button:nth-of-type(2)').classList.contains('locked')), node = i => t.press(`#mapSvg .nd[data-i="${i}"]`); await save(t, { v: 2, lv: { 0: lv, 40: lv, 41: lv, 50: lv, 51: lv }, bank: 0, ch: 'pip', own: ['pip'] }); t.same(await brick(), false, 'Brick can be picked after five levels');
+      const [fork, next] = await t.eval(() => { const [a, b] = __ar.AR.MAP[0][2]; return [[a, b], __ar.AR.MAP[b][2][0]]; }); await t.press('#mapBtn'); await node(next); t.check(!await t.seen('#lvInfo .btn.lime'), 'the level after the fork can be played before either of its two ways was cleared'); await node(fork[1]); await t.press('#lvInfo .btn.lime'); await t.run(300); await finish(t);
+      t.check((await t.text('#resUnlock')).includes('Brick'), 'six levels cleared, and the results do not name Brick: ' + await t.text('#resUnlock')); await t.press('#resBtns button'); await t.run(300); t.same(await t.eval(() => [__ar.G.mode, __ar.G.li, Object.keys(__ar.save.lv).length]), ['level', next, 6], 'what the first button of the results opens, its level, and the levels cleared');
+      await t.load(true); t.same(await brick(), true, 'Brick can be picked after opening the game again'); await t.press('#mapBtn'); await node(next); t.check(await t.seen('#lvInfo .btn.lime'), 'the level after the fork is shut again after opening the game again');
+    },
+    'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours': async t => {
+      const as = id => t.eval(id => __captains.as(id), id), trails = () => t.eval(() => [...document.querySelectorAll('#trails button')].map(b => b.textContent)), soon = () => t.eval(() => /Coming soon/.test(document.querySelector('#menu').textContent)), help = () => t.eval(() => !document.querySelector('#shopHelp').hidden);
+      await save(t, { v: 2, lv: {}, bank: 900, ch: 'pip', own: ['pip'] }); await as(null); await t.press('#chars button.locked'); t.check(/Unlock free/.test(await t.text('#charInfo')), 'a locked runner does not say how it unlocks'); t.same([await soon(), await help(), await t.seen('#trails'), await t.seen('#trailsLabel')], [false, false, false, false], 'anything marked Coming soon, the help about buying, and the trails without one of your own');
+      await as('somebody'); t.same([await soon(), await help(), await t.seen('#trails')], [false, false, false], 'the same for a signed-in player'); t.need(await as(OWNERS[0]), 'the owner is not taken for one'); t.same([await soon(), await help(), (await trails()).length], [true, true, 5], 'the same for an owner'); await as(null); t.same([await soon(), await help(), await t.seen('#trails')], [false, false, false], 'the same after the owner signs out');
+      await t.eval(() => { const s = JSON.parse(localStorage['asteroid-run:save']); s.trails = ['none', 'comet']; localStorage['asteroid-run:save'] = JSON.stringify(s); }); await t.load(true); await as(null); t.same((await trails()).length, 2, 'the trails with one bought before the shop closed'); await t.press('#trails button:nth-child(2)'); await t.load(true); t.same(await t.eval(() => __ar.save.trail), 'comet', 'the trail after opening the game again');
+    },
+    'a save from before runners were bought keeps its levels, crystals, runners and best': async t => {
+      // (no `own` in it: fourteen levels, 38 crystals and 9 from Endless)
+      const lv = {}; for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]) lv[i] = { c: i < 13 ? 7 : 1, t: 20 + i, n: 2 }; await save(t, { v: 1, lv, bank: 9, ch: 'moppet', best: 812, runs: 30 });
+      const now = async () => ({ ...await t.eval(() => { const l = [...document.querySelectorAll('#chars button')], n = b => b.querySelector('b').textContent; return { open: l.filter(b => !b.classList.contains('locked')).map(n), on: l.filter(b => b.getAttribute('aria-pressed') === 'true').map(n), lv: __ar.save.lv }; }), purse: await t.text('#pCr'), best: await t.text('#pBest') }), want = { open: ['Pip', 'Brick', 'Vex', 'Moppet'], on: ['Moppet'], lv, purse: '47', best: '812 m' };
+      const a = await now(); for (const k in want) t.same(a[k], want[k], k); await t.press('#endBtn'); await t.run(200); t.check((await t.text('#lvlLbl')).includes('812'), 'the best of Moppet in Endless: ' + await t.text('#lvlLbl')); await t.load(true); const b = await now(); for (const k in want) t.same(b[k], want[k], k + ', after opening the game again');
+    },
   },
   breaks: [
+    { name: 'everyone sees the closed crystal shop', find: 'const shopShown=()=>SHOP_OPEN||', put: 'const shopShown=()=>true||', test: 'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours' },
+    { name: 'a trail you own is hidden too', find: 'shopShown()||save.trails.includes(t.id)', put: "shopShown()||t.id==='none'", test: 'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours' },
     { name: 'a level is not saved', find: 'n:(e.n||0)+1};saveNow();', put: 'n:(e.n||0)+1};', test: 'the gate clears the level, keeps the best time and opens the next' },
     { name: 'the last time is the best', find: 'const newBest=!e.t||s.t<e.t;', put: 'const newBest=true;', test: 'a slower time does not replace the best' },
     { name: 'tries are not counted', find: "if(G.mode==='level'){G.tries++;startLevel(G.li,true);return}", put: "if(G.mode==='level'){startLevel(G.li);return}", test: 'a fall puts you back at the start and counts a try' },
@@ -80,5 +122,17 @@ export default {
     { name: 'always full does nothing', find: '(inp.j||s.fixed||s.boost)', put: '(inp.j||s.boost)', test: 'a tap is a hop and a held jump goes all the way up, unless you set it to always full' },
     { name: 'always full is forgotten', find: "set.fixed=b.dataset.v==='fixed';saveSet();", put: "set.fixed=b.dataset.v==='fixed';", test: 'a tap is a hop and a held jump goes all the way up, unless you set it to always full' },
     { name: 'only the crystals of the last run count', find: '(e.c|bitsGot)&7', put: 'bitsGot&7', test: 'crystals from several runs of a level add up, and none is paid for twice' },
+    { name: 'a speed strip does nothing', find: 'BOOST_X=1.3;', put: 'BOOST_X=1;', test: 'strips, goo, belts and ramps do what they show' },
+    { name: 'goo does not slow you', find: 'else if(tt===T.K)vT*=.62;', put: '', test: 'strips, goo, belts and ramps do what they show' },
+    { name: 'a belt to the left goes right', find: 'if(tt===T.VL)drift=-4;', put: 'if(tt===T.VL)drift=4;', test: 'strips, goo, belts and ramps do what they show' },
+    { name: 'a ramp is an ordinary jump', find: 'takeOff(W,s,base,tt===T.B,tt,plan);', put: 'takeOff(W,s,base,false,tt,plan);', test: 'strips, goo, belts and ramps do what they show' },
+    { name: 'nobody jumps twice', find: 'else if(press&&C.dbl&&s.dj', put: 'else if(false&&s.dj', test: 'every runner can do what sets it apart' },
+    { name: 'everybody floats', find: 'const gl=C.glide&&inp.j', put: 'const gl=inp.j', test: 'every runner can do what sets it apart' },
+    { name: 'a bridge whenever you like', find: 's.brC=BRIDGE_CD;s.ev|=EV.BRIDGE;', put: 's.ev|=EV.BRIDGE;', test: 'every runner can do what sets it apart' },
+    { name: 'the magnet pulls nothing', find: 'mg=C.mag||0', put: 'mg=0', test: 'every runner can do what sets it apart' },
+    { name: 'a fork opens only when both ways are cleared', find: 'PRED[i].some(p=>!!save.lv[p]);', put: 'PRED[i].every(p=>!!save.lv[p]);', test: 'either level of a fork opens the next one, and the sixth level cleared frees Brick' },
+    { name: 'levels cleared free nobody', find: 'clearedCount()>=ch.free.lv:', put: 'false:', test: 'either level of a fork opens the next one, and the sixth level cleared frees Brick' },
+    { name: 'an old save loses its runners', find: "if(n>=14)o.own.push('moppet');", put: '', test: 'a save from before runners were bought keeps its levels, crystals, runners and best' },
+    { name: 'the old best belongs to nobody', find: 'if(o.best>0&&ids.includes(s.ch))o.bestBy[s.ch]=o.best;', put: '', test: 'a save from before runners were bought keeps its levels, crystals, runners and best' },
   ],
 };

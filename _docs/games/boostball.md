@@ -40,7 +40,8 @@ computer each get your share whichever is handled first, cars bump when their hi
 passing with a gap between them and let a nose sink into a tail or a corner first; of the box faces the cars have
 only just met on, the one met last is the one hit, so a full-speed head-on is pushed back along the cars and never
 over the roof, and a corner that clips by less than `CAR_CLIP` slides off sideways; a demolition is still judged
-middle to middle), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
+middle to middle; against bots `wrecks()` judges both cars at once by their speeds before the bump, so a rival can take
+you out and a head-on at top speed puts both out, while online each player's own car is judged as before), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
 on the room's `events` list (`{v, a, n, r, h, ts}`: the car hit, the car that hit it, the way to push, the closing
 speed, how much of it was the hitter's, and when on the room's clock) so the car that was hit is shoved even when
 its own screen never showed the two cars touch (`netBump`; `c.bT` keeps each pair to one push per hit: two within

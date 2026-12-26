@@ -33,14 +33,14 @@
     bird: {
       keys: [['Shift', 'Fly: point where you look', 'sprint'], ['Space C', 'Up, down', 'jump crouch'], ['Left_click', 'Blast', 'fire'], ['Right_click', 'Hold: heavy blast', 'aim'], ['Q', 'Hold, let go: sprats', 'sprat'], ['F', 'The Big Light', 'beam'], ['V', 'Punch, or dive strike', 'melee'], ['R', 'Catch the lightning', 'storm']],
       touch: [['Left thumb', 'Move. Push right out to fly'], ['Right thumb', 'Look'], ['Blast', 'Hold to keep firing'], ['Sprats', 'Hold, look across them, let go'], ['Light', 'The Big Light'], ['Dive', 'Come down on top of them']],
-      tips: ['Look where you want to go, and the suit follows.', 'The longer you fly without stopping, the faster you go.', 'Punch from high up and you come down on top of them.', 'A dash to the side shakes off rockets.', 'Under a storm you can catch the lightning. It fills every charge you have.', 'Get round behind anything big. It turns more slowly than you do.']
+      tips: ['Look where you want to go, and the suit follows.', 'The longer you fly without stopping, the faster you go.', 'Punch from high up and you come down on top of them.', 'Three punches in a row, and the last one sends them flying.', 'Fly at a wall and your boots catch it. Look away while you still hold fly, and you shoot off it.', 'A dash to the side shakes off rockets.', 'Under a storm you can catch the lightning. It fills every charge you have.', 'Get round behind anything big. It turns more slowly than you do.']
     }
   };
   function say(l) { return l.map(function (r) { return [SR.T(r[0]), SR.T(r[1])]; }); }
 
   // (on: the story is in the middle of something, so no name and no number)
   W.show = function (id, quiet, on) {
-    if (!LS) return Promise.resolve(); var a = ART[quiet ? 'quiet' : id], s = SUIT[quiet ? 'bird' : id === 1 ? 'foot' : id === 2 ? 'kettle' : 'bird'], tips = s === SUIT.bird && !(id > 3 || id === 'patrol') ? s.tips.slice(0, 3) : s.tips;   // (the storm and the rockets come later)
+    if (!LS) return Promise.resolve(); var a = ART[quiet ? 'quiet' : id], s = SUIT[quiet ? 'bird' : id === 1 ? 'foot' : id === 2 ? 'kettle' : 'bird'], tips = s === SUIT.bird && !(id > 3 || id === 'patrol') ? s.tips.slice(0, 5) : s.tips;   // (the storm and the rockets come later)
     var r = LS.again({ name: on ? '' : quiet ? SR.GAME_NAME : SR.T(id === 'patrol' ? 'Patrol' : SR.Menu.CH[id][0]), line: on || quiet ? '' : id === 'patrol' ? SR.T('Fly the coast') : SR.T('Chapter {n}', { n: id }), art: 'assets/ui/' + a[0] + '.webp', spot: a[1], spotUp: a[1], tiny: 'data:image/webp;base64,' + a[2], keys: s.keys.map(function (r) { return [r[0], SR.T(r[1]), r[2]]; }), touch: say(s.touch), tips: tips.map(function (t) { return SR.T(t); }) }), e = document.getElementById('ls');
     if (e && window.MutationObserver) new MutationObserver(function () { if (W.asks()) SR.In.unlock(); }).observe(e, { attributes: true, attributeFilter: ['class'] }); return r;
   };

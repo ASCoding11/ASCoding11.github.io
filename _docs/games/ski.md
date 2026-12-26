@@ -15,7 +15,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   generator: the same seed and the same presses are the same run. `d` is metres down the mountain, `x` across, `y`
   up. Modules are laid along a safe line `L`; trees and rocks are never put on it or in a landing strip (`clear`),
   and two skiers who only follow the line ride every stretch first (`work`) and clear whatever a chain of bounces
-  carries them into. A flip or spin never starts from a hop under 0.8 s or from input already held when a bump
+  carries them into: a tree or rock on the spot, a cabin or a crevasse (`remove`) by riding that stretch again without
+  it. On a ramp or a roof the slope is only measured backwards (`grad`): ahead of the last step is the drop behind the
+  edge, and reading that threw everybody down it who didn't jump in time. A crevasse pays on landing, however far
+  past it that is. A flip or spin never starts from a hop under 0.8 s or from input already held when a bump
   throws you up, so carving over a bump can't cost a run. The seven places come round in order (Sunrise Ridge,
   Powder Bowls, Whisper Pines, Glass Lake, Blue Cave, Lantern Village, Northern Lights).
 

@@ -98,3 +98,8 @@ pied butterfly bat
 woermanns bat
 siamese algae eater
 banana bat
+
+[add]
+Insects|insect|bugs
+Bear|bear cub|bear cubs
+Cave catfish|catfish

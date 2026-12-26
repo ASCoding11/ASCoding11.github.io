@@ -56,7 +56,7 @@ export async function weigh(g, port) {
 }
 export function judge(now, max) {
   const bad = []; for (const k in WHAT) if (max[k] !== undefined && now[k] !== undefined && now[k] > max[k]) bad.push(`${WHAT[k][0]}: ${now[k]}, the limit is ${max[k]}`);
-  if (now.clock) { const at = now.clock[60]; for (const f in now.clock) if (!(Math.abs(now.clock[f] - at) <= .04 * Math.abs(at))) bad.push(`runs at a different speed on a screen of ${f} pictures a second: ${now.clock[f]} against ${at} at 60`); }
+  if (now.clock) { const at = now.clock[60]; if (!(Math.abs(at) > .01)) bad.push('the clock it is timed by stands still, so this check says nothing: see clock in games.mjs'); for (const f in now.clock) if (!(Math.abs(now.clock[f] - at) <= .04 * Math.abs(at))) bad.push(`runs at a different speed on a screen of ${f} pictures a second: ${now.clock[f]} against ${at} at 60`); }
   return bad;
 }
 if (import.meta.filename === process.argv[1]) {

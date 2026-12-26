@@ -36,6 +36,8 @@ Nebula
 Galaxy
 Cygnus X-1
 --- 30
+Star
+Planet
 
 [gem]
 Hoag's Object
@@ -1744,3 +1746,7 @@ Dark galaxy
 Intracluster medium
 Galactic disk
 Spiral arm
+Star
+Planet
+Kuiper Belt
+Triangulum Galaxy|Triangulum

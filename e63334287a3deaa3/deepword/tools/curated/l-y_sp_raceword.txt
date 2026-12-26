@@ -35,6 +35,7 @@ seat belt
 burnout
 pace car
 --- 30
+overtake
 
 [gem]
 chicane
@@ -158,7 +159,7 @@ Overtake button
 Attack mode
 Fan boost
 Boost
-Nitrous|nitrous oxide|NOS
+Nitrous|nitrous oxide|NOS|nitro
 Supercharger
 Turbocharger
 Wastegate
@@ -622,3 +623,5 @@ Most laps led
 Laps led
 Leader circle
 Wire to wire
+Navigator
+formula 1|formula one

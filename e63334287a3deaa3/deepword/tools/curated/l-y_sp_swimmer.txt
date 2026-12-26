@@ -33,6 +33,8 @@ Cullen Jones
 Lydia Jacoby
 Pan Zhanle
 Diana Nyad
+Sharron Davies
+--- 30
 
 [gem]
 Johnny Weissmuller
@@ -197,3 +199,10 @@ babe didrikson zaharias
 marco pigossi
 ralf moeller
 lyubov tolkalina
+
+[add]
+Sharron Davies
+James Hickman
+Karen Pickering
+Ross Edgley
+Matthew Webb|Captain Webb|Captain Matthew Webb

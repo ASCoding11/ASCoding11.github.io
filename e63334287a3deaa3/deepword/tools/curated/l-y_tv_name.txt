@@ -35,6 +35,11 @@ Daniel Tiger's Neighborhood
 Sherlock
 Sofia the First
 --- 30
+Dr. Who
+Peppa Pig
+Mr. Bean
+Postman Pat
+Fawlty Towers
 
 [gem]
 Pippi Longstocking
@@ -42,7 +47,6 @@ Murphy Brown
 Mork & Mindy
 Dharma & Greg
 Heidi, Girl of the Alps
-Postman Pat
 
 [add]
 Jessica Jones
@@ -227,7 +231,7 @@ Watson
 Jeeves and Wooster
 Blackadder
 Alan Partridge|i'm alan partridge|knowing me knowing you with alan partridge
-Hancock's Half Hour|hancocks half hour
+Hancock's Half Hour|hancocks half hour|hancock
 Steptoe and Son
 Sykes
 Basil Brush|the basil brush show
@@ -569,7 +573,7 @@ Rupert|rupert bear|rupert bear follow the magic
 Paddington Bear
 Muffin the Mule
 Bill and Ben|flower pot men|bill and ben the flowerpot men
-Wallace & Gromit's Cracking Contraptions
+Wallace & Gromit's Cracking Contraptions|wallace and gromit|wallace & gromit
 Morph
 The Amazing Adventures of Morph
 Penny Crayon
@@ -745,3 +749,8 @@ Adventures of Super Mario Bros. 3|adventures of super mario bros 3
 Zelda|the legend of zelda
 Tomb Raider: The Legend of Lara Croft|tomb raider the legend of lara croft
 Cuphead|the cuphead show
+Fawlty Towers
+Inspector Morse|morse
+Ben and Holly's Little Kingdom|ben and holly
+Sabrina the Teenage Witch|sabrina
+Dr. Quinn, Medicine Woman|dr quinn

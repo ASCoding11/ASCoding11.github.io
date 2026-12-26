@@ -15,7 +15,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const store = { get(k, d) { try { const v = localStorage.getItem('skate:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('skate:' + k, JSON.stringify(v)); } catch (e) {} } };
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; document.body.classList.toggle('touch', TOUCH || QS.has('touch') && LOCAL);
 const SET = Object.assign({ sfx: 0.8, mus: 0.5, gfx: 'auto', bal: 0 }, store.get('set', {})), saveSet = () => store.set('set', SET);
-const PROG = Object.assign({ g: {}, b: {}, c: {}, l: 0 }, store.get('prog', {})); for (const L of CC.LEVELS) if (!Array.isArray(PROG.g[L.id])) PROG.g[L.id] = []; const saveProg = () => store.set('prog', PROG);
+const PROG = Object.assign({ g: {}, b: {}, c: {}, l: 0 }, store.get('prog', {}));
+// a damaged save keeps every part that still makes sense; the rest starts again instead of stopping the game
+for (const k of ['g', 'b', 'c']) if (!PROG[k] || typeof PROG[k] !== 'object' || Array.isArray(PROG[k])) PROG[k] = {};
+for (const k of ['b', 'c']) for (const id in PROG[k]) if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete PROG[k][id];
+for (const L of CC.LEVELS) PROG.g[L.id] = Array.isArray(PROG.g[L.id]) ? PROG.g[L.id].filter((i) => Number.isInteger(i)) : []; const saveProg = () => store.set('prog', PROG);
 const goalsDone = () => CC.LEVELS.reduce((n, L) => n + PROG.g[L.id].length, 0), goalsAll = CC.LEVELS.reduce((n, L) => n + L.goals.length, 0), PREVIEW = !!window.SKATE_PREVIEW, open = (o) => goalsDone() >= o.need || (PREVIEW && store.get('unlock', 0) === 1); // unlock: the testers' switch on the title, only while the game is a preview; it never touches the saved goals
 document.documentElement.classList.toggle('preview', PREVIEW);
 const byId = (l, id) => Math.max(0, l.findIndex((x) => x.id === id)); const LOOK = Object.assign({ crew: 'nia', deck: 'plain', fit: 'own' }, store.get('look', {}));
@@ -288,7 +292,7 @@ function elect() {
   else { const o = G.others.get(b); if (o && o.m && o.m !== NET.mStr) { const c = cleanCfg(o.m); if (c) { NET.mStr = o.m; NET.cfg = c; if (screen === 'online') drawLobby(); } } if (o && o.d && G.duel && G.match && o.d !== NET.dStr) { NET.dStr = o.d; try { const [id, d] = JSON.parse(o.d); if (id === G.match.id && d && d.L && d.ph) { G.duel.d = Object.assign({ tr: [], ok: {}, win: '' }, d); duelChanged(); } } catch (e) {} } if (o && o.bs && G.match) o.bs.split(',').forEach((v, i) => { if (G.bots[i]) G.bots[i].hs = +v || 0; }); }
   if (was && was !== b && screen === 'online') drawLobby(); const c = NET.cfg; if (c && c.id && c.id !== NET.lastId && c.mode && now() < c.t + (c.mode === 'score' ? 110000 : 20000) && (screen === 'online' || screen === 'end')) startNet(c);
 }
-function startNet(c) { NET.lastId = c.id; NET.a = ''; const ids = [NET.uid, ...[...G.others.keys()].filter((k) => NET.live(k))].sort(); G.duel = null; G.dk = ''; begin('battle', CC.LEVELS.find((L) => L.id === c.level), { match: { id: c.id, mode: c.mode, bots: makeBots(c.nb, c.skill, c.seed), slot: ids.indexOf(NET.uid), net: 1 } }); G.count = clamp((c.t - now()) / 1000, 0, 5); G.left = 120 - Math.max(0, now() - c.t) / 1000; G.match.t0 = c.t; if (c.mode === 'slam') G.duel = new CC.Duel([...ids, ...G.match.bots.map((b) => b.id)], c.t, CC.rng(c.seed)); NET.pub(1); }
+function startNet(c) { NET.lastId = c.id; NET.a = ''; const ids = [NET.uid, ...[...G.others.keys()].filter((k) => NET.live(k))].sort(); G.duel = null; G.dk = ''; begin('battle', CC.LEVELS.find((L) => L.id === c.level), { match: { id: c.id, mode: c.mode, bots: makeBots(c.nb, c.skill, c.seed), slot: ids.indexOf(NET.uid), net: 1 } }); G.drawn = false; G.by = performance.now() + 5000; G.count = clamp((c.t - now()) / 1000, 0.01, 5); if (c.t <= now()) G.cc = 1; G.left = 120 - Math.max(0, now() - c.t) / 1000; G.match.t0 = c.t; if (c.mode === 'slam') G.duel = new CC.Duel([...ids, ...G.match.bots.map((b) => b.id)], c.t, CC.rng(c.seed)); NET.pub(1); }
 function hostStart() { const c = NET.cfg, h = 1 + [...G.others.keys()].filter((k) => NET.live(k)).length; NET.cfg = Object.assign({}, c, { id: 1 + ((Math.random() * 1e9) | 0), seed: (Math.random() * 4e9) >>> 0, t: Math.round(NET.now() + 4000), nb: partyRoom() ? 0 : clamp(c.fill - h, 0, MAX - h) }); if (h + NET.cfg.nb < 2 && c.mode === 'slam' && !partyRoom()) NET.cfg.nb = 1; NET.auto = 0; store.set('cfg', { level: c.level, mode: c.mode, fill: c.fill, skill: c.skill }); NET.pub(1); startNet(NET.cfg); }
 const setMsg = (t, bad) => { $('netMsg').textContent = t ? tr(t) : ''; $('netMsg').classList.toggle('err', !!bad); };
 async function goOnline(code) {
@@ -354,7 +358,7 @@ document.addEventListener('backroom:lang', () => { if (screen === 'title') drawT
 // ---------- the loop ----------
 const bag = { p: [0, 0, 0] }; let last = 0, prevP = [0, 0, 0], menuT = 0;
 function step() {
-  const s = G.s, m = G.match; if (G.count > 0) { G.count -= DT; const c = Math.ceil(G.count); if (c !== G.cc && c < 4) { G.cc = c; if (c > 0) { toast(String(c)); CA.fx('tick'); } else { toast(tr('Go!')); CA.fx('letter'); } } if (m) return; }
+  const s = G.s, m = G.match; if (G.count > 0) { if (m && m.net && online()) { const t = (m.t0 - now()) / 1000, w = Math.min(t, (G.by - performance.now()) / 1000); if (w > 0 || !G.drawn) G.count = clamp(w, 0.01, 5); else { G.count = 0; G.left = 120 + (t < -110 ? 0 : Math.min(t, 0)); if (w > -1) G.cardT = Math.min(G.cardT, 0.2); } } /* online the room's clock counts, not the pictures drawn, or a slow computer would start late. It waits for the first picture, the slow one, but never more than 5 s for a clock that is wrong. Whoever comes back to the tab after the others are done gets a whole match, not one that is over at once */ else G.count -= DT; const c = Math.ceil(G.count); if (c !== G.cc && c < 4) { G.cc = c; if (c > 0) { toast(String(c)); CA.fx('tick'); } else { toast(tr('Go!')); CA.fx('letter'); } } if (m) return; }
   const J = readInput(); if (G.over && G.mode !== 'free') { for (const k in J) J[k] = typeof J[k] === 'number' ? 0 : false; J.y = -1; }
   prevP[0] = s.p[0]; prevP[1] = s.p[1]; prevP[2] = s.p[2]; const st = s.st; s.step(J); G.t += DT; if (s.st === 'bail' && st !== 'bail') prevP = s.p.slice(); for (const e of s.ev) { onEvent(e, s, true); if (e.t === 'up' || e.t === 'fell') { prevP = s.p.slice(); C.snap = e.t === 'fell'; } if (!G.s) return; } s.ev.length = 0;
   for (const b of G.bots) { if (!G.over) b.s.step(b.bot.think()); for (const e of b.s.ev) onEvent(e, b.s, false, b); b.s.ev.length = 0; }
@@ -363,8 +367,12 @@ function step() {
   if (G.over) return; if (G.mode === 'run' || m && m.mode === 'score') { G.left -= DT; const c = Math.ceil(G.left); if (c !== G.lastSec && c <= 5 && c > 0) CA.fx('tick'); G.lastSec = c; if (G.left <= 0 && (!s.combo || G.left < (m ? -5 : -14))) { if (s.combo) s.bank(); for (const e of s.ev) onEvent(e, s, true); s.ev.length = 0; if (m) endMatch(); else endRun(); } } // time's up, but a combo you are in the middle of may finish
   if (G.duel) { if (!online() || NET.host()) if (G.duel.tick(now())) duelChanged(); if (G.duel.d.ph === 'over') endMatch(); }
 }
+// Making a new place holds the page up for a moment. The loading line goes over it first, for two frames, so there is a menu to read and never a frozen game. Online there is a clock to keep, so no waiting.
+let busy = 0, cover = true;
 function frame(t) {
-  requestAnimationFrame(frame); let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
+  requestAnimationFrame(frame); const held = busy > 0; if (held) { if (--busy && !online()) return; busy = 0; last = t; }
+  let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
+  if (G.duel && !NET.room) { const q = G.duel; q.d.end += Math.max(0, t - (q.at || t) - (live ? dt * 1000 : 0)); q.at = t; } // against bots the turn waits while the game does: behind the pause, or with the app away
   if (live && (!screen || G.match)) { G.slow = Math.min(1, G.slow + dt * 1.4); G.acc += dt * G.slow; let n = 0; while (G.acc >= DT && n++ < 14 && G.s) { step(); G.acc -= DT; } if (n >= 14) G.acc = 0; }
   if (G.s) {
     const s = G.s, k = G.paused ? 1 : clamp(G.acc / DT, 0, 1); for (let i = 0; i < 3; i++) Pp[i] = lerp(prevP[i], s.p[i], k); if (G.cardT > 0 && ((G.cardT -= dt) <= 0 || G.count <= 0 && (I.x || I.y || I.ollie || I.flip || I.grab || I.grind)) || screen === '' && !G.cardT && !$('ready').hidden) { G.cardT = 0; $('ready').hidden = true; }
@@ -376,12 +384,12 @@ function frame(t) {
       if (!screen) CA.ride({ st: s.st, speed: s.speed(), man: s.man, metal: s.rail && s.rail.kind !== 'ledge', coping: !!s.rail && s.rail.kind === 'coping', surf: under(s), turn: clamp((s.tw || 0) / -2.2, -1, 1), brake: s.brk || 0, air: s.air, vy: s.v[1], slide: onDeck(s), indoor: !!G.B.indoor, p: s.p }); }
   } else { if (S.art) S.art.tick(dt); if (screen === 'crew' && !G.show) { const v = stand(); G.show = { view: new CG.Rider(S, look(), 2), at: [v.x, v.y, v.z, v.h] }; } else if (screen !== 'crew') hideShow(); duo(dt); if (G.show) { const a = G.show.at[3] + 0.9; G.show.view.draw({ st: 'ground', p: G.show.at, n: [0, 1, 0], f: [Math.sin(a), 0, Math.cos(a)], v: [0, 0, 0], landT: 9 }, dt); } menuCamera(menuT); if (online() && NET.auto && NET.host() && NET.now() > NET.auto && screen === 'online') { const o = CC.LEVELS[(Math.random() * 4) | 0]; Object.assign(NET.cfg, { level: o.id, mode: Math.random() < 0.7 ? 'score' : 'slam', fill: 5 }); hostStart(); } }
   for (const q in S.picks) { const m = S.picks[q]; if (m.visible) { m.rotation.y += dt * 2.2; m.position.y = m.userData.q.y + Math.sin(menuT * 2.4 + m.position.x) * 0.1; } }
-  const snd = !!G.s && !G.paused && !screen; if (G.snd && !snd) CA.ride({ st: '' }); G.snd = snd; if (!G.paused) FX.tick(dt); S.render(foc, { speed: G.s && !G.paused && !CALM ? clamp((G.s.speed() - 8) / 9, 0, 1) : 0 });
+  const snd = !!G.s && !G.paused && !screen; if (G.snd && !snd) CA.ride({ st: '' }); G.snd = snd; if (!G.paused) FX.tick(dt); if (S.fresh() && !held && !online()) { if (G.snd) CA.ride({ st: '' }); G.snd = false; busy = 2; cover = true; document.body.classList.add('busy'); return; } S.render(foc, { speed: G.s && !G.paused && !CALM ? clamp((G.s.speed() - 8) / 9, 0, 1) : 0 }); G.drawn = true;; if (cover) { cover = false; document.body.classList.remove('busy'); }
 }
 addEventListener('resize', S.size); if (window.visualViewport) visualViewport.addEventListener('resize', S.size);
 
 // ---------- start ----------
-CA.set(Object.assign({ low: S.low }, SET)); toMenu(); $('load').remove(); show('title'); requestAnimationFrame(frame);
+CA.set(Object.assign({ low: S.low }, SET)); toMenu(); show('title'); requestAnimationFrame(frame);
 { const h = /^#gr-([a-z0-9-]{1,17})$/.exec(location.hash); if (h) { show('online', 1); drawLobby(); $('room').value = h[1]; setMsg('You were invited. Type your name and join.'); if (partyRoomCode(h[1]) && $('name').value) goOnline(h[1]); } } function partyRoomCode(c) { return /^p[a-hjkmnp-z2-9]{6}$/.test(c); }
 if (LOCAL) window.__cc = { G, S, C, CC, CG, begin, startLocal, show, NET, PROG, SET, held, stepN(n, f) { for (let i = 0; i < n; i++) { if (f) f(i); step(); } }, noCard: () => { G.cardAt = 0; go(); }, info: () => S.R.info.render, camera, KB };
 })();

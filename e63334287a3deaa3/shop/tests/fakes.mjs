@@ -161,7 +161,7 @@ export function fakeStripe(prices) {
       if (api.down) return res(500, { error: { message: 'Stripe is down' } });
       const intent = /^\/v1\/payment_intents\/(\w+)$/.exec(u.pathname);
       if (intent && api.intents[intent[1]]) return res(200, api.intents[intent[1]]);
-      if (sess) { if (one[2]) sess.status = 'expired'; return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
+      if (sess) { if (one[2]) { if (sess.status !== 'open') return res(400, { error: { message: 'Only open sessions can be expired' } }); sess.status = 'expired'; } return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
       const acct = /^\/v1\/accounts\/(\w+)$/.exec(u.pathname), ch = /^\/v1\/charges\/(\w+)$/.exec(u.pathname), rev = /^\/v1\/transfers\/(\w+)\/reversals$/.exec(u.pathname);
       if (method === 'GET' && acct && api.accounts[acct[1]]) return res(200, api.accounts[acct[1]]);
       if (method === 'GET' && ch && api.charges[ch[1]]) return res(200, api.charges[ch[1]]);
@@ -207,4 +207,15 @@ export function plain(fields) {
   const d = (v) => 'integerValue' in v ? Number(v.integerValue) : 'stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue
     : 'nullValue' in v ? null : 'arrayValue' in v ? (v.arrayValue.values || []).map(d) : 'mapValue' in v ? plain(v.mapValue.fields || {}) : v;
   const o = {}; for (const k of Object.keys(fields || {})) o[k] = d(fields[k]); return o;
+}
+
+// The page's payments switch (wallet.js, and its copy in gameshop.js, as server-data.js writes it) set to on or off for one
+// browser context, whichever way the repo has it, so every test means the same before and after purchases are switched on.
+export async function shopSwitch(ctx, on) {
+  for (const [f, re, to] of [['wallet.js', /^(\s*)enabled: (?:true|false),/m, '$1enabled: ' + !!on + ','], ['gameshop.js', /var OPEN = (?:true|false),/, 'var OPEN = ' + !!on + ',']])
+    await ctx.route('**/e63334287a3deaa3/' + f, async r => {
+      const res = await r.fetch(), was = await res.text();
+      if (!re.test(was)) throw new Error('shopSwitch: no switch found in ' + f);
+      r.fulfill({ response: res, body: was.replace(re, to) });
+    });
 }

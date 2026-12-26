@@ -865,3 +865,6 @@ Stanley Falklands|port stanley
 Macquarie Island
 Campbell Island
 Auckland Islands
+Palma de Mallorca|Palma
+Orkney Islands|Orkney
+Shetland Islands|Shetland

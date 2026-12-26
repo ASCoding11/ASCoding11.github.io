@@ -730,3 +730,6 @@ musky
 pungent
 reeking
 gamey
+Carnivorous|carnivore
+Herbivorous|herbivore
+Omnivorous|omnivore

@@ -16,7 +16,10 @@ chooses to watch; `stats.js` counts play time under `gearhead`).
 **Cars**: every car is made by `../carkit.js` (`M.car` in `js/models.js`; `SHAPE` there picks the ready body for
 each kind of car, while length, width, axles and wheel size still come from the `B` table, which parking and driving
 use). Shapes are kept per car, colour and look, customers' cars and phones get the lighter version (`M.lowCars`),
-and the game sets `MK.linear = false` because it writes its colours straight to the screen.
+and the game sets `MK.linear = false` because it writes its colours straight to the screen. Which car a customer
+drives is looks only (`pickModel` in `js/core.js`): half bring one of the best cars the reputation level draws, half any
+ordinary car up to that, never a collector's, barn or founder's car. Before, the top level sent only three wedges. From
+level 4 each kind comes in four of the ten colours (`pickColour`), so a long visit keeps about 60 shapes at most.
 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
@@ -33,12 +36,18 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `BARN` and `WRECKS` (the old barn), `STAGE_PAY`,
       `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2
       races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), `CUP`
-      (the Grand Cups), `PERK` (what each pass adds to sales), 71 objectives with rewards (after `aurora` the long way
+      (the Grand Cups), `PERK` (what each pass adds to sales), 65 objectives with rewards (after `aurora` the long way
       to the end of the game: late buildings and things you count, `k` and `n`, `core.objCount`; they pay `OBJ_LATE`
       seconds of income, the counted ones with no least amount, because some are won in the first minutes of a new
       company; one done early goes by without a word, and no car goal may ask for more than the 29 cars
       there are without a pass; `opt`: only a suggestion,
       dropped once the one after it is done; `ready`: what the founding goal says while the gold button shows),
+      `OBJ_END` (four that never run out, for after the list: every 4 Grand Cups, 50 gifts, 10 contracts and 5
+      races, each paid like a late one. `core.objective` shows the nearest and keeps it until it, or another, is done;
+      then the nearest of the others, so one you never play for doesn't stand there for good. Nothing about them is
+      saved: the next number is worked out from the counts when the game opens. Until 25 December 2026 the list ended
+      with six of these as fixed numbers, "Open 600 gifts" stood for 13 visits, and after day 19 there was no goal.
+      `OBJ_WAS`, 71, is how long the list was then: `sanitize` keeps numbers up to it, so old saves don't change),
       `CAR_STEPS`, `CAR_BONUS` and `TRADE` (what a car of your own adds, what a sold one brings),
       `WORTH`/`BACK`/`PLANS` (when a new company is worth it, how a big building or Cup you can pay for within `FIRST`
       seconds goes before it, `core.foundFirst`: the gold button and its banner wait ten minutes at most and the card
@@ -156,6 +165,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     small to need a shadow of their own `userData.fine`; `M.bake` keeps them in one mesh that throws none, so all the houses
     together are still a handful of draw calls. Their doorsteps are in `W.floors`. A tree's top is one shape with its shades of green painted
     on (`crown`); if you make it bigger, make its ball in `crowns` bigger too, or the camera goes through the leaves.
+    Trees you can walk up to have a fuller top, `M.tree` in `models.js`: eleven lumpy clumps (`ROUND`), dark ones in a
+    ring underneath, lighter ones above and a bright cap, or four zigzag skirts for a pine (`skirt`), in the colours of
+    `LEAF3`. `clumps()` makes the leaf clumps and leaves out the faces buried inside a neighbouring one. The bushes in
+    the flower beds (`M.bush`) use it too. Hedges are `M.hedge(w, d, h, step)`: rings of points with an uneven skin, each
+    face painted in one of the same three greens; `step` is the gap between rings (wider on low quality). Only the looks:
+    what you bump into and jump over is still the plain low box in `boxes`. The instanced trees within `NEAR`
+    metres of a lot wear the same top (`M.treeTop`) on medium and high; the far ones, and all of them on low, keep the
+    plain shape: 80 triangles for 653 on a round tree, 48 for 112 on a pine. `LEAF3` and the colours given to `round3` should stay the same.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
     The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
     together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
@@ -169,7 +186,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
 - **Play.**
-  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
+  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look). A letter with Cmd or Ctrl is
+    left to the browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey`), here and in the barn.
+    WASD keep their places on other keyboards (`T.letter`); a new letter key goes in `LETTERS` in `game.js`.
   - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash
     register, which you walk onto to collect.
   - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange
@@ -188,7 +207,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     name and a colour (`D.CUPS`, twelve, then again as II, III). Each adds 20% to all income for good and is kept when
     you found a new company (`S.cups`); the arena's board and trophies count them. Until 25 December 2026 a cup added
     10% and cost 1.18 times the last: the bot below won 11 in 20 days, with every other visit empty; now 16 to 18 in 20 days
-    and 60 in 42, and never more than three visits in a row without one or a new building.
+    and 60 in 42, and never more than three visits in a row without one or a new building. With the gallery's spots
+    filled (see Collection book) it is the first cup on day 11 instead of 13, 27 in 19 days and 66 in 42.
   - Departments:
     - Service: bays and jobs.
     - Restoration: 5 stages, each buys its parts when it starts. Keep the car or send it to the showroom. Do every
@@ -205,7 +225,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       change how a car drives, each set per car.
     - Collection book: every car with its rarity, stats and how to get it. Your own cars are never shop stock.
       **Every different car you own adds 5% to everything you earn, for good** (`D.CAR_BONUS`, `core.carMult`, part
-      of `payMult` and `saleMult`), new companies included. The box at the top says what the collection adds now and
+      of `payMult` and `saleMult`), new companies included, and one parked in the gallery adds more on top (see
+      `D.RARITY`'s `show`). The box at the top says what the collection adds now and
       which car is next, with its price, a bar and how long it takes (`core.nextCar`). From the Regent on, the first
       one of a car has a collector's price (`own`, `core.carPrice`), about 3 to 15 minutes of income at the stage it
       appears, and comes with a building (`pad`, `core.carOpen`); a later company, which earns more by then, pays
@@ -260,6 +281,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and
     sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip
     is its own income source, `tip`), and triples the reputation.
+    The LUCKY and VIP signs come from `M.sign`, which draws each once and shares it. Don't use `M.label` for
+    anything that comes and goes: every call makes a new picture on the graphics card that nothing frees.
   - **Gift box** (`D.GIFT`): after your 3rd car, a box drops on the lot every 45–90 s at one of 8 spots (`L.GIFTS`).
     It stays for 40 s and pays 25 s of what the business earns now (`core.liveRate`, at least $25) when you walk
     into it (`core.openGift`). Neither is sized by lifetime earnings any more, so a new company does not open on a
@@ -353,7 +376,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       minute, or you are driving its parts), else the pad to save for, with a bar, once you can pay for it within a
       minute, else crates waiting in the old barn, else a job there is time for; with one of the last three there,
       the next build and its price stand in small print under the goal (`#gNext`), with a small arrow of its own
-      (straight there, not round the walls) once you can pay for it (`nextAt`). During a race only the arrow is
+      (straight there, not round the walls) once you can pay for it (`nextAt`), when it turns green and says "Ready to
+      buy: <pad>, <price>". The barn is never on two lines: while the goal itself is about it (`barn22`, `barn39`), the
+      second line is the pad or the job. During a race only the arrow is
       left. The race clock, toasts and (on an upright phone) the prompt take their place from the box's measured
       height (`--boxb`, `--boxt`), so nothing covers it. A done objective ticks, flashes and flies its reward coins
       into the cash. After all 41 (and beside the last one) the pad line is "Next: <pad> 72%", or the next Grand
@@ -391,8 +416,17 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     skip the garage itself (`old`, `oldNeed`, `mid` and `last` are what a company started before a change of prices
     keeps, see Saved data).
   - The Brand licensing upgrade (opens with the headquarters, $500M x 1.45 a level, 400 levels) adds 5% a level to
-    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and a gallery car earns
-    0.3% of its price a second (`D.GALLERY_RATE`).
+    every division. A performance kit from the parts works sells for $2M (`D.KIT_PRICE`), and visitors pay
+    0.3% of a gallery car's price a second (`D.GALLERY_RATE`).
+  - **Cars on show.** Visitors' money is small change (0.03% of all income on day 2, next to nothing by day 11), so
+    the gallery's real worth is its bonus: each different collection car on show adds to **everything you earn** while
+    it stands there, by rarity (`show` in `D.RARITY`): common and uncommon 1%, rare and epic 2%, legendary 3%, exotic
+    4%, mythic 5% (`core.showBonus`, part of `core.carMult`, so of `payMult` and `saleMult`). A second one of the same
+    car and the founder's car add nothing. 6 spots, 12 with the museum tower (`core.gallerySpots`). `core.showBest()`
+    fills the spots with the best cars, one of each first, and never lowers the bonus; it is behind "Show my best cars"
+    in the Cars panel and the E prompt inside the room, and the Cars tab gets a dot when it would add something. The
+    room holds six stands (`L.GALLERY` in `world.js`, `W.galLight(n)` lights one lamp for each car); cars 7 to 12 are
+    only in the panel. A new company takes the cars off show; one click puts them back.
   - Every helper is bought: the first mechanic, the cashier, the second mechanic, the valet, the detailer and the
     foreman with their pads ($100, $500, $900, $4.8K, $14K, $60K), the rest in the Staff panel at
     `base x g^n x 1.18^(helpers you have) x 2.6^(stage - 1)`, so each one costs more of your income than the last as
@@ -588,11 +622,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
-    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
-    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
+    to a second row where they don't fit, beside the Customize car on a computer too (a mouse can't swipe a row).
+    On a phone, beside the Customize car, on screens under 300 px high and up to 374 px wide, they scroll on one line
+    with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
   - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
+  - In a window 701 to 1000 px wide (half a Mac screen) the job line and its arrow chip may take two rows (`#jRow`
+    wraps), because beside each other the job was squeezed to a word a line. `_tests/games/gearhead.mjs` checks it.
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).
   - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it. A car called
