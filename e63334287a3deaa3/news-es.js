@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: the wind tunnel shapes go all the way to the top": "Página de inicio: las figuras del túnel de viento llegan hasta arriba",
+    "On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.": "En un ordenador ya puedes arrastrar el satélite, el coche y la gráfica más allá del nombre, hasta la parte de arriba del túnel de viento. Pasan por detrás de las palabras. Solo la fila de botones los sigue frenando.",
     "Deepword: every big question is checked": "Deepword: ya están revisadas todas las preguntas grandes",
     "Deepword": "Deepword",
     "The last 332 of the 2,032 biggest questions are done: we typed 21,000 normal guesses, then added the fair ones they refused.": "Ya están las últimas 332 de las 2032 preguntas más grandes: escribimos 21 000 respuestas normales y añadimos las justas que rechazaban.",
