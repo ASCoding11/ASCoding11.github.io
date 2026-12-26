@@ -210,7 +210,7 @@ export default {
       const look = who => t.eval(who => { const D = __dz, e = who === 'me' ? D.player : __b, u = e.model.userData; if (!u.fp) return null; e.model.updateMatrixWorld(true);
         const h = u.bones[7].getWorldPosition(new e.pos.constructor()), x = -Math.sin(e.yaw), z = -Math.cos(e.yaw), r = D.raycast([h.x + x * 6, h.y, h.z + z * 6], [-x, 0, -z], 12, who === 'me' ? __b : D.player, true);
         return [Math.hypot(h.x - e.pos.x, h.z - e.pos.z), h.y - e.pos.y, r && r.hit.ent === e && r.hit.head ? 1 : 0, Math.abs(u.fv[2]), Math.abs(u.bones[7].rotation.z), u.fv[3]]; }, who);
-      for (const [who, most] of [['bot', 0.12], ['me', 0.215]]) for (const [name, amt, head, n] of [['a burst', 20, false, 5], ['a sniper headshot', 100, true, 1], ['a shotgun hit', 90, false, 1]]) {
+      for (const [who, most] of [['bot', 0.12], ['me', 0.12]]) for (const [name, amt, head, n] of [['a burst', 20, false, 5], ['a sniper headshot', 100, true, 1], ['a shotgun hit', 90, false, 1]]) {
         if (who === 'me') { await t.eval(() => { __dz.player.hp = 100; __dz.aimAt(__b); __dz.keys.add('KeyW'); }); await t.run(400); }
         let side = 0, low = 9, miss = 0, frames = 0, twist = 0, tilt = 0, knees = 0;
         for (let i = 0; i < 14; i++) {
@@ -224,22 +224,35 @@ export default {
         t.check(twist > 0.2 && tilt > 0.1 && knees > 0.5, `${name} on ${who2} hardly shows: twist ${twist.toFixed(2)}, head tilt ${tilt.toFixed(2)}, knees ${knees.toFixed(2)}`); await t.run(600);
       }
     },
-    'running, the head stays over the box a shot at it has to hit': async t => {
+    'running, a shot anywhere on the drawn head from the side counts': async t => {
       await field(t); await t.run(600);
       const home = await t.eval(() => { const p = __dz.player; return [p.pos.x, p.pos.z, p.pos.y]; });
       for (const item of ['the crowbar', 'a pistol']) for (const [way, key] of [['forward', 'KeyW'], ['backward', 'KeyS']]) {
-        await t.eval(([item, home]) => { const D = __dz; D.keys.clear(); D.teleport(home[0], home[1], home[2]); if (item === 'a pistol' && !D.player.inv[0]) D.give('pi'); }, [item, home]); await t.run(500);
-        await t.eval(([key, jump]) => { __dz.keys.add(key); if (jump) __dz.keys.add('Space'); }, [key, false]);
-        let off = 0, miss = 0, lean = 0;
+        await t.eval(([item, home]) => { const D = __dz; D.keys.clear(); D.teleport(home[0], home[1], home[2]); D.player.yaw = 0; if (item === 'a pistol' && !D.player.inv[0]) D.give('pi'); }, [item, home]); await t.run(500);
+        await t.eval(key => { __dz.keys.add(key); }, key);
+        let all = 0, head = 0, lean = 0;
         for (let i = 0; i < 24; i++) {
           if (i === 16) await t.eval(() => { __dz.keys.add('Space'); }); if (i === 18) await t.eval(() => { __dz.keys.delete('Space'); });
-          await t.run(34); const r = await t.eval(() => { const D = __dz, e = D.player, u = e.model.userData; e.model.updateMatrixWorld(true);
-            const h = u.bones[7].getWorldPosition(new e.pos.constructor()), x = -Math.sin(e.yaw), z = -Math.cos(e.yaw), q = D.raycast([h.x - z * 2, h.y, h.z + x * 2], [z, 0, -x], 4, null, true).hit;
-            return [Math.hypot(h.x - e.pos.x, h.z - e.pos.z), q && q.ent === e && q.head ? 0 : 1, Math.abs((h.x - e.pos.x) * x + (h.z - e.pos.z) * z)]; });
-          off = Math.max(off, r[0]); miss += r[1]; lean = Math.max(lean, r[2]);
+          await t.run(34); const r = await t.eval(() => { const D = __dz, e = D.player, m = e.model, V = e.pos.constructor; m.updateMatrixWorld(true);
+            // the drawn head (and hat) seen from either side: every point of a 3 cm grid that it covers gets a shot
+            const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), tris = [], S = .03;
+            m.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const G = o.geometry, si = G.attributes.skinIndex, I = G.index, v = new V(), at = k => I ? I.getX(k) : k;
+              for (let i = 0; i < (I ? I.count : G.attributes.position.count); i += 3) { const k = [at(i), at(i + 1), at(i + 2)]; if (!k.every(q => si.getX(q) === 7)) continue;
+                tris.push(k.map(q => { o.getVertexPosition(q, v).applyMatrix4(o.matrixWorld); return [(v.x - e.pos.x) * fx + (v.z - e.pos.z) * fz, v.y - e.pos.y]; })); } });
+            const cells = new Set();
+            for (const [a, b, c] of tris) { const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-10) continue;
+              for (let i = Math.ceil(Math.min(a[0], b[0], c[0]) / S); i <= Math.max(a[0], b[0], c[0]) / S; i++) for (let j = Math.ceil(Math.min(a[1], b[1], c[1]) / S); j <= Math.max(a[1], b[1], c[1]) / S; j++) {
+                const l1 = ((b[1] - c[1]) * (i * S - c[0]) + (c[0] - b[0]) * (j * S - c[1])) / den, l2 = ((c[1] - a[1]) * (i * S - c[0]) + (a[0] - c[0]) * (j * S - c[1])) / den;
+                if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) cells.add(i + ' ' + j); } }
+            let all = 0, head = 0;
+            for (const s of [-1, 1]) for (const c of cells) { const [i, j] = c.split(' ').map(Number), q = D.raycast([e.pos.x + fx * i * S - fz * s * 2.5, e.pos.y + j * S, e.pos.z + fz * i * S + fx * s * 2.5], [fz * s, 0, -fx * s], 4, null, true).hit;
+              if (q && q.kind === 'map') continue; all++; if (q && q.ent === e && q.head) head++; }
+            const h = m.userData.bones[7].getWorldPosition(new V());
+            return [all, head, Math.abs((h.x - m.position.x) * fx + (h.z - m.position.z) * fz)]; });
+          all += r[0]; head += r[1]; lean = Math.max(lean, r[2]);
         }
         await t.eval(() => { __dz.keys.clear(); });
-        t.check(off <= 0.215 && !miss && lean > 0.15, `running ${way} with ${item} out, the head's middle went ${(off * 100).toFixed(1)} cm off your spot (lean ${(lean * 100).toFixed(1)} cm) and ${miss} of 24 shots at it from the side missed`);
+        t.check(all > 2000 && head / all >= 0.95 && lean > 0.15, `running ${way} with ${item} out, ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side (${all} shots; head ${(lean * 100).toFixed(1)} cm ahead of the drawn feet)`);
       }
     },
     'a jump gathers the knees over the top and reaches down to land': async t => {
@@ -310,9 +323,9 @@ export default {
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
-    { name: 'a hit carries the head out of its box', find: 'const HEAD_OFF=.1,', put: 'const HEAD_OFF=9,', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
-    { name: 'a runner leans out past the head box', find: 'HEAD_RUN=.2,', put: 'HEAD_RUN=9,', test: 'running, the head stays over the box a shot at it has to hit' },
+    { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
