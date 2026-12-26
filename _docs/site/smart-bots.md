@@ -18,7 +18,7 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball and Rimshot (studied, left as they are: see below), Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
+3. **Sports and duels:** Boostball, Rimshot and Glidepuck (studied, left as they are: see below), Sandspike, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
    Pitchside, Golf Tour.
 4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
@@ -69,6 +69,12 @@ match have nobody to meet them, but moving a mate up (one was there 60 to 66% of
 can't finish a cross, and teaching them is a new skill, not a better choice. A bot mate also charges the same kickoff as
 the player in 12 to 17% of 2v2 kickoffs and up to 35% in 3v3 Pro. It looks clumsy but costs nothing (the player's team
 still touched first in 57 of 58), and the general fix may make a sensible player lose more. Scripted players again.
+
+Glidepuck (26 December 2026): one real fault. While it waits, the bot never checks whether the puck is behind it, so a
+rebound off the end rail can hit the back of its mallet and go in: 1.1 goals a match on Easy, 1.6 Normal, 2.2 Hard, 1.9
+Expert. Stepping aside every time made it much harder (the scripted player lost 18 points of win rate to Hard and 17 to
+Expert, limit 6; Expert went from 75% to 92% wins), and stepping aside 35% of the time barely helped (13% and 8% fewer
+such goals, needed 40%). Fixing it properly means an owner choosing harder bots, or slower ones to make up for it.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
