@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Headshots on runners land",
+  "tags": ["Battle Royale"],
+  "items": ["A shot at a runner's head now counts from the side, even with a pistol or the crowbar out"],
+  "es": {
+    "Headshots on runners land": "Los tiros a la cabeza aciertan al que corre",
+    "Battle Royale": "Battle Royale",
+    "A shot at a runner's head now counts from the side, even with a pistol or the crowbar out": "Un disparo a la cabeza de quien corre ahora cuenta desde el lado, incluso con pistola o palanca en mano"
+  }
+}

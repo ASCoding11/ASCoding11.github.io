@@ -8015,7 +8015,9 @@ function poseModel(e,dt){
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
   posePut(u,pf);if(lh)lowArms(e,u,0);
-  if(u.fp){u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);if(!lo&&!air&&!e.glide)headKeep(e,u,m)}
+  if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
+  if(lo||air||e.glide)u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
+  else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
@@ -8124,13 +8126,14 @@ function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t]
     else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
   else{HL.p=u.hp||0;HL.s=u.hs||1;HL.g=u.hg||0}
   return u.hk=(u.hk||0)+(to-(u.hk||0))*k}
-// While a hit shows, the middle of the drawn head is kept within HEAD_OFF of where you stand, since that is where a shot at
-// the head counts (hitboxes): the chest is turned back under it by as much as running and the hit would carry it further.
-const HEAD_OFF=.1,_hkc=new V3(),_hkh=new V3(),_hkt=new V3(),_hkq=new THREE.Quaternion(),_hkp=new THREE.Quaternion(),_hki=new THREE.Quaternion();
-function headKeep(e,u,m){const b0=u.bones[0],b1=u.bones[1];m.updateMatrix();b0.updateMatrix();b1.updateMatrix();
+// The middle of the drawn head is kept over where you stand, since that is where a shot at the head counts (hitboxes, .225
+// either way): within HEAD_RUN on your feet (running leans you further than that), and within HEAD_OFF while a hit shows. The
+// chest is turned back under it by as much as the lean and the hit would carry it further. A swing or an emote has it free.
+const HEAD_OFF=.1,HEAD_RUN=.2,HEAD_FREE=.6,_hkc=new V3(),_hkh=new V3(),_hkt=new V3(),_hkq=new THREE.Quaternion(),_hkp=new THREE.Quaternion(),_hki=new THREE.Quaternion();
+function headKeep(e,u,m,lim){const b0=u.bones[0],b1=u.bones[1];m.updateMatrix();b0.updateMatrix();b1.updateMatrix();
   _hkc.set(0,0,0).applyMatrix4(b1.matrix).applyMatrix4(b0.matrix).applyMatrix4(m.matrix);_hkh.set(0,HEAD_MID-SPINE_Y,0).applyMatrix4(b1.matrix).applyMatrix4(b0.matrix).applyMatrix4(m.matrix);
-  const x=_hkh.x-e.pos.x,z=_hkh.z-e.pos.z,d=Math.hypot(x,z);if(d<=HEAD_OFF)return;
-  const w=1-(1-HEAD_OFF/d)*u.keep,tx=e.pos.x+x*w-_hkc.x,tz=e.pos.z+z*w-_hkc.z;_hkh.sub(_hkc);const r=_hkh.length();
+  const x=_hkh.x-e.pos.x,z=_hkh.z-e.pos.z,d=Math.hypot(x,z);let to=Math.min(d,lim);if(u.fp)to+=(Math.min(d,HEAD_OFF)-to)*u.keep;if(d-to<1e-4)return;
+  const w=to/d,tx=e.pos.x+x*w-_hkc.x,tz=e.pos.z+z*w-_hkc.z;_hkh.sub(_hkc);const r=_hkh.length();
   _hkt.set(tx,Math.sqrt(Math.max(0,r*r-tx*tx-tz*tz)),tz).normalize();_hkq.setFromUnitVectors(_hkh.normalize(),_hkt);
   _hkp.multiplyQuaternions(m.quaternion,b0.quaternion);_hki.copy(_hkp).invert();b1.quaternion.premultiply(_hki.multiply(_hkq).multiply(_hkp))}
 function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;if(b[7])b[7].rotation.set(0,0,0);b[1].rotation.set(P[0],P[1],P[14]);

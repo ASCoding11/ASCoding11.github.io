@@ -224,6 +224,24 @@ export default {
         t.check(twist > 0.2 && tilt > 0.1 && knees > 0.5, `${name} on ${who2} hardly shows: twist ${twist.toFixed(2)}, head tilt ${tilt.toFixed(2)}, knees ${knees.toFixed(2)}`); await t.run(600);
       }
     },
+    'running, the head stays over the box a shot at it has to hit': async t => {
+      await field(t); await t.run(600);
+      const home = await t.eval(() => { const p = __dz.player; return [p.pos.x, p.pos.z, p.pos.y]; });
+      for (const item of ['the crowbar', 'a pistol']) for (const [way, key] of [['forward', 'KeyW'], ['backward', 'KeyS']]) {
+        await t.eval(([item, home]) => { const D = __dz; D.keys.clear(); D.teleport(home[0], home[1], home[2]); if (item === 'a pistol' && !D.player.inv[0]) D.give('pi'); }, [item, home]); await t.run(500);
+        await t.eval(([key, jump]) => { __dz.keys.add(key); if (jump) __dz.keys.add('Space'); }, [key, false]);
+        let off = 0, miss = 0, lean = 0;
+        for (let i = 0; i < 24; i++) {
+          if (i === 16) await t.eval(() => { __dz.keys.add('Space'); }); if (i === 18) await t.eval(() => { __dz.keys.delete('Space'); });
+          await t.run(34); const r = await t.eval(() => { const D = __dz, e = D.player, u = e.model.userData; e.model.updateMatrixWorld(true);
+            const h = u.bones[7].getWorldPosition(new e.pos.constructor()), x = -Math.sin(e.yaw), z = -Math.cos(e.yaw), q = D.raycast([h.x - z * 2, h.y, h.z + x * 2], [z, 0, -x], 4, null, true).hit;
+            return [Math.hypot(h.x - e.pos.x, h.z - e.pos.z), q && q.ent === e && q.head ? 0 : 1, Math.abs((h.x - e.pos.x) * x + (h.z - e.pos.z) * z)]; });
+          off = Math.max(off, r[0]); miss += r[1]; lean = Math.max(lean, r[2]);
+        }
+        await t.eval(() => { __dz.keys.clear(); });
+        t.check(off <= 0.215 && !miss && lean > 0.15, `running ${way} with ${item} out, the head's middle went ${(off * 100).toFixed(1)} cm off your spot (lean ${(lean * 100).toFixed(1)} cm) and ${miss} of 24 shots at it from the side missed`);
+      }
+    },
     'a jump gathers the knees over the top and reaches down to land': async t => {
       await field(t); await t.run(600);
       // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
@@ -294,6 +312,7 @@ export default {
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'a hit carries the head out of its box', find: 'const HEAD_OFF=.1,', put: 'const HEAD_OFF=9,', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'a runner leans out past the head box', find: 'HEAD_RUN=.2,', put: 'HEAD_RUN=9,', test: 'running, the head stays over the box a shot at it has to hit' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },

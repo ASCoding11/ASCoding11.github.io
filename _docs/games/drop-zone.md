@@ -448,9 +448,11 @@ legs, which takes them from under it. Whoever fired looks along the push, where 
 ways that leave the head where it is (`hitboxes` doesn't move, so a shot at the drawn head must still count): the
 struck shoulder twists back and that arm is flung (with a weapon in both hands, the left lets go or the gun is
 kicked back), the head and hat tilt about their own middle (an eighth bone) and the knees give; somebody already
-down only tips. While a hit shows, `headKeep` turns the chest back under the head so its middle stays within
-`HEAD_OFF` of where they stand, running lean included; a runner who has not been hit still leans up to about .27 m,
-past the .225 m head box. `fallPose` is a knockout: thrown over by 40 damage or more or a
+down only tips. The head box is .225 m either way of where they stand, so on their feet `headKeep` turns the chest back
+under the head to keep its middle within `HEAD_RUN` (.2 m) whatever leans them (running, speeding up, a jump on foot,
+building), and within `HEAD_OFF` (.1 m) while a hit shows. The hips and legs keep their lean. A crowbar swing and an emote
+are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
+are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
 running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
