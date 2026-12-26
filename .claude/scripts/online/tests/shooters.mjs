@@ -211,7 +211,7 @@ for (const [game, [seen, high, v]] of Object.entries(DRAWN)) test(`${game}: on a
     setInterval(() => { const n = Math.round(N.now ? N.now() : Date.now() + (N.offset || 0)); N.refs.me.update({ x: px(), ts: n }); }, 66);
   }, [v, high]);
   await a.eval(([f, u]) => { const at = eval(f); window.__rec = []; const step = () => { const x = at(u); if (x != null) window.__rec.push([performance.now(), x]); requestAnimationFrame(step); }; step(); }, ['(' + seen + ')', b.uid]);
-  if (!await until(() => b.eval(() => __line.end != null), 25000)) return ok(false, 'Ben never moved'); const sent = await b.eval(() => __line.end); await sleep(1800); const rest = await a.eval(() => window.__rec.at(-1)); await sleep(1500); const rec = await a.eval(() => window.__rec), end = rec.at(-1);
+  if (!await until(() => b.eval(() => __line.end != null), 25000)) return ok(false, `Ben never moved: ${JSON.stringify(await view(b))} ${b.errors.slice(0, 2)}`); const sent = await b.eval(() => __line.end); await sleep(1800); const rest = await a.eval(() => window.__rec.at(-1)); await sleep(1500); const rec = await a.eval(() => window.__rec), end = rec.at(-1);
   // its speed over each quarter of a second between the turns
   const w = [], lo = Math.min(...rec.map(r => r[1])), hi = Math.max(...rec.map(r => r[1])); let i = 0; for (let j = 0; j < rec.length; j++) { const x = rec[j][1]; if (x < lo + v * .8 || x > hi - v * .8) { i = j; continue; } if (rec[j][0] - rec[i][0] >= 250) { w.push(Math.abs(rec[j][1] - rec[i][1]) / (rec[j][0] - rec[i][0]) * 1000 / v); i = j; } }
   const odd = w.filter(q => q < .55 || q > 1.45).length; console.log(`        ${game}: ${w.length} quarters, ${odd} uneven; past the last news by ${(end[1] - sent).toFixed(2)}`);
