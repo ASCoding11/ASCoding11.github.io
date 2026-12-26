@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.239', title: 'Golf Tour: a real-looking golfer', kind: 'feature',
+     cover: 'A lifelike golfer', tags: ['Golf Tour'], items: [
+      'Your golfer is now a lifelike person, with a real face, hands and clothes.',
+      'Both hands wrap the grip through the whole swing, glove on the lead hand.',
+      'Wardrobe tops, hats, course colours and every Locker outfit still fit him.',
+      'Same swing, same shots: only the look has changed.']},
     {date: '2026-12-26', version: '2.238.1', title: 'Handwriting Typewriter: see exactly which letter it\'s asking about', kind: 'fix',
      items: [
       'When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.']},

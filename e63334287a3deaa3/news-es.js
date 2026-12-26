@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: a real-looking golfer": "Golf Tour: un golfista de aspecto real",
+    "A lifelike golfer": "Un golfista muy real",
+    "Golf Tour": "Golf Tour",
+    "Your golfer is now a lifelike person, with a real face, hands and clothes.": "Tu golfista es ahora una persona de aspecto real, con cara, manos y ropa de verdad.",
+    "Both hands wrap the grip through the whole swing, glove on the lead hand.": "Las dos manos rodean el grip durante todo el swing, con el guante en la mano guía.",
+    "Wardrobe tops, hats, course colours and every Locker outfit still fit him.": "Las prendas del Vestidor, las gorras, los colores de cada campo y los conjuntos del Vestuario le siguen quedando.",
+    "Same swing, same shots: only the look has changed.": "El mismo swing y los mismos golpes: solo cambia el aspecto.",
     "Handwriting Typewriter: see exactly which letter it's asking about": "Handwriting Typewriter: mira justo por qué letra te pregunta",
     "When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.": "Al revisar tus letras, un recuadro amarillo marca la letra en cuestión, en el primer plano y en tu foto.",
     "Keyed Up: race your friends by typing": "Keyed Up: compite con tus amigos escribiendo",
