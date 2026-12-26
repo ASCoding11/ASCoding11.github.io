@@ -1,0 +1,48 @@
+"""The shared people kit's own cast: bodies and heads that Longspur's does not have. Built by Longspur's tools
+(../../longspur/tools/people, see its README), told to read this list instead of its own:  sh all.sh <Rocketbox Avatars folder> [kind ...]
+
+A sports kit is printed on these avatars (stripes, a number, a sponsor). flatten() takes the print off and leaves the cloth,
+so ../people.js can put a game's own kit picture on it. The masks say what each part is: the first (colour.a) the cloth that
+takes the kit picture, the second (normal.a) half strength for socks and full for boots; _mat.w tells shorts (1) from a shirt (0).
+"""
+import importlib.util, os
+import numpy as np
+from scipy import ndimage
+HERE = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('longspur_cast', os.path.join(HERE, '../../longspur/tools/people/cast.py'))
+_c = importlib.util.module_from_spec(_s); _s.loader.exec_module(_c)
+box, both, either, no, isle, L = _c.box, _c.both, _c.either, _c.no, _c.isle, _c.L
+
+def flatten(where, level=206.0, cuts=(70, 150), wide=36, fine=0.75, dark=0.45):
+    """takes the print off cloth: each printed colour is evened out to the same pale one, and only its folds and weave are kept"""
+    def f(a, p):
+        w = where(p); l = L(a); r, b = a[..., 0], a[..., 2]; cls = np.digitize(l, cuts) + 4 * ((r - b) > 60)      # black, gray, white, and the same in red
+        out = np.zeros_like(l); wt = np.zeros_like(l)
+        for k in np.unique(cls[w]):
+            m = w & (cls == k); m = ndimage.binary_erosion(m, iterations=3)                                    # (not the soft edges between two colours)
+            if m.sum() < 60: continue
+            mf = m.astype(np.float32); bw = ndimage.gaussian_filter(mf, wide) + 1e-4; mean = ndimage.gaussian_filter(l * mf, wide) / bw
+            q = (l / np.maximum(mean, 6) - 1) * (dark if k % 4 == 0 else 1); out += q * mf; wt += mf              # (black cloth is mostly noise: less of it)
+        # what is left out (the edges of the print) is filled in from round about
+        for s in (2, 5, 14, 40):
+            g = ndimage.gaussian_filter(wt, s); fill = ndimage.gaussian_filter(out * wt, s) / np.maximum(g, 1e-4); hole = (wt < 0.5) & (g > 0.02); out[hole] = fill[hole]; wt[hole] = 1
+        q = np.clip(1 + np.clip(out, -0.6, 0.35) * fine, 0.62, 1.22) * level; ww = w.astype(np.float32)[..., None]
+        a[..., :3] = a[..., :3] * (1 - ww) + np.repeat(q[..., None], 3, -1) * ww; p['rgb'] = a.copy(); return a
+    return f
+
+KNEES = either(box(0, .2055, .30, .3115), box(.70, .2055, 1, .3115)); ARMS = either(box(0, .604, .262, 1), box(.738, .604, 1, 1))
+SOCKS = either(box(0, .3115, .262, .604), box(.738, .3115, 1, .604)); BOOTS = isle('foot')
+SHOE = either(BOOTS, box(.262, .70, .33, 1), box(.67, .70, .738, 1), box(.222, .85, .40, 1), box(.60, .85, .778, 1))
+CLOTH = no(either(KNEES, ARMS, SOCKS, SHOE))
+def ZONE(u, v):      # 1 shorts, a half the sleeves, nought the rest of the shirt (each is its own piece of the picture; the thin strips are the insides of the hems)
+    sh = ((u < .275) | (u > .725)) & (v < .206) | ((np.abs(u - .304) < .012) | (np.abs(u - .696) < .012)) & (v < .3); sl = ((u > .262) & (u < .396) | (u > .604) & (u < .74)) & (v > .303) & (v < .605) & ~((u > .358) & (u < .642) & (v < .2)) | (np.abs(u - .335) < .012) & (v < .3) | (np.abs(u - .6675) < .012) & (v < .303)
+    return np.where(sh, 1.0, np.where(sl, 0.5, 0.0))
+
+CAST = {
+    # a footballer: shirt, shorts, long socks and boots, all of which the game colours
+    'kit': {'src': 'Professions/Sports_Male_02', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(CLOTH), flatten(SOCKS, wide=24)]}, 'a': CLOTH, 'b': either(SOCKS, SHOE), 'bw': lambda p: np.where(SHOE(p), 1.0, 0.5), 'zone': ZONE},
+    # athletes' heads (Longspur's list has more)
+    'fair': {'src': 'Professions/Sports_Male_02', 'only': 'head'}, 'stubble': {'src': 'Professions/Sports_Male_01', 'only': 'head'}, 'locs': {'src': 'Professions/Sports_Male_03', 'only': 'head'},
+    'crop': {'src': 'Professions/Sports_Male_04', 'only': 'head'}, 'afro': {'src': 'Adults/Male_Adult_04', 'only': 'head'}, 'blond': {'src': 'Adults/Male_Adult_16', 'only': 'head'},
+    'buzz': {'src': 'Adults/Male_Adult_11', 'only': 'head'}, 'fringe': {'src': 'Adults/Male_Adult_10', 'only': 'head'}, 'sleek': {'src': 'Professions/Business_Male_02', 'only': 'head'},
+    'short': {'src': 'Professions/Police_Male_06', 'only': 'head'}, 'goatee': {'src': 'Professions/Police_Male_07', 'only': 'head'}, 'quiff': {'src': 'Adults/Male_Adult_20', 'only': 'head'}, 'waves': {'src': 'Adults/Male_Adult_06', 'only': 'head'},
+}
