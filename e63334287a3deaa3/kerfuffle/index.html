@@ -2489,10 +2489,182 @@ function uiBlock(){return !$('pause').hidden||!$('lobby').hidden||!$('end').hidd
 // =====================================================================
 //  Computer players
 // =====================================================================
-function makeBot(diff){return {D:DIFFS[diff]||DIFFS.normal,t:0,q:[],hx:0,hy:0,pm:0}}
+// [BOT CHOICES
+// The computer players' choices: plain sums with no game state, tested by tests/bots-check.js. Level 0 is Easy, 1 Normal, 2 Hard.
+const SM=(()=>{
+  const T={punish:[0,.25,.7],combo:[0,.15,.7],finish:[0,.08,.6],guardEdge:[0,.12,.6],recover:[0,.25,1],
+    hurt:[999,105,85],gang:2,keep:45,easyKill:90,open:80,onMe:50,safe:24};
+  // how far a hit sends someone, by the game's own launch sum (dmg is theirs before it)
+  function launch(h,dmg,w,dir,ground){
+    const L=(h.b+(h.g||0)*.29*(dmg+h.d))*(1/(.5+.5*w)),a=h.a*Math.PI/180;
+    let vx=Math.cos(a)*L*dir,vy=-Math.sin(a)*L;
+    if(ground&&vy>0)vy=-vy*.8;
+    return {vx,vy};
+  }
+  // frames until a shot reaches a fighter, or -1
+  function eta(p,f,max){
+    const g=p.P.grav||0,w=(p.r||p.P.r||16)+f.hw,cy=f.y-f.hh/2,tall=p.P.tall||0;
+    let x=p.x,y=p.y,vy=p.vy;
+    if(p.P.drop){const wait=Math.max(0,(p.P.arm||0)-(p.max-p.life));return Math.abs(x-f.x)<w&&f.y>y-tall-10&&cy<y+20&&wait<=max?wait:-1}
+    for(let t=0;t<=max;t++){
+      if(Math.abs(x-f.x)<w&&Math.abs(y-cy)<(p.r||p.P.r||16)+f.hh/2)return t;
+      x+=p.vx;vy+=g;y+=vy;
+    }
+    return -1;
+  }
+  // protected: just back from a knockout, or blinking (someone online only says "can't be hit", so their dodges and ledge grabs don't count)
+  function shielded(o){return o.state==='respawn'||o.inv>T.safe&&!(o.remote&&(o.state==='dodge'||o.state==='ledge'||o.state==='land'||o.state==='atk'))}
+  // who to go for. list: {id,d (distance),dmg,open,onMe,safe,person,claims}; cur: who it was going for
+  function pickTarget(list,cur,lv){
+    let pool=list.filter(o=>!o.safe);if(!pool.length)pool=list;
+    const free=pool.filter(o=>!(o.person&&o.claims>=T.gang));if(free.length)pool=free;
+    let best=null,bs=1e9;
+    for(const o of pool){
+      let sc=o.d;
+      if(lv>0){
+        if(o.dmg>=100)sc-=T.easyKill;
+        if(o.open)sc-=T.open;
+        if(o.onMe)sc-=T.onMe;
+        if(o.id===cur)sc-=T.keep;
+      }
+      if(sc<bs){bs=sc;best=o}
+    }
+    return best?best.id:null;
+  }
+  // an opening worth punishing, once it has been on screen for react frames: how many frames it should last, else 0
+  function opening(o,react){
+    if(o.state==='dizzy')return o.st>=react?140-o.st:0;
+    if(o.state==='help')return o.st>=react?30:0;
+    const m=o.state==='atk'&&o.move;
+    if(!m||m.super||o.charging)return 0;
+    let last=m.grab?m.grab[1]:0;
+    if(m.big&&m.hits)for(const h of m.hits)last=Math.max(last,h.f[1]);
+    if(!last||o.mf<=last||o.mf-last<react||o.mf<react)return 0;
+    return m.t-o.mf>=8?m.t-o.mf:0;
+  }
+  // how long a move has been on screen
+  function seen(o){return (o.charge||0)+(o.mf||0)}
+  // the biggest hit of a Super (a sum of damage for the ones made of many)
+  function superHit(m){
+    let best=null;
+    const see=h=>{if(h&&h.d&&(!best||h.d+(h.g||0)*8>best.d+(best.g||0)*8))best=h};
+    (m.hits||[]).forEach(see);(Array.isArray(m.proj)?m.proj:[m.proj]).forEach(see);see(m.quake);
+    return best;
+  }
+  return {T,launch,eta,shielded,pickTarget,opening,seen,superHit};
+})();
+// BOT CHOICES]
+function makeBot(diff){const D=DIFFS[diff]||DIFFS.normal;return {D,lv:D===DIFFS.easy?0:D===DIFFS.hard?2:1,t:0,q:[],hx:0,hy:0,pm:0,now:0,tgt:null,plan:null,away:null,line:null,rolls:new Map(),eps:new Map(),n:{dodge:0,punish:0,finish:0,combo:0,edge:0}}}
+// one roll of the dice for one thing that happened, however many times it's looked at
+function botOnce(B,key,p){let v=B.rolls.get(key);if(v===undefined){if(B.rolls.size>300)B.rolls.clear();v=Math.random()<p;B.rolls.set(key,v)}return v}
+// watch everyone each step, so a new go at something (n) and a new trip off the stage (trip) are each counted once
+function botWatch(f,B){
+  for(const o of fighters){
+    if(o===f)continue;
+    const st=o.st||0,mf=o.mf||0,mv=o.state==='atk'?o.move:null,hs=o.state==='hit'?o.hseq:null,off=o.x<stage.l||o.x>stage.r,e=B.eps.get(o.id);
+    if(!e){B.eps.set(o.id,{s:o.state,st,mf,mv,hs,off,n:1,trip:1});continue}
+    if(e.s!==o.state||st<e.st||mv!==e.mv||mv&&mf<e.mf-3||hs!==e.hs)e.n++;
+    if(off&&!e.off)e.trip++;
+    e.s=o.state;e.st=st;e.mf=mf;e.mv=mv;e.hs=hs;e.off=off;
+  }
+}
+function botEpisode(B,o){const e=B.eps.get(o.id);return o.id+':'+(e?e.n:0)}
+function botForget(B){B.q.length=0;B.plan=null;B.away=null;B.line=null;B.tgt=null;B.t=0;B.hx=0;B.hy=0;B.rolls.clear()}
+function botTarget(f,B){
+  const list=[];
+  for(const o of fighters){
+    if(o===f||!active(o))continue;
+    let claims=0;for(const c of fighters)if(c!==f&&c.bot&&active(c)&&c.bot.tgt===o.id)claims++;
+    const adx=Math.abs(o.x-f.x),dy=Math.abs(o.y-f.y);
+    list.push({id:o.id,d:adx+dy*.6,dmg:o.dmg,person:o.human||o.remote,claims,safe:SM.shielded(o),
+      open:B.lv>0&&SM.opening(o,B.D.react)>0,onMe:B.lv>0&&o.state==='atk'&&SM.seen(o)>=B.D.react&&adx<170&&dy<90&&sgn(f.x-o.x)===o.face});
+  }
+  B.tgt=SM.pickTarget(list,B.tgt,B.lv);
+  return B.tgt?fById(B.tgt):null;
+}
+// would this hit send them out from where they are
+function botKills(o,h,dir){const v=SM.launch(h,o.dmg,o.C.w,dir,o.ground);return !o.armorOn&&wouldKO(o,v.vx,v.vy)}
+// something coming that has been on screen long enough to see: shield, jump, roll or walk out of the way
+function botDanger(f,B){
+  const D=B.D,q=(...a)=>{for(const e of a)B.q.push(e)};
+  if(stage.hz==='geyser'){
+    const g=geyserNow(matchT);
+    if(g&&!g.on&&g.ph*60>=D.react&&Math.abs(f.x-g.x)<GEYSER.w+f.C.hw+6&&botOnce(B,'g'+g.n,D.guard)){
+      B.away={x:g.x,r:GEYSER.w+f.C.hw+10,until:B.now+Math.round((GEYSER.warn+GEYSER.last-g.ph)*60)};B.n.dodge++;return true;
+    }
+  }
+  const me={x:f.x,y:f.y,hw:f.C.hw,hh:f.C.hh};
+  for(const p of projs){
+    if(p.own===f.id||p.P.nohit||p.life<=0||p.max-p.life<D.react)continue;
+    const t=SM.eta(p,me,D.react+12);
+    if(t<0||!botOnce(B,'p'+p.id,D.guard))continue;
+    const from=sgn((p.x-p.vx*8)-f.x)||f.face,r=Math.random();
+    if(f.ground){
+      if(p.P.tall&&!p.P.drop)q({n:2,x:from,jump:true},{n:12,x:from,jump:true});          // a twister: hop it
+      else if(p.P.drop)q({n:3,shd:true},{n:2,shd:true,x:-from},{n:18});
+      else if(r<.2)q({n:2,jump:true},{n:10,jump:true,x:from});
+      else q({n:Math.min(40,t+6),shd:true});
+    }else if(!f.airDodged&&t<=10&&floorBelow(f.x,f.y)!=null)q({n:2,shd:true},{n:10});else continue;
+    B.n.dodge++;return true;
+  }
+  for(const o of fighters){
+    if(o===f||!active(o))continue;
+    const adx=Math.abs(o.x-f.x),dy=Math.abs(o.y-f.y),away=sgn(f.x-o.x)||1;
+    if(o.charging&&o.charge>=D.react&&adx<190&&dy<90&&f.ground){
+      if(!botOnce(B,'c'+botEpisode(B,o),D.guard))continue;
+      if(adx<130&&Math.random()<.6)q({n:3,shd:true},{n:2,shd:true,x:away},{n:20});else q({n:2,x:away},{n:12,x:away});
+      B.n.dodge++;return true;
+    }
+    if(o.state==='atk'&&o.move&&o.move.super&&o.mf>=D.react&&o.mf<o.move.t-20&&adx<320&&dy<200){
+      if(!botOnce(B,'s'+botEpisode(B,o),D.guard))continue;
+      if(f.ground){if(o.move.quake)q({n:2,jump:true},{n:14,jump:true});else q({n:Math.min(40,o.move.t-o.mf),shd:true})}
+      else if(!f.airDodged&&floorBelow(f.x,f.y)!=null)q({n:2,shd:true},{n:10});else continue;
+      B.n.dodge++;return true;
+    }
+  }
+  return false;
+}
+// following up, or going out after someone off the stage. Each plan ends by itself.
+function botPlan(f,B,i){
+  const P=B.plan,v=fById(P.id),q=(...a)=>{for(const e of a)B.q.push(e)};
+  if(!v||!active(v)||SM.shielded(v)||B.now>P.until||f.state==='hit'||f.state==='ledge'){B.plan=null;return false}
+  const dx=v.x-f.x,adx=Math.abs(dx),dir=sgn(dx)||f.face,dy=v.y-f.y,R=f.C.hw+v.C.hw+50*f.C.s*f.C.R;
+  const air=()=>{if(dy<-50&&adx<40)q({n:2,y:-1,atk:true},{n:6,x:dir*.3});else q({n:2,x:dir,atk:true},{n:6,x:P.k==='hop'?-dir:dir*.4})};
+  if(P.k==='hop'){
+    const edge=P.side<0?stage.l:stage.r,out=(f.x-edge)*P.side;
+    const back=v.x>stage.l+10&&v.x<stage.r-10&&v.y<=8;
+    if(back||out>75||f.y>20||!f.ground&&f.jumps<1&&f.vy>0){B.plan=null;return false}
+    if(f.ground){
+      if(out>-45){q({n:2,x:P.side,jump:true},{n:8,x:P.side,jump:true});P.jumped=true}
+      else{i.x=P.side}
+      return true;
+    }
+    if(!P.jumped){B.plan=null;return false}
+    if(adx<R+30&&Math.abs(dy)<90&&f.state==='air'){air();B.plan=null;return true}
+    i.x=dir;return true;
+  }
+  // combo: go after them while they're still flying
+  if(v.state!=='hit'&&v.state!=='held'&&v.ground&&B.now>P.until-30||v.x<stage.l||v.x>stage.r){B.plan=null;return false}
+  if(v.state==='held')return false;
+  if(f.ground){
+    if(f.state!=='idle'&&f.state!=='run')return false;
+    if(dy<-70&&adx<190&&dy>-260){q({n:2,x:dir,jump:true},{n:9,x:dir,jump:true});return true}
+    if(adx<R&&Math.abs(dy)<50&&v.state==='hit'){q({n:3,x:dir,atk:true},{n:6});B.plan=null;return true}
+    if(adx>20&&findSupport(f.x+dir*60,f.y,null)){i.x=dir;return true}
+    return false;
+  }
+  if(floorBelow(f.x,f.y)==null)return false;
+  if(adx<R+14&&Math.abs(dy)<90&&f.state==='air'){air();B.plan=null;return true}
+  i.x=adx>20?dir:0;return true;
+}
 function botThink(f,i){
-  const B=f.bot,D=B.D;
-  i.cx=i.cy=0;
+  const B=f.bot,D=B.D,lv=B.lv;
+  i.cx=i.cy=0;B.now++;if(lv>0)botWatch(f,B);
+  // knocked out: forget everything that was planned (Easy carries on as it always has)
+  if(lv>0&&(f.state==='ko'||f.state==='respawn'&&(B.plan||B.q.length||B.tgt))){
+    botForget(B);
+    if(f.state==='ko'){i.x=i.y=0;i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=i.grb=false;return}
+  }
   if(B.q.length){const a=B.q[0];i.x=a.x||0;i.y=a.y||0;i.jump=!!a.jump;i.atk=!!a.atk;i.spc=!!a.spc;i.shd=!!a.shd;i.smh=!!a.smh;i.sup=!!a.sup;i.grb=!!a.grb;if(--a.n<=0)B.q.shift();return}
   i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=i.grb=false;i.y=0;
   const q=(...a)=>{for(const e of a)B.q.push(e)};
@@ -2501,17 +2673,23 @@ function botThink(f,i){
   else if(B.gid!==f.held){B.gid=f.held;B.pm=Math.random()<D.aggro?1+Math.floor(Math.random()*3):0}   // a new catch: how many pummels first
   if(f.state==='grab'){if(f.st>8+D.react*.5){
       const r=Math.random(),ed=f.x>(stage.l+stage.r)/2?1:-1,v=fById(f.held),dm=v?v.dmg:0;
-      if(B.pm>0&&r<.8){B.pm--;q({n:1,grb:true},{n:6})}                   // a pummel or two first
-      else if(dm<35&&r<.55)q({n:3,y:1});                                         // low damage: down throw, then chase
+      let kill=null;
+      if(lv>0&&v){const M=f.C.mv;kill=botKills(v,M.uthrow.thr,f.face)?{y:-1}:botKills(v,M.fthrow.thr,f.face)?{x:f.face}:botKills(v,M.bthrow.thr,-f.face)?{x:-f.face}:null;
+        if(kill&&!botOnce(B,'t'+botEpisode(B,v),SM.T.finish[lv]+.2))kill=null}
+      if(kill){kill.n=3;q(kill);B.n.finish++}
+      else if(B.pm>0&&r<.8){B.pm--;q({n:1,grb:true},{n:6})}                   // a pummel or two first
+      else if(dm<35&&r<.55){q({n:3,y:1});if(lv>0&&v&&botOnce(B,'k'+botEpisode(B,v),SM.T.combo[lv])){B.plan={k:'combo',id:v.id,until:B.now+75};B.n.combo++}}   // low damage: down throw, then chase
       else if(dm>95&&r<.4)q({n:3,y:-1});                                         // high damage: up throw
       else q({n:3,x:ed})}                                                        // otherwise towards the nearer edge (a back throw if it's behind)
     i.x=0;return}
   if(f.state==='ledge'){if(f.st>10+D.react){const d=f.ledge.side;if(Math.random()<.5)q({n:2,x:d},{n:8});else q({n:2,jump:true},{n:10,x:d})}i.x=0;return}
   if(f.state==='respawn'){i.x=f.st>70?(f.x>0?-1:1):0;return}
+  if(B.plan&&botPlan(f,B,i))return;
   // Off the stage with nothing underneath: get back
   let floor=false;
   for(const s of stage.sol)if(f.x>=s.x-12&&f.x<=s.x+s.w+12&&s.y>=f.y-1)floor=true;
   for(const s of stage.pl)if(f.x>=s.x-6&&f.x<=s.x+s.w+6&&s.y>=f.y-1)floor=true;
+  if(f.ground)B.line=null;
   if(!f.ground&&!floor&&f.state!=='hit'){
     let tx=0,ty=0,best=1e9,S=null;
     for(const s of stage.sol){const cx=clamp(f.x,s.x+40,s.x+s.w-40),d=Math.abs(cx-f.x);if(d<best){best=d;tx=cx;ty=s.y;S=s}}
@@ -2519,8 +2697,16 @@ function botThink(f,i){
     // below the floor and under (or right against) the block: go out round the nearer end, then up to its corner
     if(f.y>ty+8&&f.x>S.x-22&&f.x<S.x+S.w+22)d=f.x-S.x<S.x+S.w-f.x?-1:1;
     i.x=d;
+    // Normal and Hard don't come back the same way every time
+    if(lv>0&&!B.line)B.line={off:Math.random()<SM.T.recover[lv]?-50+Math.floor(Math.random()*80):0};
+    const off=B.line?B.line.off:0;
+    // someone swinging in the way: dodge through them, if there's still a way back afterwards
+    if(lv>0&&f.state==='air'&&!f.airDodged&&f.y<ty-20&&best<200&&(f.jumps>0||!f.used.u))for(const o of fighters){
+      if(o===f||!active(o)||o.state!=='atk'||SM.seen(o)<D.react||Math.abs(o.x-f.x)>110||Math.abs(o.y-f.y)>90||(o.x-f.x)*(tx-f.x)<0)continue;
+      if(botOnce(B,'a'+botEpisode(B,o),D.guard)){q({n:2,x:sgn(tx-f.x),shd:true},{n:8,x:sgn(tx-f.x)});B.n.dodge++;return}
+    }
     if(frameNo%3===0&&Math.random()<D.rec&&f.state==='air'){
-      if(f.vy>0&&f.y>ty-70){
+      if(f.vy>0&&f.y>ty-70+off){
         if(f.jumps>0)q({n:2,x:d,jump:true},{n:6,x:d,jump:true});
         else if(f.y>ty+24||best>240)q({n:2,x:sgn(tx-f.x)*.9,y:-1,spc:true},{n:8,x:sgn(tx-f.x)});
       }else if(best>340&&!f.used.s&&f.y<ty+30&&f.y>ty-160&&Math.random()<.25)q({n:2,x:sgn(tx-f.x),spc:true},{n:6,x:sgn(tx-f.x)});
@@ -2528,17 +2714,53 @@ function botThink(f,i){
     return;
   }
   if(--B.t<=0){
-    B.t=D.react+Math.floor(Math.random()*6);B.hx=0;B.hy=0;
-    let tg=null,bd=1e9;
-    for(const o of fighters){if(o===f||!active(o))continue;const dd=Math.abs(o.x-f.x)+Math.abs(o.y-f.y)*.6+(o.state==='respawn'?600:0);if(dd<bd){bd=dd;tg=o}}
+    const hurt=f.dmg>=SM.T.hurt[lv];                                          // nearly out: shorter plans, more shots and shields
+    B.t=D.react+Math.floor(Math.random()*(hurt?3:6));B.hx=0;B.hy=0;
+    if(lv>0&&f.state!=='atk'&&f.state!=='hit'&&botDanger(f,B))return;
+    const tg=botTarget(f,B),guard=hurt?Math.min(1,D.guard+.15):D.guard;
     if(tg){
       const dx=tg.x-f.x,dy=tg.y-f.y,adx=Math.abs(dx),dir=sgn(dx),R=f.C.hw+tg.C.hw+50*f.C.s*f.C.R,r=Math.random();
       const tgOff=tg.x<stage.l-30||tg.x>stage.r+30||tg.y>80;
       // the Super, once the bar is full and someone is in reach
-      if(f.meter>=100&&Math.random()<D.sup&&canHit(tg)&&adx<(f.C.key==='pepper'||f.C.key==='wisp'||f.C.key==='sprocket'||f.C.key==='volt'?700:f.C.key==='brick'?900:f.C.key==='fang'?500:260)&&Math.abs(dy)<200){q({n:2,x:dir},{n:2,sup:true},{n:10});return}
-      if(f.ground&&tg.state==='atk'&&adx<160&&Math.abs(dy)<90&&Math.random()<D.guard){
+      const reach=f.C.key==='pepper'||f.C.key==='wisp'||f.C.key==='sprocket'||f.C.key==='volt'?700:f.C.key==='brick'?900:f.C.key==='fang'?500:260;
+      if(f.meter>=100&&Math.random()<D.sup&&canHit(tg)&&adx<reach&&Math.abs(dy)<200){
+        const h=lv>0&&SM.superHit(f.C.mv.sup);if(h&&botKills(tg,h,dir))B.n.finish++;
+        q({n:2,x:dir},{n:2,sup:true},{n:10});return;
+      }
+      // an opening: a shield broken, a long swing or a grab that missed, a helpless fall
+      if(lv>0&&!tgOff&&f.ground&&Math.abs(dy)<50&&adx<R+130){
+        const left=SM.opening(tg,D.react);
+        if(left&&botOnce(B,'o'+botEpisode(B,tg),SM.T.punish[lv])){
+          const walk=Math.max(0,Math.round((adx-R*.7)/f.C.run));
+          if(walk<left&&(!walk||findSupport(f.x+dir*(adx-R*.5),f.y,null))){
+            if(walk>2)q({n:walk,x:dir});else q({n:1,x:dir*.3});
+            if(left>40)q({n:14+Math.floor(Math.random()*16),x:dir,smh:true},{n:6});else q({n:3,x:dir,atk:true},{n:8});
+            B.n.punish++;return;
+          }
+        }
+      }
+      // a finisher: a Smash that would send them out from there
+      if(lv>0&&!tgOff&&f.ground&&!(tg.state==='shield'&&tg.st>=D.react)){
+        const M=f.C.mv;let k=null;
+        if(adx<R+12&&Math.abs(dy)<40&&botKills(tg,M.fsmash.hits[0],dir))k={x:dir};
+        else if(adx<50&&dy<-40&&dy>-150&&botKills(tg,M.usmash.hits[0],dir))k={y:-1};
+        if(k&&botOnce(B,'f'+tg.id+':'+Math.floor(B.now/90),SM.T.finish[lv])){k.n=12+Math.floor(Math.random()*8);k.smh=true;q(k,{n:6});B.n.finish++;return}
+      }
+      // a hit that left them flying close by: go after them
+      if(lv>0&&!tgOff&&tg.state==='hit'&&tg.st>=D.react&&adx<220&&tg.dmg<110&&(tg.lastHitBy===f.id||tg.remote&&frameNo-f.lastA<40)&&botOnce(B,'h'+botEpisode(B,tg),SM.T.combo[lv])){
+        B.plan={k:'combo',id:tg.id,until:B.now+50};B.n.combo++;return;
+      }
+      if(f.ground&&tg.state==='atk'&&(lv<1||SM.seen(tg)>=D.react)&&adx<160&&Math.abs(dy)<90&&(lv<1?Math.random()<guard:botOnce(B,'m'+botEpisode(B,tg),guard))){
         if(r<.3)q({n:3,shd:true},{n:2,shd:true,x:-dir},{n:20});else q({n:12+Math.floor(r*12),shd:true});
+      }else if(hurt&&f.ground&&!tgOff&&adx>200&&adx<600&&Math.abs(dy)<60&&r<.4){
+        q({n:2,x:dir},{n:2},{n:2,spc:true},{n:14});
       }else if(tgOff&&f.ground){
+        // Hard (and now and then Normal) goes out after them when they're just off the edge
+        const side=tg.x<(stage.l+stage.r)/2?-1:1,edge=side<0?stage.l:stage.r,past=(tg.x-edge)*side;
+        if(lv>0&&tg.state!=='ledge'&&past>0&&past<110&&tg.y>-110&&tg.y<30&&Math.abs(f.x-edge)<220&&Math.abs(f.y)<10&&f.jumps>0&&f.dmg<80&&stage.sol.some(s=>side<0?s.x===edge:s.x+s.w===edge)){
+          const w=B.eps.get(tg.id),key='e'+tg.id+':'+(w?w.trip:0);                              // one go at each trip off the stage
+          if(!B.rolls.has(key)&&botOnce(B,key,SM.T.guardEdge[lv])){B.plan={k:'hop',id:tg.id,side,until:B.now+80,jumped:false};B.n.edge++;return}
+        }
         // wait at the edge for them, and fire at them from there
         const ex=clamp(tg.x,stage.l+70,stage.r-70);B.hx=Math.abs(ex-f.x)>40?sgn(ex-f.x):0;
         if(adx<600&&Math.abs(dy)<90&&r<.55*D.aggro)q({n:2,x:dir},{n:2},{n:2,spc:true},{n:14});
@@ -2578,6 +2800,19 @@ function botThink(f,i){
     }
   }
   i.x=B.hx;i.y=B.hy;
+  // stay off a geyser that's about to blow
+  if(B.away){
+    const a=B.away,out=f.x-a.x;
+    if(B.now>a.until)B.away=null;
+    else if(Math.abs(out)<a.r)i.x=sgn(out||-f.x||1);
+    else if(Math.abs(out+i.x*30)<a.r)i.x=0;
+  }
+  // and hop over a rune trap in the way
+  if(lv>0&&f.ground&&i.x)for(const p of projs){
+    if(p.k!=='rune'||p.own===f.id||p.life<=0||p.max-p.life<D.react||Math.abs(p.y-f.y)>40)continue;
+    const d=(p.x-f.x)*sgn(i.x);
+    if(d>0&&d<p.r+f.C.hw+34&&botOnce(B,'r'+p.id,D.guard)){q({n:2,x:i.x,jump:true},{n:14,x:i.x,jump:true});B.n.dodge++;break}
+  }
   // never walk off an edge: stop, or jump the gap when someone is over there
   if(f.ground&&i.x&&!findSupport(f.x+i.x*50,f.y,null)){
     let land=false;for(const s of stage.sol)if(s!==f.sup&&(s.x-f.x)*i.x>0&&Math.abs(s.x+(i.x>0?0:s.w)-f.x)<330)land=true;
@@ -3113,7 +3348,7 @@ window.SmashLooks={LOOK:LKS,CHARS,STAGES,PCOL,P,Net,prefs,get ctx(){return ctx},
   set RIM(v){RIM=v},seg,band,across,limb,shd,lg,rg,glow,star,oval,rrect,hexA,eye,eyeD,face,weapon,torsoPath,buildStage};
 
 // boot
-window.SMASHDUDES=window.KERFUFFLE={sim(cfg,frames){mode='local';online=false;koLog=[];setupMatch(cfg);let n=0;while(n<frames&&phase!=='over'){step();n++}const r={frames:n,phase,ko:koLog,f:fighters.map(f=>[f.C.key,f.stocks,Math.round(f.dmg),f.kos,f.state,Math.round(f.x),Math.round(f.y)])};koLog=null;return r},get fighters(){return fighters},get phase(){return phase},get mode(){return mode},get stage(){return stage},get matchT(){return matchT},get projs(){return projs},get QUAL(){return QUAL},Net,prefs,CHARS,STAGES,MOVES,PROJ,FEEL,tin,startLocal,setupMatch,makeBot,step,applyHit,render};
+window.SMASHDUDES=window.KERFUFFLE={sim(cfg,frames){mode='local';online=false;koLog=[];setupMatch(cfg);let n=0;while(n<frames&&phase!=='over'){step();n++}const r={frames:n,phase,ko:koLog,f:fighters.map(f=>[f.C.key,f.stocks,Math.round(f.dmg),f.kos,f.state,Math.round(f.x),Math.round(f.y)])};koLog=null;return r},get fighters(){return fighters},get phase(){return phase},get mode(){return mode},get stage(){return stage},get matchT(){return matchT},get projs(){return projs},get QUAL(){return QUAL},Net,prefs,SM,botTarget,botThink,CHARS,STAGES,MOVES,PROJ,FEEL,tin,startLocal,setupMatch,makeBot,step,applyHit,render};
 try{myName=cleanName(localStorage.getItem('kerfuffle:name')||'')}catch(e){}
 if(!myName)myName='Dude'+Math.floor(100+Math.random()*900);
 $('name').value=myName;$('room').value=prefs.room||'';myChar=prefs.ch=clamp(prefs.ch|0,0,CHARS.length-1);prefs.ch2=clamp(prefs.ch2|0,0,CHARS.length-1);
