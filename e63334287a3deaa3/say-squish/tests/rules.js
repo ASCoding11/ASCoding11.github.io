@@ -1,6 +1,6 @@
 // Say Squish!: the rules, played by bots in node. No page and no network. From the repo root, any of these can run side by side:
 //   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds
-// shows: whole shows for 2 to 8 people. text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
+// shows: whole shows for 2 to 8 people, and the secret dares (SAY=1 prints how often each is done by accident and on purpose). text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
 // words: captions, prizes, the solo jobs. moves: hands, feet and hats: feet don't slide, nothing flies off, and a photo looks the same on every phone.
 const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), Mv = require('../move.js'), part = process.argv[2] || 'all'; let bad = 0;
 const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; return v; }, want = p => part === 'all' || part === p;
@@ -285,5 +285,37 @@ if (want('moves')) {
   // the phone that runs the show has the photo's exact numbers, everybody else has them rounded: they must look alike
   let all = 0, off = 0, ears = 0; for (let r = 0; r < 6; r++) play({ seed: 300 + r, seats: seats(5 + r % 4), rounds: 5 }, null).pics.forEach(a => { const b = Sh.unpackPic(Sh.packPic(a)), A = a.at.map((p, i) => ({ ...p, i })), B = b.at.map((p, i) => ({ ...p, i })); A.forEach((p, i) => { if (p.off) return; const x = Mv.still(p, A, a.s), y = Mv.still(B[i], B, b.s); all++; if (x.hands.some(q => q.v)) ears++; if (x.hands.concat(x.feet).some((q, k) => { const z = y.hands.concat(y.feet)[k]; return Math.hypot(q.x - z.x, q.y - z.y) > 0.08; }) || Math.abs(x.hat.lift - y.hat.lift) > 0.08) off++; }); });
   ok(off <= all * 0.004, 'a photo looks the same on every phone (' + off + ' of ' + all + ' people differ)'); ok(ears > all * 0.01 && ears < all * 0.12, 'rabbit ears turn up now and then (' + ears + ' of ' + all + ')');
+}
+if (want('shows')) {  // secret dares: worked out on every screen from what is sent anyway, so they have to come out the same everywhere, and nobody should get one by accident too often
+  let wrong = '', apart = '', n = 0, luck = 0, kinds = new Set(), was = '';
+  for (let s = 0; s < 42 && !wrong; s++) {
+    const N = 2 + s % 7, P = 1 + s % Math.min(N, 4), st = seats(N, P).map(q => ({ ...q, bot: true }));
+    play({ seed: 900 + s, seats: st, rounds: 5 }, null, M => {
+      const over = was === 'play' && M.ph !== 'play'; was = M.ph; if (!over || wrong) return;
+      const f = Sh.unpackShow(Sh.packShow(M)); f.pics = M.pics.map(p => Sh.unpackPic(Sh.packPic(p)));
+      for (let i = 0; i < N; i++) {
+        const d = Sh.dare(M, M.at, i), e = Sh.dare(f, M.at, i), got = Sh.dared(M, M.at, i), kind = M.pics.find(p => p.r === M.at).kind, at = ' show ' + s + ' round ' + M.at + ' seat ' + i;
+        if (JSON.stringify(d) !== JSON.stringify(e) || got !== Sh.dared(f, M.at, i)) apart = apart || JSON.stringify([d, e, got]) + at;
+        if (M.sums[i] - M.S.ps[i].sum !== (d && got >= d.n ? d.pts : 0)) wrong = 'points' + at;
+        if (d && (!M.at || i >= P || kind === 'pano')) wrong = 'a dare where there is none' + at;
+        if (!d && M.at && i < P && kind !== 'pano') wrong = 'no dare for a person' + at;
+        if (d && (d.who === i || d.who >= N || (d.who >= 0 && P > 1 && d.who >= P))) wrong = 'who' + at;
+        if (d && d.n > M.S.shots) wrong = 'more photos than there are' + at;
+        if (d) { n++; luck += got >= d.n; kinds.add(d.k); }
+      }
+    });
+  }
+  ok(!wrong, 'secret dares: people only, from the second round, paid once and only when done', wrong); ok(!apart, 'and the same on a friend\'s screen', apart); ok(kinds.size === 7, 'all seven kinds of dare turn up', [...kinds]);
+  let m = 0, did = 0, by = {}, now = null; const lim = v => Math.max(-1, Math.min(1, v * 3));
+  for (let s = 0; s < 42; s++) {
+    const N = 2 + s % 7, st = seats(N, 1); now = null; was = '';
+    play({ seed: 1700 + s, seats: st, rounds: 5 }, S => {
+      const d = now && Sh.dare(now, now.at, 0); if (!d) return null; const p = S.ps[0], o = S.ps[d.who]; let x = p.x, z = p.z;
+      if (d.k === 'beside') { x = o.x + (p.x < o.x ? -0.95 : 0.95); z = o.z; } if (d.k === 'block') { x = o.x; z = o.z - 1.05; } if (d.k === 'left') x = -S.half + 0.4; if (d.k === 'right') x = S.half - 0.4; if (d.k === 'front') { z = 0; x = 0; } if (d.k === 'back') z = 4.1;
+      return [{ mx: lim(x - p.x), mz: lim(z - p.z), hop: d.k === 'air' && S.ph === 'go' && S.t < 0.3 && S.t > 0.1 }];
+    }, M => { now = M; const over = was === 'play' && M.ph !== 'play'; was = M.ph; const d = over && Sh.dare(M, M.at, 0); if (!d) return; const y = Sh.dared(M, M.at, 0) >= d.n; m++; did += y; by[d.k] = by[d.k] || [0, 0]; by[d.k][0] += y; by[d.k][1]++; });
+  }
+  if (process.env.SAY) console.log(n, m, JSON.stringify(by));
+  ok(luck < n * 0.35, 'a dare seldom happens by accident (' + Math.round(100 * luck / n) + '%)', luck / n); ok(did > m * 0.6 && did / m > 2 * luck / n, 'and somebody who goes for it mostly gets it (' + Math.round(100 * did / m) + '%)', did / m);
 }
 console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);

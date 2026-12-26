@@ -75,13 +75,42 @@
     M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
   }
   function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }
+  // ---- Secret dares ----
+  // From the second round on, everybody who isn't a bot has a small private dare for extra points. Nobody sends one: it comes from the show's number, the round
+  // and the seat, so every screen works out the same one. Which dares a kind can have, and in how many photos, was measured: rare by accident, easy on purpose.
+  var DARES = { class: 'air2 block2 beside3', hide: 'air2 block2 front left right', orders: 'air2 block2 beside3 front back left right', selfie: 'air2 block2', cake: 'air2 beside3 front back left right', stools: 'air3 beside3 front left right',
+    pile: 'air2 block2 beside3 front', pie: 'air2 beside3 front back left right', ball: 'air3 front back left right', scarf: 'air2 front right', ducks: 'air2 front', fans: 'air2 front', sneeze: 'air2 front', seesaw: 'air3', wedding: 'air2 beside3 front' };
+  var DARE_SAY = { air: ['be in the air', 'In the air'], block: ['get in front of', 'In front of'], beside: ['stand right next to', 'Next to'], front: ['be the nearest to the camera', 'Nearest the camera'], back: ['be the furthest back and still be seen', 'Furthest back, still seen'], left: ['be the furthest left', 'Furthest left'], right: ['be the furthest right', 'Furthest right'] };
+  function luck(M, at, i, w) { return SQ.rng((M.seed + at * 7919 + i * 104729 + w * 1299709) >>> 0)(); }
+  function dareKind(M, at, i) {
+    var p = M.plan[at], l = p && at > 0 && DARES[p.kind] ? DARES[p.kind].split(' ') : [], was = at > 1 && l.length > 1 ? dareKind(M, at - 1, i) : '';
+    if (p && p.tw === 'moon') l = l.filter(function (d) { return d.indexOf('air'); }); if (l.length > 1) l = l.filter(function (d) { return d.replace(/\d/, '') !== was.replace(/\d/, ''); });
+    return l.length ? l[Math.floor(luck(M, at, i, 99) * l.length)] : '';
+  }
+  function person(q) { return !!q && (!!q.uid || !q.bot); }  // a friend who leaves keeps the seat's uid, so nobody's dare changes in the middle of a round
+  function dare(M, at, i) {
+    var d = person(M.seats[i]) ? dareKind(M, at, i) : '', n = M.seats.length, k = d.replace(/\d/, ''), who = -1; if (!d) return null;
+    if (k === 'block' || k === 'beside') { var all = M.seats.map(function (q, j) { return j; }).filter(function (j) { return j !== i; }), real = all.filter(function (j) { return person(M.seats[j]); }); who = (real.length ? real : all).sort(function (a, b) { return luck(M, at, i, b) - luck(M, at, i, a); })[0]; }
+    return { k: k, n: +d.slice(k.length) || (n < 3 ? 4 : n < 5 ? 3 : 2), who: who, pts: 100 * (M.plan[at].dbl ? 2 : 1) };
+  }
+  // Did seat i do it in this photo? In whole hundredths, because that is how a photo is sent: every screen has to count alike
+  function hun(v) { return Math.round(v * 100); }
+  function seen(p, i) { return !!p.at[i] && !!p.rows[i] && !p.at[i].off && hun(p.rows[i].see) >= 30; }
+  function did(p, d, i) {
+    var a = p.at[i], b = p.at[d.who], end = function (f) { return p.at.every(function (q, j) { return j === i || !seen(p, j) || f(a) > f(q) + 1; }); };
+    if (d.k === 'block') return !!b && !!p.rows[d.who] && p.rows[d.who].by === i; if (!seen(p, i)) return false;
+    return d.k === 'air' ? !!a.air && hun(a.y) > 15 : d.k === 'beside' ? !!b && seen(p, d.who) && Math.abs(hun(a.x) - hun(b.x)) < 120 && Math.abs(hun(a.z) - hun(b.z)) < 120 : end(function (q) { return d.k === 'left' ? -hun(q.x) : d.k === 'right' ? hun(q.x) : d.k === 'front' ? -hun(q.z) : hun(q.z); });
+  }
+  function dared(M, at, i) { var d = dare(M, at, i); return d ? M.pics.filter(function (p) { return p.r === at && did(p, d, i); }).length : 0; }
+  // me: the seat that reads it. short: for the little sign in the round
+  function dareText(M, d, me, short) { var t = DARE_SAY[d.k][short ? 1 : 0] + (d.who < 0 ? '' : ' ' + (d.who === me ? 'you' : M.seats[d.who].name)); return short ? t : t + ' in ' + d.n + ' photos'; }
   function deal(M) { var p = M.plan[M.at]; M.S = SQ.newRound({ kind: p.kind, tw: p.tw, dbl: p.dbl, shots: p.shots, n: M.seats.length, seed: (M.seed + M.at * 7919) >>> 0, bots: skills(M), sums: M.sums }); M.ph = 'play'; M.t = 0; M.ev.push({ k: 'play' }); }
   function step(M, inputs, go) {
     M.ev.length = 0; M.t -= DT;
     if (M.ph === 'intro') { if (go || M.t <= 0) deal(M); }
     else if (M.ph === 'play') {
       var S = M.S; if (S.ph !== 'show') S.bots = skills(M); SQ.step(S, inputs); if (S.ev.some(function (e) { return e.k === 'snap'; })) keep(M, S.pics[S.pics.length - 1]);
-      if (S.ph === 'over') { M.sums = S.ps.map(function (p) { return p.sum; }); S.ps.forEach(function (p, i) { for (var k in p.st) M.st[i][k] = k === 'best' ? Math.max(M.st[i][k], p.st[k]) : M.st[i][k] + p.st[k]; }); if (M.at + 1 >= M.plan.length) { M.ph = 'end'; M.t = 0; M.aw = awards(M); } else { M.ph = 'marks'; M.t = MARKS; } M.ev.push({ k: M.ph }); }
+      if (S.ph === 'over') { M.sums = S.ps.map(function (p, i) { var d = dare(M, M.at, i); return p.sum + (d && dared(M, M.at, i) >= d.n ? d.pts : 0); }); S.ps.forEach(function (p, i) { for (var k in p.st) M.st[i][k] = k === 'best' ? Math.max(M.st[i][k], p.st[k]) : M.st[i][k] + p.st[k]; }); if (M.at + 1 >= M.plan.length) { M.ph = 'end'; M.t = 0; M.aw = awards(M); } else { M.ph = 'marks'; M.t = MARKS; } M.ev.push({ k: M.ph }); }
     } else if (M.ph === 'marks') { if (M.t <= 0) { M.at++; M.ph = 'intro'; M.t = INTRO; M.ev.push({ k: 'intro' }); } }
   }
   function keep(M, pic) { pic.r = M.at; pic.s = M.S.shot; pic.half = M.S.half; pic.tw = M.S.tw; pic.shots = M.S.shots; if (!M.pics.some(function (p) { return p.r === pic.r && p.s === pic.s; })) M.pics.push(pic); return pic; }
@@ -167,6 +196,6 @@
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 
-  G.SQShow = { ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
+  G.SQShow = { DARES: DARES, dare: dare, dared: dared, dareText: dareText, ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
   if (typeof module === 'object' && module.exports) module.exports = G.SQShow;
 })(typeof window === 'object' ? window : globalThis);
