@@ -325,7 +325,9 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   Pricing tab (Firestore `prices/live`, see the admin page below) win over these until they're removed. Tests:
   `node e63334287a3deaa3/shop/tests/server.test.mjs` (the functions with Stripe and Firestore faked) and, with
   `python3 -m http.server 8962` running from the repo root, `node e63334287a3deaa3/shop/tests/shop.test.mjs` (the
-  shop in Playwright, its API answered by the real functions over the fakes) and
+  shop in Playwright, its API answered by the real functions over the fakes),
+  `node e63334287a3deaa3/shop/tests/packs.test.mjs` (every emerald pack bought start to finish: signed out, cancelled,
+  declined card, tab closed after paying, paid twice, refund, another computer) and
   `node e63334287a3deaa3/shop/tests/pricing.test.mjs` (the admin page's Pricing tab, the same way).
 - **Buying emeralds.** The shop's emerald packs have a Buy button that calls `BackRoomWallet.buyEmeralds(id)`, which
   uses `store.js`'s `Store.buy('emeralds_7')` (and so on): Google sign-in, then `/api/checkout`, which for the six
