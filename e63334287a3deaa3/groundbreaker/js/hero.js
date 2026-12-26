@@ -56,7 +56,7 @@
       if (Math.abs(n) > .01) AN.mix(T1, n > 0 ? PO.flyUp : PO.flyDn, Math.abs(n) * s);
       if (Math.abs(t) > .01) AN.mix(T1, t < 0 ? PO.flyL : PO.flyR, Math.abs(t) * s, TOP); if (Math.abs(l) > .01) AN.mix(T1, l < 0 ? PO.flyL : PO.flyR, Math.abs(l) * s, LEGS);
       // a turn or a climb is a pose of its own and would hide the wind: some of it goes on top again
-      var o = Math.max(Math.abs(t), Math.abs(l), Math.abs(n)); if (o > .01) blown(T1, b > k ? PO.boostB : PO.cruiseB, .45 * o * s, 1.3);
+      var o = Math.max(Math.abs(t), Math.abs(l), Math.abs(n)); if (o > .01) blown(T1, b > k ? PO.boostB : PO.cruiseB, .5 * o * s, 1.7);
     }
     var airL = actor.layer('air', { rate: 5, smooth: false, pose: function (T1) {
       hanging(T1); var fx = M.clamp(sz.x, -1, 1), sd = M.clamp(sx.x, -1, 1), n = 1 - flyK, bad = 1 - P.skill;
