@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Boostball: rivals can demolish you too",
+  "tags": ["Boostball"],
+  "items": [
+    "Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.",
+    "Meet head-on with both cars at top speed and both of you are out."
+  ],
+  "es": {
+    "Boostball: rivals can demolish you too": "Boostball: los rivales también pueden destrozarte",
+    "Boostball": "Boostball",
+    "Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.": "Contra bots, un rival que te choca a máxima velocidad ahora deja tu auto fuera tres segundos, igual que tú puedes hacerle a él.",
+    "Meet head-on with both cars at top speed and both of you are out.": "Si chocan de frente con los dos autos a máxima velocidad, los dos quedan fuera."
+  }
+}
