@@ -442,7 +442,9 @@ joint it turns on: with an open end, a leg swung or stepped aside showed a hole 
 direction can still brush the boots for a moment. `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
-legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
+legs, which takes them from under it. Whoever fired looks along the push, where that tip can't be seen, so the chest is
+also thrown over to the side that was struck (a hit dead centre: left and right in turn) and the knees give; somebody
+already down only tips. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
 running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down

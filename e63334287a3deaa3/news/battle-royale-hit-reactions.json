@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: see your hits land",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Someone you shoot now reels to one side and buckles at the knees, so you can see the hit from where you stand."
+  ],
+  "es": {
+    "Battle Royale: see your hits land": "Battle Royale: se ven tus impactos",
+    "Battle Royale": "Battle Royale",
+    "Someone you shoot now reels to one side and buckles at the knees, so you can see the hit from where you stand.": "Quien recibe tu disparo ahora se tambalea hacia un lado y dobla las rodillas, así que ves el impacto desde donde estás."
+  }
+}

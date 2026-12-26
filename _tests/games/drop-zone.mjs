@@ -204,6 +204,17 @@ export default {
           return hid / all; })); }
         await t.eval(() => { __dz.keys.clear(); }); await t.run(600); t.check(most < 0.23, `a thigh covered ${Math.round(most * 100)}% of the belt's front (${key})`); }
     },
+    'whoever fired sees the hit: the head is thrown to one side and the knees give': async t => {
+      await field(t); await t.run(600);
+      // seen along the shot: how far the head goes across and down, over the half second after a hit to the chest
+      for (const amt of [20, 40]) {
+        await t.eval(amt => { const D = __dz, b = __b, u = b.model.userData, V = b.pos.constructor, at = window.__head = () => { b.model.updateMatrixWorld(true); return u.bones[1].localToWorld(new V(0, .9, 0)); };
+          window.__was = at().clone(); D.hurtFx(b, D.player.pos, amt, false, b.pos.clone().setY(b.pos.y + 1.1), 'ar'); }, amt);
+        let far = 0, fell = 0;
+        for (let i = 0; i < 12; i++) { await t.run(34); const r = await t.eval(() => { const h = __head(), a = __was, p = __dz.player.pos, dx = __b.pos.x - p.x, dz = __b.pos.z - p.z; return [Math.abs((h.x - a.x) * -dz + (h.z - a.z) * dx) / Math.hypot(dx, dz), a.y - h.y]; }); far = Math.max(far, r[0]); fell = Math.max(fell, r[1]); }
+        t.check(far > 0.07 && fell > 0.04, `${amt} damage to the chest moved the head ${(far * 100).toFixed(1)} cm across and ${(fell * 100).toFixed(1)} cm down, seen by whoever fired`); await t.run(600);
+      }
+    },
     'running any way, no open trouser leg shows under the belt': async t => {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
@@ -261,6 +272,7 @@ export default {
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
+    { name: 'a hit only tips them away', find: 'lw=e.dn?0:.3', put: 'lw=0', test: 'whoever fired sees the hit: the head is thrown to one side and the knees give' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
