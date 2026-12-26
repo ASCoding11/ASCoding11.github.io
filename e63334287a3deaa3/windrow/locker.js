@@ -208,7 +208,7 @@
       }
       out[i * 3] = out[i * 3 + 1] = out[i * 3 + 2] = sh; A[i * 3] = p; A[i * 3 + 1] = m; A[i * 3 + 2] = e;
     }
-    ['position', 'normal', 'uv', 'aL'].forEach(q => g.setAttribute(q, g0.attributes[q])); g.setAttribute('color', new T.BufferAttribute(out, 3)); g.setAttribute('aP', new T.BufferAttribute(A, 3)); if (g0.morphAttributes.position) g.morphAttributes = g0.morphAttributes; PARTS.set(g0, g); return g;
+    ['position', 'normal', 'uv', 'aL'].forEach(q => g.setAttribute(q, g0.attributes[q])); g.setAttribute('color', new T.BufferAttribute(out, 3)); g.setAttribute('aP', new T.BufferAttribute(A, 3)); ['skinIndex', 'skinWeight'].forEach(q => { if (g0.attributes[q]) g.setAttribute(q, g0.attributes[q]); }); if (g0.morphAttributes.position) g.morphAttributes = g0.morphAttributes; PARTS.set(g0, g); return g;
   }
   // q: metres across and along, on the back of a glove or round a sleeve. leaf: the colour of the sewn-on leaf
   const OP = 'float pt=floor(vA.x+.5),mx=vA.y,ex=vA.z,a=atan(vP.y,vP.x),z=vP.z;bool arm=pt>2.5;vec2 q=arm?vec2(a*.045,z):vP.xz;';
