@@ -62,6 +62,7 @@
   G.init = async function () {
     const LS = window.LoadScreen, step = t => { LS.step(t); return LS.painted(); };
     await step('Growing the forest');
+    await HK.Real.load();
     canvas = document.getElementById('gl');
     const q = quality();
     renderer = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.aa, powerPreference: 'high-performance' });

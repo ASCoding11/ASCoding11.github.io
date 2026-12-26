@@ -19,7 +19,7 @@
  */
 (function () {
 'use strict';
-const T = window.THREE, MK = window.MK; if (!T || !MK || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
+const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)) }; if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
 const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '3', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 

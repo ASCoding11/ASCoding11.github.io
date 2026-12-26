@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak and Blitzline so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline and Hunger Trials so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -21,6 +21,11 @@ cloth), `girth [arms, belly, thighs]` in metres, `helmet [up, forward, half widt
 his height, from the middle of the skull: head and hair outside that ellipsoid are drawn in above and behind the face)
 and `oneMesh` (`extra` is welded into his own mesh, so there is no second draw call and no `rig.extra`). **Always keep the game's old people as the fallback**: ask
 `RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
+
+**Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
+cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices
+onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
+`modelkit.js` for this.
 
 **The bodies.** `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
 socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a kit picture goes on it). `hoops` also:
@@ -51,4 +56,4 @@ measurements in `uBox`, `uBox2` and `uTop`.
 **Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
 Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. Blitzline loads one body and
-10 heads: 1.1 MB.
+10 heads: 1.1 MB. Hunger Trials loads three bodies and eight heads: about 2.6 MB on computers, 1.5 MB on phones.

@@ -26,11 +26,21 @@ colour, skin, beard and clothes, and everyone you play with sees you that way. M
 blades really meet, and every weapon has its own swings, guards and footwork.
 
 **Built** on three.js r187 (`/lib/three/r187/`, then `../autores.js` and `../netsmooth.js`) as plain scripts in
-`js/` under one namespace `HK`; contenders and animals are skinned bodies modelled in code (`js/body.js`,
-`js/fauna.js`) and animated procedurally (`js/rig.js`; the animals' gaits in `js/fauna.js`); gameplay never reads
+`js/` under one namespace `HK`; contenders are skinned bodies on the game's own bones (`js/body.js`, dressed in
+photo-real parts by `js/real.js`), animals are skinned bodies modelled in code (`js/fauna.js`), both animated procedurally (`js/rig.js`; the animals' gaits in `js/fauna.js`); gameplay never reads
 drawn meshes.
 
-**The look** is all made in code when the page loads, no pictures or models fetched: `js/flora.js` draws one leaf
+**The photo-real contenders** (`js/real.js`, `HK.Real`; the site's shared people, `peoplekit.md`). `body.js` keeps its
+bones, hit shapes, tunic skirt, belt, strap, scarf, hood, guard, hair and headwear; `real.js` replaces the trunk, arms,
+hands, legs, feet, neck and face with parts of the avatars (Longspur's `work`, `rolled` and `jacketf` bodies, four men's
+and four women's heads), moved onto the game's bind pose and fitted to its girth, so every pose, grip, Locker gear and
+tell-tale sign stays where it was. The avatar pictures only give shading and folds: the colour is still the look's own
+(tunic, trousers, boots, skin, hair, eyes, beard, face marks). A look picks the same head on every screen (by skin tone
+and seed), and nothing about it is sent or saved. If the files don't arrive within 12 seconds (or with `?coded`, for
+testing) everyone is the body made in code, as before. Phones and Fast load the half-size pictures. The Locker cuts its
+gear coarser over these bodies (`cutFor` in `locker.js`).
+
+**The rest of the look** is made in code when the page loads, no pictures or models fetched: `js/flora.js` draws one leaf
 picture and builds the tree crowns, pine boughs, bushes, grass and ferns from sprays cut out of it (a spray fades
 out when it comes between you and the camera: `W.watch`), `js/stones.js` the boulders, the stone ring, the Old Arch
 and the Spire, `js/fur.js` the animals' smooth skin and their coat (thin shells drawn only within 15 m,
