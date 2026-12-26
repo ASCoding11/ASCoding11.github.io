@@ -26,7 +26,7 @@ const hidden={get x(){throw new Error('read')},get y(){throw new Error('read')},
 let threw=false;try{SB.note(mem,'a',null,hidden,50,3,rnd)}catch(e){threw=true}
 ok('nothing noticed: its position is not even read',!threw);
 ok('the spot stays where it was last seen',mem.get('a').x===10&&mem.get('a').z===10&&mem.get('a').t===0);
-const c0=SB.choose({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:SB.spot(mem,new Map(),null,0,0),down:null,canHeal:false,retreats:0});
+const c0=SB.choose({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:SB.spot(mem,new Map(),null,0,0),canHeal:false,retreats:0});
 ok('it goes to that spot',c0.act==='search'&&c0.spot.x===10&&c0.spot.z===10);
 SB.note(mem,'b','heard',{x:40,y:0,z:0},40,0,rnd);
 ok('a sound gives a rough spot',mem.get('b').x!==40&&Math.abs(mem.get('b').x-40)<=6&&!mem.get('b').seen);
@@ -35,31 +35,23 @@ SB.note(mem,'a','heard',{x:12,y:0,z:10},5,1,rnd);ok('a fresh sighting beats a so
 SB.forget(mem,7.9);ok('still remembered before 8 s',mem.has('a'));
 SB.forget(mem,8.1);ok('forgotten after 8 s',!mem.has('a'));
 
-// ---- a team-mate's news
-const mine=new Map(),mate=new Map([['e',{id:'e',x:1,y:0,z:2,t:5,kind:'seen',seen:true}]]);
-SB.share(mine,mate,6);ok('a mate shares what it saw',mine.get('e')&&mine.get('e').x===1&&mine.get('e').seen);
-const old=new Map();SB.share(old,mate,20);ok('stale news is not passed on',!old.size);
 
 // ---- picking a target
-const t=(id,x)=>Object.assign({id,d:30,dn:false,weak:false,hitUs:false,mateOn:false,crowd:false,through:false},x);
+const t=(id,x)=>Object.assign({id,d:30,weak:false,hitUs:false,crowd:false,through:false},x);
 const pick=(l,cur)=>SB.pick(l,cur).id;
 ok('nearer',pick([t('a'),t('b',{d:20})])==='b');
 ok('the one that hit us',pick([t('a',{d:22}),t('b',{hitUs:true})])==='b');
 ok('the visibly weak one',pick([t('a',{d:24}),t('b',{weak:true})])==='b');
-ok('the one a mate is on',pick([t('a',{d:25}),t('b',{mateOn:true})])==='b');
 ok('keeps its target on a near tie',pick([t('a',{d:27}),t('b')],'b')==='b');
 ok('a third bot looks elsewhere',pick([t('a',{d:15,crowd:true}),t('b')])==='b');
 ok('but still fights a lone crowded one',pick([t('a',{crowd:true})])==='a');
-ok('finishes a downed enemy that is much the nearest',pick([t('a',{d:5,dn:true}),t('b',{d:50})])==='a');
-ok('being weak or having hit us counts for nothing once downed',pick([t('a',{d:30,dn:true,weak:true,hitUs:true}),t('b',{d:25})])==='b');
-ok('takes the downed when nobody stands',pick([t('a',{dn:true})])==='a');
 const sm=new Map([['h',{id:'h',x:5,z:0,seen:false}],['s',{id:'s',x:40,z:0,seen:true}]]);
 ok('looks for one it saw before one it heard',SB.spot(sm,new Map(),null,0,0).id==='s');
 ok('only goes so far when told to',SB.spot(sm,new Map(),null,0,0,null,.01)===null);
 sm.get('s').done=true;ok('gives up a spot once looked at',SB.spot(sm,new Map(),null,0,0).id==='h');
 
 // ---- what to do
-const v=x=>Object.assign({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:null,down:null,unseen:null,canHeal:false,retreats:0,retreating:false},x);
+const v=x=>Object.assign({storm:false,hp:100,nerve:45,hit:false,armed:true,foe:null,spot:null,unseen:null,canHeal:false,retreats:0,retreating:false},x);
 const act=x=>SB.choose(v(x)).act,foe={id:'a',d:30,weak:false},seenSpot={x:1,z:1,seen:true},heard={x:1,z:1,seen:false};
 ok('storm first',act({storm:true,foe,hp:10,canHeal:true,hit:true})==='storm');
 ok('breaks away when hurt and losing',act({foe,hp:30,canHeal:true,hit:true})==='retreat');
@@ -70,8 +62,6 @@ ok('at most two retreats a fight',act({foe,hp:30,canHeal:true,hit:true,retreats:
 ok('stays away until patched up',act({hp:60,canHeal:true,retreating:true,retreats:1})==='retreat');
 ok('then comes back',act({hp:90,canHeal:true,retreating:true,retreats:1,foe})==='fight');
 ok('turns on a shooter it cannot see',act({hit:true,unseen:heard})==='threat');
-ok('picks a mate up',act({down:{watched:false},foe})==='revive');
-ok('clears the enemy by the mate first',act({down:{watched:true},foe})==='fight');
 ok('fights who it sees',SB.choose(v({foe})).target==='a');
 ok('searches where it last saw them',act({spot:seenSpot,hp:30})==='search');
 ok('goes to look at a sound when healthy',act({spot:heard})==='heard');

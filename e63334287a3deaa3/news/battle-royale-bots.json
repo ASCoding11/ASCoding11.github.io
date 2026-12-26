@@ -5,14 +5,14 @@
     "Battle Royale"
   ],
   "items": [
-    "Bots now go by what they see and hear, so you can sneak up behind one.",
+    "In Solo and Zone Wars, bots now go by what they see and hear, so you can sneak up behind one.",
     "Break away from a fight and a bot will come looking where it last saw you.",
     "A badly hurt bot puts up a wall or takes cover to heal.",
     "They aim and react exactly as before."
   ],
   "es": {
     "Battle Royale: bots think before they shoot": "Battle Royale: los bots piensan antes de disparar",
-    "Bots now go by what they see and hear, so you can sneak up behind one.": "Los bots ahora se guían por lo que ven y oyen, así que puedes acercarte por detrás sin que te noten.",
+    "In Solo and Zone Wars, bots now go by what they see and hear, so you can sneak up behind one.": "En Solo y Zone Wars, los bots ahora se guían por lo que ven y oyen, así que puedes acercarte por detrás sin que te noten.",
     "Break away from a fight and a bot will come looking where it last saw you.": "Si te escapas de un combate, el bot irá a buscarte donde te vio por última vez.",
     "A badly hurt bot puts up a wall or takes cover to heal.": "Un bot muy herido levanta un muro o se cubre para curarse.",
     "They aim and react exactly as before.": "Apuntan y reaccionan igual que antes.",
