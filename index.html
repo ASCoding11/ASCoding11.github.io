@@ -506,7 +506,9 @@ body:not(:has(.hero)) .hm-film{display:none}
       <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
       <div class="hero-app">
-        <a class="hm-btn go" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+        <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
+             pages, for search engines, new tabs and when the Back Room can't be fetched. -->
+        <a class="hm-btn go" id="playGames" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
         <button type="button" class="hm-btn" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
@@ -1634,6 +1636,42 @@ body:not(:has(.hero)) .hm-film{display:none}
       openPlay(a.getAttribute('data-play'),function(){location.href=a.href});
     });
   });
+  // The hero's "Play games" button opens the Back Room here too, right at the games: its search box and game types sit a
+  // few screens down, under What's new, Party and Online. If it can't be fetched, the link opens the Games pages as usual.
+  var playBtn=document.getElementById('playGames');
+  if(playBtn)playBtn.addEventListener('click',function(e){
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(shown||playBtn.hasAttribute('aria-busy'))return;
+    playBtn.setAttribute('aria-busy','true');
+    var dir='/e63334287a3deaa3/';
+    fetch(dir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+      if(!html)throw 0;
+      if(shown)return;
+      reveal(html,dir);
+      var fr=document.querySelector('iframe[src^="'+dir+'m/"]');   // the phone version, when that's what opened
+      landOnGames(fr?fr.contentWindow:window);
+    }).catch(function(){playBtn.removeAttribute('aria-busy');if(!shown)location.href=playBtn.href});
+  });
+  // Puts the game search at the top of the window (w: this one, or the phone version's) and keeps it there while the
+  // panels above it are still arriving, for 8 seconds or until the visitor does anything. The search box and the bar of
+  // types stick to the top, so where they belong is worked out from what doesn't: the games' section, or #lists on a phone.
+  function landOnGames(w){
+    var end=Date.now()+8000,seen=null,done=false,focused=false;
+    function stop(){done=true}
+    var iv=setInterval(function(){
+      if(done||Date.now()>end)return clearInterval(iv);
+      var d;try{d=w.document}catch(e){return stop()}
+      if(d!==seen){seen=d;['wheel','touchstart','pointerdown','keydown'].forEach(function(t){d.addEventListener(t,stop,{capture:true,passive:true})})}
+      var sec=d.querySelector('section.br-games'),lists=sec?null:d.getElementById('lists'),nav=d.querySelector('.gs-nav'),gs=d.querySelector('.gsearch'),off;
+      if(sec)off=sec.getBoundingClientRect().top+24;   // the search box starts 34 px into the section
+      else if(lists&&nav)off=lists.getBoundingClientRect().top-nav.offsetHeight-(gs?gs.offsetHeight+14:0)-32;
+      else return;
+      if(Math.abs(off)>1)w.scrollBy({top:off,behavior:'instant'});
+      var on=!focused&&nav&&nav.querySelector('[aria-selected="true"]');
+      if(on){focused=true;on.focus({preventScroll:true})}   // so the Tab key carries on from the games
+    },50);
+  }
   // An invite: the friend sees that it is opening, then the game (or the party) itself. If the games can't be reached,
   // the invite is kept, with a button to try again.
   function openInvite(){

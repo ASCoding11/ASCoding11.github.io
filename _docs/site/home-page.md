@@ -4,7 +4,7 @@
 
 the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
 large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button to `play/`, the "Install app" button with a line about
+`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
 offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
 applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
@@ -96,6 +96,12 @@ from a 720 × 360 land map packed as run lengths in `LAND`, made from the outlin
 so the land moves straight across as it turns; drag it sideways to turn it). Until these sites were added the panel
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
+
+**The Play games button** (`#playGames`; changed 26 December 2026): a click opens the Back Room on the page (the phone
+version on a phone), like the Games band's button, but already scrolled down to the game search and types.
+`landOnGames()` holds that spot for 8 seconds while the panels above are still arriving, and lets go at the first touch,
+scroll or key. The link itself is still `play/`, for search engines, new tabs, and when the Back Room can't be fetched.
+For its first day the button went to `play/`, a list to read about the games that leaves some of them out.
 
 **The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
 picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
