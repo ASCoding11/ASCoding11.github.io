@@ -45,3 +45,9 @@ ginkgo
 olive branch
 radicchio
 watercress
+
+[add]
+Spring greens
+Shamrock
+monstera|swiss cheese plant
+bok choy|pak choi

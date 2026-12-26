@@ -128,7 +128,7 @@ polar bear
 german shepherd
 great dane
 guinea pig
-guinea fowl
+guinea fowl|helmeted guinea fowl
 persian cat
 siamese cat
 french bulldog

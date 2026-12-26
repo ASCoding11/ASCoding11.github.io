@@ -58,7 +58,7 @@ Glass beads
 Glass marble
 Glass ornament
 Glass bauble
-Christmas bauble
+Christmas bauble|bauble
 Glass figurine
 Glass animal
 Glass menagerie
@@ -447,7 +447,7 @@ Keyboard key
 Earbuds
 AirPods
 Headphone wire
-Charging cable
+Charging cable|cable
 Phone charger
 iPhone
 Samsung phone
@@ -731,3 +731,13 @@ Windshield wiper
 Side view mirror
 Wing mirror
 Bike spoke
+Ceramics|ceramic
+Shell
+Poppadom|poppadum
+Crockery
+Plastic cutlery
+Spectacles
+chips|crisp|crisps
+ornament|christmas decoration
+zipper|zip
+old rubber band|elastic band

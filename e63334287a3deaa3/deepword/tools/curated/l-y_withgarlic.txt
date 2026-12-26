@@ -139,7 +139,7 @@ Menemen
 Manti
 Iskender kebab
 Bolognese|spaghetti bolognese
-Lasagna
+Lasagna|lasagne
 Ragu
 Osso buco
 Risotto
@@ -299,3 +299,9 @@ Sesame chicken
 Teriyaki chicken
 Chicken adobo
 Pork adobo
+Curry
+Garlic dough balls
+Garlic pizza
+French onion chicken
+roasted garlic|Roast garlic
+chicken 40 cloves of garlic|Forty clove chicken|40 clove chicken

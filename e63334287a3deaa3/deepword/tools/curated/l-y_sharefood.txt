@@ -49,3 +49,25 @@ peking duck
 [drop]
 happy pizza
 body sushi
+
+[add]
+Sharing platter|platter|party platter|sharing board
+Nibbles
+Olives
+Poppadoms|poppadum|papadum|popadom
+Prawn crackers
+Curry
+Chinese takeaway|chinese
+Sunday roast|roast dinner
+Crisps
+Onion bhajis|onion bhaji|onion bhajee
+Garlic knots
+Rice
+Pitta bread|pitta
+bread|bread basket
+antipasto platter|antipasto|antipasti
+bucket of chicken|family bucket
+salad|salad bowl
+mezze|meze
+potato wedges|wedges
+roast chicken|whole chicken

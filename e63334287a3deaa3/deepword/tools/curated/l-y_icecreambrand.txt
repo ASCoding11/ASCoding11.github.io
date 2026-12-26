@@ -35,6 +35,7 @@ outshine
 great value
 ample hills
 --- 30
+cornetto
 
 [gem]
 graeter's
@@ -58,7 +59,7 @@ Sidewalk Sundae
 Sundae Cone
 Nutty Buddy cone
 Nestlé Crunch Bar
-Snickers Ice Cream Bars
+Snickers Ice Cream Bars|snickers ice cream
 Mars Ice Cream
 Twix Ice Cream
 M&M's Ice Cream Cookie Sandwich
@@ -258,7 +259,7 @@ Extrême
 Kelly's of Cornwall
 Treleavens
 Mackie's
-Yeo Valley ice cream
+Yeo Valley ice cream|yeo valley
 Jude's
 Northern Bloc
 Little Moons
@@ -341,7 +342,7 @@ Gelato Messina
 Pidapipo
 Roskilly's
 Callestick Farm
-Purbeck Ice Cream
+Purbeck Ice Cream|purbeck
 Marshfield Farm
 Frederick's
 Cadbury ice cream
@@ -354,7 +355,7 @@ Smarties ice cream
 Aero ice cream
 Crunchie ice cream
 Rolo ice cream
-Kinder Ice Cream
+Kinder Ice Cream|kinder
 Ferrero Rocher ice cream
 Milka ice cream
 Big Milk
@@ -483,3 +484,11 @@ Doumar's
 Bobtail Ice Cream
 Ice Cream Jubilee
 Max & Mina's
+Oppo|oppo brothers
+Gelatelli
+New Forest Ice Cream|new forest
+Salcombe Dairy
+Del Monte
+Frisko
+Swedish Glace
+Kelly's of Cornwall|kellys|kelly's

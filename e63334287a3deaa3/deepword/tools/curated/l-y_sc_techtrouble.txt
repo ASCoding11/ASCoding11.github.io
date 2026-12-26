@@ -188,7 +188,7 @@ inbox full
 email hacked
 account hacked
 password leaked
-data breach
+data breach|leak|data leak
 leaked photos
 SIM swap
 stolen identity
@@ -655,8 +655,8 @@ AI mistake
 chatbot gives a wrong answer
 bot account
 fake account
-catfish
-troll
+catfish|catfishing
+troll|trolling|trolls
 online drama
 comment section fight
 getting ratioed
@@ -755,3 +755,17 @@ security question forgotten
 email typo when signing up
 verification link expired
 reset link never arrives
+Data loss|losing data
+Mouse not working|broken mouse
+Printer not working
+hacked|hacker|hackers
+freezes|frozen screen
+dead battery|flat battery
+forgot password|password forgotten
+update|update failed|failed update
+file won't open|corrupt file
+won't charge|charger broken
+broken keys|broken keyboard
+Bluetooth won't connect|bluetooth not connecting
+swollen battery|battery swelling
+loud fan|fan noise

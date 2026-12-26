@@ -35,6 +35,10 @@ nutella
 honey
 fruit salad
 --- 30
+porridge
+custard
+rice pudding
+trifle
 
 [gem]
 creme brulee
@@ -44,3 +48,15 @@ risotto
 pomegranate
 egg
 bibimbap
+
+[add]
+Angel Delight
+Fromage frais
+Rhubarb crumble
+Eton mess
+Knickerbocker glory
+Spaghetti hoops|alphabetti spaghetti|alphabetti
+Ready Brek
+egg|boiled egg
+Semolina pudding|Semolina
+sago pudding|Sago

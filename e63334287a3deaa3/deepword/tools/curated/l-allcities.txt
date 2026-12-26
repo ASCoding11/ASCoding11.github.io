@@ -1494,6 +1494,7 @@ Tulsipur
 Tangalle
 Carlsbad
 Sanaa|Sana
+Merthyr Tydfil|merthyr
 
 [drop]
 # Cities filed under another city's name, which are not a spelling of it.

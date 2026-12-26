@@ -45,8 +45,6 @@ peony
 calla lily
 amaryllis
 
-[lure]
-
 [deep]
 # On the list's said list as flowers, but rare as names (Tulip Siddiq, Bluebell Halliwell, Buttercup of The Princess
 # Bride, Fuchsia Dunlop), so they are deep here. (check warns that these lines "do nothing" for the w1/w2 ones, but
@@ -880,5 +878,4 @@ dutch iris
 sea aster
 swan river daisy
 st bernards lily
-
-[drop]
+Honeysuckle

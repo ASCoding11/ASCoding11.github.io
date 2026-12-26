@@ -35,6 +35,7 @@ Banja Luka
 Heraklion
 Nis
 --- 30
+Istanbul
 
 [gem]
 Ohrid
@@ -45,3 +46,10 @@ Veliko Tarnovo
 Rovinj
 Shkoder
 Prizren
+
+[add]
+Chisinau
+Istanbul
+Edirne
+Nesebar|nessebar
+Sarandë|saranda

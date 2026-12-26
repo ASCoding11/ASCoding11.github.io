@@ -42,3 +42,7 @@ Linus Pauling
 Pablo Neruda
 John Nash
 Katalin Kariko
+
+[add]
+Henry Kissinger|kissinger
+Rudyard Kipling|kipling

@@ -66,7 +66,7 @@ Depression dog
 Mother in law
 Pickle dog
 Sauerkraut dog
-Mustard dog
+Mustard dog|with mustard
 Relish dog
 Onion dog
 Jalapeno dog
@@ -91,7 +91,7 @@ Sausage pizza
 Biscuits and sausage gravy|sausage gravy
 Sausage egg McMuffin|sausage mcmuffin
 Sausage biscuit
-Sausage and onions
+Sausage and onions|With onions|onions
 Klobasnek|klobasnik
 Sausage casserole
 Cassoulet
@@ -162,8 +162,8 @@ Boudin noir
 Cervelat
 Saucisson
 Toulouse sausage
-Cumberland sausage
-Lincolnshire sausage
+Cumberland sausage|Cumberland
+Lincolnshire sausage|Lincolnshire
 Glamorgan sausage
 Black pudding
 Luganega
@@ -272,7 +272,7 @@ Saucisse de Montbeliard
 Diots
 Oxford sausage
 Pork and leek sausage
-Pork and apple sausage
+Pork and apple sausage|Pork and apple
 Beef sausage
 Lamb sausage
 Venison sausage
@@ -356,7 +356,7 @@ Sausage stir fry
 Sausage omelette
 Sausage quiche
 Sausage frittata
-Full English breakfast
+Full English breakfast|Full English|fry up
 Full Irish breakfast
 Ulster fry
 Full Scottish breakfast
@@ -640,3 +640,9 @@ Corn dog bites|corn dog nuggets
 Corn dog muffins
 Hot dog mummies
 Hot dog octopus
+Battered sausage
+Fried
+With ketchup|ketchup
+new york|new york hot dog
+veggie dog|vegetarian sausage|veggie sausage
+bbq|Barbecued|barbecue

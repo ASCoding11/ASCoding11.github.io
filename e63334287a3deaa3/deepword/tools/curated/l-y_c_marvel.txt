@@ -33,6 +33,8 @@ Doctor Octopus
 Gamora
 Professor X
 Storm
+Deadpool
+--- 30
 
 [gem]
 Howard the Duck
@@ -41,3 +43,8 @@ Ms. Marvel
 Beast
 Silver Surfer
 Lockjaw
+
+[add]
+Deadpool
+Mary Jane Watson|mary jane
+Happy Hogan|happy
