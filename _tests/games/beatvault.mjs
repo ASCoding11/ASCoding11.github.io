@@ -115,10 +115,10 @@ export default {
   },
   known: [
     { test: LEFT, has: 'in the pause card', bug: 'a best percent is lost when you press Back to levels, Restart or Practice in the pause card, or close the page, before you crash (R in play keeps it)' },
-    { test: SIDES, has: 'ends on top of it', bug: 'hit the upper half of the side of a block and you are lifted on top, up to 1.9 higher, and the attempt goes on' },
   ],
   breaks: [
-    { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: '', test: HOLE },
+    { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: 'if (s.floor) { S.y = s.y1 + hs; S.vy = 0; S.grounded = true; continue; }', test: HOLE },
+    { name: 'a hop into the side of a wall lifts you on top', find: "if (px + hs <= s.x0 && Math.min(pt, pb) > Math.max(0.25, hs)) { die(S, 'wall'); return; }   // met", put: '// met', test: SIDES },
     { name: 'rings do nothing', find: 'if (fresh && s.id !== S.lastRing', put: 'if (false && s.id !== S.lastRing', test: ALL },
     { name: 'the end of a level comes too late', find: 'if (S.x >= L.endX) S.won = 1;', put: 'if (S.x >= L.endX + 1e4) S.won = 1;', test: ALL },
     { name: 'pads do nothing', find: 'else { S.vy = s.up * k.padV; if', put: 'else { if', test: PARTS },

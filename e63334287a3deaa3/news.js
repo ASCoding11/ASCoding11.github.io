@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.104', title: 'Geometry Run: walls are walls', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.',
+      'Clockwork Curtain\'s finale has a clear way in, so you can fly straight into it from the floor.']},
+    {date: '2026-12-25', version: '2.233.103', title: 'Long essays print in full', kind: 'fix',
+     link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.']},
     {date: '2026-12-25', version: '2.233.102', title: 'Daily streaks: long ones hold too', kind: 'fix',
      tags: ['Daily puzzles'], items: [
       'A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday\'s puzzle in one tab after winning today\'s in another.']},
