@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   var T = THREE, M = TL.M, G = TL.G, W = TL.W, Cam = TL.Cam, V3 = T.Vector3, Q4 = T.Quaternion, UP = new V3(0, 1, 0), v0 = new V3(), v1 = new V3(), v2 = new V3(), v3 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), q3 = new Q4(), m4 = new T.Matrix4(), HPI = Math.PI / 2;
-  var LAY = ['down', 'low', 'up', 'downP', 'lowP', 'upP', 'downM', 'lowM', 'upM', 'push', 'rise', 'riseP', 'riseM', 'stride', 'float', 'fall', 'sky', 'reach', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite', 'cock', 'swingKick', 'blow', 'blowR', 'sweep', 'sweepR', 'spike', 'pull', 'cast', 'hold', 'slam', 'slamUp', 'haul', 'sat'];
+  var LAY = ['down', 'low', 'up', 'downP', 'lowP', 'upP', 'downM', 'lowM', 'upM', 'push', 'rise', 'riseP', 'riseM', 'stride', 'float', 'fall', 'sky', 'reach', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite', 'cock', 'swingKick', 'blow', 'blowR', 'sweep', 'sweepR', 'spike', 'pull', 'cast', 'hold', 'slam', 'slamUp', 'haul', 'sat', 'flipSet', 'tuckOut', 'layoutSet', 'layoutIn', 'twistSet', 'twistOut'];
+  // a turn in the air: thrown, pulled in tight, opened out again. One shape held all the way round looks like a statue being spun
+  var TURNS = { tuck: ['flipSet', 'tuck', 'tuckOut'], layout: ['layoutSet', 'layoutIn', 'layout'], twist: ['twistSet', 'twist', 'twistOut'] };
   // how each of them carries it: which shapes, how they spin on a good kick, how hard they lean, how fast they change shape, how fast they tread the air in a long fall (rounds a second), how early they kick out of the bottom of a swing, how their limbs follow (flow.js):
   // Marlow is heavy and holds himself together, Dez is all loose ends, Pip is light and goes where the wind does
   var WAY = {
@@ -77,7 +79,7 @@
       else { if (H.perched || b.perch) want.perch = 1; else if (lastLand < .34 && landV > 12 && !actor.moveOf('roll') && !actor.moveOf('hardLand')) want.crouch = .6 * M.sat((landV - 10) / 14) * M.bell(M.sat(lastLand / .34 * .8 + .2)); rate = 13; }
       if (H.strike) { if (md !== 'air') for (n in want) want[n] = 0; rate = 20; if (md === 'air' && H.strike.air && !H.pose) { airBlow(H.strike); rate = 30; } } if (H.pose) { for (n in want) want[n] = 0; H.pose(want); rate = Math.max(rate, 14); }
       // turning over in the air: the shape for it, and the turn itself
-      if (spin.t < spin.dur && air) { var u = spin.t / spin.dur, e = M.smooth(u), k = spin.kind, sh = M.smooth(Math.min(u * 5, (1 - u) * 4)); for (n in want) want[n] *= 1 - sh; want[k === 'twist' ? 'twist' : k === 'layout' ? 'layout' : 'tuck'] = sh; rate = 16; q1.setFromAxisAngle(k === 'twist' ? v3.set(0, 1, 0) : v3.set(1, 0, 0), k === 'half' ? 0 : e * Math.PI * 2 * (k === 'back' || k === 'layout' ? -1 : 1)); if (md === 'air') bodyQ.multiply(q1); }
+      if (spin.t < spin.dur && air) { var u = spin.t / spin.dur, e = M.smooth(u), k = spin.kind, sh = M.smooth(Math.min(u * 5, (1 - u) * 4)); var w3 = TURNS[k] || TURNS.tuck, set = 1 - M.smooth(M.clamp((u - .1) / .34, 0, 1)), out = M.smooth(M.clamp((u - .39) / .39, 0, 1)); for (n in want) want[n] *= 1 - sh; want[w3[0]] = sh * set; want[w3[1]] = sh * (1 - set - out); want[w3[2]] = sh * out; rate = 18; q1.setFromAxisAngle(k === 'twist' ? v3.set(0, 1, 0) : v3.set(1, 0, 0), k === 'half' ? 0 : e * Math.PI * 2 * (k === 'back' || k === 'layout' ? -1 : 1)); if (md === 'air') bodyQ.multiply(q1); }
       else if (spin.t < spin.dur && !air) spin.t = 9;
       layers(want, rate, dt); lastYaw = yaw; if (!air) airLean = 0; if (md !== 'air') runUp = 0;
       // the root turns only about the upright; the rest of the turn is the tilt about the hips

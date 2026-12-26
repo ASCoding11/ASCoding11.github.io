@@ -47,11 +47,11 @@
     'A grenade got you.': 'Te alcanzó una granada.', 'Your own grenade got you.': 'Te alcanzó tu propia granada.', 'You were too close to the blast.': 'Estabas demasiado cerca de la explosión.',
     'A tank shell got you.': 'Te alcanzó un proyectil del tanque.', 'The tank\'s machine gun got you, from {d} m away.': 'Te alcanzó la ametralladora del tanque, a {d} m.', 'The tank ran you down.': 'Te atropelló el tanque.', 'A mortar bomb got you.': 'Te alcanzó una granada de mortero.', 'A shell came down too close to you.': 'Un proyectil cayó demasiado cerca de ti.',
     'Hard going? On Recruit they miss more and hits hurt less. You can change it back in Settings.': '¿Se te resiste? En Recluta fallan más y los impactos duelen menos. Puedes volver a cambiarlo en Ajustes.', 'Try again on Recruit': 'Reintentar en Recluta',
-    'M to close': 'M para cerrar', 'Nade': 'Grana',
+    'M to close': 'M para cerrar', '{k} to close': '{k} para cerrar', 'Click to sprint': 'Pulsa para correr', 'Left stick': 'Palanca izquierda', 'Right stick': 'Palanca derecha', 'D-pad': 'Cruceta', 'Nade': 'Grana',
     // control hints (hud.js) and their switch in Settings
     'Control hints': 'Consejos de controles', 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.': 'Estás muy herido: ponte a cubierto. Unos segundos lejos del fuego y recuperas casi toda la salud.',
     'Tap Load to reload': 'Toca Carga para recargar', 'Rifle butt: silent, and it kills at once from behind': 'Culatazo: silencioso, y por la espalda mata de un golpe',
-    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
+    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Press to aim, press again to stop': 'Pulsa para apuntar y otra vez para dejarlo', 'Press once to aim': 'Pulsar una vez para apuntar', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
     'Go prone': 'Cuerpo a tierra', 'Stay low and out of the light: they take longer to see you.': 'Mantente agachado y lejos de la luz: tardan más en verte.',
     'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.': 'Toca Agachar para agacharte. Mantente agachado y lejos de la luz: tardan más en verte.',
     'Throw a grenade at men behind cover': 'Lanza una granada a los soldados a cubierto', 'Tap Nade to throw a grenade at men behind cover': 'Toca Grana para lanzar una granada a los soldados a cubierto',

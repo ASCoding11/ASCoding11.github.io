@@ -40,7 +40,7 @@
   // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, best, time, vet}}, hintsSeen: {id: count}, seen: {id: 1}}
   const KEY = 'ironveil:save';
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: false, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
+  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: false, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, aimTap: false, diff: 'regular',
     shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true, help: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes; blood is off until it is asked for, and whoever has a save keeps what it says)
   const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js); cp: the last checkpoint reached (mission.js, since 22 December 2026); rst: when the story was last reset (MO.store)
   try {
