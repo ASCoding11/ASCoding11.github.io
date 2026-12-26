@@ -60,6 +60,10 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The two charges, the crouch before the big leap (`act.coil`) and the held haymaker (`act.hayWind`), must never freeze:
+  each has a first, a loaded and a strained pose (`coilA`, `coil`, `coilD`, `coilE`; `hayWind`, `hayLoad`, and `hayAir`
+  with nothing under him), driven by how full the charge is, with `gust(..., .5)` for the strain so it can't go quiet.
+  On the ground the wind-up's strain leaves the legs alone, or the planted feet slide.
   The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
   the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
