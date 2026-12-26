@@ -51,7 +51,7 @@
     // control hints (hud.js) and their switch in Settings
     'Control hints': 'Consejos de controles', 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.': 'Estás muy herido: ponte a cubierto. Unos segundos lejos del fuego y recuperas casi toda la salud.',
     'Tap Load to reload': 'Toca Carga para recargar', 'Rifle butt: silent, and it kills at once from behind': 'Culatazo: silencioso, y por la espalda mata de un golpe',
-    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
+    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Press to aim, press again to stop': 'Pulsa para apuntar y otra vez para dejarlo', 'Press once to aim': 'Pulsar una vez para apuntar', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
     'Go prone': 'Cuerpo a tierra', 'Stay low and out of the light: they take longer to see you.': 'Mantente agachado y lejos de la luz: tardan más en verte.',
     'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.': 'Toca Agachar para agacharte. Mantente agachado y lejos de la luz: tardan más en verte.',
     'Throw a grenade at men behind cover': 'Lanza una granada a los soldados a cubierto', 'Tap Nade to throw a grenade at men behind cover': 'Toca Grana para lanzar una granada a los soldados a cubierto',
