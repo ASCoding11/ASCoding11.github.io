@@ -1,0 +1,16 @@
+{
+  "kind": "fix",
+  "title": "Long essays print in full",
+  "items": [
+    "Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few."
+  ],
+  "link": {
+    "text": "Open Prompted",
+    "href": "/prompted/"
+  },
+  "es": {
+    "Long essays print in full": "Los ensayos largos se imprimen completos",
+    "Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.": "Al imprimir un borrador de Prompted en Firefox o en un Safari antiguo, ahora salen todas las líneas y todas tus notas, en vez de cortarse tras las primeras.",
+    "Open Prompted": "Abrir Prompted"
+  }
+}
