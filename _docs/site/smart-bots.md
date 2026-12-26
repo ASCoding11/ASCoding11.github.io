@@ -20,7 +20,8 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Rumble Karts, Slipstream, Slide Squad and Full Paddock (studied, left as they are: see below).
+4. **Racing:** Rumble Karts (bow fix built, the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
+   they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
@@ -112,6 +113,11 @@ speed takes about 92 m), so on Normal the player is hit from behind about once a
 staged crashes but slowed Normal laps by 3.9 s, then 1.2 s (0.3 s was allowed). Not built. Bots never defend, so always
 diving inside gains about five places on Normal: a fair move, and defending would make Easy harder. How well they overtake
 wasn't settled. PR #1343 edits the same bot loop.
+
+Rumble Karts (26 December 2026; an arena battle, not a race): bots use items well and get no help when behind. Built: they
+no longer fire the Gandiva bow at someone behind a wall (about 4 of 9 arrows a round before). Left: each bot noses into a
+wall about 2.6 times a minute; two tries cut that by about 30% (35% was asked for). In Zone, just parking in the zone won a
+scripted player about three rounds in four: how hard bots contest it is an owner's choice.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
