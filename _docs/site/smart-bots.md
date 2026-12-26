@@ -20,7 +20,7 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
+4. **Racing:** Slipstream, Rumble Karts, Slide Squad (studied, left as it is: see below), Full Paddock.
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
@@ -95,6 +95,11 @@ Pitchside (26 December 2026): one real gap, on World Class. Sprinting straight a
 closes and shooting from about 11 m won a scripted player 83% of 96 matches, because only the two pressers ever meet the
 ball. Sending the nearest defender across cut that to 54%, but made World Class about 1.2 goals a match harder for an
 ordinary scripted player (25 wins in 48 down to 14). Not built: how hard World Class should be is an owner's choice.
+
+Slide Squad (26 December 2026; races only): racers pass, get unstuck and hold their line well. The one gap is bumping the
+tail in front: within 4.9 m a racer stops following and brakes late, so the player is knocked from behind just under once
+a race on Pro and Ace. Two tries at braking sooner cut knocks by 18% at best (35% was asked for) and slowed Rookie laps.
+Not built. Racers never defend, which would make them harder: an owner's choice. Battle bots weren't studied.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
