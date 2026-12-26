@@ -1839,6 +1839,12 @@ forward also ends the aim, except through a sniper scope, where that key steadie
 leaving the page ends it too (`I.drop`, `mode`). The touch Aim button always worked this way and controllers always hold
 the trigger, so neither reads the setting. Warzone shares it. Old saves have no `aimTap` and get the default.
 
+**Aiming speed (26 December 2026; test: `tests/aimspeed.js`).** A second slider under Look speed (`aimSens`, 0.4 to 1.6, 1 as it
+comes, `s-asens`). Look speed moves everything; this one is on top of it and only as far as the gun is up (`P.aimK` in
+`player.js`), a scope included, so the hip never feels it. At 1 aiming turns exactly as it did before there was such a setting:
+less than at the hip by the narrower view (`adsK`), and through a scope by its power. A thumb and a stick go through the same
+line, so they follow it too. Warzone shares it. Old saves have no `aimSens` and get 1; `core.js` puts a wrong value right.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
