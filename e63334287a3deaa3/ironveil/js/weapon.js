@@ -268,7 +268,7 @@
     A && A.play(G.sound || 'shot', { vol: 1, pitch: G.pitch });
     flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1) * (MO.mp ? 1 : 1 - 0.3 * P.aimK));      // (aimed, a little smaller: it is in front of what you aim at)
     MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07, W.flashOnGun); MO.R.mFinal.uniforms.uFlash.value = 0.012;      // (the gun and hands get only W.flashOnGun of it)
-    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5);
+    const thin = MO.mp ? 1 : 1 - 0.35 * P.aimK; MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, thin); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5, thin);
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
     if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z, G.clip ? 1 : 0);      // (a bolt gun's case comes out when the bolt is drawn)
     if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z, 2); }      // the empty clip goes with the last case
