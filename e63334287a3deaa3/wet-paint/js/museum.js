@@ -30,10 +30,11 @@
     'Modern Wing': 'Ala moderna', 'Jewel Room': 'Sala de joyas', 'Staff Corridor': 'Pasillo del personal', 'Loading Dock': 'Muelle de carga', 'The Stores': 'El dep\u00f3sito', 'Security Office': 'Oficina de seguridad',
     'Conservation Studio': 'Taller de restauraci\u00f3n', 'Staff Room': 'Sala del personal', 'Forecourt': 'Explanada', 'Loading Yard': 'Patio de carga',
     'Room {n}': 'Sala {n}', 'Staff only': 'Solo personal', 'Outside': 'Afuera', 'Open the map': 'Abrir el mapa', 'Map of the museum': 'Mapa del museo', 'Brindle Museum': 'Museo Brindle',
+    'The picture is gone': 'Se perdi\u00f3 la imagen', 'Your device took back the graphics while the game was in the background. Reload to play again.': 'Tu dispositivo recuper\u00f3 los gr\u00e1ficos mientras el juego estaba en segundo plano. Recarga para volver a jugar.', 'Reload': 'Recargar',
     'Close': 'Cerrar', 'Map': 'Mapa', 'Behind the scenes': 'Tras bambalinas', 'Galleries': 'Salas',
     'Click, then move the mouse to look around. WASD to walk, Shift to run, M to pause: map and new game.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para la pausa: mapa y juego nuevo.', 'Map and menu': 'Mapa y men\u00fa',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
-    'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
+    'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'
   });
 
@@ -57,7 +58,7 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3, AFTER = 3.5;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.63, AFTER = 3.85;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
@@ -109,24 +110,27 @@
   window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') document.body.classList.remove('touch'); }, true);          // a laptop with a touch screen: the mouse takes over again wherever it clicks, on a card or the map too
   canvas.addEventListener('wheel', function (e) { if (mapOpen) return; reach = clamp(reach * (e.deltaY > 0 ? 1.1 : 0.91), 1.7, 5.2); e.preventDefault(); }, { passive: false });
   // on a phone: a thumb-stick wherever a finger lands on the left half, looking round on the right half
-  var STICK = 56, eye = { id: null, x: 0, y: 0 };
+  // Walking pace is the whole ring; running is a push well past its edge, so that nobody runs by accident: guards mind it
+  var STICK = 56, RUNS_AT = 70, eye = { id: null, x: 0, y: 0 };
   canvas.addEventListener('pointerdown', function (e) {
     if (mapOpen || (job && job.card)) return;
     if (e.pointerType === 'mouse') { if (e.button === 0) { document.body.classList.remove('touch'); drag = {}; hold(); } return; }
     document.body.classList.add('touch'); e.preventDefault();
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     if (e.clientX > view.w * 0.5 || stick.on) { if (eye.id === null) { eye.id = e.pointerId; eye.x = e.clientX; eye.y = e.clientY; } return; }
-    stick.on = true; stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.z = 0;
+    stick.on = true; stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.z = 0; stick.run = false;
     var s = $('stick'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.classList.add('on'); $('nub').style.transform = 'translate(-50%,-50%)';
   });
   canvas.addEventListener('pointermove', function (e) {
     if (e.pointerId === eye.id) { look(e.clientX - eye.x, e.clientY - eye.y, 2.7 / Math.min(700, Math.max(view.w, view.h) * 0.6)); eye.x = e.clientX; eye.y = e.clientY; return; }
     if (!stick.on || e.pointerId !== stick.id) return;
-    var dx = e.clientX - stick.ox, dy = e.clientY - stick.oy, d = Math.sqrt(dx * dx + dy * dy), m = Math.min(1, d / STICK);
-    if (d > 0) { stick.x = dx / d * m; stick.z = dy / d * m; }
+    // (a thumb that landed near the edge of the glass has less room to push that way: there the same push counts for more, up to twice as much)
+    var need = RUNS_AT + 14, dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; if (dx < 0) dx *= clamp(need / Math.max(1, stick.ox), 1, 2.2); dy *= clamp(need / Math.max(1, dy < 0 ? stick.oy : view.h - stick.oy), 1, 2.2);
+    var d = Math.sqrt(dx * dx + dy * dy), m = Math.min(1, d / STICK);
+    if (d > 0) { stick.x = dx / d * m; stick.z = dy / d * m; } stick.run = d > (stick.run ? RUNS_AT - 6 : RUNS_AT); $('nub').classList.toggle('run', stick.run);
     $('nub').style.transform = 'translate(calc(-50% + ' + (stick.x * STICK).toFixed(1) + 'px),calc(-50% + ' + (stick.z * STICK).toFixed(1) + 'px))';
   });
-  function rest() { var s = $('stick'); s.classList.remove('on'); s.style.left = s.style.top = ''; $('nub').style.transform = ''; }       // back to its corner
+  function rest() { var s = $('stick'); s.classList.remove('on'); s.style.left = s.style.top = ''; $('nub').style.transform = ''; $('nub').classList.remove('run'); stick.run = false; }       // back to its corner
   function lift(e) { if (e.pointerId === eye.id) eye.id = null; if (stick.on && e.pointerId === stick.id) { stick.on = false; stick.x = stick.z = 0; rest(); } }
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
   if (phone) document.body.classList.add('touch');
@@ -135,7 +139,8 @@
   var beside = false;                                                 // the easel is up: the player stands at the left of the picture, where it does not hide them
   var view = { w: 1, h: 1 }, reach = 3.4, far = reach, cam = { x: pos.x, z: pos.z }, free = null, tgt = new T.Vector3();
   function resize() {
-    view.w = window.innerWidth; view.h = window.innerHeight; renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h;
+    view.w = window.innerWidth; view.h = window.innerHeight; var cs = getComputedStyle(document.documentElement); view.in = Math.max(parseFloat(cs.getPropertyValue('--il')) || 0, parseFloat(cs.getPropertyValue('--ir')) || 0);      // view.in: how far a notch reaches in from either side
+    renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h;
     // 52 degrees from top to bottom; an upright phone gets more, so that it still sees 44 degrees across
     camera.fov = clamp(2 * Math.atan(Math.tan(22 * PI / 180) / camera.aspect) * 180 / PI, 52, 78);
     if (beside && view.w > 900 && view.h > 560) camera.setViewOffset(view.w, view.h, view.w * 0.32, 0, view.w, view.h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); drawMini(true); if (mapOpen) drawMap();
@@ -176,7 +181,7 @@
     // squeezed against a wall, it rises to look over the player's head instead of into their back
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, low(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
-    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
+    var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1), through = lone() && !(job.pose && job.pose.two) ? Math.min(job.hands ? 0.4 : 1, 0.4 + 0.6 * clamp((far - 1.1) / 0.5, 0, 1)) : 1; thin += (through - thin) * (dt === undefined ? 1 : 1 - Math.exp(-dt * 9)); a *= thin;       // and their own back and cap go see-through when they would hide somebody
     me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
     world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
@@ -241,8 +246,8 @@
     marker(g, px, pz, 3.4 * dpr);
   }
   function drawMap() {
-    var c = $('mapC'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, P = plan(), h = Math.round(w * P.height / P.width);
-    c.style.height = h + 'px'; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    var c = $('mapC'), dpr = Math.min(window.devicePixelRatio || 1, 2), P = plan(), w, h; c.style.width = ''; w = c.clientWidth; if (window.innerHeight <= 520 && window.innerWidth > window.innerHeight) w = Math.min(w, Math.floor((window.innerHeight - c.getBoundingClientRect().top - $('mapview').scrollTop - 12) * P.width / P.height)); h = Math.round(w * P.height / P.width);      // held sideways: the whole plan at once, down to the way out
+    c.style.width = w + 'px'; c.style.height = h + 'px'; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     var g = c.getContext('2d'), s = c.width / P.width, m = function (x) { return (x - MAP.x0) * PLAN_S * s; }, mz = function (z) { return (z - MAP.z0) * PLAN_S * s; };
     g.drawImage(P, 0, 0, c.width, c.height);
     var rad = clamp(w / 44, 8, 13) * dpr;
@@ -277,11 +282,11 @@
   // footsteps: yours, and those of any guard near enough to hear, from the side they are on
   var tread = { x: 0, z: 0, d: 0 };
   function feet(dt) {
-    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
+    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.42; tread.x = pos.x; tread.z = pos.z;
     if (d < 0.5) { tread.d += d; if (tread.d > (run ? 0.97 : 0.52)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
     crowd.people.forEach(function (p) {
-      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 0.95 : 0.55)) return;
-      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2.2 ? 0.95 : 0.55)) return;
+      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2.2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
   // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or
@@ -307,7 +312,7 @@
     var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
-    else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
+    else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = stick.run ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
     if (speed > 0) { round = rounded(ix, iz); if (round) { q = ix; ix = iz * round; iz = -q * round; } } else round = 0;
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
@@ -320,8 +325,8 @@
     var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
     if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
-    if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
-    if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
+    if (pose && (pose.anim === 'caught' || pose.two) && pose.yaw !== null) { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1 : -1) * (pose.two ? 1.1 : 1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
+    if (pose) { me.play(pose.anim === 'reach' && side === 'guard' ? 'arrest' : pose.anim, 0.2); me.rate = 1; }
     else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
     else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.3, 2.6); }
     else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.6, 2); }
@@ -339,12 +344,20 @@
     // a slow computer: alone, the game simply runs slower. With friends it keeps up, in several small steps, or whoever has it would walk slower than the rest
     var live = !!(job && job.net), dt = Math.max(0, Math.min(live ? 0.3 : 0.05, (now - last) / 1000)), n = Math.max(1, Math.ceil(dt / 0.05 - 0.001)), i; last = now;
     if (mapOpen) { if (live) { for (i = 0; i < n; i++) step(dt / n); if (++frames % 20 === 0) drawMap(); } return; }                              // the map stops the game, but not one with other people in it
-    for (i = 0; i < n; i++) step(dt / n); aim(Math.min(dt, 0.05)); renderer.render(scene, camera);
+    for (i = 0; i < n; i++) step(dt / n); aim(Math.min(dt, 0.05)); if (!WP.easel.on || !(view.w <= 900 || view.h <= 560)) renderer.render(scene, camera);      // (on a small screen the easel covers all of it: wp.css)
     if (!peopleReady && frames % 3 === 0) peopleReady = !crowd.ready();                                          // those not met yet, a kind at a time
     if (++frames % (moving < 0.2 ? 2 : 8) === 0 && here) { var sh = world.warm(here.id); if (sh && sh.done === sh.items.length && renderer.initTexture) renderer.initTexture(sh.texture); }       // the other rooms' pictures, one at a time
   }
+  // whoever comes back from a call or another app finds a round alone waiting behind the map, not guards on the move. (At the easel too: Done is still there after it.)
+  function away() { if (job && !job.net && !job.card && job.state === 'on' && !mapOpen && !WP.easel.on) showMap(true); }
+  // a phone may take the graphics from a page in the background, and mostly gives them back (three.js sends every picture up again). If they are not back some
+  // seconds after somebody looks at the page, only a reload helps
+  var goneAt = 0;
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); away(); var t = 0; clearInterval(goneAt); goneAt = setInterval(function () { if (document.hidden || (t += 0.5) < 6) return; clearInterval(goneAt); $('glost').hidden = false; $('glostGo').focus(); }, 500); });
+  canvas.addEventListener('webglcontextrestored', function () { clearInterval(goneAt); $('glost').hidden = true; if (mapOpen) { aim(); renderer.render(scene, camera); } });
+  $('glostGo').addEventListener('click', function () { location.reload(); });
   document.addEventListener('visibilitychange', function () {         // nothing runs while the tab is out of sight
-    cancelAnimationFrame(raf); letGo();
+    cancelAnimationFrame(raf); letGo(); if (document.hidden) away();
     if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
   });
   window.addEventListener('resize', resize);
@@ -355,7 +368,7 @@
   raf = requestAnimationFrame(tick);
 
   // ------------------------------------------------------------------ the job
-  job = WP.heist({ people: function () { peopleReady = false; return people(); }, world: world, crowd: crowd, who: function () { return who; }, pos: pos, vel: vel, radius: function () { return RADIUS; }, facing: function () { return aimYaw; }, become: become, aside: function (on) { beside = on; resize(); }, keys: keys, scene: scene, camera: camera, view: view, put: put,
+  job = WP.heist({ few: phone, people: function () { peopleReady = false; return people(); }, world: world, crowd: crowd, who: function () { return who; }, pos: pos, vel: vel, radius: function () { return RADIUS; }, facing: function () { return aimYaw; }, become: become, aside: function (on) { beside = on; resize(); }, keys: keys, scene: scene, camera: camera, view: view, put: put,
     speed: function () { return moving; }, room: function () { return here; }, closeMap: function () { wasHeld = false; if (mapOpen) showMap(false); },
     stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
   job.list();

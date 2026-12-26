@@ -83,6 +83,9 @@
     });
     return out;
   }
+  // A copy of a card. Not cloneNode: a cloned picture gets its src before its loading="lazy", so the browser fetched
+  // the big copy of every card's picture at once, even with the tab closed. Read as HTML, it waits until it's shown.
+  function copyOf(card) { var t = doc.createElement('template'); t.innerHTML = card.outerHTML; return t.content.firstElementChild; }
   function render() {
     if (!grid) return;
     var src = originals(), names = {};
@@ -92,7 +95,7 @@
     if (now.join(',') !== want.join(',')) {
       var frag = doc.createDocumentFragment();
       want.forEach(function (id) {
-        var c = src[id].cloneNode(true);
+        var c = copyOf(src[id]);
         c.setAttribute('data-new-of', id);
         c.classList.remove('gs-hide');
         var d = c.querySelector('details[open]'); if (d) d.open = false;

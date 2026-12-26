@@ -3,8 +3,8 @@
 `e63334287a3deaa3/blitzline/` · [All notes](../../README.md)
 
 Blitzline (Back Room, Arcade section), original eleven-on-eleven American football against the computer, in 3D under
-stadium lights (one file, three.js from `/lib/three/r187/` + `../autores.js` + `../modelkit.js`, Web Audio, no
-Firebase except stats.js). The name, the six teams (Saltmarsh Gulls, Ironvale Forge, Brightwater Otters, Redrock
+stadium lights (one file, three.js from `/lib/three/r187/` + `../autores.js` + `../modelkit.js` +
+`../peoplekit/people.js`, Web Audio, no Firebase except stats.js). The name, the six teams (Saltmarsh Gulls, Ironvale Forge, Brightwater Otters, Redrock
 Rattlers, Northpine Moose, Volt City Meteors), plays, art, sounds and numbers are ours; no real league, team, player
 or logo. Rebuilt in December 2026 from an arcade game (eight a side, alternating drives, a touchdown worth 7) into a
 football sim.
@@ -55,9 +55,11 @@ can intercept or knock it away. The computer's quarterback weighs each receiver'
 and pass interference, accepted or declined automatically by whoever was fouled (`wantFoul`). Not modelled: blocked
 kicks, intentional grounding, facemask, roughing, kick-catch interference and running back a failed two-point try.
 
-**Controls**: keyboard, touch (`setButtons` swaps the buttons with the moment) and a standard gamepad (`pollPad`);
-`HINTS` holds the wording for each. **Drawing**: 22 players cost about the same as the old 16 because linemen,
-linebackers and the kicker use the low-detail body with half-size kit textures (rigs are built one a frame, `rigQ`).
+**Controls**: keyboard, touch (`setButtons` swaps the buttons with the moment) and a controller through
+[controls.js](../site/controls.md) (`GPAD`, because `PAD` is the field's border). Its buttons change with the moment too, so `pollPad` asks
+`GPAD.me` what was pressed, on the play screen as well; the shared script does the other screens. `HINTS` holds the wording for each, with
+`{a}` where the player's own controller names the button, `iconTex` draws those names over the receivers and `table` puts them in How to play. **Drawing**: 22 players cost about the same as the old 16 because linemen,
+linebackers and the kicker use half-size kit textures (`farMan()`; the fallback players a low-detail body too).
 
 **Storage**: `localStorage['blitzline:save']` (`mine`, `opp`, `diff`, `len`, `qlen`, `pen`, `rec` wins and losses by
 difficulty, `mute`). **Difficulty** (`DIFFS`: Rookie, Pro, All-Star) scales the computer's speed, tackling,
@@ -78,11 +80,17 @@ sound, scene and screen functions; set `G.log = []` to collect every play. Two l
 out at 63% completions, 7.2 yards an attempt, 3% picked off, 6.4% of dropbacks sacked, 4.6 yards a carry, 42% of
 third downs made, 23.5 points and 3.6 penalties a team per 60 minutes, close to the professional game.
 
-**The look** (December 2026): players are `MK.human` rigs from `../modelkit.js` with football kit on (`buildMesh`):
-shoulder pads are the body's own rings pushed out (`torso`), the helmet is a shell whose paint, stripe and team
-badge (`LOGO`) share the kit texture with the shirt and number (`kitTex`), and the face mask, chin strap, thigh
-pads, trouser stripe and towel are `extra` parts. A player is one skinned mesh and one draw call (it was 13), about
-8,400 triangles on computers and 4,000 on phones, and looks the same every game (seeded by team and number).
+**The look** (December 2026): players are the photo-real people of [peoplekit](../site/peoplekit.md) (`buildMesh`):
+its `kit` body and ten of its heads (`FACES`, none with loose hair; `faceOf()` picks by team and number, no two alike
+in a team until the ten run out). The game shapes them for football with the kit's options: shoulder, thigh and knee
+pads (`pads`), extra arm, belly and thigh for linemen and linebackers and less for receivers and backs (`girth`),
+long tight trousers with a belt and stripe (`trousers`), sleeves arm by arm (`armSleeves`), and `helmet`, which draws
+in whatever of a head would come through the shell. The helmet's paint, stripe and team badge (`LOGO`) share the kit
+texture with the shirt and number (`kitTex`, numbers 1.16 times bigger on the real chest), and the helmet, face mask,
+chin strap, visor and towel are `extra` parts joined into his own mesh (`oneMesh`), so a player is still one draw call.
+They look the same every game. Phones and slow computers take the half-size pictures (`small`); `building()` waits up
+to 12 seconds for the files and carries on with the old `MK.human` players (from `../modelkit.js`, same kit, about
+8,400 triangles on computers and 4,000 on phones) if they are blocked or late.
 `animatePlayers()` fills in a pose from what the simulation says he is doing and eases to it: a run cycle matched to
 his speed, three-point and two-point stances before the snap, defensive backs backpedalling while facing the
 quarterback, the quarterback dropping back with both hands on the ball (`p.df` is only the way he is drawn facing;
@@ -98,10 +106,51 @@ stadium is one bowl with rounded corners swept round the field (`bowl()`, `sweep
 boards, a roof, light towers, a sky with stars and a big screen with the score (`drawJumbo`). Its fans (about 14,000
 on computers, 8,000 on phones) are `MK.crowd` with `far: true`, one draw call of little pictures that stand and wave
 when `roar()` plays; each sideline has benches and players in the colours of whoever is playing (`sideline()`).
-About 51 draw calls and 300,000 triangles on computers (it was 387 and 60,000), and 40 and 96,000 on phones.
+Over a match it averages about 65 draw calls and 155,000 triangles on computers, shadows included, and 45 and 73,000
+on phones (the code-made players were 187,000 and 113,000).
+
+**Loading** (December 2026): the menu is plain HTML and shows before the scripts are in; a small script under it fills
+in the record and the sound button and remembers a button pressed that early (`soon`), which is pressed again at the
+end of the main script. Behind it `building()` asks the browser for the shaders (`askShaders()`), waits up to 1.5 s
+for the lettering, paints the field (`paintField()`, a generator), then makes the sidelines and the 22 men in steps of
+about 10 ms (`run()`, `STAGE`), gets every shader ready one by one (`shaders()`) and draws each thing once onto a
+picture of 4 dots nobody sees (`drawOnce()`); only then does `arrive()` show the field behind the menu. The other men
+of the two teams (28 more, for kicks and other formations) are made after that in small steps by `nextRig()`, never
+while a play is live, kickoff men first (`queueRigs()`); one needed sooner is made on the spot by `getMesh()`. `nextRig()`
+works 2 ms in one picture, or 6 on a computer that draws slowly (`frameMs`); with more than that a busy computer
+stutters through the coin toss. Kick off starts at once if the field and nearly all the 22 are there. Before
+that, or with other teams, it waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()` calls
+`allNow()`, which makes the rest at once. Anything new that is drawn in a game should be in the scene when
+`drawOnce()` runs, or its first showing is a hitch. Every wait for the graphics chip has a limit of about a second, so
+one that never answers can't keep a player out.
+
+**What is kept**: field, sidelines, men and kits stay for the next game; those of teams no longer playing are thrown
+away (`freeRigs()`, `layField()`). `send()` gives a kit or the field to the graphics chip and empties its canvas (they
+were 130 MB, held twice), so nothing may draw on that canvas later: paint a new one, as `repaint()` does when the
+lettering comes late or the browser loses its graphics. Only the game's own kits and field go premultiplied (`solid`),
+never a look's: some of those glow where the picture is see-through and would come out dark. The Locker has its own
+renderer, so it asks `kitTex()` for a copy that keeps its canvas (`fine`, a name ending in `+`), and paints its own
+field with `drawField()`.
+
+**Sizes**: `lighten()` runs after the camera moves (on phones too), tells each photo-real player how tall he is on
+screen (`size(px)`, one of peoplekit's three levels) and, on computers, leaves out the shadow of anyone who is out of
+the picture together with his shadow.
+
+**Second bodies** (only the old `MK.human` fallback players): `slim()` (computers only) gives every body two more lists of triangles over the same points: a
+coarse one for anyone under `SMALL` drawn pixels tall, and one for every shadow. They are made once the field is up
+(`toSlim`, `nextRig()`); until then a man is drawn in full. Three things must stay as they are, because each showed
+when it was wrong: the thin parts lying on the body (belt, cuffs, socks) and the head keep every triangle, the coarse
+leg stops at the top of its sock, and the helmet's lining is in the shadow list (a shadow is drawn from the far side
+of a shape, and an open shell has none). `lighten()` picks who gets which.
+
+**Drawing order**: the field, the ground around it and the sky are drawn last (`renderOrder` 1 to 3), only where
+nothing covers them. A paused game is drawn twice and then not at all; whatever changes the picture while it is paused
+has to call `stir()` (clicks, keys, a resize and new looks do). `G.simT` counts the seconds played, for the speed
+check only.
 
 **Saved in this browser only**: `blitzline:save`
-(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). **Stats** (stats.js):
+(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). A part that can't be read goes
+back to how a new player has it as the game opens, and the rest stays. **Stats** (stats.js):
 `add('wins')` and `max('beat', 1 to 3)` for a win, `add('tds')` for each of your touchdowns.
 
 **On touch screens** (`body.touch`): a stick at the bottom left and buttons at the bottom right that change with the
@@ -123,3 +172,12 @@ stands in front of the scorer drawn a step aside; after a win your team celebrat
 three seconds before the results card (a tap or key skips it). `window.__lockers.blitzline` puts looks on in tests.
 A test hook (`window.__bl`) exists only when `navigator.webdriver` is set; `?shot=title|pass|run|call` on localhost
 sets up scenes for pictures.
+
+**Phones held sideways (December 2026):** the hint bar sits at the bottom edge between the stick and the buttons (it used
+to lie across the receivers), and the final screen keeps Play again and Menu stuck to the bottom while the stats scroll.
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of Game setup. A new message, play name or official's call needs its line there. Lines the game puts
+together from pieces (the down and distance, the hint bar, the call before the snap, the clock) go through `WORDS` in `index.html`,
+which looks the pieces up in `es.js`. Shotgun, Singleback, I-Form, team names and the signs painted in the stadium stay in English. The
+coach's pick label sits on the play's drawing, so keep it to one line. The controller's button list has its own words at the end of `es.js`.

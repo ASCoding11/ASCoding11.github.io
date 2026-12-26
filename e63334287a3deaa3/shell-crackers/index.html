@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -42,6 +43,13 @@ body{user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
+
+#app:not(.on) #view{visibility:hidden}   /* (until there is a first picture: the page's sky shows) */
+#loading{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#9fd8ff}
+#loading div{width:min(320px,70vw);text-align:center}
+#loading p{margin:0 0 14px;font-family:var(--f-d);font-size:26px;color:var(--shell);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#loading i{display:block;height:18px;border:3px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden}
+#loading b{display:block;height:100%;width:0;background:var(--yolk)}
 
 /* ---------- menus ---------- */
 .overlay{position:absolute;inset:0;overflow:auto;padding:max(22px,env(safe-area-inset-top)) 18px 28px}
@@ -98,6 +106,7 @@ summary::before{content:'＋ ';color:var(--yolk-2)}
 details[open] summary::before{content:'－ '}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
 .keys div{display:flex;gap:8px;align-items:baseline}
+.keys.tOnly,body.touch .keys.kOnly{display:none} body.touch .keys.tOnly{display:grid}
 .keys dt{font-weight:900;min-width:70px;font-size:12px;background:var(--ink);color:var(--cream);border-radius:6px;padding:1px 6px;text-align:center}
 .keys dd{margin:0;font-weight:700}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px}
@@ -257,6 +266,7 @@ details[open] summary::before{content:'－ '}
 body.touch #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(43,26,16,.28);border:3px solid rgba(255,253,248,.75);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,248,232,.88);color:var(--ink);font:400 14px var(--f-d);letter-spacing:.02em;box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{background:var(--yolk);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
@@ -276,6 +286,12 @@ body.touch #ammo{right:calc(12px + env(safe-area-inset-right,0px));bottom:auto;t
 body.touch #hpbar{width:100px}
 body.touch #top{transform:translateX(-50%) scale(.72);transform-origin:center top}
 body.touch #feed{top:calc(96px + env(safe-area-inset-top,0px))}
+body.touch #board{z-index:1}   /* over the touch buttons while it's held up */
+body.touch #room::placeholder{font-size:.84em}
+@media (orientation:landscape){body.touch #feed{top:calc(66px + env(safe-area-inset-top,0px));right:calc(144px + env(safe-area-inset-right,0px))}body.touch #netline{top:calc(56px + env(safe-area-inset-top,0px))}}   /* left of Reload and Bomb */
+@media (orientation:landscape) and (max-width:700px){body.touch #hpbar{width:44px}body.touch #hpw{gap:6px}body.touch #top{margin-left:8px}body.touch #feed div:nth-child(n+4){display:none}}
+@media (max-height:480px){#board{padding:8px 16px}#board h3{font-size:16px;margin:0 0 2px}#board .standings th,#board .standings td{padding-top:3px;padding-bottom:3px}}
+@media (max-height:480px){#end{padding-bottom:0}#end .row{position:sticky;bottom:0;z-index:1;background:var(--cream);margin:10px -22px 0!important;padding:8px 22px 12px;border-radius:0 0 18px 18px}#end .msg:empty{display:none}}
 body.touch #dead{top:auto;bottom:calc(190px + env(safe-area-inset-bottom,0px));min-width:0}
 body.touch #lockHint{display:none}
 /* Rebinding keys is for keyboards: the touch layout leaves those buttons out. */
@@ -320,6 +336,7 @@ body.touch #hud.training #banner{top:calc(114px + env(safe-area-inset-top,0px))}
 .ksp{display:flex;gap:4px;margin-left:2px}
 .ksp i{font-style:normal;width:20px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink);background:rgba(255,248,232,.35);border:2px solid var(--ink);border-radius:50%/60% 60% 40% 40%}
 .ksp i.on{background:var(--yolk)}
+.kc,.ksp i{text-shadow:none}   /* dark letters: the HUD's dark outline made them a smudge */
 #ksH{display:flex;flex-wrap:wrap;gap:5px;max-width:260px}
 .kc{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;box-shadow:0 3px 0 var(--ink)}
 .kc kbd{font:inherit;font-size:11px;background:var(--ink);color:var(--cream);border-radius:999px;padding:1px 7px}
@@ -364,9 +381,10 @@ body.touch #ksH{max-width:210px}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail{display:flex}
 }
+@media (pointer:coarse){.sel{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .prefix{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="shell-crackers" defer></script>
-<script src="/e63334287a3deaa3/cosmetics.js" defer></script> <!-- switched off (see README): kit.js is only fetched when something needs it -->
 <script src="/e63334287a3deaa3/gamechat.js" data-key="Enter" defer></script>
 <script src="/adrefresh.js" defer></script>
 </head>
@@ -441,7 +459,7 @@ body.touch #ksH{max-width:210px}
       <button class="tb" id="tMelee" type="button">BONK</button>
       <button class="tb" id="tKs" type="button" hidden data-noi18n>REWARD</button>
       <button class="tb" id="tPause" type="button" aria-label="Pause">❚❚</button>
-      <button class="tb" id="tBoard" type="button" aria-label="Scoreboard">TAB</button>
+      <button class="tb" id="tBoard" type="button" aria-label="Scoreboard"><svg width="20" height="18" viewBox="0 0 11 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v10H4zM0 4h3v6H0zM8 6h3v4H8z"/></svg></button>
       <div id="tTrain">
         <button class="tb" id="tG1" type="button" data-g="1">BEATER</button>
         <button class="tb" id="tG2" type="button" data-g="2">SKILLET</button>
@@ -494,7 +512,14 @@ body.touch #ksH{max-width:210px}
         </div>
         <details>
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>Left thumb</dt><dd>Move</dd></div><div><dt>Right thumb</dt><dd>Look</dd></div>
+            <div><dt>FIRE</dt><dd>Shoot</dd></div><div><dt>AIM</dt><dd>Aim / scope</dd></div>
+            <div><dt>SWAP</dt><dd>Main gun · pistol</dd></div><div><dt>BOMB</dt><dd>Throw a yolk bomb</dd></div>
+            <div><dt>BONK</dt><dd>Melee whack</dd></div><div><dt>RELOAD</dt><dd>Reload</dd></div>
+            <div><dt><svg width="13" height="12" viewBox="0 0 11 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v10H4zM0 4h3v6H0zM8 6h3v4H8z"/></svg></dt><dd>Scoreboard</dd></div><div><dt>JUMP</dt><dd>Jump</dd></div>
+          </dl>
+          <dl class="keys kOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>
             <div><dt data-kb="fire" data-kb-short data-kb-case="upper">L-CLICK</dt><dd>Shoot</dd></div>
@@ -508,11 +533,12 @@ body.touch #ksH{max-width:210px}
             <div><dt>ESC</dt><dd>Pause, loadout, invite</dd></div>
             <div><dt>1–5</dt><dd>Pick a weapon while cracked</dd></div>
           </dl>
+          <div data-pad-list hidden></div>
           <button class="btn alt" id="keysMenu" type="button" style="margin-top:10px;font-size:18px">Change keys</button>
         </details>
         <details>
           <summary>Settings</summary>
-          <label class="setting"><span>Mouse speed</span><input type="range" id="sens" min="0.2" max="3" step="0.05"><output id="sensOut"></output></label>
+          <label class="setting"><span id="sensLbl">Mouse speed</span><input type="range" id="sens" min="0.2" max="3" step="0.05"><output id="sensOut"></output></label>
           <label class="setting"><span>Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"><output id="volOut"></output></label>
           <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
           <div class="setting"><span>Graphics</span><div class="seg" id="gfxSeg" role="group" aria-label="Graphics quality"><button type="button" data-q="high">Pretty</button><button type="button" data-q="fast">Fast</button></div></div>
@@ -553,9 +579,12 @@ body.touch #ksH{max-width:210px}
         <button class="btn red" id="leave" type="button">Leave match</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <div data-lang-toggle style="margin-top:10px"></div>
     </div>
   </section>
+
+  <section id="loading" role="status" hidden><div><p>Setting out the map…</p><i><b id="loadBar"></b></i></div></section>
 
   <section id="end" class="overlay center" hidden>
     <div class="card mini">
@@ -582,6 +611,7 @@ body.touch #ksH{max-width:210px}
 <script src="models.js"></script>
 <script src="props.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -704,6 +734,7 @@ let gmode=store.get('gmode','ffa')==='ctf'?'ctf':'ffa';   // the mode the menu's
 const view=$('view');
 const renderer=new THREE.WebGLRenderer({canvas:view,antialias:true,powerPreference:'high-performance'});
 renderer.autoClear=false;
+renderer.debug.checkShaderErrors=/^(localhost$|127\.)/.test(location.hostname);   // asking about each shader makes a phone wait for it; only needed while working on the game
 renderer.shadowMap.enabled=gfx==='high';
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const maxAniso=renderer.capabilities.getMaxAnisotropy();
@@ -840,13 +871,14 @@ function texFloor(){return canvasTex(128,128,(g,w,h)=>{g.fillStyle='#f0f0f0';g.f
 function texAwning(){return canvasTex(64,64,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#ffffff':'#e8e8e8';g.fillRect(i*8,0,8,h)}})}
 function texWater(){return canvasTex(64,64,(g,w,h)=>{g.fillStyle='#e8f4ff';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;for(let i=0;i<6;i++){g.beginPath();g.moveTo(0,i*11+5);g.bezierCurveTo(20,i*11,40,i*11+10,64,i*11+5);g.stroke()}})}
 const VT={};
-function vtex(){
-  if(VT.ready)return VT;
+function vtex(){if(!VT.ready)for(const _ of vtexMake());return VT}
+function* vtexMake(){   // (one at a time: see mapWork)
   for(const t of [crateTex,hayTex]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true}
-  Object.assign(VT,{ready:1,grass:grassTex(['#5fa043','#6cae4d','#549238','#78b95a']),dirt:texDirt(),grassSide:texGrassSide(),plank:plankTex,brick:texBrick(),concrete:texConcrete(),
-    stone:stoneTex,roof:texRoof(),metal:corrTex,crate:crateTex,hay:hayTex,leaves:hedgeTex,asphalt:texAsphalt(),sidewalk:texSidewalk(),tile:wallTileTex,grate:texGrate(),
-    hazard:texHazard(),carpet:texCarpet(),floor:texFloor(),awning:texAwning(),water:texWater(),plain:plainTex});
-  return VT;
+  const T={grass:()=>grassTex(['#5fa043','#6cae4d','#549238','#78b95a']),dirt:texDirt,grassSide:texGrassSide,plank:plankTex,brick:texBrick,concrete:texConcrete,
+    stone:stoneTex,roof:texRoof,metal:corrTex,crate:crateTex,hay:hayTex,leaves:hedgeTex,asphalt:texAsphalt,sidewalk:texSidewalk,tile:wallTileTex,grate:texGrate,
+    hazard:texHazard,carpet:texCarpet,floor:texFloor,awning:texAwning,water:texWater,plain:plainTex};
+  for(const k in T)if(!VT[k]){if(typeof T[k]==='function'){VT[k]=T[k]();yield}else VT[k]=T[k]}
+  VT.ready=1;
 }
 // tex: texture key, c: tint, s: [metres per repeat across, metres per repeat up], top/side: other materials for those faces
 const MATV=[];
@@ -909,18 +941,32 @@ function voxMaterial(key){
 }
 // Pretty: big flat faces (a field of grass, a yard of concrete) are one long quad each, so they came out one even colour
 // from edge to edge. The blocks' shader darkens and lightens them a little in soft patches a few metres across, worked out
-// from where each pixel is in the world (no texture, no extra draw); walls get it too (height shifts the pattern), so
-// nothing looks repeated. Fast compiles the shader without it (the patch and its cache key follow gfx; applyGfx recompiles).
+// from where each pixel is in the world (no extra draw); walls get it too (height shifts the pattern), so nothing looks repeated.
+// The patches are worked out once into a small texture that covers a whole map (patchTex): done for every pixel of every picture,
+// they were a third of the shader. Fast compiles the shader without it (the patch and its cache key follow gfx; applyGfx recompiles).
+const PATCH_M=90;   // metres of pattern in the texture: a map is 72 across, and height moves the pattern along
+const patchU={value:null};
+function patchTex(){
+  if(patchU.value)return;
+  const n=256,d=new Uint8Array(n*n),F=Math.fround,L=40,H=new Float32Array(L*L),f=v=>v*v*(3-2*v);
+  for(let j=0;j<L;j++)for(let i=0;i<L;i++){const v=F(F(Math.sin(F(F(i*F(127.1))+F(j*F(311.7)))))*F(43758.5453));H[j*L+i]=v-Math.floor(v)}
+  const at=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=f(x-i),b=f(y-j),k=j*L+i;return lerp(lerp(H[k],H[k+1],a),lerp(H[k+L],H[k+L+1],a),b)};
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=(i+.5)/n*PATCH_M,y=(j+.5)/n*PATCH_M;d[j*n+i]=Math.round(255*(at(x*.09,y*.09)*.6+at(x*.33+7.3,y*.33+7.3)*.4))}
+  const t=patchU.value=new THREE.DataTexture(d,n,n,THREE.RedFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+}
+// A side turned away from the sun gets none of its light, so its shadow needn't be looked up: the same picture for less work.
+const SUN_LOOK='( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap',
+  sunSide=THREE.ShaderChunk.lights_fragment_begin.replace(SUN_LOOK,SUN_LOOK.replace(' )',' && dot( geometryNormal, directLight.direction ) > 0.0 )'));
 function blockTint(m,grid){
   m.onBeforeCompile=sh=>{
+    sh.uniforms.scPatch=patchU;   // (on Fast too: three.js keeps Fast's list of values when it goes back to a shader it still has)
     if(gfx!=='high')return;
+    patchTex();
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vScW;')
       .replace('#include <common>','#include <common>\nvarying float vScUp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvScW=(modelMatrix*vec4(transformed,1.0)).xyz;vScUp=objectNormal.y;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vScW;varying float vScUp;\n'+
-      'float scH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
-      'float scN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(scH(i),scH(i+vec2(1.0,0.0)),f.x),mix(scH(i+vec2(0.0,1.0)),scH(i+1.0),f.x),f.y);}')
-      .replace('#include <color_fragment>','#include <color_fragment>\n'+
-      '{vec2 q=vScW.xz+vScW.y*vec2(.7,.4);float n=scN(q*.09)*.6+scN(q*.33+7.3)*.4;'+
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vScW;varying float vScUp;uniform sampler2D scPatch;')
+      .replace('#include <lights_fragment_begin>',sunSide).replace('#include <color_fragment>','#include <color_fragment>\n'+
+      '{vec2 q=vScW.xz+vScW.y*vec2(.7,.4);float n=texture2D(scPatch,q/'+PATCH_M+'.0).r;'+
       'diffuseColor.rgb*=1.0+(n-.5)*.3;'+
       (grid?'float ck=mod(floor(vScW.x)+floor(vScW.z),2.0);vec2 fw=fwidth(vScW.xz);diffuseColor.rgb*=1.0+(ck-.5)*.07*(1.0-smoothstep(.2,.5,max(fw.x,fw.y)))*step(.98,vScUp);':'')+'}');
   };
@@ -929,45 +975,59 @@ function blockTint(m,grid){
 // props.js: what the blocks are drawn with on Pretty (trees, crates, cars, window frames ...). Its shapes go into the same lists as
 // the blocks' faces, so they add triangles but no draw calls. On Fast the maps are plain blocks.
 let coverAt=()=>0;
-const PROPS=window.SCProps(THREE,window.CFShapes(THREE),{W,HY,G,M_,MATV,vget,vIdx,covered:(x,y,z)=>coverAt(x,y,z)>0,small:()=>mapSm,mapPebble:()=>mapIdx===4?0xc79a6b:0xb3aca2});
+const PROPS=window.SCProps(THREE,window.CFShapes(THREE),{W,HY,G,M_,MATV,vget,vIdx,vox,list:()=>faceList(),covered:(x,y,z)=>coverAt(x,y,z)>0,small:()=>mapSm,mapPebble:()=>mapIdx===4?0xc79a6b:0xb3aca2});
+// The points and triangles gathered for one texture, in arrays that double as they fill (a map is about 150,000 points).
+function faceList(){
+  const L={nv:0,ni:0,p:new Float32Array(6144),n:new Float32Array(6144),uv:new Float32Array(4096),c:new Float32Array(6144),ix:new Uint32Array(6144),
+    room(v,i){let k=L.p.length/3;if(L.nv+v>k){while(L.nv+v>k)k*=2;for(const [q,m] of [['p',3],['n',3],['uv',2],['c',3]]){const a=new Float32Array(k*m);a.set(L[q]);L[q]=a}}
+      k=L.ix.length;if(L.ni+i>k){while(L.ni+i>k)k*=2;const a=new Uint32Array(k);a.set(L.ix);L.ix=a}}};
+  return L;
+}
+// Which blocks darken a corner next to them, which darken a shape standing by them, and which stop the light from above.
+const OCC=new Uint8Array(256).fill(1),NEARBY=new Uint8Array(256).fill(1),ROOFS=new Uint8Array(256).fill(1);
+for(const m of [0,255,M_.WATER,M_.BARRIER,M_.LAMP])OCC[m]=NEARBY[m]=0;NEARBY[M_.LEAVES]=0;for(const m of [0,M_.WATER,M_.BARRIER])ROOFS[m]=0;
 let meshedAo=null;
-function meshWorld(group){
-  meshedAo=gfx==='high';
-  const topSolid=new Int16Array(W*W).fill(-1);
-  for(let z=0;z<W;z++)for(let x=0;x<W;x++)for(let y=HY-1;y>=0;y--){const b=vox[vIdx(x,y,z)];if(b!==0&&b!==M_.WATER&&b!==M_.BARRIER&&!(meshedAo&&b===M_.LEAVES)){topSolid[z*W+x]=y;break}}   // (on Pretty a tree's real shadow does the darkening)
+// Makes the meshes of the map as it stands, a few milliseconds at a time: it stops at every yield, so a phone can build a map
+// while it shows the menu. The meshes are handed back in `made`, to be shown when they are all there.
+function* meshBlocks(made){
+  const hi=meshedAo=gfx==='high',WW=W*W;
+  const topSolid=new Int16Array(WW).fill(-1);
+  for(let k=0;k<WW;k++)for(let y=HY-1;y>=0;y--){const b=vox[y*WW+k];if(ROOFS[b]&&!(hi&&b===M_.LEAVES)){topSolid[k]=y;break}}   // (on Pretty a tree's real shadow does the darkening)
   const cover=(x,y,z)=>{if(x<0||z<0||x>=W||z>=W)return 0;const t=topSolid[z*W+x];return y<t?(y<G-1?2:1):0};
-  coverAt=cover;const hid=gfx==='high'?PROPS.hid:null;if(hid)PROPS.plan();
-  const out={};const dims=[W,HY,W],sc=[VX,VY,VX],pos=[0,0,0],q=[0,0,0],tmp=new THREE.Color();
+  coverAt=cover;const hid=hi?PROPS.hid:null;if(hid){yield;yield* PROPS.plan()}
+  const out={},dims=[W,HY,W],sc=[VX,VY,VX],by=[1,WW,W],tmp=new THREE.Color();   // by: how far apart two neighbours along x, y and z are in vox
   const shade=[[.8,.8],[1,.55],[.9,.9]];// [axis][sign>0?0:1]
   // Soft shading in corners: each corner of a face is darkened by how many of the three blocks around it (on the open
   // side) are solid, 0 to 3. It is worked out once when the map is built and stored in the vertex colours, so it costs
   // nothing per frame. Faces only merge when their four corners match, so the map has more triangles with it on (Pretty).
-  const AO=[1,.7,.52,.38],occ=(x,y,z)=>{const m=vget(x,y,z);return m!==0&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER&&m!==M_.LAMP?1:0};
-  const aoOn=gfx==='high',ap=[0,0,0];
-  const aoAt=(ax,u,v,su,sv)=>{ap[u]+=su;const a=occ(ap[0],ap[1],ap[2]);ap[v]+=sv;const c=occ(ap[0],ap[1],ap[2]);ap[u]-=su;const b=occ(ap[0],ap[1],ap[2]);ap[v]-=sv;return a&&b?3:a+b+c};
+  const AO=[1,.7,.52,.38],ap=[0,0,0],occ=()=>OCC[vget(ap[0],ap[1],ap[2])];
+  const aoAt=(u,v,su,sv)=>{ap[u]+=su;const a=occ();ap[v]+=sv;const c=occ();ap[u]-=su;const b=occ();ap[v]-=sv;return a&&b?3:a+b+c};
+  const P=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
   const emit=(ax,sg,d,i,j,w,h,fk,u,v)=>{
-    const f=(fk>>2)&255,cv=fk&3,ao=fk>>10,D=MATV[f]||MATV[M_.CONCRETE],key=D.tex,o=out[key]||(out[key]={p:[],n:[],uv:[],c:[],ix:[]});
-    const base=o.p.length/3,plane=(sg>0?d+1:d)*sc[ax];
-    const corner=(a,b)=>{const P=[0,0,0];P[ax]=plane;P[u]=a*sc[u];P[v]=b*sc[v];return P};
-    let cs=[corner(i,j),corner(i+w,j),corner(i+w,j+h),corner(i,j+h)],as=[ao&3,(ao>>2)&3,(ao>>4)&3,(ao>>6)&3];if(sg<0){cs=[cs[0],cs[3],cs[2],cs[1]];as=[as[0],as[3],as[2],as[1]]}
-    const lit=shade[ax][sg>0?0:1]*(cv===2?.5:cv===1?.66:1);
-    for(let ci=0;ci<4;ci++){const P=cs[ci];tmp.setHex(D.c).multiplyScalar(lit*AO[as[ci]]);o.p.push(P[0],P[1],P[2]);const N=[0,0,0];N[ax]=sg;o.n.push(N[0],N[1],N[2]);
-      let U,V;if(ax===1){U=P[0]/D.s[0];V=P[2]/D.s[0]}else if(ax===0){U=P[2]/D.s[0];V=P[1]/D.s[1]}else{U=P[0]/D.s[0];V=P[1]/D.s[1]}
-      o.uv.push(U,V);o.c.push(tmp.r,tmp.g,tmp.b)}
+    const f=(fk>>2)&255,cv=fk&3,ao=fk>>10,D=MATV[f]||MATV[M_.CONCRETE],key=D.tex,o=out[key]||(out[key]=faceList());o.room(4,6);
+    const base=o.nv,plane=(sg>0?d+1:d)*sc[ax],lit=shade[ax][sg>0?0:1]*(cv===2?.5:cv===1?.66:1),as=[ao&3,(ao>>2)&3,(ao>>4)&3,(ao>>6)&3];
+    for(let k=0;k<4;k++){const q=P[k];q[ax]=plane;q[u]=(k===1||k===2?i+w:i)*sc[u];q[v]=(k>1?j+h:j)*sc[v]}
+    let a0=0,a1=0;for(let ci=0;ci<4;ci++){const c=sg<0&&ci&1?4-ci:ci,q=P[c],k=base+ci,k3=k*3;tmp.setHex(D.c).multiplyScalar(lit*AO[as[c]]);if(ci&1)a1+=as[c];else a0+=as[c];   // (the underside of a pair goes round the other way)
+      o.p[k3]=q[0];o.p[k3+1]=q[1];o.p[k3+2]=q[2];o.n[k3+ax]=sg;
+      if(ax===1){o.uv[k*2]=q[0]/D.s[0];o.uv[k*2+1]=q[2]/D.s[0]}else{o.uv[k*2]=q[ax===0?2:0]/D.s[0];o.uv[k*2+1]=q[1]/D.s[1]}
+      o.c[k3]=tmp.r;o.c[k3+1]=tmp.g;o.c[k3+2]=tmp.b}
     // split the quad along the diagonal that keeps the shading even
-    if(as[0]+as[2]>as[1]+as[3])o.ix.push(base,base+1,base+3,base+1,base+2,base+3);else o.ix.push(base,base+1,base+2,base,base+2,base+3);
+    const I=o.ix,t=o.ni;I[t]=base;I[t+1]=base+1;if(a0>a1){I[t+2]=base+3;I[t+3]=base+1}else{I[t+2]=base+2;I[t+3]=base}I[t+4]=base+2;I[t+5]=base+3;o.nv+=4;o.ni+=6;
   };
   for(let ax=0;ax<3;ax++){const u=(ax+1)%3,v=(ax+2)%3,du=dims[u],dv=dims[v],mask=new Int32Array(du*dv);
-    for(const sg of [1,-1]){q[0]=q[1]=q[2]=0;q[ax]=sg;
+    for(const sg of [1,-1]){const step=sg*by[ax];
       for(let d=0;d<dims[ax];d++){
-        let n=0;
-        for(let j=0;j<dv;j++)for(let i=0;i<du;i++){pos[ax]=d;pos[u]=i;pos[v]=j;
-          const m=vget(pos[0],pos[1],pos[2]);let f=0;
-          if(m&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER&&!(hid&&hid[vIdx(pos[0],pos[1],pos[2])])){const nx=pos[0]+q[0],ny=pos[1]+q[1],nz=pos[2]+q[2],nm=vget(nx,ny,nz);if(nm===0||nm===M_.WATER||nm===M_.BARRIER||hid&&nm!==255&&hid[vIdx(nx,ny,nz)]){const lamp=MATV[m]&&MATV[m].tex==='lamp';f=(faceMat(m,ax,sg)<<2)|(lamp?0:cover(nx,ny,nz));
-              if(aoOn&&!lamp){ap[0]=nx;ap[1]=ny;ap[2]=nz;f|=(aoAt(ax,u,v,-1,-1)|aoAt(ax,u,v,1,-1)<<2|aoAt(ax,u,v,1,1)<<4|aoAt(ax,u,v,-1,1)<<6)<<10}}}
-          else if(m===M_.WATER&&ax===1&&sg>0&&vget(pos[0],pos[1]+1,pos[2])===0)f=M_.WATER<<2;
+        const edge=sg>0?d===dims[ax]-1:d===0,past=ax===1&&sg>0?0:255;   // (past the edge of the map: open sky above, solid everywhere else)
+        let any=0;yield;
+        for(let j=0,n=0;j<dv;j++)for(let i=0,at=d*by[ax]+j*by[v];i<du;i++,at+=by[u]){
+          const m=vox[at];let f=0;if(m!==0){
+          if(m!==M_.WATER&&m!==M_.BARRIER&&!(hid&&hid[at])){const nm=edge?past:vox[at+step];
+            if(nm===0||nm===M_.WATER||nm===M_.BARRIER||hid&&nm!==255&&hid[at+step]){const lamp=MATV[m]&&MATV[m].tex==='lamp';ap[ax]=d+sg;ap[u]=i;ap[v]=j;f=(faceMat(m,ax,sg)<<2)|(lamp?0:cover(ap[0],ap[1],ap[2]));
+              if(hi&&!lamp)f|=(aoAt(u,v,-1,-1)|aoAt(u,v,1,-1)<<2|aoAt(u,v,1,1)<<4|aoAt(u,v,-1,1)<<6)<<10}}
+          else if(m===M_.WATER&&ax===1&&sg>0&&(edge||vox[at+step]===0))f=M_.WATER<<2;
+          if(f)any=1}
           mask[n++]=f}
-        for(let j=0;j<dv;j++)for(let i=0;i<du;){const f=mask[j*du+i];if(!f){i++;continue}
+        if(any)for(let j=0;j<dv;j++)for(let i=0;i<du;){const f=mask[j*du+i];if(!f){i++;continue}
           let w=1;while(i+w<du&&mask[j*du+i+w]===f)w++;
           let h=1;grow:while(j+h<dv){for(let k=0;k<w;k++)if(mask[(j+h)*du+i+k]!==f)break grow;h++}
           emit(ax,sg,d,i,j,w,h,f,u,v);
@@ -975,14 +1035,42 @@ function meshWorld(group){
           i+=w}
       }}}
   if(hid){   // how light a point on a shape is: the same rules as a block's face, worked out at the point (which way it faces, a roof over it, what stands close by)
-    const at=(x,y,z)=>{const i=Math.floor(x/VX),j=Math.floor(y/VY),k=Math.floor(z/VX),m=vget(i,j,k);return m!==0&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER&&m!==M_.LAMP&&m!==M_.LEAVES?1:0},NEAR=[1,.88,.74,.62,.52];
-    PROPS.draw(out,(x,y,z,nx,ny,nz)=>{const cv=cover(Math.floor(x+nx*.3),Math.floor((y+ny*.2+.02)/VY),Math.floor(z+nz*.3)),l=Math.hypot(nx,nz)||1,X=x+nx*.3,Y=y+ny*.3,Z=z+nz*.3;let a;
+    const at=(x,y,z)=>{const i=Math.floor(x/VX),j=Math.floor(y/VY),k=Math.floor(z/VX);return i<0||k<0||j<0||i>=W||k>=W||j>=HY?0:NEARBY[vox[(j*W+k)*W+i]]},NEAR=[1,.88,.74,.62,.52];
+    yield* PROPS.draw(out,(x,y,z,nx,ny,nz)=>{const cv=cover(Math.floor(x+nx*.3),Math.floor((y+ny*.2+.02)/VY),Math.floor(z+nz*.3)),l=Math.hypot(nx,nz)||1,X=x+nx*.3,Y=y+ny*.3,Z=z+nz*.3;let a;
       if(Math.abs(ny)>.7)a=at(X+.42,Y,Z)+at(X-.42,Y,Z)+at(X,Y,Z+.42)+at(X,Y,Z-.42);else a=at(X,Y-.36,Z)+at(X,Y+.36,Z)+at(X-nz/l*.42,Y,Z+nx/l*.42)+at(X+nz/l*.42,Y,Z-nx/l*.42);
       return(nx*nx*.8+ny*ny*(ny>0?1:.55)+nz*nz*.9)*(cv===2?.5:cv===1?.66:1)*NEAR[a]})}
-  for(const key in out){const o=out[key];const g=new THREE.BufferGeometry();
-    g.setAttribute('position',new THREE.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(o.n,3));
-    g.setAttribute('uv',new THREE.Float32BufferAttribute(o.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(o.c,3));g.setIndex(o.ix);
-    const mesh=new THREE.Mesh(g,voxMaterial(key));mesh.castShadow=key!=='lamp'&&key!=='water'&&key!=='low';mesh.receiveShadow=key!=='lamp';group.add(mesh)}
+  if(!VT.ready)yield* vtexMake();
+  for(const key in out){yield;const o=out[key],n=o.nv,g=new THREE.BufferGeometry(),put=(k,q,m)=>g.setAttribute(k,new THREE.BufferAttribute(q.slice(0,n*m),m));out[key]=null;
+    put('position',o.p,3);put('normal',o.n,3);put('uv',o.uv,2);put('color',o.c,3);const st=byStrip(o);g.setIndex(new THREE.BufferAttribute(st.ix,1));
+    const mesh=new THREE.Mesh(g,voxMaterial(key));mesh.userData={strips:st,casts:key!=='lamp'&&key!=='water'&&key!=='low'};st.ix=null;g.setDrawRange(0,st.all);mesh.castShadow=mesh.userData.casts;mesh.receiveShadow=key!=='lamp';mesh.matrixAutoUpdate=false;made.push(mesh)}
+}
+// Pretty and Fast have different blocks: after a switch the other ones are made a little at a time, and these stay until they are done.
+function* otherLook(){if(meshedAo===(gfx==='high'))return;const made=[];yield* meshBlocks(made);disposeGroup(mapGroup);mapGroup.add(...made);Shade.fresh=false}
+// A map is a dozen big meshes, so whatever way you looked nearly all of it went to be drawn. Each mesh's triangles are therefore put in
+// order twice over: by the strip of the map they lie in going across (x), then again going along (z). The strips in view are always
+// next to each other, so one run of the list covers them: still one draw for each mesh, with about half the triangles left out.
+// A list is: the long ones (over more than two strips), strip 0, 1 ... , and the long ones again, so a run may start or end anywhere.
+const STRIP=6,STRIPS=W/STRIP;
+function byStrip(L){
+  const n=L.ni/3,P=L.p,I=L.ix,parts=[],runs=[],home=new Uint8Array(n);let total=0;
+  for(const ax of [0,2]){
+    const at=new Int32Array(STRIPS+3);   // at[k+1]: triangles in strip k; at[0]: the long ones
+    for(let t=0;t<n;t++){const a=P[I[t*3]*3+ax],b=P[I[t*3+1]*3+ax],c=P[I[t*3+2]*3+ax],lo=clamp(Math.floor(Math.min(a,b,c)/STRIP),0,STRIPS-1),hi=clamp(Math.floor(Math.max(a,b,c)/STRIP),0,STRIPS-1);at[(home[t]=hi-lo>1?0:lo+1)]++}
+    const from=[],long=at[0],o=new Uint32Array((n+long)*3);let k=0;for(let i=0;i<=STRIPS;i++){from.push(k);k+=at[i]}from.push(k);
+    const next=from.slice();for(let t=0;t<n;t++){const h=home[t],q=next[h]++;for(let e=0;e<3;e++){o[q*3+e]=I[t*3+e];if(!h)o[(n+q)*3+e]=I[t*3+e]}}
+    parts.push(o);runs.push({start:total,from:from.map(v=>v*3),end:o.length});total+=o.length}
+  const ix=L.nv>65535?new Uint32Array(total):new Uint16Array(total);ix.set(parts[0]);ix.set(parts[1],parts[0].length);
+  return {ix,runs,all:L.ni};
+}
+const _fr=new THREE.Frustum(),_fm=new THREE.Matrix4(),_fb=new THREE.Box3();
+function cullStrips(){
+  const see=[];camera.updateMatrixWorld();_fr.setFromProjectionMatrix(_fm.multiplyMatrices(camera.projectionMatrix,_fm.copy(camera.matrixWorld).invert()));
+  for(const ax of ['x','z']){let lo=-1,hi=-1;for(let i=0;i<STRIPS;i++){_fb.min.set(-2,-2,-2);_fb.max.set(SPAN+2,HY*VY+2,SPAN+2);if(i)_fb.min[ax]=i*STRIP-.01;if(i<STRIPS-1)_fb.max[ax]=(i+1)*STRIP+.01;if(_fr.intersectsBox(_fb)){if(lo<0)lo=i;hi=i}}see.push([lo,hi])}
+  for(const m of mapGroup.children){const S=m.userData.strips;if(!S)continue;let best=-1,at=0;
+    for(let a=0;a<2;a++){const [lo,hi]=see[a],R=S.runs[a];if(lo<0){best=0;break}
+      const left=R.from[hi+2],right=R.end-R.from[Math.max(lo-1,0)+1];   // from the start to the last strip in view, or from the first one to the end (a triangle may reach one strip further than its own)
+      if(best<0||left<best){best=left;at=R.start}if(right<best){best=right;at=R.start+R.end-right}}
+    m.visible=best>0;m.geometry.setDrawRange(at,best)}
 }
 
 // ---------- terrain queries ----------
@@ -1609,14 +1697,27 @@ const _mo=new THREE.Object3D();
 function partM(x,y,z,sx,sy,sz,rx,ry,rz){_mo.position.set(x,y,z);_mo.scale.set(sx,sy,sz);_mo.rotation.set(rx||0,ry||0,rz||0);_mo.updateMatrix();return _mo.matrix.clone()}
 
 let spawns=[],perches=[];
-function buildMap(idx,sm){
-  mapIdx=idx;const M=idx===RANGE_IDX?RANGE_MAP:MAPS[idx];mapCtf=ctfOn&&!!M.ctf;mapSm=sm&&M.small&&!mapCtf?1:0;   // capture the flag always plays the whole map
+// Building a map is a second or two of work on a phone, so it is done in pieces (mapWork stops at every yield). Behind the menu each
+// frame does a few milliseconds of it (buildSome); Practice, Training and Play again do the rest behind the loading cover (whenMap);
+// an online match, which can't wait, does it all at once (buildMap). The old map stays on screen until the new one is all there,
+// but the blocks, the spots bots walk on and the spawns are the new map's from the first pieces on, so nothing plays until it is built.
+let mapJob=null,mapPads=false;   // mapJob: the pieces still to do. mapPads: the map has its two flag stands
+function buildMap(idx,sm){startMap(mapWork(idx,sm,ctfOn));finishMap();if(idx===RANGE_IDX)Range.build()}
+let buildN=0;const BUILD_N=640;   // pieces done of this map, and about how many a map has (for the bar on the cover)
+function startMap(work){mapJob=work;buildN=0;work.next()}
+function finishMap(){const b=mapJob;if(b)while(!b.next().done);mapJob=null}
+function buildSome(ms){const t=performance.now();while(mapJob&&performance.now()-t<ms)if(++buildN&&mapJob.next().done)mapJob=null;return !mapJob}
+// Is this the map that is built (or being built), with its flag stands if they are wanted? Then it is played as it is.
+const isMap=(idx,pads)=>idx===mapIdx&&!mapSm&&mapPads===!!(pads&&(MAPS[idx]||RANGE_MAP).ctf);
+function useMap(idx,pads){if(!isMap(idx,pads))startMap(mapWork(idx,0,pads));finishMap();mapCtf=mapPads}
+function* mapWork(idx,sm,pads){
+  mapIdx=idx;const M=idx===RANGE_IDX?RANGE_MAP:MAPS[idx];mapCtf=mapPads=!!(pads&&M.ctf);mapSm=sm&&M.small&&!mapCtf?1:0;   // capture the flag always plays the whole map
   Range.clear();
   vox.fill(0);mapSpawns=[];mirrorOn=true;
   PROPS.reset();M.build();
   if(mapSm)smallArena(M.small);
-  if(mapCtf)ctfBases(M.ctf);
-  buildNav();
+  if(mapPads)ctfBases(M.ctf);
+  yield;buildNav();yield;
   // Spawn points stand where they were placed. If a map change has put something there, the nearest clear spot on the
   // same level (within 3 m, or a step up or down) is used instead, and only failing that the first spot above.
   spawns=[];
@@ -1627,15 +1728,15 @@ function buildMap(idx,sm){
     while(q.length){const c=q.pop();for(let k=0;k<8;k++){const j=navNb[c*8+k];if(j<0)break;if(!seen[j]){seen[j]=1;q.push(j)}}}
     for(let i=0;i<navN;i++)if(seen[i]&&navY[i]>=G+5)perches.push({x:navX[i]+.5,y:navY[i]*VY,z:navZ[i]+.5});
     navReach=seen}
+  yield;
   // capture the flag: a team hatches at the spawns clearly on its own side, and its defenders stand guard at spots a few
   // metres from its flag
   ctfSpawns=[[],[]];ctfPosts=[[],[]];
-  if(mapCtf)for(let t=0;t<2;t++){const B=ctfBase[t],O=ctfBase[1-t],d=s=>Math.hypot(s.x-B.x,s.z-B.z);
+  if(mapPads)for(let t=0;t<2;t++){const B=ctfBase[t],O=ctfBase[1-t],d=s=>Math.hypot(s.x-B.x,s.z-B.z);
     ctfSpawns[t]=spawns.filter(s=>d(s)+8<Math.hypot(s.x-O.x,s.z-O.z));
     if(ctfSpawns[t].length<3)ctfSpawns[t]=spawns.slice().sort((a,b)=>d(a)-d(b)).slice(0,Math.max(3,spawns.length>>1));
     for(let i=0;i<navN&&navReach;i+=3){if(!navReach[i])continue;const x=navX[i]+.5,z=navZ[i]+.5,y=navY[i]*VY,q=Math.hypot(x-B.x,z-B.z);if(q>3.5&&q<11&&Math.abs(y-B.y)<3.2)ctfPosts[t].push({x,y,z})}}
-  disposeGroup(mapGroup);disposeGroup(decoGroup);clouds.length=0;
-  meshWorld(mapGroup);
+  const blocks=[],deco=[];yield* meshBlocks(blocks);yield;
   // scenery outside the walls
   const rr=mulberry(idx*97+5);
   // hills, trees and clouds are each merged into one mesh (one draw call each; they used to be about 220)
@@ -1645,23 +1746,27 @@ function buildMap(idx,sm){
   for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rr()*.3,d=170+rr()*60,s=30+rr()*40;land[quarter(a)].push({g:hillGeo,c:M.hills,m:partM(SPAN/2+Math.cos(a)*d,GROUND_Y-2,SPAN/2+Math.sin(a)*d,s,s*(.35+rr()*.3),s)})}
   for(let i=0;i<50;i++){const a=rr()*Math.PI*2,d=SPAN*.78+rr()*60;const x=SPAN/2+Math.cos(a)*d,z=SPAN/2+Math.sin(a)*d;const s=.8+rr()*.8;
     land[quarter(a)].push({g:trunkGeo,c:0x7a5230,m:partM(x,GROUND_Y+s,z,s,s,s)},{g:coneA,c:M.trees,m:partM(x,GROUND_Y+3.6*s,z,s,s,s)},{g:coneB,c:M.trees,m:partM(x,GROUND_Y+5.2*s,z,s,s,s)})}
-  const landMat=lam(0xffffff,{vertexColors:true});for(const q of land)if(q.length)decoGroup.add(new THREE.Mesh(mergeParts(q),landMat));
+  const landMat=lam(0xffffff,{vertexColors:true});for(const q of land)if(q.length){yield;deco.push(new THREE.Mesh(mergeParts(q),landMat))}
   // each cloud is one mesh; they turn slowly round the middle of the map together. A cloud is a row of puffs sitting on a
   // flat base, coloured by its own vertex colours (bright on top, tinted by the sky underneath), so it needs no lighting.
   const cloudMat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});cloudMat.userData.own=true;
-  const sky_=new THREE.Group();sky_.position.set(SPAN/2,0,SPAN/2);decoGroup.add(sky_);clouds.push(sky_);
+  const sky_=new THREE.Group();sky_.position.set(SPAN/2,0,SPAN/2);deco.push(sky_);
   const cTop=new THREE.Color(M.cloud),cLow=new THREE.Color(M.skyTop).lerp(cTop,.62),cc=new THREE.Color();
-  for(let i=0;i<10;i++){const n=4+Math.floor(rr()*4),puffs=[];
+  for(let i=0;i<10;i++){yield;const n=4+Math.floor(rr()*4),puffs=[];
     for(let j=0;j<n;j++){const mid=1-Math.abs((j+.5)/n-.5)*1.3,s=(4+rr()*4)*(.55+mid*.75);puffs.push({g:puffGeo,c:0xffffff,m:partM(j*5.2-n*2.6+rr()*2,s*.42,rr()*5-2.5,s,s*.78,s*(.8+rr()*.3))})}
     puffs.push({g:puffGeo,c:0xffffff,m:partM(0,.4,0,n*3.3,1.5,4.6)});
     const cg=mergeParts(puffs),P=cg.attributes.position,N=cg.attributes.normal,C=cg.attributes.color;
     for(let k=0;k<P.count;k++){const t=clamp(N.getY(k)*.6+.45+P.getY(k)*.03,0,1);cc.copy(cLow).lerp(cTop,t*t*(3-2*t));C.setXYZ(k,cc.r,cc.g,cc.b)}
     const a=rr()*Math.PI*2,d=160+rr()*90,c=new THREE.Mesh(cg,cloudMat);c.position.set(Math.cos(a)*d,60+rr()*40,Math.sin(a)*d);c.rotation.y=-a+Math.PI/2;rr();sky_.add(c)}
   for(const g of [hillGeo,trunkGeo,coneA,coneB,puffGeo])g.dispose();
+  const skyNew=skyTex(M.skyTop,M.skyHor);yield;const floorNew=grassTex(M.outer);yield;
+  // everything is there: change over to it
+  disposeGroup(mapGroup);disposeGroup(decoGroup);clouds.length=0;clouds.push(sky_);mapGroup.add(...blocks);Shade.fresh=false;
+  for(const o of deco.concat(sky_.children))if(o!==sky_){o.updateMatrix();o.matrixAutoUpdate=false}decoGroup.add(...deco);
   // look and light
-  skyMat.map&&skyMat.map.dispose();skyMat.map=skyTex(M.skyTop,M.skyHor);skyMat.needsUpdate=true;
+  skyMat.map&&skyMat.map.dispose();skyMat.map=skyNew;skyMat.needsUpdate=true;
   scene.fog=new THREE.Fog(M.fog,45,M.fogFar);fogFar0=M.fogFar;fogLook();scene.background=new THREE.Color(M.fog);
-  matFloor.map=grassTex(M.outer);matFloor.map.repeat.set(225,225);matFloor.needsUpdate=true;
+  matFloor.map=floorNew;matFloor.map.repeat.set(225,225);matFloor.needsUpdate=true;
   sun.color.setHex(M.sunC);sun.intensity=M.sunI;sun.position.set(SPAN/2+M.sunPos[0],M.sunPos[1],SPAN/2+M.sunPos[2]);sun.target.position.set(SPAN/2,0,SPAN/2);
   hemi.color.setHex(M.hemiS);hemi.groundColor.setHex(M.hemiG);hemi.intensity=M.hemiI||.55;amb.intensity=M.ambI||.1;   // an indoor map asks for more fill light
   _mv.set(M.sunPos[0],M.sunPos[1],M.sunPos[2]).normalize();sunSprite.position.set(SPAN/2+_mv.x*400,_mv.y*400,SPAN/2+_mv.z*400);
@@ -1669,7 +1774,6 @@ function buildMap(idx,sm){
   // the gun in your hands takes half of the map's sky and ground colours and most of its sun colour, so it sits in the
   // same light as the world (warm at Yolk Works, cool in Deep Freeze) instead of the same white light everywhere
   vmHemi.color.setHex(0xffffff).lerp(_mc.setHex(M.hemiS),.5);vmHemi.groundColor.setHex(0x6b5442).lerp(_mc.setHex(M.hemiG),.5);vmSun.color.setHex(0xffffff).lerp(_mc.setHex(M.sunC),.7);vmRim.color.copy(vmSun.color);vmLook();
-  if(idx===RANGE_IDX)Range.build();
 }
 // Pretty: the map's haze starts nearer, so blocks across the map sit back in the map's own sky colour
 let fogFar0=0;
@@ -1828,7 +1932,12 @@ function makeEntity(o){
     tpos:new V3(),tyaw:0,tpitch:0,lastSc:-1,net:null,seen:0,snaps:[],lag:null,
     team:0,carry:null,role:'att',goalP:null,goalRun:false,ctfHold:false,post:null,postT:0,   // capture the flag
     ks:[],ksT:0,candleT:0,quickT:0,shellT:0,launchT:0,reloadD:0,   // streak rewards: the ones held (oldest first), a bot's wait before using one, time left on the Candler, Quick Hands and Thick Shell, the launcher's put-away delay
-    gg:0};   // Gun Game: the rung of the ladder this egg is on (the ladder's length once it has finished)
+    gg:0,   // Gun Game: the rung of the ladder this egg is on (the ladder's length once it has finished)
+    noiseT:-99,   // when it last fired (what a bot hears)
+    // what a bot knows (botSense). target/knowP/knowT: who it last saw, where and when; leadP/leadT: somewhere it heard something;
+    // lookP/lookT: turn that way until then
+    knowP:o.bot?new V3():null,leadP:o.bot?new V3():null,lookP:o.bot?new V3():null,hopP:o.bot?new V3():null,hopT:-99,seenT:-99,knowT:-99,leadT:-99,lookT:-99,
+    hurtBy:null,hurtT:-99,mind:'roam',scanT:0,aboutT:0,aboutY:0,coverT:-99,coverEnd:0,bombed:false,bombT:-99,pisK:0,ksN:0,pisT:0,nerve:0,prefK:1};
   if(o.model!==false){e.model=makeEgg(e.color,e.name)}
   return e;
 }
@@ -1873,6 +1982,7 @@ function respawn(e,at){
   e.hp=100;e.alive=true;e.slot=0;e.wkey=mainGun(e);fillAmmo(e);e.reloadT=0;e.switchT=0;e.fireCD=0;e.burstLeft=0;e.bloom=0;
   e.grenades=oneGun()?0:2;e.spawnShield=2;e.lastHurt=-99;e.streak=0;e.perch=null;e.holdT=0;e.onGround=true;e.path=null;e.target=null;e.stuckT=0;e.lastP.copy(e.pos);
   if(e.dummy){e.spawnShield=0;e.grenades=0}
+  if(e.isBot)botReset(e);else e.noiseT=-99;
   if(e===player){if(mode==='training')e.grenades=TRAIN_NADES;camPitchKick=0;hurtFlash=0;dmgDirs.length=0;$('dirs').textContent='';setVmGun(e.wkey);vmSwitch=1;hudDirty=true}
 }
 
@@ -1898,13 +2008,13 @@ function emit(pos,color,n,speed,size,life,grav,up){
   }
 }
 function updateParts(dt){
-  let dirty=false;
-  for(let i=0;i<parts.length;i++){const p=parts[i];if(!p.on)continue;dirty=true;p.life-=dt;if(p.life<=0){p.on=false;partMesh.setMatrixAt(i,ZERO_M);continue}
+  let dirty=false,top=0;
+  for(let i=0;i<parts.length;i++){const p=parts[i];if(!p.on)continue;dirty=true;top=i+1;p.life-=dt;if(p.life<=0){p.on=false;partMesh.setMatrixAt(i,ZERO_M);continue}
     p.v.y-=p.g*dt;const P=p.P,ox=P.x,oy=P.y,oz=P.z;P.addScaledVector(p.v,dt);
     if(solidAt(P.x,P.y,P.z)){if(!solidAt(P.x,oy,P.z)){P.y=oy;p.v.y*=-.35;p.v.x*=.6;p.v.z*=.6}else{P.set(ox,oy,oz);p.v.x*=-.4;p.v.z*=-.4}}
     p.r.x+=p.spin.x*dt;p.r.y+=p.spin.y*dt;
     _im.position.copy(P);_im.rotation.set(p.r.x,p.r.y,0);_im.scale.setScalar(p.s*Math.min(1,p.life/p.max*3));_im.updateMatrix();partMesh.setMatrixAt(i,_im.matrix)}
-  if(dirty)partMesh.instanceMatrix.needsUpdate=true;partMesh.count=dirty?parts.length:1;   // (nothing flying: one empty slot, not all of them)
+  if(dirty)partMesh.instanceMatrix.needsUpdate=true;partMesh.count=top||1;partMesh.visible=dirty||drawn<3;   // (up to the last one flying; nothing flying: not drawn, but for the first pictures, so its shader is there)
 }
 // shell shards
 const shardGeo=MODELS.shard();
@@ -1918,23 +2028,23 @@ function spawnShards(pos,color){
   shardMesh.instanceColor.needsUpdate=true;
 }
 function updateShards(dt){
-  let dirty=false;
-  for(let i=0;i<SHARDS;i++){const s=shards[i];if(s.life<=0)continue;dirty=true;s.life-=dt;
+  let dirty=false,top=0;
+  for(let i=0;i<SHARDS;i++){const s=shards[i];if(s.life<=0)continue;dirty=true;top=i+1;s.life-=dt;
     if(s.life<=0){shardMesh.setMatrixAt(i,ZERO_M);continue}
     s.v.y-=GRAV*dt;const P=s.P,ox=P.x,oy=P.y,oz=P.z;P.addScaledVector(s.v,dt);
     if(solidAt(P.x,P.y-.03,P.z)){if(!solidAt(P.x,oy,P.z)){P.y=Math.max(oy,floorBelow(P.x,oy,P.z)+.03);s.v.multiplyScalar(.4);s.v.y=Math.abs(s.v.y)*.3;s.sp.multiplyScalar(.5)}else{P.set(ox,oy,oz);s.v.x*=-.3;s.v.z*=-.3}}
     s.r.x+=s.sp.x*dt;s.r.y+=s.sp.y*dt;s.r.z+=s.sp.z*dt;
     if(s.life<.6)s.s*=1-dt*3;
     _im.position.copy(P);_im.rotation.set(s.r.x,s.r.y,s.r.z);_im.scale.setScalar(s.s);_im.updateMatrix();shardMesh.setMatrixAt(i,_im.matrix)}
-  if(dirty)shardMesh.instanceMatrix.needsUpdate=true;
+  if(dirty)shardMesh.instanceMatrix.needsUpdate=true;shardMesh.count=top||1;shardMesh.visible=dirty||drawn<3;
 }
 // yolk splats
 const splats=[];const whiteGeo=MODELS.white(),yolkGeo=MODELS.yolk();
+const splatMats=()=>({wm:new THREE.MeshLambertMaterial({color:0xfffbef,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
+  ym:new THREE.MeshLambertMaterial({color:0xffb81c,transparent:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})});
 function spawnSplat(x,z,from){
   const y=floorBelow(x,from==null?GROUND_Y+.5:from,z);
-  const g=new THREE.Group();
-  const wm=new THREE.MeshLambertMaterial({color:0xfffbef,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-  const ym=new THREE.MeshLambertMaterial({color:0xffb81c,transparent:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+  const g=new THREE.Group(),{wm,ym}=splatMats();
   const w=new THREE.Mesh(whiteGeo,wm);w.rotation.x=-Math.PI/2;w.scale.set(rand(.7,1),rand(.6,.9),1);w.rotation.z=rand(0,6);g.add(w);
   const yk=new THREE.Mesh(yolkGeo,ym);yk.rotation.x=-Math.PI/2;yk.position.set(rand(-.15,.15),.012,rand(-.15,.15));g.add(yk);
   g.position.set(x,y+.02,z);g.scale.setScalar(.2);scene.add(g);splats.push({g,wm,ym,t:0});
@@ -2101,7 +2211,7 @@ function spreadNow(e,w){
 }
 function falloff(w,d){if(d<=w.range||!w.fall)return 1;return Math.max(1-w.fall,1-w.fall*(d-w.range)/w.range)}
 function fireShot(e){
-  const w=WEAPONS[e.wkey];e.ammo[e.wkey]--;e.shotCount++;e.spawnShield=0;
+  const w=WEAPONS[e.wkey];e.ammo[e.wkey]--;e.shotCount++;e.spawnShield=0;e.noiseT=clock;
   eyeOf(e,_o);const base=dirOf(e.yaw,e.pitch);const sp=spreadNow(e,w);
   muzzleWorld(e,_mz);
   const hits=new Map();
@@ -2173,7 +2283,7 @@ function damage(t,amt,att,head,wkey){
   amt*=shellK(t);   // Thick Shell
   t.hp-=amt;t.lastHurt=clock;
   if(t===player){hurtFlash=Math.min(1,hurtFlash+amt/45);sfx('hurt');if(att&&att!==player&&att.pos)addDmgDir(att.pos);hudDirty=true}
-  else if(t.isBot&&att&&att!==t&&att.alive!==false&&t.target!==att&&Math.random()<.7){t.target=att;t.react=.15}
+  else if(t.isBot&&att&&att!==t&&att.pos&&att.alive!==false)botHit(t,att);
   if(t.hp<=0){t.hp=0;die(t,att,head,wkey);return true}
   return false;
 }
@@ -2360,6 +2470,165 @@ function tickWeapon(e,dt){
 //  Bots
 // =====================================================================
 const _be=new V3(),_bc=new V3();
+// [BOT CHOICES
+// What a bot can see, who it shoots at and when it backs off. Only plain numbers go in and out (no eggs, clock or random
+// numbers), so tests/bots-check.js can run this block on its own. Every number worth tuning is in T.
+const BB=(()=>{
+  const T={VIEW:Math.cos(1.3),TRACK:Math.cos(1.9),AWARE:2.6,          // a wide view, not behind it; wider while following someone; noticed whatever way it faces
+    SHOT:55,RUN:9,GRACE:.4,                                            // metres a shot / running carries; s it still guesses right after losing sight
+    MEM:{easy:4,normal:6,hard:8},LEAD:8,                               // s a last-seen place / a noise or a hit is worth going to
+    CUR:6,CARRY:14,SHIELD:30,SHOTME:10,CROWD:3,                        // who to shoot, in metres nearer or further
+    flee:{easy:.45,normal:.7,hard:.85},rel:{easy:.15,normal:.35,hard:.4},stay:.35,HIDE:5,AGAIN:10,
+    pistol:{easy:0,normal:.6,hard:.9},bomb:{easy:0,normal:.25,hard:.45},HOLD:12,
+    READY:.5,UP:3};                                                   // reaction to someone it heard coming; s on high ground before moving on (up to twice this)
+  // can an egg facing yaw see something dx,dz away (d metres)? Walls are the caller's job.
+  const inView=(yaw,dx,dz,d,track)=>d<T.AWARE||(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)>=(track?T.TRACK:T.VIEW)*Math.hypot(dx,dz);
+  // lowest is shot at. hp is read as the cracks everyone can see on the shell (66 and 33), not the number.
+  const foe=(d,hp,shield,cur,carry,shotMe,crowd)=>d+(shield?T.SHIELD:0)-(cur?T.CUR:0)-(carry?T.CARRY:0)-(shotMe?T.SHOTME:0)-(hp>66?0:hp>33?4:8)+crowd*T.CROWD;
+  // back off (true) or keep fighting. reload: s left with nothing else to shoot with. nerve: -.1 to .1, each bot's own.
+  const flee=(diff,hp,reload,d,foeHp,nerve)=>T.flee[diff]*Math.max(0,Math.min(1,(55-hp)/40))+(reload>.8&&d<22?T.rel[diff]:0)>T.stay+nerve+(foeHp<=33?.25:0)+(d<5?.15:0);
+  // use the oldest reward now? Candler when nobody is in view, Quick Hands in a fight or with the gun low, Thick Shell
+  // in a fight or just hit, the launcher from far enough off not to catch the blast. Past HOLD looks (about 10 s) it is
+  // used anyway, except that the launcher still waits for someone to fire it at.
+  const use=(id,seen,d,low,hurt,waited)=>{const long=waited>=T.HOLD;
+    if(id==='launcher')return seen&&(d>6||long);
+    return long||(id==='candle'?!seen:id==='quick'?seen||low:id==='shell'?seen||hurt:true)};
+  return{T,inView,foe,flee,use};
+})();
+// BOT CHOICES]
+// A bot's memory starts clean each time it hatches (nerve and prefK, its own character, are kept).
+function botReset(e){
+  e.seenT=e.knowT=e.leadT=e.lookT=e.hurtT=e.coverT=e.bombT=e.hopT=e.noiseT=-99;e.hurtBy=null;e.mind='roam';
+  e.scanT=e.aboutT=e.coverEnd=e.pisT=0;e.bombed=false;e.pisK=Math.random();
+}
+// A bot knows only what a player standing there could: what is in its view with no wall in the way, the shots and close
+// running it hears, what its own Candler shows, and the flags (ctfBotPlan). What it saw or heard it remembers for a while.
+function botForget(e){e.target=null;e.knowT=-99;e.tVis=false;e.scanT=0}
+function botSense(e,D,eye){
+  let best=null,bs=1e9,near=null,nd=1e9,heard=null,hd=1e9,shot=false;
+  for(const t of ents){if(t===e||!t.active||!t.alive)continue;if(mapCtf&&t.team===e.team)continue;
+    const d=t.pos.distanceTo(e.pos);if(d>90)continue;
+    if(d<nd){nd=d;near=t}
+    if(d<hd){const s=d<BB.T.SHOT&&clock-t.noiseT<.4;if(s||d<BB.T.RUN&&t.onGround&&Math.hypot(t.vel.x,t.vel.z)>4){hd=d;heard=t;shot=s}}
+    let crowd=0;if(!mapCtf)for(const o of ents)if(o!==e&&o.isBot&&o.alive&&o.tVis&&o.target===t)crowd++;   // spread out: not all on one egg
+    const sc=BB.foe(d,t.hp,t.spawnShield>0,t===e.target,t.carry!=null,e.hurtBy===t&&clock-e.hurtT<2.5,crowd);
+    // the ray is the dear part, so it is only cast for one who would be chosen and is inside the view
+    if(sc>=bs||!BB.inView(e.yaw,t.pos.x-e.pos.x,t.pos.z-e.pos.z,d,t===e.target&&clock-e.seenT<.5)||!los(eye,centerOf(t,_bc)))continue;
+    bs=sc;best=t;
+  }
+  if(best){
+    // a new face takes a moment (half that if it has just been shooting you, less if it was heard coming), and so does one that has been gone a while
+    if(best!==e.target)e.react=D.react*(e.hurtBy===best&&clock-e.hurtT<2.5?.5:rand(.7,1.3)*(clock-e.leadT<2?BB.T.READY:1));
+    else if(clock-e.seenT>1)e.react=Math.max(e.react,D.react*.5);
+    e.target=best;e.tVis=true;e.seenT=e.knowT=clock;e.knowP.copy(best.pos);e.scanT=0;e.bombed=false;
+    return;
+  }
+  e.tVis=false;
+  if(e.target&&(!e.target.alive||!e.target.active))botForget(e);
+  if(e.candleT>0&&near){   // the Candler shows the nearest rival through walls
+    if(e.target!==near){e.target=near;e.react=D.react*rand(.7,1.3);e.scanT=0}
+    e.knowT=clock;e.knowP.copy(near.pos);
+  }else if(e.target&&clock-e.seenT<BB.T.GRACE){e.knowT=clock;e.knowP.copy(e.target.pos)}   // a moment more, so it goes round the corner and not just to it
+  if(e.target&&clock-e.knowT>BB.T.MEM[diffKey])botForget(e);
+  if(heard&&clock-e.leadT>1.5){   // only roughly where it came from
+    const r=shot?Math.min(5,hd*.12):1.5;
+    e.leadP.set(heard.pos.x+rand(-r,r),heard.pos.y,heard.pos.z+rand(-r,r));e.leadT=clock;e.scanT=0;
+    if(Math.hypot(e.vel.x,e.vel.z)<1||hd<12){e.lookP.copy(e.leadP);e.lookT=clock+.6}
+  }
+}
+// Being hit says who, and roughly from where. A bot that can't see its attacker turns that way; it doesn't get the exact spot.
+function botHit(e,att){
+  e.hurtBy=att;e.hurtT=clock;
+  if(e.tVis||Math.random()>=.7)return;   // (with someone in view it only counts towards who to shoot)
+  botForget(e);
+  const r=Math.max(1.5,att.pos.distanceTo(e.pos)*.15);
+  e.leadP.set(att.pos.x+rand(-r,r),att.pos.y,att.pos.z+rand(-r,r));e.leadT=clock;
+  e.lookP.copy(e.leadP);e.lookT=clock+.9;e.thinkT=Math.min(e.thinkT,.1);
+}
+// A spot a few metres away, on the far side from its target, that the target can't see into (chest or head). It tries six
+// points but searches for a path to one at most.
+const _cv=new V3(),_cw=new V3();
+function botCover(e){
+  const t=e.target,away=Math.atan2(e.pos.x-t.pos.x,e.pos.z-t.pos.z);
+  eyeOf(t,_cv);
+  for(let k=0;k<6;k++){
+    const a=away+rand(-1.75,1.75),r=rand(4,9);
+    const n=nodeFor(_cw.set(e.pos.x+Math.sin(a)*r,e.pos.y,e.pos.z+Math.cos(a)*r));
+    if(n<0||!navReach[n])continue;
+    const x=navX[n]*VX+VX/2,y=navY[n]*VY,z=navZ[n]*VX+VX/2;
+    if(los(_cv,_cw.set(x,y+.75,z))||los(_cv,_cw.set(x,y+1.12,z)))continue;
+    const path=findPath(e.pos,_cw.set(x,y,z));
+    if(!path||!path.length||path.length>16)break;
+    e.path=path;e.pathI=0;e.pathT=1.5;e.coverEnd=clock+BB.T.HIDE;e.coverT=clock+BB.T.AGAIN;return true;
+  }
+  e.coverT=clock+2;return false;
+}
+// Main gun dry, or long reloading, with someone close: some bots draw the pistol instead, as a player would (never on Easy,
+// and never in the one-gun modes). It goes away again once it is empty or there has been nobody to see for a moment.
+function botHasPistol(e){return !oneGun()&&e.slot===0&&e.wkey!=='launcher'&&clock>e.pisT&&mainGun(e)!=='cracker'&&e.ammo.cracker>0&&e.pisK<BB.T.pistol[diffKey]}
+function botDry(e,d){if(d<18&&botHasPistol(e))switchSlot(e,1);else startReload(e)}
+// An egg that has just ducked out of sight: now and then a yolk bomb follows it to where it hid (never on Easy). One
+// roll per time it gets away; it is thrown once the bot has turned that way.
+function botBomb(e,eye){
+  if(!e.target||e.tVis||e.bombed||e.grenades<=0)return;
+  const gone=clock-e.seenT,d=Math.hypot(e.knowP.x-e.pos.x,e.knowP.z-e.pos.z);
+  if(gone<.4||gone>2||d<8||d>18)return;
+  e.bombed=true;
+  if(Math.random()<BB.T.bomb[diffKey]&&los(eye,_cw.set(e.knowP.x,e.knowP.y+.9,e.knowP.z))){e.lookP.copy(e.knowP);e.lookT=e.bombT=clock+.9}
+}
+// Go to a place it remembers, look round there, then drop it.
+function botDrop(e){if(e.mind==='search')botForget(e);else e.leadT=-99;e.scanT=0}
+function botGo(e,p){
+  if(e.scanT>0){e.scanT-=.25;if(e.scanT<=0)botDrop(e);return}
+  const P=e.path,done=!P||e.pathI>=P.length;
+  if(e.pathT>0)return;
+  if(done){
+    if(Math.hypot(p.x-e.pos.x,p.z-e.pos.z)<2.5&&Math.abs(p.y-e.pos.y)<2){e.scanT=rand(1,1.8);e.aboutT=0;return}
+  }else{const q=P[P.length-1];if(Math.hypot(p.x-q.x,p.z-q.z)<=3)return}   // still on the way to about the right place
+  e.path=findPath(e.pos,p);e.pathI=0;e.pathT=1+Math.random()*.6;
+  if(!e.path){botDrop(e);e.pathT=0;botRoam(e)}   // nowhere to stand there (a guess inside a wall), or no way off this ledge
+  else if(!e.path.length){e.scanT=rand(1,1.8);e.aboutT=0}   // as near as it can get
+}
+// Nothing to go on: up to a perch, or across the map (of three spawns the one nearest the middle, so paths cross there).
+function botRoam(e){
+  if(e.path&&e.pathI<e.path.length||e.pathT>0)return;
+  const goPerch=perches.length&&clock-e.hopT>2&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);
+  let s=null;
+  if(goPerch)s=pick(perches);
+  else{let bv=1e9;for(let k=0;k<3;k++){const c=pick(spawns),v=Math.hypot(c.x-SPAN/2,c.z-SPAN/2)+rand(0,25)+(Math.hypot(c.x-e.pos.x,c.z-e.pos.z)<10?1e3:0);if(v<bv){bv=v;s=c}}}
+  e.path=findPath(e.pos,s);e.pathI=0;e.pathT=goPerch?6:3;
+  // a few roof ledges can be reached but have no planned way off: head straight for the place and drop down
+  if(!e.path){if(goPerch)e.pathT=.5;else{e.hopP.copy(s);e.hopT=clock+3}}
+}
+// Where to go: the first of these that fits.
+function botPlan(e){
+  if(e.mind==='cover'){   // stays until its time is up, or it has got there and can see its target again or is fit to go
+    const there=!e.path||e.pathI>=e.path.length;
+    if(e.carry==null&&clock<=e.coverEnd&&!(there&&(e.tVis||e.hp>=70&&e.reloadT<=0)))return;
+    e.mind='';
+  }
+  // badly hurt, or caught reloading: out of sight if it can. Never with a flag to run.
+  if(e.tVis&&e.target&&e.carry==null&&!(mapCtf&&e.goalRun)&&clock>e.coverT){
+    const t=e.target,d=Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z);   // (One-Shot: health is all or nothing, so only a reload counts)
+    if(BB.flee(diffKey,RULES.one?100:e.hp,e.wkey==='launcher'||d<18&&botHasPistol(e)?0:e.reloadT,d,t.hp,e.nerve)&&botCover(e)){e.mind='cover';return}
+  }
+  if(mapCtf){e.mind='flags';ctfBotPlan(e);return}   // the flags decide, not the nearest enemy
+  if(e.tVis){e.mind='fight';e.scanT=0;return}   // the movement in botThink does the fighting
+  if(e.mind==='fight'){e.path=null;e.pathT=0}   // the fight moved it: the way it was going before no longer starts here
+  // hold high ground for a while instead of chasing (one still on its way up goes to a fight it hears, unless it has a scope)
+  if(e.perch&&perches.length&&(e.holdT>0||e.loadout==='sunny'||e.loadout==='poacher'||clock-e.leadT>=BB.T.LEAD)){
+    e.mind='perch';
+    if(e.holdT>0){e.holdT-=.25;e.path=null;if(e.holdT<=0)e.perch=Math.random()<.5}
+    else if((!e.path||e.pathI>=e.path.length)&&e.pathT<=0){
+      if(e.pos.y-GROUND_Y>=2.4){e.holdT=BB.T.UP*(1+Math.random())}
+      else{let p=null,bd=1e9;for(let k=0;k<4;k++){const c=pick(perches),d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;p=c}}e.path=findPath(e.pos,p);e.pathI=0;e.pathT=4}
+    }
+    return;
+  }
+  const m=e.target?'search':clock-e.leadT<BB.T.LEAD?'lead':'roam';
+  if(m!==e.mind){e.mind=m;e.scanT=0;if(m!=='roam'){e.path=null;e.pathT=Math.min(e.pathT,.6)}}
+  if(m==='search')botGo(e,e.knowP);else if(m==='lead')botGo(e,e.leadP);else botRoam(e);
+}
 function botThink(e,dt){
   const D=DIFF[diffKey];
   e.thinkT-=dt;e.pathT-=dt;
@@ -2367,29 +2636,14 @@ function botThink(e,dt){
   const eye=eyeOf(e,_be);
   if(e.thinkT<=0){
     e.thinkT=.18+Math.random()*.12;
-    let best=null,bs=1e9,vis=false;
-    for(const t of ents){if(t===e||!t.active||!t.alive)continue;if(mapCtf&&t.team===e.team)continue;
-      const d=t.pos.distanceTo(e.pos);if(d>90)continue;const v=los(eye,centerOf(t,_bc));
-      let s=d+(v||e.candleT>0?0:35)+(t.spawnShield>0?30:0)+(t===e.target?-6:0)+(t.carry!=null?-14:0);if(s<bs){bs=s;best=t;vis=v}}
-    if(best!==e.target){e.target=best;e.react=D.react*rand(.7,1.3)}
-    e.tVis=vis;
+    botSense(e,D,eye);
     if(e.perch==null)e.perch=Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.65:.25);
-    if(mapCtf)ctfBotPlan(e);   // capture the flag: where to go is decided by the flags, not by the nearest enemy
-    else if(best&&!vis&&e.perch&&perches.length){
-      // hold high ground for a while instead of chasing
-      if(e.holdT>0){e.holdT-=.25;e.path=null;if(e.holdT<=0)e.perch=Math.random()<.5}
-      else if((!e.path||e.pathI>=e.path.length)&&e.pathT<=0){
-        if(e.pos.y-GROUND_Y>=2.4){e.holdT=6+Math.random()*7}
-        else{let p=null,bd=1e9;for(let k=0;k<4;k++){const c=pick(perches),d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;p=c}}e.path=findPath(e.pos,p);e.pathI=0;e.pathT=4}
-      }
-    }
-    else if(best&&!vis&&e.pathT<=0){e.path=findPath(e.pos,best.pos);e.pathI=0;e.pathT=1+Math.random()*.6}
-    if(!mapCtf&&!best&&(!e.path||e.pathI>=e.path.length)&&e.pathT<=0){const goPerch=perches.length&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);const s=goPerch?pick(perches):pick(spawns);e.path=findPath(e.pos,s);e.pathI=0;e.pathT=goPerch?6:3}
+    botPlan(e);botBomb(e,eye);
   }
   const t=e.target&&e.target.alive&&e.target.active?e.target:null;
   let mx=0,mz=0;
-  if(t&&e.tVis&&!(mapCtf&&e.goalRun)){
-    const dx=t.pos.x-e.pos.x,dz=t.pos.z-e.pos.z,d=Math.hypot(dx,dz)||1,pref=BOT_PREF[e.loadout]||15;
+  if(t&&e.tVis&&!(mapCtf&&e.goalRun)&&e.mind!=='cover'){   // (backing off, it runs its path and shoots on the way)
+    const dx=t.pos.x-e.pos.x,dz=t.pos.z-e.pos.z,d=Math.hypot(dx,dz)||1,pref=(BOT_PREF[e.loadout]||15)*e.prefK;
     let f=0;if(d>pref*1.3)f=1;else if(d<pref*.55)f=-.8;
     e.strafeT-=dt;if(e.strafeT<=0){e.strafeT=rand(.45,1.4);e.strafe=Math.random()<.15?0:Math.random()<.5?-1:1}
     mx=dx/d*f+(-dz/d)*e.strafe*.85;mz=dz/d*f+(dx/d)*e.strafe*.85;
@@ -2398,13 +2652,16 @@ function botThink(e,dt){
   }else if(e.path&&e.pathI<e.path.length){
     const wp=e.path[e.pathI],dx=wp.x-e.pos.x,dz=wp.z-e.pos.z,d=Math.hypot(dx,dz),dy=wp.y-e.pos.y;
     if(d<.45&&Math.abs(dy)<1.6)e.pathI++;else{mx=dx/d;mz=dz/d;if(dy>.65&&e.onGround&&d<1.6)e.vel.y=jumpV()}
-  }else if(mapCtf&&e.goalP&&!e.ctfHold){
+  }else if(e.hopT>clock&&!e.path&&e.mind!=='cover'){
+    const dx=e.hopP.x-e.pos.x,dz=e.hopP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>1){mx=dx/d;mz=dz/d;if(e.onGround&&Math.hypot(e.vel.x,e.vel.z)<1)e.vel.y=jumpV()}   // off a ledge (botRoam), over its wall
+  }else if(mapCtf&&e.goalP&&!e.ctfHold&&e.mind!=='cover'){
     const dx=e.goalP.x-e.pos.x,dz=e.goalP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>.3&&d<3){mx=dx/d;mz=dz/d}   // the last step onto a flag or a stand
   }
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   // stuck: hop and re-plan (the old path is dropped: a bot knocked off a ramp or a roof used to keep walking at its next
   // waypoint, into the wall under it)
-  e.stuckT+=dt;if(e.stuckT>1.1){if(ml>.3&&e.pos.distanceTo(e.lastP)<.4){if(e.onGround)e.vel.y=jumpV();e.pathT=0;e.strafe=-e.strafe;e.thinkT=0;if(!(t&&e.tVis))e.path=null}e.stuckT=0;e.lastP.copy(e.pos)}
+  e.stuckT+=dt;if(e.stuckT>1.1){if(ml>.3&&e.pos.distanceTo(e.lastP)<.4){if(e.onGround)e.vel.y=jumpV();e.pathT=0;e.strafe=-e.strafe;e.thinkT=0;if(!(t&&e.tVis)||e.mind==='cover')e.path=null}e.stuckT=0;e.lastP.copy(e.pos)}
+  if(e.slot===1&&(e.ammo.cracker<=0||!e.tVis&&clock-e.seenT>.6)){switchSlot(e,0);e.pisT=clock+3}   // the pistol goes away, and stays away a while (no juggling)
   // aim
   if(t&&e.tVis){
     const ax=t.pos.x-e.pos.x,ay=t.pos.y+.85-(e.pos.y+EYE),az=t.pos.z-e.pos.z,d3=Math.hypot(ax,ay,az);
@@ -2419,12 +2676,20 @@ function botThink(e,dt){
     if(want){const w=WEAPONS[e.wkey];e.semiT-=dt;if(w.auto||e.semiT<=0){if(tryFire(e))e.semiT=D.semi*rand(.6,1.4)+(w.auto?0:w.cd*.2)}}
     if(e.grenades>0&&d3>8&&d3<20&&e.react<=0&&Math.random()<dt*D.nade)throwNade(e);
     if(RULES.ladder&&d3<1.8&&e.react<=0&&off<.4&&Math.random()<dt*3)melee(e);   // Gun Game: a whack sends them back a gun
-    if(e.ammo[e.wkey]<=0)startReload(e);
+    if(e.ammo[e.wkey]<=0||e.reloadT>.8)botDry(e,d3);
   }else{
     e.trackT=0;e.ads=false;
-    const v=Math.hypot(e.vel.x,e.vel.z);if(v>1){const y=Math.atan2(-e.vel.x,-e.vel.z);e.yaw+=clamp(angDiff(y,e.yaw),-4*dt,4*dt)}
+    const v=Math.hypot(e.vel.x,e.vel.z);
+    if(e.lookT>clock){const y=Math.atan2(e.pos.x-e.lookP.x,e.pos.z-e.lookP.z),tr=D.turn*dt;e.yaw+=clamp(angDiff(y,e.yaw),-tr,tr);e.aboutT=0   // towards what it heard
+      if(e.bombT===e.lookT&&Math.abs(angDiff(y,e.yaw))<.12&&e.switchT<=0){throwNade(e);e.bombT=-99}}   // (a noise since would have moved lookT)
+    else if(e.mind==='cover'&&v<=1){const y=Math.atan2(e.pos.x-e.knowP.x,e.pos.z-e.knowP.z),tr=D.turn*dt;e.yaw+=clamp(angDiff(y,e.yaw),-tr,tr)}   // watching where the trouble was
+    else if(v>1){const y=Math.atan2(-e.vel.x,-e.vel.z);e.yaw+=clamp(angDiff(y,e.yaw),-4*dt,4*dt);e.aboutT=0}
+    else{   // standing still: look about (with eyes only in front, a bot that never turns sees half the map)
+      if(clock>=e.aboutT){e.aboutT=clock+(e.scanT>0?rand(.5,.8):rand(1,2.2));e.aboutY=e.yaw+(Math.random()<.5?-1:1)*rand(.6,1.5)}
+      e.yaw+=clamp(angDiff(e.aboutY,e.yaw),-2.5*dt,2.5*dt);
+    }
     e.pitch*=1-Math.min(1,dt*3);
-    if(e.ammo[e.wkey]<WEAPONS[e.wkey].mag*.5)startReload(e);
+    if(e.ammo[e.wkey]<WEAPONS[e.wkey].mag*(e.mind==='cover'?1:.5))startReload(e);   // (in cover, fill right up)
   }
   steer(e,mx,mz,dt,speedOf(e));
 }
@@ -2499,10 +2764,11 @@ function useReward(e){
   if(e===player||id==='fry'||id==='launcher'||id==='candle'&&isFoe(e,player))ksFeed(e,id);
   return true;
 }
-// Bots use theirs a moment after earning them (the launcher once they have someone to aim at).
+// Bots hold a reward until it is worth something (BB.use), oldest first as a player does. ksN counts the looks passed up.
 function botReward(e){
-  if(e.ks[0]==='launcher'&&!(e.target&&e.tVis))return;
-  useReward(e);
+  const seen=!!(e.target&&e.tVis),d=seen?Math.hypot(e.target.pos.x-e.pos.x,e.target.pos.z-e.pos.z):0;
+  if(!BB.use(e.ks[0],seen,d,e.ammo[e.wkey]<WEAPONS[e.wkey].mag*.5,clock-e.hurtT<2,e.ksN)){e.ksN++;return}
+  if(useReward(e))e.ksN=0;
 }
 // a cracked egg's buffs end, and its launcher goes
 function ksEnd(e){
@@ -2531,7 +2797,7 @@ function launcherAway(e){
   if(e===player){setVmGun(e.wkey);vmSwitch=1;sfx('switch');hudDirty=true}
 }
 function fireRocket(e){
-  e.ammo.launcher--;e.spawnShield=0;
+  e.ammo.launcher--;e.spawnShield=0;e.noiseT=clock;
   const d=dirOf(e.yaw,e.pitch),o=eyeOf(e).addScaledVector(d,.6);
   spawnRocket(o.x,o.y,o.z,d.x,d.y,d.z,e.id);
   if(e===player){camPitchKick+=.09;vmKick=1;sfx('rocket');hudDirty=true;
@@ -2790,7 +3056,7 @@ function ctfBotPlan(e){
   const d=dist(g);
   e.ctfHold=hold&&d<(g===e.post?1.2:2.4)&&Math.abs(g.y-P.y)<1.6;e.goalRun=run&&!e.ctfHold;
   if(e.ctfHold){e.path=null;return}
-  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random()}
+  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random();if(!e.path&&d>3){e.hopP.copy(e.goalP);e.hopT=clock+1}}   // (no way off a ledge: see botRoam)
 }
 // The two flags: a pole and a cloth in the team's colour, one mesh each (so two draw calls in all). A carried flag is
 // drawn above its carrier, except your own view of the one you carry.
@@ -3116,15 +3382,17 @@ const KB=Keybinds.create({
 const keys={},tAct={};let clickQueued=0;
 const held=id=>!!tAct[id]||KB.held(id,keys);
 
-function nowMs(){return online?Net.now():Date.now()}
-function clearBots(){for(const e of ents.slice())if(e.isBot)removeEntity(e)}
+let soloOff=0,wallT=0;   // solo time leaves out every moment the game was paused (the frame adds it up), so the match clock really stops
+function nowMs(){return online?Net.now():Date.now()-soloOff}
+function clearBots(){chores=null;for(const e of ents.slice())if(e.isBot)removeEntity(e)}
 function clearRemotes(){for(const e of ents.slice())if(e.remote)removeEntity(e);remotes.clear()}
 // teams (capture the flag): one team number per bot; each team's first bot guards its flag, the rest go for the other one
-function addBots(n,teams){
+function addBots(n,teams){for(const _ of botWork(n,teams));}
+function* botWork(n,teams){
   const names=BOT_NAMES.slice().sort(()=>Math.random()-.5),seen=[0,0];
   for(let i=0;i<n;i++){const tm=teams?teams[i]:0;
     const b=makeEntity({id:'b'+i,name:names[i],color:teams?TEAM[tm].c:pick(SHELLS).c,bot:true,loadout:RULES.ladder?RULES.ladder[0]:RULES.guns||pick(PRIMARIES)});ents.push(b);setEggGun(b.model,b.wkey);b.respawnT=.2+i*.15;b.kills=0;b.deaths=0;
-    b.team=tm;b.role=teams&&seen[tm]++===0?'def':'att'}
+    b.team=tm;b.role=teams&&seen[tm]++===0?'def':'att';b.nerve=rand(-.1,.1);b.prefK=rand(.85,1.2);yield}
 }
 function resetFx(){
   for(const n of nades)scene.remove(n.m);nades.length=0;
@@ -3136,23 +3404,70 @@ function resetFx(){
 function setupAttract(){
   state='menu';mode='attract';online=false;paused=false;setRules(0);
   clearBots();clearRemotes();resetFx();ctfOn=false;
-  buildMap(Math.floor(Math.random()*MAPS.length));
+  startMap(mapWork(Math.floor(Math.random()*MAPS.length),0,gmode==='ctf'));mapCtf=false;   // built behind the menu, a little each frame, and played on if Practice is pressed
   player.active=false;player.alive=false;
-  addBots(5);
+  chores=menuChores();
   matchEnds=Date.now()+1e9;
 }
-// next: the map the end screen's vote picked (a click on the menu button passes an event instead: a random map)
+
+// =====================================================================
+//  Getting ready
+// =====================================================================
+// ready: the map is drawn and its shaders are made, so there is a picture to show (until then the page's own sky is behind the
+// menu). waiting: what to start when it is, while the loading cover is up. chores: small things that would otherwise be made in the
+// middle of a fight (guns, the cracked shells), done one at a time when there is nothing else to do; null when there are none.
+// lift: pictures until the cover goes, so the old map isn't seen under the new match.
+let drawn=0;   // pictures drawn so far
+let ready=false,waiting=null,lift=0,chores=null,choreIn=0,warmAt=0,warmFrom=0;
+const samples=new THREE.Group();
+function* menuChores(){yield* botWork(5);yield* gunChores()}
+function* gunChores(){for(const k of WKEYS){gunShape(k,false);yield;if(gfx==='high'){gunShape(k,true);yield}}}
+function* matchChores(){
+  yield* gunChores();
+  for(const st of [1,2])for(const e of ents.slice())if(e.model&&!e.dummy&&!e.model.kit){renderer.initTexture(eggTex(e.color,st));yield}
+}
+// Make the shaders before the first picture. One of everything that comes and goes in a match (an egg, a splat, a yolk bomb) is kept in
+// `samples`, never drawn: three.js throws a shader away with the last thing that used it, and would make it again in the next fight.
+function warm(){
+  if(warmAt===0){warmAt=1;
+    const m=makeEgg(SHELLS[0].c,'');setEggGun(m,'cracker');scene.remove(m.g);samples.add(m.g);
+    const s=splatMats();samples.add(new THREE.Mesh(whiteGeo,s.wm),new THREE.Mesh(yolkGeo,s.ym),new THREE.Mesh(nadeGeo,nadeMat),new THREE.Mesh(bandGeo,bandMat),new THREE.Mesh(nadeGeo,rocketMat));return false}
+  if(warmAt===1){warmAt=2;setVmGun(mainGun(player));return false}
+  if(warmAt===2){warmAt=3;warmFrom=performance.now();
+    Promise.all([renderer.compileAsync(scene,camera),renderer.compileAsync(samples,camera,scene),renderer.compileAsync(vmScene,vmCam)]).catch(()=>{}).then(()=>{warmAt=4});return false}
+  return warmAt===4||performance.now()-warmFrom>6000;   // (never wait for ever: a shader that isn't there yet is made when it is first drawn)
+}
+// autores.js judges how fast this device draws: not while there is something else going on (or nothing drawn at all)
+let resHeld=false;function holdRes(on){if(on!==resHeld&&window.AutoRes&&AutoRes.hold){resHeld=on;AutoRes.hold(on)}}
+// A frame spent getting ready: nothing plays and nothing is drawn.
+function prepare(){
+  if(mapJob)buildSome(waiting?45:24);
+  else if(warm()){ready=true;const go=waiting;waiting=null;if(go){go();lift=2}}
+  if(waiting)$('loadBar').style.width=Math.round(100*Math.min(.96,buildN/BUILD_N))+'%';
+}
+// Start something on a map: at once if the map is there, else behind the loading cover as soon as it is.
+function whenMap(idx,pads,go){
+  initAudio();Net.leave();
+  if(isMap(idx,pads)&&!mapJob&&ready){go();return}
+  if(!isMap(idx,pads)){clearBots();clearRemotes();resetFx();startMap(mapWork(idx,0,pads))}
+  waiting=go;$('loadBar').style.width='0%';$('loading').hidden=false;requestLock();
+}
+function playPractice(){const i=mode==='attract'&&mapIdx>=0?mapIdx:Math.floor(Math.random()*MAPS.length);whenMap(i,gmode==='ctf',()=>startPractice(i))}
+function playAgain(){const i=voteDecide();whenMap(i,gmode==='ctf',()=>startPractice(i))}
+function playTraining(){whenMap(RANGE_IDX,false,startTraining)}
+// next: the map to play (else a random one). It is only built here if it isn't already.
 function startPractice(next){
   initAudio();Net.leave();
   state='playing';mode='practice';online=false;paused=false;target=TARGET_PRACTICE;setRules(menuRules);
   clearBots();clearRemotes();resetFx();ctfOn=gmode==='ctf';
-  buildMap(typeof next==='number'&&next>=0&&next<MAPS.length?next:Math.floor(Math.random()*MAPS.length));
+  useMap(typeof next==='number'&&next>=0&&next<MAPS.length?next:Math.floor(Math.random()*MAPS.length),ctfOn);
   player.id='me';player.name=myName;player.color=myColor;player.loadout=myLoadout;player.active=true;player.kills=0;player.deaths=0;player.streak=0;player.gg=0;
   // capture the flag: three a side, you and two bots against three
   if(mapCtf){player.team=Math.random()<.5?0:1;const a=player.team,b=1-a;addBots(CTF_BOTS,[a,b,b,a,b]);ctfSync(ctfFresh(),true)}
   else addBots(5);
+  chores=matchChores();
   respawn(player);sfx('spawn');startRatedMatch();
-  matchEnds=Date.now()+MATCH_MS;$('goal').textContent=goalText();
+  matchEnds=nowMs()+MATCH_MS;$('goal').textContent=goalText();
   showHud();requestLock();
   if(mapCtf){banner(mapInfo().name.toUpperCase(),rulesPre()+TX('Capture the flag · first to {n}',{n:CTF_CAPS}),2.6);ctfHello()}
   else banner(mapInfo().name.toUpperCase(),rulesPre()+TX('Practice · {g}',{g:goalLine()}),2.4);
@@ -3161,13 +3476,14 @@ function startTraining(){
   initAudio();Net.leave();
   state='playing';mode='training';online=false;paused=false;setRules(0);
   clearBots();clearRemotes();resetFx();ctfOn=false;
-  buildMap(RANGE_IDX);
+  useMap(RANGE_IDX,false);Range.build();
   player.id='me';player.name=myName;player.color=myColor;player.loadout=myLoadout;player.active=true;player.kills=0;player.deaths=0;
   Range.resetStats();respawn(player);sfx('spawn');
   matchEnds=Date.now()+1e9;
   showHud();requestLock();banner(TX('TRAINING RANGE'),TX(touchUI?'No clock, no rating · every gun on the buttons':'No clock, no rating · every gun on keys 1–5'),2.6);
 }
 function showHud(){
+  ready=true;   // (whatever way a match was started, from here it is drawn)
   const tr=mode==='training';$('top').hidden=tr;$('trainHud').hidden=!tr;if(tr)setT('tKeys',trainKeysText());$('tsLast').textContent='';$('hud').classList.toggle('training',tr);
   $('menu').hidden=true;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=false;$('dead').hidden=true;hudDirty=true;
   $('hud').classList.toggle('ctf',mapCtf);if(!mapCtf){setT('myL',TX('Your cracks'));setHid('fm0',true);setHid('fm1',true)}
@@ -3243,21 +3559,27 @@ function HUMAN_W(h){return h<=0?PRACTICE_W:Math.min(3,Math.pow(1.25,h-1))}
 function tierOf(r){let t=TIERS[0];for(const x of TIERS)if(r>=x[0])t=x;return t}
 function fmtMult(w){return '×'+(Math.round(w*100)/100)}
 let rank={uid:null,r:RATING_START,g:0,wn:0,pk:RATING_START};
-try{const v=JSON.parse(store.get('rank','null'));if(v&&isFinite(+v.r))rank={uid:v.uid||null,r:clamp(+v.r,100,3000),g:Math.max(0,v.g|0),wn:Math.max(0,v.wn|0),pk:clamp(+v.pk||+v.r,100,3000)}}catch(e){}
+try{const v=JSON.parse(store.get('rank','null'));if(v&&isFinite(+v.r))rank={uid:v.uid||null,an:v.an,r:clamp(+v.r,100,3000),g:Math.max(0,v.g|0),wn:Math.max(0,v.wn|0),pk:clamp(+v.pk||+v.r,100,3000)}}catch(e){}
+let rankRead='',rankTry=0;   // the account whose saved rating has been read: nothing is written over one that hasn't
 let matchJoinClock=0,ratedThis=false,lastRated=null,lbCache=null;
 function saveRank(){store.set('rank',JSON.stringify(rank));pushRank();renderRank()}
 // Ratings live next to the game rooms (rooms/sc-ratings/players/<uid>), which the existing database rules allow.
 function pushRank(){
   if(!Net.ready||!Net.db||!rank.g)return;
+  if(rankRead!==Net.uid){syncRank();return}
   Net.db.ref('rooms/sc-ratings/players/'+Net.uid).set({n:myName,c:myColor,x:0,z:0,h:0,ts:Math.round(Net.now()),r:Math.round(rank.r),g:rank.g,wn:rank.wn,pk:Math.round(rank.pk)}).catch(()=>{});
 }
 // Called once the database is reachable: the account's saved rating wins; a brand-new account keeps this browser's.
+// A match rated while the read hadn't worked yet is kept (more games on the same account is the newer one).
 async function syncRank(){
+  if(Date.now()-rankTry<8000)return;rankTry=Date.now();const u=Net.uid;
   try{
+    const me=firebase.auth().currentUser,an=me&&me.isAnonymous?1:0;
     const s=await withTimeout(Net.db.ref('rooms/sc-ratings/players/'+Net.uid).once('value'),8000,'timeout');const v=s.val();
-    if(v&&isFinite(+v.r)&&(+v.g||0)>0){rank={uid:Net.uid,r:clamp(+v.r,100,3000),g:v.g|0,wn:v.wn|0,pk:clamp(+v.pk||+v.r,100,3000)};store.set('rank',JSON.stringify(rank));renderRank()}
-    else{rank.uid=Net.uid;if(rank.g)saveRank()}
-  }catch(e){}
+    if(Net.uid!==u)return;rankRead=u;
+    if(v&&isFinite(+v.r)&&(+v.g||0)>0&&!((rank.uid===u||rank.an===1)&&rank.g>v.g)){rank={uid:u,an,r:clamp(+v.r,100,3000),g:v.g|0,wn:v.wn|0,pk:clamp(+v.pk||+v.r,100,3000)};store.set('rank',JSON.stringify(rank));renderRank()}
+    else{if(rank.uid&&rank.uid!==u&&rank.an===0)rank={r:RATING_START,g:0,wn:0,pk:RATING_START};rank.uid=u;rank.an=an;if(rank.g)saveRank()}   // a guest's rating comes along; another Google account's doesn't
+  }catch(e){rankTry=0;setTimeout(()=>{if(Net.ready&&rankRead!==Net.uid)syncRank()},15000)}
 }
 // Opponents this match: everyone else in the final standings, with a rating and whether they're a real player.
 function rankedField(list){
@@ -3335,7 +3657,7 @@ async function loadLeaderboard(){
   try{
     await withTimeout(Net.init(),28000,'timeout');
     const s=await withTimeout(Net.db.ref('rooms/sc-ratings/players').once('value'),10000,'timeout');
-    const rows=[];s.forEach(c=>{const v=c.val();if(v&&isFinite(+v.r)&&(+v.g||0)>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
+    const rows=[];s.forEach(c=>{const v=c.val();if(v&&typeof v.r==='number'&&isFinite(v.r)&&typeof v.g==='number'&&v.g>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
     rows.sort((a,b)=>b.r-a.r||b.g-a.g);lbCache=rows;
     ol.textContent='';
     const mine=rows.findIndex(x=>x.uid===Net.uid);
@@ -3472,7 +3794,7 @@ function updateHud(dt){
   if(online){const others=ents.filter(e=>e.remote&&e.active).length;if(Net.matchId==null&&Net.roundErr)nl=TX('The database wouldn\'t start this room\'s match ({e})',{e:Net.roundErr.code||Net.roundErr.message});else if(!others)nl=TX(Net.isPublic?'Waiting for other eggs to join this lobby…':'Waiting for friends · Esc for the invite link')}
   if(mapCtf&&!nl&&player.carry!=null)nl=TX(ctfS.f[player.team].st===0?'You have the flag: run it home':'You have the flag, but yours must be home to score');
   setT('netline',nl);
-  setHid('lockHint',!!document.pointerLockElement||paused);
+  setHid('lockHint',!!document.pointerLockElement||paused||PAD.on);
   if(touchUI)$('tAim').classList.toggle('on',!!tAct.aim);
   setHid('tNade',oneGun());setHid('tSwap',oneGun());   // one gun and no yolk bombs in the gun modes and Gun Game
   if(touchUI&&mode==='training'){
@@ -3488,7 +3810,7 @@ function updateHud(dt){
 //  Input
 // =====================================================================
 function requestLock(){
-  if(touchUI)return;
+  if(touchUI||PAD.on)return;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}
 }
 document.addEventListener('pointerlockchange',()=>{
@@ -3496,6 +3818,8 @@ document.addEventListener('pointerlockchange',()=>{
   for(const k in keys)keys[k]=false;
   if(state==='playing')showPause();
 });
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&state==='playing'&&mode!=='online'&&!paused)showPause()});
 function showPause(){
   paused=true;$('pause').hidden=false;
   const tr=mode==='training';
@@ -3519,22 +3843,23 @@ document.addEventListener('mousemove',e=>{
   swayX=clamp(swayX-e.movementX*.00012,-.03,.03);swayY=clamp(swayY+e.movementY*.00012,-.03,.03);
 });
 // one-shot actions, from a key or a mouse button
-function pressAction(c){
+function pressAction(c){pressAct(id=>KB.is(id,c),c)}
+function pressAct(is,c){   // is(id): was that the button for this action?
   if(mode==='training'){
     // any gun at any time: 1-5 the main guns, 6 the pistol (fixed keys); Reset training stats is T by default
     const m=/^Digit([1-6])$/.exec(c);
     if(m){trainGun(+m[1]);return}
-    if(KB.is('trainReset',c)){resetTraining();return}
+    if(is('trainReset')){resetTraining();return}
   }
-  if(KB.is('fire',c))clickQueued=.15;
-  if(KB.is('reload',c))startReload(player);
-  else if(KB.is('main',c))switchSlot(player,0);
-  else if(KB.is('pistol',c))switchSlot(player,1);
-  else if(KB.is('swap',c))switchSlot(player,player.slot?0:1);
-  else if(KB.is('nade',c))throwNade(player);
-  else if(KB.is('melee',c))melee(player);
-  else if(KB.is('reward',c))useReward(player);
-  else if(KB.is('jump',c)&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
+  if(is('fire'))clickQueued=.15;
+  if(is('reload'))startReload(player);
+  else if(is('main'))switchSlot(player,0);
+  else if(is('pistol'))switchSlot(player,1);
+  else if(is('swap'))switchSlot(player,player.slot?0:1);
+  else if(is('nade'))throwNade(player);
+  else if(is('melee'))melee(player);
+  else if(is('reward'))useReward(player);
+  else if(is('jump')&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
 }
 document.addEventListener('mousedown',e=>{
   if(document.pointerLockElement!==view)return;
@@ -3566,7 +3891,7 @@ function trainKeysText(){
 }
 KB.onChange(()=>{setT('tKeys',trainKeysText());hudDirty=true});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
 
@@ -3574,7 +3899,7 @@ $('keysPause').addEventListener('click',()=>KB.open());
 // (including while holding Fire), and each button does what its key does.
 let touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 const tMove={on:false,x:0,y:0};
-function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;$('pickHow').textContent=TX(on?'pause to change':'press 1–5 to change')}
+function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on;$('sensLbl').textContent=on?'Look speed':'Mouse speed';$('pickHow').textContent=TX(on?'pause to change':'press 1–5 to change')}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 const canAct=()=>state==='playing'&&!paused&&player.alive;
 function touchLook(dx,dy){
@@ -3583,6 +3908,22 @@ function touchLook(dx,dy){
   player.yaw-=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.48,1.48);
   swayX=clamp(swayX-dx*.0002,-.03,.03);swayY=clamp(swayY+dy*.0002,-.03,.03);
 }
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls.
+const PAD=Controls.pad({
+  playing:()=>state==='playing'&&!paused,
+  move:(x,y)=>{tMove.on=!!(x||y);tMove.x=x;tMove.y=y},
+  look:(x,y,dt)=>{
+    if(!canAct())return;
+    const z=player.ads?Math.pow(WEAPONS[player.wkey].zoom,.85):1,s=sens*dt/z;
+    player.yaw-=x*3.4*s;player.pitch=clamp(player.pitch-y*2.3*s,-1.48,1.48);
+  },
+  buttons:{rt:'fire',lt:'aim',a:'jump',x:'reload',y:'swap',b:'melee',rb:'nade',lb:'reward',view:'board'},
+  labels:{fire:'Shoot',aim:'Aim / scope',jump:'Jump',reload:'Reload',swap:'Swap weapons',melee:'Melee whack',nade:'Throw a yolk bomb',reward:'Use a streak reward',board:'Scoreboard'},
+  press:(a,on)=>{tAct[a]=on;if(on&&canAct()&&a!=='aim'&&a!=='board'){initAudio();pressAct(id=>id===a)}},
+  pause:()=>{if(document.pointerLockElement)document.exitPointerLock();else if(!paused)showPause()},
+  resume:()=>{if(state==='playing'&&paused&&!KB.busy())resumeGame()},
+  first:'#resume,#practice'
+});
 // Drags on the look layer and the Fire button turn the view; each finger is tracked on its own.
 function dragLook(el){
   const pts=new Map();
@@ -3640,7 +3981,7 @@ function playerControl(dt){
   const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
   let mag=1;if(tMove.on){f=-tMove.y;r=tMove.x;mag=Math.min(1,Math.hypot(f,r))}
   let wx=fx*f+rx*r,wz=fz*f+rz*r;const l=Math.hypot(wx,wz);if(l>0){wx/=l;wz/=l}
-  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
+  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI||PAD.on)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
   p.ads=held('aim')&&p.reloadT<=0&&p.switchT<=0&&vmMelee<=0&&p.carry==null;   // no aiming or scoping with a flag
   steer(p,wx,wz,dt,speedOf(p)*mag);
   if(p.onGround&&l>0){stepT-=dt;if(stepT<=0){stepT=.34/WEAPONS[p.wkey].speed;sfx('step')}}
@@ -3950,9 +4291,9 @@ function onMatch(v){
   const first=Net.matchId==null;
   Net.matchId=v.id;matchEnds=roundEnd(v);ctfOn=Net.ctfRoom;Net.gm=gmOf(v);setRules(Net.gm);
   const mi=mapOf(v),sm=smOf(v);
-  const sameMap=mi===mapIdx&&sm===mapSm&&mapCtf===ctfOn;const wasIn=state==='playing'&&player.alive;
+  const sameMap=mi===mapIdx&&sm===mapSm&&mapCtf===ctfOn&&mapPads===mapCtf;const wasIn=state==='playing'&&player.alive;
   clearTimeout(Net.waitT);if(state!=='playing')setMsg('');
-  resetFx();if(!sameMap)buildMap(mi,sm);
+  resetFx();if(sameMap)finishMap();else buildMap(mi,sm);
   for(const e of remotes.values())e.active=inMyMatch(e.net);
   player.kills=0;player.deaths=0;player.streak=0;player.gg=0;target=TARGET_ONLINE;$('goal').textContent=goalText();
   // capture the flag: the flags and score as the match has them, and (on arriving) a team
@@ -4001,7 +4342,8 @@ function drawClamp(e,how,bx,by,bz){
   // no clear spot nearby: where they were last drawn, or else their newest update (always clear in their own game)
   if(!entHits(bx,by,bz))p.set(bx,by,bz);else p.set(b.x,b.y,b.z);
 }
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&(!was||err)&&document.body.classList.contains('touch')&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it's below the practice buttons, off the screen
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^sc-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['yolk','shell','omelet','scramble','sunny','poach','coop','brunch'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','joinRoom','practice','training'])$(id).disabled=on}
@@ -4062,8 +4404,10 @@ const FRAME_CAP=.25,SIM_STEP=1/30;
 const simSteps=dt=>Math.max(1,Math.ceil(dt/SIM_STEP-1e-6));
 let last=performance.now(),orbit=0;
 function frame(t){
+  const w=Date.now();if(paused&&!online&&wallT)soloOff+=w-wallT;wallT=w;
   watchFrames(t-last);
   const dt=Math.min(FRAME_CAP,Math.max(0,(t-last)/1000));last=t;
+  PAD.poll();   // (before the step, so a press counts in this very frame)
   try{step(dt)}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
@@ -4085,8 +4429,18 @@ function simulate(dt){
   updateNades(dt);updateKs(dt);
   if(mode==='training')Range.update(dt);
 }
+// While practice is paused, and once the results have been up for a few seconds, nothing on the screen moves, so nothing is worked out
+// or drawn: the last picture stays (a phone keeps cool, and the menus answer at once). `still` is how long it has been like that. A
+// touch, a key, a new size, a setting or anything being built sets it going again for a moment.
+let still=0;
+const STILL_PAUSE=.4,STILL_END=5,stir=()=>{still=0};
+for(const e of ['resize','orientationchange','pointerdown','pointerup','keydown','click','input','change','focus','pageshow'])addEventListener(e,stir,true);
+for(const e of ['visibilitychange','fullscreenchange','backroom:lang'])document.addEventListener(e,stir);
+view.addEventListener('webglcontextrestored',stir);
 function step(dt){
   frameNo++;
+  if(waiting||!ready&&state!=='playing'){holdRes(true);prepare();return}
+  if(mapJob)buildSome(state==='playing'&&!paused?5:10);else if(chores&&++choreIn>=(state==='playing'?12:3)){choreIn=0;if(chores.next().done)chores=null}
   const frozen=((mode==='practice'||mode==='training')&&paused)||state==='end';
   if(!frozen){
     const n=simSteps(dt);for(let i=0;i<n;i++)simulate(dt/n);
@@ -4105,6 +4459,9 @@ function step(dt){
     $('again').disabled=!host||Vote.sent;
     if(!Vote.sent&&(host?endTimer<=0:endTimer<=-5)){Vote.sent=true;Net.rematch(voteDecide())}
   }
+  still=frozen&&!mapJob?still+dt:0;
+  const rest=still>(state==='end'?STILL_END:STILL_PAUSE);holdRes(!!mapJob||rest);
+  if(rest)return;
   updateParts(dt);updateShards(dt);updateSplats(dt);updateTracers(dt);updateSparks(dt);updateBooms(dt);updatePuffs(dt);
   for(const c of clouds)c.rotation.y-=.007*dt;
   for(const e of ents)if(e.model)updateModel(e,dt);
@@ -4154,9 +4511,65 @@ function updateCamera(dt){
     if(camera.fov!==78){camera.fov=78;camera.updateProjectionMatrix()}
   }
 }
+// ---------- the sun's shadows (Pretty) ----------
+// The blocks never move, yet all of them were drawn a second time for every picture, only to work out their shadows. Now that is done
+// once for each map (shadeBlocks) and kept in a copy. For every picture the spots where something moving threw its shadow last time
+// are put back from the copy, and only what moves is drawn into the shadows again. They come out the same as before.
+// If a device can't copy them (`works`), everything is drawn every time, as it used to be.
+const Shade={fresh:false,works:true,copy:null,spots:[],cam:new THREE.PerspectiveCamera(1,1,.1,1)},_sv=new V3();
+Shade.cam.position.set(0,9999,0);Shade.cam.lookAt(0,99999,1);   // it looks at empty sky, so only the shadows are drawn
+view.addEventListener('webglcontextrestored',()=>{Shade.fresh=false;Shade.copy=null});
+// The copy is only the depths (a three.js render target would hold a picture as well, twice the memory), so it is made straight in WebGL.
+function shadeKeep(n){
+  const gl=renderer.getContext(),fb=gl.createFramebuffer(),rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,n,n);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);gl.bindRenderbuffer(gl.RENDERBUFFER,null);return {fb,rb};
+}
+// Fast has no shadows: give their memory back (about 48 MB). three.js makes its part again if Pretty comes back.
+function shadeDrop(){
+  const gl=renderer.getContext();if(Shade.copy){gl.deleteFramebuffer(Shade.copy.fb);gl.deleteRenderbuffer(Shade.copy.rb)}Shade.copy=null;Shade.fresh=false;Shade.spots.length=0;
+  if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+}
+const shadeFb=()=>renderer.properties.get(sun.shadow.map).__webglFramebuffer;
+function shadeCopy(from,to,spots){
+  const gl=renderer.getContext();
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,from);if(to)gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,to);   // (three.js doesn't notice the reading side being changed)
+  for(const s of spots)gl.blitFramebuffer(s[0],s[1],s[2],s[3],s[0],s[1],s[2],s[3],gl.DEPTH_BUFFER_BIT,gl.NEAREST);
+}
+function shadeBlocks(){
+  const hid=[],n=sun.shadow.mapSize.x,gl=renderer.getContext(),B=mapGroup.children;
+  for(const o of scene.children)if(o.visible&&!o.isLight&&o!==mapGroup){o.visible=false;hid.push(o)}
+  for(const m of B){m.visible=true;m.castShadow=m.userData.casts;m.geometry.setDrawRange(0,m.userData.strips.all)}
+  renderer.render(scene,Shade.cam);for(const o of hid)o.visible=true;
+  while(gl.getError()&&!gl.isContextLost());renderer.state.setScissorTest(false);
+  if(!Shade.copy)Shade.copy=shadeKeep(n);shadeCopy(shadeFb(),Shade.copy.fb,[[0,0,n,n]]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  if(gl.getError()){Shade.works=false;shadeDrop();return}
+  for(const m of B)m.castShadow=false;Shade.spots.length=0;Shade.fresh=true;
+}
+// The part of the shadow picture an object on the scene can reach: a box round all of it that throws a shadow.
+let sx0,sy0,sx1,sy1;
+function shadeGrow(x,y,z,r){const e=sun.shadow.matrix.elements,n=sun.shadow.mapSize.x,c=sun.shadow.camera,u=(e[0]*x+e[4]*y+e[8]*z+e[12])*n,v=(e[1]*x+e[5]*y+e[9]*z+e[13])*n,k=r*n/(c.right-c.left)+2;
+  if(u-k<sx0)sx0=u-k;if(u+k>sx1)sx1=u+k;if(v-k<sy0)sy0=v-k;if(v+k>sy1)sy1=v+k}
+function shadeWalk(o){
+  if(o.castShadow&&o.isMesh){
+    if(o===shardMesh){for(const s of shards)if(s.life>0)shadeGrow(s.P.x,s.P.y,s.P.z,.2*s.s)}
+    else{const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();_sv.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);shadeGrow(_sv.x,_sv.y,_sv.z,g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis())}}
+  for(const c of o.children)if(c.visible)shadeWalk(c);
+}
+// three.js clears the shadow picture before it draws in it. That is where the kept blocks go back instead.
+const clear0=renderer.clear;
+renderer.clear=function(c,d,st){
+  if(c!==undefined||!Shade.fresh||!sun.shadow.map||renderer.getRenderTarget()!==sun.shadow.map)return clear0.call(renderer,c,d,st);
+  const n=sun.shadow.mapSize.x,L=Shade.spots;if(L.length)shadeCopy(Shade.copy.fb,null,L);L.length=0;
+  for(const o of scene.children){if(!o.visible||o.isLight||o===mapGroup||o===decoGroup)continue;sx0=sy0=1e9;sx1=sy1=-1e9;shadeWalk(o);
+    const a=Math.max(0,Math.floor(sx0)),b=Math.max(0,Math.floor(sy0)),e=Math.min(n,Math.ceil(sx1)),f=Math.min(n,Math.ceil(sy1));if(e>a&&f>b)L.push([a,b,e,f])}
+};
 let noRender=false;
 function render(){
+  if(lift&&!--lift)$('loading').hidden=true;
   if(noRender)return;
+  if(!drawn++)$('app').classList.add('on');
+  if(gfx==='high'&&Shade.works&&!Shade.fresh)shadeBlocks();
+  cullStrips();
   renderer.clear();
   renderer.render(scene,camera);
   const scoped=WEAPONS[player.wkey].scope&&player.adsK>.85;
@@ -4250,7 +4663,7 @@ for(const id of ['rules','rulesNextP','rulesNextE']){rulesOptions($(id));$(id).a
 function renderGfx(){for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx))}
 $('diffSeg').addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.d;if(d&&DIFF[d]){diffKey=d;store.set('diff',d);renderDiff()}});
 function applyGfx(q){gfx=q;store.set('gfx',q);renderGfx();
-  renderer.shadowMap.enabled=gfx==='high';sun.castShadow=gfx==='high';vmLook();fogLook();partMesh.geometry=PART_GEO[gfx];if(vmGun)setVmGun(player.wkey);if(mapIdx!==-1&&meshedAo!==(gfx==='high')){disposeGroup(mapGroup);meshWorld(mapGroup)}scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});resize()}
+  renderer.shadowMap.enabled=gfx==='high';sun.castShadow=gfx==='high';vmLook();fogLook();partMesh.geometry=PART_GEO[gfx];if(vmGun)setVmGun(player.wkey);drawn=0;if(gfx!=='high')shadeDrop();const job=mapJob;startMap(function*(){if(job)yield* job;yield* otherLook()}());scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});resize()}
 $('gfxSeg').addEventListener('click',e=>{const q=e.target.dataset&&e.target.dataset.q;if(q)applyGfx(q)});
 // A machine that can't keep up: if frames stay slower than about 30 a second for 8 s of play even after autores.js has
 // dropped to its lowest resolution, and the player has never picked a graphics setting, switch to Fast (no shadows) and
@@ -4275,19 +4688,19 @@ $('vol').addEventListener('input',()=>{volume=+$('vol').value;store.set('vol',vo
 $('eggPrevTail').toggleAttribute('hidden',!turkeyOn());$('eggPrevHat').toggleAttribute('hidden',!turkeyOn());
 document.querySelector('.eggrow').classList.toggle('turkey',turkeyOn());
 $('room').value=store.get('room','');
-$('practice').addEventListener('click',startPractice);
-$('training').addEventListener('click',startTraining);
+$('practice').addEventListener('click',playPractice);
+$('training').addEventListener('click',playTraining);
 $('quick').addEventListener('click',quickMatch);
 $('joinRoom').addEventListener('click',joinPrivate);
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
 // online only the host starts the next match early (on the votes so far); in practice, Play again goes to the voted map
-$('again').addEventListener('click',()=>{if(online){if(Net.isHost())endTimer=Math.min(endTimer,0)}else startPractice(voteDecide())});
+$('again').addEventListener('click',()=>{if(online){if(Net.isHost())endTimer=Math.min(endTimer,0)}else playAgain()});
 $('toMenu').addEventListener('click',toMenu);
 $('resume').addEventListener('click',resumeGame);
 $('leave').addEventListener('click',toMenu);
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 });
 document.addEventListener('pointerdown',()=>initAudio(),{once:true});
@@ -4308,7 +4721,8 @@ if(inv){if(/^ctf-/.test(inv[1]))setMode('ctf');$('room').value=inv[1];setMsg('Yo
 let kitAsked=false;
 function kitLoad(){
   if(kitAsked)return;kitAsked=true;
-  loadScript('kit.js').then(()=>{
+  // the shop's list of things first (123 KB; gameshop.js may have fetched it already): kit.js looks names and numbers up in it
+  (window.BackRoomCosmetics?Promise.resolve():loadScript('/e63334287a3deaa3/cosmetics.js').catch(()=>{})).then(()=>loadScript('kit.js')).then(()=>{
     KIT=window.ShellKit({THREE,scene,renderer,store,$,mergeParts,partM,canvasTex,mulberry,hue,eggGeo,eggTex,ballGeo,faceGeo,bootGeo,shellMat,drawCracks,gunMat,vmGunMat,gunShape,buildGun,setEggGun,
       WEAPONS,WKEYS,PRIMARIES,SHELLS,TEAM,turkeyKit,turkeyOn,floorBelow,solidAt,GRAV,emit,sfx,player,Net,
       get on(){return lockerOn()},get ents(){return ents},get gfx(){return gfx},get touch(){return touchUI},get state(){return state},get mode(){return mode},
@@ -4324,8 +4738,10 @@ function kitHeard(e,ck){if(KIT)KIT.heard(e,ck);else if(typeof ck==='string'&&/^[
 kitSync();if(CAPTAINS)CAPTAINS.onChange(kitSync);
 
 if(navigator.webdriver)window.__sc={PROPS,MODELS,get KIT(){return KIT},lockerOn,kitLoad,get state(){return state},get mode(){return mode},get noRender(){return noRender},set noRender(v){noRender=!!v},player,get ents(){return ents},get map(){return mapIdx},get arena(){return mapSm},get layout(){return mapIdx+(mapSm?"s":"")},findPath,rayWorld,floorBelow,buildMap,MAPS,W,HY,VY,G,GROUND_Y,vox,vget,standV,nodeFor,entHits,get navN(){return navN},get navReach(){return navReach},navAt,get navY(){return navY},get perches(){return perches},spawns:()=>spawns,Net,onRemoteState,handleEvent,onMatch,endMatch,standings,DIFF,WEAPONS,fireShot,damage,throwNade,nades,addFeed,respawn,spawnSplat,keys,setPaused:v=>{paused=v},get rank(){return rank},HUMAN_W,ratingChange,applyRating,get lastRated(){return lastRated},get clock(){return clock},toMenu,loadLeaderboard,renderer,scene,camera,vmScene,vmCam,advance:s=>{noRender=true;try{for(let t=0;t<s;t+=1/30)step(1/30)}finally{noRender=false}},get matchEnds(){return matchEnds},set matchEnds(v){matchEnds=v},get remotes(){return remotes},get range(){return Range},startTraining,tryFire,buildGun,WKEYS,get vmGun(){return vmGun},get tracers(){return tracers},startReload,setLoadout,switchSlot,mapInfo,RANGE_IDX,get paused(){return paused},get hudDirty(){return hudDirty},
+  // building a map a piece at a time, and whether everything is there
+  startMap:i=>startMap(mapWork(i,0,false)),buildSome,get mapJob(){return mapJob},get ready(){return ready},get chores(){return chores},whenMap,Shade,get still(){return still},draw:()=>{const n=noRender;noRender=false;try{render()}finally{noRender=n}},
   // collision audit: the real movement, push-out and remote-drawing code, driven step by step
-  botMatch:(i,n)=>{clearBots();resetFx();buildMap(i);addBots(n)},get ctf(){return{on:mapCtf,S:ctfS,base:ctfBase,spawns:ctfSpawns,posts:ctfPosts,team:player.team}},ctfDo,ctfReduce,ctfNorm,ctfFresh,ctfSync,setMode,KS,useReward,creditKill,GMODES,get rules(){return RULES},ggSet,ggTop,Vote,castVote,voteDecide,setNextRules:i=>pickRules(i),get rockets(){return rockets},get fry(){return fry},TEAM,startPractice,CTF_CAPS,ctfBotMatch:(i,n)=>{clearBots();resetFx();ctfOn=true;buildMap(i);const t=[];for(let k=0;k<n;k++)t.push(k&1);addBots(n,t);ctfSync(ctfFresh(),true);state='playing';mode='practice';player.active=false;player.alive=false;matchEnds=Date.now()+1e9},moveEntity,steer,pushOutPos,rescue,boxSolid,updateRemotes,drawClamp,simulate,simSteps,FRAME_CAP,consts:{PR,PH,STEP,JUMP,GRAV,MAX_FALL},mapSpawns:()=>mapSpawns,los};
+  botMatch:(i,n)=>{clearBots();resetFx();buildMap(i);addBots(n)},get ctf(){return{on:mapCtf,S:ctfS,base:ctfBase,spawns:ctfSpawns,posts:ctfPosts,team:player.team}},ctfDo,ctfReduce,ctfNorm,ctfFresh,ctfSync,setMode,KS,useReward,creditKill,GMODES,get rules(){return RULES},ggSet,ggTop,Vote,castVote,voteDecide,setNextRules:i=>pickRules(i),get rockets(){return rockets},get fry(){return fry},TEAM,startPractice,CTF_CAPS,ctfBotMatch:(i,n)=>{clearBots();resetFx();ctfOn=true;buildMap(i);const t=[];for(let k=0;k<n;k++)t.push(k&1);addBots(n,t);ctfSync(ctfFresh(),true);state='playing';mode='practice';player.active=false;player.alive=false;matchEnds=Date.now()+1e9},moveEntity,steer,pushOutPos,rescue,boxSolid,updateRemotes,drawClamp,simulate,simSteps,FRAME_CAP,consts:{PR,PH,STEP,JUMP,GRAV,MAX_FALL},mapSpawns:()=>mapSpawns,los,BB};
 
 renderSwatches();renderWeapons($('weapons'));renderDiff();renderGfx();renderMode();renderRank();renderRulesUI();
 setupAttract();showAd('adMenu');

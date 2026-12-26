@@ -30,6 +30,7 @@ baked ziti
 cheese ball
 string cheese
 chicken parmesan
+Gratin
 
 [gem]
 khachapuri
@@ -37,3 +38,12 @@ welsh rarebit
 saganaki
 aligot
 pao de queijo
+
+[drop]
+happy pizza
+
+[add]
+Wotsits
+Gratin|au gratin
+grilled cheese|toastie
+cheese ploughmans|ploughmans

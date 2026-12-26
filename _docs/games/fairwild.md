@@ -65,7 +65,7 @@ are toned down once at load (a little greyer and warmer) so they read as real gr
 
 **Plants:** every plant is built in code from a few helpers (`limb`, `column` for ribbed cactus stems, `crown` = a
 small leafy heart wrapped in `leafCards`, `skirt` for conifer boughs, `blades`, `stone`) and drawn with one shared
-material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`leafAtlas`, ten cells: broad
+material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`paintLeaves`, ten cells: broad
 leaves, pine needle tufts, twigs, cypress sprays, a fir bough, blossom, lobed oak leaves, a fern frond, a pampas
 plume, an open flower head). A second small tiling texture (`BARK`: furrowed bark, pine plates, smooth aspen bark
 with eyes, leaf mass) gives trunks, cactus ribs and rock their surface and bump, picked per vertex by the `bk`
@@ -202,8 +202,8 @@ left between rounds or in the middle of one.
 nothing, and shows carry, total, height, spin and how far offline each ball went; N or the arrow button moves to
 another spot.
 
-**Controller:** `padRead` reads a standard gamepad once a frame (A swing, left stick aim, LT fine aim, LB/RB club,
-right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause) and moves the focus in menus.
+**Controller:** [controls.js](../site/controls.md) (`PAD`), asked once a frame in `padRead` (A swing, left stick aim, LT fine aim, LB/RB club,
+right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause); the menus are the shared script's.
 
 **Storage (localStorage only):** `fairwild:settings` (units, graphics, sound, difficulty, last course and length,
 camera, and `caddie`, `read`, `gimme`, `drops`, `speed`, `fly`, `fmt`, `opp`, `rounds`, `field`, all optional),
@@ -236,8 +236,8 @@ upgraded power still finds a ball speed; with every level at 0 the game plays ex
 `fairwild:career` (`{ v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }`, localStorage
 only, so a player could edit it).
 
-**Buying XP is not switched on:** `XP_PACKS.enabled` is false, the Get more XP packs say Coming soon and `buyXp`
-does nothing. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
+**Buying XP is not switched on:** `XP_PACKS.enabled` is false and `buyXp` does nothing. Until it is true only the
+owners see the Get more XP packs (`#packBox`, saying Coming soon); everyone else sees nothing for sale. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
 adding the XP, and the career would then need to live on the server too; nothing for that is built yet, and prices
 are the owners' call.
 
@@ -272,11 +272,32 @@ XP. Local rounds set no best score and are never online.
 computer still slow (over 30 ms a frame for six seconds of play) after `autores.js` has dropped the resolution is
 moved to Low and stays there (`SET.slow`, cleared by picking Automatic again in Settings).
 
+**Starting quickly (December 2026):** the menu comes up before anything 3D exists, and nobody waits for a hole they
+aren't about to play. `layHole` is a generator that builds a whole hole in 400 to 700 small steps without touching the
+one on the screen. `layAhead` (first thing in every frame) does some milliseconds of it: `wanted()` says which hole comes
+next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
+nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
+behind the loading screen if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
+spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there. Rules for
+new work in a hole: put a `yield` after every few milliseconds, take what it needs from the `H` it is given and never
+from the global `H`, and add what it makes to `H.group`, or `disposeGroup` can't free it.
+- The five tiling pictures (`paintDetail`, `paintGrass`, `paintGrain`, `paintLeaves`, `paintBark`) are painted in three
+  workers while the page lays the hole, and in steps on the page where a browser can't. The workers get those functions as
+  text, so a painter may use only what is listed in `src()`: no THREE, nothing from the page.
+- `paintSurface` reads one dot back now and then (`ink`). A canvas only notes what is drawn and paints it all when it is
+  read, which used to be one freeze of up to three seconds.
+- The next hole's shaders are ready before the old hole lets go of the same ones, so they aren't made again.
+- Paused, the picture is drawn for half a second after a touch, a key or a turn of the screen, and then left alone.
+
 **Stats:** `BackRoomStats.add('birdies', 1)` for every hole under par and `add('rounds', 1)` for every finished
 round (leaderboard.js); the leaderboard button sits inside the title screen (`data-board-in`).
 
 **Phones:** `body.touch` (set from a coarse pointer or the first touch) shows the Swing button and aim arrows; the
-bottom bar wraps in portrait and stays on one row sideways. **Looks:** `locker.js` (`window.GolfLooks`) draws every
+bottom bar wraps in portrait and stays on one row sideways. The line under the meter names keys, so touch hides it and
+`meterUI` writes the steps into the line above the meter instead (3 taps, then POWER at the gold mark, then STRIKE on
+the white line); a swing nobody finished says "Too late". Upright, `addressCam` tips the view down so the ball stands
+clear above the bottom bar. New round, Practice and the end of a round keep their buttons pinned to the bottom of the
+panel, the title fits a sideways phone, and How to play has a touch wording (`.tc`) beside the keys (`.kb`). **Looks:** `locker.js` (`window.GolfLooks`) draws every
 item in `../shop/catalog/fairwild.js` (15 outfits, 15 balls, 10 club sets, 10 bags and 10 ball trails) and opens the
 game's Locker (the Locker button on the title screen, from `../lockerkit.js`; captains only while payments are off).
 It builds with the golfer's own shape kit, handed over as `golfer.userData.kit`, and paints cloth, leather and metal
@@ -296,3 +317,11 @@ off until `XP_PACKS.enabled`.
 **Testing:** on localhost `?shot=title|tee|green|approach|flora&c=<course>&h=<hole>` opens a fixed scene for
 screenshots (`flora` lines up that course's plant models, `&m=<page>`), and under WebDriver `window.__fw` exposes
 the state and the simulation; test runs never write the saved round unless the URL has `?save=1`.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`). Fixed text is
+translated on the page by `lang.js`; text built in code, `confirm()` dialogs and canvas signs go through `LT()`, and
+`say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
+the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
+computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
+course names, upgrade tiers, awards and default player names stay in English. In an online lobby the line describing
+the match is still in English. A new line of text needs its entry in `es.js`.

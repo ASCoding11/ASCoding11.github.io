@@ -13,8 +13,9 @@ has no DOM in it: world units with the jar 520 × 720, a fixed 1/120 s step with
 impulses with friction and rolling, bounce only on a contact's first touch (so piles can't pump themselves up), then
 4 position-correction passes (heavier fruit move less) and wall clamps; change `RADII` and the jar size together,
 since the danger line and drop height are measured against them. Only the best score is saved, in this browser under
-`melon-merge:best` (also `melon-merge:mute` and `melon-merge:faces`); a game in progress isn't saved. Keys are
-rebindable through `keybinds.js` (`keybinds:melon-merge`). Calls `BackRoomStats.max('score', …)` at game over and
+`melon-merge:best` (also `melon-merge:mute` and `melon-merge:faces`); a game in progress isn't saved, but its
+score counts for the best at game over, on Start over and on leaving the page (`saveBest`, which never writes a lower one). Keys are
+rebindable through `keybinds.js` (`keybinds:melon-merge`). Calls `BackRoomStats.max('score', …)` in `saveBest` and
 `BackRoomStats.add('melons', 1)` for each watermelon; `leaderboard.js` needs entries for those if they should show
 on the leaderboards.
 
@@ -25,7 +26,8 @@ follow. Sizes, scores, physics and the saved best are unchanged. The game reads 
 Back Room page (see `events.js` below) once, when it loads (off means fruit); it has no button of its own.
 
 **Spanish:** `es.js` has its words (lang.js), fruit and dinner names included; the canvas HUD labels go through
-`T()`, and the brand stays English. **Styles** (captains only for now, like the other games' hidden cosmetics): 12
+`T()`, and the brand stays English. The first tip (`#hint`, how to aim and drop) takes two lines when one is too
+narrow, as in Spanish on a phone; never cut it off. **Styles** (captains only for now, like the other games' hidden cosmetics): 12
 looks in `melon-merge/styles.js`, listed in `cosmetics.js` under `GAMES['melon-merge']`: 5 fruit sets (Sports Balls,
 Robot Bolts, Treasure Gems, Dapper, Planets), 4 walls (Stadium, Pirate Cabin, Robot Workshop, Gold Pinstripe) and 3
 merge pops (Confetti Pop, Star Shower, Bubble Rings). The page fetches `styles.js` and `../cosmetics.js` only when
@@ -39,3 +41,8 @@ some fruit, so size and colour are the clues left (Sports Balls adds a different
 is as dark as the plum one (`MAX_WALL_L`), because it shows through the glass; merge pops use the page's own
 particle kinds. What is picked is saved in this browser as `melon-merge:look` (`{f, w, p}`, item numbers, 0 for the
 game's own); physics, sizes, scores and the saved best are untouched. The words are in `es.js`.
+
+**Held sideways** (under 420 px tall) the start card sits at the top and is packed small, so Play stays clear of the
+floating Ranked switch from `stats.js`.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the box doesn't shake and the full-screen flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

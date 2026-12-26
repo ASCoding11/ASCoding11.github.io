@@ -8,6 +8,7 @@
  *   RP.Parked.clearAt(x, z, r)             nobody parks there (a mission's kerb, a garage's door)
  *   RP.Parked.keep(v)                      it is yours from now on: saved, and waiting at the garage
  *   RP.Parked.mine() → [{ kind, hex }]     RP.Parked.bring(i, x, z, yaw) → v    puts one of yours down
+ *   RP.Parked.stand(name, [{ x, y, z, yaw, k, hex }])   cars in a yard (js/sets/kit.js), all of them together; null takes them away
  *   RP.Parked.stow(v, thing) → true        into the boot, when there is room (v.boot, V.ROOM); RP.Parked.unload(v) → what was in it
  * Which kind stands where, its colour and its dirt come from the place itself, so a street looks the same when you come back.
  */
@@ -47,6 +48,12 @@
   }
   // (until its own shapes are through, another car that is there stands in its place, and stays as long as you see it)
   function first(r) { var L = kinds.filter(C.has); return L[Math.floor(r * 7919) % L.length] || 'saloon'; }
+  P.stand = function (name, list) {
+    if (all[name]) tileOut({ k: name }); if (!list || !list.length) return; var x = 0, z = 0; list.forEach(function (c) { x += c.x / list.length; z += c.z / list.length; });
+    var L = list.map(function (c, i) { var q = hash(c.z, c.x), k = c.k; return { x: c.x, y: c.y, z: c.z, yaw: c.yaw, k: C.has(k) ? k : null, want: C.has(k) ? null : k, lean: 0, hex: c.hex, r: hash(c.x, c.z), q: q, id: name + i, h: null, box: null, t: name, gone: false }; });
+    all[name] = { t: { k: name, x0: x - 128, z0: z - 128 }, L: L, at: 0 }; tiles.push(all[name]); P.n += L.length;
+  };
+  function hue(c) { return c.hex || C.colour(c.k, c.q); }
   function tileOut(t) { var o = all[t.k]; if (!o) return; o.L.forEach(hide); tiles.splice(tiles.indexOf(o), 1); P.n -= o.L.length; delete all[t.k]; }
   function hide(c) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } soft(c); }
   function soft(c) { if (c.box) { W.drop(c.box); if (boxes.length < 200) boxes.push(c.box); c.box = null; } }
@@ -57,10 +64,10 @@
 
   // ------------------------------------------------------------------ each frame a part of them is looked at
   function look(c, cam) {
-    if (c.gone) return; if (c.want && !c.h && C.has(c.want)) { soft(c); c.k = c.want; c.want = null; c.yaw += c.lean; }
+    if (c.gone) return; if (!c.k) c.k = first(c.q); if (c.want && !c.h && C.has(c.want)) { soft(c); c.k = c.want; c.want = null; c.yaw += c.lean; }
     var dx = c.x - cam.x, dz = c.z - cam.z, d = Math.sqrt(dx * dx + dz * dz + (c.y - cam.y) * (c.y - cam.y)), l = C.lodAt(d, c.h ? c.h.lvl : 4);
     if (l > 3.5) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } }
-    else { if (!c.h) { if (C.left() < C.KEPT) return; c.h = C.add(c.k, C.colour(c.k, c.q), c.q * 65535 | 0); if (!c.h) return; P.shown++; C.dirt(c.h, 0.1 + c.r * c.r * 0.75); C.wheels(c.h, (c.q - 0.5) * 0.5 * (c.r > 0.6 ? 1 : 0.15), c.q * 6); C.put(c.h, c.x, c.y, c.z, c.yaw, 0, 0); } if (c.h.lvl !== l) C.lod(c.h, l); }
+    else { if (!c.h) { if (C.left() < C.KEPT) return; c.h = C.add(c.k, hue(c), c.q * 65535 | 0); if (!c.h) return; P.shown++; C.dirt(c.h, 0.1 + c.r * c.r * 0.75); C.wheels(c.h, (c.q - 0.5) * 0.5 * (c.r > 0.6 ? 1 : 0.15), c.q * 6); C.put(c.h, c.x, c.y, c.z, c.yaw, 0, 0); } if (c.h.lvl !== l) C.lod(c.h, l); }
     var f = RP.G.focus || cam, e = Math.hypot(c.x - f.x, c.z - f.z); if (e < SOLID) { if (!c.box) solid(c); } else if (c.box && e > SOLID + 12) soft(c);
   }
   var last = { x: 0, y: 0, z: 0, v: 1 };
@@ -77,7 +84,7 @@
 
   // ------------------------------------------------------------------ taking one
   P.wake = function (b) {
-    var c = b && b.parked || b; if (!c || c.gone || !c.k) return null; c.gone = true; taken[c.id] = 1; var hex = C.colour(c.k, c.q), h = c.h; if (h) P.shown--; c.h = null; soft(c);
+    var c = b && b.parked || b; if (!c || c.gone || !c.k) return null; c.gone = true; taken[c.id] = 1; var hex = hue(c), h = c.h; if (h) P.shown--; c.h = null; soft(c);
     var v = V.spawn(c.k, c.x, c.z, c.yaw, hex, c.y, c.q * 65535 | 0); if (!v) return null; if (h) { C.free(v.h); v.h = h; v.num = h.num; v.turn = c.q * 6; v.dirt = h.dirty; } v.fromKerb = true; v.taken = true; v.locked = c.r > 0.07; return v;
   };
   P.nearest = function (x, z, r) { var best = null, bd = r || 4; for (var i = 0; i < tiles.length; i++) { var o = tiles[i]; if (x < o.t.x0 - 6 || x > o.t.x0 + 262 || z < o.t.z0 - 6 || z > o.t.z0 + 262) continue; for (var j = 0; j < o.L.length; j++) { var c = o.L[j]; if (c.gone) continue; var d = Math.hypot(c.x - x, c.z - z); if (d < bd) { bd = d; best = c; } } } return best; };

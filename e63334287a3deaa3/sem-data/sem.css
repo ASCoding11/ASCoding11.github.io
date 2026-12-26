@@ -154,7 +154,9 @@ body:not(.touch) .ctl .acts{order:-1}
   #game{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) min(400px,50vw);grid-template-rows:auto minmax(0,1fr);column-gap:12px;row-gap:6px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .head{grid-column:2;grid-row:1}
   .listbox{grid-column:1;grid-row:1 / 3;min-height:0}
-  .ctl{grid-column:2;grid-row:2;min-height:0;overflow:auto;gap:5px}
+  .ctl{grid-column:2;grid-row:2 / 4;min-height:0;overflow:auto;gap:5px}
+  /* the Leaderboard row (stats.js) under the list, not under the keyboard, which needs the height */
+  #game > div:has(> #brlb-open){grid-column:1!important;grid-row:3;margin:0!important;flex-wrap:nowrap!important}
   .kb button{height:28px;font-size:14px}.kb{gap:4px}.kb div{gap:3px}
   .inrow input{padding:5px 12px;font-size:16px}.cta{padding:6px 14px;font-size:16px}
   .g{min-height:32px;padding:4px 10px;font-size:14px}
@@ -162,5 +164,16 @@ body:not(.touch) .ctl .acts{order:-1}
   .acts .ghost{padding:4px 10px;font-size:13px}
   .end{padding:8px 12px;gap:5px;max-height:none}.end h2{font-size:19px}.end p{font-size:13px}
 }
+/* the phone's own keyboard is on (the abc key): the page's keys go, except the way back to them */
+body.sys .kb div:not(:last-child),body.sys .kb div:last-child button:not(:first-child){display:none}
+body.sys .kb button.w{max-width:none;flex:none;padding:0 14px}
+body.sys #top{top:var(--vt,0px)}
+body.sys #game{top:calc(var(--top) + var(--vt,0px));bottom:var(--vb,0px)}
+body.sys.tiny #game{top:var(--vt,0px)}
+body.sys #toast{top:calc(var(--vt,0px) + 10px)}
+body.low #game > div:has(> #brlb-open){display:none!important}
+body.low .kb{margin-top:-40px;align-self:flex-end}   /* on the Hint row */
+body.tiny #top,body.tiny .head,body.tiny .acts,body.tiny .kb,body.tiny #game > div:has(> #brlb-open){display:none!important}
+@media (min-aspect-ratio:6/5) and (max-height:320px){#game{row-gap:4px;padding-top:4px}.kb button{height:26px}.kb{gap:3px}}
 /* narrow sideways screens (small phones): a slimmer nearness column */
-@media (min-aspect-ratio:6/5) and (max-height:520px) and (max-width:760px){.g .temp,.cols .temp{width:96px}.g .temp .m{display:none}.g .n,.cols .n{width:22px}.g .sc,.cols .sc{width:48px}}
+@media (min-aspect-ratio:6/5) and (max-height:520px) and (max-width:760px){.g .temp,.cols .temp{width:96px}.g .temp .m{display:none}.g .n,.cols .n{width:22px}.g .sc,.cols .sc{width:48px}#game #brlb-open span{display:none}}

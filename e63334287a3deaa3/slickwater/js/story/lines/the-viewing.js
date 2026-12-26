@@ -137,6 +137,10 @@ mara: Stroud's desk. A whole pad of form nines. Blank. Thank you, Stroud.
 
 # --- the top. The one place where he says who he is
 == terrace story
+! Hale keeps the bridges shut because streets beside a shut bridge are cheap. Then he buys them.
+  > Hale mantiene cerrados los puentes porque así las calles de al lado salen baratas. Luego las compra.
+! Walter built the vault door for him, and cried when it shut.
+  > Walter le hizo la puerta de la bóveda, y lloró cuando se cerró.
 hale: All of New York. I find people look kinder from up here.
   > Todo Nueva York. Desde aquí arriba la gente me parece más amable.
 mara: You can't see their faces.
@@ -186,6 +190,8 @@ mara: You should get out more.
   > Debería salir más.
 
 == knew story
+! Hale knew who Mara was from the start. He wants to see his door opened, and he invites her to try.
+  > Hale supo desde el principio quién era Mara. Quiere ver su puerta abierta y la invita a intentarlo.
 hale: Going down, Madame Elevata. You'll like this part. It's an elevator.
   > Bajamos, Madame Elevata. Esta parte le va a gustar. Es un ascensor.
 [wait 1.6]
@@ -228,6 +234,10 @@ guard: Slowly, please. He's watching. He's enjoying it.
 
 # --- the diner, the notebook and the salt
 == board story
+! The vault has power for one minute, at ten past four. Two locks have to turn together.
+  > La bóveda tiene luz un minuto, a las cuatro y diez. Dos cerraduras deben girar juntas.
+! Walter built that door for Mara and Jonah.
+  > Walter hizo esa puerta para Mara y Jonah.
 mara: The salt's the guards.
   > La sal son los guardias.
 jonah: What's the pepper?

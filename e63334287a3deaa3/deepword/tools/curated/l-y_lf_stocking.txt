@@ -48,3 +48,23 @@ Walnuts
 Chocolate orange
 Jacks
 Dreidel gelt
+
+[add]
+Comic|comics
+Selection box
+Sugar mouse|sugar mice
+Figures|action figures
+Makeup|make up
+Shower gel
+Trinkets
+Scratch card|scratchcard
+Brazil nuts|brazil nut
+Candy|sweets
+Money|penny
+Coal|lump of coal
+Hair ties|hair bobbles|bobbles
+Nail polish|nail varnish
+Keychain|keyring|key ring
+Eraser|Rubber
+Underwear|Pants|knickers
+Flashlight|Torch

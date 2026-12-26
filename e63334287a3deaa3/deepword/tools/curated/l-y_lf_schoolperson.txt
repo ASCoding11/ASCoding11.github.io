@@ -35,6 +35,74 @@ Tutor
 Band teacher
 Spanish teacher
 --- 30
+Speech therapist
+Drama teacher
+Cook
+Computer teacher
+Special ed teacher
+Social worker
+Hall monitor
+Choir teacher
+Photographer
+Chaperone
+Athletic director
+Mascot
+Maintenance worker
+Gardener
+Preschool teacher
+First grade teacher
+Second grade teacher
+Third grade teacher
+Fourth grade teacher
+Fifth grade teacher
+High school teacher
+Geography teacher
+Social studies teacher
+Biology teacher
+Chemistry teacher
+Physics teacher
+Shop teacher
+Home ec teacher
+Dance teacher
+Health teacher
+Football coach
+Basketball coach
+Soccer coach
+Student teacher
+Assistant coach
+Lunch monitor
+Office aide
+Admin
+Therapist
+Teaching assistant
+Pta member
+Parent
+Mom
+Dad
+Student
+Headteacher
+Dinner lady
+Caretaker
+Cleaner
+Reading teacher
+Writing teacher
+Language arts teacher
+German teacher
+Interpreter
+Psychologist
+Firefighter visitor
+Lab assistant
+Lifeguard
+Grandparent
+President
+Room mom
+Referee
+Theater teacher
+Handyman
+School doctor
+Sports coach
+Mentor
+Electrician
 
 [lure]
 Occupational therapist
@@ -55,3 +123,562 @@ Driver's ed teacher
 Attendance clerk
 Choir director
 Homeroom teacher
+
+
+[add]
+Headteacher|head teacher|head of the school
+Head of year
+Head of department
+Deputy head|deputy headteacher
+Assistant head
+Assistant principal
+Head of school
+Head of sixth form
+Head boy
+Head girl
+Prefect
+Student council member|student council|class president|student council president
+Hall pass monitor
+Safety patrol
+Line leader
+Class monitor
+Milk monitor
+Form tutor
+Form teacher
+Class teacher
+Year group leader
+Pastoral lead
+SENCO
+Special needs coordinator
+Learning support assistant
+Paraprofessional|para
+Paraeducator
+Classroom assistant
+Teacher's assistant
+Cover teacher
+Cover supervisor
+Supply teacher
+Substitute teacher
+Relief teacher
+Floating teacher
+Resource teacher
+Intervention teacher
+Title I teacher
+Literacy coach
+Reading recovery teacher
+Math interventionist
+Reading interventionist
+Gifted and talented coordinator
+Enrichment teacher
+Library media specialist
+Library assistant|librarian assistant|librarian aide|library aide|library helper|librarians assistant
+Library volunteer
+School librarian
+Archivist
+Technology coordinator
+IT technician
+Computer technician
+Network administrator
+Tech support
+Data manager
+Exams officer
+Exam invigilator|invigilator
+Admissions officer
+Admissions director
+Enrollment coordinator
+Bursar
+Business manager
+Finance officer
+School business manager
+Clerk
+Office clerk
+Front desk
+Front office lady
+Attendance secretary
+School secretary
+Principal's secretary
+Registrar's assistant
+Records clerk
+Transcript clerk
+Health aide
+School nurse
+Health technician
+Medical assistant
+School counselor|school counsellor
+Guidance counselor|guidance counsellor
+Mental health counselor
+Wellbeing lead
+Family liaison
+Home-school liaison
+Parent coordinator
+Community liaison
+School social worker
+Family support worker
+Attendance officer helper
+Education welfare officer
+Safeguarding lead
+Child protection officer
+School resource officer
+Campus security
+Campus police
+Security officer
+Night watchman
+Gatekeeper
+Porter
+Caretaker
+Site manager
+Facilities manager
+Custodian
+Cleaner
+Cleaning lady
+Handyman
+Carpenter
+HVAC technician
+Boiler man
+Gardener's helper
+Groundsman
+Lunch supervisor
+Dinner lady|dinner ladies
+Midday supervisor
+Cafeteria worker
+Cafeteria manager
+Kitchen manager
+Kitchen staff
+Head cook
+Chef
+School chef
+Baker
+Food service worker
+Server
+Nutritionist
+Lunch monitor helper
+Playground supervisor
+Playground monitor
+Yard duty teacher
+Duty teacher
+Bus dispatcher
+Transportation director
+Bus mechanic
+Van driver
+Driver
+Traffic warden
+Parking attendant
+Drop-off helper
+Car line helper
+Recess aide
+Field trip chaperone
+Parent volunteer
+Parent helper
+Grandparent volunteer
+Mystery reader
+Reading buddy
+Book fair volunteer
+Book fair organizer
+Fundraising chair
+Booster club member
+Band parent
+Team parent
+Team mom
+PTO member
+PTO president
+PTA treasurer
+PTA secretary
+Room parent helper
+Classroom volunteer
+Lunch volunteer
+Garden volunteer
+Art docent|art docent volunteer
+Science fair judge
+Spelling bee judge
+Spelling bee pronouncer
+Career day speaker
+Guest reader
+Visiting author|author
+Assembly speaker
+Motivational speaker
+Magician
+Puppeteer
+Storyteller
+DARE officer
+Fire safety officer
+Dental hygienist
+Eye doctor
+Optometrist
+Audiologist
+School dentist|dentist who visits|dentist
+Pediatrician
+Vaccination nurse
+Hearing screener
+Vision screener
+Lice checker|nit nurse
+Language therapist
+Art therapist
+Music therapist
+Play therapist
+Behavior therapist
+ABA therapist
+Behavior analyst
+Educational psychologist
+Child psychologist
+Diagnostician
+Evaluator
+Case manager
+Special education coordinator
+Special ed aide
+Inclusion teacher
+Co-teacher
+Learning mentor
+Mentor
+Big Brother
+Big Sister
+Peer mentor
+Peer mediator
+Buddy
+Study buddy
+Homework helper
+Homework club leader
+After-school tutor
+Math tutor
+Reading tutor
+Writing tutor
+Online tutor
+Private tutor
+Club advisor|club leader|advisor|club sponsor
+Class sponsor
+Student government advisor
+Newspaper advisor
+Model UN advisor
+Debate teacher
+Speech coach
+Forensics coach
+Quiz bowl coach
+Academic decathlon coach
+Mathletes coach
+Science Olympiad coach
+Chess club leader
+Drama club director
+Play director
+Stage manager
+Costume designer
+Set designer
+Lighting technician
+Sound technician
+Choreographer
+Accompanist
+Pianist
+Band director
+Marching band director
+Drum major
+Color guard instructor
+Jazz band director
+Orchestra conductor
+Conductor
+Music director
+Instrument teacher
+Violin teacher
+Drum teacher
+Voice teacher
+Singing teacher
+Strings teacher
+Brass teacher
+Woodwind teacher
+Art director
+Pottery teacher
+Woodwork teacher
+Metalwork teacher
+Design and technology teacher
+Technology teacher
+Engineering teacher
+Computer science teacher
+ICT teacher
+Business teacher
+Marketing teacher
+Accounting teacher
+Law teacher
+Sociology teacher
+Philosophy teacher
+Religion teacher|religious education teacher
+Theology teacher
+Ethics teacher
+Statistics teacher
+Trigonometry teacher
+Precalculus teacher
+Environmental science teacher
+Astronomy teacher
+Anatomy teacher
+Forensics teacher
+Agriculture teacher
+FFA advisor
+Horticulture teacher
+Culinary teacher
+Food technology teacher
+Textiles teacher
+Fashion teacher
+Child development teacher
+Family and consumer science teacher
+Personal finance teacher
+Life skills teacher
+Study skills teacher
+French teacher
+Japanese teacher
+Korean teacher
+Arabic teacher
+Russian teacher
+Portuguese teacher
+Greek teacher
+Hebrew teacher
+Hindi teacher
+Mandarin teacher
+Sign language interpreter
+Translator
+Bilingual aide
+PE teacher|physical education teacher
+PE assistant
+Sports coach
+Head coach
+Strength coach
+Strength and conditioning coach
+Rugby coach
+Hockey coach
+Lacrosse coach
+Swimming coach
+Diving coach
+Gymnastics coach
+Cheerleading coach
+Bowling coach
+Badminton coach
+Fencing coach
+Rowing coach
+Ski coach
+Equipment manager
+Team manager
+Team doctor
+Athletic trainer assistant
+Team physio
+Sports physiotherapist
+Scorekeeper
+Timekeeper
+Announcer
+PA announcer
+Umpire
+Line judge
+Ticket taker
+Concession stand worker
+Snack bar volunteer
+Water boy
+Ball boy
+Student|students|student helper
+Pupil
+Parent|parents
+Mom|mum|moms
+Dad
+Grandparent
+Guardian
+Older brother
+Nursery teacher
+Nursery nurse
+Early years teacher
+Early years practitioner
+Pre-K teacher
+Montessori teacher
+Waldorf teacher
+Kindergarten aide
+Reception teacher
+Year 1 teacher
+Year 6 teacher
+Sixth grade teacher
+Seventh grade teacher
+Eighth grade teacher
+Primary school teacher
+Elementary teacher
+Secondary teacher
+Sixth form teacher
+College lecturer
+Lecturer
+Assistant professor
+Associate professor
+Adjunct professor
+Teaching fellow
+Department chair
+Head of science
+Head of maths
+Head of English
+Governor
+School governor
+Trustee
+Board of trustees member
+Board president
+Inspector
+School inspector
+Ofsted inspector
+Assessor
+Examiner
+Moderator
+Curriculum coordinator
+Instructional designer
+Education consultant
+Superintendent's assistant
+Assistant superintendent
+District administrator
+School photographer
+Yearbook editor
+Newspaper editor
+Student reporter
+Morning announcements reader
+Radio club DJ
+Tech crew
+AV club member
+Projectionist
+Printer technician
+Copy room clerk
+Mailroom clerk
+Vending machine stocker
+Uniform shop assistant
+School shop worker
+Bookstore clerk
+Window cleaner
+Locksmith
+Fire inspector
+Health inspector
+Chaplain
+Pastor
+Imam
+Youth pastor
+Youth worker
+Boarding school matron|matron|school matron
+Housemaster
+Housemistress
+House captain
+Residence director
+Dorm supervisor|resident assistant|resident advisor
+Night supervisor
+Warden
+Head of house
+Rector
+Vice-chancellor
+Dean of admissions
+Dean of faculty
+Academic advisor
+Study abroad advisor
+Financial aid officer
+Placement officer
+Internship coordinator
+Job coach
+Transition coordinator
+Vocational teacher
+Trade teacher
+Welding teacher
+Carpentry teacher
+Mechanic teacher
+Cosmetology teacher
+Nursing instructor
+ROTC instructor|JROTC instructor
+Military instructor
+Drill instructor
+Driving instructor
+Swim instructor
+Dance instructor
+Martial arts instructor
+Karate teacher
+Fitness instructor
+Zumba teacher
+Outdoor education teacher
+Forest school leader
+Camp leader
+Scout leader
+Girl Scout leader
+Brownie leader
+4-H leader
+Robotics mentor
+Coding club leader
+Lego club leader
+Gardening club leader
+Cooking club leader
+Art club leader
+Film club leader
+Anime club leader
+Book club leader
+Knitting club leader
+Headmaster|headmistress
+Secretary|office worker|office staff|school office worker
+Admin|administrator|administration
+Police officer|cop|school cop|policeman
+Special ed teacher|sped teacher|special education teacher|special needs teacher
+Teacher's aide|aide|assistant|teaching aide|classroom aide|instructional aide
+School board member|board member|school board
+Pta member|pta|pto|pta parent|pta mom|pto mom
+Recess monitor|recess lady|recess teacher|monitor
+After-care teacher|after school teacher
+IT guy|tech guy|it person|technician|tech person|it
+Maintenance worker|maintenance|maintenance man
+Crossing guard|crossing guard lady|crossing patrol|lollipop lady|lollipop man|school crossing patrol|traffic guard
+Assistant coach|coach assistant
+Athletic trainer|trainer
+Swim teacher|swimming teacher
+Spanish teacher|language teacher|foreign language teacher
+Therapy dog handler|therapy dog|school dog
+Delivery person|delivery man|delivery guy|courier
+Volunteer|helper|volunteers
+Activities director|director
+Drama teacher|theater director|theatre teacher
+House parent|house mother
+Speech therapist|speech pathologist|speech language pathologist
+Proctor|test proctor
+ESL teacher|ell teacher|eal teacher|esol teacher|english teacher for new speakers
+Vision teacher|teacher for the blind
+Biology teacher|biology lab teacher
+Exterminator|pest control
+Math teacher|maths teacher
+Firefighter visitor|firefighter|fireman
+Mail carrier|mailman|postman
+Janitor|janitors
+Tutor|tutors
+Computer teacher|computers teacher
+Cook|cooks|school cook
+Security guard|guard
+Dance teacher|dancing teacher
+Choir teacher|chorus teacher
+First grade teacher|1st grade teacher
+Second grade teacher|2nd grade teacher
+Third grade teacher|3rd grade teacher
+Fourth grade teacher|4th grade teacher
+Fifth grade teacher|5th grade teacher
+Coach|coaches
+School psychologist|school psych
+Groundskeeper|groundkeeper
+Principal|principals
+Bus driver|school bus driver
+Librarian|library teacher|library lady
+Nurse|nurses
+Counselor|counsellor
+Detention teacher|detention supervisor|detention monitor
+Principal|princible|princaple
+Counselor|councilor|counciler
+Coach|coch
+Vice principal|vice princible
+Gym teacher|jim teacher
+English teacher|inglish teacher
+Dean|deen|daen
+
+[drop]
+crush
+exchange student
+kindergartner
+first grader
+middle schooler
+football player
+basketball player
+theater kid
+band kid
+lab partner
+sibling
+librarian aide
+librarians assistant
+librarian assistant
+library aide
+special education teacher
+maintenance man
+dentist who visits
+english teacher for new speakers
+teacher for the blind
+traffic guard

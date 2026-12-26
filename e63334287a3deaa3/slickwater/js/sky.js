@@ -328,8 +328,8 @@
   // ------------------------------------------------------------------ every frame
   var FAR0 = [0.36, 0.29, 0.19], FAR1 = [0.14, 0.10, 0.05];
   var _s = [0, 0, 0], up = [0, 0, 0], sunT = [0, 0, 0], clT = [0, 0, 0], airUp = [0, 0, 0], WB = [1, 1, 1], jump = true, lum = function (c) { return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722; };
-  // a new table is finished every NE / 2 frames, and at dusk each is much darker than the last: until the next one, the sky goes over from the one before (prev) to it; go: how far
-  var go = 1, _p = [0, 0, 0], _q = [0, 0, 0], raw = [0, 0, 0], rawP = [0, 0, 0];
+  // a new table is finished every NE / 2 frames while the sun is low, every NE * 2 when it is high or long gone (the clock runs half a minute a second), and at dusk each is much darker than the last: until the next one, the sky goes over from the one before (prev) to it; go: how far
+  var go = 1, half = 0, _p = [0, 0, 0], _q = [0, 0, 0], raw = [0, 0, 0], rawP = [0, 0, 0];
   function tap(t, k, l, a, b, o) { for (var c = 0; c < 3; c++) o[c] = (t[k + c] * (1 - a) + t[k + 3 + c] * a) * (1 - b) + (t[l + c] * (1 - a) + t[l + 3 + c] * a) * b; }
   function clear(el, az, o) {
     var x = Math.abs(((az + PI) % TAU + TAU) % TAU - PI) / PI * (NA - 1), y = vOf(el) * (NE - 1), i = Math.min(NA - 2, x | 0), j = Math.min(NE - 2, y | 0), a = x - i, b = y - j, k = (j * NA + i) * 3, l = k + NA * 3;
@@ -365,7 +365,7 @@
   S.update = function (dt) {
     var h = RP.Clock.h, W = RP.Weather, C = S.cloud, i, j, c, k, first = jump || S.now;
     S.sunAt(h, S.true); S.moonAt(h, S.moon); var el = S.elev = Math.asin(S.true.y) / RAD;
-    if (first) { row = 0; airRows(NE); go = 1; } else { airRows(2); go = Math.min(1, go + 2 / NE); }
+    if (first) { row = 0; airRows(NE); go = 1; } else { half ^= 1; var rows = Math.abs(el) < 14 ? 2 : half; if (rows) airRows(rows); go = Math.min(1, go + (rows || 0) / NE); }
     for (c = 0; c < 3; c++) airUp[c] = rawP[c] + (raw[c] - rawP[c]) * go;
     var X = Math.min(S.XMAX, curve(S.EYE, el) / Math.max(1e-7, lum(airUp))); S.X = X; S.lampK = Math.min(1, X / S.XMAX); S.lampK = Math.pow(S.lampK, M.lerp(0.5, 0.30, ss(-el, -2, 2)));   // (just after sunset a lit window already outshines the sky)
     RP.night = ss(-el, -1, 5);

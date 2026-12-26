@@ -6,6 +6,7 @@
 <script src="/e63334287a3deaa3/forkful/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Forkful</title>
+<meta name="description" content="Forkful: A new chess puzzle every day. Find the best move, then keep going, or practice as long as you like. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/forkful/">
 <meta name="referrer" content="no-referrer">
@@ -132,6 +133,11 @@
   #rate b{font-size:20px}
   #moves{padding:7px 12px}
 }
+@media (min-aspect-ratio:1/1) and (max-width:720px) and (pointer:coarse){ /* the smallest phones on their side: Leaderboard and the Ranked switch on one line */
+  #lbSlot #brlb-open{padding:7px 9px 7px 8px!important}
+  #lbSlot #brlb-ranked button{padding:5px 6px!important}
+}
+@media (min-aspect-ratio:1/1) and (pointer:coarse){ #lbSlot>div{max-width:100%} } /* longer words (Spanish) take a second line instead of being cut */
 @media (max-aspect-ratio:1/1) and (max-height:700px){ #moves{max-height:56px} #goal{font-size:25px} .card{padding:11px 14px} }
 @media (prefers-reduced-motion:reduce){ .pc,.sq::before,#board{transition:none!important} .pc.in,#result,#promo{animation:none!important} }
 </style>
@@ -167,7 +173,7 @@
     </div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/forkful/chess.js"></script>
 <script src="/e63334287a3deaa3/forkful/puzzles.js"></script>
 <script>
@@ -325,7 +331,7 @@ function panel() {
   $('turnRow').querySelector('i').className = G.solver;
   $('whoTxt').textContent = G.solver === 'w' ? TR('White to play') : TR('Black to play');
   $('goal').textContent = goalText(p.goal);
-  const wd = weekdayOf(K.today());
+  const wd = weekdayOf(openDay());
   $('tag').textContent = G.mode === 'daily' ? TR(DAYNAMES[wd]) + ' · ' + TR(LEVELS[wd]) : '★ ' + p.rating;
   $('tag').title = G.mode === 'daily' ? '' : TR('Puzzle rating');
   // moves played so far, numbered
@@ -364,7 +370,7 @@ function result() {
   const ln = $('resLine'); ln.innerHTML = '';
   ln.appendChild(h('b', { text: G.win ? slipText(slips) : TR('Not solved') }));
   if (G.mode === 'daily') {
-    const r = K.Daily.load(SLUG).days[K.today()];
+    const r = K.Daily.load(SLUG).days[openDay()];
     if (r && r.time != null) ln.appendChild(document.createTextNode(' · ' + K.fmtTime(r.time)));
   } else if (prac.lastDelta && G.pz.id === prac.lastId) {
     const d = prac.lastDelta;
@@ -386,7 +392,10 @@ function result() {
   af.appendChild(h('div', { html: TR('Puzzle from the Lichess puzzle database (public domain).') + ' <a href="https://lichess.org/training/' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">#' + p.id + '</a>' }));
   if (G.mode === 'daily') af.appendChild(h('div', { id: 'nextIn', text: TR('Next daily puzzle in {t}', { t: K.countdown() }) }));
 }
-setInterval(() => { const e = $('nextIn'); if (e) e.textContent = TR('Next daily puzzle in {t}', { t: K.countdown() }); }, 1000);
+setInterval(() => {
+  const e = $('nextIn'); if (e) e.textContent = TR('Next daily puzzle in {t}', { t: K.countdown() });
+  if (G.mode === 'daily' && G.day && !G.busy && K.Daily.due(G.day, G.done, G.ply > 1 || G.mist || G.hints || G.sel >= 0) && !document.querySelector('.modal')) openDaily(true);
+}, 1000);
 
 // ---------------------------------------------------------------- playing a puzzle
 function sanPush(pos, m) {
@@ -491,11 +500,11 @@ function finish(win, quiet) {
   const slips = G.mist + G.hints;
   setMsg('');
   if (G.mode === 'daily') {
-    const d = store.get('forkful:day', null) || {}, r = K.Daily.load(SLUG).days[K.today()];
+    const k = openDay(), sv = store.get('forkful:day', null), d = sv && sv.day === k ? sv : { day: k, id: G.pz.id }, r = K.Daily.load(SLUG).days[k];
     // (only once a day: a daily already in daily:forkful, from another tab or a lost forkful:day, isn't counted again)
     if (!(r && r.done) && (!quiet || !d.done)) {
-      d.done = true; d.win = win; d.t1 = d.t1 || Date.now(); store.set('forkful:day', Object.assign(d, { ply: G.ply, mist: G.mist, hints: G.hints, marks: G.marks }));
-      K.Daily.finish(SLUG, K.today(), { win: win, score: win ? slips : null, tries: win ? slips + 1 : null, time: ((d.t1 || Date.now()) - (d.t0 || Date.now())) / 1000, dist: distKey() });
+      d.done = true; d.win = win; d.t1 = d.t1 || Date.now(); K.Daily.put(SLUG, Object.assign(d, { ply: G.ply, mist: G.mist, hints: G.hints, marks: G.marks }));
+      K.Daily.finish(SLUG, k, { win: win, score: win ? slips : null, tries: win ? slips + 1 : null, time: d.t0 ? (d.t1 - d.t0) / 1000 : null, dist: distKey() });
       if (win && slips === 0) stat('add', 'perfect', 1);
     }
   } else if (!quiet && !G.noRate) {
@@ -518,20 +527,27 @@ function stat(kind, name, v) { try { if (window.BackRoomStats) BackRoomStats[kin
 function save() {
   if (G.done || !G.pz) return;
   const cur = { id: G.pz.id, ply: G.ply, mist: G.mist, hints: G.hints, marks: G.marks };
-  if (G.mode === 'daily') { const d = store.get('forkful:day', null); if (d && d.day === K.today()) store.set('forkful:day', Object.assign(d, cur)); }
+  if (G.mode === 'daily') { const d = store.get('forkful:day', null); if (d && d.day === openDay()) store.set('forkful:day', Object.assign(d, cur)); }
   else { prac.cur = cur; store.set('forkful:prac', prac); }
 }
 
 // ---------------------------------------------------------------- modes
-function openDaily() {
+// the day of the daily puzzle on the board: past midnight that can still be yesterday
+function openDay() { return G.day || K.today(); }
+// (its time counts from when it was opened; one that came up by itself at midnight waits for the player to be back)
+let asleep = false;
+for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { if (asleep) { asleep = false; const d = store.get('forkful:day', null); if (d && d.t0 === 0) store.set('forkful:day', Object.assign(d, { t0: Date.now() })); } }, true);
+function openDaily(itself) {
   G.mode = 'daily';
-  const day = K.today(), p = dailyFor(day);
+  const day = G.day = K.today(), p = dailyFor(day);
   let d = store.get('forkful:day', null);
   if (!d || d.day !== day || d.id !== p.id) {
     // a new day; a daily already finished today in an older version keeps its result in daily:forkful
-    d = { day: day, id: p.id, ply: 0, mist: 0, hints: 0, marks: [], done: false, t0: Date.now() };
+    d = { day: day, id: p.id, ply: 0, mist: 0, hints: 0, marks: [], done: false, t0: 0 };
     store.set('forkful:day', d);
   }
+  asleep = itself === true;
+  if (!asleep && d.t0 === 0) { d.t0 = Date.now(); store.set('forkful:day', d); }
   const rec = K.Daily.load(SLUG), fin = rec.days[day] && rec.days[day].done;
   mode.info.innerHTML = '';
   if (d.done || fin) {
@@ -639,19 +655,19 @@ document.addEventListener('keydown', e => {
 
 // ---------------------------------------------------------------- the shell: top bar, How to play, Stats, share
 const HOW = () => TR('<p>Each puzzle is a position from a real game. The other side has just moved; you play the <b>best move</b>, and keep going until the puzzle is over.</p>') +
-  TR('<ul><li>The goal is shown above the moves: <b>Mate in 1, 2 or 3</b> (checkmate in that many of your moves), or <b>Win material</b> (come out at least a piece or two ahead).</li><li>Tap or click a piece, then a square, or drag it. The dots show where it can go.</li><li>The other side\'s replies play themselves.</li><li>A wrong move is shown, then taken back: try again. Every wrong move or hint is a <b>slip</b>.</li><li><b>Hint</b> marks the piece to move; press it again to see where it goes.</li></ul>') +
+  TR('<ul><li>The goal is shown above the moves: <b>Mate in 1, 2, 3 or 4</b> (checkmate in that many of your moves), or <b>Win material</b> (come out at least a piece or two ahead).</li><li>Tap or click a piece, then a square, or drag it. The dots show where it can go.</li><li>The other side\'s replies play themselves.</li><li>A wrong move is shown, then taken back: try again. Every wrong move or hint is a <b>slip</b>.</li><li><b>Hint</b> marks the piece to move; press it again to see where it goes.</li></ul>') +
   TR('<p><b>Daily:</b> one puzzle a day, the same for everyone, easiest on Monday and hardest on Sunday. <b>Practice:</b> as many as you like. Your rating goes up when you solve one with no slips and down when you don\'t, and the puzzles get harder as it climbs.</p>');
 function openHow() {
   store.set(SLUG + ':seen', 1);
   shellApi.modal(TR('How to play'), h('div', { html: HOW() + '<p class="foot">' + TR('The puzzles come from the Lichess puzzle database, which is public domain (CC0), and every one was checked by this game\'s own rules before it was added. The pieces and board were drawn for this site.') + ' · <a href="/privacy.html">' + TR('Privacy') + '</a></p>' }));
 }
 function shareText() {
-  const d = store.get('forkful:day', null), r = K.Daily.load(SLUG).days[K.today()];
-  if (!d || d.day !== K.today() || !d.done || !r || !r.done) return null;
+  const d = store.get('forkful:day', null), r = K.Daily.load(SLUG).days[openDay()];
+  if (!d || d.day !== openDay() || !d.done || !r || !r.done) return null;
   const grid = (d.marks || []).map(x => x === 'g' ? '🟩' : x === 'r' ? '🟨' : x === 'h' ? '💡' : x === 'x' ? '⬛' : '').join('');
   const slips = (d.mist | 0) + (d.hints | 0);
   const line = d.win === false ? '♞ ' + TR('Not today') : '♞ ' + (slips === 0 ? TR('Spotless') : slips === 1 ? TR('1 slip') : TR('{n} slips', { n: slips }));
-  return K.shareText('Forkful', K.dayNum(K.today()), line, grid, 'daily');
+  return K.shareText('Forkful', K.dayNum(openDay()), line, grid, 'daily');
 }
 const firstVisit = !store.get(SLUG + ':seen', 0);
 store.set(SLUG + ':seen', 1); // the shell's own How to play is replaced by this game's

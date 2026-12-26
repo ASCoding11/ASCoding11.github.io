@@ -605,6 +605,11 @@
     if (X.divided == null && RP.Roads.E.length) divide();
     look(); gather(); lanes(G.focus.x, G.focus.z); ringUp(1e9); var n = X.want(), i; for (i = 0; i < 600 && cars.length < n; i++) come(true); for (i = 0; i < 260; i++) X.run(1 / 30, true);
   };
+  // after a jump, while the picture is still dark (Game.go, once the ground is there): the cars of the place before go, those here come, and drive for a moment so that they stand at the lights
+  X.arrive = function () {
+    var F = G.focus, i, n = 0, w = X.want(), t0; for (i = cars.length - 1; i >= 0; i--) { var c = cars[i]; if (c.v.keep || c.v.mission || c.v.driver) continue; if (Math.hypot(c.x - F.x, c.z - F.z) > A.gone) leave(c); else n++; }
+    if (n >= w * 0.7) return; look(); gather(); lanes(F.x, F.z); ringUp(1e9); t0 = performance.now(); for (i = 0; i < 600 && cars.length < w && (i < 150 || performance.now() - t0 < 200); i++) come(true); t0 = performance.now(); for (i = 0; i < 120 && performance.now() - t0 < 120; i++) X.run(1 / 30, true);
+  };
   X.clear = function () { while (cars.length) { var c = cars[0]; drop(c); c.v.traffic = null; c.v.owner = null; } inside.clear(); calms = {}; pieces.forEach(function (p) { p.cars.length = 0; }); links.forEach(function (p) { p.cars.length = 0; }); X.density = 1; pack = null; ring = []; todo = null; ringX = 1e9; };
   X.run = function (dt, quiet) {
     tick++; if (tick % 5 === 0 || quiet) gather(); var i, c;
@@ -627,7 +632,7 @@
   // the driver who got out has said what there was to say and gets back in
   function homeward(c, dt) { var m = c.man; c.t2 = (c.t2 || 0) + dt; if (m && RP.Peds && RP.Peds.remove) RP.Peds.remove(m); else if (m) { var i = G.civilians.indexOf(m); if (i >= 0) G.civilians.splice(i, 1); i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); if (m.actor) m.actor.dispose(); } c.man = null; return true; }
   // cars left standing (stolen, wrecked) are cleared away once you are gone
-  function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
+  function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission && RP.Run.cur && RP.Run.cur.id === v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
   RP.sys.add('traffic', { order: 40, start: function () { X.start(); }, clear: function () { X.clear(); }, step: function (dt) { X.run(dt, false); } });
   // your horn: whoever is right in front of you changes lanes, goes over to the side or gets a move on; one in four hoots back and stays where they are.
   // Nobody runs a red light for it, and who has already been asked thinks about it for a while

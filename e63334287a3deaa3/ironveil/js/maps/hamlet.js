@@ -47,6 +47,9 @@
   const WHO = 'Cpl. Dunning', WAVES = [[3, 1], [3, 2], [4, 3]], HOLD = 45, MATES = [['Hale', -3.5, 20.5], ['Marsh', 2.5, 16.5]];      // who joins you, and where he comes in from
   const SUP = { x: laneX(-70) + 0.2 - 2.6, z: -70.6 };        // ammunition stacked by the wayside cross: a resupply once the hold begins
   const BARN = [['r', -30, 12.5, 0.6, 1], ['r', -29.5, 18, 0.6, 1]];        // the two who come from the barn when you reach the court
+  /* the farmhouse is most people's first fight. On top of its own two, both men from the barn come only on Veteran: one on the other levels, and none once you have
+     fallen there (24 December 2026: a scripted beginner on Regular fell there about twice before the first gun) */
+  const barn = () => BARN.slice(0, MO.settings.diff === 'veteran' ? 2 : MO.mission.fell() ? 0 : 1);
   const NESTS = [{ x: 1.4, z: 25.4, face: 0 }, { x: -2.0, z: -34.4, face: 0 }];      // machine-gun nests: the south lane, the lane north of the crossroads
   /* what is in the air, kept out of the saved state: shells on their way up, aircraft */
   let bursts = [], planes = [], wrecks = [], hitT = 16, hitSaid = false;
@@ -60,7 +63,7 @@
     id: 'nightdrop', num: 1, light: 'storm', seed: 6644, title: 'Night Drop', place: 'Normandy, 6 June 1944', stamp: 'Normandy, France. 6 June 1944, 01:42',
     line: 'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.',
     views: [[-21.6, 1.6, 31.6, -18.4, 1.35, 17], [2.5, 1.6, 4, -1, 1.5, -14], [1.5, 1.65, -27, -12, 2.2, -44]],      // from inside the farmhouse, out of its window at the gun; the lane; the church yard
-    paint: paint, exitHold: true,
+    paint: paint, exitHold: true, ease: 0.75,      // (ease: enemy.js, shoot: his shots at you find you a quarter less often on Recruit and Regular, as this is the mission you learn in, alone until the first gun)
     mapNotes: [[-20.5, 24, 'Farm'], [28, 29, 'Orchard'], [27, -52, 'Church'], [18, -9.5, 'Crossroads'], [-40, 70, 'Drop zone'], [-14.5, 45, 'Trench'], [19, 7.6, 'Trench'], [-19.5, -27, 'Ruin']],
     build: (b, L, rnd) => {
 
@@ -207,15 +210,16 @@
       planes = [0, 1, 2].map((i) => ({ g: PR.plane(S), t: 3 + i * 7, on: false, hit: false, vy: 0, x: 0, z: 0, y: 0, dx: 0, dz: 1 }));
     },
     exitLabel: 'Rally',
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return !M.state_().holding; } }],
+    lean: () => (MO.mission.state_().holding ? 0.25 : 1),      // (squad.js: the last hold is not won by standing still)
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return !M.state_().holding; } }],
     objective: (M) => (M.done < 3 ? { title: ['Spike the gun in the farmyard', 'Spike the gun in the orchard', 'Spike the gun by the church'][M.done], count: 'Guns', done: M.done, total: 3 }
       : { title: M.state_().holding ? 'Hold the rally point' : 'Reach the rally point' }),
-    intro: (M) => { M.say(WHO, 'You are down and in one piece. Good. The battery in that hamlet is cutting the second wave to bits.', 5.5); M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
+    intro: (M) => { M.say(WHO, 'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.', 5.5); M.say(WHO, 'A machine gun covers the lane. Take the trench across the field: it runs into the farm.', 5.5); },
     onBegin: (M, st) => {
       const L = MO.level; bursts.length = 0; wrecks.length = 0; hitT = 16; MO.hud.clock('');
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       if (st.holding) { st.holdT = HOLD; MO.enemies.wave(3, 1); }       // back in at the cross: the hold starts again
-      if (st.t1 && !M.done) bring(BARN);                                // back in at the court: the two from the barn are on their way again
+      if (st.t1 && !M.done) bring(barn());                                // back in at the court: the two from the barn are on their way again
       for (let i = 0; i < (st.squad || 0); i++) MO.squad.add(MATES[i][0], MO.player.pos.x + 1.5 + i, MO.player.pos.z + 1.5);      // whoever had joined you is still with you
     },
     onBlow: (M, t, st) => {
@@ -231,7 +235,7 @@
       if (!st.mgSaid && n0 && n0.alive && n0.mg && n0.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun! Get off the lane. Use the trench.', 3.5); }
       // --- more of them come out as you reach each position
       // the walled court where the trench comes up: a checkpoint, and two more come from the barn, in through the house's yard door
-      if (!st.t1 && M.done === 0 && x < -28.6 && z < 34.4 && z > 27.6) { st.t1 = true; M.checkpoint({ x: -31.5, z: 33.9, yaw: 0 }); bring(BARN);
+      if (!st.t1 && M.done === 0 && x < -28.6 && z < 34.4 && z > 27.6) { st.t1 = true; M.checkpoint({ x: -31.5, z: 33.9, yaw: 0 }); bring(barn());
         M.say(WHO, 'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.', 4.5); }
       if (!st.t2 && M.done === 1 && x > 8 && x < 26 && z > 9.5 && z < 18.5) { st.t2 = true; bring([['s', 38, 20.5], ['r', 36.5, 23]], true); }                  // the orchard trench: two from the tent
       if (!st.t3 && M.done === 2 && x > -24.5 && x < -14.5 && z > -31.5 && z < -23.4) { st.t3 = true; bring([['r', -3, -42.5], ['s', -2, -44.2]], true); }      // the ruin: two in through the yard gate

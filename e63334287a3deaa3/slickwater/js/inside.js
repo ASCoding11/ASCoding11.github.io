@@ -204,6 +204,7 @@
   }
   var tick = 0;
   if (RP.on) RP.on('roomin', function (id) { var r = RP.Rooms.all[id]; if (r) { r.nav = r.navG = null; r.lk = null; } });
+  if (RP.on) RP.on('roomout', function (id) { var r = RP.Rooms.all[id]; if (r) r.nav = r.navG = null; });      // (nobody walks in there now)
   RP.sys.add('inside', { order: 71, step: function () {
     if (++tick % 6 || !RP.Rooms) return; var p = RP.G.player, t = trail[trail.length - 1]; if (p && RP.Rooms.here && (RP.Rooms.here.def.stairs || RP.Rooms.here.def.flights) && (!t || Math.hypot(t.x - p.pos.x, t.z - p.pos.z) > 0.7)) { trail.push({ x: p.pos.x, y: p.pos.y, z: p.pos.z }); if (trail.length > 90) trail.shift(); }
     RP.Rooms.list.forEach(function (r) { if (r.st !== 'in') return; var k = '', i; for (i = 0; i < r.partL.length; i++) if (r.partL[i].kind === 'door') k += r.partL[i].locked ? 1 : 0; if (k !== r.lk) { r.lk = k; r.nav = r.navG = null; } if (r.nav) r.nav.levels.forEach(function (l) { doors(r, l); }); else if (more(r, 6)) make(r); });   // (a lock turned: another way in)

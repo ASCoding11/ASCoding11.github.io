@@ -5,6 +5,7 @@
  *
  *   in   { id, buf, type } a file, or { id, px, w, h } four bytes a pixel, or { id, bmp } a bitmap (it is closed), and
  *        kind: 'c' colour | 'a' colour with a cut-out | 'd' four numbers that are no colour | 'n' direction (two) | 'r' one number | 'p' plain (an ImageBitmap comes back)
+ *        phone: packed the way a phone's card reads it (ASTC, EAC) instead of a computer's (BC7, BC5, BC4)
  *        div: 2 for half its size, size: [w, h] for that size, cut: [x, y, w, h] a piece of it, flip: upside down, small: 256 for a small copy too, levels: only so many sizes
  *   out  { id, w, h, data, mips: [[w, h, from, length] ...] } or { id, w, h, bmp }, with small (RGBA bytes); { id, bad } when it can't
  */
@@ -121,10 +122,83 @@ function bc5(p, w, h, out, o, one) {
   }
   return o;
 }
-var HOW = { c: bc7, a: bc7a, d: bc7a, n: bc5, r: bc4 };
-function pack(p, w, h, kind, levels) {
+// ---- the kinds a phone's card reads: ASTC in blocks of 4 x 4 for colours, EAC for one and two numbers. As much room as the ones above, and made the same way: a line through the colours of a block, steps along it.
+// An ASTC block says itself how it is laid out. Three ways are used here: opaque (ends of 8 bits, 8 steps), with a cut-out (ends of 192 levels, 8 steps),
+// and one number by itself (ends of 48 levels, 4 steps for the three, 4 for the one).
+var S8 = [0, 9, 18, 27, 37, 46, 55, 64].map(function (n) { return n / 64; }), TRIT = new Uint8Array(243);   // TRIT: the eight bits that stand for five numbers of three
+(function () {
+  for (var T = 255; T >= 0; T--) {
+    var C, t0, t1, t2, t3, t4; if ((T >> 2 & 7) === 7) { C = (T >> 5 & 7) << 2 | T & 3; t4 = t3 = 2; } else { C = T & 31; if ((T >> 5 & 3) === 3) { t4 = 2; t3 = T >> 7; } else { t4 = T >> 7; t3 = T >> 5 & 3; } }
+    if ((C & 3) === 3) { t2 = 2; t1 = C >> 4; t0 = (C >> 3 & 1) << 1 | (C >> 2 & 1) & ~(C >> 3 & 1); } else if ((C >> 2 & 3) === 3) { t2 = 2; t1 = 2; t0 = C & 3; } else { t2 = C >> 4; t1 = C >> 2 & 3; t0 = (C >> 1 & 1) << 1 | (C & 1) & ~(C >> 1 & 1); }
+    TRIT[t0 + 3 * t1 + 9 * t2 + 27 * t3 + 81 * t4] = T;
+  }
+})();
+// what the card makes of each level of an end (n plain bits and one number of three), and the level nearest to each value from 0 to 255
+function levels(n) {
+  var L = { n: n, of: new Uint8Array(3 << n), at: new Uint8Array(256) }, v, i, b, B, C = n === 6 ? 5 : 22;
+  for (v = 0; v < 3 << n; v++) { var m = v & (1 << n) - 1, D = v >> n, A = m & 1 ? 511 : 0; b = m >> 1; B = n === 6 ? b << 4 | b >> 4 : b << 6 | b; var t = D * C + B ^ A; L.of[v] = A & 128 | t >> 2; }
+  for (i = 0; i < 256; i++) { b = 0; for (v = 1; v < 3 << n; v++) if (Math.abs(L.of[v] - i) < Math.abs(L.of[b] - i)) b = v; L.at[i] = b; } return L;
+}
+var L192 = levels(6), L48 = levels(4), LV = new Int32Array(8);
+function byte(v) { v = Math.round(v); return v < 0 ? 0 : v > 255 ? 255 : v; }
+function endsA(E, L) { for (var c = 0; c < 8; c++) E[c] = L ? L.of[L.at[byte(L4[c])]] : byte(L4[c]); }
+// eight ends as five and three numbers of three with their plain bits between
+function trits(L) { var n = L.n, m = (1 << n) - 1, i, T; for (i = 0; i < 8; i++) LV[i] = L.at[Q[(i & 1) * 4 + (i >> 1)]]; for (i = 0; i < 8; i += 5) { T = TRIT[(LV[i] >> n) + 3 * (LV[i + 1] >> n) + 9 * (LV[i + 2] >> n) + (i ? 0 : 27 * (LV[3] >> n) + 81 * (LV[4] >> n))]; bits(LV[i] & m, n); bits(T & 3, 2); bits(LV[i + 1] & m, n); bits(T >> 2 & 3, 2); bits(LV[i + 2] & m, n); bits(T >> 4 & 1, 1); if (!i) { bits(LV[3] & m, n); bits(T >> 5 & 3, 2); bits(LV[4] & m, n); bits(T >> 7, 1); } } }
+// the steps are written from the block's other end, backwards
+function back(o, i, v, n) { for (var b = 0; b < n; b++, i++) if (v >> b & 1) { var k = 127 - i; OUT[o + (k >> 5)] |= 1 << (k & 31); } }
+function flip4(E, W, n) { var c, t; for (c = 0; c < 4; c++) { t = E[c]; E[c] = E[c + 4]; E[c + 4] = t; } for (c = 0; c < 16; c++) W[c] = n - W[c]; }
+function astc(p, w, h, out, o) { return astca(p, w, h, out, o, true); }
+function astca(p, w, h, out, o, solid) {
+  var bw = (w + 3) >> 2, bh = (h + 3) >> 2, bx, by, x, y, k, q, n, c, e, f, t, L = solid ? null : L192, skip = solid ? 3 : -1; OUT = out;
+  for (by = 0; by < bh; by++) for (bx = 0; bx < bw; bx++, o += 4) {
+    k = 0; for (y = 0; y < 4; y++) { n = Math.min(h - 1, by * 4 + y) * w; for (x = 0; x < 4; x++) { q = (n + Math.min(w - 1, bx * 4 + x)) * 4; X[k++] = p[q]; X[k++] = p[q + 1]; X[k++] = p[q + 2]; X[k++] = p[q + 3]; } }
+    line4(skip); endsA(E4, L); e = steps4(E4, S8, N, skip); if (e > 8) { endsA(Q, L); f = steps4(Q, S8, TMP, skip); if (f < e) { e = f; E4.set(Q); N.set(TMP); } else steps4(E4, S8, TMP, skip); }
+    var rot = -1;
+    if (!solid && e > 60) {   // the number that this line serves worst by itself, and the cut-out
+      var w1 = 0; for (c = 1; c < 4; c++) if (RES[c] > RES[w1]) w1 = c;
+      for (t = 0; t < (w1 === 3 ? 1 : 2); t++) {
+        c = t ? 3 : w1; var lo = 255, hi = 0, r = 0, g; for (k = c; k < 64; k += 4) { if (X[k] < lo) lo = X[k]; if (X[k] > hi) hi = X[k]; } lo = L48.of[L48.at[lo]]; hi = L48.of[L48.at[hi]]; g = hi > lo ? 3 / (hi - lo) : 0;
+        for (k = 0; k < 16; k++) { q = Math.round((X[k * 4 + c] - lo) * g); q = q < 0 ? 0 : q > 3 ? 3 : q; f = X[k * 4 + c] - lo - (hi - lo) * S5[q]; r += f * f; N5[k] = q; }
+        if (r >= e) continue; line4(c); endsA(Q, L48); f = steps4(Q, S5, TMP, c); if (f + r > 8) { endsA(F5, L48); var s = new Uint8Array(16); y = steps4(F5, S5, s, c); if (y < f) { f = y; Q.set(F5); TMP.set(s); } }
+        if (f + r < e) { e = f + r; rot = c; E4.set(Q); N.set(TMP); E4[c] = lo; E4[c + 4] = hi; A5.set(N5); }
+      }
+    }
+    AT = o * 32; out[o] = out[o + 1] = out[o + 2] = out[o + 3] = 0; if (solid) E4[3] = E4[7] = 255;
+    if (E4[4] + E4[5] + E4[6] < E4[0] + E4[1] + E4[2]) { flip4(E4, N, rot < 0 ? 7 : 3); if (rot >= 0) for (k = 0; k < 16; k++) A5[k] = 3 - A5[k]; }   // (the brighter end second, or the card reads them another way)
+    if (rot < 0) {
+      bits(83, 11); bits(0, 2); bits(solid ? 8 : 12, 4); if (solid) for (c = 0; c < 3; c++) { bits(E4[c], 8); bits(E4[c + 4], 8); } else { Q.set(E4); trits(L192); }
+      for (k = 0; k < 16; k++) back(o, k * 3, N[k], 3);
+    } else { bits(1090, 11); bits(0, 2); bits(12, 4); Q.set(E4); trits(L48); AT = o * 32 + 62; bits(rot, 2); for (k = 0; k < 16; k++) { back(o, k * 4, N[k], 2); back(o, k * 4 + 2, A5[k], 2); } }
+  }
+  return o;
+}
+// EAC: a middle, a stretch and one of 16 sets of eight steps for each number
+var EAC = [[-3, -6, -9, -15, 2, 5, 8, 14], [-3, -7, -10, -13, 2, 6, 9, 12], [-2, -5, -8, -13, 1, 4, 7, 12], [-2, -4, -6, -13, 1, 3, 5, 12], [-3, -6, -8, -12, 2, 5, 7, 11], [-3, -7, -9, -11, 2, 6, 8, 10], [-4, -7, -8, -11, 3, 6, 7, 10], [-3, -5, -8, -11, 2, 4, 7, 10],
+  [-2, -6, -8, -10, 1, 5, 7, 9], [-2, -5, -8, -10, 1, 4, 7, 9], [-2, -4, -8, -10, 1, 3, 7, 9], [-2, -5, -7, -10, 1, 4, 6, 9], [-3, -4, -7, -10, 2, 3, 6, 9], [-1, -2, -3, -10, 0, 1, 2, 9], [-4, -6, -8, -9, 3, 5, 7, 8], [-3, -5, -7, -9, 2, 4, 6, 8]], ORD = [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15],
+  STEPOF = EAC.map(function (M) { var o = new Uint8Array(65), i, q; for (i = 0; i < 65; i++) for (q = 1; q < 8; q++) if (Math.abs(M[q] - (i / 2 - 16)) < Math.abs(M[o[i]] - (i / 2 - 16))) o[i] = q; return o; });   // (which step is nearest, for every half from -16 to 16)
+function eac1(p, w, h, out, o) { return eac2(p, w, h, out, o, 1); }
+function eac2(p, w, h, out, o, one) {
+  var bw = (w + 3) >> 2, bh = (h + 3) >> 2, bx, by, x, y, k, q, n, c, t, m, V = new Float32Array(16), I = new Uint8Array(16), J = new Uint8Array(16), u8 = new Uint8Array(out.buffer), at = o * 4;
+  for (by = 0; by < bh; by++) for (bx = 0; bx < bw; bx++) for (c = 0; c < (one || 2); c++, at += 8) {
+    var lo = 1e9, hi = -1; k = 0; for (y = 0; y < 4; y++) { n = Math.min(h - 1, by * 4 + y) * w; for (x = 0; x < 4; x++) { q = V[k++] = p[(n + Math.min(w - 1, bx * 4 + x)) * 4 + c] * 2047 / 255; if (q < lo) lo = q; if (q > hi) hi = q; } }
+    var be = 1e18, bb = 0, bm = 0, bt = 13;
+    for (t = 0; t < 16 && be > 200; t++) {
+      var M = EAC[t], m0 = (hi - lo) / 8 / (M[7] - M[3]), one1 = Math.max(1, Math.round(m0)); if (hi - lo < 4 && t !== 13) continue;
+      for (m = one1; m <= one1 + 1 && m < 16; m++) {
+        var b = Math.round(((lo + hi) / 2 - 4 - (M[7] + M[3]) * 4 * m) / 8), e = 0; b = b < 0 ? 0 : b > 255 ? 255 : b; if (hi - lo < 4) b = Math.max(0, Math.min(255, Math.round((lo - 4) / 8)));
+        var zero = b * 8 + 4, per = m * 8, O = STEPOF[t], u, z; for (k = 0; k < 16 && e < be; k++) { u = ((V[k] - zero) / per + 16) * 2 + 0.5 | 0; q = J[k] = O[u < 0 ? 0 : u > 64 ? 64 : u]; z = zero + M[q] * per; z = (z < 0 ? 0 : z > 2047 ? 2047 : z) - V[k]; e += z * z; }
+        if (e < be) { be = e; bb = b; bm = m; bt = t; I.set(J); }
+      }
+    }
+    u8[at] = bb; u8[at + 1] = bm << 4 | bt; var a = 0, z2 = 0; for (k = 0; k < 8; k++) a = a << 3 | I[ORD[k]]; for (; k < 16; k++) z2 = z2 << 3 | I[ORD[k]]; u8[at + 2] = a >> 16; u8[at + 3] = a >> 8; u8[at + 4] = a; u8[at + 5] = z2 >> 16; u8[at + 6] = z2 >> 8; u8[at + 7] = z2;
+  }
+  return at / 4;
+}
+
+var HOW = { c: bc7, a: bc7a, d: bc7a, n: bc5, r: bc4 }, PHONE = { c: astc, a: astca, d: astca, n: eac2, r: eac1 };
+function pack(p, w, h, kind, levels, phone) {
   var L = [], n = 0, x = w, y = h, B = kind === 'r' ? 8 : 16; for (;;) { var s = ((x + 3) >> 2) * ((y + 3) >> 2) * B; L.push([x, y, n, s]); n += s; if (x === 1 && y === 1 || L.length === levels) break; x = Math.max(1, x >> 1); y = Math.max(1, y >> 1); }
-  var out = new Int32Array(n / 4); L.forEach(function (m, i) { if (i) p = half(p, L[i - 1][0], L[i - 1][1], kind === 'c' || kind === 'a'); HOW[kind](p, m[0], m[1], out, m[2] / 4); }); return { data: new Uint8Array(out.buffer), mips: L };
+  var out = new Int32Array(n / 4); L.forEach(function (m, i) { if (i) p = half(p, L[i - 1][0], L[i - 1][1], kind === 'c' || kind === 'a'); (phone ? PHONE : HOW)[kind](p, m[0], m[1], out, m[2] / 4); }); return { data: new Uint8Array(out.buffer), mips: L };
 }
 
 if (typeof module !== 'undefined') { module.exports = pack; return; }   // (a test in node)
@@ -141,12 +215,12 @@ function pixels(m, exact) {
 }
 self.onmessage = function (e) {
   var d = e.data, how = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, t0 = performance.now(), blob = d.buf && new Blob([d.buf], { type: d.type });
-  if (d.px) { if (d.px.length === d.w * d.h * 2) d.px = four(d.px); var z = pack(d.px, d.w, d.h, d.kind, d.levels); postMessage({ id: d.id, w: d.w, h: d.h, data: z.data, mips: z.mips, ms: performance.now() - t0 }, [z.data.buffer]); return; }
+  if (d.px) { if (d.px.length === d.w * d.h * 2) d.px = four(d.px); var z = pack(d.px, d.w, d.h, d.kind, d.levels, d.phone); postMessage({ id: d.id, w: d.w, h: d.h, data: z.data, mips: z.mips, ms: performance.now() - t0 }, [z.data.buffer]); return; }
   if (d.flip) how.imageOrientation = 'flipY'; if (d.size) { how.resizeWidth = d.size[0]; how.resizeHeight = d.size[1]; how.resizeQuality = 'high'; }
   Promise.resolve(d.bmp || (d.cut ? createImageBitmap(blob, d.cut[0], d.cut[1], d.cut[2], d.cut[3], how) : createImageBitmap(blob, how))).then(function (m) { if (!(d.div > 1)) return m; how.resizeWidth = m.width / d.div; how.resizeHeight = m.height / d.div; how.resizeQuality = 'medium'; return createImageBitmap(m, how).then(function (s) { m.close(); return s; }); }).then(function (m) {
     var w = m.width, h = m.height, r = { id: d.id, w: w, h: h }, give = [], x;
     if (d.small) { x = new OffscreenCanvas(d.small, d.small).getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, d.small, d.small); r.small = new Uint8Array(x.getImageData(0, 0, d.small, d.small).data.buffer); give.push(r.small.buffer); }
-    if (d.kind === 'p') { r.bmp = m; give.push(m); } else { var q = pack(pixels(m, d.kind === 'a' || d.kind === 'd'), w, h, d.kind, d.levels); m.close(); r.data = q.data; r.mips = q.mips; give.push(q.data.buffer); }
+    if (d.kind === 'p') { r.bmp = m; give.push(m); } else { var q = pack(pixels(m, d.kind === 'a' || d.kind === 'd'), w, h, d.kind, d.levels, d.phone); m.close(); r.data = q.data; r.mips = q.mips; give.push(q.data.buffer); }
     r.ms = performance.now() - t0; postMessage(r, give);
   }).catch(function (x) { postMessage({ id: d.id, bad: String(x && x.message || x) }); });
 };

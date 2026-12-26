@@ -129,8 +129,6 @@ red hot poker
 love lies bleeding
 bat flower
 
-[deep]
-
 [add]
 # ---- "rose flower", "lily flower": the plain names with "flower" after them
 rose|rose flower
@@ -405,7 +403,7 @@ Weigela
 Mock orange|philadelphus
 Deutzia
 Spirea|spiraea|bridal wreath
-Hawthorn blossom|may blossom|hawthorn flower
+Hawthorn blossom|may blossom|hawthorn flower|hawthorn
 Apple blossom|apple blossoms
 Peach blossom|peach blossoms
 Plum blossom|plum blossoms
@@ -415,7 +413,7 @@ Ixora|jungle geranium
 Allamanda|golden trumpet
 Mandevilla|dipladenia
 lobsterclaw|heliconia
-Ginger lily|torch ginger|red ginger|ginger flower
+Ginger lily|torch ginger|red ginger|ginger flower|ginger
 Peace lily|spathiphyllum
 Banksia
 Waratah
@@ -676,6 +674,11 @@ Peruvian daffodil|hymenocallis
 baby blue eyes|nemophila
 Arabian jasmine|pikake|sampaguita
 Standing cypress
+Helenium
+Pear blossom
+cherry blossom|cherry
+black eyed susan|susan
+Cow parsley
 
 [drop]
 # Two teas, a rose variety with a baseball name, and the fruit tree (flowering quince stays).

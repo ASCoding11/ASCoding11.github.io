@@ -41,3 +41,6 @@ Fats Waller
 Glenn Miller
 Esperanza Spalding
 Cab Calloway
+
+[add]
+Gary Moore

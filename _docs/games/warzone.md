@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/warzone/` · [All notes](../../README.md)
 
-WWII Frontline: Warzone (formerly Warzone; **preview, admin page only**: the admin page's "WWII Frontline: Warzone
+WWII Frontline: Warzone (formerly Warzone; **preview: listed on the admin page only, open to anyone with its address, ascoding11.com/warzone**: the admin page's "WWII Frontline: Warzone
 (preview)" button; first built as "WWII: Frontline Versus"), a separate game made from WWII: Frontline's soldiers,
 guns and map: Team Deathmatch for two to eight players (Able and Baker) on Night Drop's hamlet. The host picks the
 size in the room, 1v1, 2v2, 3v3 or 4v4 (kept in the host's `players/<uid>.sz`, which the others follow, and
@@ -17,15 +17,18 @@ With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Warzone
 `../netsmooth.js`, `../colyseus.js`, `../netrelay.js`, `../netrelay-config.js` and `js/mp.js`, and shows a lobby
 where the campaign has its title (the campaign's menu is not reachable from it).
 
-**Who can open it:** anyone holding the preview flag, and anyone who opens an invite link (`…/warzone/#mo-1234`), so
-that an admin can bring friends in; such a visitor gets the lobby and the match and nothing of the campaign. Like
-the flag itself this is page-only gating, not security.
+**Who can open it (Arjun, 26 December 2026):** it is listed on the admin page and nowhere else, but anyone who has the
+address **ascoding11.com/warzone** gets in, admin or not, and types a room's code or opens a room (`WZ_BY_ADDRESS` in
+`ironveil/index.html`). `/warzone/index.html` at the site's root is a small page that sends them on, with an invite's code
+if there is one (`/warzone#mo-1234`). Such a visitor gets the lobby and the match and nothing of the campaign. Keep the
+address out of everything players see: no card, phone row, `GO` line in `404.html`, sitemap entry or What's new entry,
+and nothing is counted (`WZ_PREVIEW` stays true). Like the flag itself this is page-only gating, not security.
 
 **Rooms** are on the game relay only (prefix `mo` in `netrelay-config.js`; `rooms/mo-<code>`: `players/<uid>` =
 `{n, tm, j, sz, ts, rid, k, d, s}` plus `ck` (what he wears), `aw` (his tab is hidden) and `e` (his own last hits,
 grenades and falls, numbered); `round` = `{id, st, t0, sc, lim, mv}`, where `mv` is the player moved over when one
 side was empty at the start), signed in anonymously to the shared Firebase project like the other online games;
-nothing is written to the Firebase database, there is no card, phone row, typed address, leaderboard or What's new
+nothing is written to the Firebase database, there is no card, phone row, leaderboard or What's new
 entry, and the Back Room's invite-link list does not know the prefix (the link goes straight to the game's own
 page).
 
@@ -56,7 +59,7 @@ Someone who touches nothing for 90 seconds is taken out of a match with others.
 **Quick match** joins the fullest of four open rooms (`mo-pub-1` to `mo-pub-4`, always 4v4), which start by
 themselves with two in and keep going; its button is hidden until `QUICK_MATCH` in `js/mp.js` is true, which the
 owners decide at the opening, since a changed page there could still aim for its player, see through walls or refuse
-to fall. You come back 5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
+to fall. You come back 2.5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
 seconds or until you fire. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
@@ -65,8 +68,8 @@ the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actio
 
 **Testing:** `node e63334287a3deaa3/ironveil/tests/versus.js` with the site served on port 8765 and a local relay
 running (`AUTH_MODE=off ALLOW_INSECURE_AUTH=1 PORT=2567 node src/main.js` in the game-server repo): three browsers
-join a room, start, and check the match sizes (a 1v1 room turns a third player away), a rifle kill, a grenade, a
-rifle butt, that rounds pass your own side, coming back in, the end of the match and a second one.
+join a room, start, and check the match sizes (a 1v1 room turns a third player away), a rifle kill, a grenade, that it
+lands in one place on all three screens, a rifle butt, that rounds pass your own side, coming back in, the end of the match and a second one.
 `tests/versus-net.js` (no relay needed) checks what goes on around a match: a hidden tab, a 22-second line drop, a
 host who quits, the clock, a rematch, practice, a player away, Quick match and forged events. Without the relay,
 `RELAY=none` runs the same checks on a stand-in for the database (`tests/fakedb.js`); point `PLAYWRIGHT` and
@@ -96,10 +99,28 @@ and there is no switch for them. On the night map both sides also catch 14 times
 grenades catch up in further steps (`frame()` in `js/main.js`), since the match does not wait. Other players'
 footsteps are heard within 24 m unless they crouch. A typed code with nobody in the room says so.
 
+**One grenade, one place (25 December 2026):** only the throw is sent (where it left the hand and how fast), and every
+player's page works out the flight for itself and decides its own damage. The flight used to depend on the picture
+rate, so of 300 throws a quarter came to rest more than 2 m apart on two screens at 60 and 120 pictures a second, and
+the worst 6 m apart at 30 and 60, when a grenade kills within about 2 m: you could die of one you saw land elsewhere.
+Now it flies in the campaign's fixed steps (`fly()` in `js/actions.js`) and the thrower's own page flies the same
+rounded throw it sends (`MO.on('nade')` in `js/mp.js`), so it rests in the same place on every screen. What is sent has
+not changed. A page still on the old version beside a new one sees it land where the old flight puts it, until it is
+reloaded. How far a throw goes is the same on average (17 m). The practice soldiers
+aim as the campaign's do now (`lob()` in `js/enemy.js`): with the old aim the new flight cost a man standing still 60 of his
+100 instead of 27. `tests/versus.js` checks it at 60, 144 and 30 pictures a second.
+
 **Leaves by day (December 2026):** the campaign's leaves are painted for the night, nearly black inside a crown. On
 a map with the `day` mood `dayLeaves()` in `js/mp.js` makes them lighter and lets some light through, and takes most
 of their wet glint away (towards the sun it turned every leaf white), in the three leaf materials' shaders on this
 page only; Frontline and the night map are unchanged.
+Since 25 December 2026 the masses inside a crown are also broken into clumps of leaves with gaps (`LEAFY`: they were
+smooth balls from below); a hedge gets the shading but no gaps, because bots can't see through one and a player must
+not either. In the same place, for the day map only: `dayGround()` makes the grass a grazed field, greener and drier in
+patches, with straw, bare spots and the light and dark of the blades near you (it was one flat bright green), and
+`dayGun()` makes the steel of the guns a warm near-black (it was painted cold for moonlight, and under a blue sky it
+looked navy). Each finds a line in another file's shader and changes it, so `versus-map.js` checks that all three still
+take. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
 
 **Start places:** `findSpawns()` in `js/mp.js` works them out from the map once, then drops places until no start of
 one side can see a start of the other (it was about one small match in eleven). Coming back, a place no living enemy
@@ -134,6 +155,9 @@ from which side (`fromWhere` in mp.js, from the shooter's last known place). Aft
 (the room's own Start, straight from the scores). Tests: `versus-record.js`, `versus-scope.js` and `versus-ease.js`
 (the small things round a match), beside the other `versus-*.js` in `ironveil/tests/`. Your own side wears pale blue
 bands (`mark()` here; Frontline's squad has its own).
+On a computer (1000 px wide or more) a name in the room, in the Tab table and on the last screen is never cut for the
+rank beside it: the boxes are wider there, and a rank that still doesn't fit is left out whole, never as "Private
+First C..." (its badge stays). Test: `versus-names.js`.
 
 **Strongpoints (December 2026; `ironveil/js/hold.js`, numbers in `MO.TUNE.hold`):** the second kind of match, on the
 same two maps; the host picks it in the room (`#mp-mode`, remembered in `localStorage` `ironveil:mpmode`), and Team
@@ -141,6 +165,10 @@ Deathmatch stays the first choice. Three places, A, B and C (`SPOTS`): stand in 
 in it and it becomes yours, and every place held is worth a point every few seconds. First to 180, or the most after
 nine minutes; kills count in the table only. The judge's page keeps the places and writes them on its own entry
 (`players/<uid>.pl` = `[[owner, how far], ...]`, `plc` its time), and the next judge goes on from there.
+
+Their letters over the map are the game's own marks (`js/hud.js`, `H.update`). On a computer, when two places line up
+the farther letter moves up over the nearer one (down, if the compass is in the way) instead of being printed on it;
+the nearest never moves. Phones and Frontline's own marks are as they were. Test: `versus-marks.js`.
 
 **Older pages:** such a round stands at `rooms/mo-<code>/round/hold/<map>` with `md: 'hold'`, and the host's entry
 says `mp: '<map>+hold'`, a map an older page doesn't know, so it tells its player to reload; new pages say `hv: 1`,
@@ -196,16 +224,61 @@ came out 100%, 15% and 0%, with 9 to 12% of the kills his own. Somebody who neit
 made weaker, so doing nothing loses on every level (7 to 30 on Easy, 4 to 30 on the others). Change a number there
 and measure all of it again.
 
+**Small teams, and never everybody at once (25 December 2026).** Two things made a loss feel unfair. With places
+empty on your side, a team of two or three was much harder than one of four, because one man short is a bigger share
+of it; and half of a player's falls came with three or more bots shooting at them. `TB.few` takes the other side's
+aim down in small teams (by size: [Team Deathmatch, Strongpoints]; the more friends beside you, the less of it).
+`TB.crowd`: a bot whose person already has two nearer bots of his side on them looks for somebody else first, and
+rests longer between bursts if there is nobody; not within 9 m, and only while all the people are on one side and one of them is playing. Three
+or more shooting at the player as they fell: 50% before, 22% after. The clumsy player's wins on Easy, Regular and
+Hard, before (12 to 24 matches a kind) and after (30 to 60):
+
+| | Before | After |
+|---|---|---|
+| Four a side | 100, 58, 25 | 85, 38, 18 |
+| Four a side, The Hamlet | 75, 33, 8 | 73, 45, 25 |
+| Three a side | 50, 17, 13 | 85, 48, 18 |
+| Two a side | 42, 17, 0 | 73, 53, 18 |
+| Strongpoints, four a side | 75, 50, 33 | 77, 60, 23 |
+| Strongpoints, three a side | not measured | 53, 47, 30 |
+| Strongpoints, two a side | 25, 6, 6 | 65, 57, 35 |
+| Strongpoints, one against one | 33, 21, 0 | 55, 53, 13 |
+
+(The last three were measured at 0.95, 0.77 and 0.7; the numbers in the game are 0.93, 0.8 and 0.65.) A player who
+does nothing still wins none. With people on both sides nothing changed: those bots are at full strength.
+
+**A click is a round here too, on a computer (26 December 2026; test: `versus-clicks.js`).** The campaign has kept early
+clicks since 24 December; Warzone had been left out because people fight people there, and that made its guns the worse
+ones. Measured before: the M1 clicked six times a second fired three rounds a second, a click 0.2 s before the M1903's
+bolt was home was lost, so was one that went down and up inside one slow frame, and Fire did nothing at all while you
+ran. Now a click is kept 0.3 s (`TAP`, `js/weapon.js`) and wanting to fire stops the run, which goes on by itself. No gun
+fires faster than its own rate, which is what the other pages' hit check allows (`GUN` and `often()`, `js/mp.js`: the M1's
+5 a second against 5.5). A click kept as the menu opens or the match ends is dropped. A button
+still down stops no run while no round can come from it (`able`: in a reload, empty, a grenade in hand, or the M1's one
+round gone), but a new click on an empty gun does, and reloads it. The campaign does the same. By touch (`MO.touch`) Warzone is as it was, not tried
+yet: there a held Fire goes on firing the M1 by itself. F, G and R pressed while your hands are busy are still lost here.
+
+**You come in looking along the way out (25 December 2026; test: `versus-map.js`).** `wayOut()` in `js/mp.js` turns
+you to the furthest point you can see of the first 14 m of the walk to the middle. Until then it was straight at the
+middle, whatever stood between: leaves or a wall filled over half the picture at one start in eleven by day and one
+in eighteen at The Hamlet (now one in 330 and one in 38). Starts so hemmed in that no way out is in sight are left
+out (9 of 397 by day, 1 of 273 at The Hamlet).
+
 **Names.** `private_` in `js/mp.js` refuses a name with seven digits or more in all, or an e-mail or web address,
 says why, and shows such a name from an older page as a plain one; `/namefilter.js`, which 63 pages share, is as it
 was.
+
+**Controllers (25 December 2026; test: `node _tests/controls.mjs warzone`).** The same buttons as the campaign
+([ironveil.md](ironveil.md), "Controllers"), less lying down and planting, which this game doesn't have, and never any aim
+help: here you fight people. Pushing a stick or a button counts as being there for the away timer (`idle` in `js/mp.js`), as
+a key or the mouse does. Nothing is sent that a keyboard player doesn't send.
 
 **Smaller things from the review (23 December 2026; test: `versus-small.js`):** somebody no bot of the other side
 has seen for `TB.lonely` (30) seconds is looked for by the two nearest who are not in a fight (one in Strongpoints;
 `lone` in `js/bots.js`); the record and the last screen show the badge the next rank gives (`gives`,
 `js/record.js`), and a match in which you neither brought anybody down nor fell says that it does not count; "Nobody
 is in room ... yet" goes when somebody comes (`aloneNote`); the room's buttons stay at the bottom of a low window
-(on a touch screen its choices are 40 px high, 34 sideways, where the game's name makes room for who is in it;
+(on a touch screen its choices are 40 px high, and sideways the game's name makes room for who is in it;
 `phone.js warzone`); a phone always has the Hit button, and Controls lists its buttons instead of keys there
 (`keyRows` in `js/main.js`, in the campaign too). "Under fire" (`EN.firedT`) is on only while shots come at you. In
 1v1 and 2v2 you come back at the nearer half of the safe places. On a phone the list of who fell stands under the

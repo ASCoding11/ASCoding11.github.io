@@ -28,6 +28,7 @@
     'Picking…': 'Eligiendo…', 'Ready!': '¡Listo!', 'Random': 'Al azar', 'Bot': 'Bot', 'Bot: {l}': 'Bot: {l}', 'BOT': 'BOT',
     'The Boulder': 'La Roca', 'Battering Ram': 'El Ariete', 'Brawler': 'Peleador', 'Grinder': 'Incansable', 'Slippery': 'Escurridiza', 'Quickstep': 'Pies Ligeros',
     'WGT': 'PES', 'PWR': 'FUE', 'SPD': 'VEL', 'AGI': 'AGI', 'STA': 'AGU',
+    '{a} to pick, {s} to play. {b} goes back.': '{a} para elegir, {s} para jugar. {b} para volver.',
     '{a} to pick, {s} to play. Or click a card.': '{a} para elegir, {s} para jugar. O haz clic en una carta.',
     'Click the BOT slot to choose who you face.': 'Haz clic en el lugar del BOT para elegir contra quién luchas.',
     'P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.': 'P1: {a} para elegir, {s} al estar listo. P2: {b} para elegir, {t} al estar listo. O hagan clic en una carta cada uno.',

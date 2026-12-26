@@ -35,6 +35,34 @@ Terrier
 Dachshund
 Samoyed
 --- 30
+Boxer
+Poodle
+Newfoundland
+Saint Bernard
+Basset hound
+Irish wolfhound
+Irish setter
+Whippet
+Akita
+jack russell
+Cocker spaniel
+Shetland sheepdog
+Spaniel
+Fox terrier
+Bullmastiff
+Dalmatian
+Airedale terrier
+Weimaraner
+English springer spaniel
+Schnauzer
+Shiba Inu
+Sled dog
+Guard dog
+Police dog
+Hunting dog
+Balto
+Chow Chow
+Yorkshire terrier
 
 [gem]
 Catahoula leopard dog
@@ -45,3 +73,177 @@ Puli
 Norwegian elkhound
 Rhodesian ridgeback
 Kelpie
+
+[add]
+Siberian husky
+Pembroke Welsh corgi
+rough collie
+Australian cattle dog|red heeler|queensland heeler
+bloodhound
+Dalmatian
+German shorthaired pointer
+Shiba Inu|shiba
+Kai Ken
+Kishu
+Hokkaido dog
+Shikoku
+Korean Jindo|jindo
+Pungsan
+Thai Bangkaew
+Chow Chow
+Shar Pei
+Finnish Lapphund
+Swedish Lapphund
+Swedish Vallhund
+Norwegian Buhund
+Norwegian Lundehund
+Beauceron
+Briard
+Belgian Tervuren
+Belgian Laekenois
+Groenendael
+Schapendoes
+Czechoslovakian wolfdog
+Leonberger
+Hovawart
+Ca de Bou|majorca mastiff
+Tornjak
+Karakachan
+Slovak Cuvac
+Gampr|armenian gampr
+Wirehaired vizsla
+Pudelpointer
+Small Munsterlander
+Large Munsterlander
+Spinone Italiano|spinone
+Braque d Auvergne
+Braque du Bourbonnais
+Braque Francais
+Braque Saint Germain
+Drentsche Patrijshond
+Kooikerhondje
+Irish red and white setter
+English cocker spaniel
+American cocker spaniel
+English foxhound
+English pointer
+Yorkshire terrier|yorkie
+miniature schnauzer
+standard schnauzer
+Affenpinscher
+German pinscher
+miniature pinscher
+toy fox terrier
+feist
+mountain feist
+treeing feist
+Treeing Tennessee Brindle
+Blue Lacy
+American bulldog|bulldog
+Koolie
+Huntaway
+New Zealand heading dog
+Smithfield
+Old English sheepdog
+miniature American shepherd
+Bearded collie
+Azawakh
+Taigan
+Chortai
+Magyar agar
+Podenco Canario
+Longdog
+Africanis
+Kombai
+Chippiparai
+Kanni
+Pandikona
+Bakharwal dog
+Porcelaine
+Petit bleu de Gascogne
+Ariegeois
+Billy dog
+Briquet griffon vendeen
+Grand griffon vendeen
+Basset artesien normand
+Westphalian dachsbracke
+Alpine dachsbracke
+Chukotka sled dog
+Seppala Siberian sleddog
+Eurohound
+Greyster
+Hedlund husky
+Lhasa Apso
+Keeshond
+Schipperke
+Volpino Italiano
+Chongqing dog
+Xiasi dog
+Kunming wolfdog
+Kintamani dog
+Telomian
+Balto
+Togo
+Buck
+White Fang
+Spitz from Call of the Wild
+Kazan
+Fly the sheepdog
+Rex the sheepdog
+Old Dan
+Little Ann
+Copper
+Chief
+Fang
+Fluffy
+Cerberus
+Lassie
+Rin Tin Tin
+Sergeant Stubby
+Cairo the SEAL dog|cairo
+Conan the military dog|conan
+Spaniel
+Cur
+Schnauzer
+Sled dog
+Guard dog
+Police dog|k9|k9 dog
+Hunting dog
+Bird dog|gun dog|duck dog
+Newfoundland|newfie
+German shepherd|gsd|alsatian|shepherd|german shepard dog
+Saint Bernard|st bernard|st bernards|saint bernards
+Blue heeler|heeler
+Alaskan malamute|husky malamute
+Collie|colly|coli
+Dachshund|dashund|daschund|dotson
+Samoyed|samoid
+Cane Corso|kane corso
+Kangal|kangal shepherd dog|sivas kangal dog|kangal dog|turkish kangal
+Bluetick coonhound|bluetick hound
+White Swiss Shepherd Dog|swiss white shepherd
+Smooth Collie|smooth coated collie
+Greater Swiss Mountain Dog|swiss mountain dog
+
+[drop]
+kangal shepherd dog
+bluetick hound
+swiss white shepherd
+smooth coated collie
+swiss mountain dog
+maltese
+japanese chin
+biewer terrier
+morkie
+multi colored poodle
+broodle griffon
+boglen terrier
+sharpull terrier
+taco terrier
+tibepillon terrier
+scobo terrier
+scolden terrier
+bushland terrier
+fourche terrier
+bea griffon
+schnauzer poodle

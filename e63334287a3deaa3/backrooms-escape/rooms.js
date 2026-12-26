@@ -17,7 +17,7 @@
 const T = window.THREE, BE = window.BE = {};
 const lin = (h) => new T.Color(h).convertSRGBToLinear();
 BE.lin = lin;
-BE.rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const MK = window.BRMAKE; BE.rng = MK.rng;             // make.js: the slow makings, done in workers
 const TILE = 2 / 3;                                     // ceiling tiles: six to a cell, and a light fitting is two of them
 
 // ---------- the shared light (GLSL) ----------
@@ -146,13 +146,15 @@ function Kit() { this.p = []; this.n = []; this.c = []; this.m = []; }
 BE.Kit = Kit;
 const _v = new T.Vector3(), _n = new T.Vector3(), _q = new T.Quaternion(), _e = new T.Euler(), _m4 = new T.Matrix4(), _m3 = new T.Matrix3(), _one = new T.Vector3(1, 1, 1);
 Kit.prototype.add = function (g, o) { // o: c colour, m [rough, metal, glow], at, r, s, paint(x, y, z, nx, ny, nz) -> colour hex or null
-  const h = g.index ? g.toNonIndexed() : g, P = h.attributes.position.array, Q = h.attributes.normal.array;
+  const I = g.index && g.index.array, P = g.attributes.position.array, Q = g.attributes.normal.array, n = I ? I.length : P.length / 3;
   _e.set(...(o.r || [0, 0, 0])); _q.setFromEuler(_e); _v.set(...(o.at || [0, 0, 0])); _m4.compose(_v, _q, o.s ? _n.set(...o.s) : _one); _m3.getNormalMatrix(_m4);
   const base = lin(o.c === undefined ? 0xffffff : o.c), m = o.m || [0.7, 0, 0];
-  for (let i = 0; i < P.length; i += 3) {
-    let col = base; if (o.paint) { const c = o.paint(P[i], P[i + 1], P[i + 2], Q[i], Q[i + 1], Q[i + 2]); if (c !== null && c !== undefined) col = lin(c); }
-    _v.set(P[i], P[i + 1], P[i + 2]).applyMatrix4(_m4); _n.set(Q[i], Q[i + 1], Q[i + 2]).applyMatrix3(_m3).normalize();
-    this.p.push(_v.x, _v.y, _v.z); this.n.push(_n.x, _n.y, _n.z); this.c.push(col.r, col.g, col.b); this.m.push(m[0], m[1], m[2]);
+  const e = _m4.elements, f = _m3.elements, A = this.p, B = this.n, C = this.c, M = this.m; // (applyMatrix4 and applyMatrix3, written out: a level's parts are thousands of points)
+  for (let j = 0; j < n; j++) {
+    const i = (I ? I[j] : j) * 3, x = P[i], y = P[i + 1], z = P[i + 2], a = Q[i], b = Q[i + 1], c = Q[i + 2];
+    let col = base; if (o.paint) { const q = o.paint(x, y, z, a, b, c); if (q !== null && q !== undefined) col = lin(q); }
+    const nx = f[0] * a + f[3] * b + f[6] * c, ny = f[1] * a + f[4] * b + f[7] * c, nz = f[2] * a + f[5] * b + f[8] * c, k = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+    A.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); B.push(nx * k, ny * k, nz * k); C.push(col.r, col.g, col.b); M.push(m[0], m[1], m[2]);
   }
   return this;
 };
@@ -183,21 +185,39 @@ Kit.prototype.turn = function (pts, n, o) { // pts: [radius, height] up the outs
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nn, 3)); return this.add(g, o || {});
 };
 Kit.prototype.tube = function (pts, r, n, o) { const c = new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))); return this.add(new T.TubeGeometry(c, (o && o.seg) || pts.length * 4, r, n, false), o || {}); };
-Kit.prototype.stamp = function (k, x, y, z, yaw) { // another Kit, turned about y and put down
-  const c = Math.cos(yaw), s = Math.sin(yaw), P = k.p, Q = k.n;
-  for (let i = 0; i < P.length; i += 3) {
-    this.p.push(x + P[i] * c + P[i + 2] * s, y + P[i + 1], z - P[i] * s + P[i + 2] * c); this.n.push(Q[i] * c + Q[i + 2] * s, Q[i + 1], -Q[i] * s + Q[i + 2] * c);
-    this.c.push(k.c[i], k.c[i + 1], k.c[i + 2]); this.m.push(k.m[i], k.m[i + 1], k.m[i + 2]);
-  }
-};
 Kit.prototype.geo = function () {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3));
-  g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('aM', new T.Float32BufferAttribute(this.m, 3)); g.computeBoundingSphere(); return g;
+  g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('aM', new T.Float32BufferAttribute(this.m, 3)); return ball(g);
 };
-Kit.prototype.split = function (size) { // the same, in squares `size` metres wide, so what is behind you isn't drawn
-  const sq = new Map(), P = this.p; for (let i = 0; i < P.length; i += 9) { const k = Math.floor(P[i] / size) * 64 + Math.floor(P[i + 2] / size); let l = sq.get(k); if (!l) sq.set(k, l = []); l.push(i); }
-  return [...sq.values()].map((l) => { const g = new T.BufferGeometry(); for (const [n, A] of [['position', P], ['normal', this.n], ['color', this.c], ['aM', this.m]]) { const O = new Float32Array(l.length * 9); for (let j = 0, q = 0; j < l.length; j++) for (let i = l[j], e = i + 9; i < e; i++) O[q++] = A[i]; g.setAttribute(n, new T.BufferAttribute(O, 3)); } g.computeBoundingSphere(); return g; });
+function ball(g) { // the ball round it (as three.js works it out, without a call for every point)
+  const P = g.attributes.position.array, n = P.length; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, r = 0;
+  for (let i = 0; i < n; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2; for (let i = 0; i < n; i += 3) { const x = P[i] - cx, y = P[i + 1] - cy, z = P[i + 2] - cz, d = x * x + y * y + z * z; if (d > r) r = d; }
+  g.boundingSphere = new T.Sphere(new T.Vector3(cx, cy, cz), n ? Math.sqrt(r) : 0); return g;
+}
+// ---------- a level's shapes: hundreds of thousands of numbers, so they go straight into number lists that grow ----------
+function Nums() { this.a = new Float32Array(3072); this.n = 0; }
+Nums.prototype.more = function (k) { const at = this.n, to = at + k; if (to > this.a.length) { const b = new Float32Array(Math.max(to, this.a.length * 2)); b.set(this.a); this.a = b; } this.n = to; return at; }; // room for k more: where they go
+Nums.prototype.done = function () { return this.a.slice(0, this.n); };
+const NORM = [0, 1, 2, 0, 2, 3], FLIP = [0, 2, 1, 0, 3, 2];
+function quad(p, nr, v, n) { // four corners, put the right way round for a side that faces n
+  const a = v[0], b = v[1], c = v[2], cx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), cy = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), cz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const q = cx * n[0] + cy * n[1] + cz * n[2] >= 0 ? NORM : FLIP; let i = p.more(18), j = nr.more(18); const P = p.a, Q = nr.a; for (let k = 0; k < 6; k++) { const w = v[q[k]]; P[i++] = w[0]; P[i++] = w[1]; P[i++] = w[2]; Q[j++] = n[0]; Q[j++] = n[1]; Q[j++] = n[2]; }
+}
+// the small things of a level, sorted as they are put down into squares `size` metres wide, so what is behind you isn't drawn
+function Squares(size) { this.size = size; this.sq = new Map(); }
+Squares.prototype.at = function (x, z) { const k = Math.floor(x / this.size) * 64 + Math.floor(z / this.size); let l = this.sq.get(k); if (!l) this.sq.set(k, l = { p: new Nums(), n: new Nums(), c: new Nums(), m: new Nums() }); return l; };
+Squares.prototype.quad = function (v, n, c, rough) { const l = this.at(v[0][0], v[0][2]); quad(l.p, l.n, v, n); let i = l.c.more(18), j = l.m.more(18); const C = l.c.a, M = l.m.a; for (let k = 0; k < 6; k++) { C[i++] = c.r; C[i++] = c.g; C[i++] = c.b; M[j++] = rough; M[j++] = 0; M[j++] = 0; } };
+Squares.prototype.stamp = function (k, x, y, z, yaw) { // a Kit, turned about y and put down
+  const f = k.flat || (k.flat = { p: new Float64Array(k.p), n: new Float64Array(k.n), c: new Float32Array(k.c), m: new Float32Array(k.m), r: Math.sqrt(k.p.reduce((a, _, i) => i % 3 ? a : Math.max(a, k.p[i] ** 2 + k.p[i + 2] ** 2), 0)) + 1e-6 });
+  const c = Math.cos(yaw), s = Math.sin(yaw), P = f.p, Q = f.n, S = this.size, one = Math.floor((x - f.r) / S) === Math.floor((x + f.r) / S) && Math.floor((z - f.r) / S) === Math.floor((z + f.r) / S), step = one ? P.length : 9; // whole, or a triangle at a time where it lies across an edge
+  for (let a = 0; a < P.length; a += step) {
+    const l = this.at(x + P[a] * c + P[a + 2] * s, z - P[a] * s + P[a + 2] * c), o = l.p.more(step), A = l.p.a, B = (l.n.more(step), l.n.a), d = o - a;
+    for (let i = a, e = a + step; i < e; i += 3) { A[i + d] = x + P[i] * c + P[i + 2] * s; A[i + d + 1] = y + P[i + 1]; A[i + d + 2] = z - P[i] * s + P[i + 2] * c; B[i + d] = Q[i] * c + Q[i + 2] * s; B[i + d + 1] = Q[i + 1]; B[i + d + 2] = -Q[i] * s + Q[i + 2] * c; }
+    l.c.more(step); l.c.a.set(one ? f.c : f.c.subarray(a, a + step), o); l.m.more(step); l.m.a.set(one ? f.m : f.m.subarray(a, a + step), o);
+  }
 };
+const shape = (o) => { const g = new T.BufferGeometry(); for (const k in o) g.setAttribute(k, new T.BufferAttribute(o[k].done(), k === 'uv' ? 2 : 3)); return ball(g); };
 BE.plain = (o) => BE.mat(HEAD + `varying vec3 vC,vM;
 #ifdef TAG
 uniform sampler2D tTag;uniform mat4 uTagM;uniform vec2 uTagS;
@@ -210,90 +230,8 @@ vec3 q=(uTagM*vec4(vP,1.)).xyz;vec2 u=q.xz/uTagS+.5;if(q.y>TAGY&&u.x>0.&&u.y>0.&
 lightAt(vP,n,v,r,d,s);float a=ROOM>0?corner(vP,n):1.;
 gl_FragColor=vec4(show(c*d*a*(1.-vM.y*.6)+s*mix(vec3(1.),c*6.,vM.y)*a+vC*vM.z*uGlow,vP),1.);}`, { d: Object.assign({ PLAIN: 1, ROOM: 0 }, o && o.d), u: Object.assign({ uGlow: { value: 1 } }, o && o.u), more: Object.assign({ vertexColors: true }, o && o.more) });
 
-// ---------- pictures: drawn once, colour and relief side by side ----------
-function sheet(size, draw, anis) { // draw(colour ctx, height ctx) -> { map, nr }: nr holds the slope (r, g), roughness (b), height (a)
-  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = size; return c.getContext('2d', { willReadFrequently: true }); }, g = mk(), h = mk();
-  h.fillStyle = 'rgb(128,128,180)'; h.fillRect(0, 0, size, size);
-  const k = draw(g, h, size) || 2;
-  const I = h.getImageData(0, 0, size, size).data, O = new Uint8Array(size * size * 4), w = size - 1;
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const i = (y * size + x) * 4, l = I[(y * size + ((x - 1) & w)) * 4], r = I[(y * size + ((x + 1) & w)) * 4], u = I[(((y - 1) & w) * size + x) * 4], d = I[(((y + 1) & w) * size + x) * 4];
-    const o = ((size - 1 - y) * size + x) * 4; O[o] = Math.max(0, Math.min(255, 128 + (l - r) * k)); O[o + 1] = Math.max(0, Math.min(255, 128 + (d - u) * k)); O[o + 2] = I[i + 2]; O[o + 3] = I[i];
-  }
-  const map = new T.CanvasTexture(g.canvas), nr = new T.DataTexture(O, size, size, T.RGBAFormat);
-  for (const t of [map, nr]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = anis; t.needsUpdate = true; sheets.push([t, anis]); }
-  return { map, nr };
-}
-function noiseTex() { // four different cloudy patterns that repeat
-  const S = 128, O = new Uint8Array(S * S * 4), r = BE.rng(5);
-  for (let c = 0; c < 4; c++) {
-    const F = new Float32Array(S * S);
-    for (let o = 0, f = c === 3 ? 3 : 4, a = 0.5; o < 5; o++, f *= 2, a *= c === 3 ? 0.35 : 0.55) {
-      const L = new Float32Array(f * f); for (let i = 0; i < L.length; i++) L[i] = r();
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const fx = x / S * f, fy = y / S * f, x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), x1 = (x0 + 1) % f, y1 = (y0 + 1) % f;
-        F[y * S + x] += a * ((L[y0 * f + x0] * (1 - sx) + L[y0 * f + x1] * sx) * (1 - sy) + (L[y1 * f + x0] * (1 - sx) + L[y1 * f + x1] * sx) * sy);
-      }
-    }
-    let lo = 9, hi = -9; for (const v of F) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    for (let i = 0; i < F.length; i++) O[i * 4 + c] = (F[i] - lo) / (hi - lo) * 255;
-  }
-  const t = new T.DataTexture(O, S, S, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
-}
-function specks(g, S, n, r, dark, light, z) { for (let i = 0; i < n; i++) { g.fillStyle = r() < 0.5 ? `rgba(40,30,5,${r() * dark})` : `rgba(255,248,215,${r() * light})`; g.fillRect(r() * S | 0, r() * S | 0, 1 + (r() * z | 0), 1 + (r() * z | 0)); } }
-// wallpaper, 2 m wide and 3 m tall: broad and narrow stripes, a stack of small folded leaves pressed into every other
-// one, and a seam between the strips every half metre
-function paper(g, h, S) {
-  const r = BE.rng(7), q = S / 4;
-  g.fillStyle = '#c8b978'; g.fillRect(0, 0, S, S);
-  for (let i = 0; i < 4; i++) {
-    const x = i * q;
-    g.fillStyle = 'rgba(255,246,205,.17)'; g.fillRect(x + q * 0.09, 0, q * 0.36, S); g.fillStyle = 'rgba(105,82,12,.13)'; g.fillRect(x + q * 0.55, 0, q * 0.36, S);
-    for (const t of [0.07, 0.46, 0.53, 0.92]) { g.fillStyle = 'rgba(112,86,14,.34)'; g.fillRect(x + q * t, 0, S / 380, S); h.fillStyle = 'rgb(108,108,180)'; h.fillRect(x + q * t, 0, S / 380, S); }
-    h.fillStyle = 'rgb(134,134,165)'; h.fillRect(x + q * 0.09, 0, q * 0.36, S);
-    for (const [cx, w, a] of [[0.27, 0.095, 0.26], [0.73, 0.055, 0.2]]) for (let k = 0; k < 40; k++) { // the leaves (canvas y runs down 3 m, x across 2 m)
-      const y = (k + (cx > 0.5 ? 0.5 : 0)) * S / 40, X = x + q * cx, W = q * w, hh = S / 40;
-      for (const s of [-1, 1]) for (const [ctx, st] of [[g, `rgba(118,90,14,${a})`], [h, 'rgb(160,160,150)']]) { ctx.fillStyle = st; ctx.beginPath(); ctx.moveTo(X + s * W * 0.06, y + hh * 0.86); ctx.quadraticCurveTo(X + s * W * 1.1, y + hh * 0.62, X + s * W, y + hh * 0.08); ctx.quadraticCurveTo(X + s * W * 0.2, y + hh * 0.3, X + s * W * 0.06, y + hh * 0.86); ctx.fill(); }
-      g.fillStyle = `rgba(255,246,200,${a * 0.5})`; g.fillRect(X - S / 900, y + hh * 0.1, S / 450, hh * 0.5);
-    }
-  }
-  for (let i = 0; i < 260; i++) { // fibres in the paper
-    g.strokeStyle = r() < 0.5 ? 'rgba(90,70,14,.10)' : 'rgba(255,248,210,.12)'; g.lineWidth = 1; const x = r() * S, y = r() * S, a = r() * 6.3, l = 6 + r() * 26; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l * 0.7); g.stroke();
-  }
-  specks(g, S, 26000, r, 0.10, 0.09, 2);
-  for (let i = 0; i < 9000; i++) { const v = 118 + r() * 20 | 0; h.fillStyle = `rgba(${v},${v},180,.5)`; h.fillRect(r() * S | 0, r() * S | 0, 2, 2); }
-  for (let i = 0; i < 4; i++) { const x = (i * q + S - 1) % S; g.fillStyle = 'rgba(70,52,8,.5)'; g.fillRect(x, 0, 2, S); g.fillStyle = 'rgba(255,248,215,.28)'; g.fillRect((x + 2) % S, 0, 1.5, S); h.fillStyle = 'rgb(70,70,200)'; h.fillRect(x, 0, 2, S); }
-  return 1.1;
-}
-// carpet, 2 m square: cut pile, thousands of tufts each lit from one side
-function carpet(g, h, S) {
-  const r = BE.rng(11); g.fillStyle = '#7f6f45'; g.fillRect(0, 0, S, S); h.fillStyle = 'rgb(70,70,240)'; h.fillRect(0, 0, S, S);
-  const P = ['#8f7d4d', '#887647', '#978553', '#7f6e41', '#9f8d5b', '#77673c'];
-  for (let i = 0; i < 36000; i++) {
-    const x = r() * S, y = r() * S, w = S / 1024 * (2.2 + r() * 2), v = 90 + r() * 120 | 0, a = r() * 3.14, dx = Math.cos(a) * w * 0.7, dy = Math.sin(a) * w * 0.7;
-    g.fillStyle = P[r() * 6 | 0]; g.beginPath(); g.ellipse(x, y, w * 1.25, w * 0.85, a, 0, 7); g.fill();
-    h.fillStyle = `rgb(${v},${v},240)`; h.beginPath(); h.ellipse(x, y, w * 1.25, w * 0.85, a, 0, 7); h.fill();
-    if (i & 1) { g.fillStyle = 'rgba(255,240,190,.13)'; g.fillRect(x + dx, y + dy, 1.6, 1.6); }
-  }
-  specks(g, S, 9000, r, 0.25, 0.12, 2);
-  return 0.85;
-}
-// ceiling, four tiles of 67 cm: mineral board with pinholes and worm tracks, in a white metal grid
-function board(g, h, S) {
-  const r = BE.rng(23), q = S / 2, b = S * 0.0095; g.fillStyle = '#d8cfae'; g.fillRect(0, 0, S, S); h.fillStyle = 'rgb(150,150,235)'; h.fillRect(0, 0, S, S);
-  specks(g, S, 16000, r, 0.10, 0.12, 2);
-  for (let i = 0; i < 5200; i++) { const x = r() * S, y = r() * S, w = 0.8 + r() * 1.5; g.fillStyle = `rgba(66,54,24,${0.35 + r() * 0.4})`; g.beginPath(); g.arc(x, y, w, 0, 7); g.fill(); h.fillStyle = 'rgb(84,84,240)'; h.beginPath(); h.arc(x, y, w, 0, 7); h.fill(); }
-  for (let i = 0; i < 620; i++) { // worm tracks
-    let x = r() * S, y = r() * S, a = r() * 6.3; const n = 2 + r() * 6, w = 1.2 + r() * 2.2;
-    for (const [c, st] of [[g, `rgba(74,60,28,${0.3 + r() * 0.3})`], [h, 'rgb(74,74,240)']]) { c.strokeStyle = st; c.lineWidth = w; c.lineCap = 'round'; }
-    g.beginPath(); h.beginPath(); g.moveTo(x, y); h.moveTo(x, y); for (let k = 0; k < n; k++) { a += (r() - 0.5) * 1.6; x += Math.cos(a) * 5; y += Math.sin(a) * 5; g.lineTo(x, y); h.lineTo(x, y); } g.stroke(); h.stroke();
-  }
-  for (let i = 0; i <= 2; i++) for (const v of [0, 1]) { // the grid stands a little below the boards
-    const bar = (c, st, o, w) => { c.fillStyle = st; if (v) c.fillRect(0, i * q + o, S, w); else c.fillRect(i * q + o, 0, w, S); };
-    bar(g, 'rgba(50,38,12,.55)', -b * 1.7, b * 3.4); bar(h, 'rgb(96,96,235)', -b * 1.7, b * 3.4); bar(g, '#cfc7ab', -b, b * 2); bar(h, 'rgb(205,205,110)', -b, b * 2); bar(g, 'rgba(90,76,40,.25)', b * 0.55, b * 0.45);
-  }
-  return 1.6;
-}
+// ---------- pictures (painted in make.js) ----------
+function texture(d, size, anis) { const t = new T.DataTexture(d, size, size, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; if (anis) { t.anisotropy = BE.fine ? anis : 1; sheets.push([t, anis]); } t.needsUpdate = true; return t; }
 
 // ---------- the surfaces ----------
 const SURF = {
@@ -362,20 +300,18 @@ float dd=-(viewMatrix*vec4(vP,1.)).z;gl_FragColor=vec4(grade(mix(tone(c),uFog,sm
 BE.rooms = function (o) { // { renderer, scene, N, C, H, TH, DOOR }
   const { renderer, scene, N, C, H, TH, DOOR } = o, an = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   BE.GRID = N;
-  const dA = new Uint8Array(N * N * 4), dB = new Uint8Array(N * N * 4);
+  const dA = new Uint8Array(N * N * 4), dB = new Uint8Array(N * N * 4), stale = new Uint8Array(N * N);
   const cellTex = (d) => { const t = new T.DataTexture(d, N, N, T.RGBAFormat); t.minFilter = t.magFilter = T.NearestFilter; t.needsUpdate = true; return t; };
-  BE.U.tA.value = cellTex(dA); BE.U.tB.value = cellTex(dB); BE.U.tNoise.value = noiseTex();
-  const big = o.small ? 512 : 1024, P = sheet(big, paper, an), F = sheet(big, carpet, an), K = sheet(big, board, an);
-  const surf = (f, t) => BE.mat(f, { u: { tM: { value: t.map }, tR: { value: t.nr } } });
-  const mWall = surf(SURF.wall, P), mFloor = surf(SURF.floor, F), mCeil = surf(SURF.ceil, K);
+  BE.U.tA.value = cellTex(dA); BE.U.tB.value = cellTex(dB);
+  const surf = (f) => BE.mat(f, { u: { tM: { value: null }, tR: { value: null } } }), mWall = surf(SURF.wall), mFloor = surf(SURF.floor), mCeil = surf(SURF.ceil), PIC = { paper: mWall, carpet: mFloor, pile: mFloor, board: mCeil }; // (their pictures come later: api.picture)
   const mTrim = BE.plain({ d: { ROOM: 1 } }), mLens = BE.mat(SURF.lens, { vert: 'varying vec3 vP,vN;varying vec2 vU;void main(){vU=uv;vP=(modelMatrix*vec4(position,1.)).xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}', more: { side: T.DoubleSide } });
   // the bare shape of the rooms, drawn first without colour: a maze is many walls deep, and this way only the nearest is
   // lit (about a third off the work on a weak graphics chip)
   const mShape = new T.ShaderMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, vertexShader: 'invariant gl_Position;void main(){vec4 w=modelMatrix*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*w;}', fragmentShader: 'void main(){gl_FragColor=vec4(0.);}' });
   const WOOD = lin(0x5a4620), CASE = lin(0x6b5528);
 
-  // parts that are the same everywhere (built once, stamped into the level)
-  const part = (f) => { const k = new Kit(); f(k); return k; };
+  // parts that are the same everywhere (built the first time one is needed, stamped into the level)
+  const part = (f) => { let k = null; return () => { if (!k) f(k = new Kit()); return k; }; };
   const FRAME = part((k) => { // the fitting's metal edge, hanging a finger below the tiles
     const m = [0.4, 0.3, 0], c = 0xb9b198; for (const s of [-1, 1]) { k.box(1.35, 0.02, 0.026, { at: [0, -0.008, s * 0.335], c, m }); k.box(0.026, 0.02, 0.644, { at: [s * 0.662, -0.008, 0], c, m }); }
   });
@@ -410,10 +346,6 @@ BE.rooms = function (o) { // { renderer, scene, N, C, H, TH, DOOR }
 
   // walls: quads that only know where they are and which way they face; the shader does the rest
   let W, K1, L1;
-  const quad = (g, v, n) => {
-    const a = v[0], b = v[1], c = v[2], cx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), cy = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), cz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-    const q = cx * n[0] + cy * n[1] + cz * n[2] >= 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]; for (const i of q) { g.p.push(...v[i]); g.n.push(...n); }
-  };
   const inside = (x, z) => x > 0 && z > 0 && x < N * C && z < N * C;
   function sides(x0, x1, z0, z1, y0, y1, f) { // f(corners, normal) for each side that can be seen
     const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
@@ -422,13 +354,13 @@ BE.rooms = function (o) { // { renderer, scene, N, C, H, TH, DOOR }
     if (inside(mx, z1 + 0.02)) f([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1]);
     if (inside(mx, z0 - 0.02)) f([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1]);
   }
-  function wood(v, n, c, m) { const g = { p: [], n: [] }; quad(g, v, n); for (let i = 0; i < 6; i++) { K1.c.push(c.r, c.g, c.b); K1.m.push(m || 0.5, 0, 0); } for (const x of g.p) K1.p.push(x); for (const x of g.n) K1.n.push(x); }
+  const wood = (v, n, c, m) => K1.quad(v, n, c, m || 0.5);
   function board3(x0, x1, y0, y1, z0, z1, c) { sides(x0, x1, z0, z1, y0, y1, (v, n) => wood(v, n, c)); if (y0 > 0.01) wood([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], c); if (y1 < H - 0.01) wood([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0], c); }
   const api = {
-    begin() { W = { p: [], n: [] }; K1 = new Kit(); L1 = { p: [], n: [], u: [] }; },
+    begin() { W = { p: new Nums(), n: new Nums() }; K1 = new Squares(16); L1 = { p: [], n: [], u: [] }; },
     // a piece of wall (or a pillar) from the floor to the ceiling, with its skirting board; y0: over a doorway
     wall(x0, x1, z0, z1, y0) {
-      sides(x0, x1, z0, z1, y0 || 0, H, (v, n) => quad(W, v, n)); if (y0) { quad(W, [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0]); return; }
+      sides(x0, x1, z0, z1, y0 || 0, H, (v, n) => quad(W.p, W.n, v, n)); if (y0) { quad(W.p, W.n, [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0]); return; }
       const e = 0.015, h = 0.105, t = 0.02, X0 = x0 - e, X1 = x1 + e, Z0 = z0 - e, Z1 = z1 + e;
       sides(X0, X1, Z0, Z1, 0, h - t, (v, n) => { wood(v, n, WOOD, 0.45); const q = v.map((p) => p.slice()); for (const p of q) { p[1] = p[1] < 0.01 ? h - t : h; } for (const i of [2, 3]) { q[i][0] -= n[0] * e; q[i][2] -= n[2] * e; } wood(q, [n[0], 0.7, n[2]], WOOD, 0.4); });
     },
@@ -438,43 +370,47 @@ BE.rooms = function (o) { // { renderer, scene, N, C, H, TH, DOOR }
       B(m - DOOR / 2 - w, m - DOOR / 2 + i, 0, h + w, 0); B(m + DOOR / 2 - i, m + DOOR / 2 + w, 0, h + w, 0); B(m - DOOR / 2 - w - 0.01, m + DOOR / 2 + w + 0.01, h - i, h + w + 0.004, 0.004);
     },
     // s: { seed, wt(x, z, dx, dz), pan, br, pill, exit: cell, keep: [[x, z] to stay clear of] }
-    finish(s) {
+    finish(s) { const g = api.finishing(s); let r; do r = g.next(); while (!r.done); return r.value; },
+    *finishing(s) { // the same in small steps
       const R = BE.rng(s.seed ^ 0x5bd1e995), L = new T.Group(), id = (x, z) => x + z * N;
       dB.fill(0); const DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
-        const i = id(x, z), q = DIR.map(([a, b]) => s.wt(x, z, a, b)), cx = (x + 0.5) * C, cz = (z + 0.5) * C, dead = s.pan[i] === 1;
+        if (!x) yield; const i = id(x, z), q = DIR.map(([a, b]) => s.wt(x, z, a, b)), cx = (x + 0.5) * C, cz = (z + 0.5) * C, dead = s.pan[i] === 1;
         dB[i * 4] = q[0] | q[1] << 2 | q[2] << 4 | q[3] << 6; let near = dead ? 1 : 0; for (const [a, b] of DIR) if (s.wt(x, z, a, b) !== 1) near += s.pan[id(x + a, z + b)] === 1 ? 0.35 : 0;
         dB[i * 4 + 2] = Math.min(1, near / 1.8) * 255;
         // the light fitting; one in five of the dead ones has its sheet hanging open
-        K1.stamp(FRAME, cx, H, cz, 0); const open = dead && R() < 0.2, y = H - 0.012, X = 0.65, Z = 0.322;
-        if (open) { K1.stamp(TUBES, cx, H - 0.004, cz, 0); const a = 1.2 + R() * 0.25, dy = Math.sin(a) * Z * 2, dz = Math.cos(a) * Z * 2, v = [[cx - X, y, cz - Z], [cx + X, y, cz - Z], [cx + X, y - dy, cz - Z + dz], [cx - X, y - dy, cz - Z + dz]], n = [0, -Math.cos(a), -Math.sin(a)]; for (const k of [0, 1, 2, 0, 2, 3]) { L1.p.push(...v[k]); L1.n.push(...n); L1.u.push([0, 1, 1, 0][k], [0, 0, 1, 1][k]); } }
+        K1.stamp(FRAME(), cx, H, cz, 0); const open = dead && R() < 0.2, y = H - 0.012, X = 0.65, Z = 0.322;
+        if (open) { K1.stamp(TUBES(), cx, H - 0.004, cz, 0); const a = 1.2 + R() * 0.25, dy = Math.sin(a) * Z * 2, dz = Math.cos(a) * Z * 2, v = [[cx - X, y, cz - Z], [cx + X, y, cz - Z], [cx + X, y - dy, cz - Z + dz], [cx - X, y - dy, cz - Z + dz]], n = [0, -Math.cos(a), -Math.sin(a)]; for (const k of [0, 1, 2, 0, 2, 3]) { L1.p.push(...v[k]); L1.n.push(...n); L1.u.push([0, 1, 1, 0][k], [0, 0, 1, 1][k]); } }
         else { const v = [[cx - X, y, cz - Z], [cx + X, y, cz - Z], [cx + X, y, cz + Z], [cx - X, y, cz + Z]]; for (const k of [0, 1, 2, 0, 2, 3]) { L1.p.push(...v[k]); L1.n.push(0, -1, 0); L1.u.push([0, 1, 1, 0][k], [0, 0, 1, 1][k]); } }
         const u = R(), tx = 1 + (R() * 4 | 0), tz = R() < 0.5 ? 1 : 5, wx = x * C + (tx + 0.5) * TILE, wz = z * C + tz * TILE; // a tile of its own: gone, a vent or a smoke alarm
-        if (u < (dead ? 0.11 : 0.03) && !s.keep.some((k) => Math.hypot(k[0] - wx, k[1] - wz) < 0.9)) { dB[i * 4 + 3] = tx + tz * 6 + 1; K1.stamp(FALLEN[R() * 3 | 0], wx, 0, wz, R() * 6.3); if (R() < 0.7) K1.stamp(CABLES[R() * 2 | 0], wx, H, wz, R() * 6.3); }
-        else if (u > 0.93) K1.stamp(VENT, wx, H, wz, 0); else if (u > 0.88) K1.stamp(SMOKE, wx, H, wz, 0);
+        if (u < (dead ? 0.11 : 0.03) && !s.keep.some((k) => Math.hypot(k[0] - wx, k[1] - wz) < 0.9)) { dB[i * 4 + 3] = tx + tz * 6 + 1; K1.stamp(FALLEN[R() * 3 | 0](), wx, 0, wz, R() * 6.3); if (R() < 0.7) K1.stamp(CABLES[R() * 2 | 0](), wx, H, wz, R() * 6.3); }
+        else if (u > 0.93) K1.stamp(VENT(), wx, H, wz, 0); else if (u > 0.88) K1.stamp(SMOKE(), wx, H, wz, 0);
         DIR.forEach(([a, b], k) => { // the walls you could stand at
           const yaw = Math.atan2(-a, -b), at = (o2) => [cx + a * (C / 2 - TH / 2) + (a ? 0 : o2), cz + b * (C / 2 - TH / 2) + (a ? o2 : 0)];
-          if (q[k] === 2) { if (R() < 0.22) { const [px, pz] = at((R() < 0.5 ? -1 : 1) * (DOOR / 2 + 0.2)); K1.stamp(SWITCH, px, 1.2, pz, yaw); } return; }
+          if (q[k] === 2) { if (R() < 0.22) { const [px, pz] = at((R() < 0.5 ? -1 : 1) * (DOOR / 2 + 0.2)); K1.stamp(SWITCH(), px, 1.2, pz, yaw); } return; }
           if (q[k] !== 1 || (s.exit === i && (x + a < 0 || z + b < 0 || x + a >= N || z + b >= N))) return; const v = R(), o2 = (R() - 0.5) * 2.6;
-          if (v < 0.13) { const [px, pz] = at(o2); K1.stamp(SOCKET, px, 0.32, pz, yaw); } else if (v < 0.17) { const [px, pz] = at(o2 * 0.8); K1.stamp(GRILLE, px, 0.36, pz, yaw); } else if (v < 0.176) { const [px, pz] = at(o2 * 0.5); K1.stamp(CLOCK, px, 2.15, pz, yaw); }
+          if (v < 0.13) { const [px, pz] = at(o2); K1.stamp(SOCKET(), px, 0.32, pz, yaw); } else if (v < 0.17) { const [px, pz] = at(o2 * 0.8); K1.stamp(GRILLE(), px, 0.36, pz, yaw); } else if (v < 0.176) { const [px, pz] = at(o2 * 0.5); K1.stamp(CLOCK(), px, 2.15, pz, yaw); }
         });
       }
       for (const [px, pz] of s.pill) { const x = Math.round(px / C), z = Math.round(pz / C), bit = (a, b, v) => { if (a >= 0 && b >= 0 && a < N && b < N) dB[id(a, b) * 4 + 1] |= v; }; bit(x - 1, z - 1, 1); bit(x, z - 1, 2); bit(x - 1, z, 4); bit(x, z, 8); }
       BE.U.tB.value.needsUpdate = true; api.br = s.br; api.wt = s.wt;
-      const G = (p, n, u) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); if (u) g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.computeBoundingSphere(); return g; };
-      const E = N * C, fl = { p: [], n: [] }, ce = { p: [], n: [] }; quad(fl, [[0, 0, 0], [E, 0, 0], [E, 0, E], [0, 0, E]], [0, 1, 0]); quad(ce, [[0, H, 0], [E, H, 0], [E, H, E], [0, H, E]], [0, -1, 0]);
-      const M = [new T.Mesh(G(W.p, W.n), mWall), new T.Mesh(G(fl.p, fl.n), mFloor), new T.Mesh(G(ce.p, ce.n), mCeil), new T.Mesh(G(L1.p, L1.n, L1.u), mLens)];
+      const G = (p, n, u) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); if (u) g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); return ball(g); };
+      const E = N * C, fl = { p: new Nums(), n: new Nums() }, ce = { p: new Nums(), n: new Nums() }; yield; quad(fl.p, fl.n, [[0, 0, 0], [E, 0, 0], [E, 0, E], [0, 0, E]], [0, 1, 0]); quad(ce.p, ce.n, [[0, H, 0], [E, H, 0], [E, H, E], [0, H, E]], [0, -1, 0]);
+      const M = [new T.Mesh(shape({ position: W.p, normal: W.n }), mWall), new T.Mesh(shape({ position: fl.p, normal: fl.n }), mFloor), new T.Mesh(shape({ position: ce.p, normal: ce.n }), mCeil), new T.Mesh(G(L1.p, L1.n, L1.u), mLens)];
       for (const k of [0, 1, 2]) { const m = new T.Mesh(M[k].geometry, mShape); m.renderOrder = -10; M.push(m); }
       for (const m of M) { m.matrixAutoUpdate = false; L.add(m); } M[0].layers.enable(1);
-      for (const g of K1.split(16)) { const m = new T.Mesh(g, mTrim); m.matrixAutoUpdate = false; m.layers.enable(1); L.add(m); } W = K1 = L1 = null; return L;
+      const all = [...K1.sq.values()]; W = K1 = L1 = null; for (const l of all) { yield; const m = new T.Mesh(shape({ position: l.p, normal: l.n, color: l.c, aM: l.m }), mTrim); m.matrixAutoUpdate = false; m.layers.enable(1); L.add(m); } return L;
     },
     // how bright each panel looks (face) and how much light its room gets (room), 0 to 1; bounce follows from the rooms
-    set(i, room, face) { dA[i * 4] = room * 255; dA[i * 4 + 2] = face * 255; },
-    flush() {
-      for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { const i = x + z * N; let s = dA[i * 4], w = 1; const b = dB[i * 4]; if ((b & 3) !== 1 && x < N - 1) { s += dA[(i + 1) * 4] * 0.5; w += 0.5; } if ((b >> 2 & 3) !== 1 && x) { s += dA[(i - 1) * 4] * 0.5; w += 0.5; } if ((b >> 4 & 3) !== 1 && z < N - 1) { s += dA[(i + N) * 4] * 0.5; w += 0.5; } if ((b >> 6 & 3) !== 1 && z) { s += dA[(i - N) * 4] * 0.5; w += 0.5; }
+    set(i, room, face) { dA[i * 4] = room * 255; dA[i * 4 + 2] = face * 255; stale[i] = 1; const x = i % N; if (x) stale[i - 1] = 1; if (x < N - 1) stale[i + 1] = 1; if (i >= N) stale[i - N] = 1; if (i < N * N - N) stale[i + N] = 1; },
+    flush() { // (only the cells that changed and the ones next door)
+      for (let z = 0, i = 0; z < N; z++) for (let x = 0; x < N; x++, i++) { if (!stale[i]) continue; stale[i] = 0; let s = dA[i * 4], w = 1; const b = dB[i * 4]; if ((b & 3) !== 1 && x < N - 1) { s += dA[(i + 1) * 4] * 0.5; w += 0.5; } if ((b >> 2 & 3) !== 1 && x) { s += dA[(i - 1) * 4] * 0.5; w += 0.5; } if ((b >> 4 & 3) !== 1 && z < N - 1) { s += dA[(i + N) * 4] * 0.5; w += 0.5; } if ((b >> 6 & 3) !== 1 && z) { s += dA[(i - N) * 4] * 0.5; w += 0.5; }
         dA[i * 4 + 1] = Math.max(40 + api.br[i] * 0.5 * 225, Math.min(255, s / w * 0.8 + api.br[i] * 51)); }
       BE.U.tA.value.needsUpdate = true;
-    }
+    },
+    samples() { const g = new T.Group(), t = new T.BufferGeometry(); for (const [n, k] of [['position', 3], ['normal', 3], ['color', 3], ['aM', 3], ['uv', 2]]) t.setAttribute(n, new T.Float32BufferAttribute(new Float32Array(3 * k), k)); for (const m of [mWall, mFloor, mCeil, mTrim, mLens, mShape]) g.add(new T.Mesh(t, m)); return g; }, // one of each, for building the shaders before there is a level
+    // a picture that make.js has finished: from now on the rooms wear it. Gives the textures, so they can be sent to the graphics card one by one
+    picture(j, o) { if (j === 'noise') return [BE.U.tNoise.value = texture(o.noise, 128)]; const u = PIC[j].uniforms, l = []; if (o.map) l.push(u.tM.value = texture(o.map, o.size, an)); if (o.nr) l.push(u.tR.value = texture(o.nr, o.size, an)); return l; }
   };
   return api;
 };

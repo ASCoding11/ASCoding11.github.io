@@ -12,23 +12,21 @@
   // (which mark, and which button: the briefing is long gone by now)
   const SHOOT = IW.byTouch('Good. Target drones, between you and the ship. Put the small cross on the orange circle, then hold the left button or Space. Short bursts.', 'Good. Target drones, between you and the ship. Put the small cross on the orange circle, then hold Fire. Short bursts.');
   const DROP = IW.byTouch('Clean shooting. Now the raft to the east of you: fly level, and drop a bomb (B) when the ring is on it.', 'Clean shooting. Now the raft to the east of you: fly level, and tap Bomb when the ring is on it.');
+  const RINGS = IW.byTouch('Nice and steady. Gear up. The small circle is your steering mark: put it in the middle of the lit ring and the nose follows it.', 'Nice and steady. Gear up, then fly through the rings. Follow the lit one.');      // (with the direct stick there is no circle)
   let G = null;
   IW.missions.register({
     id: 'school', num: 0, regular: IW.GENTLE, title: 'Flight School', kind: 'Training', mood: 'morning',
     line: 'Launch from the Resolute, fly the rings, hit the targets, land.',
     briefing: [
-      'You are the newest pilot of the Resolute\'s fighter squadron. Before the squadron sails into the islands, the flight deck officer wants to see you launch, shoot, bomb and come back aboard in one piece.',
-      IW.byTouch('On deck: hold W for full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
-        'On deck: push the throttle bar all the way up and keep straight. The Kestrel lifts off past about 140 km/h. Once you are climbing, tap Gear to bring the wheels up.'),
-      IW.byTouch('With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit: fire with the left button or Space. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
-        'The stick on the left flies the aircraft: sideways turns, down climbs, up dives. Let go and she flies level. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
-      IW.byTouch('To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will land her for you.',
-        'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will land her for you.')
+      'You are the newest pilot of the Resolute\'s fighter squadron. Before she sails into the islands, show us that you can launch, shoot, bomb and come back aboard in one piece.',
+      IW.byTouch('On deck, hold W for full throttle and keep straight: the Kestrel lifts off past about 140 km/h. Then point the mouse where you want to go. The radio tells you the rest as you need it.',
+        'On deck, push the throttle bar all the way up and keep straight: the Kestrel lifts off past about 140 km/h. The stick on the left: sideways turns, down climbs, up dives. The radio tells you the rest as you need it.')
     ],
+    orders: [RINGS, SHOOT, DROP, HOME],      // (what the radio adds on the way; the tests read it)
     loadout: { bombs: 2, rockets: 4 },
     par: 480,
     medals: [
-      { text: 'Finish in under 8 minutes', ok: s => s.time < 480 },
+      { text: 'Finish in under 3 and a half minutes', ok: s => s.time < 210 },
       { text: 'Land on the deck by hand', ok: s => s.landedByHand > 0 },
       { text: 'Take less than 10 damage', ok: s => s.damage < 10 }
     ],
@@ -84,7 +82,7 @@
       M.say('Deck', 'Kestrel, you\'re clear to launch. Full throttle, keep her straight down the deck.');
       M.when(() => !P.grounded && P.pos.y > 60 && P.alive, () => {
         for (const g of gates) { g.p.z += G.carrier.pos.z; g.m.position.copy(g.p); }      // from where she is now: she sails on while you wait on the deck
-        M.done('takeoff'); M.say('Instructor', 'Nice and steady. Gear up, then fly through the rings. Follow the lit one.');
+        M.done('takeoff'); M.say('Instructor', IW.touch || IW.S.control !== 'direct' ? RINGS : 'Nice and steady. Gear up, then fly through the rings. Follow the lit one.');
         M.obj('rings', 'Fly through the rings', { count: () => gates.filter(g => g.passed).length + '/' + gates.length, marker: () => next < gates.length ? gates[next].p : null });
         lit(0);
         const pass = () => {

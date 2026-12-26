@@ -34,3 +34,9 @@ Ivano-Frankivsk
 Drohobych
 Bila Tserkva
 Mukachevo
+
+[add]
+Slovyansk|sloviansk|slavyansk
+Avdiyivka|avdiivka|avdeevka|avdiyevka
+Izyum|izium
+Kupyansk|kupiansk

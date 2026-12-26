@@ -45,3 +45,11 @@ Nigerian dwarf goat
 Yak
 Sulcata tortoise
 Silkie
+
+[add]
+Rat|rats
+Owl
+Meerkat
+Stick insect
+Tarantula
+Baby goat|kid goat

@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Bed Battles' Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bed Battles</title>
 <meta name="robots" content="index,follow">
@@ -116,7 +119,10 @@ button:disabled{cursor:default;opacity:.5}
 #touch{position:fixed;inset:0;pointer-events:none}
 body:not(.touch) #touch{display:none}
 #hud[hidden]~#touch{display:none}
+/* without this the browser takes a moving thumb as a scroll, cancels the touch, and the stick lets go after a step */
+#touch *{touch-action:none}
 #stick{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,246,234,.16);border:2px solid rgba(255,246,234,.4);pointer-events:auto}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,246,234,.75);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #tbtns{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:190px;height:170px;pointer-events:none}
 .tb{position:absolute;border-radius:50%;background:rgba(255,246,234,.22);border:2px solid rgba(255,246,234,.5);color:#fff;font:800 13px/1 var(--f-b);display:grid;place-items:center;pointer-events:auto;text-shadow:0 1px 2px rgba(0,0,0,.4)}
@@ -127,6 +133,9 @@ body:not(.touch) #touch{display:none}
 #tJump{right:6px;bottom:136px;width:62px;height:62px}
 #tShop{right:100px;bottom:96px;width:62px;height:62px;background:rgba(143,243,227,.35);border-color:var(--moon)}
 #tSneak{right:164px;bottom:4px;width:56px;height:56px;font-size:11px}
+/* dark enough to see against a cloud, where white on white vanished */
+#touch #stick{background:rgba(36,33,66,.26)}#touch .tb:not(.on):not(#tShop){background:rgba(36,33,66,.46)}
+#touch #stick,#touch .tb:not(#tShop){border-color:rgba(255,246,234,.65);box-shadow:0 0 0 1.5px rgba(36,33,66,.35)}
 #tSneak svg{width:22px;height:22px}
 #tSneak.on{background:rgba(143,243,227,.6);border-color:var(--moon)}
 #atk{position:absolute;left:50%;top:calc(50% + 20px);width:22px;height:4px;margin-left:-11px;border-radius:2px;background:rgba(28,24,56,.45);overflow:hidden;opacity:0;transition:opacity .15s}
@@ -145,16 +154,33 @@ body.touch .slot svg{width:30px;height:30px}
 body.touch .slot .k{display:none}
 body.touch #hpBar{width:130px}
 @media (orientation:portrait){
-  body.touch #bottom{bottom:calc(214px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}
+  /* the health bar goes under the items, in the gap above the stick, so two rows of items stay below the crosshair */
+  body.touch #bottom{bottom:calc(180px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px);flex-direction:column-reverse}
+  body.touch #hp{align-self:flex-start;height:28px}
   body.touch #hotbar{flex-wrap:wrap;justify-content:center}
+  body.touch #hotbar.many .slot{width:40px;height:40px}
+  body.touch #hotbar.many .slot svg{width:26px;height:26px}
   body.touch #res{bottom:calc(214px + env(safe-area-inset-bottom));flex-direction:row;left:auto;right:calc(10px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top));bottom:auto;flex-direction:column}
-  body.touch #feed{top:calc(150px + env(safe-area-inset-top));max-width:58vw}
+  body.touch #feed{left:calc(8px + env(safe-area-inset-left));right:calc(112px + env(safe-area-inset-right));align-items:flex-start;max-width:none}   /* beside the counters, not under them */
+  body.touch #banner{top:36%;width:max-content;max-width:calc(100vw - 24px)}
   body.touch #feed div{font-size:13px}
   #beds{gap:3px;padding:5px;left:calc(58px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));transform:none;justify-content:space-between}
   #beds .clock small{display:none}
   body.touch #bottom{left:8px;right:8px;transform:none}
   .tchip{padding:0 5px 0 4px;height:30px;font-size:13px}
   #beds .clock{min-width:44px;font-size:16px}
+}
+@media (orientation:portrait) and (max-width:380px){   /* all four teams fit beside the clock */
+  body.touch #beds .clock{min-width:38px;font-size:15px;padding:0 2px}
+  body.touch .tchip{gap:2px;padding:0 3px;font-size:12px}
+  body.touch .tchip svg{width:15px;height:15px}
+  body.touch .tchip .bed{width:17px;height:12px}
+  body.touch #hpBar{width:112px}
+}
+@media (orientation:portrait) and (max-height:640px){   /* a short phone has room for one row: it slides sideways */
+  body.touch #hotbar{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  body.touch .slot,body.touch #hotbar.many .slot{flex:none;width:40px;height:40px}
+  body.touch .slot svg{width:26px;height:26px}
 }
 @media (max-height:500px) and (orientation:landscape){
   body.touch .slot{width:40px;height:40px}
@@ -167,6 +193,12 @@ body.touch #hpBar{width:130px}
   body.touch #hotbar{flex-wrap:wrap;justify-content:center;gap:4px}
   body.touch #stick{width:118px;height:118px;bottom:calc(14px + env(safe-area-inset-bottom))}
   #feed{top:calc(54px + env(safe-area-inset-top))}
+}
+@media (max-height:500px) and (max-width:700px) and (orientation:landscape){   /* 11 to 13 items stay in two rows, below the crosshair */
+  body.touch #arm{line-height:1;font-size:11px}
+  body.touch #hotbar.most{gap:3px}
+  body.touch #hotbar.most .slot{width:32px;height:32px}
+  body.touch #hotbar.most .slot svg{width:22px;height:22px}
 }
 
 /* ---------- menus ---------- */
@@ -223,6 +255,34 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 #rotate{position:fixed;inset:0;display:none;place-items:center;text-align:center;color:#fff;background:#1f2257;font:700 20px/1.4 var(--f-d);padding:30px}
 @media (prefers-reduced-motion:reduce){#banner.show,.rp.pop,#feed div,.it.flash{animation:none}}
 @media (max-width:560px){.how{grid-template-columns:1fr}.card{padding:16px}}
+@media (max-height:500px) and (orientation:landscape){   /* a phone on its side: the start card in two columns, so Play is on the screen */
+  body.touch #hud:has(#banner.show:not([hidden])) #feed{opacity:0}   /* no room for both: the news waits behind the big message */
+  body.touch #sMenu{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  body.touch #sMenu .card{width:min(700px,calc(100% - 64px));padding:10px 16px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  body.touch #sMenu .card>*{grid-column:1/-1}
+  body.touch #sMenu .card>:nth-child(-n+4){grid-column:1}
+  body.touch #sMenu .card>:nth-child(n+5):nth-child(-n+9){grid-column:2}
+  body.touch #sMenu .card>:nth-child(1),body.touch #sMenu .card>:nth-child(5){grid-row:1}
+  body.touch #sMenu .card>:nth-child(2),body.touch #sMenu .card>:nth-child(6){grid-row:2}
+  body.touch #sMenu .card>:nth-child(3),body.touch #sMenu .card>:nth-child(7){grid-row:3}
+  body.touch #sMenu .card>:nth-child(4),body.touch #sMenu .card>:nth-child(8){grid-row:4}
+  body.touch #sMenu .card>:nth-child(9),body.touch #sMenu .card>:nth-child(10){grid-row:5;margin-top:10px!important}
+  body.touch #sMenu .card>:nth-child(10){grid-column:1}
+  body.touch #sMenu .logo{font-size:40px}
+  body.touch #sMenu .sub{margin:0;align-self:center;font-size:15px;line-height:1.25}
+  body.touch #sMenu .lbl{align-self:end;margin:6px 0 4px}
+  body.touch #sMenu .seg button{font-size:clamp(11.5px,1.75vw,13px)}
+  body.touch #sMenu .btn{padding:0 10px;font-size:15px}
+  body.touch #sMenu .btn.pri{height:48px}
+  body.touch #sMenu .msg{margin:4px 0 0;min-height:0}
+}
+@media (pointer:coarse){   /* phones: the touch controls first, no keys */
+  body.touch #sHow .card{display:flex;flex-direction:column}
+  body.touch #sHow .logo{order:-2}
+  body.touch #sHow .ctl{order:-1}
+  body.touch #sHow .ctl .kbm{display:none}
+  body.touch #sHow .ctl div{grid-column:1/-1}
+}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="bunkfall" data-board-in="#sMenu .card" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="bunkfall" data-name="Bed Battles" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
@@ -235,7 +295,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 
 <div class="hud" id="hud" hidden>
   <div id="topL"><button class="ib plate pe" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button></div>
-  <div id="beds" class="plate"></div>
+  <div id="beds" class="plate" data-noi18n></div>
   <div id="feed"></div>
   <div id="cross"><svg class="c" viewBox="0 0 26 26"><circle cx="13" cy="13" r="2.4" fill="#fff" stroke="#1c1838" stroke-width="1.2"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#1c1838" stroke-width=".8" stroke-linecap="round" opacity=".5"/></svg>
     <svg id="mineRing" viewBox="0 0 42 42" hidden><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(28,24,56,.5)" stroke-width="5"/><circle id="mineArc" cx="21" cy="21" r="17" fill="none" stroke="#8ff3e3" stroke-width="5" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="107" transform="rotate(-90 21 21)"/></svg></div>
@@ -329,8 +389,8 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
       <div style="grid-column:1/-1"><b>Fighting</b>Every click swings, but after a hit nobody can be hurt again for half a second, so time your clicks. Hits knock people up and back. Hit while falling for a critical hit. A sprinting hit knocks much harder: let go of forward and press it again between hits to keep doing it. Bows (hold Place to draw, let go to shoot) pick people off bridges, and the feather pillow barely hurts but sends them flying.</div>
       <div style="grid-column:1/-1"><b>Right tool, right block</b>Shears snip felt, an axe chops planks and a pick cracks clay bricks and basalt. Hold the tool to use it. Islands themselves can't be broken.</div>
     </div>
-    <div class="how">
-      <div><b>Keyboard and mouse</b><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> move · <kbd data-kb="jump" data-kb-short>Space</kbd> jump · <kbd data-kb="sneak" data-kb-short>Shift</kbd> sneak · <kbd data-kb="sprint" data-kb-short>R</kbd> or double-tap forward to sprint · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd data-kb="shop" data-kb-short>E</kbd> shop · <kbd data-kb="scores" data-kb-short>Tab</kbd> scores · <kbd data-kb="camera" data-kb-short>V</kbd> camera. Change keys in Settings, Controls.</div>
+    <div class="how ctl">
+      <div class="kbm"><b>Keyboard and mouse</b><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> move · <kbd data-kb="jump" data-kb-short>Space</kbd> jump · <kbd data-kb="sneak" data-kb-short>Shift</kbd> sneak · <kbd data-kb="sprint" data-kb-short>R</kbd> or double-tap forward to sprint · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd data-kb="shop" data-kb-short>E</kbd> shop · <kbd data-kb="scores" data-kb-short>Tab</kbd> scores · <kbd data-kb="camera" data-kb-short>V</kbd> camera. Change keys in Settings, Controls.</div>
       <div><b>Touch</b>Stick to move (push it all the way forward to sprint), drag the right side to look. Hold <b style="display:inline;font:inherit;font-weight:900">Hit</b> to fight or break, hold <b style="display:inline;font:inherit;font-weight:900">Place</b> to build, tap <b style="display:inline;font:inherit;font-weight:900">Sneak</b> to crouch at edges, tap an item to hold it. Shop appears when you're at your stall.</div>
     </div>
     <div style="margin-top:12px"><button class="btn pri full" id="bHowBack">Got it</button></div>
@@ -357,6 +417,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <h2 class="logo" style="font-size:40px">Paused</h2>
     <p class="sub" id="pauseSub">Click Resume to jump back in.</p>
     <button class="btn pri full" id="bResume">Resume</button>
+    <div data-pad-list hidden></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="bPSet" style="flex:1">Settings</button><button class="btn" id="bPKeys" style="flex:1">Controls</button><button class="btn" id="bPHow" style="flex:1">Help</button><button class="btn" id="bQuit" style="flex:1">Quit</button></div>
   </div>
 </div>
@@ -392,6 +453,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 /* =====================================================================================================================
  * Bed Battles: an original team bed-defence game on floating sky islands.
@@ -978,7 +1040,14 @@ const G = {
 };
 const ents = new Map();
 let me = null;
-const nowMs = () => G.solo ? Date.now() : Net.now();
+// The match clock. Alone it stands still while the game is paused (`stopped`), and the time spent paused is left out afterwards (`idle`).
+let stopped = 0, idle = 0;
+const nowMs = () => {
+  if (!G.solo) return Net.now();
+  const t = Date.now();
+  if (G.paused) stopped = stopped || t; else if (stopped) { idle += t - stopped; stopped = 0; }
+  return (stopped || t) - idle;
+};
 const matchSec = () => G.R ? (nowMs() - G.R.st) / 1000 : 0;
 const gms = () => matchSec() * 1000;   // match clock in ms (respawns, shields, last hits)
 const simLocal = e => e && (e.kind === 'me' || e.kind === 'bot');
@@ -1272,7 +1341,7 @@ function spawn(e) {
   e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.iframeT = 0; e.wtapT = 0; e.drawT = 0; e.eye = EYE;
   if (e.kind === 'me' && sneakToggle) { sneakToggle = false; $('tSneak').classList.remove('on'); }
   e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1; e.eatT = 0; wakeFx(e, e.pos.x, e.pos.y, e.pos.z);
-  if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; }
+  if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; e.ai.leftT = -9; }
 }
 
 // ------------------------------------------------------------------ forges
@@ -1576,6 +1645,42 @@ function nearestFoe(e, r, around) {
 }
 const bedCentre = t => ({ x: (TEAMS[t].bed[0] + TEAMS[t].bed2[0]) / 2 + 0.5, y: GY, z: (TEAMS[t].bed[1] + TEAMS[t].bed2[1]) / 2 + 0.5 });
 function groundUnder(x, y, z, depth) { for (let j = 1; j <= depth; j++) if (get(x, y - j, z) !== 0) return true; return false; }
+// [BOT CHOICES : pure, so tests/bots-check.js can run it. lv is G.R.diff: 0 Easy always gives the old answer
+const BB = (() => {
+  const T = { CUR: 2, HITME: 4, WEAK: 2, WEAK_HP: 8, SEE_HP: 14, HOME: 3, GAP: 6, OWED_S: 3, GRIT: [0, 0.4, 0.9] };
+  return { T,
+    foe: (lv, d, cur, hp, hit, home) => !lv ? d : d - (cur ? T.CUR : 0) - (hit ? T.HITME : 0) - (hp <= T.WEAK_HP && d < T.SEE_HP ? T.WEAK : 0) - (home ? T.HOME : 0),   // lowest wins; health only as near as its bar shows
+    leave: (lv, d, owed, gap) => !!(lv && gap && !owed && d > T.GAP),                 // over a gap, not hitting us, not at our bed
+    finish: (lv, left, d) => !!lv && left < Math.max(0, d - 3) / 5.5 + T.GRIT[lv] };  // seconds of digging left against how soon they arrive
+})();
+// BOT CHOICES]
+// is there open sky between us? (a finished bridge counts as ground)
+function gapTo(e, o) {
+  const y = Math.floor(e.pos.y + 0.01);
+  for (let k = 1; k < 4; k++) if (!groundUnder(Math.floor(lerp(e.pos.x, o.pos.x, k / 4)), y, Math.floor(lerp(e.pos.z, o.pos.z, k / 4)), 5)) return true;
+  return false;
+}
+// who to fight, if anyone
+function botFoe(e) {
+  const ai = e.ai, lv = G.R.diff, D = BOTD[G.R.diff], bc = bedCentre(e.team), bed = !!G.beds[e.team];
+  if (!lv) {
+    const f = nearestFoe(e, D.chase) || (bed && nearestFoe(e, D.guard, bc));
+    return f && Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) > D.chase + 6 ? null : f;
+  }
+  let best = null, bs = 1e9;
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out || o.shield > gms() || Math.abs(o.pos.y - e.pos.y) >= 5) continue;
+    if (ai.ign === o.id && ai.ignUntil > matchSec()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z);
+    const hit = e.lastHitBy === o.id && gms() - e.lastHitT < BB.T.OWED_S * 1000;
+    const home = bed && Math.hypot(o.pos.x - bc.x, o.pos.z - bc.z) < D.guard;
+    if (d > D.chase + (home || hit ? 6 : 0)) continue;
+    if (ai.state !== 'hunt' && BB.leave(lv, d, hit || home, d > BB.T.GAP && gapTo(e, o))) continue;
+    const s = BB.foe(lv, d, ai.foe === o, o.hp, hit, home);
+    if (s < bs) { bs = s; best = o; }
+  }
+  return best;
+}
 function botBlock(e) { return e.inv.felt > 0 ? 'felt' : e.inv.plank > 0 ? 'plank' : e.inv.brick > 0 ? 'brick' : null; }
 function botBlocks(e) { return e.inv.felt + e.inv.plank + e.inv.brick; }
 function botPlace(e, x, y, z) {
@@ -1706,14 +1811,15 @@ function botThink(e, dt) {
   if (ms < 0) return { mx: 0, mz: 0, jump: false };
   if (ai.decideT <= 0) {
     ai.decideT = D.react * rnd(0.8, 1.2);
-    const bc = bedCentre(e.team);
-    ai.foe = nearestFoe(e, D.chase) || (G.beds[e.team] && nearestFoe(e, D.guard, bc));
-    if (ai.foe && Math.hypot(ai.foe.pos.x - e.pos.x, ai.foe.pos.z - e.pos.z) > D.chase + 6) ai.foe = null;
+    ai.foe = botFoe(e);
   }
-  const foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  let foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  // nearly through to a bed: finish that first (leftT goes stale by itself if we are knocked away)
+  const dig = ms - ai.leftT < 0.3 && BB.finish(G.R.diff, ai.left, foe ? Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) : 99);
+  if (dig) foe = null;
   // the bow: stop, draw and loose at someone we can't (or won't) reach
   ai.bowCd = (ai.bowCd || 0) - dt;
-  if (e.inv.bow && e.inv.arrow > 0 && ai.state !== 'cover' && e.onGround) {
+  if (e.inv.bow && e.inv.arrow > 0 && !dig && ai.state !== 'cover' && e.onGround) {
     if (!ai.shoot && ai.bowCd <= 0 && (!foe || Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) > 6)) { const b = bowFoe(e); if (b) { ai.shoot = b; e.drawT = 0; } else ai.bowCd = 0.6; }
     if (ai.shoot) {
       const o = ai.shoot;
@@ -1839,7 +1945,8 @@ function botThink(e, dt) {
       if (t < 0 || !G.beds[t]) {
         // bed gone: hunt anyone left on that island, then go home to restock
         const f = nearestFoe(e, 30);
-        if (f && Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) < 22) { ai.foe = f; break; }
+        const fd = f ? Math.hypot(f.pos.x - e.pos.x, f.pos.z - e.pos.z) : 99;
+        if (fd < 22 && !BB.leave(G.R.diff, fd, false, fd > BB.T.GAP && gapTo(e, f))) { ai.foe = f; break; }
         ai.state = botBlocks(e) > 16 ? 'rush' : 'home'; ai.path = null; break;
       }
       const bc = bedCentre(t), d = Math.hypot(bc.x - e.pos.x, bc.z - e.pos.z);
@@ -1848,7 +1955,11 @@ function botThink(e, dt) {
         eyeOf(e, _v1); _v2.set(bc.x - _v1.x, GY + 0.4 - _v1.y, bc.z - _v1.z).normalize();
         const h = rayBlock(_v1, _v2, 4);
         if (h) {
-          if (h.b === B.BED || breakable(h.x, h.y, h.z)) { botMine(e, h.x, h.y, h.z, dt); return { mx: 0, mz: 0, jump: false }; }
+          if (h.b === B.BED || breakable(h.x, h.y, h.z)) {
+            const done = ai.mx === h.x && ai.my === h.y && ai.mz === h.z ? ai.mineP : 0;
+            ai.left = breakTime(e, h.b, bestTool(e, h.b)) - done + (h.b === B.BED ? 0 : 1.4); ai.leftT = ms;   // 1.4 s for the bed itself behind it
+            botMine(e, h.x, h.y, h.z, dt); return { mx: 0, mz: 0, jump: false };
+          }
         }
         return goTo(bc, true);
       }
@@ -1871,7 +1982,7 @@ function coverCells(t) {
 }
 function bedCovered(t) { return coverCells(t).every(c => get(c[0], c[1], c[2]) !== 0); }
 function nextCoverCell(t) { return coverCells(t).find(c => get(c[0], c[1], c[2]) === 0 && cellFree(c[0], c[1], c[2])) || null; }
-function newAI(role) { return { role, state: 'gather', until: 0, placeCd: 0, decideT: 0, foe: null, path: null, wp: 0, mineP: 0, axis: null, axisT: 0, lazy: rnd(0.85, 1.35) }; }
+function newAI(role) { return { role, state: 'gather', until: 0, placeCd: 0, decideT: 0, foe: null, path: null, wp: 0, mineP: 0, axis: null, axisT: 0, lazy: rnd(0.85, 1.35), left: 0, leftT: -9 }; }
 
 // ------------------------------------------------------------------ doing things (shared by player and bots)
 function doBreak(e, x, y, z) {
@@ -1918,7 +2029,7 @@ function startRound(R) {
   lockPointer();
 }
 function startSolo() {
-  G.solo = true; G.host = true;
+  G.solo = true; G.host = true; G.paused = false;
   const size = S.size, as = { me: 0 }, bots = [];
   let n = 0;
   for (let t = 0; t < 4; t++) for (let k = 0; k < size; k++) {
@@ -1928,7 +2039,7 @@ function startSolo() {
   }
   // unique names
   const used = {}; bots.forEach(b => { while (used[b.n]) b.n = pick(BOT_NAMES); used[b.n] = 1; });
-  startRound({ id: 'solo', ph: 'play', st: Date.now() + 3500, size, diff: S.diff, as, bots, act: [0, 1, 2, 3] });
+  startRound({ id: 'solo', ph: 'play', st: nowMs() + 3500, size, diff: S.diff, as, bots, act: [0, 1, 2, 3] });
 }
 function teamAlive(t) {
   if (!G.R.act.includes(t)) return false;
@@ -1984,7 +2095,7 @@ function endRound(w, sc, why) {
     : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
   if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
-  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
+  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}<span data-noi18n>${esc(r[0])}</span><em>${r[2] | 0} KO · ${r[3] | 0} final · ${r[4] | 0} bed${(r[4] | 0) === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
   // the results, after a moment; a victory dance goes first, and any press skips the rest of it
@@ -2129,6 +2240,8 @@ function onNodeGone(uid) {
   if (e) { feed(`${nameTag(e)} left`); e.dispose(); ents.delete(uid); }
   if (G.mode === 'lobby') renderLobby();
 }
+// The result list from the host's page: at most 16 rows of a name, a team and three numbers.
+const cleanScores = sc => Array.isArray(sc) ? sc.slice(0, 16).filter(Array.isArray).map(r => [cleanName(r[0]) || 'Sleeper', clamp(r[1] | 0, 0, 3), r[2] | 0, r[3] | 0, r[4] | 0]) : null;
 let lastRound = null;
 function onRound(v) {
   lastRound = v;
@@ -2140,10 +2253,12 @@ function onRound(v) {
   } else if (v.ph === 'play') {
     if (!G.R || G.R.id !== v.id) {
       if (!v.as || !Array.isArray(v.act)) return;
-      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as: v.as, bots: Array.isArray(v.bots) ? v.bots : [], act: v.act.map(Number) });
+      const team = t => clamp(t | 0, 0, 3), as = Object.fromEntries(Object.entries(v.as).slice(0, 40).map(([u, t]) => [u, team(t)]));
+      const bots = (Array.isArray(v.bots) ? v.bots : []).filter(b => b && typeof b.id === 'string').slice(0, 8).map(b => ({ ...b, t: team(b.t) }));
+      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as, bots, act: v.act.map(Number).filter(t => t >= 0 && t < 4) });
     }
   } else if (v.ph === 'over') {
-    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null, v.why);
+    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(Number.isInteger(v.w) && v.w >= -2 && v.w < 4 ? v.w : -1, cleanScores(v.sc), v.why);
   }
 }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -2161,6 +2276,7 @@ function hostStart() {
   Net.refs.room.child('m').remove().catch(() => {});
   Net.setRound({ ph: 'play', id: rid(), st: Math.round(Net.now() + 4000), size, diff, as, bots, act });
 }
+document.addEventListener('backroom:lang', () => { if (G.mode === 'lobby') renderLobby(); });   // the "(you)" beside your name
 function renderLobby() {
   if (!Net.refs) return;
   G.host = Net.hostId() === Net.uid;
@@ -2168,7 +2284,7 @@ function renderLobby() {
   $('lCode').textContent = Net.room.replace(/^bf-/, '');
   const list = [[Net.uid, { n: S.name, j: Net.j }], ...[...Net.others].filter(([k]) => Net.live(k))].sort((a, b) => a[1].j - b[1].j);
   const hid = Net.hostId();
-  $('lPlayers').innerHTML = list.map(([k, o]) => `<div>${esc(o.n)}${k === Net.uid ? ' (you)' : ''}<em>${k === hid ? 'Host' : ''}</em></div>`).join('');
+  $('lPlayers').innerHTML = list.map(([k, o]) => `<div><span data-noi18n>${esc(k === Net.uid ? LT('{name} (you)', { name: o.n }) : o.n)}</span><em>${k === hid ? 'Host' : ''}</em></div>`).join('');
   $('lHostOpts').style.pointerEvents = G.host ? '' : 'none'; $('lHostOpts').style.opacity = G.host ? '' : '.6';
   setSeg('lSize', v.size === 2 ? 2 : 1); setSeg('lFill', v.fill === 0 ? 0 : 1); setSeg('lDiff', clamp(v.diff | 0, 0, 2));
   $('bStart').hidden = !G.host;
@@ -2206,8 +2322,10 @@ const KBD = Keybinds.create({
 const held = id => KBD.held(id, keys);
 const keys = {}; let hitHeld = false, clickQ = 0, holdT = 0, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
 const stick = { x: 0, y: 0, id: null };
+const toggleSneak = () => { sneakToggle = !sneakToggle; $('tSneak').classList.toggle('on', sneakToggle); $('tSneak').setAttribute('aria-pressed', sneakToggle); };
+const nextCamera = () => { G.third = (G.third + 1) % 3; $('cross').style.visibility = G.third === 2 ? 'hidden' : ''; };   // your own eyes, from behind, from the front
 let sneakToggle = false, fwdTapT = -1, fwdWasDown = false, sprintLatch = false, fwdUpT = -1, wasSprint = false;
-function lockPointer() { if (IS_TOUCH || G.mode !== 'play') return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+function lockPointer() { if (IS_TOUCH || PAD.on || G.mode !== 'play') return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 function releasePointer() { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} }
 const canvas = $('view');
 document.addEventListener('pointerlockchange', () => {
@@ -2238,13 +2356,13 @@ addEventListener('keydown', ev => {
   if (!ev.repeat && KBD.is('sprint', c)) sprintLatch = true;
   keys[c] = true;
   if (KBD.is('shop', c)) { if (!$('shop').hidden) closeShop(); else openShop(); }
-  if (KBD.is('camera', c)) { G.third = (G.third + 1) % 3; $('cross').style.visibility = G.third === 2 ? 'hidden' : ''; }   // your own eyes, from behind, from the front
+  if (KBD.is('camera', c)) nextCamera();
   if (c === 'Escape' && !$('shop').hidden) closeShop();
   for (let n = 0; n < 9; n++) if (KBD.is('hot' + (n + 1), c) && me) { const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
   if (KBD.is('next', c) && me) cycleItem(1);
 });
 addEventListener('keyup', ev => { keys[ev.code] = false; if (KBD.is('forward', ev.code)) { fwdUpT = performance.now(); wasSprint = !!(me && me.sprint); } if (KBD.is('scores', ev.code)) showBoard(false); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; clickQ = 0; sprintLatch = false; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; clickQ = 0; sprintLatch = false; showBoard(false); });
 // touch
 (function touch() {
   const st = $('stick'), kn = $('knob');
@@ -2267,11 +2385,39 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld 
   hold('tPlace', () => { placeHeld = true; placeCd = 0; }, () => { placeHeld = false; });
   hold('tJump', () => { tJumpHeld = true; }, () => { tJumpHeld = false; });
   // Sneak is a toggle on touch (both thumbs are busy with the stick and Place while bridging)
-  $('tSneak').addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); sneakToggle = !sneakToggle; $('tSneak').classList.toggle('on', sneakToggle); $('tSneak').setAttribute('aria-pressed', sneakToggle); });
+  $('tSneak').addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); toggleSneak(); });
   $('tSneak').addEventListener('contextmenu', ev => ev.preventDefault());
   $('tShop').addEventListener('click', () => openShop());
 })();
 let tJumpHeld = false;
+// Controllers (../controls.js): the left stick is the touch stick, and the buttons feed the same places as the touch buttons
+const PAD = Controls.pad({
+  playing: () => G.mode === 'play' && !G.paused && $('shop').hidden && !KBD.busy(),
+  move: (x, y) => { stick.x = x; stick.y = y; },
+  look: (x, y, dt) => { lookDX += x * 3.4 * dt / 0.0022; lookDY += y * 2.3 * dt / 0.0022; },
+  buttons: { rt: 'hit', lt: 'place', a: 'jump', b: 'sneak', x: 'shop', lb: 'prev', rb: 'next', y: 'camera', view: 'scores' },
+  labels: { hit: 'Hit, break blocks', place: 'Place blocks, use item', jump: 'Jump', sneak: 'Sneak (on or off)', shop: 'Open the stall', prev: 'Previous item', next: 'Next item', camera: 'Switch camera', scores: 'Scores' },
+  press: (a, on) => {
+    if (on) audio();
+    if (a === 'hit') { hitHeld = on; if (on) clickSwing(); }
+    else if (a === 'place') { placeHeld = on; if (on) placeCd = 0; }
+    else if (a === 'jump') tJumpHeld = on;
+    else if (a === 'scores') showBoard(on);
+    else if (!on) return;
+    else if (a === 'shop') openShop();
+    else if (a === 'camera') nextCamera();
+    else if (a === 'sneak') toggleSneak();
+    else if (me) cycleItem(a === 'next' ? 1 : -1);
+  },
+  pause: () => pause(true),
+  resume: () => { if (G.paused && !$('sPause').hidden && !KBD.busy()) pause(false); },
+  back: () => {
+    if (!$('shop').hidden) closeShop(); else if (!$('sHow').hidden) $('bHowBack').click(); else if (!$('sSet').hidden) $('bSetBack').click();
+    else if (G.paused && !KBD.busy()) pause(false); else return false;
+  },
+  first: '#bResume,#sgrid button,#bAgain,#bStart,#bSolo',
+  change: on => { $('hint').dataset.k = ''; if (!on && sneakToggle && !IS_TOUCH) toggleSneak(); }   // (the hint names the key or the button)
+});
 function visibleItems() {
   if (!me) return ['blade'];
   return ITEMS.filter(it => it === 'blade' || (it === 'pick' ? me.pickT > 0 : it === 'axe' ? me.axeT > 0 : it === 'shears' ? me.shears > 0 : (me.inv[it] || 0) > 0));
@@ -2462,7 +2608,8 @@ function updFpItem() {
 
 // ------------------------------------------------------------------ HUD
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const nameTag = e => `<span style="color:${TEAMS[e.team].col}">${esc(e.name)}</span>`;
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
+const nameTag = e => `<span data-noi18n style="color:${TEAMS[e.team].col}">${esc(e.name)}</span>`;
 const teamTag = t => `<span style="color:${TEAMS[t].col}">${TEAMS[t].name}</span>`;
 function feed(html, cls) {
   const f = $('feed'), d = document.createElement('div'); d.innerHTML = html; if (cls) d.className = cls;
@@ -2478,12 +2625,12 @@ const fmtS = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(M
 function updBeds() {
   if (!G.R) return;
   const ms = Math.max(0, matchSec()), left = BELL_S - ms;
-  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Sunrise ${fmtS(SUN_S - ms)}</small>`;
+  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>${LT('Bell {t}', { t: Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0') })}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>${LT('Sunrise {t}', { t: fmtS(SUN_S - ms) })}</small>`;
   if (!G.sunWarned && ms >= SUN_S - 60 && ms < SUN_S - 50 && G.mode === 'play') { G.sunWarned = true; banner('Sunrise in 1 minute', 'Most sleepers still standing wins.'); sfx('alarm'); }
   let h = `<div class="clock tnum">${clock}</div>`;
   for (const t of G.R.act) {
     const mem = [...ents.values()].filter(e => e.team === t), up = mem.filter(e => !e.out).length;
-    h += `<div class="tchip${me && me.team === t ? ' me' : ''}${teamAlive(t) ? '' : ' out'}" title="${TEAMS[t].name}">${teamIcon(t, '#fff')}${BED_SVG(t, G.beds[t])}<span class="tnum">${up}</span></div>`;
+    h += `<div class="tchip${me && me.team === t ? ' me' : ''}${teamAlive(t) ? '' : ' out'}" title="${LT(TEAMS[t].name)}">${teamIcon(t, '#fff')}${BED_SVG(t, G.beds[t])}<span class="tnum">${up}</span></div>`;
   }
   $('beds').innerHTML = h;
 }
@@ -2519,6 +2666,8 @@ function buildHotbar() {
   const key = vis.map(v => v + (cnt(v) || 0)).join() + me.held + me.blade + me.pickT + me.axeT;
   if (key === hotKey) return; hotKey = key;
   $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${cnt(it) ? `<span class="n tnum">${cnt(it)}</span>` : ''}</button>`).join('');
+  const h = $('hotbar'); h.classList.toggle('many', vis.length > 7); h.classList.toggle('most', vis.length > 10);
+  if (IS_TOUCH && h.scrollWidth > h.clientWidth) h.querySelector('.sel').scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 $('hotbar').addEventListener('click', ev => { const b = ev.target.closest('.slot'); if (b && me) { me.held = b.dataset.it; buildHotbar(); } });
 let hpShown = -1;
@@ -2535,22 +2684,22 @@ function updHud() {
   const near = nearStall(me);
   $('tShop').hidden = !near;
   if (!IS_TOUCH) {
-    if (near && $('shop').hidden) { const h = $('hint'); if (h.hidden || h.dataset.k !== 'shop') { h.dataset.k = 'shop'; h.innerHTML = '<kbd>E</kbd>Open the stall'; h.hidden = false; } }
+    if (near && $('shop').hidden) { const h = $('hint'); if (h.hidden || h.dataset.k !== 'shop') { h.dataset.k = 'shop'; h.innerHTML = '<kbd>' + (PAD.on ? PAD.name('x') : KBD.name(KBD.keys('shop')[0] || 'KeyE')) + '</kbd>Open the stall'; h.hidden = false; } }
     else if ($('hint').dataset.k === 'shop') { $('hint').hidden = true; $('hint').dataset.k = ''; }
   }
   const dead = !me.alive && !LK.dancing;   // nothing in front of a winner's dance
   $('dead').hidden = !dead;
   if (dead) {
-    if (me.out) $('deadT').innerHTML = '<h2>Final knockout</h2><p>Your bed is gone. Fly around and watch the rest.</p>';
-    else $('deadT').innerHTML = `<h2>Knocked out</h2><p>Waking up in ${Math.max(0, Math.ceil((me.respawnAt - gms()) / 1000))}…</p>`;
+    if (me.out) $('deadT').innerHTML = `<h2>${LT('Final knockout')}</h2><p>${LT('Your bed is gone. Fly around and watch the rest.')}</p>`;
+    else $('deadT').innerHTML = `<h2>${LT('Knocked out')}</h2><p>${LT('Waking up in {n}…', { n: Math.max(0, Math.ceil((me.respawnAt - gms()) / 1000)) })}</p>`;
   }
 }
 // death overlay
-(function () { const d = document.createElement('div'); d.id = 'dead'; d.hidden = true; d.innerHTML = '<div id="deadT"></div>'; document.body.appendChild(d); })();
+(function () { const d = document.createElement('div'); d.id = 'dead'; d.hidden = true; d.innerHTML = '<div id="deadT" data-noi18n></div>'; document.body.appendChild(d); })();
 function showBoard(on) {
   const b = $('board'); b.hidden = !on || !G.R; if (!on || !G.R) return;
   let h = '<h3>Scores</h3><table>';
-  for (const t of G.R.act) for (const e of ents.values()) if (e.team === t) h += `<tr><td>${teamIcon(t)}</td><td>${esc(e.name)}${e.kind === 'bot' || e.kind === 'rbot' ? ' <small style="opacity:.6">bot</small>' : ''}</td><td class="r tnum">${e.kills} KO</td><td class="r tnum">${e.finals} final</td><td class="r tnum">${e.bedsBroken} bed</td></tr>`;
+  for (const t of G.R.act) for (const e of ents.values()) if (e.team === t) h += `<tr><td>${teamIcon(t)}</td><td data-noi18n>${esc(e.name)}${e.kind === 'bot' || e.kind === 'rbot' ? ' <small style="opacity:.6">bot</small>' : ''}</td><td class="r tnum">${e.kills} KO</td><td class="r tnum">${e.finals} final</td><td class="r tnum">${e.bedsBroken} bed</td></tr>`;
   b.innerHTML = h + '</table>';
 }
 // name tags over other players, and the piles waiting on forges
@@ -2566,7 +2715,7 @@ function updTags() {
     if (d > 38 || (e.sneak && e.team !== (me && me.team) && behindBlock(_v1))) continue;   // a sneaking enemy's name doesn't show through walls
     _v1.project(camera); if (_v1.z > 1 || Math.abs(_v1.x) > 1.1 || Math.abs(_v1.y) > 1.1) continue;
     let el = tagEls.get(e.id);
-    if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b></b><i><s></s></i>'; box.appendChild(el); tagEls.set(e.id, el); el._n = ''; }
+    if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b data-noi18n></b><i><s></s></i>'; box.appendChild(el); tagEls.set(e.id, el); el._n = ''; }
     const nm = teamIcon(e.team, '#fff') + esc(e.name);
     if (el._n !== nm) { el._n = nm; el.firstChild.innerHTML = nm; }
     const foe = me && e.team !== me.team;
@@ -2596,6 +2745,7 @@ function updTags() {
 
 // ------------------------------------------------------------------ shop UI
 function openShop() {
+  if (G.paused) return;   // the stall would cover the pause screen, and closing it would leave the match stopped
   if (!me || !me.alive || !nearStall(me)) { if (me && me.alive) hint('Walk up to your team\'s stall to shop'); return; }
   releasePointer(); hitHeld = placeHeld = false; renderShop(); showScreen('shop', true);
 }
@@ -2636,7 +2786,7 @@ function showScreen(id, keepHud) {
 let backTo = 'sMenu';
 function pause(on) {
   if (G.mode !== 'play') return;
-  G.paused = on;
+  G.paused = on; nowMs();
   if (on) { releasePointer(); $('pauseSub').textContent = G.solo ? 'The game is paused.' : 'The match keeps going while you\'re here.'; showScreen('sPause', true); hitHeld = placeHeld = false; }
   else { showScreen(null); $('hud').hidden = false; lockPointer(); }
 }
@@ -2719,7 +2869,7 @@ function simulate(dt) {
       }
       // sneak while the key is held (or the touch toggle is on); sprint once asked for, until you stop going forward
       me.sneak = live && (held('sneak') || sneakToggle);
-      if (held('sprint') || (IS_TOUCH && stick.y < -0.9)) sprintLatch = true;
+      if (held('sprint') || ((IS_TOUCH || PAD.on) && stick.y < -0.9)) sprintLatch = true;
       if (f <= 0.5 || me.sneak || !live || me.drawT > 0) sprintLatch = false;
       if (f <= 0.5) me.wtapT = 0;   // let go of forward: your next sprint hit knocks hard again
       me.wtapT -= dt;
@@ -2852,6 +3002,7 @@ function menuCamera(t) {
 }
 function frame(t) {
   requestAnimationFrame(frame);
+  PAD.poll();   // before the step, so a press counts in this very frame
   let dt = Math.min(0.1, (t - last) / 1000); last = t;
   rebuildDirty(false);
   if (G.mode === 'play' && G.R) {
@@ -2865,7 +3016,7 @@ function frame(t) {
     const ms = matchSec();
     if (ms < 0) { const n = Math.ceil(-ms); if (n !== lastCount && n <= 3) { lastCount = n; banner(String(n), n === 3 ? 'Guard your bed. Break theirs.' : ''); sfx('tick'); } }
     else if (!G.startShown) { G.startShown = true; lastCount = 4; banner('Go!', 'Grab copper at your forge, then shop at the stall.'); sfx('go'); }
-    if ((hostT += dt) > 0.5 && (G.solo || G.host)) { hostT = 0; hostTick(); }
+    if ((hostT += dt) > 0.5 && (G.solo ? !G.paused : G.host)) { hostT = 0; hostTick(); }
     if (!G.solo) netTick(dt);
     if ((hudT += dt) > 0.25) { hudT = 0; updBeds(); }
     updHud();
@@ -2977,7 +3128,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
 LK.game = { G, ents, get me() { return me; }, S, sfx, burst, showScreen, again() { for (const e of ents.values()) if (LK.dress && (e.kind === 'me' || e.kind === 'remote')) LK.dress(e, lookOf(e.id)); dressWorld(); rebuildDirty(true); } };
 
 // test hook (automated browsers only)
-if (navigator.webdriver) window.__bunk = {
+if (navigator.webdriver) window.__bunk = { BB,
   G, ents, S, scene, get me() { return me; }, startSolo, Net, world, get, setBlock, breakBed, buy, SHOP, matchSec, camera, renderer,
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },

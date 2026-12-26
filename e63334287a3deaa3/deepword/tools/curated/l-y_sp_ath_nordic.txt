@@ -45,3 +45,22 @@ Katrín Davíðsdóttir
 Daniel Ståhl
 Ingemar Johansson
 Jan-Ove Waldner
+
+[drop]
+bobby fischer
+nico rosberg
+joakim noah
+eric perrot
+voldemar vali
+gordon herbert
+tristan vukcevic
+alfonsina strada
+
+[add]
+Pernille Blume|blume
+Mads Pedersen
+Suzann Pettersen
+Johannes Høsflot Klæbo|klaebo
+Marit Bjørgen|marit bjorgen
+Ole Einar Bjørndalen|ole einar bjorndalen|bjorndalen
+Aksel Lund Svindal|aksel svindal

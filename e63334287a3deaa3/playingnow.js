@@ -78,7 +78,7 @@
     sc: { m: 8, q: 1 }, rk: { m: 12, q: 1 }, ss: { m: 22, q: 1 }, bb: { m: 6, q: 1, bb: 1 }, cl: { m: 10, q: 1 },
     sd: { m: 10, l: 12000, q: 1 }, br: { m: 8, l: 8000, q: 1 }, cf: { m: 8, l: 12000, q: 1 }, tw: { m: 12, l: 12000, q: 1 },
     sr: { m: 12, l: 12000, q: 1 }, er: { m: 12, l: 12000, q: 1 }, up: { m: 12, l: 12000, q: 1 }, ph: { m: 16, l: 12000, q: 1 },
-    ko: { m: 16, l: 10000, q: 1 }, dw: { m: 12, l: 12000 }, pf: { m: 12, l: 12000 }, bs: { m: 12, l: 10000, q: 1 },
+    ko: { m: 16, l: 10000, q: 1 }, dw: { m: 12, l: 12000 }, pf: { m: 12, l: 12000 }, ku: { m: 8, l: 12000, q: 1 }, bs: { m: 12, l: 10000, q: 1 },
     lh: { m: 4, l: 12000 }, hp: { m: 4, l: 12000 },
     vq: { m: 8, l: 7000, q: 1 }, qg: { m: 8, l: 12000, q: 1 }, kf: { m: 4, l: 8000, q: 1 }, rg: { m: 2, l: 8000, q: 1 },
     gk: { m: 2, l: 8000, q: 1 }, td: { m: 2, l: 8000, q: 1 }, vb: { m: 2, l: 8000, q: 1 }, rs: { m: 2, l: 8000, q: 1 }
@@ -130,7 +130,8 @@
     if (party && party.parentNode) party.parentNode.insertBefore(sec, party);
     else if (head && head.parentNode) head.parentNode.insertBefore(sec, head.nextSibling); else document.body.appendChild(sec);
     // The phone page spaces its panels with a bottom margin instead of section padding.
-    if (party) { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } }
+    // Asked just before the next picture is drawn: asking right away has the whole page's styles worked out an extra time.
+    if (party) requestAnimationFrame(function () { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } });
   }
 
   // ---------------- State ----------------

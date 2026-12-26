@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b1026">
-<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (only the payment-help words are translated here so far) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (the shop’s words are in the table below; item names stay in English) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
@@ -205,6 +205,7 @@ body.embed .tabs{margin-top:8px}
 #giftdlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* All sales are final, and the Payment help form (sent through feedback.js to the owners, who email back). */
 .pack .final{font-size:12px;color:var(--ink-3);margin:0;text-align:center}
+.note.owed{color:var(--ink);font-weight:600}
 .payhelp{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
 .payhelp .late{display:block;margin-bottom:4px;color:var(--ink)}
 .linkbtn{font:inherit;color:var(--em-2);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
@@ -306,10 +307,12 @@ body.embed .tabs{margin-top:8px}
   }
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  // Spanish (lang.js) for the words added with Payment help and "All sales are final"; lang.js translates them as they
-  // appear (and back), so they are written in English below.
+  // Spanish (lang.js) for every word a buyer sees here: lang.js translates them as they appear (and back), so they are
+  // written in English below. Item names and most game names stay in English. A new line in the shop, or in what the
+  // server (functions/) or wallet.js answers, needs its Spanish here too.
   if (window.BackRoomLang) BackRoomLang.add({
-    'All sales are final. No refunds.': 'Todas las ventas son finales. No hay reembolsos.',
+    'All sales are final. No refunds.': 'Todas las ventas son definitivas. No hay reembolsos.',
+    'Under 18? Ask a parent or guardian before you buy.': '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar.', 'Terms': 'Términos',
     'Payment help': 'Ayuda con un pago', 'Your emeralds haven’t arrived yet.': 'Tus esmeraldas todavía no llegaron.',
     'Tell us what happened and we’ll email you. We only use your email to answer this. Don’t put card numbers or passwords here.':
       'Cuéntanos qué pasó y te escribiremos por email. Solo usamos tu email para responderte. No pongas números de tarjeta ni contraseñas.',
@@ -335,8 +338,77 @@ body.embed .tabs{margin-top:8px}
     'You used this month’s reroll. The next one comes on {d}.': 'Ya usaste el cambio de este mes. El próximo llega el {d}.', 'You get 1 reroll a month: if a drop gives you something you don’t like, swap it here.': 'Tienes 1 cambio al mes: si un cofre te da algo que no te gusta, cámbialo aquí.',
     'New!': '¡Nuevo!', 'Duplicate': 'Repetido', '+{n} back': '+{n} de vuelta', 'Wear it': 'Ponérmelo', 'Nice!': '¡Genial!', 'Tap to skip': 'Toca para saltar', '{a} went back. You got {b}.': '{a} se devolvió. Te tocó {b}.',
     'Drops for {g} are coming soon.': 'Los cofres de {g} llegan pronto.', 'Until then your emeralds work in every other game, and the Back Room chests are open.': 'Mientras tanto, tus esmeraldas sirven en los demás juegos y los cofres del Back Room están abiertos.',
-    'The same emeralds and mangos work in every Back Room game.': 'Las mismas esmeraldas y mangos sirven en todos los juegos del Back Room.', 'Not enough emeralds yet.': 'Todavía no te alcanzan las esmeraldas.', 'Get emeralds': 'Conseguir esmeraldas'
+    'The same emeralds and mangos work in every Back Room game.': 'Las mismas esmeraldas y mangos sirven en todos los juegos del Back Room.', 'Not enough emeralds yet.': 'Todavía no te alcanzan las esmeraldas.', 'Get emeralds': 'Conseguir esmeraldas',
+    // buying
+    'Buy': 'Comprar', 'Open 1': 'Abrir 1', 'Open 5': 'Abrir 5', 'Open 10': 'Abrir 10', 'Tap again': 'Toca otra vez', 'Drops cost emeralds.': 'Los cofres cuestan esmeraldas.',
+    'That didn’t work. Try again.': 'No funcionó. Inténtalo de nuevo.', 'You already used this month’s reroll.': 'Ya usaste el cambio de este mes.', 'That one can’t be rerolled any more.': 'Eso ya no se puede cambiar.',
+    'Rerolling a duplicate gives its mangos back first, and you’ve spent them.': 'Para cambiar algo repetido hay que devolver antes sus mangos, y ya los gastaste.',
+    'Swap it for another roll of the same drop. One a month.': 'Cámbialo por otra tirada del mismo cofre. Una vez al mes.', 'Your chest': 'Tu cofre',
+    // emerald packs
+    'Emerald Handful': 'Puñado de esmeraldas', 'Emerald Pouch': 'Bolsita de esmeraldas', 'Emerald Sack': 'Saco de esmeraldas', 'Emerald Chest': 'Cofre de esmeraldas', 'Emerald Buttload': 'Montón de esmeraldas', 'Emerald Vault': 'Bóveda de esmeraldas',
+    '{n} emeralds, to spend in the shop.': '{n} esmeraldas para gastar en la tienda.', 'Buy for {p}': 'Comprar por {p}', 'Not available yet': 'Todavía no disponible',
+    'Packs of emeralds for real money. You pay on Stripe’s own page and come back here; the emeralds arrive a few seconds later. Buying needs a Google sign-in.':
+      'Paquetes de esmeraldas con dinero de verdad. Pagas en la página de Stripe y vuelves aquí; las esmeraldas llegan unos segundos después. Para comprar hay que iniciar sesión con Google.',
+    'Packs of emeralds for real money. You pay on Stripe’s own page in a new tab; the emeralds arrive a few seconds later. Buying needs a Google sign-in.':
+      'Paquetes de esmeraldas con dinero de verdad. Pagas en la página de Stripe, en otra pestaña; las esmeraldas llegan unos segundos después. Para comprar hay que iniciar sesión con Google.',
+    'Packs of emeralds for real money. Not available yet.': 'Paquetes de esmeraldas con dinero de verdad. Todavía no disponibles.',
+    'Finish paying in the new tab, then come back here.': 'Termina de pagar en la otra pestaña y vuelve aquí.', 'Checkout cancelled: nothing was charged.': 'Cancelaste el pago: no se te cobró nada.',
+    'Payment received. Adding your emeralds…': 'Pago recibido. Añadiendo tus esmeraldas…', 'Added {n} emeralds. You have {b}.': 'Se añadieron {n} esmeraldas. Tienes {b}.', 'Added your emeralds. You have {b}.': 'Se añadieron tus esmeraldas. Tienes {b}.',
+    'Your wallet is {b} below zero after a refund.': 'Tu saldo está {b} por debajo de cero después de un reembolso.',
+    'Added {n} emeralds. Your wallet is {b} below zero after a refund.': 'Se añadieron {n} esmeraldas. Tu saldo está {b} por debajo de cero después de un reembolso.',
+    'Emeralds you buy fill that gap first. You can open drops and send gifts again once you’re above zero.': 'Las esmeraldas que compres cubren primero ese hueco. Podrás abrir cofres y enviar regalos otra vez cuando estés por encima de cero.',
+    'Your emeralds are on their way: it can take a minute. Reload the page to check, or use Payment help under the emerald packs.': 'Tus esmeraldas están en camino: puede tardar un minuto. Recarga la página para ver si llegaron, o usa Ayuda con un pago, debajo de los paquetes.',
+    'Welcome! Here are 20 emeralds to start you off.': '¡Hola! Aquí tienes 20 esmeraldas para empezar.',
+    // the balance bar
+    'Captains’ preview: only captains can open this shop until it launches.': 'Vista previa de capitanes: solo ellos pueden abrir esta tienda hasta que se estrene.', 'Test mode': 'Modo de prueba', 'Stripe sandbox: no real money is taken.': 'Pagos de prueba de Stripe: no se cobra dinero de verdad.',
+    'The shop isn’t open to this account yet.': 'La tienda todavía no está abierta para esta cuenta.', 'Sign in': 'Entrar', 'Sign in with Google to see your emeralds.': 'Inicia sesión con Google para ver tus esmeraldas.',
+    'Captain': 'Capitán', 'Captains have no limit: everything is free and owned.': 'Los capitanes no tienen límite: todo es gratis y ya es suyo.',
+    // the wallet's history
+    'Getting emeralds': 'Cómo conseguir esmeraldas', 'History': 'Historial', 'last {n}': 'últimos {n}', 'Nothing yet.': 'Todavía nada.',
+    'Emeralds are bought with real money (7 for $0.99, in the emerald packs); playing doesn’t pay any. Mangos are the small change: {n} make an emerald, and when something costs part of an emerald the rest comes back as mangos.':
+      'Las esmeraldas se compran con dinero de verdad (7 por $0.99, en los paquetes); jugando no se ganan. Los mangos son el cambio: {n} hacen una esmeralda, y si algo cuesta una parte de una esmeralda, el resto te vuelve en mangos.',
+    'A Skin Chest is {p}. Every other drop costs a fifth of what the average thing in it is worth, and a duplicate gives back 40% of the drop’s price.':
+      'Un Cofre de skins cuesta {p}. Los demás cofres cuestan la quinta parte de lo que vale, en promedio, lo que traen, y algo repetido te devuelve el 40% del precio del cofre.',
+    'Bought {n}': 'Compraste {n}', 'Bought {n} ({e} emeralds)': 'Compraste {n} ({e} esmeraldas)', 'Free (captain): {n}': 'Gratis (capitán): {n}', 'Back for a duplicate': 'Devuelto por algo repetido', 'Back for {n} duplicates': 'Devuelto por {n} cosas repetidas',
+    'Duplicate given back for a reroll': 'Algo repetido, devuelto para un cambio', 'Reroll: {a} to {b}': 'Cambio: {a} por {b}', 'Gift to {n}: {p}': 'Regalo para {n}: {p}', 'Free gift (captain) to {n}: {p}': 'Regalo gratis (capitán) para {n}: {p}',
+    'Gift from {n}: {p}': 'Regalo de {n}: {p}', 'Gift from {n}: {p} (already had one)': 'Regalo de {n}: {p} (ya lo tenías)', 'Gift from {n}: {p} (already had {k})': 'Regalo de {n}: {p} (ya tenías {k})',
+    'Taken back (refund): {n}': 'Retirado (reembolso): {n}', 'Taken back (chargeback): {n}': 'Retirado (pago disputado): {n}', 'Given back (chargeback won): {n}': 'Devuelto (disputa resuelta): {n}',
+    // the locker
+    'Your own look': 'Tu propio estilo', 'Pick a skin and accessories from your locker.': 'Elige una skin y accesorios de tu armario.', 'Show': 'Mostrar', 'Kind': 'Tipo', 'Shop items for a game': 'Cosas de un juego', 'Take off {n}': 'Quitar {n}',
+    'Hat {n}/{m}': 'Sombrero {n}/{m}', 'Glasses {n}/{m}': 'Lentes {n}/{m}', 'Cape {n}/{m}': 'Capa {n}/{m}', 'Trail {n}/{m}': 'Estela {n}/{m}', 'Aura {n}/{m}': 'Aura {n}/{m}', 'Pet {n}/{m}': 'Mascota {n}/{m}',
+    '{p}% in Skin Chest': '{p}% en Cofre de skins', '{p}% in Accessory Chest': '{p}% en Cofre de accesorios', '{p}% in {d}': '{p}% en {d}',
+    // gifts
+    'Send a gift': 'Enviar un regalo', 'Gift: Skin Chest': 'Regalo: Cofre de skins', 'Gift: Accessory Chest': 'Regalo: Cofre de accesorios', 'Gift: {p}': 'Regalo: {p}', 'Costs': 'Cuesta',
+    ', the same as opening it yourself. It’s opened for them: they get what it gives the next time they open the Back Room or the shop.': ', lo mismo que abrirlo tú. Se abre para esa persona: recibe lo que toque la próxima vez que abra el Back Room o la tienda.',
+    'Free for captains. It’s opened for them: they get what it gives the next time they open the Back Room or the shop.': 'Gratis para capitanes. Se abre para esa persona: recibe lo que toque la próxima vez que abra el Back Room o la tienda.',
+    'Search people online, your Aisle and party': 'Busca gente en línea, en tu Aisle o en tu grupo', 'Search for a player': 'Buscar a alguien', 'Looking for people…': 'Buscando gente…', 'Short note (optional)': 'Nota corta (opcional)', 'Note': 'Nota', 'Send gift': 'Enviar regalo',
+    'online': 'en línea', 'your Aisle': 'tu Aisle', 'your party': 'tu grupo', 'Nobody by that name.': 'No hay nadie con ese nombre.',
+    'Nobody to send to right now: they need to be online, in your Aisle or your party, and signed in with Google.': 'Ahora no hay a quién enviárselo: tiene que estar en línea, en tu Aisle o en tu grupo, y con la sesión de Google iniciada.',
+    'Gift sent to {n}.': 'Regalo enviado a {n}.', 'Gift sent to {n}. You have {b} left.': 'Regalo enviado a {n}. Te quedan {b}.', 'Sign in with Google to send gifts.': 'Inicia sesión con Google para enviar regalos.', '{n} already has this.': '{n} ya tiene esto.',
+    'You have {n} gifts still waiting to be opened. Try again once they are.': 'Tienes {n} regalos que todavía no se abrieron. Inténtalo cuando los abran.', '{n} needs to sign in with Google first.': '{n} primero tiene que iniciar sesión con Google.',
+    'Emeralds and mangos can’t be gifted.': 'Las esmeraldas y los mangos no se pueden regalar.', 'Please change the note: it has a word that isn’t allowed.': 'Cambia la nota: tiene una palabra que no se permite.',
+    // what the server and wallet.js answer when something goes wrong
+    'Bad request.': 'Algo salió mal con el pedido.', 'Bad return page.': 'Algo salió mal con el pedido.', 'Unknown item.': 'Eso ya no está en la tienda.', 'The shop isn’t open yet.': 'La tienda todavía no está abierta.', 'Buying emeralds isn’t available yet.': 'Todavía no se pueden comprar esmeraldas.',
+    'Couldn’t start checkout. Try again in a minute.': 'No se pudo abrir el pago. Inténtalo en un minuto.', 'Couldn’t check your sign-in. Try again in a minute.': 'No pudimos comprobar tu sesión. Inténtalo en un minuto.', 'Couldn’t reach the shop. Try again in a minute.': 'No pudimos conectar con la tienda. Inténtalo en un minuto.',
+    'Couldn’t load your items.': 'No se pudieron cargar tus cosas.', 'Couldn’t read the prices. Try again in a minute.': 'No se pudieron leer los precios. Inténtalo en un minuto.', 'This pack isn’t set up right yet.': 'Este paquete todavía no está bien configurado.',
+    'You’ve already paid for this. It can take a minute to show up here.': 'Ya pagaste esto. Puede tardar un minuto en aparecer aquí.', 'Sign in with Google to buy items.': 'Inicia sesión con Google para comprar.', 'Sign in with Google to see your items.': 'Inicia sesión con Google para ver tus cosas.',
+    'Something went wrong.': 'Algo salió mal.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Inténtalo en un minuto.', 'The shop is busy. Try again in a moment.': 'La tienda está ocupada. Inténtalo en un momento.',
+    'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos clics seguidos. Espera un minuto e inténtalo de nuevo.', 'Too many requests. Wait a minute and try again.': 'Son demasiados pedidos. Espera un minuto e inténtalo de nuevo.',
+    'The price just changed. Check the new price and try again.': 'El precio acaba de cambiar. Mira el nuevo precio e inténtalo de nuevo.', 'That was already done.': 'Eso ya se hizo.', 'You already own this.': 'Ya lo tienes.',
+    'Your wallet is below zero after a refund or chargeback. Buy emeralds to top it up first.': 'Tu saldo está por debajo de cero después de un reembolso o una disputa. Primero compra esmeraldas para reponerlo.',
+    'Looks can’t be picked one by one: they come from chests and drops.': 'Las skins no se eligen una por una: salen de los cofres.', 'Chests come in 1, 5 or 10.': 'Los cofres vienen de a 1, 5 o 10.',
+    'That duplicate paid mangos back, and they have to go back before a reroll.': 'Lo repetido te devolvió mangos, y hay que devolverlos antes de cambiarlo.', 'You’ve used this month’s reroll. The next one comes on the 1st.': 'Ya usaste el cambio de este mes. El próximo llega el día 1.',
+    'Pick who to send it to.': 'Elige a quién enviárselo.', 'You can’t send a gift to yourself.': 'No puedes enviarte un regalo a ti mismo.', 'Unknown game.': 'Algo salió mal con el pedido.', 'Open the game to collect what you already bought first.': 'Primero abre el juego para recoger lo que ya compraste.', 'Captains already own everything.': 'Los capitanes ya lo tienen todo.', 'A note can be at most {n} characters.': 'La nota puede tener {n} caracteres como máximo.',
+    'Emeralds are bought with Buy emeralds.': 'Las esmeraldas se consiguen en Comprar esmeraldas.', '{n} needs to open the shop once, signed in with Google, before they can get gifts.': '{n} tiene que abrir la tienda una vez, con su cuenta de Google, para poder recibir regalos.',
+    'That’s the most gifts you can send today. Try again tomorrow.': 'Ya enviaste todos los regalos que puedes por hoy. Inténtalo mañana.', '{n} has had a lot of gifts today. Try again tomorrow.': '{n} ya recibió muchos regalos hoy. Inténtalo mañana.'
   });
+  // Dates in Spanish when the page is; in English they follow the browser, as before.
+  function dateLang() { var L = window.BackRoomLang; return L && L.get() === 'es' ? L.locale() : undefined; }
+  // A line of the wallet's history as the server wrote it ("Bought Skin Chest x5"), with the chest or pack named in it too.
+  function why(s) {
+    var L = window.BackRoomLang; if (!L || L.get() !== 'es') return s;
+    return ['Skin Chest', 'Accessory Chest', 'Emerald Handful', 'Emerald Pouch', 'Emerald Sack', 'Emerald Chest', 'Emerald Buttload', 'Emerald Vault'].reduce(function (t, n) { return t.replace(n, L.t(n)); }, L.t(s));
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   var EM = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L14 6 L8 15 L2 6 Z" fill="#2FBF71"/><path d="M8 1 L10.5 6 L8 15 L5.5 6 Z" fill="#7CF0B0" opacity=".7"/><path d="M2 6 L14 6" stroke="#1d8a50" stroke-width=".8"/></svg>';
@@ -348,7 +420,7 @@ body.embed .tabs{margin-top:8px}
     '<path d="M34 24 Q44 15 56 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/></svg>';
   // A price in whole mangos, shown as emeralds and the mangos left over (60 → 3 emeralds 9 mangos).
   var MPE = 17;
-  function price(n) { var e = Math.floor(n / MPE), m = n % MPE; return '<span class="p" title="' + e + (e === 1 ? ' emerald' : ' emeralds') + (m ? ' ' + m + (m === 1 ? ' mango' : ' mangos') : '') + '">' + (e || !m ? EMS + e : '') + (m ? (e ? ' ' : '') + MANGO + m : '') + '</span>'; }
+  function price(n) { var e = Math.floor(n / MPE), m = n % MPE; return '<span class="p" title="' + BackRoomWallet.format(n) + '">' + (e || !m ? EMS + e : '') + (m ? (e ? ' ' : '') + MANGO + m : '') + '</span>'; }
 
   function build(C, W) {
     built = true;
@@ -358,6 +430,7 @@ body.embed .tabs{margin-top:8px}
     var uid = ls('lbs:uid') || 'you';
     MPE = W.MANGOS_PER_EMERALD || MPE;
     var RC = {}; C.RARITY.forEach(function (r) { RC[r.id] = r; });
+    if (window.BackRoomLang) { var from = {}; Object.keys(C.GAMES || {}).forEach(function (g) { from['From ' + C.GAMES[g].name] = 'De ' + C.GAMES[g].name; }); BackRoomLang.add(from); }   // whole lines: item descriptions start with "From" too
 
     var GN = IN ? (C.GAMES[IN] || (C.BACKEND && C.BACKEND[IN]) || {}).name || (function () { try { return String(new URLSearchParams(location.search).get('name') || '').slice(0, 30); } catch (e) { return ''; } })() || 'This game' : '';
     if (IN) document.title = GN + ' shop';
@@ -510,7 +583,7 @@ body.embed .tabs{margin-top:8px}
       if (!S || W.signedIn() !== true) return null;
       var left = W.rerollLeft(), l = W.rolls().filter(function (r) { return r.can; });
       if (!always && !(left && l.length)) return null;
-      var b = el('div', 'redo'), nx = W.rerollNext(), when = nx ? new Date(nx).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) : '';
+      var b = el('div', 'redo'), nx = W.rerollNext(), when = nx ? new Date(nx).toLocaleDateString(dateLang(), { month: 'long', day: 'numeric' }) : '';
       b.innerHTML = '<h3>Second chance</h3><p class="note">' + (left ? (l.length ? 'You have 1 reroll this month. Swap one thing you got from a drop for another roll of the same drop.' : 'You get 1 reroll a month: if a drop gives you something you don’t like, swap it here.') : 'You used this month’s reroll. The next one comes on ' + esc(when) + '.') + '</p>' +
         (left && l.length ? '<p class="note">The old one goes back and the new one is final. Unused rerolls don’t add up.</p><ul>' + l.slice(0, 12).map(function (r) {
           var it = C.item(r.item), d = C.drop(r.drop), rr = it && RC[it.rarity]; if (!it || !d) return '';
@@ -518,8 +591,16 @@ body.embed .tabs{margin-top:8px}
         }).join('') + '</ul>' : '');
       return b;
     }
+    // Below zero (a refund took back emeralds already spent): the bar can only say 0, so say how far, before anyone buys more.
+    function below() { return S && W.signedIn() === true && !W.unlimited() && W.balance() < 0 ? W.format(-W.balance()) : ''; }
+    function owed(t) {
+      var b = below(); if (!b) return;
+      t.appendChild(el('p', 'note owed', 'Your wallet is ' + b + ' below zero after a refund.'));
+      t.appendChild(el('p', 'note', 'Emeralds you buy fill that gap first. You can open drops and send gifts again once you’re above zero.'));
+    }
     function emptyBalance(t) {                            // no emeralds: the way to them, on every tab that sells drops
       if (W.unlimited() || (S && W.signedIn() !== true) || W.balance() > 0) return;
+      owed(t);
       var p = el('p', 'note', 'Drops cost emeralds. '), b = el('button', 'linkbtn', 'Get emeralds'); b.type = 'button'; b.setAttribute('data-go', 'emeralds'); p.appendChild(b); t.appendChild(p);
     }
     var RULE = 'Every drop is a surprise: you get one thing at random, at the odds shown. Nothing here can be picked and bought on its own.';
@@ -569,10 +650,13 @@ body.embed .tabs{margin-top:8px}
     }
     function drawEmeralds() {
       var t = document.getElementById('t-emeralds'); t.innerHTML = '';
-      t.appendChild(el('p', 'note', 'The same emeralds and mangos work in every Back Room game.'));
+      t.appendChild(el('p', 'note', 'The same emeralds and mangos work in every Back Room game.')); owed(t);
       t.appendChild(el('p', 'note', S ? 'Packs of emeralds for real money. You pay on Stripe’s own page' + (IN ? ' in a new tab' : ' and come back here') + '; the emeralds arrive a few seconds later. Buying needs a Google sign-in.' : 'Packs of emeralds for real money. Not available yet.'));
       gridOf(t, (W.EMERALD_PACKS || []).map(packCard));
       if (S) {
+        // Who may buy, and the rules, before anyone pays (the same line as Deepword's buy screen). A new tab, so a game isn't left.
+        var ru = el('p', 'note'), tl = el('a', '', 'Terms'); tl.href = '/terms/'; tl.target = '_blank'; tl.rel = 'noopener'; tl.setAttribute('data-terms', '');
+        ru.appendChild(el('span', '', 'Under 18? Ask a parent or guardian before you buy.')); ru.appendChild(document.createTextNode(' · ')); ru.appendChild(tl); t.appendChild(ru);
         var ph = el('p', 'payhelp');
         if (late) ph.appendChild(el('span', 'late', 'Your emeralds haven’t arrived yet.'));
         var lb = el('button', 'linkbtn', 'Payment help'); lb.type = 'button'; lb.setAttribute('data-payhelp', ''); ph.appendChild(lb);
@@ -731,8 +815,8 @@ body.embed .tabs{margin-top:8px}
       html += '<h3>History <small>last ' + Math.min(200, log.length) + '</small></h3>';
       if (!log.length) html += '<p class="empty">Nothing yet.</p>';
       else html += '<ul class="log">' + log.map(function (e) {
-        var d = new Date(e[0]), when = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-        return '<li><span>' + esc(e[3]) + '<span class="t">' + esc(when) + '</span></span><span class="d ' + (e[1] > 0 ? 'plus' : 'minus') + '">' + (e[1] > 0 ? '+' : '−') + esc(W.format(Math.abs(e[1]), true)) + '</span><span class="b">' + esc(W.format(e[2], true)) + '</span></li>';
+        var d = new Date(e[0]), when = d.toLocaleDateString(dateLang(), { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString(dateLang(), { hour: '2-digit', minute: '2-digit' });
+        return '<li><span>' + esc(why(e[3])) + '<span class="t">' + esc(when) + '</span></span><span class="d ' + (e[1] > 0 ? 'plus' : 'minus') + '">' + (e[1] > 0 ? '+' : '−') + esc(W.format(Math.abs(e[1]), true)) + '</span><span class="b">' + esc(W.format(e[2], true)) + '</span></li>';
       }).join('') + '</ul>';
       t.innerHTML = html;
       var rr = rerollBox(true); if (rr) t.insertBefore(rr, t.firstChild);
@@ -878,13 +962,14 @@ body.embed .tabs{margin-top:8px}
       toast('Payment received. Adding your emeralds…');
       (function poll() {
         var hit = W.state().recent.some(function (l) { return l[4] === ses; });
-        if (hit) { toast('Added ' + (pk ? pk.emeralds.toLocaleString('en-US') + ' emeralds' : 'your emeralds') + '. You have ' + W.format() + '.'); draw(); return; }
+        if (hit) { toast('Added ' + (pk ? pk.emeralds.toLocaleString('en-US') + ' emeralds' : 'your emeralds') + '. ' + (below() ? 'Your wallet is ' + below() + ' below zero after a refund.' : 'You have ' + W.format() + '.')); draw(); return; }
         if (Date.now() > end) { late = ses; draw(); toast('Your emeralds are on their way: it can take a minute. Reload the page to check, or use Payment help under the emerald packs.'); return; }
         setTimeout(function () { W.refresh().then(poll); }, 2000);
       })();
     }
 
     document.addEventListener('backroom:wallet', function () { draw(); });
+    document.addEventListener('backroom:lang', function () { draw(); });   // amounts, dates and the history are built in the language
     document.addEventListener('backroom:captain', function () { draw(); });
     document.addEventListener('backroom:gift', function (e) { var d = e.detail || {}; if (d.got && d.got.draws && d.got.draws.length) reveal({ got: d.got }); draw(); });
     if (W.scan) W.scan(true);                         // open any gifts waiting, and claim last week's rewards

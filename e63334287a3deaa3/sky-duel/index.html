@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -200,6 +201,7 @@ body.touch .dmg i{top:-110px}
 #touch{position:absolute;inset:0;z-index:6;pointer-events:none}
 #touch>*{pointer-events:auto;touch-action:none}
 #stick{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:rgba(8,22,46,.32);border:2px solid rgba(255,255,255,.55)}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.8);border:2px solid rgba(8,22,46,.6)}
 #thr{position:absolute;left:calc(148px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:40px;height:124px;border-radius:12px;background:rgba(8,22,46,.32);border:2px solid rgba(255,255,255,.55);overflow:hidden}
 #thr i{position:absolute;left:0;right:0;bottom:0;height:70%;background:rgba(255,194,61,.75)}
@@ -211,21 +213,21 @@ body.touch .dmg i{top:-110px}
 #tFire{grid-column:2 / span 2;background:rgba(255,90,77,.5)!important;font-family:var(--f-d);font-weight:400!important;font-size:19px!important;letter-spacing:.04em}
 #tFire.dn{background:rgba(255,90,77,.9)!important}
 #tTop{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px}
-#tTop button{min-width:56px;height:38px;padding:0 10px;font-size:13px}
+#tTop button{min-width:56px;height:40px;padding:0 10px;font-size:13px}
 @media (max-width:379px){#tbtns{grid-template-columns:repeat(3,48px);grid-template-rows:50px 62px}#thr{width:36px;left:calc(144px + env(safe-area-inset-left,0px))}}
-body.touch #hint,body.touch #clickPlay,body.touch #reticle{display:none}
+body.pad #hint,body.touch #hint,body.touch #clickPlay,body.touch #reticle,body.touch #ctlKeys,body.touch #keysBtn2{display:none}   /* no keys to list or change on a phone */
 body.touch #radar{left:calc(8px + env(safe-area-inset-left,0px));bottom:auto;top:calc(54px + env(safe-area-inset-top,0px));width:92px;height:92px}
 body.touch #feed{top:calc(60px + env(safe-area-inset-top,0px));font-size:12.5px}
 body.touch #top{padding:3px 9px;gap:7px}
 body.touch #top b{font-size:19px}body.touch #top #clock{font-size:15px;min-width:44px}
-body.touch #status{width:300px;max-width:calc(100vw - 420px);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:5px 8px;gap:3px}
+body.touch #status{width:300px;max-width:calc(100vw - 400px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:5px 8px;gap:3px;grid-template-columns:minmax(0,1fr)}
+body.touch #strip #mslS,body.touch #strip #flS{display:none}   /* the Missile and Flare buttons show their own counts */
 body.touch #warn{top:19%;font-size:16px}
 body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
 @media (orientation:portrait){
-  /* beside the radar at the top: above the buttons it covered your own plane */
-  body.touch #status{left:calc(108px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-width:none;transform:none;grid-template-columns:minmax(0,1fr)}
+  /* beside the radar at the top: above the buttons it covered your own plane. It stays in the cockpit view too, where the dials end up behind the controls */
+  body.touch #hud #status{display:grid;left:calc(108px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;width:auto;max-width:none;transform:none}
   body.touch #strip{font-size:11.5px;gap:0 14px;flex-wrap:wrap;justify-content:flex-start}
-  body.touch #strip #mslS,body.touch #strip #flS{display:none}   /* the Missile and Flare buttons show their own counts */
   body.touch #feed{top:calc(150px + env(safe-area-inset-top,0px))}
   body.touch #top{left:auto;right:calc(8px + env(safe-area-inset-right,0px));transform:none}
   body.touch #feed div:nth-last-child(n+4){display:none}
@@ -234,10 +236,21 @@ body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
 }
 @media (orientation:landscape){
   body.touch #banner{font-size:18px;white-space:normal;width:max-content;max-width:calc(100vw - 400px)}
+  /* the scores fit between the stick and the buttons, in place of the status box */
+  body.touch #board{top:calc(54px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 396px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));padding:6px 10px}
+  body.touch #board table{font-size:13px}body.touch #board td{padding:2px 4px}body.touch #board th{letter-spacing:.04em}
+  body.touch #board td:first-child{width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.touch #hud.scores #status{opacity:0}
 }
 @media (orientation:landscape) and (max-height:520px){
   body.touch #warn{top:28%}
   .card{padding:14px 16px}
+  /* the result's buttons sit beside the title, so a long table never pushes them off the screen */
+  body.touch #end .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  body.touch #end .card>*{grid-column:1/-1}
+  body.touch #end #endTitle,body.touch #end #endSub{grid-column:1}
+  body.touch #end .row{grid-column:2;grid-row:1/span 2;margin:0!important;flex-wrap:nowrap}
+  body.touch #end td{padding:4px 6px}
 }
 @media (prefers-reduced-motion:reduce){#warn div{animation:none}}
 </style>
@@ -396,6 +409,7 @@ body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
         <button class="btn alt sm" id="leave" type="button">Leave</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <label class="setting"><span>Aim speed</span><input type="range" id="sens2" min="0.3" max="3" step="0.05"></label>
       <label class="setting"><span>Invert up/down</span><input type="checkbox" id="invY2"></label>
       <label class="setting"><span>Volume</span><input type="range" id="vol2" min="0" max="1" step="0.05"></label>
@@ -421,13 +435,14 @@ body.touch #banner{top:calc(56px + env(safe-area-inset-top,0px))}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- shapes for the planes and the land (see README) -->
 <script src="airframes.js"></script> <!-- the planes, missiles and rings -->
 <script src="landscape.js"></script> <!-- the land's surface, water, sky, clouds, trees -->
 <script src="../netsmooth.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -689,7 +704,8 @@ const G={mode:'menu',phase:'menu',online:false,paused:false,noRender:false,time:
 const T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3();
 const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=(window.NetRelay&&NetRelay.enabled)?50:100; // 20 updates a second on the game relay, 10 on Firebase
 function dirOf(h,p,o){const c=Math.cos(p);return o.set(Math.sin(h)*c,Math.sin(p),Math.cos(h)*c)}
-const netNow=()=>G.online?Net.now():Date.now();
+let soloOff=0,wallT=0;   // solo time leaves out every moment the game was paused (frame() adds it up), so the match clock really stops
+const netNow=()=>G.online?Net.now():Date.now()-soloOff;
 const simLive=()=>G.phase==='play'||G.mode==='menu';
 
 // =====================================================================
@@ -1169,19 +1185,121 @@ function updatePicks(dt){
 //  Bots. They fly the same plane with the same controls: each frame a
 //  bot only decides where to aim, the throttle and which buttons to press.
 // =====================================================================
-function mkAI(){return {tg:null,t:0,nT:0,nx:0,ny:0,onT:0,cool:false,mslCd:rand(2,6),hurtT:-99,breakT:0,breakDir:1,breakP:0,wp:new V3(rand(-1500,1500),rand(350,650),rand(-1500,1500)),seen:new Set(),boost:false,circT:0,manT:0,manK:0,tailT:0}}
+function mkAI(){return {climb:-9,climbT:0,peakT:0,peak:-9,peakH:0,mode:'',pT:0,born:-1,ring:-1,ringT:0,trip:0,inb:false,laneT:0,top:0,tries:0,noRing:0,nerve:rand(-5,5),losT:0,hid:0,blind:0,crest:0,crestD:1,dry:0,behind:false,
+  tg:null,t:0,nT:0,nx:0,ny:0,onT:0,cool:false,mslCd:rand(2,6),hurtT:-99,breakT:0,breakDir:1,breakP:0,wp:new V3(rand(-1500,1500),rand(350,650),rand(-1500,1500)),seen:new Set(),boost:false,circT:0,manT:0,manK:0,tailT:0}}
 // Fair play for people (the host decides, as for everything bots do): for FRESH seconds after a person spawns no bot
 // picks them as a target unless they have just shot at that bot, a plane in its missile grace or shield is engaged by
 // one bot at most, and in a solo free-for-all only so many bots may hunt the human at once (1 Rookie, 2 Veteran, 3 Ace),
 // so the bots fight each other too.
 const HUNT_CAP=[1,2,3],FRESH=12;
+// What a bot knows is what a player would: where enemies are (the arrows and radar show them), who is smoking
+// (hull under 45), who just hit it, which rings are up, and nothing about an enemy's ammunition or lock.
+// [BOT CHOICES
+const SB=(()=>{
+  const T={SMOKE:45,LOW:[20,24,24],ETA:12,CRUISE:130,REARM_CLEAR:900,ROOKIE_CLEAR:500,DRY:16,ROUND:4,GIVEUP:15,TRIP:20};
+  // who to shoot (lowest wins): today's distance and angle score, then who it is
+  function foe(lv,d,ang,bot,cur,shotMe,hp,mateTail,crowd){
+    let s=d*(1+ang*.6)*(bot?1:.85);
+    if(cur)s*=.85;                  // stick with the current target unless another is clearly better
+    if(shotMe)s*=.75;
+    if(lv>0){if(hp<T.SMOKE)s*=.85;if(mateTail)s*=.65;s*=1+.12*crowd}
+    return s;
+  }
+  // break off to a repair ring? on: already doing it (so it doesn't flicker). beyond: the ring is past the hunter.
+  // finish: a duel with an enemy just as hurt in front of us.
+  function flee(lv,hp,nerve,eta,nearest,beyond,finish,on){
+    if(beyond||finish||hp>T.LOW[lv]+nerve+(on?10:0)||eta>T.ETA+(on?4:0))return false;
+    return lv>0||nearest>T.ROOKIE_CLEAR-(on?150:0);
+  }
+  // fetch missiles (kind 1) or flares (kind 2) when out of them
+  function rearm(lv,kind,msl,flares,hasTg,nearest,ringD,ringAng){
+    if(!(kind===1?msl===0:kind===2&&flares===0))return false;
+    if(lv===0)return !hasTg;
+    return !hasTg||nearest>T.REARM_CLEAR||(ringAng<.6&&ringD<700);
+  }
+  const useful=(kind,hp,msl,flares)=>kind===0?hp<100:kind===1?msl<4:flares<4;
+  return {T,foe,flee,rearm,useful};
+})();
+// BOT CHOICES]
+// Is an enemy of e on a teammate's tail? (2v2)
+function onMate(e,o){
+  if(e.team<0)return false;
+  for(const m of G.ents.values()){if(m===e||m===o||!m.alive||m.team!==e.team)continue;
+    const x=m.pos.x-o.pos.x,y=m.pos.y-o.pos.y,z=m.pos.z-o.pos.z,d=Math.hypot(x,y,z);
+    if(d<500&&o.fwd.x*x+o.fwd.y*y+o.fwd.z*z>d*.9&&m.fwd.x*x+m.fwd.y*y+m.fwd.z*z>0)return true}
+  return false;
+}
+// What is between a bot and its target: 1 a hill (no shot, no lock), 2 a cloud (poor aim, no new lock), 0 clear.
+function sight(a,p,q){
+  const dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z;let worst=0;
+  for(let i=1,n=Math.min(14,Math.max(6,Math.hypot(dx,dz)/110|0));i<n;i++){const u=i/n,over=groundH(p.x+dx*u,p.z+dz*u)-(p.y+dy*u);if(over>worst){worst=over;a.crest=p.y+dy*u+over;a.crestD=Math.max(60,Math.hypot(dx,dz)*u)}}
+  if(worst>0)return 1;
+  if(Math.max(p.y,q.y)<CLOUD_Y0||Math.min(p.y,q.y)>CLOUD_Y1)return 0;
+  for(let i=0;i<cloudBlobs.length;i++){const b=cloudBlobs[i],
+    x=(p.x-b[0])/b[3],y=(p.y-b[1])/b[4],z=(p.z-b[2])/b[5],ex=dx/b[3],ey=dy/b[4],ez=dz/b[5],
+    u=clamp(-(x*ex+y*ey+z*ez)/(ex*ex+ey*ey+ez*ez||1),0,1),cx=x+ex*u,cy=y+ey*u,cz=z+ez*u;
+    if(cx*cx+cy*cy+cz*cz<.8)return 2}
+  return 0;
+}
+// Room to fly on past a ring in one direction, climbing gently: how far the ground sticks up into that path.
+function exitUp(p,sx,sz){let m=-1e9;for(let d=30;d<=420;d+=30)m=Math.max(m,groundH(p.x+sx*d,p.z+sz*d)+20-p.y-.35*Math.max(0,d-60));return m}
+// Most rings sit in a valley or by a peak: the way in is the line with the lowest ground before and after the ring.
+function gate(p){
+  if(!p.gate){let best=1e9;for(let k=0;k<16;k++){const sx=Math.sin(k*Math.PI/8),sz=Math.cos(k*Math.PI/8);let m=exitUp(p,-sx,-sz);
+    for(let d=30;d<=510;d+=30)m=Math.max(m,groundH(p.x+sx*d,p.z+sz*d)-p.y);if(m<best){best=m;p.gate={sx,sz,x:p.x+sx*420,z:p.z+sz*420,up:m}}}}
+  return p.gate;
+}
+// Is the straight line to a ring, and on out the other side, clear of the ground?
+function lane(e,p){
+  const x=p.x-e.pos.x,y=p.y-e.pos.y,z=p.z-e.pos.z,h=Math.hypot(x,z)||1,n=Math.max(2,h/25|0);
+  for(let i=1;i<=n;i++){const u=i/n;if(groundH(e.pos.x+x*u,e.pos.z+z*u)>e.pos.y+y*u-18)return false}
+  return exitUp(p,x/h,z/h)<=Math.max(0,gate(p).up);
+}
+// Can a bot fly this ring at all? Not one walled in at the bottom of a canyon, nor one past where bots turn back for the edge.
+function flyable(p){
+  if(p.fly===undefined){let g=0;for(let k=0;k<16;k++)g+=groundH(p.x+Math.sin(k*Math.PI/8)*200,p.z+Math.cos(k*Math.PI/8)*200)/16;p.fly=g<p.y&&Math.hypot(p.x,p.z)<ARENA_R-420}
+  return p.fly;
+}
+// The nearest ring of one kind that is up and that a bot can fly, as an index into PICKS (-1: none).
+function nearRing(e,kind){
+  const now=netNow();let best=-1,bd=1e9;
+  for(let i=0;i<PICKS.length;i++){const p=PICKS[i];if(p.kind!==kind||now<p.until||!flyable(p))continue;const d=Math.hypot(p.x-e.pos.x,p.y-e.pos.y,p.z-e.pos.z);if(d<bd){bd=d;best=i}}
+  return best;
+}
+function ringDist(e,i){const p=PICKS[i];return Math.hypot(p.x-e.pos.x,p.y-e.pos.y,p.z-e.pos.z)}
+function ringAngle(e,i){const p=PICKS[i],x=p.x-e.pos.x,y=p.y-e.pos.y,z=p.z-e.pos.z;return Math.acos(clamp((e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/(Math.hypot(x,y,z)||1),-1,1))}
+// What to do for the next half second or so: repair, rearm, fight or roam.
+function botPlan(e,a){
+  const lv=e.lvl,tg=a.tg,was=a.mode,wasRing=a.ring;let near=null,nd=1e9,foes=0;
+  for(const o of G.ents.values()){if(!o.alive||!enemies(e,o))continue;foes++;const d=o.pos.distanceTo(e.pos);if(d<nd){nd=d;near=o}}
+  a.mode=tg?'fight':'roam';a.ring=-1;
+  if(G.mode!=='menu'){
+    const hunter=G.time-e.lastHitT<4&&G.ents.get(e.lastHitBy)||near;
+    if(G.time>=a.noRing){
+      const i=nearRing(e,0);
+      if(i>=0&&e.hp<100){
+        const d=ringDist(e,i),p=PICKS[i];let beyond=false,finish=false;
+        if(hunter&&hunter.alive){const x=hunter.pos.x-e.pos.x,y=hunter.pos.y-e.pos.y,z=hunter.pos.z-e.pos.z,h=Math.hypot(x,y,z)||1;
+          beyond=h<600&&h<d&&(x*(p.x-e.pos.x)+y*(p.y-e.pos.y)+z*(p.z-e.pos.z))/(h*d)>.88}
+        if(tg&&foes===1&&tg.hp<SB.T.SMOKE){const x=tg.pos.x-e.pos.x,y=tg.pos.y-e.pos.y,z=tg.pos.z-e.pos.z,h=Math.hypot(x,y,z)||1;
+          finish=h<700&&(e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/h>.76}
+        if(SB.flee(lv,e.hp,a.nerve,d/SB.T.CRUISE,nd,beyond,finish,was==='repair')){a.mode='repair';a.ring=i}
+      }
+      if(a.ring<0)for(let k=1;k<3;k++){const j=nearRing(e,k);if(j>=0&&SB.rearm(lv,k,e.msl,e.flares,!!tg,nd,ringDist(e,j),ringAngle(e,j))){a.mode='rearm';a.ring=j;break}}
+    }
+    if(lv>0&&!tg&&a.ring<0&&G.time>=a.noRing){let bd=1e9;
+      for(let k=0;k<3;k++){if(!SB.useful(k,e.hp,e.msl,e.flares))continue;const j=nearRing(e,k);if(j>=0&&ringDist(e,j)<bd){bd=ringDist(e,j);a.ring=j}}}
+  }
+  if(a.ring!==wasRing){a.inb=false;a.laneT=0;a.ringT=0;a.tries=0}
+}
 function huntersOf(o,e){let n=0;for(const b of G.ents.values())if(b!==e&&b.bot&&b.alive&&b.ai&&b.ai.tg===o)n++;return n}
 function pickTarget(e){
   let best=null,bs=1e9;const solo=!G.online&&G.rs&&G.rs.md===1;
   for(const o of G.ents.values()){if(!o.alive||!enemies(e,o))continue;
     if(!o.bot&&G.time-(o.spawnT||-99)<FRESH&&!(e.lastHitBy===o.id&&G.time-e.lastHitT<4))continue;
     if(o.grace>0||o.shield>0||(solo&&!o.bot)){const n=huntersOf(o,e);if((o.grace>0||o.shield>0)&&n>=1)continue;if(solo&&!o.bot&&n>=HUNT_CAP[e.lvl])continue}
-    T1.copy(o.pos).sub(e.pos);const d=T1.length(),ang=e.fwd.angleTo(T1);const s=d*(1+ang*.6)*(o.bot?1:.85);if(s<bs){bs=s;best=o}}
+    T1.copy(o.pos).sub(e.pos);const d=T1.length(),ang=e.fwd.angleTo(T1);
+    const s=SB.foe(e.lvl,d,ang,o.bot,e.ai.tg===o,o.id===e.lastHitBy&&G.time-e.lastHitT<4,o.hp,onMate(e,o),e.lvl>0&&o.bot?huntersOf(o,e):0);if(s<bs){bs=s;best=o}}
   return best;
 }
 function avoidGround(e,dh,dp,margin){
@@ -1197,47 +1315,79 @@ function avoidGround(e,dh,dp,margin){
   AV.h=dh;AV.p=dp;AV.hit=worst<0;return AV;
 }
 const AV={h:0,p:0,hit:false};
+// The peaks are tall and thin, so look closely along the flight path (the nose, and where the turn is taking it): the
+// steepest climb needed to clear them, or -9 for none.
+function peakAhead(e,h,reach){
+  const sx=Math.sin(h),sz=Math.cos(h);let up=-9;
+  for(let d=30;d<=reach;d+=30){const g=groundH(e.pos.x+sx*d,e.pos.z+sz*d)+45-e.pos.y;if(g>0)up=Math.max(up,g/d)}
+  return up;
+}
 function botThink(e,dt){
   const a=e.ai,D=DIFF[e.lvl],c=e.ctl;a.t-=dt;a.mslCd-=dt;
-  if(a.t<=0||!a.tg||!a.tg.alive||!G.ents.has(a.tg.id)){a.t=1.5+Math.random()*1.5;a.tg=G.phase==='play'||G.mode==='menu'?pickTarget(e):null;a.boost=Math.random()<D.boost}
+  if(a.born!==e.spawnT){a.born=e.spawnT;a.mode='';a.ring=-1;a.peakT=a.pT=a.noRing=a.trip=a.manT=a.breakT=a.circT=a.dry=a.blind=a.hid=a.losT=0;a.tg=null}
+  if(a.t<=0||!a.tg||!a.tg.alive||!G.ents.has(a.tg.id)){const old=a.tg;a.t=1.5+Math.random()*1.5;a.tg=G.phase==='play'||G.mode==='menu'?pickTarget(e):null;a.boost=Math.random()<D.boost;if(a.tg!==old){a.losT=a.blind=a.hid=0;a.pT=0;a.behind=false}}
   const tg=a.tg;let dh=e.h,dp=0,fire=false,thr=D.thr,boost=false;
+  a.pT-=dt;if(a.pT<=0){a.pT=rand(.4,.7);botPlan(e,a)}
+  // a trip to a ring that is taking too long is given up
+  a.trip=a.ring>=0?a.trip+dt:0;if(a.trip>SB.T.TRIP){a.trip=0;a.noRing=G.time+SB.T.GIVEUP;a.ring=-1;a.mode=tg?'fight':'roam'}
+  if(a.ring>=0&&netNow()<PICKS[a.ring].until){a.ring=-1;a.mode=tg?'fight':'roam';a.pT=0}   // somebody has taken it
   if(tg){
     T1.copy(tg.pos).sub(e.pos);const dist=T1.length(),tof=dist/(BULLET_V+e.speed);T1.addScaledVector(tg.vel,tof);
     a.nT-=dt;if(a.nT<=0){a.nT=rand(.35,.8);a.nx=rand(-1,1)*D.aim;a.ny=rand(-1,1)*D.aim}
-    dh=Math.atan2(T1.x,T1.z)+a.nx;dp=Math.atan2(T1.y,Math.hypot(T1.x,T1.z))+a.ny;
+    a.losT-=dt;if(a.losT<=0){a.losT=.25;a.hid=sight(a,e.pos,tg.pos)}
+    const hill=a.hid===1,fog=a.hid===2?2.2:1;a.blind=hill?a.blind+dt:0;
+    dh=Math.atan2(T1.x,T1.z)+a.nx*fog;dp=Math.atan2(T1.y,Math.hypot(T1.x,T1.z))+a.ny*fog;
+    if(a.blind>.2)dp=Math.max(dp,Math.min(.7,Math.atan2(a.crest+90-e.pos.y,a.crestD)));   // over the hill, not into it
     const ang=e.fwd.angleTo(T1);
     if(ang<D.cone+7/Math.max(dist,60)&&dist<D.range){a.onT+=dt;if(a.onT>D.react)fire=true}else a.onT=0;
     if(e.heat>.86)a.cool=true;else if(e.heat<.3)a.cool=false;
-    fire=fire&&!a.cool&&!(tg.shield>0);
+    fire=fire&&!a.cool&&!(tg.shield>0)&&!hill;
     if(dist<150&&ang<.6)thr=.3;else if(dist>650&&a.boost)boost=true;
     // A turn fight: a slower plane turns tighter, so Veterans and Aces ease the throttle off while the target is off
     // the nose. Coming head-on, everyone opens fire a little further out (the gap closes fast).
     const sk=e.lvl/2;
     if(ang>.5&&dist<700)thr=lerp(thr,.42,sk*.85);
     T3.copy(e.pos).sub(tg.pos).divideScalar(Math.max(dist,1));const facing=tg.fwd.dot(T3);
-    if(facing>.93&&ang<D.cone*1.6&&dist<D.range*1.35&&!a.cool&&!(tg.shield>0))fire=true;
+    if(facing>.93&&ang<D.cone*1.6&&dist<D.range*1.35&&!a.cool&&!(tg.shield>0)&&!hill)fire=true;
     // Two planes chasing each other's tails in a flat circle is dull and goes nowhere: after a while in one, break
     // out of it, either a climbing zoom that comes back down on them or a boosted run out and back.
     if(ang>.7&&ang<2.6&&dist<900)a.circT+=dt;else a.circT=Math.max(0,a.circT-dt*2);
     if(a.circT>9-2.5*e.lvl&&a.manT<=0){a.circT=0;a.manT=rand(2.2,3.2);a.manK=Math.random()<.55?0:1}
     // someone sitting on my tail and pointing at me: break before the bullets arrive (Veteran and Ace)
     T3.copy(e.pos).sub(tg.pos);const behind=dist<450&&e.fwd.dot(T3)>dist*.5&&tg.fwd.dot(T3)>dist*.85;
-    if(behind)a.tailT+=dt;else a.tailT=0;
+    if(behind)a.tailT+=dt;else a.tailT=0;a.behind=behind;
+    // Nothing landed either way for a long while: stop circling, run out and come back head-on. (Not an Ace against a person: that made it much deadlier.)
+    if(dist<900&&a.mode==='fight')a.dry+=dt;
+    if(G.time-a.hurtT<.2||(tg.lastHitBy===e.id&&G.time-tg.lastHitT<.2))a.dry=0;
+    if(a.dry>SB.T.DRY&&(tg.bot||e.lvl<2)&&a.manT<=0){a.dry=a.circT=0;a.manT=rand(3.5,5);a.manK=1}
     if(a.tailT>.9-.3*e.lvl&&e.lvl>0&&a.breakT<=0&&Math.random()<D.evade*dt*2){a.breakT=rand(.8,1.4);a.breakDir=Math.random()<.5?1:-1;a.breakP=rand(-.2,.4);if(e.rollCd<=0&&Math.random()<.6)c.roll=-a.breakDir}
     // lock and missile
     T2.copy(tg.pos).sub(e.pos);
-    if(dist<LOCK_RANGE&&e.fwd.angleTo(T2)<LOCK_CONE&&!(tg.grace>0)){if(e.lock.id!==tg.id){e.lock.id=tg.id;e.lock.t=0}e.lock.t+=dt}else e.lock.t=Math.max(0,e.lock.t-dt*2);
-    if(e.lock.t>=LOCK_T&&e.msl>0&&a.mslCd<=0&&dist>170&&Math.random()<D.msl*dt*1.6){fireMissile(e,tg);a.mslCd=rand(5,9)}
-  }else{
+    if(dist<LOCK_RANGE&&e.fwd.angleTo(T2)<LOCK_CONE&&!(tg.grace>0)&&!hill&&(a.hid!==2||(e.lock.id===tg.id&&e.lock.t>=LOCK_T))){if(e.lock.id!==tg.id){e.lock.id=tg.id;e.lock.t=0}e.lock.t+=dt}else e.lock.t=Math.max(0,e.lock.t-dt*2);
+    if(e.lock.t>=LOCK_T&&!hill&&e.msl>0&&a.mslCd<=0&&dist>170&&Math.random()<D.msl*dt*1.6){fireMissile(e,tg);a.mslCd=rand(5,9)}
+  }else if(a.ring<0){
     if(e.pos.distanceTo(a.wp)<260)a.wp.set(rand(-1500,1500),rand(350,650),rand(-1500,1500));
     T1.copy(a.wp).sub(e.pos);dh=Math.atan2(T1.x,T1.z);dp=clamp(Math.atan2(T1.y,Math.hypot(T1.x,T1.z)),-.4,.4);thr=.7;
+  }
+  let goal=1e9;   // how far the point being flown to is
+  if(a.ring>=0){   // to the open side of the ring first, then straight through it
+    const p=PICKS[a.ring],g=gate(p),x=p.x-e.pos.x,z=p.z-e.pos.z,h=Math.hypot(x,z),d=Math.hypot(h,p.y-e.pos.y),y=p.y-e.pos.y;
+    const aim=Math.acos(clamp((e.fwd.x*x+e.fwd.y*y+e.fwd.z*z)/(d||1),-1,1));
+    a.laneT-=dt;if(a.laneT<=0){a.laneT=.2;a.top=0;for(let u=.05;u<1;u+=.05)a.top=Math.max(a.top,groundH(e.pos.x+(g.x-e.pos.x)*u,e.pos.z+(g.z-e.pos.z)*u));a.inb=d<650&&aim<(a.inb?1:.7)&&y/(h||1)<.6&&y/(h||1)>-.6&&lane(e,p)}
+    const tx=a.inb?x:g.x-e.pos.x,tz=a.inb?z:g.z-e.pos.z;goal=a.inb?h:Math.hypot(tx,tz);
+    const off=Math.abs(wrapA(Math.atan2(tx,tz)-e.h));
+    dh=Math.atan2(tx,tz);dp=a.inb?clamp(Math.atan2(y,h),-.65,.65):clamp(Math.atan2(Math.max(p.y+110,a.top+170)-e.pos.y,Math.max(150,Math.min(goal,450))),-.45,.6);   // high over any mountain on the way
+    thr=off>.35&&goal<350?.3:a.inb&&d<400?.6:1;boost=a.mode==='repair'&&a.behind&&off<.5&&goal>350;a.manT=a.circT=a.dry=0;
+    if(d<220)a.ringT+=dt;
+    if(a.ringT>SB.T.ROUND){a.ringT=0;a.inb=false;a.laneT=1.5;if(++a.tries>2){a.noRing=G.time+SB.T.GIVEUP;a.ring=-1;a.mode=tg?'fight':'roam'}}
   }
   if(a.manT>0){a.manT-=dt;fire=fire&&a.manK===0;
     if(a.manK===0){dp=a.manT>1.2?.85:dp;thr=1;boost=e.boostM>.3}   // zoom up, then back down onto them
     else{dh=a.manT>1.1?e.h:dh;dp=a.manT>1.1?.05:dp;boost=e.boostM>.2;thr=1}}   // run out, then turn back in
   // being shot at: maybe roll and break away
   if(G.time-a.hurtT<.6&&a.breakT<=0&&Math.random()<D.evade*dt*4){a.breakT=rand(.9,1.6);a.breakDir=Math.random()<.5?1:-1;a.breakP=rand(-.3,.5);c.roll=-a.breakDir}
-  if(a.breakT>0){a.breakT-=dt;dh=e.h+a.breakDir*1.1;dp=a.breakP;fire=false;boost=true}
+  if(a.breakT>0){a.breakT-=dt;dh=e.h+a.breakDir*1.1;dp=a.breakP;fire=false;boost=true;
+    if(a.breakT<=0&&e.lvl>0&&e.speed<105&&a.behind&&a.mode==='fight'){a.manT=rand(2,3);a.manK=1}}   // slow and still tailed: run for speed
   // a missile on the way: a flare while it is still far, a roll as it arrives
   for(const m of G.missiles){
     if(m.to!==e.id)continue;const d=m.pos.distanceTo(e.pos);
@@ -1247,7 +1397,21 @@ function botThink(e,dt){
   const rr=Math.hypot(e.pos.x,e.pos.z);
   if(rr>ARENA_R-420){dh=Math.atan2(-e.pos.x,-e.pos.z);dp=Math.min(dp,.15);fire=false}
   if(e.speed<STALL_OUT+10){thr=1;dp=Math.min(dp,.05)}
-  const av=avoidGround(e,dh,dp,1.15-.12*e.lvl);if(av.hit)fire=fire&&e.lvl===2;
+  // a mountain further ahead than the ground check below looks: start climbing in time
+  const low=a.ring>=0&&a.inb;   // a clear line in and out of a ring: no need to shy away from the ground
+  a.climbT-=dt;if(a.climbT<=0){a.climbT=.35;a.climb=-9;
+    const far=Math.min(961,goal);
+    for(let k=0;k<2;k++){const h=k?dh:e.h,sx=Math.sin(h),sz=Math.cos(h);
+      for(let d=140;d<=980&&d<far;d+=140){const g=groundH(e.pos.x+sx*d,e.pos.z+sz*d);if(g+15>e.pos.y)a.climb=Math.max(a.climb,Math.min(.9,Math.atan2(g+110-e.pos.y,d)))}}}
+  if(a.climb>dp){dp=a.climb;thr=1}
+  a.peakT-=dt;if(a.peakT<=0&&!low){
+    const R=clamp(e.speed*3.2,280,520),u=Math.max(peakAhead(e,e.h,R),peakAhead(e,e.h+clamp(e.yr,-.9,.9)*.7,R));
+    a.peakT=u>-9?.3:.12;a.peak=u;a.peakH=e.h;
+    if(u>.45){let b=u;for(const o of[.6,-.6,1.2,-1.2]){const v=peakAhead(e,e.h+o,R)+Math.abs(o)*.1;if(v<b){b=v;a.peakH=e.h+o}}}   // too steep to climb: round it
+  }
+  if(a.peak>-9&&!low){dp=Math.max(dp,Math.min(1,Math.atan(a.peak)+.12));if(a.peakH!==e.h&&a.peak>.45){dh=a.peakH;boost=false}}
+  const av=avoidGround(e,dh,dp,low?.3:a.climb>-9?1.7:1.15-.12*e.lvl);   // rising ground ahead: leave more room
+  if(av.hit)fire=fire&&e.lvl===2;
   e.aimH=e.h+clamp(wrapA(av.h-e.h),-1.2,1.2);e.aimP=clamp(av.p,-1.1,1.15);
   e.thr+=clamp(thr-e.thr,-dt*.8,dt*.8);c.fire=fire;c.boost=boost;
 }
@@ -1536,7 +1700,7 @@ function beginMatch(){
   for(const p of PICKS)p.until=0;
   G.tgt=null;G.tgtManual=false;G.spec=null;camSnap=true;
   $('feed').textContent='';for(const id of ['menu','lobby','end','pause'])$(id).hidden=true;
-  $('hud').hidden=false;$('touch').hidden=!touchUI;$('clickPlay').hidden=touchUI||!!document.pointerLockElement||kbFlying;showHint();
+  $('hud').hidden=false;$('touch').hidden=!touchUI;$('clickPlay').hidden=touchUI||PAD.on||!!document.pointerLockElement||kbFlying;showHint();
   $('rule').textContent=(rs.md===2?'Teams, first to ':'First to ')+rs.kl;
   const me=G.me;
   banner(MODE_NAME[rs.md],me&&me.out?'This match is full: you fly in the next one':rs.md===2&&me?'You are on '+TEAM_NAME[me.team<0?0:me.team]:'Most kills wins',3200);   // (banner() translates them)
@@ -1672,7 +1836,7 @@ addEventListener('keydown',e=>{
   press(e.code,e);
 });
 addEventListener('keyup',e=>release(e.code));
-addEventListener('blur',()=>{keys.clear();touch.fire=touch.boost=false;G.board=false});
+Controls.letGo(()=>{keys.clear();touch.fire=touch.boost=false;G.board=false});
 const app=$('app');
 app.addEventListener('mousedown',e=>{
   if(touchUI||!flying()||e.target.closest('.overlay'))return;initAudio();
@@ -1686,7 +1850,7 @@ addEventListener('mousemove',e=>{
   const k=.0021*sens;me.aimH-=clamp(e.movementX,-200,200)*k;me.aimP-=clamp(e.movementY,-200,200)*k*(invY?-1:1);
 });
 document.addEventListener('pointerlockchange',()=>{
-  const on=document.pointerLockElement===canvas;$('clickPlay').hidden=on||touchUI||G.phase!=='play'||kbFlying;
+  const on=document.pointerLockElement===canvas;$('clickPlay').hidden=on||touchUI||PAD.on||G.phase!=='play'||kbFlying;
   if(!on){keys.clear();if(G.phase==='play'&&!G.paused&&!touchUI&&!navigator.webdriver)openPause()}
 });
 // touch: a stick to steer, a throttle slider, and buttons
@@ -1715,6 +1879,27 @@ addEventListener('touchstart',()=>{if(!touchUI)setTouch(true);initAudio()},{pass
   tap('tBoard',()=>{G.board=!G.board});
   tap('tView',()=>CP.toggle());
 })();
+// Controllers (../controls.js): the left stick is the touch stick, the right stick the throttle
+const PAD=Controls.pad({
+  playing:flying,
+  move:(x,y)=>{touch.stick=!!(x||y);touch.sx=x;touch.sy=y},
+  look:(x,y,dt)=>{const me=G.me;if(me&&me.alive)me.thr=clamp(me.thr-y*dt,0,1)},
+  buttons:{rt:'fire',lt:'boost',a:'missile',b:'flare',x:'next',lb:'rollL',rb:'rollR',y:'view',view:'board'},
+  labels:{move:'Steer',look:'Throttle up / down',fire:'Fire guns',boost:'Boost',missile:'Launch missile',flare:'Drop a flare',next:'Next target',rollL:'Barrel roll left',rollR:'Barrel roll right',view:'Cockpit view',board:'Scores'},
+  press:(a,on)=>{
+    if(a==='fire'||a==='boost'){touch[a]=on;if(on)initAudio();return}
+    if(!on)return;const me=G.me;initAudio();
+    if(a==='board')G.board=!G.board;else if(a==='view')CP.toggle();
+    else if(!me||!me.alive)return;
+    else if(a==='missile')tryMissile();else if(a==='flare'){if(!dropFlare(me))sfx('nolock')}else if(a==='next')nextTarget();else me.ctl.roll=a==='rollL'?-1:1;
+  },
+  pause:openPause,resume:()=>{if(G.phase==='play'&&!KB.busy())closePause()},
+  first:'#resume,#again,#startMatch,#solo',
+  change:on=>{
+    const me=G.me;if(!on&&me){me.aimH=me.h;me.aimP=me.p}   // back to the mouse: fly straight on from here
+    if(G.phase==='play'&&!G.paused)$('clickPlay').hidden=on||touchUI||!!document.pointerLockElement||kbFlying;
+  }
+});
 
 function playerInput(dt){
   const me=G.me;if(!me||!me.alive)return;const c=me.ctl;
@@ -1727,14 +1912,14 @@ function playerInput(dt){
   if(tx)me.aimH=me.h+tx*1.05;else if(kbTurn)me.aimH=me.h+kbTurn*.12;
   kbTurn=tx;
   if(ty)me.aimP+=ty*1.3*dt;
-  if(touchUI){
+  if(touchUI||PAD.on){
     if(touch.stick){me.aimH=me.h-touch.sx*1.05;me.aimP=me.p-touch.sy*.95*(invY?-1:1)}
     else if(!tx&&!ty&&document.pointerLockElement!==canvas){me.aimH=me.h+wrapA(me.aimH-me.h)*Math.max(0,1-dt*8);me.aimP=me.p+(me.aimP-me.p)*Math.max(0,1-dt*8)}
   }
   me.aimH=me.h+clamp(wrapA(me.aimH-me.h),-1.15,1.15);me.aimP=clamp(me.aimP,-1.25,1.25);
   c.fire=KB.held('fire',keys)||touch.fire;c.boost=KB.held('boost',keys)||touch.boost;
 }
-let tgtT=0,lockBeep=0;
+let tgtT=0,lockBeep=0,noLockT=0;
 function updateTarget(dt){
   const me=G.me;if(!me||!me.alive){if(me)me.lock.t=0;return}
   let tg=G.tgt;
@@ -1759,7 +1944,7 @@ function nextTarget(){
   for(const o of G.ents.values())if(o.alive&&enemies(me,o)){T1.copy(o.pos).sub(me.pos);a.push([me.fwd.angleTo(T1),o])}
   if(!a.length)return;a.sort((x,y)=>x[0]-y[0]);const i=a.findIndex(q=>q[1]===G.tgt);G.tgt=a[(i+1)%a.length][1];G.tgtManual=true;me.lock.t=0;sfx('click');
 }
-function tryMissile(){const me=G.me;if(!me||!me.alive)return;if(me.msl>0&&me.lock.t>=LOCK_T&&G.tgt&&me.lock.id===G.tgt.id&&G.tgt.alive)fireMissile(me,G.tgt);else sfx('nolock')}
+function tryMissile(){const me=G.me;if(!me||!me.alive)return;if(me.msl>0&&me.lock.t>=LOCK_T&&G.tgt&&me.lock.id===G.tgt.id&&G.tgt.alive){noLockT=0;fireMissile(me,G.tgt)}else{sfx('nolock');if(touchUI||PAD.on)noLockT=G.time+1.6}}
 
 // =====================================================================
 //  Camera
@@ -2190,13 +2375,14 @@ function updateHud(dt){
     else if(avoidGround(me,me.h,me.p,.55).hit&&me.fwd.y<.15)w.push(['PULL UP',0]);
     if(me.outT>0)w.push(['TURN BACK '+Math.ceil(8-me.outT),0]);
     if(me.jam)w.push(['Guns overheated',1]);
+    if(G.time<noLockT)w.push([me.msl>0?'No lock yet: aim at an enemy':'No missiles left',1]);
     if(me.pos.y>CEIL)w.push(['Thin air: the engine is fading',1]);
     if(G.paused)w.push(['Autopilot',1]);
   }else if(me&&!me.out&&G.phase==='play'&&rs&&now>=rs.t0)w.push(['Back in the air in '+Math.max(1,Math.ceil(me.respT)),1]);
   else if(me&&me.out&&G.phase==='play')w.push(['Watching: you fly in the next match',1]);
   const key=w.map(q=>q[0]).join('|');const we=$('warn');
   if(we.dataset.k!==key){we.dataset.k=key;we.textContent='';for(const q of w){const d=document.createElement('div');d.textContent=TX(q[0]);if(q[1])d.className='soft';we.appendChild(d)}}
-  if($('board').hidden===!!G.board)$('board').hidden=!G.board;if(G.board)$('boardT').innerHTML=tableHTML();
+  if($('board').hidden===!!G.board){$('board').hidden=!G.board;$('hud').classList.toggle('scores',!!G.board)}if(G.board)$('boardT').innerHTML=tableHTML();
   drawRadar();
   if(G.phase==='end'&&G.online)endButtons();
 }
@@ -2309,6 +2495,8 @@ function renderLobby(){
   segs.forEach(f=>f());
 }
 function lobbyCfg(){return isHost()||!G.rs?onlineCfg:G.rs}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!G.online&&G.mode!=='menu')openPause()});
 function openPause(){
   if(G.phase!=='play'||G.paused)return;G.paused=true;showHint();keys.clear();touch.fire=touch.boost=false;
   if(document.pointerLockElement)try{document.exitPointerLock()}catch(e){}
@@ -2318,7 +2506,7 @@ function openPause(){
 }
 function closePause(){
   if(!G.paused)return;G.paused=false;$('pause').hidden=true;last=performance.now();
-  if(!touchUI&&G.phase==='play'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  if(!touchUI&&!PAD.on&&G.phase==='play'){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 }
 function togglePause(){if(G.paused)closePause();else openPause()}
 function leaveGame(){if(G.online)Net.leave();G.paused=false;setMsg('');showMenu()}
@@ -2420,7 +2608,9 @@ function simStep(dt,t){
 }
 function frame(t){
   requestAnimationFrame(frame);
+  PAD.poll();   // before the step, so a press counts in this very frame
   const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  const w=Date.now();if(G.paused&&!G.online&&wallT)soloOff+=w-wallT;wallT=w;
   G.noRender=document.hidden;if(document.hidden)return;
   const sim=!(G.paused&&!G.online);
   if(sim)simStep(dt,t);
@@ -2452,7 +2642,7 @@ kitSync();if(CAPTAINS)CAPTAINS.onChange(kitSync);
 setSky(0);showMenu();requestAnimationFrame(frame);
 addEventListener('pagehide',()=>{if(G.online)Net.leave()});
 // A hook for automated tests only (browsers driven by a test tool say so with navigator.webdriver).
-if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,AIR,LAND,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP};
+if(navigator.webdriver)window.__skd={get KIT(){return KIT},kitOn,kitLoad,ff(s){for(let i=0;i<s*30;i++)simStep(1/30,performance.now())},G,Net,FX,PICKS,KB,AIR,LAND,camera,spawn,kill,emit,hostStart,hostTick,groundH,keys,touch,standings,fireMissile,dropFlare,setSky,onlineCfg,solo,DIFF,mkEnt,endMatch,rateMatch,startSolo,renderer,scene,simStep,updateHud,drawEnts,updateCamera,frame,PLANE_GEO,CP,SB,mkAI,botThink,pickTarget};
 })();
 </script>
 </body>

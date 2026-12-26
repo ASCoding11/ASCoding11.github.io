@@ -20,7 +20,7 @@
   };
   let field = null;
   IW.missions.register({
-    id: 'thunderhead', num: 7, veteran: { aiAim: 0.95, aiTurn: 0.8, hitWing: 0.38, hitYou: 1.3 }, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
+    id: 'thunderhead', num: 7, regular: { aiAim: 0.6, aiTurn: 0.58, seek: 0.8, react: 0.4 }, veteran: { aiAim: 0.95, aiTurn: 0.8, hitWing: 0.38, hitYou: 1.3 }, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
     line: 'Four new jets are coming in under the storm, unarmed. Bring them home.',
     briefing: [
       'We have a jet of our own. Four Whistlers are being flown in to Kestrel Field this afternoon, straight off the supply ships: no guns fitted yet, and just enough fuel to arrive.',
@@ -51,11 +51,11 @@
       for (let i = 0; i < 4; i++) {
         if (M.killed.has('f' + i)) continue;
         const off = new V3().addScaledVector(side, SLOT[i][0]).addScaledVector(at0.dir, SLOT[i][2]); off.y = SLOT[i][1];
-        const j = U.spawnPlane({ kind: 'jet', role: 'ferry', team: 'blue', pos: at0.pos.clone().add(off), dir: at0.dir, speed: SPEED, cruise: SPEED, route: ROUTE.slice(at0.i).map(w => w.clone().add(off)), tag: 'ferry', uid: 'f' + i, name: NAMES[i], hpK: 2.2, tough: 0.22 });
+        const j = U.spawnPlane({ kind: 'jet', role: 'ferry', team: 'blue', pos: at0.pos.clone().add(off), dir: at0.dir, speed: SPEED, cruise: SPEED, route: ROUTE.slice(at0.i).map(w => w.clone().add(off)), tag: 'ferry', uid: 'f' + i, name: NAMES[i], hpK: 2.2, tough: M.diff > 1 ? 0.22 : 0.16 });
         j.landOn = field; j.landX = [0, 9, -9, 0][i]; j.parkAt = [72, -150 + i * 34];
         jets.push(j);
       }
-      M.ward(jets, 'Ferry flight');
+      M.ward(jets, 'Ferry flight', 'Two must land');
       const flying = () => jets.filter(j => j.alive && !j.falling && !j.arrived), landed = () => jets.filter(j => j.arrived).length, lost = () => 4 - jets.filter(j => j.alive && !j.falling).length;
       const lead = () => flying()[0] || null;
       const bandits = (n, off, o) => { const l = lead(); if (!l) return; M.bandits(Object.assign({ n, pos: l.pos.clone().add(off), toward: l.pos, tag: 'bandit', hunt: 'ferry' }, o || {})); };
@@ -64,11 +64,14 @@
       if (cp === 0) M.airStart(at0.pos.clone().add(new V3(2300, 40, 2500)), new V3(-0.66, 0, -0.75).normalize(), 125);
       else M.airStart(at0.pos.clone().addScaledVector(side, -150).addScaledVector(at0.dir, -260).add(new V3(0, 50, 0)), at0.dir, 122);
       M.wingmen(2);
+      for (const j of jets) M.when(() => !j.alive || j.falling, () => {      // (each one lost is told, with what that leaves)
+        if (j.arrived || M.finished || M.failed) return; const n = lost(); IW.hud.toast(IW.t(n > 2 ? '{name} is lost.' : n === 2 ? '{name} is lost. Both the others must land.' : '{name} is lost. Two of the other three must land.', { name: IW.t(j.name) }), 4);
+      });
       M.obj('meet', 'Meet the ferry flight', { marker: () => flying() });
+      M.when(() => lost() > 2, () => M.fail('Three of the four jets are lost. Two had to land.'));      // (also before you have met them)
       const escort = () => {
         M.done('meet');
         M.obj('escort', 'Bring the jets in to Kestrel Field', { count: () => landed() ? landed() + ' landed, ' + flying().length + ' flying' : flying().length + '/4 flying', marker: () => flying() });
-        M.when(() => lost() > 2, () => M.fail('Too few of the jets got through.'));
         M.when(() => flying().length === 0 && landed() >= 2, () => {
           M.done('escort'); M.say('Kestrel Field', landed() === 4 ? 'All four Whistlers are on the ground. Beautiful work. Bring yourself in.' : landed() + ' Whistlers are on the ground. Bring yourself in, Kestrel.');
           M.obj('land', 'Land at Kestrel Field', { marker: () => field.toWorld(0, RW.y + 30, -RW.len / 2 + 200) });
@@ -80,6 +83,8 @@
         M.say('Kestrel Field', 'Kestrel flight, the ferry flight is south-east of you, low, four aircraft. Go and get them.');
         M.when(() => flying().some(j => j.pos.distanceTo(P.pos) < 900), () => { escort(); M.say('Ferry One', 'Kestrel, are we glad to see you. No guns, and the fuel is what you would expect. We go straight in.'); });
       }
+      // out of reach of them, chasing somebody: the screen says so until you are back
+      let lone = 0; const watch = () => { const l = flying(), d = Math.min(...l.map(j => j.pos.distanceTo(P.pos))); lone = l.length && M.isDone('meet') && P.state === 'fly' && d > 2600 ? lone + 0.5 : 0; M.alert = lone > 2 ? 'BACK TO THE JETS' : null; if (l.length) M.after(0.5, watch); else M.alert = null; }; watch();
       M.behind('The jets are far ahead of us, and one of the fighters is coming back for you!');
       at(11, () => { M.say('Hale', 'Bandits, dead ahead, coming down through the rain!'); bandits(M.diff > 1 ? 3 : 2, new V3(3000, 250, 5200)); });
       at(CPS[1], () => M.checkpoint(1));
@@ -91,6 +96,7 @@
         bandits(2, new V3(3600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(1 + M.diff, l ? l.dir.clone().multiplyScalar(3600).setY(200) : new V3(600, 200, 3600));
       });
       at(128, () => { M.say('Kestrel Field', M.diff > 1 ? 'Fighters over our runway, waiting for the jets! Clear them off before they come in.' : 'A fighter over our runway, waiting for the jets! Clear him off before they come in.'); M.bandits({ n: M.diff > 1 ? 2 : 1, pos: LB(300, -900, 700), toward: LB(0, -6000, 0), tag: 'bandit', hunt: 'ferry', skill: 0.9 }); });
+      if (M.diff === 1) at(154, () => { M.say('Kestrel Field', 'One more of them, over the runway! Clear him off as well, the jets are less than a minute out.'); M.bandits({ n: 1, pos: LB(-300, -900, 700), toward: LB(0, -6000, 0), tag: 'bandit', hunt: 'ferry', skill: 0.9 }); });      // (on Veteran both came at 128)
       at(182, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
     }
   });

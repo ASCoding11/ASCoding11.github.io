@@ -35,6 +35,9 @@ Bob Dylan
 Ella Fitzgerald
 Louis Armstrong
 --- 30
+Kate Bush
+Madness
+Cilla Black
 
 [gem]
 Little Richard
@@ -43,3 +46,15 @@ Roy Orbison
 Patsy Cline
 The Supremes
 Fats Domino
+
+[drop]
+laurie anderson
+skrewdriver
+
+[add]
+Showaddywaddy
+Cilla Black|Cilla
+Val Doonican
+Madness
+Kate Bush
+Ozzy Osbourne|Ozzy

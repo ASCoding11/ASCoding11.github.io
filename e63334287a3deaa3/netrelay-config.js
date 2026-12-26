@@ -10,13 +10,20 @@
  */
 NetRelay.config({ url: 'wss://us-ewr-5c9eb0da.colyseus.cloud' });
 
+// "Show ping in games" (ping.js): only for players who switched it on, and only on a game's page.
+try {
+  if (NetRelay.enabled && !window.PingCheck && localStorage.getItem('ping:v1') === '1' && !document.querySelector('[data-ping]')) {
+    var pingJs = document.createElement('script'); pingJs.src = '/e63334287a3deaa3/ping.js'; document.head.appendChild(pingJs);
+  }
+} catch (e) {}
+
 (function () {
   // The real-time games, by room prefix.
   var RELAY_PREFIXES = {
     cl: 'Slither Snake', pa: 'Patch Attack', ss: 'Slipstream', bb: 'Boostball', kw: 'Kartwheel', sc: 'Shell Crackers', br: 'Backrooms 1v1',
     dz: 'Battle Royale', bs: 'Blockstorm', vq: 'Sky Duel', hm: 'Hail Mary', up: 'Updraft', tw: 'Spire',
     ko: 'Tumble Trials', sr: 'Turbo Trail', er: 'Escapade', cf: 'Chromaflage', hp: 'Hush Pools', qg: 'Putt Putt',
-    gd: 'Lokop', lh: 'Tower Defense', bf: 'Bed Battles', mo: 'WWII: Frontline', rs: 'Rimshot', gr: 'Curb Club', df: 'Slide Squad', wp: 'Wet Paint', fp: 'Full Paddock'
+    gd: 'Lokop', lh: 'Tower Defense', bf: 'Bed Battles', mo: 'WWII: Frontline', rs: 'Rimshot', gr: 'Curb Club', df: 'Slide Squad', wp: 'Wet Paint', fp: 'Full Paddock', ku: 'Keyed Up'
   };
   // Rumble Karts' rooms have no prefix (rooms/lobby-2, rooms/maple42).
   var RELAY_RUMBLE_KARTS = true;

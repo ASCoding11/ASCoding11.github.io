@@ -117,6 +117,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .now .t{font-family:var(--f-stencil);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:.08em;line-height:1;text-transform:uppercase;color:var(--ink)}
 .now .l{font-size:16px;color:var(--ink-dim);max-width:400px}
 .pips{display:flex;gap:9px;margin-top:8px}
+.rank{font-size:15px;color:var(--ink-dim);margin-top:5px}.rank b{color:var(--ink);font-weight:700;letter-spacing:.04em;margin-right:6px}.rank.new{color:var(--brass)}
 .pips i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.28)}
 .pips i.done{background:var(--ink);border-color:var(--ink)}
 .pips i.gold{background:#d8ac4e;border-color:#e7c56a}.pips i.silver{background:#b8bec4;border-color:#d6dade}.pips i.bronze{background:#a8642e;border-color:#c98a56}
@@ -220,11 +221,12 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .day{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px}.day span{font-size:12px;color:var(--ink-dim)}.day b{font-size:17px;line-height:1}.day i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.3)}
 .day:not(:disabled):hover,.days .ar:not(:disabled):hover{border-color:var(--brass)}.day:disabled,.days .ar:disabled{opacity:.3;cursor:default}.day.sel{border-color:var(--brass);background:rgba(216,172,78,.14)}
 .day.done i{background:var(--ink);border-color:var(--ink)}.day.gold i{background:#d8ac4e;border-color:#e7c56a}.day.silver i{background:#b8bec4;border-color:#d6dade}.day.bronze i{background:#a8642e;border-color:#c98a56}.day.lost i{background:linear-gradient(90deg,var(--ink-dim) 50%,transparent 50%)}
-@media (max-width:560px){.days .dr{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:48px}}
+@media (max-width:700px){.days .dr{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:48px}}
 .brief .facts{font-weight:700;letter-spacing:.02em}.brief .twist{border-top:1px solid rgba(38,35,26,.3);padding-top:10px}.brief .twist b{color:#8f2b1d}
 .say{font-size:19px;font-weight:600;margin:0 0 12px}.side{display:none;margin:0 0 10px;font-size:15px;color:var(--brass)}@media (orientation:portrait){body.touch .side{display:block}}
 /* there is more under the edge of a panel's middle (js/menus.js, see) */
-.panel.fx>.below{position:relative;z-index:1;align-self:center;height:28px;margin:-44px 0 16px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
+.panel.fx>.below{position:relative;z-index:1;align-self:center;height:26px;margin:-9px 0 9px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
+body.touch .panel.fx>.below{height:38px;margin:-13px 0 5px}body.touch .days .ar{width:42px}
 body.touch .foot a{padding:12px 0;margin:-6px 0}body.touch .set input[type=checkbox]{width:32px;height:32px}body.touch .set input[type=range]{min-height:36px}
 
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
@@ -238,13 +240,21 @@ body.touch .foot a{padding:12px 0;margin:-6px 0}body.touch .set input[type=check
 #cSlug{position:absolute;left:calc(clamp(14px,4vw,56px) + env(safe-area-inset-left,0px));top:calc(var(--cb) + 18px);border-left:3px solid var(--brass);padding-left:12px;font-weight:500;font-size:clamp(14px,1.4vw,17px);letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.6);opacity:0}
 #cSlug.on{animation:cslug 7s ease forwards}
 @keyframes cslug{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}84%{opacity:1}100%{opacity:0}}
-#cCap{position:absolute;left:50%;bottom:calc(var(--cb) + 16px);transform:translate(-50%,6px);width:max-content;max-width:min(780px,86vw);padding:8px 16px 9px;background:rgba(8,12,16,.72);text-align:center;opacity:0;transition:opacity .35s ease,transform .35s ease;font-family:var(--f-type);font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:#f1ecdc}
+#cCap{position:absolute;left:50%;bottom:calc(var(--cb) + 16px);transform:translate(-50%,6px);width:max-content;max-width:min(780px,86vw);padding:8px 16px 9px;background:rgba(8,12,16,.72);text-align:center;text-wrap:balance;opacity:0;transition:opacity .35s ease,transform .35s ease;font-family:var(--f-type);font-size:clamp(16px,1.75vw,21px);line-height:1.35;color:#f1ecdc}
 #cCap.on{opacity:1;transform:translate(-50%,0)}
 #cCap b{font:600 13px var(--f-ui);letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #cSkip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:max(calc(6px + env(safe-area-inset-bottom,0px)),calc(var(--cb) / 2 - 24px));min-height:48px;padding:0 14px;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;color:var(--ink-dim);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
-#cSkip:hover,#cSkip.arm{color:var(--brass)}
+#cSkip:hover{color:var(--brass)}
 #cSkip kbd{font:600 11px var(--f-ui);letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}
 body.touch #cSkip kbd{display:none}
+/* a skipped film: the chart's heading and two lines, on the dark */
+#cSlide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:var(--cb) max(6vw,env(safe-area-inset-right,0px)) var(--cb) max(6vw,env(safe-area-inset-left,0px));background:#070b0f;text-align:center}
+#cSlide.on{display:flex;animation:cslide .22s ease both}@keyframes cslide{from{opacity:0}}
+#cSlide small{font:600 14px/1.2 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+#cSlide b{margin:12px 0 22px;font:800 clamp(34px,7.4vh,68px)/1.02 var(--f-stencil);letter-spacing:.02em;text-transform:uppercase;color:#c9b993}
+#cSlide p{margin:0 0 10px;max-width:min(720px,88vw);text-wrap:balance;font-family:var(--f-type);font-size:clamp(17px,2.5vh,24px);line-height:1.4;color:#f1ecdc}#cSlide p+p{color:rgba(241,236,220,.78)}
+#cSlide i{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--brass);transform-origin:0 50%}#cSlide.on i{animation:cslideT var(--s,8s) linear both}@keyframes cslideT{to{transform:scaleX(0)}}
+@media (max-height:460px){#cSlide b{margin:6px 0 10px;font-size:30px}#cSlide p{font-size:15px;margin-bottom:6px}}
 @media (max-height:460px){#cine{--cb:9vh}#cCap{padding:5px 12px 6px;font-size:15px}#cSlug{top:calc(var(--cb) + 10px)}}
 /* with Scramble open the menu has one item more: two columns wherever six rows would not fit */
 @media (min-width:700px) and (min-height:721px) and (max-height:940px){#title .menu:is(.six,.more){display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}}
@@ -259,10 +269,11 @@ body.touch #cSkip kbd{display:none}
 /* a short screen (a phone held sideways): the title in less height, panels with less padding */
 @media (max-height:460px){
   .screen{padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
-  #title .col{gap:10px;width:min(480px,100%)}
+  #title .col{gap:7px;width:min(480px,100%)}
   #title .logo{font-size:clamp(40px,8vw,62px);white-space:nowrap}
   #title .tag,.now .l{display:none}
   .now .t{font-size:24px}
+  .rank{font-size:13px;line-height:1.2;margin-top:3px}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
   #title .mi{font-size:19px;padding:7px 12px}
   #title .menu:is(.six.more,:not(.six,.more)) .mi.pri{grid-column:1/-1}
@@ -287,8 +298,9 @@ body.touch #cSkip kbd{display:none}
   #title .logo{font-size:38px}
   #title .mi{font-size:17px;padding:6px 10px}#title .mi small{font-size:13px}
   .now .t{font-size:20px}
+  .panel.fx>.scroll{min-height:58px}#results .panel #lkNote{margin-bottom:8px}#results .big-medal{margin:0 0 6px}      /* (the first win: the medal, the Locker's line, More below and the buttons, all in 320 px) */
 }
-#err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
+#err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}#err .again{display:block;min-height:44px;margin-top:6px;padding:0 22px;background:#ffd9cf;color:#3a0f0a;border:0;font-weight:700}#pResume:disabled{opacity:.4}
 
 /* ---------------- Touch ---------------- */
 #touch{position:absolute;inset:0;pointer-events:none;display:none}
@@ -300,14 +312,16 @@ body.touch.playing #touch{display:block}
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(228,224,210,.55)}
 #tThr{position:absolute;left:calc(190px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:46px;height:150px;border-radius:23px;border:2px solid rgba(228,224,210,.4);background:rgba(10,15,20,.3);pointer-events:auto;touch-action:none}
 #tThr i{position:absolute;left:4px;right:4px;bottom:4px;height:30%;border-radius:18px;background:rgba(216,172,78,.6)}
+:lang(es) :is(#tLand,#tGear,#tRkt){font-size:12px!important;letter-spacing:.02em!important}:lang(es) #tBomb{font-size:11px!important;letter-spacing:0!important}   /* (BOMBA and PISTA stuck out of their circles) */
 #tThr span{position:absolute;left:0;right:0;top:-20px;text-align:center;font:700 12px var(--f-ui);letter-spacing:.1em;text-shadow:0 0 3px #000,0 0 5px rgba(0,0,0,.8)}
 #tFire{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:96px;height:96px;font-size:17px}
 #tBomb{right:calc(136px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
+#tBomb,#tRkt{align-content:center;line-height:1.1}#tBomb::after,#tRkt::after{content:attr(data-n);font-size:17px;line-height:1}
 #tRkt{right:calc(40px + env(safe-area-inset-right,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
 #tGear{right:calc(126px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tLand{right:calc(190px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tPause{right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:18px}
-body.touch #obj{max-width:min(300px,calc(28vw - 26px))}
+body.touch #obj{max-width:min(300px,calc(28vw - 26px - env(safe-area-inset-left,0px)))}   /* (the radio line is in the middle of the screen, whatever a notch takes from the side) */
 body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
 body.touch #toast{font-size:16px;letter-spacing:.12em}
@@ -407,6 +421,7 @@ if (!window.IW_LOCKED) {
     <canvas id="cChart" aria-hidden="true"></canvas><div id="cBlack"></div><i class="bar t"></i><i class="bar b"></i>
     <div id="cSlug" data-noi18n></div>
     <div id="cCap" data-noi18n><b id="cWho"></b><span id="cTx"></span></div>
+    <div id="cSlide" data-noi18n><small></small><b></b><p></p><p></p><i></i></div>
     <button id="cSkip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
   </div>
 
@@ -425,7 +440,7 @@ if (!window.IW_LOCKED) {
   <div id="title" class="screen dim" hidden>
     <div class="col">
       <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A WWII: Frontline story.</p></div>
-      <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div></div>
+      <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div><div class="rank" id="tRank" data-noi18n></div></div>
       <div class="menu" id="tMenu">
         <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>
         <button class="mi" id="mScramble" hidden>Scramble <small id="mScrambleTx"></small></button>
@@ -458,7 +473,7 @@ if (!window.IW_LOCKED) {
       <p class="side ot">Best played with the phone held sideways.</p>
       <div class="brief" id="bText"></div>
       <ul class="crit" id="bCrit"></ul></div>
-      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" data-go="campaign">Back</button></div>
+      <div class="row"><button class="btn cta" id="bGo">Launch</button><button class="btn" id="bCp" hidden>From checkpoint</button><button class="btn" id="bFilm" hidden>Watch the film</button><button class="btn ghost" id="bBack">Back</button></div>
     </div>
   </div>
 
@@ -548,7 +563,7 @@ if (!window.IW_LOCKED) {
   <div id="results" class="screen dimc" hidden>
     <div class="panel fx">
       <h2 id="rTitle">Mission complete</h2>
-      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div>
+      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div><div class="rank" id="rRank" data-noi18n></div></div>
         <div class="score"><span class="k">Score</span><b id="rScore"></b><span id="rBest"></span></div></div>
       <div class="scroll"><p class="say" id="rSay" data-noi18n hidden></p><p class="opened" id="rOpen" hidden></p><ul class="crit" id="rCrit"></ul>
       <div class="tally" id="rTally"></div>

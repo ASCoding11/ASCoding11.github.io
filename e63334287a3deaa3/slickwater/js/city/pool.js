@@ -44,7 +44,7 @@
   function canvas(n) { if (OFF) return new OffscreenCanvas(n, n); var c = document.createElement('canvas'); c.width = c.height = n; return c; }
   function picture(u) {
     u += '?v=' + VERSION; if (OFF) return fetch(P.base + DIR + u).then(function (q) { if (!q.ok) throw new Error(u); return q.blob(); }).then(function (b) { return createImageBitmap(b); });
-    return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(u)); }; im.src = DIR + u; });
+    return RP.picture(DIR + u);
   }
   var cv, cx, PN;
   function size(low, first) { var n = low || first ? 256 : 512; P.low = low; if (cx && n === PN) return; PN = P.size = n; cv = canvas(PN); cx = cv.getContext('2d', { willReadFrequently: true }); }
@@ -339,11 +339,17 @@
       q.forEach(function (i) { var w = o * N; for (j = 0; j < N; j++) A[w + j] = l[i * N + j]; var m = MODELS[A[w + 7]], r = m.rad * A[w + 4]; x0 = Math.min(x0, A[w] - r); x1 = Math.max(x1, A[w] + r); z0 = Math.min(z0, A[w + 2] - r); z1 = Math.max(z1, A[w + 2] + r); c.y0 = Math.min(c.y0, A[w + 1] - 0.5); c.y1 = Math.max(c.y1, A[w + 1] + (m.cy + m.rad) * A[w + 5]); c.max = Math.max(c.max, m.max * A[w + 4]); o++; });
       c.e = o; c.x = (x0 + x1) / 2; c.z = (z0 + z1) / 2; c.y = (c.y0 + c.y1) / 2; c.hx = (x1 - x0) / 2; c.hz = (z1 - z0) / 2; c.r = Math.sqrt(c.hx * c.hx + c.hz * c.hz + (c.y1 - c.y0) * (c.y1 - c.y0) / 4); s.cells.push(c);
     });
-    s.a = A; s.l = null; s.key = key; sets[key] = s; anew = true; wideStale = true; return s;
+    s.a = A; s.l = null; s.key = key; sets[key] = s; anew = every = true; wideStale = true; return s;
   };
-  P.drop = function (key) { if (sets[key]) { delete sets[key]; anew = true; } };
+  P.drop = function (key) { if (sets[key]) { delete sets[key]; anew = every = true; } };
+  // (every car that moves asks every step: a whole tile out of reach is passed over at once)
+  function reach(s) {
+    var q, i, C = s.cells, o = s.all = { C: C, n: C.length, x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }; for (i = 0; i < C.length; i++) { q = C[i]; o.x0 = Math.min(o.x0, q.x - q.hx - 0.01); o.x1 = Math.max(o.x1, q.x + q.hx + 0.01); o.z0 = Math.min(o.z0, q.z - q.hz - 0.01); o.z1 = Math.max(o.z1, q.z + q.hz + 0.01); } return o;
+  }
+  var every = true, list = [];   // (all sets in a row: going through an object by its names some hundred times a frame took longer than looking)
   P.near = function (x, z, r, fn) {
-    for (var k in sets) { var s = sets[k]; for (var c = 0; c < s.cells.length; c++) { var q = s.cells[c]; if (Math.abs(x - q.x) > q.hx + r || Math.abs(z - q.z) > q.hz + r) continue; for (var i = q.b; i < q.e; i++) { var dx = s.a[i * N] - x, dz = s.a[i * N + 2] - z; if (dx * dx + dz * dz <= r * r && fn(s, i, Math.sqrt(dx * dx + dz * dz)) === true) return; } } }
+    if (every) { every = false; list = []; for (var k in sets) list.push(sets[k]); }
+    for (var e = 0, all = list; e < all.length; e++) { var s = all[e], b = s.all; if (!b || b.C !== s.cells || b.n !== s.cells.length) b = reach(s); if (x + r < b.x0 || x - r > b.x1 || z + r < b.z0 || z - r > b.z1) continue; for (var c = 0; c < s.cells.length; c++) { var q = s.cells[c]; if (Math.abs(x - q.x) > q.hx + r || Math.abs(z - q.z) > q.hz + r) continue; for (var i = q.b; i < q.e; i++) { var dx = s.a[i * N] - x, dz = s.a[i * N + 2] - z; if (dx * dx + dz * dz <= r * r && fn(s, i, Math.sqrt(dx * dx + dz * dz)) === true) return; } } }
   };
 
   // ------------------------------------------------------------------ what is drawn
@@ -429,9 +435,12 @@
     if (!P.farPx) return; names.forEach(function (n, i) { P.models[P.id[n]].far = i; }); farTex(); farMake();
   };
   function farTex() {
-    var d = P.farPx, r = RP.R.renderer, was = [P.farU.tFC.value, P.farU.tFN.value]; P.farPx = null; P.farRows = d.h / d.cell;
+    var d = P.farPx, r = RP.R.renderer; P.farPx = null; P.farRows = d.h / d.cell;
     function tex(l) { var t = new T.DataTexture(l[0], d.w, d.h, T.RGBAFormat); t.mipmaps = l.map(function (a, i) { return { data: a, width: d.w >> i, height: d.h >> i }; }); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; r.initTexture(t); t.mipmaps = []; t.image = { data: null, width: d.w, height: d.h }; return t; }
-    P.farU.tFC.value = tex(d.c); P.farU.tFN.value = tex(d.n); was.forEach(function (t) { if (t) t.dispose(); });
+    function there(c, n) { var a = P.farU.tFC.value, b = P.farU.tFN.value; P.farU.tFC.value = c; P.farU.tFN.value = n; if (a) { a.dispose(); b.dispose(); } }
+    // (the full ones packed where the card can read it, 5 MB instead of 20; until then the small ones stay)
+    var pack = d.cell === CELL && RP.Squeeze && RP.Squeeze.can(); if (!pack || !P.farU.tFC.value) there(tex(d.c), tex(d.n)); if (!pack) return;
+    Promise.all([RP.Squeeze.sizes(d.c, d.w, d.h, 'd'), RP.Squeeze.sizes(d.n, d.w, d.h, 'd')]).then(function (t) { r.initTexture(t[0]); r.initTexture(t[1]); there(t[0], t[1]); }, function (e) { console.warn('far trees stay as they are: ' + (e.message || e)); });
   }
   function farMake() {
     var g = new T.InstancedBufferGeometry(), low = P.low; g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0;

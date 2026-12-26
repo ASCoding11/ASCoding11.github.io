@@ -45,3 +45,12 @@ pink peppercorn
 golden beet
 redfish
 blue corn chips
+
+[drop]
+grey mould
+
+[add]
+Silverskin onions|silverskin onion
+Violet creams|violet cream
+Spring greens
+Silverside

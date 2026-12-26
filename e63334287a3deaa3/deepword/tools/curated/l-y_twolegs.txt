@@ -42,3 +42,8 @@ Jerboa
 Gibbon
 Frilled lizard
 Kiwi
+
+[add]
+Gerbil
+Hamster
+Frilled lizard|frill necked lizard

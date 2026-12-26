@@ -13,7 +13,7 @@
  *   actor.reach(point, w)      the right hand goes to a point of the world, w 0..1 of the way (each frame; null: no more): a chess piece, a cup
  *   actor.startle(from, k, wait)   a flinch, on the move or not, turned away from `from` ({x, z}, or nothing), as strong as k (0 to 1), after `wait` seconds; then a
  *                              frightened face for a while. Those near a shot, a blast or a crash do it by themselves (K.fright)
- *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot), 'stroller' (pushed, for walking only); null: nothing. Stays while
+ *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot), 'stroller' (pushed, for walking only), 'cake' (four tiers, on both hands); null: nothing. Stays while
  *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
  *   actor.role                 'mara', 'jonah', 'guard', 'patrol', 'robber', 'office', 'tourist', 'old', 'young' or null: their own way of standing, walking,
  *                              running, jumping and hitting, worked out from who they are (K.roleOf). Written down in tools/people/roles.txt
@@ -153,9 +153,17 @@
       var L = [tint(at(g, 0, -0.27, 0), hex), tint(at(new T.BoxGeometry(0.014, 0.008, 0.44), 0, -0.135, 0), '#0d0d0f')]; [-1, 1].forEach(function (s) { L.push(tint(tube([[s * 0.15, -0.28, 0.1], [s * 0.11, -0.13, 0.095], [s * 0.006, 0, 0.03], [s * 0.006, 0, -0.03], [s * 0.11, -0.13, -0.095], [s * 0.15, -0.28, -0.1]], 0.009, 16), '#0d0d0f')); }); return join(L);
     }
   };
+  // the wedding cake of js/story/m03.js, four tiers on a silver board: the board's middle is the origin (js/sets/wedding.js has the one that stands on the table)
+  MAKE.cake = function (hex) {
+    var L = [tint(at(new T.CylinderGeometry(0.36, 0.36, 0.014, 24), 0, 0.007, 0), '#9ea3a8')], y = 0.014; [0.3, 0.235, 0.17, 0.11].forEach(function (R, i) {
+      L.push(tint(at(new T.CylinderGeometry(R - 0.008, R, 0.14, 26), 0, y + 0.07, 0), hex)); for (var j = 0, n = 16 - i * 3; j < n; j++) { var a = j / n * Math.PI * 2; L.push(tint(at(new T.IcosahedronGeometry(0.016, 0), Math.sin(a) * R, y + 0.012, Math.cos(a) * R), i % 2 ? '#c98a90' : '#b08d3e')); }
+      for (j = 0; j < 3; j++) L.push(tint(at(new T.IcosahedronGeometry(0.03 - j * 0.004, 1), Math.sin(i * 1.9 + j * 0.28) * (R - 0.03), y + 0.155, Math.cos(i * 1.9 + j * 0.28) * (R - 0.03)), j ? '#c98a90' : '#e6dccb')); y += 0.14;
+    }); L.push(tint(at(new T.BoxGeometry(0.025, 0.08, 0.02), -0.018, y + 0.04, 0), '#141416')); L.push(tint(at(new T.ConeGeometry(0.026, 0.08, 7), 0.02, y + 0.04, 0), '#f1ede6')); return join(L);
+  };
   var HOLD = {   // side: which hand; c: the clip the arm is taken from; up: how far it keeps upright by itself rather than going with the hand; swing: hangs
     umbrella: { side: 'l', c: 'umbrella', up: 0.82, colors: ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'] }, coffee: { side: 'r', c: 'cup', up: 0.7, colors: ['#8a5a34', '#2f5a45', '#3a3a42'] },
-    bag: { side: 'l', c: 'bag', swing: 1, colors: ['#a98558', '#e6e2da', '#2a2c33'] }, 'case': { side: 'l', c: 'bag', swing: 0.5, colors: ['#2b1b12', '#17171a', '#4a2d1b'] }, duffel: { side: 'l', c: 'bag', swing: 0.7, colors: ['#23262b', '#2c3324'] }, stroller: { side: 'l', c: 'umbrella', two: 'cup', colors: ['#2b3140', '#3a3d42', '#5a2a2e', '#2f4a44', '#8a7a62'] }
+    bag: { side: 'l', c: 'bag', swing: 1, colors: ['#a98558', '#e6e2da', '#2a2c33'] }, 'case': { side: 'l', c: 'bag', swing: 0.5, colors: ['#2b1b12', '#17171a', '#4a2d1b'] }, duffel: { side: 'l', c: 'bag', swing: 0.7, colors: ['#23262b', '#2c3324'] }, stroller: { side: 'l', c: 'umbrella', two: 'cup', colors: ['#2b3140', '#3a3d42', '#5a2a2e', '#2f4a44', '#8a7a62'] },
+    cake: { side: 'l', c: 'umbrella', two: 'cup', under: [0.21, 0.98, 0.4, 0.48], colors: ['#e9e2d4'] }   // under: carried from below, the hands so far out, up and ahead, and how far ahead its middle is
   };
   var GEO = {}, mat = null, MASK = {}, GRIP = {};
   function geo(what, hex) { var k = what + hex; return GEO[k] || (GEO[k] = MAKE[what](hex)); }
@@ -184,7 +192,7 @@
     if (!a.isPlayer && dt > 0) {
       var yw = a.root.rotation.y, v = a.st.speed || 0, L = a._last || (a._last = { y: yw, v: v, t: 0, a: 0 }), sm = 1 - Math.exp(-dt * 7);
       if (a._snap || a._fresh > 0) { L.t = L.a = 0; } else { L.t += (M.clamp(M.wrap(yw - L.y) / dt, -4, 4) - L.t) * sm; L.a += (M.clamp((v - L.v) / dt, -9, 9) - L.a) * sm; }
-      L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a;
+      L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a; a.st.want = L.a > 0.5 ? a.st.goal || 0 : 0;   // (goal: how fast they mean to go, from whoever drives them)
     }
     step(a, dt); var c = a._carry, k;
     if (a._speak > 0) a._speak -= dt; if (a._speak > 0 || a._spW > 0) { a._spW = M.approach(a._spW || 0, a._speak > 0 && !a.dead ? 1 : 0, 2.5, dt); a._spT = (a._spT || Math.random() * 6) + dt; }
@@ -192,7 +200,7 @@
     if (F) { F.t += dt; if (a.dead || a.rag || F.t > F.long) a._flinch = null; else if (F.t >= 0 && !F.on) { F.on = true; if (a._mass) a._mass.dv += 1.5 * F.k; a._fear = 6; if (a.mood) a.mood('afraid'); } }
     k = !a.dead && !a.rag && (a._act && a._act.name === 'handsUp' && !a._act.over || a._idleAsk === 'handsUp'); a._huw = a._snap ? k ? 1 : 0 : M.approach(a._huw || 0, k ? 1 : 0, 3, dt); if (a._huw > 0) { a._hut = (a._hut || Math.random() * 20) + dt; if (!a._hup) a._hup = manner(); }
     if (a._fear > 0 && (a._fear -= dt) <= 0 && a.mood) a.mood('calm');
-    if (c) { k = c.next || a.dead || a._act && a._act.def.busy || c.def.swing && a._act && a._act.name === 'sit' && !a._act.over || a._MF > 0.5 || a.held && (c.def.side === 'l' ? !a.held.userData.oneHand : true) ? 0 : 1; c.w = a._snap ? k : M.approach(c.w, k, 4, dt); c.t += dt; c.sip -= dt; if (c.sip < -5.8) c.sip = 10 + Math.random() * 18; if (c.next && c.w <= 0.02) a.carry(c.next[0], c.next[1], true); }
+    if (c) { k = c.next || a.dead || a._act && a._act.def.busy || c.def.swing && a._act && a._act.name === 'sit' && !a._act.over || a._MF > 0.5 || a.held && (c.def.side === 'l' && !c.def.two ? !a.held.userData.oneHand : true) ? 0 : 1; c.w = a._snap ? k : M.approach(c.w, k, 4, dt); c.t += dt; c.sip -= dt; if (c.sip < -5.8) c.sip = 10 + Math.random() * 18; if (c.next && c.w <= 0.02) a.carry(c.next[0], c.next[1], true); }
   };
   K.pose = function (a, P, T1) {
     var c = a._carry; if (a._fromW > 0) A.mix(P, a._from, M.smooth(a._fromW)); if (!MASK.l && A.NB) masks();
@@ -218,10 +226,13 @@
   // both hands on the bar of what they push: each turned until it lies across the bar, palm down, then brought there
   var _h = new T.Vector3(), _k = new T.Vector3(), _r = new T.Quaternion(), _w = new T.Quaternion();
   function push(a, c) {
-    var m = c.mesh, B = a.bones; m.position.set(0, 0, 0.4); m.quaternion.identity(); m.updateMatrixWorld(true); if (a.lodLevel > 1) return;
+    var m = c.mesh, B = a.bones, U = c.def.under, up = U ? U[1] * (1 - 0.34 * (a._cw || 0)) : 1; m.position.set(0, U ? up + 0.02 : 0, U ? U[3] : 0.4); m.quaternion.identity(); m.updateMatrixWorld(true); if (a.lodLevel > 1) return;
     ['l', 'r'].forEach(function (s) {
-      var g = grip(a, s), k = s === 'l' ? 1 : -1, H = B['hand_' + s]; _h.set(k * 0.15, 1.0, 0.4); a.root.localToWorld(_h); _x.set(-k, 0, 0).applyQuaternion(a.root.quaternion);
-      H.getWorldQuaternion(_q); _r.setFromUnitVectors(_k.copy(g.kn).applyQuaternion(_q).normalize(), _x); _w.copy(_r).multiply(_q);
+      var g = grip(a, s), k = s === 'l' ? 1 : -1, H = B['hand_' + s]; _h.set(k * (U ? U[0] : 0.15), up, U ? U[2] : 0.4); a.root.localToWorld(_h); _x.set(-k, 0, 0).applyQuaternion(a.root.quaternion);
+      H.getWorldQuaternion(_q);
+      if (U) {   // palms up, the fingers forward and a little in
+        _k.copy(g.palm).normalize(); _u.crossVectors(_k, g.fd).normalize(); _f.crossVectors(_u, _k); _w.setFromRotationMatrix(_m.makeBasis(_u, _k, _f)).invert(); _f.set(-k * 0.35, 0, 1).normalize(); _u.crossVectors(UP, _f); _r.setFromRotationMatrix(_m.makeBasis(_u, UP, _f)); _w.premultiply(_r).premultiply(a.root.quaternion);
+      } else { _r.setFromUnitVectors(_k.copy(g.kn).applyQuaternion(_q).normalize(), _x); _w.copy(_r).multiply(_q); }
       _p.copy(_h).addScaledVector(_f.copy(g.fd).applyQuaternion(_w), -g.len * 0.98).addScaledVector(_f.copy(g.palm).applyQuaternion(_w), -0.03); _u.set(k * 0.6, -0.8, -0.3).applyQuaternion(a.root.quaternion);
       C.twoBone(B['upperarm_' + s], B['lowerarm_' + s], H, _p, 1, _u); H.parent.getWorldQuaternion(_q); H.quaternion.copy(_q.invert().multiply(_w)); H.updateMatrixWorld(true);
     });

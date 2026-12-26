@@ -51,3 +51,7 @@ Idris
 Nadia
 Tariq
 Mahmoud
+
+[add]
+Asif
+Amir|ameer

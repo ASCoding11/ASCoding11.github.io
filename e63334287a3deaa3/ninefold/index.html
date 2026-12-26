@@ -7,6 +7,7 @@
 <script src="/e63334287a3deaa3/ninefold/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Sudoku</title>
+<meta name="description" content="Sudoku: Three new puzzles every day, easy, medium and hard, plus unlimited extra ones. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ninefold/">
 <meta name="referrer" content="no-referrer">
@@ -248,6 +249,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 }
 @media (min-aspect-ratio:6/5) and (max-height:540px){
   :root{--top:calc(46px + env(safe-area-inset-top,0px));--gap:6px;--toolh:34px;--padh:max(34px,calc((100vh - var(--top) - 150px) / 3))}
+  /* a phone's 100vh counts the space under its address bar, which pushed the last row of keys off the screen */
+  @supports (height:100dvh){:root{--padh:max(34px,calc((100dvh - var(--top) - 150px) / 3))}}
   #top h1{font-size:19px}.ico{width:33px;height:33px}.back{height:31px}
   #game{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   #head{gap:5px}.seg button{padding:5px 10px;font-size:13px}.clock{height:28px;font-size:14px}.meta{font-size:13px}
@@ -280,6 +283,16 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #hintBox p.sub{padding-left:14px;font-size:13.5px}
 #hintBox b{color:var(--ink);font-weight:600}
 #hintBox .row{position:sticky;bottom:-10px;display:flex;justify-content:flex-end;margin:4px -16px -10px;padding:8px 16px 10px;background:linear-gradient(to bottom,transparent,var(--panel) 35%)}
+/* phones held upright: Got it beside the heading, so the reason has the whole card to itself */
+@media (max-aspect-ratio:6/5) and (pointer:coarse){
+  #hintBox{padding:7px 12px 6px;display:flex;flex-direction:column}
+  #hintBox[hidden]{display:none}
+  #hintBox h3{min-height:30px;margin:0 88px 4px 0}
+  #hintBox p{margin-bottom:5px}
+  #hintBox .row{order:-1;top:0;bottom:auto;z-index:1;height:0;margin:0;padding:0;align-items:flex-start;background:none}
+  #hintBox .cta{flex:none;height:32px;padding:0 14px;font-size:14px;box-shadow:0 0 0 4px var(--panel)}
+}
+@media (max-aspect-ratio:6/5) and (max-height:600px) and (pointer:coarse){#hintBox{top:2px}}
 .end{position:relative;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:none;animation:rise .5s var(--ease) both}
 @keyframes rise{0%{opacity:0;transform:translateY(10px)}}
 .end .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -314,6 +327,14 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
   .facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.facts::-webkit-scrollbar{display:none}
   .end .row button:nth-of-type(3),.end .next{display:none}
 }
+@media (max-aspect-ratio:6/5) and (max-height:600px) and (pointer:coarse){.facts{gap:4px}.facts span{padding:4px 6px;font-size:11.5px}}
+/* the finish card on a phone on its side: no taller than the board; on the smallest it has two buttons too */
+@media (min-aspect-ratio:6/5) and (max-height:540px) and (pointer:coarse){
+  .end{padding:10px 12px;gap:7px}.end .tick{width:26px;height:26px}.end .tick svg.i{width:15px;height:15px}
+  .end h2{font-size:20px}.facts{gap:4px}.facts span{padding:5px 8px;font-size:12px}
+  .end .row{gap:6px}.end .cta,.end .ghost{height:36px;padding:0 11px;font-size:13.5px}
+}
+@media (min-aspect-ratio:6/5) and (max-height:320px) and (pointer:coarse){.end .row button:nth-of-type(3){display:none}}
 /* ---------- windows: how to play, statistics, settings ---------- */
 .modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .2s ease both}
 @keyframes fade{0%{opacity:0}}
@@ -343,6 +364,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;margin:0 1px;border:1px 
 .lvt th:first-child,.lvt td:first-child{text-align:left}
 .lvt td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);color:var(--ink-2)}
 .lvt td b{color:var(--ink)}
+@media (max-width:380px){.lvt th{letter-spacing:.02em;padding:4px 3px}.lvt td{padding:8px 3px}}
 .cd{font:700 24px var(--f-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .foot{margin:16px 0 0;font:400 12.5px/1.5 var(--f-u);color:var(--ink-3)}
 .foot a{color:var(--ink-3)}
@@ -454,19 +476,26 @@ function countdown() {
 // days[k].lv holds the seconds for each level finished that day; score = how many of the three you finished.
 const Daily = {
   blank: () => ({ v: 1, days: {}, played: 0, wins: 0, streak: 0, maxStreak: 0, last: '', dist: {} }),
-  load() {
+  // the record as it is saved, made safe to read
+  read() {
     let o = store.get('daily:' + SLUG, null);
     if (!o || typeof o !== 'object' || o.v !== 1) o = Daily.blank();
     ['played', 'wins', 'streak', 'maxStreak'].forEach((f) => { o[f] = Math.max(0, +o[f] || 0); });
     if (!o.days || typeof o.days !== 'object') o.days = {};
     if (!o.dist || typeof o.dist !== 'object') o.dist = {};
-    const t = today(), y = addDays(t, -1);
-    if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + SLUG, o); }
     return o;
   },
+  // the record as it counts today. A streak that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open, and be solved after midnight
+  load() {
+    const o = Daily.read(), t = today();
+    if (o.last !== t && o.last !== addDays(t, -1) && o.last !== addDays(t, 1)) o.streak = 0; // (a day ahead: played in another time zone)
+    return o;
+  },
+  // days solved in a row up to the newest one
+  row(o) { let n = 0, all = 0, d = o.last; const was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); },   // `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
   trim(o) { const cut = addDays(today(), -59); Object.keys(o.days).forEach((d) => { if (d < cut) delete o.days[d]; }); },
   begin(k) {
-    const o = Daily.load();
+    const o = Daily.read();
     if (o.days[k]) return o;
     o.days[k] = { done: false, win: false, score: null, tries: null, time: null };
     o.played++; Daily.trim(o); store.set('daily:' + SLUG, o);
@@ -483,10 +512,14 @@ const Daily = {
     const n = before + 1;
     if (!d.done) {
       d.done = true; d.win = true; o.wins++;
-      const prev = o.days[addDays(k, -1)];
-      o.streak = (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1;
+      const prev = o.days[addDays(k, -1)], late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
+      if (late) o.streak = Math.max(o.streak, Daily.row(o));
+      else {
+        if (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) o.streak++;
+        else { if (o.streak > 0) o.was = { n: o.streak, last: o.last }; o.streak = 1; }
+        o.last = k;
+      }
       o.maxStreak = Math.max(o.maxStreak, o.streak);
-      if (!o.last || k > o.last) o.last = k;
     }
     if (before) o.dist[before] = Math.max(0, (o.dist[before] || 0) - 1);
     o.dist[n] = (o.dist[n] || 0) + 1;
@@ -559,7 +592,7 @@ function modal(title, body) {
   tick();
   return m;
 }
-function closeModal() { if (openModal) { openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} tick(); } }
+function closeModal() { if (openModal) { const lb = $('lbHold'); if (openModal.contains(lb)) { lb.hidden = true; document.body.appendChild(lb); } openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} tick(); } }
 function copyText(t) {
   function fallback() {
     const a = h('textarea', { readonly: '', style: 'position:fixed;left:-9999px;top:0' }); a.value = t; document.body.appendChild(a); a.select();
@@ -594,10 +627,12 @@ function openHelp() {
   modal('How to play', h('div', { html: HOW() + '<p class="foot">' + T('The daily puzzles change at midnight, your time, and are the same for everyone. Unlimited puzzles don\'t count towards your daily stats. Best times only count puzzles finished without hints.') + ' · <a href="/privacy.html">Privacy</a></p>' }));
 }
 let cdTimer = 0;
+// the day of the puzzle on the board: past midnight that can still be yesterday
+function openDay() { return mode === 'daily' && st && st.day || today(); }
 function openStats() {
   const s = Daily.load(), L = lvStats(), pct = s.played ? Math.round(100 * s.wins / s.played) : 0;
   let max = 1; ['1', '2', '3'].forEach((k) => { max = Math.max(max, s.dist[k] || 0); });
-  const dt = s.days[today()], me = dt && dt.score ? String(dt.score) : '';
+  const dt = s.days[openDay()], me = dt && dt.score ? String(dt.score) : '';
   const shareOk = !!shareText();
   const body = h('div', null, [
     h('div', { class: 'st4' }, [
@@ -621,6 +656,7 @@ function openStats() {
       shareOk ? h('button', { class: 'cta', html: ICONS.share + '<span>Share</span>', onclick: share }) : null])
   ]);
   modal('Statistics', body);
+  const lb = $('lbHold'); if (lb.querySelector('#brlb-open')) { body.appendChild(lb); lb.hidden = false; }   // the Ranked | Unranked switch lives here (closeModal puts it back)
   clearInterval(cdTimer); cdTimer = setInterval(() => { const c = $('cd'); if (!c) { clearInterval(cdTimer); return; } c.textContent = countdown(); }, 1000);
 }
 function setRow(key, label, sub) {
@@ -652,7 +688,7 @@ $('helpBtn').addEventListener('click', openHelp);
 $('statsBtn').addEventListener('click', openStats);
 $('setBtn').addEventListener('click', openSettings);
 // The Leaderboard: stats.js puts its button in the hidden #lbHold (data-board-in), and the trophy in the top bar presses it,
-// so nothing sits over the board or the number pad.
+// so nothing sits over the board or the number pad. The whole row, with the Ranked | Unranked switch, shows at the end of Statistics.
 const lbBtn = $('lbBtn');
 lbBtn.addEventListener('click', () => { const b = document.getElementById('brlb-open'); if (b) b.click(); });
 function lbReady() { lbBtn.hidden = !document.getElementById('brlb-open'); }
@@ -709,6 +745,7 @@ let st = null, sel = -1, focusDigit = 0, notesMode = false, hintView = null, gen
 const progKey = (m, lv) => SLUG + ':' + (m === 'daily' ? 'day' : 'free') + ':' + lv;
 function save() {
   if (!st) return;
+  if (st.mode === 'daily') { const s = store.get(progKey('daily', st.lv), null); if (s && s.day > st.day && s.day <= today()) return; } // never over a newer day's puzzle, open in another tab
   store.set(progKey(st.mode, st.lv), { day: st.day, seed: st.seed, p: st.p, v: st.v.join(''), n: st.n, hi: st.hi.map(Number).join(''), t: Math.round(st.t), hints: st.hints, miss: st.miss, done: st.done, began: st.began, u: st.u.slice(-300) });
 }
 function fresh(m, lv, day, seed, p) {
@@ -777,11 +814,13 @@ function tick() {
   lastTick = now;
   if (st) { const t = settings.timer ? fmtTime(st.t) : ''; if (timerEl.textContent !== t) timerEl.textContent = t; }
 }
+// The next day's puzzle waits while one is half done, and for a minute after one is finished past midnight, so its ending can be read.
+let endedAt = 0;
 setInterval(() => {
   tick();
   if (st && running() && Math.floor(st.t) % 5 === 0) save();
   const e = $('nextIn'); if (e) e.textContent = T('Next in {t}', { t: countdown() });
-  if (mode === 'daily' && st && st.day && st.day !== today()) { save(); load('daily', level); }
+  if (mode === 'daily' && st && st.day && st.day !== today() && (st.done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !st.began)) { save(); load('daily', level); }
 }, 1000);
 document.addEventListener('visibilitychange', () => { tick(); if (document.visibilityState !== 'visible') save(); });
 window.addEventListener('pagehide', save);
@@ -927,7 +966,7 @@ function fitHint() {
   const box = $('hintBox'); if (box.hidden) return;
   const wide = innerWidth / innerHeight >= 1.2, pr = $('panel').getBoundingClientRect();
   const sb = parseFloat(getComputedStyle($('game')).paddingBottom) || 12;
-  box.style.maxHeight = Math.max(120, wide ? $('side').getBoundingClientRect().height : innerHeight - pr.top - parseFloat(getComputedStyle(box).top || 0) - sb) + 'px';
+  box.style.maxHeight = Math.max(120, wide ? $('side').getBoundingClientRect().height : innerHeight - pr.top - parseFloat(getComputedStyle(box).top || 0) - (matchMedia('(pointer:coarse)').matches ? sb - 8 : sb)) + 'px';
 }
 function closeHint() { const box = $('hintBox'); if (!box.hidden) { box.hidden = true; hintView = null; if (st) render(); } }
 
@@ -940,6 +979,7 @@ function checkDone() {
   st.t = Math.max(1, Math.round(st.t));
   st.done = true;
   lastBest = recordLevel(st.lv, st.t, st.hints);
+  endedAt = Date.now();
   if (st.mode === 'daily') Daily.solved(st.day, st.lv, st.t, st.hints);
   save();
   sel = -1; focusDigit = 0;
@@ -950,7 +990,7 @@ function checkDone() {
   if (window.PageWin) setTimeout(PageWin, 500);   // a won win effect (locker.js)
 }
 function shareText() {
-  const day = today(), rec = dayRec(day), n = dayNum(day);
+  const day = openDay(), rec = dayRec(day), n = dayNum(day);
   if (mode === 'free') {
     if (!st || !st.done) return null;
     return NAME + ' ' + T('(unlimited)') + ' ' + T(LVNAME[st.lv]) + ' ✅ ' + fmtTime(st.t) + (st.hints ? ' 💡' + st.hints : '') + '\nascoding11.github.io';
@@ -995,7 +1035,7 @@ function endCard() {
 let rowKey = '';
 function render() {
   if (!st) return;
-  const rec = mode === 'daily' ? dayRec(today()) || {} : {};
+  const rec = mode === 'daily' ? dayRec(openDay()) || {} : {};
   // the switches above the board (rebuilt only when something on them changes)
   const rk = [mode, level, LEVELS.map((l) => rec[l] != null ? 1 : 0).join(''), st.done, st.hints, settings.check ? st.miss : -1, paused, settings.timer].join('|');
   if (rk !== rowKey) {
@@ -1115,10 +1155,9 @@ document.addEventListener('pointerdown', (e) => {
   if (!st || openModal) return;
   if (e.target.closest('#board,#panel,#head,#top,.modal,#toast,.lbd-modal,.cover')) return;
   if (sel >= 0) { sel = -1; focusDigit = 0; render(); }
-});
+}, true);   // before the cell's own listener: that one draws the notes again, and a tapped note is no longer on the board afterwards
 
 // ------------------------------------------------------------------ start
-Daily.load(); // clears a streak that ended before yesterday
 setMode('daily');
 // A new player gets How to play; someone who played it as Ninefold is told once about the new name (ninefold:renamed).
 if (!store.get(SLUG + ':seen', 0)) { store.set(SLUG + ':renamed', 1); setTimeout(openHelp, 250); }

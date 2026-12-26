@@ -20,12 +20,12 @@
   'use strict';
   var T = THREE, M = GB.M, A = GB.Anim, D = Math.PI / 180;
   var C = GB.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/people/', VERSION = GB.ASSET_V, ANIM_VERSION = '2';
+  var ASSETS = 'assets/people/', VERSION = GB.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    ines: { fem: true, hero: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
+    rafa: { hero: true, build: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 
@@ -53,9 +53,9 @@
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(y ? x / y : 1); }
     if (!libs) { totals.anim = 8.4e5; libs = C.decoder()
       .then(function () { return A.load('assets/anim/', ANIM_VERSION, function (a, b) { prog('anim', a, b); }); }).then(setupLib); }
-    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n]) totals[n] = 2.6e5; });
-    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
-    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.ines) GB.Poses.bake(TEMPLATES.ines); return C; });
+    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n] && !BODIES[n].build) totals[n] = 2.6e5; });
+    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = BODIES[n].build ? made(n) : loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
+    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.rafa) GB.Poses.bake(TEMPLATES.rafa); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
 
@@ -79,6 +79,12 @@
     });
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
+  }
+
+  // the lead is not loaded but built (lead.js)
+  function made(name) {
+    var root = GB.Lead.build(GB.R.q && GB.R.q.small); root.traverse(function (o) { if (!o.isMesh) return; var L = /^LOD(\d)/.exec(o.name); o.castShadow = o.receiveShadow = true; o.userData.lods = L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0]; o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone(); });
+    TEMPLATES[name] = root; return Promise.resolve();
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -182,6 +188,9 @@
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
     MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.trunk = A.mask(function (n) { return MASK.upper[A.idx[n]] && !ARMRE.test(n) ? 1 : 0; });
+    MASK.armL = A.mask(function (n) { return ARMRE.test(n) && /_l$/.test(n) ? 1 : 0; });
+    MASK.armR = A.mask(function (n) { return ARMRE.test(n) && /_r$/.test(n) ? 1 : 0; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
@@ -295,7 +304,18 @@
     stumble: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true },
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
-    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true }
+    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true },
+    // Rafa on his feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
+    // it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it
+    right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
+    left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
+    haymaker: { dur: 0.86, hit: [0.17, 0.26], go: 0.115, step: true, clip: 'haymaker', c0: 0.08, c1: 1.1, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.12, out: 0.3, soft: 0.34 },
+    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36, thru: 'hay' },
+    hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
+    hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
+    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 },
+    halt: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 }
   };
   C.MOVES = MOVES;
   // where the right hand goes to draw or put away (character frame for a 1.8 m body [x left, y up, z forward]) and
@@ -320,6 +340,9 @@
   // of it shows; seat: hips at the height a car seat puts them
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
+  function sameBones(a, b) {
+    if (!a || !b || a.bones.length !== b.bones.length) return false; for (var i = 0; i < a.bones.length; i++) { if (a.bones[i] !== b.bones[i]) return false; for (var j = 0, p = a.boneInverses[i].elements, q = b.boneInverses[i].elements; j < 16; j++) if (Math.abs(p[j] - q[j]) > 1e-6) return false; } return true;
+  }
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
@@ -328,11 +351,13 @@
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
+    var bones = this.bones = {}, meshes = this.meshes = [], mats = this._own = {}, sks = this._sks = [];
     var self = this; model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
-      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
+      // body, hair and the simpler bodies hang on the same bones: one skeleton for all of them is worked out and sent to the graphics once, not once each
+      sks.some(function (s) { if (!sameBones(s, o.skeleton)) return false; o.skeleton = s; return true; }) || o.skeleton && sks.push(o.skeleton);
+      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = o.material.userData.make ? o.material.userData.make() : GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
     });
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
@@ -352,7 +377,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._hb = null; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -408,7 +433,8 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
-    if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
+    // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
+    if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; if (!m.fadeOut || m.fadeOut - m.fadeT > over) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = over; m.fadeT = 0; } return true; }); }
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
@@ -419,16 +445,36 @@
     return m;
   };
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
-  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
+  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
-  AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
-    var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+  // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
+  // blow. They snap away, come back past where they were and settle, the feet stay where they are and the knees give. how: left, right, jab, haymaker, uppercut, over (from above), burst (from everywhere)
+  //   back, head: bent away (rad) · turn, look: the chest and the face knocked round, + to their left · tip: the head on its side · give: the knees (m) · hips: pushed back (m)
+  var HITS = {
+    any: { back: .50, head: .55, turn: 0, look: 0, tip: 0, give: .07, hips: .09 },
+    jab: { back: .34, head: .70, turn: -.10, look: .12, tip: 0, give: .03, hips: .05 }, right: { back: .56, head: .30, turn: -.42, look: -.60, tip: -.30, give: .08, hips: .10 }, left: { back: .36, head: .15, turn: .46, look: .70, tip: .40, give: .09, hips: .07 },
+    haymaker: { back: .60, head: .50, turn: -.6, look: -.7, tip: -.4, give: .14, hips: .16 }, uppercut: { back: .50, head: 1.0, turn: 0, look: 0, tip: 0, give: -.05, hips: .10 },
+    over: { back: -.80, head: -.70, turn: 0, look: 0, tip: 0, give: .22, hips: .04 }, burst: { back: .45, head: .75, turn: 0, look: 0, tip: 0, give: .05, hips: .22 }
+  };
+  C.HITS = HITS;
+  var HW = [12, 12, 13, 15, 15, 16, 10, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees and hips)
+  AP.flinch = function (fx, fz, k, how) {
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(8), v: new Float64Array(8), d: [0, 0] }), r = .88 + Math.random() * .24, f = lz / l, i, to;
+    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, h.hips]; b.d = [-lx, -lz];
+    for (i = 0; i < 8; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
+  };
+  AP._takeBlow = function (dt) {
+    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 8; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
+    var x = h.x, sp = [['spine_01', .40], ['spine_02', .32], ['spine_03', .28]], hd = [['neck_01', .42], ['Head', .58]];
+    for (i = 0; i < 3; i++) { j = b[sp[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[0] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[1] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[2] * sp[i][1])); }
+    for (i = 0; i < 2; i++) { j = b[hd[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[3] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[4] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[5] * hd[i][1])); }
+    // the arms are left behind by the chest
+    ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
+    // off the ground nothing holds the legs either: they swing on under him
+    if (this.loose || this.airborne) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(x[0] * (q ? 1.1 : .7), -.9, .9))); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(x[0]) * (q ? .7 : 1.2)))); });
   };
   // the ragdoll takes over: drop every layer
-  AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
+  AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
   // The ragdoll lets go (GB.Rag.release): the get-up clip for how the body lies (face up or face down) is lined up with
   // it, so the clip's first frame lies where the body is (the body's length along the same line, the hips on the
   // hips), and the bones blend from the ragdoll's pose into it. Returns where the feet (root) and facing go.
@@ -504,7 +550,7 @@
       clip = best || 'deathBack'; at = FALLS[clip] ? FALLS[clip].at[o.cover ? 0 : 1] * (o.cover || run ? 1 : 0) : 0;
     }
     this.setUpper(null, 0.12);
-    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0; this._bolt = -1; this._lk = null;
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._hb = null; this._bolt = -1; this._lk = null;
     this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
     var dur = 2.4, sp = 0.92 + Math.random() * 0.16;
     if (!o.clip) dur = this.playFull(clip, { fade: at ? 0.16 : 0.1, hold: true, speed: sp, start: at }) - at / sp;
@@ -629,6 +675,7 @@
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
       var hm = contactT(d), at = m.c.hit;
+      if (d.go && m.c.go != null && t < hm) return t < d.go ? c0 + (Math.max(c0, m.c.go) - c0) * t / d.go : Math.max(c0, m.c.go) + (at - Math.max(c0, m.c.go)) * (t - d.go) / (hm - d.go);
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -648,14 +695,14 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
-      if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
+      if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
       if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
@@ -664,13 +711,14 @@
         rw *= m.w * (m.fadeOut > 0 ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1);
         if (rw > reachW) { reachW = rw; reach = d.reach; }
       }
+      if (d.step) SW = Math.max(SW, m.env);
       if (d.pose === 'guard') guardW = Math.max(guardW, m.env);
       if (d.fist) fist = Math.max(fist, m.env > 0.01 ? 1 : 0);
       if (d.clip && (d.mask === 'upper' || d.mask === 'strike')) strikeW = Math.max(strikeW, m.env);
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
@@ -761,19 +809,24 @@
   AP._idles = function (dt, s, snap) {
     var L = this._ovs, i, o, n = 0;
     for (i = 0; i < L.length; i++) {
-      o = L[i]; o.t += dt; if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
+      o = L[i]; o.t += dt * (o.speed || 1); if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
       o.w = snap ? o.to : M.approach(o.w, o.to, o.to ? o.rate : 3.5, dt); if (o.w > 0 || o.to > 0) L[n++] = o;
     }
     L.length = n;
     // (the free right hand of the player; a guard with his gun held low only looks about)
     var list = this.isPlayer ? (this.held ? HABITS.guard : HABITS.player) : this.noHabits ? null : HABITS.guard, at = this._upperName;
+    if (this.stand && !this.held) list = this.stand.way.habits;   // (the hero has their own: js/stand.js)
+    this._ease = 0;
     if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {
       this._still = 0; for (i = 0; i < L.length; i++) if (L[i].once) L[i].to = 0;
       return;
     }
-    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = 8 + Math.random() * 8)) || n) return;
-    this._still = 0; this._habitAt = 9 + Math.random() * 14;
-    o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
+    this._ease = this.airborne ? 0 : 1; this._looks = n ? 0 : 1;
+    var W = this.stand && !this.held && this.stand.way.wait;
+    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W ? W[0] * (1 + Math.random()) : 8 + Math.random() * 8)) || n) return;
+    this._still = 0; this._habitAt = W ? W[1] * (1 + Math.random() * 1.5) : 9 + Math.random() * 14;
+    var ask = this.next; this.next = null;   // (the hero can ask for one by name: { clip, t, speed })
+    o = A.clips[ask ? ask.clip : list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: ask ? ask.t : 0, speed: ask ? ask.speed : 1, w: 0, to: 1, rate: 4, once: true });
   };
 
   // ---- 2: the pose, in the library's arrays
@@ -815,7 +868,7 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m); A.sample(m.c, ct, T1);
+        var ct = clipTime(m); A.sample(m.c, ct, T1); if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
         if (d.mask === 'full') A.mix(P, T1, w);
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
@@ -826,7 +879,9 @@
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
-        A.sample(m.c, M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1) * m.c.dur, T1); A.mix(P, T1, w);
+        var ju = M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1); A.sample(m.c, ju * m.c.dur, T1);
+        if (this.jumpShape) { var jm = this.jumpShape(T2, d.clip, ju); A.mix(T1, T2, 0.85 * M.smooth(m.t / 0.09), jm); }
+        A.mix(P, T1, w);
       } else if (d.proc === 'swim') {
         var pt = M.clamp(m.pitch || 0, 0, 1);
         A.sample(A.clips.swimIdle, m.t * 2.5, T1); A.sample(A.clips.swim, m.t, T2); A.mix(T1, T2, pt);
@@ -901,13 +956,14 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
-    if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
+    // how they stand, breathe and look about, and the guard they put up (js/stand.js)
+    if (this.stand) {
+      for (var hit = 0, mv = 0; mv < this.moves.length; mv++) hit = Math.max(hit, this.moves[mv].env);
+      this.stand.frame(dt, free > .7 && mW < .1 && aimNow < .1 ? this._ease : 0, this._looks, this.airborne ? 0 : this._rw * free * (1 - aimNow), mW, hit);
+      this.stand.top(this._turn || (this._turn = function (n, k, a) { var j = b[n]; if (j && Math.abs(a) > 1e-4) rotWorld(j, _q.setFromAxisAngle(k === 0 ? AXL : k === 1 ? AXF : UP, a)); }));
     }
+    // a blow taken
+    if (this._hb) this._takeBlow(dt);
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
@@ -949,6 +1005,9 @@
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     if (!GB.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
+    // step that puts a left-behind foot back under the body snapped the knees)
+    if (ry - GB.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = null; return; }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
@@ -976,7 +1035,7 @@
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
-    var lockW = (1 - M.smooth(mW / 0.3)) * free;
+    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
@@ -988,7 +1047,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : this.stand && this.stand.w > .5 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1020,7 +1079,11 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     drop *= free;
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    // a blow: the hips go with it and the knees give, over feet that stay
+    if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
+    var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
+    if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (sd && sd.w > .002) sd.hips(this._turn);
     if (!changed) return;
     for (i = 0; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
@@ -1425,7 +1488,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this._sks.forEach(function (s) { s.dispose(); }); if (this.plates) this.plates.skeleton.dispose(); for (var k in this._own) this._own[k].dispose(); };
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {

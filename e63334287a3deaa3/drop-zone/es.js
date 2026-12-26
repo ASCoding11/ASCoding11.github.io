@@ -15,7 +15,7 @@
     'Pick a room code and send friends the invite link: up to 30 players. A room you make starts in the mode picked above.':
       'Elige un código de sala y manda el enlace a tus amigos: hasta 30 jugadores. Una sala que creas empieza en el modo elegido arriba.',
     'Practice (offline)': 'Práctica (sin conexión)',
-    'Look sensitivity': 'Sensibilidad de la cámara', 'Graphics': 'Gráficos',
+    'Look sensitivity': 'Sensibilidad de la cámara', 'Sound volume': 'Volumen del sonido', 'Graphics': 'Gráficos',
     'Pretty (eases off by itself if frames drop)': 'Bonitos (se aligeran solos si baja la fluidez)', 'Fast': 'Rápidos',
     'Show other players’ drawn faces': 'Mostrar las caras dibujadas de los demás',
     'Edit on release: hold Edit, sweep over the tiles, let go to confirm (off: tap Edit, pick tiles, Edit again)':
@@ -25,6 +25,7 @@
     'Jump, bail out of the Drifter, open the glider': 'Saltar, tirarte del Drifter, abrir el planeador',
     'Shoot, place a build, use a heal': 'Disparar, colocar una construcción, usar una cura',
     'Hold to aim / scope': 'Mantén para apuntar / usar la mira',
+    'STICK': 'PALANCA', 'DRAG': 'ARRASTRA', 'FIRE': 'FUEGO', 'AIM': 'MIRA', 'JUMP': 'SALTO', 'RELOAD': 'RECARGA', 'OPEN': 'ABRIR', 'NEXT ▸': 'SIGUIENTE ▸', 'Right side of the screen: look around': 'Lado derecho de la pantalla: mirar alrededor', 'Tap to aim, tap again to stop': 'Toca para apuntar, toca otra vez para dejar de hacerlo',
     'Item slots (or the mouse wheel)': 'Casillas de objetos (o la rueda del mouse)',
     'Crowbar: hit trees, rocks and walls for scrap': 'Palanca: golpea árboles, rocas y paredes para sacar chatarra',
     'Build mode on and off (shows the build pieces)': 'Modo construcción sí o no (muestra las piezas)',
@@ -39,8 +40,8 @@
     'Reload': 'Recargar', 'Big map': 'Mapa grande', 'Menu and invite link': 'Menú y enlace de invitación',
     'When out: watch the next player': 'Si quedas fuera: mira al siguiente jugador',
     'Change keys': 'Cambiar teclas',
-    'On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build, and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.':
-      '¿En un celular? Ponlo de costado para ver mejor. Toca las casillas de arriba para cambiar de objeto, toca la chatarra para construir y toca el mapa para agrandarlo. Apunta a algo que construiste y aparece el botón Editar: mantenlo, pasa otro dedo por las casillas y suelta para abrir una puerta o una ventana.',
+    'On a phone? Turn it sideways for the best view. Tap the slots at the top to switch items, tap the scrap count to build (the pieces come up by your right thumb), and tap the map to make it big. Aim at something you built and an Edit button appears: hold it, drag another finger over the tiles and let go to cut a door or a window.':
+      '¿En un celular? Ponlo de costado para ver mejor. Toca las casillas de arriba para cambiar de objeto, toca la chatarra para construir (las piezas aparecen junto a tu pulgar derecho) y toca el mapa para agrandarlo. Apunta a algo que construiste y aparece el botón Editar: mantenlo, pasa otro dedo por las casillas y suelta para abrir una puerta o una ventana.',
     'SPACE': 'ESPACIO', 'Space': 'Espacio', 'CLICK': 'CLIC', 'LEFT CLICK': 'CLIC IZQ.', 'RIGHT CLICK': 'CLIC DER.', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho',
     'MIDDLE CLICK': 'CLIC CENTRAL', 'Middle click': 'Clic central',
     'Language · Idioma': 'Idioma · Language', 'Map': 'Mapa', 'Island map': 'Mapa de la isla',
@@ -357,7 +358,7 @@
     'Team {t} ({names}) was the last team standing.': 'El equipo {t} ({names}) fue el último en pie.',
     '{n} was the last one standing.': '{n} fue el último en pie.',
     'Last team standing out of {n}.': 'Último equipo en pie de {n}.', 'Last one standing out of {n}.': 'Último en pie de {n}.',
-    '{p}{s} of {n}': 'Puesto {p} de {n}', ' · {n} got you': ' · te sacó {n}', ' · the storm got you': ' · te atrapó la tormenta',
+    '{p}{s} of {n}': 'Puesto {p} de {n}', ' · {n} got you': ' · te sacó {n}', 'they had {h} health left': 'le quedaban {h} de vida', 'they had {h} health and {s} shield left': 'le quedaban {h} de vida y {s} de escudo', ' · the storm got you': ' · te atrapó la tormenta',
     'DRAW': 'EMPATE', 'DEFEAT': 'DERROTA', '{t} WINS': '¡GANA {t}!', '{n} WINS': '¡GANA {n}!', 'BLUE': 'AZUL', 'ORANGE': 'NARANJA',
     'Blue {a} – {b} Orange · first to {n}': 'Azul {a} – {b} Naranja · gana con {n}', ' (bot)': ' (bot)',
     'First to {n} round wins': 'Gana quien llegue a {n} rondas',

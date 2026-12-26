@@ -69,6 +69,7 @@
       canvas = canvas || document.querySelector('canvas'); if (!canvas) return false;
       if (recording && canvas === cv) return true;
       if (recording) halt();
+      if (chip) close();   // phones: the next match has begun, so the note goes (a clip still being made is kept in My replays)
       cv = canvas; segs = []; paused = false;
       if (!stream || stream._cv !== cv) { stream = cv.captureStream(FPS); stream._cv = cv; }
       rec = piece(); if (!rec) return false;
@@ -183,8 +184,10 @@
   }
 
   // ---------------- The panel ----------------
-  var box = null, hideT = 0, cleanup = null;   // cleanup: lets go of the finished clip's video so its memory is freed
-  function close() { clearTimeout(hideT); if (cleanup) { var c = cleanup; cleanup = null; c(); } if (box) { var b = box; box = null; b.style.opacity = '0'; setTimeout(function () { b.remove(); }, 250); } }
+  // On phones the results fill the screen, so the panel would cover Play again: there it waits behind a small note at the
+  // top ("Replay 40%", then "Replay ready"), which opens it.
+  var chip = null, box = null, hideT = 0, cleanup = null;   // cleanup: lets go of the finished clip's video so its memory is freed
+  function close() { clearTimeout(hideT); if (cleanup) { var c = cleanup; cleanup = null; c(); } if (chip) { chip.remove(); chip = null; } if (box) { var b = box; box = null; b.style.opacity = '0'; setTimeout(function () { b.remove(); }, 250); } }
   function btn(label, primary) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('data-no-ad-refresh', '');
     b.style.cssText = 'font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;' +
@@ -194,14 +197,14 @@
   function panel() {
     close();
     box = document.createElement('div'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', T('Replay clip', 'Clip de repetición'));
-    var wide = matchMedia('(min-width:760px)').matches;
-    box.style.cssText = 'position:fixed;z-index:2147483001;' + (wide ? 'right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));' : 'left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);') +
+    var small = matchMedia('(max-width:759px),(max-height:520px)').matches;
+    box.style.cssText = 'position:fixed;z-index:2147483001;' + (small ? 'display:none;left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100% - 20px);overflow:auto;box-sizing:border-box;' : 'right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));') +
       'width:min(340px,calc(100vw - 24px));padding:12px 14px;border-radius:16px;background:rgba(10,14,28,.95);border:1px solid rgba(125,255,168,.4);' +
       'box-shadow:0 10px 40px rgba(0,0,0,.5);color:#fff;font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .25s';
     var top = document.createElement('div'); top.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px';
     var h = document.createElement('b'); h.textContent = '🎬 ' + T('Making your replay…', 'Preparando tu repetición…'); h.style.flex = '1';
     var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', T('Close', 'Cerrar')); x.setAttribute('data-no-ad-refresh', '');
-    x.style.cssText = 'background:none;border:0;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer;padding:2px 4px'; x.onclick = close;
+    x.style.cssText = 'background:none;border:0;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer;padding:' + (small ? '10px 14px;margin:-10px -12px -10px 0' : '2px 4px'); x.onclick = close;
     top.append(h, x);
     var bar = document.createElement('div'); bar.style.cssText = 'height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden';
     var fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:#7dffa8;transition:width .2s'; bar.appendChild(fill);
@@ -211,8 +214,17 @@
     offL.onclick = function () { api.setOn(false); offL.textContent = T('Replays are off. Turn them on again in My replays.', 'Repeticiones desactivadas. Actívalas otra vez en Mis repeticiones.'); };
     var savedL = document.createElement('div'); savedL.hidden = true; savedL.style.cssText = 'margin-top:8px;font:500 13px/1.35 system-ui,sans-serif;color:rgba(255,255,255,.8)';
     box.append(top, bar, body, savedL, offL); (document.body || document.documentElement).appendChild(box);
+    if (small) {
+      chip = document.createElement('button'); chip.type = 'button'; chip.setAttribute('data-no-ad-refresh', '');
+      chip.style.cssText = 'position:fixed;z-index:2147483001;left:50%;top:calc(4px + env(safe-area-inset-top,0px));transform:translateX(-50%);height:34px;padding:0 14px;border-radius:999px;' +
+        'background:rgba(10,14,28,.92);border:1px solid rgba(125,255,168,.4);color:#fff;font:700 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;cursor:pointer';
+      chip.textContent = '🎬 ' + T('Replay', 'Repetición') + ' 0%';
+      chip.onclick = function () { if (chip) { chip.remove(); chip = null; } if (box) { box.style.display = 'block'; if (shown) shown(); } };
+      (document.body || document.documentElement).appendChild(chip);
+    }
+    var shown = null;   // phones: what to do when the finished clip's panel is opened from the note
     return {
-      progress: function (p) { fill.style.width = Math.round(p * 100) + '%'; },
+      progress: function (p) { fill.style.width = Math.round(p * 100) + '%'; if (chip) chip.textContent = '🎬 ' + T('Replay', 'Repetición') + ' ' + Math.round(p * 100) + '%'; },
       saved: function () {
         if (!box || !savedL) return;
         savedL.textContent = '';
@@ -221,13 +233,13 @@
         o.onclick = function () { close(); showList(); };
         savedL.append('✓ ' + T('Saved to My replays on this device', 'Guardada en Mis repeticiones en este dispositivo'), o); savedL.hidden = false;
       },
-      fail: function () { h.textContent = T('Couldn\'t make the replay this time.', 'No se pudo hacer la repetición esta vez.'); bar.remove(); hideT = setTimeout(close, 6000); },
+      fail: function () { h.textContent = T('Couldn\'t make the replay this time.', 'No se pudo hacer la repetición esta vez.'); bar.remove(); if (chip) close(); else hideT = setTimeout(close, 6000); },
       ready: function (blob) {
         if (!box) return;
         var ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', name = 'ascoding-' + info[1] + '-replay.' + ext, url = URL.createObjectURL(blob), file = null;
         try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
         h.textContent = '🎬 ' + T('Your replay is ready', 'Tu repetición está lista'); bar.remove();
-        var v = document.createElement('video'); v.src = url; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+        var v = document.createElement('video'); v.src = url; v.muted = true; v.loop = true; v.autoplay = !chip; v.playsInline = true;
         v.style.cssText = 'width:100%;border-radius:10px;display:block;background:#000;margin-bottom:10px;max-height:180px;object-fit:contain'; v.play().catch(function () {});
         // When the panel closes: stop the preview and release the clip (~10 MB) after a moment, so a save in progress finishes.
         cleanup = function () { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} file = null; setTimeout(function () { URL.revokeObjectURL(url); }, 10000); };
@@ -246,6 +258,10 @@
         cp.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { cp.textContent = T('Copied ✓', 'Copiado ✓'); }, function () {}); stay(); };
         row.append(share, save, cp); body.append(v, row);
         function stay() { clearTimeout(hideT); hideT = setTimeout(close, 60000); }
+        if (chip) {
+          chip.textContent = '🎬 ' + T('Replay ready ▸', 'Repetición lista ▸'); chip.style.background = '#7dffa8'; chip.style.color = '#06210f';
+          v.pause(); shown = function () { v.play().catch(function () {}); stay(); };
+        }
         hideT = setTimeout(close, 30000); box.addEventListener('pointerenter', stay);
       }
     };

@@ -55,3 +55,27 @@ IOU
 Favor
 Wampum
 Traveler's check
+
+[drop]
+mark weight
+
+[add]
+Direct debit
+Standing order
+Postal order
+Foreign currency
+Meal voucher|luncheon vouchers|meal vouchers|luncheon voucher
+Monzo
+Revolut
+Contactless card|contactless
+Fuel card
+Payment wristband|wristband
+Cash|notes|fivers|tenner|tenners|pocket money
+Check|cheque|cheques
+Phone|mobile|mobile phone
+Gift card|gift voucher|gift vouchers
+Coins|pound coins
+Rewards points|loyalty points|clubcard points|nectar points
+Trade|swapping|swap
+Installment plan|instalments|installments|finance
+Face scan|face

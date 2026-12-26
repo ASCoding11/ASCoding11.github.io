@@ -18,17 +18,18 @@
   // no place near, and a long drive in a mission: a word to nobody (js/story/lines/road.js)
   function road(p) { var w = p.who === 'mara' ? 'm' : 'j', S = said(), L = []; for (var i = 1; T.S['road/' + w + i]; i++) if (!S['road' + w + i]) L.push(i); if (!L.length) { for (i = 1; T.S['road/' + w + i]; i++) delete S['road' + w + i]; return; } i = L[Math.floor(Math.random() * L.length)]; S['road' + w + i] = 1; quiet = 0; T.play('road/' + w + i, { prio: 0 }); }
   // the street under the wheels, by its own sign, once it has been the same one for a little while (js/story/lines/ways.js)
-  var on = '', since = 0;
+  var on = '', since = 0, asked = false;
   X.key = function (name) { return String(name || '').replace(/^[EW] (?=\d|Houston)/, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase(); };
   function way(p) {
     var y = p.pos.y || 0, k = X.key(RP.Roads.name(p.pos.x, p.pos.z, y)); if (k !== on) { on = k; since = quiet; return false; } if (quiet - since < 3) return false;
     k += p.who === 'mara' ? '-m' : '-j'; var S = said(); if (!T.S['ways/' + k] || S['way' + k]) return false; S['way' + k] = 1; quiet = 0; T.play('ways/' + k, { prio: 0 }); return true;
   }
   RP.sys.add('sights', { order: 86,
-    clear: function () { quiet = 0; tick = 0; on = ''; },
+    clear: function () { asked = false; quiet = 0; tick = 0; on = ''; },
     step: function (dt) {
       var p = G.player; if (!p || !p.alive || G.over || G.loading || hush() || T.busy() || T.choice || RP.Story.locked || RP.Alert && RP.Alert.level > 0 || RP.Rooms && RP.Rooms.at && RP.Rooms.at(p.pos.x, p.pos.y || 0, p.pos.z)) { quiet = 0; return; }   // (nor indoors: nobody points at the street from a vault)
-      quiet += dt; if (quiet < QUIET || (tick -= dt) > 0) return; tick = 0.5; if (p.vehicle && Math.abs(p.vehicle.v || 0) < 3) return;
+      quiet += dt; if (p.vehicle && !asked && quiet > 4) { asked = true; T.ready('ways'); T.ready('road'); }      // (their voices, a good while before the first word)
+      if (quiet < QUIET || (tick -= dt) > 0) return; tick = 0.5; if (p.vehicle && Math.abs(p.vehicle.v || 0) < 3) return;
       if (Math.abs(p.pos.y || 0) > 12) return;                                    // (up a tower they've other things to think about)
       var k = RP.Story.sights.next(p); if (!k || !T.S['sights/' + k]) { if (p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && quiet > (RP.Run && RP.Run.cur ? WAY : WAY * 2) && way(p)) return; if (quiet > LONG && p.vehicle && RP.Run && RP.Run.cur) road(p); return; } said()[k] = 1; quiet = 0; T.play('sights/' + k, { prio: 0 });
     } });

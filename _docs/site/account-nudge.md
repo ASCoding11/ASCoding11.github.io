@@ -13,7 +13,7 @@ It never signs anyone in by itself, isn't shown while signed in, and shows nothi
 the phone page opened on its own has none (no top bar, so `account.js` isn't there), but inside the home page's
 phone frame it uses the home page's sign-in.
 
-**The prompt:** once per visit (sessionStorage `sv:prompt`, shared by the page and its phone frame), the first time
+**The prompt:** once per visit (sessionStorage `sv:prompt`, shared by the page and its phone frame), when
 a hub page (the Back Room page, the home page after its reveal, or the phone page inside the home page's frame)
 finds nobody signed in with Google, a centred card over the page asks them to "Sign in with Google to save your
 account, skins and records", with **Sign in with Google** (the same `SiteAccount.signIn()` popup) and **Not now**.
@@ -22,6 +22,15 @@ automatically, and afterwards the small card is there as before (with its own 7-
 game layer is open over the page (an invite link) and closes itself if a game opens. Nothing is shown while signed
 in, or on a page without `SiteAccount` (the phone page opened on its own). The test hook `__acctNudgeT.modal` says
 whether it's open.
+
+**Never on arrival (December 2026):** a new visitor gets to play first, so the prompt no longer opens when the hub
+page does. It waits until they have opened a game and are back on a hub page (`played` in `maybePrompt`): a game
+layer that opened and closed on this page (it looks every second until then), a hub page opened again later in
+the same visit (sessionStorage `sv:hub`, set the first time; so also after a reload), or coming back with the
+browser's Back button to a page it kept as it was (`pageshow`). The small card under What's new is unchanged and
+still shows on arrival. Nothing about signing in itself, the save or the merge changed. `__acctNudgeT.played` says
+whether it has seen a game. It never opens on the Back Room page loaded inside a game's own frame (`framed`); the phone page in
+the home page's frame still prompts.
 
 **The save:** while someone is signed in with Google, a whitelist of the games' localStorage keys is mirrored to the
 Firebase Realtime Database (same project and rules as the games) at `rooms/sv-saves/players/<uid>` (prefix `sv`, not
@@ -46,8 +55,19 @@ leaderboards. Only the owner can write their node. Node format: `n` (name, 14 ch
 `x`/`z`/`h` (0, required by the rules), `ts`, `v` (1), `d` (`{key: value}`, the raw localStorage strings; `.`, `#`,
 `$`, `/`, `[`, `]` and `%` in a key are written as `%XX`, because Firebase keys can't hold them) and `t`
 (`{key: ms}`, when each key last changed; a key in `t` but not in `d` was deleted then). Values over 64 KB are
-skipped and the node is kept under about 200 KB (largest keys dropped first). Merging: on sign-in, and on load when
-already signed in, the node is read once and for each key the newer copy wins (ties keep the local one); a key this
+skipped and the node is kept under about 200 KB (old Trivium daily results go first, then the largest keys). Merging: on
+sign-in, and on load when already signed in, the node is read once and for each key the copy that is **further on** wins
+where that can be told (`far`: bests, ratings, coins, stars; add a new record there), else the newer one (ties keep the
+local one). A damaged copy never wins, and a different local copy about to be replaced is put in `sv:old` first
+(`shelve`; the last one per key).
+
+**Never lose progress:** a value that doesn't fit on this device is left alone (`SY.nofit`), never reported as deleted;
+more than three keys gone at once is read as cleared storage, not as deletions; the node is written by a transaction, so a
+page left open can't undo what another device saved; a failed first read is tried again after 30 s. The node is followed live while the page is open, so the save on the way out is one
+message. **One browser, several people:** at sign-out the person's saves are copied to `sv:left:<uid>` and `sv:meta` gets
+`out`; what changes after that is a guest's and goes to whoever signs in next, the rest is put aside and comes back with its
+owner (`leave`, `handOver`). With no room to put it aside the save is paused, so nothing crosses over.
+`_tests/saves.test.js` plays all of this with several pretend devices. In the merge, a key this
 browser changed while the script wasn't running (a game opened on its own) is noticed by a hash of each value kept
 at the last sync (localStorage `sv:meta`, `{u, t, h}`) and stamped with the current time; a key this browser has
 never synced for this account has no time, so the account's copy wins over it (a new device's random defaults can't

@@ -47,10 +47,6 @@ tlaxcala
 nayarit
 colima
 
-[deep]
-# Campeche, Hidalgo and Morelos are the other three of the deep six. They are hand-written with weight 1, so they
-# are deep (90) simply by not being on the said list; a line here would do nothing.
-
 [add]
 # What people actually type for the two Bajas, the capital and the state that is itself called Mexico.
 baja california|baja|baha|bc|baja california norte|baja norte|north baja|northern baja|lower california|baja cali|baja ca
@@ -113,3 +109,4 @@ tlaxcala|tlaxcala state|state of tlaxcala|estado de tlaxcala
 veracruz|veracruz state|state of veracruz|estado de veracruz
 yucatan|yucatan state|state of yucatan|estado de yucatan
 zacatecas|zacatecas state|state of zacatecas|estado de zacatecas
+mexico state|meksico

@@ -53,8 +53,58 @@ accuracy and headshot counts live only in the open tab (`Range` in the page). On
 each gun and a Reset button (`#tTrain`) to the usual touch controls. Ranked rating: Elo from each match's finishing
 order, multiplied by 1.25^(real opponents − 1) (×1 for one real opponent, capped at ×3; bots-only practice ×0.4;
 first 10 matches move faster; leaving an online match after 45 s counts as last place). Ratings are stored at
-`rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating, so
+`rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating (never before
+the saved one has been read, `rankRead`; a guest's comes along at Google sign-in, `an`), so
 it isn't cheat-proof.
+
+**Bots (December 2026).** Between the `BOT CHOICES` markers in the page is `BB`: plain functions with every number in
+`BB.T` (who to shoot, when to back off, when to use a reward), tested by `tests/bots-check.js` with node. Around it,
+`botThink` runs a short list of priorities each think: back off, fight, look for someone, roam.
+- **They know only what a player there could.** `botSense` is what a bot sees (about 150° in front, further round while
+  it follows someone, nothing through walls, and anyone within 2.6 m) and hears (a shot within 55 m, running within
+  9 m, a little off the true place). `noiseT` on an egg is when it last fired. `botHit` is being hit: it turns
+  roughly that way, not exactly. Its own Candler and a flag carrier's marker still show it people behind walls.
+- **They remember.** Someone who goes out of sight is looked for where they were last seen for 4, 6 or 8 s (Easy,
+  Normal, Hard), then forgotten.
+- **They go to a fight.** A shot or a hit is worth checking for 8 s, and a bot on its way up to high ground turns round
+  for one (not with a scoped gun). It stays up there 3 to 6 s. Hearing someone in the last 2 s halves its reaction time
+  when they appear. These keep matches as busy as when bots saw through walls (about 17 cracks a minute with six).
+- **They back off** behind cover when badly cracked or reloading with nothing else to shoot with (rarely on Easy;
+  never carrying a flag), for at most 5 s and not again for 10 s. Normal and Hard also swap to the pistol when the
+  main gun runs dry and throw yolk bombs at someone behind cover; Easy does neither.
+- **Easy must not get harder.** Damage, aim and reaction times in `DIFF` are unchanged. To tune, change `BB.T` only and
+  never give back sight through walls.
+- **No way down.** A few ledges (on Yolk Works' roofs) can be landed on but have no route off in the graph. A bot with
+  no route to anywhere walks and jumps straight at a new spot for 3 s (`hopP`, `hopT`) until it drops off.
+
+**Loading and speed (December 2026).** What keeps the game quick on a phone, and what each part relies on:
+
+- *A map is built in small pieces.* `mapWork` is a generator (so are `meshBlocks` and the big parts of `props.js`): each `yield`
+  is a place to stop. `startMap(work)` sets it going, `buildSome(ms)` does a few milliseconds a frame, `finishMap()` does all the
+  rest at once. The old map stays up until the last piece, which swaps everything in one go. New map code that takes long needs a
+  `yield` now and then, and must not use anything another frame could change.
+- *The menu's map is the one Practice plays.* It is still a random one of the six each time. `whenMap` starts at once if that map is
+  there, else shows the cover (`#loading`, "Setting out the map…") until it is. Play again and Training go the same way. An online
+  match still builds its map in one go when the round arrives (`buildMap`), because everybody's spawn shield and clock run by then.
+- *Shaders first.* Before the first picture `warm()` asks for every shader (`compileAsync`). `samples` holds an egg, a splat, a yolk
+  bomb and a rocket that are never drawn: three.js throws a shader away with the last thing that used it. `chores` makes the guns
+  and cracked shells one at a time in quiet frames.
+- *The blocks' shadows are drawn once for each map* (`Shade`) and kept in a copy. Every picture puts back the spots where something
+  moving threw its shadow last time and draws only what moves. It replaces `renderer.clear()` for the shadow picture, so it depends on
+  how three.js clears it: check it after a three.js update. Anything that throws a shadow and moves has to be in the scene, outside
+  `mapGroup` and `decoGroup`; anything that changes a block mesh has to set `Shade.fresh=false`. If a device can't copy the shadow
+  picture (`Shade.works`), all of it is drawn every time, as before. The copy is 16 MB; Fast gives it and the shadow picture back
+  (`shadeDrop`).
+- *Only the strips of the map in view are drawn.* `byStrip` puts each block mesh's triangles in order across the map, then again
+  along it; `cullStrips` picks the shorter run that covers the view. The index of a block mesh therefore holds everything twice.
+- *Nothing is drawn while nothing moves:* 0.4 s into a paused practice match and 5 s into the results (`still`). A touch, a key, a new
+  size, a setting or a map being built starts it again (`stir`). A new way to change the picture while paused has to call `stir()`.
+- Switching Pretty and Fast makes the other blocks a little at a time (`otherLook`) while the old ones stay up. The soft patches on
+  the blocks come from one small texture (`patchTex`) instead of being worked out for every dot. `sh.uniforms.scPatch` is set on Fast
+  too: three.js keeps Fast's values when it goes back to a shader it already has.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. Practice time (`nowMs()`) leaves out every paused moment, so the match clock really stops.
 
 **Ranked wins (December 2026):** every egg sends its own Ranked | Unranked choice in its player node (`rk: 1` when
 Ranked, nothing when Unranked, so a page from before this counts as unranked). Once a real egg that chose Ranked has
@@ -111,9 +161,9 @@ yellow. Boots are hidden in Turkey Week (the turkey has its own feet) and step w
 (`made(kind, boxes, o)`: trees, palms, cacti, cars, buses, the tractor and tipper, tanks and boulders, buildings,
 stairs, the outer wall), and it finds crates, hay, sandbags, containers, lamps, window and door openings, wall tops,
 roof steps and open ground by itself in the finished blocks, so a new map gets those for nothing. Blocks drawn as
-something else are marked in `PROPS.hid` and left out by `meshWorld`; the shapes go into the same per-texture lists
-as the block faces, so they add triangles (about 110,000 to 240,000 a frame with shadows, against 37,000 to 66,000
-for plain blocks) but hardly any draw calls.
+something else are marked in `PROPS.hid` and left out by `meshBlocks`; the shapes go into the same per-texture lists
+as the block faces, so they add triangles (a view from the ground is about 80,000 to 110,000 a frame) but hardly any
+draw calls.
 
 **The blocks themselves never change**: walking, shots, sight lines and bots all still use them, so a shape must
 fill its blocks to within about 15 cm (thin leaves, lamp arms and rails excepted), or someone hides behind nothing.
@@ -308,8 +358,8 @@ instanced pool, for coins, drawn only while one plays), numbered as in `../cosme
 only); flip `SC_PUBLIC` to open it to everyone. A Locker button under the shell swatches opens a screen with a
 turning preview and a tab for each slot; everything is free to wear while the shop is off, saved as `shellcr-kit`
 (four base-36 characters: egg type, hat, gun skin, crack effect, each the item's number, 0 for none). For everyone
-else `kit.js` is never fetched and the game is as before (the page now also loads `captains.js` and the switched-off
-`cosmetics.js`). Online the same four characters go in the egg's node as `ck`, only when something is worn; older
+else `kit.js` is never fetched and the game is as before (the page now also loads `captains.js`; `kitLoad()` fetches the
+switched-off `cosmetics.js` just before `kit.js`). Online the same four characters go in the egg's node as `ck`, only when something is worn; older
 pages ignore it, and a page that sees one fetches `kit.js` to draw that egg, checking every character against the
 catalogue (anything unknown is drawn plain). Looks only: every egg type is the same egg geometry and hit box (hits
 come from the egg's position, never from what is drawn), so the ostrich and emu eggs read as big only through their
@@ -334,3 +384,11 @@ below). Nothing in the game changes: it follows the `kills` count the game alrea
 **Spanish** (lang.js): the game's own words are in `shell-crackers/es.js` (the Locker's too), text it puts together
 goes through `TX()`, HUD parts that change during play are `data-noi18n`, and weapon, map, bot, streak and reward
 names stay as they are.
+
+**Phones (December 2026):** the Controls list has two versions, `.tOnly` (the touch buttons) and `.kOnly` (the keys), and
+`setTouchUI()` also swaps "Mouse speed" for "Look speed". Held sideways, the feed sits left of Reload and Bomb and the
+result's buttons stick to the bottom of the card. `#board` is above the touch buttons while TAB is held. `setMsg()`
+scrolls its message into view on touch.
+
+**The scoreboard button on a touch screen (December 2026)** is a small bar chart drawn as SVG, on the button and in the touch controls list.
+It said TAB, a key a phone doesn't have.

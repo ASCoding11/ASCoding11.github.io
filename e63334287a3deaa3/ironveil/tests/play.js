@@ -37,6 +37,7 @@
    three runs in five.)
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
+   And the gap in the crosshair against where the rounds go, standing, crouched, walking and in the air (within 2 px).
    Once, when no mission is named: what you can see on Low, which is what phones and school laptops get. In the darkest
    mission (The Battery) men stand 30 m away along the route and each view is drawn with and without the man: the pixels
    he covers must differ from what is behind him by 40 (of 255) in the middle case and 28 in the worst (18 and 12 until
@@ -253,6 +254,12 @@ function numbers() {
   for (const g of T.guns) for (const k of ['r', 's', 'mg']) { const n = Math.ceil(T.enemy.hp[k] / g.dmg); out.ttk.push({ gun: g.name, target: k, hp: T.enemy.hp[k], shots: n, s: +((n - 1) / (g.rpm / 60)).toFixed(3), auto: g.auto }); }
   const g0 = T.guns[0], mag = g0.mag; g0.mag = 1e6;
   for (const fps of [20, 30, 60, 144]) { W.reset(); P.shots = 0; I.fire = true; I.aim = false; I.sprint = false; const dt = 1 / fps; for (let t = 0; t < 10 - 1e-9; t += dt) W.update(dt); I.fire = false; W.update(dt); out.rate.push({ fps: fps, rounds: P.shots, want: g0.rpm / 6 }); }
+  /* the crosshair against where the rounds go: 380 or so held down, in each stance. Its gap, as it is on the glass, must be the widest round's distance from the middle */
+  const cam = MO.R.camera, ray = MO.phys.ray, q = new THREE.Quaternion(), v = new THREE.Vector3(), leg = document.querySelector('#cross .d'); let shot = null; out.cross = []; P.aimK = 0; P.sprintK = 0;
+  for (const [how, crouch, air, sp] of [['still', 0, 0, 0], ['crouched', 1, 0, 0], ['walking', 0, 0, 3], ['in the air', 0, 1, 3]]) { W.reset(); let far = 0, gap = 0, n = 0; cam.updateMatrixWorld(); cam.getWorldQuaternion(q).invert(); MO.phys.ray = function (x, y, z, dx, dy, dz) { if (!shot) shot = [dx, dy, dz]; return ray.apply(this, arguments); };
+    for (let i = 0; i < 2000; i++) { P.aimK = 0; P.crouchK = crouch; P.grounded = !air; P.speed = sp; P.sprintK = 0; I.fire = true; shot = null; W.update(1 / 60); if (i > 60 && shot) { v.set(...shot).applyQuaternion(q); far = Math.max(far, Math.hypot(v.x, v.y) / -v.z / Math.tan(cam.fov * Math.PI / 360) * innerHeight / 2); gap += leg.getBoundingClientRect().top - innerHeight / 2; n++; } MO.hud.update(1 / 60); }
+    out.cross.push({ how: how, gap: +(gap / n).toFixed(1), far: +far.toFixed(1), rounds: n }); }
+  MO.phys.ray = ray; I.fire = false; P.crouchK = 0; P.grounded = true; P.speed = 0;
   g0.mag = mag; W.reset();
   const turn = (aim) => { P.aimK = aim; I.aim = !!aim; I.lx = 100; I.ly = 0; const y0 = P.yaw; P.update(1 / 60); I.lx = 0; return Math.abs(P.yaw - y0); }, f0 = S.fov;
   for (const fov of [60, 74, 95]) { S.fov = fov; const a = turn(0), b = turn(1), ads = fov - (fov - 50) * 0.72; out.ads.push({ fov: fov, ratio: +(b / a).toFixed(3), want: +(0.8 * Math.tan(ads * Math.PI / 360) / Math.tan(fov * Math.PI / 360)).toFixed(3) }); }
@@ -296,11 +303,14 @@ async function soundRun(DUR) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });      // (the whole browser, not Playwright's small "headless shell": that one copies every picture through memory, falls behind, grew to 8 GB on the walks and was killed)
+  // a figure made after the loading screen stops the picture (Marcel did, for a tenth of a second: figures, main.js)
+  const figures = async (page) => { const n = await page.evaluate(() => MO.enemies.figures().filter((k) => !window.__made.includes(k))); (n.length ? fail : pass)('every figure is made behind the loading screen' + (n.length ? ', but not ' + n.join(', ') : '')); };
+  const loaded = async (page) => { await page.waitForFunction('window.__ready === true', null, { timeout: 180000 }); await page.evaluate(() => { window.__made = MO.enemies.figures(); }); };
   const open = async (mission) => { const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
     const page = await ctx.newPage(), errs = []; page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
-    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
+    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await loaded(page);
     await page.evaluate(() => window.__mo.deploy(false)); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => window.__mo.step(150));
     return { page, ctx, errs }; };
   const guard = async (fn) => { try { await fn(); } catch (e) { fail('the check stopped: ' + String((e && e.message) || e).split('\n')[0]); } };      // (a browser that dies or a wait that runs out is a failure, not the end of the run)
@@ -325,6 +335,21 @@ async function soundRun(DUR) {
     for (const r of n.ttk) { const line = r.gun + ' on ' + r.target + ' (' + r.hp + '): ' + r.shots + ' rounds, ' + r.s + ' s'; if (r.auto && (r.s < 0.2 || r.s > 0.5)) fail(line + ', outside 0.2 to 0.5 s'); else pass(line); }
     for (const r of n.rate) (Math.abs(r.rounds - r.want) <= 1 ? pass : fail)('full auto at ' + r.fps + ' frames a second: ' + r.rounds + ' rounds in 10 s (the gun fires ' + r.want.toFixed(1) + ')');
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
+    for (const r of n.cross) (Math.abs(r.gap - r.far) <= 2 ? pass : fail)('the crosshair, ' + r.how + ': its gap ' + r.gap + ' px, the widest of ' + r.rounds + ' rounds ' + r.far + ' px');
+    if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
+
+  /* a man outside your view warns you: his first shot goes past you and is marked at the edge of the picture, the next ones hit half as often until you have him in view */
+  if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('shots from somebody you cannot see'); const { page, ctx, errs } = await open('nightdrop');
+    const n = await page.evaluate(() => { const P = MO.player, EN = MO.enemies, out = {}; EN.clear(); let c = 0, w = 0; P.damage = () => { c++; }; MO.on('warn', () => { w++; });
+      let at = null; for (let a = 0; a < 6.28 && !at; a += 0.2) { const x = P.pos.x + Math.sin(a) * 14, z = P.pos.z + Math.cos(a) * 14; if (MO.phys.walkable(x, z) && MO.phys.los(P.pos.x, 1.5, P.pos.z, x, 1.42, z) && MO.phys.los(P.pos.x, 1.0, P.pos.z, x, 1.42, z)) at = [x, z, a]; }
+      const s = EN.spawn('r', at[0], at[1], {}); s.update(1 / 60); s.h = at[2] + Math.PI; const front = Math.atan2(P.pos.x - s.x, P.pos.z - s.z), was = MO.settings.diff;
+      const fire = (N, yaw, fresh, burst) => { c = w = 0; s.warnT = -99; s.warnB = false; P.yaw = yaw; for (let i = 0; i < N; i++) { MO.time += fresh ? 20 : burst ? 0.1 : 1; s.first = false; s.burst = burst ? burst - i : 1; s.shoot(14); } return [c / N, w]; };
+      for (const d of ['regular', 'veteran']) { MO.settings.diff = d; MO.applyDiff(); out[d] = { front: fire(900, front), side: fire(900, front + 0.4), first: fire(300, front + Math.PI, true), burst: fire(9, front + Math.PI, false, 9), then: fire(900, front + Math.PI) }; }
+      MO.settings.diff = was; MO.applyDiff(); return out; });
+    const r = n.regular, v = n.veteran; (r.front[0] > 0.25 && Math.abs(r.side[0] - r.front[0]) < 0.08 && !r.front[1] ? pass : fail)('in view he hits ' + (r.front[0] * 100).toFixed(0) + '% at 14 m, near the edge of the view ' + (r.side[0] * 100).toFixed(0) + '%');
+    (r.first[0] === 0 && r.first[1] === 300 && r.burst[0] === 0 && r.burst[1] === 1 ? pass : fail)('from behind you his first shot, or all of his first burst, goes past you and is marked: ' + JSON.stringify([r.first, r.burst]));
+    (Math.abs(r.then[0] / r.front[0] - 0.5) < 0.12 && r.then[1] === 1 ? pass : fail)('and the next ones hit half as often: ' + (r.then[0] * 100).toFixed(0) + '%, one mark');
+    (Math.abs(v.then[0] / v.front[0] - 0.8) < 0.12 && v.then[1] === 0 ? pass : fail)('on Veteran there is no warning, and they hit four times in five of what they would: ' + (v.then[0] * 100).toFixed(0) + '% against ' + (v.front[0] * 100).toFixed(0) + '%');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
   if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
@@ -384,6 +409,24 @@ async function soundRun(DUR) {
       const d = await ev(() => { const E = MO.enemies, P = MO.player, I = MO.input, poll = I.poll, raf = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; E.list.slice().forEach((s) => s.remove()); E.list.length = 0; P.god = true; __mo.step(130); E.spawn('r', P.pos.x, P.pos.z - 4); const s = E.list[0], x = s.x, z = s.z; P.pos.x = x; P.yaw = 0; let m = 9; I.poll = (dt) => { poll(dt); I.my = 1; };
         for (let i = 0; i < 90; i++) { s.x = x; s.z = z; __mo.step(1); m = Math.min(m, Math.hypot(x - P.pos.x, z - P.pos.z)); } I.poll = poll; P.god = false; const past = P.pos.z < z - 0.5 && Math.abs(P.pos.x - x) < 0.5; window.requestAnimationFrame = raf; raf(() => {}); return [+m.toFixed(2), past]; });
       (d[0] > 0.55 && !d[1] ? pass : fail)('you cannot walk through a living enemy (nearest ' + d[0] + ' m)'); }
+    { const r = await ev(() => { const E = MO.enemies, P = MO.player, M = MO.mission; M.begin(false); E.kills = 5; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: 0 }); const o = []; for (let i = 0; i < 3; i++) { E.kills += 4; M.begin(true); o.push(M.tally().k); } M.begin(false); return o; });
+      (r.join() === '5,5,5' ? pass : fail)('men who stand up again when you fall are not counted twice: ' + r.join());
+      const q = await ev(() => { const E = MO.enemies, M = MO.mission; M.begin(false); const p = MO.level.posts[0], far = E.list.find((s) => s.post && Math.hypot(s.post.x - p.x, s.post.z - p.z) > 40); M.checkpoint({ x: p.x + 3, z: p.z, yaw: 0 }); const n = M.tally().k; for (const s of E.list.slice()) if (s === far || s.post && s.post.x === p.x && s.post.z === p.z) s.hit(999, false, 0, -1, false, { x: 0, y: 0, z: 0, kind: 'blast' }); const k = M.tally().k - n; M.begin(true); const a = M.tally().k - n; M.begin(true); const b = M.tally().k - n; M.begin(false); return [k, a, b]; });
+      (q.join() === '2,1,1' ? pass : fail)('but one beside the checkpoint, whose post stays empty, still counts: ' + q.join()); }
+    // every way to die says what it was; Recruit is offered at the second fall in one place, and its button does it
+    { const r = await ev(() => { const P = MO.player, M = MO.mission, o = {}; P.god = false; for (const k of ['tank', 'tankmg', 'crush', 'mortar', 'shell', 'nade', undefined]) { M.begin(false); __mo.step(1); M.state = 'play'; P.damage(999, P.pos.x + 9, P.pos.z, k); o[k] = document.getElementById('d-line').textContent.split('. ')[0]; } M.begin(false); return o; });
+      const own = Object.keys(r).filter((k) => k !== 'undefined'), bare = own.filter((k) => !r[k] || r[k] === r.undefined || /[{}]/.test(r[k]));
+      (!bare.length && new Set(own.map((k) => r[k])).size === own.length ? pass : fail)('the death screen names what killed you: ' + own.map((k) => r[k]).join(', ')); }
+    // a bullet's line also says from which side, as you were facing
+    { const r = await ev(() => { const P = MO.player, M = MO.mission, o = []; P.god = false; for (const [ahead, right] of [[20, 0], [0, 20], [-20, 0], [0, -20]]) { M.begin(false); __mo.step(1); M.state = 'play'; P.yaw = 0.7; const s = Math.sin(P.yaw), c = Math.cos(P.yaw);
+        P.damage(999, P.pos.x - s * ahead + c * right, P.pos.z - c * ahead - s * right, 'r'); o.push(document.getElementById('d-line').textContent.split('. ')[0]); } M.begin(false); return o; });
+      (r.join('|') === ['in front of you', 'on your right', 'behind you', 'on your left'].map((w) => 'A rifleman shot you from 20 m away, ' + w).join('|') ? pass : fail)('and from which side: ' + r.join(' | ')); }
+    { const up = () => ev(() => [document.getElementById('b-easy'), document.getElementById('d-easy')].map((e) => !!e.offsetParent || !e.hidden).join()), o = [];
+      const fall = async () => { await toPlay(); await ev(() => { const P = MO.player; P.god = false; P.damage(999, 0, 0); }); await page.waitForFunction(() => MO.mission.state === 'dead', null, { timeout: 30000 }); await wait(1700); o.push(await up()); };
+      await ev(() => { MO.settings.diff = 'regular'; MO.applyDiff(); __mo.deploy(false); }); await back(); await toPlay(); await ev(() => { const P = MO.player; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); });
+      await fall(); await ev(() => __mo.deploy(true)); await back(); await fall(); await click('b-easy'); await wait(900); await back(); const d = await ev(() => MO.settings.diff + ' ' + document.getElementById('s-diff').value); await fall();
+      (o.join('|') === 'false,false|true,true|false,false' && d === 'recruit recruit' ? pass : fail)('the second fall in one place offers Recruit, and one press takes it (' + o.join(' | ') + ', ' + d + ')');
+      await ev(() => { MO.settings.diff = document.getElementById('s-diff').value = 'regular'; MO.applyDiff(); MO.store(); __mo.deploy(false); }); await back(); await toPlay(); }
     { const r = await ev(() => { const P = MO.player, g = P.god, T = MO.TUNE.player; P.god = false; __mo.step(120); P.damage(30, P.pos.x + 5, P.pos.z); P.god = true; __mo.step(Math.ceil((T.regenWait + 2) * 60)); const w = Math.round(P.cap); P.hp = 50; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); const a = [P.hp, P.cap]; P.god = g; return [w, a[0], a[1]]; });
       (r[0] < 100 && r[1] === 100 && r[2] === 100 ? pass : fail)('a wound wears the most you can heal to down (to ' + r[0] + '), and the next checkpoint gives it all back: ' + r[1] + ' of ' + r[2]); }
     { const r = await ev(() => [MO.settings.blood, document.getElementById('s-blood').checked, document.getElementById('n-blood').checked, /unless you turn it on/.test(document.getElementById('n-say').textContent)]);
@@ -397,39 +440,87 @@ async function soundRun(DUR) {
     { const n = await ev(() => [MO.settings.fov, (MO.save.missions.nightdrop || {}).best, document.getElementById('b-cont').hidden]); (n[0] === 80 && n[1] === 3 && n[2] ? pass : fail)('a save from before checkpoints were kept still loads, without Continue: ' + JSON.stringify(n)); }
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
+  /* the menu comes first and the mission is built behind it (main.js, boot): the title must be up before the world is, Deploy pressed at once must bring the
+     loading screen back and go on into the mission by itself, and a page with no graphics must say so on top of that menu, with a Reload button (Warzone's too) */
+  if (menusOnly) for (const broken of [false, 'ironveil', 'warzone']) await guard(async () => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), errs = [];
+    await ctx.addInitScript((broken) => { try { sessionStorage.setItem('ironveil:preview', '1'); sessionStorage.setItem('warzone:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} const $ = (id) => document.getElementById(id), got = window.__first = {};
+      if (broken) { const f = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k) { return /webgl/.test(k) ? null : f.apply(this, arguments); }; }
+      const t = setInterval(() => { if (!$('title') || !$('title').classList.contains('on')) return; clearInterval(t); got.ready = !!window.__ready; got.bar = getComputedStyle(document.querySelector('.t-load')).display; if (broken) return; $('b-deploy').click(); got.boot = $('boot').className; got.left = document.querySelectorAll('.screen.on').length; }, 1); }, broken);
+    const page = await ctx.newPage(); page.on('pageerror', (e) => errs.push(e.message)); await page.goto(BASE + '/e63334287a3deaa3/' + (broken || 'ironveil') + '/?q=low&unlock=1&nocine=1&m=nightdrop', { waitUntil: 'load' });
+    if (broken) { await page.waitForFunction(() => document.querySelector('#boot-sub .btn, #autores-no3d .btn'), null, { timeout: 60000 }); const r = await page.evaluate(() => { const b = document.getElementById('boot'), q = document.querySelector('#boot-sub .btn, #autores-no3d .btn').getBoundingClientRect(); return [b.className, document.querySelectorAll('.screen.on').length, q.width > 0 && document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2).className]; });
+      (r[0] === '' && r[1] === 0 && r[2] === 'btn go' ? pass : fail)('with no graphics the ' + broken + ' page says so, with a Reload button on top: ' + JSON.stringify(r)); await ctx.close(); return; }
+    await page.waitForFunction(() => /intro|play/.test(MO.mission.state), null, { timeout: 180000 }); await page.waitForFunction(() => getComputedStyle(document.getElementById('boot')).display === 'none', null, { timeout: 60000 }).catch(() => 0);
+    const f = await page.evaluate(() => Object.assign({ gone: getComputedStyle(document.getElementById('boot')).display === 'none', now: [...document.querySelectorAll('.screen.on')].filter((q) => q.id !== 'intro').map((q) => q.id).join(), load: document.getElementById('title').classList.contains('loading') }, window.__first));
+    (f.ready === false && f.bar === 'block' && f.boot === '' && f.left === 0 && f.gone && !f.now && !f.load && !errs.length ? pass : fail)('the menu is up before the mission is built, and Deploy pressed then loads and goes in by itself: ' + JSON.stringify(f) + errs.slice(0, 2)); await ctx.close(); });
+
   /* the film that opens each mission (cine.js, story.js): played through from the first frame, it must end by itself with
      the mission begun, the gun back in your hands, nothing of the film left in the world and no errors; then, started
-     again, Skip must end it at once the same way. The page is opened with ?nocine so nothing else here meets a film. */
+     again, one press of Space must go to its slide (a title and at most three lines, the film's things gone from the world, all of it
+     on the screen, Spanish for every word) and wait there, the key held down must not run on through it, and Space again must
+     start the mission the same way. The page is opened with ?nocine so nothing else here meets a film. */
   if (filmsOnly) for (const mission of (only ? [only] : Object.keys(ROUTES))) await guard(async () => { console.log('the opening film, ' + mission);
     const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } }), errs = [];
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
     const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
-    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
+    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await loaded(page);
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state !== 'title' && MO.mission.state !== 'boot', null, { timeout: 60000 });
-    const r = await page.evaluate(() => { window.requestAnimationFrame = () => 0; const was = MO.mission.state; let n = 0, shots = 0, caps = new Set(), last = null;
-      while (MO.mission.state === 'cine' && n < 3000) { __mo.step(1); n++; const t = document.getElementById('c-txt').textContent; if (t && t !== last) { caps.add(t); last = t; } }
-      const S = MO.cine.stage(); return { was: was, t: +(n * 0.033).toFixed(1), state: MO.mission.state, on: MO.cine.on, caps: caps.size, left: S ? S.actors.length + S.things.length : 0, gun: !MO.R.hideWeapon, box: document.getElementById('cine').classList.contains('on'),
+    const r = await page.evaluate(() => { window.requestAnimationFrame = () => 0; const was = MO.mission.state, D = MO.missions.current, far = D.far === undefined ? MO.mood.far || 0 : D.far; let n = 0, band = 0, white = 0, caps = new Set(), last = null;
+      while (MO.mission.state === 'cine' && n < 3000) { __mo.step(1); n++; const S = MO.cine.stage(), cm = MO.R.camera, look = Math.tan(cm.fov * Math.PI / 360) / 0.7536; white = Math.max(white, MO.cine.on ? MO.shared.uFar.value : 0);
+        // (a man who looks nearer than 15 m wears his arm band at its own size, 1)
+        if (S && MO.cine.on) for (const f of S.actors.concat(MO.squad.list)) if (f.bands && f.group && f.group.visible && Math.hypot(f.x - cm.position.x, f.z - cm.position.z) * look < 13) band = Math.max(band, f.bands[0].scale.y);
+        const t = document.getElementById('c-txt').textContent; if (t && t !== last) { caps.add(t); last = t; } }
+      const S = MO.cine.stage(); return { was: was, t: +(n * 0.033).toFixed(1), state: MO.mission.state, on: MO.cine.on, caps: caps.size, band: +band.toFixed(2), white: white, far: far, farNow: MO.shared.uFar.value, left: S ? S.actors.length + S.things.length : 0, gun: !MO.R.hideWeapon, box: document.getElementById('cine').classList.contains('on'),
         at: Math.hypot(MO.player.pos.x - MO.level.spawn.x, MO.player.pos.z - MO.level.spawn.z), squad: MO.squad.list.every((f) => !f.group || f.group.visible), seen: !!(MO.save.seen && MO.save.seen[MO.missions.current.id]) }; });
     (r.was === 'cine' ? pass : fail)('the film starts (state ' + r.was + ')');
     (r.state === 'intro' || r.state === 'play' ? pass : fail)('it ends by itself after ' + r.t + ' s with the mission begun (state ' + r.state + ', ' + r.caps + ' captions)');
-    (r.t >= 15 && r.t <= 45 ? pass : fail)('it runs ' + r.t + ' s (15 to 45)');
+    (r.t >= 15 && r.t <= 30 ? pass : fail)('it runs ' + r.t + ' s (15 to 30)');
     (!r.on && !r.box && r.left === 0 && r.gun && r.squad && r.at < 0.5 ? pass : fail)('nothing of it is left: overlay ' + (r.box ? 'up' : 'gone') + ', ' + r.left + ' film things in the world, gun ' + (r.gun ? 'shown' : 'hidden') + ', you ' + r.at.toFixed(2) + ' m from the start');
+    (r.band <= 1.1 && r.white <= 2.5 && r.farNow === r.far ? pass : fail)('the men in it look like men: arm bands ' + r.band + ' times their size at most, far men picked out by ' + r.white + ' (' + r.farNow + ' again in the mission)');
     (r.seen ? pass : fail)('the mission is marked as seen, so it does not play by itself again');
+    await figures(page);
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state === 'cine', null, { timeout: 60000 }).catch(() => 0);
-    const k = await page.evaluate(() => { __mo.step(90); const mid = MO.mission.state; document.getElementById('c-skip').click(); __mo.step(5); return { mid: mid, state: MO.mission.state, on: MO.cine.on, gun: !MO.R.hideWeapon }; });
-    (k.mid === 'cine' && (k.state === 'intro' || k.state === 'play') && !k.on && k.gun ? pass : fail)('Skip ends it at once (state ' + k.mid + ' then ' + k.state + ')');
+    await page.evaluate(() => __mo.step(90)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(30)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(300));      // (the second down is the browser's repeat of a held key)
+    const k = await page.evaluate(() => { const S = MO.cine.stage(), b = document.getElementById('c-brief'), t = [document.getElementById('c-bt')].concat([...document.querySelectorAll('#c-bl p')]), H = innerHeight, bar = document.querySelector('#cine .bar.b').getBoundingClientRect().top;
+      return { state: MO.mission.state, up: b.classList.contains('on'), left: S ? S.actors.length + S.things.length : 0, text: t.map((q) => q.textContent), fits: t.every((q) => { const r = q.getBoundingClientRect(); return r.top >= 0 && r.bottom <= bar && r.left >= 0 && r.right <= innerWidth && r.width > 0; }), skip: document.querySelector('#c-skip span').textContent }; });
+    (k.state === 'cine' && k.up && !k.left && k.text.length >= 3 && k.text.length <= 4 && k.text.every((q) => q.length > 3 && q.length < 110) && k.fits ? pass : fail)('one press of Space goes to the slide, and it waits: ' + k.text.join(' / ') + (k.fits ? '' : ' (does not fit)'));
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/slide-' + mission + '.png' });
+    const es = await page.evaluate(async () => { const w = [], f = MO.cine.films[MO.missions.current.id](MO.level), b = MO.story.briefs[MO.missions.current.id]; for (const s of f.shots) { for (const c of (typeof s.cap === 'string' ? [[0, s.cap]] : s.cap || [])) w.push(c[1]); if (s.slug) w.push(s.slug); if (s.map) w.push(s.map.title, s.map.kicker); } w.push(b.title, ...b.lines);
+      const d = {}; new Function('window', 'BackRoomLang', await (await fetch('es.js')).text())({ BackRoomLang: 1 }, { add: (o) => Object.assign(d, o) }); return w.filter((q) => q && !d[q]); });
+    (!es.length ? pass : fail)('every line of it has its Spanish' + (es.length ? ', but not: ' + es.join(' | ') : ''));
+    await page.keyboard.up('Space'); await page.keyboard.press('Space'); const g = await page.evaluate(() => { __mo.step(5); return { state: MO.mission.state, on: MO.cine.on, box: document.getElementById('cine').classList.contains('on'), gun: !MO.R.hideWeapon, vy: MO.player.pos.y - (MO.level.spawn.y || 0), at: Math.hypot(MO.player.pos.x - MO.level.spawn.x, MO.player.pos.z - MO.level.spawn.z) }; });
+    ((g.state === 'intro' || g.state === 'play') && !g.on && !g.box && g.gun && g.vy < 0.1 && g.at < 0.5 ? pass : fail)('Space again starts the mission (state ' + g.state + ', ' + g.at.toFixed(2) + ' m from the start)');
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
   for (const mission of numbersOnly || menusOnly || soundOnly || filmsOnly || sightOnly ? [] : (only ? [only] : Object.keys(ROUTES))) await guard(async () => {
     console.log(mission + ' (' + skill + ')'); const { page, ctx, errs } = await open(mission);
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));
+    { const w = { nightdrop: 17, bridge: 11, railyard: 24, clocktower: 11, battery: 11, crossroads: 0, chateau: 22, radiomast: 16 }[mission], n = await page.evaluate(() => { MO.mission.begin(false); const L = MO.level.posts, on = L.filter((p) => MO.enemies.list.some((s) => s.alive && s.post && s.post.x === p.x && s.post.z === p.z)).length; __mo.deploy(false); return on; });      // (The Clock Tower's six on the way in were missing until 25 December 2026, and nobody noticed: each mission's number, from the top)
+      (n === w ? pass : fail)('the men it begins with are at their posts: ' + n + ' of ' + w); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
     if (mission === 'clocktower') {      // off a sill of the belfry while the tower is being shelled: it counts as getting out, on every side (it used to leave you with no way to finish)
       const j = await page.evaluate(() => { const out = [], P = MO.player, M = MO.mission, I = MO.input, poll = I.poll; let go = false, n = 0; I.poll = (dt) => { poll(dt); if (go) { I.my = 1; I.sprint = true; if (++n % 24 === 0) I.jumpP = true; } }; P.god = true;
         for (const [side, yaw, x, z] of [['north', 0, 0, -14.2], ['south', Math.PI, 0, -9.6], ['east', -Math.PI / 2, 2, -11.8], ['west', Math.PI / 2, -2, -11.8]]) { M.begin(false); const st = M.state_(); MO.enemies.clear(); st.phase = 'shelled'; st.shT = 0; st.nextSh = 99; st.roof = st.direct = true; P.pos.set(x, 13, z); P.vel.set(0, 0, 0); n = 0; go = true;
           let k = 0; for (; k < 60 && st.phase !== 'escape'; k++) { P.yaw = yaw; __mo.step(9); } go = false; out.push([side, +P.pos.y.toFixed(1), M.state_().phase, M.exitOpen(), +(k * 0.3).toFixed(1) + ' s']); }      // (east and west he comes down on the roofs next door and runs on over them)
         I.poll = poll; return out; });
       (j.every((q) => q[1] < 1 && q[2] === 'escape' && q[3]) ? pass : fail)('running off any side of the belfry under the shelling is a way out: ' + j.map((q) => q.join(' ')).join(', '));
+      await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
+    if (mission === 'radiomast') {      // the clock runs out while the mast's charge burns: the checkpoint that charge makes must be one you can come back in to
+      const n = await page.evaluate(() => { const M = MO.mission, P = MO.player, E = MO.enemies, st = M.state_(), L = MO.level, Ms = L.targets[1], o = [], poll = MO.input.poll; MO.input.poll = () => {}; P.god = true;
+        E.alerted = true; __mo.step(5); st.clock = 0.2; __mo.step(30); const shelled = st.barrage > 0; P.pos.set(Ms.x + 1.8, 0, Ms.z); const plant = (t) => { const inst = t.instant, by = t.fuse; t.fuse = 0.4; for (const [dx, dz] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) { if (t.planted) break; P.pos.set(t.x + dx, 0, t.z + dz); P.yaw = Math.atan2(dx, dz); MO.input.use = true; __mo.step(120); } MO.input.use = false; t.fuse = by; void inst; }; plant(Ms); __mo.step(30); const cp = JSON.stringify(MO.save.cp), kept = MO.save.cp.st;
+        for (const old of [0, 1]) { MO.save.cp = JSON.parse(cp); if (old) { MO.save.cp.st.barrage = 1; MO.save.cp.st.clockOn = false; } M.resume(); M.begin(true); M.state = 'play'; let t = 0; for (; t < 45 && M.state === 'play'; t++) { E.clear(); P.hp = 100; __mo.step(30); } o.push(M.state, t, Math.round(M.state_().clock)); }
+        // and the clock waits for a charge that is burning on the transmitter
+        M.state_().clock = 1; L.targets[0].planted = true; L.targets[0].fuse = 5; __mo.step(120); const wait = M.state; MO.input.poll = poll; P.god = false; return { shelled: shelled, mast: !!Ms.destroyed, kept: kept.barrage, o: o, wait: wait }; });
+      (n.shelled && n.mast && n.o[0] === 'play' && n.o[3] === 'play' && n.wait === 'play' ? pass : fail)('the mast blown under the barrage: you come back in and play on, from an old save too, and a burning charge stops the clock: ' + JSON.stringify(n));
+      await page.evaluate(() => { __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
+    if (mission === 'chateau') {      // the woods you start in: nobody sees you there while you listen, but the lawn is watched
+      const n = await page.evaluate(() => { const P = MO.player, M = MO.mission, E = MO.enemies, seen = [0, 0]; P.god = true;
+        for (const [k, s] of [[0, 1500], [1, 600]]) for (let r = 0; r < 3; r++) { M.begin(false); if (k) { M.state = 'play'; P.pos.set(-36, 0, -55); } for (let i = 0; i < s; i += 10) { __mo.step(10); if (E.onYou > 0) { seen[k]++; break; } } } return seen; });
+      (n[0] === 0 && n[1] > 0 ? pass : fail)('stand 25 s where you start: seen ' + n[0] + ' times of 3 (none); out on the lawn: ' + n[1] + ' of 3 (some)');
+      // a call or a shot on the lawn by the house brings the lawn's men, not the house's; one in a room brings that room; the safe's alarm brings them all
+      const j = await page.evaluate(() => { const M = MO.mission, E = MO.enemies, P = MO.player, out = {}, up = () => { const o = { lawn: 0, house: 0, front: 0 }; for (const s of E.list) if (s.alive && s.state === 'combat' && s.post.part in o) o[s.post.part]++; return o; };
+        const run = (name, phase, f) => { M.begin(false); M.state = 'play'; M.state_().phase = phase; P.pos.set(-34, 0, -75); f(); out[name] = up(); };
+        run('call', 'park', () => E.shout(-20, -35, 26, -34, -75)); run('shot', 'park', () => MO.emit('shot', -20, -35)); run('room', 'house', () => E.shout(-14, -25, 26, -17, -28)); run('alarm', 'alarm', () => M.alarm(MO.level.targets.find((t) => t.id === 'S'))); return out; });
+      (j.call.lawn > 1 && !j.call.house && !j.call.front && j.shot.lawn > 1 && !j.shot.house && !j.shot.front && j.room.house > 1 && j.room.house < 9 && !j.room.front && j.alarm.house > 12 && j.alarm.front === 3 ? pass : fail)('the house keeps to its posts until the safe goes up: who joins in on a call and a shot on the lawn, a call in a room, the alarm: ' + JSON.stringify(j));
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
     if (opt('diff')) await page.evaluate((d) => { MO.settings.diff = d; MO.applyDiff(); }, opt('diff')); await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
@@ -446,6 +537,7 @@ async function soundRun(DUR) {
       if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
     (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (where.length) console.log('       died at: ' + where.join('; ')); if (why) console.log('       what it saw: ' + JSON.stringify(why));
+    await figures(page);
     const [gave, gaveAt] = await page.evaluate(() => [MO.enemies.gaveUp || 0, (window.__bot.gave || []).join('; ')]); if (gave > 3) fail('soldiers gave up trying to walk somewhere ' + gave + ' times: something is in their way that the path grid does not know about: ' + gaveAt); else if (gave) console.log('       soldiers gave up walking ' + gave + ' time(s): ' + gaveAt);
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();

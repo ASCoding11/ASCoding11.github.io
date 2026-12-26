@@ -67,6 +67,8 @@
       sees: function () { var r = RP.Rooms.all.monarch, q; if (!star || star.hid || !r.points) return false; q = r.loc(P().pos.x, P().pos.z); return q.x > 11.1 && q.z > 24.5; }
     },
     use: function (r) {
+      // the way from the wing to the passage is higher (3.25 m) than the passage's ceiling (2.9): one saw the sky over it. A board across the top of it
+      if (!r.root.getObjectByName('lintel')) { var bd = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 1.7), new THREE.MeshBasicMaterial({ color: RP.col('#0b0a0c') })); bd.name = 'lintel'; bd.position.set(9.15, 3.12, 24.7); r.root.add(bd); }
       var p = r.points; ids = []; day = null; lift = 0; t = -1; if (RP.Chars.fetch) ['door1', 'door2'].forEach(function (n) { Promise.resolve(RP.Chars.fetch(n)).catch(function () {}); }); r.parts.pass.lock('Cast only. Try the stage');
       function use(id, u) { u.id = 'monarch.' + id; ids.push(u.id); RP.Use.add(u); }
       use('in', { at: DOOR, r: 2.6, get label() { return RP.t('Go into the Monarch'); }, when: function () { return !P().vehicle; }, fn: function () { if (watched()) { RP.emit('sub', RP.t('Not with City Patrol watching the door.'), 2.5); return; } play('door.wood.shut', P().pos, 0.4); put(p.front, r.yaw); } });

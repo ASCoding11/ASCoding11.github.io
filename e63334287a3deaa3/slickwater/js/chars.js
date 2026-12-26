@@ -3,7 +3,7 @@
  *
  * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
  * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
- * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
+ * (anim.json + anim.pack). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
  * the start; the rest come while the game runs (C.need asks for some at once), and a kind that is not there yet is a New Yorker until it is.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
@@ -12,7 +12,7 @@
  *       st.speed (m/s along the ground), st.dir (move direction relative to facing, rad, +left),
  *       st.strafe (0..1: facing the aim while moving any way vs. turning to the way of travel), st.ready (0..1: weapon or
  *       fists up, so the knees bend), st.stealth (0..1: crouched), st.sprint (0..1), st.turnRate (rad/s), st.accel
- *       (m/s^2 forward, for lean)
+ *       (m/s^2 forward, for lean), st.want (m/s they mean to reach; optional: a run then starts with a lean and a push)
  *   a.setIdle(name|null, fade)       what someone does standing or squatting still: null (their own way of standing),
  *                                    'chat' (talk, listen, phone: see CHAT), 'cower', 'hide' (down behind low cover) ...
  *   a.setUpper(name|null, fade)      what the hands do with the weapon: holdRifle (low ready), sprintRifle (port arms),
@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '4';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -89,7 +89,7 @@
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
   // handful each time, as many as the machine has room for (each is some 3 MB of pictures on the graphics card where they can be packed, js/squeeze.js, and 12 where not).
-  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 }, ROOMY = { low: 14, medium: 40, high: 44 };
+  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 }, ROOMY = { low: 14, medium: 40, high: 44 }, PHONE = { low: 10, medium: 24, high: 40 };
   (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
   KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
@@ -98,10 +98,15 @@
   function addScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src)); }; document.head.appendChild(s); });
   }
-  function loadGLB(name, prog) {
+  // a body's file as it comes, asked for before anything can read it: those of the first picture are on their way while the decoder and the main thread are still busy
+  function file(name, prog) {
+    var url = (BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION;
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { prog(name, b.byteLength, b.byteLength); return b; });
+  }
+  function loadGLB(name, prog, got) {
     return new Promise(function (res, rej) {
       var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || BODIES[name].job || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
-      l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
+      (got || file(name, prog)).then(function (b) { l.parse(b, BODIES[name].own ? OWN : ASSETS, res, rej); }).catch(rej);
     });
   }
   // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small (squeeze.js does it as it reads them; this is for a browser where it can't)
@@ -112,17 +117,17 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 3.4e5 }; files.push(C.first()); if (!C._late) lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
-    C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
+    var got = files.map(function (n) { if (TEMPLATES[n]) return null; var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(OWN + 'anim.pack', ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles.pack', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
+    C._p = (window.MeshoptDecoder ? Promise.resolve() : RP.retry(function () { return addScript(ASSETS + 'lib/meshopt_decoder.js'); })).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
-        return Promise.all(files.map(function (n) { return loadGLB(n, prog).then(function (g) { return template(n, g); }); })
-          .concat([A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }).then(function () { return A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); })]));
+        return Promise.all(files.map(function (n, i) { return TEMPLATES[n] || loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
       }).then(function () {
         setupLib();
         C.info.loaded = true; for (var k in seen) C.info.bytes += seen[k];
         return C;
-      }).catch(function (e) { C.info.errors.push(String(e && e.message || e)); throw e; });
+      }).catch(function (e) { C._p = null; C.info.errors.push(String(e && e.message || e)); throw e; });   // (asked again: js/sys.js soon)
     return C._p;
   };
 
@@ -173,9 +178,10 @@
   function lateOnes() {
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
     for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
-    ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? RP.touch ? PHONE : ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    C.coming = ny.slice();      // (js/crowd.js keeps room for these, not for all 44)
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
-    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
+    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves.pack', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
     all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^door/.test(n) ? 42 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
     C._late = Promise.all(P);
@@ -377,7 +383,7 @@
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
     if (STRANDM[hex]) return STRANDM[hex];
-    if (!STRANDS) { STRANDS = new T.TextureLoader().load(OWN + 'strands.webp?v=' + VERSION); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
+    if (!STRANDS) { STRANDS = new T.Texture(); RP.picture(OWN + 'strands.webp?v=' + VERSION).then(function (i) { STRANDS.image = i; STRANDS.needsUpdate = true; }, function (e) { console.warn('hair: ' + e.message); }); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
     var m = new T.MeshStandardMaterial({ map: STRANDS, color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.42, roughness: 0.62, metalness: 0 }); m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1;
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU;
@@ -981,7 +987,7 @@
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
+      var d = this._camD = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
       var light = this.isPlayer && RP.R.qname === 'low', near = light ? 3.1 : this.def.civ ? L[0] * 0.6 : L[0];
       var lvl = d < near * (this.lodLevel ? 1 : 1.1) || this.isPlayer && !light ? 0 : light ? 1 : d < L[1] ? 1 : 2;
       if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
@@ -1125,13 +1131,15 @@
     this._slope = snap || s < 0.3 || this.airborne ? M.damp(this._slope || 0, 0, 8, dt) : M.damp(this._slope || 0, M.clamp(dy0 / Math.max(0.004, s * dt), -1.2, 1.2), 5, dt);
     var stairs = M.smooth((Math.abs(this._slope) - 0.2) / 0.3) * (this._slope < 0 ? 0.65 : 0.22);
     // the clips, speeds and cycle length of this frame's gait
+    // (whoever sets off at a run leans and pushes off at once, not only when the speed is there: st.want is how fast they mean to go)
+    var ahead = s > 0.05 && st.want > s + 0.3 ? Math.min(st.want, 6) - s : 0; this._ahead = snap ? 0 : M.damp(this._ahead || 0, ahead, 14, dt); var sb = s + this._ahead * 0.5;
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], sb / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
@@ -1148,7 +1156,7 @@
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
       this._vb = vb;
     }
-    this._mW = snap ? mW : M.approach(this._mW, mW, 6, dt);
+    this._mW = snap ? mW : M.approach(this._mW, mW, 6 + 1.6 * this._ahead, dt);
     this._warp = snap ? warpT * D : M.dampAngle(this._warp, warpT * D, 10, dt);
     // aim offset
     var ka = snap ? 1 : 1 - Math.exp(-dt * 16);
@@ -1159,7 +1167,7 @@
     if (snap || dt <= 0 || dt > 0.12) { B.s = s; B.yaw = yaw; B.pitch = B.pv = B.roll = B.rv = B.dip = B.dv = B.look = B.a = B.w = 0; }
     else {
       var mixA = 1 - Math.exp(-dt * 40), n = Math.ceil(dt * 90), h = dt / n; B.a += (M.clamp((s - B.s) / dt, -14, 14) - B.a) * mixA; B.w += (M.clamp(M.wrap(yaw - B.yaw) / dt, -8, 8) - B.w) * mixA; B.s = s; B.yaw = yaw;
-      B.top = Math.max(s, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
+      B.top = Math.max(s, ahead ? st.want * 0.9 : 0, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
       for (i = 0; i < n; i++) {
         B.pv += ((tp - B.pitch) * 190 - B.pv * 13) * h; B.pitch += B.pv * h; B.rv += ((tr - B.roll) * 150 - B.rv * 15) * h; B.roll += B.rv * h; B.dv += ((td - B.dip) * 210 - B.dv * 17) * h; B.dip += B.dv * h;
       }
@@ -1349,7 +1357,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free);
+    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 16 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     this._phone();
@@ -1852,7 +1860,8 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { this.gone = true; if (this.root.parent) this.root.parent.remove(this.root); };
+  // (each body has its bones' places in a small picture of its own on the card)
+  AP.dispose = function () { this.gone = true; if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton && o.skeleton.boneTexture) { o.skeleton.boneTexture.dispose(); o.skeleton.boneTexture = null; } }); };
 
   // ------------------------------------------------------------------ sunglasses
   // two curved lenses, a bridge and the arms back to the ears, set on the body's own eyes (tools/chars measures them)

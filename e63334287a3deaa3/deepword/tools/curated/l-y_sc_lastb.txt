@@ -45,3 +45,11 @@ Nils Bohlin
 Vannevar Bush
 Nolan Bushnell
 László Bíró
+
+[add]
+Isambard Kingdom Brunel|brunel
+Karl Benz|benz
+Satyendra Nath Bose|satyendra bose
+Jeff Bezos|bezos
+Robert Bunsen|wilhelm bunsen
+Ludwig Boltzmann|boltzmann

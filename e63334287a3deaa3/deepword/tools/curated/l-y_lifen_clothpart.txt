@@ -35,6 +35,66 @@ Pleat
 Bow
 Velcro
 --- 30
+Back pocket
+Front pocket
+Shoulder
+Shoulder strap
+Arm
+Back
+Front
+Waist
+Elastic
+Fly
+Stitching
+Ruffle
+Fringe
+Ribbon
+Sash
+Sequin
+Patch
+Knee
+Fabric
+Cotton
+Armpit
+Crotch
+Hook
+Clasp
+Ankle
+Foot
+Wrist
+Suspender
+Skirt
+Train
+V neck
+Trim
+Shoulder pad
+Cufflink
+Graphic
+Size tag
+Spaghetti strap
+Long sleeve
+Belt buckle
+Leather
+Padding
+Pom-pom
+Dart
+Breast pocket
+Bead
+Slit
+Pattern
+Embroidery
+Loop
+Thumb hole
+Short sleeve
+Side
+Tassel
+Material
+Cloth
+Insole
+Chest
+Seat
+Sleeve hole
+Brand name
 
 [lure]
 Tongue
@@ -52,3 +112,473 @@ Gusset
 Epaulet
 Yoke
 Hood toggle
+
+[add]
+Neckline
+V neck
+Crew neck
+Scoop neck
+Boat neck
+Sweetheart neckline
+Halter neck
+Off the shoulder neckline|off the shoulder
+Mock neck
+Cowl neck
+Square neckline
+Polo collar
+Button down collar
+Spread collar
+Wing collar
+Band collar
+Notched lapel
+Peak lapel
+Shawl lapel
+Stand collar
+Sailor collar
+Funnel neck
+Neck tape
+Neckband
+Collar point
+Collar tips
+Sleeve cap
+Armhole|armscye
+Raglan sleeve|raglan
+Dolman sleeve
+Batwing sleeve
+Kimono sleeve
+Flutter sleeve
+Bishop sleeve
+Lantern sleeve
+Leg of mutton sleeve
+Three quarter sleeve
+Sleeve placket
+Sleeve tab
+Roll up tab
+Barrel cuff
+Ribbed waistband
+Drawstring waist
+Paperbag waist
+Empire waist
+Drop waist
+High waist
+Low rise
+Rise
+Crotch
+Seat|butt|rear|bum|buttocks
+Back yoke
+Front yoke
+Coin pocket rivet
+Bar tack
+Fly front
+Button fly
+Zip fly
+Fly shield
+Waistband button
+Hook and bar
+Side tab
+Waist tab
+Cinch strap
+Back patch
+Leather patch|jeans label
+Red tab
+Back pocket stitching
+Hem tape
+Raw hem
+Cuffed hem
+Blind hem
+Rolled hem
+Shirttail hem
+Curved hem
+Side vent
+Back vent
+Kick pleat|kick pleat back
+Box pleat
+Knife pleat
+Inverted pleat
+Pintuck
+Princess seam
+Center seam
+Shoulder seam
+Inside seam
+Flat felled seam
+Overlock stitch|serged edge
+Topstitching
+Contrast stitching
+Basting stitch
+Buttonhole stitch
+Shank button
+Toggle button
+Toggle
+Frog closure|frog
+Magnetic closure
+Snap tape
+Zipper tape
+Zipper stop
+Zipper slider
+Zipper garage
+Two way zipper
+Invisible zipper
+Exposed zipper
+Half zip
+Quarter zip
+Full zip
+Pit zip|armpit zip
+Thumb loop
+Wrist strap
+Wrist gaiter
+Inner cuff
+Powder skirt|snow skirt
+Hood brim
+Hood drawcord
+Hood visor
+Detachable hood
+Faux fur hood
+Fur ruff
+Chin guard
+Neck warmer
+Storm collar
+Wind flap
+Inner pocket|interior pocket
+Chest pocket
+Napoleon pocket
+Hand warmer pocket
+Ticket pocket
+Media pocket
+Pen pocket
+Phone pocket
+Key loop
+Key clip
+Utility loop
+Hammer loop
+Tool pocket
+Bellows pocket
+Slash pocket
+Jetted pocket
+Flap pocket
+Zip pocket
+Pocket lining
+Pocket bag
+Pocket rivet
+Pocketing
+Gun flap
+Back belt
+Half belt
+Martingale
+Throat latch
+Hanger chain
+Locker loop
+Collar loop
+Lining fabric
+Quilting
+Baffles
+Fill
+Batting
+Shell fabric|shell|outer shell
+Membrane
+Waterproof zipper
+Taped seams
+Hood adjuster
+Hem drawcord
+Hem adjuster
+Velcro cuff
+Elastic cuff
+Ribbed hem
+Waist drawstring
+Waist cinch
+Peplum hem
+Ruffle hem
+Lettuce hem
+Asymmetrical hem
+High low hem
+Handkerchief hem
+Scalloped edge
+Picot edge
+Lace insert
+Mesh panel
+Side panel|panel
+Crotch gusset
+Underarm gusset
+Bust dart
+Waist dart
+Shoulder dart
+Back dart
+Bodice lining
+Skirt lining
+Crinoline
+Hoop skirt|hoops
+Tulle
+Overlay
+Underlay
+Bow tie back
+Tie back
+Waist tie
+Tie front
+Wrap tie
+Bow belt
+Sash belt
+Cummerbund
+Corset bone
+Lacing
+Grommet
+Eyelet hole
+D ring
+O ring
+Slider
+Strap adjuster
+Cross back straps|back strap
+Racerback
+Shoulder seam tape
+Cap toe
+Toe box
+Vamp
+Quarter
+Counter|heel counter
+Collar of a shoe|shoe collar
+Heel tab
+Pull loop
+Lace lock
+Lace loop
+Lace hole
+Speed hooks
+Welt
+Shank
+Footbed
+Sock liner
+Heel cup|heel pad
+Toe spring
+Lug sole
+Spike plate
+Air bubble|air unit
+Gel insert
+Wedge
+Stiletto heel|stiletto
+Block heel
+Kitten heel
+Platform
+Heel tip|heel lift
+Ankle strap
+T strap
+Slingback
+Buckle strap
+Elastic gore
+Pull tabs on boots|boot pull tab
+Boot shaft
+Boot cuff
+Gaiter
+Zip on boots|boot zipper
+Hat brim
+Hat crown
+Sweatband of a hat
+Hatband
+Bill of a cap
+Cap button|squatchee
+Air holes|cap eyelets
+Snap closure
+Strapback
+Ear warmer
+Pompom
+Earflap
+Hat tie
+Glove cuff
+Glove liner
+Finger seam
+Knuckle
+Thumb crotch
+Mitten flap
+Sock cuff
+Sock heel
+Sock toe
+Toe seam
+Arch band
+Reinforced heel
+Sock gusset
+Leg opening
+Leg cuff
+Tie strings|tie
+Bikini tie
+Swim lining
+Tank strap
+Sleeve band
+Bib front
+Shirt front
+Shirt tail
+Shirt back
+Box pleat back
+Center back
+Back neck tape
+Woven label
+Printed label
+Heat transfer label
+Hang tag
+Price tag
+Security tag
+Barcode tag
+Tag loop
+Brand logo|embroidered logo
+Screen print
+Decal
+Rhinestone
+Stud
+Grommet trim
+Chain trim
+Pearl button
+Wooden button
+Horn button
+Metal button
+Plastic button
+Covered button
+Jeans button
+Cuff button
+Collar tab
+Neck button
+Back button
+Shoulder button
+Hidden button placket
+Concealed placket
+Half placket
+Button stand
+Front facing
+Neck facing
+Armhole facing
+Hem facing
+Bias binding|bias tape
+Seam allowance
+Selvedge|selvage
+Pile
+Lycra panel
+Stretch panel
+Elbow pad
+Knee pad
+Shoulder reinforcement
+Seat patch
+Name patch
+Flag patch
+Velcro patch
+Id badge loop
+Reflective piping
+Hi vis stripe
+Ankle zip
+Leg zip
+Cargo flap
+Drawcord channel|casing
+Waist casing
+Elastic casing
+Hem channel
+Kilt pin
+Kilt pleats
+Apron string
+Apron pocket
+Apron bib
+Bib strap
+Overall buckle|overall clasp
+Overall bib
+Suspender button
+Brace buttons
+Tie clip
+Tie bar
+Tie loop
+Keeper loop|belt keeper|belt keeper loop
+Tie blade
+Tie knot
+Collar pin
+Pocket square
+Boutonniere|flower
+Lapel pin|pin|brooch
+Flower loop
+Dress train
+Veil
+Cathedral train
+Sweep train
+Bow sash
+Waist seam
+Skirt panel
+Tiers|tiered skirt
+Ruched panel
+Shirring
+Ruching
+Draping
+Cutout
+Keyhole back
+Open back
+Low back
+Slit pocket
+Side slit
+Front slit
+Back slit
+Vent flap
+Cape sleeve
+Cape back
+Train loop|bustle loop
+Bustle hook
+Wrist loop
+Finger loop
+Belt tip|belt end
+Belt prong|buckle tongue
+Belt strap
+Chest|bust
+Hole
+Garter|garter belt
+Fastener|closure|fastening
+Hips|hip
+Gusset|gusset panel
+Epaulet|shoulder epaulette|epaullette
+Godet|godet panel
+Hood toggle|hood toggle cord
+Waistband|waist band of underwear|underwear band|band|waste band
+Buttonhole|buttonhole on a lapel|button whole
+Zipper|zip|ziper|dress zipper|pants zipper|jacket zipper
+Snap|popper|press stud|snap fastener
+Lining|liner|inner lining|inside lining|linning
+Leg|trouser leg
+Hem|bottom|edge|bottom hem|bottom edge
+Waist|waistline|waist line|waste
+Elbow patch|elbow
+Pom-pom|bobble
+Pocket flap|flap
+Drawcord|cord
+Kangaroo pocket|pouch|front pouch|hoodie pocket
+Fur trim|fur|fur collar|fur hood
+Trim|border|edging|decorative trim
+Pattern|design|polka dots
+Graphic|picture|image
+Patch|badge
+Care label|washing label|care tag|wash label|laundry tag|washing tag|care instructions
+Suspender|braces
+Zipper pull|zip pull|zipper tab|zipper handle
+Zipper teeth|teeth|zip teeth
+Shoulder pad|pad
+Fabric|denim|silk|polyester|linen|textile
+Velcro|velcro strap
+Button|shirt button
+Fly|trouser fly|pants fly|pant fly
+Spare button|extra button
+Boning|stays|whalebone
+Brand name|brand|brand tag
+Foot|feet
+Neck|neck hole|head hole|hole for your head|hole for head
+Sleeve hole|hole for arms
+Shoelace|shoe string|shoe laces
+Drawstring|draw string|sweatshirt string
+Collar|coller|shirt collar
+Cuff|sleeve cuff|shirt cuff
+Tag|clothes tag|clothing tag|shirt tag
+Sleeve|sleave|arm sleeve
+Seam|seem
+Ribbing|ribs
+Sequin|sequence
+Turtleneck|turtle neck
+Hook and eye|hook and eyes|hooks and eyes
+Size tag|size
+Hood|hodo
+Cuff|cuf
+Tag|tagg
+Seam|saem
+Lace|laec
+Neck|nek|nekc
+Belt|betl
+Sole|soal
+Heel|hele
+Logo|lgoo
+
+[drop]
+selvage

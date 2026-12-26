@@ -12,7 +12,8 @@ wall, prop, colour and its scenery; then `story-gull.js`, `story-brook.js` and `
 stories), the drawing kit (`surfaces.js`, `parts.js`, `plants.js`, `places.js`; see **The look** below), `world.js`
 (the engine: it builds whichever story's plan is active, its collision grid and everything that stands still),
 `leaves.js` (the leaf simulation and its drawing), `audio.js` (every sound, made in code), `hands.js` (gloves,
-sleeves and the motor housing the blower and the vacuum share), `models.js` (sack, rake, blower, finder beams) and
+sleeves and the motor housing the blower and the vacuum share), `grab.js` (the right hand sweeping leaves up and tipping them into the sack), `models.js` (sack, rake,
+blower, finder beams) and
 `game.js` (player, tools, money, HUD, menus, saving, the frame loop); `es.js` is its Spanish. Everything is drawn
 and textured in code; nothing is downloaded.
 
@@ -37,6 +38,31 @@ so older levels carry over) widens the circle in four steps, and kneeling (the k
 twice the leaves. Steady hands (`hold`, which kept grabbing while the button was held) was taken out of the shed:
 `up.hold` stays in the save but is always 0, and a save that had it gets its 120 acorns back once on loading (with a
 notice when play starts).
+
+**What a grab looks like** (`grab.js`, `vm.grab`; December 2026): **one hand picks up, always the right one; the left
+keeps hold of the sack.** Arjun turned down a scoop with both hands, and then a sweep with a palm-up scoop, and asked
+for the way real people do it. So it follows a recording of a person picking something up (`pickUp` in `motionkit`): the
+head goes down and forward with the hand, the hand is on the ground only a moment, and both come up together.
+- **You bend down.** `lean` moves the garden's camera (after `movePlayer` has set it) up to `BEND` metres straight along
+  the line to the circle, so the circle stays exactly where it was on the screen and aiming is not touched. It never comes
+  nearer than 0.95 m or through a wall, stays down while you keep clicking, and straightens up after, whatever is in hand.
+- **The hand** comes down from above with its fingers spread, rakes back towards you and closes on a clump, comes up (a
+  few leaves slip off, copies only), goes into the mouth of the sack, opens there and comes out empty. About 1.5 s for one
+  click, in parts (`LONG`, `REACH` to `BACK`). Its poses on the ground turn with the view, so it looks the same however
+  steeply you look. The fingers of the open glove are shaped apart (`openGeo` in `hands.js`) and come together as it closes.
+- **It is only a picture**: which leaves are taken is settled at the click. They lie where they are until the hand comes
+  for them and count as it closes, about 0.45 s after a click, a little later (at most 1.15 s) if the hand was at the sack.
+  `step` in `leaves.js` draws them in (`vm.grab.target`: `rake`, how far the hand has closed, for how long, and where its
+  fingers are), and `onGone` in `game.js` hands each one to `vm.grab.arrive` with where it lay, so it carries on from there
+  in its own shape and colour (up to 52, 24 with plain shapes).
+- **No click waits for the picture**: while the hand is on the ground another click adds a rake and the clump grows (up to
+  `GATHER`), and while it is at the sack it hurries and goes straight back down.
+
+A handful of a few leaves is drawn bigger and brighter (`few`), or you would hardly see it. The glove closes with two morph
+targets (`grabber` in `hands.js`); a look that swaps its shape must keep `morphAttributes` (`parts` in `locker.js`). On
+a tall phone screen the hands and sack stand farther off and closer together, so that both are in the picture.
+`Leaves.coming()` is what is on its way into the sack, so quick clicks can't overfill it. A story's tool still sends
+leaves to `ctx.bag` with `X.toBag`.
 
 **Bins:** with anything in the sack, standing within `BIN_R` (3.2 m) of a bin's middle (it is 1.4 m across) shows
 the prompt (`#hPrompt`: the Use key, E, and "Empty your sack"; on touch the gold `#tAct` button instead); Use or
@@ -74,7 +100,7 @@ the cells it reaches; and leaves do not collide one with another: a cell is a st
 higher), a cell with 26 leaves turns sliding leaves away (40 for falling ones, about 56 cm) and a leaf near the top
 of a stack 5 taller than a neighbour slides off onto it. A leaf never moves more than 0.22 m in a step and its new
 place is rounded to what the arrays hold before the wall test, so nothing gets through or into a wall. That is what
-makes heaps against walls and rows in front of the rake. `Leaves.blow` is the blower (a cone; force falls with
+makes heaps against walls and rows in front of the rake. `Leaves.blow` is the blower (a cone, whose direction must be 1 long; force falls with
 distance and with angle off the middle, 13 rays stop it at walls, leaves low in a heap are sheltered), `rake`
 carries the leaves under the head along with it, `scoop` sends the nearest leaves in a ring to the sack (they need a
 clear line from the player, except a garden's last 6 leaves, so none can be stranded behind a bench), `kick` is
@@ -118,6 +144,17 @@ bins, nets and the rest. `hands.js` makes the gloves as one smooth skin over sof
 green fingertips and palms, a red cuff and a leaf sewn on the back: keep them plain and plump, because an earlier
 tan leather pair with knuckles and seams looked like bare, scarred hands), in two poses (open, and closed round a
 handle; `hold` puts a closed hand on a handle and leads its sleeve to the elbow).
+
+**Loading and speed (December 2026).** The gloves are the one shape that takes long to work out and is not on the title,
+so `hand()` in `hands.js` hands out an empty geometry (with every attribute a glove has, so the shaders built under the
+title fit) and `WR.fillHands` fills it: one a timer tick once the title is drawing, all that are left in `resume()`, and
+in `locker.js` before it dresses a glove. Anything new that reads a glove's vertices must call `WR.fillHands()` first.
+A glove made from another one (`grabber`, which copies the open glove) needs a job of its own after that one's: without
+it the picking glove was missing in play, with only its sleeve showing.
+Under 20 pictures a second `frame` in `game.js` runs `update` two or three times a picture (0.05 s at most each, 0.15 s
+in all), so walking, leaves and the clock keep their speed; at 20 and over nothing is different. While a menu is up over
+the game `AutoRes.hold(true)` stops `autores.js` judging the undrawn frames. The litter sheet's texture is sent to the
+graphics card only when it changed. `renderer.debug.checkShaderErrors` is on only on localhost.
 
 **Fine or plain:** `WR.fine` is decided once, when the page opens: false on phones and on Low, which get plainer
 shapes (about half as many triangles), so a change of graphics shows its shapes the next time the game opens. If a
@@ -168,7 +205,9 @@ at Medium and 420 KB at High once every garden has been disturbed; a leaf saved 
 of it on loading. An untouched garden saves an empty string and is scattered again from its seed; a garden with no
 leaves left saves an empty string too (its `done` and `gone` say it is clear). Every other story saves under
 `windrow:v1:<id>` in the same shape, plus `story` (what its own code remembers) and `nets` (what is in each net);
-its first save starts from its plan's `start` and takes the settings from `windrow:v1`. It saves 8 s after a change,
+its first save starts from its plan's `start` and takes the settings from `windrow:v1`. A part of a damaged save that isn't what
+it should be (a word for a number, a list for a group) starts again as in a new save of that story, and the rest is
+kept (`kind`, `take`, `numbers` and `level` in `game.js`; the wind in `story-gull.js`). It saves 8 s after a change,
 on pause, and when the tab is hidden or closed. Keys are rebindable (`keybinds:windrow`, shared by every story; keys
 4 and 5 for a story's own tools); `autores.js` keeps its own scale; play time counts for every story under
 `windrow`. It is not in `account-nudge.js`'s KEYS, so it does not follow a Google account to another device, and it
@@ -180,6 +219,15 @@ earned, a context button for bins and gates, and finder, journal and pause top r
 left, clear of the Kneel and Lift buttons. Portrait and landscape have their own positions in the style block; a
 drag on the view or on the Use button looks around. `WR.test` at the bottom of `game.js` is only for test scripts
 (start without a click, step the simulation, hold the tool, a simulation benchmark); nothing in the game calls it.
+
+**Controls.** Controllers go through [controls.js](../site/controls.md) (`PAD` in `js/game.js`, read at the top of every
+frame): RT works the tool in hand, LT is its second action (rake push or pull, or a story tool's own), X is E, A jumps,
+B kneels, LS runs until the stick is let go, LB and RB change tool, Y is the leaf finder, View the shed. A story's words
+name them through `ctx.pad` (`{rt, lt}`, or null without a controller) and `introDo(touch, pad)`, where `{k}` in the
+text is RT. `setTouch(true)` goes back from the touch layout to keys and mouse: a W, A, S or D press or a mouse click
+does it, so a laptop with a touch screen is not left without its mouse after a tap. The stick has an invisible rim
+(`#tStick::before`), so a thumb that lands just beside it still walks. Held keys let go through `Controls.letGo`, and
+leaving the page pauses on computers. Test: `node _tests/controls.mjs windrow`.
 
 **Weekly Garden (`js/story-weekly.js`, story id `weekly`):** a new garden every week, the same for every player,
 made in code from the week's number (weeks start Monday 00:00 UTC; `WEEK0` in the file is the first Monday counted),
@@ -339,3 +387,9 @@ it. A rake keeps its width and the places of its tines, a blower its pipe length
 gardens' own, and a theme puts things on the walls only, never on the ground, so no look makes the last leaf easier
 or harder to find. Gull Point, the mill and Ashby Green have weather of their own (`OWN_SKY`), so there a theme
 brings its decorations and not its light.
+
+**Phones (December 2026), all behind `touchUI` or `body.touch`:** a gate that can only tell you its price never hides a bin
+in reach (`findPrompt`), because on touch the one button is the only way to empty the sack. The shed's list keeps the order
+it opened with (`shedOrder`) until it is closed, so a second tap in the same place buys the same thing. The journal's tabs,
+purse and Close stay on one line at the top while the list scrolls (400 px or less: the purse is an acorn and a number), and
+`drawMap` writes the garden names at about 11 px, on two lines when a garden is narrow.

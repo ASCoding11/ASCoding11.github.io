@@ -36,3 +36,23 @@ Issyk-Kul
 Lake Poopo
 Inle Lake
 Taal Lake
+
+[add]
+Lake Nakuru|nakuru
+Nahuel Huapi Lake|nahuel huapi
+Chilika Lake|chilika|chilka lake
+Lake Urmia|urmia
+Lake Assal|assal
+Lake Retba|retba|pink lake
+Lake Rukwa|rukwa
+Lake Malawi|nyasa
+Lake Turkana|turkana
+Caspian Sea|caspian
+Aral Sea|aral
+Lake Toba|toba
+Lake Biwa|biwa
+Lake Van|van
+Sea of Galilee|galilee|tiberias
+Lake Natron|natron
+Lake General Carrera/Buenos Aires|general carrera|lake general carrera
+Pangong Tso|pangong

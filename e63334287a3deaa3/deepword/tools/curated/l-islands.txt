@@ -134,8 +134,8 @@ Formentera
 Lewis and Harris|isle of lewis|isle of harris|lewis|harris
 Canvey Island
 Majuli
-Bonaire
-Isla Margarita|margarita island
+Bonaire|bonnair
+Isla Margarita|margarita island|margarita
 Farallon Islands|farallones|farallon
 Bainbridge Island
 Mercer Island
@@ -170,7 +170,62 @@ virgin islands|us virgin islands
 # means the island in the Virgin Islands.
 saint thomas|st thomas
 Cook Islands
+Saona Island|isla saona
+Beata Island|isla beata
+La Tortue|ile de la tortue|tortue
+Fuerte Island|isla fuerte
+Rosario Islands|islas del rosario
+Bimini|bimini islands
+Glover's Reef|glovers reef atoll
+Lighthouse Reef|lighthouse reef atoll
+Cayos Cochinos|cayos cochinos islands
+Bastimentos Island|isla bastimentos
+Carenero Island|isla carenero
+Cubagua Island|isla cubagua
+Los Roques Archipelago|los roques
+Los Frailes Archipelago|los frailes
+Los Monjes Archipelago|los monjes
+Las Aves Archipelago|las aves
+Patos Island|isla de patos
+Ronde Island|isle de ronde
+Palm Islands|palm island|prune island
+Petit Saint Vincent|petit st vincent
+Tobago Cays|tobago cays islands
+Baliceaux|balliceaux
+Cayo Largo del Sur|cayo largo
+Mona Islands|mona island
+Union Island|union island svg
+Pig Beach|big majors cay|big major cay|pig island
+Roncador Bank|roncador
+hispaniola|haiti and dominican republic
+cayman islands|cayman
+curacao|curacow
+Saint Martin|sint maartin
+cayman islands|cayman isles
+Saint John|st john|st johns
+jamaica|jamaco
+cuba|cooba|cubra
+puerto rico|porta rico
+bahamas|bahamma
+aruba|uruba
+cayman islands|caymen|caymens|kayman islands
+virgin islands|virgin isles|usvi
+trinidad|trinadad and tobago
+saint lucia|st loosha
+turks and caicos|turks and cakes|turks and kakos
+st barts|st baths
+antigua|anteegua
+curacao|curasau
+martinique|martinica|martineek|martinik
+guadeloupe|guadaloop
+Saint Croix|st croy|st kroy
+Saint Martin|st martan|st martain
+Tobago|tabaggo
+Saint Kitts|st kits and nevis
+Saint John|st jon|st jhon
+Montserrat|monserat
 
 [drop]
 tenerife|canary islands
 sao tome|st thomas
+Shangchuan Island|st johns

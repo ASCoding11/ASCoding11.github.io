@@ -40,3 +40,9 @@ Valentina Tereshkova
 Zheng He
 Tenzing Norgay
 Ibn Battuta
+
+[add]
+Robert O'Hara Burke|Burke and Wills
+Meriwether Lewis|Lewis and Clark
+Robert Falcon Scott|Scott of the Antarctic
+Bartolomeu Dias|Bartholomew Dias

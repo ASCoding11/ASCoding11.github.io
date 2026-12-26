@@ -400,7 +400,7 @@
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
    "Check the mini-map before a tee shot on a dogleg.",
-    "Hit a few balls on the practice ground to learn how far each club really carries."
+   "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
@@ -787,6 +787,26 @@
   "tips": [
    "Moving your sword across theirs disarms them.",
    "A high guard stops thrown swords."
+  ]
+ },
+ {
+  "slug": "keyed-up",
+  "folder": "keyed-up",
+  "name": "Keyed Up",
+  "cat": "Racing",
+  "players": "2 to 8 online, or solo",
+  "tag": "Typing race: type the passage to drive your car, and see who is fastest.",
+  "about": "Keyed Up is a typing race. Everyone gets the same passage, and each letter you type correctly drives your keycap car a little further across the desk. A one-minute typing test measures your words per minute and gives you a handicap, so a slower typist can start further along and still win a fair race.",
+  "how": [
+   "Make a room and send your friends the invite link, or practice against computer racers.",
+   "When the count reaches GO, type the passage you see. A wrong letter turns red: press Backspace and fix it.",
+   "The first car over the finish line wins. Your words per minute and accuracy show at the end."
+  ],
+  "controls": "Type on a keyboard, or tap the passage to use your phone's keyboard.",
+  "tips": [
+   "Read one or two words ahead of the one you are typing.",
+   "Slow down a little if you keep making mistakes: fixing them costs more time than typing carefully.",
+   "Take the typing test again now and then to see your slowest keys."
   ]
  }
 ]

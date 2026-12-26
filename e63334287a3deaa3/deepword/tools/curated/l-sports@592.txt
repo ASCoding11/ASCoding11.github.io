@@ -62,14 +62,13 @@ box lacrosse
 walking football
 canadian football
 arena football
+sailing
 
 [lure]
 sepak takraw
 kabaddi
 underwater hockey
 bossaball
-
-[deep]
 
 [gem]
 korfball
@@ -145,7 +144,6 @@ canoe polo
 dragon boat racing
 Baseball5
 Fastpitch Softball
-Slowpitch Softball
 Cricket Sixes
 T20 Cricket
 Indoor Netball
@@ -164,7 +162,6 @@ Snow Polo
 Yak Polo
 Segway Polo
 Camel Polo
-Cycle Polo
 Hardcourt Bike Polo
 Intercrosse
 Field Lacrosse
@@ -195,11 +192,9 @@ Teamgym
 Rowing Eights
 Gig Rowing
 Surfboat Racing
-Brannbal
 Over the Line
 Town Ball
 Vintage Base Ball
-Bandy Rink
 Para Ice Hockey
 Goaltimate
 Double Disc Court
@@ -230,7 +225,6 @@ Indian relay
 Canopy formation
 Team time trial
 Roller basketball
-Rink bandy
 Spongee
 Ice cricket
 Theatre on ice
@@ -365,9 +359,7 @@ Rarajipari
 Pelota purepecha
 Chaza
 Escaramuza
-kayak polo
 grass volleyball
-softball slowpitch
 corkball
 beach cricket
 tape ball cricket
@@ -489,5 +481,59 @@ Castells
 Vela latina canaria
 Skûtsjesilen
 Cnapan
-
-[drop]
+archery tag
+rogaining
+match racing
+chuckwagon racing
+bavarian curling
+sepak raga
+french cricket
+backyard cricket
+knee hockey
+four man carry
+expedition racing
+floor curling
+basket ball
+base ball
+gridiron
+volley ball
+ruggers
+soft ball
+lacross
+crew
+hockey on grass
+team handball
+net ball
+bobsledding
+dodge ball
+kick ball
+aussie rules
+e sports
+cheer leading
+kabadi
+unihockey
+roundnet
+artistic swimming
+sevens
+rounder
+t ball
+octopush
+murderball
+nrl
+gaelic
+hurley
+sepak
+corfball
+beach football
+sit volleyball
+laser quest
+paintballing
+walking soccer
+sandball
+sailing
+rafting
+white water rafting
+double dutch
+petanque
+bocce
+lawn bowls

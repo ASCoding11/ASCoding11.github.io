@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Long Hunt's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -31,7 +32,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="gl" aria-label="Long Hunt game view"></canvas>
+<canvas id="gl" class="none" aria-label="Long Hunt game view"></canvas>
 <div id="scope" hidden><canvas id="ret"></canvas><b id="rng" data-noi18n></b><i id="zm" data-noi18n></i></div>
 <div id="fade"></div><div id="bars" hidden><i></i><i></i></div>
 
@@ -64,6 +65,7 @@
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
 <script src="../scenery.js"></script>
 <script src="js/hunts.js"></script>

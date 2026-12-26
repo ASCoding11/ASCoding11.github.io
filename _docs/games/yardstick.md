@@ -42,7 +42,8 @@ on purpose, so it can't help anyone measure.
 - **Files.** `source.js` is the hand-written data: for each of the 67 objects its name, category (animals, vehicles,
   buildings, everyday, sports), `m` (metres; `lo`/`hi` where the real thing has a range, such as a rule book's
   limits or an animal's adult range: any guess inside the range counts as exact), `what` (exactly which one and what
-  is measured, never a number), `note` (other units or what the figure leaves out, shown after the reveal), `src`
+  is measured, never a number), `note` (other units or what the figure leaves out, shown after the reveal; one that is
+  only feet and inches is left out, `extra()`, because the line above it already has them), `src`
   (name and address), `checked` (date looked up), `fact`, and `art`: silhouettes drawn for this game as SVG paths in
   any units (helpers in the file: circles, polygons, smooth outlines, mirror), filled in one flat colour with the
   even-odd rule so an inner shape in the same string is a hole. `node make.js` writes **`objects.js`** (what the
@@ -70,3 +71,6 @@ on purpose, so it can't help anyone measure.
   %" box is replaced by the average daily score. Uses `wordplay/kit.js` and `kit.css` for the shell, mode switch,
   storage and share. Test hook: `window.__ys` under webdriver (`play(refId, targetId)`, `setG(metres)`, `lock()`,
   `next()`, `st`, `scoreOf`).
+
+**Phones held sideways:** both cards (`#labels`) have to fit above the slider. Under 330 px tall they keep only the name
+and the size; a little taller, the note is one line.

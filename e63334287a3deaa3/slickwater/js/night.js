@@ -136,9 +136,10 @@
   N.color = function (seed, wide, o) {   // white LEDs since 2017, the avenues' a little colder; every lamp a little its own
     var a = (seed * 7.31) % 1; if (wide) { o[0] = 1.0; o[1] = 0.89 + 0.05 * a; o[2] = 0.74 + 0.14 * a; } else { o[0] = 1.0; o[1] = 0.82 + 0.07 * a; o[2] = 0.58 + 0.14 * a; } return o;
   };
+  var NONE = { lamps: [], shops: [] };   // (of a tile whose lamps aren't put up yet: js/city/city.js)
   // a tile's lamps and shops, once: [x, z, dx, dz, reach, h, radius, y, r, g, b, seed] · shops (RP.Shopfront.lights): [x0, z0, x1, z1, opens, closes, how white, how strong]
   function of(t) {
-    if (t.night) return t.night; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
+    if (t.night) return t.night; if (t.told === false) return NONE; var q4 = t.stLamps, a = (!q4 && t.props && t.props[2]) || [], l = [], s = [], i, c = [0, 0, 0], hw = Math.fround;
     for (i = 0; i < a.length; i += 6) { var w = a[i + 4] > 0.5 ? 1 : 0, h = N.HEAD[w], sd = Math.abs(Math.sin(a[i] * 12.9898 + a[i + 2] * 78.233) * 43758.5453) % 1, yw = a[i + 3], I = (w ? 1.25 : 1.0) * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, w, c); if (sd > 0.985) I = 0; l.push(a[i], a[i + 2], Math.sin(yw), Math.cos(yw), h.reach, h.h, w ? 27 : 22, a[i + 1], c[0] * I, c[1] * I, c[2] * I, sd); }
     // the lamps that stand there (RP.Props.lamps): x, y, z of the light, and 0 side street, 1 crook, 2 park, 3 avenue. A lamp faces the road beside it
     if (q4) for (i = 0; i < q4.length; i += 4) {
@@ -164,7 +165,7 @@
   }
   // The red lights on the tops, so that no plane hits them: every roof above 120 m and every spire has one, the masts' blink slowly. Found
   // once, a mesh at a time: the highest point of each 48 m square, and only if nothing within 48 m stands higher
-  var red, redM, tops = null, todo = null, gone, round, redDone = false;
+  var red, redM, tops = null, todo = null, gone, round, redOf = null, redP = null, redDone = false;
   function top(x, y, z, mast) { var k = Math.floor(x / 48) * 4096 + Math.floor(z / 48), t = tops[k]; if (!t) tops[k] = [x, y, z, mast]; else if (y > t[1]) { t[0] = x; t[1] = y; t[2] = z; t[3] = mast; } }
   function redInit() {
     var g = quadG(), m = glow.material, a = 'vC = vec4(aB.rgb * uK.x * on, big);'; if (m.vertexShader.indexOf(a) < 0) console.warn('red lights');
@@ -180,16 +181,16 @@
     if (!j) {
       var v = [], keep = [];
       Object.keys(tops).forEach(function (k) { var t = tops[k], a, b, o; k = +k; for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) if ((a || b) && (o = tops[k + a * 4096 + b]) && (o[1] > t[1] || o[1] === t[1] && (a > 0 || !a && b > 0)) && Math.hypot(o[0] - t[0], o[2] - t[2]) < 48) return; keep.push(t); v.push(t[0], t[1] + (t[3] ? 0.6 : 2.5), t[2], t[1] > 190 ? Math.abs(Math.sin(t[0] * 12.9898 + t[2] * 78.233)) : -1, 3.4, 0.17, 0.08, t[1] > 190 ? 2.6 : 1.8); });
-      var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8), g = red.geometry; g.dispose(); g.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = keep.length; N.reds = keep; tops = todo = null; redDone = true; return;
+      var b = new T.InstancedInterleavedBuffer(new Float32Array(v), 8), g = red.geometry; g.dispose(); g.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = keep.length; N.reds = keep; tops = todo = redOf = redP = null; redDone = true; return;
     }
-    if (j.length) { var P = j[0].geometry.attributes.position; for (i = j[1]; i < j[2]; i++) if ((y = P.getY(i)) > j[3]) top(P.getX(i), y, P.getZ(i), 1); return; }
+    if (j.length) { if (j[0] !== redOf) { redOf = j[0]; redP = redOf.parent && RP.numbers(redOf.geometry.attributes.position) || []; } var P = redP; for (i = j[1]; i < j[2]; i++) if ((y = P[i * 3 + 1]) > j[3]) top(P[i * 3], y, P[i * 3 + 2], 1); return; }
     var S = j.s; for (i = j.a; i < j.b; i++) if ((y = S.bH[i * 2 + 1] / 64) > 120) {
       var x = S.x + S.bX[i * 2] / 32, z = S.z + S.bX[i * 2 + 1] / 32, n = S.bK[i] >> 12; if (gone[(S.tx + (n & 3)) + '_' + (S.tz + (n >> 2)) + '_' + (S.bK[i] & 4095)]) continue;
       for (n = 0; n < round.length; n++) if (Math.hypot(round[n].x - x, round[n].z - z) < round[n].r) break; if (n === round.length) top(x, y, z, 0);
     }
   }
-  // new tiles' lists are read one a frame; true when all are ready
-  function ready() { var C = RP.City.tiles, k; for (k in C) if (!C[k].night) { of(C[k]); if (!L.now) return false; } return true; }
+  // new tiles' lists are read one a frame; true when all are ready (one that hasn't put up its lamps yet holds nobody up: it says so when it has, N.stale)
+  function ready() { var C = RP.City.tiles, k; for (k in C) if (!C[k].night && C[k].told !== false) { of(C[k]); if (!L.now) return false; } return true; }
   function gather() {
     var k, t, nl = 0, ns = 0, l = [], s = [], r = SP * 0.5 + 40, C = RP.City.tiles, mx = cx + SP / 2, mz = cz + SP / 2;
     for (k in C) { t = C[k]; if (Math.abs(t.x0 + 128 - mx) > r + 128 || Math.abs(t.z0 + 128 - mz) > r + 128) continue; var o = of(t); l.push(o.lamps); s.push(o.shops); nl += o.lamps.length; ns += o.shops.length; }

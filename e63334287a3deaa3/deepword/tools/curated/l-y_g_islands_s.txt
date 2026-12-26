@@ -45,3 +45,6 @@ Shikoku
 Spitsbergen
 Sark
 Sentosa
+
+[add]
+Sheppey|Isle of Sheppey

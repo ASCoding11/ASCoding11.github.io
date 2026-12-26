@@ -33,6 +33,9 @@ Magic Tree House
 Harry Potter and the Goblet of Fire
 The Phantom Tollbooth
 The Golden Compass
+Game of Thrones
+--- 30
+Twilight
 
 [gem]
 The Neverending Story
@@ -41,3 +44,16 @@ Howl's Moving Castle
 Ella Enchanted
 Redwall
 The Princess Bride
+
+[add]
+Game of Thrones
+A Song of Ice and Fire
+A Court of Thorns and Roses|acotar
+Fourth Wing
+Throne of Glass
+Twilight
+The Magic Faraway Tree
+The Enchanted Wood
+Beast Quest
+The Trials of Morrigan Crow|morrigan crow
+Malazan Book of the Fallen|malazan

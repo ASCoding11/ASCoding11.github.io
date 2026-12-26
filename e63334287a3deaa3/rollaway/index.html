@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -122,11 +123,11 @@ h2{font-family:var(--f-d);font-weight:900;font-size:22px;margin:0;letter-spacing
 #hint{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px;font-weight:700;font-size:15px;color:var(--tx);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);transition:opacity .6s}
 #hint kbd{font:inherit;font-weight:700;background:rgba(10,7,30,.65);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 #hint.gone{opacity:0}
-body.touch #hint .kb,body:not(.touch) #hint .tc{display:none}
+body.touch:not(.pad) #hint .kb,body:not(.touch) #hint .tc,body.pad #hint .tc{display:none}
 #halves{position:absolute;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-left));pointer-events:none}
 #halves i{width:58px;height:58px;border-radius:50%;background:rgba(10,7,30,.4);border:2px solid rgba(43,228,255,.45);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:rgba(230,250,255,.85);transition:background .1s}
 #halves i.on{background:rgba(43,228,255,.4)}
-body:not(.halves) #halves{display:none}
+body:not(.halves) #halves,body.pad #halves{display:none}
 body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 65%,rgba(255,210,150,.9),rgba(255,63,176,.5) 60%,rgba(40,10,60,0));opacity:0;pointer-events:none}
 
@@ -149,7 +150,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 .haz{display:flex;gap:8px;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
 .haz figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--tx-2);width:56px;text-align:center;line-height:1.05}
 .haz svg{width:38px;height:38px}
-@media (max-height:430px){.card{padding:12px 16px}.bignum{font-size:36px;margin-top:6px}.facts{margin-top:8px}.stack{margin-top:8px;flex-direction:row}.stack .btn{flex:1}#over .card{width:min(520px,100%)}}
+@media (max-height:430px){.card{padding:12px 16px}.bignum{font-size:36px;margin-top:6px}.facts{margin-top:8px}.stack{margin-top:8px;flex-direction:row}.stack .btn{flex:1}#over .card{width:min(520px,100%)}#pause .card{width:min(600px,100%)}#pause .stack{flex-wrap:wrap}}
 @media (max-height:430px){#how .card{width:min(700px,100%)}#how ol{font-size:14.5px;line-height:1.25;margin-top:6px}#how ol li{margin-bottom:2px}.haz{margin:6px 0 0}.haz figure{width:52px}.haz svg{width:26px;height:26px}#how .stack{margin-top:8px}}
 @media (max-width:420px){.card{padding:15px 14px}}
 @media (prefers-reduced-motion:reduce){#multi.pop b,#pops div{animation-duration:.01s}#banner,#hint{transition:none}}
@@ -167,7 +168,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
     <button id="tP" type="button" aria-label="Pause">❚❚</button>
     <div id="banner"><b></b><span></span></div>
     <div id="pops" data-noi18n></div>
-    <div id="hint"><span class="kb"><kbd data-kb="left right" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span class="kb"><kbd>Esc</kbd> pause</span><span class="tc" id="tcHint">Drag left and right to steer</span></div>
+    <div id="hint"><span class="kb"><kbd data-kb="left right" data-pad-name="stick" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span class="kb"><kbd data-pad-name="menu">Esc</kbd> pause</span><span class="tc" id="tcHint">Drag left and right to steer</span></div>
     <div id="halves" aria-hidden="true"><i id="hL">‹</i><i id="hR">›</i></div>
   </div>
 
@@ -197,7 +198,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
     <div class="card">
       <h2>How to play</h2>
       <ol>
-        <li><b>The ball drops by itself</b> down a steep skyway, faster the steeper it gets. You only steer: <span class="kbonly">A and D or the arrow keys</span><span class="tconly">drag left and right anywhere</span>.</li>
+        <li><b>The ball drops by itself</b> down a steep skyway, faster the steeper it gets. You only steer: <span class="kbonly">A and D or the arrow keys</span><span class="tconly">drag left and right anywhere</span>. A controller works too.</li>
         <li><b>It's heavy.</b> Steering pushes it, it doesn't snap. Curves pull it outward unless the deck leans in.</li>
         <li><b>Stay on the deck.</b> Cyan edges are drops. Go over one, or touch anything striped in hot amber, and the run is over. Magenta rails are safe walls.</li>
         <li><b>Pink shards and close calls</b> raise your multiplier. Cyan chevrons fling you faster; amber bars brake you.</li>
@@ -228,16 +229,19 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
       <div class="setting"><span>Volume</span><input id="vMaster" type="range" min="0" max="1" step="0.05" aria-label="Volume"></div>
       <div class="setting"><span>Music</span><input id="vMusic" type="range" min="0" max="1" step="0.05" aria-label="Music volume"></div>
       <div class="setting"><span>Effects</span><input id="vSfx" type="range" min="0" max="1" step="0.05" aria-label="Effects volume"></div>
-      <label class="setting"><span>Mute (M)</span><input id="mute" type="checkbox"></label>
+      <label class="setting"><span class="kbonly">Mute (M)</span><span class="tconly">Mute</span><input id="mute" type="checkbox"></label>
       <div class="row" style="margin-top:14px"><button class="btn sm kbonly" id="keysBtn" type="button">Controls</button><div data-lang-toggle></div></div>
       <div class="stack"><button class="btn gold" id="setDone" type="button">Done</button></div>
     </div>
   </section>
 
+  <section id="wait" class="overlay center" hidden><p class="cause" role="status">Loading…</p></section>
+
   <section id="pause" class="overlay center" hidden>
     <div class="card">
       <h2>Paused</h2>
       <p class="cause" id="pauseSub"></p>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn gold big" id="resume" type="button">Resume</button>
         <button class="btn" id="restartBtn" type="button">Restart</button>
@@ -265,11 +269,12 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="skyway.js"></script>
 <script src="city.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 'use strict';
 // ==CORE==
@@ -1217,8 +1222,9 @@ const AU = (() => {
   const ARP = [0, 2, 3, 1, 2, 3, 0, 3, 1, 2, 3, 2, 0, 3, 2, 1];
   const SCALE = [72, 75, 77, 79, 82, 84, 87, 89, 91, 94, 96]; // shard chimes climb a C minor pentatonic
   const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  let slept = false; // the pause put the sound to sleep (its state may not say so yet)
   function init() {
-    if (ac) { if (ac.state !== 'running') ac.resume(); return; }
+    if (ac) { if (slept || ac.state !== 'running') { slept = false; ac.resume(); } return; }
     try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
     master = ac.createGain(); master.connect(comp); music = ac.createGain(); music.connect(master); sfx = ac.createGain(); sfx.connect(master);
@@ -1298,6 +1304,7 @@ const AU = (() => {
   }
   function startMusic() { if (!ac || playing) return; playing = true; nextT = ac.currentTime + 0.05; stepI = 0; clearInterval(timer); timer = setInterval(schedule, 25); setIntensity(intensity); }
   function stopMusic() { playing = false; clearInterval(timer); if (ac) for (const k in lay) lay[k].gain.setTargetAtTime(0, ac.currentTime, 0.2); }
+  function sleep() { if (ac && ac.state === 'running') { slept = true; ac.suspend(); } } // behind the pause screen; init() wakes it
   // rolling and wind, every frame: v speed (m/s), on the ground or not, the surface kind
   // rolling and rushing air, every frame: v speed (m/s), on the ground or not, the surface kind. The hum is a low saw
   // that climbs with speed (a turbine, not a sample); the air is filtered noise that opens up and gets louder
@@ -1309,7 +1316,7 @@ const AU = (() => {
     roll.ho.frequency.setTargetAtTime(40 + v * 1.6, t, 0.1); roll.hg.gain.setTargetAtTime(live ? (ground ? 0.03 + 0.04 * q : 0.02) : 0, t, 0.05);
     wind.wf.frequency.setTargetAtTime(300 + v * 38, t, 0.2); wind.wg.gain.setTargetAtTime(live ? (0.03 + 0.3 * q * q) * (ground ? 1 : 1.35) : 0, t, 0.3);
   }
-  return { init, vol, play, startMusic, stopMusic, setIntensity, motion, get on() { return !!ac; }, get ctx() { return ac; } };
+  return { init, vol, play, startMusic, stopMusic, setIntensity, motion, sleep, get on() { return !!ac; }, get ctx() { return ac; } };
 })();
 
 // ---------- renderer and scene ----------
@@ -1319,18 +1326,31 @@ const AU = (() => {
 // The models are built in skyway.js and the city in city.js. Glow is a per-vertex amount (the `emi` attribute) that the
 // materials there add on top of the light, plus a few additive sprites; Medium and High also blur the bright parts of
 // the picture (Skyway.bloom), Low doesn't.
+// The world: made after the menu is up, a piece at a time (later(), further down); these are its names
+let renderer, scene, HAZE_D, HAZE, camera, sky, sun, headL, hemi, SK, PANELS, deckMat, SM, RIMV, supportMat, mkI, tinted, LOW0, piers, masts, beacons;
+let archMat, gateMat, archPosts, archBeams, hazMat, MAXH, posts, drums, bobs, chains, pillars, lintels, stamps, hubs, arms, walls, wallEnds, slabs;
+let slabMat, slabTops, spillTex, spills, PLAIN, plainNow, gemMat, gems, glowTex, haloGeo, halos, chevTex, barTex, padMats, padMesh, ballMat, ball;
+let ballLight, shadowTex, blob, ringTex, ring, shock, poolTex, pool, RN, rnPos, rnE, rainGeo, rainMat, rain, TRN, trPos, trCol, trHist, trGeo, trail;
+let bestGroup, bestStrip, flagTex, poleGeo, flagGeo, poleMat, flagMat, poles, gateCanvas, gateTex, gate, city, glyphTex, glyphs, PN, pPos, pCol, pVel;
+let pLife, pGeo, dotTex, parts, MN, mSeed, mCol, moteGeo, moteMat, motes, SL, slPos, slCol, slGeo, slMat, streaks, slSeed, glow;
+let jobs = [], pending = null; // what is left to make (null once the world stands); a Start pressed before then
+const later = job => jobs.push(job);
 const canvas = $('view');
 const Q0 = quality();
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q0 !== 'low', powerPreference: 'high-performance' });
+later(() => {
+renderer = new THREE.WebGLRenderer({ canvas, antialias: Q0 !== 'low', powerPreference: 'high-performance' });
 renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = false; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-const scene = new THREE.Scene();
+// asking whether each shader compiled makes the page wait for it; only worth it while working on the game
+if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) renderer.debug.checkShaderErrors = false;
+scene = new THREE.Scene();
 // the haze the far deck fades into: the sky's own colour a little below the horizon (the sky and far shaders write
 // display colours straight out; lit materials work in linear light, hence the conversion)
-const HAZE_D = new THREE.Color().setRGB(0.062, 0.022, 0.13), HAZE = HAZE_D.clone().convertSRGBToLinear();
+HAZE_D = new THREE.Color().setRGB(0.062, 0.022, 0.13), HAZE = HAZE_D.clone().convertSRGBToLinear();
 scene.fog = new THREE.Fog(HAZE, 80, 300);
-const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 30000);
+camera = new THREE.PerspectiveCamera(72, 1, 0.1, 30000);
 scene.add(camera);
+});
 const QP = { low: { pr: 0.8, far: 230, shadow: false, towers: 36, parts: 70, motes: 140, glyphs: 3, pier: 22, bloom: false },
   med: { pr: 1.15, far: 290, shadow: false, towers: 64, parts: 130, motes: 300, glyphs: 6, pier: 16, bloom: true },
   high: { pr: 1.6, far: 340, shadow: true, towers: 96, parts: 200, motes: 480, glyphs: 6, pier: 16, bloom: true } };
@@ -1342,7 +1362,8 @@ const E0 = new THREE.Color(0, 0, 0);
 // the sky: a dome painted by a shader (gradient, glowing horizon band, a slotted sun on the horizon, a skyline of far
 // megastructures with lit windows, stars), and the same colours painted once into a panorama for reflections
 const SUN_DIR = new THREE.Vector3(0.62, 0.075, -0.78).normalize();
-const sky = new THREE.Mesh(new THREE.SphereGeometry(20000, 48, 24), new THREE.ShaderMaterial({
+later(() => {
+sky = new THREE.Mesh(new THREE.SphereGeometry(20000, 48, 24), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: { sunD: { value: SUN_DIR } },
   vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w;}',
@@ -1368,6 +1389,8 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(20000, 48, 24), new THREE.Sh
   ].join('\n')
 }));
 sky.renderOrder = 6; /* last of the solid things: only what shows is painted */ sky.frustumCulled = false; scene.add(sky);
+});
+later(function* () {
 { // the panorama for reflections (chrome ball, hazards, deck sheen): gradient, horizon band, the sun, a few city glows
   const W = 256, H = 128, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), img = g.createImageData(W, H);
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -1381,24 +1404,32 @@ sky.renderOrder = 6; /* last of the solid things: only what shows is painted */ 
     col = [col[0] + sg, col[1] + sg * 0.45, col[2] + sg * 0.6];
     const k = (j * W + i) * 4; for (let q = 0; q < 3; q++) img.data[k + q] = Math.min(255, Math.pow(Math.min(1, col[q]), 1 / 2.2) * 255); img.data[k + 3] = 255;
   }
+  yield;
   g.putImageData(img, 0, 0);
   for (let i = 0; i < 40; i++) { const x = r() * W, y = H * 0.5 + 2 + r() * 10; g.fillStyle = r() < 0.3 ? 'rgba(80,220,255,.7)' : 'rgba(255,160,70,.6)'; g.fillRect(x, y, 2 + r() * 4, 1 + r() * 2); }
   const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding;
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
+  yield;
+  const pm = new THREE.PMREMGenerator(renderer); pm.compileEquirectangularShader(); yield;
+  scene.environment = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose();
 }
+});
 // lights: a pink key from the sun ahead, a cool light from above and behind the camera (so the faces of hazards coming
 // at you are always lit), and a violet/magenta fill
-const sun = new THREE.DirectionalLight(0xff8ac0, 1.1); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+later(() => {
+sun = new THREE.DirectionalLight(0xff8ac0, 1.1); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun, sun.target);
-const headL = new THREE.DirectionalLight(0xb9b4ff, 1.25); scene.add(headL, headL.target);
-const hemi = new THREE.HemisphereLight(0x6a5cff, 0x8a1f5a, 0.55); scene.add(hemi);
+headL = new THREE.DirectionalLight(0xb9b4ff, 1.25); scene.add(headL, headL.target);
+hemi = new THREE.HemisphereLight(0x6a5cff, 0x8a1f5a, 0.55); scene.add(hemi);
+});
 
 function canvasTex(w, h, draw, srgb) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb !== false) t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
 // The models and materials are in skyway.js, the city and the soft glow in city.js (window.Skyway). SK.mat is a lit
 // material that also glows: a glow colour per vertex (`emi`) and, for the deck, a glow mask in its map lit in uGlow.
-const SK = window.Skyway, PANELS = SK.panels();
-const deckMat = SK.mat({ map: PANELS.map, vertexColors: true, roughness: 0.62, metalness: 0.5, envMapIntensity: 1.15 }, { glow: E(0x4a3cff, 0.75), nr: PANELS.nr });
+later(function* () {
+SK = window.Skyway; PANELS = yield* SK.panels();
+deckMat = SK.mat({ map: PANELS.map, vertexColors: true, roughness: 0.62, metalness: 0.5, envMapIntensity: 1.15 }, { glow: E(0x4a3cff, 0.75), nr: PANELS.nr });
+});
 
 // colours (linear, for vertex colours) and glows
 const COL = {
@@ -1408,7 +1439,7 @@ const COL = {
 // What the Locker's looks change (locker.js, fetched only for someone who may see them): each a function while one is worn,
 // null when plain. Only drawing reads them. ball: after the ball is picked; track(kind, s, colour) and mid(kind, s, glow):
 // the deck's plates and centre line; trail(on, dt); crash(point, side); frame(dt, now): once a picture.
-const LOOK = { ball: null, track: null, mid: null, trail: null, crash: null, frame: null, plain: null };
+const LOOK = { ball: null, track: null, mid: null, trail: null, crash: null, frame: null, plain: null, waiting: [] }; // waiting: what to run once the world stands (locker.js)
 const EMI = { edge: E(0x2be4ff, 1.5), edgeSide: E(0x2be4ff, 0.45), strip: E(0x2be4ff, 0.35), wash: E(0x2be4ff, 0.05), railWash: E(0xff3fb0, 0.07), rail: E(0xff3fb0, 1.35), wallRing: E(0xff3fb0, 0.25),
   ramp: E(0xffa22e, 0.9), plaza: E(0xffa22e, 0.45), beam: E(0x2be4ff, 0.55), land: E(0x2be4ff, 0.25) };
 
@@ -1560,12 +1591,16 @@ function buildChunk(ch, k) {
 }
 // what stands under, over and beside the deck: columns, lattice masts, edge lamps and arches (shapes in skyway.js). Each
 // kind is one instanced mesh; on Low they take the plainer shapes (fitModels).
-const SM = SK.models, RIMV = E(0x7a5cff, 0.34), supportMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV });
-const mkI = (geo, mat, n, shadow) => { const m = new THREE.InstancedMesh(geo, mat, n); m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = !!shadow; scene.add(m); return m; };
-const tinted = m => { m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count * 3).fill(1), 3); m.instanceColor.setUsage(THREE.DynamicDrawUsage); return m; };
-const LOW0 = Q0 === 'low', piers = mkI(SM.pier(LOW0), supportMat, 160), masts = mkI(SM.mast(LOW0), supportMat, 30), beacons = mkI(SM.lamp(LOW0), supportMat, 400);
-const archMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV }), gateMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV }); // (their own: an instance colour, and no instances)
-const archPosts = tinted(mkI(SM.archPost(LOW0), archMat, 60)), archBeams = tinted(mkI(SM.archBeam(), archMat, 30));
+later(() => {
+SM = SK.models, RIMV = E(0x7a5cff, 0.34), supportMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV });
+mkI = (geo, mat, n, shadow) => { const m = new THREE.InstancedMesh(geo, mat, n); m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = !!shadow; scene.add(m); return m; };
+tinted = m => { m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count * 3).fill(1), 3); m.instanceColor.setUsage(THREE.DynamicDrawUsage); return m; };
+LOW0 = Q0 === 'low', piers = mkI(SM.pier(LOW0), supportMat, 160), masts = mkI(SM.mast(LOW0), supportMat, 30), beacons = mkI(SM.lamp(LOW0), supportMat, 400);
+});
+later(() => {
+archMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV }), gateMat = SK.mat({ vertexColors: true, envMapIntensity: 1.5 }, { pbr: true, rim: RIMV }); // (their own: an instance colour, and no instances)
+archPosts = tinted(mkI(SM.archPost(LOW0), archMat, 60)), archBeams = tinted(mkI(SM.archBeam(), archMat, 30));
+});
 const FRAME_COL = [C(0x2be4ff), C(0xff3fb0)];
 let piersDirty = false;
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler(), _up = new THREE.Vector3(0, 1, 0);
@@ -1583,13 +1618,13 @@ function rebuildPiers() {
   for (const m of [piers, masts, beacons, archPosts, archBeams]) m.instanceMatrix.needsUpdate = true; archPosts.instanceColor.needsUpdate = archBeams.instanceColor.needsUpdate = true; piersDirty = false;
 }
 function releaseChunk(k) { const ch = chunks.get(k); if (!ch) return; ch.mesh.visible = false; ch.k = -1; chunks.delete(k); chunkPool.push(ch); piersDirty = true; }
-function updateChunks(s, all) {
+function updateChunks(s, all, max) {
   const k0 = Math.floor((s - 30) / CH), k1 = Math.floor((s + QS.far + 20) / CH);
   for (const k of [...chunks.keys()]) if (k < k0 || k > k1) releaseChunk(k);
   let built = 0;
   { let miss = 0; for (let k = Math.max(0, k0); k <= k1 && (k + 1) * CH <= G.tr.sGen; k++) if (!chunks.has(k)) miss++; if (miss > 4) all = true; } // fell far behind (a jump ahead): build it all now rather than show a short track
   for (let k = Math.max(0, k0); k <= k1; k++) {
-    if (chunks.has(k)) continue; if (!all && built >= 1) break; // one chunk a frame (about 10 ms of work at most) keeps up at top speed
+    if (chunks.has(k)) continue; if (built >= (max || (all ? 1e9 : 1))) break; // one chunk a frame (about 10 ms of work at most) keeps up at top speed
     if ((k + 1) * CH > G.tr.sGen) break;
     const ch = chunkPool.pop() || newChunkMesh(); buildChunk(ch, k); chunks.set(k, ch); built++;
   }
@@ -1601,34 +1636,46 @@ function clearChunks() { for (const k of [...chunks.keys()]) releaseChunk(k); }
 // Hazards are dark metal with amber paint and hot amber and white-hot light: pylons have pointed tips, sliders and
 // crushers carry lit bands, rotors have a spiked arm, walls a striped top, hammers a white-hot waist; nothing safe is
 // shaped like them. Shapes and sizes are in skyway.js.
-const hazMat = SK.mat({ vertexColors: true, envMapIntensity: 1.7 }, { pbr: true, rim: E(0xffb060, 0.42) });
-const MAXH = 90;
-const posts = mkI(SM.pylon(LOW0), hazMat, MAXH, true), drums = mkI(SM.slider(LOW0), hazMat, 40, true), bobs = mkI(SM.hammer(LOW0), hazMat, 30, true), chains = mkI(SM.hammerArm(4.5, LOW0), hazMat, 30), pillars = mkI(SM.gantryPost(LOW0), supportMat, 60, true), lintels = mkI(SM.gantryBeam(), supportMat, 30, true);
-const stamps = mkI(SM.crusher(), hazMat, 60, true), hubs = mkI(SM.rotorHub(LOW0), hazMat, 30, true), arms = mkI(SM.rotorArm(LOW0), hazMat, 30, true), walls = mkI(SM.wall(), hazMat, 40, true), wallEnds = mkI(SM.wallEnd(), hazMat, 40);
-const slabs = mkI(SM.slab(), supportMat, 24), slabMat = SK.mat({ map: PANELS.map, vertexColors: true, roughness: 0.62, metalness: 0.5, envMapIntensity: 1.15 }, { glow: E(0x4a3cff, 0.75), nr: PANELS.nr }), slabTops = mkI(SM.slabTop(), slabMat, 24); slabs.receiveShadow = slabTops.receiveShadow = true;
+later(() => {
+hazMat = SK.mat({ vertexColors: true, envMapIntensity: 1.7 }, { pbr: true, rim: E(0xffb060, 0.42) });
+MAXH = 90;
+posts = mkI(SM.pylon(LOW0), hazMat, MAXH, true), drums = mkI(SM.slider(LOW0), hazMat, 40, true), bobs = mkI(SM.hammer(LOW0), hazMat, 30, true), chains = mkI(SM.hammerArm(4.5, LOW0), hazMat, 30), pillars = mkI(SM.gantryPost(LOW0), supportMat, 60, true), lintels = mkI(SM.gantryBeam(), supportMat, 30, true);
+});
+later(() => {
+stamps = mkI(SM.crusher(), hazMat, 60, true), hubs = mkI(SM.rotorHub(LOW0), hazMat, 30, true), arms = mkI(SM.rotorArm(LOW0), hazMat, 30, true), walls = mkI(SM.wall(), hazMat, 40, true), wallEnds = mkI(SM.wallEnd(), hazMat, 40);
+});
+later(() => {
+slabs = mkI(SM.slab(), supportMat, 24), slabMat = SK.mat({ map: PANELS.map, vertexColors: true, roughness: 0.62, metalness: 0.5, envMapIntensity: 1.15 }, { glow: E(0x4a3cff, 0.75), nr: PANELS.nr }), slabTops = mkI(SM.slabTop(), slabMat, 24); slabs.receiveShadow = slabTops.receiveShadow = true;
 { const n = slabTops.geometry.attributes.position.count, c = COL.tile, col = [], em = []; for (let i = 0; i < n; i++) { col.push(c.r, c.g, c.b); em.push(0, 0, 0); } slabTops.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); slabTops.geometry.setAttribute('emi', new THREE.Float32BufferAttribute(em, 3)); }
 // each hazard throws a pool of amber light on the deck round it, and stands on a soft dark patch
-const spillTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,170,70,.55)'); gr.addColorStop(0.35, 'rgba(255,140,50,.26)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-const spills = mkI(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2 }), 120); spills.renderOrder = 1;
+spillTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,170,70,.55)'); gr.addColorStop(0.35, 'rgba(255,140,50,.26)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+spills = mkI(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2 }), 120); spills.renderOrder = 1;
+});
 function spill(n, s, u, y, w, l) { if (n >= 120) return n; wpos(s, u, y, _v2); _v2.y += 0.025; deckQuat(s, _q2).multiply(_flat); _m2.compose(_v2, _q2, _s2.set(w, l, 1)); spills.setMatrixAt(n, _m2); return n + 1; }
 const _v2 = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _s2 = new THREE.Vector3(), _m2 = new THREE.Matrix4();
 // Low draws the plainer shapes: every maker takes a "plain" flag
-const PLAIN = [[posts, SM.pylon], [drums, SM.slider], [bobs, SM.hammer], [chains, p => SM.hammerArm(4.5, p)], [pillars, SM.gantryPost], [hubs, SM.rotorHub], [arms, SM.rotorArm], [piers, SM.pier], [masts, SM.mast], [beacons, SM.lamp], [archPosts, SM.archPost]];
-let plainNow = LOW0;
+later(() => {
+PLAIN = [[posts, SM.pylon], [drums, SM.slider], [bobs, SM.hammer], [chains, p => SM.hammerArm(4.5, p)], [pillars, SM.gantryPost], [hubs, SM.rotorHub], [arms, SM.rotorArm], [piers, SM.pier], [masts, SM.mast], [beacons, SM.lamp], [archPosts, SM.archPost]];
+plainNow = LOW0;
+});
 function fitModels(low) { deckMat.userData.fine = slabMat.userData.fine = !low; if (low === plainNow) return; plainNow = low; for (const [m, make] of PLAIN) { m.geometry.dispose(); m.geometry = make(low); } }
-const gemMat = SK.mat({ vertexColors: true, envMapIntensity: 1.6 }, { pbr: true, rim: E(0xffa0e8, 0.35) });
-const gems = mkI(SM.shard(), gemMat, 80);
+later(() => {
+gemMat = SK.mat({ vertexColors: true, envMapIntensity: 1.6 }, { pbr: true, rim: E(0xffa0e8, 0.35) });
+gems = mkI(SM.shard(), gemMat, 80);
 // soft halos round the shards (additive), so they glow
-const glowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,200,240,.95)'); gr.addColorStop(0.3, 'rgba(255,70,190,.4)'); gr.addColorStop(1, 'rgba(255,70,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-const haloGeo = new THREE.BufferGeometry(); haloGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(80 * 3), 3)); haloGeo.attributes.position.setUsage(THREE.DynamicDrawUsage);
-const halos = new THREE.Points(haloGeo, new THREE.PointsMaterial({ map: glowTex, size: 1.5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, fog: true })); halos.frustumCulled = false; scene.add(halos);
+glowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,200,240,.95)'); gr.addColorStop(0.3, 'rgba(255,70,190,.4)'); gr.addColorStop(1, 'rgba(255,70,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+haloGeo = new THREE.BufferGeometry(); haloGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(80 * 3), 3)); haloGeo.attributes.position.setUsage(THREE.DynamicDrawUsage);
+halos = new THREE.Points(haloGeo, new THREE.PointsMaterial({ map: glowTex, size: 1.5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, fog: true })); halos.frustumCulled = false; scene.add(halos);
+});
 // speed pads (cyan chevrons pointing down the slope) and brake strips (amber bars), laid on the deck
-const chevTex = canvasTex(128, 128, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineJoin = 'miter'; for (const y of [18, 66]) { g.beginPath(); g.moveTo(14, y); g.lineTo(64, y + 40); g.lineTo(114, y); g.stroke(); } });
-const barTex = canvasTex(128, 128, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#fff'; for (let y = 6; y < 128; y += 32) g.fillRect(8, y, 112, 14); });
+later(() => {
+chevTex = canvasTex(128, 128, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineJoin = 'miter'; for (const y of [18, 66]) { g.beginPath(); g.moveTo(14, y); g.lineTo(64, y + 40); g.lineTo(114, y); g.stroke(); } });
+barTex = canvasTex(128, 128, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#fff'; for (let y = 6; y < 128; y += 32) g.fillRect(8, y, 112, 14); });
 chevTex.wrapT = barTex.wrapT = THREE.RepeatWrapping;
-const padMats = { boost: new THREE.MeshBasicMaterial({ map: chevTex, color: 0x33e6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
+padMats = { boost: new THREE.MeshBasicMaterial({ map: chevTex, color: 0x33e6ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
   brake: new THREE.MeshBasicMaterial({ map: barTex, color: 0xffa22e, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }) };
-const padMesh = { boost: mkI(new THREE.PlaneGeometry(1, 1), padMats.boost, 8), brake: mkI(new THREE.PlaneGeometry(1, 1), padMats.brake, 8) };
+padMesh = { boost: mkI(new THREE.PlaneGeometry(1, 1), padMats.boost, 8), brake: mkI(new THREE.PlaneGeometry(1, 1), padMats.brake, 8) };
+});
 
 // world position of track point (s, u) with height y (absolute), relative to the origin
 function wpos(s, u, y, out) { G.tr.frame(s, FR); out.set(FR.x + Math.cos(FR.yaw) * u - O.x, (y == null ? FR.y - FR.b * u : y) - O.y, FR.z + Math.sin(FR.yaw) * u - O.z); return out; }
@@ -1717,38 +1764,48 @@ function ballCanvas(b, w, h) {
 }
 const ballTex = {};
 function texForBall(b) { if (ballTex[b.id]) return ballTex[b.id]; const t = new THREE.CanvasTexture(ballCanvas(b, 1024, 512)); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return ballTex[b.id] = t; }
-const ballMat = new THREE.MeshStandardMaterial({ roughness: 0.13, metalness: 0.74, envMapIntensity: 1.8 });
-const ball = new THREE.Mesh(new THREE.SphereGeometry(P.R, 48, 32), ballMat); ball.castShadow = true; scene.add(ball);
+later(() => {
+ballMat = new THREE.MeshStandardMaterial({ roughness: 0.13, metalness: 0.74, envMapIntensity: 1.8 });
+ball = new THREE.Mesh(new THREE.SphereGeometry(P.R, 48, 32), ballMat); ball.castShadow = true; scene.add(ball);
 // the steel bands round it, and the light in their grooves
-const ballLight = new THREE.MeshBasicMaterial({ color: 0x33e6ff, fog: false });
+ballLight = new THREE.MeshBasicMaterial({ color: 0x33e6ff, fog: false });
 ball.add(new THREE.Mesh(SM.ballCage(), SK.mat({ vertexColors: true, envMapIntensity: 1.8 }, { pbr: true, rim: RIMV })), new THREE.Mesh(SM.ballLight(), ballLight));
+});
 let ballGlow = new THREE.Color(0x33e6ff);
-function setBall(id) { const b = BALLS.find(x => x.id === id) || BALLS[0]; ballMat.map = texForBall(b); ballGlow = new THREE.Color(b.glow); ballLight.color.copy(ballGlow).convertSRGBToLinear().multiplyScalar(1.6); ballMat.needsUpdate = true; if (LOOK.ball) LOOK.ball(); }
+function setBall(id) { if (!ball) return; const b = BALLS.find(x => x.id === id) || BALLS[0]; ballMat.map = texForBall(b); ballGlow = new THREE.Color(b.glow); ballLight.color.copy(ballGlow).convertSRGBToLinear().multiplyScalar(1.6); ballMat.needsUpdate = true; if (LOOK.ball) LOOK.ball(); redraw(); }
 // contact glow (always) and a landing ring while in the air
-const shadowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,8,.75)'); gr.addColorStop(0.55, 'rgba(0,0,8,.4)'); gr.addColorStop(1, 'rgba(0,0,8,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: true })); blob.renderOrder = 2; scene.add(blob);
-const ringTex = canvasTex(128, 128, (g) => { g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.stroke(); g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.arc(64, 64, 40, 0, 7); g.stroke(); });
-const ring = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: ringTex, color: 0x33e6ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, fog: false })); ring.renderOrder = 3; scene.add(ring);
+later(() => {
+shadowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,8,.75)'); gr.addColorStop(0.55, 'rgba(0,0,8,.4)'); gr.addColorStop(1, 'rgba(0,0,8,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+blob = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: true })); blob.renderOrder = 2; scene.add(blob);
+ringTex = canvasTex(128, 128, (g) => { g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.stroke(); g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.arc(64, 64, 40, 0, 7); g.stroke(); });
+ring = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: ringTex, color: 0x33e6ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, fog: false })); ring.renderOrder = 3; scene.add(ring);
 // a shockwave on hard landings: a ring that spreads and fades on the deck
-const shock = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: 0x33e6ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3 })); shock.visible = false; shock.renderOrder = 3; scene.add(shock);
+shock = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: 0x33e6ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3 })); shock.visible = false; shock.renderOrder = 3; scene.add(shock);
+});
 const SHOCK = { t: 9, s: 0, u: 0, k: 1 };
 // a pool of light the ball throws ahead of itself down the deck (stretched along the slope)
-const poolTex = canvasTex(64, 128, (g) => { g.scale(1, 2); const gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: 0x2bd8ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2 })); pool.renderOrder = 2; scene.add(pool);
+later(() => {
+poolTex = canvasTex(64, 128, (g) => { g.scale(1, 2); const gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, color: 0x2bd8ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2 })); pool.renderOrder = 2; scene.add(pool);
+});
 // light rain: streaks falling plumb in the world, wrapped round the camera (vertical, so the deck reads as tilted)
-const RN = 220, rnPos = new Float32Array(RN * 6), rnE = new Float32Array(RN * 2);
+later(() => {
+RN = 220, rnPos = new Float32Array(RN * 6), rnE = new Float32Array(RN * 2);
 { const r = RA.rng(41); for (let i = 0; i < RN; i++) { const x = r(), y = r(), z = r(); rnPos.set([x, y, z, x, y, z], i * 6); rnE[i * 2 + 1] = 1; } }
-const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rnPos, 3)); rainGeo.setAttribute('e', new THREE.BufferAttribute(rnE, 1));
-const rainMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uCamW: { value: new THREE.Vector3() }, uCamL: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(60, 60, 60) }, uT: { value: 0 } },
+rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rnPos, 3)); rainGeo.setAttribute('e', new THREE.BufferAttribute(rnE, 1));
+rainMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uCamW: { value: new THREE.Vector3() }, uCamL: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(60, 60, 60) }, uT: { value: 0 } },
   vertexShader: 'uniform vec3 uCamW,uCamL,uBox;uniform float uT;attribute float e;varying float vA;void main(){vec3 l=mod(position*uBox-uCamW-vec3(0.,-uT*14.,0.),uBox)-uBox*.5;vA=smoothstep(30.,8.,length(l))*(1.-e);vec4 mv=viewMatrix*vec4(uCamL+l+vec3(0.,e*1.8,0.),1.);gl_Position=projectionMatrix*mv;}',
   fragmentShader: 'varying float vA;void main(){gl_FragColor=vec4(vec3(.45,.75,1.)*vA*.55,1.);}' });
-const rain = new THREE.LineSegments(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
+rain = new THREE.LineSegments(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
+});
 // the light trail: a ribbon through the ball's last positions, additive, fading to nothing
-const TRN = 16, trPos = new Float32Array(TRN * 2 * 3), trCol = new Float32Array(TRN * 2 * 3), trHist = [];
-const trGeo = new THREE.BufferGeometry(); trGeo.setAttribute('position', new THREE.BufferAttribute(trPos, 3)); trGeo.setAttribute('color', new THREE.BufferAttribute(trCol, 3));
+later(() => {
+TRN = 16, trPos = new Float32Array(TRN * 2 * 3), trCol = new Float32Array(TRN * 2 * 3), trHist = [];
+trGeo = new THREE.BufferGeometry(); trGeo.setAttribute('position', new THREE.BufferAttribute(trPos, 3)); trGeo.setAttribute('color', new THREE.BufferAttribute(trCol, 3));
 { const ix = []; for (let i = 0; i < TRN - 1; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } trGeo.setIndex(ix); }
 trGeo.attributes.position.setUsage(THREE.DynamicDrawUsage); trGeo.attributes.color.setUsage(THREE.DynamicDrawUsage);
-const trail = new THREE.Mesh(trGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); trail.frustumCulled = false; scene.add(trail);
+trail = new THREE.Mesh(trGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); trail.frustumCulled = false; scene.add(trail);
+});
 const _tc1 = new THREE.Color(), _tc2 = new THREE.Color(0xff3fb0);
 function stepTrail(p, on) {
   if (!on) { trail.visible = false; trHist.length = 0; return; }
@@ -1766,20 +1823,24 @@ function stepTrail(p, on) {
   trGeo.attributes.position.needsUpdate = trGeo.attributes.color.needsUpdate = true;
 }
 // the best line: a glowing strip across the deck where the best run ended, and two holo flags
-const bestGroup = new THREE.Group(); scene.add(bestGroup);
-const bestStrip = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshBasicMaterial({ color: 0xffb23e, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); scene.add(bestStrip);
-const flagTex = canvasTex(128, 64, (g) => { g.fillStyle = 'rgba(255,178,62,.25)'; g.fillRect(0, 0, 128, 64); g.strokeStyle = '#ffb23e'; g.lineWidth = 4; g.strokeRect(3, 3, 122, 58); g.fillStyle = '#fff1d6'; g.font = '900 30px Orbitron,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BEST', 64, 34); });
-const poleGeo = new THREE.BoxGeometry(0.06, 2.6, 0.06); poleGeo.translate(0, 1.3, 0);
-const flagGeo = new THREE.PlaneGeometry(1.1, 0.55); flagGeo.translate(0.55, 2.25, 0);
-const poleMat = new THREE.MeshBasicMaterial({ color: 0xffb23e }), flagMat = new THREE.MeshBasicMaterial({ map: flagTex, side: THREE.DoubleSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-const poles = [0, 1].map(() => { const g = new THREE.Group(); g.add(new THREE.Mesh(poleGeo, poleMat), new THREE.Mesh(flagGeo, flagMat)); bestGroup.add(g); return g; });
+later(() => {
+bestGroup = new THREE.Group(); scene.add(bestGroup);
+bestStrip = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshBasicMaterial({ color: 0xffb23e, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); scene.add(bestStrip);
+flagTex = canvasTex(128, 64, (g) => { g.fillStyle = 'rgba(255,178,62,.25)'; g.fillRect(0, 0, 128, 64); g.strokeStyle = '#ffb23e'; g.lineWidth = 4; g.strokeRect(3, 3, 122, 58); g.fillStyle = '#fff1d6'; g.font = '900 30px Orbitron,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TX('BEST'), 64, 34, 106); });
+poleGeo = new THREE.BoxGeometry(0.06, 2.6, 0.06); poleGeo.translate(0, 1.3, 0);
+flagGeo = new THREE.PlaneGeometry(1.1, 0.55); flagGeo.translate(0.55, 2.25, 0);
+poleMat = new THREE.MeshBasicMaterial({ color: 0xffb23e }), flagMat = new THREE.MeshBasicMaterial({ map: flagTex, side: THREE.DoubleSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+poles = [0, 1].map(() => { const g = new THREE.Group(); g.add(new THREE.Mesh(poleGeo, poleMat), new THREE.Mesh(flagGeo, flagMat)); bestGroup.add(g); return g; });
+});
 // milestone gates every 500 m: a tall frame of light with the distance on a holo plaque
-const gateCanvas = document.createElement('canvas'); gateCanvas.width = 256; gateCanvas.height = 96; const gateTex = new THREE.CanvasTexture(gateCanvas); gateTex.encoding = THREE.sRGBEncoding;
-const gate = new THREE.Group(); scene.add(gate);
+later(() => {
+gateCanvas = document.createElement('canvas'); gateCanvas.width = 256; gateCanvas.height = 96; gateTex = new THREE.CanvasTexture(gateCanvas); gateTex.encoding = THREE.sRGBEncoding;
+gate = new THREE.Group(); scene.add(gate);
 { const post = SM.gatePost(); gate.userData.l = new THREE.Mesh(post, gateMat); gate.userData.r = new THREE.Mesh(post, gateMat);
   const top = new THREE.Mesh(SM.gateBeam(), gateMat); gate.userData.top = top;
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.2), new THREE.MeshBasicMaterial({ map: gateTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true })); gate.userData.plaque = plaque;
   gate.add(gate.userData.l, gate.userData.r, top, plaque); gate.visible = false; }
+});
 // the gate stands at its milestone unless a hammer gantry is there: then a little further on
 function gateSpot(s) { for (let k = 0; k < 6; k++) { const near = G.tr.haz.some(h => h.type === 'pend' && Math.abs(h.s - s) < 22); if (!near) return s; s += 25; } return s; }
 function drawGate(m) { const g = gateCanvas.getContext('2d'); g.clearRect(0, 0, 256, 96); g.fillStyle = 'rgba(43,228,255,.16)'; g.fillRect(0, 0, 256, 96); g.strokeStyle = '#2be4ff'; g.lineWidth = 4; g.strokeRect(4, 4, 248, 88); g.fillStyle = '#e8fbff'; g.font = '900 46px Orbitron,Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(NUM(m) + ' m', 128, 50); gateTex.needsUpdate = true; }
@@ -1788,7 +1849,9 @@ function drawGate(m) { const g = gateCanvas.getContext('2d'); g.clearRect(0, 0, 
 // towers: six designs, each one instanced mesh whose shader lights windows from world position, fading into the haze
 // (city.js). They are placed in 320 m cells round the camera (fixed per cell, never on the track), and stand from far
 // below up to a top fixed when the cell is first seen, so they stream upward past you as you drop.
-const city = SK.city({ scene, sun: SUN_DIR });
+later(() => {
+city = SK.city({ scene, sun: SUN_DIR });
+});
 const towerCells = new Map(); let towerKey = '';
 function placeTowers(force) {
   const cx = camera.position.x + O.x, cz = camera.position.z + O.z, cy = camera.position.y + O.y, CS = 320, gx = Math.floor(cx / CS), gz = Math.floor(cz / CS), key = gx + ',' + gz;
@@ -1809,13 +1872,15 @@ function placeTowers(force) {
   city.place(list);
 }
 // holo glyph boards beside the track: invented glyphs (a made-up script) on additive planes
-const glyphTex = canvasTex(512, 256, (g) => {
+later(() => {
+glyphTex = canvasTex(512, 256, (g) => {
   const r = RA.rng(99); g.clearRect(0, 0, 512, 256);
   for (let row = 0; row < 4; row++) { const y0 = row * 64; g.strokeStyle = row & 1 ? '#ff3fb0' : '#2be4ff'; g.fillStyle = g.strokeStyle; g.globalAlpha = 0.14; g.fillRect(4, y0 + 4, 504, 56); g.globalAlpha = 1; g.lineWidth = 3; g.strokeRect(4, y0 + 4, 504, 56);
     for (let k = 0; k < 9; k++) { const x0 = 18 + k * 54; g.beginPath(); const n = 3 + (r() * 3 | 0); let x = x0 + r() * 30, y = y0 + 14 + r() * 36; g.moveTo(x, y); for (let i = 0; i < n; i++) { if (i & 1) x = x0 + r() * 34; else y = y0 + 14 + r() * 36; g.lineTo(x, y); } g.stroke(); if (r() < 0.5) g.fillRect(x0 + r() * 30, y0 + 14 + r() * 32, 5, 5); }
   }
 });
-const glyphs = []; for (let i = 0; i < 6; i++) { const t = glyphTex.clone(); t.needsUpdate = true; t.repeat.set(1, 0.25); t.offset.set(0, (i % 4) * 0.25); const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 0.6), new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true })); m.visible = false; scene.add(m); glyphs.push(m); }
+glyphs = []; for (let i = 0; i < 6; i++) { const t = glyphTex.clone(); t.needsUpdate = true; t.repeat.set(1, 0.25); t.offset.set(0, (i % 4) * 0.25); const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 0.6), new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true })); m.visible = false; scene.add(m); glyphs.push(m); }
+});
 function placeGlyphs(s) {
   const tr = G.tr, step = 64; let k = 0;
   for (let gs = Math.ceil((s - 10) / step) * step; k < glyphs.length && gs < s + QS.far; gs += step) {
@@ -1827,11 +1892,13 @@ function placeGlyphs(s) {
   for (; k < glyphs.length; k++) glyphs[k].visible = false;
 }
 // ---------- particles: sparks, shard bursts, impact debris (additive) ----------
-const PN = 240, pPos = new Float32Array(PN * 3), pCol = new Float32Array(PN * 3), pVel = new Float32Array(PN * 3), pLife = new Float32Array(PN);
-const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+later(() => {
+PN = 240, pPos = new Float32Array(PN * 3), pCol = new Float32Array(PN * 3), pVel = new Float32Array(PN * 3), pLife = new Float32Array(PN);
+pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
 pGeo.attributes.position.setUsage(THREE.DynamicDrawUsage); pGeo.attributes.color.setUsage(THREE.DynamicDrawUsage);
-const dotTex = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
-const parts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.3, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); parts.frustumCulled = false; scene.add(parts);
+dotTex = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
+parts = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.3, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); parts.frustumCulled = false; scene.add(parts);
+});
 let pNext = 0;
 function burst(p, n, speed, col, life, up) {
   n = Math.min(n, Math.round(n * QS.parts / 200) + 1); const cc = _c.set(col);
@@ -1845,18 +1912,22 @@ function stepParts(dt) {
   parts.visible = any; if (any) pGeo.attributes.position.needsUpdate = pGeo.attributes.color.needsUpdate = true;
 }
 // motes: specks of light fixed in the world round the camera (wrapped in a box), so as you drop they stream up past you
-const MN = 480, mSeed = new Float32Array(MN * 3), mCol = new Float32Array(MN * 3);
+later(() => {
+MN = 480, mSeed = new Float32Array(MN * 3), mCol = new Float32Array(MN * 3);
 { const r = RA.rng(23); for (let i = 0; i < MN; i++) { mSeed[i * 3] = r(); mSeed[i * 3 + 1] = r(); mSeed[i * 3 + 2] = r(); const c = r() < 0.5 ? [0.17, 0.85, 1] : r() < 0.6 ? [1, 0.25, 0.7] : [1, 0.6, 0.2], k = 0.35 + r() * 0.5; mCol[i * 3] = c[0] * k; mCol[i * 3 + 1] = c[1] * k; mCol[i * 3 + 2] = c[2] * k; } }
-const moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(mSeed, 3)); moteGeo.setAttribute('color', new THREE.BufferAttribute(mCol, 3));
-const moteMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uCamW: { value: new THREE.Vector3() }, uCamL: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(70, 70, 70) }, uPx: { value: 1 }, uStretch: { value: 0 } }, vertexColors: true,
+moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(mSeed, 3)); moteGeo.setAttribute('color', new THREE.BufferAttribute(mCol, 3));
+moteMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uCamW: { value: new THREE.Vector3() }, uCamL: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(70, 70, 70) }, uPx: { value: 1 }, uStretch: { value: 0 } }, vertexColors: true,
   vertexShader: 'uniform vec3 uCamW,uCamL,uBox;uniform float uPx;varying vec3 vC;void main(){vec3 l=mod(position*uBox-uCamW,uBox)-uBox*.5;vec4 mv=viewMatrix*vec4(uCamL+l,1.);vC=color*smoothstep(35.,10.,length(l));gl_PointSize=uPx*14./max(1.,-mv.z);gl_Position=projectionMatrix*mv;}',
   fragmentShader: 'varying vec3 vC;void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.1,length(d));gl_FragColor=vec4(vC*a,1.);}' });
-const motes = new THREE.Points(moteGeo, moteMat); motes.frustumCulled = false; scene.add(motes);
+motes = new THREE.Points(moteGeo, moteMat); motes.frustumCulled = false; scene.add(motes);
+});
 // speed streaks near the edges of the view (only when fast, never with reduced effects)
-const SL = 44, slPos = new Float32Array(SL * 6), slCol = new Float32Array(SL * 6), slGeo = new THREE.BufferGeometry(); slGeo.setAttribute('position', new THREE.BufferAttribute(slPos, 3)); slGeo.setAttribute('color', new THREE.BufferAttribute(slCol, 3)); slGeo.attributes.position.setUsage(THREE.DynamicDrawUsage);
-const slMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
-const streaks = new THREE.LineSegments(slGeo, slMat); streaks.frustumCulled = false; camera.add(streaks);
-const slSeed = []; { const r = RA.rng(3); for (let i = 0; i < SL; i++) { const a = r() * 6.283; slSeed.push([Math.cos(a) * (0.55 + r() * 0.5), Math.sin(a) * (0.4 + r() * 0.45), r()]); const c = r() < 0.5 ? [0.5, 0.95, 1] : [1, 0.5, 0.85]; slCol.set([c[0], c[1], c[2], c[0] * 0.1, c[1] * 0.1, c[2] * 0.1], i * 6); } }
+later(() => {
+SL = 44, slPos = new Float32Array(SL * 6), slCol = new Float32Array(SL * 6), slGeo = new THREE.BufferGeometry(); slGeo.setAttribute('position', new THREE.BufferAttribute(slPos, 3)); slGeo.setAttribute('color', new THREE.BufferAttribute(slCol, 3)); slGeo.attributes.position.setUsage(THREE.DynamicDrawUsage);
+slMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+streaks = new THREE.LineSegments(slGeo, slMat); streaks.frustumCulled = false; camera.add(streaks);
+slSeed = []; { const r = RA.rng(3); for (let i = 0; i < SL; i++) { const a = r() * 6.283; slSeed.push([Math.cos(a) * (0.55 + r() * 0.5), Math.sin(a) * (0.4 + r() * 0.45), r()]); const c = r() < 0.5 ? [0.5, 0.95, 1] : [1, 0.5, 0.85]; slCol.set([c[0], c[1], c[2], c[0] * 0.1, c[1] * 0.1, c[2] * 0.1], i * 6); } }
+});
 function stepStreaks(v, t) {
   const on = !set.fx && v > 30 && G.mode === 'run' && !G.over; slMat.opacity += ((on ? Math.min(0.75, (v - 30) / 32) : 0) - slMat.opacity) * 0.1; streaks.visible = slMat.opacity > 0.01; if (!streaks.visible) return;
   for (let i = 0; i < SL; i++) { const [x, y, ph] = slSeed[i], z = -((ph * 30 + t * v * 0.9) % 30) - 2, len = 1.5 + v * 0.08; slPos.set([x * -z * 0.9, y * -z * 0.6, z, x * -(z + len) * 0.9, y * -(z + len) * 0.6, z + len], i * 6); }
@@ -1880,10 +1951,25 @@ const KB = Keybinds.create({
   classes: { button: 'btn sm', primary: 'btn gold sm' }
 });
 // steering input: keys, mouse, touch drag, screen halves or tilt all become one number from -1 to 1
+// controllers (../controls.js): the stick steers as finely as a dragged thumb
+const padIn = { x: 0, l: false, r: false };
+const PAD = Controls.pad({
+  playing: () => G.mode === 'run' && !G.paused && !overlayNow,
+  move: x => { padIn.x = x; },
+  buttons: { a: 'go', y: 'again', left: 'l', right: 'r' },
+  press: (k, on) => { if (k === 'l' || k === 'r') padIn[k] = on; else if (on && (G.over ? G.deadT > 0.15 : k === 'again')) restart(); },
+  labels: { move: 'Steer', again: 'Again' },
+  pause: showPause,
+  resume: () => { if (overlayNow === 'pause') resume(); },
+  back: () => { if (G.mode === 'menu' && overlayNow === 'menu') return; return false; },
+  first: '#resume,#again,#setDone,#howGo,#runBtn',
+  change: on => { if (on) AU.init(); }
+});
 const IN = { drag: null, halves: new Map(), mouseX: null, mouseT: 0, tilt: null, tilt0: null, tiltOn: false, lastKey: 0 };
 function steerInput() {
   let x = 0; const kl = KB.held('left', keys), kr = KB.held('right', keys);
   if (kl || kr) { x = (kr ? 1 : 0) - (kl ? 1 : 0); if (kl && kr) x = IN.lastKey; return x * Math.min(1, set.sens); }
+  if (PAD.on) return padIn.l !== padIn.r ? (padIn.r ? 1 : -1) * Math.min(1, set.sens) : clampN(padIn.x * set.sens, -1, 1);
   if (IN.drag) { const w = Math.min(innerWidth, innerHeight) * 0.17; return clampN((IN.drag.x - IN.drag.x0) / w * set.sens, -1, 1); }
   if (IN.halves.size) { let last = null; for (const v of IN.halves.values()) last = v; return last * Math.min(1, set.sens); }
   if (set.tilt && IN.tilt != null && IN.tilt0 != null) return clampN((IN.tilt - IN.tilt0) / 20 * set.sens, -1, 1);
@@ -1899,10 +1985,11 @@ function newRun(daily, seed) {
   G.steps = 0; G.snap = null;
   G.over = false; G.deadT = 0; G.passedBest = false; G.unlocked = []; G.fallV = null; G.t0 = performance.now();
   const b = G.daily ? dailyBest().bestD : save.od.bestD; G.best = b;
-  O = { x: 0, y: 0, z: 0 }; clearChunks(); updateChunks(G.st.s, true); cam.reset = true; trHist.length = 0; towerCells.clear(); towerKey = ''; SHOCK.t = 9; ball.quaternion.identity(); acc = 0; G.lastGem = -1;
+  O = { x: 0, y: 0, z: 0 }; clearChunks(); updateChunks(G.st.s, true, jobs ? 1 : 0); cam.reset = true; trHist.length = 0; towerCells.clear(); towerKey = ''; SHOCK.t = 9; ball.quaternion.identity(); acc = 0; G.lastGem = -1;
 }
 function startRun(daily, seed) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (jobs) { AU.init(); pending = [daily, seed]; showOverlay('wait'); return; } // pressed before the world stands: it starts the moment it does
   AU.init(); AU.play('go'); AU.startMusic();
   G.mode = 'run'; G.demo = false; G.bot = null; G.paused = false; newRun(daily, seed);
   showOverlay(null); $('hud').hidden = false; $('hint').classList.remove('gone'); G.hintT = 0; updateHud(true);
@@ -1935,7 +2022,7 @@ function showOver() {
   $('oDist').innerHTML = NUM(G.runD) + '<small> m</small>'; $('oScore').textContent = NUM(G.runScore); $('oGems').textContent = NUM(G.gemsRun);
   $('oBest').textContent = fmtM(G.daily ? dailyBest().bestD : save.od.bestD); $('oNew').hidden = !G.newBest;
   const u = $('oUnlock'); u.hidden = !G.opened.length; if (G.opened.length) { u.textContent = TX('New ball: {n}', { n: G.opened.map(b => b.name).join(', ') }); AU.play('unlock'); }
-  $('oKey').textContent = touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
+  $('oKey').textContent = PAD.on ? '' : touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
   showOverlay('over'); $('again').focus({ preventScroll: true });
 }
 
@@ -2028,7 +2115,9 @@ function updateCamera(dt, p) {
 }
 
 // ---------- drawing one frame ----------
-const glow = SK.bloom(renderer); // the soft glow (Medium and High)
+later(() => {
+glow = SK.bloom(renderer); // the soft glow (Medium and High)
+});
 const _n = new THREE.Vector3(), _prevBall = new THREE.Vector3(), _sup = { ok: false }, _nrm = new THREE.Vector3();
 let lastBallKind = 'deck';
 function draw(alpha, dt, now) {
@@ -2106,6 +2195,38 @@ function updateHud(force) {
   $('sNum').textContent = NUM(Math.round(vs * 3.6)) + ' km/h'; $('spd').style.setProperty('--q', Math.round(clampN((v - P.VLO) / (P.VHI - P.VLO), 0.04, 1) * 100) + '%');
   $('mSub').innerHTML = NUM(Math.floor(G.score)) + ' · <i>◆ ' + G.gemsRun + '</i>';
 }
+// Behind the pause screen (and Settings opened from it) nothing moves, so the last picture stays on the screen: it is
+// drawn again only after a press, a key, a setting or a new window size. AutoRes is held meanwhile (a page that draws
+// nothing always looks fast), and the sound goes to sleep once it has faded.
+let dirty = 2, wasStill = false, quietT = 0, holding = false;
+const redraw = () => { dirty = 2; quietT = 0; }; // (a press also keeps its own sound behind the pause)
+for (const ev of ['pointerdown', 'click', 'input', 'change', 'keydown', 'keyup']) addEventListener(ev, redraw, true);
+canvas.addEventListener('webglcontextrestored', redraw);
+function hold(on) { if (on !== holding && window.AutoRes) AutoRes.hold(holding = on); }
+// The world is made behind the menu, a job at a time (about 10 ms of work, then the page gets a turn); after Start has
+// been pressed, 45 ms at a time behind "Loading…". A job is a function or a generator (run up to each yield). The last
+// ones make the shaders, one object at a time, so the first picture never waits for all of them at once.
+function work(ms) {
+  const t0 = performance.now();
+  do {
+    const j = jobs[0];
+    if (j.next) { if (j.next().done) jobs.shift(); }
+    else { const r = j(); jobs.shift(); if (r && r.next) jobs.unshift(r); }
+  } while (jobs.length && performance.now() - t0 < ms);
+  if (jobs.length) return;
+  jobs = null; last = performance.now(); for (const f of LOOK.waiting.splice(0)) f();
+  if (pending) { const p = pending; pending = null; startRun(...p); }
+}
+function drive() { if (!jobs) return; work(pending ? 45 : 10); if (jobs) setTimeout(drive, 0); }
+function warmUp() {
+  sun.castShadow = QS.shadow; // part of what a shader is made for
+  const seen = new Set();
+  scene.traverse(o => {
+    const m = o.material; if (!m) return; const k = m.uuid + (o.isInstancedMesh ? 'i' : '') + (o.instanceColor ? 'c' : ''); if (seen.has(k)) return; seen.add(k);
+    later(() => { scene.traverse = f => f(o); try { renderer.compile(scene, camera); } finally { delete scene.traverse; } }); // (compile() takes its list from scene.traverse)
+  });
+  if (QS.bloom) for (const j of glow.warm()) later(j);
+}
 let hudT = 0;
 const drawn = { calls: 0, tris: 0 };
 function frame(now) {
@@ -2113,7 +2234,12 @@ function frame(now) {
   if (!G.manual) stepFrame(now);
 }
 function stepFrame(now) {
+  PAD.poll();
   let dt = (now - last) / 1000; last = now; if (!(dt > 0)) dt = 0; if (dt > 0.1) dt = 0.1;
+  const still = G.mode === 'run' && G.paused;
+  if (still !== wasStill) { wasStill = still; quietT = 0; redraw(); }
+  hold(still || !!jobs);
+  if (jobs) return;
   if (G.st && !G.paused && !G.freeze) {
     acc += dt; let n = 0;
     while (acc >= P.STEP && n < 30) { tick(); acc -= P.STEP; n++; }
@@ -2122,7 +2248,8 @@ function stepFrame(now) {
   }
   const alpha = G.paused ? 1 : acc / P.STEP;
   if (G.st) {
-    draw(alpha, G.paused ? 0 : dt, now);
+    if (!still || dirty > 0) { dirty--; draw(alpha, G.paused ? 0 : dt, now); }
+    if (still && (quietT += dt) > 1.2) AU.sleep();
     const v = G.tr.vAt(G.st.s), live = G.mode === 'run' && !G.over && !G.paused;
     AU.motion(v, !G.st.air, lastBallKind, live); AU.setIntensity(G.mode === 'run' && !G.over ? (v - P.VLO) / (P.VHI - P.VLO) : 0);
     if (G.mode === 'run' && !G.over && (hudT += dt) > 0.05) { hudT = 0; updateHud(); }
@@ -2131,7 +2258,7 @@ function stepFrame(now) {
 }
 
 // ---------- overlays and menus ----------
-const OVERLAYS = ['menu', 'how', 'settings', 'pause', 'over'];
+const OVERLAYS = ['menu', 'how', 'settings', 'pause', 'over', 'wait'];
 let overlayNow = null, settingsFrom = null;
 function showOverlay(id) { overlayNow = id; for (const o of OVERLAYS) $(o).hidden = o !== id; }
 function renderMenu() {
@@ -2179,7 +2306,7 @@ function applyQuality() {
   if (G.tr) { clearChunks(); updateChunks(G.st.s, true); }
   resize();
 }
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { if (!camera) return; const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); redraw(); }
 addEventListener('resize', resize);
 function setTouchUI(on) { touchUI = on; document.body.classList.toggle('touch', on); document.body.classList.toggle('halves', on && set.touch === 'halves'); $('tcHint').textContent = TX(set.touch === 'halves' ? 'Hold the left or right side to steer' : 'Drag left and right to steer'); }
 
@@ -2198,7 +2325,7 @@ $('again').addEventListener('click', restart);
 $('oMenu').addEventListener('click', toMenu);
 $('tP').addEventListener('click', showPause);
 $('keysBtn').addEventListener('click', () => KB.open());
-document.querySelectorAll('#qSeg button').forEach(b => b.addEventListener('click', () => { set.q = b.dataset.q; saveSet(); renderSettings(); applyQuality(); }));
+document.querySelectorAll('#qSeg button').forEach(b => b.addEventListener('click', () => { set.q = b.dataset.q; saveSet(); renderSettings(); if (!jobs) applyQuality(); }));
 document.querySelectorAll('#tSeg button').forEach(b => b.addEventListener('click', () => { set.touch = b.dataset.v; saveSet(); renderSettings(); setTouchUI(touchUI); }));
 $('sens').addEventListener('input', e => { set.sens = +e.target.value; saveSet(); });
 $('fx').addEventListener('change', e => { set.fx = e.target.checked; saveSet(); });
@@ -2231,7 +2358,8 @@ addEventListener('keydown', e => {
   if (G.mode === 'menu' && overlayNow === 'menu' && (c === 'Enter' || c === 'Space') && document.activeElement === document.body) { e.preventDefault(); startRun(false); }
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => { keys.clear(); IN.drag = null; IN.halves.clear(); if (G.mode === 'run' && !G.over) showPause(); });
+Controls.letGo(() => { keys.clear(); IN.drag = null; IN.halves.clear(); halvesUi(); });
+addEventListener('blur', () => { if (G.mode === 'run' && !G.over) showPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'run' && !G.over) showPause(); });
 // mouse and touch on the view
 canvas.addEventListener('pointerdown', e => {
@@ -2260,19 +2388,29 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('backroom:lang', () => { try { renderMenu(); setTouchUI(touchUI); if (G.mode === 'run') updateHud(); } catch (e) {} });
 
 // start
-setBall(save.ball); setTouchUI(touchUI); applyQuality(); renderMenu(); startDemo(); showOverlay(save.how ? 'menu' : 'how');
+setTouchUI(touchUI); renderMenu(); showOverlay(save.how ? 'menu' : 'how'); // the menu first, then the world behind it
+if (window.AutoRes) AutoRes.hold(holding = true);
+later(() => { setBall(save.ball); });
+later(() => { applyQuality(); });
+later(() => { startDemo(); });
+later(function* () { for (let n = -1; n !== chunks.size;) { n = chunks.size; yield; updateChunks(G.st.s, true, 1); } });
+if (document.hidden) setTimeout(drive, 0); else requestAnimationFrame(() => setTimeout(drive, 0));
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 
 // test hooks (automated browsers only): drive the game without real time, read state and draw counts
-if (TEST) window.__ra = {
+later(() => {
+  warmUp();
+  if (TEST) window.__ra = {
   RA, G, KB, AU, IN, set, steerInput, get save() { return save; }, set save(v) { save = v; }, renderer, scene, camera, startRun, restart, toMenu, showPause, resume, applyQuality, stepFrame,
   steer(v) { G.forceSteer = v; }, bot(on) { G.bot = on ? new RA.Bot(G.tr) : null; },
   state() { const s = G.st; return s && { s: s.s, d: s.s - G.startS, u: s.u, vl: s.vl, y: s.y, air: s.air, t: s.t, dead: s.dead, cause: s.cause, gems: s.gems, near: s.near, score: G.score, mult: G.mult, over: G.over, mode: G.mode, seed: G.seed }; },
   // advance the game by sec seconds of simulated time in frames of 1/hz, drawing each frame (draw=false skips drawing)
-  run(sec, hz, drawIt) { G.manual = true; hz = hz || 60; const n = Math.round(sec * hz); let t = last; for (let i = 0; i < n; i++) { t += 1000 / hz; if (drawIt === false) { let dt = (t - last) / 1000; last = t; acc += dt; while (acc >= P.STEP) { tick(); acc -= P.STEP; } } else stepFrame(t); if (G.over && G.mode === 'run' && !G.demo) break; } last = t; G.manual = false; G.freeze = true; return this.state(); },
+  run(sec, hz, drawIt) { if (jobs) work(Infinity); G.manual = true; hz = hz || 60; const n = Math.round(sec * hz); let t = last; for (let i = 0; i < n; i++) { t += 1000 / hz; if (drawIt === false) { let dt = (t - last) / 1000; last = t; acc += dt; while (acc >= P.STEP) { tick(); acc -= P.STEP; } } else stepFrame(t); if (G.over && G.mode === 'run' && !G.demo) break; } last = t; G.manual = false; G.freeze = true; return this.state(); },
   freeze(on) { G.freeze = on; last = performance.now(); },
+  get warming() { return !!jobs; },
   info() { const i = renderer.info; return { calls: drawn.calls, tris: drawn.tris, geos: i.memory.geometries, tex: i.memory.textures, chunks: chunks.size }; }
 };
+});
 // ==/GAME==
 </script>
 </body>

@@ -14,19 +14,10 @@ inherit: fruits vegetables berries
 # One answer per line, in any spelling the list accepts (node tools/curate.js show produce prints them).
 # Then: node tools/curate.js check produce
 
-[said]
-# No lines of its own ON PURPOSE (as in l-allanimals.txt): its own lines would come before every inherited one.
-# What people say for a fruit, a vegetable and a berry is in l-fruits.txt, l-vegetables.txt and l-berries.txt, and
-# all seven prompts that use this list have a filter and so their own file with their own order and Seafloor finds
-# (l-produce@141.txt ... l-produce@689.txt).
-
-[lure]
-
-[gem]
-
-[deep]
-
 [add]
+Beefsteak tomato|beef tomato|beefsteak tomatoes
+Grape tomato|grape tomatoes
+Kiwiberry|kiwi berry
 # plural spellings that belong to the singular answer
 bunching onion|bunching onions
 champagne grape|champagne grapes
@@ -106,7 +97,7 @@ Pequin pepper|pequin|piquin|chile pequin
 Paprika pepper|paprika|pimenton pepper
 Pea eggplant|turkey berry|pea aubergine|sundakkai
 Pacaya|pacaya palm
-Marrowfat peas|marrowfat pea|mushy peas|marrowfats
+Marrowfat peas|marrowfat pea|mushy peas|marrowfats|marrowfat
 Mitsuba|japanese wild parsley|japanese honewort
 Cauliflower mushroom|sparassis|cauliflower fungus
 Milk cap|milkcap|milk cap mushroom
@@ -293,7 +284,7 @@ Charleston Gray
 Crimson Sweet
 Jubilee watermelon
 Black Diamond watermelon
-Golden kiwi|sungold kiwi
+Golden kiwi|sungold kiwi|gold kiwi
 Silver vine fruit
 Albion strawberry
 Musk strawberry
@@ -441,7 +432,7 @@ Fingerroot
 Peanut
 Boiling onion
 White cabbage
-January King cabbage
+January King cabbage|january king
 Lollo Bionda
 Brandywine tomato|brandywine
 Cherokee Purple
@@ -473,7 +464,7 @@ Blue Hokkaido
 Jarrahdale
 Long Island Cheese pumpkin
 Cinderella pumpkin|rouge vif detampes
-Jack o lantern pumpkin
+Jack o lantern pumpkin|halloween pumpkin|carving pumpkin
 Atlantic Giant
 Baby Boo
 Jack Be Little
@@ -490,7 +481,7 @@ Listada de Gandia
 Purple bell pepper
 Mulato
 Guajillo
-Chipotle
+Chipotle|chipotle pepper
 Trinidad Moruga Scorpion
 Pepper X
 Datil pepper|datil
@@ -539,7 +530,7 @@ Pandan
 Thai basil
 Holy basil|tulsi
 Rosemary
-Thyme
+Thyme|tyme|thym
 Sage
 Oregano
 Marjoram
@@ -895,7 +886,6 @@ Chives|chive
 Kudzu root|kudzu
 Lotus root|lotus
 Sante potato|sante
-Valor potato
 Biwa
 Mikan
 Gumi
@@ -935,7 +925,6 @@ Pendragon apple
 Peasgood's Nonsuch
 Porter apple
 Priscilla apple
-Prima apple
 Pumpkin Sweet apple
 Pilot apple
 Piros apple
@@ -1820,7 +1809,6 @@ Colney cherry
 Compact Stella cherry
 Carmine Jewel cherry
 Crimson Passion cherry
-Cupid cherry
 Chinese bush cherry
 Chinese apricot
 Castlebrite apricot
@@ -2084,7 +2072,7 @@ soursop|corosol
 miners lettuce|cuban spinach
 endive|chicon
 coffee cherry|coffee fruit
-wood ear|cloud ear mushroom|cloud ear fungus
+wood ear|cloud ear mushroom|cloud ear fungus|wood ear mushroom|black fungus
 chardonnay grape|chardonnay
 cabernet sauvignon grape|cabernet sauvignon
 cabernet franc grape|cabernet franc
@@ -2353,7 +2341,7 @@ jersey royal|jersey royal potato|jersey royals
 juliet tomato|juliet
 stupice tomato|stupice
 habanada|habanada pepper
-fresno pepper|fresno chile
+fresno pepper|fresno chile|fresno chili|fresno
 scotch bonnet|scotch bonnet pepper
 friggitello|friggitello pepper
 shikuwasa|shequasar
@@ -2365,9 +2353,9 @@ oroblanco|oro blanco grapefruit
 breadnut|ramon
 pawpaw|papaw
 wax apple|jambu
-cacao|cocoa
+cacao|cocoa|cocoa pod|cocoa fruit|cacao pod|cacao fruit
 malanga|tania
-adzuki beans|azuki
+adzuki beans|azuki|aduki beans|azuki beans|adzuki
 mung beans|moong
 lupin beans|lupin
 jamun|duwet
@@ -2395,6 +2383,316 @@ Tetsukabuto squash|tetsukabuto
 Zapallito
 Terere
 
-[drop]
+# ---- third pass: five-letter names
+lychee|lichi
+jamun|duhat
+spinach|palak
+black eyed peas|lobia
+kidney beans|rajma
+chickpeas|chana
+pigeon peas|arhar|pigeon pea
+Eddoe
+Laver
+Pamid grape|pamid
+Ourin apple|ourin
+Kirby cucumber|kirby
+green beans|ejote|ejotes
+cassava|aipim
+Sugar apple|pinha
+amaranth|bayam
+stink bean|petai
+cucumber|timun
+Bitter leaf|ndole
+cowpea leaves|kunde
+cassava leaves|pondu
+okra|gombo
+molokhia|ayoyo
+gourd|ghiya|lauki
+pumpkin|kaddu
+ash gourd|petha
+Kakdi
+Hatch chile|hatch chili|hatch pepper
+Glenn mango
+Julie mango
+Priam apple
+Venus grape
+Evans cherry
+Romeo cherry
+Rowan
 
-[show]
+Elise apple|elise
+Ariwa apple|ariwa
+Story apple|story
+Juici apple|juici
+Aztec apple|aztec
+Dolgo crabapple|dolgo
+Condo pear|condo
+Atago pear|atago
+Kumoi pear|kumoi
+Elena plum|elena
+Satin cherry|satin
+Penny cherry|penny
+Ruche grape|ruche
+Nasco grape|nasco
+Duras grape|duras
+Rolle grape|rolle
+Cesar grape|cesar
+Faber grape|faberrebe|faber
+Zenit grape|zenit
+Posip grape|posip
+Debit grape|debit
+Teran grape|teran
+Zelen grape|zelen
+Babic grape|babic
+Novac grape|novac
+Rufete grape
+Trepat grape
+Sumoll grape
+Zalema grape
+Aramon grape
+Athiri grape
+Esprit grape
+Cayuga grape
+Aurore grape
+Baco noir
+Kisi grape
+Alden grape
+Sable grape
+Marjorie plum
+Edda plum
+Kiku apple
+Lobo apple
+Koru apple
+Rave apple
+Orin apple
+Kerr apple
+Yali pear
+
+Medjool date
+Morello cherry
+Marasca cherry
+Maraschino cherry
+Musk lime
+Mangetout|mange tout
+Mesclun
+Mixed greens
+corn|mealie|mealies
+Matoke|matooke|matoki
+Mombin|yellow mombin
+Mustang grape
+Mexican husk tomato
+Miltomate
+Malabar cucumber
+Malabar chestnut
+Mongongo
+Mexican yam bean
+Mexican turnip
+Melloco
+Mora berry|mora
+Marsh samphire
+Mustard root
+Meadow mushroom
+Mandioca
+Macaxeira
+Maracuja
+Mamao
+Murumuru
+Monkey bread
+Mandarin lime
+McIntosh|mcintosh apple
+Minnewashta apple
+Mirliton
+Mexican potato
+Mango squash
+Mammoth squash
+Mini cucumber
+Mini carrot
+Mini cabbage
+Mini corn
+Monk's beard|monks beard
+Monk's rhubarb|monks rhubarb
+Mangrove apple
+Membrillo
+Mamey sapote
+Moschata squash
+Mustard greens|mustard leaves
+Mung bean sprouts
+Mountain yam
+Mustard tuber
+Malanga blanca
+Pineberry
+Plumcot
+Persian lime
+Pummelo
+Pili fruit
+Pulasan
+Pitanga
+Physalis
+Palm heart|heart of palm
+Potato yam
+Prairie turnip
+Puntarelle
+Pea shoots
+Pea tendrils
+Pimiento
+Piquillo pepper
+Purple sweet potato
+Purple carrot
+Purple cauliflower
+Purple kale
+Purple cabbage
+Purple asparagus
+Purple yam
+Purple potato|blue potato
+Purple sprouting broccoli
+Pink grapefruit
+Pink oyster mushroom
+Paddy straw mushroom
+Pea pods
+Petit pois|petits pois
+Patty pan squash
+Pie pumpkin
+Pumpkin leaves
+Potato leaves
+Persian cucumber
+Persian melon
+Pickling cucumber
+Pearl onion|pickling onion
+Plum tomato
+Paste tomato
+Peppadew
+Pepperoncini
+Padron pepper|padron|padron peppers
+Poblano pepper
+Pasilla pepper
+Peach palm|pupunha
+Prairie crabapple
+Pacific crabapple
+Partridgeberry
+Pin cherry
+
+Mexican mint
+Mountain mint
+Moroccan mint
+Melissa|lemon balm
+Milwa apple
+Modi apple
+Mairac apple
+Monty's Surprise apple|montys surprise
+Mariri Red apple
+Mabbott's Pearmain|mabbotts pearmain
+Maris Piper potato|maris piper
+Magnum Bonum potato
+Mule Team tomato
+Manyel tomato
+Margold tomato
+Mamma Mia tomato
+Mountain Merit tomato
+Mountain Spring tomato
+Monkey face pepper
+Moruga scorpion pepper|moruga scorpion
+Mantilia lettuce
+May Queen lettuce
+Mignonette lettuce
+Midnight Ruffles lettuce
+Marrow bean
+Mascotte bean
+Midnight black turtle bean
+Muscade carrot
+Maestro carrot
+Mignon carrot
+Marblehead squash
+Mandan squash
+Mayo Blusher squash
+Melonette Jaspee squash
+Maui onion
+Milano onion
+Manilita mango
+Mbidde banana
+Mapo tangelo
+Pernambuco pineapple
+Peasgood's Nonsuch apple|peasgoods nonsuch
+Pomme Grise apple|pomme grise
+Pink Fir Apple potato|pink fir apple
+Purple Majesty potato
+Pentland Javelin potato
+Pentland Dell potato
+Principe Borghese tomato
+Pink Brandywine tomato
+Ponderosa tomato
+Purple Beauty pepper
+Puya pepper
+Pasado pepper
+Pinot noir grape
+Pinot gris grape
+Petit Verdot grape
+Petite Sirah grape
+Primitivo grape
+Palomino grape
+Pedro Ximenez grape
+Pinotage grape
+Petite Pearl grape
+Prairie Star grape
+Painted Lady bean
+Purple Podded pea
+Petit Gris melon
+Piel de Sapo melon|piel de sapo
+Pequi fruit
+Pupunha fruit
+Pajura
+Pomarrosa
+Pomme cythere
+Popcorn
+Purple dragon fruit
+Pink dragon fruit
+Pink-fleshed dragon fruit
+Pink lady apple
+Pink pearl grape
+Purple sweet corn
+
+Mexican avocado
+Mini watermelon
+Mini avocado|cocktail avocado
+Mini banana
+Mini cauliflower
+Mini kiwi|hardy kiwi
+Mini pineapple
+Mini eggplant
+Mini zucchini
+Mini potatoes|baby potatoes
+Mini tomatoes
+Mini plum tomato
+Mini squash
+Mini cantaloupe
+Pears
+Plums
+Limes
+Kiwis
+Sumac
+Pixie
+Cutie
+Halos
+Yuzus
+Sloes
+Okras
+luffa|loofa
+apple|appl|apel
+grape|grap|graip|grpe
+lemon|leman
+peach|pech|peche
+onion|unyun
+olive|oliv
+guava|quava
+berry|berrie|bery|berries
+prune|prun
+dates|daits
+beets|bete|biet|beettes
+leeks|leeck|leks
+basil|basle
+gourd|gord
+caper|kapers|capors|capars|kaper
+pears|paer|perr
+plums|plm|pulm
+limes|liem|lyme|lme
+kiwis|kewi|keewee|kiwy|kwi
+cantaloupe|cantaloupe melon

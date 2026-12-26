@@ -268,6 +268,10 @@ jonah: Since "how lovely".
 
 # --- lunch on the library steps, beside the lion: the stones, and the officer of mission 8
 == steps story
+! Three big stones are left to test. Breathe on them: a diamond clears right away, glass stays foggy.
+  > Quedan tres piedras grandes por probar. Échales aliento: el diamante se aclara al instante, el vidrio no.
+! The first cleared at once. The second took its time. The third cleared.
+  > La primera se aclaró al instante. La segunda se tardó. La tercera se aclaró.
 [wait 0.6]
 jonah: The whole city's looking for us.
   > Toda la ciudad nos está buscando.
@@ -368,6 +372,10 @@ jonah: ... Ham.
   > ... De jamón.
 
 == end story
+! Hale sent the money back. He never wanted the loan paid, he wants the garage.
+  > Hale devolvió el dinero. Nunca quiso que pagaran el préstamo, quiere el taller.
+! He is looking for something in the buildings he buys.
+  > Busca algo en los edificios que compra.
 [wait 0.5]
 odell: "Dear Mr. Odell. Thank you for your kind payment, which I am returning."
   > «Estimado señor Odell: Gracias por su amable pago, el cual le devuelvo».

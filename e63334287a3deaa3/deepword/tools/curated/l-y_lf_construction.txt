@@ -35,6 +35,70 @@ Caution tape
 Signs
 Shovel
 --- 30
+Heavy machinery
+Workers standing around
+Trash
+Beams
+Screwdriver
+Wheelbarrow
+Tractor
+Wrench
+Pipe
+Paint
+Bucket
+Boots
+Tool belt
+Toolbox
+Dumpster
+Sand
+Gravel
+Rocks
+Mud
+Hole
+Walls
+Windows
+Roof
+Glass
+Foreman
+Architect
+Engineer
+Noise
+Rope
+Wire
+Chain
+Generator
+Debris
+Fence
+Barricades
+Pickup trucks
+Trailer
+Electrician
+Plumber
+Pliers
+Axe
+Sledgehammer
+Lunch box
+Coffee
+Drywall
+Insulation
+Tiles
+Front loader
+Circular saw
+Chainsaw
+Pickaxe
+Clipboard
+Plywood
+Water cooler
+Explosives
+Ear protection
+Tires
+Lights
+Road
+Cars
+Caterpillar
+Trees
+Poles
+Food truck
 
 [lure]
 Gloves
@@ -50,3 +114,350 @@ Scaffolding
 Wrecking ball
 Steamroller
 Cherry picker
+
+[add]
+Mobile crane
+Crawler crane
+Telehandler
+Aerial work platform
+Compactor|plate compactor
+Jumping jack|rammer
+Asphalt paver|paver
+Milling machine
+Mini excavator
+Dozer blade
+Excavator bucket
+Grapple
+Hydraulic breaker
+Auger
+Post hole digger
+Drilling rig
+Boring machine
+Tunnel boring machine
+Cement silo
+Batching plant
+Concrete truck|ready mix truck
+Concrete bucket
+Power trowel
+Screed
+Bull float
+Formwork
+Shuttering
+Rebar ties
+Rebar cage
+Wire mesh
+Anchor bolts
+Concrete forms
+Hoist|construction hoist|material hoist
+Man lift
+Scaffold boards
+Guardrail
+Safety net
+Toe board
+Debris chute|rubbish chute
+Skip|skip bin
+Roll-off container|roll off container
+Water truck
+Fuel truck
+Tipper truck
+Lowboy trailer
+Semi truck
+Cement bags
+Mortar
+Mortar board|hawk
+Brick tongs
+Plumb line
+Laser
+Total station
+GPS rover
+Survey stakes
+Grade stakes
+Marking paint|orange spray paint
+Flags
+Respirator
+Knee pads
+Hard hat sticker
+Lanyard
+Fall arrest
+Site office|job trailer|site trailer|portable office|portacabin
+Shipping container|conex box|storage container|containers|container
+Tool shed
+Site fencing|chain link fence|temporary fencing
+Hoarding
+Gate
+Sign in sheet
+Safety board
+Notice board
+Hand wash station
+Tarp|tarpaulin
+Sandbags
+Silt fence
+Erosion control
+Straw bales
+Retaining wall
+Excavation
+Backfill
+Topsoil
+Crushed stone
+Pea gravel
+Fill dirt
+Clay
+OSB|oriented strand board
+Joists
+Rafters
+Headers
+Sheathing
+House wrap|tyvek
+Siding
+Brick veneer
+Stone
+Marble
+Granite
+Steel columns
+Welding sparks|welding|sparks flying
+Rivets
+Bolts and nuts
+Ductwork
+Conduit
+Junction box
+Breaker panel
+HVAC
+Sewer pipe
+Manhole|man hole
+Drain
+Culvert
+Water main
+Fire hydrant
+Utility lines
+Power lines
+Temporary power pole
+Light tower
+Spotlights
+Work lights
+Hammer drill
+Rotary hammer
+Demolition hammer
+Cut-off saw|cut off saw
+Masonry saw
+Concrete grinder
+Core drill
+Pneumatic drill
+Air hose
+Generator cart
+Fuel can|gas can|fuel|diesel|petrol|gas
+Jerry can
+Cooler
+Lunch
+Radio blaring|loud music|music|radio playing
+Whistle
+Air horn
+Megaphone
+Delineators
+Arrow board
+Traffic light|temporary traffic light
+Stop sign paddle|stop sign|stop go sign|lollipop sign
+Speed bump
+Construction sign|men at work sign|construction signs
+Road closed sign
+Sidewalk closed sign
+Bulletin board
+Project sign
+Inspector's tag
+Project manager
+Site manager
+Construction workers|builders|laborers
+Ironworkers
+Concrete finisher
+Mason|stonemason
+Excavator operator
+Truck driver
+Apprentice
+Safety officer
+Tool chest
+Gang box|job box
+Tool bag
+Utility belt
+Pouch
+Pencil|carpenter pencil
+Chalk
+Marker
+Square
+T-square|t square
+Spade
+Rake
+Mattock
+Post driver
+Tamper
+Compact track loader
+Dragline
+Crusher|rock crusher
+Conveyor belt
+Hopper
+Sieve|screen
+Mortar mixer
+Grout pump
+Shotcrete
+Spray foam
+Fiberglass insulation
+Rock wool
+Plaster
+Stucco
+Joint compound|mud
+Drywall screws
+Drywall lift
+Stilts|drywall stilts
+Ceiling tiles
+Floor joists
+Subfloor
+Concrete floor
+Footings
+Piles|piling
+Caissons
+Sheet piles
+Shoring
+Trench box
+Dewatering pump|water pump
+Puddles
+Muddy boots
+Tire wash
+Street sweeper
+Fumes
+Exhaust
+Diesel smell
+Scrap metal
+Broken concrete
+Waste bin
+Recycling bin
+Sparks
+Vibrations
+Graffiti
+Birds
+Pigeons
+Rats
+Heavy machinery|machines|machinery|heavy equipment|equipment|construction equipment|construction vehicles|big machines|vehicles|machine|heavy machines|construction machinery
+Workers standing around|men standing around|people standing around|guys standing around|people doing nothing|guys on break|people on break|workers on break|lazy workers|people not working|break|coffee break
+Trash|garbage|rubbish|litter|junk
+Poles|pole|posts|post|wooden posts
+Van|vans|work van|white van
+Caterpillar|cat|john deere|komatsu|jcb
+Road|roads|street|road work|roadwork|highway
+Bob the Builder
+Cigarettes|cigarette butts|people smoking|smoking|cigarette
+Sweat|sweaty men|sweaty people|sweating|sweaty workers|people sweating
+Trees|tree|tree stump|tree stumps
+Cars|car
+Danger|hazards|hazard
+Accident|accidents|injury|injured workers|injuries
+Tunnel|tunnels
+Yelling|shouting|people yelling|men yelling|men shouting|workers yelling
+Sandpaper
+Plumber's crack|builders bum|plumbers bum|builders crack|low pants
+Sunburn|sun burn
+Sunglasses
+Dog|guard dog
+Weeds|grass
+Bridge|overpass
+Skyscraper|tall building|apartment building|tower
+Traffic|traffic jam
+Overalls|dungarees
+Jeans|denim jeans
+Flannel shirt|flannel
+Energy drinks|monster energy|red bull
+Sandwich|sandwiches|food
+Phone|cell phone|phones
+Tent|canopy
+Kids watching|kids|children watching
+Hydraulic lift|hydraulics
+Fossils|dinosaur bones|bones
+Crane|cranes|big crane
+Hard hats|yellow hat|yellow hats|safety hat|safety helmet|construction hat|construction helmet
+Workers|men|worker|construction guys|construction men|contractor|contractors|crew|work crew|construction crew|man
+Bulldozer|bull dozer|dozer
+Wood|wooden planks|two by fours|planks of wood|wood planks|2x4s|wooden beams|boards|timber
+Excavator|diggers
+Tools|power tools|tool
+Trucks|lorry|lorries|construction truck|construction trucks|big trucks|truck backing up
+Cones|orange cone|cone|safety cones
+Dirt|dirt pile|pile of dirt|piles of dirt|mounds of dirt|soil|mound of dirt|dirt mound
+Cement mixer|concrete mixer|cement mixer truck|concrete mixer truck|mixer
+Metal|metal rods|steel rods|metal poles|steel bars|metal bars|metal rod
+Building|unfinished building|half built building|unfinished house|buildings|half built house|houses|unfinished buildings
+Vests|high vis vest|reflective vest|hi vis jacket|high vis|high viz|safety vests|yellow vest|hi viz|high vis jacket|neon vest|high viz jacket|orange vests|neon vests
+Porta potty|portaloo|portaloos|toilet|port a john|portapotties|bathroom|restroom|portable bathroom|toilets
+Jackhammer|jack hammers
+Caution tape|do not cross tape|police tape|danger tape
+Signs|caution sign|safety sign|no trespassing sign|keep out sign|sign|under construction sign
+Dust|dust cloud
+Steamroller|roller|rollers
+Cherry picker|lift|bucket truck|lifts
+Air compressor|compressor
+Noise|loud noises|loud noise|sounds|loud sounds|machines beeping
+Oil spill|oil|puddle of oil
+Sand|sand pile|piles of sand
+Flagger|flag person|person holding stop sign|person with a stop sign|sign holder
+Ear protection|hearing protection|headphones
+Beams|metal beams|beam|metal beam
+Spray paint|orange paint
+Dumpster|dumpster truck|trash bin
+Trailer|trailers
+Barricades|barrels|orange barrels|traffic barrels
+Blowtorch|welding torch|blow torch|torch
+Explosives|dynamite|tnt|explosion|explosions|bomb
+Pile driver|piledriver
+Trench|ditch
+Pipe|metal pipes|metal pipe
+Crane hook|hook
+Concrete blocks|cement blocks
+Coffee|coffee cups
+Water cooler|water|water bottles|water bottle|bottled water
+Tires|tyres|tyre|tire
+Harness|safety gear|safety equipment|ppe|protective gear
+Lunch box|lunch pails
+Tar|tarmac|asphalt road|pavement
+Tar paper|tarpaper
+Studs|stud
+Security guard|security
+Foreman|manager|bosses
+Tape measure|tape measurer
+Front loader|front end loader|loaders|payloader
+Skid steer|skidsteer
+Wood frame|frame|wooden frame
+Goggles|glasses|eye protection|safety goggle
+Gloves|glove
+Fence|fences|fencing|gate fence
+Hole|holes|a big hole|giant hole
+Drill|drills|electric screwdriver
+Paint|paint thinner
+Insulation|pink insulation|fiberglass
+Generator|generators
+Bystanders|spectators|onlookers
+Lights|light
+Portable heater|heater
+Steel girders|girders|i beams|steel beam
+Doors|door
+Food truck|taco truck
+Elevator shaft|elevator
+Roof|rooftops
+Scaffolding|scaffold|scaffolds|scafolding
+Crane|crain
+Wood|wodo|wod
+Cement|sement
+Dirt|drit|ditr
+Drill|dril
+Cement mixer|sement mixer
+Dust|dsut
+
+[drop]
+tweezers
+nails in a jar
+nail polish remover
+plunger
+hot glue gun
+cement mixer truck
+cement mixer drum
+loud noises
+sand pile
+hearing protection
+electric screwdriver
+feeler gauge
+hedge trimmer

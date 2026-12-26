@@ -45,3 +45,43 @@ frozen banana
 caramel corn
 zeppole
 coconut
+
+[drop]
+happy pizza
+
+[add]
+99 Flake|99|99 ice cream
+Choc ice
+Stick of rock|rock
+Doughnut|donut
+Squash|orange squash
+Beer
+Cider
+Pina colada
+Cocktail
+Mojito
+Waffle
+Crepes|crepe
+Whelks|whelk
+Cockles|cockle
+Winkles|winkle
+Jellied eels|jellied eel
+Calippo
+Twister lolly|twister
+Fab lolly|fab
+Rocket lolly
+Picnic
+Sausage rolls|sausage roll
+Pork pie
+Scotch eggs|scotch egg
+J2O
+Pimms
+Prosecco
+Kebab
+Prawns|prawn
+popsicle|lolly
+sandwich|sarnies|sarnie
+chips|crisps
+soda|pop|fizzy pop
+slushie|slush puppy
+freeze pops|Mr Freeze|freeze pop

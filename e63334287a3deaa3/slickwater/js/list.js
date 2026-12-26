@@ -12,11 +12,12 @@
   var LIST = {
     base: `
       core
+      again
       sys
       places`,
 
     light: `
-      render
+      sharp render
       squeeze
       city/light
       sky
@@ -530,6 +531,7 @@
       city/cuts
       city/railcut
       city/ramps
+      city/bridgemouth
       city/yards
       city/rooftops
       city/boards
@@ -576,6 +578,7 @@
       story/lines/strangers
       story/lines/papers
       story/kit
+      story/skip
       story/points
       story/tower
       story/tram
@@ -629,8 +632,10 @@
       photo
       roofads
       credits
+      report
       here
       hints
+      page
       es/screens`,
 
     main: `

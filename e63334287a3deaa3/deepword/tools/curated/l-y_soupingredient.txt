@@ -37,3 +37,8 @@ bay leaves
 parmesan rind
 matzo balls
 leeks
+
+[add]
+chili flakes|chilli
+broth|stock
+bouillon cube|stock cube

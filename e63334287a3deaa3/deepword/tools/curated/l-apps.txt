@@ -269,8 +269,6 @@ ask jeeves
 neopets
 letterboxd
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 instagram|insta|ig|instagram reels|reels|the gram
@@ -1847,7 +1845,4 @@ Consensus
 Scite
 Connected Papers
 SSRN
-
-[drop]
-
-[show]
+Mumsnet

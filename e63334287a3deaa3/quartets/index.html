@@ -15,8 +15,8 @@
 <style>
 /* Quartets: sixteen tiles in a 4 x 4 grid; found groups become coloured bars at the top. */
 :root{--y:#ffd166;--g:#5ef08f;--b:#6cb6ff;--p:#c39bff;--gap:8px;--th:72px}
-#game{align-items:center;background:radial-gradient(ellipse at 50% 40%,#0c2547 0%,#04111f 72%)}
-#wrap{width:100%;max-width:600px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 12px 12px}
+#game{align-items:flex-start;overflow-y:auto;background:radial-gradient(ellipse at 50% 40%,#0c2547 0%,#04111f 72%)}
+#wrap{flex:1 0 auto;width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:10px 12px 12px}
 #board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--th);gap:var(--gap);flex:none}
 .tile{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.09);color:var(--ink);font:800 16px/1.12 var(--f-u);letter-spacing:.02em;text-transform:uppercase;cursor:pointer;padding:2px 4px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow:hidden;word-break:normal;overflow-wrap:normal;hyphens:none;transition:background .15s,color .15s,transform .12s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .tile:hover{background:rgba(255,255,255,.14)}
@@ -40,7 +40,6 @@
 .end .grid{font:16px/1.15 system-ui,sans-serif;letter-spacing:1px}
 @media (max-height:520px) and (min-aspect-ratio:6/5){
   #wrap{gap:6px;padding:6px 12px 6px;max-width:720px}
-  #game{overflow-y:auto}   /* the Leaderboard button is under the puzzle: scroll to it */
   .bar b{font-size:13px}.bar span{font-size:12px}
   #controls .ghost,#controls .cta{padding:6px 14px;font-size:15px}
 }
@@ -60,7 +59,7 @@
     <div id="endBox" hidden></div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/quartets/puzzles.js"></script>
 <script>
 'use strict';
@@ -90,7 +89,7 @@ const board = $('board'), endBox = $('endBox');
 function groupOf(p, w) { for (let i = 0; i < 4; i++) if (p[i][1].indexOf(w) >= 0) return i; return -1; }
 function save() {
   if (st.mode !== 'daily') return;
-  K.store.set(SLUG + ':day', { day: st.day, idx: st.idx, order: st.order, solved: st.solved, guesses: st.guesses, mistakes: st.mistakes, done: st.done, win: st.win, t0: st.t0, t1: st.t1 });
+  K.Daily.put(SLUG, { day: st.day, idx: st.idx, order: st.order, solved: st.solved, guesses: st.guesses, mistakes: st.mistakes, done: st.done, win: st.win, t0: st.t0, t1: st.t1 });
 }
 function fresh(idx, seed) {
   const words = [].concat(...P[idx].map(g => g[1]));
@@ -267,7 +266,7 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && st.day !== K.today() && !busy && !st.sel.length) start('daily'); }, 1000);
+setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && K.Daily.due(st.day, st.done, st.t0) && !busy && !st.sel.length) start('daily'); }, 1000);
 start('daily');
 if (navigator.webdriver) window.__qt = {
   get st() { return st; }, get busy() { return busy; }, start, submit, toggle, P,

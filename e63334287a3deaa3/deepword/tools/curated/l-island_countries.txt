@@ -5,9 +5,9 @@ list: island_countries
 # One answer per line, in any spelling the list accepts (node tools/curate.js show island_countries prints them).
 # Then: node tools/curate.js check island_countries
 #
-# A closed set of 48, all hand-written, so the order is the whole job. Territories stay out, as in the game's
-# other country lists (Greenland, Puerto Rico, Hawaii, the Cook Islands and Niue are answers to the territories
-# question instead).
+# A closed set of 54: the 48 written by hand, the five island countries the list "countries" takes as well (Aruba,
+# Curaçao, Sint Maarten, the Cook Islands, Niue) and Greenland, a country within the Kingdom of Denmark. Other
+# territories stay out, as in the game's other country lists (Puerto Rico, Hawaii).
 
 [said]
 # The island nation everybody thinks of, then the two big Caribbean ones.
@@ -56,6 +56,7 @@ solomon islands
 grenada
 marshall islands
 micronesia
+Aruba
 
 [lure]
 # The two tiny Pacific states that every quiz fan produces as "the one nobody knows".
@@ -69,15 +70,8 @@ comoros
 sao tome and principe
 bahrain
 
-[deep]
-# No lines needed: the six answers left out of every section above are weight 2, so they are deep (90) as they
-# stand. They are the ones genuinely rarely said here: Saint Vincent and the Grenadines and Saint Kitts and Nevis
-# (the two long Caribbean names), Dominica (mistaken for the Dominican Republic), and three that do not come to
-# mind as islands: Brunei (a corner of Borneo), East Timor (half of Timor) and Cape Verde (far out in the
-# Atlantic). With the three gems that is 9 of the 48.
-
 [add]
-# Other names people type. No new answers: the set is complete.
+# Other names people type, and the six answers the list was missing.
 united kingdom|gb|united kingdom of great britain and northern ireland
 sri lanka|ceylon
 taiwan|formosa|chinese taipei|roc
@@ -135,8 +129,43 @@ bahamas|commonwealth of the bahamas
 maldives|republic of maldives
 australia|commonwealth of australia
 marshall islands|republic of the marshall islands
-
-[drop]
+Aruba|arouba
+Curaçao|curacoa|curasao|curacau
+Sint Maarten|saint martin|st martin|st maarten|sint martin
+Cook Islands|cook island
+Niue|niue island
+Greenland|green land|kalaallit nunaat
+Haiti|hatie
+Vanuatu|vanuatoo
+Nauru|naoero|naru
+Comoros|camoros|comoras|commoros|cormoros|komoros|comoros islands
+Seychelles|seychels
+Taiwan|tawain
+Cape Verde|cape verd|cap verde
+São Tomé and Príncipe|sao tome principe|sao tome and princepe|sao tome and principle|sao tome e principe|sao tomey
+Iceland|republic of iceland
+Grenada|granda
+Dominica|domenica|dominika|dominca|domnica|domincia
+Saint Kitts and Nevis|saint kits and nevis|st kits and nevis|st kits|saint kits|kitts and nevis|st kitts nevis|saint christopher and nevis
+Saint Vincent and the Grenadines|st vincent and grenadines|saint vincent and grenadines|st vincent and the granadines|saint vincent and the granadines|saint vincent grenadines|st vincent grenadines
+Antigua and Barbuda|antigua barbuda
+Palau|palua
+Brunei|burnei|brunie|bruney|bruni
+Bahrain|bahrane|bahraine|bharain|bahrian|bahrien|bahran|barain
+East Timor|east tymor|timor lest|east timore
+Australia|down under|aus
+New Zealand|n zealand
+United Kingdom|scotland|wales|northern ireland|n ireland
+Ireland|southern ireland
+Japan|japn
+Cuba|kuba
+Iceland|iseland
+Australia|ostralia|austrila
+Fiji|figi|feeji
+Taiwan|tywan
+Singapore|cingapore
+Cyprus|syprus
+Seychelles|seshells
 
 [show]
 # The hand-written names are all lower case; each country is shown with its capitals.

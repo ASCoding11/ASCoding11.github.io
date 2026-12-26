@@ -47,11 +47,6 @@ kreacher
 phineas nigellus black
 professor fig
 
-[lure]
-
-[deep]
-# Nothing to write: everything not ranked above is deep already.
-
 [gem]
 # The Care of Magical Creatures teacher who retired with few limbs left, the gamekeeper before Hagrid, the
 # caretaker who caught Arthur Weasley out of bed, the Defence teacher of Tom Riddle's day, the Ancient Runes
@@ -123,5 +118,28 @@ Elizabeth Burke
 Quentin Trimble
 Scrope
 Pitts
-
-[drop]
+House-elves|house elf|the house elves|kitchen elves
+Wilkie Twycross
+the centaur
+dumbledore
+snape
+hagrid
+mcgonagall
+neville
+lupin
+umbridge
+mad eye moody
+lockhart
+professor quirrell
+slughorn
+trelawney
+flitwick
+professor sprout
+pomfrey
+hooch
+filch
+gryffindor
+slytherin
+ravenclaw
+hufflepuff
+binns

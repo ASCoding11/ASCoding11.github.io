@@ -73,10 +73,37 @@ or shield) is engaged by one bot at most, and in a solo free-for-all only `HUNT_
 Ace) hunt the human at once, so the bots fight each other too; solo starts on Rookie until the player picks a level
 (`skyduel-slvl`). Bots are flown by the host, so the host's page decides how they fight.
 
+**What bots decide (December 2026):** `botPlan` runs about twice a second and sets `ai.mode`: `repair`, `rearm`, `fight` or
+`roam`, with `ai.ring` the ring it is flying to. The choices and their numbers per level (`SB.T`) are a pure block between
+`// [BOT CHOICES` and `// BOT CHOICES]`, checked by `node e63334287a3deaa3/sky-duel/tests/bots-check.js`; `DIFF` (aim, turn,
+range) is separate. A bot uses only what a player can see: where planes are, who smokes (hull under 45), who just hit it
+and which rings are up, never an enemy's missiles or lock.
+- **Rings:** `flyable` leaves bots the five they can really get through (0, 2, 4, 6 and 10). The canyon rings and the two
+  far out are for people only: bots sent there circled or crashed. `gate` finds the side with the lowest ground to come
+  in from, and a trip that takes 20 s or three failed passes is given up for 15 s. If you move a ring, check again
+  which ones bots can fly. Only Veterans and Aces top up when nobody is about.
+- **Hills and clouds:** `sight` says what is between a bot and its target. Behind a hill it can't shoot or lock and climbs
+  to see over; through a cloud it aims worse and can't start a lock.
+- **Peaks:** `peakAhead` looks closely along the flight path because the peaks are thin; too steep to climb means round it.
+- **Endless circles:** 16 s near an enemy without a hit either way and the bot runs out and comes back. Aces don't do this
+  against a person: it made them much deadlier.
+All of it runs only in solo play and on the online host; nothing new is sent or saved.
+
 **Controls:** the mouse aims and the plane follows (pointer lock), with rebindable keys through `keybinds.js` (saved
 as `keybinds:sky-duel`; the arrow keys and A/D steer without a mouse); on touch screens a stick, a throttle slider
 and Roll, Flare, Missile, Boost and Fire buttons, with the radar, feed and score moved so nothing overlaps upright
-or sideways.
+or sideways. Sideways, the status box and the scores panel (which takes its place while open, `#hud.scores`) stay in
+the gap between the throttle and the buttons, and the result's buttons sit beside its title so the table can't push
+them off a short screen. Upright, the status box stays in the cockpit view, because the dials end up behind the
+controls. Missile without a lock says why for a moment (`noLockT`, touch and controllers), and the key list and Change keys are
+hidden on touch.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. Solo time (`netNow()`) leaves out every paused moment, so the match clock really stops.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick is the touch stick (let go, the plane flies straight on), the right
+stick moves the throttle, RT guns, LT boost, A missile, B flare, X next target, LB and RB barrel roll, Y cockpit view, View scores. Invert up/down counts
+here too. The mouse is not caught while a controller is in use.
 
 **Online:** rooms under `rooms/vq-<code>` in the Firebase Realtime Database (same project and rules as the other
 games), up to 8 people (`MAX_ROOM`), invite links `#vq-<code>`. Quick match uses the public rooms `vq-pub-1` to `4`,

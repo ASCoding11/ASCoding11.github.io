@@ -23,6 +23,11 @@
   function busy() {
     var p = G.player, H = RP.HUD; return !p || !p.alive || G.over || rest > 0 || H.cardT > 0 || H.lineNow || H.subs.length || RP.Alert.level > 0 || RP.Police && RP.Police.level > 0 || RP.Hints && RP.Hints.cur;
   }
+  // a line that wraps leaves its box as wide as it may be, and the empty half lay over your legs on a phone: the box is as wide as the longest line
+  function tight() {
+    var e = el.children[1], r = document.createRange(), L, i, l = 1e9, h = 0; e.style.width = ''; if (!e.textContent) return; r.selectNodeContents(e); L = r.getClientRects();
+    for (i = 0; i < L.length; i++) { l = Math.min(l, L[i].left); h = Math.max(h, L[i].right); } if (L.length > 1 && h > l) e.style.width = Math.ceil((h - l) * el.offsetWidth / (el.getBoundingClientRect().width || 1)) + 1 + 'px';
+  }
   // the box with the next turn stands above the small map: in a low window the card steps up, clear of it, and where there is no room above, to its right
   function fit() {
     var w = document.getElementById('way'), s = el.style; if (s.top) s.top = s.left = ''; if (RP.touch || !w || !w.classList.contains('on')) return;
@@ -31,7 +36,7 @@
     if (up > over + 8) s.top = (up - base.top) / z + 'px'; else { s.left = (b.right + 14 - base.left) / z + 'px'; s.top = (b.bottom - a.height - base.top) / z + 'px'; }
   }
   function say(key, name, line) {
-    N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key); fit();
+    N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key); tight(); fit();
   }
   N.say = say;
   function hush() { up = 0; N.on = ''; if (el) el.classList.remove('on'); }

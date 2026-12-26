@@ -28,7 +28,8 @@ from there up to 110th it is the City's own shapes with general fronts, plainly 
 **Never export all tiles again** (40 MB in the repo's history each time): single buildings are put right with
 `tools/city/fixes/*.json` and `fixes.py`, and `tools/photos/byaddress.py` puts 1,866 of them beside a street photograph
 (looked at only, never in the repo). **Where it ends:** Manhattan is all there is. The four East River bridges
-can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; `js/here.js` says so on the
+can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; the street in
+front of their roadways is `js/city/bridgemouth.js`; `js/here.js` says so on the
 way up, at the fence and on the water), the four road tunnels are shut at their mouths (`js/sets/tunnels.js`),
 streets that leave the map are closed off (`js/city/edges.js`), and a current brings swimmers and boats back.
 
@@ -55,11 +56,24 @@ Center memorial stays quiet (no weapons, no jobs). `js/list.js` names every scri
 players find it under Credits in Settings.
 
 **Storage:** `localStorage` `slickwater:save` = `{ v: 1, done: {}, cash, story: { done: { id: { n, best, medals } },
-cur: { id, step }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
+cur: { id, step, cp }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
 wear, phone, radio, hints }`, every part's own corner through `RP.part(name, defaults)`; the first version's fields
 (`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load;
-`slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. Spanish
+`slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. `slickwater:runs` is how well it ran here, this time and the time before (Settings, Screen, How it runs here); it is never sent anywhere. Spanish
 is in `js/es/<part>.js`, one entry for every string.
+`story.cur.cp` (since 25 December 2026; older saves have none and still load) is the last checkpoint of the job you are in: where, health,
+what you carried, the time taken. A phone's browser may load the page anew in the middle of a job; Continue goes on from there, as Try again
+does. `tests/resume-check.js` loads the page anew in all 16. `cp.two` is what the other of the two had on them and where they were left, because a step
+may change you over (`K.be`): Try again put the one you play back without a bullet. The save is written after the step's `enter`, so what that puts in the
+job's own corner of the save is there too (`tests/pockets-check.js`).
+
+**Story scenes can be skipped** (an owner, December 2026: "press space to skip and get the important parts"). In a scene that holds
+you E goes to the next line and Space skips all of it: the world stands still, a plain slide says the important part in one to four
+lines, and Space or E goes on. Everything the scene does still happens, and a question in it is still asked. Settings, Sound,
+"Story scenes: Short version" shows the slide by itself (`slickwater:settings` `scenes`: `full` or `short`). It is
+`js/story/skip.js`; the slide's lines stand in the scenes themselves, with a `!` in front (`js/talk.js`, top). A new scene that holds
+the player needs them, in English and Spanish. `tests/skip-check.js` skips each such scene and compares the game with one that watched it;
+`SKIP=1 node tests/story-play.js <mission> 0` plays a whole mission that way.
 
 **The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own
 `DESIGN.md` and tests) until the new one replaces it; its Locker (`locker.js`, `../shop/catalog/slickwater.js`,

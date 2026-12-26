@@ -177,6 +177,31 @@ test('gallery: only collection cars, up to the spots', () => {
   const ok = c.S.cars.map(x => c.setGallery(x.uid, true).ok).filter(Boolean).length;
   assert.strictEqual(ok, 6); assert.ok(c.galleryIncome() > 0);
 });
+test('gallery: each different car on show adds to all income, by rarity; a second one of the same car and the founder car add nothing', () => {
+  const c = mk(), on = id => { c.S.cash = 1e18; const r = c.buyCar(id); assert.ok(r.ok, id); const x = c.S.cars[c.S.cars.length - 1]; return x; };
+  const show = id => D.RARITY[c.D.CARS.filter(x => x.id === id)[0].rar].show / 100;
+  const early = on('sprig'); assert.strictEqual(c.showBonus([early]), 0); assert.strictEqual(c.showGain(), 0); assert.strictEqual(c.showBest().ok, false);
+  buildAll(c, 'gallery');
+  const pay = c.payMult(), sale = c.saleMult(), mult = c.carMult();
+  assert.ok(c.setGallery(early.uid, true).ok); const s1 = show('sprig');
+  assert.ok(s1 > 0 && Math.abs(c.showBonus() - s1) < 1e-9); assert.ok(Math.abs(c.carMult() - mult - s1) < 1e-9);
+  assert.ok(c.payMult() > pay, 'pay'); assert.ok(c.saleMult() > sale, 'sales');
+  const twin = on('sprig'), vis = c.galleryIncome(), m2 = c.carMult(); assert.ok(c.setGallery(twin.uid, true).ok);
+  assert.ok(Math.abs(c.carMult() - m2) < 1e-9, 'a second one adds nothing'); assert.ok(c.galleryIncome() > vis, 'but visitors still pay for it');
+  assert.ok(D.RARITY.every((r, i) => r.show >= 1 && (!i || r.show >= D.RARITY[i - 1].show)), 'a rarer car never adds less');
+});
+test('gallery: "show my best cars" fills it with the rarest, one of each first, and never lowers the bonus', () => {
+  const c = mk(); buildAll(c, 'gallery');
+  const buy = id => { c.S.cash = 1e18; return c.buyCar(id).ok; }, ids = c.D.CARS.map(x => x.id).filter(buy).slice(0, 40);
+  assert.ok(ids.length >= 7, ids.length + ' cars to choose from'); assert.ok(buy(ids[0]) && buy(ids[ids.length - 1]), 'second ones');
+  c.S.cars.slice(0, 3).forEach(x => c.setGallery(x.uid, true));
+  const was = c.showBonus(), gain = c.showGain(), r = c.showBest(); assert.ok(r.ok); assert.strictEqual(r.n, c.gallerySpots());
+  assert.ok(Math.abs(c.showBonus() - was - gain) < 1e-9); assert.strictEqual(c.showGain(), 0);
+  const shown = c.onShow(); assert.strictEqual(shown.length, 6); assert.strictEqual(new Set(shown.map(x => x.id)).size, 6, 'no car twice while others wait');
+  const rar = id => c.D.CARS.filter(x => x.id === id)[0].rar, low = Math.min(...shown.map(x => rar(x.id)));
+  c.S.cars.filter(x => !x.gal).forEach(x => assert.ok(rar(x.id) <= low || shown.some(y => y.id === x.id), x.id));
+  const uids = shown.map(x => x.uid).join(); c.showBest(); assert.strictEqual(c.onShow().map(x => x.uid).join(), uids, 'a second press changes nothing');
+});
 
 // ---------- customization
 test('customization: saved per car, cosmetic vs performance', () => {
@@ -547,6 +572,7 @@ test('perks: speed reaches the foreman too: he buys and wakes people 50% faster'
   const a = buys({}), b = buys({ speed: true }); assert.ok(b > a * 1.35 && b < a * 1.65, a + ' then ' + b);
 });
 test('perks: VIP customers (about 1 in 5) pay more', () => {
+  { const c = mk(), a = c.saleMult(); c.setPerks({ vip: true }); near(c.saleMult() / a, 1.4); near(c.payMult(true) / c.payMult(false), 2.5); }
   const c = mk(); c.setPerks({ vip: true }); c.S.cash = 1e6; buildAll(c, 'parking');
   run(c, 600);
   assert.ok(c.payMult(true) > c.payMult(false) * 2);
@@ -563,9 +589,12 @@ test('perks: the Founder\'s Car is in the collection only while on, and never se
   const f = c.allCars().find(x => x.id === 'founder'); assert.ok(f);
   assert.strictEqual(c.listForSale(f.uid).ok, false);
   c.S.cash = 1e9; assert.strictEqual(c.customize(f.uid, 'paint', 2).ok, false);
-  assert.ok(c.driveStats(f.uid).top > c.driveStats(1).top);
   const s = JSON.parse(JSON.stringify(c.S)); assert.ok(!s.cars.some(x => x.id === 'founder'), 'never saved');
   c.setPerks({}); assert.ok(!c.allCars().some(x => x.id === 'founder'));
+  // since 24 December 2026 it is a look out of the drops: the same car, and no better than what you have
+  const best = c.driveStats(c.S.cars[0].uid), sale = c.saleMult(), n = c.distinctOwned(); c.lookCar(true); assert.ok(c.allCars().some(x => x.id === 'founder')); assert.deepStrictEqual(c.driveStats(9), best, 'it drives like the best of your own');
+  assert.strictEqual(c.saleMult(), sale); assert.strictEqual(c.distinctOwned(), n); assert.ok(!c.customize(9, 'paint', 2).ok);
+  c.S.cars.push({ uid: 77, id: 'aurora', c: Object.assign({}, c.S.cars[0].c), gal: false }); assert.deepStrictEqual(c.driveStats(9), c.driveStats(77)); c.lookCar(false); assert.ok(!c.hasFounder());
 });
 test('boosts: same id extends, real-time expiry, offline counts down', () => {
   const c = mk();
@@ -647,7 +676,7 @@ test('objectives: a save from before the third mechanic moved down the list keep
   // founding moved up to after level 5: a save past it skips the step instead of going back
   ['coast', 'ridge', 'hypershow', 'aurora'].forEach((id, i) => { const S = sanitize({ obj: 32 + i }); assert.strictEqual(D.OBJECTIVES[S.obj].id, id); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(S))).obj, S.obj, 'once'); });
   assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 31 }).obj].id, 'prestige'); assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 36 }).obj].id, 'aurora');
-  assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 30 }).obj].id, 'rep5'); assert.strictEqual(sanitize({ obj: 37 }).obj, D.OBJECTIVES.length);
+  assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 30 }).obj].id, 'rep5'); assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 37 }).obj].id, 'tower', 'one that had finished the old list goes on with the long way after it');
 });
 test('combo: staff work never builds or uses the combo', () => {
   const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1'); c.combo.n = 5;
@@ -685,12 +714,12 @@ test('progress: pads built, cars collected, the next pad filling with cash', () 
   // everything built: the next Grand Cup
   c.S.cash = c.cupCost() / 4; g = c.nextGoal(); assert.strictEqual(g.id, 'cup'); assert.strictEqual(g.n, 1); near(g.pct, 0.25);
 });
-test('Grand Cups: after the last building, each adds a tenth to all income for good, and founding keeps them', () => {
+test('Grand Cups: after the last building, each adds a fifth to all income for good, and founding keeps them', () => {
   const c = mk(); buildAll(c, 'giga'); assert.strictEqual(c.padState('cup'), 'hidden'); assert.strictEqual(c.buy('cup').ok, false);
   buildAll(c); assert.strictEqual(c.padState('cup'), 'open'); c.S.cash = 0; assert.strictEqual(c.buy('cup').ok, false);
-  const m = c.saleMult(), c1 = c.cupCost(); assert.ok(c1 > D.PADS.find(p => p.id === 'arena').cost); c.S.cash = c1; assert.ok(c.buy('cup').ok); assert.ok(c.S.cash < 1); near(c.saleMult(), m * (1 + D.CUP.per)); near(c.cupCost(), c1 * D.CUP.g, 1e-6);
+  const m = c.saleMult(), c1 = c.cupCost(); assert.ok(c1 > D.PADS.find(p => p.id === 'arena').cost); c.S.cash = c1; assert.ok(c.buy('cup').ok); assert.ok(c.S.cash < 1); near(c.saleMult(), m * (1 + D.CUP.per)); near(c.cupCost(), D.CUP.first[1], 1e-6);
   assert.ok(c.ev.some(e => e.t === 'cup' && e.n === 1)); assert.strictEqual(c.padState('cup'), 'open', 'there is always a next one'); assert.ok(!c.S.built.cup);
-  c.S.life = 1e24; assert.ok(c.prestige().ok); assert.strictEqual(c.S.cups, 1); near(c.legacyMult(), (1 + D.LEGACY * c.S.fpAll) * 1.1); assert.strictEqual(c.padState('cup'), 'hidden');
+  c.S.life = 1e24; assert.ok(c.prestige().ok); assert.strictEqual(c.S.cups, 1); near(c.legacyMult(), (1 + D.LEGACY * c.S.fpAll) * 1.2); assert.strictEqual(c.padState('cup'), 'hidden');
   assert.strictEqual(makeCore(JSON.parse(JSON.stringify(c.S))).S.cups, 1);
 });
 
@@ -880,7 +909,97 @@ test('next step: the arrow only leads to the goal\'s own pad or one on the way t
   c = mk(); buildAll(c, 'staff'); c.S.obj = at('ridge'); assert.strictEqual(c.aim().why, 'first');
   c.S.obj = at('train'); c.S.cash = 0; let a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === false && a0.pad === 'valet', JSON.stringify(a0)); c.S.cash = 1e5; a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === true);
   c.S.obj = at('aurora'); c.S.cash = 1e9; assert.strictEqual(c.aim().pad, c.nextGoal().id, 'the pad the bar names');
-  ['Costs {m}: step on its pad', 'Costs {m}, ready in {t}', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'First: {p}, {m}, ready in {t}', 'Next: {p}, {m}', 'Next: {p}, {m}, ready in {t}', 'Next: {p}, {m}, {l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Next: Grand Cup {n}, {m}, ready in {t}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+  ['Costs {m}', 'First: {p}, {m}', 'Next: {p}, {m}', 'Ready to buy: {p}, {m}', 'step on its pad', 'empty the register', 'ready in {t}', '{l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+});
+
+test('goal box: the name and price of the next building stay put while you save up; only the few words at the end change', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function nextWords() {'), code = g.slice(i, g.indexOf('  function goalBox(goal) {', i)), PAD = Object.fromEntries(D.PADS.map(p => [p.id, p]));
+  const tr = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)), c = mk(); let aim = c.aim();
+  const soon = g.split('\n').find(l => l.startsWith('  function soon(s)')), say = new Function('core', 'S', 'PAD', 'D', 'tr', 'money', 'box', 'var aim = box.aim;' + soon + code + 'return nextWords();'), w = () => say(c, c.S, PAD, D, tr, n => '$' + Math.round(n), { aim });
+  const id = aim.pad, cost = c.padCost(id), seen = new Set(), st = [];
+  for (const [cash, till] of [[0, 0], [cost / 2, 0], [cost / 2, cost], [cost, 0]]) { c.S.cash = cash; c.S.till = till; const q = w(); seen.add(q.tx); st.push(q.st); assert.ok(q.st.length <= 20, 'too long for the end of the line: ' + q.st); assert.strictEqual(!!q.can, cash >= cost); }
+  assert.strictEqual(seen.size, 1, [...seen].join(' / ')); assert.deepStrictEqual(st, ['$' + cost + ' to go', '$' + Math.round(cost / 2) + ' to go', 'empty the register', 'step on its pad']);
+  c.S.cash = 0; c.S.till = 0; c.S.staff.mechanic = 1; c.timeTo = () => 50; assert.strictEqual(w().st, 'ready in 50 s', 'with a mechanic it comes in by itself: say when'); c.timeTo = () => Infinity; assert.strictEqual(w().st, '$' + cost + ' to go');
+  aim = null; assert.strictEqual(w().pct, 1);
+});
+
+test('goal box: the tick goes on the goal you finished, not on the race that was only suggested', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function drawObjectives(won) {'), code = g.slice(i, g.indexOf('\n  }\n', i) + 4), el = { objList: {}, obj: {} };
+  const draw = new Function('core', 'D', 'S', '$', 'money', 'carsOf', 'esc', 'goalText', 'tr', code + 'return drawObjectives;');
+  const c = mk(); buildAll(c, 'expand'); c.S.obj = D.OBJECTIVES.findIndex(o => o.id === 'sprint'); c.ev = []; for (let k = 0; k < 15; k++) c.step(0.1); const e = c.ev.filter(q => q.t === 'obj')[0]; assert.strictEqual(e && e.id, 'expand');
+  draw(c, D, c.S, id => el[id], n => '$' + n, () => '', x => x, o => o.text, x => x)(e); assert.ok(el.objList.innerHTML.includes('Build the garage expansion') && el.objList.innerHTML.includes('+$' + e.cash), el.objList.innerHTML);
+  assert.ok(/function objDone\(e\) \{\s*drawObjectives\(e\);/.test(g));
+});
+
+test('a new company is worth it at x2, or at x1.5 once the next building is hours away; it does not come and go with every sale', () => {
+  const c = mk(); buildAll(c, 'museum'); c.S.fpAll = 100; c.S.cash = 0; c.S.till = 0; const life = x => { c.S.life = 1e6 * Math.pow((x * 3 - 1) / D.LEGACY / 10, 5) * 1.0001; near(c.foundInfo().gain, x, 0.02); };
+  let left = 0; c.timeTo = () => left; const at = m => { left = m * 60; return c.foundInfo().worth; }, M = D.STALL.mins;
+  life(1.7); assert.ok(!at(M - 5)); assert.ok(at(M + 5)); assert.ok(at(M * 0.6), 'said once, it stays'); assert.ok(!at(M * 0.4), 'until it is half as far away'); assert.ok(!at(M * 0.6)); assert.ok(at(M + 5));
+  c.S.built.giga = 1; assert.ok(!at(M * 0.6), 'or that one is built'); assert.ok(!at(Infinity), 'a lot that makes nothing yet has not stopped');
+  life(1.4); assert.ok(!at(M * 50), 'too little to start again for'); life(2.05); assert.ok(at(1), 'at x2 always');
+});
+test('Grand Cups: about one a visit, each with a name and a colour of its own; a company begun under the old prices never pays more than they were', () => {
+  const at = (n, mid) => { const c = mk(); c.S.cups = n; c.S.midRun = mid || 0; return c.cupCost(); };
+  for (let n = 0; n < 60; n++) assert.ok(at(n + 1) > at(n) * 1.09 && at(n + 1) < at(n) * 3, 'cup ' + (n + 2));
+  const was = { 1: 400e18, 2: 5600e18, 3: 11200e18 }; for (const m in was) for (let n = 0; n < 60; n++) assert.ok(at(n, +m) <= was[m] * Math.pow(1.4, n) * 1.0001, m + ' ' + n);
+  // the saves: version 4 in the middle of a company keeps them, its next company has the new ones
+  [0, 1, 2].forEach(m => { const S = sanitize({ bal: 4, midRun: m, cups: 7 }); assert.strictEqual(S.midRun, m || 3); const again = sanitize(JSON.parse(JSON.stringify(S))); assert.strictEqual(again.midRun, m || 3); });
+  const old = mk({ v: VERSION, bal: 4, cups: 7, life: 1e24, cycle: 1e24 }); near(old.cupCost(), 11200e18 * Math.pow(1.4, 7), 1e-6); assert.strictEqual(old.padCost('arena'), mk().padCost('arena'), 'only the cups'); assert.ok(old.prestige().ok); assert.strictEqual(old.S.midRun, 0); near(old.cupCost(), D.CUP.cost * Math.pow(D.CUP.g, 3), 1e-6);
+  [D.CUP.desc, spanish[D.CUP.desc]].forEach(t => assert.ok(t.includes('+' + Math.round(D.CUP.per * 100) + '%'), t));
+  assert.ok(D.CUPS.length === 12 && new Set(D.CUPS.map(c => c.c)).size === 12); D.CUPS.forEach(c => assert.ok(spanish[c.name], c.name));
+});
+test('objectives go on to the end of the game: each can be done without a pass, those done early go by without a word, and the late ones pay five minutes', () => {
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id), late = D.OBJECTIVES.slice(at('aurora') + 1), free = D.CARS.filter(c => !c.perk).length;
+  assert.ok(late.length >= 20); late.forEach(o => { assert.ok(spanish[o.text], o.text); if (o.k === 'cars') assert.ok(o.n <= free, o.id + ' asks for more cars than there are: ' + free); assert.ok(o.k ? o.n > 0 : D.PADS.some(p => p.id === o.id), o.id); });
+  assert.strictEqual(new Set(D.OBJECTIVES.map(o => o.id)).size, D.OBJECTIVES.length);
+  const c = mk(); buildAll(c, 'estate'); c.S.gifts.aurora = 1; c.S.steps = 3; c.S.obj = at('aurora') + 1; run(c, 1.2);
+  assert.strictEqual(c.objective().id, 'own16'); assert.ok(!c.ev.some(e => e.t === 'obj'), 'the tower stood already: no message, no money');
+  for (const x of D.CARS) if (c.distinctOwned() < 16 && !x.perk && !c.S.cars.some(y => y.id === x.id)) c.S.cars.push({ uid: ++c.S.uidN, id: x.id, c: Object.assign({}, c.S.cars[0].c), gal: false });
+  run(c, 1.2); const e = c.ev.filter(q => q.t === 'obj'); assert.ok(e.length === 1 && e[0].id === 'own16' && e[0].cash >= 1e6 && e[0].cash > c.steadyRate() * D.OBJ_LATE * 0.8, JSON.stringify(e)); assert.strictEqual(c.objective().id, 'found2');
+  // it can be finished
+  c.S.stats.prestige = 9; c.S.stats.gifts = 600; c.S.stats.contracts = 60; c.S.cups = 24; c.barn.done = () => 39; D.CARS.forEach(x => { if (!x.perk && !c.S.cars.some(y => y.id === x.id)) c.S.cars.push({ uid: ++c.S.uidN, id: x.id, c: Object.assign({}, c.S.cars[0].c), gal: false }); });
+  run(c, 40); assert.ok(c.S.obj >= D.OBJECTIVES.length); assert.ok(c.objective() && c.objective().end, 'and then come the ones that never run out');
+});
+
+test('goals that never run out: after the list there is always one, it pays once, and a race you never run does not stand there for good', () => {
+  const end = () => { const c = mk(); buildAll(c, 'arena'); c.S.steps = 3; c.S.gifts.aurora = 1; Object.assign(c.S.stats, { gifts: 926, contracts: 178, race: 3 }); c.S.cups = 73; c.S.obj = 71; return mk(JSON.parse(JSON.stringify(c.S))); };
+  const c = end(); assert.strictEqual(c.S.obj, 71, 'an old save keeps its number');
+  assert.deepStrictEqual([c.objective().id, c.objective().n], ['endcon', 180], 'the nearest one: 178 of 180');
+  c.ev.length = 0; const evs = [], step = n => { while (n-- > 0) { c.step(0.1); evs.push(...c.ev.splice(0)); } };
+  step(20); assert.ok(!evs.some(e => e.t === 'obj'), 'opening the game pays nothing');
+  c.S.stats.race = 4; step(12); assert.strictEqual(c.objective().id, 'endcon', 'it holds still while another gets nearer');
+  const was = c.S.stats.contracts; c.S.stats.contracts = 180; step(12);
+  const e = evs.filter(q => q.t === 'obj'); assert.strictEqual(e.length, 1, JSON.stringify(e)); assert.ok(was === 178 && e[0].id === 'endcon' && e[0].n === 180 && e[0].cash > c.steadyRate() * D.OBJ_LATE * 0.8, JSON.stringify(e));
+  assert.deepStrictEqual([c.objective().id, c.objective().n], ['endrace', 5], 'then the nearest of the others'); step(30); assert.strictEqual(evs.filter(q => q.t === 'obj').length, 1, 'once');
+  c.S.stats.gifts = 951; step(12); assert.strictEqual(evs.filter(q => q.t === 'obj').length, 2); assert.notStrictEqual(c.objective().id, 'endrace', 'another was done first: the races step aside');
+  // a new company has no Grand Arena yet, so no cup is asked for
+  const d = end(); delete d.S.built.arena; for (const k of ['gifts', 'contracts', 'race']) { d.S.stats[k] = D.OBJ_END.find(o => o.k === k).step * 100; } d.S.cups = 75; assert.notStrictEqual(mk(JSON.parse(JSON.stringify(d.S))).objective().id, 'endcups');
+  D.OBJ_END.forEach(o => { assert.ok(spanish[o.text] && /\{n\}/.test(spanish[o.text]), o.text); assert.ok(!D.PADS.some(p => p.id === o.id) && o.id !== D.CUP.id && !D.OBJECTIVES.some(q => q.id === o.id), o.id); });
+  // and with goals left on the list a round number is not paid by both
+  const g = mk(); buildAll(g, 'valley'); g.S.obj = 45; g.ev = []; run(g, 1); const was2 = g.ev.filter(q => /^end/.test(q.id)).length; g.S.stats.gifts = 50; run(g, 1.2); assert.strictEqual(was2 + g.ev.filter(q => /^end/.test(q.id)).length, 0);
+});
+
+test('founding: the goals it wins, and the other late ones you count, put no money worth a word into a new company', () => {
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id);
+  for (const o of D.OBJECTIVES.filter(o => o.k && o.k !== 'cars')) { const c = mk(); buildAll(c, 'valley'); run(c, 5); c.S.life = 1e17; c.S.obj = at(o.id);
+    if (o.k === 'found') { c.S.stats.prestige = o.n - 1; run(c, 1); } assert.ok(c.prestige().ok); const start = c.S.cash; if (o.k === 'cups') c.S.cups = o.n; else if (o.k === 'barn') c.barn.done = () => o.n; else if (o.k !== 'found') c.S.stats[o.k] = o.n;
+    run(c, 2); assert.ok(c.S.obj > at(o.id), o.id + ' is done'); assert.ok(c.S.cash - start < 5000, o.id + ' put in ' + (c.S.cash - start)); }
+  const c = mk(); buildAll(c, 'estate'); run(c, 30); assert.ok(c.objCash(D.OBJECTIVES[at('gifts200')]) > 1e6, 'in a big one they pay as before');
+});
+test('the Founder\'s Car: put away, the last car of your own you had out is back, after a reload too', () => {
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(/SET\.car = c\.uid; if \(c\.uid !== 9\) SET\.carWas = c\.uid;/.test(g) && /spawnCar\(core\.findCar\(lastUid\) \? lastUid : ownCar\(\),/.test(g));
+  const own = new Function('SET', 'core', 'S', g.match(/  function ownCar\(\) \{.*\}\n/)[0] + 'return ownCar();'), cars = [{ uid: 1 }, { uid: 12 }], core = { findCar: u => cars.find(c => c.uid === u) };
+  assert.strictEqual(own({ carWas: 12 }, core, { cars }), 12); [undefined, 77, '<b>'].forEach(x => assert.strictEqual(own({ carWas: x }, core, { cars }), 1));
+});
+test('a new company: a big building or a Cup you can pay for goes first, and the card says so', () => {
+  const c = mk(); buildAll(c, 'valley'); c.S.life = 1e17; assert.ok(c.foundInfo().worth);
+  const n = c.nextBuild(), p = D.PADS.find(q => q.id === n.id); assert.ok(p.big, p.id); c.S.cash = 0; c.S.till = 0; assert.strictEqual(c.timeTo(1e30) > D.FIRST && c.foundFirst(), c.timeTo(c.padCost(p.id)) <= D.FIRST ? c.foundFirst() : null);
+  c.S.cash = c.padCost(p.id) * 1.01; assert.deepStrictEqual(c.foundFirst(), { id: p.id, ready: true }, 'at 101%');
+  const d = mk(); buildAll(d); d.S.cash = d.cupCost(); assert.deepStrictEqual(d.foundFirst(), { id: 'cup', ready: true }); d.S.cash = 0; d.S.till = 0; d.S.cups = 300; assert.strictEqual(d.foundFirst(), null, 'far off: nothing to wait for');
+  assert.ok(/function confirmDlg[\s\S]{0,240}acts stick/.test(src('js/game.js')), 'the answers stay in sight on a low screen');
+  // the page: the banner and the gold button wait for it, ten minutes at most; the card and its question both say it
+  const g = src('js/game.js'); assert.ok(/foundHeld < 600 && core\.foundFirst\(\)/.test(g)); assert.strictEqual((g.match(/firstLine\(\)/g) || []).length, 3); assert.ok(!/fi\.worth \? o\.ready/.test(g), 'the goal does not name a button that is not there');
+  ['You can pay for this now: {p}. Do that first: in the next company it costs half.', 'Only minutes away: {p}. Do that first: in the next company it costs half.', 'You can pay for the {c} now. Win it first: you keep it in every company.', 'The {c} is only minutes away. Win it first: you keep it in every company.'].forEach(k => assert.ok(g.includes(k) && spanish[k], k));
 });
 
 test('phones: the arrow to the next step shows there too', () => {
@@ -900,7 +1019,7 @@ test('staff panel: it says what every helper does, locked or not, and what the n
 
 test('words: people are hired and districts opened, not built; a phone is never told to press E; all of it in Spanish', () => {
   const js = src('js/game.js'), says = k => { assert.ok(js.includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); };
-  ['Hired: {r}', 'New district!', '{p}?', 'You need {m} more: {p}', '1 helper', '{a} working, {b} waiting for a car'].forEach(says);
+  ['Hired: {r}', 'New district!', 'You need {m} more: {p}', '1 helper', '{a} working, {b} waiting for a car'].forEach(says);
   // "Build the Open Harbor Row?", "$40 more for the Hire a mechanic": a pad's name does not go after "the"
   Object.keys(spanish).forEach(k => assert.ok(!/\bthe \{p\}/.test(k), k));
   for (const m of js.matchAll(/'[^'\n]*[Pp]ress E[^'\n]*'/g)) assert.ok(/touchUI\(\) \?[^;]*$/.test(js.slice(m.index - 160, m.index)), 'said on a phone too: ' + m[0]);
@@ -940,14 +1059,15 @@ test('phones: at the wheel the arrow, the race clock and the goal card keep clea
 });
 
 test('the box up top: one card, two lines and at most the next build small between them, and everything that floats keeps clear of it', () => {
-  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'gnX', 'gnArr', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
+  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'gnX', 'gnArr', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
   ['#toasts', '#raceHud'].forEach(q => assert.ok(new RegExp('\\n' + q + '\\{[^}]*top:calc\\(var\\(--boxb').test(css), q)); assert.ok(/body\.touch #prompt\{bottom:calc\(var\(--boxt/.test(css)); assert.ok(/setProperty\('--boxb'/.test(js) && /setProperty\('--boxt'/.test(js));
   // which line comes second
-  const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { barn: { crates: function () { return o.crates || 0; }, now: function () { return { nth: 0, job: o.fresh ? 0 : 1, m: 0 }; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
+  const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { objective: function () { return { k: o.k || 'cash' }; }, barn: { crates: function () { return o.crates || 0; }, now: function () { return { nth: 0, job: o.fresh ? 0 : 1, m: 0 }; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
   const pad = { pad: 'lift', why: 'goal' }; assert.strictEqual(say({ aim: pad, job: 0 }), 'pad'); assert.strictEqual(say({ aim: pad, job: 1, cash: 30 }), 'job', 'too dear for now: a job meanwhile'); assert.strictEqual(say({ aim: pad, job: 1, cash: 60 }), 'pad', 'you can pay for it within a minute');
   assert.strictEqual(say({ aim: pad, job: 1, cash: 500, at: 1e6 - 30000 }), 'job', 'a job you are in the middle of'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, mode: 'drive', drop: {} }), 'job', 'parts on board'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, race: {} }), '', 'a race'); assert.strictEqual(say({ aim: null, job: 0 }), '');
   // crates in the old barn: ahead of a job for a minute and a half, never over a pad you can pay for or a job you are in the middle of
   assert.strictEqual(say({ aim: pad, job: 1, cash: 30, crates: 2 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 30, crates: 2, mute: 91 }), 'job'); assert.strictEqual(say({ aim: pad, job: 0, cash: 30, crates: 2, mute: 999 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 60, crates: 2 }), 'pad'); assert.strictEqual(say({ aim: pad, job: 1, crates: 2, at: 1e6 - 30000 }), 'job'); assert.strictEqual(say({ aim: null, job: 0, crates: 1, race: {} }), '');
+  assert.strictEqual(say({ aim: pad, job: 0, cash: 30, crates: 2, k: 'barn' }), 'pad', 'the goal is about the barn already'); assert.strictEqual(say({ aim: pad, job: 0, crates: 2, fresh: 1, k: 'barn' }), 'pad', 'also when it has just opened'); assert.strictEqual(say({ aim: pad, job: 1, cash: 30, crates: 2, k: 'barn' }), 'job');
   // the barn has just opened and you have not been in it: that first, even over a pad you can pay for, for a minute and a half
   assert.strictEqual(say({ aim: pad, job: 1, cash: 500, crates: 3, fresh: 1 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, crates: 3, fresh: 1, mute: 91 }), 'pad');
 });
@@ -1256,6 +1376,27 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     let paid = c.ev.length; c.S.cash = 1e5; assert.ok(c.buy('expand').ok); run(c, 1.2); assert.ok(c.S.obj > at('expand')); assert.ok(!c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'sprint'), 'skipped, not paid'); assert.ok(c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'expand'));
     const d = mk(); buildAll(d, 'parking'); d.S.obj = at('sprint'); d.S.races.sprint = { best: 60 }; run(d, 1.2); assert.ok(d.ev.some(e => e.t === 'obj' && e.id === 'sprint' && e.cash === 300)); assert.strictEqual(d.objective().id, 'expand');
   });
+  test('goals: something you never try goes by once four later pads stand, unpaid, and never sooner', () => {
+    const trys = ['upgrade', 'combo', 'drive', 'wake', 'gift', 'train', 'lucky', 'restore1', 'sell1', 'custom'];
+    D.OBJECTIVES.slice(0, at('aurora') + 1).forEach(o => { if (D.PADS.some(p => p.id === o.id) && o.id !== 'custom') assert.ok(!trys.includes(o.id), o.id); });   // ('custom' is to customize a car, in the studio of the same name)
+    trys.forEach(id => {
+      const later = D.OBJECTIVES.slice(at(id) + 1).filter(o => D.PADS.some(p => p.id === o.id)).map(o => o.id), c = mk(); c.S.staff.mechanic = 0; c.S.obj = at(id);
+      later.slice(0, D.OBJ_GONE - 1).forEach(p => { c.S.built[p] = 1; }); run(c, 1.2); assert.strictEqual(c.objective().id, id, id + ' with ' + (D.OBJ_GONE - 1));
+      const from = c.ev.length; c.S.built[later[D.OBJ_GONE - 1]] = 1; run(c, 1.2); assert.ok(c.S.obj > at(id), id + ' goes by'); assert.ok(!c.ev.slice(from).some(e => e.t === 'obj' && e.id === id), id + ' unpaid');
+    });
+    // a save stuck there for days comes out at a goal that fits it, in one go
+    const d = mk(); buildAll(d, 'tower'); d.S.obj = at('drive'); run(d, 2); assert.ok(d.S.obj >= at('cars3'), D.OBJECTIVES[d.S.obj].id);
+  });
+  test('next step: with nothing to buy the arrow leads to work you can do by hand, after a few seconds, never while you work or drive', () => {
+    const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), src = g.match(/  var bored = -1;\n  function workPlace\(\) \{[\s\S]*?\n  \}\n/)[0];
+    const S = { time: 100, staff: { foreman: 1 } }, P = { mode: 'walk', x: 0, z: 0 }, L = { BAYS: [{ x: 30, z: 0 }, { x: 10, z: 0 }, { x: 20, z: 0 }] }, core = { mine: '', set: true, bays: [0, 1, 2].map(i => ({ i, cust: null, staffed: true })), nap: [], settled: () => core.set, bayList: () => core.bays.slice(), slackers: () => core.nap }, him = { x: 5, z: 5 };
+    const w = new Function('S', 'P', 'L', 'core', 'life', src + 'return workPlace;')(S, P, L, core, { helperAt: () => him });
+    assert.strictEqual(w(), null, 'not at once'); S.time += 1; core.mine = 'bay:1'; w(); core.mine = ''; S.time += 7; assert.strictEqual(w(), null, 'seven seconds'); S.time += 2; assert.strictEqual(w().at, L.BAYS[1], 'the nearest bay');
+    core.nap = [{ key: 'x' }]; assert.strictEqual(w().at, L.BAYS[1], 'the foreman wakes them'); S.staff.foreman = 0; assert.strictEqual(w().at, him); core.nap = [];
+    core.bays[0].cust = { lucky: 1 }; assert.strictEqual(w().at, L.BAYS[1], 'a mechanic has it'); core.bays[0].staffed = false; assert.strictEqual(w().at, L.BAYS[0], 'the golden car first');
+    P.mode = 'drive'; assert.strictEqual(w(), null); P.mode = 'walk'; core.bays[0].cust = null; assert.strictEqual(w(), null, 'and it waits again'); P.x = 200; S.time += 20; assert.strictEqual(w(), null, 'far away');
+    assert.ok(/work = !t && !gb && !race\.run \? workPlace\(\)/.test(g), 'only when the arrow has nothing better'); assert.ok(/o\.k === 'barn' && core\.barn\.crates\(\) > 0\) t = world\.barnDoor/.test(g), 'a goal about the barn has the arrow at the barn');
+  });
   test('goals: from the contract on, a goal pays at least ten seconds of what the shop earns; the ones before it keep their own figure', () => {
     const o = id => D.OBJECTIVES[at(id)], c = mk(); assert.strictEqual(c.objCash(o('contract')), 800); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash);
     buildAll(c, 'hypershow'); run(c, 60); const r = c.steadyRate(), p = c.objCash(o('contract')); assert.ok(p > 800 && Math.abs(p / (r * D.OBJ_SECS) - 1) < 0.06, p + ' at ' + r + '/s'); assert.strictEqual(c.objCash(o('serve1')), o('serve1').cash, 'the opening is as it was');
@@ -1293,9 +1434,9 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     w.window = w.self = w; vm.createContext(w);
     ['../../lib/three/r187/three.min.js', '../modelkit.js', '../carkit.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     w.GH = { DATA: D, money: n => '$' + n };
-    ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
+    ['js/wrecks.js', 'js/models.js', 'js/lot.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
-    return { W: world, L: world.L, GH: w.GH };
+    return { W: world, L: world.L, GH: w.GH, THREE: w.THREE };
   }
   // a new business with the pads up to (not including) `id` built, the town drawn for it
   const next = (c, id) => { const p = D.PADS.concat(D.CUP).find(q => q.id === id); c.S.cash = c.padCost(id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); return c.buy(id); };
@@ -1319,6 +1460,51 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     return out;
   }
   const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  // ---- the lot (js/lot.js): lawns, trees, beds, junk, and the staked plots of what is still to come
+  const inBox = (x, z, b, r) => x > b[0] - r && x < b[2] + r && z > b[1] - r && z < b[3] + r;
+  test('lot: everything on it is clear of pads, gift boxes, cars and the places helpers stand', () => {
+    const t = town(), { L } = t, G = t.GH.LotPlan, c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c);
+    const solid = G.TREES.map(q => [q[0] - 0.4, q[1] - 0.4, q[0] + 0.4, q[1] + 0.4]).concat(G.HEDGES, G.BENCHES.map(q => [q[0] - 1, q[1] - 1, q[0] + 1, q[1] + 1]), G.TABLES.map(q => [q[0] - 1.1, q[1] - 1, q[0] + 1.1, q[1] + 1]),
+      [].concat(G.JUNK.tires, G.JUNK.drums, G.JUNK.pallets, G.JUNK.crates).map(q => [q[0] - 0.65, q[1] - 0.65, q[0] + 0.65, q[1] + 0.65])), beds = G.BEDS.map(b => [b[0] - b[2] / 2, b[1] - b[3] / 2, b[0] + b[2] / 2, b[1] + b[3] / 2]);
+    const spots = Object.values(L.PADPOS).map(p => [p[0], p[1], 2.2]).concat(L.GIFTS.map(p => [p.x, p.z, 1.6]), L.QUEUE.concat(L.BAYS, L.DISP.slice(0, 10), L.EXIT, L.ENTRY, [L.HOMECAR, L.SPAWN, L.REGPAD]).map(p => [p.x, p.z, 2.6]), places(c, t).filter(p => Math.abs(p.x) < 72 && p.z > -48 && p.z < 38).map(p => [p.x, p.z, 1.2]));
+    for (const s of spots) for (const b of solid) assert.ok(!inBox(s[0], s[1], b, s[2]), 'something stands on ' + s.slice(0, 2) + ': ' + b.map(v => +v.toFixed(1)));
+    for (const s of spots.slice(0, Object.keys(L.PADPOS).length)) for (const b of beds) assert.ok(!inBox(s[0], s[1], b, 1.5), 'a flower bed on the pad at ' + s);
+    // no tree, hedge, bench or bed inside a building, on the asphalt or off the lot
+    const built = G.PLOTS.map(p => p.slice(1, 5));
+    for (const b of solid.concat(beds)) { for (const p of built) assert.ok(b[2] <= p[0] || b[0] >= p[2] || b[3] <= p[1] || b[1] >= p[3], 'in the way of a building: ' + b); assert.ok(b[0] > -68 && b[2] < 68 && b[1] > -44 && b[3] < 34, 'off the lot: ' + b); }
+    const asphalt = [[-34.75, -24.55, 33.25, -13.15], [15.75, -14.5, 31.75, 38], [-30.65, -12.45, 17, 12.45]];
+    for (const b of G.LAWNS.concat(solid, beds)) for (const a of asphalt) assert.ok(b[2] <= a[0] || b[0] >= a[2] || b[3] <= a[1] || b[1] >= a[3], 'on the asphalt: ' + b);
+  });
+  test('lot: a plot with its name waits for each building, and goes when the building comes', () => {
+    const t = town(), G = t.GH.LotPlan, c = mk(); t.W.sync(c); const first = G.PLOTS.filter(p => !p[6]).map(p => p[0]);
+    assert.strictEqual(t.W.lot.plots().join(), first.join()); G.PLOTS.forEach(p => assert.ok(D.PADS.some(q => q.id === p[0]), p[0]));
+    for (const p of D.PADS) { next(c, p.id); t.W.sync(c); assert.ok(!t.W.lot.plots().includes(p.id), p.id); if (p.id === 'show') assert.ok(t.W.lot.plots().includes('glass')); }
+    assert.strictEqual(t.W.lot.plots().length, 0);
+    assert.strictEqual(t.W.lot.floors().sort().join(), Object.keys(G.FLOORS).filter(k => k !== 'show').sort().join());   // no building on a lawn has grass for a floor (the glass hall stands over the small showroom)
+    for (const k in G.FLOORS) { const f = G.FLOORS[k], w = new RegExp('walls\\(g, A\\.' + k + '\\[0\\], A\\.' + k + '\\[1\\], (\\d+), (\\d+)').exec(src('js/world.js')); assert.strictEqual([f[2] - f[0], f[3] - f[1]].join('x'), w[1] + 'x' + w[2], 'the floor of ' + k + ' is not the size of its walls'); }
+    const old = mk(); for (const p of D.PADS) next(old, p.id); const t2 = town(); t2.W.sync(old); assert.strictEqual(t2.W.lot.plots().length, 0);   // a finished save opens with none
+  });
+  test('balloons: one the camera is right at does not fill the view', () => {
+    const { W } = town(), c = mk(), b = W.balloons[6].g; W.sync(c);
+    W.update(0.016, c, { x: b.position.x + 1, y: 4, z: b.position.z }); assert.strictEqual(b.visible, false);
+    W.update(0.016, c, { x: b.position.x + 9, y: 4, z: b.position.z }); assert.strictEqual(b.visible, true);
+  });
+  test('lot: no lamp post stands on a road or in the driveway', () => {
+    const { W, L } = town(); W.solids().circles.filter(q => q.r === 0.25).forEach(q => assert.ok(!W.isRoad(q.x, q.z), 'lamp at ' + q.x + ',' + q.z));
+    for (let z = 30; z <= 44; z += 0.5) for (const x of [18, 20, 22, 24, 26, 28, 30]) assert.ok(!W.collide(x, z, 1.3).hit, 'the driveway is blocked at ' + x + ',' + z); void L;
+  });
+  // The arrow used to say "go to the first bay" also while you stood at the car in the second one, half done
+  test('arrow: with a car to fix it stays with the one you are at, then the one you began, then the nearest', () => {
+    const src = read('js/game.js'), f = src.match(/  function fixBay\(ok\) \{[\s\S]*?\n  \}/)[0], L = town().L, P = { x: 0, z: 0 }; let here = '', bays = [];
+    const fix = new Function('mine', 'L', 'P', 'core', f + '; return fixBay;')(() => here, L, P, { bayList: () => bays.map((b, i) => Object.assign({ i }, b)) });
+    const go = (at, list, ok) => { P.x = L.BAYS[at].x; P.z = L.BAYS[at].z + 3; bays = list; const b = fix(ok || (() => true)); return b ? b.i : -1; };
+    here = 'bay:1'; assert.strictEqual(go(1, [{ cust: { me: 5 } }, { cust: {} }]), 1);               // the one you stand at
+    here = ''; assert.strictEqual(go(2, [{ cust: {} }, { cust: { me: 1 } }, { cust: {} }]), 1);        // the one you began
+    assert.strictEqual(go(2, [{ cust: {} }, { cust: {} }, { cust: {} }]), 2);                          // the nearest
+    assert.strictEqual(go(0, [{ cust: {}, staffed: true }, { cust: null }, { cust: {} }], b => !b.staffed), 2);   // not a mechanic's, not an empty one
+    assert.strictEqual(go(0, [{ cust: null }]), -1);
+    assert.ok(!/bayList\(\)\.filter\(function \(x\) \{ return x\.cust/.test(src));
+  });
   test('cars: the desk of the showroom is solid, in the small one and the big one', () => { for (const last of ['show', 'glass']) { const t = town(), c = mk(); for (const p of D.PADS) { next(c, p.id); if (p.id === last) break; } t.W.sync(c); assert.ok(t.W.collide(t.L.DESK.x, t.L.DESK.z, t.L.BODY).hit, last); assert.ok(!t.W.collide(t.L.DESK.x, t.L.DESK.z + 1.5, t.L.BODY).hit); } });
   test('cars: a car you call stands clear from bumper to bumper, with room to drive off and for the camera behind it', () => {
     const t = town(), { W, L } = t, c = mk(); W.sync(c); const bad = []; let n = 0, far = 0;
@@ -1367,6 +1553,44 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const t = town(), c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c); assert.strictEqual(c.builtCount(), D.PADS.length);
     // the estate: its pad stands clear of the rock, on the road that ends there, with the lift's doors in front of it
     const e = L.PADPOS.estate, k = L.CLIFF; assert.ok(Math.hypot(e[0] - k.x, e[1] - k.z) > k.r + 4); assert.ok(t.W.isRoad(e[0], e[1])); assert.ok(!t.W.collide(e[0], e[1], 2).hit);
+  });
+
+  test('floors: you, the helpers and the cars stand on every floor, not in it, and on the ground everywhere else', () => {
+    const t = town(), { W, L } = t, c = mk(); W.sync(c);
+    assert.strictEqual(W.floorAt(L.SPAWN.x, L.SPAWN.z), 0); assert.strictEqual(W.floorAt(L.BAYS[0].x, L.BAYS[0].z), 0.1); assert.strictEqual(W.floorAt(44, -6), 0, 'no floor in a showroom that is not built');
+    assert.strictEqual(W.floorAt(L.BAYS[5].x, L.BAYS[5].z), 0, 'nor in a bay that is not');
+    D.PADS.forEach(p => next(c, p.id)); W.sync(c);
+    [[L.DISP[0], 0.12], [L.DISP[9], 0.12], [L.RESTO, 0.12], [L.STUDIO, 0.12], [L.BREAK, 0.1], [L.BAYS[5], 0.1], [{ x: -52, z: 12 }, 0.12], [{ x: 195, z: 12 }, 0.145], [L.SPAWN, 0], [{ x: 0, z: 48 }, 0]].forEach(([p, y]) => assert.ok(Math.abs(W.floorAt(p.x, p.z) - y) < 1e-9, JSON.stringify(p) + ' ' + W.floorAt(p.x, p.z)));
+    // the top of each listed floor is where its shape's top is
+    const V = new t.THREE.Vector3(), ray = new t.THREE.Raycaster(), ms = []; W.scene.updateMatrixWorld(true); W.scene.traverse(o => { if (o.isMesh && !o.userData.blob) ms.push(o); });
+    [L.DISP[0], L.RESTO, { x: -52, z: 12 }].forEach(p => { ray.set(V.set(p.x + 1.3, 1, p.z + 1.7), new t.THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(ms, false)[0]; assert.ok(h && Math.abs(h.point.y - 0.12) < 0.005, JSON.stringify(p) + ' ' + (h && h.point.y)); });
+    const o = {}; W.stand(o, 0, 48); assert.strictEqual(o.floor, 0); W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(o.floor > 0 && o.floor < 0.06, 'a step up, not a jump'); for (let i = 0; i < 40; i++) W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(Math.abs(o.floor - 0.12) < 0.001);
+  });
+
+  test('buildings: no tree or planter stands in one, the wash stays open at both ends, and trim throws no shadow', () => {
+    const { W, L, THREE: T } = town(), c = mk(); W.sync(c); D.PADS.concat(D.CUP).forEach(p => next(c, p.id)); W.sync(c); for (let i = 0; i < 80; i++) W.update(0.05, c); W.scene.updateMatrixWorld(true);
+    const roofs = W.roofs.map(r => [r, new T.Box3().setFromObject(r)]); assert.ok(roofs.length >= 8);
+    W.leaves().forEach(([x, , z]) => roofs.forEach(([, b]) => assert.ok(!(x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z), 'a tree at ' + [x, z].map(Math.round) + ' stands in a building')));
+    // a car's width through the middle of the wash, from end to end, brushes aside
+    const ray = new T.Raycaster(new T.Vector3(24, 3.9, -35), new T.Vector3(1, 0, 0), 0, 28), wash = []; W.structs.wash.g.traverse(o => { if (o.isMesh && !W.brushes.includes(o) && o !== W.washCar && !W.roofs.includes(o)) wash.push(o); });
+    [-36.4, -35, -33.6].forEach(z => { ray.ray.origin.z = z; assert.strictEqual(ray.intersectObjects(wash, false).length, 0, 'something in the way at z ' + z); });
+    let trim = 0; W.scene.traverse(o => { if (o.userData.fine) { trim++; assert.ok(!o.castShadow); } }); assert.ok(trim < 60, 'loose trim that was not folded: ' + trim);
+  });
+  test('people: each is one shape that follows its own parts, whatever they wear, and it is freed after they go', () => {
+    const { GH: G, THREE: T } = town(), M = G.models, V = new T.Vector3();
+    const solid = g => { const l = []; g.traverse(o => { if (o.isMesh && !o.userData.blob && !o.userData.ghost) l.push(o); }); return l; };
+    ['player', 'mechanic', 'sales', 'restorer', 'factory', 'buyer', 'visitor', 'cashier', 'valet', 'detailer', 'foreman'].forEach(k => {
+      const g = M.person(k, 7), sk = g.userData.whole, a = sk.geometry.attributes; assert.strictEqual(solid(g).length, 1, k + ' is drawn in more than one piece');
+      assert.ok(sk.geometry.index.count / 3 < 6000, k); Object.keys(a).forEach(n => assert.strictEqual(a[n].count, a.position.count, n));
+      // raise the left leg: its points move with it, the head's stay
+      const at = b => { g.updateMatrixWorld(true); const y = []; for (let i = 0; i < a.position.count; i++) if (a.skinIndex.getX(i) === b) y.push(V.fromBufferAttribute(a.position, i).applyMatrix4(sk.skeleton.bones[b].matrixWorld).z); return Math.max(...y); };
+      const leg = at(3), head = at(2); g.userData.parts.ll.rotation.x = -1.45; assert.ok(at(3) > leg + 0.4, k + ': the leg stays down'); assert.ok(Math.abs(at(2) - head) < 1e-6);
+      ['sit', 'nap', 'phone', 'coffee', 'lean', null].forEach(p => { M.animatePerson(g, 1, 1, false); M.posePerson(g, p, 1); });   // (a cup and a phone still have a hand to hang from)
+    });
+    const a = M.person('visitor', 3), b = M.person('visitor', 3), geo = a.userData.whole.geometry; assert.strictEqual(b.userData.whole.geometry, geo, 'two alike share a shape');
+    let gone = 0; geo.addEventListener('dispose', () => gone++); M.drop(a); M.drop(a); assert.strictEqual(gone, 0, 'still worn by the other'); M.drop(b);
+    for (let i = 0; i < 60; i++) M.drop(M.person('buyer', i)); assert.strictEqual(gone, 1, 'freed once, when newer ones need the room');
+    assert.ok(/M\.drop\(q\.g\)/.test(src('js/cars.js')), 'someone who leaves the lot is freed');
   });
 
   // ---------- the arrow
@@ -1420,6 +1644,18 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
       } }));
     });
     assert.ok(n > 30000, n + ' looks'); assert.ok(close.length < n * 0.002, close.length + ' of ' + n + ' too close: ' + close.slice(0, 5).join(' | '));
+  });
+  test('town: the leaves the camera keeps out of are those of the real trees once a building has sprung up', () => {
+    const t = town(), { W } = t, c = mk(), list = () => W.leaves().map(q => q.map(x => x.toFixed(2)).join()).sort().join(' '); W.sync(c); let grew = 0;
+    for (const p of D.PADS) { const n = W.leaves().length; next(c, p.id); W.sync(c, 0.1); if (W.leaves().length > n) grew++; for (let i = 0; i < 20; i++) { W.update(0.1, c, null); W.leaves(); } }
+    const all = W.leaves().length, had = list(); W.sync(c); const u = town(); u.W.sync(c); u.W.update(0.1, c, null); assert.ok(grew > 1, grew + ' buildings with trees'); assert.strictEqual(u.W.leaves().length, all); assert.strictEqual(had, u.W.leaves().map(q => q.map(x => x.toFixed(2)).join()).sort().join(' '));
+  });
+  test('camera: never in the leaves of a tree, nor right behind them, in the street, the planters and beside the buildings', () => {
+    const t = town(), { W, L } = t, c = mk(); D.PADS.forEach(p => next(c, p.id)); W.sync(c); W.update(0.1, c, null); const all = W.leaves(); assert.ok(all.length > 60, all.length + ' trees'); let n = 0;
+    all.forEach(q => { for (let k = 0; k < 8; k++) { const yaw = k * Math.PI / 4, x = q[0] - Math.sin(yaw) * 8, z = q[2] - Math.cos(yaw) * 8; if (W.collide(x, z, L.BODY).hit) continue;
+      const r = W.camPlace(x, 1.7, z, yaw, 0.3, 8), cx = x + Math.sin(yaw) * Math.cos(r.pitch) * r.d, cy = 1.7 + Math.sin(r.pitch) * r.d, cz = z + Math.cos(yaw) * Math.cos(r.pitch) * r.d; n++;
+      all.forEach(p => { const far = Math.hypot(x - p[0], 1.7 - p[1], z - p[2]); if (far > p[3] + 2.3) assert.ok(Math.hypot(cx - p[0], cy - p[1], cz - p[2]) >= p[3] - 0.02, [x, z, k, p, r.d].join(' ')); }); } });
+    assert.ok(n > 200, n + ' looks');
   });
   test('low walls: a jump takes you over the fence and the hedges, and over nothing else', () => {
     const { W, L } = T0, low = W.solids().boxes.filter(b => b.low); assert.strictEqual(low.length, 4); low.forEach(b => { assert.ok(b.h <= 0.9); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; assert.ok(W.collide(x, z, L.BODY).hit && !W.collide(x, z, L.BODY, null, true).hit); });
@@ -1476,12 +1712,59 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const c = mk(); buildAll(c); c.S.rep = 1e9; for (let i = 0; i < 4000; i++) { c.clock.t += 500; c.step(0.5); c.S.cust.forEach(x => assert.ok(!D.CARS.find(y => y.id === x.model).late, x.model)); }
     const src = require('fs').readFileSync(__dirname + '/js/models.js', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8'); FOR.filter(x => x.late).forEach(x => { assert.ok(new RegExp('\\b' + x.body + ': \\{ L: ').test(src), x.body); assert.ok(es.includes("'" + x.cat + "':"), x.cat); });
   });
+  test('cars: customers bring a mix of cars at every level, half of them the best your name brings in, in no more shapes than before', () => {
+    let seed = 11; const rnd = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; }, tier = id => D.CARS.find(x => x.id === id).tier;
+    for (let l = 1; l <= 10; l++) {
+      const c = makeCore(null, { random: rnd }), kinds = {}, looks = {}, top = Math.max(1, Math.floor(l / 2)), most = Math.max(1, Math.ceil(l / 1.5)); let best = 0; const N = 1500; c.S.rep = D.REP_LEVELS[l - 1];
+      for (let i = 0; i < N; i++) { c.S.cust.length = 0; c.S.arriveT = 0; c.S.rep = D.REP_LEVELS[l - 1]; c.step(0.01); const x = c.S.cust[0]; kinds[x.model] = 1; looks[x.model + x.col] = 1; assert.ok(tier(x.model) <= most, x.model + ' at level ' + l); if (tier(x.model) >= top) best++; }
+      assert.ok(Object.keys(kinds).length >= [3, 6, 6, 9, 12, 12, 13, 14, 14, 15][l - 1], l + ': ' + Object.keys(kinds)); assert.ok(best / N > 0.5, l + ': ' + best); assert.ok(Object.keys(looks).length <= 60, l + ': ' + Object.keys(looks).length);
+    }
+  });
   test('old saves: a company from before the collection keeps the prices of its last buildings until it founds; nothing it owns is lost', () => {
     const old = { v: VERSION, bal: 2, cash: 5e13, life: 3e14, cycle: 1e14, rep: 1e6, fpAll: 300, cycleN: 3, built: { hypershow: 1, tower: 1, estate: 1, marina: 1, valley: 1, studio: 1 }, cars: [{ uid: 11, id: 'kettle' }, { uid: 12, id: 'apex' }, { uid: 13, id: 'vortexa' }], stock: [{ uid: 14, id: 'apex' }] };
     const c = mk(JSON.parse(JSON.stringify(old))); assert.strictEqual(c.padCost('plant'), 200e12); assert.strictEqual(c.S.cars.length, 3); assert.strictEqual(c.S.stock.length, 1); assert.ok(c.trade('apex') && c.trade('vortexa')); near(c.divisionBase('plant'), 1e15 / 200000, 1e-9, 'and it pays what it paid');
     const d = mk(JSON.parse(JSON.stringify(c.S))); assert.strictEqual(d.S.bal, D.BAL); assert.strictEqual(d.padCost('plant'), 200e12, 'after saving too'); d.S.life = 1e18; assert.ok(d.prestige().ok); assert.strictEqual(d.padCost('plant'), 2e15); assert.strictEqual(d.padCost('marina'), Math.round(900e9 * D.PLANS), 'the plans of a building you had'); assert.strictEqual(mk().padCost('plant'), 2e15);
     const e = mk(Object.assign(JSON.parse(JSON.stringify(old)), { bal: 3 })), f = mk(JSON.parse(JSON.stringify(e.S))); [e, f].forEach(x => { assert.strictEqual(x.padCost('plant'), 1e15, 'one from before the pot keeps those'); assert.strictEqual(x.cupCost(), 5600e18); near(x.divisionBase('plant'), 1e15 / 200000, 1e-9); }); assert.strictEqual(mk(Object.assign(JSON.parse(JSON.stringify(old)), { bal: 3, midRun: 1 })).padCost('plant'), 200e12);
   });
+  // work by hand (D.HAND): the same business, once watched and once worked in, on day 2 and on day 12
+  const rich = id => { const c = mk(); buildAll(c, id); D.STAFF.forEach(s => { c.S.staff[s.id] = c.staffCap(s.id); }); c.S.auto.foreman = false; c.S.rep = 1e6; run(c, 120); return JSON.parse(JSON.stringify(c.S)); };
+  const work = (s, secs, f) => { const c = mk(JSON.parse(JSON.stringify(s))); c.mine = ''; run(c, 5); const l = c.S.life; for (let t = 0; t < secs; t += 0.1) { f && f(c); c.step(0.1); c.ev.length = 0; if (c.S.till) c.collect(); } return { c, e: c.S.life - l }; };
+  const fixing = c => { c.mine = 'bay:0'; const b = c.bayList()[0]; if (b.cust && b.cust.t > 1.3) c.work(0, 0.1); };
+  test('hand: fixing cars yourself earns 1.2 to 1.5 times what watching earns, in a small shop and in the last one, mechanics or not', () => {
+    ['staff', 'tower', 'arena'].forEach(id => { const s = rich(id), a = work(s, 300), b = work(s, 300, fixing), x = b.e / a.e; assert.ok(b.c.S.stats.serve > 0 && x > 1.2 && x < (id === 'staff' ? 2.2 : 1.5), id + ' x' + x.toFixed(2)); });
+  });
+  test('hand: the crew steps back from the bay you stand at, waits while no car is in, and comes back when you do nothing or leave', () => {
+    const s = rich('tower'), c = mk(s), mine = () => c.S.cust.find(x => x.st === 'bay' && x.bay === 0); c.mine = 'bay:0'; let quick = 0; for (let t = 0; t < 7; t += 0.1) { c.step(0.1); quick += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; }
+    assert.ok(quick <= 1 && mine(), 'left to you: ' + quick); let n = 0; for (let t = 0; t < 90; t += 0.1) { c.step(0.1); n += c.ev.filter(e => e.t === 'jobdone' && e.bay === 0).length; c.ev.length = 0; } assert.ok(n > 2, 'and back after a while: ' + n);
+  });
+  test('hand: a whole car takes a quarter of a minute with any tools, pays its prize at once, and the next prize has to grow back, away too', () => {
+    const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.cash = 1e30; c.S.up.gear = 200; c.mine = 'resto'; const one = () => { const w = c.wrecks().filter(w => c.trade(w.id)).pop(); assert.ok(c.buyWreck(w.id, true).ok); let t = 0; while (!c.restoreReady() && t < 200) { c.restoreWork(0.1); c.step(0.1); t += 0.1; } c.ev.length = 0; assert.ok(!c.S.resto.help); const r = c.handRate(); c.finishRestore(false); const e = c.ev.find(e => e.t === 'restored'); return [t, e.amt / r]; };
+    const a = one(), b = one(); assert.ok(a[0] > 13 && a[0] < 25, a[0] + ' s'); assert.ok(near(a[1], D.HAND.wholeMax, 5) || Math.abs(a[1] - D.HAND.wholeMax) < 5, 'three minutes of income: ' + a[1]); assert.ok(b[1] < 12, 'not twice: ' + b[1]); assert.ok(b[1] > 0.3 * b[0], 'but the work itself is paid: ' + b[1]);
+    c.S.handW = 0; c.touch(); const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t + 4 * 3600e3); d.welcomeBack(); assert.ok(d.S.handW > D.HAND.wholeMax * 0.95, 'grown back: ' + d.S.handW);
+  });
+  test("today's restoring jobs are half a minute to a minute of work, going for the next wreck included", () => {
+    for (const step of ['hypershow', 'tower', 'arena']) for (const id of ['steps', 'wreck']) { const c = mk(rich(step)); c.S.cash = 1e30; c.S.up.gear = 200; const j = require('./js/jobs.js').LIST.find(x => x.id === id), a = j.a ? j.a(c, 3) : 0, n = j.n(c, a); c.S.auto.resto = false; c.S.resto = null; c.mine = 'resto'; let t = 0, left = n;
+      while (left > 0 && t < 600) { if (!c.S.resto) { t += 4; assert.ok(c.buyWreck(a || c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok); } const s = c.S.resto.stage; c.restoreWork(0.1); c.step(0.1); t += 0.1; if (id === 'steps') left -= c.S.resto.stage - s; if (c.restoreReady()) { c.finishRestore(false); if (id === 'wreck') left--; } }
+      assert.ok(t >= 25 && t <= 75, step + ', ' + id + ' x' + n + ': ' + t.toFixed(0) + ' s'); }
+  });
+  test('hand: holding Use at a wreck whose parts you cannot pay is no work, and is not paid', () => {
+    const pay = idle => { const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.handW = 0; c.S.cash = 1e30; c.mine = 'resto'; assert.ok(c.buyWreck(c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok);
+      if (idle) { c.S.cash = c.S.till = 0; c.hold = true; for (let i = 0; i < 600; i++) { c.S.cash = 0; c.restoreWork(0.1); c.step(0.1); } assert.strictEqual(c.S.resto.stage + c.S.resto.work, 0); c.S.cash = 1e30; }
+      while (!c.restoreReady()) { c.restoreWork(0.1); c.step(0.1); } c.S.handW = 0; c.ev.length = 0; const r = c.handRate(); c.finishRestore(false); return c.ev.find(e => e.t === 'restored').amt / r; };
+    const a = pay(false), b = pay(true); assert.ok(a > 4 && Math.abs(a - b) < 1.5, a + ' and ' + b + ' s of income');
+  });
+  test('hand: a car you are restoring stays yours over a reload, also one the crew brought in', () => {
+    const sec = (c, n) => { for (let i = 0; i < n * 10; i++) c.step(0.1); };
+    for (const byMe of [true, false]) { const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.cash = 1e30; const w = c.wrecks().filter(w => c.trade(w.id)).pop(); assert.ok(c.buyWreck(w.id, byMe).ok); c.mine = 'resto'; for (let i = 0; i < 50; i++) { c.restoreWork(0.1); c.step(0.1); } assert.ok(!c.S.resto.help);
+      if (!byMe) { c.mine = ''; sec(c, 20); assert.ok(!c.S.resto.help, 'the crew leaves a car alone that you began'); }
+      c.touch(); const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t + 5000); d.welcomeBack(); d.mine = ''; sec(d, 15); assert.ok(d.S.resto && !d.S.resto.help, 'still yours after a reload'); sec(d, 60); assert.ok(!d.S.resto || d.S.resto.help, 'and theirs if you never come'); }
+  });
+  test('cup: its name follows a change of language', () => { const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(/'backroom:lang', function \(\) \{[^}]{0,80}PAD\.cup\.name = cupName\(S\.cups \+ 1\)/.test(g)); });
+  test('hand: a contract pays more for your own part of it, nothing more for the crew\'s, and says how much', () => {
+    const done = f => { const c = mk(rich('tower')); c.S.contracts = { offer: [], active: [{ id: 'serve5', n: 0, g: 40 }], done: {} }; let e; for (let t = 0; t < 900 && !e; t += 0.1) { f && f(c); c.step(0.1); e = c.ev.find(e => e.t === 'contract'); c.ev.length = 0; } return e.cash / c.handRate(); };
+    const crew = done(), me = done(fixing), k = D.HAND.con[0] + D.HAND.con[1] * 2; assert.ok(me - crew > k * 0.8 && me - crew < k * 1.2, crew.toFixed(1) + ' and ' + me.toFixed(1) + ' s of income');
+  });
+  test('hand: it stays out of the averages it is sized by, so it cannot grow by itself', () => { const s = rich('arena'), a = work(s, 60), b = work(s, 600, fixing); assert.ok(b.c.handRate() < a.c.handRate() * 1.1, b.c.handRate() / a.c.handRate()); });
   test('contracts: a customer contract asks for its minutes of work from a busy shop, and keeps the number it was taken at', () => {
     const c = mk(), K = id => D.CONTRACTS.find(x => x.id === id); assert.strictEqual(c.contractGoal(K('serve5')), 5); buildAll(c, 'hypershow'); D.STAFF.forEach(r => { c.S.staff[r.id] = c.staffCap(r.id); }); c.S.up.gear = 60; run(c, 60);
     const g = c.contractGoal(K('serve5')); assert.ok(g > 50, 'asks for ' + g); c.S.contracts.offer = ['serve5']; c.S.contracts.active = []; c.acceptContract('serve5'); assert.strictEqual(c.S.contracts.active[0].g, g); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(c.S))).contracts.active[0].g, g);
@@ -1492,10 +1775,43 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   test('founding: worth it from x2, and it says how many minutes of play it takes to earn as much again', () => {
     const c = mk(); c.S.life = 1e6 * 1.0001; let f = c.foundInfo(); assert.ok(f.ok && !f.worth); c.S.life = 32e11; f = c.foundInfo(); assert.ok(f.worth && f.gain >= D.WORTH); assert.strictEqual(f.mins, D.BACK[0]); c.prestige(); c.S.cycleN = 40; assert.strictEqual(c.foundInfo().mins, D.BACK[D.BACK.length - 1]);
   });
+  test('ready in: one big sale does not halve the time, and it does not jump back a minute later', () => {
+    const c = mk(); buildAll(c, 'hypershow'); run(c, 900); const cost = c.S.cash + c.S.till + c.income() * 3000, a = []; for (let i = 0; i < 40; i++) { a.push(c.timeTo(cost)); run(c, 5); }
+    let up = 0; for (let i = 1; i < a.length; i++) up = Math.max(up, a[i] / a[i - 1]); assert.ok(up < 1.06, 'up by x' + up.toFixed(2) + ' in five seconds');
+  });
+  test('Spanish: one question mark at each end, the reset is not a second "Volver", and a point is never a thousand', () => {
+    const es = src('es.js'), g = src('js/game.js'); assert.ok(!/'\{p\}\?'/.test(es + g)); assert.ok(/'Reset': 'Reiniciar'/.test(es)); assert.ok(!/\d\.000/.test(es));
+  });
   test('the time a building is ready in counts what lies in the register', () => {
     const c = mk(); buildAll(c, 'hypershow'); c.S.staff.cashier = 0; run(c, 60); c.S.cash = 0; const t = c.timeTo(1e9); c.S.till += 5e8; assert.ok(c.timeTo(1e9) < t); c.S.till = 1e9; assert.strictEqual(c.timeTo(1e9), 0);
   });
 }
+
+test('on a computer the four buttons at the top stay on one line, and so does the first goal', () => {
+  const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8');
+  assert.ok(/max-width:1180px\) and \(min-height:501px\)\{\.mb\.adb \.left\{display:none\}\}/.test(h) && /max-width:1399px\) and \(min-height:501px\)\{html\[lang=es\] \.mb\.adb \.left\{display:none\}\}/.test(h) && /max-width:1199px\) and \(min-height:501px\)\{html\[lang=es\] \.mb:not\(\.adb\):not\(\.gem\) svg\{display:none\}\}/.test(h));
+  const g = D.OBJECTIVES.find(o => o.id === 'serve1'), said = es.split("'" + g.text + "': '")[1].split("'")[0];
+  assert.ok(g.text.length <= 28 && said.length <= 28, 'the goal, its $10 and the arrow share 460 px: ' + g.text + ' / ' + said);
+});
+
+test('sideways means wider than high; the smallest phones get one line of tabs and a whole title card', () => {
+  const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+  // a small phone held upright leaves a page 460 px high: it must not get the sideways goal box
+  h.split('@media ').forEach(b => { if (/^\(max-height:500px\)( and \(max-width:\d+px\))?\{/.test(b)) assert.ok(!/#hObj\{|#tStick\{|#found\{|#brTop\{/.test(b), b.slice(0, 200)); });
+  assert.ok(/@media \(orientation:landscape\) and \(max-height:300px\)\{\s*#panel:not\(\.look\) #tabs\{flex-wrap:nowrap/.test(h));
+  assert.ok(/#title \.hero\{[^}]*overflow:hidden;flex:none/.test(h), 'a card taller than the screen scrolls: it must not squeeze the words out of its banner');
+  assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
+});
+
+test('every little picture in the texts is one of the drawn set; money at one place adds up while the last of it is still low', () => {
+  const fs = require('fs'), T = require('../tycoon-icons.js'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/barnview.js', 'js/jobs.js', 'js/race.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = [...new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)))];
+  assert.ok(used.length > 10, used.length + ' found'); assert.deepStrictEqual(used.filter(e => !T.has(e)), []);
+  const m = g.match(/\n  function pay\(amt[\s\S]*?\n  \}\n/)[0], floats = [];
+  const pay = new Function('floats', 'money', 'pic', 'esc', 'floatText', m + 'return pay;')(floats, n => '$' + n, x => x, x => x, (tx, x, y, z) => floats.push({ el: { innerHTML: tx }, x, z, t: 0 }));
+  pay(5, 1, 2, 3, true); floats[0].t = 0.5; pay(7, 1, 2, 3, true); pay(1, 9, 2, 3, true); assert.strictEqual(floats.length, 2); assert.strictEqual(floats[0].el.innerHTML, '+$12'); assert.ok(floats[0].t < 0.2);
+  floats[0].t = 0.9; pay(3, 1, 2, 3, true); assert.strictEqual(floats.length, 3); assert.strictEqual(floats[2].el.innerHTML, '+$3', 'the first has risen: a new one');
+});
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

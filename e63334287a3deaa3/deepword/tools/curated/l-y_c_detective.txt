@@ -41,3 +41,28 @@ Professor Layton
 Ace Ventura
 Conan Edogawa
 Cam Jansen
+
+[add]
+Jack Frost|di frost|frost
+Luther
+Taggart
+Bergerac
+Lynley
+Dalziel and Pascoe
+Quincy
+Cracker
+Famous Five
+Secret Seven
+Danger Mouse
+Jackson Brodie
+George Smiley
+The Thursday Murder Club
+Elizabeth Best
+Sherlock Holmes|sherlock
+Inspector Morse|morse
+DCI Vera Stanhope|vera stanhope
+Tom Barnaby|barnaby|dci barnaby
+John Rebus|rebus
+Inspector Lewis|lewis
+Kurt Wallander|wallander
+Basil of Baker Street|basil the great mouse detective

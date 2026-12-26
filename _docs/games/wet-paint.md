@@ -183,11 +183,30 @@ real ones in the public domain (`CREDITS.md`).
     best times, 0 for not won], guard: [4], thiefAt, guardAt, guardRounds, favours }`); whoever had a best time from
     before starts with two levels open.
 
-    **After the thief's last level** each round of it comes with a collector's wish (`WISHES` in `js/heist.js`:
-    every copy 90% or better, no fake noticed, never run, nobody chases you, out in 4 minutes); there is nothing to
-    win but the count (`favours`, optional). It stores in localStorage `wetpaint:best` (seconds, all three pictures
-    as the thief), `wetpaint:best-guard` (seconds, quickest case), `wetpaint:side` (`thief` or `guard`) and
-    `wetpaint:levels`, and nothing else.
+    **After the last level** of either side each round of it comes with a wish: a collector's for the thief (`WISHES`
+    in `js/heist.js`: every copy 90% or better, no fake noticed, never run, nobody chases you, out in 4 minutes), the
+    director's for the guard (`ORDERS`: nobody arrested by mistake, both caught within 3 minutes, no picture gets
+    out). There is nothing to win but the count. A guard's level also counts as won, without a time (`kept`), when the
+    museum shuts with nothing stolen and one of the two thieves in the cell; the director's wish is judged then too.
+
+    **The round of the day** (`js/daily.js`, `WP.daily`, the button beside the levels, open once level 1 of
+    that side is won) is one of levels 2 to 4, one twist, three paintings and a wish, the same for everybody on that day
+    and for both sides, by the player's own clock. It never touches the levels' best times. Changing `LEVELS`,
+    `WISHES`, `ORDERS`, the twists or the paintings changes what each day holds. `tests/daily.js` checks it.
+
+    **The count under the name** (“12 of 28”) is the levels and the twists won with on both sides, and the wishes
+    granted.
+
+    **Running on the thief's first level** is not minded in the first two rounds (`CALM`, `thiefRounds`); after that a
+    guard in the same room comes to look.
+
+    It stores in localStorage `wetpaint:best` (seconds, all three pictures as the thief), `wetpaint:best-guard`
+    (seconds, quickest case), `wetpaint:side` (`thief` or `guard`), `wetpaint:levels` (also optional there: `favours`,
+    wishes granted; `kept`; `thiefRounds`; `did`, `{ t, g, w }`: ids of the twists won with as thief and as guard, and
+    of the wishes granted) and `wetpaint:daily` (`{ 'yyyy-mm-dd': { thief: seconds, guard: seconds } }`, the last 400
+    days, 0 for a win without a time), and nothing else. An older save without the optional fields loads as it was,
+    with those at nothing. `keep()` adds to what is stored and never takes away (best time of each level, every id and
+    count), so a round begun in one tab can't wipe what was won in another.
   - `js/twists.js` (`WP.twist`) **is the twist of the round:** one of six, picked at random and never the same twice
     running, told to both sides in one line on the start card and again as the round starts. A tour group fills a
     room that holds one of the three paintings (never the Jewel Room or the Reading Room, which have too few places
@@ -218,7 +237,14 @@ real ones in the public domain (`CREDITS.md`).
     painting, Undo is only named while it can still help, and any click of the mouse ends touch mode on a laptop
     with a touch screen; whoever stands where the player wants to walk steps aside (`aside()` in `js/crowd.js`), and
     just out of the cell a guard in the way walks on while the top line says “They let you go”, and the camera
-    beside a doorway stays under the wall over it (`low()` in `js/museum.js`). `tests/taps.js` opens and shuts
+    beside a doorway stays under the wall over it (`low()` in `js/museum.js`).
+    At closing time with nothing stolen the guard's card says that the three are safe (and that the thief got away,
+    or that one of the two is in the cell). An older call to a room ends as soon as a clue names another
+    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`): one of them takes
+    a quick step (`glides`), whoever is caught turns round to the guard (`ctl.face` in `js/crowd.js`), and the guard
+    puts a hand out to their collar (`ANIM.arrest` in `js/figure.js`). For the game, and online, a guard's arrest is
+    still called `reach`; only what is drawn is `arrest`. Held sideways,
+    a phone shows the whole plan on the map page (`drawMap()`). `tests/taps.js` opens and shuts
     everything on a phone (friends, locker, map, paintings page, Change character) with real taps only. It also taps
     through every button of those pages (the Locker's own buttons excepted) and insists that each can be reached.
 
@@ -231,7 +257,7 @@ real ones in the public domain (`CREDITS.md`).
     level. They are ordinary people of the crowd taken off its timetable, they go through the same steps as a player
     in 4 to 5 minutes if nobody stops them, wait when you are close, and run if you catch them at it.
 
-    **A chase** (December 2026): alone, a guard runs at 3.5 m/s (`AFTER` in `js/museum.js`), a thief at 3.1 to 3.4
+    **A chase** (December 2026): alone, a guard runs at 3.85 m/s (`AFTER` in `js/museum.js`), a thief at 3.41 to 3.74
     (`run` in `LEVELS`) but quicker for a moment round a corner (`BEND`), for 16 to 24 s (`wind`); out of sight for
     1.6 s they walk on like anybody else; with a picture on their back they make for a way out if they can be there
     first. Once two clues are in, a thief you run straight at bolts too.
@@ -340,8 +366,8 @@ real ones in the public domain (`CREDITS.md`).
     chase, the drips, the result; footsteps that change with the floor, yours and those of any guard within 9 m,
     heard from the side they are on; and a quiet tune, `WP.sound.music`, that makes way for the chase and stops with
     the map); the **Sound on** button is remembered in localStorage `wetpaint:mute`.
-  - `js/museum.js` **is the page:** the player (collision radius from the body's width, `WP.PACE` walking (1.3 m/s,
-    the same as the crowd, so a player who walks looks like a visitor), 3.3 running, feet kept in step with the
+  - `js/museum.js` **is the page:** the player (collision radius from the body's width, `WP.PACE` walking (1.43 m/s,
+    the same as the crowd, so a player who walks looks like a visitor), 3.63 running, feet kept in step with the
     ground), the camera (52° from top to bottom, wider on an upright phone; 3.4 m behind, 1.7 to 5.2 with the wheel;
     `boom()` brings it closer when a wall, a ceiling or tall furniture is in the way, and when squeezed it rises to
     look over the player's head; a free-standing screen, `MAP.SCREENS`, doesn't stop it but fades out while it is
@@ -385,13 +411,15 @@ real ones in the public domain (`CREDITS.md`).
     **Thieves win** when all three are out, or when the guards have arrested three visitors. **Guards win** with one
     catch more than there are thieves. **At closing time** (8 minutes against one thief, 7 against two, down to 5
     against six or more: `SHUTS`) the thieves win if two are out, so guarding one painting all round isn't enough. A
-    side whose players have all left loses. Somebody nothing has been heard of for about 26 s counts as gone; only a
+    side whose players have all left loses. Somebody nothing has been heard of for about 26 s counts as gone (the last thief or
+    guard there is: a minute longer than that short wait, about 74 s, because the round is over for everybody without them;
+    `tests/online.js last` checks it without a network); only a
     player whose own messages the server still answers may say so (`N.steady()` in `js/net.js`), or one lost line
     would end the round for everybody, and whoever comes back (another app, a dead spot) says so and goes on
     (`look()`). A caught thief loses what they carry (that painting has to be painted again), picks the cell's lock
     in 8 s (`LOCK`), and is then somewhere else in the museum in other clothes, so nobody sits out and nobody can
     wait at the cell door. There are 40 visitors, on every screen, and no computer guards or thieves; guards run at
-    3.7 m/s, thieves at 3.3; at most every 45 s a thief who draws or paints for a while is heard of on the guards'
+    4.07 m/s, thieves at 3.63; at most every 45 s a thief who draws or paints for a while is heard of on the guards'
     radio, and visitors who saw them draw, paint or put their hands on a painting become witnesses. The guard's card
     drops a theft call after 25 s and the room a witness named after 50 s (`FRESH` in `js/heist.js`); the clothes
     stay. A hand over the head and a ring at the feet mark the person who would be arrested. Visitors never stand in
@@ -513,6 +541,9 @@ real ones in the public domain (`CREDITS.md`).
 - **Feet on the round body** are placed, not swung: a pose says where each foot is (`foot()`) and `update()` bends
   the legs to reach it, the knee included. `stride()` is the walk and the run: the length of a step follows from the
   speed, a foot on the floor moves back exactly as fast as the body goes forward, and it rolls from heel to toe.
+  The run (December 2026) has a real run's shape: how the arms swing, the elbows fold and a foot trails, whips
+  through and tips are small tables (`RUN`, read by `curve()`) measured from MotionKit's captured `runGame`, so the
+  page doesn't load that engine. They change how a run looks, never how fast anybody goes or where a foot is planted.
   Standing, the feet stay where they are on the floor (`steps()`) while the body turns, and step round one at a time
   when it has turned too far; everybody shifts their weight and now and then does something small (`FIDGET`), the
   player too, so it gives nobody away. The body leans into starts, stops and turns from how its `root` is really
@@ -553,3 +584,20 @@ real ones in the public domain (`CREDITS.md`).
   balance, solo and with friends, has been tried with scripted players only, never with real people. `WP.viewer` is
   exposed on the three character pages for tests (base body: `figs()`, `shape`, `set(key, value)`, `anim(name)`,
   `shown()`, renderer).
+
+## Phones and interruptions (24 December 2026)
+
+- **Small screens.** The rules for a low screen (520 px and less) need `orientation:landscape` too: the smallest phones
+  held upright are as low, and got the sideways layout in 320 px. Keep that when you add one.
+- **The stick** walks at any push inside its ring and runs only past 70 px (`RUNS_AT` in `js/museum.js`; the knob turns
+  yellow): before, a full push was a run, and running is what guards hear. A thumb that lands near the edge of the glass
+  has less room that way, so its push counts for more there, up to twice as much.
+- **Alone on a phone** the crowd hides you from 2.65 m instead of 2.1 m (`inCrowd()` in `js/heist.js`), because a phone
+  shows 32 visitors and not 58; online everybody has the same rule. On the first, mild level running twice brings a guard
+  to look but does not make them all wary.
+- **Leaving the page:** a round alone waits behind the map (`away()`), sound stops, and every key and thumb is let go. An
+  online round goes on. If the phone took the graphics and has not given them back after six seconds of somebody looking,
+  a card offers Reload (`#glost`).
+- The notch: `--il` and `--ir` are read by `js/museum.js` (`view.in`), so marks at the edge stay clear of it.
+- `tests/phone.js [upright|stick|notch|away|mild]` checks all of this; `PHONE=1 node tests/painters.js` plays rounds with a
+  phone's crowd.

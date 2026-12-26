@@ -263,9 +263,6 @@ doublet
 bearskin
 fascinator
 
-[deep]
-# (every hand-written answer of weight 3 to 5 is an everyday garment and is on the said list)
-
 [add]
 # One more name for an answer the list has. A kind of a garment that only differs by colour, print, cut or brand is a
 # spelling of it, so "graphic tee" scores as shirt does and "skinny jeans" as jeans does, instead of paying 90.
@@ -2905,6 +2902,7 @@ Sombrero pintao
 Sombrero calanes
 Sombrero de catite
 Sirwal
+leggings|stretchy pants
 [drop]
 # Not a piece of clothing: kinds of clothing, styles and ideas about clothes, a cloth (songket), a bomb belt, and
 # ice skates (gear).

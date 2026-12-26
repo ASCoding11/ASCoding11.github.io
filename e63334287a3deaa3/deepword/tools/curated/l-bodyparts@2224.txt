@@ -27,6 +27,11 @@ stubble
 septum
 skeleton
 sides
+shin bone
+Saliva
+Sweat
+Sciatic nerve
+shoulder muscle
 
 [gem]
 stapes

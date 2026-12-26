@@ -61,7 +61,7 @@
     for (const m of [puffMesh, decMesh, birdIM, rain, curtain, lid, boltMesh, floodMesh]) if (m) m.visible = false;
     W.flood = null; A.floodNear = 0;
   };
-  A.reset = function (seed) {
+  A.reset = function (seed, early) {
     A.clear();
     const only = HK.params.get('arena');
     if (only === 'off') return;
@@ -88,6 +88,10 @@
       if (ta + dw.warn > 700) return;
       events.push({ i: events.length, kind: 'drop', ta, ts: ta + dw.warn, te: ta + dw.warn + dw.dur, seed: (rd() * 1e9) | 0, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 });
     });
+    // and one early, a short run from somebody (chooseDrop): after the scramble everyone has walked their own way, and for a
+    // minute or more there was nobody to meet and nowhere to go. (Last in the list, and only when the host's page knows of it,
+    // so on every page the others keep their numbers.)
+    if (early && !first && only !== 'drop') { const ta = 27 + HK.rng(seed + 227)() * 6; events.push({ i: events.length, kind: 'drop', early: true, ta, ts: ta + dw.warn, te: ta + dw.warn + dw.dur, seed: (rd() * 1e9) | 0, placed: false, done: false, x: 0, y: 0, z: 0, r: 0 }); }
   };
   function place(e, x, z, r) {
     e.placed = true; e.x = x; e.z = z; e.r = r; e.y = Math.max(W.h(x, z), W.WATER_Y);
@@ -158,9 +162,20 @@
     _p3.set(x, h0, z);
     return !W.collide(_p3, 2.4, h0 - 0.5, h0 + 40) && !W.nearestTree(x, z, 5.5);
   }
+  const CLEAR = 18;
   function chooseDrop(e) {
     const M = HK.Match, zn = M.zoneAt(e.ts + 20), R = Math.max(8, zn.nr * 0.55);
     let best = null, bs = -1e9;
+    // (the early one: about fifty metres from a person, rather toward the middle, where the others are)
+    const folk = e.early ? M.chars.filter(c => c.alive && c.present && !c.isBot) : [], who = folk[Math.floor(Math.random() * folk.length)];
+    if (who) {
+      for (let k = 0; k < 60; k++) {
+        const a = Math.random() * TAU, dd = 38 + Math.random() * 24, x = who.pos.x + Math.cos(a) * dd, z = who.pos.z + Math.sin(a) * dd;
+        if (!dropOK(x, z) || Math.hypot(x - zn.nx, z - zn.nz) > zn.nr - 15 || M.chars.some(c => c.alive && c.present && Math.hypot(c.pos.x - x, c.pos.z - z) < CLEAR)) continue;      // (on nobody's head)
+        const sc = -Math.hypot(x, z) + Math.random() * 25; if (sc > bs) { bs = sc; best = { x, z }; }
+      }
+      if (best) return { x: HK.r2(best.x), z: HK.r2(best.z), r: DEF.drop.r };
+    }
     for (let k = 0; k < 48; k++) {
       const a = Math.random() * TAU, dd = Math.sqrt(Math.random()) * R, x = zn.nx + Math.cos(a) * dd, z = zn.nz + Math.sin(a) * dd;
       if (!dropOK(x, z)) continue;
@@ -1636,12 +1651,12 @@
   // a turn that stands something on ground with this slope
   function onSlope(nx, ny, nz, out) { _v1.set(nx, ny, nz).normalize(); return out.setFromUnitVectors(_Y, _v1); }
   // what is inside: one good weapon (a bow comes with plenty of arrows), and things to keep you going. The first crate of
-  // a match has a pack in it too.
+  // a match to land has a pack in it too (the early one, though it is last in the list).
   function spill(e, M) {
     const r = HK.rng(e.seed + 5), wp = ['sword', 'axe', 'spear', 'bow'][Math.floor(r() * 4)];
     const got = [[wp, 1], ['bandage', 2], ['ration', 2], ['cure', 1]];
     if (wp === 'bow') got.push(['arrows', 6], ['arrows', 6]); else if (r() < 0.5) got.push(['arrows', 6]);
-    if (events.find(o => o.kind === 'drop') === e) got.push(['backpack', 1]);
+    if (!events.some(o => o.kind === 'drop' && o.placed && o.ts < e.ts)) got.push(['backpack', 1]);
     got.forEach(([type, n], k) => {
       const a = e.yaw + (k + r() * 0.5) * TAU / got.length, sp = r.range(1.5, 2.5);
       M.dropItem({ type, n, x: e.x + Math.cos(a) * 0.22, y: e.y + CRATE_H + 0.25, z: e.z + Math.sin(a) * 0.22, v: [Math.cos(a) * sp, r.range(3.2, 4.3), Math.sin(a) * sp], w: [r.range(-7, 7), r.range(-7, 7), r.range(-7, 7)] });

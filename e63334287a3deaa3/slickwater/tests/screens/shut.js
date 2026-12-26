@@ -27,7 +27,7 @@ if (!process.env.ONE) {   // by boat, up to the line under each bridge
 await ev(async () => { await __RP__.go(662, 1660, 3.6); calm(); localStorage.removeItem('slickwater:slow'); RP.Here.said = {}; RP.settings.names = false; window.run = (sec, ms) => { let t = window._t || 1e6; for (let k = 0; k < sec * 1000 / ms; k++) RP.Hints.pace(t += ms); window._t = t; }; RP.Hints.trial = true; });
 const q = await ev(() => RP.R.qname), low = q === 'low';
 ok('a quick one is left alone', await ev(() => { run(120, 17); return !RP.Hints.slow; })); ok('a short hiccup too', await ev(() => { run(8, 60); run(20, 17); return !RP.Hints.slow; }));
-ok(low ? 'on Low there is nothing to offer' : 'a slow one is noticed', await ev(low => { if (window.AutoRes) AutoRes.off(); run(40, 60); if (RP.Hints.slow) return false; run(70, 80); return RP.Hints.slow === !low; }, low));
+ok(low ? 'on Low there is nothing to offer' : 'a slow one is noticed', await ev(low => { RP.Sharp.off(); run(40, 60); if (RP.Hints.slow) return false; run(70, 80); return RP.Hints.slow === !low; }, low));
 if (!low) {
   ok('and told', await ev(() => { for (let k = 0; k < 60; k++) { calm(); RP.Hints.rate = 3; __RP__.sim(20); if (RP.Hints.cur === 'slow') return true; } return false; })); await wait(500); log(await ev(() => document.getElementById('hint').innerText)); await shot('slow');
   ok('once', await ev(() => { let n = 0, on = true; for (let k = 0; k < 120; k++) { calm(); run(1, 80); __RP__.sim(20); const c = RP.Hints.cur === 'slow'; if (c && !on) n++; on = c; } return !n && !on; }));

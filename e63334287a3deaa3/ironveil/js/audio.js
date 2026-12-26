@@ -5,11 +5,12 @@
       (hash of the name + variant), so the buffers are the same every session.
    3. Runtime: Web Audio graph (voices -> buses -> trim -> compressor -> make-up -> soft clip -> master), a voice pool with priorities,
       3D panning with a distance lowpass, the rain bed and four music stems driven by combat intensity.
-   The recipes need no browser: MO.audio._render(name, variant, sampleRate) works in Node for testing. */
+   The recipes need no browser: MO.audio._render(name, variant, sampleRate) works in Node for testing. They are worked out in a Worker, which is this same
+   file (the end of it): about two seconds of sums that would otherwise stand between the frames of a mission's first moments. */
 (function () {
   'use strict';
   const W = typeof window !== 'undefined' ? window : globalThis;
-  const MO = W.MO = W.MO || {};
+  const MO = W.MO = W.MO || {}, HERE = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
   const PI = Math.PI, TAU = PI * 2;
   const mkRng = MO.rng || function (seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -1164,7 +1165,7 @@
   let ctx = null, sfxBus, rainGain, musicGain, master, stemGains = [], stemSrc = null, rainSrc = null;
   let lastMus = -1, paused = false, lastVol = -1, rainLevel = 0, intensity = 0, musicOn = false, dying = null;
   const voices = [], queue = [], LP = [0, 0, 0];
-  let cur = null, curTask = null, pumping = false, genMs = 0, bytes = 0;
+  let cur = null, curTask = null, pumping = false, genMs = 0, bytes = 0, hand = null, out = [], handT = 0;
   const now = () => (W.performance && performance.now ? performance.now() : Date.now());
 
   const A = MO.audio = {
@@ -1172,17 +1173,18 @@
     init: init, setVolume: setVolume, setListener: setListener, play: play, setRain: setRain, setIntensity: setIntensity, setMusic: setMusic, pause: pause,
     // for tests and tools
     _dsp: D, _recipes: defs, _order: order, _render: render, _renderGen: renderGen,
-    _drain: () => { while (step()) { /* build everything now */ } },
+    _drain: () => { home(); while (step()) { /* build everything now */ } },
     _buses: () => ctx ? { sfx: sfxBus, bed: rainGain, music: musicGain } : null,      // where each layer meets the others (the sound check meters them)
-    _stats: () => ({ built: order.reduce((s, n) => s + defs[n].bufs.length, 0), total: order.reduce((s, n) => s + defs[n].vars, 0), pending: queue.length + (cur ? 1 : 0), ms: genMs, bytes: bytes, voices: voices.length })
+    _stats: () => ({ built: order.reduce((s, n) => s + defs[n].bufs.length, 0), total: order.reduce((s, n) => s + defs[n].vars, 0), pending: queue.length + out.length + (cur ? 1 : 0), away: !!hand, ms: genMs, bytes: bytes, voices: voices.length })
   };
 
   function init() {
-    if (ctx) { if (!paused && ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { wake(); return; }
     const AC = W.AudioContext || W.webkitAudioContext;
     if (!AC) return;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { ctx = null; return; } }
     if (ctx.state === 'suspended') ctx.resume();
+    watch();
     // buses -> trim -> gentle compressor (it adds about 3 dB of its own to anything under its threshold) -> make-up -> tanh soft clip -> master volume
     const trim = ctx.createGain(); trim.gain.value = MIX_IN;
     const comp = ctx.createDynamicsCompressor();
@@ -1211,8 +1213,22 @@
     for (const t of first.concat(loops, rest, STEMS.map((n) => [n, 0]), spare)) queue.push(t);
     for (let i = 0; i < first.length; i++) { do { step(); } while (cur); }
     A.ready = true;
-    pump();
+    if (!sendOut()) pump();
   }
+  /* the rest of the sounds, one after another, in a Worker (two asked for at a time, so it never waits for the next). A browser that has none, or one that
+     gives no answer in 8 s, makes them here, between the frames, as every browser did until 25 December 2026: bites of up to 50 ms, for the first
+     three to eight seconds after Deploy. */
+  function sendOut() {
+    if (!HERE || typeof Worker === 'undefined' || !queue.length) return false;
+    try { hand = new Worker(HERE); } catch (e) { hand = null; return false; }
+    const back = (e) => { if (e && e.preventDefault) e.preventDefault(); if (hand) { home(); pump(); } }, late = () => { clearTimeout(handT); handT = setTimeout(back, 8000); };
+    const next = () => { while (out.length < 2 && queue.length) { const t = queue.shift(); out.push(t); hand.postMessage([t[0], t[1], ctx.sampleRate]); } if (!out.length) home(); else late(); };
+    hand.onerror = hand.onmessageerror = back;
+    hand.onmessage = (e) => { const d = e.data; out = out.filter((t) => t[0] !== d.name || t[1] !== d.v); genMs += d.ms; store(d.name, d.r); next(); };
+    next(); return true;
+  }
+  // the Worker is let go; whatever it had not finished goes back to the front of the queue
+  function home() { clearTimeout(handT); if (hand) { hand.onmessage = hand.onerror = null; hand.terminate(); hand = null; } while (out.length) queue.unshift(out.pop()); }
 
   // one step of the build queue. Returns false when there is nothing left
   function step() {
@@ -1293,19 +1309,22 @@
   }
 
   function play(name, o) {
-    if (!ctx || paused) return;
-    if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // your steps in snow crunch
+    if (!ctx || paused || away || (ran && ctx.state !== 'running')) return;      // (the sound is stopped: whatever happens meanwhile must not all go off together when it comes back)
+    if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = !MO.mp && o && typeof o.x === 'number' ? o : MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // steps in snow crunch (where he treads, not where you stand)
     const d = defs[name];
     if (!d || d.internal || !d.bufs.length) return;                // not built yet: say nothing
     o = o || {};
     const pos = typeof o.x === 'number';
-    let dist = 0, att = 1;
+    let dist = 0, att = 1, wall = 0;
     if (pos) {
       const dx = o.x - LP[0], dy = (o.y || 0) - LP[1], dz = (o.z || 0) - LP[2];
       dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
       att = d.ref / (d.ref + d.roll * Math.max(0, dist - d.ref));
+      /* something solid between: duller and softer, a step or a voice more than a gun, and that more than a blast. (To a hand's breadth short of it: what strikes a
+         wall sounds on its near side.) Not in Warzone, where what you hear of the others stays as it was */
+      if (!MO.mp && MO.phys && dist > 1.5 && dist < 120 && o.y < LP[1] + 12) { const f = 1 - 0.35 / dist; if (!MO.phys.los(LP[0], LP[1], LP[2], LP[0] + dx * f, Math.max(0.35, LP[1] + dy * f), LP[2] + dz * f)) wall = d.ref < 8 ? 1 : d.ref < 20 ? 2 : 3; }
     }
-    const vol = d.vol * (o.vol === undefined ? 1 : o.vol), eff = vol * att;
+    const vol = d.vol * (o.vol === undefined ? 1 : o.vol) * [1, 0.6, 0.7, 0.85][wall], eff = vol * att;
     if (eff < 0.002) return;
     if (voices.length >= MAX_VOICES && !steal(d.prio)) return;
     d.rr = (d.rr + 1) % d.bufs.length;
@@ -1322,7 +1341,7 @@
       if (pan.positionX) { pan.positionX.value = o.x; pan.positionY.value = o.y || 0; pan.positionZ.value = o.z || 0; } else pan.setPosition(o.x, o.y || 0, o.z || 0);
       // air and distance take the top off: a far rifle keeps its thump and tail and loses its crack
       lp.type = 'lowpass'; lp.Q.value = 0.5;
-      lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)), 320, 18000);
+      lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)) * (wall ? 0.35 : 1), 320, wall ? [0, 1300, 1900, 2800][wall] : 18000);
       src.connect(lp); lp.connect(gain); gain.connect(pan); pan.connect(sfxBus);
     } else { src.connect(gain); gain.connect(sfxBus); }
     src.onended = () => endVoice(v);
@@ -1414,11 +1433,31 @@
     }
   }
 
-  function pause(on) {
-    paused = !!on;
-    if (!ctx) return;
-    if (paused) { if (ctx.state === 'running') ctx.suspend(); } else if (ctx.state !== 'running') ctx.resume();
+  /* Stopping and coming back. Two reasons for silence: the game is paused, or its page is out of sight (another app, another
+     tab, the phone locked), whatever screen the game is on. A phone also stops the sound by itself (a call, an alarm, another
+     app's sound: iPhones call that state 'interrupted'), does not always start it again, and may only allow it at a touch. So it
+     is asked for again when the state changes, when the page comes back, and at every touch, click or key until it runs. */
+  let away = false, ran = false, asked = 0;
+  function pause(on) { paused = !!on; if (paused) hush(); else wake(); }
+  function leave(on) { away = !!on; if (away) hush(); else wake(); }
+  function hush() { if (ctx && ctx.state === 'running') quiet(ctx.suspend()); }
+  const quiet = (p) => { if (p && p.catch) p.catch(() => {}); return p; };      // (a phone that says no is asked again at the next touch)
+  function wake() { if (ctx && !paused && !away && ctx.state !== 'running') quiet(ctx.resume()); }
+  /* some iPhones come back saying 'running' with the sound's clock stopped: then off and on again */
+  function check() { clearTimeout(asked); if (!ctx || paused || away) return; const t = ctx.currentTime;
+    asked = setTimeout(() => { if (ctx.state === 'running' && ctx.currentTime === t && !paused && !away) quiet(ctx.suspend()).then(wake, wake); }, 500); }
+  function watch() {
+    if (ctx.startRendering) return;      // (the sound check: play.js --sound renders to a file, stopping as it goes)
+    ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { ran = true; if (paused || away) hush(); } else wake(); });
+    if (ctx.state === 'running') ran = true;
+    const back = () => { leave(document.hidden); check(); };
+    document.addEventListener('visibilitychange', back); W.addEventListener('pageshow', back); W.addEventListener('focus', () => { if (!document.hidden) back(); });
+    for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) W.addEventListener(e, wake, true);      // (a touch counts as leave to play sound only once the finger is lifted, a mouse when it goes down)
+    leave(document.hidden);
   }
 
   if (MO.on) MO.on('thunder', () => play('thunder', { delay: 1 + Math.random() * 2 }));
+
+  // this file as a Worker (sendOut above): one sound for each message, handed over without a copy
+  if (typeof document === 'undefined' && typeof importScripts === 'function') W.onmessage = (e) => { const t0 = now(), r = render(e.data[0], e.data[1], e.data[2]); W.postMessage({ name: e.data[0], v: e.data[1], r: r, ms: now() - t0 }, r.ch.map((c) => c.buffer)); };
 })();

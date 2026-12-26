@@ -43,3 +43,10 @@ Encyclopedia Brown
 Harriet the Spy
 Ferdinand
 Despereaux Tilling
+
+[add]
+Stig|Stig of the Dump
+William Brown|Just William
+Sherlock Holmes|Sherlock
+Hercule Poirot|Poirot
+Lyra Belacqua|Lyra

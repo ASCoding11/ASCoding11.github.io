@@ -45,3 +45,33 @@ Houston Comets
 Utah Starzz
 Rosengård
 Lyon
+
+[drop]
+list of womens football clubs in turkey
+list of womens football clubs in brazil
+list of womens football clubs in south korea
+list of womens football clubs in sweden
+
+[add]
+Lionesses|england lionesses|england women
+Matildas
+USWNT
+Red Roses
+Vitality Roses|england roses|roses
+Harlequins Women
+Saracens Women
+Gloucester-Hartpury
+Melbourne Vixens|vixens
+London Pulse
+Manchester Thunder
+Loughborough Lightning
+Aston Villa Women
+Brighton Women
+Leicester City Women|leicester women
+Southern Brave
+Oval Invincibles|mi london
+Manchester City Women|man city women
+Manchester United Women|man united women|man utd women
+Liverpool Women|liverpool ladies
+Tottenham Women|spurs women
+West Ham United F.C. Women|west ham women

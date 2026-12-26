@@ -42,7 +42,7 @@
 
   function step(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   H.seen = function (f, h) {
-    var u = U.value, c = RP.R.camera.position; if (!u.w) return 1;
+    var u = U.value, c = RP.R.camera && RP.R.camera.position; if (!u.w || !c) return 1;   // (no camera: js/crowd.js is taking down how people walk. Somebody quick on New game was already in the street then, and the far crowd broke and was switched off)
     var ax = f.x * 0.4 + h.x * 0.6 - c.x, az = f.z * 0.4 + h.z * 0.6 - c.z, d = Math.hypot(ax, az), top = h.y + 0.22, me = 1 - step(0.25, 0.4, Math.hypot(f.x - u.x, f.z - u.z));
     var near = 1 - (1 - step(0.5 - 0.1 * me, 1.45 - 0.79 * me, d)) * (1 - step(0.25, 0.7, c.y - top)), wx = u.x - c.x, wz = u.z - c.z, l = Math.max(0.01, Math.hypot(wx, wz)), t = (ax * wx + az * wz) / l, off = Math.abs(ax * wz - az * wx) / l, k = Math.max(0, Math.min(1, t / l)), y = c.y + (u.y - c.y) * k;
     return Math.min(near, 1 - 0.7 * (y >= f.y - 0.3 ? step(-0.1, 0.6, t) * (1 - step(l - 1.5, l - 0.5, t)) * (1 - step(0.12, 0.98, off)) * (1 - step(0, 0.3, y - top)) : 0));

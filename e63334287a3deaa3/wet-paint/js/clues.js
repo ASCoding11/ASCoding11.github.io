@@ -113,8 +113,8 @@
       // before a swap: has there been a sign in the last ten seconds? If not, the picture's own alarm says that somebody stands too close
       warn: function (w, q) { if (job.time - warned < 10) return; warned = job.time; k.alarm(w, q); },
       known: function (t) { var f = files[t.i]; return f.look + !!holds(f.where) + !!holds(f.deed); },
-      // the file with the most clues that hold, and how many
-      best: function () { var b = null; files.forEach(function (f) { var n = f.t.caught ? 0 : f.look + !!holds(f.where) + !!holds(f.deed); if (n && (!b || n > b.n)) b = { f: f, n: n }; }); return b; },
+      // the file with the most clues that hold (of two alike, the one with the newest), and how many
+      best: function () { var b = null; files.forEach(function (f) { var n = f.t.caught ? 0 : f.look + !!holds(f.where) + !!holds(f.deed); if (n && (!b || n > b.n || (n === b.n && f.news > b.f.news))) b = { f: f, n: n }; }); return b; },
       free: function () { crowd.rule = null; crowd.people.forEach(function (p) { p.saw = p.shy = null; p.peek = 0; p.peeked = undefined; }); }
     };
   };

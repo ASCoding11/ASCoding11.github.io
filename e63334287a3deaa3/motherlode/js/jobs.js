@@ -18,8 +18,8 @@
  * THE PRIZES are shorter boosts and more Stars than in the other games. This economy grows so fast that ten minutes of x2 three
  * times a day opened new mines about a third sooner over the first two weeks (scripted players, ten seeds), and two minutes a
  * quarter; with one minute each it was about a tenth. They are three minutes now, the same as the x2 for watching an ad: work must not
- * pay less than an ad. With Prism Deep's new prices (data.js D.FULL) every mine is built in 9.7 to 11 days with all three
- * jobs a day and 9.7 to 11.3 without (scripted players, three seeds). The Stars, even at three times the share, move nothing one can measure.
+ * pay less than an ad. With Prism Deep's new prices (data.js D.FULL) every mine is built in about 9 to 11 days with all three
+ * jobs a day and without (scripted players, three seeds). The Stars, even at three times the share, move nothing one can measure.
  */
 (function (root) {
   'use strict';
@@ -106,6 +106,7 @@
       for (var i = 0; i < n; i++) if (!(full && j.s && j.s[S.cur + '.shaft.' + i] >= per)) a.push(i);
       if (!a.length) for (i = 0; i < n; i++) a.push(i);
       if (a.length > 1) a = a.filter(function (k) { return k !== core.lastCrystal; });
+      var gold = core.vein && core.vein.now; if (gold && gold.m === S.cur && a.length > 1) a = a.filter(function (k) { return k !== gold.i; });   // not on top of a gold vein
       core.crystal = { m: S.cur, i: a[Daily.hash(++id, S.jobs.d) % a.length], hp: HP, max: HP, id: id };
       core.lastCrystal = core.crystal.i;
     }

@@ -27,6 +27,7 @@ window.BackRoomLang && BackRoomLang.add({
   'New York City': 'Nueva York', 'Science': 'Ciencia', 'Movies & TV': 'Cine y TV', 'Space': 'Espacio', 'Sports & Games': 'Deportes y juegos', 'Tech & Inventions': 'Tecnología e inventos',
   'Basketball': 'Básquetbol', 'Thanksgiving': 'Acción de Gracias', 'United States': 'Estados Unidos', 'Words & Language': 'Palabras e idioma',
   // solo
+  'Paused': 'En pausa', 'The clock has stopped. The question stays covered until you carry on.': 'El reloj está detenido. La pregunta queda tapada hasta que sigas.', 'P to pause.': 'P para pausar.',
   '‹ Quit': '‹ Salir', 'Daily': 'Diario', 'Question {a} of {b}': 'Pregunta {a} de {b}', '{n} right': '{n} correctas', '🔥 {n} in a row': '🔥 {n} seguidas', '{n} in a row': '{n} seguidas',
   '{n} in a row.': '{n} seguidas.', '+{n} streak bonus': '+{n} por racha', 'Right!': '¡Correcto!', "Time's up.": 'Se acabó el tiempo.', 'Not quite.': 'No es esa.', 'The answer is {a}.': 'La respuesta es {a}.',
   'The fact': 'El dato', 'Next ›': 'Siguiente ›', 'See results ›': 'Ver resultados ›', 'Keys: 1–4 or A–D to answer, Enter for the next question.': 'Teclas: 1–4 o A–D para responder, Enter para la siguiente pregunta.',

@@ -21,7 +21,7 @@
   // the bays towards 13th Street: three tubes across each, out to where the cables go down beside the wall
   var BAYS = [2371, 2384, 2408, 2420, 2441, 2453, 2478, 2490]; BAYS.forEach(function (x, j) { LOW.push([x - 4, 2517.6, x + 4, 2517.6, 11.4]); if (j % 3) HIGH.push([x - 4, 2530.4, x + 4, 2530.4, 10.6, 0]); });
   var SPUR = [2487, 2511.5, 2527]; SPUR.forEach(function (z) { HIGH.push([2331, z - 4, 2331, z + 4, 11.2, 0], [2532, z - 4, 2532, z + 4, 11.2, 0]); });
-  L.add('switchyard', { local: true, x: CX, z: CZ, near: 130, high: 24, shell: function (k) {
+  L.add('switchyard', { local: true, x: CX, z: CZ, near: 130, high: 24, cut: [[2445.7, 2514.2, 3]], shell: function (k) {   // (cut: the same block in the city's own tile. It stood in the yard again, its walls through the deck, once the Villages' list no longer had it)
     var x, z, w = W, u = { plain: true };
     [[(w[0] + w[2]) / 2, w[1], w[2] - w[0], 0.4], [(w[0] + w[2]) / 2, w[3], w[2] - w[0], 0.4], [w[0], (w[1] + w[3]) / 2, 0.4, w[3] - w[1]], [w[2], (w[1] + w[3]) / 2, 0.4, w[3] - w[1]]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 0, 4.4, 'swWall', u); k.box(b[0], b[1], b[2] + 0.24, b[3] + 0.24, 4.4, 4.62, 'swConc', u); k.solid(b[0], b[1], b[2] / 2 + 0.05, b[3] / 2 + 0.05, 0, 4.62); });
     for (x = w[0]; x < w[2] + 1; x += (w[2] - w[0]) / 26) [w[1], w[3]].forEach(function (q) { k.box(x, q, 0.75, 0.66, 0, 4.7, 'swWall', u); }); for (z = w[1] + 7.9; z < w[3] - 2; z += 7.9) [w[0], w[2]].forEach(function (q) { k.box(q, z, 0.66, 0.75, 0, 4.7, 'swWall', u); });

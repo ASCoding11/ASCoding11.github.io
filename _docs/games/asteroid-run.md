@@ -53,7 +53,8 @@ six-sided, eight-sided, narrow square, wide eight-sided, a thin six-sided pipe, 
 grouped into ten zones on the main path, each teaching one idea (holes, walls, crumbling tiles, a mixed Junction,
 narrow tunnels, conveyors, speed strips, ramps, the dark, and the Core finale), with a fork in most zones (either
 level opens what's next) and three harder side tunnels (Frostbelt: ice, Comet Tail, Deep Hush), each of which frees
-a runner. The map is a big scrolling picture (drawn top to bottom on a tall phone); levels are named by zone and
+a runner. The map is a big scrolling picture (drawn top to bottom on a tall phone, where each
+zone's name is centred on the path just before its first level, so names never sit on each other or on a level); levels are named by zone and
 place (`2-3`) or side tunnel letter (`F2`). The first time a zone is played, Dispatch (the radio voice of the little
 story: the quake put the asteroid's lights out and you carry the last spark home) says a line or two (`say`), and
 the map can show it again. Falling 2.2 m below the wall (`DEATH_H`) is a fall into space: the camera coasts on over
@@ -89,7 +90,11 @@ for the runner it had picked), `asteroid-run:set` (sound, graphics, touch layout
 `max('crystals', crystals collected in total)`, `max('distance', metres)` and `max('dist-<runner>', metres)` at the
 end of an Endless run, `add('runs', 1)` for each level cleared and each Endless run. Touch: arrow buttons bottom
 left and a jump button bottom right (hold it for a bigger jump), Spool's bridge button above it, or (Settings,
-Touch: Screen halves) hold either half of the screen to sidestep.
+Touch: Screen halves) hold either half of the screen to sidestep. The two arrows are one pad: a thumb
+can slide from one to the other, and one that lands a little beside them counts. Controllers go through
+[controls.js](../site/controls.md) (`PAD`): stick or D-pad to sidestep, A or a trigger to jump, X for the bridge, Y to
+restart. Leaving the page pauses; leaving while the runner is falling pauses the next try (`G.wantPause`). Its test is
+`_tests/controls/asteroid-run.mjs`.
 
 **Wardrobe** (hidden: captains only for now): aliens to run as, run trails and tunnel colours, all drawn in code by
 `wardrobe.js` beside the page, which the page fetches (with `../cosmetics.js`, for the names:
@@ -120,6 +125,8 @@ through `TX()` (not `T`, which is the tile list here), the runner panel and map 
 and there is an EN | ES switch next to Controls. Wardrobe item names come from `../cosmetics.js` and stay English.
 
 **The crystal shop is closed for now** (`SHOP_OPEN = false` next to `wallet`, the owner's call): runners and trails
-can't be bought with crystals (no "Unlock now" button; trails say "Coming soon"), runners still unlock free by
-playing, what a save owns stays owned, crystals still add up, and the 15-crystal carry-on inside a run is unchanged;
-set it to `true` to open buying again.
+can't be bought with crystals (no "Unlock now" button), runners still unlock free by playing,
+what a save owns stays owned, crystals still add up, and the 15-crystal carry-on inside a run is unchanged; set it to `true` to open buying again. Until then `shopShown()` hides what the shop will sell from everyone but the
+owners (`captains.js`): trails a save doesn't own, the Trail heading when none is owned, and the help line about buying.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, the full-screen flash is off and speed strips don't widen the view (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

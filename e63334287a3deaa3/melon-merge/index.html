@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/melon-merge/es.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open Styles while they are not public (see README) -->
@@ -9,6 +10,7 @@
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melon Merge</title>
+<meta name="description" content="Melon Merge: Drop fruit into the jar and join matching ones, from cherry up to watermelon, before it overflows. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/melon-merge/">
 <meta name="referrer" content="no-referrer">
@@ -58,7 +60,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .ib:disabled{opacity:.4;cursor:default}
 @media (max-width:430px){.brand{display:none}}
 
-#hint{position:absolute;transform:translate(-50%,-50%);font:700 15px var(--f-u);color:var(--ink);background:rgba(20,14,38,.78);border:1px solid var(--line);border-radius:999px;padding:7px 15px;white-space:nowrap;pointer-events:none;transition:opacity .5s;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#hint{position:absolute;transform:translate(-50%,-50%);font:700 15px var(--f-u);color:var(--ink);background:rgba(20,14,38,.78);border:1px solid var(--line);border-radius:18px;padding:7px 15px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s;width:max-content;max-width:92vw}   /* on a narrow phone it takes two lines: it is how a new player learns to drop */
 #hint.fade{opacity:0}
 #banner{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92vw,440px)}
 #banner b{display:block;font:700 clamp(30px,6vw,52px)/1 var(--f-d);color:var(--gold);text-shadow:0 3px 0 #a3501b,0 0 26px rgba(255,209,102,.55);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -93,7 +95,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .escore small{display:block;font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .escore b{display:block;font:700 clamp(40px,9vw,56px)/1.05 var(--f-d);color:#ffe9c7;text-shadow:0 3px 0 #b4482d;font-variant-numeric:tabular-nums}
 .escore.best b{color:var(--gold);text-shadow:0 3px 0 #a3501b,0 0 24px rgba(255,209,102,.5)}
-@media (max-height:420px){#parade{display:none}.escore{margin-top:8px;padding:6px 14px 8px}.escore b{font-size:34px}#eArt{width:64px;height:64px}}
+@media (max-height:420px){#parade{display:none}#ovStart{align-items:flex-start;padding-top:6px}#ovStart .inner{width:min(560px,100%);margin:0 auto;padding:12px 20px}#ovStart .title{font-size:36px;margin:2px 0}#ovStart .lede{font-size:14.5px;line-height:1.35;margin:4px 0 10px}#ovStart .foot{display:none}.escore{margin-top:8px;padding:6px 14px 8px}.escore b{font-size:34px}#eArt{width:64px;height:64px}}
 .grid4 div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
 .grid4 b{display:block;font:700 24px/1.1 var(--f-d);font-variant-numeric:tabular-nums}
 .grid4 small{font:800 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
@@ -120,7 +122,7 @@ html:not(.touch) .touch-only{display:none!important}
 .kb-panel .kb-label{font-weight:700}
 .kb-panel .cta,.kb-panel .ghost{font-size:16px}
 </style>
-<script src="/e63334287a3deaa3/stats.js" data-game="melon-merge" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="melon-merge" data-board-touch="#ovPause .inner" defer></script>
 </head>
 <body>
 <div id="app">
@@ -219,6 +221,8 @@ html:not(.touch) .touch-only{display:none!important}
 <script>
 (function(){
 'use strict';
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const TEST=!!navigator.webdriver;
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
@@ -875,7 +879,7 @@ const store={
 function readBest(){const v=Number(store.get(STORE_BEST));return Number.isFinite(v)&&v>0?Math.min(Math.floor(v),1e9):0}
 const G={
   state:'ready',sim:makeSim(),rng:mulberry32((Date.now()^(Math.random()*1e9))>>>0),queue:null,
-  cur:0,nxt:0,aimX:CW/2,cool:0,acc:0,best:readBest(),newBest:false,
+  cur:0,nxt:0,aimX:CW/2,cool:0,acc:0,best:readBest(),newBest:false,sent:0,
   endT:0,popT:0,glowId:0,glowT:0,shake:0,flash:0,danger:0,hintT:0,bannerT:0,
   prevOverlay:null,keyAim:0,lastInput:'mouse',dropFlash:0,scoreShown:-1,bestShown:-1,
   clk:0,nxtSeen:0,nxtT:-9   // clk: seconds of un-paused time, for the drawing-only animations below
@@ -889,8 +893,9 @@ function clampAim(x,stage){const r=RADII[stage||1]+1;return Math.max(r,Math.min(
 
 function newGame(seed){
   if(seed!=null){G.rng=mulberry32(seed);}
+  saveBest();   // Start over ends a jar too
   G.sim.reset();
-  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;
+  G.cur=pick();G.nxt=pick();G.cool=0;G.acc=0;G.newBest=false;G.sent=0;
   G.endT=0;G.popT=0;G.glowId=0;G.glowT=0;G.shake=0;G.flash=0;G.danger=0;G.evR=0;
   clearFx();
   G.aimX=clampAim(G.aimX,G.cur);
@@ -941,11 +946,13 @@ function closeHelp(){
   else if(G.state==='over')$('ovOver').hidden=false;
   G.prevOverlay=null;
 }
-function saveBest(){if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}store.set(STORE_BEST,G.best)}
+// the best never goes down: whenever a jar ends or the page is left, and never over a better one already in this browser
+function saveBest(){const kept=readBest();if(kept>G.best)G.best=kept;if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}if(G.best>kept)store.set(STORE_BEST,G.best);
+  if(G.sim.score>G.sent){G.sent=G.sim.score;if(window.BackRoomStats){try{BackRoomStats.max('score',G.sim.score)}catch(e){}}}   // the leaderboard hears of a jar's score once: Ranked may be switched after it ends
+}
 function startGameOver(){
   setState('resolving');G.endT=0;G.popT=0;G.armed=false;G.bannerT=0;$('banner').hidden=true;hideHint();
   saveBest();sfxOver();G.shake=Math.max(G.shake,6);
-  if(window.BackRoomStats){try{BackRoomStats.max('score',G.sim.score)}catch(e){}}
 }
 function finishGameOver(){
   setState('over');
@@ -1266,7 +1273,7 @@ function drawEndArt(){
 let scoreStr='0',bestStr='0';
 function render(alpha){
   const d=L.dpr,S=L.s*d;
-  const sx=G.shake>0?(Math.random()-.5)*G.shake:0,sy=G.shake>0?(Math.random()-.5)*G.shake:0;
+  const sx=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0,sy=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle='#1b1531';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.drawImage(BG,sx*d,sy*d);
@@ -1355,7 +1362,7 @@ function render(alpha){
   ctx.globalAlpha=1;
   // front glass sheen
   ctx.fillStyle='rgba(255,255,255,.035)';ctx.beginPath();ctx.moveTo(CW*.08,0);ctx.lineTo(CW*.16,0);ctx.lineTo(CW*.05,CH);ctx.lineTo(CW*-.03,CH);ctx.fill();
-  if(G.flash>0){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
+  if(G.flash>0&&!CALM){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
 
   drawHud(t);
 }
@@ -1479,10 +1486,10 @@ function frame(now){
 function startLoop(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
 function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(G.state==='active')pauseWith('pause');if(G.sim.score>G.best)store.set(STORE_BEST,G.sim.score);stopLoop()}
+  if(document.hidden){if(G.state==='active')pauseWith('pause');saveBest();stopLoop()}
   else startLoop();
 });
-addEventListener('pagehide',()=>{if(G.sim.score>G.best)store.set(STORE_BEST,G.sim.score)});
+addEventListener('pagehide',saveBest);
 
 /* =====================================================================
    Input: pointer / finger aims, click or lift drops. Keys through ../keybinds.js.

@@ -80,3 +80,4 @@ de brazzas monkey
 # Misspellings that only pass because the Z was put in by mistake (Tasmanian devil, weasel).
 tazmanian devil
 weazel
+moose

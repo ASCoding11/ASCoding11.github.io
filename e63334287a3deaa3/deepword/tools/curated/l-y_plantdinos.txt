@@ -36,3 +36,17 @@ Ouranosaurus
 Einiosaurus
 Amargasaurus
 Euoplocephalus
+
+[drop]
+spheroolithus
+guegoolithus
+paraspheroolithus
+megaloolithus
+cairanoolithus
+dendroolithus
+
+[add]
+Diplodocus|diplo
+Stegosaurus|stego
+Triceratops|trike
+Brontosaurus|bronto

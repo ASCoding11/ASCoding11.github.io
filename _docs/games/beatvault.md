@@ -48,15 +48,23 @@ and gold discs. The **Lantern** hops 2.15 units high and lands exactly one beat 
 up to 0.1 s before landing still jumps, and up to 0.07 s after running off an edge), the **Kite** rises while held
 and sinks when let go, the **Pinwheel** flips between floor and ceiling on each press, the **Swift** climbs at 45°
 while held and dives when let go, and the **Frog** jumps higher the longer you hold (1.3 to 3.6 units). Gates across
-the whole height change the form, gravity, speed or size (small forms are about two thirds the size); bounce pads
-fire on touch, rings take a press while you're inside them. Hitting the side of a block or touching a burr ends the
-run at once (the hurt box is 72% of the drawing; a block corner clipped by under about 0.2 units is stepped onto),
-and the next attempt starts 0.32 s later with the music back at the top.
+the whole height change the form, gravity, speed or size (small forms are about two thirds the size); bounce pads fire
+on touch, rings take a press while you're inside them. Hitting the side of a block or touching a burr ends the run at
+once (the hurt box is 72% of the drawing; a block corner clipped by under about 0.2 units is stepped onto, and a block
+met from the side any deeper than half the square is a wall, never a lift to its top: a way in that a level leaves too
+high to reach is a fault in the level; the floor behind a hole lets you step up 0.25, any deeper and it is a wall, or
+a narrow hole could be rolled over), and the next attempt starts 0.32 s later with the music back at the top.
 
 **Levels** (`BV.LEVELS`, built by `BV.Builder` from small text grids, one character a unit; the legend is above
 `Builder`): 1 First Fold (119 BPM, 1:04, jumping), 2 Kite Weather (132 BPM, 1:09, Float and pads), 3 Turnstile (140
 BPM, 1:15, Flip, gravity gates, rings), 4 Swallowtail (149 BPM, 1:23, Zigzag, speed and size gates), 5 Leapfrog (159
 BPM, 1:12, Pogo and sparks that hop on the beat), 6 Clockwork Curtain (174 BPM, 1:22, rotors and every form).
+
+**Gold discs**: all three in a level have to be takeable in one run that still finishes it. Changing how a form moves or
+what counts as a wall can break that without touching a level: Kite Weather's second disc could no longer be taken
+once the side of a block became a wall, so in December 2026 that disc and the wall after it went one block lower. The
+rule "all three gold discs of every level can be taken in one run" checks every level. Discs are saved by their number
+in the level, so one can move but never be added, removed or put in another order.
 
 **Tempo** (November 2026): the owner asked for it a little faster, so every song's BPM went up about 6% (112, 124,
 132, 140, 150 and 164 before) and nothing else changed: the level layouts are byte for byte the same, every form's
@@ -88,7 +96,8 @@ and a practice finish are kept apart from real ones.
 the six songs, play from the start or from the view, undo; a level can only be shared once its author has cleared it
 from the start (Verify), and sharing is a text code (`BV.encode`/`BV.decode`: `BV1-` + base64 of the level + a
 checksum) copied by hand: there's no server, nothing is uploaded, and names in pasted codes go through the name
-filter. Online sharing would need somewhere to store levels (for example a new Realtime Database path with its own
+filter. `decode` leaves out pieces with sizes no level uses (`MAX_AT`, `MAX_ARM`, `MAX_ARMS`: work grows with those
+numbers); raise the limits there if the editor ever places bigger ones. Online sharing would need somewhere to store levels (for example a new Realtime Database path with its own
 security rules for size, rate and who may delete), a moderation step for names, and a browse page; none of that
 exists yet.
 
@@ -104,11 +113,18 @@ clears, k: key bits, a: attempts, t: best clear seconds}}}`), `beatvault:set` (`
 hash of the level as it was verified, so any edit unverifies it) and keys under `keybinds:beatvault`. Stats hooks
 (built-in levels only, real clears only): `max('levels', levels cleared)`, `max('keys', vault keys held)` and
 `add('clears', 1)`, shown on its Leaderboards entry. Controls: Space, Up or W (or a click, or a tap anywhere) to
-act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all rebindable under Controls.
+act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all rebindable under Controls. Controllers go
+through [controls.js](../site/controls.md) (`PAD`): A, B, X or a trigger acts, Y restarts, LB and RB place and remove a
+checkpoint, A taps along in Find my delay. The browser gives a controller's press no time stamp, so it counts from
+halfway through the last frame (`padT`). The level editor still needs a mouse or a finger. The test is
+`_tests/controls/beatvault.mjs`.
 
 **Touch** (`body.touch`): tap anywhere, a big pause button top right, and in practice two checkpoint buttons bottom
 left; the stage is sized to show at least 13 units across (16 in landscape), so a phone held upright sees the same
 distance ahead with more sky above and below.
+On an upright phone the editor's zoom and scroll buttons (`#edSide`) and its messages sit above the pieces at the bottom,
+because the buttons at the top take four or five rows; on a sideways phone the start screen has a small logo and no
+tagline so the first Play buttons show.
 
 **Spanish**: `beatvault/es.js` (lang.js); level and song names stay English, everything else is translated,
 including the form names (Salto, Flotar, Girar, Zigzag, Pogo). A test hook (`window.__bv`: state, presses, a

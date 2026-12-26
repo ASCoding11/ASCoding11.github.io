@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090B">
 <title>Page not found – ASCoding</title>
 <meta name="robots" content="noindex">
 <script>
-// Typed game addresses (see README): ascoding11.com/slipstream, a game's name in lower case with dashes or its folder
-// name, opens that game on the home page, and /backroom (or /backrooms) opens the whole Back Room there. These aren't
-// files, so they land here first and are sent on as /#play=<word>; the home page does the rest. Nothing on the site
-// links to them: clicking around still keeps the address on the home page. An invite code after one
-// (/trivium#tv-1234) is passed on as it is. Keep GO in step with the Back Room's cards when a game is added or renamed.
+// Every game's own address (see README): ascoding11.com/slipstream, a game's name in lower case with dashes or its
+// folder name, opens that game on the home page, and /backroom (or /backrooms) opens the whole Back Room there. These
+// are answered by the small pages in go/ on ascoding11.com (_redirects), so a link in a chat has a name and a picture;
+// anywhere else, or typed in capitals, they aren't files, so they land here and are sent on as /#play=<word>; the home page does the rest. The address bar
+// shows them while a game is open, so reloading, sharing or bookmarking one lands here. An invite code after one
+// (/trivium#tv-1234) is passed on as it is. After a change to GO, run .claude/scripts/gen_address_pages.mjs. Keep GO in step with the Back Room's cards when a game is added or renamed.
 (function () {
+  // The last two lines are the archived games (ARCHIVED in e63334287a3deaa3/feedback.js), by folder; Starhop and Abyssal
+  // also have a page at the site root that does the same. sw.js reads this list too, for reloading a game offline.
   var GO = ('2048 asteroid-run backroom backrooms backrooms-1v1 backrooms-1v1-4v4 backrooms-escape beatvault blackwade blitzline blockstorm boostball bunkfall ' +
     'chromaflage chromeline coil daily deepword driftfall drop-zone ebbwork escapade fairwild fastbreak flipline flood-crew forkful ' +
-    'glidepuck gridpop halfsky hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop long-hunt longhunt lunge-line mainstream melon-merge nearword ' +
-    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
+    'glidepuck gridpop halfsky hotspot hunch hush-pools kerfuffle keyed-up lanternhold leaf-sweep lokop long-hunt longhunt lunge-line mainstream melon-merge nearword ' +
+    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby rampline rimshot ringout rollaway rumble-karts ' +
     'sandspike shell-crackers showdown sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
     'updraft windrow yardstick ' +
-    'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider').split(' ');
+    'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider ' +
+    'abyssal back-four crossbar crosslet deadline-day flickerwood fourcast hail-mary journeyman kartwheel outline overland patchwork-tower ' +
+    'quarry quartets scout-report sleight starhop stat-duel teamsheet tidewick top-bins unfurl warmer').split(' ');
   var m = /^\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname), w = m && m[1].toLowerCase();
   // Old names of renamed games go to their folder, so typed addresses people already know keep working. An old name that
   // is the folder itself (kerfuffle, coil, sketchy…) is in GO already; the rest go here. Keep in step with OLD_NAMES in
@@ -36,9 +42,27 @@
   if (w === 'pyramids' || w === 'pyramid' || w === 'sphinx' || w === 'egypt') w = 'giza';
   if (w === 'taj' || w === 'tajmahal' || w === 'agra' || w === 'india') w = 'taj-mahal';
   if (w === 'colosseo' || w === 'coliseum' || w === 'rome' || w === 'roma' || w === 'italy') w = 'colosseum';
+  // Words people try for the site's own pages (/planner, /college) open the page they mean. /puzzles is the Daily Puzzles,
+  // which open on the home page like a game (daily, in GO).
+  var PAGES = {
+    game: 'play', arcade: 'play', study: 'productivity', 'study-tools': 'productivity', tools: 'productivity', homework: 'productivity',
+    planner: 'docket', calendar: 'docket', canvas: 'canvas-wrapped', wrapped: 'canvas-wrapped', canvaswrapped: 'canvas-wrapped',
+    'handwriting-typewriter': 'handwriting', handwritten: 'handwriting', 'my-handwriting': 'handwriting', myhandwriting: 'handwriting',
+    college: 'prompted', essays: 'prompted', essay: 'prompted', prompts: 'prompted', market: 'marketplace',
+    places: 'explore', help: 'contact', support: 'contact', feedback: 'contact'
+  };
+  window.pageWords = PAGES;   // the "Did you mean" line at the bottom checks these too
+  if (w === 'puzzles' || w === 'puzzle' || w === 'daily-puzzles' || w === 'dailypuzzles') w = 'daily';
+  if (w && Object.prototype.hasOwnProperty.call(PAGES, w)) {
+    document.documentElement.style.visibility = 'hidden';
+    window.goingToGame = true;   // not a missing page: the tracker below doesn't count it
+    location.replace('/' + PAGES[w] + '/' + location.search + location.hash);
+    return;
+  }
   if (w && PLACES.indexOf(w) >= 0) { document.documentElement.style.visibility = 'hidden'; location.replace('/explore/' + w + '/' + location.search); return; }
   if (w && GO.indexOf(w) >= 0) {
     document.documentElement.style.visibility = 'hidden';
+    window.goingToGame = true;   // not a missing page: the tracker below doesn't count it
     location.replace('/' + (/^#[a-z0-9-]{1,20}$/.test(location.hash) ? location.hash : '#play=' + w));
   }
 })();
@@ -57,6 +81,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 .nf-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.nf-guess{margin:36px 0 0;font-size:19px;color:var(--ink)}
+.nf-guess a{font-weight:600}
+.nf-guess:not([hidden]) + .nf-where{margin-top:12px}
 .nf-where{margin:36px 0 0;color:var(--ink-2)}
 .nf-where code{font-family:var(--mono);font-size:14px;word-break:break-all;color:var(--ink)}
 </style>
@@ -65,7 +92,7 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/projects/">Web Development Projects</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a><a href="/marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/">Games</a><a href="/projects/">Web Apps</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a></nav>
   </div>
   <main>
     <header>
@@ -79,6 +106,7 @@
         <a class="btn" href="/contact/">Report a broken link</a>
       </div>
     </header>
+    <p class="nf-guess" id="nfGuess" role="status" hidden>Did you mean <a id="nfGuessLink" href="/"></a>?</p>
     <p class="nf-where" id="nfWhere" hidden>You asked for <code id="nfPath"></code></p>
   </main>
   <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a></footer>
@@ -89,7 +117,68 @@
   var p = location.pathname + location.search;
   if (p && p !== '/404.html') { document.getElementById('nfPath').textContent = p.slice(0, 200); document.getElementById('nfWhere').hidden = false; }
 })();
+// Did you mean: a mistyped address (/dockett) gets a link to the page it's closest to. It only ever suggests
+// the public pages below, the words in PAGES and the games in play/games.json, so nothing hidden is given away.
+(function () {
+  if (window.goingToGame) return;
+  var NAMES = {
+    docket: 'Docket', prompted: 'Prompted', 'canvas-wrapped': 'Canvas Wrapped', handwriting: 'Handwriting', explore: 'Explore',
+    marketplace: 'Marketplace', productivity: 'Study tools', projects: 'Web Development Projects', play: 'Games', engineering: 'Engineering',
+    about: 'About', contact: 'Contact', outreach: 'Outreach', boxed: 'Boxed', 'hype-cycle-exchange': 'Hype Cycle Exchange',
+    'harvest-steps': 'Harvest Steps', daedalus: 'Daedalus'
+  };
+  var PLACES = { princeton: 'Princeton', chicago: 'Chicago', 'national-mall': 'National Mall', 'statue-of-liberty': 'Statue of Liberty',
+    'eiffel-tower': 'Eiffel Tower', giza: 'Giza', 'taj-mahal': 'Taj Mahal', colosseum: 'Colosseum' };
+  function plain(t) { return t.toLowerCase().replace(/\.html?$/, '').replace(/[^a-z0-9]/g, ''); }
+  // How many letters are wrong, missing, extra or swapped with the one next to them.
+  function apart(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) {
+      if (!i) { d[i][j] = j; continue; }
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    } }
+    return d[a.length][b.length];
+  }
+  // The closest one, or nothing when even that is too far off to be a typo.
+  function closest(word, list) {
+    var best = null, most = word.length < 4 ? 0 : word.length < 7 ? 1 : 2;
+    list.forEach(function (x) {
+      var w = plain(x.word), n = apart(word, w);
+      if (n && word.length >= 5 && w.indexOf(word) === 0) n = Math.min(n, 1);
+      if (n <= most && (!best || n < best.n)) best = { n: n, x: x };
+    });
+    return best && best.x;
+  }
+  function show(x) {
+    if (!x) return false;
+    var a = document.getElementById('nfGuessLink');
+    a.textContent = x.name; a.href = x.href;
+    document.getElementById('nfGuess').hidden = false;
+    return true;
+  }
+  var parts;
+  try { parts = decodeURIComponent(location.pathname).split('/').map(plain).filter(Boolean); } catch (e) { return; }
+  if (!parts.length || parts[0] === '404') return;
+  var pages = [], places = [], k;
+  for (k in NAMES) pages.push({ word: k, name: NAMES[k], href: '/' + k + '/' });
+  for (k in window.pageWords || {}) if (NAMES[window.pageWords[k]]) pages.push({ word: k, name: NAMES[window.pageWords[k]], href: '/' + window.pageWords[k] + '/' });
+  for (k in PLACES) places.push({ word: k, name: PLACES[k], href: '/explore/' + k + '/' });
+  var inPlay = parts[0] === 'play' && parts[1];
+  if (parts[0] === 'explore' && parts[1] && show(closest(parts[1], places))) return;
+  if (!inPlay && show(closest(parts[0], pages.concat(places)))) return;
+  fetch('/play/games.json').then(function (r) { return r.json(); }).then(function (d) {
+    var games = [];
+    (Array.isArray(d) ? d : d.games || []).forEach(function (g) {
+      [g.name, g.slug].forEach(function (w) { if (w) games.push({ word: w, name: g.name, href: '/play/' + g.slug + '/' }); });
+    });
+    show(closest(inPlay || parts[0], games)) || (inPlay && show(pages.filter(function (x) { return x.word === 'play'; })[0]));
+  }).catch(function () {});
+})();
 </script>
-<script src="/analytics/tracker.js" data-site="404" defer></script> <!-- counts which missing addresses people land on -->
+<script>
+// Counts which missing addresses people land on (a game's address isn't one).
+if (!window.goingToGame) { var tr = document.createElement('script'); tr.src = '/analytics/tracker.js'; tr.setAttribute('data-site', '404'); document.body.appendChild(tr); }
+</script>
 </body>
 </html>

@@ -36,6 +36,8 @@ Soup dumplings
 Char siu
 Cashew chicken
 --- 30
+Boiled rice
+Salt and pepper chips
 
 [gem]
 Buddha jumps over the wall
@@ -67,7 +69,7 @@ pork fried rice
 beef fried rice
 vegetable fried rice
 house special fried rice
-chicken with cashew nuts
+chicken with cashew nuts|chicken and cashew nuts
 chicken in black bean sauce
 beef in black bean sauce
 beef with green peppers
@@ -93,7 +95,7 @@ general tsos tofu
 ma po tofu with pork
 family style tofu
 home style tofu
-chinese curry
+chinese curry|chicken curry
 chicken curry chinese style
 spare ribs
 barbecue spare ribs
@@ -113,7 +115,7 @@ crispy fried chicken cantonese
 lemon pepper chicken
 chicken wings chinese
 salt and pepper wings
-chicken satay
+chicken satay|satay chicken
 chicken skewers
 teriyaki chicken
 honey chicken
@@ -1564,3 +1566,9 @@ Cereal prawns
 Coffee pork ribs
 Marmite chicken
 Fish skin chips
+Salt and pepper chips
+Boiled rice
+Hoisin duck
+Egg foo young|foo yung
+Dumplings|Gyoza
+Shrimp toast|sesame prawn toast

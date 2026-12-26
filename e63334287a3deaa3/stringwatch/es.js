@@ -11,15 +11,18 @@
     'The Halloway Marionette Theatre · night watch': 'Teatro de Marionetas Halloway · guardia nocturna',
     'The theatre closed in 1962. The puppets never left. Sit in the old projection booth from midnight to six, watch the cameras, drop the shutters, and keep the power on until dawn.':
       'El teatro cerró en 1962. Las marionetas nunca se fueron. Quédate en la vieja cabina de proyección de medianoche a las seis, vigila las cámaras, baja las persianas y mantén la energía hasta el amanecer.',
-    'Pick a night': 'Elige una noche', 'Clock in': 'Fichar', 'Clock in · Night {n}': 'Fichar · Noche {n}', 'Clock in · Encore': 'Fichar · Bis',
+    'Pick a night': 'Elige una noche', 'Clock in': 'Fichar', 'Opening the booth…': 'Abriendo la cabina…', 'Clock in · Night {n}': 'Fichar · Noche {n}', 'Clock in · Encore': 'Fichar · Bis',
     'Encore': 'Bis', 'Night {n}': 'Noche {n}',
     'Calm mode (no shaking or lunges)': 'Modo tranquilo (sin sacudidas ni sustos de cerca)',
+    'Sound captions': 'Subtítulos de sonidos', 'Footsteps, close': 'Pasos, cerca', 'Footsteps, far off': 'Pasos, a lo lejos', 'Little bells above': 'Cascabeles arriba', 'Dragging': 'Algo se arrastra', 'Ticking': 'Tictac',
+    'Bang. It gave up.': 'Golpe. Se rindió.', 'Bang above. It gave up.': 'Golpe arriba. Se rindió.',
     'Six hours. Four puppets. One battery.': 'Seis horas. Cuatro marionetas. Una batería.',
     'Furthest night survived: {n}': 'Noche más lejana superada: {n}', 'You survived the Encore.': 'Sobreviviste al Bis.',
     '— Marsh, the last watchman': '— Marsh, el último vigilante',
     // HUD and controls
     'Power': 'Energía', 'Power use': 'Consumo', 'Light': 'Luz', 'Shutter': 'Persiana', 'Vent': 'Rejilla', 'Crank': 'Manivela', 'Cameras': 'Cámaras',
     'Left hall light (hold)': 'Luz del pasillo izquierdo (mantener)', 'Right hall light (hold)': 'Luz del pasillo derecho (mantener)',
+    'Look, or pick a camera': 'Mirar o elegir cámara', 'Left light (hold)': 'Luz izquierda (mantener)', 'Right light (hold)': 'Luz derecha (mantener)', 'Crank (hold)': 'Manivela (mantener)', 'Lights up (CAM 8)': 'Luces (CAM 8)',
     'Left shutter': 'Persiana izquierda', 'Right shutter': 'Persiana derecha', 'Vent cover': 'Tapa de la rejilla', 'Crank the generator (hold)': 'Gira la manivela del generador (mantener)',
     'Camera map': 'Mapa de cámaras', 'NO SIGNAL': 'SIN SEÑAL', 'Lights up': 'Luces', '(L)': '(L)',
     '12 AM': '12 AM', 'Stage': 'Escenario', 'Stalls': 'Platea', 'West Hall': 'Pasillo oeste', 'East Hall': 'Pasillo este', 'Dressing Room': 'Camerino',
@@ -67,7 +70,7 @@
     'Drop or raise the left or right shutter': 'Baja o sube la persiana izquierda o derecha', 'Close or open the vent above the desk': 'Cierra o abre la rejilla sobre el escritorio',
     'Cameras up or down;': 'Cámaras arriba o abajo;', 'or': 'o', 'pick one': 'elige una', 'Hold to crank the generator': 'Mantén para girar la manivela del generador',
     '/ mouse': '/ ratón', 'Look around (move the mouse to the edge of the screen)': 'Mira alrededor (lleva el ratón al borde de la pantalla)', 'Pause, sound': 'Pausa, sonido',
-    'Drag': 'Arrastra', 'Look left and right': 'Mira a izquierda y derecha', 'Hold to light a doorway': 'Mantén para iluminar una puerta', 'Tap to drop or raise it': 'Toca para bajarla o subirla',
+    'Drag': 'Arrastra', 'Look left and right': 'Mira a izquierda y derecha', 'Hold to turn and light that doorway': 'Mantén para girarte e iluminar esa puerta', 'Tap to drop or raise it': 'Toca para bajarla o subirla',
     'Vent · Crank · Cameras': 'Rejilla · Manivela · Cámaras', 'Close the vent, hold to crank, open the cameras': 'Cierra la rejilla, mantén para girar la manivela, abre las cámaras',
     'The company': 'La compañía', 'Ringmaster Vell': 'El maestro de ceremonias Vell', 'The Prompter': 'El Apuntador',
     'Walks the west hall to your left door. He will not move while you watch him on a camera.': 'Recorre el pasillo oeste hasta tu puerta izquierda. No se mueve mientras lo miras por una cámara.',
@@ -79,6 +82,18 @@
     'If a light shows someone in a doorway, drop that shutter and wait for the bang that means they gave up. The crank on the desk recharges the battery, but the noise makes every puppet restless and your hands are too busy for the cameras. If the power runs out, pray for six o\'clock.':
       'Si una luz muestra a alguien en una puerta, baja esa persiana y espera el golpe que significa que se rindió. La manivela del escritorio recarga la batería, pero el ruido pone inquietas a todas las marionetas y tus manos están demasiado ocupadas para las cámaras. Si se acaba la energía, reza por que lleguen las seis.',
     'Got it': 'Entendido',
-    'Night note': 'Nota de la noche', 'Result': 'Resultado'
+    'Night note': 'Nota de la noche', 'Result': 'Resultado',
+    // painted on the theatre's papers, signs and labels (SW.words in surfaces.js)
+    'MARIONETTE THEATRE': 'TEATRO DE MARIONETAS', 'NIGHTLY AT EIGHT': 'TODAS LAS NOCHES A LAS OCHO',
+    'and his Circus of Strings': 'y su Circo de Hilos', 'the Dancer Who Never Tires': 'la Bailarina Incansable', 'the Fool in the Rafters': 'el Bufón de las Vigas',
+    'SEASON OF 1961': 'TEMPORADA DE 1961', 'LAST WEEK · 1962': 'ÚLTIMA SEMANA · 1962',
+    'NIGHT LOG': 'REGISTRO NOCTURNO', '12:40 vell, west': '12:40 vell, oeste', '1:15 bells in vent': '1:15 cascabeles', '2:02 left shutter': '2:02 persiana izq.',
+    '2:41 battery 38': '2:41 batería 38', '3:30 curtain open': '3:30 telón abierto', '4:10 dragging, R': '4:10 arrastre, der.',
+    'STAGE': 'ESCENARIO', 'STALLS': 'PLATEA', 'WEST': 'OESTE', 'EAST': 'ESTE', 'BOOTH': 'CABINA', 'THE HALLOWAY  PLAN': 'PLANO DEL HALLOWAY',
+    'Welcome to the booth.': 'Esta es tu cabina.', 'The power runs off the': 'La energía viene de la', 'old house battery and': 'vieja batería del teatro', 'it won\u2019t last if you\u2019re': 'y no dura si la gastas',
+    'careless. Hold a light': 'sin cuidado. Mantén una', 'to check a doorway.': 'luz para ver cada puerta.',
+    'BATTERY': 'BATERÍA', 'HOUSE SUPPLY': 'RED DEL TEATRO', 'LEFT SHUTTER': 'PERSIANA IZQ.', 'RIGHT SHUTTER': 'PERSIANA DER.', 'VENT': 'REJILLA', 'HOUSE BATTERY': 'BATERÍA', 'NO SMOKING': 'NO FUMAR',
+    'REEL 1': 'ROLLO 1', 'REEL 2': 'ROLLO 2', 'REEL 5': 'ROLLO 5', 'SPARE': 'REPUESTO', 'DO NOT RUN': 'NO PROYECTAR',
+    'WEST HALL': 'PASILLO OESTE', 'ADMIT ONE': 'ENTRADA', 'TICKETS': 'ENTRADAS'
   });
 })();

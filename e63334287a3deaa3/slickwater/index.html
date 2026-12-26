@@ -25,10 +25,23 @@ window.SW_PREVIEW = true;
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600&display=swap" id="letters" media="print" onload="this.media='all'"> <!-- on the side: with a slow or blocked font server the page stayed empty -->
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
+<script>
+/* One of the 600 scripts lost on a weak signal: the page starts again by itself, three times at most (the browser keeps what has come, so that is quick). Only then the loading screen
+   says so and has a button. Without any connection it says so at once, and starts again when the connection is back. tests/again-check.js */
+(function () {
+  var K = 'slickwater:again', on = false;
+  addEventListener('error', function (e) {
+    var s = e.target, n = 3; if (!s || s.tagName !== 'SCRIPT' || !/\/slickwater\/js\/|\/lib\/three\//.test(s.src) || window.__ready) return; if (on) { if (on === 1) e.stopImmediatePropagation(); return; }
+    function anew() { location.reload(); } if (navigator.onLine === false) { on = 2; addEventListener('online', function () { setTimeout(anew, 500); }, { once: true }); return; }
+    try { n = +sessionStorage.getItem(K) || 0; sessionStorage.setItem(K, n + 1); } catch (x) {} if (n >= 3) { on = 2; try { sessionStorage.removeItem(K); } catch (x) {} return; }
+    on = window.SW_AGAIN = 1; e.stopImmediatePropagation(); setTimeout(anew, 400 + n * 1600);
+  }, true);
+})();
+</script>
 <script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
 <script>
 if (!window.SW_LOCKED) LoadScreen.open({
@@ -36,7 +49,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   // New York at 20:28, High; made by Light with tests/fly.html: the river from Brooklyn (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54); on an upright screen the bridge's walk (x 1803, y 38, z 5445.7, yaw 283, pitch 11, fov 66)
   art: innerHeight > innerWidth ? 'load-up.webp' : 'load.webp', spot: '80% 60%', spotUp: '50% 35%',
   tiny: 'data:image/webp;base64,' + (innerHeight > innerWidth ? 'UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUABgAPxF+s1QsKCQjKAqpgCIJZQAAHCTGrfptX5w/eX5wAADXMrl8mYdIiF6QhywkCGnHirLGzBvy319TrvUPt0u/L2s/YcH9W2vGAYcu6ShrQTGT/hEnSgAMNgsx4d8gboSgaSrheCBd8AA=' : 'UklGRnQAAABXRUJQVlA4IGgAAABQBACdASoYAA4APxFysFAsJqSisAgBgCIJYwC7ACErJ9dcPmD7I9zaberAAP5ZiexkZZduTlWJkA/dSkv+xqGV4nsN5Y70CGjtyWpT/TRv+dQJiCKQTcyoCwgeaelC7y9WIDZFbGmAAA=='),
-  kb: 11200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
+  kb: 9100,    // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
   say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
@@ -196,12 +209,16 @@ if (!window.SW_LOCKED) LoadScreen.open({
   </div>
   <div class="set" data-s="sound" hidden>
     <label for="sV">Volume</label><input id="sV" type="range" name="volume" min="0" max="1" step="0.05">
+    <div class="note" id="muteNote">No sound? Check that your device isn’t in silent mode.</div>
     <label for="sM">Music</label><input id="sM" type="range" name="music" min="0" max="1" step="0.05">
     <label for="sU">Subtitles</label><input id="sU" type="checkbox" name="subtitles">
     <label for="sSs">Subtitle size</label><select id="sSs" name="subSize"><option value="m">Normal</option><option value="l">Large</option><option value="xl">Largest</option></select>
     <label for="sSb">Dark behind the subtitles</label><input id="sSb" type="checkbox" name="subBack">
+    <label for="sSc">Story scenes</label><select id="sSc" name="scenes"><option value="full">Watch them</option><option value="short">Short version</option></select>
   </div>
   <div class="set" data-s="screen" hidden>
+    <label class="tc" for="sFs">Full screen</label><input class="tc" id="sFs" type="checkbox" name="full">
+    <label for="sBr">Brightness</label><input id="sBr" type="range" name="bright" min="0.7" max="2" step="0.1">
     <label for="sHd">On the screen</label><select id="sHd" name="hud"><option value="full">Everything</option><option value="quiet">Only what matters</option><option value="off">Nothing</option></select>
     <label class="kb" for="sHs">Size of words and signs</label><input class="kb" id="sHs" type="range" name="hudScale" min="0.8" max="1.5" step="0.05">
     <label for="sHi">Hints for new players</label><input id="sHi" type="checkbox" name="hints">
@@ -209,6 +226,8 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label for="sMt">The small map turns with you</label><input id="sMt" type="checkbox" name="mapTurn">
     <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
     <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
+    <label for="sFp">Show frame rate</label><input id="sFp" type="checkbox" name="fps">
+    <label for="btnReport">How it runs here</label><button class="btn" id="btnReport" type="button">Show</button>
   </div>
   <div class="set" data-s="controls" hidden>
     <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
@@ -231,8 +250,14 @@ if (!window.SW_LOCKED) LoadScreen.open({
 
 <div class="screen" id="credits" hidden><div class="sheet tall">
   <h2>Credits</h2>
-  <div class="body" id="credBody" tabindex="0" data-noi18n></div>
+  <div class="body papers" id="credBody" tabindex="0" data-noi18n></div>
   <div class="row"><button class="btn primary" id="credBack">Back</button></div>
+</div></div>
+
+<div class="screen" id="report" hidden><div class="sheet tall">
+  <h2>How it runs here</h2>
+  <div class="body papers" id="repBody" tabindex="0" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="repBack">Back</button><button class="btn" id="repCopy">Copy</button></div>
 </div></div>
 
 <div class="screen" id="controls" hidden><div class="sheet tall">
@@ -268,10 +293,10 @@ if (!window.SW_LOCKED) LoadScreen.open({
 (function () {
   if (window.SW_LOCKED) { document.getElementById('swLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
+  var L = ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
   L.forEach(function (src) {
     var s = document.createElement('script'); s.src = src; s.async = false;
-    if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { console.error(e); LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }); }; }
+    if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { if (window.SW_AGAIN) return; console.error(e); LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }); }; }
     document.body.appendChild(s);
   });
 })();

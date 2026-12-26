@@ -42,3 +42,74 @@ Suriname
 Togo
 Gabon
 Guinea-Bissau
+
+[add]
+usa
+cananda
+united mexican states
+french republic
+frg
+kingdom of spain
+uk
+brasil
+republic of argentina
+southafrica
+naija
+portugual
+holland
+kingdom of norway
+republic of ireland
+belguim
+danemark
+republic of iceland
+republic of colombia
+venezuala
+republic of cuba
+jamacia
+morroco
+republic of ghana
+republic of angola
+nambia
+cameroun
+sengal
+cote divoire
+democratic republic of the congo
+republic of congo
+gabonese republic
+togolese republic
+republic of benin
+republic of guinea
+sierraleone
+republic of liberia
+republic of the gambia
+murutaane
+cabo verde
+sao tome
+eq guinea
+guineabissau
+uraguay
+guiana
+surinam
+republic of panama
+costarica
+republic of nicaragua
+republic of honduras
+guatamala
+belieze
+republic of haiti
+dominican
+bahama
+barbadoes
+trinidad
+st lucia
+granada
+commonwealth of dominica
+antigua
+saint kitts
+saint vincent
+country of aruba
+curocao
+sint martin
+scottland
+cymru
+n ireland

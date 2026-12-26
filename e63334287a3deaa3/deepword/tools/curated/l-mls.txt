@@ -49,8 +49,6 @@ miami fusion
 tampa bay mutiny
 real salt lake
 
-[deep]
-
 [add]
 # ---- the three former clubs
 Chivas USA|chivas|cd chivas usa|club deportivo chivas usa
@@ -87,3 +85,14 @@ san jose earthquakes|san jose clash|sj earthquakes|the quakes|clash
 sporting kansas city|skc|kansas city wizards|kc wizards|wizards|kansas city wiz|sporting|kc
 st louis city|saint louis city|st louis city fc|stl city|st louis city soccer club|saint louis|stl
 vancouver whitecaps|vancouver whitecaps fc|the caps|vwfc|caps
+inter miami|inter
+sporting kansas city|wiz|kc wiz
+new york city fc|new york
+inter miami|miami inter|messis team
+new york city fc|new york fc|nyc football club
+atlanta united|atl united
+fc cincinnati|cincinatti fc
+dc united|washington dc united|washington united
+new england revolution|new england revs
+sporting kansas city|kansas city sporting
+charlotte fc|charlet fc

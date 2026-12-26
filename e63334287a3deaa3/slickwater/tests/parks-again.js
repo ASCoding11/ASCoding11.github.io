@@ -1,0 +1,8 @@
+// A park's floor is given back when you are far away (js/city/parks.js, forget) and made again when you return: it has to be the same one.
+// node tests/play.js tests/parks-again.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; });
+const go = (x, z) => ev(async ([x, z]) => { await __RP__.go(x, z, 0); for (let i = 0; i < 900; i++) { __RP__.step(1); if (i % 10 === 0) await new Promise(f => setTimeout(f, 4)); if (i > 60 && !RP.Parks.busy) break; } }, [x, z]);
+const sums = () => ev(() => { const o = {}; for (const k in RP.Parks.by) { const p = RP.Parks.by[k]; if (p.state > 5 && p.ready) { let a = 0, b = 0, c = 0; for (let i = 0; i < p.R.length; i++) { a += p.R[i]; b += p.Y[i] * (i % 7 + 1); c += p.I[i] * (i % 5 + 1); } o[k] = [p.R.length, a, b, c, p.rk.length, p.hilly, RP.Parks.at((p.b[0] + p.b[2]) / 2, (p.b[1] + p.b[3]) / 2) === p].join(' '); } } return o; });
+await go(455, 3150); const a = await sums(), n = Object.keys(a); log(n.join(' ')); ok('parks are there (' + n.length + ')', n.length > 0);
+await go(200, -4200); const left = await ev(n => n.filter(k => RP.Parks.by[k].R), n), more = await ev(() => { let b = 0; for (const k in RP.Parks.by) { const p = RP.Parks.by[k]; if (p.R) b += p.R.length * 5; } return Math.round(b / 1e5) / 10; }); log('floors still there ' + more + ' MB'); ok('far away their floors are gone ' + left, !left.length); ok('and nothing trips over that', await ev(() => { RP.Parks.at(455, 3150); RP.Parks.list; return !RP.sys.errors.length; }));
+await go(455, 3150); const b = await sums(); n.forEach(k => { if (a[k] !== b[k]) log(k + '\n  ' + a[k] + '\n  ' + b[k]); }); ok('back again they are the same', n.every(k => a[k] === b[k]));

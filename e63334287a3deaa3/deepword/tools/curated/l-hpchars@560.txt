@@ -1,0 +1,10 @@
+prompt: 560 | Name a Harry Potter character
+
+[drop]
+wrackspurt
+thestral
+grindylow
+occamy
+doxy
+boggart
+house elves

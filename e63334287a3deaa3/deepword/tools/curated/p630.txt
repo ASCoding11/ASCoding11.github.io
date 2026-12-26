@@ -57,19 +57,12 @@ diamondbacks
 rays
 coyotes
 
-[lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 bruins
 mammoth
 thrashers
 Bobcats
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -97,9 +90,39 @@ pelicans|pels
 bears|da bears
 bengals|cincy bengals
 diamondbacks|arizona dbacks|arizona d backs
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+Stags|chicago stags
+Huskies|toronto huskies
+Bees|boston bees
+Yellow Jackets|frankford yellow jackets|yellowjackets
+Bulldogs|canton bulldogs|quebec bulldogs|new york bulldogs|cleveland bulldogs|boston bulldogs
+Wolverines|detroit wolverines
+Bisons|buffalo bisons
+Terrapins|baltimore terrapins
+Whales|chicago whales
+Terriers|st louis terriers
+Cougars|detroit cougars
+Badgers|milwaukee badgers
+Predators|nashville predators|preds
+cubs|cubbies
+diamondbacks|snakes
+falcons|detroit falcons
+tigers|hamilton tigers|cleveland tigers|brooklyn tigers|columbus tigers|chicago tigers
+lions|brooklyn lions
+panthers|detroit panthers
+eagles|st louis eagles
+colts|chicago colts
+hawks|st louis hawks|milwaukee hawks
+eagles|eagals
+bulls|buls
+jaguars|jacksonville jags
+bengals|bangles|bengles
+cubs|cubz|chicago cubbies
+cardinals|st louis cards
+rams|rames
+colts|indiana colts
+penguins|pittsburgh pens
+raptors|raptors toronto
+bucks|bux
+orioles|orielos|orioals|oriels|orielles
+diamondbacks|az diamondbacks
+rays|raes

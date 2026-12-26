@@ -25,6 +25,12 @@
     if (go === 'back') { UI.show(UI.back || 'title'); return; }
     UI.show(go);
   });
+  /* the one total of the campaign: each mission's best medal is worth the goals it was won with (bronze 1, silver 2, gold 3), and the name you go by rises with them.
+     Words only: nothing is unlocked by it and nothing sold. Counted from the medals already saved, so nothing new is stored. */
+  const RANKS = UI.RANKS = [[0, 'Cadet'], [3, 'Pilot'], [8, 'Wingman'], [14, 'Section leader'], [20, 'Squadron leader'], [26, 'Wing leader'], [30, 'Ace of the Kalder Sea']];
+  UI.goals = () => IW.missions.list.reduce((n, d) => n + ({ bronze: 1, silver: 2, gold: 3 }[rec(d).medal] || 0), 0);
+  UI.rank = n => RANKS.filter(r => r[0] <= n).pop()[1];
+  const total = n => T('{n} of {m} medal goals', { n, m: IW.missions.list.length * 3 }); let had = 0;
   // the title: the mission you are on (the one with a checkpoint, else the next one to fly), a pip for each of the
   // ten, and one loud button that takes you to it
   function title() {
@@ -34,7 +40,7 @@
     $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? T('Checkpoint {n} is saved.', { n: Math.ceil(cp.idx) }) : d.line;
     $('mContinueLb').textContent = cpd ? 'Continue' : all ? 'Flight plan' : 'Deploy';
     $('mContinueTx').textContent = cpd ? T('from checkpoint {n}', { n: Math.ceil(cp.idx) }) : '';
-    const P = $('tPips'); P.innerHTML = '';
+    const P = $('tPips'); P.innerHTML = ''; had = UI.goals(); const nx = RANKS.find(r => r[0] > had); $('tRank').innerHTML = '<b></b> <span></span>'; $('tRank').firstChild.textContent = T(UI.rank(had)); $('tRank').lastChild.textContent = total(had) + (nx ? ' · ' + T('{rank} at {n}', { rank: T(nx[1]), n: nx[0] }) : '');
     const open = IW.unlocked('scramble'), w = far(SC()); $('mScramble').hidden = !open; $('tMenu').classList.toggle('six', open); $('mScrambleTx').textContent = w ? T('best wave {n}', { n: w }) : '';
     const dl = IW.unlocked('daily'), dr = IW.daily.rec(IW.daily.today()); $('mDaily').hidden = !dl; $('tMenu').classList.toggle('more', dl); $('mDailyTx').textContent = dl && dr && dr.won ? 'flown today' : '';
     for (const m of L) { const i = document.createElement('i'), r = rec(m); i.className = (r.done ? 'done ' + (r.medal || '') : '') + (m === d && !(all && !cpd) ? ' cur' : ''); P.appendChild(i); }
@@ -64,8 +70,9 @@
   }
   document.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => { IW.save.diff = +b.dataset.diff; IW.persist(); campaign(); });
   UI.campaign = () => UI.show('campaign');
+  let from = 'title'; $('bBack').onclick = () => { IW.audio.click(); UI.show(from); };      // (Back goes to where you came from: the title, the flight plan)
   UI.briefing = function (d) {
-    UI.show('briefing'); UI.brief = d;
+    if (UI.cur !== 'briefing') from = UI.cur === 'title' ? 'title' : 'campaign'; had = UI.goals(); UI.show('briefing'); UI.brief = d;
     $('bTitle').textContent = d.title; $('bLine').textContent = (d.num ? T('Mission {n}', { n: d.num }) + ' · ' : '') + T(d.kind) + ' · ' + (d.daily ? IW.daily.say(d.day) + ' · ' : '') + T(IW.DIFF_NAMES[IW.save.diff | 0]); $('bDays').hidden = !d.daily; if (d.daily) days(d);
     $('bText').innerHTML = '<span class="stamp">Orders</span>' + d.briefing.map(p => '<p></p>').join('');
     [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = IW.words(d.briefing[i]));
@@ -107,6 +114,7 @@
     UI.show('results'); const opened = !!r.opened; $('rOpen').hidden = !opened; $('rOpen').textContent = opened ? 'Scramble is open: waves that never end. You will find it on the title screen.' : '';
     const v = r.verdict; $('rTitle').textContent = v && v.held ? v.held : T('{mission}: complete', { mission: T(IW.mission.def.title) }); $('rSay').hidden = !v; $('rSay').textContent = v ? T(v.say, v.vars) : '';
     $('rMedal').className = 'm ' + r.medal; $('rMedalTx').textContent = r.medal ? { gold: 'Gold medal', silver: 'Silver medal', bronze: 'Bronze medal' }[r.medal] : 'No medal'; $('rDiff').textContent = IW.DIFF_NAMES[IW.mission.diff];
+    const all = UI.goals(), up = UI.rank(all) !== UI.rank(had); $('rRank').hidden = !!IW.mission.def.daily; $('rRank').textContent = (up ? T('You are now: {rank}', { rank: T(UI.rank(all)) }) : T(UI.rank(all))) + ' · ' + total(all); $('rRank').classList.toggle('new', up); had = all;
     // what happened next: the story's paragraph for this mission
     const ch = IW.story && IW.story.chapters[IW.mission.def.id], rs = $('rStory'); rs.hidden = !ch;
     if (ch) { rs.innerHTML = '<span class="stamp">After action</span><p></p>'; rs.lastChild.textContent = IW.story.told(); }

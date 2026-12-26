@@ -21,6 +21,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Tap to jump · hold to keep hopping': 'Toca para saltar · mantén para seguir saltando',
   'Space or click to jump · hold to keep hopping': 'Espacio o clic para saltar · mantén para seguir saltando',
   'Practice: checkpoints save themselves; Save point adds one': 'Práctica: los puntos de control se guardan solos; Guardar punto agrega uno',
+  '{k} to jump · hold to keep hopping': '{k} para saltar · mantén para seguir saltando',
+  'Practice: checkpoints save themselves; {a} adds one, {b} removes it': 'Práctica: los puntos de control se guardan solos; {a} agrega uno, {b} lo quita',
   'Practice: checkpoints save themselves; Z adds one, X removes it': 'Práctica: los puntos de control se guardan solos; Z agrega uno, X lo quita',
   'New best: {p}%': 'Nuevo récord: {p}%', 'Land first': 'Primero aterriza', 'Checkpoint': 'Punto de control', 'Checkpoint removed': 'Punto de control quitado',
   'Gold disc!': '¡Disco de oro!', 'Sound on': 'Sonido activado', 'Sound off': 'Sonido desactivado',
@@ -57,6 +59,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Copy this code and send it to a friend. They paste it under Made here → Paste a code.': 'Copia este código y mándaselo a alguien. Lo pega en Hechos acá → Pegar un código.',
   'Paste a level code someone shared with you.': 'Pega el código de un nivel que te compartieron.',
   'That code is damaged: part of it is missing or changed.': 'Ese código está dañado: le falta una parte o cambió.',
+  'Geometry Run stage': 'Escenario de Geometry Run',
   "That doesn't look like a Geometry Run level code.": 'Eso no parece un código de nivel de Geometry Run.',
   // editor
   'My level': 'Mi nivel', '‹ Levels': '‹ Niveles', 'Level name': 'Nombre del nivel', 'Song': 'Canción', 'Starting form': 'Forma inicial',

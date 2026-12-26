@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Productivity Tools by ASCoding</title>
-<meta name="description" content="Free productivity tools by ASCoding that run in the browser, including Docket, a study planner that turns your Canvas assignments and calendar into a day-by-day plan, and Prompted, a supplemental essay tracker for college applications.">
+<meta name="description" content="Free tools for students: Docket plans your week, Prompted tracks college essays, Canvas Wrapped replays your year, and you can type in your own handwriting.">
 <link rel="canonical" href="https://ascoding11.github.io/productivity/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="Productivity Tools by ASCoding">
-<meta property="og:description" content="Free productivity tools by ASCoding that run in the browser, including Docket, a study planner that turns your Canvas assignments and calendar into a day-by-day plan, and Prompted, a supplemental essay tracker for college applications.">
+<meta property="og:description" content="Free tools for students: Docket plans your week, Prompted tracks college essays, Canvas Wrapped replays your year, and you can type in your own handwriting.">
 <meta property="og:url" content="https://ascoding11.github.io/productivity/">
 <meta property="og:image" content="https://ascoding11.github.io/docket/preview.jpg">
 <meta property="og:image:width" content="1920">
@@ -35,24 +35,33 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../projects/">Web Development Projects</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a></nav>
   </div>
+  <main>
   <header>
     <p class="kicker">Tools that save time</p>
     <h1>Productivity</h1>
     <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+    <nav class="jump" aria-label="On this page">
+      <ul class="related">
+        <li><a href="#docket"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></a></li>
+        <li><a href="#prompted"><b>Prompted</b><span>Keeps track of college supplemental essays</span></a></li>
+        <li><a href="#canvas-wrapped"><b>Canvas Wrapped</b><span>Your school year in Canvas, played back as a story</span></a></li>
+        <li><a href="#handwriting"><b>Handwriting Typewriter</b><span>Photograph your handwriting, then type in it</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <!-- To add a tool, copy a whole <article class="project"> ... </article> block inside the stack and change
-       the text, image and links. Also add it to the Productivity list on the home page (../index.html). -->
+       the text, image, links and id. Add a link to that id in the jump list above, and add the tool to the Productivity list on the home page (../index.html). -->
   <section aria-label="All tools">
     <div class="stack">
-    <article class="project">
+    <article class="project" id="docket">
       <a class="shot" href="../docket/" aria-label="Open Docket">
-        <img src="../docket/preview.jpg" srcset="../docket/preview-1920.webp" alt="Docket's weekly plan: study sessions for each class fitted around soccer practice, a club meeting and family dinner, with the week's total work and each day's load." width="1920" height="1200" loading="lazy">
+        <img fetchpriority="high" src="../docket/preview.jpg" srcset="../docket/preview-1280.webp 1280w, ../docket/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Docket's weekly plan: study sessions for each class fitted around soccer practice, a club meeting and family dinner, with the week's total work and each day's load." width="1920" height="1200">
       </a>
       <div class="body">
-        <h3>Docket</h3>
+        <h2>Docket</h2>
         <p>A study planner for students on Canvas. It reads your assignments and your calendar, sizes up how hard each assignment is and how long it'll take, then plans your study sessions around classes, practices and everything else on your schedule.</p>
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>iCalendar parsing</li><li>Scheduling algorithm</li>
@@ -74,16 +83,16 @@
       </div>
     </article>
     <div class="how" aria-label="How Docket works">
-      <div class="step"><span class="n">01</span><h4>Bring in your work</h4><p>Click the Canvas bookmark, use your Canvas calendar feed, or paste your assignments page.</p></div>
-      <div class="step"><span class="n">02</span><h4>Tell it your time</h4><p>Add your calendar, practices and clubs, and the hours you're willing to study each day.</p></div>
-      <div class="step"><span class="n">03</span><h4>Follow the plan</h4><p>Check off sessions as you go. Docket re-plans around whatever's left.</p></div>
+      <div class="step"><span class="n">01</span><h3>Bring in your work</h3><p>Click the Canvas bookmark, use your Canvas calendar feed, or paste your assignments page.</p></div>
+      <div class="step"><span class="n">02</span><h3>Tell it your time</h3><p>Add your calendar, practices and clubs, and the hours you're willing to study each day.</p></div>
+      <div class="step"><span class="n">03</span><h3>Follow the plan</h3><p>Check off sessions as you go. Docket re-plans around whatever's left.</p></div>
     </div>
-    <article class="project">
+    <article class="project" id="prompted">
       <a class="shot" href="../prompted/" aria-label="Open Prompted">
-        <img src="../prompted/preview.jpg" srcset="../prompted/preview-1920.webp" alt="Prompted's overview: essays still to write sorted by deadline, each with a word count against its limit, beside a deadline timeline showing how far along each college is." width="1920" height="1200" loading="lazy">
+        <img src="../prompted/preview.jpg" srcset="../prompted/preview-1280.webp 1280w, ../prompted/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Prompted's overview: essays still to write sorted by deadline, each with a word count against its limit, beside a deadline timeline showing how far along each college is." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
-        <h3>Prompted</h3>
+        <h2>Prompted</h2>
         <p>A supplemental essay tracker for college applications. Keep every school's prompts, word limits, drafts and deadlines in one place, and see which prompts ask the same thing so you can write your best answer once and adapt it.</p>
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Text parsing</li><li>Local storage</li>
@@ -106,16 +115,16 @@
       </div>
     </article>
     <div class="how" aria-label="How Prompted works">
-      <div class="step"><span class="n">01</span><h4>Add your schools</h4><p>Enter each college with its application plan and deadline.</p></div>
-      <div class="step"><span class="n">02</span><h4>Get the prompts</h4><p>Pick from the top 50 with your intended major, or paste any school's supplement page.</p></div>
-      <div class="step"><span class="n">03</span><h4>Write and reuse</h4><p>Draft with a live word count, then start similar prompts from essays you've already written.</p></div>
+      <div class="step"><span class="n">01</span><h3>Add your schools</h3><p>Enter each college with its application plan and deadline.</p></div>
+      <div class="step"><span class="n">02</span><h3>Get the prompts</h3><p>Pick from the top 50 with your intended major, or paste any school's supplement page.</p></div>
+      <div class="step"><span class="n">03</span><h3>Write and reuse</h3><p>Draft with a live word count, then start similar prompts from essays you've already written.</p></div>
     </div>
-    <article class="project">
+    <article class="project" id="canvas-wrapped">
       <a class="shot" href="../canvas-wrapped/" aria-label="Open Canvas Wrapped">
-        <img src="../canvas-wrapped/preview.jpg" srcset="../canvas-wrapped/preview-1920.webp" alt="Canvas Wrapped's opening page: a big title on yellow beside three cards showing a peak hour of 11 PM, a closest call of 2 minutes and the result The Night Shift." width="1920" height="1200" loading="lazy">
+        <img src="../canvas-wrapped/preview.jpg" srcset="../canvas-wrapped/preview-1280.webp 1280w, ../canvas-wrapped/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Canvas Wrapped's opening page: a big title on yellow beside three cards showing a peak hour of 11 PM, a closest call of 2 minutes and the result The Night Shift." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
-        <h3>Canvas Wrapped</h3>
+        <h2>Canvas Wrapped</h2>
         <p>Your school year in Canvas, played back as a story. It adds up everything you turned in and shows your top courses, the hour you do your best (or latest) work, and how close you really cut it.</p>
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>SVG and canvas drawing</li>
@@ -133,8 +142,32 @@
         <p class="note">Free. No account needed. Your grades stay on your own device.</p>
       </div>
     </article>
+    <article class="project" id="handwriting">
+      <a class="shot" href="../handwriting/" aria-label="Open Handwriting Typewriter">
+        <img src="../handwriting/preview.jpg" srcset="../handwriting/preview-1280.webp 1280w, ../handwriting/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Handwriting Typewriter: a letter typed in blue handwriting on lined paper, beside controls for the paper, ink, size and spacing." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h2>Handwriting Typewriter</h2>
+        <p>Type in your own handwriting. Photograph the alphabet in your writing, or a note you already have, and every letter you type on the page comes out looking like you wrote it.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>Image processing</li><li>Letter matching</li><li>Font making</li>
+        </ul>
+        <ul class="feats">
+          <li><b>One photo to start:</b> it straightens the picture, erases the paper's printed lines and finds each letter</li>
+          <li>Check the matches and fix any it got wrong, or draw a missing letter with your finger</li>
+          <li>Keeps several versions of each letter, so typing looks less repeated</li>
+          <li>Lined, plain, grid, dotted or yellow paper, with six inks</li>
+          <li>Save a page as a PDF or picture, or your letters as a font for other apps</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../handwriting/">Open Handwriting Typewriter</a>
+        </div>
+        <p class="note">Free. No account needed. Your photo stays on your own device. Works best with separate letters, not joined-up cursive.</p>
+      </div>
+    </article>
     </div>
   </section>
+  </main>
 
   <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>

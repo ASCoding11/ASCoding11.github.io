@@ -7,7 +7,9 @@ Project Daedalus, a build plan for a compact one-stick Bluetooth LE game control
 reading page with a few live parts, not a workbench: `index.html` uses the `.guide` styles from `site.css` (with the
 grey look of `pages.css`) plus a `<style>` block of its own (`dd-` classes: inline SVG drawings that take their
 colours from the site's variables, wide tables in `.dd-scroll` wrappers so they scroll sideways on a phone, the code
-box, the 3D viewer and the tester). `preview.jpg` is the card picture.
+box, the 3D viewer and the tester). `preview.jpg` is the card picture. On the Engineering page its card link has
+the extra class `whole` (`site.css`), so beside the text the drawing shows uncropped instead of cut at the controller's
+middle; the other cards keep the usual crop from the top left.
 
 **The design has not been built**: the page says so in its first box; take that box out, and update the costs, only
 when someone has built and tested one. Prices, JLCPCB fees, the US duty rate, shop listings and the FCC and
@@ -91,3 +93,12 @@ picture is retaken. No ads on this page, and nothing is stored. Its parts:
   near the top is static SVG: its body outline is generated from `outline_right` (lines and arcs through the same
   tangent points as `rounded_polygon` in the model, at 5 px per mm with X = 380 + 5x and Y = 215 − 5y), and the
   buttons are placed by hand at the same scale; if `P` changes, redraw both. `preview.jpg` shows the same drawing.
+
+  **On touch screens (December 2026):** a `@media (pointer:coarse)` block at the end of the workbench's styles makes
+  its buttons, part list, sliders and drop-down lists 36 to 44 px tall, and its lists 16 px text, so an iPhone doesn't
+  zoom the page when one is opened. Computers don't get it. The workbench stays dark in Light mode, so its links use
+  the dark theme's orange there. The contents list has a few pixels more between its lines, and Show the code takes a
+  tap above and below its words.
+
+**Whiteboard text in Light mode:** the board is always dark, so every kind of text on it (`p`, `li`, links) needs its own
+light colour (`--bt`). Anything that inherits the page colour is unreadable there in Light mode.

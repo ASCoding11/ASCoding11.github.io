@@ -215,7 +215,7 @@
   function go(m, tx, tz, want, dt) {
     if (!m.door) getOn(m, tx, tz, want, dt); if (m.way && want > 0.1) { tx = m.way[0].x; tz = m.way[0].z; want = Math.min(want, 1.5); m.dg = false; } else if (want > 0.1 && m.near < 65) { if ((m.av = (m.av || 0) - dt) < 0) { m.av = m.near < 30 ? 0.22 : 0.45; dodge(m, tx, tz); } if (m.dg) { tx = m.dx; tz = m.dz; } } else m.dg = false;
     var p = m.pos; if (m.state === 'go' && !m.door && !(m.fear > 0) && !m.way && want > 0.1) { if ((m.offT = (m.offT || 0) - dt) < 0) { m.offT = 0.4; m.home = kindAt(p.x, p.z) === 0 && off(p.x, p.z) && !(m.w && range(m.w, m.s)[4]) ? ashore(p) : null; } if (m.home) { tx = m.home.x; tz = m.home.z; } }
-    var dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); m.speed = M.approach(m.speed, want, want > m.speed ? 4 : 6, dt); if (m.speed < 0.02) { m.speed = 0; settle(m, dt); return; }
+    var dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); m.want = want; m.speed = M.approach(m.speed, want, want > m.speed ? 4 : 6, dt); if (m.speed < 0.02) { m.speed = 0; settle(m, dt); return; }
     if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
     var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
     // nobody steps off the curb who isn't crossing: they go along it (but for the way round a stoop, range()[4])
@@ -319,7 +319,7 @@
     var C = RP.Crowd, al = G.alpha == null ? 1 : G.alpha, i, m, cam = RP.R.camera.position; var news = 0;
     for (i = 0; i < L.length; i++) {
       m = L[i]; var a = m.actor, p = m.rpos && a ? m.rpos : m.pos;
-      if (a) { if (!a.rag) { a.root.position.copy(p); a.root.rotation.y = (m.ryaw != null ? m.ryaw : m.yaw) + (m.dy || 0); var dw = m.speed < 0.2 && DO[m.pose] || null; if (a.act && (m.did || null) !== dw) { a.act(dw, a._fresh > 0 ? { fade: 0 } : undefined); m.did = dw; } a.setIdle(dw ? null : pose(m)); a.drive({ speed: m.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: m.speed > 3.6 ? 1 : 0, turnRate: 0 }); } var h = Math.abs(cam.x - p.x) + Math.abs(cam.z - p.z); a.root.visible = h > 1.0 || Math.abs(cam.y - p.y - 1.5) > 1; if (m.seen || h < 40 || a.rag) a.update(dt); continue; }
+      if (a) { if (!a.rag) { a.root.position.copy(p); a.root.rotation.y = (m.ryaw != null ? m.ryaw : m.yaw) + (m.dy || 0); var dw = m.speed < 0.2 && DO[m.pose] || null; if (a.act && (m.did || null) !== dw) { a.act(dw, a._fresh > 0 ? { fade: 0 } : undefined); m.did = dw; } a.setIdle(dw ? null : pose(m)); a.drive({ speed: m.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: m.speed > 3.6 ? 1 : 0, turnRate: 0, goal: m.want || 0 }); } var h = Math.abs(cam.x - p.x) + Math.abs(cam.z - p.z); a.root.visible = h > 1.0 || Math.abs(cam.y - p.y - 1.5) > 1; if (m.seen || h < 40 || a.rag) a.update(dt); continue; }
       if (!m.h) { if (news++ > 6 || !C) continue; look(m); if (!m.h) { news = 99; continue; } }
       var h2 = m.h; h2.pos.set(m.pos.x, m.y, m.pos.z); h2.yaw = m.yaw + (m.dy || 0); h2.speed = m.speed; h2.act = m.speed > 0.2 ? 'walk' : ACT[m.pose] || 'stand';
     }
@@ -476,8 +476,14 @@
   var lx = 1e9, lz = 1e9, fresh = 0;
   function jumped(dt) {
     var F = G.focus; if (Math.hypot(F.x - lx, F.z - lz) > 60 && lx < 1e8) { for (var i = L.length - 1; i >= 0; i--) if (!L[i].keep) drop(i); walks = []; round(); fresh = 6; } lx = F.x; lz = F.z; if (fresh <= 0) return; fresh -= dt; var t0 = performance.now(); while (todo && performance.now() - t0 < 1.2) more(1); if (todo) return;   // (a little a step, or the picture stops)
-    if (!walks.length) { if (!todo && tick % 15 === 0) round(); return; } behind(); var n = room(); for (i = 0; i < 260 && L.length < n && performance.now() - t0 < 1.8; i++) come(true); if (L.length >= n * 0.92) { fresh = 0; madeT = 0; dressing(); }
+    if (!walks.length || tick % 60 === 0) { if (!todo && tick % 15 === 0) round(); if (!walks.length) return; } behind(); var n = room(); for (i = 0; i < 260 && L.length < n && performance.now() - t0 < 1.8; i++) come(true); if (L.length >= n * 0.92) { fresh = 0; madeT = 0; dressing(); }
   }
+  // the same while the picture is still dark (Game.go, once the ground is there): 0.4 s at most, the rest comes as above
+  X.arrive = function () {
+    var F = G.focus, t0, i, n; if (Math.hypot(F.x - lx, F.z - lz) > 60 && L.length) { behind(); if (lx < 1e8 || L.length < room() * 0.92) for (i = L.length - 1; i >= 0; i--) if (!L[i].keep) drop(i); }
+    lx = F.x; lz = F.z; behind(); n = room(); if (L.length >= n * 0.92) return; sides.clear(); walks = []; round(); more(1e9); behind(); n = room(); t0 = performance.now(); for (i = 0; i < 4000 && L.length < n && (i < 200 || performance.now() - t0 < 400); i++) come(true);   // (the clock starts here: in a new game finding the sidewalks took all of it, and nobody came)
+    for (i = 0; i < L.length; i++) going(L[i]); fresh = L.length < n * 0.92 ? 6 : 0; if (RP.Chars && RP.R && RP.R.scene) for (i = 0; i < 20; i++) { madeT = 0; dressing(); }
+  };
   X.start = function () { var C = RP.Crowd, k; bodyT = G.time + 6; if (C && C.update && RP.R && RP.R.camera) for (k = 0; k < 40 && C.ready() < 6; k++) C.update(0.13);   // (behind the loading picture: the first six bodies)
     pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; round(); more(1e9); behind(); var n = room(), i; for (i = 0; i < 4000 && L.length < n; i++) come(true); for (i = 0; i < L.length; i++) going(L[i]); fresh = L.length < n * 0.9 ? 6 : 0; if (RP.Chars && RP.R && RP.R.scene) { madeT = 0; for (i = 0; i < 20; i++) { madeT = 0; dressing(); } } };
   X.clear = function () { while (L.length) drop(L.length - 1); pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; X.road.length = 0; X.density = 1; walks = []; todo = null; wx = lx = 1e9; fresh = 0; sides.clear(); fast.length = 0; };

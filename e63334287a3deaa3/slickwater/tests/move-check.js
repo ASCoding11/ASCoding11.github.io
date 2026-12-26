@@ -25,9 +25,9 @@ const r = await ev(async part => {
     for (const k of [1, -1]) { const x = o.x + sx * k, z = o.z + sz * k, dx = c.x - x, dy = c.y - o.y - 1.6, dz = c.z - z, d = Math.hypot(dx, dy, dz); hit = d > 0.05 && W.ray(x, o.y + 1.6, z, dx / d, dy / d, dz / d, d, { noWater: true, skip: post }); if (!hit) return null; } return hit; };
   for (const [name, x, z] of [['Village', -549, 3164], ['FiDi', 500, 5908], ['LES', 1542, 4295], ['Midtown', 300, -723]]) {
     if (part && part !== name) continue;
-    const s = RP.Roads.snap(x, z), mid = {}, sd = {}; let at = null; await R.go(x, z, 0); R.sim(10); p = G.player;
-    for (let k = 1; k < 9 && !at; k++) for (const side of [1, -1]) { const m = s.e.L * k / 9; RP.Roads.at(s.e, m, 0, mid); RP.Roads.at(s.e, m, side, sd); const dx = sd.x - mid.x, dz = sd.z - mid.z, l = Math.hypot(dx, dz), h = W.ray(mid.x, 1, mid.z, dx / l, 0, dz / l, 30, { noWater: true, skip: b => b.kind !== 'building' });
-      if (h && W.near(h.x, h.z, 0.3, []).some(b => b.kind === 'building' && b.hx > 3)) { at = { x: h.x - dx / l * 0.7, z: h.z - dz / l * 0.7, yaw: mid.yaw, w: Math.sign(RP.M.wrap(Math.atan2(dx, dz) - mid.yaw)) }; break; } }
+    const mid = {}, sd = {}; let at = null; await R.go(x, z, 0); R.sim(10); p = G.player;   // (the street there, or the next ones to it: a block may be all landmarks, with walls of their own)
+    for (const [ox, oz] of [[0, 0], [0, -90], [90, 0], [-90, 0], [0, 90], [90, -90], [-90, -90]]) if (!at) { const s = RP.Roads.snap(x + ox, z + oz); for (let k = 1; k < 9 && !at; k++) for (const side of [1, -1]) { const m = s.e.L * k / 9; RP.Roads.at(s.e, m, 0, mid); RP.Roads.at(s.e, m, side, sd); const dx = sd.x - mid.x, dz = sd.z - mid.z, l = Math.hypot(dx, dz), h = W.ray(mid.x, 1, mid.z, dx / l, 0, dz / l, 30, { noWater: true, skip: b => b.kind !== 'building' });
+      if (h && W.near(h.x, h.z, 0.3, []).some(b => b.kind === 'building' && b.hx > 3)) { at = { x: h.x - dx / l * 0.7, z: h.z - dz / l * 0.7, yaw: mid.yaw, w: Math.sign(RP.M.wrap(Math.atan2(dx, dz) - mid.yaw)) }; break; } } }
     if (!at) { rows.push(name + ': no wall found'); out['bad ' + name] = 1; continue; } await R.go(at.x, at.z, at.yaw); R.sim(20); p = G.player;
     const why = {}, jl = []; let bad = 0, clip = 0, jump = 0, hid = 0, stuck = 0, tot = 0, big = 0, lx = null, ld = 0, dist0 = 0;
     for (const off of [0, 0.7, -0.7, 1.5, -1.5, 3]) {

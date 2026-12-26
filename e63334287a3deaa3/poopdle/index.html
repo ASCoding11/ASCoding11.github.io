@@ -6,6 +6,7 @@
 <script src="/e63334287a3deaa3/poopdle/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Poopdle</title>
+<meta name="description" content="Poopdle: Change one letter at a time to turn the word of the day into POOP. Every step has to be a real word. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/poopdle/">
 <meta name="referrer" content="no-referrer">
@@ -217,28 +218,43 @@ function countdown() {
 }
 
 // ------------------------------------------------------------------ the daily:poopdle record (read by the Daily hub)
+let endedAt = 0; // when a daily game was last finished on this page
 const Daily = {
   blank: () => ({ v: 1, days: {}, played: 0, wins: 0, streak: 0, maxStreak: 0, last: '', dist: {} }),
-  load() {
+  // the record as it is saved, made safe to read
+  read() {
     let o = store.get('daily:' + SLUG, null);
     if (!o || typeof o !== 'object' || o.v !== 1) o = Daily.blank();
     ['played', 'wins', 'streak', 'maxStreak'].forEach((f) => { o[f] = Math.max(0, +o[f] || 0); });
     if (!o.days || typeof o.days !== 'object') o.days = {};
     if (!o.dist || typeof o.dist !== 'object') o.dist = {};
-    const t = today(), y = addDays(t, -1);
-    if (o.streak && o.last !== t && o.last !== y) { o.streak = 0; store.set('daily:' + SLUG, o); }
     return o;
   },
+  // the record as it counts today. A streak that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open, and be won after midnight
+  load() {
+    const o = Daily.read(), t = today();
+    if (o.last !== t && o.last !== addDays(t, -1) && o.last !== addDays(t, 1)) o.streak = 0; // (a day ahead: played in another time zone)
+    return o;
+  },
+  // days won in a row up to the newest one
+  row(o) { let n = 0, all = 0, d = o.last; const was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); },   // `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
+  // time for the next day's puzzle? Not in the middle of one, nor in the minute after one is finished past midnight: its ending is still being read
+  due(k, done, begun) { return k !== today() && (done ? Date.now() - endedAt > 60000 && !document.querySelector('.modal') : !begun); },
   // res: {win, score (moves over par), tries (moves), time, dist}; called once when a daily game ends
   finish(k, res) {
-    const o = Daily.load();
+    endedAt = Date.now();
+    const o = Daily.read();
     if (o.days[k] && o.days[k].done) return o;
-    const prev = addDays(k, -1);
+    const prev = addDays(k, -1), late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
     o.days[k] = { done: true, win: !!res.win, score: res.score == null ? null : res.score, tries: res.tries == null ? null : res.tries, time: res.time == null ? null : Math.round(res.time) };
     o.played++;
-    if (res.win) { o.wins++; o.streak = (o.days[prev] && o.days[prev].win && o.streak > 0) ? o.streak + 1 : 1; } else o.streak = 0;
+    if (res.win) o.wins++;
+    if (late) o.streak = Math.max(o.streak, Daily.row(o));
+    else if (res.win && o.days[prev] && o.days[prev].win && o.streak > 0) o.streak++;
+    else if (res.win) { if (o.streak > 0) o.was = { n: o.streak, last: o.last }; o.streak = 1; }
+    else o.streak = 0;
     o.maxStreak = Math.max(o.maxStreak, o.streak);
-    if (!o.last || k > o.last) o.last = k;
+    if (!late) o.last = k;
     if (res.dist != null) o.dist[res.dist] = (o.dist[res.dist] || 0) + 1;
     const cut = addDays(today(), -59);
     Object.keys(o.days).forEach((d) => { if (d < cut) delete o.days[d]; });
@@ -273,6 +289,7 @@ document.body.insertBefore(h('header', { id: 'top' }, [
 ]), document.body.firstChild);
 // The Leaderboard: stats.js puts its button in the hidden #lbHold (data-board-in), and the trophy in the top bar presses it,
 // so nothing is added under the keyboard or squeezed in beside the ladder with the phone sideways (as Sudoku does).
+// The whole row, with the Ranked | Unranked switch, shows at the end of Statistics.
 const lbBtn = $('lbBtn');
 lbBtn.addEventListener('click', () => { const b = document.getElementById('brlb-open'); if (b) b.click(); });
 function lbReady() { lbBtn.hidden = !document.getElementById('brlb-open'); }
@@ -288,7 +305,7 @@ function modal(title, body) {
   const m = h('div', { class: 'modal', onclick: (e) => { if (e.target === m) closeModal(); } }, [box]);
   lastFocus = document.activeElement; document.body.appendChild(m); openModal = m; box.querySelector('.x').focus();
 }
-function closeModal() { if (openModal) { openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
+function closeModal() { if (openModal) { const lb = $('lbHold'); if (openModal.contains(lb)) { lb.hidden = true; document.body.appendChild(lb); } openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
 function copyText(t) {
   function fallback() {
     const a = h('textarea', { readonly: '', style: 'position:fixed;left:-9999px;top:0' }); a.value = t; document.body.appendChild(a); a.select();
@@ -334,6 +351,7 @@ function openStats(meKey) {
       h('span', { class: 'cd', id: 'cd', text: countdown() }),
       t ? h('button', { class: 'cta', text: 'Share', onclick: share }) : null])
   ]));
+  const lb = $('lbHold'); if (lb.querySelector('#brlb-open')) { openModal.querySelector('.box').appendChild(lb); lb.hidden = false; }   // the Ranked | Unranked switch lives here (closeModal puts it back)
   clearInterval(cdTimer); cdTimer = setInterval(() => { const c = $('cd'); if (!c) { clearInterval(cdTimer); return; } c.textContent = countdown(); }, 1000);
 }
 $('helpBtn').addEventListener('click', openHelp);
@@ -376,6 +394,7 @@ const D = () => L.from(st.target).all;
 function save() {
   if (!st) return;
   const o = { day: st.day, target: st.target, start: st.start, words: st.words, moves: st.moves, log: st.log, hints: st.hints, done: st.done, win: st.win, t0: st.t0, t1: st.t1, cue: st.cue };
+  if (st.mode === 'daily') { const s = store.get(SLUG + ':day', null); if (s && s.day > st.day && s.day <= today()) return; } // never over a newer day's puzzle, open in another tab
   store.set(SLUG + ':' + (st.mode === 'daily' ? 'day' : 'free'), o);
 }
 function fresh(mode, start, target, day) {
@@ -587,10 +606,9 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => { const b = e.detail && e.target && e.target.closest && e.target.closest('button'); if (b) b.blur(); });
 setInterval(() => {
   const e = $('nextIn'); if (e) e.textContent = 'Next in ' + countdown();
-  if (st && st.mode === 'daily' && st.day !== today() && !typed) start('daily');
+  if (st && st.mode === 'daily' && Daily.due(st.day, st.done, st.t0) && !typed) start('daily');
 }, 1000);
 
-Daily.load(); // clears a streak that ended before yesterday
 start('daily');
 if (!store.get(SLUG + ':seen', 0)) setTimeout(openHelp, 250);
 document.addEventListener('backroom:lang', () => { if (st) render(); });

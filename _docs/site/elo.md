@@ -4,7 +4,7 @@
 
 ranked ratings (Elo), one per game, for the online games that end with a winner: Boostball, Rumble Karts, Backrooms
 1v1–4v4, Battle Royale, Slipstream, Turbo Trail, Tumble Trials, Chromaflage, Props vs Hunters, Puffer Party,
-Deepword's Brawl, Lokop, Sky Duel and Dark Splash. Shell Crackers keeps its own older rating (`shellcr-rank`,
+Deepword's Brawl, Lokop, Sky Duel, Dark Splash and Keyed Up (not its handicap races). Shell Crackers keeps its own older rating (`shellcr-rank`,
 `rooms/sc-ratings`) and doesn't load this file; the maths here is the same as its. Each game loads it next to
 stats.js (`<script src="/e63334287a3deaa3/elo.js" data-game="<folder>" defer></script>`) and calls
 `BackRoomElo.report({ id, won, opp: [{ u: uid, s }, { bot: 1, s }] })` once where its online match or round ends
@@ -19,11 +19,13 @@ each time they went down), and the one with the higher score "beats" the other (
 usual Elo one (K 36 for the first 10 matches, then 24), averaged over the opponents and multiplied by the number of
 real opponents (×1 for one, 25% more for each extra, at most ×3); bots count as rated 1000, and a match with no real
 opponent isn't rated, so practice and bot-only rooms never move a rating. Everyone starts at 1000 and stays in
-100–3000. `id` stops a match being rated twice (results screens can be drawn more than once). Storage: this
+100–3000. `id` stops a match being rated twice (results screens can be drawn more than once). An hour in one game never takes a
+rating more than 300 points below where the hour began (`hour()`, in this tab), whatever the room says. Storage: this
 browser's `elo:<folder>` (`{ r, g, wn, pk, uid }`) and the Realtime Database at `rooms/elo-<folder>/players/<uid>`
 (`n, c, x, z, h, ts` as the shared rules need, plus `u`, the player's Ranked | Unranked choice for the game, and
 `r, g, wn, pk` once a match has been rated), written by the player's own browser; on load the account's saved rating
-wins, and opponents' ratings are read from their nodes when a match is reported. So, like every Back Room stat, it
+wins, unless this browser holds more matches of the same player's (one that never reached the account, or a guest's who has now
+signed in with Google, `an`), and nothing is written until the account's rating has been read (`synced`), and opponents' ratings are read from their nodes when a match is reported. So, like every Back Room stat, it
 is self-reported and not cheat-proof. It never signs in or makes a Firebase app itself (it uses the game's), and
 every call swallows its own errors, so it can't stop a game. After a rated match a small pill at the top shows the
 new rating and the change. stats.js reads `elo:<folder>` into the game's `elo` stat (the list of folders is next to

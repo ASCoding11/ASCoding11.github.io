@@ -261,5 +261,239 @@ Huet huet|black throated huet huet
 Turca|moustached turca
 Crested gallito
 Wrenthrush|zeledonia
+Faverolles|salmon faverolles
+Dorking chicken|dorking
+Barnevelder
+Marans|black copper marans|maran
+Welsummer
+Ameraucana
+Araucana
+Easter Egger
+Polish chicken
+Delaware chicken
+New Hampshire Red
+Buckeye chicken
+Dominique chicken
+Java chicken
+Chantecler
+Black Star chicken
+Red Star chicken
+ISA Brown
+Golden Comet
+Lohmann Brown
+Frizzle chicken
+Orloff chicken
+Lakenvelder
+Minorca chicken
+Andalusian chicken|blue andalusian
+Jersey Black Giant
+Ayam Cemani
+Aseel|asil
+Shamo
+Malay chicken
+Kadaknath
+Sultan chicken
+Crevecoeur
+Houdan
+La Fleche
+Bielefelder
+Swedish Flower Hen
+Olive Egger
+Cream Legbar
+Rhode Island White
+Pekin bantam
+Bourbon Red turkey
+Narragansett turkey
+Royal Palm turkey
+Standard Bronze turkey|bronze turkey
+Black Spanish turkey|norfolk black turkey
+Slate turkey|blue slate turkey
+Beltsville Small White
+White Holland turkey
+Jersey Buff turkey
+Chocolate turkey
+Cambridge Bronze turkey
+Roman goose|tufted roman goose
+Shetland goose
+Diepholz goose
+Tula goose
+Arzamas goose
+Danish Landrace goose
+White tailed ptarmigan
+Red grouse
+Gunnison sage grouse
+Lesser prairie chicken
+Heath hen
+Black billed capercaillie
+Caucasian black grouse
+Chinese grouse|severtzov's grouse
+Siberian grouse
+Common quail
+Black throated bobwhite
+Crested bobwhite
+Tawny faced quail
+Ocellated quail
+Long tailed wood partridge
+Bearded wood partridge
+Buffy crowned wood partridge
+Tataupa tinamou
+Slaty breasted tinamou
+Rusty tinamou
+Small billed tinamou
+Grey tinamou
+Black tinamou
+White throated tinamou
+Tawny breasted tinamou
+Hooded tinamou
+Bartlett's tinamou
+Barred tinamou
+Dwarf tinamou
+Lesser nothura
+White bellied nothura
+Andean tinamou
+Quebracho crested tinamou
+Taczanowski's tinamou
+Huayco tinamou
+Choco tinamou
+Berlepsch's tinamou
+Yellow legged tinamou
+Pale browed tinamou
+Red legged tinamou
+Grey legged tinamou
+Brazilian tinamou
+Tepui tinamou
+Kalinowski's tinamou
+Magdalena tinamou
+Black capped tinamou
+Brown tinamou
+Edwards's pheasant
+Salvadori's pheasant
+Hume's pheasant|mrs hume's pheasant
+Imperial pheasant
+Malayan peacock pheasant
+Bronze tailed peacock pheasant
+Germain's peacock pheasant
+Cabot's tragopan
+Blyth's tragopan
+Western tragopan
+Chinese monal
+Sclater's monal
+Tibetan eared pheasant
+Crestless fireback
+Malayan crested fireback
+Plumed guineafowl
+White breasted guineafowl
+Black guineafowl
+Black curassow
+Yellow knobbed curassow
+Blue billed curassow
+Red billed curassow
+Crestless curassow
+Northern helmeted curassow
+Alagoas curassow
+Salvin's curassow
+Red billed brushturkey
+Bruijn's brushturkey|waigeo brushturkey
+Collared brushturkey
+Philippine megapode|tabon scrubfowl
+Tanimbar megapode
+Biak megapode
+New Guinea scrubfowl
+Sula megapode
+Vanuatu megapode
+Forsten's megapode
+Banded ground cuckoo
+Sumatran ground cuckoo
+Coral billed ground cuckoo
+Red capped coua
+Coquerel's coua
+Pitta like ground roller
+Short legged ground roller
+Jocotoco antpitta
+Ochre breasted antpitta
+Eastern bristlebird
+Rufous bristlebird
+Western bristlebird
+Southern emu wren
+Mallee emu wren
+Rufous crowned emu wren
+Black grasswren
+Eyrean grasswren
+Thick billed grasswren
+White necked rockfowl|bare headed picathartes
+Grey necked rockfowl
+Ocellated tapaculo
+Sandy gallito
+Barred buttonquail
+Painted buttonquail
+Small buttonquail
+Abyssinian ground hornbill
+Tibetan snowcock
+Caucasian snowcock
+Altai snowcock
+Philby's partridge
+Przevalski's partridge
+Arabian partridge
+Chinese bamboo partridge|bamboo partridge
+Hainan partridge
+Long billed partridge
+Ferruginous partridge
+Udzungwa forest partridge
+Black wood partridge
+Rufous throated partridge
+Chestnut breasted partridge
+Sichuan partridge
+Taiwan partridge|taiwan hill partridge
+Orange necked partridge
+Ring necked francolin
+Handsome francolin
+Swamp francolin
+Jackson's francolin
+Scaly francolin|scaly spurfowl
+Red billed spurfowl
+Natal spurfowl
+Hildebrandt's spurfowl
+Yellow necked spurfowl
+Grey breasted spurfowl
+Red winged francolin
+Shelley's francolin
+Orange River francolin
+Grey winged francolin
+Djibouti francolin
+Harwood's francolin
+Clapperton's spurfowl
+Double spurred spurfowl|double spurred francolin
+Heuglin's spurfowl
+Ahanta spurfowl
+Latham's forest francolin
+Nahan's partridge
+Speckled Sussex
+Silver Laced Wyandotte
+Black Australorp
+Rhode Island Red bantam
+Brahma bantam
+Cochin bantam
+Marsh daisy chicken
+Scots Dumpy
+Scots Grey
+Derbyshire Redcap
+Old English Game chicken
+Indian Game
+Ixworth chicken
+Norfolk Grey
+Light Sussex
+Coronation Sussex
+Bresse chicken|poulet de bresse
+Sicilian Buttercup
+Hamburgh chicken
+Penedesenca
+Empordanesa
+Kraienkoppe
+Vorwerk chicken
+Lamona chicken
+Holland chicken
+Nankin chicken
+Chocolate Orpington
+Lavender Orpington
 
 [drop]

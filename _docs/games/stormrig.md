@@ -7,36 +7,66 @@ Stormrig (working title; the name lives in `SR.GAME_NAME` in `js/core.js` and in
 to anyone without the `stormrig:preview` flag, which the admin page's "Stormrig" card sets; localhost always opens;
 `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry until it opens; the phone
 thumbnail waits in `m/thumbs/stormrig.jpg`), a single-player third-person story action game in five chapters and a
-Patrol mode (three.js r187 with `../autores.js` and `../loadscreen.js`; no Firebase, no ads). Kit, a lifeboat
-mechanic, is held in a mine under the sea, builds a walking boiler out of scrap behind the guards' backs, breaks out
-in it, goes home to a lighthouse and builds a suit that flies.
+Patrol mode (three.js r187 with `../autores.js`, `../loadscreen.js` and `../keybinds.js`; no Firebase, no ads). Kit,
+a lifeboat mechanic, is held in a mine under the sea, builds a walking boiler out of scrap behind the guards' backs,
+breaks out in it, goes home to a lighthouse and builds a suit that flies.
 
 **It is an original story:** it was asked for as "like" a well-known armoured-hero film, and only the kind of game
 is meant. Never add that film's names, suit shapes, red and gold, round chest light, face plate, villains, scenes,
 lines or music. Nobody is killed: people are knocked out cold. No swearing or sexual content. Read its `DESIGN.md`
 (world, suits, chapters, look, rules, code) before changing it.
 
-- **Files:** plain scripts in `js/`, one per system, all on `window.SR`, each with its use written at the top:
-  `core.js` (every feel number is in `SR.TUNING`), `foot.js`, `kettle.js` and `bird.js` (Kit on foot, in the scrap
-  suit, in the flying one), `foes.js`, `guard.js`, `machine.js`, `hermit.js` and `breakwater.js` (who is in the
-  way), `combat.js`, `rag.js` (falling bodies), `chars.js`, `anim.js` and `poses.js` (how people move), `rig.js`,
-  `suit.js` and `suitup.js` (suits made of plates), `build.js` (the building jobs), `render.js`, `mat.js`,
-  `water.js` and `fx.js`, `cam.js`, `hud.js`, `menu.js`, `wait.js` (the loading screen before a chapter),
-  `touch.js`, `audio.js`, `lines.js` (every spoken line), `es.js` (Spanish), and `js/levels/`. People move with
-  Agent 00X's library of real motion capture; it was built before the shared `motionkit/` and doesn't use it.
-  Groundbreaker and Threeline began as copies of this engine, so a fix in one doesn't reach the others.
+- **Files:** plain scripts in `js/`, one per system, all on `window.SR`, each with its use written at the top (the
+  order they load in is the list in `index.html`): `core.js` (every feel number is in `SR.TUNING`), `boot.js` and
+  `main.js` (the start, the frame loop, short scripts for scenes), `foot.js`, `kettle.js` and `bird.js` (Kit on foot,
+  in the scrap suit, in the flying one), `foes.js`, `guard.js`, `hatch.js` (the man behind a ship's door),
+  `machine.js`, `hermit.js` and `breakwater.js` (who is in the way), `combat.js`, `rag.js` (falling bodies),
+  `chars.js`, `anim.js` and `poses.js` (how people move), `dig.js` (one of them shovelling coal), `props.js` (what
+  they hold), `face.js` and `mouths.js` (how they speak; `mouths.js` is made by `tools/audio/mouths.py` whenever a
+  voice changes), `rig.js`, `suit.js` and `suitup.js` (suits made of plates), `build.js` (the building jobs),
+  `use.js` (things to press E at), `render.js`, `mat.js`, `rooms.js` (the lit rooms behind the ferry's windows),
+  `water.js` and `fx.js`, `clouds.js` (the clouds you
+  fly into, through and out on top of), `flame.js` (small fires that burn in one place), `wake.js`, `pour.js`, `pool.js` and
+  `breach.js` (what boats and flyers leave on the sea, water running off a giant, water in a room, the hole the sea
+  comes in by), `fresnel.js` (the lighthouse's lens), `cam.js`, `hud.js`, `way.js` (the line of lamps to the goal),
+  `menu.js`, `wait.js` (the loading screen before a chapter), `input.js` and `touch.js`, `audio.js`, `story.js` and
+  `lines.js` (who speaks, every spoken line), `es.js` (Spanish), and `js/levels/` (`mine.js` chapter 1, `boil.js` and
+  `crown.js` chapter 2, `coast.js` chapter 3 and what every chapter outdoors shares, `harbour.js` chapter 4, `eye.js`
+  chapter 5, `patrol.js`, and `opening.js`, the flight a new game begins with). People move with Agent 00X's library
+  of real motion capture. The shared `motionkit/` is made from the same captures (compared move by move in December 2026:
+  the same within a degree or two, so its engine would add nothing), but its walks with character are not in there: five of
+  them, set with sliders in `tools/moves/moves.json`, are baked into the library, so stokers, foremen, deckhands and Vane each
+  walk their own way (`WAY` in `js/chars.js`). Groundbreaker and Threeline
+  began as copies of this engine, so a fix in one doesn't reach the others.
+- **Story, kept short** (an owner's wish, December 2026): every scene can be watched, or skipped with one press of Space,
+  Enter, A or the Skip button. What mattered in it then stands on a plain dark slide, like subtitles (`SR.GIST` in
+  `js/lines.js`, `SR.slide` in `js/story.js`), and the game waits behind it for one more press. A new scene that tells
+  something needs its slide, in both languages. About twenty lines that only made scenes longer were cut then.
 - **Saved** in localStorage only: `stormrig:save` (chapter and save point reached, best times, patrol lamps, paint)
-  and `stormrig:settings`. Neither is in the account's list yet.
-- **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is
-  what gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player
-  skips it; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a
-  control.
+  and `stormrig:settings`, which are not in the account's list yet, and changed keys in `keybinds:stormrig`.
+- **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
+  gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
+  it, and what somebody has to know from it goes on its slide; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+- **On a phone** a button is only there while its move is allowed (`P.can`, `js/touch.js`): whoever switches every move
+  off and then asks for one has to allow that one, or there is nothing to press (`tests/thumbs.js`). What is drawn on
+  the glass's left edge steps aside for a notch (`SR.Hud.notch`). On Low a blow and a hull nearly gone show as a red
+  edge (`#hurt`), as there is no last pass to do it. Leaving the page pauses; when the phone has taken the graphics
+  away, `R.watchLoss` paints again what only the card had (the reflections), reads the stone and wood of the world again
+  (`SR.Mat.again`: those pictures are thrown out of memory once they are on the card) and `SR.Menu.lost` offers Reload
+  if the graphics don't come back. Another graphics quality chosen during a chapter waits for the title (`R.stale`): the page starts
+  again for it, which used to throw away everything since the last save point.
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `python3 tools/es-check.py`, and make its voice again with
-  `tools/audio/voices.py`.
+  `tools/audio/voices.py`. A line can be taken out without that: its clip out of the bank, its entry out of
+  `mouths.js`. Whatever changes in `assets/audio/`, raise `V` in `js/audio.js`, or browsers mix the old list with the new sounds.
 - **Made by script:** the suits, machines, both worlds, people's packing, sounds and music all come out of `tools/`
   (`tools/README.md`; Blender's Python, no hand-made files), so change the script and run it again. Outside assets
-  and licences: `CREDITS.md`.
+  and licences: `CREDITS.md`. People, their motion and the surfaces come from free libraries (Microsoft Rocketbox,
+  Poly Haven and others), taken in before the site's rule of 24 December 2026 that everything is built in code. By
+  that rule they stay until an owner asks for a replacement, and no more are added.
 - **Tests** (`tests/README.md`): `tests/whole.js` plays the whole story from title to last end card by itself, on a
-  phone's screen too. Measured at Medium: up to about 60 draw calls and 390,000 triangles a frame. Not yet checked
-  on a real graphics card, on loudspeakers, on a real phone, or in Safari or Firefox.
+  phone's screen too; `tests/masher.js` presses anything at any time to find what stops it. Measured at Medium over
+  all five chapters: mostly about 50 draw calls and 250,000 triangles a frame, at most 144 (holding the lift) and
+  448,000 (chapter 4's square). On a phone, Low draws about 620,000 dots with smoothed edges, and `../autores.js`
+  takes from that where the phone is too slow. Not yet checked on a real graphics card, on loudspeakers, on a real phone, or in
+  Safari or Firefox.

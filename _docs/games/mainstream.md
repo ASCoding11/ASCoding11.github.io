@@ -55,10 +55,15 @@ time that was left.
 **The strip under the mode switch** is the run drawn as a river in ten stretches that widen with the multiplier; a
 finished stretch is filled as far as that answer placed (the top answer fills the channel, an off-board answer is a
 thread, a pass or time-out a dry dashed bed). After each answer the board shows all ten with bars as long as their
-points, the player's row marked; the results list opens each prompt's board again. On a phone the Enter and Pass
+points, the player's row marked; the results list opens each prompt's board again. On a computer (900 px wide and 640 px tall
+or more) everything is bigger, and under 860 px of height the board is two columns so that it and Next fit without a
+scroll. On a phone the Enter and Pass
 buttons don't take the cursor out of the box (the keyboard stays up between tries), the keyboard drops for the
 board, a phone on its side gets the board in two columns, and under 300 px of height (sideways with the keyboard up)
-only the prompt, the clock and the box show. Reduced motion turns off the row, fill and shake animations. Storage:
+only the prompt, the clock and the box show; under 220 px on a phone the title bar goes too, so the prompt, the box and
+the "isn't an answer we accept" line all fit in 140 px. `fit()` sets the body classes for this (`tiny`, `sliver`) from the
+height you can see, because an iPhone's keyboard covers the page without making it shorter; `render()` sets `asking` and
+`told` (the board is up). Reduced motion turns off the row, fill and shake animations. Storage:
 the shared daily record `daily:mainstream` (`score` = points, `tries` = top answers, `dist` = band 0 to 5, 0 the
 best), `mainstream:day` (`{ v, sv, day, picks: [questions], res: [{ a: answer shown, r: place 1-10, 0 off the board,
 -1 passed, -2 out of time }], left: ms left on the prompt being asked, done }`; points are worked out again from
@@ -74,3 +79,9 @@ and the page redraws on a switch. The prompts and board answers come from Deepwo
 
 **Looks:** `locker.js` (see `pagelooks.js`) draws themes, badges beside the score and win effects, played when a run
 ends. All are won in drops; the “Daily Streak” badge is too, it doesn't follow the streak.
+
+**Loading:** Deepword's `prompts.js` is 1.6 MB (about 620 KB sent), so it and `boards.js` load with `defer`: the page
+draws the title bar, the mode switch, the river and a "Loading the prompts…" card at once, then `takeBank()` reads both
+files and the run starts when `boards.js` has had its turn (its `load` or `error` event; it runs after `prompts.js`). A
+tap on Daily or Unlimited before that is remembered (`want`). If the file never comes, the card says the prompts didn't
+load. Which prompts a day gets is worked out exactly as before.

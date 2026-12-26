@@ -25,10 +25,6 @@ oslo
 sapporo
 albertville
 
-[lure]
-
-[deep]
-
 [gem]
 # The first Winter Games (1924), the only town to host twice before the war, 1936, and the 1960 Games by Lake Tahoe.
 chamonix
@@ -85,3 +81,29 @@ chamrousse
 autrans
 villard-de-lans
 alpe d'huez
+# More venue towns of past Winter Games.
+Kearns
+Midway
+Huntsville
+Øyer|oyer
+Ringebu
+Norefjell
+Igls
+Adler
+Saint-Nizier-du-Moucherotte|saint nizier
+peking
+chamonix mont blanc
+saint moritz
+garmisch
+cortina
+olympic valley
+insbruck
+lilehammer
+slc
+torino
+vancouver bc
+sotchi
+pyeong chang
+milano
+grenobel
+nagona

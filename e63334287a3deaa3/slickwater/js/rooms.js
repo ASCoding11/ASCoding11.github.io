@@ -63,9 +63,12 @@
     function lay(A, t, i, N, url, nm) { return A ? A.lay(i, { url: url }) : bmp(url).then(function (b) { return job(function () { put(t, i, N, b); }, nm); }); }
     P.take = function (name) {   // → { i: its layer, ok: a promise }
       var s = P.slot[name]; if (!s) {
-        if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
-        s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
-        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]);
+        if (!free.length) { var old = null, age = function (k) { return P.slot[k].at + (P.slot[k].wait ? 1e9 : 0); }; for (var k in P.slot) if (!P.slot[k].use && (!old || age(k) < age(old))) old = k;   /* (one still on its way last: it would land in the new one's place) */ if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
+        s = P.slot[name] = { i: free.pop(), use: 0, bad: true };
+      }
+      if (s.bad) {   // (new, or lost on the way the last time, whoever else is waiting for it)
+        var u = DIR + 'tex/' + kind + name + '.'; s.bad = false; s.wait = true;
+        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]); s.ok.then(function () { s.wait = false; }, function () { s.wait = false; s.bad = true; });
       }
       s.use++; s.at = ++stamp; return s;
     };
@@ -234,8 +237,11 @@
   function pack(name) {
     var c = cache[name]; if (!c) c = cache[name] = { n: 0, p: fetch(DIR + name + '.bin?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('room ' + name + ': ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
       var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
-    }) }; c.n++; return c.p;
+    }) }, c.p.catch(function () { delete cache[name]; }); c.n++; return c.p;
   }
+  // a room that stands needs no more of its pack (5 MB, up to 12) than build() has copied out of it: true when nobody else is still reading there
+  function letGo(r) { var c = r.packed; r.packed = null; if (c && --c.n <= 0 && cache[r.pack] === c) delete cache[r.pack]; return !!c && c.n <= 0; }
+  function spare() { this.array = null; }   // (on the card, and nobody here reads it again. What hangs on glass is looked for among the corners and the index of S, O, P and K: js/scars.js, and 'broke' below)
   function lean(p, k) { return R.qname === 'low' && p.A[k + 'l']; }   // Low draws the shorter list of triangles (tools/rooms/coarse.py)
   // a door, a case, a camera is only drawn while it's in the picture: the ball round it, in its own units
   function ball(b, g, range) { var P = g.attr.aP.array, S = g.attr.aP.itemSize, I = g.idx.array, x = new T.Box3(), v = new T.Vector3(), i; for (i = range[0]; i < range[0] + range[1]; i++) x.expandByPoint(v.set(P[I[i] * S], P[I[i] * S + 1], P[I[i] * S + 2])); b.boundingBox = x; b.boundingSphere = x.getBoundingSphere(new T.Sphere()); }
@@ -267,16 +273,31 @@
     if (!p.A[k][1]) return Promise.resolve(null); var a = p.A[k], stride = names.length + 1, n = a[1] / (stride * 4), src = new Uint32Array(p.buf, a[0], a[1] / 4), g = { attr: {}, idx: null };
     return Promise.all(names.map(function (nm, q) { return job(function () {
       on(); var d = new Uint32Array(q ? n : n * 2), i, j, f = fmt[nm]; if (!q) for (i = 0, j = 0; i < n; i++, j += stride) { d[i * 2] = src[j]; d[i * 2 + 1] = src[j + 1]; } else for (i = 0, j = q + 1; i < n; i++, j += stride) d[i] = src[j];
-      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4), ib = !lean(p, k) && p.A[k + 'l']; if (ib) { var two = new Uint32Array(idx.length + ib[1] / 4); two.set(idx); two.set(new Uint32Array(p.buf, ib[0], ib[1] / 4), g.lo = idx.length); idx = two; } g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); }, 'geo ' + k + ' index'))).then(function () { return g; });
+      g.attr[nm] = new T.BufferAttribute(new f[0](d.buffer), f[1], f[2]); if (nm !== 'aP' || k === 'V' || k === 'D') g.attr[nm].onUpload(spare); }, 'geo ' + k + ' ' + nm); }).concat(job(function () { on(); var ia = lean(p, k) ? p.A[k + 'l'] : p.A[k + 'i'], idx = new Uint32Array(p.buf, ia[0], ia[1] / 4), ib = !lean(p, k) && p.A[k + 'l']; if (ib) { var two = new Uint32Array(idx.length + ib[1] / 4); two.set(idx); two.set(new Uint32Array(p.buf, ib[0], ib[1] / 4), g.lo = idx.length); idx = two; } g.idx = new T.BufferAttribute(n < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1); if (k === 'V' || k === 'D') g.idx.onUpload(spare); }, 'geo ' + k + ' index'))).then(function () { return g; });
   }
   var FS = { aP: [Int16Array, 4, false], aN: [Int8Array, 4, true], aUV: [Int16Array, 2, false], aLm: [Uint16Array, 2, true], aT: [Uint8Array, 4, true] }, FV = { aP: FS.aP, aN: FS.aN, aUV: FS.aLm, aT: FS.aT, aA: FS.aT, aB: FS.aT };
+  // drawn once wherever it is, as soon as it stands (so that the card has it, and not at the first turn of the head), and from then on only while it's in the picture
+  function seen() { this.frustumCulled = true; }   // (each time: R.warm, js/render.js, puts back what it found)
+  function once(m) { m.frustumCulled = false; m.onAfterRender = seen; }
+  // the big halls (library, cathedral, museum) stand in a ball that reaches out over the street: their box itself, against the edges of the picture. Before each picture (js/city/facade.js, before)
+  // (not within 32 m where rooms cast shadows: those may still fall into the picture)
+  var _fr = new T.Frustum(), _pm = new T.Matrix4();
+  X.view = function (cam) {
+    var set = false, i, j, k, r; for (i = 0; i < X.list.length; i++) {
+      r = X.list[i]; if (r.st !== 'in' || !r.shell || r.sphere.radius < 20) continue; if (!set) { set = true; _fr.setFromProjectionMatrix(_pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); }
+      var out = false, b = r.bbox; if (X.cull && !(r.sh && R.q.shadow)) for (j = 0; j < 6 && !out; j++) {   // (wholly on the far side of one edge)
+        var n = _fr.planes[j].normal, u = n.x * r.c - n.z * r.s, w = n.x * r.s + n.z * r.c, d = n.x * r.x + n.y * r.fl + n.z * r.z + _fr.planes[j].constant; out = d + Math.max(u * b.min.x, u * b.max.x) + Math.max(n.y * b.min.y, n.y * b.max.y) + Math.max(w * b.min.z, w * b.max.z) < -1; }
+      if (out || r.out) for (k = 0; k < r.shell.length; k++) r.shell[k].visible = !out || !r.shell[k].frustumCulled; r.out = out;   // (frustumCulled: it has been drawn once)
+    }
+  };
+  X.cull = true;
   function mesh(r, g, range, mat, name) {
-    var b = new T.BufferGeometry(); for (var k in g.attr) b.setAttribute(k, g.attr[k]); b.setAttribute('position', g.attr.aP); b.setIndex(g.idx); b.setDrawRange(range[0], range[1]); b.boundingSphere = r.sphere; b.boundingBox = r.bbox; r.geos.push(b);
-    var m = new T.Mesh(b, mat); m.name = 'room ' + r.id + ' ' + name; m.frustumCulled = false; m.matrixAutoUpdate = false; return m;
+    var b = new T.BufferGeometry(); for (var k in g.attr) b.setAttribute(k, g.attr[k]); b.setAttribute('position', g.attr.aP); b.setIndex(g.idx); b.setDrawRange(range[0], range[1]); b.boundingSphere = r.ball; b.boundingBox = r.bbox; r.geos.push(b);
+    var m = new T.Mesh(b, mat); m.name = 'room ' + r.id + ' ' + name; once(m); m.matrixAutoUpdate = false; return m;
   }
   function come(r) {
     r.st = 'coming'; var token = r.token = {}, on = function () { if (r.token !== token) throw 'gone'; }, tP, p, H; if (!pools) mk();
-    r.ok = pack(r.pack).then(function (q) {
+    r.ok = pack(r.pack); r.packed = cache[r.pack]; r.ok = r.ok.then(function (q) {
       on(); p = q; H = r.head = p.head; if (!r.set) { r.x = H.at[0]; r.z = H.at[1]; r.yaw = H.at[2]; r.set = true; } r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.geos = []; r.mats = []; r.tex = [];
       var su = H.surf.map(function (s) { return pools.s.take(s[0]); }), sh = H.sheets.map(function (s) { return pools.p.take(s); }); r.took = true;
       return Promise.all([strips(r, p, 'lmw', false, on), strips(r, p, 'shw', true, on)].concat(su.map(function (s) { return s.ok; }), sh.map(function (s) { return s.ok; }))).then(function (v) { r.su = su; r.sh = sh; return v; });
@@ -285,12 +306,14 @@
     }).then(function () {
       var kinds = [['S', FS, ['aP', 'aN', 'aUV', 'aLm', 'aT']], ['K', FS], ['O', FS], ['P', FS], ['D', FS], ['V', FV, ['aP', 'aN', 'aUV', 'aT', 'aA', 'aB']]]; r.g = {}; var c = Promise.resolve();
       kinds.forEach(function (k) { c = c.then(function () { return geo(p, k[0], k[2] || kinds[0][2], k[1], on).then(function (g) { on(); r.g[k[0]] = g; }); }); }); return c;
-    }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
+    }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; setTimeout(function () { if (r.st === 'broken' && r.token === token) go(r); }, 20000); r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
   }
   function build(r, p) {
     var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, r.fl + 0.01, r.z);
     var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
-    r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]);
+    // (a room is only drawn while it is in the picture: 40,000 to 150,000 triangles each, and five may stand round you, or 600 m up like the subway. The ball holds the whole shell, the baked box is at most half a metre short of it; its corners are in 1/512 m)
+    r.sphere.radius += 0.6; r.ball = new T.Sphere(r.sphere.center.clone().multiplyScalar(512), r.sphere.radius * 512);
+    r.vlo = H.vol.lo; r.vhi = H.vol.hi; var n = H.vol.n, src = new Int8Array(p.buf, p.A.vol[0], p.A.vol[1]).slice(), N = n[0] * n[1] * n[2]; r.vol = src; r.volN = N; r.env = new Uint8Array(p.buf, p.A.env[0], p.A.env[1]).slice();
     var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
     var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, H.lmk[0], r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, H.lmk[1], H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
     var su = new Float32Array(160), pu = new Float32Array(160); H.surf.forEach(function (s, i) { su.set([s[2], s[3], s[4], r.su[i].i], i * 4); }); H.sheets.forEach(function (s, i) { pu.set([1, 1, 1, r.sh[i].i], i * 4); });
@@ -311,12 +334,12 @@
         var v = g.p, o = P.length / 3, e1 = new T.Vector3(v[3] - v[0], v[4] - v[1], v[5] - v[2]), e2 = new T.Vector3(v[9] - v[0], v[10] - v[1], v[11] - v[2]), w = e1.length(), h = e2.length(), n = e1.clone().cross(e2).normalize(), kd = g.k === 'mirror' ? 2 : g.k === 'dirty' || g.k === 'wired' ? 1 : 0;
         for (var c = 0; c < 4; c++) { P.push(v[c * 3], v[c * 3 + 1], v[c * 3 + 2]); NN.push(n.x, n.y, n.z); var s = c === 1 || c === 2 ? 1 : 0, t = c > 1 ? 1 : 0; A.push(kd, 1, 1, 1); Q.push(s * w + o, t * h); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); });
       var b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('normal', new T.Float32BufferAttribute(NN, 3)); b.setAttribute('aG', new T.Float32BufferAttribute(A, 4)); b.setAttribute('aQ', new T.Float32BufferAttribute(Q, 2)); b.setIndex(I); r.geos.push(b);
-      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; gm.frustumCulled = +k > 0; gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
+      var gm = new T.Mesh(b, r.gm); gm.renderOrder = 5; gm.kind = 'G'; if (!+k) { b.boundingSphere = r.sphere; once(gm); } gm.matrixAutoUpdate = false; if (+k) { r.partL[k - 1].g.add(gm); r.partL[k - 1].m.push(gm); } else G.add(gm); r.meshes.push(gm);
     }
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
-    places(r, H.points);
-    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null;
+    places(r, H.points); r.out = false; r.shell = r.meshes.filter(function (m) { return m.parent === G && m.onAfterRender === seen; });
+    G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null; if (letGo(r)) p.buf = null;
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
   // each of its fronts in the city's walls. A tile may come after its room (a slow line, a jump across town), so what isn't there yet is looked for again
@@ -326,13 +349,13 @@
   function fold(r, on) {
     var wh = r.def.whole, o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2, hl = r.def.hall; if (!o) { r.found = r.fronts.length; return; }
     function one(key, g, X, a, b, done) {
-      if (!g || F.some(function (f) { return f.key === key; })) return; if (!X || !g.attributes.position.array) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
+      if (!g || F.some(function (f) { return f.key === key; })) return; var P = X && RP.numbers(g.attributes.position); if (!P) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var L = [], i, k, q, lo, ok;
       if (wh) for (i = a; i < b; i += 3) { if (X[i] === X[i + 1] && X[i] === X[i + 2]) continue; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && P[X[i + k] * 3 + 1] < wh[4]; } if (ok) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       else for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < (hl ? 0.8 : 0.16) && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + (hl ? 0.12 : 0.7); lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && (hl || lo < 0.6)) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
     }
     if (on) {
-      if (o.home && o.many) one(o.home, o.home.m.geometry, o.home.all, o.x0, o.x0 + o.many[0], function () { o.home.dirty = true; });
+      var H = o.home; if (H && o.many) one(H, H.m.geometry, H.all, o.x0, o.x0 + o.many[0], function () { H.dirty = true; });   // (H, not o.home: the building's square may be gone, and its home with it, by the time it is folded back)
       if (o.mesh) { var g = o.mesh.geometry; one(o.mesh, g, g.index.array, 0, g.index.count, function () { g.index.needsUpdate = true; }); }
       r.solid = r.solid || []; if (wh) {
         var m = r.at((wh[0] + wh[1]) / 2, 0, (wh[2] + wh[3]) / 2); RP.W.near(m.x, m.z, 3, []).slice(0, RP.W.nearN).forEach(function (b) { var q = r.loc(b.x, b.z); if (!b.room && !b.off && !b.live && b.kind !== 'car' && b.y1 < wh[4] + 0.5 && q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && !/^(street|yard|car)$/.test(b.kind)) { b.off = true; r.solid.push(b); if (RP.W.nav) RP.W.navStale = true; } });
@@ -392,11 +415,11 @@
       var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx + 0.004, hz: q.hz + 0.004, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; houses(r); if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
-  function go(r) {
+  function go(r) {   // (all its pictures and lists are let go: what a left room still holds adds up, there are 198. tests/rooms-left.js)
     r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); shutHouses(r); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
     if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
     if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
-    var c = cache[r.pack]; if (c && --c.n <= 0) delete cache[r.pack]; r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
+    letGo(r); r.boxes = []; r.geos = r.mats = r.tex = r.meshes = r.shell = r.gm = r.mix = null; r.vol = r.env = r.envT = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
   }
 
   // ------------------------------------------------------------------ how bright it is
@@ -404,6 +427,7 @@
   // the mirror picture and the light grid, mixed from the lamps that are on and the daylight there is. The daylight never stands still, so this is done
   // again only when it has moved by a fiftieth or so, and a slice in each picture: nobody sees which one it came in
   var EX = null, SL = 8, ROWS = 8192 / SL;
+  X.day = function () { return E.uRmD.value.toArray(); };   // (for the tests)
   function levels(r) { var d = E.uRmD.value; return [r.la * X.K.lamp, r.lb * X.K.lamp, d.x, d.y, d.z]; }
   function moved(a, b) { if (!a) return true; for (var i = 0; i < 5; i++) if (Math.abs(a[i] - b[i]) > 0.004 + 0.02 * Math.max(a[i], b[i])) return true; return false; }
   function mixLight(r, all) {
@@ -415,14 +439,17 @@
     if (m.at === SL) { r.envT.needsUpdate = true; r.boxU.value[11] = m.sum / Math.max(1, m.w) * 1.9; }   // (about the light on a middling wall, for how much a spot in shade mirrors)
     return true;
   }
-  var volOf = null, volB = null, vj = null;
+  var volOf = null, volB = null, vj = null, volK = null, TOP = 1;
+  function sq(v) { return v < 0 ? -v * v : v * v; }
   function useVol(r) {   // the grid of the room that is nearest goes on the graphics card: three colours of four numbers each, one of the twelve in a picture
     var u = U.uRm.value; if (!r) { u[7] = 0; volOf = vj = null; return; }
     var n = r.head.vol.n; if (volOf !== r) {   // (where the room lies, at once: its mirrors need that. u[7]: whether the grid is in, for people)
       volOf = r; vj = null; u.set([r.x, r.z, r.c, r.s, r.vlo[0], r.vlo[1], r.vlo[2], 0, r.vhi[0], r.vhi[1], r.vhi[2], 0, n[0] / VX, n[1] / VY, n[2] / (VZ * 3), 0, 1 / VX, 1 / VY, 1 / (VZ * 3), 0].concat(r.side, r.fl - FLOOR)); }
     if (!vj || vj.at === 12) { var v = levels(r); if (vj && !moved(vj.v, v)) return; vj = { v: v, at: 0 }; }
     var N = r.volN, s = r.vol, m = r.head.vol.m / 16129, a = vj.v[0] * m, b = vj.v[1] * m, ch = vj.at / 4 | 0, q = vj.at % 4, dc = vj.v[2 + ch] * m, oa = (ch * 4 + q) * N, ob = ((ch + 3) * 4 + q) * N, od = (24 + q) * N; if (!volB || volB.length < N * 4) volB = new Uint16Array(N * 4);
-    for (var i = 0; i < N; i++) { var A = s[oa + i], B = s[ob + i], C = s[od + i]; volB[i * 4 + q] = half((A < 0 ? -A * A : A * A) * a + (B < 0 ? -B * B : B * B) * b + (C < 0 ? -C * C : C * C) * dc); }
+    // right under a lamp it is many times as bright as anywhere else in a room, and black hair would be blond there: above TOP it only creeps on (volK: what each place keeps of its light)
+    if (!vj.at) { if (!volK || volK.length < N) volK = new Float32Array(N); for (var j = 0; j < N; j++) { var l = 0; for (var c = 0; c < 3; c++) l = Math.max(l, sq(s[c * 4 * N + j]) * a + sq(s[(c + 3) * 4 * N + j]) * b + sq(s[24 * N + j]) * vj.v[2 + c] * m); volK[j] = l > TOP ? (TOP + 0.6 * (1 - Math.exp((TOP - l) / 1.6))) / l : 1; } }
+    for (var i = 0; i < N; i++) volB[i * 4 + q] = half((sq(s[oa + i]) * a + sq(s[ob + i]) * b + sq(s[od + i]) * dc) * volK[i]);
     if (q === 3) withTex(U.tRmVol.value, function (gl, k) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2); gl.texSubImage3D(k, 0, 0, 0, ch * VZ, n[0], n[1], n[2], gl.RGBA, gl.HALF_FLOAT, volB.subarray(0, N * 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }, R.renderer.getContext().TEXTURE_3D);
     if (++vj.at === 12) u[7] = 1; else if (X.now || RP.G.loading) useVol(r);
   }
@@ -530,7 +557,7 @@
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
-        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (t && !t.walls) t = (RP.City.building(r.x + r.s * 4, r.z + r.c * 4) || {}).t || t; if (r.st === 'in') houses(r);   // (its street may lie in a tile without a house)
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r), function (r) { r.asked = 0; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (t && !t.walls) t = (RP.City.building(r.x + r.s * 4, r.z + r.c * 4) || {}).t || t; if (r.st === 'in') houses(r);   // (its street may lie in a tile without a house)
         if (r.st === 'far' && r.d < NEAR && t && t.walls && r.def.corner && t.own && !RP.City.building(r.x + r.s * 2, r.z + r.c * 2)) r.st = 'none';   // (a hand-made house stands there now: it has a front of its own)
         else if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
       }

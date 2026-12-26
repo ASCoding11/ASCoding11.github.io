@@ -4,7 +4,7 @@
  * keeps each plant's corners, packed as the graphics card wants them, and sends them over.
  */
 'use strict';
-self.window = self;
+self.window = self; importScripts('../again.js');
 function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }   // (as RP.M.rng in core.js, which wants a page)
 onmessage = function (e) {
   try {

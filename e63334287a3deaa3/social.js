@@ -79,8 +79,6 @@
  * (adminkey.js: an ephemeral ECDH key + AES-GCM), so only someone with both admin codes can read it. Private messages
  * are never logged. The Report button in a conversation saves that conversation as the reporter's browser shows it,
  * after asking: { kind: 'report', uid, ts, box: { name, seat, about, aboutName, aboutSeat, text } }.
- * Each browser also keeps one plain `who/<uid>` document { uid, vid, name, seat, ts } (vid is the analytics visitor ID
- * from localStorage an_vid, if any), so the admin page's stats can put a name to a visitor. Not while hidden.
  * Writes go through the Firestore REST API with the signed-in account's ID token, like feedback.js; a failed write
  * (rules not added yet, offline) is silent and never holds up the chat. Rules: see README.md.
  *
@@ -108,7 +106,8 @@
       'Everyone in the Back Room right now. Tap someone to request a chat (people in your party can message you straight away), invite them to your party or send them a room code, or say hi to the whole cabin.':
         'Todos los que están en The Back Room ahora. Toca a alguien para pedirle un chat (los de tu grupo te pueden escribir directo), invitarlo a tu grupo o mandarle un código de sala, o saluda a toda la cabaña.',
       'Cabin chat': 'Chat de la cabaña', 'Party chat': 'Chat del grupo', 'Badges': 'Insignias', 'Every badge and how to get it': 'Todas las insignias y cómo conseguirlas',
-      'Your name in the Online list': 'Tu nombre en la lista En línea', 'Your seat: a tag that tells people apart when names match': 'Tu asiento: una etiqueta para distinguir a la gente con el mismo nombre',
+      'Your name in the Online list': 'Tu nombre en la lista En línea',
+      'Everyone here can see your name. A nickname is safer than your full name.': 'Todos acá pueden ver tu nombre. Un apodo es más seguro que tu nombre completo.', 'Your seat: a tag that tells people apart when names match': 'Tu asiento: una etiqueta para distinguir a la gente con el mismo nombre',
       'Edit avatar': 'Editar avatar', 'Name tile': 'Placa de nombre', 'Hidden': 'Oculto', 'Close': 'Cerrar', 'Your look and settings': 'Tu aspecto y ajustes',
       'You: {n}. Edit your avatar, name, name tile colour and settings': 'Tú: {n}. Edita tu avatar, nombre, color de placa y ajustes', 'Your card, as everyone else sees it': 'Tu tarjeta, como la ven los demás', 'You': 'Tú',
       'Hide me': 'Ocultarme', 'Show me': 'Mostrarme', 'Let people join my games': 'Dejar que se unan a mis juegos',
@@ -203,7 +202,8 @@
       'Queued for {g}': 'En la fila para {g}', 'Queued for your game': 'En la fila para tu juego'
     });
   })(0);
-  var STALE = 75000, BEAT = 15000, POLL = 2000;
+  var STALE = 75000, BEAT = 50000, POLL = 2000;   // every beat goes to everyone online, so it is as slow as STALE allows (hot.js, playingnow.js and the admin page
+                                                 // wait 75 s too). Arriving, leaving and changes don't wait for it: they are sent as they happen
   var NAME_MAX = 14, TEXT_MAX = 200;
   var LOUNGE_KEEP = 20, LOUNGE_TTL = 30 * 60000;
   var DM_KEEP = 6, DM_PEERS = 6, INV_PEERS = 6, INV_TTL = 10 * 60000;
@@ -240,6 +240,7 @@
     { k: 'ko', n: 'Tumble Trials', d: 'tumble-trials', room: ROOM },
     { k: 'dw', n: 'Deepword', d: 'deepword', room: ROOM },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', room: ROOM },
+    { k: 'ku', n: 'Keyed Up', d: 'keyed-up', room: ROOM },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', room: ROOM },
     { k: 'lh', n: 'Tower Defense', d: 'lanternhold', room: ROOM },
     { k: 'bf', n: 'Bed Battles', d: 'bunkfall', room: ROOM },
@@ -352,7 +353,7 @@
     '.onl-live{width:10px;height:10px;border-radius:50%;background:var(--up,#4CC98A);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--up,#4CC98A) 25%,transparent)}' +
     '.onl-sub{margin:0;color:var(--ink-2);font-size:15px;flex:1 1 220px;min-width:0}' +
     '.onl-b{font:inherit;font-family:var(--body,var(--f-b,sans-serif));font-size:14px;font-weight:600;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}' +
-    '.onl-b:hover{border-color:var(--ink-2)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-b:hover{border-color:var(--ink-2)}}' +
     '.onl-b.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}' +
     '.onl-b.warn{color:var(--down)}' +
     '.onl-b[disabled]{opacity:.5;cursor:default}' +
@@ -365,7 +366,7 @@
     '.onl-sub{order:30;flex-basis:100%;font-size:14px}' +   // the line about the panel under the title row, so the row holds the title, the buttons and you
     '.onl-you{position:relative;order:20;margin-left:auto;flex:none;display:flex}.onl-you[hidden]{display:none}' +
     '.onl-yb{display:inline-flex;align-items:center;gap:9px;min-height:40px;max-width:240px;padding:3px 12px 3px 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink);font:inherit;font-family:var(--body,var(--f-b,sans-serif));text-align:left;cursor:pointer}' +
-    '.onl-yb:hover{border-color:var(--ink-2)}.onl-yb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.onl-yb[aria-expanded="true"]{border-color:var(--accent)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-yb:hover{border-color:var(--ink-2)}}.onl-yb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.onl-yb[aria-expanded="true"]{border-color:var(--accent)}' +
     '.onl-ya{position:relative;flex:none;display:inline-flex;line-height:0}' +
     '.onl-ypen{position:absolute;right:-4px;bottom:-3px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px var(--panel-2)}' +
     '.onl-yt{display:grid;min-width:0;line-height:1.15}' +
@@ -390,17 +391,19 @@
     '.onl input[type=text],.onl-dr input[type=text],.onl-dr select{font:inherit;font-family:var(--body,var(--f-b,sans-serif));font-size:16px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:40px;min-width:0}' +
     '.onl input[type=text]:focus,.onl-dr input[type=text]:focus,.onl-dr select:focus{border-color:var(--accent);outline:none}' +
     '.onl-me input[type=text]{width:13ch}' +
+    '.onl-me .onl-hint{flex:1 0 100%;grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.35;color:var(--ink-2)}' +
     '.onl-me input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}' +
     '.onl-seat{font-family:var(--mono,monospace);font-size:13px;font-weight:600;color:var(--accent)}' +
     '.onl-meav{display:inline-flex;flex:none;line-height:0}.onl-meav:empty{display:none}' +
     '.onl-tier{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--ink-2)}.onl-tier:empty{display:none}' +
     '.onl-find{margin:0 0 8px}.onl-find input{width:100%;box-sizing:border-box;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#2a3442);background:var(--panel-2,rgba(255,255,255,.04));color:inherit;font:inherit;font-size:15px}' +
+    '@media (pointer:coarse){.onl-find input{font-size:16px}}' +   // an iPhone zooms the page into anything smaller
     '.onl-nomatch{margin:4px 2px;font-size:14px;color:var(--ink-2,#9aa4b2);grid-column:1/-1}' +
     '.onl-more{grid-column:1/-1}.onl-more .onl-b{width:100%}' +
     '.onl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:252px;overflow:auto}' +
     '.onl-p{display:flex;align-items:center;gap:10px;width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer}' +
-    '.onl-p:hover{border-color:var(--ink-2)}' +
-    '.onl-p.me{cursor:default}.onl-p.me:hover{border-color:var(--line)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-p:hover{border-color:var(--ink-2)}}' +
+    '.onl-p.me{cursor:default}@media (hover:hover) and (pointer:fine){.onl-p.me:hover{border-color:var(--line)}}' +
     '.onl-jl{position:relative}.onl-jl .onl-p{padding-right:76px}.onl-jlp .onl-p{padding-right:100px}.onl-jlp .onl-jb{padding:4px 9px}.onl-jb{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:34px;padding:4px 12px}' +
     '.onl-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}' +
     '.onl-who{display:grid;min-width:0;line-height:1.25;flex:1;gap:2px}' +
@@ -429,7 +432,7 @@
     '@keyframes onl-ntf{0%,100%{box-shadow:0 0 0 0 transparent}25%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}}.onl-nt.flash{animation:onl-ntf 1.1s ease}' +
     '@media (prefers-reduced-motion:reduce){.onl-nt.flash{animation:none}}' +
     // On a name tile: the hover edge, and a ring so the unread count doesn't melt into a red tile.
-    '.onl-p.bra-nt.bra-nt.bra-nt:not(.me):hover{border-color:var(--nt-ink)}.bra-nt .onl-n{box-shadow:0 0 0 1.5px var(--nt-ring)}' +
+    '@media (hover:hover) and (pointer:fine){.onl-p.bra-nt.bra-nt.bra-nt:not(.me):hover{border-color:var(--nt-ink)}}.bra-nt .onl-n{box-shadow:0 0 0 1.5px var(--nt-ring)}' +
     // Collapsed (the default; localStorage ol:open = '1' keeps it open): one slim row, the first faces stacked and how
     // many are here, instead of the whole list. Show everyone opens the list at full length (no scroll box).
     '.onl-tog{order:19;gap:6px}.onl-tog svg{transition:transform .2s ease}.onl-tog[aria-expanded="true"] svg{transform:rotate(180deg)}' +
@@ -438,7 +441,7 @@
     '.onl{grid-template-columns:minmax(0,1fr)}.onl-peek{min-width:0}' +   // the one-line names never widen the panel past the screen
     '.onl:not(.onl-shut) .onl-list{max-height:none;overflow:visible}' +
     '.onl-peek{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 6px;margin:-4px 0 0;border:0;border-radius:12px;background:none;color:var(--ink-2);font:inherit;font-size:14px;text-align:left;cursor:pointer}' +
-    '.onl-peek:hover{background:var(--panel-2);color:var(--ink)}.onl-peek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
+    '@media (hover:hover) and (pointer:fine){.onl-peek:hover{background:var(--panel-2);color:var(--ink)}}.onl-peek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
     '.onl-stk{display:flex;flex:none;padding-left:8px}.onl-stk:empty{display:none}' +
     '.onl-stk > *{margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2px var(--panel);line-height:0}' +
     '.onl-stk .onl-av{width:30px;height:30px;font-size:12px}' +
@@ -550,7 +553,9 @@
   var hideLbl = el('label'); var $hide = el('input'); $hide.type = 'checkbox'; hideLbl.append($hide, 'Hide me');
   var joinLbl = el('label'); var $join = el('input'); $join.type = 'checkbox'; joinLbl.append($join, 'Let people join my games');
   joinLbl.title = 'When you’re in an online game, people here can see it and join you (Playing now, and a Join button by your name)';
-  meRow.append($meAv, nameLbl, $seat, $tier, $editAv);
+  // Names are public (the Online list, the leaderboards, rooms), and some players type their whole name: say so by the box.
+  var $nameHint = el('p', 'onl-hint', 'Everyone here can see your name. A nickname is safer than your full name.');
+  meRow.append($meAv, nameLbl, $seat, $tier, $nameHint, $editAv);
   // You: the chip in the top corner and the popover it opens (meRow, ntRow and the two switches live in it).
   var $you = el('div', 'onl-you'); $you.hidden = true;
   var $yb = el('button', 'onl-yb'); $yb.type = 'button'; $yb.setAttribute('aria-haspopup', 'dialog'); $yb.setAttribute('aria-expanded', 'false'); $yb.setAttribute('aria-controls', 'onl-pop');
@@ -609,7 +614,8 @@
     var after = party || head;
     if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling); else document.body.appendChild(sec);
     // The phone page spaces its panels with a bottom margin instead of section padding.
-    if (party) { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } }
+    // Asked just before the next picture is drawn: asking right away has the whole page's styles worked out an extra time.
+    if (party) requestAnimationFrame(function () { var mb = getComputedStyle(party).marginBottom; if (parseFloat(mb) > 0) { sec.style.paddingTop = '0'; sec.style.marginBottom = mb; } });
   }
   place();
   function say(t, err) { $msg.textContent = t || ''; $msg.classList.toggle('err', !!err); }
@@ -653,7 +659,7 @@
 
   function guessName() {
     var u = window.SiteAccount && SiteAccount.user && SiteAccount.user();
-    if (u && (u.displayName || u.email)) return cleanName((u.displayName || u.email).split(/[\s@]/)[0]);
+    if (u && u.displayName) return cleanName(u.displayName.split(/[\s@]/)[0]);   // never the email: other players see this
     var keysTried = ['party:name', 'coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name'];
     for (var i = 0; i < keysTried.length; i++) {
       var v = store(keysTried[i]); if (!v) continue;
@@ -1322,7 +1328,6 @@
     } catch (e) { published = false; say('The database didn’t accept your Online status (' + (e.code || e.message) + ').', true); return; }
     clearInterval(beat);
     beat = setInterval(heartbeat, BEAT);
-    saveWho();
     syncBoardName();
     syncAvatar();
     schedule();
@@ -1477,7 +1482,7 @@
     }
     return keyP;
   }
-  function fsWrite(path, fields, mustBeNew) {
+  function fsCreate(path, fields) {
     return (async function () {
       var u = auth && auth.currentUser;
       if (!u || !window.fetch) throw new Error('Not signed in.');
@@ -1485,8 +1490,7 @@
       var docs = 'projects/' + project + '/databases/(default)/documents', f = {};
       Object.keys(fields).forEach(function (k) { f[k] = { stringValue: String(fields[k]) }; });
       f.uid = { stringValue: u.uid };
-      var w = { update: { name: docs + '/' + path.replace('{uid}', u.uid), fields: f }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] };
-      if (mustBeNew) w.currentDocument = { exists: false };
+      var w = { update: { name: docs + '/' + path, fields: f }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } };
       var r = await fetch('https://firestore.googleapis.com/v1/' + docs + ':commit', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
@@ -1505,9 +1509,8 @@
     var seal = await sealer();
     var box = await seal(payload);
     if (box.length > 12000) throw new Error('Too long.');
-    return fsWrite('chatlog/' + docId(), { kind: kind, box: box }, true);
+    return fsCreate('chatlog/' + docId(), { kind: kind, box: box });
   }
-  var whoSaved = '';
   // ---------------- One name everywhere ----------------
   function nameEvent(u, n, isMine) { try { document.dispatchEvent(new CustomEvent('backroom:name', { detail: { uid: u, n: n, mine: !!isMine } })); } catch (e) {} }
   // The leaderboard entry's name (stats.js writes the whole entry from inside the games, about once a minute while one is
@@ -1532,22 +1535,13 @@
   // Our name changed (typed here, in the Party panel, or in another tab): show it and send it everywhere at once.
   function nameChanged() {
     if (document.activeElement !== $name) $name.value = myName();
-    if (published) { write({ n: myName() }).catch(function () {}); saveWho(); }
+    if (published) { write({ n: myName() }).catch(function () {}); }
     if (uid) nameEvent(uid, myName(), true);
     syncBoardName();
     schedule();
   }
   document.addEventListener('backroom:name', function (e) { if (e.detail && e.detail.from === 'party') nameChanged(); });
   addEventListener('storage', function (e) { if (e.key === 'ol:name' || e.key === 'party:name') nameChanged(); });
-  function saveWho() {
-    if (!uid || hidden) return;
-    var vid = String(store('an_vid') || '');
-    if (!/^[a-z0-9]{1,40}$/.test(vid)) vid = '';
-    var key = uid + '|' + myName() + '|' + vid;
-    if (whoSaved === key) return;
-    whoSaved = key;
-    fsWrite('who/{uid}', { vid: vid, name: myName(), seat: seatOf(uid) }, false).catch(function () {});
-  }
   // The conversation with u as this browser has it (the last REPORT_MSGS messages and invites), as plain text.
   function transcript(u) {
     var t = threads[u], p = people[u], msgs = t && Array.isArray(t.m) ? t.m.slice(-REPORT_MSGS) : [];
@@ -1785,7 +1779,7 @@
   // it shows the first few people and a Show everyone button; Find still searches the whole list.
   var PHONE_FEW = 6, showAll = false, phoneMq = window.matchMedia ? window.matchMedia('(max-width:600px)') : null;
   // Put what build() makes into box, but only when it differs from what box got last time: the list is redrawn every time
-  // anyone online changes anything (each person's 15-second heartbeat included), and rebuilding it each time threw away
+  // anyone online changes anything (each person's heartbeat included), and rebuilding it each time threw away
   // the button under a mouse that was mid-click (so the click never happened) and the list's scroll position.
   // Compared with what was built last time, not with box's own HTML, because aisles.js and lang.js change the drawn copy.
   // avatar.js gives each avatar drawing's clip path a new id ("bra" + a counter) every time one is made: not a change.

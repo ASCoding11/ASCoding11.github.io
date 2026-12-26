@@ -92,6 +92,18 @@ escapes of 48 and stars of 144. Death (touching anything red and glowing, or fal
 checkpoint after 0.6 s; what you found and opened stays, crates not on their plate go home, crumbled tiles come back
 and timed gates shut (`softReset`). On your own the clock stops while paused or while the keypad is open.
 
+**Speed on a computer (December 2026):** the menu comes first; the level behind it is built one frame later
+(`firstWorld`), then its shaders are asked for a few at a time (`warmStep`), and only then drawn. Play or a room pressed
+early doesn't wait (`needWorld` covers a room joined before the level stands). Soft shadows read the shadow picture four
+times a dot instead of sixteen (the same blend; WebGL 2). The ground and scenery are drawn after the level, then the sky
+last (`BEHIND`, sky `renderOrder` 1), so hidden dots aren't worked out: a new solid thing must not have `renderOrder`
+above the sky's. Snow, space and sea scenery are made the first time a level needs them. A paused solo game is drawn
+twice and then left (`stillN`; set it to 0 after anything that must show while paused), with `AutoRes` held meanwhile.
+Shader error checks are on only on localhost, and the music has no timer on a hidden page.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online**: each player writes only their own node `rooms/er-<code>/players/<uid>`: `n, c, x, z, h, ts` as the
 shared rules require, plus `y`, `a` (animation), `j` (join time), `rr` (the round you're playing), `f` (your finish,
 `round:ms:server time`) and, from the room's leader only, `lr`/`ll`/`lt` (round number, level, start time). The
@@ -107,7 +119,9 @@ they see the round (the round starts 4.5 s later, and a late loader's clock star
 doesn't know the level shows the update notice. Pages from before worlds came (no `v`) only know levels 1–8 and
 simply don't follow a later level: the room list says they need to reload and the leader's feed names them. Keys are
 rebindable through `keybinds.js` (`keybinds:escapade`, actions `forward`, `back`, `left`, `right`, `jump`, `use`,
-`shiftLock`, `view`, `zoomIn`, `zoomOut`, `reset`). Touch: stick, JUMP, USE (green when something can be used), drag
+`shiftLock`, `view`, `zoomIn`, `zoomOut`, `reset`). Controllers (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT
+jumps, X uses, Y first or third person, View back to the checkpoint, a click on the right stick is Shift lock, LB and RB zoom; on a keypad
+the stick moves over the keys, and the use prompt names the button. Touch: stick, JUMP, USE (green when something can be used), drag
 to look, pinch to zoom; shown only on touch screens. Other saved settings: `escapade:` `name`, `color`, `room`,
 `sens`, `invY`, `vol`, `mus`, `gfx`, `view`, `zoom`, `slock`. Leaderboards hooks: `BackRoomStats.add('escapes', 1)`,
 `max('cleared', n)` (levels escaped, up to 48), `max('stars', n)` (up to 144), `min('total', seconds)` (World 1's
@@ -151,3 +165,6 @@ escaper and the usual confetti. An outfit is five vertex-coloured meshes on the 
 calls than the plain escaper's eleven), so the hit box, speed and jump are unchanged, and what the page attaches to
 the escaper (the lantern's glow) is left as it is. Everyone else's page only adds `captains.js`, as every hidden
 wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

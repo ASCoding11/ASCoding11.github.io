@@ -43,12 +43,14 @@ which gives the high-or-low lean, `hi`, `lo`, `last`), `thereabouts:arch`, `ther
 question ids, so practice doesn't repeat), `thereabouts:set` (calculator shown or hidden), `thereabouts:seen`. The
 Statistics button opens the game's own window (played, average, best day, streak, high-or-low lean, spread of daily
 averages) in place of the kit's win-and-loss one. On a phone the calculator sits under the question with its own
-keys (the phone's keyboard stays down for it), and sideways it sits beside it. Test hook: `window.__tb` under
+keys (the phone's keyboard stays down for it), and sideways it sits beside it. When a guess is refused on a phone, `seeWhy()` scrolls the reason under the box into
+view, and again once the keyboard has opened. Test hook: `window.__tb` under
 webdriver (`st`, `start`, `type`, `go`, `next`, `lock`, `idsFor`, `shareText`, `stats`).
 
 **Spanish:** `es.js` has its words (lang.js): the page, the calculator, `core.js`'s messages (translated where they
 are shown, `core.js` unchanged), grades, categories and units; big numbers are written with Spanish number words
-(`NUM()`: "2.5 millones", "3 mil millones"). The questions, worked steps, notes and sources are English prose by
+(`NUM()`: "2.5 millones", "3 mil millones"). The last sentence under How to play (`FOOT`) has a date in it and comes
+already translated, so it sits in a span of its own: joined to the text before it, that text finds no Spanish. The questions, worked steps, notes and sources are English prose by
 design (`data-noi18n`, tagged "En inglés"), and typing a guess is unchanged in both languages (a dot for decimals,
 English number words, the thousand/million chips), so scores never change.
 

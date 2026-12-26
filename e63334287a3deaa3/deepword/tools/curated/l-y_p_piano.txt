@@ -30,6 +30,7 @@ Franz Liszt
 Freddie Mercury
 Sergei Rachmaninoff
 Thelonious Monk
+Jools Holland
 
 [gem]
 Clara Schumann
@@ -38,3 +39,22 @@ Vince Guaraldi
 Fats Domino
 Yuja Wang
 Victor Borge
+
+[add]
+Jools Holland
+Jerry Lee Lewis
+Bobby Crush
+Russ Conway
+Winifred Atwell
+Les Dawson
+Mrs Mills
+Chas Hodges
+Chris Martin
+Stephen Hough
+Gary Barlow
+Kate Bush
+Lola Astanova
+Benjamin Grosvenor
+Isata Kanneh-Mason
+Jeneba Kanneh-Mason
+Myleene Klass

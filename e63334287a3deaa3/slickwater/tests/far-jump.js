@@ -1,0 +1,7 @@
+// From inside a building with rooms of its own to the other end of the city at once (a job started from the menu, a retry, the last save), and back: the rooms go on working.   Q=low node tests/play.js tests/far-jump.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); });
+const L = await ev(() => RP.Rooms.list.filter(r => r.def.landmark).map(r => r.id)); log('in landmarks: ' + L.join(' '));
+const go = (x, z) => ev(async ([x, z]) => { await __RP__.go(x, z, 0); for (let i = 0; i < 40; i++) { __RP__.sim(3); __RP__.step(1); await new Promise(f => setTimeout(f, 40)); } }, [x, z]);
+const into = id => ev(async id => { const r = RP.Rooms.all[id], q = r.points.in || r.at(0, 0, 2); await __RP__.go(q.x, q.z, 0); for (let i = 0; i < 400 && r.st !== 'in'; i++) { __RP__.sim(3); if (i % 10 === 0) __RP__.step(1); await new Promise(f => setTimeout(f, 30)); } __RP__.step(2); return { st: r.st, folds: (r.folds || []).map(f => f.L.length) }; }, id);
+let i = 0; for (const id of L.slice(0, 4)) { const a = await into(id); log(id + ' ' + JSON.stringify(a)); ok(id + ' is open', a.st === 'in', a); await go(i++ % 2 ? 400 : 1500, i % 2 ? 6100 : -4200); const s = await ev(id => ({ st: RP.Rooms.all[id].st, folds: !!RP.Rooms.all[id].folds }), id); log(JSON.stringify(s)); ok(id + ' is folded away', s.st !== 'in' && !s.folds, s); }
+const b = await into(L[0]); ok('and it opens again', b.st === 'in', b); await shot('again');

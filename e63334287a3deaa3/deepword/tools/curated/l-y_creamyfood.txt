@@ -43,3 +43,27 @@ risotto
 lobster bisque
 creme brulee
 mascarpone
+
+[drop]
+bhang lassi
+
+[add]
+Baileys|baileys irish cream
+Condensed milk
+Evaporated milk
+Fromage frais
+Eton mess
+Banoffee pie
+Angel Delight
+Dairylea
+Cappuccino
+Petits Filous|petit filou
+Cream cake|cream cakes
+Vanilla slice
+Flat white
+Guinness|stout
+mac and cheese|macaroni cheese
+Semolina pudding|semolina
+soup|cream of tomato soup|mushroom soup
+oatmeal|porridge
+yogurt|muller corner

@@ -111,7 +111,7 @@
   };
 
   // ------------------------------------------------------------------ the pads
-  H.AT = [[274, 6330, 2.4, '#e9e7e0', 0.15], [-1162, 2184, -1.5, '#d8b23a', 0.15], [1603, 5561, 0.9, '#cfd6da', 0.15], [1834, 929, 3.14, '#e9e7e0', 0.17], [-470, 4223, -1.5, '#d8b23a', 0.15]];   // the last: how high the ground is
+  H.AT = [[155, 5187, 2.4, '#e9e7e0', 0.15], [-1157.5, 2192, -1.5, '#d8b23a', 0.15], [1603, 5561, 0.9, '#cfd6da', 0.15], [1834, 929, 3.14, '#e9e7e0', 0.17], [-610, 3475, -1.5, '#d8b23a', 0.15]];   // the last: how high the ground is. (Nothing may stand within 11 m of one: tests/pads-check.js)
   
   var lie = [], last = [], wait = 0, marks = null;
   function paint() {   // a white H in a ring on every pad

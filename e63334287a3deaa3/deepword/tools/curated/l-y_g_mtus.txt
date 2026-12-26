@@ -39,3 +39,7 @@ Humphreys Peak
 Cadillac Mountain
 Maroon Bells
 Mount Greylock
+
+[add]
+Haleakala
+Mount Saint Elias|mount elias

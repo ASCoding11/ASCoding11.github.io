@@ -18,14 +18,187 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 
 - **Files:** plain scripts in `js/`, all on `window.TL`: `body.js` (moving: the pendulum, wall runs, dives; every
   number is there, and `tests/sim.js` checks it without a picture), `lines.js` (what a line may hold: only real
-  walls and beams), `hero.js`, `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
+  walls and beams), `hero.js`, `flow.js`, `stand.js` and `holds.js` (how the body follows on, stands about and climbs), `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
   and `city.js` (buildings: one material, a block to a draw), `street.js`, `cam.js`, `kit.js` and `levels/base.js`
-  (what chapters are written with), `script.js` (every spoken line), `es.js` (Spanish), `sound.js`, and
+  (what chapters are written with), `script.js` (every spoken line), `recaps.js` (what a skipped scene comes down to), `es.js` (Spanish), `sound.js`, and
   `levels/ch1.js` to `ch5.js`. The renderer and animation began as another of the site's games; these copies are its
   own.
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
   `threeline:settings`. Neither is in the account's list yet.
+- **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
+  where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
+  furthest one while it is unfinished (once the story is done, whatever was played last). Begin that chapter again and it has two places, the story's (`cp`) and the furthest (`at`): "Carry on" in the Chapters list opens the story's, and "From your furthest save point" the other. Every other chapter keeps its own place in `at`, so playing an older one again takes
+  nothing away, and the Chapters list, Next chapter and Continue ask whether to carry on or start over when a chapter has one. Nothing is written before a run's first save
+  point, so a wrong tap loses nothing. `ct` and `tm` are the seconds up to those places: a best time counts the whole run, also
+  over a reload. `at`, `ct` and `tm` were added to the old format; a save without them opens where it did, and gives no best
+  time for the run it was in the middle of.
 - **Rules worth keeping:** a line never holds to thin air; the tremble before a blow is the cue to dodge, so every
-  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`); Ctrl is never a control.
+  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`), and whoever else falls off one is out and
+  counted (`P.fell` in `foes.js`; `tests/stuck.js`), or the fight could not end; Ctrl is never a control.
   Voices are computer-made and in English only. After changing a line in `script.js`, change `es.js` and make its
   voice again with `tools/audio/voices.py`. `tests/README.md` says how to play a chapter by script.
+- **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
+  hidden or paused and comes back by itself or at the next touch (iPhones stop it by themselves for a call: `A.hold`
+  and `back` in `audio.js`). If the phone takes the graphics back the game stops and says so, goes on when they return,
+  and otherwise opens afresh at the last save point (`N.lost` in `menu.js`; `threeline:back` in sessionStorage, read
+  once; choosing another Picture setting uses the same way back). A fault in every step, or in a chapter's own script,
+  brings up a page that leads back to the save point (`N.jammed`). The words on the display (`hud.js`), the marks at
+  its edge and the pages keep clear of the notch, the home bar and the buttons.
+- **Buttons:** each control has one while it does something, and `Touch.says` gives the word on it, which the tips on
+  the screen use too. Jump says Next while people talk; in a fight on the ground Dive becomes Trip (one tap: on a
+  keyboard it is C held and a strike). **Where** (T, or Back on a pad) turns the view to where you are going. After
+  moving a button run `tests/screens.js`, which lists the ones on top of each other.
+- **Picture on phones:** the Low setting there is given a number of dots, not a share of the screen (`dots()` in
+  `render.js`), and `../autores.js` takes from it where it is too much.
+- **Fair fights** (December 2026; `tests/feel.js`): every blow gives one tremble of its own, about half a second before it
+  lands however long the wind-up is (`E.danger`, `E.fresh` in `js/foes.js`); a throw gives it when it is near, and is in the air for half a
+  second at least. No two blows land within .55 s of each other (`E.room`), so each can be dodged. Somebody hit is left alone until half a
+  second after they can move (`H.mercy` in `js/fight.js`). A new attack has to keep to all of these.
+- **Presses are kept:** Jump, Dodge and Pull pressed a moment too early (still falling, in the middle of a blow, straight after the last dodge)
+  happen as soon as they can (`H.jumpB`, `dgB`, `pullB`). Whoever is out of the picture in a fight has an arrow at its edge, and with nobody
+  in sight the nearest is marked with how far off they are (`foes` in `js/hud.js`).
+- **How bodies move** (December 2026; `tests/moves.js` in numbers, `tests/film.js` as film strips to look at): on top of the poses
+  in `js/poses.js` the limbs and back give to what the body feels and swing on past it (`js/flow.js`; each hero's own numbers are in
+  their `way.flow`). The hand on the line's side takes it, and one that lets go comes away with the body.
+  Each hero swings in their own shapes: `down`, `low`, `up` and the let-go `rise` for Dez, the same with `P` for Pip and with `M` for
+  Marlow, who holds the line with both hands. Each shape has a second one (`low2`, `lowP2`), and each hand goes from one to the other
+  every time it throws, so four swings pass before one looks the same. Before this Marlow hung like a plank with straight legs for
+  most of a swing. `tests/moves.js` measures how long the legs hang straight side by side, and how far apart the feet are from one
+  bottom to the next and the hands from one let-go to the next; its luck is fixed (`SEED=3` picks another), so try a few seeds after
+  changing a shape. The pairs that follow each other are 1 and 1 mirrored, 2 and 2 mirrored, 1 and 2 mirrored, and 1 and 2. On a wall each hand and foot
+  keeps its hold and they take turns (`js/holds.js`), so the chest has to stay close in. Letting go of the keys in a sprint stops the
+  hero in under 3 m, planted and leaning back (`halt`). A run along a wall ends in a hop off it, ready for the next line; only
+  somebody pushing into the wall goes on creeping up it. The body has to face the way it goes in every direction: for a day the turn sat
+  behind a comment in `H.draw`, and film strips of somebody running straight ahead did not show it, so film `turn` and `bend` too. Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
+  flying kick is wound up on the way and lands with the blow. In the air the chain is its own (`AIR`): shapes in `js/poses.js`
+  (`blow`, `sweep`, `spike`) turn the whole body from one blow to the next, legs and all, because the ground clips keep the legs still.
+  A move's `mark` in `js/chars.js` is the moment in the clip when the foot or fist is furthest out, and the clip is timed so the hit
+  lands on it; Dez's `whirl` and Pip's `hopKick` had the wrong moment and hurt somebody after the foot had gone by. A move with
+  `turns` spins the body round, so the next one blends in over longer. `tests/moves.js` measures both chains: how far the fist or foot
+  is from him when it hurts, and how much a limb turns in one frame. Clips from the site's animation engine are baked in by
+  `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
+- **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
+  mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 6 to 20 (it differs by a third from run to run). What did it, and has to
+  stay: a wall is only landed on by somebody who means it (`meant` in `toWall`, `js/body.js`), otherwise the swing slides along it; a
+  flight bends along a wall ahead (`street`) and turns with each new line toward where the stick points (`way.bend`); from a roof as tall
+  as its neighbours a line finds a lower hold instead of a two-second fall (`A.find`, `js/lines.js`); hoops drift to the height the
+  player is flying at, and one flown past is let go (`K.course`; `fixed: 1` for a course that must stay where it is). The camera is close
+  (4.9 m on a line), stands off the wall being run on, and the three heroes have a thin edge of light (`star` in `R.ATMOS`,
+  `uStar` in `js/chars.js`) so that they are found at once against the dark.
+- **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it; `tests/skip.js`). One press
+  of jump (Space) or use in a scene (`K.talk`) ends it and puts up one slide: a title and two lines from `recaps.js`, found by the
+  front half of the scene's first line (`c1_a1` -> `c1_a`). The next press goes on, or time does. A click goes on to the next line
+  only. So a new scene needs a recap and its Spanish; without one it cannot be skipped. Functions in the list of a scene still run
+  when it is skipped, anything else the game needs belongs in `place`. A press in the first half second does not count (a jump under
+  way). Lines that were cut from the scenes are still in `script.js` with their voices.
+- **Standing about** (December 2026; `js/stand.js`, `tests/moves.js`): each hero stands in a way of their own over the captured idle
+  (`standMarlow` broad, arms off his body; `standDez` on one leg, hands never quite still; `standPip` hand on her hip), with numbers in
+  `way.stand` in `js/hero.js`. They breathe, move their weight and keep it there, look at things and look back, and every so often do a
+  habit: a captured clip, for which the top half of the stance makes way (without that, no hand reached the sleeve it should brush).
+  Lengths and sizes are new each time, nothing swings on a clock. It is gone within a third of a second of setting off. Bosses
+  and people in the street have no `actor.stand` and stand as before.
+- **Squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `square` and `circle`): with an enemy near, each
+  hero has a guard of their own, where all three used to share one: Marlow broad and low with open hands (`guardMarlow`), Dez side-on
+  with the front hand loose (`guardDez`), Pip small and springy with both fists by her cheeks (`guardPip`). The numbers are `guard` in
+  `way.stand` in `js/hero.js`; `fist` is how far the hands close, through `actor.fists`. A blow takes the guard to nothing at once and
+  it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that. He looks about him
+  only when nobody is near: in the guard his eyes stay on the enemy (within 15 degrees, measured there too).
+- **No hand or foot jumps in one frame** (December 2026; `js/chars.js`, `js/anim.js`, `tests/moves.js`): bones are blended the shortest way
+  round, and past half a turn the shortest way changes sides, so a spin or a roll cut into another move used to whip the body round in
+  one frame. A move that turns the hips (`turns`) is blended by its own turn (`A.turned`, `yawPel`), and any other full-body move starts
+  from the way the hips face when it begins (`holdPel`). The striking limb is pulled onto the victim by `m.reach`, which keeps the spot and
+  lets go of it over the end of the blow: `strikeAt` goes away on the frame somebody goes down. Landing, a foot far behind takes a quick step,
+  and `absorb` needs its .08 s fade in. `tests/moves.js` cuts moves into each other, takes the target away and drops each hero from five
+  heights, and measures how much further a hand or foot goes in one frame than in the frames either side (at most .3 m).
+  A man getting up out of a fall had the same fault: his limbs are blended from how he landed into the get-up move, both ends move, and
+  a leg could swap to the other way round halfway (up to 1.03 m in one frame). `A.toward` remembers which way round it started and keeps
+  to it (`_blendWas` in `_ragBlend`). The test throws 24 men every way round and lets each get up (at most .15 m).
+- **Enemies square up too** (December 2026; `WAY` in `js/foes.js`, `tests/foes.js`, strips `foeRound`, `foeRoundThrower`, `foeRoundHeavy`): once
+  one has seen you he has a guard of his own kind, on the same `actor.stand` as the heroes: the cutter low behind his tool (`guardHand`), the
+  thrower side-on with the next one ready (`guardThrower`), the big man with his hammer across him (`guardHeavy`). It stays up as he walks
+  round you (`walk` in his `way.stand.guard`: how much of it walking takes away), is gone when a blow leaves, while he stumbles and while he is
+  tied, and comes back after. The tremble before a blow is still the cue to dodge. The hips of each guard are lowered to match its bent knees:
+  change the legs and the feet leave the street. `stand.mine` turns each man's shoulders and arms a little differently, so two of a kind never
+  stand alike. A thrower faces you from as far as he throws (26 m), not only from close by.
+- **Specials and the hammer end moving** (December 2026). Each hero's special is a list of poses in time (`path` in `js/fight.js`): Marlow and
+  Pip sink into it and come up again, Dez skids low out of the last kick. From the moment it has landed (`closing`) the rest is only for show: a
+  jump, a line, a blow or a step cuts it short, so the player never waits for it. The big man walks out of his hammer blow (`step` on the move,
+  `js/foes.js` and `js/chars.js`) instead of standing spread out where it landed; his warning time and the hit are unchanged.
+- **A waiting thrower who bumps into something** gives up that step after .3 s (running enemies keep 1 s) and looks at up to four places before
+  he waits again, so he no longer stands there for over a second. `tests/moves.js` holds all of this; try other luck with `SEED=2 node tests/moves.js`.
+  While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
+  dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
+  and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.
+  On those steps he keeps his guard whole: arms up (`walk` 0) and chest side-on (`blade`), because his head looks back over that shoulder. The
+  walk and the run stepped sideways hold the hips about 20 degrees apart, so his pace between them eases (`_gs` in `chars.js`); let it jump and
+  his whole body twitches as he stops. `tests/foes.js` holds both, and only that file: the short run doesn't.
+- **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
+  only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
+- **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
+  head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
+  `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
+  ribs. Whoever joins a fight comes over the edge of the roof (`come` in `js/kit.js`, `leap` in `js/foes.js`) and can be hit on the way
+  down but not before he is over it. In a fight the camera stands higher and, left alone, a little round to the side, so the hero's
+  back does not hide who is being hit; it comes down when it has no room. Nothing hangs across the middle of a roof for the same reason.
+- **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
+  that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
+  arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
+- **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
+  a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
+  leave chapters 4 and 5 without an end.
+- **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
+  they take (`--sh`, set in `H.sub`), and in a scene Skip sits in the corner where Line is, clear of them.
+- **Keeping the speed** (December 2026; `tests/flow.js`, which holds forward and Shift and steers from mark to mark): a line takes his
+  weight over a third of a second (`TAKE` in `js/body.js`): the way he goes comes round to the arc, and the steering with it
+  (`b.bendA`). It used to be all in one frame, 54 degrees on average, and every catch looked like a jerk. The top of a wall within reach
+  (`over`) is a hurdle at the speed he had, not a stop. Thrown at a wall with nothing held, the speed takes him a few steps up it
+  (`b.rush`) before he hangs on. Low over a roof that goes on no line is thrown: he comes down, runs, and the line is for the edge. A long
+  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn. In each half the legs
+  go round four shapes (`round` in `js/hero.js`: a shape, its second, and both mirrored). They swapped between one shape and its mirror, and
+  came to rest at each end: a foot could go only 10 cm in half a second (`tests/moves.js` asks for 22, over six falls).
+- **Jumps keep moving** (December 2026; `tests/moves.js`): off a run a hero goes up in a long stride (`stride` in `js/poses.js`, by how fast the
+  run was: `runUp` in `js/hero.js`) and the legs change places over the top. The falling shape starts as soon as he comes down; it waited for
+  3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
+  stood straight up over the head for a second after a roll or a hard landing. A swing up also dies sooner the slower he goes, or the ends came
+  up past his neck out of a sideways roll; never a swing down, or they hang over his head after a hard landing.
+- **Turns in the air have three parts** (December 2026; `TURNS` in `js/hero.js`, `tests/moves.js`): every flip, twist and layout is
+  thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
+  ground, and the three run into each other. One shape held all the way round looked like a statue being spun. The test does each turn
+  off a running jump: no shape may be held for more than 0.2 s (it was up to 0.63 s), and no limb may jerk.
+- **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
+  line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
+  the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.
+- **Arcs clear the street** (December 2026; `swing` in `js/body.js`): an arc that would end in the ground is drawn in, its hub sliding down
+  the line toward him, until it just clears it. He keeps all his speed; he used to lose a quarter of it on the first swing of the game.
+  A hurdle also needs room to stand on top (`W.blocked`): under chapter 5's upside-down street a house's "roof" is what it hangs from.
+- **Bosses who are people** (December 2026; `boss` in `js/machines.js`, `tests/boss.js`): a blow while he is open moves him and bends him
+  by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
+  be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
+  the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
+- **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
+  chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
+  moment the ring **arrives** (`m.eta`, `X.due`), not for the machine letting it go: dodging on the cue used to be too early and got you hit.
+- **Off the roof in a fight** (`ringStep` in `js/kit.js`, `tests/goals.js`): after a while he is brought back up on the side he fell from. `K.ring`
+  has corners (`x0`..`z1`), a roof has a middle and half sizes; `K.clearOn` takes both. It did not, and a fall in the last fight of chapter 3 or 5
+  put him nowhere at all and the chapter could not be finished.
+- **Up in the air, enemies** (December 2026; `tests/moves.js`): punched up (`launch`), one goes over on to his back with his limbs hanging
+  (`TL.Rag.carry`: the blows hold up the middle of him, not every joint) and lands lying; thrown at all, his limbs loosen (`LIMP`). One who
+  joins the fight comes over the edge in three shapes (`leapPose`), not in one long stride held still.
+- **Seeing the hero**: a treetop between the camera and him, or against the lens, draws itself in (vertex shader in `js/geo.js`, `uHero`; each
+  corner of a `blob` of kind leaf carries its distance from the middle in `sd` and `pp`, so those two mean nothing else there, and the middle is found back from its normal, which must stay within 1). His back to a wall
+  in a fight, the view swings along the wall by itself (`slip` in `js/cam.js`) once the mouse is left alone; he was not in the picture at all.
+- **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
+  when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
+  are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
+  short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
+- **Shots in scenes** (December 2026; `tests/camera.js 1,2,3,4,5 scenes` plays every scene to its end): no shot stands inside a wall, and
+  whoever speaks is in their own shot, facing it. `K.lead` works in the middle of a scene, where `Team.swap` alone is refused: the
+  last scenes of the story used to sit the wrong hero down with each family. `K.meet` finds level ground for the second person.
+  `K.talk` lets whoever is still talking on the street finish their line and drops the rest before its first shot.
+- **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
+  (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
+  worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal
+  and the ground), so a change to how things are lit has to be looked at on Low too. The far edge of the city and the sky
+  are drawn last (`renderOrder` 4 and 6). Blocks are kept as short typed arrays (`g.take()`), never as the lists they
+  were built in, which held 90 to 200 MB; anything that leaves has its `dispose` called by `Main.tick`.

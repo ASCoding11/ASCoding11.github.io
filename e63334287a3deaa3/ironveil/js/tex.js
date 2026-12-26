@@ -16,7 +16,7 @@
   'use strict';
   const MO = window.MO;
   const V4 = () => new THREE.Vector4(1e6, 1e6, 1e6, 1e6);
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uLite: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
     /* the weathering layer (patchStd), all set from the mood by sky.js: uWet rain wetness, uDust dry dust, uSnow snow cover,
        uGrime grime and runs, uFade sun fading, uSpecK how much sky the world reflects (1: as three works it out), uDustC
        and uSnowC their colours, uRoomAmb how much light reaches a dark room behind a window */
@@ -47,14 +47,29 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
 `;
   // each family: surf() body. uv tiles over 0..1; the tile's real size in metres is in FAM[name].tile
   const FAM = {
+    /* the village streets: squared granite setts laid in rows, each its own width, height and grey, worn smooth on top, with
+       earth and a little moss between them (until December 2026 they were cracked-glass shapes and read as crazy paving) */
     cobble: { tile: 3, bump: 2.0, src: `
-      vec2 w = uv + 0.012 * vec2(fbm(uv, vec2(8.0), 3), fbm(uv + 0.37, vec2(8.0), 3));
-      vec3 v = voro(w, vec2(17.0)); float e = v.y - v.x, st = smoothstep(0.02, 0.1, e), n = fbm(uv, vec2(48.0), 4);
-      float dome = smoothstep(0.0, 0.55, e);
-      s.h = st * (0.45 + 0.4 * dome + 0.12 * v.z) + n * 0.07;
-      vec3 stone = mix(vec3(0.11, 0.105, 0.10), vec3(0.23, 0.21, 0.185), v.z) * (0.75 + 0.5 * n);
-      stone = mix(stone, vec3(0.16, 0.12, 0.09), smoothstep(0.55, 0.8, fbm(uv, vec2(5.0), 4)) * 0.5);
-      s.alb = mix(vec3(0.05, 0.043, 0.035), stone, st); s.r = mix(0.95, 0.5 + 0.25 * n, st); s.ao = mix(0.6, 1.0, st);` },
+      vec2 w = uv + 0.012 * vec2(fbm(uv, vec2(4.0), 3) - 0.5, fbm(uv + 0.4, vec2(4.0), 3) - 0.5) + 0.004 * vec2(fbm(uv + 0.7, vec2(44.0), 2) - 0.5, fbm(uv + 0.2, vec2(44.0), 2) - 0.5);
+      const float R = 22.0; float yy = w.y * R, r = floor(yy);
+      #define RB(k) ((k) + 0.24 * (hash(vec2(mod(k, R), 3.3)) - 0.5))
+      if (yy < RB(r)) r -= 1.0; else if (yy >= RB(r + 1.0)) r += 1.0;
+      float y0 = RB(r), y1 = RB(r + 1.0), rr = mod(r, R), N = 16.0 + floor(hash(vec2(rr, 5.3)) * 4.99), xx = w.x * N + hash(vec2(rr, 9.1)), c0 = floor(xx);
+      #define XB(k) ((k) + 0.42 * (hash(vec2(mod(k, N), rr + 20.0)) - 0.5))
+      if (xx < XB(c0)) c0 -= 1.0; else if (xx >= XB(c0 + 1.0)) c0 += 1.0;
+      float x0 = XB(c0), x1 = XB(c0 + 1.0); vec2 id2 = vec2(mod(c0, N), rr + 80.0), q = vec2(min(xx - x0, x1 - xx) * 3.0 / N, min(yy - y0, y1 - yy) * 3.0 / R);      // (q: metres to the nearest side, and to the nearest top or bottom)
+      float id = hash(id2), idb = hash(id2 + 41.7), idc = hash(id2 + 13.9), n = fbm(uv, vec2(48.0), 4), nf = fbm(uv, vec2(130.0), 3), rad = 0.02 + 0.022 * idb;
+      float d = (q.x < rad && q.y < rad ? rad - length(rad - q) : min(q.x, q.y)) + (n - 0.5) * 0.012, jw = 0.002 + 0.009 * fbm(uv + 0.9, vec2(9.0), 3), earth = smoothstep(0.5, 0.78, fbm(uv, vec2(5.0), 4));
+      float st = smoothstep(jw, jw + 0.008, d), dome = smoothstep(jw, jw + 0.052, d);
+      vec2 lean = (vec2(idb, idc) - 0.5) * (vec2(xx - x0, yy - y0) - 0.5);      // (none sits quite level)
+      s.h = st * (0.40 + 0.34 * dome + 0.16 * id + 0.24 * (lean.x + lean.y)) + n * 0.06 + nf * 0.05 + (1.0 - st) * 0.3 * earth;
+      vec3 stone = mix(vec3(0.138, 0.133, 0.127), vec3(0.245, 0.228, 0.202), id);
+      stone = mix(stone, vec3(0.2, 0.155, 0.12), step(0.88, idb) * 0.5); stone = mix(stone, vec3(0.14, 0.147, 0.155), step(idb, 0.16) * 0.6);
+      stone *= (0.66 + 0.4 * n + 0.3 * nf) * (0.82 + 0.2 * dome);
+      stone = mix(stone, vec3(0.16, 0.125, 0.093), earth * 0.42);      // (trodden earth, which packs the joints too)
+      vec3 joint = mix(vec3(0.05, 0.043, 0.035), vec3(0.045, 0.055, 0.026), smoothstep(0.5, 0.65, fbm(uv + 0.3, vec2(7.0), 3))) * (0.7 + 0.6 * nf);
+      joint = mix(joint, vec3(0.115, 0.09, 0.067) * (0.7 + 0.6 * nf), earth);
+      s.alb = mix(joint, stone, st); s.r = mix(0.95, 0.5 + 0.25 * n, st); s.ao = mix(0.58, 1.0, st * (0.6 + 0.4 * dome));` },
     mud: { tile: 4, bump: 2.6, src: `
       float n = fbm(uv, vec2(6.0), 6), f = fbm(uv + 0.5, vec2(24.0), 4);
       float rut = pow(abs(sin(uv.x * 6.2832 * 2.0 + 2.5 * fbm(uv, vec2(3.0), 3))), 6.0);
@@ -63,27 +78,38 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       s.alb = mix(vec3(0.045, 0.032, 0.022), vec3(0.12, 0.088, 0.058), n * 0.7 + f * 0.3);
       s.alb = mix(s.alb, vec3(0.17, 0.16, 0.145) * (0.6 + 0.6 * v.z), peb);
       s.r = mix(0.5, 0.92, smoothstep(0.3, 0.6, n)) - rut * 0.25; s.ao = 0.75 + 0.25 * n;` },
-    /* rubble masonry (December 2026, second pass: it was big rounded stones of one size in even pale joints, like a cartoon
-       of a wall): stones of mixed sizes in rough courses with broken edges, small stones packed into the wider joints,
-       joints of uneven width set back and dirty, each stone mottled, and patches of the old lime render still on it */
+    /* rubble masonry (December 2026, third pass: the stones were jigsaw pieces in dark joints, like crazy paving stood on
+       end). A country wall is roughly squared stones laid in courses: each course has its own height and its own number of
+       stones (7 to 10 in 3 m), some are two thin ones in place of a thick one, no line is quite straight, corners are
+       broken, and the lime mortar between them is a little darker than the stone. A few patches of the old render are still on it */
     stone: { tile: 3, bump: 2.0, src: `
-      vec2 w = uv + 0.016 * vec2(fbm(uv, vec2(11.0), 3) - 0.5, fbm(uv + 0.4, vec2(11.0), 3) - 0.5);
-      vec2 per = vec2(8.0, 13.0); vec2 p = w * per, i = floor(p), f = fract(p); float d1 = 9.0, d2 = 9.0, id = 0.0;
-      for (int y = -1; y <= 1; y++) for (int x = -2; x <= 2; x++) { vec2 g = vec2(x, y), c = mod(i + g, per);
-        vec2 o = hash2(c) * vec2(0.8, 0.45) + vec2(0.1, 0.28); vec2 r = (g + o - f) * vec2(0.6, 1.0); float d = length(r);
-        if (d < d1) { d2 = d1; d1 = d; id = hash(c + 3.7); } else if (d < d2) d2 = d; }
-      float n = fbm(uv, vec2(40.0), 4), nf = fbm(uv, vec2(120.0), 3), big = fbm(uv + 0.2, vec2(3.0), 4), jw = 0.04 + 0.09 * fbm(uv + 0.9, vec2(10.0), 3);
-      float e = (d2 - d1) + (n - 0.5) * 0.26, st = smoothstep(jw, jw + 0.05, e), face = smoothstep(jw, jw + 0.3, e);
-      vec3 v2 = voro(w + 0.31, vec2(28.0, 42.0)); float st2 = smoothstep(0.05, 0.14, v2.y - v2.x) * step(0.3, v2.z) * (1.0 - st) * smoothstep(0.04, 0.09, e);      // small stones in the wide joints
-      s.h = st * (0.52 + 0.1 * face + 0.14 * id) + st2 * (0.38 + 0.1 * v2.z) + nf * 0.16 + (1.0 - max(st, st2)) * n * 0.06;
-      vec3 c = mix(vec3(0.25, 0.225, 0.19), vec3(0.15, 0.145, 0.14), id);
-      c = mix(c, vec3(0.27, 0.21, 0.15), step(0.84, id) * 0.6); c = mix(c, vec3(0.09, 0.09, 0.095), step(id, 0.12) * 0.7);
-      c *= (0.72 + 0.45 * n + 0.25 * (nf - 0.5)) * (0.85 + 0.3 * fbm(w * 1.0 + id, vec2(60.0), 2));      // (each stone mottled)
-      vec3 c2 = mix(vec3(0.2, 0.185, 0.16), vec3(0.12, 0.115, 0.11), v2.z) * (0.75 + 0.5 * nf);
-      vec3 mortar = vec3(0.11, 0.102, 0.09) * (0.7 + 0.6 * nf);
-      float rend = smoothstep(0.6, 0.66, big + 0.08 * n);
-      s.alb = mix(mix(mix(mortar, c2, st2), c, st), vec3(0.25, 0.235, 0.205) * (0.8 + 0.35 * n), rend * (0.55 + 0.45 * st)); s.h = mix(s.h, 0.6 + 0.05 * n, rend);
-      s.r = mix(0.97, 0.75 + 0.2 * n, max(st, st2)); s.ao = mix(0.4, 1.0, max(st, st2 * 0.85)) * (0.88 + 0.12 * face);` },
+      vec2 w = uv + 0.016 * vec2(fbm(uv, vec2(6.0), 3) - 0.5, fbm(uv + 0.4, vec2(5.0), 3) - 0.5) + 0.0045 * vec2(fbm(uv + 0.7, vec2(38.0), 2) - 0.5, fbm(uv + 0.2, vec2(38.0), 2) - 0.5);
+      const float R = 13.0; float yy = w.y * R, r = floor(yy);
+      #define RB(k) ((k) + 0.55 * (hash(vec2(mod(k, R), 1.7)) - 0.5))
+      if (yy < RB(r)) r -= 1.0; else if (yy >= RB(r + 1.0)) r += 1.0;
+      float y0 = RB(r), y1 = RB(r + 1.0), rr = mod(r, R), fy = (yy - y0) / (y1 - y0), N = 7.0 + floor(hash(vec2(rr, 5.3)) * 3.99), xx = w.x * N + hash(vec2(rr, 9.1)), c0 = floor(xx);
+      #define XB(k) ((k) + 0.62 * (hash(vec2(mod(k, N), rr + 20.0)) - 0.5) + 0.3 * (hash(vec2(mod(k, N), rr + 50.0)) - 0.5) * (fy - 0.5))
+      if (xx < XB(c0)) c0 -= 1.0; else if (xx >= XB(c0 + 1.0)) c0 += 1.0;
+      float x0 = XB(c0), x1 = XB(c0 + 1.0); vec2 id2 = vec2(mod(c0, N), rr + 80.0), q = vec2(min(xx - x0, x1 - xx) * 3.0 / N, min(yy - y0, y1 - yy) * 3.0 / R);      // (q: metres to the nearest side, and to the nearest top or bottom)
+      if (hash(id2 + 3.1) > 0.7 && y1 - y0 > 0.9) { float ym = mix(y0, y1, 0.38 + 0.24 * hash(id2 + 6.2) + 0.1 * (hash(id2 + 8.8) - 0.5) * (xx - x0)); q.y = min(q.y, abs(yy - ym) * 3.0 / R); if (yy > ym) id2 += 17.3; }
+      float id = hash(id2), idb = hash(id2 + 41.7), n = fbm(uv, vec2(40.0), 4), nf = fbm(uv, vec2(120.0), 3), big = fbm(uv + 0.2, vec2(3.0), 4), rad = 0.02 + 0.045 * idb;
+      float d = (q.x < rad && q.y < rad ? rad - length(rad - q) : min(q.x, q.y)) + (n - 0.5) * 0.02, jw = 0.007 + 0.016 * fbm(uv + 0.9, vec2(9.0), 3);
+      float st = smoothstep(jw, jw + 0.008, d), face = smoothstep(jw, jw + 0.045, d);
+      s.h = st * (0.44 + 0.12 * face + 0.16 * id + 0.12 * (fbm(uv + idb, vec2(16.0), 3) - 0.5)) + nf * 0.14 + (1.0 - st) * (0.12 + 0.08 * n);
+      vec3 c = mix(vec3(0.27, 0.24, 0.195), vec3(0.13, 0.127, 0.12), id);
+      c = mix(c, vec3(0.27, 0.205, 0.145), step(0.86, idb) * 0.55); c = mix(c, vec3(0.115, 0.115, 0.115), step(idb, 0.1) * 0.6);
+      c *= (0.68 + 0.42 * n + 0.25 * (nf - 0.5)) * (0.85 + 0.3 * fbm(w + id, vec2(60.0), 2));      // (each stone mottled)
+      vec3 mortar = vec3(0.17, 0.157, 0.133) * (0.55 + 0.45 * nf + 0.3 * n);
+      float rend = smoothstep(0.62, 0.68, big + 0.08 * n);
+      s.alb = mix(mix(mortar, c, st), vec3(0.25, 0.235, 0.205) * (0.8 + 0.35 * n), rend * (0.55 + 0.45 * st)); s.h = mix(s.h, 0.6 + 0.05 * n, rend);
+      s.r = mix(0.97, 0.75 + 0.2 * n, st); s.ao = mix(0.52, 1.0, max(st, rend)) * (0.86 + 0.14 * max(face, rend));` },
+    /* a heap of coal: broken lumps of two sizes, black between them, with a dull shine on some faces (it was the wall above, painted black) */
+    coal: { tile: 2, bump: 3.0, src: `
+      vec2 w = uv + 0.03 * vec2(fbm(uv, vec2(11.0), 4) - 0.5, fbm(uv + 0.4, vec2(11.0), 4) - 0.5);
+      vec3 a = voro(w, vec2(13.0)), b = voro(w + 0.31, vec2(29.0)), f = voro(uv + 0.17, vec2(37.0)); float n = fbm(uv, vec2(60.0), 3);      // f: the broken faces on each lump
+      float ea = smoothstep(0.0, 0.3, a.y - a.x), eb = smoothstep(0.0, 0.3, b.y - b.x), top = step(0.4, a.z) * step(0.04, a.y - a.x);
+      s.h = mix(eb * (0.1 + 0.4 * b.z), 0.35 + 0.35 * ea + 0.3 * a.z, top) + 0.22 * f.z + 0.06 * n;
+      s.alb = vec3(0.052, 0.052, 0.056) * (0.55 + 0.6 * f.z) * (0.7 + 0.6 * n); s.r = mix(0.42, 0.95, fract(f.z * 7.3)); s.ao = 0.35 + 0.65 * mix(eb * 0.7, 0.5 + 0.5 * ea, top);` },
     /* plaster over brick (December 2026: more of it has fallen away, and what shows is courses of brick and mortar, not a
        flat dark patch; the face is stained by damp and soot) */
     plaster: { tile: 3, bump: 1.6, src: `
@@ -98,6 +124,17 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       vec3 under = mix(vec3(0.07, 0.065, 0.06), mix(vec3(0.2, 0.085, 0.05), vec3(0.16, 0.11, 0.08), bid) * (0.6 + 0.7 * bid), mort) * (0.7 + 0.5 * f);
       s.alb = mix(c * (1.0 - 0.45 * edge), under, gone) * (1.0 - 0.7 * crack);
       s.h = 0.62 + 0.08 * f - gone * (0.45 - 0.12 * mort) - crack * 0.3 + edge * 0.04; s.r = 0.88 + 0.1 * f; s.ao = 1.0 - 0.35 * gone * (1.0 - 0.5 * mort) - 0.4 * crack;` },
+    /* plaster in a room somebody lives in (December 2026): whole, painted, a little uneven from the trowel and yellowed
+       in places by smoke, with a few hairline cracks and small chips down to the white undercoat. The one above is for the
+       outside of a house in a war: used indoors it gave a general's rooms holes down to the brick */
+    plaster_in: { tile: 3, bump: 0.8, src: `
+      float n = fbm(uv, vec2(3.0), 5), f = fbm(uv, vec2(40.0), 4), tr = fbm(uv + 0.37, vec2(16.0, 9.0), 4);
+      float crack = smoothstep(0.95, 0.99, ridge(uv + 0.13, vec2(3.0), 4)) * smoothstep(0.52, 0.66, fbm(uv + 0.7, vec2(2.0), 3));
+      float cm = fbm(uv + 0.41, vec2(9.0), 4), chip = smoothstep(0.775, 0.79, cm), lip = smoothstep(0.70, 0.72, cm) - chip;
+      vec3 c = vec3(0.36, 0.325, 0.265) * (0.84 + 0.2 * n) * (0.94 + 0.1 * f) * (1.0 - 0.1 * smoothstep(0.45, 0.75, tr));
+      c = mix(c, c * vec3(0.86, 0.76, 0.6), 0.55 * smoothstep(0.48, 0.75, fbm(uv + 0.6, vec2(2.0, 3.0), 4)));
+      s.alb = mix(c * (1.0 - 0.25 * lip), vec3(0.42, 0.4, 0.36) * (0.8 + 0.3 * f), chip) * (1.0 - 0.5 * crack);
+      s.h = 0.6 + 0.1 * tr + 0.03 * f - 0.09 * chip - 0.12 * crack; s.r = 0.8 + 0.1 * f; s.ao = 1.0 - 0.3 * crack;` },
     planks: { tile: 2, bump: 1.8, src: `
       float pl = floor(uv.x * 10.0), fx = fract(uv.x * 10.0), id = hash(vec2(pl, 9.0));
       float g = fbm(vec2(uv.x, uv.y + id), vec2(80.0, 3.0), 5), fine = pn(vec2(uv.x, uv.y + id) * vec2(320.0, 6.0), vec2(320.0, 6.0));
@@ -108,7 +145,8 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float split = smoothstep(0.012, 0.0, abs(fx - 0.25 - 0.5 * hash(vec2(pl, 4.4))) - 0.003) * step(0.55, fbm(vec2(uv.x, uv.y + id), vec2(10.0, 5.0), 3));      // splits along the grain
       float nail = smoothstep(0.03, 0.012, length((vec2(fx, fract(uv.y * 2.0 + id)) - vec2(0.5, 0.5)) * vec2(1.0, 5.0)));
       s.alb = c * (0.4 + 0.6 * gap) * (1.0 - 0.6 * knot) * (0.9 + 0.2 * fine) * (1.0 - 0.75 * split) * (1.0 - 0.6 * nail) + vec3(0.07, 0.03, 0.01) * nail * 0.3;
-      s.h = gap * (0.6 + 0.25 * g + 0.1 * fine) - knot * 0.2 - split * 0.25; s.r = 0.86; s.ao = (0.5 + 0.5 * gap) * (1.0 - 0.5 * split);` },
+      s.h = gap * (0.6 + 0.25 * g + 0.1 * fine) - knot * 0.2 - split * 0.25; s.r = 0.86; s.ao = (0.5 + 0.5 * gap) * (1.0 - 0.5 * split);
+      s.tint = 1.0;      // so that planks_dark below can be a wood of its own (planks is white: no change)` },
     slate: { tile: 2, bump: 2.0, src: `
       vec2 p = uv * vec2(7.0, 9.0); float row = floor(p.y); p.x += mod(row, 2.0) * 0.5; float cx = floor(p.x); vec2 f = fract(p);
       float id = hash(vec2(mod(cx, 7.0), mod(row, 9.0))), n = fbm(uv, vec2(48.0), 4);
@@ -319,7 +357,7 @@ void main(){
   let quad, qscene, qcam; const baked = {};
   function bake(name) {
     if (baked[name]) return baked[name];
-    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && F.tile >= 1.5 ? 1024 : (F.tile < 0.6 ? 256 : 512);
+    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && (F.px || F.tile >= 1.5) ? F.px || 1024 : (F.tile < 0.6 ? 256 : 512);      // (px: a small tile that is looked at from close by, the guns')
     if (!quad) { qscene = new THREE.Scene(); qcam = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qscene.add(quad); }
     const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fragFor(F.src), depthTest: false, depthWrite: false,
       uniforms: { uMode: { value: 0 }, uPx: { value: 1 / size }, uBump: { value: F.bump * size / 512 * 3.0 / Math.max(0.5, F.tile) * 0.5 }, tH: { value: null } } });
@@ -340,8 +378,8 @@ void main(){
   // ---- the lines added to MeshStandardMaterial
   const FPARS = `
 varying vec3 vWP; varying float vFig; varying vec3 vOP; varying float vGun; varying float vDry; uniform vec3 uFig; uniform float uWet; uniform float uWetK; uniform float uMacro;
-uniform float uDust, uSnow, uGrime, uFade, uSpecK, uDustK, uSnowK, uGrimeK, uSpecM; uniform vec3 uDustC, uSnowC; uniform vec4 uScorch[8]; uniform int uScN;
-uniform sampler2D tWear; uniform float uWallT;
+uniform float uDust, uSnow, uGrime, uFade, uSpecK, uDustK, uSnowK, uGrimeK, uSpecM, uShine; uniform vec3 uDustC, uSnowC; uniform vec4 uScorch[8]; uniform int uScN;
+uniform sampler2D tWear; uniform float uWallT, uLite;
 float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
@@ -376,6 +414,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      uScorch (taller above than below, the edge feathered); dust on what faces up and kicked up along the foot of walls,
      never on wet ground (rain turns it to mud); snow on what faces up and banked against the foot of walls, none under a
      roof or near a fire; then the rain. Dust and soot kill the shine and flatten the relief; snow flattens it too. */
+  const PLASTER = 'mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)))', STONE = 'mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31))';      // each building's own wash of colour, and its own shade of stone
   const WEATHER = `
   { vec3 wN = inverseTransformDirection(normal, viewMatrix), gN = inverseTransformDirection(nonPerturbedNormal, viewMatrix);
     float wk = (1.0 - vGun) * (1.0 - vFig), up = smoothstep(-0.1, 0.75, wN.y), streak = vn3(vec3(vWP.x * 3.0, vWP.y * 0.35, vWP.z * 3.0));
@@ -393,11 +432,16 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // line, mud splashed up the foot, water stains hanging from the eaves and dirt under them, big stains, moss on stone low
       // down and on the north faces, lichen on roofs, and on a burnt one soot in tongues up the walls, heaviest high up.
       // uWallT says what the material is to a building: 1 plaster, 2 stone, 3 wood, 4 concrete, 5 a roof (0: none of it)
+      // uLite (December 2026): the walls' wear left to its colours and an even grime, for the puddles' mirror, where it is too
+      // small and blurred to read, and for a computer that can't keep up (render.js: R.watch)
       if (uWallT > 0.5) { vec4 wr = texture2D(tWear, vWP.xz / 200.0 + 0.5);
-        if (wr.a > 0.002) {
+        if (wr.a > 0.002 && uLite > 0.5) { float sd = wr.a * 61.7;
+          if (uWallT < 1.5) diffuseColor.rgb *= ${PLASTER}; else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};
+          diffuseColor.rgb *= 1.0 - 0.3 * wr.r; if (uWallT < 4.5) wSoot = max(wSoot, wr.g * 0.6 * side); }
+        else if (wr.a > 0.002) {
           float wear = wr.r, sd = wr.a * 61.7, wtop = wr.b * 25.5, sv = side * step(uWallT, 4.5), dist = length(vViewPosition), y = hh;
           vec2 hz = normalize(gN.xz + vec2(1e-5, 0.0)); float u = dot(vWP.xz, vec2(-hz.y, hz.x));      // (along the wall)
-          if (uWallT < 1.5) { vec3 pt = mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)));
+          if (uWallT < 1.5) { vec3 pt = ${PLASTER};
             diffuseColor.rgb *= pt;
             float pl = vn2(vec2(u * 0.55, y * 0.75) + sd * 7.0) * 0.6 + vn2(vec2(u * 2.0, y * 2.5) + sd * 3.0) * 0.28 + vn2(vec2(u * 7.0, y * 7.0)) * 0.12;
             float thr = 0.79 - 0.15 * wear - 0.07 * (1.0 - smoothstep(0.2, 1.5, y)), lost = smoothstep(thr, thr + 0.012, pl) * sv, lip = (smoothstep(thr - 0.03, thr, pl) - lost) * sv;
@@ -406,7 +450,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
             vec3 brick = mix(vec3(0.12, 0.062, 0.045), vec3(0.2, 0.105, 0.07), bid) * (0.7 + 0.45 * vn2(bq * vec2(2.0, 1.0)));
             diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.45 * lip), mix(vec3(0.1, 0.092, 0.08), brick, mort), lost);
             wH -= lost * (0.012 + 0.006 * (1.0 - mort)); roughnessFactor = mix(roughnessFactor, 0.95, lost); }
-          else if (uWallT < 2.5) diffuseColor.rgb *= mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31));      // (stone: warmer or greyer, lighter or darker)
+          else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};      // (stone: warmer or greyer, lighter or darker)
           if (dist < 30.0) { float cl = smoothstep(0.48, 0.7, vn2(vec2(u * 0.42, y * 0.6) + sd * 11.0)) * smoothstep(0.2, 0.7, y) * (1.0 - smoothstep(2.6, 4.2, y));
             vec2 cp = vec2(u, y) / 0.22, ci = floor(cp), cf = fract(cp); float hs = vh2(ci + sd * 3.1);
             if (hs < (0.05 + 0.8 * cl) * wear * 0.75 * sv) { vec2 o = vec2(vh2(ci + 7.3), vh2(ci + 1.9)) * 0.5 + 0.25, dd = (cf - o) * 0.22; float r = length(dd), rad = 0.009 + 0.017 * vh2(ci + 4.4);
@@ -465,14 +509,14 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
   const LB0 = THREE.ShaderChunk.lights_fragment_begin, LB1 = LB0.replace(/(getPointLightInfo\([^;]*\);[\s\S]*?)(RE_Direct\([^;]*\);)/, '$1if ( directLight.visible ) { $2 }');
   const oneRead = (m) => !!m.roughnessMap && m.aoMap === m.roughnessMap && m.metalnessMap === m.roughnessMap && AO1 !== AO0;
   /* o: wet (how much rain wets it), macro (world-space variation), dust, snow, grime (how much of each it takes, 1 unless
-     given), spec (0: keeps all its reflection, as glass does; 1: the mood's uSpecK applies), and the hooks: vpars, vbegin,
+     given), spec (0: keeps all its reflection, as glass does; 1: the mood's uSpecK applies), shine (the share it keeps of the highlight a light makes on it), and the hooks: vpars, vbegin,
      vmain, fpars, fmap (after the colour), fnormal (after the normal and the weathering), femit (the emissive light), fend
      (after the lighting); key names the shader variant; own and card as below */
   MO.patchStd = (m, o) => {
     o = o || {}; const S = MO.shared, k1 = (v) => ({ value: v === undefined ? 1 : v });
     m.userData.u = { uWet: S.uWet, uFig: S.uFig, uFar: S.uFar, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
       uDust: S.uDust, uSnow: S.uSnow, uGrime: S.uGrime, uFade: S.uFade, uSpecK: S.uSpecK, uDustC: S.uDustC, uSnowC: S.uSnowC, uScorch: S.uScorch, uScN: S.uScN,
-      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uWallT: { value: o.wall || 0 } };
+      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), uShine: k1(o.shine), tWear: S.tWear, uLite: S.uLite, uWallT: { value: o.wall || 0 } };
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, m.userData.u, o.uniforms || {});
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VPARS + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))
@@ -508,7 +552,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // full amount; wet surfaces keep it all), and much less where dust or soot lies.
       f = f.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   { float sk = mix(mix(1.0, uSpecK, (1.0 - vGun) * (1.0 - vFig) * uSpecM), 1.0, wWet) * (1.0 - 0.75 * max(wDust, wSoot));
-    reflectedLight.indirectSpecular *= sk; reflectedLight.directSpecular *= mix(1.0, sk, 0.6); }
+    reflectedLight.indirectSpecular *= sk; reflectedLight.directSpecular *= mix(1.0, sk, 0.6) * uShine; }
   if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.0); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
     vec3 cloth = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2;
     reflectedLight.directDiffuse += uFig * cloth * (1.5 * rimF * (0.4 + 0.6 * saturate(wNf.y * 0.6 + 0.5)) + 0.12); }      // (and a little all over, so he is never quite as black as what is behind him)
@@ -532,15 +576,16 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      a crown or a bush is thousands of leaves at every angle, so it has no one shine (until December 2026 the leaf
      masses caught the moon like wet balloons, and the woods' bushes looked like boulders). So is grass: a hedge's bank
      reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge. dust, snow, grime and
-     spec: how much of the weathering layer it takes (1 unless given; see patchStd) */
+     spec: how much of the weathering layer it takes (1 unless given; see patchStd). shine: leaves keep a fifth of a light's highlight, as the grass
+     does (level.js): with the moon behind a tree every leaf caught it edge on, as wet glass would, and the crown was paler than the sky behind it (until 25 December 2026) */
   const PRE = {
     /* grass takes little dust (December 2026, second pass): the dust kicked up along the foot of walls lay on the sides of
        the hedges' earth banks too, and on a dry night read as a pale smeared band along the foot of every hedge */
     cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4, grime: 0.4, dust: 0.12 },
     /* wall: what the material is to a building, for the wear (see the weathering layer): 1 plaster, 2 stone, 3 wood, 4
        concrete, 5 a roof */
-    stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
-    planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
+    stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, plaster_in: { f: 'plaster_in', wet: 0, grime: 0.35, dust: 0.3, snow: 0 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
+    planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0xe2cbb3, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
     /* painted wood (shutters, doors): one material for every colour, the paint's colour in the vertex colour (vtint: see
        patchStd; MO.props passes it as a colour of the paint's own brightness), faded and peeling to grey wood */
     shutter: { f: 'peel', wet: 0.7, wall: 3, vtint: true },
@@ -551,15 +596,15 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     /* the enemy tank's armour: the same field grey a shade darker, and matte, so its big flat plates don't mirror a bright dawn
        sky and read as pale cream (December 2026) */
     paint_armour: { f: 'paint', c: 0x3c3f36, wet: 1, r: 1.35, env: 0.5 },
-    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'stone', c: 0x303032, wet: 0.7 },      // the rail yard's goods wagons, engine and coal
+    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2, grime: 0, dust: 0.3 },
     wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
-    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
-    chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
-    needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
+    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
+    chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
+    needlecard: { f: 'needlecard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'glovehide', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 },
     /* December 2026: weathered siding (huts, sheds) with what is left of its paint; corrugated tin; burnt-out vehicles;
@@ -581,7 +626,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
     if (p.alpha) m.alphaTest = 0.4;
-    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
+    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, shine: p.shine, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
     return (mats[name] = m);
   };
   /* special materials other modules make themselves register here so builders can use them by name */

@@ -127,8 +127,6 @@ carolina dog
 nova scotia duck tolling retriever
 tibetan mastiff
 
-[deep]
-
 [gem]
 # Real, findable, and a small joy to think of.
 # A lean sighthound named after a valley of the southern Sahara.
@@ -624,7 +622,15 @@ Avuvi|ghana street dog
 Hahoawu|togo wetland dog
 Khoikhoi Dog
 Toy Trawler Spaniel
-Miniature Golden Retriever|comfort retriever
+Yorkie
+Alsatian
+Pembroke corgi
+Cardigan corgi
+Scottie
+Westie
+Staffie
+Sheltie
+Springer spaniel
 
 [drop]
 # The filter passes these, but the name is not a place: a badger dog, a tax collector called Dobermann, a
@@ -651,3 +657,4 @@ frenchton
 bordoodle
 goldador
 labsky
+spitz

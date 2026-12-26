@@ -45,3 +45,23 @@ creeping Charlie
 Dutchman's breeches
 fireweed
 bindweed
+
+[add]
+Bramble
+Speedwell
+Selfheal
+Cuckoo flower|lady's smock|cuckooflower|lady smock|milkmaids
+Couch grass|twitch grass
+Ground elder|goutweed
+Cleavers|goosegrass|goose grass|sticky willy
+Ivy|english ivy
+Celandine|lesser celandine
+Coltsfoot
+Harebell
+Meadowsweet
+Sorrel|sheep's sorrel
+red campion|campion
+Japanese knotweed|knotweed
+dandelion|dandelion clock
+dock|dock leaf
+horsetail|mare's tail|mares tail|marestail

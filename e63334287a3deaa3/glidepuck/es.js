@@ -39,7 +39,7 @@
     'Next: {p}': 'Sigue: {p}', 'All {n} rivals beaten': 'Venciste a los {n} rivales', '{n} of {of} rivals beaten': '{n} de {of} rivales vencidos', 'You beat {p}!': '¡Venciste a {p}!', 'That\u2019s the whole ladder beaten!': '¡Venciste a toda la escalera!',
     'Player 1 (left)': 'Jugador 1 (izquierda)', 'Player 2 (right)': 'Jugador 2 (derecha)', 'Both': 'Ambos', 'Controller': 'Mando', 'Mouse': 'Mouse',
     'Move the mallet': 'Mover el mazo', 'Against the bot, the mallet follows the pointer': 'Contra el bot, el mazo sigue al puntero',
-    'Pause · sound': 'Pausa · sonido', 'Left stick or d-pad moves, Start pauses': 'Palanca izquierda o cruceta para moverse, Start para pausar',
+    'Skip the replay': 'Saltar la repetición', 'Pause · sound': 'Pausa · sonido', 'Left stick or d-pad moves, Start pauses': 'Palanca izquierda o cruceta para moverse, Start para pausar',
     "Against the bot, either player's keys work.": 'Contra el bot, sirven las teclas de cualquiera de los dos jugadores.',
     'Drag your mallet': 'Arrastra tu mazo',
     'with a finger. With two players, lay the screen flat between you: each drags in their own half, and your score faces you.': 'con un dedo. Con dos jugadores, dejen la pantalla acostada entre los dos: cada uno arrastra en su mitad y su marcador mira hacia cada uno.',

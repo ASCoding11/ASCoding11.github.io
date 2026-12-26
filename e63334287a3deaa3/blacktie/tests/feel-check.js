@@ -3,7 +3,7 @@
  *   switch  1 to 8 take the weapon of that kind, again takes the next of the kind; the mouse wheel goes through what is carried and
  *           draws only the one it stops at
  *   throw   a held throw goes off where the ring lay, from the open and from behind a wall; Reload puts it away; nothing goes twice
- *   fight   your blows find the man in front of you; a guard's blow can be seen coming; dodging it opens a counter that hits harder
+ *   fight   your blows find the man in front of you and touch him when they count; a guard's blow can be seen coming; dodging it opens a counter that hits harder
  *   edge    out at sea a current turns boats and swimmers back: nobody meets a wall that can't be seen
  */
 const { ok, page, run } = require('./lib');
@@ -78,6 +78,13 @@ run({
       const L = men(['sentry', 'sentry', 'enforcer'], 4); lost = 0; let n = 0, hit = 0, cur = null, T = 0; RP.on('hitmark', () => hit++);
       for (let i = 0; i < 45 * 60 && L.some(g => g.alive); i++) { T = i / 60; const g = L.filter(g => g.alive && !g.down && !g.actor.rag).sort((a, b) => a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos))[0], d = g ? g.pos.distanceTo(P.pos) : 9; if (g) RP.Cam.yaw += RP.M.wrap(Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z) - RP.Cam.yaw) * 0.15; t.move(0, g && d > 2.1 ? 1 : 0); t.press('fire', !!g && d < 2.8 && i % 16 < 3); t.step(1); if (P.melee !== cur) { cur = P.melee; if (cur) n++; } }
       out.brawl = { n, hit, T: +T.toFixed(1), lost: Math.round(lost), left: L.filter(g => g.alive).length };
+      // the four blows of a combo on a man who hasn't noticed you: when each counts, the wrist is a fist's length from his head or chest,
+      // and a rifle lying at his feet does not come to hand in the middle of it
+      { men([], 1); RP.AI.squad.brawl = 0; const g = RP.AI.spawnGuard('sentry', { x: -1, z: -15.8, y: 5, yaw: 0 }, {}), v = new THREE.Vector3(), at = (a, n) => a.bones[n].getWorldPosition(new THREE.Vector3()); g.hp = g.maxHp = 1e5; P.combo = P.comboT = 0; out.reach = {}; let hitNow = 0; RP.on('hitmark', () => hitNow = 1); let armed = 0; RP.Items.list.slice().forEach(i => { if (i.kind === 'weapon') i.g.position.x += 60; });
+        RP.Items.dropWeapon(Object.keys(RP.Weapons.DEFS).find(w => ['pistol', 'smg', 'rifle', 'shotgun', 'sniper'].includes(RP.Weapons.DEFS[w].cat) && RP.Items.action(P, { id: w, kind: 'weapon', ammo: { mag: 9, reserve: 9 } }).what === 'take'), new THREE.Vector3(-1, 5.3, -15.9), new THREE.Vector3(), { mag: 9, reserve: 9 }, 0); for (let i = 0; i < 90; i++) { g.stagger = 1; t.step(1); }
+        for (let i = 0; i < 900 && Object.keys(out.reach).length < 4; i++) { g.stagger = 1; g.meleeCd = 9; g.down = false; t.press('fire', i % 20 < 3); RP.Cam.yaw = Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z); hitNow = 0; t.step(1); if (P.cur !== 'fists') armed = P.cur;
+          if (hitNow && P.melee && !out.reach[P.melee.move]) { const m = P.melee.move; t.step(1); const to = m === 'hook' ? at(g.actor, 'spine_03') : g.actor.head(v); out.reach[m] = +at(P.actor, 'hand_' + ((P.actor.moves.find(q => q.name === m) || { def: {} }).def.hand === 'l' ? 'l' : 'r')).distanceTo(to).toFixed(2); } }
+        t.press('fire', false); out.armed = [armed, Object.keys(P.inv).join()]; }
       // running away from it, Space goes over what is in the way as it always does: no step aside
       men(['sentry'], 2.2); for (let i = 0; i < 300 && !RP.AI.squad.brawl; i++) t.step(1); RP.Cam.yaw = P.yaw = 0; t.press('sprint', true); t.move(0, 1); S(30); const on = !!RP.AI.squad.brawl; t.press('jump', true); t.step(2); t.press('jump', false); out.away = [on, P.state]; t.press('sprint', false); t.move(0, 0);
       return out;
@@ -85,6 +92,8 @@ run({
     for (const k in r.warn) ok(r.warn[k] >= 0.45 && r.warn[k] <= 1.2, 'a ' + k + ' lands, and not before it can be seen coming', r.warn[k]);
     ok(r.dodge.tries >= 4 && r.dodge.slips >= r.dodge.tries - 1, 'stepping back in time opens a counter', r.dodge); ok(r.dodge.hurt === 0, 'and does no harm', r.dodge);
     ok(r.dodge.big >= r.dodge.plain * 1.5 && r.dodge.plain >= 10, 'and the counter hits about twice as hard', r.dodge);
+    for (const k of ['jab', 'cross', 'hook', 'uppercut']) ok(r.reach[k] < (k === 'hook' ? 0.38 : 0.32), 'your ' + k + ' is on him when it counts', r.reach);
+    ok(!r.armed[0], 'a rifle walked over between two blows goes into the kit, not into your hands', r.armed);
     ok(r.away[0] && r.away[1] === 'air', 'at a run Space still jumps, fight or no fight', r.away);
     ok(r.brawl.left === 0 && r.brawl.hit >= r.brawl.n * 0.7, 'three men: most blows find somebody', r.brawl); ok(r.brawl.lost > 0, 'and it costs something', r.brawl);
   },

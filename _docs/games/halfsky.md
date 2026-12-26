@@ -16,6 +16,11 @@ after 0.62 s with the music back at the top. Original art: round sun and moon ba
 from the seam (jumping into them is the danger, so the rule there is "don't jump"); each level has its own day and
 night colours (`THEMES`).
 
+**Controls (December 2026):** controllers go through [controls.js](../site/controls.md) (`PAD`): Y, LT, LB or up on the D-pad is the
+moon; A, RT, RB or down is the sun; View restarts. A lane is held while any key, finger or button holds it (`laneHeld`).
+The browser gives a controller's press no time stamp, so it counts from halfway through the last frame (`padT`). Leaving
+the game right after a crash pauses too: the next attempt waits. The test is `_tests/controls/halfsky.mjs`.
+
 **Code:** the first inline script is the rules module `HS` between `// ==CORE==` and `// ==/CORE==` (no DOM, no
 clocks, no `Math.random`, so Node can load that slice): a fixed 240 steps a second; presses are time-stamped and
 applied at the step they fall in. Units are lane units: each lane is `LH` = 6 high, the runner box `R` = 0.8,
@@ -47,7 +52,8 @@ run from 215 m to 494 m.
 layers a lane with mist between them, a sun with a halo sitting on the seam and a crescent moon, three clouds, few
 stars, shaded ground and blocks with one lit edge (still no tile seams), a pool of light under each runner, a
 shorter runner trail, a softer crash flash and shake, a thinner progress bar, flatter menu panels, and on short
-screens (a phone held sideways) a compact menu that fits without scrolling.
+screens (a phone held sideways) a compact menu that fits without scrolling. How to play opens at its first line there
+(`openHelp` focuses "Got it" without scrolling to it).
 
 **Endless** builds sections as you go (`endlessAt`: it starts at 7.5 units a second with one lane at a time for the
 first 120 m; tier and speed rise with distance, tier 2 from 220 m, 3 from 520 m, 4 from 950 m, up to 11.5 units a

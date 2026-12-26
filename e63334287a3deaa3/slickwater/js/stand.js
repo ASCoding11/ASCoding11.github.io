@@ -16,14 +16,11 @@
     order: 89,
     load: function () {
       if (RP.map) return; var mm = { canvas: document.createElement('canvas'), x0: X0, z0: Z0, w: W * PX, h: H * PX, roads: [], squares: [], cells: {}, cell: 64 }; RP.map = { minimap: mm, spawns: [], rooms: [], vehicles: [] }; mm.canvas.width = mm.canvas.height = 4;
-      return new Promise(function (ok, no) {
-        var i = new Image(); i.onerror = function () { no(new Error('assets/city/map.png')); }; i.src = 'assets/city/map.png';
-        i.onload = function () {
-          var k = RP.touch ? 0.5 : 1, c = mm.canvas, x; c.width = W * k; c.height = H * k; x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, c.width, c.height);
-          // the picture's own colours stand for numbers: paint them as the map wants them
-          var KEY = ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'], to = {}, D = x.getImageData(0, 0, c.width, c.height), U = new Uint32Array(D.data.buffer), hex = function (h) { h = parseInt(h, 16); return (0xff000000 | (h & 255) << 16 | h & 0xff00 | h >> 16) >>> 0; };
-          KEY.forEach(function (h, j) { to[hex(h)] = hex(PAINT[j].slice(1)); }); for (var j = 0; j < U.length; j++) { var v = to[U[j]]; if (v) U[j] = v; } x.putImageData(D, 0, 0); ok();
-        };
+      return RP.picture('assets/city/map.png').then(function (i) {
+        var k = RP.touch ? 0.5 : 1, c = mm.canvas, x; c.width = W * k; c.height = H * k; x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, c.width, c.height);
+        // the picture's own colours stand for numbers: paint them as the map wants them
+        var KEY = ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'], to = {}, D = x.getImageData(0, 0, c.width, c.height), U = new Uint32Array(D.data.buffer), hex = function (h) { h = parseInt(h, 16); return (0xff000000 | (h & 255) << 16 | h & 0xff00 | h >> 16) >>> 0; };
+        KEY.forEach(function (h, j) { to[hex(h)] = hex(PAINT[j].slice(1)); }); for (var j = 0; j < U.length; j++) { var v = to[U[j]]; if (v) U[j] = v; } x.putImageData(D, 0, 0);
       });
     },
     init: function () {

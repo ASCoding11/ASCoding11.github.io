@@ -10,7 +10,8 @@ hoop, a jump shot timed by letting go at the top of the jump, dunks, blocks and 
 
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), 2 Players
 (P1 on A/D, W or Space to shoot, S to steal, Q to dash, E for Heat; P2 on the arrows (or J, L, I, K), U or / to
-dash, O or . for Heat; or two controllers, the first one P1; every key can be changed under Change keys) and
+dash, O or . for Heat; or two controllers through [controls.js](../site/controls.md), the first one P1, each picking their own
+baller; every key can be changed under Change keys) and
 Practice (no clock and no defender, the ball comes back after every shot, and a count of jump shots made in a row;
 layups and dunks don't count toward it), with a Free / Shootout switch on its card: **Shootout** (December 2026) is
 60 seconds of practice in which jump shots score 2 inside the arc and 3 behind it, layups and dunks score nothing,
@@ -196,7 +197,9 @@ adding up to 20 and then fits them to the limits. The creator fits on a screen w
 SE turned sideways (568 × 320; smaller buttons below 420 and 360 px tall); on short upright phones the panel
 scrolls. Every overlay keeps clear of a notch (`env(safe-area-inset-*)` on `.ov`). The pick grid shows eight across
 (four across on a narrow screen, eight on a short sideways one), heroes first with a HERO badge and a tint of their
-power's colour, and the selected hero's power is described in his slot; the online lobby picker shows four across
+power's colour, and the selected hero's power is described in his slot (for anyone else, his two best skills in
+words, `bestAt()`; a phone's cards have no skill bars). Where the cards do have bars, a line under them says what the
+short names stand for (`#statKey`). The online lobby picker shows four across
 (eight on a short sideways screen).
 
 **Street Tour** (December 2026; `TOURS`, `openTour()`, `#tour`): twelve stops through the six courts, each against a
@@ -366,6 +369,9 @@ practice streak (10 or more).
 and HEAT (POWER for a hero); upright they sit in a band under the court, sideways in a column past the baseline.
 They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone); online they
 work for either seat.
+The results (`#over`) put the score and the buttons left of the box score from 700 px wide, and from 560 px on a
+screen under 420 px tall, where the table is also tighter, so a small phone on its side shows Rematch and Menu with no
+scrolling (12 rows at 640 × 300, with free throws and fouls).
 
 **Looks** (`rimshot/locker.js`, the shared Locker, fetched only for someone who may see it): 60 pairs of shoes,
 jerseys, balls, courts, celebrations and accessories, drawn with `look2d.js` through the `LKS` hooks in `index.html`
@@ -388,3 +394,5 @@ its words are in `rimshot/es.js` (lang.js); the ballers' names stay as they are.
 the rooms fall back to Firebase had ended up inside the comment on the line above it, so if `colyseus.js`,
 `netrelay.js` or `netrelay-config.js` failed to load (a dropped request on bad Wi-Fi) Play in room failed outright;
 it is its own line again, and a two-window test with those three files blocked now joins and plays over Firebase.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the court doesn't shake and the full-screen arena flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

@@ -185,6 +185,18 @@
     });
   };
 
+  // The rocks of the whole map come from one random stream, and so do its small plants, and how many numbers each spot uses
+  // up depends on the ground there. So where a place is shaped anew (pads with `anew`), both are given out over the ground
+  // as it was: this height field, which is L's own but for the piece b (bounds, even numbers) that holds all those pads.
+  // The place gets its own rocks and plants afterwards. (more: as for K.sinkLand)
+  K.before = function (L, b, more) {
+    var d = L.def, hf = L.hf, h = new Float32Array(hf.h), segs = d.roads.map(function (r) { return r.segs; }), i, j;
+    var old = K.makeLand({ bounds: b, cell: hf.cell, base: d.base, pads: d.pads.filter(function (p) { return !p.anew; }), roads: d.roads }), o = old.hf, i0 = (b.x0 - hf.x0) / hf.cell, j0 = (b.z0 - hf.z0) / hf.cell;
+    K.sinkLand(old, more); K.land = L; d.roads.forEach(function (r, k) { r.segs = segs[k]; });
+    for (j = 0; j < o.nz; j++) for (i = 0; i < o.nx; i++) h[(j0 + j) * hf.nx + i0 + i] = o.h[j * o.nx + i];
+    return { x0: hf.x0, z0: hf.z0, cell: hf.cell, nx: hf.nx, nz: hf.nz, h: h };
+  };
+
   // occupancy grid so houses don't overlap roads, squares or each other (2 m cells)
   var OC = 2;
   function occIdx(x, z) { var b = K.bounds; return Math.floor((M.clamp(z, b.z0, b.z1) - b.z0) / OC) * K.occN + Math.floor((M.clamp(x, b.x0, b.x1) - b.x0) / OC); }
@@ -482,11 +494,15 @@
     return null;
   }
   // a big terracotta pot with a small lemon tree, an oleander or an agave in it, or two ordinary ones side by side
-  var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]];
-  K.pot = function (x, y, z, r) {
-    var k = r(), s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
+  var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]], LOWPOT = [[0.64, 0], [0.9, 0.66], [1.08, 0.9], [1.06, 1], [0.93, 1], [0.9, 0.88], [0, 0.88]], BIGG = null;   // (the second for Low)
+  function bigPot() {   // its last ring and its middle are the earth in it
+    var g = BIGG = K.mason.lathe('bigpot', B.lite ? LOWPOT : BIGPOT, B.lite ? 14 : 18), n = g.parameters.points.length, k = g.attributes.position.count, c = new Float32Array(k * 3), i;
+    for (i = 0; i < k; i++) { var e = i % n >= n - 2; c[i * 3] = e ? 0.3 : 1; c[i * 3 + 1] = e ? 0.42 : 1; c[i * 3 + 2] = e ? 0.42 : 1; } g.setAttribute('color', new T.BufferAttribute(c, 3)); return g;
+  }
+  K.pot = function (x, y, z, r, what) {   // what: that plant, whatever the dice say
+    var k = r(); if (what) k = { lemon: 0.1, oleander: 0.5, agave: 0.6 }[what]; var s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (k > 0.7) { K.planter(x, y, z, 0, { pot: true }); return; }
-    B.geo('clay', K.mason.lathe('bigpot', BIGPOT, 18), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
+    B.geo('clay', BIGG || bigPot(), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
     if (k < 0.36) FL.plant('lemon', x, y + 0.5 * s, z, r() * 6, 0.44 * s, 1.05, tone(r, 0.1)); else if (k < 0.56) FL.plant('oleander', x, y + 0.5 * s, z, r() * 6, 0.6 * s, 1.1, tone(r, 0.1)); else FL.plant('agave', x, y + 0.56 * s, z, r() * 6, 0.62 * s, 1, tone(r, 0.1));
     B.shade(x, y, z, 0.78 * s); W.addBox({ x: x, z: z, y0: y - 0.5, y1: y + 0.6 * s, hx: 0.36 * s, hz: 0.36 * s, mat: 'stone', kind: 'pot' });
   };
@@ -882,7 +898,7 @@
   // lemons (yellow) or of fish on ice (blue), empty otherwise
   K.box = function (x, z, y, yaw, hex, n) {
     n = n || 1; var lemons = hex === '#e9c93a', fish = hex === '#6f9aa8', col = C(lemons || !hex ? '#b99a6e' : hex), edge = shaded(lemons || !hex ? '#b99a6e' : hex, 0.82), mt = fish ? 'paint' : 'timber', i, j, k;
-    var ball = K.mason.ball = K.mason.ball || K.quiet(function () { return new T.SphereGeometry(1, 7, 5); });
+    var ball = K.mason.ball = K.mason.ball || K.quiet(function () { return new T.SphereGeometry(1, B.lite ? 6 : 7, B.lite ? 4 : 5); });
     for (i = 0; i < n; i++) {
       var X = x + (M.hash2(x, i) - 0.5) * 0.08, r = (yaw || 0) + (M.hash2(z, i) - 0.5) * 0.3, put = partsAt(X, z, r), yy = y + i * 0.29, c = Math.cos(r), s = Math.sin(r);
       put(mt, 0, yy + 0.012, 0, 0.56, 0.012, 0.38, edge, { uvs: 0.6 });
@@ -921,8 +937,8 @@
     var c = Math.cos(yaw), s = Math.sin(yaw), wd = C('#8a6a48'), ir = C('#2a2725'), i;
     _slat = _slat || new T.BoxGeometry(1, 1, 1);
     function P(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
-    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('wood', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
-    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('wood', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
+    for (i = 0; i < 3; i++) { var q = P(0, -0.13 + i * 0.145); B.geo('board', _slat, q.x, y + 0.44, q.z, yaw, 1.7, 0.035, 0.12, wd, { cls: 'detail', uvs: 0.6 }); }
+    for (i = 0; i < 2; i++) { q = P(0, -0.25 - i * 0.045); B.geo('board', _slat, q.x, y + 0.62 + i * 0.17, q.z, yaw, 1.7, 0.13, 0.03, wd, { cls: 'detail', pitch: -0.22, uvs: 0.6 }); }
     [-0.8, 0.8].forEach(function (o) {
       var f = P(o, 0.19), k = P(o, -0.22), m = P(o, -0.02);
       B.box('metal', f.x, y, f.z, 0.05, 0.62, 0.05, yaw, { col: ir, cls: 'detail', ao: 0 });
@@ -939,7 +955,7 @@
     opts = opts || {};
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
     TG = TG || { top: K.mason.lathe('cafetop', B.lite ? [[0.375, -0.022], [0.4, 0.006], [0, 0.02]] : [[0.02, -0.022], [0.375, -0.022], [0.398, -0.012], [0.4, 0.006], [0.39, 0.018], [0, 0.02]], 24), cup: K.mason.lathe('cup', B.lite ? [[0.024, 0], [0.042, 0.062], [0, 0.045]] : [[0.018, 0.006], [0.036, 0.03], [0.042, 0.062], [0.037, 0.062], [0.032, 0.05], [0, 0.05]], 12), saucer: K.mason.lathe('saucer', [[0.03, 0], [0.072, 0.012], [0.07, 0.015], [0, 0.006]], 14), tumbler: K.mason.lathe('tumbler', B.lite ? [[0.026, 0], [0.034, 0.11], [0, 0.075]] : [[0, 0], [0.026, 0], [0.034, 0.11], [0.031, 0.11], [0.028, 0.07], [0, 0.07]], 12),
-      stem: new T.CylinderGeometry(0.028, 0.034, 0.7, 6).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8).translate(0, 0.025, 0) };
+      stem: new T.CylinderGeometry(0.028, 0.034, 0.7, B.lite ? 5 : 6, 1, true).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8, 1, true).translate(0, 0.025, 0) };   // (nobody sees their ends)
     var ir = C('#2a2725'), cloth = C(opts.cloth || '#f6f1e6'), cc = C(opts.chair || '#3a3532');
     B.geo('metal', TG.foot, x, y, z, 0, 1, 1, 1, ir, { cls: 'detail' });
     B.geo('metal', TG.stem, x, y + 0.03, z, 0, 1, 1, 1, ir, { cls: 'detail' });
@@ -966,20 +982,56 @@
       B.box('paint', cx - sh * 0.17, y + 0.6, cz - ch * 0.17, 0.36, 0.05, 0.02, cy, { col: cc, cls: 'detail', ao: 0 });
     }
   };
-  // a market umbrella: eight striped panels with a hanging valance, a pole, a knob on top
-  var UG = null;
+  // a market umbrella: eight panels of sailcloth, every other one white, taut between their ribs, with a hanging valance and a cap
+  // over the vent; under it (you walk there) the ribs and struts that hold it open. variant: which colour. r: how wide it is
+  var UG = null, SAIL = ['#b9502f', '#3f7350', '#2c4f7c', '#e2b23a'], UH = 0.58;
+  function parasol(hex) {
+    var P = [], N = [], C3 = [], I = [], lo = B.lite, S = lo ? [0, 1] : [0, 0.25, 0.5, 0.75, 1], R = lo ? [0, 1] : [0.05, 0.42, 0.76, 1], i, j, k, cols = [C(hex), C('#f1ead9')], a = new T.Vector3(), b = new T.Vector3(), n = new T.Vector3();
+    // s: from one rib (0) to the next (1), t: from the middle (0) to the rim (1). The ribs bow a little, the cloth sinks in between them and its hem is cut inwards
+    function at(o, i, s, t) {
+      var u = i * Math.PI / 4, w = u + Math.PI / 4, d = lo ? 0 : Math.sin(Math.PI * s), q = t * (1 - 0.035 * d * t);
+      return o.set((Math.cos(u) * (1 - s) + Math.cos(w) * s) * q, UH * (1 - t) + (lo ? 0 : 0.045 * Math.sin(Math.PI * t)) - 0.035 * d * t, (Math.sin(u) * (1 - s) + Math.sin(w) * s) * q);
+    }
+    function grid(nx, ny, put) { var o = P.length / 3, x, z; for (z = 0; z < ny; z++) for (x = 0; x < nx; x++) put(x, z); for (z = 0; z < ny - 1; z++) for (x = 0; x < nx - 1; x++) { k = o + z * nx + x; I.push(k, k + 1, k + nx, k + 1, k + nx + 1, k + nx); } }
+    function vert(p, n, c, f) { P.push(p.x, p.y, p.z); N.push(n.x, n.y, n.z); C3.push(c.r * f, c.g * f, c.b * f); }
+    var p = new T.Vector3();
+    for (i = 0; i < 8; i++) {
+      var c = cols[i % 2];
+      grid(S.length, R.length, function (x, z) {   // (paler where the sun has been at it, greyer along the seams and at the hem)
+        var s = S[x], t = R[z]; at(p, i, s, t); at(a, i, Math.min(1, s + 0.05), Math.max(t, 0.1)).sub(at(n, i, Math.max(0, s - 0.05), Math.max(t, 0.1))); at(b, i, s, Math.min(1, t + 0.05)).sub(at(n, i, s, Math.max(0, t - 0.05)));
+        vert(p, n.crossVectors(b, a).normalize().multiplyScalar(n.y < 0 ? -1 : 1), c, (lo ? 0.96 : s === 0 || s === 1 ? 0.86 : 1.02) * (t === 1 ? 0.93 : 1));
+      });
+      grid(S.length, 2, function (x, z) { var s = S[x]; at(p, i, s, 1); n.set(p.x, 0.12, p.z).normalize(); if (z) { p.y -= lo ? 0.17 : 0.145 + 0.04 * Math.abs(Math.sin(2 * Math.PI * s)); p.x *= 1.004; p.z *= 1.004; } vert(p, n, c, z ? 0.84 : 0.92); });
+      if (!lo) { k = P.length / 3; [[0, 0.16, i], [0.21, 0, i], [0.21, 0, i + 1]].forEach(function (q) { p.set(Math.cos(q[2] * Math.PI / 4) * q[0], UH + 0.02 + q[1], Math.sin(q[2] * Math.PI / 4) * q[0]); n.set(Math.cos((i + 0.5) * Math.PI / 4) * 0.6, 0.8, Math.sin((i + 0.5) * Math.PI / 4) * 0.6); vert(p, n, cols[0], q[0] ? 0.9 : 1); }); I.push(k, k + 2, k + 1); }
+    }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C3, 3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.setIndex(I); return g;
+  }
   K.umbrella = function (x, z, y, variant, opts) {
     opts = opts || {};
     y = y == null ? W.terrainH(x, z) : y;
-    var r = opts.r || 2.5, rot = M.hash2(x, z), uo = { cls: 'shell', uScale: 0.248, uOff: (variant % 4) * 0.25 + 0.001 };
-    UG = UG || { val: new T.CylinderGeometry(0.5, 0.5, 1, 8, 1, true).translate(0, -0.5, 0), knob: new T.ConeGeometry(0.05, 0.14, 5) };
-    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.06, 2.5, 0.06, C('#e3e1dc'), { cls: 'detail' });
-    B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.5, 0.06, 0.5, C('#8f8d88'), { cls: 'detail' });
-    B.geo('awning', B.geos.cone8, x, y + 1.95, z, rot, r, 0.55, r, C('#ffffff'), uo);
-    B.geo('awning', UG.val, x, y + 1.95, z, rot, r, 0.16, r, Cv('#ffffff', 0.9), uo);
-    if (!B.lite) B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
+    var r = opts.r || 2.5, rot = M.hash2(x, z), h = r / 2, top = 2.06, wood = C('#8d6a45'), i;
+    UG = UG || K.quiet(function () { return { sail: SAIL.map(parasol), knob: new T.ConeGeometry(0.05, 0.14, 6) }; });
+    B.geo('canvas', UG.sail[variant % 4], x, y + top, z, rot, h, 1, h, C('#ffffff'), { cls: 'shell' });
+    B.geo('paint', B.geos.cyl6, x, y, z, 0, 0.056, top + UH, 0.056, wood, { cls: 'detail' });
+    B.geo('concrete', B.geos.cyl8 || B.geos.cyl, x, y, z, 0, 0.56, 0.075, 0.56, C('#b7b1a4'), { cls: 'detail', uvs: 2 });
+    if (!B.lite) {
+      B.geo('concrete', B.geos.cyl8 || B.geos.cyl, x, y + 0.075, z, 0, 0.16, 0.2, 0.16, C('#a49e92'), { cls: 'detail', uvs: 2 });
+      B.geo('paint', UG.knob, x, y + top + UH + 0.23, z, 0, 1, 1, 1, wood, { cls: 'detail' });
+      for (i = 0; i < 8; i++) {   // the ribs under the seams, and the struts from the ring on the pole to the middle of them
+        var a = i * Math.PI / 4, ca = Math.cos(a) * Math.cos(rot) + Math.sin(a) * Math.sin(rot), sa = Math.sin(a) * Math.cos(rot) - Math.cos(a) * Math.sin(rot);
+        stick(x + ca * 0.05, y + top + UH - 0.045, z + sa * 0.05, x + ca * h * 0.98, y + top - 0.01, z + sa * h * 0.98, 0.022, wood);
+        stick(x + ca * 0.05, y + top - 0.12, z + sa * 0.05, x + ca * h * 0.56, y + top + UH * 0.44 - 0.01, z + sa * h * 0.56, 0.017, wood);
+      }
+    }
     B.shade(x, y, z, r * 0.62);
   };
+  // a thin stick from one point to another; near the camera it melts away like the cloth it holds
+  var _sa = new T.Vector3(), _sm = new T.Matrix4(), _sq = new T.Quaternion(), _sz = new T.Vector3(0, 0, 1);
+  function stick(x0, y0, z0, x1, y1, z1, w, col) {
+    _sa.set(x1 - x0, y1 - y0, z1 - z0); var l = _sa.length(); _sq.setFromUnitVectors(_sz, _sa.multiplyScalar(1 / l)); _sm.compose(new T.Vector3(x0, y0, z0), _sq, new T.Vector3(w, w, l));
+    B.geo('stick', B.geos.beam, x0, y0, z0, 0, 1, 1, 1, col, { cls: 'detail', matrix: _sm });
+  }
   // a sun lounger: a low frame on four legs, a mattress, and a head end propped up
   var LNG = null;
   K.lounger = function (x, z, y, yaw, hex) {

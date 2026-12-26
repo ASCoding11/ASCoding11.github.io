@@ -310,7 +310,7 @@
     const i = L.posts.findIndex((p) => p.k === s.kind && Math.abs(p.x - s.post.x) < 0.01 && Math.abs(p.z - s.post.z) < 0.01); if (i >= 0 && !isDead(st, i)) st.dead = (st.dead ? st.dead + ',' : '') + i; });
 
   /* ---- the script ---- */
-  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false;      // not part of the saved state
+  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false, burn = 0;      // not part of the saved state
   /* the flare's red light over everything: the sky's fill light is tinted towards red (k from 0 to 1) */
   function tint(k) { const H = MO.sky.hemi; if (!H) return; if (!RED) RED = [new THREE.Color(0.85, 0.22, 0.17), new THREE.Color(0.45, 0.1, 0.08)];
     if (H !== hemi) { hemi = H; hemiC = H.color.clone(); hemiG = H.groundColor.clone(); } H.color.copy(hemiC).lerp(RED[0], k); H.groundColor.copy(hemiG).lerp(RED[1], k); }
@@ -340,9 +340,26 @@
     const P = MO.player, y = MO.phys.floor(q.x, 3, q.z, 0.2);
     MO.fx.explosion(q.x, y, q.z, 2.1); MO.audio.play('explosion', { x: q.x, y: y + 1, z: q.z, vol: 1, pitch: 0.72 });
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 10) s.hit(400, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: y + 0.6, z: q.z, f: 6 + 5 * (1 - ds / 10), kind: 'blast' }); }
-    const d = Math.hypot(q.x - P.pos.x, y - P.pos.y, q.z - P.pos.z); if (d < 9 && MO.phys.los(q.x, y + 0.8, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(110 * (1 - d / 9), q.x, q.z);
+    const d = Math.hypot(q.x - P.pos.x, y - P.pos.y, q.z - P.pos.z); if (d < 9 && MO.phys.los(q.x, y + 0.8, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(110 * (1 - d / 9), q.x, q.z, 'shell');
   }
+  /* the roof is not out of reach: from the second counter-attack on, one man at a time is sent up the stair (24 December 2026: until then
+     nobody could, so the hold was won by standing in the middle of the roof). It is called out as he steps onto it, and the next is not
+     sent until a few seconds after he is down. Leave the roof and he turns round. enemy.js's `climb` walks him where the path grid has nothing, as at the Rail Yard */
+  const STAIR = [[75.7, 21.2], [67.1, 21.2], [67.2, 23.2]];
+  function comeUp(M, st, dt) {
+    const P = MO.player, up = P.pos.y > OP.top - 1, off = (q) => Math.hypot(q.x - STAIR[0][0], q.z - STAIR[0][1]); let on = false;
+    for (const q of MO.enemies.list) { if (!q.alive || !q.climb) continue; on = true;
+      if (up && !q.told && q.y > 0.4) { q.told = true; if (!st.stair) { st.stair = true; M.say(WHO, 'They are coming up the stair!', 3); } else MO.hud.msg(MO.T('One on the stair')); }
+      if (q.path) continue; const k = q.y < 0.1 ? 0 : q.x > 67.6 ? 1 : 2;      // the rest of the way, up to you or back down
+      if (up) { if (k < 2 || Math.hypot(q.x - STAIR[2][0], q.z - STAIR[2][1]) > 0.6) { q.path = (k ? [] : MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]) || []).concat(STAIR.slice(k).map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; } }
+      else if (k) { q.path = STAIR.slice(0, k).reverse().map((a) => ({ x: a[0], z: a[1] })); q.pi = 0; } else { q.climb = false; q.perch = undefined; } }
+    if (on) { st.upT = 6 / (MO.diffK || 1); return; }
+    if (!up || st.ca < 2 || (st.upT = (st.upT === undefined ? 3 : st.upT) - dt) > 0) return;
+    const q = MO.enemies.list.filter((q) => q.alive && !q.mg && !q.job && q.perch === undefined && !(q.downT >= 0) && q.y < 0.5 && off(q) < 45).sort((a, c) => (a.kind === 's' ? 0 : 15) + off(a) - (c.kind === 's' ? 0 : 15) - off(c))[0];
+    if (!q) return; const way = MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]); if (!way) { st.upT = 1; return; }
+    q.climb = true; q.perch = OP.top; q.nade = 0; q.cover = null; q.path = way.concat(STAIR.map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; }
   /* the flare is up: hold the roof while the ships find the range */
+  const next = (n) => MO.enemies.wave(n + 1, n > 1 ? 2 : 1, [G_GW, G_GE]);      // the men who come down the gallery for the nth gun
   function hold(M, st) {
     st.phase = 'hold'; st.holdT = 0; st.ca = 0; salvoT = 8;
     M.say(WHO, 'Flare is up! Now hold that roof. The ships need a minute to find the range.', 4.5);
@@ -354,7 +371,6 @@
     mood: 'sea', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[-30, 1.7, -2, 20, 3, 18], [40, 1.6, 18.5, -20, 1.6, 18.5], [80, 6, 14, 40, 2, 40]],
     paint: paint, flow: [0.05, -0.12], sea: SEA + 2, backdropSkip: (x, z) => z > 40, exitLabel: 'Boat', exitTitle: 'Get down to the boat on the beach', exitHold: true, par: [600, 900],
-    via: [[SAP.x, -12], [SAP.x, 1.5], [-66.5, 5.5], [-66, 15], [0, 18.5], [62, 19], [66, 12]],
     mapNotes: [[-66, 15, 'Command post'], [CX[0], 35, 'Gun 1'], [CX[1], 35, 'Gun 2'], [CX[2], 35, 'Gun 3'], [CX[3], 35, 'Gun 4'], [70, 26, 'Fire-control post'], [BOAT.x, BOAT.z, 'Boat'], [START.x, START.z, 'Start']],
     build: (b, L, rnd) => {
       gallery(b); for (const c of CX) casemate(b, c); firePost(b);
@@ -493,21 +509,21 @@
       if (i === 4) return { title: 'Fire the flare from the roof of the post on the point' };
       return { title: 'Hold the roof until the ships have the range' }; },
     exitWhen: (M) => M.state_().phase === 'boat',
+    lean: () => (MO.mission.state_().phase === 'hold' ? 0.25 : 1),      // (squad.js: the roof is not held by standing still)
     marks: (M) => [
       { x: SAP.x, z: SAP.z0, y: 1.6, label: MO.T('Sap'), get hide() { return phase(M.state_()) > 0; } },
       { x: -66, z: 9.4, y: 2.4, label: MO.T('Command post'), get hide() { return phase(M.state_()) !== 1; } },
       { x: 75.5, z: 21.5, y: 1.8, label: MO.T('Fire-control post'), get hide() { return phase(M.state_()) !== 4 || MO.player.pos.y > 3; } }
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: s.y + 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: s.y + 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     skipPost: (p, st) => { const i = phase(st), r = PART[p.part]; return i < r[0] || i > r[1] || isDead(st, MO.level.posts.indexOf(p)); },
-    intro: (M) => { M.say(WHO, 'Four guns in the dunes, and every one of them has the beach in range. The ships come back at first light.', 6);
-      M.say(WHO, 'There is a sap through the wire west of the gate. Down it into the trench line, along to the command post at the west end, and into the gallery under the guns.', 7); },
+    intro: (M) => { M.say(WHO, 'There is a sap through the wire west of the gate. Down it into the trench line, along to the command post at the west end, and into the gallery under the guns.', 7); },
     onBegin: (M, st) => {
       const L = MO.level, P = MO.player, EN = MO.enemies, i = phase(st);
       shells.length = 0; flare = null; fireT = 5; dipT = 0; dustT = 0; salvoT = 4; tint(0);
       for (const q of MO.props.lights) if (q.i0) q.i = q.i0;
       for (const t of L.targets) if (t.kick) { t.kick = 0; if (!t.destroyed) t.k.barrel.position.z = PIV; }
       if (godByMe) { P.god = false; godByMe = false; }
-      st.phase = PH[i]; st.go = 0;
+      st.phase = PH[i]; st.go = 0; st.guard = 0; st.sent = 0; burn = 0;
       for (const n of L.mg) n.s = null; gunners();
       // Hale and Marsh are with you the whole way (on the post's roof, they wait at the foot of its stair)
       const spot = (k) => { if (P.pos.y > 2) return [72.4 - k * 1.4, 18.9];
@@ -522,7 +538,7 @@
       if (t.id === 'F') { flare = { x: t.x, y: OP.top + 1.2, z: t.z, vy: 34, t: 0, sm: 0 }; MO.audio.play('shot', { x: t.x, y: OP.top + 1.2, z: t.z, vol: 0.7, pitch: 0.55 }); hold(M, st); return; }
       EN.shout(t.x, t.z, 60, P.pos.x, P.pos.z);
       if (!st.alarm) { st.alarm = true; M.alarm(t); } else MO.audio.play('objective', { vol: 0.7, delay: 1.2 });
-      if (M.done < 4) { st.phase = 'guns'; EN.wave(M.done + 1, M.done > 1 ? 2 : 1, [G_GW, G_GE]);
+      if (M.done < 4) { st.phase = 'guns'; if (st.sent !== M.done) next(M.done);
         M.say(WHO, ['One. They will come down the gallery at us from both ends now.', 'Two. Keep going east.', 'Three down, one to go.'][M.done - 1], 3.5); }
       else { st.phase = 'point'; EN.queue.length = 0; standDown(['out', 'tw', 'cp', 'gal', 'cas'], 45, false); spawnPart(st, 'te'); spawnPart(st, 'pt'); EN.shout(t.x, t.z, 200, P.pos.x, P.pos.z); EN.wave(2, 1, [G_ROAD, G_ROAD2]); MO.hud.wave(MO.T('Reinforcements'));
         M.say(WHO, 'That is all four! Out of the east end, up onto the post on the point, and fire the flare from its roof.', 5.5); }
@@ -535,13 +551,24 @@
       if (ph === 0 && p.z > -9) { st.phase = 'trench'; spawnPart(st, 'gal'); M.checkpoint({ x: SAP.x, z: -2.5, yaw: PI }); M.objective(); M.say(WHO, st.alarm ? 'In. The command post is at the west end of the trench line. They know we are here, so keep moving.' : 'In. The command post is at the west end of the trench line. Quietly, if we can.', 4.5); }
       if (ph <= 1 && p.x > GX0 + 1 && p.x < GX1 && p.z > G0 && p.z < G1) { st.phase = 'gal'; standDown(['out'], 25, true); spawnPart(st, 'cas'); const w = p.x < 0; M.checkpoint({ x: w ? GX0 + 2 : GX1 - 4, z: 18.5, yaw: w ? -PI / 2 : PI / 2 }); M.objective();
         M.say(WHO, 'The gallery runs under the whole battery, with a branch to the back of each gun. One charge on every breech.', 5.5); }
+      // --- the last gun is guarded: three men come in at that end of the gallery as you near it, whichever gun you left for last. (Until 25 December 2026
+      //     nobody was left by then: 27 s from the last man of the wave before to the bang, on the way to the gun that matters most)
+      if (ph === 3 && M.done === 3 && !st.guard && inside(p.x, p.z)) { const t = L.targets.find((q) => q.kind === 'coastGun' && !q.destroyed);
+        if (t && !t.planted && Math.abs(p.x - t.x) < 24) { st.guard = 1; EN.wave(2, 1, [t.x < 0 ? G_GW : G_GE]); M.say(WHO, 'They have men on the last gun. Straight through them!', 3.5); } }
+      // --- once they are awake they do not wait for the bang: with nobody on you, the men a gun would bring set off while its charge burns, and two more come for
+      //     the last one. (Until 26 December 2026 every charge was fourteen seconds of nothing, and their way down the gallery came after it: 28 to 36 s a gun)
+      const lit = ph === 3 && M.done && st.sent !== M.done + 1 && L.targets.find((q) => q.kind === 'coastGun' && q.planted && !q.destroyed);
+      burn = !lit ? 0 : EN.onYou || EN.queue.length ? burn : burn + dt;
+      if (burn > 2) { burn = 0; st.sent = M.done + 1; if (M.done < 3) next(st.sent); else EN.wave(1, 1, [lit.x < 0 ? G_GW : G_GE]);
+        if (!st.eager) { st.eager = 1; M.say(WHO, 'They are not waiting for the bang this time. Here they come!', 3.5); } }
       // --- seen before the guns go: the alarm, and everyone near comes
       if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); EN.shout(p.x, p.z, 70, p.x, p.z);
         { const g = ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]; EN.fetch(g, () => EN.wave(2, 1, g)); } M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }
       // --- ammunition (the crew room, the post's roof)
       for (const s of SUP) if (ph >= s.ph[0] && ph <= s.ph[1] && Math.hypot(s.x - p.x, s.z - p.z) < 1.7 && Math.abs(p.y - s.y) < 1 && MO.weapon.restock()) { MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
       // --- the hold: three counter-attacks while the ships find the range, then down to the boat
-      if (st.phase === 'hold') { st.holdT += dt;
+      if (st.phase === 'hold') { comeUp(M, st, dt);
+        if (Math.hypot(p.x - 70, p.z - 26) < 14) st.holdT += dt; else if (!(st.warnT > MO.time)) { st.warnT = MO.time + 6; MO.hud.msg(MO.T('Stay near the post')); }      // (the minute only runs while you hold it)
         if (st.ca < 3 && st.holdT > [1, 21, 41][st.ca]) { st.ca++; MO.hud.wave(MO.T('Counter-attack {n} of 3', { n: st.ca }));
           EN.wave(st.ca + 1, st.ca === 3 ? 3 : 1, st.ca === 2 ? [G_TRENCH, G_ROAD2] : [G_ROAD, G_ROAD2, G_TRENCH]);
           M.say(WHO, ['Here they come, up the road from the village!', 'More of them, along the trench line this time.', 'Last push. Hold on!'][st.ca - 1], 3.5); }

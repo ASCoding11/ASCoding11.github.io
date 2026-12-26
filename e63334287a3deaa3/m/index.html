@@ -2,20 +2,22 @@
 <html lang="en" class="br-look">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Games</title>
+<meta name="description" content="All the ASCoding games on your phone: racing, shooters, parkour, party games, sports and puzzles. Free, with touch controls.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/m/">
 <meta name="referrer" content="no-referrer">
-<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <meta name="theme-color" content="#08090B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Games">
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty,[data-ping]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="manifest" href="/e63334287a3deaa3/m/manifest.webmanifest">
 <link rel="icon" href="/e63334287a3deaa3/m/icon-192.png">
@@ -23,10 +25,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261223a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
-<script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/archive.js" defer></script> <!-- the Archive tab's list, from feedback.js's ARCHIVED (archive.js) -->
-<script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261225a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<script src="/e63334287a3deaa3/seasons.js?v=20261225a" defer fetchpriority="high"></script> <!-- the seasonal look: first, so the page doesn't change colour once it's on screen -->
+<script src="/e63334287a3deaa3/feedback.js" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/archive.js" defer fetchpriority="high"></script> <!-- the Archive tab's list, from feedback.js's ARCHIVED (archive.js) -->
+<script src="/e63334287a3deaa3/news.js?v=20261225b" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -34,9 +38,9 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261223b" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261225b" defer></script>
 <script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script>
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261224a" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -60,6 +64,25 @@ header>div:first-child{flex:1 1 0;min-width:min(100%,264px)}
 header>.hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 header>.tkrow{flex:0 0 100%;order:1}
 header>[data-school]{flex:0 0 100%;order:2;max-width:none}
+header>[data-ping]{flex:0 0 100%;order:3}
+/* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
+   size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
+   (:has), and the script in the <head> takes out any whose script never came. See _docs/site/faster-opens.md */
+.hold{display:none}
+@supports selector(:has(a)){.hold{display:block}}
+.wrap:has(>#fbk)>.hold-fbk,.wrap:has(>#news)>.hold-news{display:none}
+.hold-fbk{height:69px;margin:0 0 16px}
+.hold-news{height:869px;margin:0 0 18px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(var(--line),var(--line)) 0 84px/100% 1px no-repeat,var(--panel)}
+[data-lang-toggle]:empty{width:116px;height:38px}
+[data-school]:empty{height:211px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+@media (max-width:379px){[data-school]:empty{height:229px}}
+@media (max-width:340px){.hold-fbk{height:85px}[data-school]:empty{height:286px}}
+@media (min-width:600px){.hold-news{height:606px}[data-school]:empty{height:197px}}
+.has-sch [data-school]:empty{height:50px}
+[data-ping]:empty{height:111px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+@media (max-width:340px){[data-ping]:empty{height:161px}}
+@media (min-width:700px){[data-ping]:empty{height:62px}}
+[data-theme-switch]:empty{width:34px;height:34px}
 h1{font:700 40px/.95 var(--head);letter-spacing:-.045em;margin:0}
 h1 span{color:var(--br-b-t)}
 /* the "ASC" of ASCoding: the phone page's secret door (door.js); same colour as the rest, with a bigger invisible tap area */
@@ -67,13 +90,16 @@ h1 [data-door]{color:inherit;padding:12px 10px;margin:-12px -10px;-webkit-tap-hi
 .count{font:500 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:9px 0 0}
 button.full{background:none;cursor:pointer}
 .full{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;font:500 13.5px/1 var(--body);color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap;transition:color .16s,border-color .16s}
-.full:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.full:hover{color:var(--ink);border-color:var(--ink-3)}}
+/* the jump past the panels to the search and the games: filled, since it's what most people come for */
+.full.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}@media (hover:hover) and (pointer:fine){.full.go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .tip b{color:var(--ink)}
-.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer}
+.tip button{margin-left:auto;flex:0 0 auto;background:none;border:0;color:var(--ink-2);font-size:20px;line-height:1;padding:0 2px;cursor:pointer;position:relative}
+.tip button::after{content:"";position:absolute;inset:-12px -14px}   /* a thumb-sized tap area round the × */
 /* Keep playing: the last game played, a tap away */
 .cont{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:22px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .16s,transform .15s}
-.cont:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.cont:hover{border-color:var(--ink-3)}}
 .cont:active{transform:scale(.98)}
 .cont img{width:96px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:11px;flex:0 0 auto;background:var(--tape)}
 .cont small{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--br-b-t)}
@@ -111,7 +137,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
 .tile:active{transform:scale(.97)}
 .tile:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
-@media (hover:hover){.tile:hover{border-color:var(--ink-3)}}
+@media (hover:hover) and (pointer:fine){.tile:hover{border-color:var(--ink-3)}}
 .tile .t{flex:1;display:flex;flex-direction:column;gap:4px;padding:9px 11px 11px;min-width:0}
 .tile strong{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover; kept for screen readers, the search and Edit layout */
 .tile .ln{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
@@ -152,6 +178,8 @@ footer a{color:var(--ink-2)}
 @media (orientation:landscape){#turn{display:none}}
 #frame{flex:1;width:100%;border:0;display:block;background:var(--ground)}
 body.playing{overflow:hidden}
+/* nothing moves under an open game: it shares this page's thread */
+body.playing #home *,body.playing #home *::before,body.playing #home *::after{animation-play-state:paused!important}
 /* Party panel (party.js) and the other live panels: the home page's headings and buttons, as on the Back Room page (games.css). */
 body #party{padding-top:0;margin-bottom:18px}
 :is(#hotnow,#climbing,#playingnow,#party,#online,#leaderboards) h2{font-family:var(--head);font-weight:700;letter-spacing:-.03em;text-transform:none}
@@ -164,10 +192,14 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online){padding-top:0!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):not([hidden]) ~ :is(#climbing,#playingnow,#party,#online) > :is(.pty,.onl){border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important}
 body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbing,#playingnow,#party,#online):not([hidden])) > :is(.pty,.onl){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-width:0!important}
+/* touch: a press dims what's under the finger (the browser's grey box is off here); iPhones keep the text its size when turned sideways */
+@media (pointer:coarse){:where(a,button,summary,[role="button"]):active{opacity:.65}}
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style>
 </head>
 <body>
 <div class="wrap" id="home">
+  <div class="hold hold-fbk" aria-hidden="true"></div>
   <header data-cosmetics-slot>
     <div>
       <h1><span data-door>ASC</span>oding <span>games</span></h1>
@@ -177,6 +209,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     <div class="hbtns">
       <div data-theme-switch></div> <!-- Auto / Light / Dark (theme.js fills it in) -->
       <div data-lang-toggle></div> <!-- English / Español (lang.js fills it in) -->
+      <button class="full go" id="toGames" type="button"><span>Games</span> <span aria-hidden="true">↓</span></button> <!-- jumps to the game search, under all the panels -->
       <button class="full" id="myReplays" type="button">🎬 My replays</button> <!-- the replays/ page in the game frame (clips kept by replay.js) -->
       <a class="full" href="/" target="_top">Main site</a>
     </div>
@@ -184,7 +217,9 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     <div class="tkrow"><button type="button" data-turkey-switch hidden></button></div>
     <!-- Your school (school.js fills it in; see README). Inside the header too, so the panels added under the header come after it. -->
     <div data-school></div>
+    <div data-ping></div> <!-- Check your ping (ping.js fills it in) -->
   </header>
+  <div class="hold hold-news" aria-hidden="true"></div>
   <div class="tip" id="tip" hidden><span id="tipText"></span><button type="button" id="tipX" aria-label="Hide tip">×</button></div>
   <button class="cont" id="cont" type="button" hidden></button>
   <div id="lists"></div>
@@ -196,7 +231,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write; web-share" allowfullscreen></iframe>
 </div>
 
-<script src="/e63334287a3deaa3/tabs.js?v=20261217c"></script> <!-- the bar of tabs (kit.css has its look) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261225a"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
   // land: plays best with the phone turned sideways
@@ -216,7 +251,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['rampline','Rampline','Stunt time trials, online boards and a track builder.',1],
       ['flipline','Flip Rider','Neon stunt bike, one button: hold to ride, hold in the air to flip.',1],
       ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1],
-      ['quizstream','Quizstream','Slipstream with your class\'s own questions. Right answers boost you.',1]
+      ['keyed-up','Keyed Up','Type fast, drive fast: race your friends word for word.',0]
     ],'cars'],
     ['Shoot, build and outlast',[
       ['shell-crackers','Shell Crackers','First-person egg shooter. Crack the most shells before the clock runs out.',1],
@@ -303,7 +338,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   function tile(g){
     var b=document.createElement('button');b.type='button';b.className='tile';if(g.url)b.setAttribute('data-path',g.url);   /* offline.js fades games not saved on this device while offline */
     var shot=document.createElement('span');shot.className='cv-shot';
-    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.src='thumbs/'+g.id+'.jpg';   /* loading before src: a closed tab's pictures wait until it opens */
+    var img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=560;img.height=350;img.src=B+'m/thumbs/'+g.id+'.jpg';   /* the whole path, since the address changes while a game is open; loading before src: a closed tab's pictures wait until it opens */
     shot.append(img);
     if(g.id!=='daily'){var cn=document.createElement('span');cn.className='cv-name';cn.setAttribute('aria-hidden','true');cn.textContent=g.name;shot.append(cn)}
     var t=document.createElement('span');t.className='t';
@@ -428,7 +463,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     if(!window.BackRoomNewest||!BackRoomNewest.ready)return;
     var names={};Object.keys(byId).forEach(function(id){names[byId[id].name.toLowerCase()]=id});
     // a game tile, not a daily puzzle's (the computer version's New has only game cards too)
-    function ok(id){return byId[id]&&id!=='daily'&&!document.querySelector('.grid.pz:not(.new) img[src="thumbs/'+id+'.jpg"]')?id:''}
+    function ok(id){return byId[id]&&id!=='daily'&&!document.querySelector('.grid.pz:not(.new) img[src$="/thumbs/'+id+'.jpg"]')?id:''}
     var a=BackRoomNewest.pick(ok,function(n){return ok(names[n.trim().toLowerCase()])});
     newGrid.textContent='';a.forEach(function(id){newGrid.append(tile(byId[id]))});
     newN.textContent=a.length+(a.length===1?' game':' games');
@@ -496,7 +531,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     var g=byId[store.get('m:last')],c=$('cont');
     if(!g){c.hidden=true;return}
     c.innerHTML='';
-    var img=document.createElement('img');img.src='thumbs/'+g.id+'.jpg';img.alt='';
+    var img=document.createElement('img');img.src=B+'m/thumbs/'+g.id+'.jpg';img.alt='';
     var t=document.createElement('div');var s=document.createElement('small');s.textContent='Keep playing';var n=document.createElement('strong');n.textContent=g.name;t.append(s,n);
     var go=document.createElement('span');go.className='go';go.textContent='▶';
     c.append(img,t,go);c.onclick=function(){openGame(g)};c.hidden=false;
@@ -514,13 +549,34 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   }
   $('tipX').onclick=function(){$('tip').hidden=true;store.set('m:tipHidden','1')};
 
+  // Every game has its own address, ascoding11.com/<word>: its name in lower case with dashes, or the folder's name for
+  // Daily Puzzles and the archived games (the same words as the home page's openGame; 404.html's GO list knows them).
+  // While a game is open the address bar shows it, and the tab its name. Inside the home page's frame (framed) the bar
+  // and the tab are the home page's (bar), so those are the ones changed here, and put back when the game closes.
+  var bar=window,was='',wasTitle='';
+  try{if(framed&&window.parent.location.origin===location.origin)bar=window.parent}catch(e){}
+  function gameAt(path){
+    var id='',p=path.split(/[?#]/)[0];
+    Object.keys(byId).forEach(function(k){if(byId[k].url===p)id=k});
+    if(id)return {name:byId[id].name,word:id==='daily'?id:byId[id].name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
+    var old=(window.BackRoomFeedback&&BackRoomFeedback.archived||[]).filter(function(a){return p===B+a[0]+'/'})[0];
+    return old?{name:old[1],word:old[0]}:null;
+  }
+  function showAddress(path){
+    var g=gameAt(path);if(!g)return;
+    try{bar.history.replaceState(bar.history.state,'','/'+g.word+bar.location.search);bar.document.title=g.name+' – ASCoding'}catch(e){}
+  }
+
   // Open a game full screen. Android browsers also hide their own bars and turn sideways games sideways.
   var cur=null;
   function openGame(g){
     if(cur)return;cur=g;if(!g.noLast)store.set('m:last',g.id);
     $('name').textContent=g.name;$('turn').hidden=!g.land;
     $('frame').src=g.url+(g.hash||'');$('play').hidden=false;document.body.classList.add('playing');
+    was=bar.location.href;wasTitle=bar.document.title;
+    if(bar!==window)showAddress(g.url);   // before the new history entry, so Back only has this page to change
     history.pushState({g:g.id},'',location.href);
+    if(bar===window)showAddress(g.url);
     var el=document.documentElement;
     if(!standalone&&el.requestFullscreen&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&matchMedia('(pointer: coarse)').matches){
       el.requestFullscreen({navigationUI:'hide'}).then(function(){
@@ -530,6 +586,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   }
   function closeGame(){
     if(!cur)return;cur=null;
+    try{if(bar!==window)bar.history.replaceState(bar.history.state,'',was);bar.document.title=wasTitle}catch(e){}
     $('play').hidden=true;$('frame').src='about:blank';document.body.classList.remove('playing');
     try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
     if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
@@ -540,15 +597,26 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   function barColour(){var m=document.querySelector('meta[name="theme-color"]'),g='';try{g=getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()}catch(e){}if(m&&g)m.setAttribute('content',g)}
   barColour();addEventListener('site-theme',function(){setTimeout(barColour,60)});addEventListener('load',function(){setTimeout(barColour,400)});
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',barColour)}catch(e){}
+  // Games ↓: down past the panels to the search box (the tabs, if it hasn't come) and the games under it.
+  $('toGames').onclick=function(){
+    var t=document.querySelector('.gsearch')||document.querySelector('.gnav')||$('lists');
+    window.scrollTo({top:t.getBoundingClientRect().top+scrollY-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  };
   // My replays (replays/): opens in the game frame like a game, but isn't remembered as the last game played.
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf'};
+  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf',ku:'keyed-up'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
-  if(typedGame){history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];if(tg){if(tabs&&tg.mode)tabs.pick(tg.mode,{quiet:true});openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}}
+  if(typedGame){
+    history.replaceState(null,'',location.pathname);var tg=byId[typedGame[1]];
+    if(tg){if(tabs&&tg.mode)tabs.pick(tg.mode,{quiet:true});openGame({id:tg.id,name:tg.name,land:tg.land,url:tg.url,scope:tg.scope})}
+    else document.addEventListener('DOMContentLoaded',function(){   // an archived game: its name comes from feedback.js, which loads after this
+      var u=B+typedGame[1]+'/',og=gameAt(u);if(og)openGame({id:typedGame[1],name:og.name,url:u,noLast:1});
+    });
+  }
   var inv=/^#([a-z0-9-]{1,20})$/.exec(location.hash),party='';
   if(inv){
     history.replaceState(null,'',location.pathname);
@@ -570,7 +638,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   };
   var ps=document.createElement('script');ps.src=B+'party.js';document.body.appendChild(ps);
   // Online (social.js): who else is here, private messages, invites and the cabin chat, under the Party panel.
-  var os=document.createElement('script');os.src=B+'social.js?v=20261210';document.body.appendChild(os);
+  var os=document.createElement('script');os.src=B+'social.js?v=20261225a';document.body.appendChild(os);
   var ai=document.createElement('script');ai.src=B+'aisles.js';document.body.appendChild(ai); // Aisles (aisles.js): crews, tags by names, the Aisle boards
   // Avis miles (avismiles.js): the claim dialog, opened from the Online panel or #avis-miles.
   var avm=document.createElement('script');avm.src=B+'avismiles.js';document.body.appendChild(avm);
@@ -579,6 +647,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   var ht=document.createElement('script');ht.src=B+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
   // Your school (school.js): fills in the [data-school] box under the header.
   var sk=document.createElement('script');sk.src=B+'school.js';document.body.appendChild(sk);
+  var pg=document.createElement('script');pg.src=B+'ping.js';document.body.appendChild(pg); // Check your ping (ping.js): fills in the [data-ping] box
 
   // Links that leave the game (back to the main site, other pages) close the game instead of loading inside it.
   // The Daily Puzzles page (scope: the Back Room folder) may open its games in the frame; the Back Room page itself still closes it.
@@ -588,6 +657,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     try{
       var w=$('frame').contentWindow;
       if(!inside(w.location.pathname)){history.back();return}
+      showAddress(w.location.pathname);   // a puzzle opened from the Daily Puzzles page has its own address too
       w.document.addEventListener('click',function(e){
         var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
         var u=new URL(a.href,w.location.href);if(u.origin!==location.origin)return;
@@ -602,7 +672,6 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="phone-games" defer></script>
-<script src="/e63334287a3deaa3/seasons.js?v=20261217a" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>

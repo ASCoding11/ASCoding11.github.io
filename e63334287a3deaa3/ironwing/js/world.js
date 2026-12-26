@@ -72,8 +72,10 @@
     // the graphics card can be reset under a running page (a driver update, a laptop waking): three.js puts back everything it holds a
     // copy of, but the sky, its reflections and the pictures of far trees were painted on the card and have to be painted again
     let gone = 0;
-    canvas.addEventListener('webglcontextlost', () => { IW.emit('gfxlost'); clearTimeout(gone); gone = setTimeout(() => IW.err(IW.t('The graphics stopped. Your progress is saved: reload the page to carry on.')), 5000); });
-    canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); const e = IW.$('err'); e.hidden = true; e.textContent = ''; IW.sky.rebake(); IW.terrain.repaint(); });
+    // (W.lost: nothing moves and Resume waits until there is a picture again: main.js. The five seconds count only while somebody is looking at the page)
+    let sat = 0; const sorry = () => { if (!W.lost) return; sat = document.hidden ? 0 : sat + 1; if (sat < 6) { gone = setTimeout(sorry, 1000); return; } IW.err(IW.t('The graphics stopped. Your progress is saved: reload the page to carry on.')); const b = document.createElement('button'); b.className = 'again'; b.textContent = IW.t('Reload'); b.onclick = () => location.reload(); IW.$('err').appendChild(b); };
+    canvas.addEventListener('webglcontextlost', () => { W.lost = true; IW.emit('gfxlost'); clearTimeout(gone); sat = 0; sorry(); });
+    canvas.addEventListener('webglcontextrestored', () => { W.lost = false; IW.emit('gfxback'); clearTimeout(gone); const e = IW.$('err'); e.hidden = true; e.textContent = ''; IW.sky.rebake(); IW.terrain.repaint(); });
   };
   /* The haze, the cloud and the clouds' shadows go into three's own materials through its shader chunks, once, before
      anything is compiled: every material with fog on fades into the baked sky by distance and height (W.GLSL.atmo),

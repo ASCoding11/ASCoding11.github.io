@@ -1,4 +1,4 @@
-prompt: 536 | Name an animated movie that starts with S
+prompt: 536 | Name an animated movie that starts with S, not counting "The"
 # List "animatedfilms", filter ^s (a leading "The" does not count). The filter also lets a film through on a
 # subtitle or nickname that starts with S, so the ones whose real title starts with another letter are dropped below.
 
@@ -67,8 +67,6 @@ surfs up 2
 the swan princess
 sinbad
 
-[deep]
-
 [gem]
 # Don Bluth's rats, two Irish folk tales, a summer of online chaos, a steam-powered Victorian adventure, Disney's
 # South American tour, Snoopy leaving home and a fairy musical from Lucasfilm.
@@ -82,6 +80,7 @@ snoopy come home
 strange magic
 
 [add]
+A Silent Voice
 
 [drop]
 # Through the filter only on a subtitle, nickname or foreign title: the film's own title starts with another letter.

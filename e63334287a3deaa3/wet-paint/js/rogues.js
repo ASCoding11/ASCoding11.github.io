@@ -26,7 +26,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, MAP = WP.MAP, PI = Math.PI, SKETCH = 4.2, PAINT = 16, SWAP = 4, WIND = 18, NERVE = 20, RUN = 3.2, BEND = 1.2, HELD = 1.7, CLOSE = 5, EYES = 11, PEEK = 1.3, WET = ['#ff9a8c', '#7cc4ff', '#ffc44d', '#d3b0ff', '#62e6b0'];
+  var WP = window.WP, MAP = WP.MAP, PI = Math.PI, SKETCH = 4.2, PAINT = 16, SWAP = 4, WIND = 18, NERVE = 20, RUN = 3.52, BEND = 1.2, HELD = 1.87, CLOSE = 5, EYES = 11, PEEK = 1.3, WET = ['#ff9a8c', '#7cc4ff', '#ffc44d', '#d3b0ff', '#62e6b0'];
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -131,7 +131,7 @@
         list.forEach(function (t) {
           if (t.caught || job.state !== 'on') return; if (!t.to) plan(t); act(t, dt); peek(t, dt); if (t.change) change(t);
           // you, running straight at somebody who has something to hide
-          if (t.plan !== 'flee' && t.breath > 3 && k.o.speed() > 2.3 && (t.hot > 0 || t.carry || (k.hunted(t) && away(t.p) < 6 && Math.abs(wrap(Math.atan2(t.p.x - pos.x, t.p.z - pos.z) - k.o.facing())) < 0.35) || t.p.pad || t.p.easel || (t.w && t.w.prog > 0)) && away(t.p) < 8 && eyed(t, 8.5)) flee(t);
+          if (t.plan !== 'flee' && t.breath > 3 && k.o.speed() > 2.53 && (t.hot > 0 || t.carry || (k.hunted(t) && away(t.p) < 6 && Math.abs(wrap(Math.atan2(t.p.x - pos.x, t.p.z - pos.z) - k.o.facing())) < 0.35) || t.p.pad || t.p.easel || (t.w && t.w.prog > 0)) && away(t.p) < 8 && eyed(t, 8.5)) flee(t);
         });
         k.prints.step(dt);
         job.wanted.forEach(function (w) { if (w.fake && w.step < 3) w.fake.group.visible = w.prog > 0 && k.world.seen(w.p); });

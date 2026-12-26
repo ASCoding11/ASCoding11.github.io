@@ -29,6 +29,12 @@ Mr. Snuffleupagus
 Phanpy
 Peaches
 Rocksteady
+Nala
+Scar
+Alex
+Nellie the Elephant
+King Kong
+--- 30
 
 [gem]
 Ganesha
@@ -39,3 +45,188 @@ Donphan
 Tantor
 Big Al
 Sudan
+
+[add]
+Owen|owen the hippo|owen and mzee
+Bertha|bertha the hippo
+Lizzie Hippo
+Henry Hippo
+Homer Hippo
+Harry Hippo
+Hugo the Hippo|hugo
+Bibi
+Pepe|pepe the hippo
+Bebop
+Durers Rhinoceros|ganda
+Tusko
+Packy
+Modoc
+Shirley
+Hansken
+Toung Taloung
+Ziggy
+Raju
+Mosha
+Ruby
+Maggie
+Batyr
+Kosik|koshik
+Craig
+Tim
+Mumfie
+Alexander
+Isabelle
+Pompadour
+Emily Elephant|peppa pig elephant
+Edmond Elephant
+Zoe Zebra
+Gerald Giraffe
+Cufant
+Litleo
+Pyroar
+Zecora
+Zou
+Alex|alex the lion
+Aslan
+Scar
+Kovu
+Kiara
+Sarabi
+Zira
+Nuka
+Vitani
+Kion
+Sarafina
+Kimba|kimba the white lion
+Elsa
+Cecil|cecil the lion
+Christian|christian the lion
+Leo the Lion|leo|mgm lion
+Cowardly Lion
+Clarence the Cross Eyed Lion
+Lambert the Sheepish Lion|lambert
+Lionel
+Sabor
+Bagheera
+Shere Khan
+Rajah
+Richard Parker
+Tony the Tiger
+Tigress
+Montecore
+Chester Cheetah
+Duma
+Sarah the Cheetah
+Clawhauser|benjamin clawhauser
+Janja
+Cheezi
+Chungu
+Chief Bogo
+Koko
+King Kong|kong
+Donkey Kong|dk
+Magilla Gorilla
+Kerchak
+Terk
+Kala
+Mighty Joe Young
+Gargantua
+Willie B
+Snowflake
+Ivan|ivan the gorilla
+Bokito
+Colo
+Guy the Gorilla
+Shabani
+Gorilla Grodd
+Titus
+Digit
+Alfred the Gorilla
+Jambo
+Binti Jua
+Gustave
+Tick Tock the Crocodile|tick tock
+Lyle|lyle lyle crocodile
+Pink elephants
+Elefun
+Tia
+Opal
+Margie
+Dizzy
+Tucker
+Big Top
+Eloise
+Paolo
+Axel
+Chai
+Cyd
+Biff
+Bitty
+Rocco
+Hippeux
+Merengue
+Rhonda
+Hornsby
+Renee
+Elvis
+Leopold
+Mott
+Rory
+Boone
+Boyd
+Cesar
+Hans
+Peewee
+Omo
+Tajiri
+Azizi
+Slats
+Tsavo man eaters|man eaters of tsavo
+Ghost and the Darkness
+Funky Kong
+Cranky Kong
+Raja|maligawa raja
+Kala Nag
+Bridget
+Nosey
+King Tusk
+Behemoth
+Henrietta Hippo|henrietta
+Motty
+Rajan
+Castor and Pollux
+Bubbles
+Gloria|gloria the hippo|madagascar hippo
+Fiona|fiona the hippo
+Marty|marty the zebra|madagascar zebra
+Melman|melman the giraffe|madagascar giraffe
+Babar|king babar|babar the elephant
+Dumbo|dumbo the elephant
+Elephant Gerald|gerald the elephant|elephant and piggie
+Tarra|tara
+Oliphaunt|mumakil
+Geoffrey|jeffrey the giraffe|jeffrey|toys r us giraffe
+Rataxes|lord rataxes
+Big Al|big al the elephant
+Hyacinth Hippo|hyacinth
+Manny|ice age mammoth
+Woolly Mammoth|mammoth
+Hungry Hungry Hippos|hungry hippo
+Horton|horton the elephant
+Heffalump|lumpy the heffalump
+Thechikottukavu Ramachandran|thechikotukav ramachandran
+Moo Deng|mu deng|moodeng
+Harambe|harambay
+Mufasa|moofasa
+Rafiki|rafeeki
+Nellie the Elephant|nellie the elefent
+
+[drop]
+babar the elephant
+horton the elephant
+lumpy the heffalump
+thechikotukav ramachandran
+neil
+bane
+Manny|el mencho
+Manny|alias irving

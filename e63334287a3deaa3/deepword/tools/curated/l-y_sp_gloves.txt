@@ -35,6 +35,11 @@ batting
 rugby
 ice fishing
 --- 30
+Shooting
+Fishing
+archery
+karting
+speed skating
 
 [gem]
 hurling
@@ -42,3 +47,202 @@ street luge
 falconry
 curling
 gaelic football
+
+[add]
+Wicketkeeping|wicket keeping
+Jai alai
+Basque pelota|pelota
+Taekwondo
+Karate
+Combat sambo
+Pankration
+Kudo
+K-1|K1 kickboxing
+Full contact karate
+Point fighting
+Sport karate
+Kyudo
+Field archery
+3D archery
+Target archery
+Compound archery
+Superbike racing|World Superbike
+Supermoto
+Supercross
+Grasstrack
+Formula 4
+Formula Renault
+Formula Vee
+Super Formula
+Super GT
+DTM
+World Rally Championship|WRC
+Trophy truck racing
+Stadium Super Trucks
+Gravel cycling|gravel racing
+Fat biking
+Pump track racing
+Four cross|4X mountain biking
+Dual slalom
+Dirt jumping
+Keirin
+Omnium
+Team pursuit
+Individual pursuit
+Scratch race
+Points race
+Elimination race
+Team sprint
+Sprint cycling
+Kilo time trial
+Six day racing
+Recumbent racing
+Criterium
+Gran fondo
+Randonneuring|audax
+Bikepacking
+Triathlon
+Duathlon
+Ironman
+Floorball
+Underwater hockey|octopush
+Super G
+Ice canoeing
+Little League
+Australian rules football|Aussie rules|AFL
+Rugby league
+Rugby union
+Rugby sevens
+Indoor football
+Sprint football
+Futsal
+Five a side football
+Indoor soccer
+Shinty
+Indoor hockey
+Polocrosse
+Horseball
+Squash
+Paddleball
+Powerlifting
+Strongman
+Whitewater kayaking
+Whitewater rafting
+Windsurfing
+Kitesurfing|kiteboarding
+Wakeboarding
+Water skiing
+Jet skiing
+Cold water surfing|surfing
+Freediving
+Via ferrata
+Rope climbing
+Obstacle course racing|spartan race|tough mudder|ninja warrior
+Timbersports|lumberjack sports
+Barrel racing
+Steer wrestling
+Goat tying
+Harness racing
+Chariot racing
+Steeplechase
+Point to point
+Carriage driving
+Reining
+Cutting
+Mounted games
+Tent pegging
+Skeet shooting
+Trap shooting
+Sporting clays
+Paintball
+Airsoft
+Pitch and putt
+Bowling
+Ten pin bowling
+Pool|billiards
+Snooker
+Carom billiards
+Gliding
+Aerobatics
+Hot air ballooning
+BASE jumping
+Wingsuit flying
+Speed flying
+Professional boxing
+Kun Khmer
+Dutch kickboxing
+Japanese kickboxing
+Hammer throw
+Wheelchair hockey
+Powerchair hockey
+Endurance karting
+Vintage racing
+Historic racing
+Motorsport
+Bodybuilding
+Kayaking|kayak
+Canoeing|canoe
+Figure skating
+Shooting|target shooting|gun shooting|rifle shooting
+Hunting
+Fishing|fly fishing
+Ultimate frisbee|frisbee|ultimate
+goalkeeper|goalie|keeper|goaltender
+weightlifting|lifting weights|weight training
+Quad racing|atv riding|quad biking
+Snowball Fighting|snowball fight
+boxing|boxeo|boxer
+snowboard cross|boardercross
+moguls|mogul skiing
+Slowpitch Softball|softball slowpitch
+canyoning|canyoneering
+karting|kart racing|sprint kart racing
+falconry|hawking
+Land sailing|sand yachting
+Rink bandy|bandy rink
+Bicycle polo|cycle polo
+ice yachting|iceboat racing
+Truck Pulling|truck pull
+Bronc riding|saddle bronc riding
+Snocross|snowcross
+drifting|drift racing
+cricket|womens cricket
+hockey|womens ice hockey
+dog sledding|iditarod
+baseball|catcher|baseball catcher|baseball glove
+fencing|epee fencing
+hockey|hockie
+golf|glof
+rugby|rugbie
+boxing|bocksing
+weightlifting|waitlifting|wait lifting
+goalkeeper|goalee|goaley
+football|futball
+rugby|rgby
+cricket|kricket
+
+[drop]
+muay boran
+ice mile
+longboard surfing
+longboard dancing
+rabbit show jumping
+trobriand cricket
+elfstedentocht
+dakar rally
+baja 1000
+boardercross
+mogul skiing
+softball slowpitch
+canyoneering
+kart racing
+hawking
+sand yachting
+bandy rink
+cycle polo
+iceboat racing
+truck pull
+saddle bronc riding
+drift racing
+womens cricket
+womens ice hockey

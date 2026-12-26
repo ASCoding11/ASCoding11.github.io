@@ -10,7 +10,7 @@
   const at = t => C0.clone().addScaledVector(FD, FS * t);
   let G = null;
   IW.missions.register({
-    id: 'blackwater', num: 6, strike: true, veteran: { dmgTaken: 0.7, hitYou: 1.85 }, title: 'Black Water', kind: 'Night strike', mood: 'night',
+    id: 'blackwater', num: 6, strike: true, regular: { aiAim: 0.77, aiTurn: 0.69, seek: 0.4, aaAim: 0.62, hitYou: 1.6, dmgTaken: 0.66 }, veteran: { dmgTaken: 0.7, hitYou: 1.85 }, title: 'Black Water', kind: 'Night strike', mood: 'night',
     line: 'Two tankers, running dark. Find them by moonlight and sink them.',
     briefing: [
       'The aircraft that cut through us over Kalder Reef were jets, and jets drink fuel. The enemy has two fleet tankers left to carry it, and tonight they are at sea, seven kilometres north of us, with two destroyers and no lights.',
@@ -24,7 +24,7 @@
     medals: [
       { text: 'Sink a destroyer too', ok: (s, M) => M.isDone('dd') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 9 minutes', ok: s => s.time < 540 }
+      { text: 'Finish in under 4 minutes', ok: s => s.time < 240 }
     ],
     again: () => ({ pos: at(0).add(new V3(-600, 700, -5200)), dir: new V3(0.1, 0, 1).normalize(), t: 30 }),
     build(M, data) {
@@ -58,7 +58,7 @@
       if (cp) jobs(); else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); jobs(); });
       // two night fighters over the convoy from the start; more come to the fire
       M.when(() => { const c = convoy(); return c && P.pos.distanceTo(c.pos) < 6000; }, () => { M.say('Hale', 'Tracer, dead ahead. That is them. Night fighters above, two of them.'); night(2, new V3(300, 900, 500)); });
-      M.when(() => U.alive('tanker') < 2, () => M.after(cp ? 12 : 28, () => { M.say('Resolute', 'Radar has fighters coming to the fire from the north-east.'); night(M.diff > 1 ? 4 : 3, new V3(-5200, 1100, 4200), 1.1); }));
+      M.when(() => U.alive('tanker') < 2, () => M.after(cp ? 12 : M.diff === 1 ? 20 : 28, () => { M.say('Resolute', 'Radar has fighters coming to the fire from the north-east.'); night(M.diff > 0 ? 4 : 3, new V3(-5200, 1100, 4200), M.diff === 1 ? 0.95 : 1.1); }));
       M.when(() => !G.carrier.alive, () => M.fail('The Resolute was sunk.'));
     }
   });

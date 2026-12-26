@@ -42,6 +42,9 @@ and gem numbers are smaller and shorter, a clean landing no longer throws confet
 bike sits further left (`camLead` 0.2 of the width up to 7 m, was 0.17 up to 5 m; the clamp keeps it at least 22% in
 from the left), so much more of the track ahead is in view.
 
+**Small phones** (up to 380 px wide): the menu's six mode buttons get smaller icons, less padding and two equal
+columns, so the right column stays inside the card (it used to stick out past the edge of a 360 px screen).
+
 **Phones held upright** (the phone fix): a portrait screen (`W <= H`) zooms in to `PORTRAIT_PPM` (54 px a metre,
 never further out than the old 15 m view and still at least 14 m tall), so the bike, 1.85 m long, is about 100 px
 long at rest and about 80 px at speed (it was about 40 px); `PZ` is how much closer that is than before, and it is 1
@@ -202,7 +205,8 @@ ghost, and the first finish on the new course replaces them, saving `gv: 3`. Tha
 arrow-key ghosts are replaced the same way.
 
 **The garage shop is closed for now** (`SHOP_OPEN = false` next to `SAVE_KEY`, the owner's call): nothing can be
-bought (unowned items say "Coming soon" with a disabled Locked button, and the click handler refuses too), what a
+bought, and `garList()` leaves out everything for sale, so the garage shows only what is owned and what is won by
+playing (the Places tab and its line hide while the free place is the only one; the click handler refuses too), what a
 save already owns stays owned and can be chosen, the three secret vehicles still unlock by playing, and coins still
 add up and are never changed; set it to `true` to open buying again. Vehicles (12 bought with coins, 3 secret),
 riders (8) and places (6) are looks only; their ids are unchanged, and some display names changed (Volt Hopper, Neon
@@ -215,6 +219,9 @@ a low-pass on the music that opens up with speed. **Board**: `BackRoomStats.max(
 and hold anywhere), Restart (R), Pause (Esc, P). The lean actions and the two round touch buttons were removed in
 1.54; bindings saved for them are simply ignored. On the title screen, Space or pressing the city outside the menu
 card starts Endless at once. Restart is instant; after a crash a press of the gas goes again.
+Controllers go through [controls.js](../site/controls.md) (`PAD`): A, B, X, a trigger or RB is the gas, Y restarts. The
+browser gives no time for a controller's press, so it counts from halfway through the last frame (`padT`), as close as
+a key's own time stamp on average. Its test is `_tests/controls/flipline.mjs`.
 
 **Looks** (`flipline/locker.js`, the shared Locker, fetched only for someone who may see it): 51 bikes, riders,
 trails, cities and landing effects, drawn with `look2d.js` through the `LOOK` hooks in `index.html` (all null for

@@ -38,3 +38,6 @@ south dakota
 
 [deep]
 minnesota
+
+[drop]
+utah

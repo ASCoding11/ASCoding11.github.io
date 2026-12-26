@@ -35,6 +35,12 @@ swanton bomb
 pedigree
 sharpshooter
 --- 30
+powerslam
+boston crab
+619
+ankle lock
+crossface
+frog splash
 
 [gem]
 hurricanrana
@@ -42,3 +48,506 @@ cobra clutch
 granby roll
 shooting star press
 gutwrench
+
+[add]
+Rainmaker
+Phenomenal Forearm
+Coup de Grace
+Tiger Driver
+Tiger Driver 91
+Emerald Flowsion|emerald fusion
+Ganso Bomb
+Avalanche powerbomb
+Electric chair drop
+Doctor Bomb
+Liger Bomb
+Gotch-style piledriver|gotch piledriver
+Package piledriver
+Jumping piledriver
+Kneeling piledriver
+Michinoku Driver
+Vertical drop brainbuster
+Falcon Arrow
+Snow plow
+Spiral tap
+Corkscrew moonsault
+Standing moonsault
+Split-legged moonsault
+Lionsault
+Red arrow
+Imploding 450
+Corkscrew 450
+Firebird splash
+Senton bomb
+Flying crossbody|diving crossbody
+Seated senton
+Somersault senton
+Asai moonsault
+Tope con hilo
+Space flying tiger drop
+Springboard moonsault
+Springboard dropkick
+Springboard clothesline
+Springboard cutter
+Ace Crusher|ace cutter
+Stunner
+People's Elbow
+Five Knuckle Shuffle
+FU
+Gore
+Batista Bomb
+Old School
+Sweet Chin Music
+Sister Abigail
+Tree of Woe kick
+Atomic Leg Drop|hulk hogan leg drop
+Claymore Kick
+Celtic Cross
+Kinshasa
+Bomaye
+Golden Star Powerbomb
+Go Home Driver
+Burning Lariat
+Lariat Tokyo
+Short-arm clothesline
+Running lariat
+Discus lariat
+Rebound lariat
+Pop-up powerbomb
+Sit-out powerbomb
+Running powerbomb
+Buckle bomb
+Turnbuckle powerbomb
+Apron powerbomb
+Superbomb|super powerbomb
+Super Frankensteiner|frankensteiner
+Poison rana
+Victory roll
+Code Red
+Sunset bomb
+Pumphandle driver
+Electric chair
+Electric chair facebuster
+Alabama Slam
+Orange Crush
+Spike piledriver
+Death Rider
+Implant DDT
+Tornado DDT
+Snap DDT
+Double underhook DDT
+Swinging DDT
+Inverted DDT
+Elevated DDT
+Draping DDT
+Double Arm DDT
+Python DDT
+Diamond Dust
+Sliced Bread
+Shiranui
+Muscle buster
+Kinniku Buster
+Kinniku Driver
+Thunder Fire Powerbomb
+Uranage
+Bossman Slam
+Bubba Bomb
+Wassup Headbutt
+Poetry in Motion
+Conchairto|con-chair-to
+Pearl River Plunge
+Unprettier
+Pele kick
+Spinning back kick
+Savate kick
+Thrust kick
+Hook kick
+Axe kick
+Rolling Thunder
+Rolling elbow
+Discus forearm
+Spinning backfist
+Penalty kick
+Soccer kick
+Running Yakuza Kick|yakuza kick
+Boot to the face
+Shoot kick
+Low kick
+Leg kick
+Chop block
+Dragon screw
+Dragon screw leg whip|leg whip
+Figure four leglock
+Ring post figure four
+Texas Cloverleaf
+Scorpion Deathlock
+Crippler Crossface
+Liontamer|lion tamer
+Angle Slam
+Olympic Slam
+Accolade
+Muta Lock
+Stretch Muffler
+Koji Clutch
+Anaconda Vise
+Anaconda Cross
+Yes Lock
+LeBell Lock
+Crossface chickenwing
+Tarantula
+Gogoplata
+Omoplata
+Arm triangle choke
+Anaconda choke
+D'Arce choke
+Ezekiel choke
+North-south choke
+Sleeper hold
+Cattle Mutilation
+Americana
+Muscle Lock
+Coquina Clutch
+Rings of Saturn
+Paralyzer
+Calf crusher
+Calf slicer
+Toehold
+Spinning toe hold
+Achilles lock
+Figure four neck lock|figure four necklock
+Headscissors choke
+Body triangle
+Bulldog choke
+Claw hold
+Stomach claw
+Tongan Death Grip
+Nerve hold
+Vulcan nerve pinch
+Rear chinlock|chinlock
+Romero Special
+Bridging German suplex
+Release German suplex
+Half nelson suplex
+Saito suplex
+Exploder suplex
+Double underhook suplex
+Butterfly suplex
+Overhead belly to belly
+T-bone suplex|t bone suplex
+Capture suplex
+Fisherman buster
+Fisherman driver
+Gutwrench powerbomb
+Super suplex
+Avalanche suplex
+Bridging suplex
+Russian legsweep
+Side Russian legsweep
+STO
+Bulldog
+One-handed bulldog
+Hangman's neckbreaker
+Stun Gun
+Jawbreaker
+Rocker Dropper
+Faceplant|face plant
+Facewash
+Running boot
+Corner splash
+Avalanche splash
+Bronco buster
+Tree slam
+Running knee strike
+Knee strike|knee strikes
+Kitchen sink
+Knee lift
+Jumping knee
+V-Trigger
+Go 2 Sleep
+GTS
+Bicycle kick
+Busaiku knee
+Banzai drop
+Rump splash
+Hip attack
+Running hip attack
+Cross Rhodes
+Royal Rhodes
+Bionic Elbow|bionic elbow drop
+Worm
+Stone Cold Stomp|mudhole stomp
+Axe Bomber|ax bomber
+KO Punch
+Knockout punch
+WMD
+Final Cut
+Judas Effect
+Iconoclasm
+Garvin Stomp
+Swinging side slam
+Side slam
+Spinning side slam
+Cradle piledriver
+Cradle DDT
+Hammerlock DDT
+Fame-asser|famouser
+Seven-Year Itch
+Leg-trap sunset flip
+Schoolboy
+School boy pin
+Inside cradle
+Jackknife pin|jackknife cover
+Bridging pin
+O'Connor roll
+Small package driver
+Magistral cradle
+Backslide pin
+Tiger feint kick
+West Coast Pop
+Droppin' da Dime
+Corkscrew splash
+Double foot stomp
+Coffin Drop
+Bookend|book end
+Mic check
+Glasgow Kiss
+Corner dropkick
+Running dropkick
+Standing dropkick
+Shotgun dropkick
+Coast to Coast dropkick
+Tornado kick
+Rolling Koppu kick|koppu kick
+Mongolian chop
+Stiff chop
+Overhand chop
+Backhand chop
+Hammer throw
+Irish whip reversal
+Leapfrog
+Drop toe hold
+Double leg takedown
+Single leg takedown
+Sweep single
+Low single
+Knee pick|kneepick
+Arm spin
+Hip heist
+Chicken wing ride
+Far side cradle
+Near side cradle
+Leg cradle
+Ankle ride
+Cross-ankle pick
+Inside single
+Outside single
+Snatch single
+Barrel roll
+Head inside single
+Go behind
+Slide by
+Russian two on one
+Shuck
+Mat return
+Back arch|lift and return
+Pancake
+Lat drop
+Headlock throw
+Tilt ride
+Navy ride
+Wrist ride
+Sit out turn in
+Test of strength
+Arm wringer
+Wristlock reversal
+Short-arm scissors
+Rolling armbar
+Flying armbar
+Cross armbreaker|juji gatame
+Fujiwara armbar
+Armbreaker|arm breaker
+Shoulderbreaker|shoulder breaker|shoulder breaker slam
+Backstabber
+Neckbreaker slam
+Blockbuster
+Diving neckbreaker
+Fisherman's neckbreaker
+Elevated Boston crab
+Stretch Plum
+Regal Stretch
+Regal-Plex
+Knee Trembler
+Bridging northern lights
+Lungblower
+Backpack stunner
+Pounce
+Pop-up spear
+Buzzsaw kick
+Gamengiri
+Ushigoroshi
+Gedo Clutch
+Pepsi Plunge
+Cradle shock
+Starship pain
+Running Single Leg Dropkick
+Code Blue
+Dominator
+Last Shot
+Moment of Silence
+Pillmanizer|pillmanize|pillmanizing
+Flying elbow drop|flying elbow|savage elbow
+Spinning wheel kick
+Running spear
+Hurricane DDT
+Trouble in Paradise
+God's Last Gift
+Running powerslam
+Crucifix bomb
+Gutbuster drop
+Backbreaker rack
+Argentine backbreaker|argentine rack
+Samoan Spike
+Superfly Splash
+Samoan Splash
+Banzai splash
+Diving splash
+Body press
+Thesz press|lou thesz press
+Shoulder block
+Shoulder tackle
+Running shoulder block
+Battering ram
+Running headbutt
+Flying headbutt
+Manhattan drop
+Uppercut
+Forearm
+Running elbow
+Corner elbow
+Running forearm
+Spin kick
+Overhead kick
+Tornado clutch
+Stepover toehold facelock|stf lock
+STS
+Heel trap
+Bridge
+Wrestler's bridge
+Leg sweep|leg sweap
+Fallaway slam|fall away slam
+Overhead toss
+Spinning backbreaker
+Pendulum backbreaker
+Gorilla press
+Gorilla press drop
+Gorilla press slam
+Snake Eyes
+Chokebomb
+Dead Man's Choke
+Outsider's Edge
+Spinning neckbreaker
+Rude Awakening
+Shatter Machine
+Edge-O-Matic
+Edgecution
+Impaler DDT
+Killswitch
+Kneeling reverse piledriver
+Wrist-clutch piledriver
+Ripcord lariat
+Ripcord
+Short-arm lariat
+Pop-up uppercut
+Pump kick
+Cobra twist
+Octopus stretch
+Manjigatame
+Figure eight
+Figure-four armbar
+Hammerlock suplex
+Tiger Bomb
+Kawada kick
+Running elbow smash
+Kobashi Lariat
+Kobashi chop
+Machine gun chops
+Burning Sword
+Shotei
+Palm strike
+Harite
+One Winged Angel
+Black Mass
+Head and arm|head and arm choke
+Leg lock|leglock
+Chicken wing|chickenwing
+Tackle|tackling
+Trip|leg trip|tripping
+Double team|tag team|tag team move
+Chair shot|steel chair|chair
+3d|3d dudley death drop|dudley boyz 3d
+mandible claw|socko
+stf|stfu
+shooting star press|shooting star
+rock bottom|rock bottom suplex
+jackhammer|jackhammer suplex
+Brainbuster|brainbuster suplex
+spinebuster|spinebuster slam
+fireman's carry|fireman carry|firemans carry takedown
+crossbody|cross body block
+last ride|last ride powerbomb
+irish whip|whip
+collar tie|lockup|lock up|collar and elbow tie up
+hip toss|hip toss takedown
+lateral drop|lateral drop takedown
+german suplex|german
+enzuigiri|enzuigiri kick
+eye rake|eye poke
+pin|pinning|pinned|pin fall
+takedown|takedowns|take down
+Backflip|back flip|flip|front flip
+Punch|punching
+Kick|kicking|flying kick
+Slap
+Knee to the face|knee
+Elbow|elbow strike|the elbow
+Leg hold|leg trap
+Grapevine|leg grapevine
+Shoulder throw|arm throw
+Belly flop|bellyflop
+Grapple|grappling|grappling hold
+Dive off the top rope|off the top rope|top rope|jump off the ropes|jumping off the ropes|flying dive
+body slam|slam|slamming|throw
+arm bar|arm lock|armlock|arm hold
+wrist lock|arm twist|wristlock
+ankle lock|foot lock
+drop kick|double drop kick
+clothesline|flying clothesline
+headscissors|leg scissors|scissor hold|scissors hold|head scissors
+headlock|neck hold|neck lock
+choke hold|choke|choke out|choking
+submission|tapping out|tap
+suplex|double suplex|suplay|suplex slam|soupleks
+tombstone|undertaker tombstone
+spear|goldberg spear
+figure four|figure 4 leg lock
+knife edge chop|chop to the chest|chest chop
+swanton bomb|swanton
+airplane spin|helicopter spin|spin
+pin|hold down
+suplex|suplecks
+clothesline|closeline|close line|closelining
+bear hug|bare hug
+choke hold|sleeper
+boston crab|boston crabb
+spear|spere
+cradle|cradel
+hurricanrana|hurricanranna|huricanrana
+neckbreaker|neck braker
+backbreaker|back braker
+swinging neckbreaker|swing neck breaker
+death valley driver|death valley bomb
+moonsault|moonsault press
+
+[drop]
+professional wrestling hold
+fireman carry

@@ -68,7 +68,7 @@ fresh, and if it's the host keeps the turns moving, with a one-second timer. Bot
 ticked; in a party launch (party.js's room `p` + 6 characters, `isPartyRoom`) the box is unticked and locked with
 "No bots in party games", the host writes `set: {bots: 0}` and adds no bots whatever `set` says, so a party of one
 waits in the lobby ("Waiting for your party to join.") until a second member arrives; **Solo** plays against 1–7
-bots on this device with no database (it pauses while the tab is hidden). Saved in the browser under `pufferparty:`
+bots on this device with no database (it pauses while the tab is hidden or How to play is open: `holdAt` stops `Net.now()`, `unhold` moves the clocks on). Saved in the browser under `pufferparty:`
 keys: `name` (plain text; party.js restores it), `mute`, `room`, `bots`, `seenHelp`, and `wins`, `answers`, `streak`
 for the menu. Leaderboards hooks: `BackRoomStats.add('answers', 1)` and `max('streak', …)` per accepted answer,
 `add('wins', 1)` for an online win with at least two humans. A test hook (`window.__pf`) exists only when
@@ -101,3 +101,7 @@ in this browser as `pufferparty:wardrobe` (JSON `[hat, trail, pop, victory]`); o
 round state `rs` is unchanged, and a page draws nothing extra for numbers it doesn't know. The test hook
 `window.__pf` adds `WD` (with `wear(slot, n)`), `wardOn`, `wdLoad`, `wearOf` and `drawPuffer`. Its words and item
 names are in `puffer-party/es.js`.
+
+**Phones (December 2026):** with the phone's keyboard up sideways (230 px or less left) `fitViewport()` puts `tiny` on
+`#app`, which keeps only the category, its air and the answer box. The result's buttons stick to the bottom of the card on
+phones, and `setMsg()` scrolls its message into view on touch.

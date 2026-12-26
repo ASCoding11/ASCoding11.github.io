@@ -36,12 +36,15 @@ washers
 knife throwing
 archery tag
 --- 30
+hunting
+dodgeball
+Beer pong
+Soccer
+Ice hockey
 
 [lure]
 tiddlywinks
 kubb
-
-[deep]
 
 [gem]
 kyudo
@@ -82,7 +85,6 @@ Laser Biathlon
 Laser Run
 Underwater Target Shooting
 Five Pin Bowling
-Candlestick Bowling
 Skee-Ball
 Pool
 English Billiards
@@ -139,7 +141,6 @@ Blowgun
 Atlatl
 Fly casting
 Cowboy mounted shooting
-Control line flying
 Accuracy landing
 Crokicurl
 Bavarian curling
@@ -214,7 +215,6 @@ russian pyramid
 casting sport
 biathlon summer
 tenpin bowling
-kegeln
 10m air rifle
 10m air pistol
 Rapid fire pistol
@@ -288,5 +288,82 @@ Boule de fort
 Boule bretonne
 Krulbol
 Skotthyll
-
-[drop]
+basketball
+netball
+wheelchair basketball
+walking netball
+3x3 basketball
+unicycle basketball
+water basketball
+indoor netball
+fast5 netball
+roller basketball
+beach basketball
+deaf basketball
+biddy basketball
+six on six basketball
+donkey basketball
+modern pentathlon
+military pentathlon
+discathon
+Pheasant shooting
+Grouse shooting
+Game shooting
+bow and arrow
+disk golf
+dart
+bocce ball
+bean bag toss
+ladder toss
+crocket
+football golf
+paintballing
+hunting
+Deer hunting
+Duck hunting
+Bird hunting
+Boar hunting
+Turkey hunting
+Elk hunting
+Bear hunting
+Deer stalking
+Wildfowling
+Pigeon shooting
+Spearfishing
+Beer pong
+dodgeball
+Boomerang throwing
+Jousting
+Snowball Fighting
+Snowball throwing
+Pinball
+Blind archery
+Blind bowls
+Traditional archery
+Trick shooting
+Whirlyball
+conkers
+Carpetball
+Flickerball
+korfball
+Korbball
+Ringball
+Cestoball
+Beach netball
+Wheelchair netball
+Wheelchair bowls
+Walking basketball
+Slamball
+Streetball
+Horse
+Knockout basketball
+Tetrathlon
+Nerf war
+Soccer
+Ice hockey
+Fencing
+Lacrosse
+Water polo
+Field hockey
+Team handball
+laser quest

@@ -45,3 +45,22 @@ paper egg carton
 pine needles
 coffee filter
 feathers
+
+[add]
+Vegetable peelings|veg peelings|peelings|peels
+Dead plants
+Cotton
+banana peel|banana skin|banana skins
+potato peels|potato peelings
+vegetables|veg
+leaves|dead leaves
+grass|grass cuttings|lawn mowings
+food scraps|leftovers
+horse manure|horse poo
+paper egg carton|egg box|egg boxes
+paper towel tube|toilet roll tube|toilet roll tubes
+paper towels|kitchen roll
+nail clippings|fingernails
+hamster bedding|pet bedding
+hedge trimmings|prunings
+wood ash|ash

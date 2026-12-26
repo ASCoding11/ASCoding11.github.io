@@ -40,7 +40,8 @@ computer each get your share whichever is handled first, cars bump when their hi
 passing with a gap between them and let a nose sink into a tail or a corner first; of the box faces the cars have
 only just met on, the one met last is the one hit, so a full-speed head-on is pushed back along the cars and never
 over the roof, and a corner that clips by less than `CAR_CLIP` slides off sideways; a demolition is still judged
-middle to middle), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
+middle to middle; against bots `wrecks()` judges both cars at once by their speeds before the bump, so a rival can take
+you out and a head-on at top speed puts both out, while online each player's own car is judged as before), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
 on the room's `events` list (`{v, a, n, r, h, ts}`: the car hit, the car that hit it, the way to push, the closing
 speed, how much of it was the hitter's, and when on the room's clock) so the car that was hit is shoved even when
 its own screen never showed the two cars touch (`netBump`; `c.bT` keeps each pair to one push per hit: two within
@@ -58,6 +59,9 @@ green/purple, red/teal, yellow/violet or pink/cyan (each pair checked under simu
 everyone sees the host's pick. Settings and garage are saved only in the browser under `boostball-` keys (`teams`,
 `marker`, `gfx`, `name`, `body`, `accent`, …; `kit` only with the garage switch on, see Kit below).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused against bots `nowMs()` stands still, so the scoreboard does too.
+
 **Look:** since December 2026 the three public cars and every wheel come from the shared car maker
 (`../modelkit.js`, then `../carkit.js`, loaded after `autores.js`; `MK.linear=false`, because this page's colours go
 straight to the screen). Comet, Viper and Brick are rounded shapes built in the page by `loft()` (since 24 December
@@ -65,8 +69,25 @@ straight to the screen). Comet, Viper and Brick are rounded shapes built in the 
 painted body, the glass and the roof, `wing` or `bar` the extras, `wheels` says where the wheels are drawn, and
 `carParts(body, gloss)` builds it once and keeps it in `SHARED_G` (which the dispose code skips): one shape per
 material (paint, accent, glass, trim, headlights, tail lights), so the team colour, the accent and the decals still
-go on as separate materials and a car is about 11,600 triangles with its wheels. `JET_Y` is how high the boost
-nozzle at the back sits; the boost flame and its glow start there. All three still fill the one hitbox.
+go on as separate materials and a car is about 11,700 triangles with its wheels. `panel` puts an accent patch on the
+painted roof (Brick). Every body, public or hidden, has a boost nozzle: `jet` is its height and the z of its back
+end, and the flame, its glow, the plain trail and the kit's trails all start there (`m.jet` on a built car).
+
+**What keeps the cars right** (gone over body by body in December 2026; `tests/cars.js` measures all of it): the
+wheel from `../carkit.js` comes with the rim and dark parts of its -x face wound inside out, so the page mirrors the
+good half onto it (`bothFaces`; other games that use `MK.wheel` still have the fault). The team's paint has to
+outweigh the accent colour from every side, or a violet car with yellow accents reads as the yellow team, so roof
+accents are panels, not whole roofs. The boost covers what is behind it instead of adding light to it, because added
+over the bright pitch every team's boost came out white: the flame (`flameGeo`) and its glow are ordinary
+transparent colour, and the last argument of `emit` (`cover`) does the same for the trail's particles, which share one
+draw with the additive ones (the alpha sent is minus for cover). The cars' light glows are tested against the depth
+.6 nearer (`glowNear`) so a bumper or the ground does not cut them in a straight line; a body with two tail lamps
+gives how far out they are as the sixth number of `glow` and gets one low wide glow over both. Bodies with mudguards
+show only `give` (a quarter) of the landing squash, or the tyres come up through them. The front wheels turn .4 rad
+at most when drawn; further, and the body shows through them. Other players' front wheels turn too, worked out from
+how fast the car is turning (`c.tw`) and its speed, the other way round in reverse. Skid marks and their smoke start
+under the body's own rear wheels. Two flat parts must not end at the same height or depth where both can be seen: at
+least .005 apart, or they flicker.
 
 **Hidden garage:** twelve more bodies are finished but not offered yet: Boulder (lifted truck), Glide (aero coupe),
 Pip (little hatch), Sliver (wedge), Growler (long-bonnet coupe), Bounce (open buggy), Gravel (rally hatch), Hauler
@@ -83,10 +104,10 @@ the switch the picker, the saved choice, the bots and what is sent are as before
 
 **The one line that makes them public for everyone is `const GARAGE_PUBLIC=false;`: change it to `true`.** They are
 looks only: nothing in the physics reads `body`, so every body has the one hitbox, weight and handling. Some stand a
-little outside the box, about as far as the first three do (those reach 1.32 to 1.39 forward, up to 1.47 back with
-their rocket nozzle, 0.97 to 1.07 sideways with their mirrors and up to 0.88 up): Rhino's ram and Boulder's bull bar
-reach 1.4, Needle's front wing 1.37, the big tyres 1.02 to 1.05 sideways, Loaf's roof rails 0.94 up; Needle's body
-is much lower and narrower than the box (its wheels and wings fill the corners) and Pip is 0.05 short at each end.
+little outside the box, about as far as the first three do (those reach 1.25 to 1.29 forward, up to 1.37 back with
+their rocket nozzle, 0.94 to 0.96 sideways with their wheels and up to 0.80 up): Rhino's ram and Boulder's bull bar
+reach 1.36 to 1.39, Needle's front wing 1.37, the big tyres 1.0 sideways, Loaf's roof rails 0.86 up (nothing is taller);
+Needle's body is much lower and narrower than the box (its wheels and wings fill the corners).
 Online a body travels as its id (`bd` in the player node, and in the host's `bh` row for bots): a new page draws any
 id it knows whatever its own switch says, an id it does not know draws as Comet (`bodyId`), and a page from before
 this change draws ids above 2 as Brick. So add new bodies at the end and never reorder them. A garage body is a row
@@ -95,7 +116,7 @@ flat panels with soft creases), `k.patch` (a thin skin on a loft's surface, for 
 `k.box`, `k.cyl`, `k.tube` (cages, bull bars), `k.arch` (mudguards), in the materials `k.B` paint, `k.G` glass,
 `k.A` accent, `k.H` and `k.T` lights, or a plain colour number for trim (all trim is one vertex-coloured material,
 so a body is at most six meshes however many colours it has, the same as the first three); `wheels` gives each
-wheel's place, size and width (drawing only) and `glow` where the light glows sit on Pretty. To add one: a row at
+wheel's place, size and width (drawing only), `glow` where the light glows sit on Pretty and `jet` its boost nozzle. To add one: a row at
 the end of `BODY_SHAPES`, a name at the same place in `BODIES`, keep it within about 0.86 wide and 1.3 long from the
 middle, and check its cost against the other garage bodies (16 to 18 draw calls and about 9,300 to 11,500 triangles
 each, the four wheels included).
@@ -498,22 +519,73 @@ bots even if an older page made the round with `bo: 1`; the menu shows Bots fill
 in party games" while the room box holds a party code (the saved choice is kept for other rooms). A party of one
 plays alone in the arena until someone joins. Bots drive with the same controls and car as players (`botThink` only
 sets the car's inputs) and see the ball a reaction time late (`react`); the levels differ only in the numbers in
-`DIFF` (reaction, aim, steering, boost and pad use, flips, aerials, keeping, and high balls: `high`, how often a bot
-reads one, and `late`, how far off its jump can be). They line up behind the ball, shoot toward the post away from a
-defender, pick up boost pads on the way back when short, go round a ball rather than through it when on the wrong
-side, clear straight up the field from in front of their own net, and get themselves unstuck from corners and the
-back of a goal. A high ball dropping into their own net (`highBall`: it passes over 6 up on its way in) they meet in
+`DIFF`: reaction, noise, aim, steering, top speed on the throttle, how much they boost, flips (`flip`), going up for a
+ball (`up`, `reach`), aerials, pad use, `cover` (how readily one alone drops back instead of diving in), `neat` (how
+much it cares to be lined up), `think`, and high balls: `high`, how often a bot reads one, and `late`, how far off its
+jump can be. **Rewritten in December 2026, the same brain for practice and for online rooms (Pro there, run by the host).** They
+think in the physics ticks (`botsTick`, 60 times a second, a fresh look at the ball's path 30 times a second), not once a frame, so they play the same on a slow
+phone. How it works: (1) `takeLook` works out the ball's path for 4 s and how soon every car could get to it
+(`ballTime`, `driveTime`, from tables made with the real car). (2) On each team whoever can get there first from the
+right side goes (`claim`), the next covers behind it and the last stays deeper; a bot leaves the ball to a person who
+is on the way to it. (3) The one that goes picks a spot on the path (`planHit`): for each moment it drives the run-in
+in its head (`runIn`, with the car's turning circle and speeds) and takes the best of soon, straight, hard, before the
+other side, and never sending it toward its own goal. It steers for a point back along the line of the hit (`leadIn`),
+goes round the ball when on the wrong side, and in the last half second goes by its real speed (`lastMetres`), which
+is what makes it hit a rolling ball in the middle. (4) `think` (All-Star): before a flip it tries it on a copy of the
+car and the ball it sees (`tryShot`) and waits or drives through if that is better. (5) `throughMouth` keeps cars off
+the goal posts, where the old ones got stuck for up to half a minute a match. They shoot toward the post away from a
+defender, clear out to the side from in front of their own net, pick up pads on the way back when short, and get
+themselves unstuck. Over about 60 matches a pairing, each level wins about three in four against the one below, alone
+or in teams; Rookie is easier than it was and All-Star much harder. A high ball dropping into their own net (`highBall`: it passes over 6 up on its way in) they meet in
 the air (Dec 2026): `savePlan` picks where on the ball's path, the bot gets to the goal side of that spot, waits,
 and jumps or double-jumps in time (`riseTime`, from the car's real jump), with boost only to put a miss right; the
-best placed bot goes, the next covers a later point and a third plays on. Lower balls are played as before. Before a
-change to the bots, play old against new headlessly through `window.__bb` over a couple of hundred matches per
-level: single results swing a lot. Each match the bots get random names from `BOT_NAMES` (no two alike, never a
+best placed bot goes, the next covers a later point and a third plays on. Before a change to the bots, watch a couple
+of hundred matches per level with `tests/watch.js` (`SET` tries other numbers): single results swing a lot. `tests/bots.js` checks the levels' order, own goals, packs,
+empty goals, cars that get stuck, open goals and that no bot reacts before its reaction time. Each match the bots get random names from `BOT_NAMES` (no two alike, never a
 human player's name in the room; the host gives a bot a new name if someone joins with its name). Online the host
 sends each bot's name as its position in `BOT_NAMES` (in its `bh` row), so add new names at the end and don't
 reorder or remove any. The game loop runs from animation frames; when they stall (the tab is hidden) a 250 ms timer
 keeps `step` ticking in 100 ms slices without drawing, so a hidden host's bots, ball and node keep going (browsers
 run that timer about once a second in a hidden tab, so others then get its updates once a second) instead of
 freezing until the room picks a new host.
+
+**Head-on clashes** (`clash`, December 2026): two cars that hit the ball from opposite sides within 0.13 s used to fire it
+at the roof at any speed, because the pushes away cancelled and the lift of each added up. The ball now leaves with
+at most 8 to 17 of upward speed (4 to 13 high), by how hard they met; sideways nothing changed. Online every
+player's page works out its own touches, so against someone on an older page the ball can still go up from their side.
+
+**Screen and sound** (`tests/screen.js`, on computer sizes). Name tags are placed nearest car first, and each keeps clear
+of the ball and of the tags already placed: near ones move up a line, far ones are left out. A ball only a few pixels wide
+gets a small marker over it (`#ballMark`). Tag sizes are measured only when their words change, never every frame. The last
+ten seconds are red and tick. The Volume slider in the pause menu (computers only) is the same `boostball-vol` setting.
+All sound goes through `mix`, a limiter and `master` (your Volume); goal effects are handed `mix` as their `master`. `sfx`
+puts anything with a place on its side of the screen (`sideOf`) and shifts repeated sounds a little (`VARIED`), so pass a
+position whenever there is one. `nearCar` plays the nearest other car's engine and boost. The crowd (`cheer`) answers goals,
+saves and shots and rises as the ball flies at a goal. A 3v3 measures about -24 LUFS at the starting volume, peaks under
+-5 dB. Going to another tab silences the game and pauses it against bots (online never pauses). Boost trails, supersonic
+sparks and drift smoke are so many a second along the car's path (`BOOST_PUFFS`, `SPARKS`), not so many a frame, so they
+look the same on a slow and a fast screen.
+
+**Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
+at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
+car is on the screen at the bottom and the ball at the top, clear of the score, and with the ball nearly overhead the
+camera also moves back (`camFar`): before, a phone held sideways lost your own car under a high ball. While you are
+out after a demolition it stays by the spot, a little higher, and watches the ball (it used to fly out through the
+back wall); waiting for a place, it looks from above your own goal. A new start (kickoff, respawn) is a cut
+(`camSnap`), not a flight across the pitch. In or beside a goal the camera can be inside the
+arena and still have the post between it and your car, so `seeCar` slides it toward the line straight out of the goal, just
+far enough to see the car, and never faster than `CAM_GLIDE` when both are by a goal, or it would jump round the post.
+`tests/camera.js` drives a car round all four posts for that: a random match gets there too
+seldom, and one lucky match passed while about one in seven had the fault.
+
+**Controls:** jump presses are kept with their time (`jumpEdge`) and played back tick by tick (`jumpTick`), so two quick
+taps make a flip even when both fall between two frames; everything else is read once a frame (`readInput`). On touch,
+Cam and Pause act on the touch itself, because a phone sends no click for a second finger while the first holds the
+stick: keep that for any new button used while driving. A thumb can slide from one of Boost, Jump and Drift to another;
+`::before` gives the stick and the buttons a wider edge than they show; the first 12% of the stick counts as none.
+`tests/touch.js` checks the layout on ten screens and plays with two fingers; `tests/driving.js` checks the taps, that
+the same moves come out the same at 20 to 144 frames a second, landings (a tilted car is drawn as high as the turning
+body needs, so no wheel dips under the ground) and that the ball never sticks, leaves or gains speed.
 
 **Smoothness:** the physics runs in fixed 1/120 s ticks and each frame is drawn part-way between the last two ticks
 (`tweenMark` / `tweenIn` / `tweenOut` around `stepVisuals`, by `acc/H_STEP`), because a frame is rarely a whole
@@ -532,6 +604,45 @@ updates), for up to 0.4 s when an update is late; the drawn car moves at its own
 estimate no faster than `CORR_V`, so a late update makes it glide rather than jump. A host running no bots sends no
 `bh`, and everyone then drops the bots it ran before.
 
+**Online on a bad line, and people coming and going (December 2026):** paths, fields and formats are as they were, so
+pages from before play in the same room; everything below is worked out on each page.
+- **One clock:** `.info/serverTimeOffset` is timed while the page is still loading and came out up to 0.36 s wrong,
+  differently for each player. `Net.askTime` asks again from inside the match with a tiny event (`type: 'clk'`, `m: -1`,
+  which every page skips; removed at once) that comes back with the server's time: six times after coming in, then
+  every 10 s. The quickest trip counts, and a correction is eased in inside `Net.now()`: the room's time never goes
+  back, because what the bots remember of the ball (`PATH`) goes by it.
+- **Coming in** (`settle`, the first `SETTLE` ms only): people who press Play in the same moment (a party launch does)
+  all find the room empty, so the last ones in on a team two or more bigger change sides, a car on someone else's
+  kickoff spot takes a free one (`freeSpot`; the host's bots too), and anyone past the room's size is sent back to the
+  menu ("That room is full…") or, from Quick match, to another lobby. Someone who has used Switch team is never moved, nor
+  the friend they joined (`ch` in their player node, the time they pressed it; older pages ignore it). The window starts when the match
+  is first known, because a slow line can take seconds to get that far.
+- **Goals wait for the line:** `Net.alive()` is false when the server has not answered this page for 1.5 s. A goal seen
+  then waits, with the ball held in the net (`heldV` keeps its speed for the banner), until it answers; if someone else has
+  had the ball since, it never happened.
+- **Away for more than `LOST` (3 s without an answer)**, and for up to a second after coming back, a page's own touches are
+  private (`Net.private`): they are not sent, the room's ball goes before them (`newerTouch`), and no goal counts. If nobody
+  else has had the ball by then, it is still theirs. The host that takes the ball over stamps it later than anything the
+  quiet page can have sent. So nobody comes back with a ball, or a goal, that only their screen had.
+- **Someone goes quiet** (a dead phone; closing the page is seen at once): after `QUIET_BALL` (3.5 s) the host runs the
+  ball on, after `QUIET_HOST` (4 s) there is a new host with the same bots, and after 9 s the car goes, as before.
+- **Back again:** a page that missed a kickoff sets it up when it returns (`missedKickoff`; the ball used to stay
+  invisible until the next goal, also for someone who came in while the menu's own match had just scored), updates older
+  than the last one are dropped (a dropped line delivers them all at once, in no order) unless they go on coming for half
+  a second, which is a clock that was put right, your own node being cleared up
+  after a reload doesn't take your car, and after 3 s without the server you are told so.
+- **An empty room:** the relay can close a room and open it again with nothing in it. The host puts the match back as its
+  page has it (`Net.putBack`), or goals would never count again.
+- **Coming in after the final whistle** counts as neither a win nor a loss (`Net.played`: the match this page saw being
+  played). Two touches in the same millisecond go to the lower uid on every page (`newerTouch`).
+
+**Testing online:** `node e63334287a3deaa3/boostball/tests/online.js` from the repo root plays all of that with real pages
+in one room (about five minutes; name a test to run just that one; `soak 6 phone 60` plays a match on a bad phone line and
+prints how far apart the screens are). It never touches the live relay or Firebase: `tests/fakenet.js` stands in for both
+(`NET=firebase` for the second), with lines that are slow, uneven, stall, drop and die, and the top of that file says where
+it is a guess at the real server. `tests/onlinekit.js` opens the pages, records what each one shows and compares them.
+`OLD=<folder>` puts a page from an older copy of the site in the room as well.
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): the ball is drawn as a pumpkin (`drawPumpkin` paints the
 ball texture, plus a stem on the ball mesh) and the pitch in autumn grass colours (`drawField`). The ball's physics
 and the room data are unchanged. The game reads the one Turkey Week switch on the Back Room page (see `events.js`
@@ -545,7 +656,8 @@ such a page still shows the old score (no touch points, 20 a shot) until it relo
 (`boostball/es.js`, through `../lang.js`; EN | ES switch under Settings): menus, settings, controls, match calls,
 feed, results, pause and the Kit; team colour names are translated where messages are put together (`TN()`), only on
 screen (the room still sends ids and names, never translated text), and the cosmetics' own names and descriptions
-come from `../cosmetics.js` and stay English.
+come from `../cosmetics.js` and stay English. The two rows of menu buttons under Length
+wrap when their words don't fit (`.solo2 .btn` is never narrower than its words): Spanish is longer than English.
 
 **Leaving a ranked match early** (search for `ffKeep`): leaving an online match that is under way (after the first
 kickoff, before the final whistle, and only once you've been in the room 30 s) while your team is losing or tied
@@ -615,3 +727,9 @@ the browser can. Pressing Play ends it early. `AutoRes.hold` keeps those busy fr
 - **Draw calls**: the 34 pads are three meshes and six orbs (`padTops`: a used small pad darkens its own stretch of
   the vertex colours), and an ordinary wheel is one mesh (`wheelOne`); kit wheels keep their three parts, each with
   its own material.
+
+**Touch layout of the match screen:** `#feed` (goals, saves, quick chat) goes down the left under the pause button on
+touch, three rows at most (two on a very short screen), because on the right it lay over the score, the clock and the
+boost dial; computers keep it top right. On a sideways phone (`max-height:420px`) the boost dial sits in the top right
+corner and shrinks with the height (`calc(100% - 242px)`), so the Boost button never covers the number. Upright, the
+"Waiting for players" line wraps below the hint, and in the results table the MVP tag may drop to a second line.

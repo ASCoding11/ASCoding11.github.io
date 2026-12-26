@@ -6,7 +6,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Four wild places, twenty hunts, one rifle. Read the wind, hold your breath, and make it count.': 'Cuatro lugares salvajes, veinte cacerías, un rifle. Lee el viento, aguanta la respiración y que cada tiro cuente.',
   'Hunt': 'Cazar', 'Hunts': 'Cacerías', 'Open Season': 'Temporada abierta', 'Workshop': 'Taller', 'Field guide': 'Guía de campo', 'Back Room': 'Back Room', 'Money': 'Dinero', 'You': 'Tú',
   'Walking to the hide': 'Caminando hacia el puesto', 'All hunts': 'Todas las cacerías', 'Next hunt': 'Siguiente cacería', 'Hunt again': 'Cazar otra vez', 'Try again': 'Intentar otra vez',
-  'Earn {n} more stars to open this place.': 'Gana {n} estrellas más para abrir este lugar.', 'Opens at {n} stars': 'Se abre con {n} estrellas', 'Not played yet': 'Sin jugar', 'Best {n}': 'Récord {n}',
+  'Earn {n} more stars to open this place.': 'Gana {n} estrellas más para abrir este lugar.', 'Earn 1 more star to open this place.': 'Gana 1 estrella más para abrir este lugar.', 'Opens at {n} stars': 'Se abre con {n} estrellas', 'Not played yet': 'Sin jugar', 'Best {n}': 'Récord {n}',
   'Three minutes. Every animal that is not protected scores. Long shots, heart shots and hits in a row score more.': 'Tres minutos. Todo animal que no esté protegido suma. Los tiros largos, al corazón y seguidos suman más.',
   'This browser can\'t draw 3D. Try another browser, or turn on hardware acceleration in its settings.': 'Este navegador no puede dibujar en 3D. Prueba con otro, o activa la aceleración por hardware en su configuración.', 'Back to the Back Room': 'Volver a Back Room', 'Long Hunt game view': 'Vista del juego Long Hunt',
   // the briefing
@@ -27,6 +27,10 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Roll the mouse wheel to zoom': 'Gira la rueda del mouse para acercar', 'Tap + to zoom in': 'Toca + para acercar',
   'Hold <kbd>Shift</kbd> to hold your breath and steady your aim': 'Mantén <kbd>Shift</kbd> para aguantar la respiración y afinar la puntería', 'Press and hold the lungs to steady your aim': 'Mantén presionados los pulmones para afinar la puntería',
   'Aim just behind the front leg, then <kbd>left click</kbd> to fire': 'Apunta justo detrás de la pata delantera y dispara con <kbd>clic izquierdo</kbd>', 'Aim just behind the front leg, then tap fire': 'Apunta justo detrás de la pata delantera y toca disparar',
+  // with a controller
+  'Zoom in the scope': 'Acercar en la mira', 'Scope (hold)': 'Mira (mantener)', 'Scope on or off': 'Subir o bajar la mira',
+  'Right stick to look. Hold <kbd>{k}</kbd> to aim through the scope': 'Palanca derecha para mirar. Mantén <kbd>{k}</kbd> para apuntar por la mira', 'Push the left stick up to zoom in': 'Empuja la palanca izquierda hacia arriba para acercar',
+  'Hold <kbd>{k}</kbd> to hold your breath and steady your aim': 'Mantén <kbd>{k}</kbd> para aguantar la respiración y afinar la puntería', 'Aim just behind the front leg, then <kbd>{k}</kbd> to fire': 'Apunta justo detrás de la pata delantera y dispara con <kbd>{k}</kbd>', 'Press <kbd>{k}</kbd> to whistle. Animals stop and look': 'Presiona <kbd>{k}</kbd> para silbar. Los animales se detienen a mirar',
   'Past 100 m the bullet drops. Use the marks below the cross: 2 is for 200 m, 3 for 300 m': 'Más allá de 100 m la bala cae. Usa las marcas debajo de la cruz: 2 es para 200 m, 3 para 300 m',
   'Press <kbd>E</kbd> to whistle. Animals stop and look': 'Presiona <kbd>E</kbd> para silbar. Los animales se detienen a mirar', 'Tap the whistle to make animals stop and look': 'Toca el silbato para que los animales se detengan a mirar',
   // pause, results

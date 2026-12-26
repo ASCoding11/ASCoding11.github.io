@@ -119,7 +119,15 @@
   }
 
   // ------------------------------------------------------------------ second pass: drawing
-  K.raiseHouses = function () { K.keepDraws(0, function () { K.H.forEach(raise); }, 0.31); K.H = []; };
+  // (what climbs up them and grows on their roofs comes from one stream for all. moved: [x, z, n] of a house that stands
+  // on other ground than it did when that was dealt out, n the numbers it took then: it gets a stream of its own, and
+  // every house after it keeps what it had)
+  K.raiseHouses = function (moved) {
+    K.keepDraws(0, function () {
+      K.H.forEach(function (H) { var m = (moved || []).filter(function (q) { return Math.hypot(q[0] - H.x, q[1] - H.z) < 0.1; })[0]; if (m) K.keepDraws(m[2], function () { raise(H); }); else raise(H); });
+    }, 0.31);
+    K.H = [];
+  };
   function raise(H) {
     var q = hh(H, 20), o = H.o;
     H.S = {   // the house's manners: surrounds, shutters, window sizes

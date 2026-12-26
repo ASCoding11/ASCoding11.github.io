@@ -45,3 +45,19 @@ foie gras
 escargot
 collagen
 kopi luwak
+
+[drop]
+fruit cheese
+
+[add]
+Meat
+Suet
+Dripping
+Fromage frais
+Pate
+Kidney
+Sheep's milk|sheeps milk
+Milkshake
+gelatin|gelatine
+goat milk|goats milk|goat's milk
+frog legs|Frogs legs|frog's legs

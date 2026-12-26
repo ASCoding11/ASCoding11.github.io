@@ -39,3 +39,7 @@ Antikythera
 Folegandros
 Ikaria
 Kastellorizo
+
+[add]
+Thasos|thassos
+Crete|kriti

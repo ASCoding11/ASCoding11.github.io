@@ -7,22 +7,23 @@
 (function () {
   'use strict';
   var GB = window.GB = window.GB || {};
-  GB.GAME_NAME = 'Groundbreaker'; GB.SLUG = 'groundbreaker'; GB.ASSET_V = '2';
+  GB.GAME_NAME = 'Groundbreaker'; GB.SLUG = 'groundbreaker'; GB.ASSET_V = '3';
   GB.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
   GB.TUNING = {
     gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023, camFov: 62,
     foot: { walk: 2.4, run: 5.6, sprint: 11, accel: 24, decel: 30 },
-    // Ines. m/s and seconds. Nothing here is instant: speed is built, and spent by turning, stopping and going through things
+    // Rafa. m/s and seconds. Nothing here is instant: speed is built, and spent by turning, stopping and going through things
     hero: { hp: 200, radius: 0.42, regenDelay: 5, regen: 16,
       leap0: 13, leap: 58, leapT: 0.95,                     // a tap, a full wind-up, and how long that takes
-      hover: 12, rise: 10, sink: 13, hoverK: 2.4, stop: 1.55,   // stop: how hard she can stop. Not very
+      hover: 12, rise: 10, sink: 13, hoverK: 3.5, stop: 1.7,   // stop: how hard he can stop. Not very
       cruise: 48, boost: 138, brake: 20, push: 24, boom: 112,   // push: m/s gained a second with W held
-      turn: 2.3, turnFast: 0.72, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast her way follows her nose
+      turn: 2.95, turnFast: 0.74, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast his way follows his nose
       skimY: 6.5, skimV: 44, breakV: 34, cellCost: 6.5,
-      jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9,
-      launch: 46, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up
+      jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9, far: 40,   // far: how far off somebody he looks at can be and still be flown at, fist first (m)
+     
+      launch: 46, knockV: 22, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up
     noise: { walk: 5, run: 12 }
   };
 
@@ -35,10 +36,14 @@
   GB.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   GB.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, saved, lost, rises} }, cpc + cp: the chapter in hand and its last save point }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, cpc + cp: the story's chapter and save point, where Continue goes, ct: the seconds that took;
+  // at: { ch: save point }: how far one has got in every chapter that is begun and not finished, tm: { ch: the seconds that took } } (0 seconds: not known)
   var GKEY = 'groundbreaker:save';
-  GB.save = { v: 1, ch: 1, done: {}, cpc: 0, cp: 0 };
+  GB.save = { v: 1, ch: 1, done: {}, cpc: 0, cp: 0, ct: 0, at: {}, tm: {} };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in GB.save) if (g[k] != null && typeof g[k] === typeof GB.save[k]) GB.save[k] = g[k]; } } catch (e) {}
+  if (GB.save.cpc && GB.save.cp > (GB.save.at[GB.save.cpc] || 0)) GB.save.at[GB.save.cpc] = GB.save.cp;   // (a save from before `at`)
+  // (in those, Continue went to the furthest chapter whatever was played last, and to the last one when all were done)
+  if (g && g.v === 1 && !g.at) { var s0 = GB.save; if (s0.cpc && s0.cpc < s0.ch && s0.done[s0.ch - 1] && s0.done[s0.ch - 1].t) { s0.cpc = s0.ch; s0.cp = 0; } if (s0.cpc === 5 && !s0.cp && s0.done[5]) s0.cpc = 0; }
   GB.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(GB.save)); } catch (e) {} };
 
   GB.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };

@@ -3,13 +3,13 @@
 // Says for each: how far it came, how long the turn took, knocks, and whether it ever left the road (fell, or stood still for good).
 const names = await ev(async () => {
   const G = RP.G, M = RP.M; await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; RP.Clock.set(13); RP._noDraw = true;
-  const W = [], LO = (e, f, s0, s1, lift) => { const o = [], q = {}; for (let s = s0; s <= s1; s += 6) { RP.Roads.at(e, s, f, q); o.push([q.x, q.y + (lift ? lift(s) : 0), q.z]); } return o; };
-  const START = { brooklyn: [[1040, 5140], [1033, 5162], [1027, 5185], [1030, 5204], [1044, 5217]], manhattan: [[1440, 4479], [1470, 4481], [1492, 4488]], williamsburg: [[2085, 3924], [2140, 3924]], queensboro: [[1455, -1158], [1476, -1168], [1492, -1174.5]] };
+  const W = [], LO = (e, f, s0, s1, lift) => { const o = [], q = {}; for (let s = s0; s <= s1; s += 6) { RP.Roads.at(e, s, f.call ? f(s) : f, q); o.push([q.x, q.y + (lift ? lift(s) : 0), q.z]); } return o; };
+  const START = { brooklyn: [[1040, 5140], [1033, 5162], [1026, 5185], [1022, 5202], [1030, 5211], [1046, 5213]], brooklynUp: [[1006, 5241], [1022, 5242], [1036, 5240.5], [1046, 5235.5], [1056, 5230.5]], manhattan: [[1440, 4479], [1470, 4481], [1492, 4488]], williamsburg: [[2085, 3924], [2140, 3924]], queensboro: [[1455, -1158], [1476, -1168], [1492, -1174.5]] };
   RP.Roads.cuts.forEach(c => { const D = RP.Bridges.list.find(w => w.e === c.e), st = D.d.style, A = RP.Bridges.AT[st], end = c.s - 19;
-    A.ways.forEach(w => { if (w[3]) return; const up = w[2] === 'up', mid = (w[0] + w[1]) / 2, wide = w[1] - w[0] > 9, f = up && !(D.feet && mid) && st !== 'manhattan' ? null : 1; let a;
+    A.ways.forEach(w => { if (w[3]) return; const from = START[st === 'brooklyn' && w[0] > 0 ? 'brooklynUp' : st] /* (its two roadways meet two streets: js/city/bridgemouth.js) */, up = w[2] === 'up', mid = (w[0] + w[1]) / 2, aim = st === 'williamsburg' && w[0] < -17 ? s => s < 75 ? mid + 2.2 : mid : mid /* (round the sign on its trailer) */, wide = w[1] - w[0] > 9, f = up && !(D.feet && mid) && st !== 'manhattan' ? null : 1; let a;
       if (up) { const F = (D.feet || []).find(q => /road/.test(q[0]) && (mid > 0) === /south/.test(q[0])); if (!F) { W.push({ name: st + ' ' + w.join(' '), none: true }); return; } a = []; for (let s = 1; s < F[1].len; s += 5) a.push(F[1].p(F[1].at(s), 0)); a = a.concat(LO(c.e, mid, A.up + 5, end, s => RP.Bridges.lift(st, s))); }
-      else a = START[st].map(p => [p[0], 0, p[1]]).concat(LO(c.e, wide ? mid ? mid - 2 * Math.sign(mid) : 2 : mid, 22, end));
-      const b = (up ? a.slice() : START[st].slice(-1).map(p => [p[0], 0, p[1]]).concat(LO(c.e, wide ? mid ? mid - 2 * Math.sign(mid) : -2 : mid, 22, end - 16))).reverse(); W.push({ name: st + ' ' + w.join(' '), out: a, back: b, c }); }); });
+      else a = from.map(p => [p[0], 0, p[1]]).concat(LO(c.e, wide ? mid ? mid - 2 * Math.sign(mid) : 2 : aim, 22, end));
+      const b = (up ? a.slice() : from.slice(-1).map(p => [p[0], 0, p[1]]).concat(LO(c.e, wide ? mid ? mid - 2 * Math.sign(mid) : -2 : aim, 22, end - 16))).reverse(); W.push({ name: st + ' ' + w.join(' '), out: a, back: b, c }); }); });
   window.B = { W, keys: {} };
   const key = (c, on) => { if (!!B.keys[c] === !!on) return; B.keys[c] = on; window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c.slice(-1).toLowerCase(), bubbles: true })); };
   B.go = async i => { const w = W[i], p = w.out[0], q = w.out[1]; for (const c in B.keys) key(c, false); if (B.v) { RP.Vehicles.exit && RP.Vehicles.exit(G.player); B.v.keep = false; RP.Vehicles.remove(B.v); } await __RP__.go(p[0], p[2], 0); __RP__.sim(60); await new Promise(r => setTimeout(r, 1500)); __RP__.sim(30);

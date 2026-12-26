@@ -32,6 +32,17 @@ I Left My Heart in San Francisco
 American Pie
 God Bless America
 London Boy
+This Is America
+empire state of mind
+--- 30
+london calling
+california love
+chicago
+hollywood
+paris
+walking in memphis
+the devil went down to georgia
+barbados
 
 [gem]
 Istanbul (Not Constantinople)
@@ -40,3 +51,421 @@ Wichita Lineman
 Galway Girl
 Midnight Train to Georgia
 Back in the U.S.S.R.
+
+[add]
+# Third pass: more songs with a city, state or country in the title, from jazz standards and country to rock, hip hop, anthems and songs from around the world
+Empire State of Mind|new york alicia keys|empire state
+Native New Yorker
+Harlem Nocturne
+Carolina in the Pines
+Rainy Night in Georgia
+Georgia Rain
+Georgia Peaches
+Midnight in Montgomery
+Jackson
+Memphis Soul Stew
+Memphis Blues
+St Louis Blues|saint louis blues
+Meet Me in St Louis|meet me in st louis louis
+Kansas City Star
+Oklahoma Hills
+Okie from Muskogee
+Detroit City
+Motor City Madhouse
+Back Home Again in Indiana
+Ohio
+Cleveland Rocks
+Youngstown
+Atlantic City
+Carry Me Back to Old Virginny
+Welcome to Atlanta
+Miami 2017
+Key West|key west philosopher pirate
+Jacksonville
+Stuck Inside of Mobile with the Memphis Blues Again
+Do You Know What It Means to Miss New Orleans
+Way Down Yonder in New Orleans
+Louisiana Woman Mississippi Man
+Biloxi
+Little Rock
+Tennessee Whiskey
+Tennessee Stud
+Knoxville Girl
+Texas Flood
+Texas Sun
+Texas Tornado
+Waltz Across Texas
+San Antonio Rose
+Corpus Christi Bay
+Abilene
+Lubbock or Leave It
+Amarillo Sky
+Albuquerque
+Arizona
+Leaving Las Vegas
+Reno
+Salt Lake City
+Boulder to Birmingham
+Portland Oregon
+North to Alaska
+Hawaii Five-O|hawaii five o
+California Sun
+California Here I Come
+California Stars
+California Waiting
+Hooray for Hollywood
+Hollywood Hills
+Ventura Highway
+San Diego Serenade
+The Little Old Lady from Pasadena
+Santa Monica
+San Francisco Days
+LA Woman
+LA Freeway
+Old Cape Cod
+Nantucket Sleighride
+Rhode Island Is Famous for You
+Moonlight in Vermont
+I've Got a Gal in Kalamazoo|kalamazoo
+Gary Indiana
+Omaha
+Sioux City Sue
+Mississippi Girl
+Missouri Waltz
+Buffalo Gals
+Coney Island Baby
+New York City
+New York
+NYC
+Liverpool Lou
+Brighton Rock
+Scarborough Fair
+Mull of Kintyre
+Skye Boat Song
+Belfast Child
+Galway Bay
+The Fields of Athenry
+Carrickfergus
+Limerick You're a Lady
+Isle of Innisfree
+April in Paris
+Under Paris Skies|sous le ciel de paris
+Paris in the Rain
+An American in Paris
+Munich
+Hamburg Song
+Dresden
+Vienna Calling
+Wonderful Copenhagen|wonderful wonderful copenhagen
+Stockholm Syndrome
+Sweden
+Granada
+Spain
+Come Back to Sorrento|torna a surriento
+Warsaw
+Moscow Nights
+Moskau
+Leningrad
+Odessa|odessa city on the black sea
+Jerusalem
+Joshua Fit the Battle of Jericho
+Casablanca
+A Night in Tunisia
+Zanzibar
+Kilimanjaro
+Zimbabwe
+Kashmir
+Calcutta
+Kathmandu
+China
+Hong Kong Garden
+Hong Kong
+Tokyo Drift
+Tokyo Storm Warning
+Tokyo Joe
+Kyoto
+Vietnam
+Holiday in Cambodia
+One Night in Bangkok
+Singapore
+Java
+Tijuana Taxi
+Fun in Acapulco
+Guadalajara
+Guantanamera
+Montego Bay
+Barbados
+Haiti
+Medellin
+Machu Picchu
+Valparaiso
+Buenos Aires
+Philadelphia
+Dakota
+Private Idaho
+Honolulu Baby
+Going Back to Cali
+Paris Ooh La La
+West End Girls
+Holland 1945
+Mykonos
+Rome Wasn't Built in a Day
+Oklahoma Smokeshow
+Tennessee Orange
+Virginia Beach
+Back to California
+Brooklyn Owes the Charmer Under Me
+Harlem
+Viva Espana|y viva espana|que viva espana
+O Kazakhstan
+Deutschland
+Turning Japanese
+Mozambique
+Congo
+Senegal Fast Food
+Pennsylvania 6-5000|pennsylvania 65000
+Louisiana 1927
+Texas
+Delaware
+Maryland My Maryland
+Come On Feel the Illinoise
+Flower of Scotland
+Scotland the Brave
+England Swings
+Letter from America
+Sunshine on Leith
+Glasgow Love Theme
+Dublin in the Rare Auld Times
+Rocky Road to Dublin
+Napule e
+Venezia
+Lisboa Antiga
+April in Portugal
+Mexico Lindo y Querido
+Ay Jalisco No Te Rajes
+Veracruz
+Cuba
+Jamaica Say You Will
+Bahama Mama
+Bilbao Song
+Alabama Song
+Surabaya Johnny
+Tel Aviv
+Uska Dara
+Moon Over Miami
+Miami Vice Theme
+Chicago That Toddlin Town
+Alabamy Bound
+Carolina in the Morning
+Tuxedo Junction
+Copenhagen
+St Thomas|saint thomas
+Tallahassee Lassie
+El Paso City
+Streets of Bakersfield
+Mendocino
+Monterey
+Nutbush City Limits
+Saginaw Michigan
+Dayton Ohio 1903
+Bristol Stomp
+Durham Town
+Kentucky Waltz
+Is Anybody Goin to San Antone
+Texas When I Die
+Does Fort Worth Ever Cross Your Mind
+Marina del Rey
+The Seashores of Old Mexico
+Colorado Kool-Aid
+Wild Montana Skies
+Tennessee River
+My Home's in Alabama
+Jacksonville Kid
+Statesboro Blues
+Hot Lanta
+Oh Atlanta
+La Grange
+Jesus Just Left Chicago
+My Head's in Mississippi
+Babylon Sisters
+Under African Skies
+American Tune
+Romance in Durango
+Brownsville Girl
+Nashville Skyline Rag
+Johnsburg Illinois
+Telephone Call from Istanbul
+Dagenham Dave
+Rusholme Ruffians
+London
+London Loves
+Magic America
+Clover Over Dover
+Miss America
+Look Inside America
+Essex Dogs
+Pyongyang
+America Is Not the World
+Raining in Baltimore
+Holiday in Spain
+Guns of Brixton
+Washington Bullets
+Rockaway Beach
+Mexicali Blues
+Tennessee Jed
+Cumberland Blues
+Matamoros Banks
+Mary Queen of Arkansas
+Darlington County
+Los Angelenos
+Say Goodbye to Hollywood
+Liverpool 8
+Folsom Prison Blues
+San Quentin
+Orleans Parish Prison
+Tennessee Flat Top Box
+The Yellow Rose of Texas
+Camptown Races
+Arkansas Traveler
+Deportee Plane Wreck at Los Gatos
+Rule Britannia
+Advance Australia Fair
+God Defend New Zealand
+Men of Harlech
+Finlandia Hymn
+Nkosi Sikelel iAfrika
+Africa Unite
+Waka Waka This Time for Africa|waka waka
+Jerusalema
+Soweto Blues
+Johannesburg
+Trench Town Rock
+Babylon System
+Chant Down Babylon
+Brooklyn Go Hard
+Brooklyn Zoo
+South Bronx
+Chicago Freestyle
+Toronto 2014
+Welcome to Jamrock
+Down in Mexico
+Tijuana Jail
+Perth
+Calgary
+Minnesota WI
+Hinnom TX
+Lisbon OH
+Decatur
+Detroit Lift Up Your Weary Head
+Springfield or Bobby Got a Shadfly Caught in His Hair
+Flint for the Unemployed and Underpaid
+Paris Is Burning
+Paris 1919
+Detroit 67
+Lost in Hollywood
+Hollywoods Bleeding
+LA Devotee
+Saint-Tropez|saint tropez
+Santa Monica Dream
+Cape Cod Kwassa Kwassa
+Kansas City Lightnin
+London Bridge
+Brooklyns Finest
+Nantes
+Gottingen
+Bruxelles
+Vesoul
+Douce France
+Paris Canaille
+Toulouse
+Westerland
+Amerika
+Italia
+Roma Nun Fa la Stupida Stasera
+Firenze Sogna
+Genova per Noi
+Tokyo Bon
+Beijing Welcomes You
+Saigon Bride
+Manila
+Ye Hai Bombay Meri Jaan
+Mumbai Se Aaya Mera Dost
+Sevilla Tiene un Color Especial
+En Mi Viejo San Juan
+Cali Pachanguero
+Iowa Stubborn
+Galveston Bay
+This Is America|childish gambino this is america
+God Bless the U.S.A.|god bless the usa|proud to be an american
+Made in America
+Good Morning Baltimore
+Callin' Baton Rouge|calling baton rouge
+Carolina Girls
+Hawaiian Roller Coaster Ride|hawaiian rollercoaster ride
+Canadian Sunset
+The White Cliffs of Dover|white cliffs of dover
+Oxford Town
+Goodnight Saigon
+Charleston|the charleston
+Graceland
+Chelsea Morning
+(I Don't Want to Go to) Chelsea|i dont want to go to chelsea
+Walking in L.A.|walking in la
+Los Angeles
+Compton
+Sacramento
+San Diego
+Montreal
+Seoul
+Ireland
+Iowa
+Japan
+Heaven or Las Vegas
+Ohio (Come Back to Texas)|come back to texas
+Texas in My Rearview Mirror|texas in my rear view mirror
+Tennessee Fan
+Jersey Giant
+Mississippi Mud
+Chattahoochee
+American Honey
+American Teen
+American Kids
+American Made
+Come to Brazil
+America|coming to america
+R.O.C.K. in the U.S.A.|rockin in the usa
+Rivers of Babylon|by the rivers of babylon
+Istanbul (Not Constantinople)|constantinople|istanbul
+Miami|welcome to miami|miami will smith
+Viva Las Vegas|las vegas
+A Foggy Day in London Town|foggy day in london town|foggy day
+I'm Shipping Up to Boston|shipping up to boston
+Africa|toto africa
+Englishman in New York|an englishman in new york|sting englishman in new york
+The Girl from Ipanema|garota de ipanema
+Is This the Way to Amarillo|amarillo
+Party in the U.S.A.|party in the united states|party in usa miley
+Texas Hold 'Em|texas hold em beyonce
+California Gurls|california gurls katy perry|kalifornia gurls
+Born in the U.S.A.|born in usa
+Pompeii|pompay
+Malibu|malaboo
+Waterloo|waterlu
+London Bridge Is Falling Down|london bridge is falling
+New York, New York|new york new york frank sinatra
+I Left My Heart in San Francisco|left my heart in san francisco
+American Pie|miss american pie
+Do You Know the Way to San Jose|san jose|the way to san jose
+O little town of Bethlehem|little town of bethlehem
+
+[drop]
+ce soir la
+il est la
+al di la
+ces gens la
+ella elle la
+al otro lado del rio
+los peces en el rio
+deschide usa crestine
+an englishman in new york
+garota de ipanema

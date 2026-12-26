@@ -23,7 +23,7 @@
   function state(w) { var o = two(); return o[w] || (o[w] = { hp: 100, armour: 0, kit: JSON.parse(JSON.stringify(KIT[w])), at: null }); }
   S.who = function () { return G.player && G.player.who || RP.part('you', {}).who || 'jonah'; };
   // who a new body is for (player.js, create): whoever you were a moment ago, else whoever the save says
-  S.next = function () { var y = RP.part('you', {}); if (!carry && !y.kit) delete RP.save.two; return carry || y.who || 'jonah'; };
+  S.next = function () { var y = RP.part('you', {}); if (!y.kit) { delete RP.save.two; return y.who || 'jonah'; } return carry || y.who || 'jonah'; };   // (no kit: a new game, whoever you were in the one before)
   S.gifts = function (p) { var c = CAN[p.who] || CAN.jonah; p.strong = c.strong; p.nimble = c.nimble; p.quiet = c.quiet; p.hands = c.hands; var L = RP.Use.all.kerb; if (L) L.hold = 1.9 / c.hands; };
 
   // ------------------------------------------------------------------ changing over
@@ -33,6 +33,8 @@
     if (!p.inv.fists) RP.Player.give(p, 'fists', 0); if (!p.inv.coin) RP.Player.give(p, 'coin', 6); if (!p.inv[p.throwId]) p.throwId = 'coin'; p.prevW = 'fists'; RP.Player.equip(p, p.inv[k.cur] ? k.cur : 'fists', true);
   }
   function free(p) { return p.alive && !p.vehicle && p.state === 'move' && p.onGround && !p.swap && !p.takedown; }
+  // what the one you are not has on them, and where they were left: a copy, for a checkpoint (js/missions.js); pockets(o) puts it back
+  S.pockets = function (o) { var w = other(S.who()); if (o) two()[w] = JSON.parse(JSON.stringify(o)); else return JSON.parse(JSON.stringify(state(w))); };
   function round(at) { var p = G.player; return Math.hypot(at.x - p.pos.x, at.z - p.pos.z); }
   // somebody the story has put there to stand for them
   function stand(w) { var a = RP.Talk && RP.Talk.as && RP.Talk.as[w]; return a && a.actor && a.pos && a.alive !== false ? a : null; }
@@ -163,7 +165,7 @@
   function mateFrame(m, dt) {
     var a = m.actor; if (m.car && m.car.g) { a.root.position.copy(m.pos); a.root.position.add(m.car.g.position).sub(m.car.pos); a.root.rotation.set(m.car.rpitch || 0, m.car.ryaw == null ? m.car.yaw : m.car.ryaw, m.car.rroll || 0, 'YXZ'); a.update(dt); return; }
     a.root.position.copy(m.rpos || m.pos); a.root.rotation.set(0, m.ryaw != null ? m.ryaw : m.yaw, 0); var one = m.def.oneHand, f = m.foe && m.model && !(m.atCover && !m.peek); a.setIdle(m.down > 0 ? 'cower' : m.crouch && m.speed < 0.3 ? 'hide' : null); a.setUpper(f ? one ? 'aimPistol' : 'aimIdle' : m.model ? one ? 'holdPistol' : 'holdRifle' : null, 0.2);
-    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: m.foe ? 1 : 0, ready: m.foe ? 1 : 0, stealth: m.crouch || 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0 });
+    a.drive({ speed: m.speed, dir: M.wrap(m.moveYaw - m.yaw), strafe: m.foe ? 1 : 0, ready: m.foe ? 1 : 0, stealth: m.crouch || 0, sprint: m.speed > 5 ? 1 : 0, turnRate: 0, goal: m.want || 0 });
     if (f) { m.foe.actor.chest(_c); a.chest(_d); var up = Math.atan2(_c.y - _d.y, Math.hypot(_c.x - _d.x, _c.z - _d.z)); a.setAim(up, 0); a.weaponAim = 1; a.weaponPitch = up; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; }
     a.update(dt);
   }

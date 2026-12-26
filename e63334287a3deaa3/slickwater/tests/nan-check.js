@@ -1,6 +1,6 @@
 // No body draws a pixel that is not a number: the glow would make a burning white ball of it (a triangle without any width in its picture did that once, at
 // the nape). Every body, near, middle and far, head and shoulders from eight sides and from above:  node tests/play.js tests/nan-check.js   (ONLY=nyf15,nym12)
-await ev(async () => { await __RP__.start('new'); AutoRes.off(); });
+await ev(async () => { await __RP__.start('new'); RP.Sharp.off(); });
 const all = await ev(() => Object.keys(RP.Chars.BODIES).filter(n => RP.Chars.BODIES[n].own && RP.Chars.BODIES[n].ny || RP.Chars.BODIES[n].job)), names = process.env.ONLY ? process.env.ONLY.split(',') : all, bad = [];
 for (let i = 0; i < names.length; i += 6) {
   const r = await ev(async names => {

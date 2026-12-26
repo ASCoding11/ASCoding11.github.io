@@ -1,12 +1,40 @@
-# Grand Burglary: next session starts here (24 December 2026, evening)
+# Grand Burglary: next session starts here (26 December 2026)
 
 For a session that has only this repository. The longer notes are `_docs/games/slickwater-handoff.md` (what is left in the
 city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules). The game lies in
 `e63334287a3deaa3/slickwater/`; paths below start there.
 
-- Branch: `claude/peaceful-cori-5rai6h`, pull request 980. Last commit that changes the game: **77184f58**; the commit that adds this file only adds notes and test tools.
-- Work was stopped on the owner's word to go on in Claude Code. Nothing is half written. What is half done is testing: 83 of 210
-  checks and 2 of 16 missions.
+- Branch: `claude/ecstatic-allen-1pgd6h`, pull request 1191, which goes into `claude/peaceful-cori-5rai6h` (pull request 980), not into `main`.
+- That session had a real browser (Chromium with software drawing, no graphics card). It played the missions, ran the checks below and
+  mended what they showed. Pull request 1191 lists the changes.
+
+- **On a phone, before it is on the site:** Cloudflare puts every push of the branch at `https://claude-ecstatic-allen-1pgd6h.ascoding11-github-io.pages.dev`. Open the admin page at that address (not on
+  ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
+  6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
+
+- `main` was merged in on the night of 25 December. Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
+
+## New since the evening of 25 December
+
+- **Any scene can be skipped** with Space (Skip on a phone): a plain slide with two or three lines, Space again goes on (`js/story/skip.js`; the lines with a `!` in `js/story/lines/*.js`; Settings > Story scenes > Short version
+  shows the slide by itself). `tests/skip-check.js` compares each scene watched and skipped, `SKIP=1 node tests/story-play.js <mission> 0` plays a mission with all of them skipped.
+- **Moves:** joints that snapped are evened out when clips are unpacked (`js/anim.js`), people lean into a start (`st.want` in `js/chars.js`), Mara sprints. `tests/strip.js`, `moves.js` and `acts.js` make film strips. Nobody has seen them move on a real graphics card.
+- **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
+- **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
+- **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
+- **Streets are full when you arrive.** When a game began, after Try again or a job from the list, people and cars were put round the place you came *from*: Times Square at night had 4 people in front of you, now 48 to 66. The new
+  place is the centre before anything starts (`begin` in `js/main.js`), and `Peds.arrive` and `Traffic.arrive` fill it while the picture is dark. `tests/arrive-check.js`. They fill it once more after the job has put you
+  in your place (`arrive` in `js/main.js`): a new game ends its journey 40 m from the car you then sit in.
+- **Try again hung** when the job sent you on at once (Lost Property, the apartment): the first journey said it was done while the second had only begun, so nobody fetched the second place. Only the last journey ends the wait
+  now (`trips` in `Game.go`). `tests/pockets-check.js`.
+- **The cars in the pound, Bastion's yard and back yards are the city's own** (`Lot.car` in `js/sets/kit.js` hands them to `RP.Parked.stand`): the same shapes as at the kerb, and you can take, push and shoot them. The crude
+  ones built in `js/sets/models.js` are gone but for the tow lorry, the boat and the cart. The first thing a new player sees is that pound. The city's trees are kept out of it (`clear` in `js/sets/pound.js`).
+- **Hedges, bushes and trees that belong to a building have leaves.** 2,400 hedges, 650 bushes and 60 trees on about 600 buildings were plain green boxes and lumps. `k.box`, `k.shrub`, `V.slab` and a closed `k.lathe` in a look
+  with `leaf: 1` now plant the streets' own hedge and bushes instead, `k.tree(kind, x, y, z, height)` a real tree, both with the building's close work and gone with it (`K.leaves` and `plant` in `js/city/landmarks.js`).
+  The inside of a clipped hedge shone pale between its leaves, on Park Avenue too: it is bark to the shader now (`js/city/medians.js`). Still lumps: the terraces high up on the Spiral, the court of VIA 57, Liberty Island (all only seen from far off).
+- **The title of a job** goes under the goal's plate and not over the map in low windows (`under` in `js/hud.js`, `tests/title-check.js`). **Guards** have a heavier walk of their own.
+- **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
+- **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
 ## Rules to keep
 
@@ -29,68 +57,105 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - Small: the Cellar's guests clap after a song; City Patrol can take a driver out of a long truck (`atDoor` in `js/police.js`;
   smoke passes with it, but nobody has seen an arrest).
 
-## The 210 checks: 83 ran, 127 did not
+## The 210 checks
 
-Most ran on a396a6af or a5419d84, before the last small commits. "Old version" is 169386ab6, the lead before the merges.
+Run in a real browser since (25 December), all pass unless it says otherwise:
 
-- **63 pass**, with their own faults mended where the merging caused them (Times Square's signs, the cathedral's visitors, the Oculus' door).
-- **13 fail, and fail the same way on the old version**, so the merging did not cause them. Some may be the test set-up without a
-  browser: run them in a real one first. roads-check (bridges shut mid-river, 21 lights that clash, a deck at 0.0), cabs-check
-  (too many cabs in packs on Seventh and Eighth), street-check, rooms-doors, rooms-fronts (city walls in the auction house's
-  front), boards-check, cars-touch, carwash-check, doors, doubles-check, feel-check, friends-check, guns-check.
-- **flinch-check fails but passes on the old version** ("there are people near"): may be chance, run it again first.
-- **No verdict**: corners-check (ran out of memory), cover-check and crowd-stays (over five minutes), cars-nudge (fails, not
-  compared with the old version). cans and blind-check: the tests were corrected and not run again.
-- Outside the 210: smoke, list-check, cars-rows, flat-check, story-check pass; traffic-check passes, also at Houston Street
-  (`node tests/traffic-check.js 2880,3360`).
+- smoke (Low and Medium), list-check, cars-rows (a plain `node` script), story-check, flat-check, roads-check, doors, feel-check, carwash-check,
+  cars-touch, guns-check, thumb-check (sideways and upright), thumb-fights, page-check, far-check, hitch-check, landmarks-solid, rooms-monarch,
+  rooms-seen for diner, bank, jewel, gallery, museum, subway, cathedral, oculus, library and deli.
+- `tests/screens/`: busy, choice, goals, say, sheets, walk, small, place, washing, gauge, work, patrol at 667 x 375 in Spanish; busy, choice, goals, say, sheets and walk also at 640 x 360 and 360 x 640.
+- doors, feel-check and carwash-check failed before because of the tests, not the game (they pressed a button while the player was still falling, or too early). The tests are mended.
+- `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check`: only "there are people near" failed, on Low on a busy machine.
+  `scars-check`: only its time on a busy machine. Run both again on a quiet one.
+- Later the same day also: cars-bridges, harbor-escape, harbor-police, helis, helis-phone, highline-people,
+  hung-check, idlers-check, inside-check, jobs-check, jump-check, kinds-check, landings-check, landmarks-drive,
+  landmarks-hudson, landmarks-local, landmarks-plaza, landmarks-un, landmarks-walks, lanes-check, ledge-check,
+  lots-check, marina-check, move-check, packs-check, pad-check, parks-check, patrol-up-check, people-check,
+  pier42-check, places-check, play-check, railcut-check, railing-check, ramps-check, reach-check, rhythm-check,
+  riders, river-check, roof-check, roofdoor-check, roofs, roofs-check, rooms-auction, rooms-bank, rooms-cellar,
+  rooms-chromediner, rooms-church, rooms-clear, rooms-clock, rooms-clockhotel, rooms-concourse, rooms-corner,
+  rooms-cost, rooms-counter, rooms-daisys, rooms-flat, rooms-gallery, rooms-home, rooms-jewel, rooms-longshelf,
+  rooms-map, rooms-monarch, rooms-nine, rooms-office, rooms-penthouse, rooms-pier, rooms-quiet, rooms-rob,
+  rooms-seaport, rooms-shops, rooms-shut, rooms-sit, rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up,
+  rooms-upstairs, saddle-check, schools-check, shore-check, sights-check, slab-check, slips-check, spots-check, stand,
+  stops, story-cards, stranger-park, street-shot, stuck-check, swim-check, switch-check, terminal-check,
+  terminal-drive, through-check, thumb-check, thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check,
+  units, villages-escape, villages-garden, villages-greens, wayout-check, wedding-check, weigh, window-check,
+  yards-check.
+- And: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, cars-nudge, cans,
+  blind-check, mission-fights, outings-check, plazas-check, police-play, rooftops-check, scars-check, shapes-check, switchyard-check,
+  tables-check, under-check, thrown, resume-check, first-check, hitch-check, nan-check, long-play, peds-play, rooms-check, cars-check,
+  streets-check, shops-check, rooms-sound, sound-check, sound-load, sound-memory, all since then. After the memory and voices work of the last
+  evening: talk-heard (both languages), rooms-left, crowd-room (Low and Medium), villages-solid, through-check, landmarks-solid,
+  inside-check, nan-check, crowd-check, peds-play, smoke, and Last Stop from beginning to end.
 
-Not run yet:
+These still say FAILED. None stops a player, and those marked * fail in the same way on the code from before 25 December:
 
-cars-bridges harbor-escape harbor-police helis-phone helis highline-people hung-check idlers-check inside-check jobs-
-check jump-check kinds-check landings-check landmarks-drive landmarks-hudson landmarks-local landmarks-plaza
-landmarks-un landmarks-walks lanes-check ledge-check lots-check marina-check mission-fights move-check outings-check
-packs-check pad-check panes-check parks-check patrol-up-check people-check pier42-check places-check play-check
-plazas-check police-play railcut-check railing-check ramps-check reach-check rhythm-check riders river-check roof-
-check roofdoor-check roofs-check roofs rooftops-check rooms-auction rooms-bank rooms-cellar rooms-chromediner rooms-
-church rooms-clear rooms-clock rooms-clockhotel rooms-concourse rooms-corner rooms-cost rooms-counter rooms-daisys
-rooms-flat rooms-gallery rooms-home rooms-jewel rooms-longshelf rooms-map rooms-monarch rooms-nine rooms-office rooms-
-penthouse rooms-pier rooms-quiet rooms-rob rooms-seaport rooms-shops rooms-shut rooms-sit rooms-stacks rooms-station
-rooms-subway rooms-tower rooms-up rooms-upstairs saddle-check scars-check schools-check shapes-check shore-check
-sights-check slab-check slips-check spots-check spots-play stand stops story-cards stranger-park street-shot stuck-
-check swim-check switch-check switchyard-check tables-check terminal-check terminal-drive through-check thumb-check
-thumb-fights tight-check traffic-play transit trunks-check trunks under-check units view-check villages-escape
-villages-garden villages-greens walk-check wayout-check wedding-check weigh window-check yards-check
+- walk-check * on Low: it looks at people up to 24 m away, and on Low feet are only held within 16 m. On Medium "feet hold" is just over.
+- view-check *: Fifth Avenue has 9 people in view where it wants 10.
+- crowd-stays *: Midtown keeps a few more people than asked for.
+- street-check *: 14 things don't let you over (mostly a stoop's iron railing, from the side). From each of them you can walk off again.
+- spots-play * on Low: people don't sit as long as the test wants. Passes on High.
+- panes-check: names the three shops that gave way to a hand-made house (grocer12, grocer13, cafe7; a new place: `node tools/rooms/sites.js`).
+
+Run shapes-check and the chess part of friends-check (ONLY=chess) with Q=medium: on Low there is nothing for them to see.
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
-cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
-rooms-sound, sound-check, sound-load, sound-memory, light-*, change-check, first-check, hitch-check, nan-check, long-play,
-peds-play, register, real, cuts.
+cabs-check, story-check, traffic-check. Also outside the 210 and not run: light-*, change-check, register, real, cuts.
 
-## The 16 missions: 2 replayed
+## The 16 missions
 
-- Golden Gull (`golden-gull`): finished, 610 s of the game, no loss. Closing Time (`closing-time`): finished, 209 s.
-- Safe Deposit, The Quiet Room, Shopping List: started, stopped without a result.
-- Not started on this version: the-viewing, lunch-rush, forty-seven, wedding-cake, borrowed-time, slow-tail, keep-it-running,
-  evidence, dust-to-dust, last-stop, three-stories. What earlier versions showed is in `tools/story/STATE.md`; Shopping List ran out
-  of time there in `hide-truck`. Safe Deposit, The Quiet Room and Borrowed Time drive at Houston Street: play them first.
+- All 16 are finished at phone size (844 x 390, touch, Low). golden-gull and closing-time were finished before, the last without a real browser.
+- All 16 are finished at computer size as well (1366 x 620, in Spanish). The pictures of both were looked at twice: nothing is cut off, and each shows what its scene is about.
+- **Talks shown as in a film:** a step with `film: ['odell', 'mara']` in `js/story/m*.js` holds the player and cuts to whoever speaks (`js/story/kit.js`, filming). `tests/films.js` starts each one and says when the speaker is out of the picture or seen from behind. The closing scenes have it, the plans in the diner and in Bryant Park, the police station, the terrace, and the ends of the bounties and two strangers. With `still: true` a step is only shown so while the story holds you (you walk up to three friends, each has a talk). When the talk is over, or the step lets go of you, the picture goes back by itself; `tests/films.js` also checks that you can move again.
+- **Things in the player's hands:** `K.holds(mm, 'bag' or 'cake' or 'case', colour, kilos)`, null when it is given away. Lunch Rush, Wedding Cake and Nell's deliveries use it (`tests/cake.js`).
+- **The garbage truck in Dust to Dust** (`js/story/m10.js`) builds its bags, tins and press itself while the scene lasts (`tests/tins.js`).
+- A few were played in two parts, because drawing without a graphics card takes three to six times as long as playing: `node tests/story-play.js <mission> <step>` begins at a step.
 - The test player says "NO WAY" inside the auction house: that is its way finding among shut doors, not a wall.
-- `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top.
+- `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top. `TOUCH=1 W=844 H=390 PROF=1 REAL=3600` for a phone.
 
 ## Still open, most important to a player first
 
-1. The 14 missions above: one that cannot be finished matters more than anything else here.
-2. The 127 checks, then the 13 old failures: guns, doors, the car wash and touch driving are felt by every player.
-3. Speed: Times Square, Mulberry and Orchard Street at night, Union Square, Washington Square and others are over budget (handoff,
-   "Left", 4). Never measured on a real graphics card or a phone.
-4. The sound has been heard by nobody, and most new things have not been seen at night, in rain or on Low.
+1. Nothing has ever been measured on a real phone. Settings > Screen > How it runs here (`js/report.js`) keeps the numbers while somebody plays: ask an owner to play half an hour, Times Square included, and send a picture of that page. It says as well whether the browser threw the page out.
+2. The six checks above that still say FAILED.
+3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
+   triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).
+   A tile of the city that comes in is dressed in parts, a frame each (`js/city/city.js`); `tests/stutter.js` shows which steps take long on a drive.
+4. The sound has been heard by nobody. Sixteen places were looked at at night and in rain on Low at 844 x 390: all right.
 5. The loop on Houston Street has no painted lines, and park paths by its ramps end at a wall.
 6. Shops: `shops.bin` was not built again after the merges; it needs data that is not in the repository.
-7. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
-8. The Monarch's backstage passage shows blue sky above its wall.
+7. The download before the title is 9.5 MB (it was 13.6; people and cars come behind the title now, `RP.sys.soon`). 3.6 MB of it, zipped, are 262 landmark scripts, most of that lists of numbers written by tools.
+   Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
+   are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
+   After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.
+8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 808 MB, about 245 less than before 25 December. The goal of 700 is not met. What grew for as long as you played is
+   gone: a part of town you leave, a room you leave (2 MB each, `go` in `js/rooms.js`; `tests/rooms-left.js`), the walls of landmarks you passed (`leave` in `js/city/landmarks.js`), cells nothing stands in any more
+   (`js/world.js`) and the voices of all but the last three missions (`T.ready`) give theirs back. Kept small: a room's unpacked file goes once it stands (`letGo`, `spare`), a house's look keeps only what differs from
+   the standard (`L.style`), a shop's colours are one list each (`hex`), pictures drawn once go after they are on the card (`RP.picOnce`), places without a tree are a bit each (`F.NOT`), and the far crowd keeps room for
+   the bodies this device fetches (`C.coming`; `tests/crowd-room.js`). What is left is many small lists: the landmarks' boxes to walk against (25 MB), the scripts themselves (20 MB), the props' picture (28 MB), the
+   people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far skyline's lists (15 MB; `runs` in `js/city/facade.js` reads them again whenever the camera moves). If the browser throws the page
+   out all the same, the title says so and Continue goes on from the job's last checkpoint (`RP.Report.out`, `R.resume`; `tests/resume-check.js`, `tests/screens/thrown.js`).
+9. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
+10. Lost Property (`js/story/lost.js`) has no voices, in neither language: 70 lines that can only be read. `tools/story/voice.py` makes them with an outside voice model; whether the game keeps such voices is the
+   owner's question under "Rules to keep". `tests/talk-heard.js` checks every other line and that each is really fetched.
 
 ## Testing
 
-With a real browser: `tests/play.js` and `tests/story-play.js` use Playwright, as their first lines say. That is the better way.
+With a real browser: `tests/play.js` and `tests/story-play.js` use Playwright, as their first lines say. That is the better way. When a start is NEVER READY, `play.js` prints what was still loading
+(`RP.sys.waiting()`).
+
+Sizes to look at for a phone held sideways: 844 x 390, and with the browser's bars on 844 x 340, 667 x 325 and 640 x 300 (the lowest there is). `tests/screens/busy.js`, `choice.js`, `menus.js` and
+`goals.js` with `TOUCH=1 LANG=es` find what lies on something else or leaves the screen. Under 322 px high Sneak and the swap in a car have places of their own (`game.css`), and under 345 px the
+buttons nobody needs in a talk step aside for the answers.
+
+A phone with a notch: `NOTCH=50,50,21,0` (left, right, bottom, top) with W=812 H=325 (the tightest), `NOTCH=59,59,21,0` with W=852 H=343, upright `NOTCH=0,0,34,59` with W=393 H=852. The size rules in
+`game.css` count the whole screen, so `spared()` in `js/main.js` moves every one of them by what the notch and the home bar take, and keeps those four numbers in `RP.notch` (the arrow to the goal keeps
+off them, `js/hud.js`). Write a rule as if there were no notch, and put `env(safe-area-inset-...)` into places and heights as before. `tests/screens/notch.js` checks both.
+
+Fingers: nearly every test presses with `click()`, which goes through whatever lies on top. That hid two dead things on every touch screen until 25 December 2026: the phone in the game (it opened and nothing on it
+answered) and the radio's button, both under `#touch`, the full-screen layer for the thumbs. So anything new that has to be tapped in play must lie above `#touch` (z-index 12) or be looked for in `js/input.js` (as the radio is:
+a drag from it steers, a tap changes the station). `tests/screens/reach.js` and `menus.js` look for any visible button that something lies over (`REACH()` in `reach-in.js`) or that is under 36 px for a finger (`SMALL()`); `screens/tel.js` and `screens/radio.js` use real fingers.
 
 Without one, as it was done here: `tools/lead/nobrowser/run.sh` (read its top). `playwright/` there is a stand-in that loads the
 page in Node with jsdom, a canvas package and headless `gl`, so tests run the real game code without drawing; `GL=1` draws the 3D

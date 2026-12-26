@@ -41,33 +41,56 @@
   function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z) && (!RP.Rooms || RP.Rooms.settled(x, z)); }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   // first: from the title into the city, which takes a while: the picture is there at once. Otherwise only if it lasts
-  function dark(on, first) { var f = $('fade'); f.classList.toggle('on', on); if (on) { f.classList.toggle('slow', !!first); tellHow(0, 0); } clearTimeout(dark.t); if (on && !first) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
+  function dark(on, first) { var f = $('fade'); f.classList.toggle('on', on); if (on) { base = 0; f.classList.toggle('slow', !!first); tellHow(0, 0); } clearTimeout(dark.t); if (on && !first) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
   // what we are waiting for: the blocks round there (counted), then the famous houses' close pieces, then the people of the job, and once, on the way in from the title, the card gets everything ready it will draw (R.warm)
-  var said = '';
+  var said = '', base = 0;
   function tellHow(what, share, a, b) {
-    var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : share * 0.3;
+    var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 5 ? 'People and cars' : what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : what === 5 ? base = 0.02 + share * 0.13 : base + share * (0.3 - base);
     if (s !== said) $('fadeSay').textContent = said = s; $('fadeBar').style.transform = 'scaleX(' + k.toFixed(3) + ')';
   }
-  function count(t1, n) { if (t1) return tellHow(2); var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
+  function count(t1, n) { if (t1) return tellHow(2); if (halted && navigator.onLine === false) { $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); return; } var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
   function wait(x, z, tell) {
-    var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
-      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
-      // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes)
-      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) || t - t0 > 40000) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
+    var was = performance.now(), on = 0, n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
+      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); on += Math.min(250, t - was); was = t; if (++n > 3 && !t1 && here(x, z)) t1 = t;   // (on: how long it has waited with the page in front. While you are in another app nothing comes in)
+      // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes; and what the first picture is drawn with is built)
+      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || on > 40000 && !(halted && short() && (on < 90000 || navigator.onLine === false))) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
+  // in play a street can still be on its way: a weak signal, a slow phone, a fast car. Without this you drove on over water and through the houses. The game stands still until it is
+  // there: 0.3 s in the picture, after that behind the dark. A file that has not come in ninety seconds with a connection is not there: on without it. (tests that step the game by hand ask for it: RP.waits)
+  // Whoever goes to another app in the middle of it has their place kept, and comes back to the pause screen, not to a car at full speed (gone)
+  var gapT = 0, halted = false, gone = false, never = {};
+  function lacks(x, z) { return RP.City.listed(x, z) && !RP.City.at(x, z) && !never[RP.City.key(x, z)]; }
+  function short() { return lacks(focus.x, focus.z) || lacks(focus.x + focus.vx * 0.7, focus.z + focus.vz * 0.7); }
+  function gap(dt) {
+    if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (focus.y < -4 || !short()) { gapT = 0; return false; }
+    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; var h = halted = {}; gone = false; G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { if (halted !== h) return;   /* (sent somewhere else meanwhile) */ [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); halted = G.loading = false; acc = 0; sound(); dark(false); if (gone) pause(true); gone = false; }); return true;
+  }
+  // the street is full when the picture comes back: people and cars are put there in the dark, as the camera will see it (when a game starts its ground isn't there yet)
+  function arrive(p) {
+    [p, p.vehicle].forEach(function (e) { if (e && e.rpos) e.rpos.copy(e.pos); }); RP.Cam.update(1 / 60, p);
+    ['Traffic', 'Peds'].forEach(function (k) { if (RP[k] && RP[k].arrive) try { RP[k].arrive(); } catch (e) { console.error(e); } });   // (an empty street is better than a dark picture for good)
+  }
+  var trips = 0;
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
-    G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
+    var mine = ++trips; if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
+      if (S.here() === 1) return; look(x, y, z); (function on() { if (S.here() === 1) return; if (S.stuck() || navigator.onLine === false) $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); else tellHow(5, S.here()); setTimeout(on, 200); })(); return S.all();   // (people and cars: they come behind the title, and somebody was quick)
+    }).then(function () {
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
     }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
       p = G.player; y = W.ground(x, z, (at.y == null ? 0 : at.y) + 1.6).y; if (o.car && v && !o.fresh) { v.pos.set(x, y, z); v.yaw = yaw; v.v = 0; if (v.vel && v.vel.set) v.vel.set(0, 0, 0); v.ppos = null; } else if (p && p.vehicle) RP.Vehicles.exit(p);
       if (p) { RP.Player.loose(p); p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
-      W.navStale = true; if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
+      W.navStale = false; W.buildNav(x, z, y);   // (all at once, while it is dark: a bit a frame it stays that of the place before for a second or two, and nobody here finds their way)
+      if (p) arrive(p);
+      if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
     }).then(function () {
-      p = G.player; G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
+      p = G.player; G.over = false;
+      if (o.then) o.then(p); if (mine !== trips) return p;   // (a job that goes on somewhere else at once: that journey ends the wait. This one used to, and then the city never fetched the second place: hung after Try again)
+      if (p && o.then) { var q = p.pos, moved = Math.hypot(q.x - x, q.z - z) > 8; look(q.x, q.y, q.z); if (moved || o.warm) arrive(p); }   // (the job has put you somewhere else: the first one begins in a car 40 m from here, and round here there are no sidewalks)
+      G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
     });
   };
 
@@ -80,17 +103,22 @@
     var y = you(), old = G.player, who = old ? old.who : y.who; clearWorld(); G.scale = 1; G.hitstop = 0; G.over = false; RP.HUD.reset(); RP.In.reset();
     var p = RP.Player.create({ x: at.x, y: at.y || 0, z: at.z, yaw: at.yaw || 0 }, y.kit ? {} : FIRST); if (!p.who) p.who = who; if (!('car' in p)) Object.defineProperty(p, 'car', { get: function () { return p.vehicle || null; } });
     if (y.kit) { for (var id in y.kit.inv) { var k = y.kit.inv[id]; RP.Player.give(p, id, 0); if (p.inv[id]) { p.inv[id].mag = +k[0] || 0; p.inv[id].reserve = +k[1] || 0; if (k[2]) p.inv[id].mods = k[2]; } } if (p.inv[y.kit.cur]) RP.Player.equip(p, y.kit.cur, true); }
-    p.armour = M.clamp(+y.armour || 0, 0, TU.maxArmour); RP.Cam.reset(p); G.running = true; G.paused = false; S.run('start', how); return p;
+    p.armour = M.clamp(+y.armour || 0, 0, TU.maxArmour); RP.Cam.reset(p); look(at.x, at.y || 0, at.z);   // (before anything starts: people and cars were put round the place you came from, and the new street stayed empty)
+    G.running = true; G.paused = false; S.run('start', how); return p;
   }
+  Game.told = function () { try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} if (RP.Report) RP.Report.told = true; };   // you play again: the title needn't say any more why the page went away
   Game.play = function (how) {
     RP.Audio.init(); var y = you(), first = RP.missions.order[0], go; if (how === 'new') { if (saved()) RP.save.cash = 0; ['x', 'z'].forEach(function (k) { y[k] = null; }); y.kit = null; y.hp = 100; y.armour = 0; y.who = 'jonah'; RP.save.story = null; RP.part('story', { done: {}, cur: null }); y.h = 12.5; }
     if (y.x != null && shut(y.x, y.z)) { var g = RP.PLACES.garage, gd = g.door; y.x = gd ? gd[0] : g.x; y.z = gd ? gd[1] : g.z; y.y = null; y.yaw = gd ? gd[2] : 0; }
     var at = y.x == null ? RP.PLACES[first && RP.missions.list[first].at] || RP.PLACES.garage : { x: y.x, y: y.y, z: y.z, yaw: y.yaw }, cur = (RP.save.story || {}).cur; if (cur && !RP.missions.list[cur.id]) cur = null; go = cur || y.x == null && first && { id: first, step: 0 };
+    var back = how !== 'new' && RP.Run.saved(); if (back) { at = back.cp; if (isFinite(back.cp.h)) y.h = back.cp.h; }   // (in the middle of a job: from its last checkpoint, as after 'Try again')
     RP.Clock.set(y.h); showScreen(null); $('hud').hidden = false; G.running = true; G.paused = false; if (!RP.test) lockPointer(); RP.Run.fresh();
-    try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, first: true, warm: !warmed, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
+    Game.told(); return Game.go(at, { fresh: true, first: true, warm: !warmed, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); sound(); if (back) RP.Run.resume(back); else if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
   // the people the game will open with (nothing else took as long after New game), fetched while you read the title
+  // the card's programs are built while somebody reads the title (what is left of them is built in the dark after New game: 'Light and color')
+  function brew() { if (G.running || warmed) return; var more = document.hidden || R.brew(); setTimeout(brew, more ? 120 : 1000); }
   function early() { var cur = (RP.save.story || {}).cur, first = RP.missions.order[0], id = cur && RP.missions.list[cur.id] ? cur.id : first; if (id && RP.Run && RP.Run.cast) RP.Run.cast(id); }
   Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
     // (the dial stays dark until Broadway is in: it showed the street you left, then houses coming in one by one)
@@ -121,16 +149,26 @@
   // one size rule for the HUD and the weapon wheel: drawn for a 900 px tall window, larger on taller ones
   function uiScale() { RP.uiScale = RP.touch ? 1 : M.clamp(window.innerHeight / 900, 1, 1.6); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); }
   uiScale(); window.addEventListener('resize', uiScale);
+  // The size rules of game.css (@media with max-height and the like) count the whole screen, but a notch and the home bar take their part: an iPhone 812 px wide on its side has 712 left.
+  // So the rules move by what is taken, and again when that changes (the phone is turned). Nothing happens where nothing is taken
+  var spy = null, taken = '0 0', sizes = null;
+  function spared() {
+    if (!spy) { spy = document.createElement('i'); spy.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(spy); }
+    var c = getComputedStyle(spy), n = function (a) { return parseFloat(c['padding' + a]) || 0; }, N = RP.notch = { l: n('Left'), r: n('Right'), t: n('Top'), b: n('Bottom') }, x = Math.round(N.l + N.r), y = Math.round(N.t + N.b); if (x + ' ' + y === taken) return; taken = x + ' ' + y;
+    if (!sizes) { sizes = []; [].forEach.call(document.styleSheets, function (f) { if (/game\.css/.test(f.href || '')) try { [].forEach.call(f.cssRules, function (r) { if (r.media && /(width|height):/.test(r.media.mediaText.replace(/\s/g, ''))) sizes.push([r, r.media.mediaText]); }); } catch (e) {} }); }
+    sizes.forEach(function (q) { q[0].media.mediaText = q[1].replace(/((?:min|max)-(width|height)\s*:\s*)([\d.]+)px/g, function (_, k, d, v) { return k + (+v + (d === 'width' ? x : y)) + 'px'; }); });
+  }
+  spared(); window.addEventListener('resize', function () { spared(); setTimeout(spared, 150); setTimeout(spared, 500); });
   function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { var q = $('view').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
-  function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
-  document.addEventListener('visibilitychange', function () { sound(); if (document.hidden && G.running && !G.paused && !G.loading && !RP.test) pause(true); });
+  function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused || !!halted); }
+  document.addEventListener('visibilitychange', function () { sound(); if (!document.hidden || !G.running || G.paused || RP.test && !RP.waits) return; if (halted) { gone = true; Game.keep(); } else if (!G.loading && !RP.test) pause(true); });
   function pause(on) {
     if (!G.running || G.over || G.loading) return; G.paused = on; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); if (on) { RP.Menu.pauseText(); Game.keep(); } showScreen(on ? 'pause' : null); if (on) unlockPointer(); else lockPointer();
   }
   Game.pause = pause; Game.leave = leave; Game.sound = sound; Game.lock = function () { if (!RP.test) lockPointer(); }; Game.unlock = unlockPointer;
   RP.on('wantPause', function () { pause(true); });
-  function saved() { return you().x != null; }
+  function saved() { return you().x != null || !!RP.Run.saved(); }
   Game.saved = saved; Game.hour = function () { return you().h; };
   // ------------------------------------------------------------------ the title: a slow look up Broadway
   var VIEW = { x: 2, y: 17, z: 78, tx: -14, ty: 27, tz: -150 }, menuT = 0;
@@ -142,8 +180,10 @@
 
   // ------------------------------------------------------------------ the loop
   var acc = 0, last = 0, STEP = TU.step;
-  function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
+  function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; RP.Sharp.frame(now, G.running && !!G.player && !G.paused && !G.loading); tick(dt); }
   var unseen = 0;
+  // (behind the dark: are programs for this picture still being built? For 20 s at most; then it is drawn all the same)
+  var aheadT = 0; function ahead() { var n = R.ahead(null), t = performance.now(); if (!n) { aheadT = 0; return false; } aheadT = aheadT || t; return t - aheadT < 20000; }
   function tick(dt) {
     var p, on, sdt = 0; RP.In.update(dt); RP.In.edges(); RP.Menu.pad(dt); p = G.player; on = G.running && !!p;
     if (on && !G.loading) {
@@ -153,14 +193,14 @@
     if (on && !G.paused && !G.loading) {
       // V: first person on and off (taken here, once per press: by the time the camera updates, this frame's presses have gone to the simulation)
       if (RP.In.take('camera')) if (p && p.vehicle) RP.Cam.next(); else { RP.Cam.fp = !RP.Cam.fp; RP.settings.firstPerson = RP.Cam.fp; }
-      RP.HUD.stepWheel(p); sdt = dt * G.scale; if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
-      acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); acc -= STEP; n++; } if (n >= 6) acc = 0; if (n > 0) RP.In.clearEdges(); blend(acc / STEP);
+      RP.HUD.stepWheel(p); sdt = gap(dt) || G.still ? 0 : dt * G.scale;   /* (still: js/story/skip.js) */ if (G.hitstop > 0) { G.hitstop -= dt; sdt *= 0.05; }
+      acc += sdt; var n = 0; while (acc >= STEP && n < 6) { keepPrev(); simStep(STEP); RP.In.clearEdges(); acc -= STEP; n++; } if (n >= 6) acc = 0; blend(acc / STEP);   // (a press is for one step: on a phone at 30 pictures a second there are two in each, and one press got you into a car and out again)
       p = G.player; if (p && !G.loading) { var at = p.rpos || p.pos, v = p.vehicle; focus.x = at.x; focus.y = at.y; focus.z = at.z; focus.vx = v ? Math.sin(v.yaw) * (v.v || 0) : p.vel.x; focus.vz = v ? Math.cos(v.yaw) * (v.v || 0) : p.vel.z; RP.Cam.update(dt, p); }
       if ((keepT += dt) > 25 && !RP.Run.cur && p && p.alive && p.onGround && !p.vehicle && RP.Alert.level === 0 && !(RP.Police && RP.Police.level)) { keepT = 0; Game.keep(); }
     } else { RP.In.clearEdges(); if (!on) menuCamera(dt); }
     S.run('frame', dt, sdt, on);
     var c = R.camera.position; if (RP.Sky.dome) { RP.Sky.dome.position.copy(c); if (RP.Sky.dome.scale.x < 50) RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); }
-    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets)
+    R.followSun(on && p ? p.pos : c); if (G.loading ? ++unseen % 6 !== 3 : unseen = 0) return; if (!RP._noDraw && !(G.loading && ahead())) R.draw(dt); perf(dt);   // (behind the loading screen or the dark: one picture in six, so that the time goes into the streets, and only when its programs are built)
   }
   // The simulation moves in fixed 60 Hz steps but pictures come when the screen asks for them, so drawing the newest step's positions
   // makes motion stutter. Instead each picture draws everybody part-way between the last two steps: keepPrev remembers where they were
@@ -188,11 +228,16 @@
   }
   RP.blend = blend;
   function simStep(dt) { G.time += dt; runLater(); RP.HUD.interact = null; if (G.player) S.run('step', dt); }
-  // the numbers the tests and ?fps read
-  var pf = { n: 0, t: 0, worst: 0 };
+  // the numbers the tests and ?fps read; Settings > Screen > Show frame rate: a short line of them in the corner (pictures a second by the clock, the slowest, how many dots are drawn)
+  var pf = { n: 0, t: 0, worst: 0 }, fr = { n: 0, from: 0, last: 0, worst: 0 }, LONG = /[?&]fps\b/.test(location.search);
+  function rate() {
+    var e = $('fps'), now = performance.now(), d = now - fr.last; fr.last = now; if (LONG || e.hidden === !!RP.settings.fps) { if (LONG) return; e.hidden = !RP.settings.fps; e.className = 'short'; e.textContent = ''; fr.from = 0; } if (e.hidden) return;
+    if (!fr.from || d > 2000) { fr.from = now; fr.n = fr.worst = 0; return; } fr.n++; fr.worst = Math.max(fr.worst, d); if (now - fr.from < 1000) return;
+    var c = R.renderer.domElement; e.textContent = Math.round(fr.n * 1000 / (now - fr.from)) + ' fps \u00b7 ' + Math.round(fr.worst) + ' ms \u00b7 ' + c.width + '\u00d7' + c.height + ' ' + R.qname; fr.from = now; fr.n = fr.worst = 0;
+  }
   function perf(dt) {
-    pf.n++; pf.t += dt; pf.worst = Math.max(pf.worst, dt);
-    if (pf.t > 1) { RP.perf = { fps: pf.n / pf.t, worst: pf.worst * 1000, calls: R.stats.calls, tris: R.stats.tris }; if (!$('fps').hidden) $('fps').textContent = Math.round(RP.perf.fps) + ' fps · ' + R.stats.calls + ' calls · ' + Math.round(R.stats.tris / 1000) + 'k tris · ' + S.cost(true); pf = { n: 0, t: 0, worst: 0 }; }
+    rate(); pf.n++; pf.t += dt; pf.worst = Math.max(pf.worst, dt);
+    if (pf.t > 1) { RP.perf = { fps: pf.n / pf.t, worst: pf.worst * 1000, calls: R.stats.calls, tris: R.stats.tris }; if (LONG) $('fps').textContent = Math.round(RP.perf.fps) + ' fps · ' + R.stats.calls + ' calls · ' + Math.round(R.stats.tris / 1000) + 'k tris · ' + S.cost(true); pf = { n: 0, t: 0, worst: 0 }; }
   }
 
   // ------------------------------------------------------------------ the files that came from Agent 00X, as systems, until their parts take them over
@@ -201,7 +246,8 @@
     var P = function () { return G.player; }, hit = false;
     RP.on('enter', function (v) { v.used = true; });   // (yours now: nobody tidies it away)
     add('player', { order: 20, step: function (dt) { RP.Player.step(P(), dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.Player.frame(P(), sdt); } });
-    add('people', { order: 21, load: function () { return RP.Chars.load(); }, init: function () { RP.Chars.loadLate().then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
+    S.soon('people', function () { return RP.Chars.load(); }, true);
+    add('people', { order: 21, init: function () { S.all().then(RP.Chars.loadLate).then(function () { window.__late = true; }); }, step: function (dt) { RP.AI.step(dt); RP.AI.stepCivs(dt); }, frame: function (dt, sdt, on) { if (on && sdt) RP.AI.frame(sdt); }, clear: function () { RP.Rag.list = []; } });
     add('cars', { order: 30, init: function () { if (RP.Cars.finish) RP.Cars.finish(); }, clear: function () { RP.Vehicles.clear(); }, step: function (dt) { RP.Vehicles.update(dt); },
       frame: function (dt) { var t = G.time + (G.running ? 0 : performance.now() / 1000); if (RP.Cars.stream) RP.Cars.stream(R.camera.position, t); } });
     add('fights', { order: 60, init: function () { RP.FX.init(); }, start: function () { RP.Alert.reset(true); }, clear: function () { RP.Items.clear(); RP.Combat.projs.forEach(function (q) { R.scene.remove(q.m); }); RP.Combat.projs = []; RP.Combat.noises = []; RP.FX.smokes = []; },
@@ -209,7 +255,7 @@
     // E: what lies there first, then what can be done here (RP.Use); getting into a car is F, the player's own
     RP.on('interact', function () { hit = true; });
     add('use', { order: 75, step: function (dt) {
-      var p = P(), h = hit || !!(p.vehicle && RP.In.pressed('interact')); hit = false; if (!p.alive || p.locked) return; if (RP.Items.near) { if (h) RP.Items.interact(p); return; }
+      var p = P(), h = hit || !!(p.vehicle && RP.In.pressed('interact')); hit = false; if (!p.alive || p.locked) return; if (RP.Items.near) { RP.Use.best = null; RP.Use.held = 0; if (h) RP.Items.interact(p); return; }
       RP.Use.step(p, dt, RP.In.down('interact'), h); if (RP.Use.best) RP.HUD.interact = RP.t(RP.Use.best.label);
     } });
     add('hud', { order: 90, init: function () { RP.HUD.init(); purse(); }, frame: function (dt, sdt, on) { if (!on) RP.HUD.warmIcons(); else if (sdt) RP.HUD.update(dt, P()); } });
@@ -229,6 +275,7 @@
   // (the screen while it loads is the Back Room's own, ../loadscreen.js: the download fills its first part by itself)
   Game.boot = function () {
     var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
+    if (typeof DecompressionStream !== 'function') { L.fail('This browser is too old for the game. Update it (an iPhone needs iOS 16.4 or newer), then try again.'); return; }   // (every tile, room and car comes packed)
     try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
     // the graphics card gives up (no room left, its driver starts anew): what was on it is gone, and the page keeps no copies. Save (pagehide, below) and start again, one quality
     // lower if that happened a moment ago as well
@@ -239,7 +286,7 @@
       if (now - was > 180000) { why('stop'); return location.reload(); } if (low) { why('low'); return R.setQuality(low); }
       G.running = false; G.paused = true; sound(); canvas.style.visibility = 'hidden'; showScreen('lost'); $('lostOk').onclick = function () { why('stop'); location.reload(); }; unlockPointer();
     });
-    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
+    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (LONG) $('fps').hidden = false; G.focus = null;
     S.load(null, !!RP.test).then(function () {
       RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
@@ -247,11 +294,12 @@
     }).then(function () {
       return wait(focus.x, focus.z, function () { L.part(0.9 * RP.City.share()); });   // (the last tenth: the famous houses' fronts, and the first picture)
     }).then(function () {
-      setTimeout(early, 200); G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
-    }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
+      setTimeout(early, 200); G.loading = false; RP.readyMs = performance.now(); RP.buildMs = RP.readyMs - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); S.all().then(brew); return up; } if ($('ls')) $('ls').style.display = 'none';
+    }).then(function () { window.__ready = true; try { sessionStorage.removeItem('slickwater:again'); } catch (e) {} }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
-  window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
+  ['pointerdown', 'touchend'].forEach(function (n) { window.addEventListener(n, function () { RP.Audio.init(); }, true); });   // (Safari counts the finger coming up as the tap)
+  window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
   window.addEventListener('pagehide', function () { if (G.running && !RP.Run.cur) Game.keep(); });
 
   // ------------------------------------------------------------------ the test hook

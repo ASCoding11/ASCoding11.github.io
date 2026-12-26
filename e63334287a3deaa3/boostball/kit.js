@@ -914,7 +914,7 @@ function wheelGeo(){
   if(wg)return wg;
   const sp=(n,w,l,t)=>G.joinGeoms(Array.from({length:n},(_,k)=>{const g=new THREE.BoxGeometry(w,l,t);g.translate(0,l/2,0);return[g,new THREE.Matrix4().makeRotationX(k*TAU/n)]}));
   const disc=new THREE.CylinderGeometry(.3,.3,.29,22);disc.rotateZ(Math.PI/2);
-  wg={five:sp(5,.31,.33,.075),cross:sp(4,.31,.34,.15),disc};
+  wg={five:sp(5,.29,.255,.075),cross:sp(4,.29,.255,.12),disc}; // spokes end at the rim (.26), inside the tyre (.36)
   for(const k in wg)G.SHARED_G.add(wg[k]);
   return wg;
 }
@@ -1138,14 +1138,14 @@ const TRAILS=[null,
 ];
 const _f=new V3(),_r=new V3(),_u=new V3();
 // emits what a trail owes for dt seconds from a nozzle at the back of a car at p, facing q, moving at v
-function trailEmit(spr,R,st,no,p,q,v,dt,low,wind){
+function trailEmit(spr,R,st,no,p,q,v,dt,low,wind,jet){
   const d=TRAILS[no];if(!d)return false;
   _f.set(0,0,1).applyQuaternion(q);_r.set(1,0,0).applyQuaternion(q);_u.set(0,1,0).applyQuaternion(q);
   st.acc+=d.rate*(low?.6:1)*dt;let n=Math.floor(st.acc);st.acc-=n;if(n>8)n=8;
-  const big=low?1.3:1,off=1.5+(d.off||0);
+  const big=low?1.3:1,off=.15-jet[1]+(d.off||0);
   for(let i=0;i<n;i++){
-    const back=(i+Math.random())/n*dt,s=d.spread;let k=Math.floor(Math.random()*d.cells.length),side=rand(-d.w,d.w),lift=rand(-.05,.15);
-    if(d.helix){const h=i&1,a=performance.now()*.014+h*Math.PI-back*14;k=h;side=Math.cos(a)*d.helix;lift=.12+Math.sin(a)*d.helix}   // two strands twisting round each other
+    const back=(i+Math.random())/n*dt,s=d.spread;let k=Math.floor(Math.random()*d.cells.length),side=rand(-d.w,d.w),lift=jet[0]+rand(-.05,.15);
+    if(d.helix){const h=i&1,a=performance.now()*.014+h*Math.PI-back*14;k=h;side=Math.cos(a)*d.helix;lift=jet[0]+.12+Math.sin(a)*d.helix}   // two strands twisting round each other
     const cell=d.cells[k],hex=d.cols[d.cols.length===d.cells.length?k:Math.floor(Math.random()*d.cols.length)];
     const x=p.x-_f.x*off+_r.x*side+_u.x*lift-v.x*back,y=p.y-_f.y*off+_r.y*side+_u.y*lift-v.y*back,z=p.z-_f.z*off+_r.z*side+_u.z*lift-v.z*back;
     spr.emit(R,x,Math.max(.12,y),z,-_f.x*d.back+v.x*d.inh+rand(-s,s)+_u.x*d.up+wind*-_f.x,-_f.y*d.back+v.y*d.inh+rand(-s,s)*.6+_u.y*d.up,-_f.z*d.back+v.z*d.inh+rand(-s,s)+_u.z*d.up+wind*-_f.z,
@@ -1163,7 +1163,7 @@ function trail(c,dt){
   let s=c.kitSlot;
   if(!s||s.car!==c){s=slots.find(x=>!x.car||!x.car.mesh||x.car.kitSlot!==x)||slots.reduce((a,b)=>a.t<b.t?a:b);s.car=c;s.acc=0;c.kitSlot=s}
   s.t=frameNo;
-  return trailEmit(sprites(),s.R,s,no,c.pos,c.q,c.vel,dt,G.low(),0);
+  return trailEmit(sprites(),s.R,s,no,c.pos,c.q,c.vel,dt,G.low(),0,c.mesh.jet);
 }
 // =====================================================================
 //  Goal explosions
@@ -2330,7 +2330,7 @@ function garageFrame(Gr,dt){
   // a boost trail: the car stops turning, tail to the right, and boosts on the spot
   const on=tab===1&&TRAILS[cur[1]];
   car.position.x=on?-1.7:0;
-  if(on){car.rotation.y=-1.92;car.updateMatrixWorld();trailEmit(pv.spr,pv.R,pv.st,cur[1],car.position,car.quaternion,_z,dt,G.low(),7)}
+  if(on){car.rotation.y=-1.92;car.updateMatrixWorld();trailEmit(pv.spr,pv.R,pv.st,cur[1],car.position,car.quaternion,_z,dt,G.low(),7,Gr.model.jet)}
   pv.spr.update(dt);
   return false;
 }

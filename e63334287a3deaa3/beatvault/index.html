@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Geometry Run's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in level names typed or pasted in (see README) -->
@@ -162,12 +163,19 @@ body.touch #pauseBtn{width:58px;height:58px}
 #edSide{position:absolute;right:8px;top:62px;display:flex;flex-direction:column;gap:6px}
 #edSide button{width:44px;height:44px;border:0;border-radius:4px;background:rgba(12,10,23,.9);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:900;font-size:18px}
 
+/* upright phones: the top buttons take four or five rows, so the view buttons sit in a row above the pieces instead of on them */
+@media (max-width:560px){body.touch #edSide{top:auto;bottom:calc(72px + env(safe-area-inset-bottom));flex-direction:row}body.touch #edMsg{top:auto;bottom:calc(126px + env(safe-area-inset-bottom))}}
+/* phones held sideways: a smaller logo, so the first levels and their Play buttons are on the first screen */
+@media (max-height:440px){body.touch #menu{gap:8px}body.touch .logo{width:min(250px,42vw);margin-top:0}body.touch .tag{display:none}}
+@media (max-height:330px){body.touch #edSide{gap:3px}body.touch #edSide button{height:38px}}   /* all four above the pieces */
+
 .kbonly{}
 body.touch .kbonly{display:none!important}
 .touchonly{display:none!important}
 body.touch .touchonly:not([hidden]){display:revert!important}
 body.touch #cpBtns:not([hidden]){display:flex!important}
 body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
+@media (pointer:coarse){#codeTxt{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="beatvault" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="beatvault" data-name="Geometry Run" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
@@ -205,7 +213,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
       <button class="btn alt kbonly" type="button" id="keysBtn">Controls</button>
       <div data-lang-toggle></div>
     </div>
-    <p class="note kbonly" style="color:var(--ink-2);text-align:center;margin:0">Press <kbd data-kb="act" data-kb-short>Space</kbd> or click to jump · <kbd data-kb="pause" data-kb-short>Esc</kbd> pause · <kbd data-kb="restart" data-kb-short>R</kbd> restart</p>
+    <p class="note kbonly" style="color:var(--ink-2);text-align:center;margin:0">Press <kbd data-kb="act" data-pad-name="a" data-kb-short>Space</kbd> or click to jump · <kbd data-kb="pause" data-pad-name="menu" data-kb-short>Esc</kbd> pause · <kbd data-kb="restart" data-pad-name="y" data-kb-short>R</kbd> restart</p>
     <p class="note touchonly" style="color:var(--ink-2);text-align:center;margin:0">Tap anywhere to jump. Hold to keep going.</p>
   </div>
 
@@ -213,6 +221,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
     <div class="card" style="min-width:min(340px,100%)">
       <h2>Paused</h2>
       <p class="note" id="pauseInfo" data-noi18n></p>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:10px"><button class="btn big" type="button" id="resume">Resume</button></div>
       <div class="row" style="margin-top:10px"><button class="btn alt" type="button" id="restartBtn">Restart</button><button class="btn alt" type="button" id="pracBtn">Practice: off</button></div>
       <div class="setting"><span>Music</span><input type="range" min="0" max="100" id="pMv" aria-label="Music volume"></div>
@@ -261,7 +270,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
     <div class="card" style="width:min(560px,100%)">
       <h2 id="codeTitle">Level code</h2>
       <p class="note" id="codeNote"></p>
-      <textarea class="code" id="codeTxt" spellcheck="false" aria-label="Level code" data-noi18n></textarea>
+      <textarea class="code" id="codeTxt" spellcheck="false" aria-labelledby="codeTitle" data-noi18n></textarea>
       <p class="note" id="codeErr" style="color:#ff9a8a" hidden></p>
       <div class="row" style="margin-top:10px"><button class="btn" type="button" id="codeOk">Copy</button><button class="btn alt" type="button" id="codeClose">Close</button></div>
     </div>
@@ -286,6 +295,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Everything that decides what happens in a run lives here, with no DOM, canvas or audio in it, so a test can run it
@@ -631,6 +641,8 @@ var BV = (function () {
     for (bi = b0; bi <= b1; bi++) { list = L.bS[bi]; for (j = 0; j < list.length; j++) { s = list[j];
       if (S.x + hs > s.x0 && S.x - hs < s.x1 && S.y + hs > s.y0 && S.y - hs < s.y1) {
         var pt = s.y1 - (S.y - hs), pb = (S.y + hs) - s.y0;
+        if (s.floor && pt > 0.25) continue;   // already down in a hole: its far side is a wall, not a step
+        if (px + hs <= s.x0 && Math.min(pt, pb) > Math.max(0.25, hs)) { die(S, 'wall'); return; }   // met from the side, deeper than half the square: a wall, not a step
         if (pt < pb) { S.y = s.y1 + hs; if (S.vy < 0) S.vy = 0; if (gs > 0) S.grounded = true; }
         else { S.y = s.y0 - hs; if (S.vy > 0) S.vy = 0; if (gs < 0) S.grounded = true; }
       } } }
@@ -713,14 +725,23 @@ var BV = (function () {
     var body = JSON.stringify({ v: 1, name: String(d.name || 'Untitled').slice(0, 40), track: d.track, start: d.start, o: d.o, by: String(d.by || '').slice(0, 24), vf: d.vf || 0 });
     return 'BV1-' + b64e(body) + '-' + hash(body);
   }
+  // Sizes a pasted level may use, far past anything the editor or the built-in levels do (longest level under 2,000
+  // units, rotors with 3 arms of 2.3): work grows with these numbers, and a huge one would freeze the page.
+  var MAX_AT = 10000, MAX_ARM = 10, MAX_ARMS = 8;
+  function fits(a) {
+    if (a[0] === 'w') return !(Math.abs(a[3]) > MAX_ARM) && !(a[4] > MAX_ARMS);
+    if (a[0] === 'g' && a[2] === 's') return SPEEDS[a[3]] !== undefined;
+    return true;
+  }
   function decode(code) {
     code = String(code || '').replace(/\s+/g, '');
     var m = /^BV1-([A-Za-z0-9_-]+)-([0-9a-z]+)$/.exec(code);
     if (!m) throw new Error('bad');
     var body = b64d(m[1]); if (hash(body) !== m[2]) throw new Error('damaged');
     var d = JSON.parse(body);
-    if (!d || !Array.isArray(d.o) || !SONGS[d.track] || d.o.length > 6000) throw new Error('bad');
-    d.o = d.o.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && a.length < 10 && a.slice(1).every(function (v) { return typeof v === 'number' ? isFinite(v) : typeof v === 'string' && v.length < 8; }); });
+    if (!d || !Array.isArray(d.o) || !Object.prototype.hasOwnProperty.call(SONGS, d.track) || d.o.length > 6000) throw new Error('bad');
+    if (d.start && SPEEDS[d.start.sp] === undefined) d.start.sp = 1;
+    d.o = d.o.filter(function (a) { return Array.isArray(a) && typeof a[0] === 'string' && a.length < 10 && a.slice(1).every(function (v) { return typeof v === 'number' ? Math.abs(v) <= MAX_AT : typeof v === 'string' && v.length < 8; }) && fits(a); });
     return d;
   }
 
@@ -861,6 +882,7 @@ var BV = (function () {
         var lo = Math.round(c - gap / 2), hi = Math.round(c + gap / 2), w = opt.w || 1;
         // a key in the gap of the first obstacle at or after its column (a squeeze, not a detour)
         if (opt.key && opt.key[2] === 'gap' && bar === opt.key[0] && x >= opt.key[1] && !it.keyed) { it.push([x, 'k', Math.min(hi - 1, Math.max(lo, Math.round(c - 0.5)))]); it.keyed = 1; }
+        if (opt.open && !bar && !x) continue;   // the way in stays clear for whoever comes along the floor
         if (opt.both) { if (lo > 0) it.push([x, 'f', lo, w, opt.caps]); if (H - hi > 0) it.push([x, 'c', H - hi, w, opt.caps]); }
         else if ((x / every + bar) % 2 === 0) { if (lo > 0) it.push([x, 'f', lo, w, opt.caps]); }
         else if (H - hi > 0) it.push([x, 'c', H - hi, w, opt.caps]);
@@ -953,9 +975,9 @@ var BV = (function () {
 .....p...#..p..#`);
     b.g(`
 ................
+................
 .k..............
 ................
-.....#..........
 .....#..........
 .....#..........
 ..p..#..........`);
@@ -1283,7 +1305,7 @@ var BV = (function () {
     b.g('..^...^^.....^...^^.');
     b.g('.....^^^.......___..');
     b.sec('finale').speed(1).form('dart').ceil(9).cam(4.5);
-    weave(b, 4, 9, 4, 3.8, 301, { both: 1, swing: 2.2 });
+    weave(b, 4, 9, 4, 3.8, 301, { both: 1, swing: 2.2, open: 1 });
     b.form('hop').ceil(0).cam();
     b.g('......^...^...^.');
     b.rot(8, 4.5, 2.1, 2, 1, 0.5).g('................');
@@ -1314,7 +1336,9 @@ var BV = (function () {
   var SAVE = load('beatvault:save', { v: 1, lv: {} });
   var SET = load('beatvault:set', { v: 1, mv: 75, sv: 80, lat: 0, fx: 0, hb: 1 });
   var EDIT = load('beatvault:edit', { v: 1, lv: [] });
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1;
+  if (!SAVE.lv || typeof SAVE.lv !== 'object') SAVE.lv = {};
+  if (!Array.isArray(EDIT.lv)) EDIT.lv = [];
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1; } catch (e) { SET.fx = 1; }   // storage can be blocked
   document.documentElement.classList.toggle('calm', SET.fx === 1); if (document.body) document.body.classList.toggle('calm', SET.fx === 1);
   function rec(id) { return SAVE.lv[id] || (SAVE.lv[id] = { b: 0, pb: 0, c: 0, k: 0, a: 0, t: 0 }); }
   function saveAll() { store('beatvault:save', SAVE); }
@@ -2107,8 +2131,26 @@ var BV = (function () {
   // ================================================================ GAME FLOW
   var GAME = { state: 'menu', L: null, S: null, meta: null, mode: 'play', t0: 0, att: 1, deadAt: 0, cps: [], won: 0, wonAt: 0, lastPct: -1, showHit: false, kickI: 0, pulse: 0, startHeld: false, from: null };
   var queue = [];          // timestamped presses: {t: performance.now() ms, down}
-  var held = { keys: new Set(), ptr: new Set() };
-  function anyHeld() { return held.keys.size > 0 || held.ptr.size > 0; }
+  var held = { keys: new Set(), ptr: new Set(), pad: 0 };
+  function anyHeld() { return held.keys.size > 0 || held.ptr.size > 0 || held.pad > 0; }
+  // controllers (../controls.js), read at the top of every frame. The browser gives a controller's press no time stamp: it
+  // happened somewhere since the last frame, so it counts from halfway (padT).
+  var padT = 0;
+  var PAD = Controls.pad({
+    playing: function () { return CAL.on || GAME.state === 'play'; },
+    buttons: { a: 'act', b: 'act', x: 'act', rt: 'act', lt: 'act', up: 'act', y: 'restart', lb: 'cpPut', rb: 'cpDel' },
+    press: function (k, on) {
+      if (CAL.on) { if (on && k === 'act') calTap(padT || performance.now()); return; }
+      if (k === 'act') { held.pad = Math.max(0, held.pad + (on ? 1 : -1)); if (GAME.state === 'play' && (on || !anyHeld())) push(on, padT || performance.now()); }
+      else if (on) { if (k === 'restart') giveUp(); else if (k === 'cpPut') cpPut(false); else cpDel(); }
+    },
+    labels: { act: 'Jump / act', restart: 'Restart', cpPut: 'Place checkpoint (practice)', cpDel: 'Remove checkpoint (practice)' },
+    pause: function () { if (CAL.on) $('calClose').click(); else if (!GAME.won) pauseGame(); }, resume: resumeGame,
+    back: function () { var l = { results: 'resMenu', calib: 'calClose', codeBox: 'codeClose', ed: 'edBack' }; for (var k in l) if (!$(k).hidden) { $(l[k]).click(); return; } return false; },
+    first: '#resume,#resNext,#resAgain,#calUse,#calGo,#codeOk,#sMv,#levels .btn,#newLv',
+    change: function (on) { if (on) audioInit(); }
+  });
+  function giveUp() { if (!GAME.S.dead && !GAME.won) { GAME.S.dead = 1; die(); } }
   function push(down, ts) { queue.push({ t: ts == null ? performance.now() : ts, down: down }); }
 
   function levelMeta(i) { var d = BV.LEVELS[i]; return { kind: 'main', i: i, id: d.id, name: d.name, d: d }; }
@@ -2146,8 +2188,8 @@ var BV = (function () {
     GAME.lastPct = -1; updateHud(true);
     var r = rec(GAME.meta.id);
     var hint = '';
-    if (GAME.meta.kind === 'main' && GAME.meta.i === 0 && (r.a || 0) + GAME.att <= 3) hint = TX(document.body.classList.contains('touch') ? 'Tap to jump · hold to keep hopping' : 'Space or click to jump · hold to keep hopping');
-    else if (first && GAME.mode === 'practice') hint = TX(document.body.classList.contains('touch') ? 'Practice: checkpoints save themselves; Save point adds one' : 'Practice: checkpoints save themselves; Z adds one, X removes it');
+    if (GAME.meta.kind === 'main' && GAME.meta.i === 0 && (r.a || 0) + GAME.att <= 3) hint = PAD.on ? TX('{k} to jump · hold to keep hopping', { k: PAD.name('a') }) : TX(document.body.classList.contains('touch') ? 'Tap to jump · hold to keep hopping' : 'Space or click to jump · hold to keep hopping');
+    else if (first && GAME.mode === 'practice') hint = PAD.on ? TX('Practice: checkpoints save themselves; {a} adds one, {b} removes it', { a: PAD.name('lb'), b: PAD.name('rb') }) : TX(document.body.classList.contains('touch') ? 'Practice: checkpoints save themselves; Save point adds one' : 'Practice: checkpoints save themselves; Z adds one, X removes it');
     showHint(hint);
     if (S.n === 0) { if (first) { var f0 = S.f; clearTimeout(beginAttempt.tip); beginAttempt.tip = setTimeout(function () { if (GAME.state === 'play') noteForm(f0, true); }, 2100); } else noteForm(S.f, true); }
   }
@@ -2233,6 +2275,7 @@ var BV = (function () {
   var MENU = { x: 0, L: null, t: 0 };
   function frame(now) {
     requestAnimationFrame(frame);
+    padT = (now + Math.max(lastFrame, now - 34)) / 2; PAD.poll(); padT = 0;
     var dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
     fpsN++; fpsT += dt; if (fpsT > 1) { FPS = fpsN / fpsT; fpsN = 0; fpsT = 0; }
     tick(now, dt);
@@ -2321,7 +2364,7 @@ var BV = (function () {
     if (GAME.state === 'play') {
       if (KB.is('act', c)) { if (!e.repeat && !held.keys.has(c)) { held.keys.add(c); push(true, e.timeStamp); } return; }
       if ((c === 'Escape' || KB.is('pause', c)) && !e.repeat) { pauseGame(); return; }
-      if (KB.is('restart', c) && !e.repeat) { if (!GAME.S.dead && !GAME.won) { GAME.S.dead = 1; die(); } return; }
+      if (KB.is('restart', c) && !e.repeat) { giveUp(); return; }
       if (KB.is('cpPut', c) && !e.repeat) { cpPut(false); return; }
       if (KB.is('cpDel', c) && !e.repeat) { cpDel(); return; }
     } else if (GAME.state === 'paused') {
@@ -2335,8 +2378,9 @@ var BV = (function () {
   addEventListener('keyup', function (e) {
     if (held.keys.has(e.code)) { held.keys.delete(e.code); if (!anyHeld() && GAME.state === 'play') push(false, e.timeStamp); }
   });
-  function blurAll() { if (held.keys.size || held.ptr.size) { held.keys.clear(); held.ptr.clear(); if (GAME.state === 'play') push(false); } }
-  addEventListener('blur', function () { blurAll(); if (GAME.state === 'play' && !GAME.won && !GAME.S.dead) pauseGame(); });
+  function blurAll() { if (anyHeld()) { held.keys.clear(); held.ptr.clear(); held.pad = 0; if (GAME.state === 'play') push(false); } }
+  Controls.letGo(blurAll);
+  addEventListener('blur', function () { if (GAME.state === 'play' && !GAME.won && !GAME.S.dead) pauseGame(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { blurAll(); if (GAME.state === 'play' && !GAME.won) pauseGame(); } else if (A.ctx && A.ctx.state === 'suspended') A.ctx.resume(); });
   // Tap or click anywhere on the stage (not on a button) acts.
   $('app').addEventListener('pointerdown', function (e) {
@@ -2393,7 +2437,7 @@ var BV = (function () {
   $('tabMine').addEventListener('click', function () { selTab('mine'); renderMine(); });
 
   function pauseGame() {
-    if (GAME.state !== 'play') return;
+    if (GAME.state !== 'play' || GAME.won) return;   // won: the results are on their way, and a pause would lose them
     GAME.state = 'paused'; musicStop(); blurAll();
     $('pause').hidden = false;
     var r = rec(GAME.meta.id);
@@ -2409,6 +2453,7 @@ var BV = (function () {
     $('pause').hidden = true; GAME.state = 'play';
     var S = GAME.S, lead = 0.25;
     GAME.t0 = performance.now() + lead * 1000 - S.n / HZ * 1000;
+    BV.input(S, anyHeld());   // paused while holding: let go, or the next press would count for nothing
     if (!S.dead) musicStart(GAME.L.song, S.n / HZ, lead);
   }
   $('pauseBtn').addEventListener('click', function () { if (GAME.state === 'play') pauseGame(); else if (GAME.state === 'paused') resumeGame(); });

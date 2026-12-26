@@ -759,3 +759,39 @@ Milk ewe
 Milker
 House cow
 Yeld ewe
+Filly foal
+Colt foal
+Tom kitten
+Studhorse
+Buck gerenuk
+Doe gerenuk
+Buck saiga
+Doe saiga
+Buck oribi
+Doe oribi
+Buck musk deer
+Doe musk deer
+Buck hog deer
+Doe hog deer
+Buck water deer
+Doe water deer
+Buck kob
+Doe kob
+Buck grysbok
+Doe grysbok
+Bull lechwe
+Cow lechwe
+Bull gayal
+Cow gayal
+Bull anoa
+Cow anoa
+Bull tamaraw
+Cow tamaraw
+Boar capybara
+Sow capybara
+Boar coati
+Sow coati
+Bull sei whale
+Cow sei whale
+Bull sea elephant
+Cow sea elephant

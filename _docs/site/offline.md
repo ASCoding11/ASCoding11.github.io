@@ -3,10 +3,11 @@
 `offline.js` · [All notes](../../README.md)
 
 `offline.js`, `sw.js`, `offline.html`: offline mode (version 2). `offline.js` (a deferred `<script>` on the home,
-`projects/`, `productivity/` and `engineering/` pages, the Back Room page and the phone page) registers `sw.js`, one
+`projects/`, `productivity/`, `engineering/` and `explore/` pages, the Back Room page, the phone page, and since 25 Dec 2026
+Docket, Prompted, Canvas Wrapped, Harvest Steps and Daedalus) registers `sw.js` once the page has finished loading, one
 service worker for the whole site and the installed app. Every page, game and file of the site that a browser opens
 is kept in its Cache Storage (`site-v2`), so it opens again on that device with no internet; ahead of time it only
-saves the app shell (`CORE` in `sw.js`: home page, `offline.html`, manifest, icons, `site.css`, `theme.js`,
+saves the app shell (`CORE` in `sw.js`: home page, `404.html` (which opens a game's own address), `offline.html`, manifest, icons, `site.css`, `theme.js`,
 `install.js`). The site's own files are fetched network-first, exactly as without the worker, and the saved copy is
 used only when the network fails, so online players always get the newest version and nothing needs bumping when a
 game changes. Answers go to the page as soon as they start arriving; the copy is saved in the background
@@ -22,3 +23,17 @@ only) and fades the Back Room's game cards (`a.btn.primary` Play links) and the 
 once with internet instead of opening it. A page that isn't saved shows `offline.html` (or a built-in note), never
 the browser's own error. A game's practice/bot modes then work as normal; its online modes just can't connect until
 the internet is back. Bump `VERSION` in `sw.js` only to wipe every device's saved files.
+
+**How much it keeps:** up to 300 MB on a device (`LIMIT`). When a page with `offline.js` finds more than that in use, whole
+folders are dropped (a game, an Explore place, a section), the longest unopened first, until it's down to 220 MB (`TARGET`).
+It does this at most once a day, and never while the device is offline. Anything opened in the last day stays, and so do the shared files that sit outside a folder. When each folder was last used is
+in a small cache of its own (`offline-used`), written at most once an hour for each folder. A folder a game only borrows from
+(`sem-data/`) counts as opened whenever a game loads something from it. The site's own files are saved without what follows
+the `?`, so a script asked for as `?v=12` and later `?v=13` is one copy, not two. `_tests/offline-storage.test.js` checks all
+of this with a pretend browser.
+
+**On the study tools** the script tag has `data-note="Offline · …"`, that tool's own words for the note, and the note fades
+after 6 seconds, because it sits where Docket and Prompted show their own messages (Undo). Before these pages had the
+script, someone who only ever opened Docket got the browser's error page with no signal. Docket and Prompted keep
+everything in the browser, so adding tasks and essays offline works and stays. Firsthand doesn't have it yet, as it is still
+an admin-only preview: add it when that page opens to everyone.

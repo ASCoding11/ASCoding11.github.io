@@ -1,4 +1,4 @@
-prompt: 694 | Name a breakfast cereal with an animal, a colour or a shape in its name
+prompt: 694 | Name a breakfast cereal with an animal, a colour or a shape in its name (flakes, hoops and stars count)
 # The filter is a loose net of words: it catches mascots that are not in the name (Trix, Lucky Charms, Cap'n
 # Crunch, Count Chocula), every "honey", "coco", "krispies" and "bran", and the "red" hidden inside "shredded".
 # This file holds the prompt to its own question. [drop] takes out the boxes with no animal, colour or shape in
@@ -60,8 +60,9 @@ purely os
 very berry cheerios
 unicorn cereal
 baby shark cereal
-
-[lure]
+Honey Rings
+Teddy Grahams cereal
+Annies Honey Bunnies
 
 [gem]
 # An animal, a colour and a shape in three words. Then a donkey, a cow, a red baron, a seabird, the Muppets'
@@ -103,7 +104,6 @@ green slime cereal
 tom brown
 erewhon crispy brown rice
 # ---- a shape in the name
-ice cream cones
 heart to heart
 estrelitas
 otees
@@ -139,6 +139,39 @@ Special K Cinnamon Brown Sugar Crunch
 Barbara's Peanut Butter and Chocolate Puffins
 Barbara's Pumpkin Puffins
 Barbara's Multigrain Puffins
+oreo os mega stuf
+smart start strong heart
+heartwise
+fruity dyno bites
+rainbow brite cereal
+mapl flake
+moonstones
+hello kitty cereal
+teddy grahams cereal
+batman returns cereal
+Multigrain Puffins
+Honey Monster Puffs
+Oat Crunch Cheerios|cheerios oat crunch
+Ancient Grains Cheerios
+Very Chocolate Cheerios
+Froot Loops with Marshmallows
+Banana Crunch Frosted Flakes|frosted flakes banana crunch
+Cinnamon Oatmeal Squares|cinnamon oat squares
+Brown Sugar Oatmeal Squares
+Heritage Flakes
+Millet Rice Flakes
+Crunchy Nut Red
+Fruit Rings
+Honey Flakes
+Oat Flakes
+Cocoa Puffs Churros
+Reese's Puffs Bigger Puffs
+Multigrain Puffs
+Optimum Blueberry Cinnamon
+Golden Balls
+Nature's Path Heritage O's
+Alpha-Bits
+bunnies
 
 [drop]
 # ---- newer adds the loose filter catches: honey, bran, shredded, pops, krispies, coco, strawberry
@@ -406,3 +439,7 @@ Three Wishes Honey
 Three Wishes Cocoa
 Catalina Crunch Honey Graham
 Seven Sundays Real Cocoa Sunflower Cereal
+honey bunches of oats pecan and maple brown sugar
+honey bunches of oats banana blueberry
+early bird granola
+ice cream cones

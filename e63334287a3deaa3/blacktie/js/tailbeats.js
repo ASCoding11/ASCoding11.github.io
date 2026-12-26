@@ -34,7 +34,7 @@
     if (tl.w >= full) {
       if (RP.Run.cpS && RP.Run.cpS.own) RP.Run.cpS.own.w = 1;
       tl.line = 'He knows he is followed'; tl.good = false; tl.rise = true; if (a.mode !== 'wait') X.bolt(m, a); RP.Audio.ui('alert');
-      return RP.Run.lose('He knows he is followed', full === 4 ? 'That was the fourth mistake, and he is gone. Read the line under the goal: each choice you get right takes a mistake away.' : 'That was the third mistake, and he is gone. Read the line under the goal: each choice you get right takes a mistake away.');
+      return RP.Run.lose('He knows he is followed', RP.t(full === 4 ? 'That was the fourth mistake: {why}. Waiting too long counts as a wrong choice too. Read the line under the goal: each right choice takes a mistake away.' : 'That was the third mistake: {why}. Waiting too long counts as a wrong choice too. Read the line under the goal: each right choice takes a mistake away.', { why: RP.t(tl.why2 || WHY[id]) }));
     }
     tl.note = RP.t(tl.w > 1 ? 'Mistake {n} of {m}: he is wary, stay ten metres back' : 'Mistake {n} of {m}: he has sensed something', { n: tl.w, m: full }); tl.noteT = 6.5;
     if (a.mode === 'walk') { a.mode = 'stop'; a.t = 0; a.stop = { stop: 1.5, look: 'back' }; a.from = a.yaw + Math.PI; a.glance = 12; }   // (stands a moment, then looks round: that look costs nothing)
@@ -158,7 +158,7 @@
     // ---- open stone, and two people out for a walk
     if (next && bt.walk === null && bt.hail !== 0 && bt.hail !== null && a.pos.x > 40 && i >= AT.crest) {
       tl.pair = G.civilians.filter(function (e) { return e.talk && e.state === 'idle' && Math.hypot(e.pos.x - 44, e.pos.z + 39.6) < 2; });
-      if (tl.pair.length < 2) bt.walk = 2; else begin(m, 'walk', 'Keep beside the two walking', 'There is nothing else to hide behind up here, and he will look round.', 'Radio: Bare stone from here on. Those two are out for a walk. So are you.');
+      if (tl.pair.length < 2) bt.walk = 2; else begin(m, 'walk', 'Keep beside the two walking', 'Nothing up here is tall enough to hide behind, and he will look round.', 'Radio: Open ground from here on. Those two are out for a walk. So are you.');
     }
     // (he stands about at the terrace, his back to you, until you have had time to get there: a caller ignored is not the walkers missed as well)
     if (i === AT.terrace && a.pos.x > 40 && a.mode === 'stop' && a.t < 0.9 && (tl.hold || 0) < 36 && (own(m, 'hail') || own(m, 'walk') && tl.saw < 2.5 && tl.bT < 22 || bt.walk === null && bt.hail !== null && bt.hail !== 2)) { tl.hold = (tl.hold || 0) + dt; a.t = Math.min(a.t, 0.6); }

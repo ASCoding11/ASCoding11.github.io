@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/deepword/es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -18,6 +19,7 @@
 <script src="/e63334287a3deaa3/stats.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" data-looks="../look2d.js ../pagelooks.js locker.js" data-locker="#lockerBtn" data-after="#lockerBtn|#menu label.sel" data-class="ghost" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="deepword" defer></script>
+<script src="pass.js?v=20261226b"></script> <!-- one free Daily Dive a day, the rest with Deepword Unlimited; off until OPEN in that file (read its top) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
 /* Layout: the ocean fills the screen on a canvas and sinks as you score. The menu and the results are open pages
@@ -92,7 +94,7 @@ input{user-select:text;-webkit-user-select:text}
 .chev,details.how summary::before{flex:none;width:0;height:0;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
 
 /* top bar */
-#top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:5}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;pointer-events:none;z-index:5}
 #top>*{pointer-events:auto}
 .pill{background:rgba(10,19,38,.8);border:1px solid var(--steel);border-radius:0;padding:7px 11px 6px;font:19px/1 var(--f-d);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
 .pill b{color:var(--ink)}
@@ -106,7 +108,7 @@ a.pill:hover,button.pill:hover{color:var(--ink);background:var(--panel-2)}
 #app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(72px + env(safe-area-inset-top,0px))}
 
 /* screens */
-.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:3}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:3}
 .card,.pcard{background:rgba(15,25,48,.94);clip-path:var(--cut)}
 .card{width:min(540px,100%);max-height:100%;overflow:auto;padding:clamp(20px,3.5vh,30px) clamp(18px,4vw,30px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
 /* open pages (the menu and the results): no box, the water shows behind; long ones scroll */
@@ -169,6 +171,24 @@ details.how b{color:var(--ink)}
 .lng-opts button+button{border-left:1px solid var(--steel)}
 .lng-opts button[aria-checked="true"]{background:var(--aqua);color:var(--aqua-ink)}
 .lng-en{border:1px solid var(--steel);border-radius:0;padding:3px 6px 2px;font:15px/1 var(--f-s);letter-spacing:.06em;color:var(--ink-2);background:var(--panel-2);vertical-align:middle}
+
+/* ---- Deepword Unlimited (pass.js): a small lock on what it opens, and its own screen ---- */
+#app.locked #practice::before,#app.locked #rAgain::before,#app.locked #pastBox summary::after{content:'';display:inline-block;flex:none;width:14px;height:14px;margin-right:9px;vertical-align:-1px;background:currentColor;
+  -webkit-mask:var(--lock) center/100% 100% no-repeat;mask:var(--lock) center/100% 100% no-repeat}
+#app.locked #pastBox summary::after{margin:0}
+#app{--lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4H0V3h1V1h1zM2 1v2h3V1zM3 4v2h1V4z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+#app.locked .go .sel{display:none}
+#unlock .big{margin:10px 0 0;font-size:clamp(34px,9vw,46px)}
+#unlock ul{margin:14px 0 0;padding-left:20px;font:21px/1.3 var(--f-u);color:var(--ink-2);list-style:square}
+#unlock li::marker{color:var(--aqua)}
+#unlock li b{color:var(--ink);font-weight:400}
+.uprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:18px 0 14px}
+.uprice b{font:46px/1 var(--f-d);font-weight:400;color:var(--aqua);text-shadow:0 0 14px rgba(82,220,242,.4)}
+.uprice span{font:21px/1.2 var(--f-u);color:var(--ink-2)}
+#unlock .cta{width:100%;white-space:normal}
+#uOffer[hidden]+#uGo{margin-top:18px}
+#unlock .msg a{color:var(--ink)}
+#unlock .foot{margin-top:14px}
 
 /* ---- the menu: the name in the sky, the buttons down in the water, everything else further down the page ---- */
 .hero{min-height:calc(100% - 34px);display:flex;flex-direction:column}
@@ -403,7 +423,7 @@ li.open>.rhead .chev{transform:rotate(90deg)}
 /* roomier seats when the window has the height for two rows of them */
 @media (min-width:601px) and (min-height:700px){.fish{width:82px}.fish .fn,.fish .fa{max-width:82px;font-size:19px}}
 @media (prefers-reduced-motion:reduce){.hint.wait::before,.fsvg,.fpx,.fish .fpx,.burst,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.dlist li,.brev span,.kicker b.blip,.rAns,.rTier,.rTier.t4,.rTier.t5,.rPts,.shake,#rCatch,.dcol b,.dcol .catch,.dcol .none{animation:none}}
-#bLeave{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4}
+#bLeave{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4}
 .center{text-align:center}
 .center .row{justify-content:center}
 
@@ -452,11 +472,14 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   .go{padding-top:16px}
   #daily{padding:15px 10px 13px;font-size:26px}
 }
+/* phones: a long message wraps, and sits below the answer box instead of over the question */
+@media (max-width:600px),(max-height:460px){#toast{white-space:normal;width:max-content;max-width:calc(100% - 130px);text-align:center;font-size:24px}
+  #app[data-scene=dive] #toast{top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
 /* sideways phones: the depth, squares and points move into the middle of the top row */
 @media (max-height:460px){
   .screen{padding-top:calc(50px + env(safe-area-inset-top,0px));padding-bottom:8px;align-items:flex-start}
   #app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .hud,#dive .hud{top:calc(8px + env(safe-area-inset-top,0px));left:110px;right:120px;justify-content:center;align-items:center}
+  .hud,#dive .hud{top:calc(8px + env(safe-area-inset-top,0px));left:calc(98px + max(12px,env(safe-area-inset-left,0px)));right:calc(108px + max(12px,env(safe-area-inset-right,0px)));justify-content:center;align-items:center}
   .hbox{padding:4px 12px 3px;display:flex;align-items:center;gap:8px}.hbox b{margin:0;font-size:24px}
   .hprog{padding:0;display:flex;align-items:center;gap:8px}.sqs{margin:0}
   #dive{padding-top:calc(56px + env(safe-area-inset-top,0px))}
@@ -480,6 +503,31 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   #over .big,#lobby .big{font-size:34px!important;margin:2px 0}
   .plist{margin:10px 0}
 }
+/* a dive on an upright phone with the keyboard up: Quit, depth, points and the round buttons share one row, and a long prompt leaves room for the line under the box */
+@media (max-height:460px) and (max-width:600px) and (pointer:coarse){
+  #dive{padding-top:calc(50px + env(safe-area-inset-top,0px))}
+  #dive .hud{left:96px;right:96px;gap:6px;justify-content:space-between}
+  #dive .hbox{min-width:0;padding:4px 8px 3px}
+  #dive .hbox small,#dive .hprog{display:none}
+  #dive .pwrap{gap:6px}
+  #dive .pcard{padding:8px 14px 7px}
+  #dive .pq{font-size:22px;margin:5px 0 0}
+  #dive .ans{padding:5px 10px 4px}
+  #dive .air{margin-top:4px}
+  #dive .hint{margin-top:6px;font-size:20px}
+}
+/* the keyboard leaves only a sliver (a phone on its side, a very small one upright): the prompt, the box and what the
+   game said about the answer, nothing else. The class is set by low() from the part of the page you can see. */
+.low[data-scene=dive] #top,.low #dive .hud,.low #dive .cicon,.low #dive .pcat,.low #pEn{display:none}
+.low #dive{padding-top:calc(4px + var(--vt,0px));padding-bottom:0}
+.low #dive .pwrap{gap:4px}
+.low #dive .pcard{padding:5px 12px 4px}
+.low #dive .pq{font-size:19px;line-height:1.05;margin:0}
+.low #dive .ans{padding:3px 10px 2px;font-size:22px}
+.low #dive .ansrow .cta,.low #dive .clock{font-size:22px}
+.low #dive .air{height:3px;margin-top:3px}
+.low #dive .hint{margin-top:4px;font-size:19px}
+.low #dive .hint .sugg{padding:3px 10px 2px;font-size:19px}
 </style>
 </head>
 <body>
@@ -491,6 +539,7 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   <div id="top">
     <a id="back" class="pill" href="/e63334287a3deaa3/">‹ Back</a>
     <button id="quit" class="pill" type="button" hidden>‹ Quit</button>
+    <button id="pauseBtn" class="pill" type="button" hidden>Pause</button>
     <button id="mute" class="pill ico" type="button" aria-label="Sound on" title="Sound (M)">♪</button>
     <button id="helpBtn" class="pill ico" type="button" aria-label="How to play" title="How to play">?</button>
   </div>
@@ -690,6 +739,27 @@ li.open>.rhead .chev{transform:rotate(90deg)}
     </div>
   </section>
 
+  <!-- Deepword Unlimited: what a player without it sees instead of Practice or a Past dive (only while pass.js limits anyone) -->
+  <section id="unlock" class="screen" hidden>
+    <div class="card">
+      <div class="kicker"><span>Deepword Unlimited</span></div>
+      <h2 class="big" id="uTitle">Keep diving</h2>
+      <p class="lede" id="uLede" style="margin:8px 0 0">The Daily Dive is free, once a day. Unlimited opens the rest.</p>
+      <div id="uOffer">
+        <ul>
+          <li>Practice dives, as many as you like, on any topic</li>
+          <li>The last 30 Daily Dives, to replay any time</li>
+          <li>On your phone and your computer, with your Google account</li>
+        </ul>
+        <p class="uprice"><b id="uPrice" data-noi18n></b><span>Paid once. Not a subscription.</span></p>
+      </div>
+      <button id="uGo" class="cta" type="button">Sign in with Google</button>
+      <p class="msg" id="uMsg" aria-live="polite"></p>
+      <p class="foot" id="uFoot">Under 18? Ask a parent or guardian before you buy. All sales are final. · <a href="/terms/">Terms</a> · <a href="/contact/">Help with a payment</a></p>
+      <div class="row" style="margin-top:14px"><button id="uBack" class="ghost" type="button">Back to the menu</button></div>
+    </div>
+  </section>
+
   <!-- Pause (practice) -->
   <section id="pause" class="screen" hidden>
     <div class="card center">
@@ -758,6 +828,10 @@ const FIREBASE_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 // Paste a display ad unit's data-ad-slot number into AD_SLOT to turn them on.
 const AD_CLIENT='ca-pub-1712937102765568';
 const AD_SLOT='';
+// Deepword Unlimited (pass.js): one free Daily Dive a day; Practice and Past dives need the pass. BRAWL_FREE: false puts
+// Blowfish Brawl behind it too. None of it does anything while pass.js's OPEN is false.
+const PASS=window.DeepwordPass||{active:false,on:()=>false,can:()=>true};
+const BRAWL_FREE=true;
 
 /* ---------- answers and scoring: start (tools/game.js runs this) ---------- */
 const PREFIX='dw';
@@ -2133,12 +2207,13 @@ window.DWHost={app:()=>$('app'),color:()=>myColor,bubble:kind=>seatGrid(kind),fl
 const NAME_KEY='deepword-name';
 function loadName(){try{const v=localStorage.getItem(NAME_KEY);if(v!=null)return cleanName(v.charAt(0)==='"'?JSON.parse(v):v)}catch(e){}return cleanName(store.get('name',''))}
 let myName=loadName(),myColor=colorFor(myName||'x');
-const SCREENS=['menu','dive','results','lobby','brawl','over','pause','help'];
+const SCREENS=['menu','dive','results','lobby','brawl','over','pause','help','unlock'];
 function show(name){
   for(const s of SCREENS)$(s).hidden=s!==name&&!(name==='pause'&&s==='dive')&&!(name==='help'&&s===G.helpUnder);
   if(name!=='help'){G.scene=name;$('app').dataset.scene=name}
   const inGame=name!=='menu';
   $('back').hidden=inGame;$('quit').hidden=!inGame||name==='pause'||name==='help';
+  $('pauseBtn').hidden=name!=='dive'||G.mode!=='practice';
   $('rul').hidden=!(name==='dive'||name==='pause'||(name==='help'&&G.scene==='dive'));Ruler.key='';
 }
 let toastT=0;
@@ -2171,7 +2246,7 @@ function refreshMenuStats(){
   const days=store.get('days',{})||{},best=shownBest(days,store.get('best',0)),dives=+store.get('dives',0)||0;
   setText('mStreak',String(streakFrom(days)));setText('mBest',best?fmtM(best):'–');setText('mDives',String(dives));
   const today=dayKey(),done=days[today];
-  $('dailyMsg').textContent=done?'Today\'s dive is done: '+fmtM(done)+'. Press Daily Dive to see your results, or practise with random prompts.':'A new set of eight prompts every day. Same prompts for every diver.';
+  $('dailyMsg').textContent=done&&!PASS.can()?'Today\'s dive is done: '+fmtM(done)+'. A new one opens at midnight.':done?'Today\'s dive is done: '+fmtM(done)+'. Press Daily Dive to see your results, or practise with random prompts.':'A new set of eight prompts every day. Same prompts for every diver.';
   $('daily').textContent=done?'Today\'s results':'Daily Dive';
   renderCal(days);
 }
@@ -2253,6 +2328,7 @@ const D={on:false,daily:false,day:'',picks:[],i:0,ans:[],pts:[],rs:[],ks:[],ns:[
 // mode: true = today's Daily Dive; false = Practice (opts.cat: one category only; opts.day: replay a past day's eight)
 function startDive(daily,opts){
   opts=opts||{};
+  if(!daily&&!PASS.can())return Unlock.open(opts);
   const day=dayKey();
   const saved=daily?store.get('today',null):null;
   Object.assign(D,{on:true,daily,day,i:0,ans:[],pts:[],rs:[],ks:[],ns:[],total:0,state:'ready',others:null,rare:[],resolving:false,past:opts.day||'',cat:opts.cat||''});
@@ -2294,6 +2370,13 @@ function paintProgress(){
   Array.prototype.forEach.call(el.children,(c,i)=>{const got=i<D.pts.length;c.className=got?'got':i===D.i?'now':'';c.style.setProperty('--c',got&&D.pts[i]>0?tierOf(D.rs[i]!=null?D.rs[i]:D.pts[i]).c:'#3a4a6c')});
 }
 function focusInput(inp){try{inp.focus({preventScroll:true})}catch(e){}}
+// A phone's keyboard can leave a sliver of the page (.low in the styles above). An iPhone's covers the page without
+// making it shorter, so this goes by the part you can see, and by how far that part has moved down (--vt).
+(function(){
+  const vv=window.visualViewport;if(!vv||!matchMedia('(pointer:coarse)').matches)return;
+  function low(){const h=vv.height*vv.scale,a=$('app');a.classList.toggle('low',h<=220||(h<=300&&innerWidth<=600));a.style.setProperty('--vt',Math.max(0,Math.round(vv.offsetTop))+'px')}
+  vv.addEventListener('resize',low);vv.addEventListener('scroll',low);low();
+})();
 // While someone types, the game says nothing about the answer: no tick, no colour, no "not on the list". They find
 // out when they send it. Typing only clears what was said about the last try. (Dive and Brawl both use this.)
 function clearCheck(inp,hint){inp.className='ans';hint.className='hint';hint.textContent=''}
@@ -2658,11 +2741,16 @@ const Daily={ref:null,ok:false,day:'',total:0,
 // ---- pause (practice only) ----
 function pauseDive(){if(G.scene!=='dive'||G.mode!=='practice'||G.paused)return;G.paused=true;D.left=Math.max(0,D.deadline-performance.now());show('pause')}
 function resumeDive(){if(!G.paused)return;G.paused=false;D.deadline=performance.now()+D.left;show('dive');if(D.state==='typing')focusInput($('ans'))}
+// leaving the page pauses a practice dive too, unless its answer is already up and no air is being used
+function pauseAway(){if(!document.hidden||G.scene!=='dive'||G.mode!=='practice'||D.state==='reveal')return;if(!$('help').hidden)closeHelp();pauseDive()}
+document.addEventListener('visibilitychange',pauseAway);
+$('pauseBtn').addEventListener('click',pauseDive);
 $('resume').addEventListener('click',resumeDive);
 $('restart').addEventListener('click',()=>{G.paused=false;startDive(false)});
 $('pQuit').addEventListener('click',()=>{G.paused=false;toMenu()});
 
 function toMenu(){
+  Unlock.leave();
   D.on=false;D.state='done';G.paused=false;
   Daily.disconnect();if(Net.refs)Net.leave();
   B.reset();
@@ -2676,6 +2764,82 @@ for(const c in CATS){const o=document.createElement('option');o.value=c;o.textCo
 $('pastBox').addEventListener('toggle',()=>{if($('pastBox').open)renderPast()});
 function saveName(){myName=cleanName($('name').value);try{localStorage.setItem(NAME_KEY,myName)}catch(e){}myColor=colorFor(myName||'x')}
 
+// ---- Deepword Unlimited: the screen in front of what the pass opens (pass.js knows who has it) ----
+// want: the dive the player asked for, started as soon as they have the pass. st: offer | wait (paid, the webhook is on
+// its way) | done. run: raised whenever the screen opens or is left, so an answer that comes late does nothing.
+const Unlock={want:null,st:'offer',busy:false,late:false,back:false,run:0,
+  open(want){this.want=want;if(PASS.paid())return this.wait();
+    this.st='offer';this.screen();const n=this.run;
+    // Firebase is fetched now, so the sign-in window can open straight from the press (phones block it otherwise)
+    PASS.boot().then(()=>PASS.user()&&!PASS.can()?PASS.mine(PASS.user()):0).catch(()=>{}).then(()=>{if(this.on(n)&&this.st==='offer'&&!this.busy)PASS.can()?this.got():this.draw()});
+  },
+  on(n){return n===this.run&&G.scene==='unlock'},
+  leave(){this.run++;this.busy=false},
+  screen(){this.leave();this.late=false;D.on=false;D.state='done';Sea.menu=true;Sea.target=0;show('unlock');$('unlock').firstElementChild.scrollTop=0;this.draw();this.say('')},
+  draw(){
+    const st=this.st,u=PASS.user(),wait=st==='wait';
+    setText('uTitle',st==='done'?'You\'ve got Unlimited':wait?'Almost there':'Keep diving');
+    setText('uLede',st==='done'?'Practice and Past dives are open, on every device where you sign in.':!wait?'The Daily Dive is free, once a day. Unlimited opens the rest.':!this.late?'Adding Unlimited to your account…':u?'It\'s taking longer than usual. Reload this page in a minute. If it still isn\'t here, use Help with a payment below and we\'ll sort it out.':'Sign in with the account you paid with, and Unlimited will be there.');
+    setText('uPrice',PASS.price);$('uOffer').hidden=st!=='offer';$('uFoot').hidden=st==='done';
+    const b=$('uGo');b.hidden=wait&&(!this.late||!!u);b.disabled=this.busy; // never a Buy button while a payment is on its way
+    b.textContent=st==='done'?'Start diving':this.busy?'One moment…':u?TR('Get Unlimited · {p}',{p:PASS.price}):'Sign in with Google';
+  },
+  say(t,err){$('uMsg').textContent=t;$('uMsg').className='msg'+(err?' err':'')},
+  got(){this.leave();this.st='done';this.draw();this.say('');confetti();Snd.win()},
+  async go(){
+    if(this.st==='done'){const w=this.want;return w?startDive(false,w):toMenu()}
+    if(this.busy)return;
+    const n=this.run;this.busy=true;this.say('');
+    try{
+      let u=PASS.user();
+      if(!u&&(!window.firebase||!firebase.auth)){ // too late for this press to open a window (or somebody is signed in after all)
+        this.draw();await PASS.boot();if(!this.on(n))return;
+        this.busy=false;this.draw();return PASS.user()?0:this.say('Ready. Press Sign in again.');
+      }
+      if(!u){
+        const p=PASS.signIn();this.draw();u=await p;
+        if(u&&this.st==='wait')return this.on(n)?this.wait():0;
+        if(u&&await PASS.mine(u))return this.on(n)?this.got():0;
+        if(u&&this.on(n))this.say(TR('Signed in as {e}.',{e:u.email||''}));
+      }else{
+        this.draw();if(await PASS.mine(u).catch(()=>false))return this.on(n)?this.got():0;
+        if(this.on(n)&&!PASS.paid())await PASS.buy(u,()=>this.on(n));
+        return; // the page is leaving for Stripe: the button stays off
+      }
+    }catch(e){
+      if(!this.on(n))return;
+      if(e&&e.reason==='paid')return this.wait(); // paid already (another tab, or this one was closed): no second payment
+      if(e&&e.reason==='owned'){const u=PASS.user();if(u&&await PASS.mine(u).catch(()=>false))return this.on(n)?this.got():0;if(!this.on(n))return}
+      this.say(e&&e.message||'Something went wrong. Try again in a minute.',true);
+    }
+    if(this.on(n)){this.busy=false;this.draw()}
+  },
+  // Paid: wait for the webhook to give the pass (the page Stripe sends the player to proves nothing by itself)
+  async wait(){
+    this.st='wait';this.screen();const n=this.run;
+    const ok=await PASS.arrive(()=>this.on(n)).catch(()=>false);if(!this.on(n))return;
+    if(ok)return this.got();
+    this.late=true;this.draw();
+  },
+  returned(){ // once, and only when the limit is there for this player (in the preview: a captain, known a moment after the page opens)
+    if(this.back||!PASS.on()||G.scene!=='menu')return;
+    this.back=true;
+    if(PASS.back==='success'){this.want={};this.wait()}
+    else if(PASS.back==='cancel'){this.open({});this.say('Nothing was charged.')}
+  }
+};
+function paintLock(){$('app').classList.toggle('locked',!PASS.can());if(G.scene==='menu')refreshMenuStats()}
+$('uGo').addEventListener('click',()=>{ac();Unlock.go()});
+$('uBack').addEventListener('click',()=>toMenu());
+addEventListener('pageshow',e=>{if(e.persisted&&G.scene==='unlock'&&Unlock.busy){Unlock.busy=false;Unlock.draw()}}); // the browser's Back from Stripe
+if(PASS.active){
+  PASS.onChange(()=>{paintLock();Unlock.returned();
+    if(G.scene!=='unlock')return;
+    if(!PASS.on())toMenu(); // the captain trying the preview signed out
+    else if(Unlock.st!=='done'&&!Unlock.busy&&PASS.can())Unlock.got()});
+  PASS.start({firebase:FIREBASE_CONFIG,sdk:FIREBASE_SDK,onSignIn(){Net.ready=false}}); // a new account: the next online game signs in as it
+}
+
 // =====================================================================
 //  Online (Firebase Realtime Database), own-node writes only
 // =====================================================================
@@ -2688,7 +2852,7 @@ const Net={
   async init(){
     if(this.ready)return;
     if(!window.firebase||!firebase.database){
-      try{await loadScript(FIREBASE_SDK+'firebase-app-compat.js');await loadScript(FIREBASE_SDK+'firebase-auth-compat.js');await loadScript(FIREBASE_SDK+'firebase-database-compat.js')}
+      try{if(!window.firebase)await loadScript(FIREBASE_SDK+'firebase-app-compat.js');if(!firebase.auth)await loadScript(FIREBASE_SDK+'firebase-auth-compat.js');await loadScript(FIREBASE_SDK+'firebase-database-compat.js')} // pass.js may have fetched the first two
       catch(e){throw new Error('Could not reach the game server. Check your connection, or play the Daily or Practice.')}
     }
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
@@ -2798,6 +2962,7 @@ function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^dw-/,'').r
 function randomRoom(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.className='msg'+(err?' err':'')}
 async function joinBrawl(room,isPublic){
+  if(!BRAWL_FREE&&!PASS.can())return Unlock.open(null);
   saveName();ac();
   $('quick').disabled=$('joinRoom').disabled=true;setMsg(isPublic?'Finding a room…':'Joining dw-'+room+'…');
   try{
@@ -2823,7 +2988,7 @@ $('room').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('leaveLobby').addEventListener('click',toMenu);$('bLeave').addEventListener('click',toMenu);$('oLeave').addEventListener('click',toMenu);
 $('copyInv').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('invMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it and enter the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Friends open it to join.':url};
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>done(true)).catch(()=>done(false));else done(false);
 });
 function liveIds(){const a=[Net.uid];for(const k of Net.others.keys())if(Net.live(k))a.push(k);return a}
@@ -3212,7 +3377,7 @@ document.addEventListener('visibilitychange',()=>{G.hidden=document.hidden;if(!G
 // ---- keys ----
 addEventListener('keydown',e=>{
   const tag=(e.target&&e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea';
-  if(e.key==='Escape'){if(!$('answers').hidden){$('answers').hidden=true;AL.p=null;return}if(!$('help').hidden){closeHelp();return}if(G.scene==='dive'&&G.mode==='practice')pauseDive();else if(G.scene==='pause')resumeDive();return}
+  if(e.key==='Escape'){if(!$('answers').hidden){$('answers').hidden=true;AL.p=null;return}if(!$('help').hidden){closeHelp();return}if(G.scene==='dive'&&G.mode==='practice')pauseDive();else if(G.scene==='pause')resumeDive();else if(G.scene==='unlock')toMenu();return}
   if(typing)return;
   if(e.code==='Space'||/^Arrow/.test(e.code))e.preventDefault();
   if(e.key==='m'||e.key==='M')setMuted(!muted);
@@ -3240,12 +3405,13 @@ if(!P.length){$('dailyMsg').textContent='The prompt bank (prompts.js) didn\'t lo
 const inv=/^#dw-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv&&!/^daily-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited to room dw-'+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('joinRoom').classList.add('coral');$('quick').classList.replace('cta','ghost');$('quick').classList.remove('coral')}
 paintLegends();
+if(PASS.active){paintLock();Unlock.returned()}
 requestAnimationFrame(frame);
 
 // Test hook: only for automated browsers.
 if(navigator.webdriver)window.__dw={norm,check,nearMiss,oneOff,score,rarityOf,pointsFor,tierOf,ranksOf,fullEntries,loadExt,EXT,suggest,canon,coreCount,shareText,openAnswers,picksFor,randomPicks,dayKey,P,BANK,listEntries,entriesOf,mapOf,judge,cleanRS,onNode,applyRS,makePrompt,pickBrawlPrompt,safeRe,brawlCandidates,streakFrom,D,B,G,Net,Sea,Daily,store,startDive,submitDive,nextPrompt,joinBrawl,toMenu,zoneOf,depthOf,SQ,rematch,startMatch,
   rankInfo,said,known,extFull,gemPool,seafloorFind,tailPending,byN,dlev,foldA,absBand,sendBrawl,clearCheck,TIERS,CATS,RANK,MORE,DAILY_POOLS,
-  bestOf,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,fishHTML,fishGrid,lookOf,showEmote,
+  PASS,Unlock,bestOf,deepestR,shownBest,standingText,showStanding,slotEntry,answerOrder,finishDive,showResultsOfToday,extGaveUp,RULES_FROM,fishHTML,fishGrid,lookOf,showEmote,
   setDay(d){D.day=d},setToday(k){DAY_TEST=/^\d{8}$/.test(k)?k:''},setAir(ms){D.deadline=performance.now()+ms},
   // setSeed: the dive's seed (which gem is the Seafloor find); setPools: swap the Daily eras, [['YYYYMMDD',[prompt indices]],…]
   setSeed(s){return D.seed=setSeed(s)},setPools(a){DAILY_POOLS.length=0;for(const x of a||[])DAILY_POOLS.push(x);return DAILY_POOLS}};

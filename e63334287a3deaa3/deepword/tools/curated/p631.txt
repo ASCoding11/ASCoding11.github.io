@@ -1,7 +1,7 @@
 list: ~631
 # Curated answers for the list "~631" (bank file p631.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
-#   631 | Name a pro team in the US or Canada whose nickname doesn't end in S
+#   631 | Name a pro sports team in the US or Canada whose nickname does not end in S, like the Miami Heat
 # One answer per line, in any spelling the list accepts (node tools/curate.js show ~631 prints them).
 # Then: node tools/curate.js check ~631
 #
@@ -94,10 +94,6 @@ north carolina courage
 Minnesota Frost
 Boston Fleet
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -121,8 +117,8 @@ Atletico Ottawa
 Vancouver FC
 # National Lacrosse League (box lacrosse).
 Georgia Swarm|swarm
-Toronto Rock
-Saskatchewan Rush
+Toronto Rock|rock
+Saskatchewan Rush|rush
 Colorado Mammoth
 # Unrivaled (women's 3-on-3 basketball in Miami). The Lunar Owls and Laces end in S.
 Rose BC|rose
@@ -162,9 +158,271 @@ red sox|bosox
 white sox|chisox
 columbus crew|columbus crew sc
 st louis city|saint louis city|st louis city sc
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+# Minor-league baseball clubs whose nickname does not end in S.
+Altoona Curve
+Bowie Baysox
+Wichita Wind Surge
+Greenville Drive
+Winston-Salem Dash
+Beloit Sky Carp
+Everett AquaSox
+Lake Elsinore Storm
+Visalia Rawhide
+Salem Red Sox
+Pawtucket Red Sox|paw sox
+Fort Myers Miracle
+York Revolution
+# AHL hockey.
+Hartford Wolf Pack|wolf pack
+Iowa Wild
+Laval Rocket
+Manitoba Moose|moose
+Ontario Reign
+San Jose Barracuda
+Syracuse Crunch
+Stockton Heat
+Abbotsford Heat
+San Antonio Rampage
+# ECHL hockey.
+Adirondack Thunder
+Bloomington Bison
+Indy Fuel
+Rapid City Rush
+Toledo Walleye
+Wichita Thunder
+Toledo Storm
+Greenville Grrrowl
+Augusta Lynx
+Pee Dee Pride
+Macon Whoopee
+# NBA G League.
+Birmingham Squadron|squadron
+Capital City Go-Go|go go
+Cleveland Charge
+Canton Charge
+Grand Rapids Gold
+Greensboro Swarm
+Memphis Hustle
+Motor City Cruise
+Noblesville Boom
+Oklahoma City Blue
+Osceola Magic
+Lakeland Magic
+Raptors 905
+Sioux Falls Skyforce
+Wisconsin Herd|herd
+Rip City Remix
+Idaho Stampede
+Bakersfield Jam
+Utah Flash
+Anaheim Arsenal
+Springfield Armor
+Iowa Energy
+Asheville Altitude
+Huntsville Flight
+Roanoke Dazzle
+Greenville Groove
+# USL Championship and League One soccer.
+Birmingham Legion FC
+Charleston Battery
+Detroit City FC
+El Paso Locomotive FC
+FC Tulsa|tulsa
+Hartford Athletic
+Indy Eleven
+Lexington SC
+Loudoun United FC
+Louisville City FC|louisville city
+Memphis 901 FC
+Miami FC
+Monterey Bay FC
+New Mexico United
+North Carolina FC
+Orange County SC
+Phoenix Rising FC|phoenix rising
+Rhode Island FC
+Sacramento Republic FC|sacramento republic|republic
+San Antonio FC
+Sporting JAX
+Brooklyn FC
+Charlotte Independence
+Forward Madison FC
+Greenville Triumph SC
+One Knoxville SC
+Northern Colorado Hailstorm FC
+Spokane Velocity FC
+Tormenta FC
+Union Omaha
+AV Alta FC
+Westchester SC
+# USL Super League and Northern Super League (women's soccer).
+Carolina Ascent FC
+Dallas Trinity FC
+DC Power FC
+Fort Lauderdale United FC
+Spokane Zephyr FC
+Tampa Bay Sun FC
+AFC Toronto
+Calgary Wild FC
+Ottawa Rapid FC
+Vancouver Rise FC
+# Women's soccer of the past.
+Washington Freedom
+Atlanta Beat
+New York Power
+Philadelphia Charge
+San Diego Spirit
+FC Gold Pride
+magicJack
+Western New York Flash
+FC Kansas City
+# Men's soccer of the past.
+Chicago Sting
+Dallas Tornado
+California Surf
+Philadelphia Fury
+# Football leagues of the past.
+Edmonton Football Team
+Las Vegas Posse
+Chicago Blitz
+Denver Gold
+Birmingham Iron
+San Diego Fleet
+Los Angeles Xtreme|la xtreme
+Memphis Maniax
+Orlando Rage
+# Arena football.
+Tampa Bay Storm
+Philadelphia Soul
+Chicago Rush
+Colorado Crush
+Georgia Force
+Utah Blaze
+Grand Rapids Rampage
+Kansas City Brigade
+New Orleans VooDoo
+Detroit Drive
+Washington Valor
+Baltimore Brigade
+Pittsburgh Power
+Spokane Shock
+Portland Thunder
+Albany Empire
+# Indoor soccer (MASL).
+Baltimore Blast
+Milwaukee Wave
+Ontario Fury
+St. Louis Ambush
+Utica City FC
+Harrisburg Heat
+# Major League Rugby, Major League Cricket, pro volleyball, CEBL basketball and the TGL.
+Anthem RC
+NOLA Gold
+Old Glory DC
+San Diego Legion
+Rugby New York
+MI New York
+Grand Rapids Rise
+Atlanta Vibe|vibe
+Columbus Fury
+Indy Ignite
+San Diego Mojo
+Vegas Thrill
+Calgary Surge
+Montreal Alliance
+Atlanta Drive GC
+Boston Common Golf
+Los Angeles Golf Club
+New York Golf Club
+The Bay Golf Club
+# WNBA of the past.
+# Smaller pro hockey leagues (SPHL, FPHL).
+Huntsville Havoc
+Macon Mayhem
+Quad City Storm
+Baton Rouge Zydeco
+# More minor-league and independent baseball, past and present.
+Northern Colorado Owlz|orem owlz
+Missoula Osprey
+Trenton Thunder
+Salt Lake Buzz
+Reno Silver Sox
+Colorado Springs Sky Sox
+Ottawa Lynx
+Bakersfield Blaze
+Salem Avalanche
+San Bernardino Spirit
+Sarasota Red Sox
+West Virginia Power
+Atlantic City Surf
+Nashua Pride
+# Early NFL clubs.
+Providence Steam Roller
+Racine Legion
+Tonawanda Kardex
+# The World Football League of the 1970s.
+Shreveport Steamer
+Portland Storm
+Southern California Sun
+Philadelphia Bell
+# More minor-league and lower-division clubs, past and present.
+Mesa Solar Sox
+Stockton Thunder
+Baton Rouge Kingfish
+Florence Pride
+Columbia Inferno
+Huntington Blizzard
+Brampton Beast
+Connecticut Whale
+Florida Flame
+Grand Rapids Drive
+G League Ignite|ignite
+Green Bay Blizzard
+San Diego Strike Force
+Fishers Freight
+Sioux Falls Storm
+Salina Liberty
+Ventura County FC
+Tacoma Defiance
+North Texas SC
+Crown Legacy FC
+Chattanooga FC
+Carolina Core FC
+Huntsville City FC
+Ottawa Fury FC
+Jacksonville Armada FC
+Rayo OKC
+FC Edmonton
+Santa Fe Fuego
+Jacksonville Icemen|icemen
+Peoria Rivermen|rivermen
+Fayetteville Marksmen|marksmen
+FC Supra du Québec|supra|fc supra|supra du quebec
+thunder|okc
+philadelphia union|philly union
+heat|heat miami
+liberty|ny liberty
+orlando pride|pride orlando
+avalanche|avalance
+lightning|lightening
+jazz|jaz|jass|utah jass
+thunder|oklahoma thunder
+red sox|red socks|boston red socks|red sock|redsocks
+lightning|tampa lightning|litening|lighting|tampa bay bolts
+white sox|white socks|chicago white socks
+avalanche|colorado avs
+kraken|cracken|craken
+mammoth|mamouth
+sky|skye
+lafc|los angeles football club
+lynx|linx|lynks
+sun|conn sun|ct sun
+atlanta united|atl united
+nycfc|new york city football club
+dc united|washington dc united|washington united
+orlando city|orlando sc
+real salt lake|real salt lake city
+fc cincinnati|cincinnati fc|cincinatti fc|fc cincy
+fc dallas|dallas fc
+minnesota united|loons
+sporting kansas city|skc|kansas city sporting

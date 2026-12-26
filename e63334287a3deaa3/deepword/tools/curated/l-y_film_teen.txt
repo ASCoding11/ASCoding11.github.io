@@ -35,6 +35,7 @@ Monsters University
 Back to the Future
 Descendants
 --- 30
+American Pie
 
 [gem]
 Pretty in Pink
@@ -43,3 +44,53 @@ October Sky
 Gregory's Girl
 Brink!
 Bend It Like Beckham
+
+[drop]
+party membership card
+tower of terror
+escape to witch mountain
+attack of the crab monsters
+thor tales of asgard
+puss in boots the three diablos
+not of this earth
+mr boogedy
+dr goldfoot and the bikini machine
+der rauber hotzenplotz
+pippi goes south
+you lucky dog
+campus swingers
+teenage playmates
+varsity playthings
+naughty coeds
+school girl complex hosobu hen
+dasepo naughty girls
+smartie pants
+oppai volleyball
+young and wild
+mardi gras spring break
+hot moves
+f k it list
+getting my brother laid
+stoned age
+private school
+
+[add]
+American Pie
+Superbad
+Easy A
+Animal House
+21 Jump Street
+Booksmart
+Project X
+Old School
+Turning Red
+Inside Out 2
+John Tucker Must Die
+St Trinian's
+Kes
+Cruel Intentions
+Fast Times at Ridgemont High
+Do Revenge
+Barely Lethal
+Van Wilder
+Bill & Ted's Excellent Adventure|Bill and Ted

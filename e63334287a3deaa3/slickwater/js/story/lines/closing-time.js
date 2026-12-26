@@ -148,6 +148,8 @@ odell: She's not on your list! Read your list!
 odell: I rebuilt that gearbox with my own hands!
   > ¡Yo armé esa caja de cambios con mis propias manos!
 == fetch story
+! Odell wants to be left behind, for what he did. Jonah helps him up.
+  > Odell quiere que lo dejen ahí, por lo que hizo. Jonah lo ayuda a levantarse.
 odell: Leave me, boy. You go.
   > Déjame, muchacho. Tú vete.
 jonah: No.
@@ -181,6 +183,10 @@ odell: Don't look, son. It was always crooked.
 
 # --- two in the morning
 == diner story
+! The garage is gone. They all stay at Nell's diner now.
+  > Se quedaron sin taller. Ahora todos viven en la cafetería de Nell.
+! Hale calls. On Sunday he shows his tower to buyers. Mara asks what the top floor costs.
+  > Hale llama. El domingo muestra su torre a compradores. Mara pregunta cuánto cuesta el último piso.
 nell: Soup. There's plenty. It came with us.
   > Sopa. Hay bastante. Se vino con nosotros.
 [wait 1]

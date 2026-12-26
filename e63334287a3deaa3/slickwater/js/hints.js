@@ -25,7 +25,7 @@
   // Walter wrote down where to honk: said in the last street before City Hall (js/story/m01.js), where a thumb or a hand looks for the button
   var hooted = false; RP.on('horn', function () { hooted = true; });
   Hi.add('horn', { on: 'car', keys: ['horn'], pad: [10], t: 'Honk', touch: 'Honk: the button with the speaker, left of Brake', wait: 0.3, when: function (p, v) { var c = RP.Run.cur; return !!c && c.def.id === 'borrowed-time' && c.def.steps[c.step].id === 'hall' && Math.hypot(v.pos.x - 813, v.pos.z - 5215) < 230; }, done: function () { return hooted; } });
-  Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return RP.In.down('radio'); } });
+  Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', touch: 'Tap the radio for the next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return !!RP.Radio && !!RP.Radio.turned; } });
   Hi.add('switch', { keys: ['switch'], pad: ['switch'], t: 'Change over: Mara or Jonah', wait: 30, when: function () { return RP.HUD.maySwap(); }, done: function () { return swapped; } });
   var swapped = false; RP.on('switched', function () { swapped = true; });
   Hi.add('move', { on: 'foot', keys: ['up', 'left', 'down', 'right'], pad: ['Left stick'], t: 'Move', touch: 'Left thumb: move. Right thumb: look', wait: 5, when: function () { return moved < 1; }, done: function () { return moved >= 1; } });
@@ -37,13 +37,13 @@
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
   Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 
-  // ---- a machine that can't keep up. ../autores.js has made the picture as coarse as it goes and it is still slow: say once, and never again, that Low is smoother; the pause menu
+  // ---- a machine that can't keep up. js/sharp.js has made the picture as coarse as it goes and it is still slow: say once, and never again, that Low is smoother; the pause menu
   // then has a button for it (js/menu.js). Counted in real time and only while playing: a minute more of under 25 pictures a second than of better. Hi.lower(): 'low', or '' when it is on already. Hi.slow: it has been slow
   var was = 0, bad = 0, played = 0, one = 0, KEY = 'slickwater:slow'; Hi.slow = false; Hi.trial = false;
   Hi.lower = function () { return RP.R.qname === 'low' ? '' : 'low'; };
   function pace(at) {
     var n = at || performance.now(), d = (n - was) / 1000; was = n; if (d <= 0 || d > 1 || document.hidden || RP.test && !Hi.trial) return; one += (d - one) * 0.08; if ((played += d) < 40) return;
-    bad = Math.max(0, Math.min(80, bad + (one > 1 / 25 && (!window.AutoRes || AutoRes.scale < 0.55 || one > 1 / 15) ? d : -d))); if (bad > 60 && !Hi.slow && Hi.lower()) Hi.slow = true;
+    bad = Math.max(0, Math.min(80, bad + (one > 1 / 25 && (RP.Sharp.low() || one > 1 / 15) ? d : -d))); if (bad > 60 && !Hi.slow && Hi.lower()) Hi.slow = true;
   }
   Hi.pace = pace;   // (with a time: for the tests)
   function saidSlow(on) { try { if (on) localStorage.setItem(KEY, '1'); return !!localStorage.getItem(KEY); } catch (e) { return !!Hi.told; } }

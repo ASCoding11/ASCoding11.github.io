@@ -84,7 +84,8 @@ LS.system({ name: 'player', order: 20,
       if (want) { v = I.sprint && m.stam > 1 ? gt[4] : I.slow ? (mag > 0.6 ? gt[2] : gt[1]) : mag < 0.45 ? gt[1] : mag < 0.8 ? gt[2] : gt[3]; if (Math.cos(Math.atan2(dx, dz) - m.a) < -0.3 && m.v < 2) v = Math.min(v, gt[2]); }
       m.ctl.v = v; a.mvx = a.mvz = 0; pl.stam = m.stam;
     } else {
-      const sprint = I.sprint && mag > 0.5 && pl.stam > 0 && !aim && a.crouch < 0.5; const mo = a.mo; let v = aim ? Math.min(TU.player.aim, mo.walk) : a.crouch > 0.5 ? TU.player.crouch : sprint ? mo.sprint : I.slow ? mo.walk : mo.run;      // the speeds the Drifter's own captured walk, jog and sprint cover the ground at v *= mag < 0.5 && !sprint ? Math.max(0.47, mag * 1.6) : 1;
+      const sprint = I.sprint && mag > 0.5 && pl.stam > 0 && !aim && a.crouch < 0.5; const mo = a.mo; let v = aim ? Math.min(TU.player.aim, mo.walk) : a.crouch > 0.5 ? TU.player.crouch : sprint ? mo.sprint : I.slow ? mo.walk : mo.run;      // the speeds the Drifter's own captured walk, jog and sprint cover the ground at
+      v *= mag < 0.5 && !sprint ? Math.max(0.47, mag * 1.6) : 1;      // a small push of the stick walks
       a.mvx = dx / (mag || 1) * (mag > 0.08 ? v : 0); a.mvz = dz / (mag || 1) * (mag > 0.08 ? v : 0);
       if (sprint && a.sp > 4) { pl.stam = Math.max(0, pl.stam - TU.player.sprintCost * dt); pl.stamT = t; } else if (t - pl.stamT > TU.player.staminaWait) pl.stam = Math.min(TU.player.stamina, pl.stam + TU.player.staminaBack * dt);
     }

@@ -887,7 +887,7 @@ function showOver() {
   G.state = 'over'; G.overAt = performance.now();
   $('#oCause').textContent = G.mode === 'daily' ? `Daily run · ${G.cause === 'mine' ? 'Hit a mine' : 'Lost in space'}` : G.cause === 'mine' ? 'Hit a mine' : 'Lost in space';
   $('#oScore').textContent = run.score;
-  const best = G.mode === 'daily' ? save.daily.best : save.best;
+  const best = +(G.mode === 'daily' ? save.daily.best : save.best) || 0;
   $('#oBest').innerHTML = run.score > run.startBest && run.score > 0 ? '<span class="newbest">New best</span>' : `${G.mode === 'daily' ? 'Today’s best' : 'Best'} ${best}`;
   $('#oMini').innerHTML = `<span>Hops <b>${run.hops}</b></span><span>Perfects <b>${run.perfects}</b></span><span>Best streak <b>${run.maxCombo}</b></span><span>Shards <b>+${run.shards}</b></span>`;
   $('#oMissions').innerHTML = missionsHtml(true);
@@ -897,7 +897,7 @@ function showOver() {
   const canRevive = G.mode !== 'daily' && !run.revived && run.hops >= 3;
   rv.hidden = !canRevive;
   rv.disabled = save.shards < REVIVE_COST;
-  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${save.shards}` : '');
+  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${+save.shards || 0}` : '');
   $('#btnShare').textContent = G.mode === 'daily' ? 'Share daily' : 'Share';
   showScreen('over'); showAd('adOver');
 }
@@ -922,16 +922,17 @@ function pause() { if (G.state !== 'play') return; G.state = 'paused'; $('#pScor
 function resume() { if (G.state !== 'paused') return; G.state = 'play'; showScreen(null); last = performance.now(); }
 function quitRun() { finalizeRun(); rollMissions(); run = null; G.state = 'idle'; showMenu(); }
 
-// The hangar shop is closed for now (the owner's call): skins can't be bought with shards, skins already owned stay yours to equip,
+// The hangar shop is closed for now (the owner's call): skins can't be bought with shards or seen in the hangar, skins already owned stay yours to equip,
 // and shards still add up. Set this to true to open buying again.
 const SHOP_OPEN = false;
+// While it is closed, only the skins a save owns are shown.
 function renderHangar() {
   $('#hShards').textContent = save.shards;
-  $('#skins').innerHTML = SKINS.map(k => {
+  $('#skins').innerHTML = SKINS.filter(k => SHOP_OPEN || save.owned.includes(k.id)).map(k => {
     const owned = save.owned.includes(k.id), eq = save.skin === k.id;
-    const st = eq ? '<span class="st">Equipped</span>' : owned ? '<span class="st">Equip</span>' : !SHOP_OPEN ? '<span class="st">Coming soon</span>' : `<span class="st cost">${SHARD_SVG}${k.cost}${save.shards >= k.cost ? ' · Unlock' : ''}</span>`;
+    const st = eq ? '<span class="st">Equipped</span>' : owned ? '<span class="st">Equip</span>' : `<span class="st cost">${SHARD_SVG}${k.cost}${save.shards >= k.cost ? ' · Unlock' : ''}</span>`;
     const glow = k.trail === 'rainbow' ? '#FFFFFF' : k.trail[0];
-    return `<button class="skin ${eq ? 'eq' : ''} ${owned ? '' : SHOP_OPEN && save.shards >= k.cost ? 'locked afford' : 'locked'}" data-id="${k.id}" style="--tr:${trailCss(k)};--b:${k.body};--g:${glow}"><span class="sw"></span><span class="nm">${k.name}</span>${st}</button>`;
+    return `<button class="skin ${eq ? 'eq' : ''} ${owned ? '' : save.shards >= k.cost ? 'locked afford' : 'locked'}" data-id="${k.id}" style="--tr:${trailCss(k)};--b:${k.body};--g:${glow}"><span class="sw"></span><span class="nm">${k.name}</span>${st}</button>`;
   }).join('');
 }
 $('#skins').addEventListener('click', e => {

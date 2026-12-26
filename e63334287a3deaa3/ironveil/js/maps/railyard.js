@@ -140,9 +140,9 @@
     id: 'railyard', num: 3, light: 'fire', seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
     line: 'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.',
     views: [[-21, 1.7, -4.6, 40, 2.6, -6.8], [61, 1.9, 2.5, 47, 3.0, -8], [-27, 1.75, -35.5, -52, 2.2, -41]],
+    press: () => { const st = MO.mission.state_(), P = MO.player.pos; return st.phase === 'out' && !st.go && Math.hypot(TRUCK.x + 3.9 - P.x, TRUCK.z - P.z) < 16; },      // (at the truck they come for you: flank.js. It does not leave with men about, so hanging back would let it go)
     paint: paint, flow: [0, 0], get exitLabel() { return MO.mission.state_().phase === 'out' ? 'Truck' : 'Coal stage'; }, get exitTitle() { const st = MO.mission.state_(); return st.phase === 'out' ? 'Get to the truck behind the engine shed' : st.foot && !st.blown ? 'Climb the stair' : 'Climb the coal stage by the north gate'; }, exitHold: true, par: [540, 720],
-    via: [[-35, 26], [27, 24], [-26, -8], [-24, -39], [-44, -45]],
-    mapNotes: [[-41, -39, 'Engine shed'], [TRUCK.x, TRUCK.z, 'Truck'], [22, -10, 'Fuel train'], [-46, 20.6, 'Signal box'], [27, 25.5, 'Gate'], [-31, 25.5, 'Breach'], [-18, -43.5, 'Water tower'], [47, -54, 'North gate'], [56, -36.5, 'Coal stage'], [-35, 67, 'Start']],
+    mapNotes: [[-41, -39, 'Engine shed'], [TRUCK.x, TRUCK.z, 'Truck'], [56, -10, 'Fuel train'], [-46, 20.6, 'Signal box'], [27, 25.5, 'Gate'], [-31, 25.5, 'Breach'], [-18, -43.5, 'Water tower'], [47, -54, 'North gate'], [56, -36.5, 'Coal stage'], [-35, 67, 'Start']],
     build: (b, L, rnd) => {
       // --- the tracks: eight through the yard, and the shed's road into the engine shed to a buffer stop
       for (const z of TR) PR.track(b, -72, z, 72, z);
@@ -255,8 +255,7 @@
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },
     objective: (M) => (M.done < 3 ? { title: 'Set the charges on the fuel train', count: 'Charges', done: M.done, total: 3 } : { title: 'Get to the truck behind the engine shed' }),
-    intro: (M) => { M.say(WHO, 'That train is fuel for every tank between here and the coast. If it leaves the yard tonight, the beaches pay for it.', 6);
-      M.say(WHO, 'Three charges on three tank wagons, all on one fuse. The moment you set the first, it is burning: three minutes for the other two, and for you to get clear.', 7);
+    intro: (M) => { M.say(WHO, 'Three charges on three tank wagons, all on one fuse. The moment you set the first, it is burning: three minutes for the other two, and for you to get clear.', 7);
       M.say(WHO, 'The truck is waiting behind the engine shed. Hale and Marsh are with you. In through the gap in the wall, if it is still quiet.', 6); },
     skipPost: (p, st) => !!st.blown && !p.mg,      // back after the blast: the yard's first guards are behind you, and the men who run to the fire are the ones that count
     onBegin: (M, st) => {

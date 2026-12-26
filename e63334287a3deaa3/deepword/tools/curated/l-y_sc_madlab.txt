@@ -35,6 +35,7 @@ body parts
 laser
 books
 --- 30
+Syringe
 
 [gem]
 time machine
@@ -45,3 +46,8 @@ self-destruct button
 cobwebs
 Rick
 clone
+
+[add]
+Syringe
+specimen jar|specimens
+rat|mouse|lab mouse

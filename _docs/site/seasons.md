@@ -60,10 +60,17 @@ are under 120 px (phones, narrow windows) they aren't drawn there, and a small s
 top of the page's footer instead (`footScene`, a `<canvas class="season-foot">`). The shapes are drawn on one fixed
 canvas, `#season-fx`, inserted first in `<body>` at z-index -1 with `body{isolation:isolate}`, so it sits above the
 page background and under everything else; it takes no space, ignores the pointer, pauses when the tab is hidden or
-a game layer covers the page, runs at 30 fps on phones, and with prefers-reduced-motion shows the tint, the scene
+a game layer covers the page, runs at 30 fps on phones (and, for the rest of the visit, on a computer whose frames
+stay over 22 ms for a second and a half: `easy`), and with prefers-reduced-motion shows the tint, the scene
 and a few still shapes only (the turkey stands still). A small 🍂 / 🌴 / ❄ button in the footer turns it off or on for
 that browser (localStorage `season:off`); during the holidays its label says it turns off the holiday look as well
 as the snow. For testing: `?season=fall|sunset|holiday|winter|none` in the address (`holiday` is winter with the
 holidays, `winter` without), or `BackRoomSeasons.set('winter')` in the console (`set()` alone goes back to the
 date); `BackRoomSeasons.seasonFor(date)` is the date rule and `BackRoomSeasons.bench(n)` returns milliseconds per
 frame.
+
+**Grey text on a seasonal background (December 2026):** the greys (`--ink-2`, `--ink-3`) were picked for the everyday
+background, and on winter's light blue they fell under 4.5:1, the usual line for easy-to-read small text. `tint()` now
+moves each one towards `--ink` just until it reads well on both the tinted `--ground` and `--panel` (6:1 for
+`--ink-2`, 4.5:1 for `--ink-3`), and leaves it alone where it already does. The everyday `--ink-3` itself (kit.css,
+pages.css, the home page) is a shade stronger too, for the same reason.

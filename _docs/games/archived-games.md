@@ -38,7 +38,7 @@ kept). `halfsky/` was archived with them and **brought back on 15 Dec 2026** (Ni
 entry, its Leaderboards row (no `gone`), its What's new links (out of `GONE` in `news.js`) and its place off
 `ARCHIVED` in `feedback.js` were all restored the way described at the end of this paragraph, and its
 `.claude/agents/` note is no longer marked archived. They lost their card or puzzle cover on the Back Room page,
-their row in `GROUPS` on the phone page, their typed address (`GO` in `404.html`, like every archived game), the
+their row in `GROUPS` on the phone page, their typed address (`GO` in `404.html`; every archived game got one again on 24 Dec 2026, by folder: `/fourcast`), the
 Board menu, mini badges and weekly titles (`gone: 1` on their rows in `leaderboard.js`), and their Play buttons, New
 game chips and "All new" covers in What's new (`GONE` in `news.js`; their old entries stay, as text); the four daily
 puzzles also moved from `DAILY_GAMES` to `RETIRED` on the Daily Puzzles page, so their old days still count toward
@@ -69,9 +69,9 @@ player's saves. `ARCHIVED` is the one list: taking a game's row out of it when b
 above) takes it out of the Archive and the "Ask for a game back" menu together, with nothing to change in
 archive.js. When archiving a game, add its row to `ARCHIVED` (with `'p'` for a daily puzzle) and, if it has none
 yet, a row in `INFO` in archive.js for its type and line. Starhop's **hangar shop is closed for now**
-(`SHOP_OPEN = false` above `renderHangar`, the owner's call): skins can't be bought with shards (they say "Coming
-soon"), owned skins still equip, shards still add up, and the in-run revive is unchanged; set it to `true` to open
-buying again.
+(`SHOP_OPEN = false` above `renderHangar`, the owner's call): skins can't be bought with shards and the
+hangar shows only owned ones, owned skins still equip, shards still add up, and the in-run revive is unchanged; set
+it to `true` to open buying again.
 
 - **Kartwheel's models (December 2026).** `kartwheel/index.html` holds the race, the cameras, the online play and
   the road itself; the shapes are in two files beside it, both made in code with `modelkit.js`, `carkit.js` and
@@ -84,6 +84,8 @@ buying again.
   kart (`WALL`, 15 m from the middle), and nothing else may stand nearer. The N64 look (the default) bakes the karts
   to sprites, uses the plainer scenery and keeps painted strips for barriers. The game writes colours straight to
   the screen, so it sets `MK.linear = false`.
+- **Quarry's saved worlds.** The list is `quarry:worlds` and each world `quarry:w:<id>`. A world that can't be read stays closed (`store.broken`),
+  because opening it would save an empty one over it. Any other value that can't be read is copied to `<key>:bak` first.
 - **Quarry's models (December 2026).** Everything alive in Quarry is made in `quarry/creatures.js`
   (`QuarryModels({ THREE })`, called `Art` in `index.html`): the eleven creatures and the Void Wyrm, the miners,
   your own gloved hand, the helper drone, arrows and other shots, the End crystals and XP orbs. Shapes are boxes
@@ -96,3 +98,12 @@ buying again.
   hits and walking are in `MOBT` there and have nothing to do with the shapes. `HOLD` in `index.html` says where
   each kind of item is gripped, `poseHand()` moves the hand, and `updateShades()` draws the round pixel shadows, cut
   at block edges, in one mesh.
+
+## Deleted, not archived
+
+**Quizstream** (`quizstream/`, the class quiz version of Slipstream) was deleted on 25 Dec 2026, at Arjun's request: its
+folder, card, phone row, address (`/quizstream`), Party row, shop items and notes are gone, and it is not in the Archive or
+the "Ask for a game back" menu. Its What's new entries stay as text (`GONE` in `news.js`). Its room prefix `qz-` stays in the invite
+routing (`index.html`, `PREFIX` in `m/index.html`) and must not be used again: without it an old class link would open
+Rumble Karts. Question sets already shared are still in the database (`rooms/qz-<code>`) and in their makers' browsers
+(`quizstream:` keys); nothing reads them. To bring it back, revert the pull request that deleted it.

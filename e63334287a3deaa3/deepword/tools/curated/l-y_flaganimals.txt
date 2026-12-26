@@ -35,6 +35,16 @@ Salmon
 Cat
 Dolphin
 --- 30
+Rooster
+Goat
+Falcon
+Hawk
+Zebra
+Giraffe
+Rhino
+Kiwi
+Fox
+Duck
 
 [gem]
 Quetzal
@@ -45,3 +55,186 @@ Echidna
 Platypus
 Condor
 Frigatebird
+
+[add]
+Wyvern
+Pegasus
+Cockatrice
+Sphinx
+Harpy
+Chimera
+Basilisk
+Yale
+Liver bird
+Martlet
+Cornish chough|chough
+Cormorant
+Talbot
+Irish wolfhound|wolfhound
+Woodcock
+Hen|chicken
+Wren
+Iguanodon
+Plesiosaurus
+Megalosaurus
+Manx cat
+Guernsey cow
+Barbary macaque|barbary ape
+Secretary bird
+Wildebeest|gnu
+Sparrow
+Hornbill
+Zebu
+Pangolin
+Oryx
+African fish eagle|fish eagle
+Uganda kob|kob
+Grey crowned crane|crowned crane
+Giant tortoise|tortoise
+Sailfish
+Tropicbird|white-tailed tropicbird|longtail
+Sambar deer|sambar
+Coelacanth
+Wirebird|st helena plover
+Fur seal
+Macaroni penguin
+Emperor penguin
+Angelfish
+Blue marlin|marlin
+Starfish|sea star
+Bonefish
+Flying fish
+Doctor bird|red-billed streamertail
+Scarlet ibis
+Toucan
+Hoatzin|canje pheasant
+Alpaca
+Huemul
+Spectacled bear
+Glass frog
+Sea turtle|loggerhead turtle|green turtle
+Giant panda|panda
+Chinthe
+Anhinga|snakebird
+Lionfish
+Tamaraw
+Philippine eagle|monkey-eating eagle
+Bali myna|bali starling
+Cuscus
+Cassowary
+Octopus
+Huia
+Feathertail glider|feather-tailed glider
+Frill-necked lizard|frilled lizard
+Lipizzaner|lipizzan
+Mouflon
+Nightingale
+Tuna
+Brown bear
+Chamois
+Golden eagle
+Bald eagle
+Black grouse|grouse
+Capercaillie
+Capelin
+Lumpfish
+Herring
+Pike
+Ibex
+Okapi
+Snow leopard
+Saiga
+Bighorn sheep
+Orca|killer whale
+Sea lion
+Grizzly bear
+Black bear
+Arctic fox
+Snowy owl
+Atlantic puffin|puffin
+Canada goose
+Peregrine falcon
+Ostrich
+Tasmanian devil
+Wombat
+Dingo
+Porcupine
+Mole
+Ladybug|ladybird
+Dragonfly
+Scarab|scarab beetle|beetle
+Grasshopper
+Cobra|king cobra
+Clownfish
+Zimbabwe bird
+Wild boar
+Hippogriff
+Sea serpent
+Monarch butterfly
+Mountain lion
+Red deer
+Roe deer
+White-tailed deer
+Lamb
+Ant
+Cicada
+Gecko
+Chameleon
+Iguana
+Manatee
+Humpback whale
+Beluga
+Sea otter
+Cheetah
+Rhea
+Kingfisher
+Robin
+Turkey
+Goldfinch
+Osprey
+Gyrfalcon
+Bateleur
+Gazelle
+Scallop|scallop shell|escallop
+Trout|brown trout
+Merlion
+Eagle|white eagle
+Lion|golden lion|red lion
+Dragon|red dragon|welsh dragon
+Bear|california grizzly|grizzly
+Horse|white horse|wild horse
+Snake|serpent
+Tiger|bengal tiger
+Panther|black panther
+Elephant|white elephant
+Hawk|hawk of quraish
+Rooster|cockerel
+Pelican|brown pelican
+Penguin|king penguin
+Frigatebird|frigate
+Heron|white heron|great egret|kotuku
+Wolf|she wolf
+Whale|blue whale
+Dove|turtle dove
+Griffin|griffon
+Dog|doge|shiba inu
+Eagle|egal|eagal|egle
+Lion|lyon
+Bear|bare
+Snake|snak
+Horse|hors
+Elephant|elefent
+Tiger|tigr
+Bird|brid|berd|burd
+Fish|fihs
+Kangaroo|kangaru
+Deer|dear|dere
+Owl|oul|owel
+Leopard|lepord|leapord|lepperd
+Wolf|wofl
+Cow|kow
+Loon|lune
+Cat|kat
+Rooster|ruster
+Goat|gote|gaot
+Hawk|hauk

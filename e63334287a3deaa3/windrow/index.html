@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -80,8 +81,14 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:800}
 /* touch controls: hidden until a finger touches the screen */
 #touch{display:none;position:absolute;inset:0;pointer-events:none}
 body.touch #touch{display:block}
-body.touch .slot kbd,body.touch .kbonly{display:none}
+body.touch .slot kbd,body.pad .slot kbd,body.touch:not(.pad) .kbonly{display:none}
+/* with a controller: its own list of buttons in place of the key and touch hints */
+body.pad #touch,body.pad #howKeys,body.pad #howTouch{display:none!important}
+[data-pad-list]{margin:10px 0}
 #tStick{position:absolute;left:calc(22px + var(--sl));bottom:calc(26px + var(--sb));width:124px;height:124px;border-radius:50%;background:rgba(246,236,212,.2);border:2px solid rgba(255,255,255,.45);pointer-events:auto;touch-action:none}
+/* a thumb that lands just beside the stick still moves you (the tool bar stays on top of that rim) */
+#tStick::before{content:"";position:absolute;inset:-18px -30px -26px -22px;border-radius:40px}
+#hTools{z-index:1}
 #tStick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(246,236,212,.85);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(30,24,14,.5);color:#fff;font-size:12px;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;padding:0;text-transform:uppercase}
 .tb.down,.tb.on{background:rgba(224,181,58,.85);color:var(--ink);border-color:#fff}
@@ -172,6 +179,12 @@ ol.how{margin:8px 0;padding-left:20px;color:var(--ink-2);line-height:1.4}
 ol.how li{margin-bottom:5px}
 @media (max-width:700px){#jBody{grid-template-columns:1fr}#jSide{max-height:none}.card{padding:15px 14px}}
 @media (max-height:480px){.card{padding:12px 16px}#title h1{font-size:40px}.stack{margin-top:8px;flex-direction:row;flex-wrap:wrap;justify-content:center}.tag{font-size:15px;margin:4px 0}#jSide{max-height:56vh}#jBody{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+/* phones: the shed's tabs, purse and Close stay on one line, in view while the list scrolls */
+body.touch #journal .head{position:sticky;top:calc(-1*max(14px,var(--st)));z-index:2;background:var(--paper);margin:-8px 0 6px;padding:8px 0;gap:6px}
+body.touch #journal .head .row{flex-wrap:nowrap;margin-left:auto}
+body.touch #journal .head .btn{min-height:40px}
+body.touch #jPurse{white-space:nowrap}#jPurse svg{width:18px;height:18px}
+@media (max-width:400px){body.touch #journal .head,body.touch #journal .head .row,body.touch #journal .tabs{gap:5px}body.touch #journal .head .btn{font-size:13px;padding:6px 8px}body.touch #jPurse{font-size:13px;padding:4px 8px}}
 @media (prefers-reduced-motion:reduce){.toast,#acN.pop{animation:none}}
 /* stories: the story's name on the title, the list of stories, the cover while the page changes story, a story's own
    line on the HUD (#hStory, under the sack), and the bar that fills on a prompt you hold */
@@ -257,6 +270,7 @@ ol.how li{margin-bottom:5px}
   <div class="overlay" id="pause" hidden>
     <div class="card">
       <h2>Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn go" id="resumeBtn" type="button">Back to the leaves</button>
         <button class="btn" id="pJournal" type="button">Shed and map</button>
@@ -305,6 +319,7 @@ ol.how li{margin-bottom:5px}
         <li>Acorns pay for bigger and better tools in the shed, and open the next garden gate.</li>
         <li>Clear a garden completely for a bonus and a new trick. The leaf finder points at the last few.</li>
       </ol>
+      <div data-pad-list hidden></div>
       <p class="note kbonly" id="howKeys" data-noi18n></p>
       <p class="note" id="howTouch" hidden>Left thumb walks, drag anywhere else to look. Tap Grab once for each handful; hold Rake or Blow to work them. Tap a tool at the bottom to switch.</p>
     </div>
@@ -322,6 +337,7 @@ ol.how li{margin-bottom:5px}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../keybinds.js"></script>
 <script src="js/story-main.js"></script>
 <script src="js/story-kit.js"></script>
@@ -341,6 +357,7 @@ ol.how li{margin-bottom:5px}
 <script src="js/leaves.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/hands.js"></script>
+<script src="js/grab.js"></script>
 <script src="js/models.js"></script>
 <script src="js/game.js"></script>
 </body>

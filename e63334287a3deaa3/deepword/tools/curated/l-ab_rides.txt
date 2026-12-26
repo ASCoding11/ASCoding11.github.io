@@ -229,7 +229,7 @@ Power surge
 Magic carpet|flying carpet
 Rainbow ride|rainbow
 Gyro tower|rotating tower|sky tower
-Bungee jump|bungee jumping
+Bungee jump|bungee jumping|bungee
 Water coaster|master blaster|uphill water coaster
 Raft slide|family raft slide|funnel slide
 Aerial carousel|flying elephants|dumbo ride
@@ -655,7 +655,7 @@ Screen based ride
 5D cinema
 Immersive tunnel
 Rocket jets
-Spinner ride
+Spinner ride|spinner
 Driving school
 Jeep safari
 Safari train
@@ -1361,3 +1361,4 @@ Mine dark ride
 Western dark ride
 Pirate ride
 Musical dark ride
+Go-karts|go karting

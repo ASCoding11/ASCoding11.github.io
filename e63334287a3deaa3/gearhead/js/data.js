@@ -5,14 +5,15 @@
   'use strict';
   var D = {};
 
+  // show: a car of this kind on show in the collector gallery adds this many points to the collection's bonus (core.showBonus)
   D.RARITY = [
-    { id: 'common', name: 'Common', col: '#9aa3ad' },
-    { id: 'uncommon', name: 'Uncommon', col: '#4fb06a' },
-    { id: 'rare', name: 'Rare', col: '#3d8ee8' },
-    { id: 'epic', name: 'Epic', col: '#9a5ae8' },
-    { id: 'legendary', name: 'Legendary', col: '#f0a020' },
-    { id: 'exotic', name: 'Exotic', col: '#ef4f6e' },
-    { id: 'mythic', name: 'Mythic', col: '#29d3d0' }
+    { id: 'common', name: 'Common', col: '#9aa3ad', show: 1 },
+    { id: 'uncommon', name: 'Uncommon', col: '#4fb06a', show: 1 },
+    { id: 'rare', name: 'Rare', col: '#3d8ee8', show: 2 },
+    { id: 'epic', name: 'Epic', col: '#9a5ae8', show: 2 },
+    { id: 'legendary', name: 'Legendary', col: '#f0a020', show: 3 },
+    { id: 'exotic', name: 'Exotic', col: '#ef4f6e', show: 4 },
+    { id: 'mythic', name: 'Mythic', col: '#29d3d0', show: 5 }
   ];
 
   /* Cars. tier 1..7 (Economy, Professional, Performance, Luxury, Supercar, Hypercar, Experimental); price is the
@@ -54,8 +55,9 @@
     { id: 'flamingo', name: 'Flamingo', cat: 'Open cruiser', tier: 4, rar: 3, price: 800000, rep: 1, body: 'flamingo', top: 8, acc: 7, hand: 6, brake: 7, grip: 7, off: 2, col: '#ff7fb0', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     { id: 'firecrest', name: 'Firecrest', cat: 'Grand Prix veteran', tier: 5, rar: 4, price: 3000000, rep: 1, body: 'firecrest', top: 8, acc: 9, hand: 10, brake: 8, grip: 8, off: 2, col: '#e0322a', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     { id: 'nightjar', name: 'Nightjar', cat: 'Record breaker', tier: 6, rar: 5, price: 15000000, rep: 1, body: 'nightjar', top: 10, acc: 9, hand: 8, brake: 9, grip: 9, off: 1, col: '#3a3f8f', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
-    // The Founder's Car: only while the `car` perk is on (core.setPerks); never sold, never counted in the book.
-    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Founder perk' }
+    // The Founder's Car: a look out of the shop's drops, or the old `car` pass (core.hasFounder); not counted in the book, and it
+    // drives like the best of your own cars, whatever stands here (core.driveStats).
+    { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Drives like the best car you own' }
   ];
 
   // Every different car you own after the Kettle: this much on everything the business earns, for good (core.carMult), new companies too.
@@ -123,7 +125,7 @@
     { id: 'lounge', name: 'Customer lounge', stage: 3, cost: 380000, need: ['bay6'], desc: 'Premium customers: opens detailing. 20% more buyers.' },
     // Stage 4: luxury dealership
     { id: 'glass', name: 'Glass luxury showroom', stage: 4, cost: 900000, need: ['lounge'], lvl: 5, desc: 'A two-floor glass showroom: four more spots, luxury buyers.', big: true },
-    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 1700000, need: ['glass'], desc: 'Show cars from your collection. Visitors pay to see them.' },
+    { id: 'gallery', name: 'Collector gallery', stage: 4, cost: 1700000, need: ['glass'], desc: 'Six of your own cars on show. Each different one raises everything you earn, rare ones most.' },
     { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 2800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
     { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 4500000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
     // Stage 5: automotive corporation
@@ -132,7 +134,7 @@
     { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 60000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
     // Stage 6: hypercar empire (Harbor Row)
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
-    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
+    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower: more cars on show, more on everything you earn.', big: true },
     { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 80e9, last: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
     { id: 'marina', name: 'Private marina', stage: 6, cost: 900e9, last: 450e9, mid: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
     // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
@@ -146,8 +148,13 @@
   ];
 
   /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
-     and division for good, kept when you found a new company. Each costs g times the last. The arena shows them (world.js). */
-  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+     and division for good, kept when you found a new company. The first cost what `first` says and lead up to `cost`, which
+     each one after that is g times more than: about one a visit (until D.BAL 5 five or six fell in one visit and four in the
+     next; until 25 December 2026 a cup added 10% and cost 1.18 times the last, which made it one every other visit from the third week on). was: the prices until then, which a company begun under them keeps: `cost`, or in an older one still last or mid,
+     and g (core.cupCost). The arena shows them (world.js), each in the colour of its name; after the twelfth the names come round again. */
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], first: [11200e18, 30000e18, 80000e18, 200000e18], cost: 500000e18, g: 1.1, was: { cost: 11200e18, last: 5600e18, mid: 400e18, g: 1.4 }, per: 0.2, big: true, district: 'valley', desc: 'All income +20% for good, even after you found a new company.' };
+  D.CUPS = [{ name: 'Copper Cup', c: 0xd9773a }, { name: 'Silver Cup', c: 0xc9d3e6 }, { name: 'Gold Cup', c: 0xffc21f }, { name: 'Emerald Cup', c: 0x1fc878 }, { name: 'Ruby Cup', c: 0xff3355 }, { name: 'Sapphire Cup', c: 0x2f6bff },
+    { name: 'Amethyst Cup', c: 0xa04dff }, { name: 'Rose Cup', c: 0xff7ab8 }, { name: 'Ice Cup', c: 0x7fe4ff }, { name: 'Midnight Cup', c: 0x2a2f78 }, { name: 'Sunset Cup', c: 0xff8a1f }, { name: 'Diamond Cup', c: 0xf4fbff }];
 
   /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
      every `pay` seconds (from the tower on each is 7 to 100 times dearer than the last and pays back in about twice the time, so it
@@ -172,9 +179,11 @@
   D.LEGACY = 0.02;
   D.FOUND_POW = 0.2;            // Founder Points in all = 10 x (everything ever earned / $1M) ^ this
   D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
-  D.BAL = 4;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again)
+  D.BAL = 5;                    // the save's balance version: 2 = the longer game of December 2026, 3 = the car collection (dearer last buildings that pay the same), 4 = the foreman's pot (the same again), 5 = the Grand Cups further apart
   D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
+  D.FIRST = 180;                // a big building this many seconds away or less goes before a new company (core.foundFirst)
   D.WORTH = 2;                  // the income bonus has to grow this many times before the game calls a new company worth it (core.foundInfo)
+  D.STALL = { worth: 1.5, mins: 120 };   // or this many times, once the next building is more than `mins` minutes of income away: this company has stopped (core.stalled)
   D.BACK = [15, 25, 30, 30, 30, 35, 45];   // minutes of play until a new company earns as much a second as the last one did: your second company, your third... (measured with the test player founding at x2; the last figure goes for all later ones)
   D.PLANS = 0.5;                // a building you had in an earlier company costs this share of its price: you keep the plans (S.plans)
   D.FOUND_MIN = 10;             // fewest Founder Points a founding can give ($1M earned)
@@ -219,7 +228,7 @@
   // The passes that do something other than double: each also adds a flat part to every job and sale, because faster work or
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
-  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
+  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.4, hands: 1.35 };
   // The foreman has a pot of his own (S.auto.pot): once you have told him how much (core.foreAsk), that share of what the shop puts in the
   // register goes into it, here and while you are away, until it holds what he is saving for: the cheapest upgrade or training. He looks
   // every `every` seconds and pays from the pot only. Your cash, and all you earn with your own hands, he never touches.
@@ -332,9 +341,11 @@
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
      cash is the reward, paid the moment it is ticked (core.objCash: from D.OBJ_FROM on never less than D.OBJ_SECS seconds of what the shop earns). The early ones come every few seconds on purpose. The save holds
      the place in this list (S.obj), so moving one needs a step in core.js sanitize (S.objV says which order it counts in). */
+  // OBJ_GONE: a goal that only asks you to try something (no pad of its own) goes by, unpaid, once this many pads that come later in the list stand
+  D.OBJ_GONE = 4;
   D.OBJ_SECS = 10; D.OBJ_FROM = 'contract';   // (the goals before that one pay their own figure: the first quarter of an hour is tuned to it)
   D.OBJECTIVES = [
-    { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
+    { id: 'serve1', text: 'Fix a car: hold E at the bay', touch: 'Fix a car: hold USE at the bay', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
     { id: 'bay2', text: 'Build a second repair bay', cash: 25 },
     { id: 'mech1', text: 'Hire your first mechanic', cash: 40 },
@@ -374,7 +385,45 @@
     { id: 'ridge', opt: 1, text: 'If you like racing: try the Ridge Circuit', cash: 150000 },
     { id: 'cars9', cars: 9, text: 'Own 9 different cars and get the {c} free' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
-    { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
+    { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 },
+    /* The long way after that, to the end of the game (December 2026; the list used to stop here): the late buildings with, in
+       between, things you count (k and n: core.objCount), in the order a player with three visits a day comes to them, so there
+       is one or so a day. They pay OBJ_LATE seconds of what the shop earns. One you have done before you get to it goes by without a word. There are 29 cars without a pass or a drop, so no goal may ask for more. */
+    { id: 'tower', text: 'Build the car elevator tower', cash: 1e6 },
+    { id: 'own16', k: 'cars', n: 16, text: 'Own 16 different cars', cash: 1e6 },
+    { id: 'found2', k: 'found', n: 2, text: 'Start your second new company', cash: 1e6 },
+    { id: 'marina', text: 'Build the private marina', cash: 1e6 },
+    { id: 'valley', text: 'Open Motor Valley', cash: 1e6 },
+    { id: 'own22', k: 'cars', n: 22, text: 'Own 22 different cars', cash: 1e6 },
+    { id: 'barn22', k: 'barn', n: 22, text: 'Empty 22 crates in the old barn', cash: 1e6 },
+    { id: 'studio', text: 'Build the design studio', cash: 1e6 },
+    { id: 'plant', text: 'Build the engine plant', cash: 1e6 },
+    { id: 'found4', k: 'found', n: 4, text: 'Start your fourth new company', cash: 1e6 },
+    { id: 'tunnel', text: 'Build the wind tunnel', cash: 1e6 },
+    { id: 'gifts200', k: 'gifts', n: 200, text: 'Open 200 gifts', cash: 1e6 },
+    { id: 'museum', text: 'Build the motor museum', cash: 1e6 },
+    { id: 'con30', k: 'contracts', n: 30, text: 'Complete 30 contracts', cash: 1e6 },
+    { id: 'own28', k: 'cars', n: 28, text: 'Own 28 different cars', cash: 1e6 },
+    { id: 'giga', text: 'Build the Gigaplant', cash: 1e6 },
+    { id: 'barn39', k: 'barn', n: 39, text: 'Empty 39 crates in the old barn', cash: 1e6 },
+    { id: 'arena', text: 'Build the Grand Arena', cash: 1e6 },
+    { id: 'cup1', k: 'cups', n: 1, text: 'Win your first Grand Cup', cash: 1e6 },
+    { id: 'cup4', k: 'cups', n: 4, text: 'Win 4 Grand Cups', cash: 1e6 },
+    { id: 'con40', k: 'contracts', n: 40, text: 'Complete 40 contracts', cash: 1e6 },
+    { id: 'cup8', k: 'cups', n: 8, text: 'Win 8 Grand Cups', cash: 1e6 },
+    { id: 'found9', k: 'found', n: 9, text: 'Start your ninth new company', cash: 1e6 },
+    { id: 'cup12', k: 'cups', n: 12, text: 'Win all 12 Grand Cups, from Copper to Diamond', cash: 1e6 }
+  ];
+  D.OBJ_LATE = 300;
+  /* Once the list is done: goals that never run out. The number to reach is the next multiple of step above what you have, so nothing
+     about them is saved; the one on show is the one nearest to done (core.js endGoals). need: the building it takes.
+     The list ended in six fixed ones before ("Open 450 gifts" stood for eight visits, then nothing was left): a save may still be at 71. */
+  D.OBJ_WAS = 71;
+  D.OBJ_END = [
+    { id: 'endcups', k: 'cups', step: 4, need: 'arena', text: 'Win {n} Grand Cups' },
+    { id: 'endgifts', k: 'gifts', step: 50, text: 'Open {n} gifts' },
+    { id: 'endcon', k: 'contracts', step: 10, text: 'Complete {n} contracts' },
+    { id: 'endrace', k: 'race', step: 5, text: 'Finish {n} races' }
   ];
 
   /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
@@ -389,6 +438,18 @@
   D.COMBO = { gap: 9, per: 0.1, max: 10, row: 3, rowGap: 25 };
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
   D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
+
+  /* WORK BY HAND, beside a shop that earns a trillion a second (core.js, WORK BY HAND). Each second of your own repair work, with `walk`
+     seconds to get there, pays at least `share` of what the shop earns in that second, times the combo (up to 2); restoring by hand takes
+     at least `car` seconds for a whole car, however good the tools (a second a car, by day 4, was no work at all) and pays `carShare` of
+     what the shop earns meanwhile (without it, fewer cars made somebody who restores slower than before), and a car you did
+     from start to end sells for more (D.TRADE.hand) and pays a prize on the spot: wholeMax seconds of what the shop earns, once it has
+     grown back, which takes wholeIn seconds of business, so three hours away (they count half). So there is one waiting on every visit.
+     A contract adds con[0] + con[1] x its mins seconds of income for your own part of it, conOwn cars being all of it.
+     Together that is about 1.3 to 2 times what somebody earns who only watches (measured: _docs/games/gearhead.md). idle: the crew steps back
+     from the bay you stand at and comes back after so many seconds without work. hold: restorers leave alone a wreck you brought in or
+     worked on for this long. */
+  D.HAND = { share: 0.2, walk: 3, car: 15, carShare: 0.4, wholeMax: 180, wholeIn: 5400, con: [10, 3], conOwn: 8, idle: 8, hold: 45 };
 
   D.ACH_FP = 1;   // Founder Points to spend for each award, from the second company on
   D.ACHIEVEMENTS = [

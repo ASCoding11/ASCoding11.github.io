@@ -44,3 +44,9 @@ Rann of Kutch
 Valley of Flowers
 Konark Sun Temple
 Ladakh
+
+[add]
+Jaipur|Pink City
+Konark Sun Temple|Konark
+Sanchi Stupa|Sanchi
+Alleppey Backwaters|backwaters

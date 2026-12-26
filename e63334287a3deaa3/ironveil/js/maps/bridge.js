@@ -56,7 +56,7 @@
     line: 'The only bridge for miles that will carry a tank, and it is wired to blow. Cut the wires, then hold the bridge through three counter-attacks.',
     views: [[-25, 1.75, 9, 0, 2.4, -7], [18, 1.7, 1.3, -12, 1.3, -0.6], [-1.5, 1.5, -29, 3, 1.7, -15]],
     paint: paint, reeds: (x, z) => { if (Math.abs(z) < 4.5) return 0; const d = Math.abs(x - riverX(z)) - RW; return d > -1.5 && d < 0.9 ? 1 - Math.abs(d + 0.3) / 1.3 : 0; },
-    par: [540, 780], via: [[-4.75, 0]],      // the one way across, for the path search
+    par: [540, 780],
     mapNotes: [[10, -22, 'Mill'], [13, 8, 'Checkpoint'], [-31, -18, 'Inn'], [-37, 20, 'Orchard'], [-47, -25, 'Barn'], [-5, 40, 'River'], [50, 71, 'Start']],
     build: (b, L, rnd) => {
       // --- the river: its edges, stones along both banks, willows (the reeds are grown with the grass: see reeds below)
@@ -139,11 +139,13 @@
     after: (L, S) => { L.wheel = PR.waterWheel(1.95, 0.9); L.wheel.position.set(2.2, 1.3, -15.5); S.add(L.wheel);
       L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
       L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }],
+    lean: () => (MO.mission.state_().phase === 1 ? 0.25 : 1),      // (squad.js: while you hold the bridge the fight is yours to win: Hale and Marsh used to beat the first attack alone)
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
+    bombs: () => shells,
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };
       return st.phase === 1 ? { title: 'Hold the bridge', count: 'Attacks beaten', done: st.beaten || 0, total: 3 } : { title: 'The bridge is held' }; },
-    intro: (M) => { M.say(WHO, 'That bridge is the only one for ten miles that will carry a tank, and they have it wired to blow. Hale and Marsh are with you.', 6); M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
+    intro: (M) => { M.say(WHO, 'Two charges on the parapets, one over each pier. Cut the wires on both before they think to use them.', 6); M.say(WHO, 'The river bank will take you most of the way in without being seen.', 4.5); },
     onBegin: (M, st) => {
       shells.length = 0; mistT = 0; MO.level.tank.visible = false; MO.level.mgw.s = MO.enemies.list.find((s) => s.mg) || null;
       ['Hale', 'Marsh'].forEach((n, i) => MO.squad.add(n, MO.player.pos.x + 1.6 + i * 1.4, MO.player.pos.z + 1.6));      // the two who joined you at the hamlet
@@ -165,7 +167,9 @@
         if (st.supT <= 0 && P.alive && Math.hypot(P.pos.x - SUP.x - 0.4, P.pos.z - SUP.z) < 2.3 && W.restock()) {
           st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
         // --- the counter-attacks
-        if (!st.waveOn) { st.lull -= dt; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
+        // (the pause is for getting set: loaded, restocked, healed and back at the sandbags, you wait no longer. Until 25 December 2026 it was 17 s whatever you did, and they
+        //  are another 8 s on their way: 25 s of standing there, twice)
+        if (!st.waveOn) { st.lull -= dt; if (st.lull > 1.5 && st.lull < 9 && P.hp >= P.cap - 1 && W.ready() && Math.hypot(P.pos.x - SUP.x, P.pos.z - SUP.z) < 14) st.lull = 1.5; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
         else {
           st.waveT += dt; st.tellT = (st.tellT || 0) - dt;
           if (st.tellT <= 0) { st.tellT = 7; EN.shout(P.pos.x, P.pos.z, 300, P.pos.x, P.pos.z); }      // an assault keeps coming: they don't lose track of you
@@ -184,9 +188,12 @@
           if (Math.random() < dt * 20) MO.fx.smoke.add({ x: st.tankX + 3, y: 0.3, z: T.position.z + (Math.random() < 0.5 ? -1.3 : 1.3), vx: 1.5, vy: 1 + Math.random(), vz: (Math.random() - 0.5), life: 1.2, size: 0.5, grow: 1.2, r: 0.09, g: 0.08, b: 0.07, a: 0.5, drag: 1.5, fade: 1 });
           MO.fx.shake = Math.max(MO.fx.shake, 0.12 * MO.sat(1 - Math.hypot(st.tankX - P.pos.x, T.position.z - P.pos.z) / 40)); }
         void was; st.endT -= dt; if (st.endT <= 0 && P.alive) M.complete(); }
-      // --- mortar bombs: a thump in the west, then the bomb lands where you were standing
-      for (let i = shells.length - 1; i >= 0; i--) { const s = shells[i]; s.t -= dt;
-        if (s.t <= 0) { shells.splice(i, 1); MO.fx.explosion(s.x, 0.3, s.z, 0.9); A.play('explosion', { x: s.x, y: 1, z: s.z, vol: 1 }); const d = Math.hypot(s.x - P.pos.x, s.z - P.pos.z); if (d < 6.5) P.damage(50 * (1 - d / 6.5), s.x, s.z); } }
+      // --- mortar bombs: a thump in the west, then the bomb whistles down where you were standing. It needs a clear line to
+      //     you, as in the other missions (until 25 December 2026 it hurt you through a wall, and nothing told you it was coming)
+      for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt;
+        if (!q.w && q.t < 1.45) { q.w = true; A.play('incoming', { x: q.x, y: 18, z: q.z, vol: 0.9, pitch: 0.8 }); }      // (heard coming down for the last second and a half, and shown: `bombs`)
+        if (q.t > 0) continue; shells.splice(i, 1); const y = MO.phys.floor(q.x, 1, q.z, 0.2); MO.fx.explosion(q.x, y + 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 });
+        const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, y + 0.6, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z, 'mortar'); }
     },
     ambient: (M, dt) => {      // the wheel turns in the race; mist drifts on the river
       const L = MO.level, P = MO.player, g = L.mgw.s; L.wheel.rotation.x += dt * 0.55;

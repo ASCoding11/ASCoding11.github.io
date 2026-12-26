@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="ebbwork" data-name="Flood Crew" data-after="#bSet1" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="es.js"></script>
@@ -32,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--tx);font-family:var(--f-b);font-weight:500;-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none;outline:none}
@@ -42,8 +43,10 @@ button:disabled{opacity:.45;cursor:default}
 h1,h2,h3{font-family:var(--f-d);font-weight:700;letter-spacing:.02em;margin:0;text-transform:uppercase}
 
 /* ---------- panels ---------- */
+.overlay,.gear,.load{touch-action:pan-y}
 .overlay{position:absolute;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(10,15,17,.58)}
 .overlay.solid{background:radial-gradient(120% 90% at 50% 100%,#5b4a2e 0%,#2b3a44 45%,#12191d 100%)}
+#cover p{font:600 20px var(--f-d);opacity:0;animation:cover .3s .5s forwards}@keyframes cover{to{opacity:.85}} /* up while a site gets ready: the words only come if it takes a while */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;width:min(520px,100%);margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .card.wide{width:min(720px,100%)}
 .card.bare{background:none;border:0;box-shadow:none;text-align:center;width:min(460px,100%)}
@@ -167,6 +170,8 @@ button.gi{min-height:64px}
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-d)}
 body.touch #touch{display:block}
 body.touch .kbonly{display:none!important}
+body.pad #touch,body.pad .keys,body.pad #hot button em{display:none!important}
+[data-pad-list]{margin:10px 0}
 body:not(.touch) .tonly{display:none!important}
 #stick{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(14,20,23,.25);left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 #stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.55)}
@@ -178,23 +183,34 @@ body:not(.touch) .tonly{display:none!important}
 #tAct{width:64px;height:64px;right:calc(108px + env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px));background:rgba(111,182,216,.7)}
 #tRot{width:50px;height:50px;right:calc(180px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:0}
 body.touch #hot{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px));max-width:calc(100vw - 12px)}
-body.touch #hot button{flex:0 1 50px;min-width:34px;width:auto;height:48px}
-body.touch #hot.one button{flex:none;height:38px}
+body.touch #hot button{flex:0 1 auto;min-width:34px;width:50px;height:48px}
+body.touch #hot{width:max-content;gap:3px}
+body.touch #hot button em{display:none}
+body.touch #hot.one button{flex:none;width:auto;height:38px}
 body.touch #inflow{top:calc(112px + env(safe-area-inset-top,0px))}
 body.touch #story{top:calc(110px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));font-size:13px;padding:5px 11px;max-width:calc(50vw - 20px)}
 body.touch.shud #inflow{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none}
 body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 420px);font-size:16px;padding:7px 14px}
 @media (orientation:portrait){
   body.touch #bar{left:calc(10px + env(safe-area-inset-left,0px));transform:none;width:calc(100vw - 168px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
-  body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));max-width:88vw;font-size:17px}
-  body.touch #stick{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+  body.touch #say{bottom:calc(196px + env(safe-area-inset-bottom,0px));width:max-content;max-width:88vw;font-size:17px}
+  /* the prompt sits over the crosshair, so a long instruction under it can never cover what the button does */
+  body.touch #prompt{top:auto;bottom:calc(50% + 24px);width:max-content}
+  body.touch #stick{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+  #tRot{right:calc(174px + env(safe-area-inset-right,0px))}
   body.touch #story{max-width:calc(56vw - 20px)}
 }
 @media (orientation:landscape) and (max-height:440px){
   .card{padding:13px 15px}.card h2{font-size:24px}.gear,.load{max-height:44vh}
   #menu .logo{font-size:64px}#menu .tag{margin:8px auto 12px}
   .stars{font-size:40px;margin:4px 0}
+  body.touch #pause .card{width:min(520px,100%)!important}
+  body.touch #pause .row{display:grid;grid-template-columns:1fr 1fr}
+  body.touch #pause #bResume{grid-column:1/-1}
 }
+/* phones: a card taller than the screen keeps its buttons in view while the rest scrolls behind them */
+body.touch .card>.row.end{position:sticky;bottom:calc(-1*max(14px,env(safe-area-inset-bottom,0px)));z-index:1;background:var(--panel);margin:6px 0 -8px;padding:8px 0 max(12px,env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:320px){body.touch #say{font-size:14px;padding:5px 12px}}
 @media (max-width:640px){.split{grid-template-columns:1fr}}
 @media (max-width:420px){.card{padding:15px 14px}}
 </style>
@@ -227,6 +243,8 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
       <button class="tb" id="tRot" data-no-ad-refresh hidden>Turn</button>
     </div>
   </div>
+
+  <div id="cover" class="overlay solid" hidden><p>Getting the site ready</p></div>
 
   <div id="menu" class="overlay solid">
     <div class="card bare">
@@ -280,6 +298,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
   <div id="pause" class="overlay" hidden>
     <div class="card" style="width:min(340px,100%)">
       <h2>Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:14px;flex-direction:column;align-items:stretch">
         <button class="btn big" id="bResume">Back to work</button>
         <button class="btn alt" id="bJournal2">Journal</button>
@@ -308,8 +327,9 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
     <div class="card">
       <h2>How to play</h2>
       <p>Each place is flooded for a reason. Find it, fix it, and get the water down to the green mark.</p>
+      <div data-pad-list hidden></div>
       <div class="keys kbonly">
-        <b><kbd data-noi18n>W</kbd><kbd data-noi18n>A</kbd><kbd data-noi18n>S</kbd><kbd data-noi18n>D</kbd></b><span>Walk</span>
+        <b><kbd data-noi18n>WASD</kbd></b><span>Walk</span>
         <b>Mouse</b><span>Look</span>
         <b>Left click</b><span>Use your tool</span>
         <b><kbd data-noi18n>E</kbd></b><span>Hold to turn a tap</span>
@@ -350,6 +370,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
 <script src="../carkit.js"></script>
 <script src="core.js"></script>
@@ -362,6 +383,7 @@ body.touch #say{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:ca
 <script src="stories/tide.js"></script>
 <script src="stories/thaw.js"></script>
 <script src="stories/night.js"></script>
+<script src="../keepsave.js"></script> <!-- an old tab never saves over a newer one -->
 <script src="game.js"></script>
 </body>
 </html>

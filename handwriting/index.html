@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1546b8">
+<title>Handwriting Typewriter – Type in Your Own Handwriting</title>
+<meta name="description" content="Take a photo of your handwriting, then type in it. Save the page as a PDF or picture, or turn your letters into a font. Free, and your photo stays on your device.">
+<link rel="canonical" href="https://ascoding11.github.io/handwriting/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Handwriting Typewriter – Type in Your Own Handwriting">
+<meta property="og:description" content="Photograph your handwriting, then type in it.">
+<meta property="og:url" content="https://ascoding11.github.io/handwriting/">
+<meta property="og:image" content="https://ascoding11.github.io/handwriting/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/handwriting/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Handwriting Typewriter",
+ "url": "https://ascoding11.github.io/handwriting/",
+ "applicationCategory": "DesignApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "description": "Take a photo of your handwriting, then type in it. Save the page as a PDF or picture, or turn your letters into a font. Free, and your photo stays on your device.",
+ "author": {
+  "@type": "Organization",
+  "name": "ASCoding",
+  "url": "https://ascoding11.github.io/"
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f79a1e,#4a2a04);--ink:light-dark(#1f1303,#fff0da);--cap:light-dark(#1546b8,#0d2b74);--field:light-dark(#fff,#2b1802);--line:light-dark(#1f130355,#fff0da55);--go:light-dark(#1546b8,#8fb2ff);--goink:light-dark(#fff,#0a1a40);--warn:light-dark(#8c1200,#ffb3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,Verdana,sans-serif;overflow-x:clip}
+header{background:var(--cap);color:#fff;padding:14px max(16px,4vw) 0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.site{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:600;font-size:15px}.site a{color:#fff;padding:10px 0}
+footer{padding:20px max(16px,4vw) 32px;font-size:14px;border-top:1.5px solid var(--line)}footer a{color:inherit;display:inline-block;padding:4px 0}
+h1{margin:0;height:58px}h1 svg{height:100%;max-width:100%;display:block}
+nav{grid-column:1/-1;display:flex;gap:4px}
+nav button{background:none;border:0;color:#fff;padding:10px 18px;border-radius:10px 10px 0 0;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--field);padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--go);color:var(--goink);border-color:transparent;font-weight:600}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}nav :focus-visible{outline-color:#fff;outline-offset:-4px}
+select,textarea,input[type=text]{background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--go);height:32px;margin:0;display:block}
+main{padding:22px max(16px,4vw) 60px;max-width:1320px;margin:auto}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px}p{margin:0 0 12px;max-width:65ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{background:var(--field);border-radius:10px;padding:10px 14px;margin-bottom:16px;justify-content:space-between}.note p{margin:0;flex:1 1 240px}
+#write{display:grid;grid-template-columns:230px minmax(0,816px);gap:28px;justify-content:center;align-items:start}
+#tools{position:sticky;top:16px;display:grid;gap:14px}
+#tools summary{display:none}
+#tools .in{display:grid;gap:12px}label{display:block}
+.inks{display:flex;gap:6px;flex-wrap:wrap}.inks button{width:32px;min-height:32px;height:32px;border-radius:50%;padding:0;border:3px solid var(--field)}
+.inks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}.inks button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 7px var(--go)}
+.save{display:grid;gap:8px}
+.pages{position:relative;display:grid;gap:22px;cursor:text}
+.page{position:relative;box-shadow:0 10px 0 -4px #0003,0 2px 14px #0003;border-radius:3px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.page canvas{display:block;width:100%}
+.sel{position:absolute;background:#3b82f644}.caret{position:absolute;width:2px;background:#d3222a;animation:b 1.1s steps(1) infinite}
+.pages:not(:focus-within) .caret{animation:none;opacity:.35}
+@keyframes b{50%{opacity:0}}
+#text{position:absolute;opacity:0;width:2px;height:30px;min-height:0;padding:0;border:0;resize:none;overflow:hidden;white-space:pre;pointer-events:none;font-size:16px}
+.plain #text{position:static;opacity:1;width:100%;height:200px;padding:12px;border:1.5px solid var(--line);white-space:pre-wrap;overflow:auto;pointer-events:auto;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:start}
+.kinds{display:grid;gap:8px;border:0;padding:0;margin:0 0 14px}.kinds legend{padding:0;margin-bottom:8px}
+.kinds label{display:grid;grid-template-columns:24px 1fr;gap:2px 8px;padding:12px;border-radius:10px;background:var(--field);border:2.5px solid transparent;cursor:pointer}
+.kinds label:has(:checked){border-color:var(--go)}.kinds input{width:20px;height:20px;margin:2px 0;accent-color:var(--go)}.kinds small{grid-column:2;font-size:14px}
+.eg{background:#fffdf6;color:#1b3fa0;border-radius:3px;padding:18px 18px 10px;box-shadow:0 2px 12px #0003;margin-bottom:14px}
+.eg svg{display:block;width:100%;height:auto;margin-bottom:8px}.eg p{color:#333;font-size:14px;margin:0}
+.drop{outline:4px dashed var(--go);outline-offset:6px}
+#photo{width:100%;display:block;border-radius:3px;box-shadow:0 2px 14px #0004;cursor:pointer}#photo.crop{cursor:crosshair;touch-action:none}
+#review{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+#side{position:sticky;top:12px;display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:96px 1fr;gap:10px;background:var(--field);padding:10px;border-radius:10px;align-items:center}
+.pick canvas{width:96px;height:96px;background:#fff;border-radius:6px}
+#ch{font-size:26px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0 26px}
+.grid button{display:block;position:relative;padding:0;height:78px;background:#fffdf6;color:#1b3fa0;border:0;border-radius:6px}
+.grid svg{width:100%;height:100%;display:block}.grid .no{background:none;color:var(--ink);border:1.5px dashed var(--line)}.grid .no svg{opacity:.35}
+.grid i{position:absolute;left:6px;top:3px;font:13px Lexend,sans-serif;color:inherit;opacity:.8}.grid b{position:absolute;right:6px;top:3px;font:13px Lexend,sans-serif}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,calc(100vw - 24px));max-height:90vh;overflow:auto}dialog::backdrop{background:#000a}
+#pad{width:100%;background:#fffdf6;border-radius:6px;touch-action:none;display:block;margin-bottom:10px;cursor:crosshair}
+.vars{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.vars button{height:92px;width:76px;padding:0;background:#fffdf6;color:#1b3fa0;display:block;border:0;position:relative}.vars svg{width:100%;height:68px;display:block}.vars span{font-size:13px;color:#8c1200;display:block;line-height:1}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
+summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 0 0 12px}details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.small{font-size:14px}.bad{color:var(--warn)}
+@media(max-width:860px){#write,#review,.two{grid-template-columns:minmax(0,1fr)}#write{gap:16px}#tools,#side{position:static}
+#tools summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}#tools .in{grid-template-columns:1fr 1fr}.save{grid-template-columns:repeat(3,1fr)}.save .wide{grid-column:1/-1}h1{height:46px}.site{grid-row:1;grid-column:1/-1}.site a{padding:4px 0}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+/* On paper: only the written pages, one to a sheet. The Letters tab prints in dark ink on white. */
+@page{margin:0}
+@media print{
+  :root:root:root{color-scheme:light; --bg:#FFFFFF}
+  html,body{background:#FFFFFF !important}
+  header,footer,#banner,#tools,#toast,.caret,#text{display:none !important}
+  main,#v-write,#write{padding:0 !important; margin:0 !important; max-width:none !important; width:auto !important; border:0; box-shadow:none}
+  #write,.pages{display:block !important}
+  .page{margin:0 !important; border-radius:0; box-shadow:none; break-after:page; break-inside:avoid}
+  .page:last-child{break-after:auto}
+  .page canvas{width:100%; max-height:100vh; object-fit:contain}
+  #v-letters{padding:14mm !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title" aria-label="Type in your handwriting"></h1>
+  <div class="site"><a href="../">ASCoding</a><a href="../productivity/">Productivity</a></div>
+  <nav role="tablist"><button role="tab" id="t-write" aria-selected="true">Write</button><button role="tab" id="t-letters" aria-selected="false">My letters</button></nav>
+</header>
+<main>
+  <section id="v-write">
+    <div class="note row" id="banner"><p id="bannertext"></p><button class="go" id="add1">Add my handwriting</button></div>
+    <div id="write">
+      <div id="tools">
+        <details open id="set"><summary>Paper, ink and size</summary><div class="in">
+          <label>Page<select id="page"><option value="letter">Letter</option><option value="a4">A4</option><option value="note">Small note</option></select></label>
+          <label>Paper<select id="paper"><option value="lined">Lined</option><option value="plain">Plain</option><option value="grid">Grid</option><option value="dots">Dots</option><option value="legal">Yellow pad</option></select></label>
+          <div style="grid-column:1/-1">Ink<div class="inks" id="inks"></div></div>
+          <label>Size<input type="range" id="size" min="22" max="90"></label>
+          <label>Letter gap<input type="range" id="gap" min="-60" max="200"></label>
+          <label>Line height<input type="range" id="line" min="70" max="170"></label>
+          <label>Wobble<input type="range" id="wob" min="0" max="100"></label>
+        </div></details>
+        <div class="save"><button class="go wide" id="s-pdf">Save as PDF</button><button id="s-png">Image</button><button id="s-font">Font file</button><button id="plain" aria-pressed="false">Plain text</button></div>
+        <p class="small" id="savemsg" hidden></p>
+      </div>
+      <div class="pages" id="pages"><textarea id="text" aria-label="Your text" spellcheck="false" autocapitalize="sentences"></textarea></div>
+    </div>
+  </section>
+  <section id="v-letters" hidden>
+    <div id="start" class="two">
+      <div>
+        <h2>Photograph your handwriting</h2>
+        <fieldset class="kinds" id="kinds"><legend>What is in the photo?</legend>
+          <label><input type="radio" name="k" value="sheet" checked>The alphabet<small>Best place to start. Gets every letter, number and mark.</small></label>
+          <label><input type="radio" name="k" value="lines">Practice sentences<small>Gives you several versions of each letter, so typing looks less repeated.</small></label>
+          <label><input type="radio" name="k" value="own">Something I already wrote<small>A note, list or letter. The words are read for you. Joined-up cursive mostly doesn't work.</small></label>
+        </fieldset>
+        <div class="row"><label class="btn go" for="file">Take or choose a photo</label><input type="file" id="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div>
+        <p class="small" style="margin-top:12px">You can also drop or paste a picture here. Your photo never leaves this device: only the letter shapes are kept, in this browser.</p>
+        <p class="bad" id="err" role="alert"></p>
+      </div>
+      <div class="eg" id="eg"></div>
+    </div>
+    <div id="review" hidden>
+      <div><canvas id="photo"></canvas></div>
+      <div id="side">
+        <h2 style="margin:0">Check the letters</h2>
+        <p class="small" id="count" style="margin:0"></p>
+        <label>What the photo says<textarea id="says" rows="4" placeholder="Type the words in the photo, one row per line"></textarea></label>
+        <div class="row"><button id="match">Match letters</button></div>
+        <div class="pick"><canvas id="zoom" width="192" height="192"></canvas><label>This letter is<input type="text" id="ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+        <div class="row"><button id="prev">Back</button><button id="next">Next</button><button id="drop">Remove</button><button id="join">Join next</button><button id="cut">Split</button><button id="undo" disabled>Undo</button></div>
+        <details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Fix the photo</summary>
+          <div class="row"><button id="turn">Rotate</button><button id="crop" aria-pressed="false">Crop</button></div>
+          <label style="margin-top:10px">Ink pickup<input type="range" id="pick" min="40" max="180" value="100"></label>
+          <label class="row"><input type="checkbox" id="ruled" style="width:22px;height:22px">Erase the paper's printed lines</label>
+        </details>
+        <div class="row"><button class="go" id="keep">Save letters</button><button id="cancel">Cancel</button></div>
+      </div>
+    </div>
+    <div id="mine" style="margin-top:34px"><h2 id="have"></h2><p id="havemsg"></p><div class="grid" id="grid"></div><div class="row"><button id="out">Save a copy of my letters</button><label class="btn" for="in">Load letters from a file</label><input type="file" id="in" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"><button id="clear">Delete all my letters</button></div><p class="small" style="margin-top:12px">Photographed on your phone but typing on a computer? Save a copy, send yourself the file, then load it there.</p></div>
+  </section>
+</main>
+<footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+<noscript><p style="padding:16px">Handwriting Typewriter needs JavaScript turned on.</p></noscript>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div class="vars" id="vars"></div><p class="small">Draw one with your finger or mouse. The letter sits on the solid line.</p><canvas id="pad" width="400" height="260"></canvas><div class="row"><button class="go" id="padok">Add this one</button><button id="padno">Clear</button><button id="dx">Done</button></div></dialog>
+<dialog id="sure" aria-labelledby="st"><h2 id="st">Delete all your letters?</h2><p>You would need to photograph your handwriting again.</p><div class="row"><button id="yes" class="go">Delete all</button><button id="no">Keep them</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="vision.js"></script>
+<script src="sample.js"></script>
+<script src="marks.js"></script>
+<script src="app.js"></script>
+<script src="/offline.js" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="handwriting" defer></script>
+</body>
+</html>

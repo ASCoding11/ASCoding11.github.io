@@ -35,6 +35,8 @@ Joe Frazier
 Sandy Koufax
 Gordie Howe
 --- 30
+Lester Piggott
+Geoffrey Boycott
 
 [gem]
 Babe Didrikson Zaharias
@@ -45,3 +47,14 @@ Rod Laver
 Honus Wagner
 Bobby Moore
 Paavo Nurmi
+
+[add]
+Lester Piggott
+Jack Hobbs
+Denis Compton
+Len Hutton
+Garfield Sobers|Gary Sobers
+Fred Trueman
+Geoffrey Boycott|Geoff Boycott
+Stanley Ketchel
+Alfredo Di Stéfano|Di Stefano

@@ -1,0 +1,11 @@
+// Dry under the viaduct at Grand Central, wet beside it, and the plate with a place's name no wider than its words: Q=low TOUCH=1 W=844 H=390 node tests/play.js tests/dry-check.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; RP.Clock.set(20.6); });
+const D = await ev(() => { const L = RP.Collide.decks.filter(b => b.kind === 'deck' && b.y0 > 3 && b.x > 780 && b.x < 1000 && b.z > 150 && b.z < 420).sort((a, b) => a.y0 - b.y0), b = L[Math.floor(L.length / 2)]; return b ? { x: b.x, z: b.z, yaw: b.yaw, hx: b.hx, lo: b.y0, hi: b.y1, n: L.length } : null; });
+log(JSON.stringify(D)); ok('there is a deck overhead', !!D && D.lo > 3);
+await ev(async D => { await __RP__.go(D.x, D.z, D.yaw); RP.Weather.set('rain', 0); for (let i = 0; i < 40; i++) { __RP__.sim(3); await new Promise(f => setTimeout(f, 15)); } __RP__.step(8); }, D);
+const C = await ev(D => { const c = Math.cos(D.yaw), s = Math.sin(D.yaw), at = o => { const x = D.x + c * o, z = D.z - s * o, q = RP.Weather.cover(x, z); return q && +q.solid.toFixed(1); }; return { mid: at(0), side: at(D.hx - 1), out: [at(D.hx + 3), at(-D.hx - 3)], me: +RP.G.player.pos.y.toFixed(1), rain: RP.Weather.rain }; }, D);
+log(JSON.stringify(C)); ok('dry in the middle and at the side', C.mid > D.lo && C.side > D.lo && C.rain > 0.3); ok('wet beside it', C.out.some(v => v !== null && v < D.lo)); await shot('under');
+await ev(() => { RP.HUD.subs.length = 0; RP.Weather.set('clear', 0); });
+const N = await ev(() => { const e = document.getElementById('place'), out = []; const L = [['Flatiron District', 'Where Broadway cuts across Fifth and leaves a slice.'], ['Civic Center', 'Judges, clerks and people waiting for both.'], ['Dumbo', '']]; e.classList.add('on'); for (const [a, b] of L) { RP.Here.say('t:' + a, a, b); const r = document.createRange(); r.selectNodeContents(e); const q = [...r.getClientRects()].filter(x => x.width > 1), w = Math.max(...q.map(x => x.right)) - Math.min(...q.map(x => x.left)), B = e.getBoundingClientRect(); out.push([a, Math.round(B.width), Math.round(B.width - w), Math.round(B.height)]); } return out; });
+log(JSON.stringify(N)); ok('the plate is no wider than its words', N.every(n => n[2] < 60)); await ev(() => __RP__.step(2)); await shot('plate');
+ok('no errors', (await ev(() => RP.sys.errors.length)) === 0);

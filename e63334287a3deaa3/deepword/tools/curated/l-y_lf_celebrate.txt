@@ -35,6 +35,7 @@ Sweet sixteen
 Prom
 Summer
 --- 30
+Passing exams
 
 [lure]
 Getting a driver's license
@@ -55,3 +56,27 @@ A hole in one
 Paying off the mortgage
 Adoption day
 Surviving a Monday
+
+[drop]
+volkstrauertag
+world day against the death penalty
+world day against child labour
+workers memorial day
+world day of the poor
+international day against nuclear tests
+pearl harbor day
+patriot day
+day of the african child memorial
+funeral
+
+[add]
+Passing exams|exam results
+Jubilee
+Leaving do
+Recovering|recovery
+Golden anniversary|golden wedding
+Winning a championship|football win
+Getting well|Getting better
+Last day of school|End of term|end of school
+Getting a driver's license|Passing your driving test|passing driving test
+Bachelorette party|Hen party|hen do|Stag do|stag party

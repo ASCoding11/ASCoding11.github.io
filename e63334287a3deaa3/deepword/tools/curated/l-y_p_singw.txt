@@ -35,6 +35,7 @@ Carrie Underwood
 Kelly Clarkson
 Gwen Stefani
 --- 30
+Cheryl Cole
 
 [gem]
 Cyndi Lauper
@@ -43,3 +44,13 @@ Sade
 Norah Jones
 Kate Bush
 Idina Menzel
+
+[add]
+Cheryl Cole|Cheryl
+Katherine Jenkins
+Toyah Willcox|Toyah
+Gracie Fields
+Billie Eilish|eilish|billy eilish
+
+[drop]
+billie eillish

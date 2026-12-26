@@ -31,7 +31,9 @@ reads the most columns the CSS allows at this width (`--ev-max`, from `games.css
 size plus 2 for each column fewer than the most, then the fewest rows, the fewest wide cards and wide cards nearer
 the top. Cards never change order. It writes `--ev-cols` (inline) and `data-ev` on the grid and `data-ev-w` on each
 wide card, never classes, and a MutationObserver on class changes and added or removed cards runs it again, as does
-crossing a `--ev-max` width and applying a saved order or sizes. Anything else in a grid that spans the whole row
+crossing a `--ev-max` width and applying a saved order or sizes. A panel arriving (Party, Online, Leaderboards) puts
+the order right at once but does the sizes and even rows with the next picture drawn (`sizesSoon()`): reading the
+page's styles the moment each one arrives made a slow phone work them out again every time. Anything else in a grid that spans the whole row
 (`.pz-wrap` in Puzzles, the phone page's Daily Puzzles tile) splits it into parts that each end flush. The Game
 sizes tab previews the same plan (with every game showing); a tile that comes out another size than set there is
 dashed and marked "Evens the rows", with a note under the section. On the phone page a wide tile is a whole row

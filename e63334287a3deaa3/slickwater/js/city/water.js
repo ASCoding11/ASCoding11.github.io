@@ -101,16 +101,13 @@
   // ------------------------------------------------------------------ where the map has land, 8 m a step (0 water, 1 land)
   var X0 = -1792, Z0 = -5376, PX = 8, NX = 832, NZ = 1568, MASK = null, PLAN = null, PN = 1;   // PLAN, for the shader: land; and 0 park, 128 block, 255 street, at 8 / PN m a step
   function mask() {
-    return new Promise(function (ok) {
-      var i = new Image(); i.onerror = function () { ok(); }; i.src = 'assets/city/map.png';
-      i.onload = function () { var c = document.createElement('canvas'); c.width = NX; c.height = NZ; var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, NX, NZ); var d = x.getImageData(0, 0, NX, NZ).data; MASK = new Uint8Array(NX * NZ); for (var j = 0; j < MASK.length; j++) MASK[j] = d[j * 4] === 0x14 && d[j * 4 + 1] === 0x30 ? 0 : 255;
+    return RP.picture('assets/city/map.png').then(function (i) { var c = document.createElement('canvas'); c.width = NX; c.height = NZ; var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, NX, NZ); var d = x.getImageData(0, 0, NX, NZ).data; MASK = new Uint8Array(NX * NZ); for (var j = 0; j < MASK.length; j++) MASK[j] = d[j * 4] === 0x14 && d[j * 4 + 1] === 0x30 ? 0 : 255;
         PN = R.qname === 'high' ? 2 : 1; c.width = NX * 2; c.height = 512; x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; var W = NX * 2, w = NX * PN, sh = PN === 2 ? 0 : 1; PLAN = new Uint8Array(w * NZ * PN * 2);
         for (var y0 = 0; y0 < NZ * 2; y0 += 512) {   // (a strip at a time: the whole picture is 20 MB)
           var n = Math.min(512, NZ * 2 - y0); x.drawImage(i, 0, y0, W, n, 0, 0, W, n); var q = new Uint32Array(x.getImageData(0, 0, W, n).data.buffer);
           for (j = 0; j < W * n; j++) { var v = q[j] & 0xffffff, o = (((y0 + (j / W | 0)) >> sh) * w + ((j % W) >> sh)) * 2, k = sh ? 0.25 : 1; if (v !== 0x4a3014) { PLAN[o] += 255 * k; PLAN[o + 1] += (v === 0xbab0aa ? 255 : v === 0x456b3f ? 0 : 128) * k; } else PLAN[o + 1] += 128 * k; }
         }
-        ok(); };
-    });
+    }, function (e) { console.warn('water: ' + e.message); });
   }
   S.land = function (x, z) { var i = Math.floor((x - X0) / PX), j = Math.floor((z - Z0) / PX); return !!(MASK && i >= 0 && j >= 0 && i < NX && j < NZ && MASK[j * NX + i]); };
 

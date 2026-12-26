@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { OWNERS } from '../../../functions/_captains.js';
+import { shopSwitch } from './fakes.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
@@ -24,6 +25,7 @@ async function open(viewport, o = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: viewport.width < 600, isMobile: viewport.width < 600 });
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());
   await ctx.route('**/account/account.js', r => r.fulfill({ contentType: 'text/javascript', body: '/* stand-in: see the init script */' }));
+  await shopSwitch(ctx, false);   // these are about captains while the shop is shut to everyone else
   const api = [];
   // The wallet API: records every call; answers a captain's wallet, or "closed" for anyone else (functions/_wallet.js).
   await ctx.route('https://ascoding11.com/api/**', async r => {

@@ -32,6 +32,14 @@ eardrum
 freckles
 facial hair
 fibula
+Eye socket
+--- 30
+epidermis
+fat
+hip bone
+Hair follicles
+heel bone
+Forearm muscles
 
 [gem]
 hyoid bone

@@ -35,6 +35,15 @@ pigs in a blanket
 edamame
 cheese and crackers
 --- 30
+Pate
+Melon
+Scampi
+Smoked salmon
+Halloumi
+Tomato soup
+Garlic mushrooms
+Prawn toast
+Prawn crackers
 
 [gem]
 escargot
@@ -43,3 +52,30 @@ crostini
 amuse-bouche
 carpaccio
 gougeres
+
+[drop]
+empanadas de cajeta y nuez
+
+[add]
+Pate|pâté
+Melon
+Whitebait
+Scampi
+Smoked salmon
+Halloumi|halloumi fries
+Sausages on sticks|cocktail sausages
+Cheese and pineapple
+Nuts
+Tomato soup
+Egg mayonnaise
+Garlic mushrooms
+Breaded mushrooms|fried mushrooms
+Prawn toast|shrimp toast
+Prawn crackers|shrimp chips|shrimp crackers
+Goats cheese tart|goat cheese tart
+Deep fried brie|fried brie
+shrimp|prawn cocktail
+bread|bread and butter
+Camembert dip|camembert|baked camembert
+soup|soup of the day
+chips|crisps

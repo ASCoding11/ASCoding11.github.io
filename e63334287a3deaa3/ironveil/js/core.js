@@ -40,12 +40,12 @@
   // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, best, time, vet}}, hintsSeen: {id: count}, seen: {id: 1}}
   const KEY = 'ironveil:save';
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: false, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
-    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes; blood is off until it is asked for, and whoever has a save keeps what it says)
-  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js); cp: the last checkpoint reached (mission.js, since 22 December 2026)
+  const DEF = { quality: 'auto', sens: 1, aimSens: 1, invertY: false, vol: 0.8, fov: 74, blood: false, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, aimTap: false, diff: 'regular',
+    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true, help: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes; blood is off until it is asked for, and whoever has a save keeps what it says)
+  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js); cp: the last checkpoint reached (mission.js, since 22 December 2026); rst: when the story was last reset (MO.store)
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; if (j.cp && typeof j.cp === 'object') S.cp = j.cp; }
+    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; if (j.cp && typeof j.cp === 'object') S.cp = j.cp; if (j.rst > 0) S.rst = +j.rst; }
     else if (j && j.settings) {            // v1 (the old game): keep the options that still mean the same thing
       if (typeof j.settings.sens === 'number') S.settings.sens = MO.clamp(j.settings.sens, 0.2, 3);
       if (typeof j.settings.blood === 'boolean') S.settings.blood = j.settings.blood;
@@ -54,7 +54,7 @@
   /* what was saved is only as good as what wrote it: anything of the wrong kind or out of range goes back to how it starts
      (one bad number in the look speed or the field of view used to leave the game unplayable until the save was cleared) */
   { const s = S.settings, num = (k, a, b) => { s[k] = Number.isFinite(s[k]) ? MO.clamp(s[k], a, b) : DEF[k]; }, one = (k, l) => { if (l.indexOf(s[k]) < 0) s[k] = DEF[k]; };
-    num('sens', 0.2, 3); num('fov', 60, 95); num('vol', 0, 1); num('music', 0, 1); num('bright', 0.6, 1.6);
+    num('sens', 0.2, 3); num('aimSens', 0.4, 1.6); num('fov', 60, 95); num('vol', 0, 1); num('music', 0, 1); num('bright', 0.6, 1.6);
     one('quality', ['auto', 'low', 'medium', 'high']); one('keys', ['mac', 'classic']); one('diff', ['recruit', 'regular', 'veteran']); one('shake', ['full', 'half', 'off']);
     for (const k in DEF) if (typeof DEF[k] === 'boolean' && typeof s[k] !== 'boolean') s[k] = DEF[k];
     for (const k of ['missions', 'hintsSeen', 'seen']) if (!S[k] || typeof S[k] !== 'object') S[k] = {}; }
@@ -70,7 +70,23 @@
   /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */
   MO.applyFeel = () => { const k = { full: 1, half: 0.5, off: 0 }[S.settings.shake]; MO.shakeK = k === undefined ? 1 : k; MO.flashK = S.settings.flash ? 0.35 : 1; };
   MO.applyFeel();
-  MO.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  /* Two tabs open (or this one left open since yesterday): what the other one has finished meanwhile is kept, and its checkpoint unless this tab has reached or
+     used one of its own since it last wrote. over: starting over, which keeps nothing */
+  let cpWas = JSON.stringify(S.cp);
+  MO.store = (over) => {
+    try {
+      const j = over === true ? null : JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (j && j.v === 2 && j.rst > (S.rst || 0)) { S.missions = {}; S.seen = {}; delete S.cp; cpWas = undefined; S.rst = j.rst; }      // the story was reset in the other tab: what this one still holds is from before that
+      if (j && j.v === 2 && !(S.rst > (j.rst || 0))) {
+        for (const id in j.missions || {}) { const a = j.missions[id], b = S.missions[id]; if (!a || typeof a !== 'object') continue; if (!b) { S.missions[id] = a; continue; }
+          if (a.done) b.done = true; if (a.vet) b.vet = a.vet; if (a.best > (b.best || 0)) b.best = a.best; if (a.time && !(b.time <= a.time)) b.time = a.time; }
+        for (const id in j.seen || {}) S.seen[id] = S.seen[id] || j.seen[id];
+        if (JSON.stringify(S.cp) === cpWas) { if (j.cp && typeof j.cp === 'object') S.cp = j.cp; else delete S.cp; }
+        else if (!S.cp && j.cp && typeof j.cp === 'object' && JSON.stringify(j.cp) !== cpWas) S.cp = j.cp;      // (this tab finished with its own: the one the other tab has made since is not that one)
+      }
+    } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(S)); cpWas = JSON.stringify(S.cp); } catch (e) {}      // (cpWas last: when the browser has no room, the checkpoint in hand is still newer than the stored one)
+  };
   /* Fingers or a mouse. A laptop with a touch screen (many school Chromebooks) has both, so having a touch screen is not enough: the page goes by what the
      device mainly points with, and input.js changes over at the first real touch, mouse movement or key press. canTouch: it could be touched at all;
      startTouch: how it was when the page opened (render.js chooses the graphics by it, once) */

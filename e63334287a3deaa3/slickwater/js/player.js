@@ -298,6 +298,7 @@
     p.yaw = M.approachAngle(p.yaw, face, turnR, dt);
     p.turnRate = M.wrap(p.yaw - prevYaw) / dt;
     // speed with weight: accelerate and stop over a short distance
+    p.wantSpeed = target;
     var acc = target > p.speed ? (p.sprinting ? TU.sprintAccel : TU.accel) : (p.speed > TU.jog + 0.5 ? TU.sprintDecel : TU.decel);
     var prevSpeed = p.speed;
     p.speed = M.approach(p.speed, target, acc, dt);
@@ -1113,7 +1114,7 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack((p.load || 0) >= 4 ? 'lootbag' : backGun(p));
+    a.setBack((p.load || 0) >= 4 && a._holds !== 'cake' ? 'lootbag' : backGun(p));
     if (p.model && p.model.userData.w) {   // the slide, the pump, the bolt; and a hot barrel smokes
       var gs = p._gs || (p._gs = {}), e = p.inv[p.cur], gw = p.model.userData.w; gs.empty = !!(e && d.mag && e.mag === 0 && !d.taser); gs.reload = p.reload ? (p.reload.type === 'shell' ? -1 : p.reload.t / p.reload.dur) : -1; gs.wasEmpty = !!(p.reload && p.reload.empty); gs.trig = p.fireHeld && !d.melee; RP.GunModels.work(p.model, dt, gs);
       if (gw.heat > 0.45 && gw.t > 0.14 && gw.t < 1.6) { p._smk = (p._smk || 0) - dt; if (p._smk <= 0) { p._smk = 0.07; RP.FX.wisp(p.model.userData.muzzle.getWorldPosition(_o), gw.heat * (1 - gw.t / 1.6)); } }
@@ -1133,13 +1134,13 @@
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
       var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t);
-      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
     }
     if (a.moveOf('swim')) a.endMove('swim');
     if (p.state === 'ladder') {   // the body stands, hands and feet go to the rungs (escape.js)
-      a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true; a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true; a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(p.lad && p.lad.v < -0.2 ? -0.35 : 0.25, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.3); a.update(dt); RP.Escape.pose(p, a); return;
     }
     if (p.state === 'drive' && p.vehicle) {
@@ -1147,7 +1148,7 @@
       var shooting = p.aiming || p.hipT > 0;
       a.setUpper(shooting && p.model ? 'aimPistol' : null, 0.15);
       a.weaponAim = shooting ? 1 : 0; a.weaponPitch = RP.Cam.pitch; a.reloadU = -1; a.airborne = true; a.setBack(null);
-      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(shooting ? RP.Cam.pitch : 0, shooting ? M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1.5, 1.5) : M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.4);
       a.update(dt); RP.Vehicles.pose(p);
       return;
@@ -1185,7 +1186,7 @@
     a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
     if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
     a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
-      sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
+      sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0, want: p.state === 'move' ? p.wantSpeed || 0 : 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little

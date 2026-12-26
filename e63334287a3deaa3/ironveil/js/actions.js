@@ -77,17 +77,38 @@
     for (let i = 0; i < MAX; i++) {     // the grenade in the air: the body and its fuse (the lever has gone)
       const b = new MO.Builder(); nadeBody(b);
       const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); g.visible = false; S.add(g);
-      pool.push({ g: g, on: false, foe: false, p: new THREE.Vector3(), v: new THREE.Vector3(), w: new THREE.Vector3(), t: 0, bounces: 0 });
+      pool.push({ g: g, on: false, foe: false, p: new THREE.Vector3(), v: new THREE.Vector3(), w: new THREE.Vector3(), t: 0, acc: 0, bounces: 0 });
     }
     AC.nades = pool;
     try { V = buildView(); } catch (e) { MO.errors.push('grenade hands: ' + (e && e.message || e)); V = null; }
   };
   /* put a grenade in the air: where from, its velocity, seconds to the bang, foe = thrown by the enemy. Returns it, or null if all are in use. */
+  let thrown = 0;
   AC.launch = (x, y, z, vx, vy, vz, fuse, foe) => {
     const n = pool.find((q) => !q.on); if (!n) return null;
-    n.on = true; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
+    n.on = true; n.acc = 0; n.no = ++thrown; n.foe = !!foe; n.by = null; n.t = fuse; n.bounces = 0; n.p.set(x, y, z); n.v.set(vx, vy, vz); n.w.set(Math.random() * 12 - 6, Math.random() * 12 - 6, Math.random() * 12 - 6);
     n.g.position.copy(n.p); n.g.visible = true; return n;
   };
+  /* A grenade in the air and on the ground. It moves in steps of one size, whatever the screen: until 25 December 2026 the steps followed the
+     pictures and there were two different bounces, and which of them it got was chance, so the same throw came down up to 5 m apart on a 60
+     and a 120 Hz screen (tests/lands.js). One bounce now, as a lump of iron does it: it comes up a quarter as fast as it went down, and the
+     harder it comes down the more the ground holds it, so a lob stops where it lands and a flat throw runs on a little. In Warzone every
+     player's page works out the flight of every grenade for itself, so there this is also what puts it in one place for all of them. */
+  const NADE = AC.NADE = { step: 1 / 180, up: 0.25, grip: 0.7, wall: 0.62 };
+  function strike(n, nx, ny, nz) {
+    const vn = n.v.x * nx + n.v.y * ny + n.v.z * nz; if (vn >= 0) return;
+    n.v.x -= vn * nx; n.v.y -= vn * ny; n.v.z -= vn * nz;      // what is left runs along the surface
+    const vt = n.v.length(), k = ny > 0.7 ? Math.max(0, 1 + NADE.grip * (1 + NADE.up) * vn / Math.max(vt, 1e-4)) : NADE.wall; n.v.multiplyScalar(k); n.w.multiplyScalar(vn < -0.5 ? 0.6 : k);
+    if (vn < -0.3) { n.v.x -= NADE.up * vn * nx; n.v.y -= NADE.up * vn * ny; n.v.z -= NADE.up * vn * nz; }
+    if (vn < -0.5 && n.bounces++ < 3 && vn < -1) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
+  }
+  function fly(n, h) {
+    n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
+    if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
+      n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045); strike(n, hit.nx, hit.ny, hit.nz);
+    } else n.p.addScaledVector(n.v, h);
+    if (n.p.y < 0.045) { n.p.y = 0.045; strike(n, 0, 1, 0); }
+  }
   function stopThrow() { AC.throwT = -1; MO.weapon.stowK = 0; if (V) V.root.visible = false; }
   AC.reset = () => { for (const n of pool) { n.on = false; n.g.visible = false; } AC.ping = null; MO.hud && MO.hud.ping(null); stopThrow(); };
 
@@ -95,9 +116,10 @@
   AC.throwNade = () => {
     const W = MO.weapon, P = MO.player, A = MO.audio;
     if (AC.throwT >= 0) return;
-    if (W.nades <= 0) { MO.hud.msg(MO.T('No grenades left')); return; }
+    if (W.nades <= 0) { W.asked = ''; MO.hud.msg(MO.T('No grenades left')); return; }
     if (W.canThrow && !W.canThrow()) return;
     if (!pool.some((q) => !q.on)) return;
+    if (!MO.mp) { W.asked = ''; W.leave(); W.scopeK = 0; }
     AC.throwT = 0; P.kickP -= 0.02; A && A.play('cloth', { vol: 0.9 });
     if (V) { V.st = 0; V.slot = W.nades >= 2 ? 1 : 0; V.root.visible = true; V.nade.visible = false; V.pin.visible = true; V.lpin.visible = false; V.l.visible = false; V.hung.forEach((g, i) => { g.visible = i < Math.min(2, W.nades); }); }
   };
@@ -139,17 +161,19 @@
   function blast(n) {
     const P = MO.player, x = n.p.x, y = Math.max(0.15, n.p.y), z = n.p.z;
     MO.fx.explosion(x, y - 0.3, z, 0.8); MO.audio && MO.audio.play('explosion', { x: x, y: y, z: z, vol: 1 });
-    for (const s of MO.enemies.list) { if (!s.alive) continue; const d = Math.hypot(s.x - x, s.z - z); if (d > 7) continue;
-      if (!MO.phys.los(x, y + 0.3, z, s.x, 1.0, s.z)) continue; const F = MO.TUNE.enemy.fall.blast; s.hit(Math.round((260 * Math.pow(1 - d / 7, 1.2) + 10) * (n.foe ? 0.5 : 1)), false, s.x - x, s.z - z, false, { x: x, y: y, z: z, f: F[0] + F[1] * Math.pow(1 - d / 7, 1.2), kind: 'blast' }); }
-    const dp = Math.hypot(P.pos.x - x, P.pos.z - z), mk = dp < 6 && MO.mp ? MO.mp.blast(n) : 1;      // (Versus, mp.js: your own and the other side's hurt you, your side's do not (0), and harder than the campaign's; it notes whose it was)
-    if (dp < 6 && mk > 0 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6) * mk), x, z, n.foe ? 'nade' : 'own');
+    /* how far above or below somebody it went off: nothing while it is between his feet and his head. A man upstairs is hurt by the one on his own floor, not by the one in the street under him (Versus keeps to the flat distance) */
+    const gap = (fy) => MO.mp ? 0 : Math.max(0, Math.abs(y - fy - 1) - 1);
+    for (const s of MO.enemies.list) { if (!s.alive) continue; const d = Math.hypot(s.x - x, s.z - z, gap(s.y)); if (d > 7) continue;
+      if (!MO.phys.los(x, y + 0.3, z, s.x, (MO.mp ? 0 : s.y) + 1, s.z)) continue; const F = MO.TUNE.enemy.fall.blast; s.hit(Math.round((260 * Math.pow(1 - d / 7, 1.2) + 10) * (n.foe ? 0.5 : 1)), false, s.x - x, s.z - z, false, { x: x, y: y, z: z, f: F[0] + F[1] * Math.pow(1 - d / 7, 1.2), kind: 'blast' }); }
+    const dp = Math.hypot(P.pos.x - x, P.pos.z - z, gap(P.pos.y)), mk = dp < 6 && MO.mp ? MO.mp.blast(n) : 1;      // (Versus, mp.js: your own and the other side's hurt you, your side's do not (0), and harder than the campaign's; it notes whose it was)
+    if (dp < 6 && mk > 0 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + P.chest(), P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6) * mk), x, z, n.foe ? 'nade' : 'own');
     if (MO.mp) MO.mp.boom(n, x, y, z);      // (Versus: the computer soldiers)
     if (n.foe && MO.squad && !MO.mp) MO.squad.blast(x, y, z, 6, 95);      // his grenades reach the squad too (yours never do)
     MO.emit('shot', x, z); MO.enemies.shout(x, z, 35, P.pos.x, P.pos.z);
   }
   AC.update = (dt) => {
     const I = MO.input, P = MO.player;
-    if (I.nadeP && P.alive && !MO.R.hideWeapon && !MO.weapon.reloading && (MO.mission.state === 'play')) AC.throwNade();
+    if ((MO.mp ? I.nadeP && !MO.weapon.reloading : MO.weapon.asked === 'g') && P.alive && !MO.R.hideWeapon && (MO.mission.state === 'play')) AC.throwNade();      // (the campaign keeps the press until the hands are free: weapon.js)
     if (AC.throwT >= 0) stepThrow(dt);
     if (I.pingP && P.alive) { const cam = MO.R.camera; cam.getWorldDirection(v);
       const d = MO.phys.ray(cam.position.x, cam.position.y, cam.position.z, v.x, v.y, v.z, 160, hit, true) ? hit.t : 70;      // nothing in the way: mark a spot in the distance
@@ -157,17 +181,9 @@
     if (AC.ping) { AC.ping.t -= dt; if (AC.ping.t <= 0) { AC.ping = null; MO.hud.ping(null); } }
     for (const n of pool) { if (!n.on) continue;
       n.t -= dt;
-      const steps = 3, h = dt / steps;
-      for (let s = 0; s < steps; s++) {
-        n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
-        if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
-          n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045);
-          const vn = n.v.x * hit.nx + n.v.y * hit.ny + n.v.z * hit.nz; n.v.x -= 1.4 * vn * hit.nx; n.v.y -= 1.4 * vn * hit.ny; n.v.z -= 1.4 * vn * hit.nz; n.v.multiplyScalar(0.62); n.w.multiplyScalar(0.6); if (hit.ny > 0.7) { n.v.x *= 0.45; n.v.z *= 0.45; }      // the ground grips: it doesn't skid far
-          if (n.bounces++ < 3 && sp > 2) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
-        } else n.p.addScaledVector(n.v, h);
-        if (n.p.y < 0.05) { n.p.y = 0.045; if (n.v.y < 0) n.v.y *= -0.3; n.v.x *= 0.82; n.v.z *= 0.82; }
-      }
-      n.g.position.copy(n.p); n.g.rotation.x += n.w.x * dt; n.g.rotation.y += n.w.y * dt; n.g.rotation.z += n.w.z * dt;
+      n.acc += dt; while (n.acc >= NADE.step) { n.acc -= NADE.step; fly(n, NADE.step); }
+      n.g.position.copy(n.p); if (n.acc) { n.g.position.addScaledVector(n.v, n.acc); n.g.position.y = Math.max(n.g.position.y, 0.045); }      // (drawn where it is by now, between two steps)
+      n.g.rotation.x += n.w.x * dt; n.g.rotation.y += n.w.y * dt; n.g.rotation.z += n.w.z * dt;
       if (n.t <= 0) { n.on = false; n.g.visible = false; blast(n); }
     }
   };

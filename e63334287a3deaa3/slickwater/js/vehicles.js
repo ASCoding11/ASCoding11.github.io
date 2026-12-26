@@ -319,10 +319,12 @@
     if (!p.vehicle) { if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); return; }   // (it was taken away under the driver)
     var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}), mx = I.move.x, my = I.move.y; if (I.lastDevice === 'kbm' && Math.abs(Math.abs(mx) - Math.SQRT1_2) < 1e-4 && Math.abs(Math.abs(my) - Math.SQRT1_2) < 1e-4) { mx = Math.sign(mx); my = Math.sign(my); }   // (two keys at once are shortened for walking; a pedal and a wheel don't share)
     q.throttle = my; q.steer = -mx * Math.pow(Math.abs(mx), 0.4);   // (a thumb or a stick: finer near the middle; keys are all or nothing anyway)
-    q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true; if (!v.ty.water && !v.ty.air) kerb(v, p, dt);
+    q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; }
+    if (p.locked) { q.throttle = q.steer = q.hand = q.lift = 0; q.brake = v.ty.water || v.ty.air ? 0 : 1; }   // (a scene, or the count before a race, holds the car as it holds you on foot)
+    one(v, dt); v.stepped = true; if (!v.ty.water && !v.ty.air) kerb(v, p, dt);
     if (v.hit > 1.6) { if (RP.Cam && RP.Cam.shake) RP.Cam.shake(Math.min(0.9, v.hit * 0.06)); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.18)); if (v.hit > 13) p.takeDamage((v.hit - 11) * 3, {}); } v.hit = 0; if (p.vehicle !== v) return;
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
-    if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);
+    if (!p.locked && (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best))) V.exit(p, true);   // (in a scene the same key goes on to the next line, js/talk.js)
   };
   // on two wheels: leaning with the machine, bent to the bars, a foot down when it stands. Where the wrists and ankles go (x is
   // mirrored), how far the back bends, how high the hips sit

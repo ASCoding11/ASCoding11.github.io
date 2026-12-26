@@ -35,6 +35,12 @@ screens an on-screen keyboard and `inputmode="none"`, with an "abc" key to switc
 `Geo.Globe`, a canvas globe in orthographic projection (drag to turn, pinch, scroll or +/− to zoom, tap to pick a
 country; parts of a country behind the globe are pushed to the rim).
 
+**The phone's own keyboard** (the "abc" key, `sys` in the code): the page's letter keys go, except the way back ("⌨
+Game keys"). `fitKeys` keeps the page inside `visualViewport`, because an iPhone slides and shrinks only what you
+see, not the page: it sets `--vt`/`--vb` and puts `low` (upright, 420 px or less left) or `tiny` (sideways, 240 px or
+less) on the body, and the CSS drops everything but the list, the suggestions and the guess box. The globe comes back when that
+keyboard closes.
+
 **`six.js`** is the six-guess game Outline and Unfurl share. **`geo.css`** is the shared look (Deepword's colours
 and fonts). **Daily choices:** puzzle #1 is 2026-11-01 (local date). Hotspot and Outline walk through one shuffled
 order of the 164 level-2 countries (a new shuffle each time round, Outline 59 places ahead, so they never match on a

@@ -200,6 +200,17 @@
   var GLOBE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
   var NAMES = { en: ['EN', 'English'], es: ['ES', 'Español'] };
+  // The switch takes its colours from the page (--ink on --panel), and in a few games those two don't go together: dark
+  // letters on a dark card, or white on white, so the language you could switch to didn't show. Then it picks its own.
+  function light(c) { var m = String(c).match(/[\d.]+/g); return m && (m.length < 4 || +m[3] > .3) ? (m[0] * .3 + m[1] * .59 + m[2] * .11) / 255 : -1; }
+  function readable(el) {
+    try {
+      var box = el.querySelector('.lng-opts'), off = box && box.querySelector('button[aria-checked="false"]'); if (!off) return;
+      box.style.removeProperty('--ink');
+      var back = light(getComputedStyle(box).backgroundColor), ink = light(getComputedStyle(off).color);
+      if (back >= 0 && ink >= 0 && Math.abs(back - ink) < .3) box.style.setProperty('--ink', back > .5 ? '#111' : '#f4f6fb');
+    } catch (e) {}
+  }
   function buildToggles() {
     document.querySelectorAll('[data-lang-toggle]').forEach(function (el) {
       if (!el.firstChild) {
@@ -217,6 +228,7 @@
       el.querySelectorAll('button[data-l]').forEach(function (b) {
         var on = b.getAttribute('data-l') === lang; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
       });
+      readable(el);
     });
   }
 
@@ -277,6 +289,10 @@
     new MutationObserver(function () { if (document.querySelector('[data-lang-toggle]:empty')) buildToggles(); })
       .observe(document.body, { childList: true, subtree: true });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  if (document.readyState === 'loading') {
+    // the switch itself is drawn as soon as the page has been read, not after every deferred script has come in
+    document.addEventListener('readystatechange', function () { if (document.readyState === 'interactive' && !booted) buildToggles(); });
+    document.addEventListener('DOMContentLoaded', boot);
+  } else boot();
   window.addEventListener('storage', function (e) { if (e.key === KEY) set(stored() || browser(), true); });
 })();

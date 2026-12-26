@@ -604,7 +604,7 @@ Tobias Smollett
 Oliver Goldsmith
 Richard Brinsley Sheridan
 Thomas Gray
-Robert Burns
+Robert Burns|burns
 Walter Scott
 Sir Walter Scott
 Elizabeth Barrett Browning
@@ -748,7 +748,7 @@ David Baldacci
 Clive Cussler
 Robert Ludlum
 Frederick Forsyth
-John le Carre
+John le Carre|le carre
 Ken Follett
 Jeffrey Archer
 Wilbur Smith
@@ -3059,3 +3059,6 @@ Anna Komnene
 Procopius
 Thomas a Kempis
 Meister Eckhart
+The Brontë sisters|bronte|the brontes
+Emily Dickinson|dickinson
+Robert Frost|frost

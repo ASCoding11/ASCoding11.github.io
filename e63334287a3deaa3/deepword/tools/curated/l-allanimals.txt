@@ -447,7 +447,16 @@ german
 chief
 stranger
 elf
+small white|large white
+small white|large white pig
+small white|large cabbage white
 [add]
+Duckling|baby duck
+Gosling|baby goose
+Ewe|female sheep
+Ram|male sheep
+Goatfish|red mullet
+european robin|redbreast|robin red breast
 # The names the drops above took off the wrong animal, given to the right one.
 Kelpie|australian kelpie
 needlefish|northern needlefish
@@ -470,7 +479,7 @@ Boston terrier
 Bull terrier|english bull terrier
 Bullmastiff
 Cane corso
-Cavalier King Charles spaniel|king charles spaniel|cavalier spaniel
+Cavalier King Charles spaniel|king charles spaniel|cavalier spaniel|cavalier king charles|king charles|king charles cavalier
 Chow chow|chow
 Cockapoo
 Coonhound
@@ -567,8 +576,8 @@ pekingese|peke
 Fell pony|fell
 arabian horse|Arab horse|arab|arabian
 barb|Barb horse
-dachshund|doxie|doxy
-doberman|dobie
+dachshund|doxie|doxy|wiener dog
+doberman|dobie|dobermann
 dog|pooch
 Burro
 Whelp
@@ -591,7 +600,7 @@ Andalusian horse|andalusian
 Lusitano
 Standardbred
 Trakehner
-Hanoverian
+Hanoverian|Hanoverian horse
 Holsteiner
 Oldenburg horse
 Paso Fino
@@ -809,7 +818,7 @@ Moggy|moggie
 Lop rabbit|holland lop|mini lop
 Lionhead rabbit
 Dutch rabbit
-Netherland Dwarf
+Netherland Dwarf|Netherland Dwarf rabbit
 Californian rabbit
 New Zealand rabbit
 Himalayan rabbit
@@ -1084,7 +1093,7 @@ frog|froggy
 horse|horsey|steed|charger
 bird|birdie
 duck|ducky
-mare|broodmare
+mare|broodmare|female horse
 destrier
 palfrey
 rouncey
@@ -3021,3 +3030,185 @@ Coast mountain kingsnake
 Saint Helena mountain kingsnake
 Outer Banks kingsnake
 Brooks' kingsnake
+Cuy
+Sow|mother pig|female pig
+Cub
+Pup
+Bun
+Ahi
+Lab
+Dikdik
+Suslik
+Chook
+Bantam
+Pullet
+Squab
+Cygnet
+Gander|male goose
+Botia
+Fugu
+Ameiva
+Peeper
+Pipa
+Gadfly
+Tsetse
+Jigger
+Mantid
+Beagle
+Poodle
+Vizsla
+Borzoi
+Yorkie
+Doodle
+Hound
+Bengal
+Bombay
+Lykoi
+Sokoke
+Cymric
+Jennet
+Filly
+Pacer
+Jersey
+Ankole
+Wagyu
+Nelore
+Heifer|young cow
+Merino|Merino sheep
+Wether
+Nubian
+Saanen
+Angora
+Pygmy goat
+Barrow
+Shoat
+Porker
+Swine
+Silkie|Silkie chicken
+Ancona
+Marans
+Ruru
+Stag
+Buck
+Fawn
+Colt
+Joey
+Zby
+Mei long|mei
+Zuul
+Tawa
+Haya
+Aorun
+Erketu
+Shama
+Tesia
+Coly
+Prinia
+Yuhina
+Xenops
+Dacnis
+Parula
+Alethe
+Acara
+Bonga
+Kelt
+Mado
+Kokopu
+Lerp
+Bluet
+Looper
+Sao Tome kingfisher
+Spotted kingfisher
+Tanimbar kingfisher
+Red-spot king prawn|red spot king prawn
+King scallop
+Blotched kingsnake
+Amboina king parrot
+King cormorant
+King swallowtail
+Kingfisher|kingfishers
+Dzo|dso
+lugworm|lug
+botfly|bot
+Chihuahua|chi
+king prawn|king shrimp
+king salmon|alaskan king salmon
+king cobra|king cobra snake
+King baboon spider|king spider|king baboon
+kinglet|kinglet bird
+king penguin|king penquin|king pinguin
+king crab|king crabs
+owl|oul
+eel|eal
+bear|bare
+frog|forg
+goat|gote|gaot
+deer|dear|dere
+Bird|berd
+swan|swon
+worm|werm
+lynx|lnyx
+hawk|hauk
+foal|fole
+hare|hair
+king snake|kign snake
+king vulture|king vulcher
+silver dollar|silver dollar fish
+Soldier ant
+Friarbird|friar bird
+Police dog
+red admiral|admiral butterfly
+Lady Amherst's pheasant|lady amherst pheasant
+major mitchells cockatoo|major mitchell cockatoo
+German Shepherd|shepherd
+rainbowfish|rainbow fish
+moonrat|moon rat
+sun spider|wind spider
+poison arrow frog|arrow frog
+eel|freshwater eel
+Cave spider
+Alsatian|alsatian dog
+Yaffle
+Zonkey|zedonk
+Mexican axolotl
+falkland islands wolf|falkland wolf
+asian black bear|himalayan bear
+Fledgling
+Nestling
+pig|wild hog
+dog|sausage dog|sausage dogs
+Bearded collie
+fallow deer|fallow
+Numbfish
+two toed sloth|two toed
+Retriever
+Racehorse|race horse
+orange tip|Orange tip butterfly
+Mandarin
+Serpent
+Golden Labrador
+Tinfoil barb|tin foil barb
+Platinum arowana
+amberjack|amber fish
+Toy poodle
+Poochon
+vole|vole mouse
+Strawberry frog
+Chocolate Labrador|chocolate lab
+mealworm|meal worm
+Candy striped spider
+peppered moth|pepper moth
+Cheese mite
+Onion fly
+Apple moth
+Chestnut horse
+Dog-faced bat
+red cat bear|cat bear
+Great ape
+Dwarf rabbit
+Large white butterfly|large cabbage white
+miniature horse|miniature pony
+Flemish Giant|Giant rabbit|Flemish giant rabbit
+Lacewing fly
+lytta spanishfly|spanish fly
+Desert rat

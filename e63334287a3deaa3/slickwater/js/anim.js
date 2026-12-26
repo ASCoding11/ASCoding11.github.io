@@ -27,26 +27,28 @@
   var A = RP.Anim = { clips: {}, bones: [], idx: {}, NB: 0, bytes: 0 };
   var NB = 0;
 
-  function getBin(url, prog) {
-    return new Promise(function (res, rej) {
-      var x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
-      x.onprogress = function (e) { if (prog) prog(e.loaded, e.lengthComputable ? e.total : 0); };
-      x.onload = function () { if (x.status >= 200 && x.status < 300) res(x.response); else rej(new Error(url + ' ' + x.status)); };
-      x.onerror = function () { rej(new Error(url)); };
-      x.send();
-    });
+  function getBin(url, prog) { return fetch(url, { progress: prog }).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }); }   // (progress: js/again.js)
+  // A library is <url>.json (which clips, and where each begins) and its numbers: <url>.bin as they are, or <url>.pack, the same ones at two fifths of the size
+  // (tools/people/pack.js; asked for by name: 'assets/people/roles.pack')
+  function get(url, ver, prog) {
+    var z = /\.pack$/.test(url), base = z ? url.slice(0, -5) : url;
+    return Promise.all([fetch(base + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(base + ' ' + r.status); return r.json(); }), getBin(base + (z ? '.pack?v=' : '.bin?v=') + ver, prog)])
+      .then(function (r) { return !z ? r : new Response(new Blob([r[1]]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (b) { return [r[0], A.unpack(r[0], b)]; }); });
   }
-  A.load = function (base, ver, prog) {
-    if (A._p) return A._p;
-    A._p = Promise.all([fetch(base + 'anim.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error('anim.json ' + r.status); return r.json(); }), getBin(base + 'anim.bin?v=' + ver, prog)])
-      .then(function (r) { decode(r[0], r[1]); return A; });
-    return A._p;
+  // Packed: one number of one bone after another, each through all frames of its clip, as how far it is from where the last two would have led (zigzag); first the low bytes
+  // of all, then the high ones; then gzip. Here back into the .bin it was made from, to the last byte.
+  A.unpack = function (j, buf) {
+    var b = new Uint8Array(buf), n = b.length >> 1, at = 0, out = new Uint16Array(n), next = function () { var x = b[at] | b[at + n] << 8; at++; return x & 1 ? ~(x >> 1) : x >> 1; };
+    function track(o, step, N) { for (var f = 0, p = 0, q = 0, v; f < N; f++) { v = next() + (f > 1 ? 2 * p - q : p) & 65535; out[o + f * step] = v; q = p; p = v; } }
+    Object.keys(j.clips).forEach(function (name) { var c = j.clips[name], o = c.off / 2, k, w = c.a.length * 3; for (k = 0; k < c.c.length * 3; k++) track(o++, 1, 1); for (k = 0; k < w; k++) track(o + k, w, c.n); o += w * c.n; for (k = 0; k < 3; k++) track(o + k, 3, c.n); });
+    return out.buffer;
   };
+  A.load = function (url, ver, prog) { return A._p || (A._p = get(url, ver, prog).then(function (r) { decode(r[0], r[1]); return A; }).catch(function (e) { A._p = null; throw e; })); };
 
   // more clips of the same kind for the same skeleton, beside those already here; one of the same name takes the old one's place, or with `keep` is left out (js/motion.js)
   A.more = function (url, ver, keep) {
-    return Promise.all([A._p, fetch(url + '.json?v=' + ver).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }), getBin(url + '.bin?v=' + ver)])
-      .then(function (r) { if (r[1].bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); if (keep) Object.keys(r[1].clips).forEach(function (n) { if (A.clips[n]) delete r[1].clips[n]; }); decode(r[1], r[2]); return A; });
+    return Promise.all([A._p, get(url, ver)])
+      .then(function (r) { var j = r[1][0]; if (j.bones.join() !== A.bones.join()) throw new Error(url + ': another skeleton'); if (keep) Object.keys(j.clips).forEach(function (n) { if (A.clips[n]) delete j.clips[n]; }); decode(j, r[1][1]); return A; });
   };
 
   function decode(j, buf) {
@@ -64,6 +66,7 @@
       for (i = 0; i < c.c.length; i++) { rotation(); for (f = 0; f < n; f++) q.set(R, (f * NB + c.c[i]) * 4); }
       for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) { rotation(); q.set(R, (f * NB + c.a[i]) * 4); }
       for (i = 0; i < n * 3; i++, off += 2) p[i] = dv.getInt16(off, true) * ps;
+      calm(q, n, n > 1 ? (n - 1) / c.dur : 0, !!c.loop, c.a, c.hit != null ? /^(hand|ball)_/ : c.speed > 0.05 ? /^(hand|ball|lowerarm|upperarm|clavicle|neck|Head)/ : /./);
       A.clips[name] = { name: name, n: n, dur: c.dur, loop: !!c.loop, q: q, p: p, speed: c.speed || 0, stride: c.stride ? Math.hypot(c.stride[0], c.stride[1]) : 0,
         strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, hand: c.hand || null, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
     });
@@ -76,6 +79,33 @@
       for (var f = 0; f < c.n; f++) { var v = rot(quatAt(c, f, pi), ax); hd[f] = Math.atan2(v[0], -v[1]); }
       c.hd = hd;
     });
+  }
+  // A capture now and then loses a hand or a toe for a moment, and the joint snaps over in one frame: a wrist while somebody gets up, a toe in a leap. A joint whose turning speed changes by more
+  // than SNAP (rad/s) from one frame to the next is evened out there, over a few frames before and after, until it no longer does. All else stays as it was recorded; fingers are left alone, and so are
+  // the legs of a walk (its feet would slide) and the arm that strikes (it is meant to be sudden).
+  var SNAP = 20;
+  function calm(q, n, fps, loop, moving, which) {
+    if (n < 6 || !(fps > 1)) return; var W = NB * 4, last = n - 1, v = new Float32Array(n * 3), i, f, r, bad, m, o, k;
+    function at(f) { return loop ? (f % last + last) % last : f < 0 ? 0 : f > last ? last : f; }
+    for (i = 0; i < moving.length; i++) {
+      var nm = A.bones[moving[i]]; if (/^(thumb|index|middle|ring|pinky)/.test(nm) || !which.test(nm)) continue; o = moving[i] * 4;
+      for (r = 0; r < 40; r++) {
+        for (f = 0; f < last; f++) turn(q, f * W + o, (f + 1) * W + o, fps, v, f * 3); bad = [];
+        for (f = loop ? 0 : 1; f < last; f++) { k = (loop ? (f + last - 1) % last : f - 1) * 3; if (Math.hypot(v[f * 3] - v[k], v[f * 3 + 1] - v[k + 1], v[f * 3 + 2] - v[k + 2]) > SNAP) bad.push(f); }
+        if (!bad.length) break; var near = {}; bad.forEach(function (b) { for (m = -2; m <= 2; m++) { var g = at(b + m); if (loop || g > 0 && g < last) near[g] = 1; } });
+        for (k in near) between(q, at(+k - 1) * W + o, at(+k + 1) * W + o, k * W + o); if (loop) for (m = 0; m < 4; m++) q[last * W + o + m] = q[o + m];
+      }
+    }
+  }
+  // how fast a joint turns from the rotation at a to the one at b (rad/s, three numbers into v)
+  function turn(q, a, b, fps, v, to) {
+    var x0 = -q[a], y0 = -q[a + 1], z0 = -q[a + 2], w0 = q[a + 3], x1 = q[b], y1 = q[b + 1], z1 = q[b + 2], w1 = q[b + 3], x = w0 * x1 + x0 * w1 + y0 * z1 - z0 * y1, y = w0 * y1 - x0 * z1 + y0 * w1 + z0 * x1, z = w0 * z1 + x0 * y1 - y0 * x1 + z0 * w1, w = w0 * w1 - x0 * x1 - y0 * y1 - z0 * z1;
+    if (w < 0) { x = -x; y = -y; z = -z; w = -w; } var s = Math.hypot(x, y, z), k = s > 1e-6 ? 2 * Math.atan2(s, w) / s * fps : 2 * fps; v[to] = x * k; v[to + 1] = y * k; v[to + 2] = z * k;
+  }
+  // the rotation at o goes half of the way to the middle between those at a and b
+  function between(q, a, b, o) {
+    var s = q[a] * q[b] + q[a + 1] * q[b + 1] + q[a + 2] * q[b + 2] + q[a + 3] * q[b + 3] < 0 ? -1 : 1, m = [0, 0, 0, 0], l = 0, k, d = 0; for (k = 0; k < 4; k++) { m[k] = q[a + k] + q[b + k] * s; l += m[k] * m[k]; } l = 1 / (Math.sqrt(l) || 1);
+    for (k = 0; k < 4; k++) { m[k] *= l; d += m[k] * q[o + k]; } d = d < 0 ? -1 : 1; for (l = 0, k = 0; k < 4; k++) { m[k] = m[k] * d + q[o + k]; l += m[k] * m[k]; } l = 1 / (Math.sqrt(l) || 1); for (k = 0; k < 4; k++) q[o + k] = m[k] * l;
   }
   function quatAt(c, f, b) { var o = (f * NB + b) * 4; return [c.q[o], c.q[o + 1], c.q[o + 2], c.q[o + 3]]; }
   function inv(q) { return [-q[0], -q[1], -q[2], q[3]]; }
