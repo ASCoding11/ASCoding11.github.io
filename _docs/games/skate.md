@@ -114,7 +114,9 @@ Nothing is for sale.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
   skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
   `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
-  turning. `reachUp` lifts the hips when the board comes up under them (a grab, the top of an ollie), so a shoe is never
+  turning, right to the tip of the deck: it checks both edges and the toe of the sole (`SHOE`, `WIDE`), because a turning
+  board meets an edge of the shoe before its middle. The Impossible turns `over` off, so there the back foot itself rises a
+  little (`f1.fy`) while the board wraps round it. `reachUp` lifts the hips when the board comes up under them (a grab, the top of an ollie), so a shoe is never
   pushed down through the deck; in the Starfish (`pose: 'star'`) the feet leave the ends before the board swings up and wait
   for it to come back down (`bo.y`). `letGo` clears the grab: it fades out on the ground when it was still held at touchdown,
   and is gone when the skater gets up from a fall. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the

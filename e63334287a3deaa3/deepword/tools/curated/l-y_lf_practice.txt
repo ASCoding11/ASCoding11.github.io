@@ -55,3 +55,10 @@ Handstand
 Tying shoes
 Parallel parking
 Patience
+
+[add]
+Music
+Clicking your fingers|clicking fingers
+Speaking a language|language
+Tying shoes|tying shoelaces|tying laces
+Memorizing lines|Learning lines|lines|lines for a play

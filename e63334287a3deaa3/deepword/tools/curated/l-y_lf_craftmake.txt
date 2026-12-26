@@ -579,7 +579,7 @@ Paper fan craft
 Paper accordion
 Paper spinner
 Paper top
-Paper windmill
+Paper windmill|windmill
 Paper wallet
 Paper purse
 Paper basket
@@ -1043,3 +1043,17 @@ Button bookmark
 Button tree art
 Button snowman
 Button heart
+Junk model|junk modelling|junk modeling
+Cardboard castle|castle
+Cardboard car|box car
+Easter bonnet
+Badge|badges|make a badge
+Potato print|potato printing|potato stamp
+Egg box caterpillar
+Toilet roll animal|toilet roll craft|toilet roll
+Handprint|hand print
+Present|gift
+Paper airplane|paper plane|paper aeroplane
+Ornament|christmas decorations|christmas decoration|bauble
+Magnet|Fridge magnet
+Keychain|Keyring|key ring

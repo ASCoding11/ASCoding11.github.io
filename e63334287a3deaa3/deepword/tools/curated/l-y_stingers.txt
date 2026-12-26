@@ -45,3 +45,13 @@ Stonefish
 Box jellyfish
 Kissing bug
 Platypus
+
+[add]
+Eel
+Puppy
+Kitten
+Mosquito|mossie|mozzie
+Portuguese man o' war|man of war
+Horsefly|gadfly
+Komodo dragon|komodo
+Louse|head lice|nits|lice|headlice

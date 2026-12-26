@@ -45,3 +45,18 @@ yogurt
 Venus flytrap
 aspirin
 DNA
+
+[add]
+Toilet cleaner
+Salt and vinegar crisps
+Nettle
+Wine|red wine
+Beer
+Fruit
+stomach|tummy|your stomach|your gut
+soda|fizzy drinks
+milk|sour milk
+sour candy|sour sweets|sour patch
+ant bite|ant sting
+yogurt|yoghurt
+Coke|cola

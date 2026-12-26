@@ -286,7 +286,7 @@ fishing bait
 bait
 worms
 fishing lure
-ammo
+ammo|ammunition|bullets
 arrows
 golf balls
 tennis balls
@@ -490,7 +490,7 @@ youth
 lifespan
 heartbeats
 hourglass sand
-sand
+sand|sand in a timer
 sand timer
 countdown timer
 egg timer
@@ -738,3 +738,14 @@ garlic
 onion
 lemon
 lime
+Gunpowder
+Pills|tablets
+gas|petrol
+eraser|rubber
+tape|sellotape
+yarn|wool
+firewood|wood
+candy|sweets
+cookie|biscuits
+trash bags|bin bags
+popsicle|lolly|ice lolly

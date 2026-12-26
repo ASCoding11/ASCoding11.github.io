@@ -35,3 +35,9 @@ Axum
 Dire Dawa
 Massawa
 Iten
+
+[add]
+Mekelle
+Hawassa
+Adama
+Diani|diani beach

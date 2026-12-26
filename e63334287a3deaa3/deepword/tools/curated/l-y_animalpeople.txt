@@ -295,7 +295,7 @@ Carl Spitz
 Lee Duncan
 Frank Weatherwax
 Zak George
-Graeme Hall
+Graeme Hall|dogfather|the dogfather
 Tamar Geller
 Patricia McConnell
 Bob Bailey
@@ -693,3 +693,6 @@ Emperor Hirohito
 King Charles II
 Mary Queen of Scots
 Lewis Hamilton
+Jess French
+Coyote Peterson|brave wilderness
+Peter Wright|yorkshire vet|the yorkshire vet

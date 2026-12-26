@@ -171,6 +171,14 @@ two climbs down, and one still on the ground thinks again. Before December 2026 
 `node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
 database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
 
+**Nothing jumps from one frame to the next (December 2026).** The game puts people in new places in one step: up onto a
+stone, onto a trunk, off it onto the branches. In `js/rig.js`, `stepUp` draws the body (and `js/main.js` the camera)
+going over there in about a quarter of a second (`drO`, `drP`, `dYaw`), and `pos` is never touched. `carry` does the same
+for a hand or a foot whose place changes at once (stopping dead, taking off, starting a pickup), but never a hand in the
+middle of a blow or a shot, because where a blade goes decides what it hits. `swivel` stops an elbow or a knee flipping
+from one side to the other. `node e63334287a3deaa3/hemlock/tests/jump-check.js` plays three short matches and fails if
+limbs jump again.
+
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays

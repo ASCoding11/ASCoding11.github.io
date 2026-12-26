@@ -117,7 +117,7 @@ The Sisters of Mercy|sisters of mercy
 Simple Minds
 Big Country
 Dire Straits
-Status Quo
+Status Quo|quo
 Slade
 Sweet
 Wings
@@ -743,3 +743,6 @@ Gloryhammer
 Alestorm
 Nightingale
 Dragonland
+The Cult
+The Rolling Stones|stones
+Red Hot Chili Peppers|chili peppers|chilli peppers

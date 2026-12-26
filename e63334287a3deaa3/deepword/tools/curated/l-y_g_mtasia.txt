@@ -38,3 +38,6 @@ Machapuchare
 Lenin Peak
 Gunung Agung
 Emei Shan
+
+[add]
+Terich Mir|tirich mir

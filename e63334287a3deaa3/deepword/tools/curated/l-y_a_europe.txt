@@ -463,3 +463,8 @@ Barbastelle
 Natterer's bat
 Greater mouse-eared bat
 Egyptian mongoose
+Seal
+Lizard
+European bison|bison
+Alpine marmot|marmot
+Fire salamander|salamander

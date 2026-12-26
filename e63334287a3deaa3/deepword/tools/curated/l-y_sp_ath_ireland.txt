@@ -45,7 +45,7 @@ Paul O'Donovan
 Fintan McCarthy
 
 [add]
-Conor McGregor
+Conor McGregor|mcgregor
 Ronan O'Gara
 Denis Hickie
 Girvan Dempsey
@@ -505,6 +505,8 @@ Olivia O'Toole
 Jessie Stapleton
 Ellen Molloy
 John Pius Boland
+James Lowe
+Bundee Aki|aki
 
 [drop]
 siobhan haughey

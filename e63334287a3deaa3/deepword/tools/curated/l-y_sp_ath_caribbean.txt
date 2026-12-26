@@ -70,3 +70,13 @@ celin bizet d nnum
 benji michel
 nick deleon
 dylan saint louis
+
+[add]
+Thea LaFond
+Joel Garner
+Malcolm Marshall
+Jofra Archer
+Jasmine Camacho-Quinn
+Raheem Sterling
+Garfield Sobers|gary sobers
+Dwayne Bravo|dwyane bravo

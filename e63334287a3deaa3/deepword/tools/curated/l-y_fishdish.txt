@@ -30,6 +30,7 @@ tilapia
 ceviche
 anchovy pizza
 california roll
+Scampi
 
 [gem]
 bouillabaisse
@@ -40,3 +41,15 @@ kedgeree
 
 [drop]
 cinnamon poke cake
+
+[add]
+Fish goujons|goujons
+Cod in parsley sauce
+Taramasalata
+Scampi
+Fish butty
+Baked fish
+tuna casserole|tuna pasta bake
+gravlax|gravadlax
+beer battered fish|battered cod
+fish and chips|plaice and chips

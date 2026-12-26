@@ -1,9 +1,10 @@
-/* The M1's reload, as you see it: node tests/reload.js   (about half a minute; BASE and CHROME as in play.js)
+/* Your reloads, as you see them: node tests/reload.js   (about half a minute; BASE and CHROME as in play.js)
 
-   Its right hand is two models, the one on the grip and one with a clip in it (gunmodel.js buildClipHand, weapon.js CLIP_K). This checks, frame by
+   The M1's right hand is two models, the one on the grip and one with a clip in it (gunmodel.js buildClipHand, weapon.js CLIP_K). This checks, frame by
    frame, that one and only one of them is there, that they change over where you can't see it, that the hand never goes through the rifle, that the
    clip is in the hand until it is home and then stays in the rifle, that nothing jumps, that the rifle moves in the hands meanwhile, that the time
-   it takes and the rounds it gives are what they were, and that a reload left off half-way ends with the hand on the grip. */
+   it takes and the rounds it gives are what they were, and that a reload left off half-way ends with the hand on the grip. And the Thompson:
+   it moves in the hands all through (it hung still in the air for 1.8 seconds until 26 December 2026), it never jumps, and its times and rounds are as they were. */
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8765';
 let bad = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) bad++; };
 (async () => {
@@ -29,7 +30,13 @@ let bad = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m)
         if (W.reloading && t > 1.3) o.clipOff = Math.max(o.clipOff, M.mag.visible ? Math.hypot(M.mag.position.x, M.mag.position.y - 0.0292, M.mag.position.z + 0.04) : 9); if (o.given < 0 && W.ammo === 8) o.given = +t.toFixed(2);
         const e = M.root.rotation; if (rot && W.reloading) { const d = Math.abs(e.x - rot[0]) + Math.abs(e.y - rot[1]) + Math.abs(e.z - rot[2]); if (t > 0.4 && t < 1.7) { if (d < 0.0008) sat++; else sat = 0; o.still = Math.max(o.still, sat / 30); } } rot = [e.x, e.y, e.z]; }
       o.home = +M.rhand.position.distanceTo(M.rhand0 || (M.rhand0 = M.rhand.position.clone())).toFixed(4); o.grip = M.rhand.visible; o.ammo = W.ammo; o.reserve = W.reserve; __mo.step(5); return o; };
-    M.rhand0 = M.rhand.position.clone(); const A = run(0, 0), B = run(3, 0), C = run(0, 28); W.leave(); return { A: A, B: B, C: C, errs: MO.errors.slice(0, 3) };
+    M.rhand0 = M.rhand.position.clone(); const A = run(0, 0), B = run(3, 0), C = run(0, 28); W.leave(); __mo.step(20);
+    /* the Thompson: run dry, and with ten left */
+    W.swap(1); __mo.step(40); const T = [0, 10].map((left) => { const m = W.model; W.leave(); __mo.step(20); W.ammo = left; W.reserve = 60; if (!W.reloading) W.startReload(); const o = { name: W.name, left: left, still: 0, jump: 0, given: -1, t: 0 }; let was = null, sat = 0;
+      for (let i = 1; i < 120 && W.reloading; i++) { __mo.step(1); const t = i / 30, e = m.root.rotation, q = m.root.position, now = [e.x, e.y, e.z, q.x, q.y, q.z]; if (W.reloading) o.t = t; if (o.given < 0 && W.ammo === 30) o.given = +t.toFixed(2);
+        if (was) { const d = Math.abs(now[0] - was[0]) + Math.abs(now[1] - was[1]) + Math.abs(now[2] - was[2]); o.jump = Math.max(o.jump, d); if (d < 0.0012) sat++; else sat = 0; o.still = Math.max(o.still, sat / 30); } was = now; }
+      o.ammo = W.ammo; o.reserve = W.reserve; __mo.step(10); return o; });
+    return { T: T, A: A, B: B, C: C, errs: MO.errors.slice(0, 3) };
   });
   for (const [k, o] of [['empty', r.A], ['three left', r.B]]) {
     ok(o && o.had && o.one, k + ': the clip comes in a hand made for it, and there is only ever one right hand'); if (!o) continue;
@@ -40,6 +47,9 @@ let bad = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m)
     ok(o.still < 0.17, k + ': the rifle moves in the hands meanwhile (still for ' + o.still.toFixed(2) + ' s at the longest)');
     ok(Math.abs(o.t - 2.45) < 0.08 && Math.abs(o.given - 1.27) < 0.06 && o.ammo === 8 && o.reserve === 52 + o.left, k + ': 2.45 s as before, the rounds count at 1.26 s, and only what was missing comes off the reserve ' + JSON.stringify([o.t, o.given, o.ammo, o.reserve]));
   }
+  for (const o of r.T) { const k = o.name + (o.left ? ', ten left' : ', run dry'), want = o.left ? 2.1 : 2.72;
+    ok(/THOMPSON/.test(o.name) && o.still < 0.17 && o.jump < 0.45, k + ': it moves in the hands and never jumps (still for ' + o.still.toFixed(2) + ' s at the longest, ' + o.jump.toFixed(2) + ' rad in a thirtieth of a second at the most)');
+    ok(Math.abs(o.t - want) < 0.08 && Math.abs(o.given - 1.34) < 0.07 && o.ammo === 30 && o.reserve === 30 + o.left, k + ': ' + want + ' s and its rounds as before ' + JSON.stringify([+o.t.toFixed(2), o.given, o.ammo, o.reserve])); }
   ok(r.C && r.C.one && r.C.grip && r.C.home < 0.002, 'left off half-way: the hand is back on the grip ' + JSON.stringify(r.C && [r.C.one, r.C.grip, r.C.home]));
   ok(!errs.length && !r.errs.length, 'no errors ' + [...errs, ...r.errs].join(' | '));
   await b.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);

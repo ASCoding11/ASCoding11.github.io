@@ -31,6 +31,7 @@ cherry pop tart
 cherry juice
 cherry dr pepper
 cherry kool aid
+cherry bakewell
 
 [gem]
 clafoutis
@@ -62,7 +63,7 @@ Cherry wine
 Cherry mead
 Cherry cider
 Cherry beer
-Kriek|Kriek lambic
+Kriek|Kriek lambic|cherry lambic
 Lindemans Kriek
 Cherry sour beer
 Cherry stout
@@ -175,7 +176,7 @@ Cherry ratafia
 Guignolet
 Cherry kvass
 Cherry kefir
-Cherry yogurt
+Cherry yogurt|cherry yoghurt
 Black cherry yogurt
 Cherry Greek yogurt
 Cherry Yoplait
@@ -599,3 +600,11 @@ Cherry Now and Later
 Cherry salt water taffy
 Cherry Jujubes
 Cherry Dots
+Cherry B
+Cherry Vimto
+Cherry Tango
+cherry fanta|fanta cherry
+Cherry squash
+Cherry Tunes|tunes
+cherry cough drops|cherry menthol
+cherry bakewell|Bakewell tart|bakewell

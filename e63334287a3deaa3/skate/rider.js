@@ -172,7 +172,7 @@ class Rider {
     const out = smooth(0.0, 0.16, k), c1 = k > 0.4 ? smooth(0.62, 0.10, left) : 0, c0 = k > 0.4 ? smooth(0.40, 0.03, left) : 0, kick = D.roll ? Math.sign(D.roll) : 0, sn = Math.abs(Math.sin(r * e)), cs = Math.cos(r * e);
     P.x = Math.max(P.x, lerp(0.66, 0.74, k)); P.pp += 0.06; P.sp -= 0.04; P.fu += 0.06; P.bu += 0.10; P.look = 0; P.down = 1; // eyes on the board
     if (pi) { // wrapped round the back foot, which it turns about; the front foot kicks out past the nose, out of its way
-      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; const d = 0.085; /* the grip always faces the foot, half a shoe away from its middle */ B.a = F * x + d * Math.sin(a) + 0.17 * Math.cos(a); B.y = RIDE + 0.03 * smooth(0, 0.08, k) * (1 - smooth(0.9, 1, k)) + d * (1 - Math.cos(a)) + 0.17 * Math.sin(a); B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06; f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - smooth(0, 0.10, k), smooth(0.86, 0.97, k)); const go = smooth(0, 0.10, k) * (1 - smooth(0.62, 0.90, k)); f0.fr = f1.fr = 1; f0.fa = 0.24 + 0.27 * go; f0.fy = RIDE + 0.06 + 0.26 * go; f0.ft = -0.05 - 0.06 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
+      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; const d = 0.085; /* the grip always faces the foot, half a shoe away from its middle */ B.a = F * x + d * Math.sin(a) + 0.17 * Math.cos(a); B.y = RIDE + 0.03 * smooth(0, 0.08, k) * (1 - smooth(0.9, 1, k)) + d * (1 - Math.cos(a)) + 0.17 * Math.sin(a); B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06 + 0.035 * Math.max(0, Math.sin(a)); f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - smooth(0, 0.10, k), smooth(0.86, 0.97, k)); const go = smooth(0, 0.10, k) * (1 - smooth(0.62, 0.90, k)); f0.fr = f1.fr = 1; f0.fa = 0.24 + 0.27 * go; f0.fy = RIDE + 0.06 + 0.26 * go; f0.ft = -0.05 - 0.06 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
     }
     const clr = r ? Math.max(0.115 * sn + 0.012 * cs, 0.112 * sn - 0.092 * cs, 0.02) + 0.03 : 0.075, fw = this.bo.y, nose = Math.max(0, Math.sin(this.bp), Math.sin(B.pit)); // the feet clear the edge as it comes past, and the nose while that is still up
     f1.w = Math.max(1 - smooth(0.0, 0.09, k), c1); f1.fa = -0.24 - 0.05 * hump(k * 1.4); f1.ft = -0.045 - (y ? 0.09 * hump(k / 0.4) * Math.sign(D.yaw) : 0); f1.fy = RIDE + fw + clr + 0.035 * hump(k); f1.fp = 0.30 * hump(k / 0.8);
@@ -289,7 +289,7 @@ class Rider {
   ankle(p, yaw, pit, roll, q, out) { const b = (pit >= 0 ? 0.105 : -0.05) * this.k * Math.min(1, Math.abs(pit) * 12), x = roll * 0.055; return out.set(x, 0, b).applyAxisAngle(Y, yaw).add(_h.set(-x, this.A, -b).applyQuaternion(q)).add(p); }
   // a loose foot stays above the deck, kicked ends and all, however it is turned just now. The push comes and goes smoothly as the board passes under.
   over(e, dt, on) {
-    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ), ny = Math.abs(N.y); if (on && ny > 0.12) { _u.copy(this.bQ).invert(); for (const z of FOOT) { _b.set(0, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP).applyQuaternion(_u); const need = N.y > 0 ? (this.deckY(this.end ? -_b.z : _b.z) + 0.015 - _b.y) / N.y : _b.y / ny + 0.03; if (need > 0) up = Math.max(up, Math.min(need, 0.32) * smooth(BW + 0.05, BW, Math.abs(_b.x)) * smooth(BL + 0.02, BL - 0.05, Math.abs(_b.z)) * smooth(0.12, 0.35, ny) * smooth(0.50, 0.34, need)); } }
+    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ), ny = Math.abs(N.y); if (on && ny > 0.12) { _u.copy(this.bQ).invert(); for (const z of SHOE) for (const x of WIDE) { _b.set(x, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP).applyQuaternion(_u); const need = N.y > 0 ? (this.deckY(this.end ? -_b.z : _b.z) + 0.015 - _b.y) / N.y : _b.y / ny + 0.03; if (need > 0) up = Math.max(up, Math.min(need, 0.32) * smooth(BW + 0.05, BW, Math.abs(_b.x)) * smooth(BL + 0.04, BL - 0.01, Math.abs(_b.z)) * smooth(0.12, 0.35, ny) * smooth(0.50, 0.34, need)); } }
     e.up = up > (e.up || 0) ? Math.min(up, (e.up || 0) + dt * 3) : lerp(e.up || 0, up, ease(dt, 16)); e.p.y += e.up;
   }
   onDeck(e, a, t, yaw, pit, roll, side) {
@@ -330,7 +330,7 @@ class Rider {
   rise() { this.letGo(); this.fall = null; this.has = false; this.snap = 2; this.fresh = 1; this.sk = 0; this.pu = 0; this.end = 0; this.bp = this.by = this.br = 0; this.bo.set(0, 0, 0); this.slide = 0; this.pw = 0; this.idle = 0; this.still = 0; }
 }
 CG.Rider = Rider;
-const FOOT = [-0.04, 0.04, 0.12], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
+const FOOT = [-0.04, 0.04, 0.12], SHOE = [...FOOT, 0.16], WIDE = [-0.04, 0, 0.04], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
 const foot = (f, a, t, y) => { f.a = a; f.t = t; f.y = y; f.pit = f.roll = 0; f.w = 1; f.fa = a; f.ft = t; f.fy = 0; f.fp = 0; f.fyaw = y; f.fr = 0; };
 // Two bones from _a... along _b (a unit vector) with the middle joint towards _c (square to _b): _q is how the upper one is
 // turned and BE the bend. way: 1 the lower bone folds back (a knee), -1 forward (an elbow)

@@ -111,6 +111,11 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   tied, and comes back after. The tremble before a blow is still the cue to dodge. The hips of each guard are lowered to match its bent knees:
   change the legs and the feet leave the street. `stand.mine` turns each man's shoulders and arms a little differently, so two of a kind never
   stand alike. A thrower faces you from as far as he throws (26 m), not only from close by.
+  While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
+  dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
+  and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.
+- **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
+  only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the

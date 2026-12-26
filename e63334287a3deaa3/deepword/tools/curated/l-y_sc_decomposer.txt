@@ -43,3 +43,10 @@ hagfish
 penicillium
 morel
 carrion beetle
+
+[add]
+Field mushroom
+Mycelium
+Parasol mushroom|parasol
+humidity|damp
+bacteria|germs

@@ -51,3 +51,18 @@ Velvet rope
 Diorama
 Planetarium
 Suit of armor
+
+[add]
+Coffin
+School trip
+Children|kids
+Spaceship|space ship
+Clock|clocks
+Old weapons|weapons
+Pottery|pots
+Artifacts|relics|old things
+Signs|information boards
+Velvet rope|rope barrier
+Wax figures|waxworks
+Whale skeleton|Blue whale skeleton|whale
+Butterfly collection|Butterflies

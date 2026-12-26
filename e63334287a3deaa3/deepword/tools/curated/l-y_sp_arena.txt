@@ -392,3 +392,6 @@ Pegula Ice Arena
 Schottenstein Center
 Magness Arena
 Ritchie Center
+Sphere|the sphere|msg sphere|las vegas sphere
+Scotiabank Saddledome|saddledome
+MGM Grand Garden Arena|mgm grand

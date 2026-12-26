@@ -36,3 +36,10 @@ Hill myna
 Harbor seal
 Superb lyrebird
 Margay
+
+[add]
+Hoover the seal
+Blackbird
+Song thrush|thrush
+Beluga whale|beluga
+Mynah|hill mynah

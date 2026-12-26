@@ -60,6 +60,12 @@ a narrow hole could be rolled over), and the next attempt starts 0.32 s later wi
 BPM, 1:15, Flip, gravity gates, rings), 4 Swallowtail (149 BPM, 1:23, Zigzag, speed and size gates), 5 Leapfrog (159
 BPM, 1:12, Pogo and sparks that hop on the beat), 6 Clockwork Curtain (174 BPM, 1:22, rotors and every form).
 
+**Gold discs**: all three in a level have to be takeable in one run that still finishes it. Changing how a form moves or
+what counts as a wall can break that without touching a level: Kite Weather's second disc could no longer be taken
+once the side of a block became a wall, so in December 2026 that disc and the wall after it went one block lower. The
+rule "all three gold discs of every level can be taken in one run" checks every level. Discs are saved by their number
+in the level, so one can move but never be added, removed or put in another order.
+
 **Tempo** (November 2026): the owner asked for it a little faster, so every song's BPM went up about 6% (112, 124,
 132, 140, 150 and 164 before) and nothing else changed: the level layouts are byte for byte the same, every form's
 numbers scale with the tempo, so each jump still lands on the same beat and the bot clears every level; only the

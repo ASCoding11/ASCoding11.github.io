@@ -45,3 +45,7 @@ Bilby
 Bat-eared fox
 Aye-aye
 Bush baby
+
+[add]
+African wild dog|wild dog
+German shepherd|alsatian

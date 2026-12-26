@@ -80,3 +80,8 @@ jac
 disymphia
 rufous winged buzzard
 ambulocetus
+
+[add]
+Rougheye rockfish|rockfish
+Sea urchin|urchin
+Freshwater pearl mussel|mussel

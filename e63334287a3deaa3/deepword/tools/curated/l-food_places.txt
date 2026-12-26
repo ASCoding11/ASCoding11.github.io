@@ -764,7 +764,7 @@ Ribera del Duero
 Mosel
 Hochheim
 Tequila
-Bourbon County
+Bourbon County|bourbon
 Pilsen|plzen
 Ceske Budejovice|budweis
 Dortmund

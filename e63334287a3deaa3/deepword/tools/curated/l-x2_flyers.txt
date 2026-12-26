@@ -36,6 +36,7 @@ Cockroach
 Flying snake
 Praying mantis
 --- 30
+Insect
 
 [gem]
 Anomalure
@@ -2002,3 +2003,4 @@ Tile horned prionus
 Broad necked root borer
 Hardwood stump borer
 Giant fijian longhorn beetle
+Insect|insects|bug

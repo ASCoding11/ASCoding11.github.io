@@ -453,8 +453,8 @@
     // follow the body where it is drawn: in between the last two simulation steps
     _ip.copy(s.ppos).lerp(s.pos, s.ppos.distanceToSquared(s.pos) < 1 ? alpha : 1);
     pivot.set(_ip.x, _ip.y + pivotY, _ip.z);
-    // (climbing out at the top of a tree, rising with the body as it is drawn: rig.js's CLIMB.out)
-    if (s.outT < HK.Rig.CLIMB.out) pivot.addScaledVector(s.outO, 1 - HK.smooth(0, HK.Rig.CLIMB.out, s.outT));
+    // (going up a step, or on or off a tree, with the body as it is drawn: rig.js's stepUp)
+    if (s.drO) pivot.add(s.drP).addScaledVector(s.drO, alpha).addScaledVector(s.drP, -alpha);
     // toe to toe, your own back would hide whoever you are fighting: the camera steps further out to the side while a foe
     // is close in front, and a moment after (closeT), so it doesn't rock in and out as you trade blows
     closeT = mine && s.alive && !bow && !s.sleeping && !s.climb && nearFoe(s, closeT > 0 ? 4 : 3.1) ? 0.9 : Math.max(0, closeT - dt);

@@ -45,3 +45,14 @@ piston
 mood
 volume
 flag
+
+[add]
+Needle|sewing needle
+elevator|lift
+prices|price of petrol
+jump rope|skipping rope
+zipper|zip
+stock market|shares
+chest when you breathe|breathing
+tide|sea
+carousel horse|merry go round horse

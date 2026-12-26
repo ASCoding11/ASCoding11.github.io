@@ -47,14 +47,14 @@ tofu
 French toast
 
 [add]
-Diaper|diapers
+Diaper|diapers|nappy
 Cloth diaper
 Pull ups|pullups
 Training pants
 Baby wipes
 Burp cloth
 Bib
-Pad|pads|sanitary pad
+Pad|pads|sanitary pad|sanitary towel
 Tampon|tampons
 Panty liner
 Period underwear
@@ -362,7 +362,7 @@ Granola clusters
 Muesli
 Overnight oats
 Oats|oatmeal
-Porridge
+Porridge|porridge oats
 Grits
 Polenta
 Semolina
@@ -681,3 +681,11 @@ Fries in ketchup
 Pancakes in syrup
 Waffles in syrup
 French toast in syrup
+Bandage
+Sleeve|shirt sleeve
+paper towel|kitchen roll
+cotton swab|swab
+peat moss|peat
+napkin|serviette
+sweater|jumper
+cloth|j cloth

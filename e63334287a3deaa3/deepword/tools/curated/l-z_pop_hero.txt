@@ -99,7 +99,7 @@ Shoes|shoe|sneakers|trainers|running shoes|super shoes
 Hat|hats|baseball cap|captain americas hat
 Hood|hoodie|hoody|cowl hood
 Cowl|bat cowl|batman cowl|kowl
-Pants|trousers|jeans|pant
+Pants|trousers|jeans|pant|pants over tights
 Shorts|trunks|red trunks|short shorts
 Underwear|underpants|undies|underware|red underwear|underwear over pants|underwear on the outside
 Shirt|t shirt|tshirt|tee shirt|top

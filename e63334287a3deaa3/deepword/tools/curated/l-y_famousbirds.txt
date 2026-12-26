@@ -373,7 +373,7 @@ Pollito Pio
 Pororo
 Tuxedosam
 Badtz-Maru
-Emu
+Emu|rod hull's emu
 Ernie the Giant Chicken
 Drinking bird
 Paulie
@@ -488,3 +488,9 @@ Marabou stork
 Greater flamingo
 Mute swan
 Trumpeter swan
+Kes
+Speckled Jim
+Tweety|tweety pie
+Big Bird|big bird from sesame street
+Camilla|Camilla the Chicken
+The Dodo|dodo from alice|dodo from alice in wonderland
