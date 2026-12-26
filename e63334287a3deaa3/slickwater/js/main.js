@@ -79,7 +79,7 @@
       if (p) { RP.Player.loose(p); p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
       W.navStale = false; W.buildNav(x, z, y);   // (all at once, while it is dark: a bit a frame it stays that of the place before for a second or two, and nobody here finds their way)
       // the street is full when the picture comes back: people and cars are put there now, as the camera will see it (when a game starts its ground isn't there yet)
-      if (p) { [p, p.vehicle].forEach(function (e) { if (e && e.rpos) e.rpos.copy(e.pos); }); RP.Cam.update(1 / 60, p); ['Traffic', 'Peds'].forEach(function (k) { if (RP[k] && RP[k].arrive) RP[k].arrive(); }); }
+      if (p) { [p, p.vehicle].forEach(function (e) { if (e && e.rpos) e.rpos.copy(e.pos); }); RP.Cam.update(1 / 60, p); ['Traffic', 'Peds'].forEach(function (k) { if (RP[k] && RP[k].arrive) try { RP[k].arrive(); } catch (e) { console.error(e); } });   /* (an empty street is better than a dark picture for good) */ }
       if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
     }).then(function () {
       p = G.player; G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
