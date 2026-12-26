@@ -963,6 +963,31 @@
     if (this._blendT <= 0) { this._blendFrom = null; this._blendPelW = null; }
   };
 
+  // ---- standing alive (a.atRest, the flying suit): breath, the weight going slowly from one boot to the other with the hips up
+  // on the loaded side and the shoulders answering, and a slow look about. It comes in over a second of real stillness and
+  // goes as soon as anything else wants the body; less motion asked for (the device's setting): the breath alone.
+  var LESS = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  AP._atRest = function (dt, free) {
+    var h = this._hf; this._hipX = this._hipRoll = 0;
+    if (!this.atRest) return;
+    var b = this.bones, st = this.st, i, busy = 0;
+    for (i = 0; i < this._ll.length; i++) busy += this._ll[i].w;
+    var quiet = free > 0.99 && !this.airborne && !this.noFootIK && !this.noGive && !this.dead && this.sink == null && (st.speed || 0) < 0.15 && this._mW < 0.05 && !this.moves.length && this._F < 0.001 && this._rw < 0.05 && this._cw < 0.05 && busy < 0.05;
+    if (!h) h = this._hf = { w: 0, t: 0 };
+    h.w = this._snap ? 0 : M.approach(h.w, quiet ? 1 : 0, quiet ? 0.9 : 4, dt);
+    if (h.w <= 0) { h.t = 0; return; }
+    h.t += dt;
+    var w = M.smooth(h.w), move = LESS && LESS.matches ? 0 : w, t = h.t;
+    var side = Math.tanh(2.5 * Math.sin(t * 0.57)) / 0.987, br = Math.sin(t * 1.65) * w;
+    this._hipX = side * 0.05 * move; this._hipRoll = side * 0.055 * move; this._hipDrop = (0.008 + 0.006 * Math.abs(side)) * move;
+    var roll = this._hipRoll, look = (Math.sin(t * 0.31) * 0.6 + Math.sin(t * 0.83 + 2) * 0.4) * 0.17 * move, nod = Math.sin(t * 0.47 + 1) * 0.035 * move;
+    rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, -roll * 0.9)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, -roll * 0.7));
+    rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -0.02 * br)); rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -0.02 * br));
+    if (b.clavicle_l && b.clavicle_r) { rotWorld(b.clavicle_l, _q.setFromAxisAngle(AXF, 0.035 * br)); rotWorld(b.clavicle_r, _q.setFromAxisAngle(AXF, -0.035 * br)); }
+    rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, roll * 0.6)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.03 * br + nod * 0.5));
+    if (b.Head) { rotWorld(b.Head, _q.setFromAxisAngle(UP, look)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, nod * 0.5)); }
+  };
+
   // ---- 3: on the bones
   var _pv = new T.Vector3(), _hv = new T.Vector3(), _wv = new T.Vector3(), _pq = new T.Quaternion(), _rq = new T.Quaternion();
   var AXL = new T.Vector3(), AXF = new T.Vector3();
@@ -1012,6 +1037,7 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
+    this._atRest(dt, free * (1 - Math.min(1, aimNow * 20)));
     // a blow still going through him: the whole back takes it, and the head, which weighs what it does, comes after
     if (this._fl > 0) {
       var jx = this._jx, jz = this._jz, nx = this._nx, nz = this._nz, jn = Math.max(1, Math.ceil(dt * 60)), jd = dt / jn;
@@ -1157,11 +1183,13 @@
     drop -= this._give.x * free;   // (pulling up, above)
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
     if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
+    if (this._hipX || this._hipRoll) { hx += AXL.x * this._hipX; hz += AXL.z * this._hipX; drop -= this._hipDrop; }   // (standing at ease, above)
     drop *= free; drop = Math.max(-0.45, drop);
     if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
     kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (this._hipRoll) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, this._hipRoll)); changed = true; }
     if (this._above()) changed = true;
     if (changed) this._legsTo();
   };

@@ -23,7 +23,7 @@
 
   SR.Bird = function (o) {
     o = o || {};
-    var actor = SR.Chars.spawn('kitsuit', {}), suit = SR.Suit.wear(actor, 'kittiwake', { livery: SR.save.livery }); actor.isPlayer = true; actor.noHabits = true; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
+    var actor = SR.Chars.spawn('kitsuit', {}), suit = SR.Suit.wear(actor, 'kittiwake', { livery: SR.save.livery }); actor.isPlayer = true; actor.atRest = true; actor.noHabits = true; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
     var P = { kind: 'bird', actor: actor, suit: suit, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), c: null, v: new V3(), dir: new V3(0, 0, 1), spd: 0, mode: 'air', yaw: 0, hp: TF.hp, hpMax: TF.hp, hitR: .62, radius: TF.radius, bank: 0, fast: 0, charge: TF.charge, chargeMax: TF.charge,
       dead: false, frozen: false, safe: 0, locks: [], spratT: 0, stormT: 0, dashCool: 0, height: 0, can: { beam: true, sprat: true, storm: true, dash: true, fly: true, melee: true, fire: true }, lagK: .022, hurtT: 9, side: 0 }; P.c = P.cpos;
     var S = { mv: 'blow', combo: 0, fin: false, hop: 0, wl: null, wlK: 0, wo: 0, wn: new V3(), skidT: 0, slid: false, fireT: 0, hand: 0, kick: { l: 9, r: 9 }, armW: 0, coil: -1, coilK: 0, dashT: 0, dashD: new V3(), dashS: 0, launchT: 0, hardT: 0, softT: 9, stun: 0, beam: 0, beamT: 0, beamP: new V3(), beamOn: false, storm: 0, stormT: 0, drink: 0, lunge: null, lungeT: 0, lungeD: 0, blow: 9, flare: 0, punchT: 9, punchS: 1, diveT: 0, diveTo: new V3(), painting: false, paintT: 0, volley: [], volleyT: 0, turn: 0, skim: 0, idle: 0, boomed: false, coyote: 0, wasFly: 0, bobT: Math.random() * 9 };

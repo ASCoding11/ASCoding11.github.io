@@ -94,6 +94,20 @@ export default {
       t.check(stand - low > .08, `it stops bolt upright: the hips give ${((stand - low) * 100).toFixed(1)} cm`);
       t.check(f[stopped].lean > .07, `the chest does not go on past the feet, ${(f[stopped].lean * 57.3).toFixed(1)} degrees`); t.check(f.slice(-20).every(q => Math.abs(q.hip - stand) < .01), 'it does not stand up again');
     },
+    'left standing, the flying suit is alive: its weight goes from boot to boot, the boots stay put, and it holds still on the pause screen': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player, v = new THREE.Vector3(); P.god = true; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, 0); SR.Cam.snap(0, 0);
+        // where the hips are to one side of the suit, and where the two boots are on the ground
+        const at = n => P.actor.bones[n].getWorldPosition(v).clone(); window.__bones = () => ['pelvis', 'neck_01', 'Head', 'hand_l', 'foot_l', 'foot_r'].map(at);
+        SR.on('drawn', () => { const y = P.actor.root.rotation.y, h = at('pelvis').sub(P.actor.root.position); (window.__stand || (window.__stand = [])).push({ side: h.x * Math.cos(y) - h.z * Math.sin(y), l: at('foot_l'), r: at('foot_r') }); }); });
+      const watch = async () => { await t.run(2500); await t.eval(() => { window.__stand = []; }); await t.run(12000); return t.eval(() => { const q = __stand, side = q.map(f => f.side); return { sway: Math.max(...side) - Math.min(...side), slide: Math.max(...q.map(f => Math.max(...['l', 'r'].map(k => Math.hypot(f[k].x - q[0][k].x, f[k].z - q[0][k].z))))) }; }); };
+      const a = await watch();
+      t.check(a.sway > .07, `it stands like a shop dummy: the hips move ${(a.sway * 100).toFixed(1)} cm from side to side`); t.check(a.slide < .01, `a boot slides ${(a.slide * 100).toFixed(1)} cm as the weight moves`);
+      await t.eval(() => { SR.G.paused = true; window.__was = __bones(); }); await t.run(2000);
+      const moved = await t.eval(() => Math.max(...__bones().map((p, i) => p.distanceTo(__was[i])))); await t.eval(() => { SR.G.paused = false; }); t.check(moved < .001, `it goes on moving on the pause screen, ${(moved * 100).toFixed(1)} cm`);
+      await t.page.emulateMedia({ reducedMotion: 'reduce' }); const b = await watch(); await t.page.emulateMedia({ reducedMotion: null });
+      t.check(b.sway < .03, `with less motion asked for the hips still move ${(b.sway * 100).toFixed(1)} cm`);
+    },
     'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.can.hop = true; P.god = true; P.steam = 1; P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0);
@@ -199,6 +213,7 @@ export default {
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a run stops without weight', file: 'js/chars.js', find: 'drop -= this._give.x * free;', put: '', test: 'a run pulls up with weight: the knees give, the chest goes on, then it stands up again' },
+    { name: 'the flying suit stands like a dummy', file: 'js/bird.js', find: 'actor.atRest = true;', put: '', test: 'left standing, the flying suit is alive: its weight goes from boot to boot, the boots stay put, and it holds still on the pause screen' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'the heavy suit skates when it is pushed', file: 'js/kettle.js', find: 'S.brace = P.spd < .8;', put: 'S.brace = false;', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
     { name: 'on Easy a wrench does not show', file: 'js/kettle.js', find: 'if (!hard || G.cine', put: 'if (dmg < 6 || G.cine', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
