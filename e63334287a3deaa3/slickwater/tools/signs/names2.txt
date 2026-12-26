@@ -1,0 +1,161 @@
+# ---- bars
+bar|*|Hell's Kettle Bar|COLD BEER|s|n|black/red/orange
+bar|*|The Velvet Turnstile|COCKTAILS|t|n|black/pink/white
+bar|*|Rabbit's Other Foot|LUCKY SINCE 1933|b|p|darkgreen/gold/gold
+bar|*|Last Call Annie's|BAR|k|n|black/yellow/red
+bar|*|No Password|KNOCK|j|h|black/gold/gold
+bar|*|The Blackout of '77|BAR|b|n|black/blue/white
+bar|*|Bar Hardly Any|OPEN TIL 4|a|n|maroon/white/red
+bar|*|Dive & Conquer|SHOT & A BEER|k|n|black/lime/red
+bar|*|Broken Elevator|FIVE FLIGHTS DOWN|o|n|navy/orange/white
+bar|eastv les stm|Loud Neighbor|LIVE BANDS|k|p|black/white/red
+bar|eastv les stm|The Radiator Knocks|ROCK & ROLL|k|n|black/red/white
+bar|vil|The Closed Notebook|WRITERS WELCOME|y|p|black/cream/red
+bar|*|Neon Pigeon Lounge|COCKTAILS|t|n|navy/pink/blue
+pub|*|Paddy O'Furniture's|IRISH PUB|y|g|darkgreen/gold/gold
+pub|*|McSweeney & Late|ALES · EST. 1868|y|g|black/gold/gold
+pub|*|The Lame Horseshoe|BAR & RESTAURANT|z|g|darkgreen/gold/red
+pub|*|Mulligan's Second Chance|PUB|y|g|maroon/gold/gold
+pub|*|The Blarney Rock Bottom|GUINEA A PINT|f|g|green/gold/cream
+pub|mid tsq|Tom Foolery's|SPORTS · WINGS · PINTS|b|n|darkgreen/white/orange
+wine|*|Cork Dork|WINE BAR|j|h|maroon/cream/cream
+wine|*|Pour Decisions|VINO|t|n|black/red/white
+club|tsq mid chelsea meat|Klub Velour|DANCING|r|n|black/purple/pink
+club|*|Flat Fifth Lounge|JAZZ NIGHTLY|t|n|black/blue/white
+# ---- the world's kitchens
+chinese|*|Lucky Eight Noodle|HAND PULLED|u|b|red/yellow/yellow
+chinese|*|Golden Ladle Szechuan|EAT IN · TAKE OUT|l|b|maroon/gold/yellow
+chinese|*|Magic Wok-In|TAKE OUT|u|b|red/yellow/white
+chinese|*|No. 1 Kitchen (Again)|CHINESE FOOD TO GO|a|b|yellow/red/red
+chinese|*|Great Wall Street|DUMPLINGS · NOODLES|c|c|red/gold/gold
+chinese|ct can|金龍大酒樓|GOLDEN DRAGON BANQUET|T|b|red/yellow/yellow
+chinese|ct can|好運粥麵|GOOD LUCK CONGEE & NOODLE|S|b|yellow/red/red
+chinese|ct can|大福餃子館|BIG FORTUNE DUMPLING HOUSE|S|b|white/red/green
+chinese|ct can|四喜川菜|FOUR JOYS SICHUAN|T|c|black/gold/red
+chinese|ct can|永旺海鮮酒家|WING WONG SEAFOOD|S|b|green/yellow/white
+chinese|ct can|蘭州手拉麵|HAND-PULLED NOODLE SHOP|S|b|green/white/yellow
+chinese|ct can|明珠點心|BRIGHT PEARL DIM SUM|T|b|red/white/yellow
+chinese|ct can|新上海小籠包|NEW SHANGHAI SOUP DUMPLINGS|S|c|maroon/yellow/white
+roastmeat|ct can|老友燒臘飯店|OLD FRIEND ROAST DUCK & PORK|S|b|red/white/yellow
+roastmeat|ct can|合記燒臘|HOP KEE BBQ|T|b|yellow/red/red
+roastmeat|ct can|發記燒味|FAT CHOI ROAST MEATS|S|b|white/red/red
+cbakery|ct can|喜喜餅家|DOUBLE HAPPY BAKERY|S|b|yellow/red/red
+cbakery|ct can|大家包餅|EGG TARTS · COFFEE · BUNS|S|b|red/white/yellow
+cbakery|ct can|月亮餅屋|MOON BAKERY|T|b|cream/maroon/red
+cbakery|ct can|香香西餅|SWEET SMELL CAKE SHOP|S|b|pink/red/maroon
+bubbletea|*|Boba Fetch|BUBBLE TEA|r|c|white/brown/orange
+bubbletea|*|Tapioca Jam Session|FRUIT TEA · SLUSH|r|c|purple/white/yellow
+bubbletea|ct can stm|珍珠奶茶|PEARL MILK TEA|S|c|white/brown/brown
+bubbletea|*|Chewy Tuesday|MILK TEA|l|c|mint/brown/brown
+herbs|ct can|康寧參茸行|GINSENG · HERBS · TEA|T|p|green/gold/gold
+herbs|ct can|同德堂|CHINESE HERBS & ACUPUNCTURE|T|g|black/gold/gold
+herbs|ct can|天香茶莊|HEAVENLY FORTUNE TEA|T|g|maroon/gold/cream
+fish|ct can|海旺魚市場|LIVE FISH · CRAB · SHRIMP|S|b|blue/white/yellow
+fish|ct can|東江海鮮|EAST RIVER FISH MARKET|S|b|white/blue/red
+fish|*|Something's Fishy|FRESH DAILY|b|b|navy/white/red
+produce|ct can|新鮮蔬果|FRESH FRUIT & VEGETABLE|S|b|green/yellow/white
+produce|ct can|榮發果欄|WING FAT PRODUCE|S|a|green/white/yellow
+produce|*|Ripe Now, Gone Tomorrow|FRUIT · VEGETABLES|c|a|green/white/yellow
+supermarket|ct can|香江超級市場|FRAGRANT RIVER SUPERMARKET|S|b|red/white/yellow
+supermarket|ct can|百樂超市|HUNDRED JOYS FOOD MARKET|S|b|green/white/yellow
+jewelry|ct can|金寶珠寶金行|KAM BO JEWELRY · 24K GOLD|T|b|red/gold/white
+jewelry|ct can|永恆金行|FOREVER GOLD|T|c|red/yellow/yellow
+hair|ct can stm|新潮髮型屋|NEW WAVE HAIR SALON|S|b|black/white/pink
+hair|ct can|美麗髮廊|HAIR CUT · PERM · COLOR|S|b|pink/white/purple
+souvenir|ct can|中國城禮品|CHINATOWN GIFTS · LUGGAGE|S|b|yellow/red/red
+clinic|ct can|仁愛中醫診所|ACUPUNCTURE · 2ND FL|S|p|white/green/red
+massage|ct can|足道按摩|FOOT RUB · BACK RUB|S|n|black/red/yellow
+bank|ct can|華埠儲蓄銀行|CHINATOWN PEOPLE'S SAVINGS|T|c|maroon/gold/gold
+phone|ct can|通達電話卡|PHONE CARDS · REPAIR|S|b|blue/yellow/white
+restaurantsupply|ct can bow|大華廚具|RESTAURANT EQUIPMENT|S|b|red/white/white
+bookshop|ct can|東方書店|BOOKS · NEWSPAPERS|T|p|green/white/yellow
+travel|ct can|順風旅遊|FAIR WIND TRAVEL · BUS TICKETS|S|b|yellow/blue/red
+korean|kt|강남 숯불갈비|GANGNAM CHARCOAL BBQ|K|c|black/red/white
+korean|kt|할머니 순두부|GRANDMA'S TOFU HOUSE|K|b|white/red/black
+korean|kt|서울 포차|SEOUL POCHA · 24 HOURS|K|n|navy/yellow/red
+korean|kt|큰집 설렁탕|BIG HOUSE OX SOUP|K|b|red/white/yellow
+korean|kt|별 치킨|STAR FRIED CHICKEN & BEER|K|n|black/yellow/white
+korean|kt|한가위 만두|MANDU · KIMBAP|K|b|orange/white/black
+korean|*|Kimchi Your Way|KOREAN KITCHEN|u|c|white/red/black
+korean|*|Seoul Survivor BBQ|TABLETOP GRILL|c|n|black/red/white
+karaoke|kt stm|노래방|KARAOKE · 5TH FLOOR|K|n|purple/yellow/pink
+karaoke|*|Moonlight Sonata Karaoke|PRIVATE ROOMS|r|n|navy/pink/blue
+karaoke|kt|Key Of Seoul Karaoke|3RD FLOOR|r|n|black/blue/pink
+cosmetics|kt|예쁜 화장품|BEAUTIFUL SKIN CARE|K|c|white/pink/black
+spa massage|kt|한증막 사우나|SPA · SAUNA · 4TH FLOOR|K|b|green/white/yellow
+hair|kt|가위손 미용실|HAIR · 2ND FLOOR|K|c|black/white/white
+cbakery bakery|kt|엄마 빵집|MOTHER'S BAKERY CAFE|K|c|white/navy/navy
+italian|*|Nonna Knows|RISTORANTE|f|p|maroon/cream/gold
+italian|*|Basta Pasta La Vista|TRATTORIA|l|n|green/white/red
+italian|*|Vino & Vinny's|SOUTHERN ITALIAN|p|p|cream/red/green
+italian|*|Osteria Quinto Piano|PASTA FRESCA|z|h|black/cream/cream
+italian|*|Trattoria Topolino Grigio|WOOD OVEN|y|p|darkgreen/cream/cream
+italian|li|Ristorante Santo Subito|SINCE THE FEAST OF 1926|f|a|red/white/green
+italian|li|Il Cugino di Vinny|CLAMS · MACARONI|l|n|green/white/red
+italian|li|Da Gennarino|RISTORANTE · GIARDINO|p|a|green/white/red
+italian|li|Zi' Teresina|NAPOLETANA|z|n|maroon/cream/green
+italian|li|Mamma's Third Husband|HOMEMADE GRAVY|l|a|white/red/green
+bakery|li vil|Pasticceria Ferlinghi|CANNOLI · ESPRESSO · 1908|f|n|white/red/green
+gourmet|li vil|Formaggio Amico|SALUMI · MOZZARELLA|f|p|green/cream/red
+mexican|*|Taco Tuesday Everyday|TACOS · TORTAS|k|n|teal/yellow/pink
+mexican|*|Taqueria La Paloma Gris|TACOS AL PASTOR|a|p|teal/cream/red
+mexican|*|Holy Guac|BURRITOS|u|c|maroon/white/lime
+mexican|*|Holy Guac|BURRITOS|u|c|maroon/white/lime
+mexican|*|El Sexto Tren|COCINA MEXICANA|f|p|green/yellow/white
+latin|*|Casa Mirador del Sur|COCINA LATINA|f|p|maroon/gold/cream
+latin|*|La Isla del Encanto Perdido|POLLO · ARROZ · CAFÉ|l|a|yellow/red/blue
+latin|*|Malecón del Hudson|CUBAN SANDWICHES|r|n|teal/white/yellow
+latin|*|Tio Pepe's Cousin|TAPAS · SANGRIA|f|n|red/yellow/yellow
+peruvian latin|*|Inca Dinka Pollo|ROTISSERIE CHICKEN|c|b|red/white/yellow
+indian|*|Curry Lantern|INDIAN CUISINE|l|b|purple/yellow/yellow
+indian|*|Naan Better|TANDOORI · DOSA|r|c|orange/white/maroon
+indian|curry eastv|Taj Mahalo|LUNCH SPECIAL $12|Y|n|red/yellow/green
+indian|curry eastv|Chutney Heart|10,000 CHILI LIGHTS|Y|n|maroon/yellow/red
+indian|curry eastv|Rose of Bombay Street|SITAR MUSIC NIGHTLY|Y|b|pink/maroon/yellow
+indian|curry|Mango Miles|EXCELLENT INDIAN FOOD|Y|n|green/yellow/red
+indian|curryhill|Lexington Dosa Hut|SOUTH INDIAN · VEGETARIAN|Y|b|yellow/red/green
+indian|curryhill|Biryani Express Line|PAKISTANI · BANGLADESHI|Y|b|green/white/yellow
+spices|curryhill|Cardamom & Sons|SPICES · RICE · LENTILS|Y|a|yellow/maroon/green
+spices|curryhill|Little Calcutta Spice Market|SPICES · SARIS · SWEETS|Y|a|green/white/orange
+sushi|*|Ginza Garden State|SUSHI|r|n|black/red/white
+sushi|*|Toro Toro Toro|OMAKASE|j|h|black/cream/red
+sushi|*|Midtown Tuna|SUSHI · SASHIMI|c|c|white/black/red
+sushi|stm eastv|居酒屋 となり|IZAKAYA NEXT DOOR|T|n|black/red/white
+sushi|stm eastv|夜泣きそば|RAMEN TIL LATE|T|b|red/white/yellow
+ramen|*|Ramen To That|BROTH 18 HOURS|k|c|black/red/white
+ramen|*|Slurp Station|RAMEN · GYOZA|u|b|red/white/yellow
+thai|*|Thai Me Over|THAI KITCHEN|l|p|purple/gold/gold
+thai|*|Siam Say So|NOODLES · CURRY|r|n|orange/white/green
+thai|*|Pad Thai Fighter|TAKE OUT · DELIVERY|c|b|green/white/yellow
+viet|*|Pho Sure|PHO · BANH MI|p|c|green/white/yellow
+viet|ct can les|Phở Bà Tám|VIETNAMESE RESTAURANT|c|b|green/yellow/red
+viet|*|What The Banh Mi|SANDWICHES|k|p|yellow/red/red
+halal|*|Halal, Is It Me|GYRO · RICE · FALAFEL|a|b|green/white/yellow
+halal|*|Sultan of Swing By|SHAWARMA · KEBAB|c|b|red/white/yellow
+halal|*|White Sauce Hot Sauce|OVER RICE|a|b|yellow/red/green
+mideast|*|Hummus Among Us|MEDITERRANEAN|j|c|white/teal/teal
+mideast|*|Cedars & Sumac|LEBANESE KITCHEN|y|p|darkgreen/cream/gold
+mideast|*|Falafel Off The Truck|VEGETARIAN · CHEAP|k|p|green/yellow/white
+greek|*|Acropolis Now|GREEK TAVERNA|z|c|blue/white/white
+greek|*|Souvlaki Lucky|GYROS · PIES|c|b|white/blue/blue
+african|*|Teranga Nights|WEST AFRICAN KITCHEN|f|p|orange/black/green
+eastern|eastv stm|Babushka's Pierogi|BORSCHT · BLINTZES|f|p|yellow/navy/red
+eastern|*|Little Odessa Steps|VODKA · CAVIAR|z|n|navy/gold/red
+german|*|Hope For The Wurst|BIER · BRATWURST|S2|p|black/gold/red
+hawaiian|*|Poke Holes|POKE BOWLS|r|c|white/pink/teal
+juice|*|Juice Condition|SMOOTHIES · SHOTS|r|c|lime/white/orange
+juice|*|Pulp Nonfiction|COLD PRESSED|c|c|orange/white/white
+juice|*|Celery Of The Month|JUICE BAR|j|c|white/green/green
+bakery|*|La Rosa de Harina|PAN CALIENTE|p|p|pink/red/red
+bakery|*|Knead To Know|BREAD · PASTRY|j|p|white/black/black
+bakery|*|Crumbs Of Comfort|CAKES · PIES · COOKIES|t|p|mint/brown/brown
+bakery|vil|Three Bite Cupcakes|TWO IF HUNGRY|t|p|mint/brown/pink
+bakery|*|Rye Not|BAKERY|s|p|cream/brown/brown
+candy|*|Sweet Sixteenth Street|CANDY · CHOCOLATE|p|c|pink/white/white
+candy|*|Cacao Meow|CHOCOLATIER|y|g|brown/gold/gold
+candy|les|Sticky Pockets Candy|SINCE 1931 · BY THE POUND|s|p|yellow/red/blue
+gourmet|*|Brie Encounter|CHEESE · CHARCUTERIE|y|p|navy/cream/cream
+gourmet|*|Crumb & Caper|FINE FOODS|z|p|white/black/black
+butcher|*|Meat Cute|BUTCHER|s|p|white/red/red
+butcher|li eastv vil|Ottone & Figli|PORK STORE|f|p|red/white/green
+pickles gourmet|les|The Big Dill|SOUR · HALF SOUR · NEW|s|p|green/yellow/white

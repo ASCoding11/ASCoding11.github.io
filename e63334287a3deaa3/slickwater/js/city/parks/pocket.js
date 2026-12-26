@@ -1,0 +1,53 @@
+/*
+ * Pocket parks and plazas between the towers: the water wall on 53rd Street, the falls on 51st, Dag Hammarskjold Plaza, and what every
+ * small park with water gets: a round basin with a dish, or a pool (K.waters).
+ */
+(function () {
+  'use strict';
+  var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15;
+  function curtain(p, x0, x1, y, z, drop, out) { var J = [], n = Math.round((x1 - x0) / 0.24), i; for (i = 0; i < n; i++) J.push([x0 + (i + 0.5) * (x1 - x0) / n, y, z, 0.02, out || 0.25, 0, 0.05, 26, drop]); K.jets(p, J); }
+  K.curtain = curtain;
+  // 53rd Street: twelve locusts, white chairs of wire, and at the back the whole wall is falling water
+  K.add('paley', { near: 130, ground: [['water', 0.3, [637, -681, 648, -681, 648, -679.2, 637, -679.2], true]],
+    things: function (S, p) { K.scatter(p, S, ['pkwire1', 'pkwire2'], 638, -677, 647.4, -660, 1.9, 0.8); for (var i = 0; i < 17; i++) for (var j = 0; j < 4; j++) [-1, 1].forEach(function (e) { if (j === 3 && (i * 7 + (e > 0 ? 3 : 0)) % 5 < 2) return; S.add('pkivy', 642.55 + e * 5.72, Y + j * 1.35, -679.5 + i * 1.45, e < 0 ? Math.PI / 2 : -Math.PI / 2, 1 + (i * 5 + j * 3) % 4 * 0.04); }); [[638, -655.6], [647, -655.6]].forEach(function (q) { S.add('pkpot', q[0], Y, q[1], 0, 1.4); S.add('bedYellow', q[0], Y + 0.75, q[1], 1, 0.6); }); },
+    build: [function (k) { k.box(642.5, -681.6, 12, 1.0, Y, Y + 6.3, 'pkSchist', { plain: true }); k.box(642.5, -681.3, 11.4, 1.3, Y + 6.2, Y + 6.45, 'pkGranite', { plain: true }); k.box(642.5, -679.1, 11.2, 0.35, Y - 0.1, Y + 0.5, 'pkGranite', { plain: true }); [636.55, 648.55].forEach(function (x) { k.box(x, -668.6, 0.4, 26, Y, Y + 6.2, 'pkBrick', { plain: true }); k.solid(x, -668.6, 0.2, 13, 0, Y + 6); }); k.box(637.8, -653.6, 2.6, 2.6, Y, Y + 3, 'pkBrick', { plain: true, top: 'pkSlate' }); k.solid(637.8, -653.6, 1.3, 1.3, 0, 3); [-655.2].forEach(function (z) { [640, 645.6].forEach(function (x) { k.box(x, z, 0.25, 0.25, Y, Y + 2.4, 'pkIron', { plain: true }); }); }); k.solid(642.5, -680.6, 6, 1.7, 0, Y + 0.5); k.solid(642.5, -681.6, 6, 0.5, 0, 6); }],
+    here: function (p) { K.sheets(p, [[637.2, -680.5, 647.8, -680.5, 6.5, 0.45, 0, 1, 0.3], [637.2, -680.1, 647.8, -680.1, 0.8, 0.45, 0, 1, 0.6]], 3.6); }, live: function (p, t) { K.sheetsRun(t); }, gone: function (p) { K.sheetsOff(p); K.jetsOff(p); } });
+  // 51st Street: a cliff of rough granite blocks with a fall eight metres high, a terrace down the west side, a wall of blocks with a runnel at
+  // its foot down the east side; sizes from the laser scan. The steel gateway and the roof over the terrace are landmarks/mideast-hand.js
+  RP.City.cuts['pk-greenacre'] = { k: '5_-2', b: 19 };
+  K.add('greenacre', { near: 130, dry: true, ground: [['water', 0.22, [1285.4, -524.8, 1293.8, -524.8, 1293.8, -522.1, 1285.4, -522.1], true], ['water', 0.1, [1298.1, -521.5, 1298.7, -521.5, 1298.7, -498, 1298.1, -498], true]],
+    things: function (S, p) { K.scatter(p, S, ['pkset1', 'pkset2', 'pkchair2'], 1285.4, -521, 1297.4, -499, 2.1, 0.7, null, [[1291.5, -513.5, 4.8]]); for (var i = 0; i < 6; i++) { S.add('pkpot', 1282.75, Y + 0.45, -515 + i * 3.1, 0, 0.9); S.add(['bedWhite', 'bedPink', 'bedYellow'][i % 3], 1282.75, Y + 0.95, -515 + i * 3.1, i, 0.9); S.add('pkhydrangea', 1287.6 + i * 1.5, Y + 0.1, -513.5 + (i % 2) * 0.5, i * 2, 0.9); } },
+    build: [function (k) {
+      var i, j, u = function (a, b) { return RP.Flora.hash(a, b, 5); }, st = function (n) { return n < 0.45 ? 'pkSchist' : n < 0.8 ? 'pkGranDk' : 'pkGranite'; };
+      // the cliff: every block juts out by its own amount; lower cliffs on both sides
+      for (i = 0; i < 8; i++) for (j = 0; j < 6; j++) { var d = u(i, j) * 0.55, h = 1.27, y = Y + j * h + (i % 2) * 0.0, top = j === 5 ? u(i, 77) * 0.5 : 0; k.box(1286.05 + i * 1.04, -525.4 + d / 2, 1.05, 1.5 + d, y, y + h - 0.03 + top, st(u(i + 9, j)), { plain: true }); }
+      for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) { var e = u(i, j + 20) * 0.5; k.box(1282.4 + i * 0.95, -525.0 + e / 2, 0.96, 1.6 + e, Y + j * 1.45, Y + j * 1.45 + 1.42, st(u(i + 30, j)), { plain: true }); e = u(i, j + 40) * 0.5; k.box(1294.9 + i * 1.2, -525.0 + e / 2, 1.21, 1.6 + e, Y + j * 1.45, Y + j * 1.45 + 1.42, st(u(i + 50, j)), { plain: true }); }
+      k.solid(1290.5, -525.6, 8.7, 1.5, 0, 6); K.wall(k, [1285.2, -524.4, 1285.2, -521.9, 1294, -521.9, 1294, -524.4], Y - 0.1, Y + 0.45, 0.4, 'pkSchist', false, 0); k.solid(1289.6, -523, 4.6, 1.3, 0, Y + 0.45); for (i = 0; i < 6; i++) k.box(1286.6 + u(i, 3) * 6.2, -523.8 + u(i, 4) * 1.3, 0.7, 0.6, Y, Y + 0.3 + u(i, 6) * 0.4, st(u(i, 8)), { plain: true, yaw: u(i, 9) * 3 });
+      // east: a wall of blocks in relief, water in a channel at its foot. West: a plain wall behind the terrace
+      for (i = 0; i < 12; i++) for (j = 0; j < 4; j++) { var g = 0.12 + u(i, j + 60) * 0.3; k.box(1299.25 - g / 2, -522.9 + i * 2.15, g + 0.3, 2.12, Y + j * 1.55, Y + j * 1.55 + 1.52, st(u(i, j + 70) * 0.9), { plain: true }); } k.solid(1299.1, -511, 0.35, 13, 0, 6.2); k.box(1297.98, -509.75, 0.2, 23.7, Y, Y + 0.22, 'pkGranite', { plain: true });
+      k.box(1281.75, -511, 0.4, 28.4, Y, Y + 6.1, 'pkSchist', { plain: true }); k.solid(1281.75, -511, 0.2, 14.2, 0, 6.2);
+      // the terrace: a step up
+      k.box(1282.95, -506.6, 2, 18, Y, Y + 0.45, 'pkSchist', { plain: true, top: 'pkSlate' }); k.solid(1282.95, -506.6, 1, 9, 0, Y + 0.45); k.box(1284.12, -506.6, 0.36, 18, Y, Y + 0.22, 'pkGranite', { plain: true }); k.solid(1284.12, -506.6, 0.18, 9, 0, Y + 0.22);
+    }],
+    here: function (p) { var L = [], i; for (i = 0; i < 8; i++) { var x = 1285.55 + i * 1.04, h = RP.Flora.hash(i, 77, 5); L.push([x + 0.05, -524.1, x + 1.0, -524.1, 7.75 - (i % 3) * 0.12, 0.42, 0, 1, 0.35 + h * 0.4]); } L.push([1285.7, -523.9, 1293.5, -523.9, 0.75, 0.4, 0, 1, 0.7]); K.sheets(p, L, 3.4); }, live: function (p, t) { K.sheetsRun(t); }, gone: function (p) { K.sheetsOff(p); K.jetsOff(p); } });
+  // Dag Hammarskjold Plaza: a long walk of small steel temples with water running down inside
+  K.add('dag', { near: 190, things: function (S, p) { K.scatter(p, S, ['bench'], 1445, -152, 1620, -147, 9, 0.8, null, null, { r: 0 }); }, build: [function (k) { for (var i = 0; i < 6; i++) { var x = 1452 + i * 31, z = -146.5; k.at(x, z, 0, Y); [-1.5, 1.5].forEach(function (a) { [-1.5, 1.5].forEach(function (b) { k.tube([[a, 0, b], [a, 3.1, b]], 0.06, 6, 'pkGreen'); }); }); k.lathe(0, 0, [[2.4, 3.1], [2.3, 3.25], [1.2, 3.9], [0.2, 4.4], [0, 4.9]], 4, 'pkCopper', { flat: true }); k.lathe(0, 0, [[0.9, 0], [0.9, 0.5], [0.8, 0.5], [0.75, 0.35], [0, 0.35]], 14, 'pkGranite'); k.lathe(0, 0, [[0.16, 0.3], [0.12, 1.1], [0.4, 1.3], [0.42, 1.38], [0, 1.35]], 12, 'pkGranite'); k.at(); k.solid(x, z, 0.8, 0.8, 0, Y + 1.2); } }] });
+  // An acre of garden on the roof of a tower's podium by the river, ten metres up: a lawn, planting, a deck of boards along the edge and a tall lantern of
+  // glass (our own). The way up is the long stair on the river side, from South Street
+  var UP = 10.24, AB = [1228, 6280, 1262, 6342]; K.add('acre', { grass: 0, lift: UP, near: 260, ground: [['wood', UP + 0.02, [1273.4, 6243.4, 1258.6, 6283.8, 1253.6, 6282, 1268.2, 6241.8]]],
+    things: function (S, p) { K.scatter(p, S, ['pkset1', 'pkset2', 'pkchair2'], 1252, 6240, 1275, 6284, 3.4, 0.5, ['wood', 'conc'], [[1266.5, 6237.2, 4]], { r: 0.9 }); },
+    build: [function (k) { var x = 1266.5, z = 6237.2, y = UP + 0.17, a = 0.36, i; k.at(x, z, a, y); k.box(0, 0, 4.4, 3, -0.1, 0.5, 'pkGraniteP', { plain: true }); k.box(0, 0, 3.8, 2.4, 0.5, 14, 'pkGlow', { e: 0, top: null }); for (i = 0; i <= 9; i++) k.box(0, 0, 3.96, 2.56, 0.5 + i * 1.5, 0.6 + i * 1.5, 'pkSteel', { plain: true, under: true }); [-1, 1].forEach(function (e) { [-1, 1].forEach(function (f) { k.box(e * 1.9, f * 1.2, 0.14, 0.14, 0.5, 14.1, 'pkSteel', { plain: true, top: null }); }); }); k.at(); k.solid(x, z, 2.2, 1.5, UP, y + 14, a); }] });
+  K.add('acrestair', { box: AB, near: 200, J: { b: AB, l: [], t: [], e: [], p: {}, n: [], r: [], g: [['conc', UP * 100, [1242.8, 6311.9, 1246.0, 6313.0, 1255.8, 6285, 1250, 6285, 1249.2, 6294.6].map(function (v, i) { return Math.round((v - AB[i & 1]) * 100); })]], s: [[1480, 3190, 1800, 3300, 2500, 0, UP * 100, 60]] },
+    build: [function (k) { [[1242.9, 6312.0], [1245.9, 6313.0]].forEach(function (q) { var n = 12, i, f = function (t, h) { return [q[0] - 0.325 * 25 * t, 0.17 + UP * (1 - t) + h, q[1] + 0.946 * 25 * t]; }; for (i = 0; i <= n; i++) k.tube([f(i / n, 0), f(i / n, 1.0)], 0.022, 5, 'pkSteel'); k.tube([f(0, 1), f(1, 1)], 0.03, 6, 'pkSteel'); k.tube([f(0, 0.5), f(1, 0.5)], 0.015, 5, 'pkSteel'); }); }] });
+
+  // every pool the map has in a park nobody built by hand: up to twelve metres across it is a fountain
+  K.waters = function (k, p) {
+    p.pools = []; if (p.own.here || p.own.dry) return; p.J.g.forEach(function (g) {
+      if (g[0] !== 'water') return; var q = g[2], b = p.b, n = q.length, i, A = 0, cx = 0, cz = 0; for (i = 0; i < n; i += 2) { var j = (i + 2) % n, c = q[i] * q[j + 1] - q[j] * q[i + 1]; A += c; cx += (q[i] + q[j]) * c; cz += (q[i + 1] + q[j + 1]) * c; } cx = b[0] + cx / (3 * A) / 100; cz = b[1] + cz / (3 * A) / 100; A = Math.abs(A) / 20000; var P = 0; for (i = 0; i < n; i += 2) { j = (i + 2) % n; P += Math.hypot(q[j] - q[i], q[j + 1] - q[i + 1]) / 100; }
+      var y = p.y(cx, cz), r = Math.sqrt(A / Math.PI), l = []; if (A < 3 || A > 420) return;
+      for (i = 0; i < n; i += 2) l.push(b[0] + q[i] / 100, b[1] + q[i + 1] / 100); K.wall(k, l, y - 0.2, y + 0.42, 0.42, 'pkGranite', true, 0); for (i = 0; i < l.length; i += 2) { j = (i + 2) % l.length; var L = Math.hypot(l[j] - l[i], l[j + 1] - l[i + 1]); if (L > 0.3) k.solid((l[i] + l[j]) / 2, (l[i + 1] + l[j + 1]) / 2, L / 2, 0.21, y - 0.2, y + 0.42, Math.atan2(-(l[j + 1] - l[i + 1]), l[j] - l[i])); }
+      var round = 4 * Math.PI * A / P / P > 0.8, d = round && r > 1.2; if (d) { K.bowl(k, cx, y, cz, Math.min(1.7, r * 0.4), Math.min(2.0, 0.7 + r * 0.28), 'pkGranite'); k.lathe(cx, cz, [[0.2, y + 1.2], [0.14, y + Math.min(2.6, 1.3 + r * 0.3)], [0, y + Math.min(2.65, 1.35 + r * 0.3)]], 8, 'pkBronze'); } p.pools.push([cx, y, cz, r, d]);
+    });
+    if (!p.pools.length) return; var J = []; p.pools.forEach(function (o) { var i, a, R = Math.min(1.7, o[3] * 0.4), h = Math.min(2.0, 0.7 + o[3] * 0.28); if (o[4]) { for (i = 0; i < 14; i++) { a = i / 14 * TAU; J.push([o[0] + Math.sin(a) * R, o[1] + h, o[2] + Math.cos(a) * R, 0.02, 0.35, a, 0.02, 22, h - 0.2]); } J.push([o[0], o[1] + h + 0.5, o[2], 0.5, 0.3, null, 0.02, 40, 0.5]); } else for (i = 0; i < 5; i++) { a = i * 2.4; J.push([o[0] + Math.sin(a) * o[3] * 0.3, o[1] + 0.1, o[2] + Math.cos(a) * o[3] * 0.3, 0.9, 0.3, null, 0.02, 30, 0]); } }); K.jets(p, J);
+  };
+})();

@@ -1,0 +1,5 @@
+// The shops of assets/city/shops.bin as [[x, z of the front's middle, metres, ['kind:width', …]], …], for chelsea-plain.py:   node tools/landmarks/chelsea-shops.js out.json
+const fs = require('fs'), zlib = require('zlib'), D = __dirname + '/../../', K = fs.readFileSync(D + 'js/city/shopfront.js', 'utf8').match(/S\.KINDS = \[([\s\S]*?)\n  \]/)[1].match(/'[^']+'/g).map(s => s.slice(1).split(' ')[0].replace("'", ''));
+let b = fs.readFileSync(D + 'assets/city/shops.bin'); if (b[0] === 0x1f) b = zlib.gunzipSync(b); let o = 4 + b.readUInt32LE(0); o += -o & 3; const n = b.readUInt32LE(o), L = []; o += 4;
+for (let i = 0; i < n; i++) { const tx = b.readInt8(o), tz = b.readInt8(o + 1), nf = b.readUInt16LE(o + 2); o += 4; for (let q = 0; q < nf; q++) { const O = o, x = b.readInt16LE(o) / 8 + tx * 256 + 128, z = b.readInt16LE(o + 2) / 8 + tz * 256 + 128, m = b[o + 8], k = b[o + 9], s = []; o += 10; for (let j = 0; j < m; j++, o += 4) s.push(K[b[o]] + ':' + b[o + 1]); const l = b.readUInt16LE(O + 4) / 8; o += k; L.push([x, z, l, s]); } }
+fs.writeFileSync(process.argv[2], JSON.stringify(L)); console.log(L.length, 'fronts,', 'the first:', L.slice(0, 3).join(' | '));

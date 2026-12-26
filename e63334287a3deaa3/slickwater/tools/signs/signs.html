@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600&family=Bebas+Neue&family=Pacifico&family=Lobster&family=Playfair+Display:wght@700&family=Abril+Fatface&family=Montserrat:wght@700&family=Righteous&family=Permanent+Marker&family=Alfa+Slab+One&family=Archivo+Black&family=Yellowtail&family=Cinzel:wght@700&family=Josefin+Sans:wght@600&family=Bungee&family=Jost:wght@500&family=Bodoni+Moda:wght@600&family=UnifrakturCook:wght@700&family=Yatra+One&family=Do+Hyeon&family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@900&family=Noto+Emoji:wght@700&display=block">
+</head><body><script>
+// Every shop sign as a black and white picture, four times its final size: 512 x 64 a cell, four across and 32 down a sheet. make.js calls these.
+var F = { a: 'Anton', o: 'Oswald', b: 'Bebas Neue', p: 'Pacifico', l: 'Lobster', y: 'Playfair Display', f: 'Abril Fatface', m: 'Montserrat', r: 'Righteous', k: 'Permanent Marker', s: 'Alfa Slab One', c: 'Archivo Black', t: 'Yellowtail', z: 'Cinzel', j: 'Josefin Sans', u: 'Bungee', i: 'Jost', q: 'Bodoni Moda', S2: 'UnifrakturCook', Y: 'Yatra One', K: 'Do Hyeon', T: 'Noto Serif TC', S: 'Noto Sans TC', E: 'Noto Emoji' };
+var W8 = { o: 600, y: 700, m: 700, z: 700, j: 600, i: 500, q: 600, S2: 700, T: 900, S: 900, E: 700 }, Q = 4, SP = { i: 0.06, q: 0.04, z: 0.03, j: 0.03, b: 0.02 };
+function font(f, px) { return (W8[f] || 400) + ' ' + px + 'px "' + F[f] + '", "Noto Sans TC", "Do Hyeon", "Noto Sans"'; }
+var cv, x;
+function sheet(h) { cv = document.createElement('canvas'); cv.width = 2048 * Q; cv.height = h * Q; x = cv.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#fff'; }
+// words fitted to a box: at most w wide and h high (their ink), the middle at cx cy; gives the width they take
+function fit(txt, f, cx, cy, w, h, track) {
+  var px = 200; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = font(f, px); x.letterSpacing = ((track || 0) + (SP[f] || 0)) * px + 'px';
+  var m = x.measureText(txt), iw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, k = Math.min(w * Q / iw, h * Q / ih), p = px * k;
+  x.font = font(f, p); x.letterSpacing = ((track || 0) + (SP[f] || 0)) * p + 'px'; m = x.measureText(txt); iw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft; ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  x.fillText(txt, cx * Q - iw / 2 + m.actualBoundingBoxLeft, cy * Q - ih / 2 + m.actualBoundingBoxAscent); return iw / Q;
+}
+// flat: [words, small line, font] each in its cell; gives how wide each is, in its cell
+function flat(l) { sheet(l.length / 4 * 64); var out = l.map(function (s, i) { if (!s) return 0; var ox = i % 4 * 512, oy = (i >> 2) * 64, w; x.save(); x.beginPath(); x.rect(ox * Q, oy * Q, 512 * Q, 64 * Q); x.clip();
+  if (s[1]) { w = fit(s[0], s[2], ox + 256, oy + 24, 484, 35); w = Math.max(w, fit(s[1], s[2] === 'T' ? 'T' : 'm', ox + 256, oy + 53, 470, 10.5, 0.06)); } else w = fit(s[0], s[2], ox + 256, oy + 32, 484, 44); x.restore(); return w; }); return [cv.toDataURL('image/png'), out]; }
+// tall: words one character under another; lying on its side in the cell (its top is the cell's left)
+function tall(l) { sheet(Math.ceil(l.length / 4) * 64); var out = l.map(function (s, i) { var ox = i % 4 * 512, oy = (i >> 2) * 64, c = Array.from(s[0]), n = c.length, lat = /^[A-Z]/.test(s[0]) && n > 2, st = Math.min(lat ? 56 : 62, 488 / n), a = 256 - n * st / 2; c.forEach(function (g, k) { x.save(); x.translate((ox + a + (k + 0.5) * st) * Q, (oy + 32) * Q); x.rotate(-Math.PI / 2); fit(g, s[1], 0, 0, lat ? 40 : 50, st * (g === 'I' ? 0.8 : 0.8)); x.restore(); }); return n * st; }); return [cv.toDataURL('image/png'), out]; }
+// square: 256 x 128, words over one to three lines
+function square(l) { sheet(Math.ceil(l.length / 8) * 128); var out = l.map(function (s, i) { var ox = i % 8 * 256, oy = (i >> 3) * 128, w = s[0].split(' '), best = null, n = w.length, a, b, lines;
+  for (a = 1; a <= n; a++) for (b = a; b <= n; b++) { lines = [w.slice(0, a).join(' '), w.slice(a, b).join(' '), w.slice(b).join(' ')].filter(Boolean); var m = Math.max.apply(0, lines.map(function (q) { return q.length; })), v = Math.min(230 / m / 0.55, 108 / lines.length); if (!best || v > best[0] + 0.5) best = [v, lines]; }
+  lines = best[1]; var H = 112 / lines.length, wide = 0; lines.forEach(function (q, k) { wide = Math.max(wide, fit(q, s[1], ox + 128, oy + 8 + (k + 0.5) * H, 236, H * 0.78)); }); return wide; }); return [cv.toDataURL('image/png'), out]; }
+function icons(l) { sheet(Math.ceil(l.length / 16) * 128); l.forEach(function (s, i) { fit(s, s.length > 2 ? 'b' : 'E', i % 16 * 128 + 64, (i >> 4) * 128 + 64, 104, 104); }); return [cv.toDataURL('image/png'), l.map(function () { return 104; })]; }
+window.ready = function (all) { return Promise.all(Object.keys(F).map(function (f) { return document.fonts.load(font(f, 40), all + 'ABC').then(function (r) { return [F[f], r.length]; }); })); };
+</script></body></html>

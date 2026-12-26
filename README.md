@@ -99,7 +99,7 @@ Open only from the admin page.
 - [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [WWII Frontline: Warzone](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: the online team game made from WWII: Frontline
 - [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
-- [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world driving and getaway game in an invented port city
+- [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
 - [Hunger Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing

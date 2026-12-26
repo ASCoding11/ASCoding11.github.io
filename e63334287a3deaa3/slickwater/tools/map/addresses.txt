@@ -1,0 +1,69 @@
+# id|address: where a famous place is really to be found, if the City's table of lots says another number of the same front (or another street). As written in the game (js/gps.js nice)
+empireState|350 5th Ave
+chrysler|405 Lexington Ave
+flatiron|175 5th Ave
+guggenheim|1071 5th Ave
+pine70|70 Pine St
+fraunces|54 Pearl St
+delmonico|56 Beaver St
+schermerhorn|12 Fulton St
+worldTrade|285 Fulton St
+wtc3|175 Greenwich St
+wtc4|150 Greenwich St
+perelman|251 Fulton St
+fedReserve|33 Liberty St
+usCourthouse|40 Centre St
+supremeCourt|60 Centre St
+surrogate|31 Chambers St
+grace|802 Broadway
+haughwout|488 Broadway
+publicTheater|425 Lafayette St
+stonewall|53 Christopher St
+stMarksChurch|131 E 10th St
+jefferson|425 6th Ave
+whitney|99 Gansevoort St
+washington550|550 Washington St
+conEd|4 Irving Pl
+chelseaHotel|222 W 23rd St
+metLifeTower|1 Madison Ave
+nyLife|51 Madison Ave
+fifth200|200 5th Ave
+farley|421 8th Ave
+bigStore|151 W 34th St
+morgan|225 Madison Ave
+chanin|122 E 42nd St
+unitedNations|405 E 42nd St
+fredFrench|551 5th Ave
+olympic|645 5th Ave
+stBart|325 Park Ave
+stThomas|1 W 53rd St
+moma|11 W 53rd St
+lex570|570 Lexington Ave
+lex731|731 Lexington Ave
+bloomingdale|1000 3rd Ave
+pj|915 3rd Ave
+fifth725|725 5th Ave
+fifth727|727 5th Ave
+bergdorf|754 5th Ave
+gm|767 5th Ave
+pierre|2 E 61st St
+oneTimes|1 Times Sq
+fourTimes|4 Times Sq
+fiveTimes|5 Times Sq
+sevenTimes|7 Times Sq
+portAuthority|625 8th Ave
+radiator|40 W 40th St
+bofa|1 Bryant Park
+columbus10|10 Columbus Circle
+hearst|300 W 57th St
+javits|429 11th Ave
+hudson30|30 Hudson Yards
+hudson10|10 Hudson Yards
+hudson15|15 Hudson Yards
+hudson35|35 Hudson Yards
+shed|545 W 30th St
+powerhouse|855 11th Ave
+a2101broadwayatrium|2109 Broadway
+a8955avenue|1 E 70th St
+a10955avenue|2 E 91st St
+a981madisonavenue|35 E 76th St

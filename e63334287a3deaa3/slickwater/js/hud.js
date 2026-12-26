@@ -1,819 +1,616 @@
-/* Slickwater: the HUD, the menus and the touch controls. Plain DOM over the 3D view, styled in hud.css.
-   SW.hud = { toast(text, secs), prompt(textOrNull), banner(title, sub), say(who, line), hint(textOrNull), toggleMap(),
-              mapOpen(), covered(), screen() }
-     hint(text)   a tip in the bottom centre, until hint(null) (hints.js decides which and when)
-     openSub(name)  pause and show a screen that goes straight back to the game when closed ('garage', 'jobs')
-     covered()    true while the "turn your phone" card hides the view; main.js pauses then
-
-   Reads, always defensively (any of these may be missing):
-     SW.player   { pos, yaw, camYaw, mode 'foot'|'car', vehicle, health, cash }
-     SW.heat     { level, state 'pursuit'|'search', zone {x,z,r}, timer (s left to lose them), bust (0..1), units }
-     SW.mission  { active {title}, objective {text,x,z,r}, clock {left}, gauge {label,v,bad}, list }   SW.city (the minimap is drawn from it)
-   Listens: state, game:start, respawn, heat:change, heat:lost, heat:spotted, mission:start, mission:objective,
-     mission:done, mission:fail, cash, veh:crash.
-   DOM is written only when a value changes (txt/show/cls cache the last value on the node). The minimap is
-   redrawn at most 10 times a second from a city image drawn once at init. Colours come from SW.PAL through CSS
-   variables made here. Words go through SW.T. */
+/*
+ * HUD (RP.HUD). The middle of the screen is for aiming: only the crosshair, hit feedback and the pointers (a guard noticing you, a
+ * grenade, who hit you) go there. Everything else keeps to the edges, shows when it changes and then goes quiet. How it looks and
+ * why: assets/screens/STYLE.md.
+ *
+ *   objective   top left: a line; its hint goes after a few seconds. Under it: H.meter(name, 0..1, warn); H.meter(null) takes them away
+ *   map         bottom left (top left on phones), js/map.js draws the city, js/gps.js knows the way. The ring round it is a dial: health
+ *               to the left, armour to the right (only when you wear any), breath at the bottom while you spend it. Beside it: the next
+ *               turn, then the street and district when they change
+ *   patrol      top right: how much City Patrol wants you (an arc of five) and what they know (RP.Police.clues, small pictures);
+ *               under it Halcyon's and other guards' alert, then money when it changes
+ *   weapon, speed   bottom right · feed: what you picked up · callout: under the crosshair, about what you just did
+ *   talk        lower middle, the speaker's name first, on a dark plate; choices over it (js/talk.js runs them)
+ *   wheel       Tab: eight slices on a computer; on a phone, every weapon you carry as a card to tap
+ *
+ *   H.card(kicker, title, place, s) · H.objective(text, sub) · H.interact (what E would do) · H.fade(fn): the picture goes dark, fn, and back
+ *   H.dist(m) a distance in words · H.miles() · H.search() where they look for you { x, z, r } or null
+ * RP.Police.clues, when there are any: [{ kind: 'car' | 'clothes' | 'face' | 'gun' | 'plate' | 'mask', color: '#hex', sure: true }]; .area { x, z, r }.
+ *
+ * Phones: the buttons are in index.html (#touch); H.buildTouch gives them their icons, moves the weapon into the weapon button, and shows
+ * the one contextual button (#tUse) with what it would do.
+ */
 (function () {
   'use strict';
-  const SW = window.SW, PAL = SW.PAL, TAU = Math.PI * 2;
-  const T = (s, v) => SW.T(s, v);
-  const mq = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
-  const RM = mq('(prefers-reduced-motion: reduce)');
-  const calm = () => RM.matches || !!SW.settings.reduceMotion;
+  var T = THREE, M = RP.M, WP = RP.Weapons, TU = RP.TUNING, DEG = 180 / Math.PI;
+  var H = RP.HUD = { seen: 1, line: true, choice: true, lastAction: 0, subs: [], calls: [], callT: 0, obj: { text: '', sub: '', hintT: 0, swapT: 0, next: null } };
+  var $ = function (id) { return document.getElementById(id); };
+  var t = RP.t, again = RP.again;   // words: see core.js. What the HUD is given is English, or a sentence RP.t put together
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // the page is only touched when something changed
+  function txt(el, s) { s = String(s); if (el._t !== s) { el._t = s; el.textContent = s; } }
+  function cls(el, c, on) { on = !!on; var k = '_c_' + c; if (el[k] !== on) { el[k] = on; el.classList.toggle(c, on); } }
+  function css(el, k, v) { if (el['_s_' + k] !== v) { el['_s_' + k] = v; el.style.setProperty(k, v); } }
 
-  // ---- tiny DOM helpers: each write is skipped when the value did not change
-  function el(tag, c, parent, text) { const e = document.createElement(tag); if (c) e.className = c; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
-  function txt(e, v) { v = String(v); if (e.__t !== v) { e.__t = v; e.textContent = v; } }
-  function show(e, on) { on = !!on; if (e.__on !== on) { e.__on = on; e.hidden = !on; } }
-  function cls(e, c, on) { on = !!on; const k = '__c' + c; if (e[k] !== on) { e[k] = on; e.classList.toggle(c, on); } }
-  function sty(e, p, v) { const k = '__s' + p; if (e[k] !== v) { e[k] = v; e.style[p] = v; } }
-  const fmtCash = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  const fmtDist = (m) => (m < 1000 ? Math.round(m / 5) * 5 + ' m' : (m / 1000).toFixed(1) + ' km');
-  const fmtTime = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
-  const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+  H.icon = RP.Icons.svg;
 
-  // ---- colours: CSS variables from SW.PAL, and mixes for the map
-  const rgbOf = (hex) => { const h = hex.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
-  const mix = (a, b, t) => { const x = rgbOf(PAL[a] || a), y = rgbOf(PAL[b] || b); return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',') + ')'; };
-  const rgba = (k, a) => 'rgba(' + rgbOf(PAL[k]).join(',') + ',' + a + ')';
-  function cssVars() {
-    const s = document.documentElement.style;
-    for (const k in PAL) { const v = PAL[k]; s.setProperty('--sw-' + k, v); if (v[0] === '#') s.setProperty('--sw-' + k + '-rgb', rgbOf(v).join(',')); }
-  }
-
-  // ---- icons (inline SVG, drawn here; currentColor)
-  const ST = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square"';
-  const IC = {
-    pin: '<path fill="currentColor" d="M12 2l8 10-8 10-8-10z"/><path fill="var(--sw-ink)" d="M12 8l3.2 4L12 16l-3.2-4z"/>',
-    map: '<path ' + ST + ' d="M3 6l6-2.5 6 2.5 6-2.5v15L15 21l-6-2.5L3 21z M9 3.5v15 M15 6v15"/>',
-    pause: '<path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>',
-    run: '<path ' + ST + ' d="M4 5l6 7-6 7M12 5l6 7-6 7"/>',
-    door: '<path ' + ST + ' d="M4 20V10l5-6h11v16z M4 13h16 M15 16h2"/>',
-    gas: '<path ' + ST + ' d="M5 13l7-7 7 7 M5 19l7-7 7 7"/>',
-    brake: '<path ' + ST + ' d="M5 5l7 7 7-7 M5 11l7 7 7-7"/>',
-    hand: '<path ' + ST + ' d="M7 21V4h6.5a4.5 4.5 0 010 9H7"/>',
-    horn: '<path ' + ST + ' d="M4 9.5h4l8-5v15l-8-5H4z M19 9a4.5 4.5 0 010 6"/>',
-    exit: '<path ' + ST + ' d="M10 4H4v16h6 M9 12h11 M16 8l4 4-4 4"/>',
-    car: '<path fill="currentColor" d="M3 12l3-6h12l3 6v6h-3v2h-3v-2H9v2H6v-2H3zM7.5 8l-1.8 4h12.6l-1.8-4z"/>',
-    walk: '<path fill="currentColor" d="M12 2h3v3h-3zM10 7h5l3 5-2.5 1.2L14 10.6V14l3 8h-3.2L11 15l-2 7H6l3-9V10l-2.5 3.5L4 12z"/>',
-    cross: '<path fill="currentColor" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
-    compass: '<path fill="currentColor" d="M12 2l3 10h-6z"/><path ' + ST + ' d="M9 12l3 10 3-10"/>',
-    phone: '<path ' + ST + ' d="M7 2h10v20H7z M11 18h2"/>',
-    turn: '<path ' + ST + ' d="M20 12a8 8 0 01-14 5.3 M4 12A8 8 0 0118 6.7 M18 2v5h-5 M6 22v-5h5"/>'
+  // ------------------------------------------------------------------ distances and speeds
+  H.miles = function () { var u = RP.settings.units; return u === 'mi' || u !== 'km' && !(window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es'); };
+  H.dist = function (m) {
+    if (H.miles()) { var ft = m * 3.281; if (ft < 1000) return (ft < 100 ? Math.max(10, Math.round(ft / 10) * 10) : Math.round(ft / 50) * 50) + ' ft'; m /= 1609.3; return (m < 10 ? m.toFixed(1) : Math.round(m)) + ' mi'; }
+    if (m < 995) return (m < 100 ? Math.max(5, Math.round(m / 5) * 5) : Math.round(m / 50) * 50) + ' m'; m /= 1000; return (m < 10 ? m.toFixed(1) : Math.round(m)) + ' km';
   };
-  const icon = (n, c) => '<svg class="ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[n] + '</svg>';
+  H.search = function () { var q = RP.Police, A = RP.Alert; if (q && q.level > 0 && q.area) return q.area; return A.level > 0 && A.searchCentre ? { x: A.searchCentre.x, z: A.searchCentre.z, r: A.searchR } : null; };
 
-  // ---- state
-  const H = SW.hud = {};
-  let built = false, hudRoot, scrRoot, tRoot, clock = 0, pendingPrompt = null;
-  const D = {};                                   // HUD nodes
-  const S = {};                                   // screens
-  const timers = { banner: 0, dist: 0, subs: 0, result: 0, gold: 0, health: 0, cashPop: 0 };
-  const toasts = [];                              // { node, t, out }
-  const subsQ = [];                               // [who, line]
-  let lastDistrict = null, lastHealth = null, cashShown = 0, cashTarget = 0, lastFlash = -9, lastSpotToast = -9;
-  let mapOpen = false, subResume = false, slotTab = 'paint', armedItem = '', sub = null, base = null, resultOn = false, resultAt = 0;
-
-  // ---- API
-  H.toast = (text, secs) => {
-    if (!built) return;
-    const n = el('div', 'sw-toast plate', D.toasts, T(String(text)));
-    toasts.push({ node: n, t: secs || 2.6, out: 0 });
-    while (toasts.length > 3) { const o = toasts.shift(); o.node.remove(); }
-  };
-  H.prompt = (text) => {
-    pendingPrompt = text == null ? null : String(text);
-    if (!built) return;
-    if (pendingPrompt === null) show(D.prompt, false); else { txt(D.promptT, T(pendingPrompt)); show(D.prompt, true); }
-  };
-  H.banner = (title, subText, secs) => {
-    if (!built || resultOn) return;                // the result card already says it
-    txt(D.bannerT, T(String(title || ''))); txt(D.bannerS, subText ? T(String(subText)) : ''); show(D.bannerS, !!subText);
-    show(D.banner, true); timers.banner = secs || 3.4; restartAnim(D.banner);
-  };
-  H.say = (who, line) => { if (!built || !line) return; subsQ.push([who ? T(String(who)) : '', T(String(line))]); if (!timers.subs) nextSub(); };
-  H.hush = () => { subsQ.length = 0; if (built && timers.subs) { timers.subs = 0; show(D.subs, false); } };      // a job given up or begun: nothing left over from the last one is said
-  H.hint = (text) => { if (!built) return; if (text == null) { show(D.hint, false); return; } txt(D.hintT, T(String(text))); show(D.hint, true); restartAnim(D.hint); };
-  H.toggleMap = () => setMap(!mapOpen);
-  H.mapOpen = () => mapOpen;
-  H.talking = () => timers.subs > 0;
-  const PORTRAIT = mq('(orientation: portrait) and (max-width: 760px)');      // the same rule as .sw-rotate in hud.css
-  H.covered = () => !!SW.touch && PORTRAIT.matches;
-  H.openSub = (name) => { if (!built || !S[name] || SW.state !== 'play') return false; SW.game.pause(); sub = name; subResume = true; renderScreens(); return true; };
-  H.screen = () => (sub || base || (resultOn ? 'result' : null));
-
-  function restartAnim(n) { if (calm() || !n.animate) return; n.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
-  function nextSub() {
-    const s = subsQ.shift();
-    if (!s) { timers.subs = 0; show(D.subs, false); return; }
-    txt(D.subsWho, s[0]); show(D.subsWho, !!s[0]); txt(D.subsLine, s[1]); show(D.subs, true);
-    timers.subs = SW.clamp(1.4 + s[1].length * 0.055, 2.2, 7.5); restartAnim(D.subs);
-  }
-
-  // =========================================================================================== HUD
-  function buildHud() {
-    hudRoot = el('div', 'sw-hud', document.getElementById('hud'));
-    const tl = el('div', 'hc hc-tl', hudRoot), tc = el('div', 'hc hc-tc', hudRoot), tr = el('div', 'hc hc-tr', hudRoot);
-    const bl = el('div', 'hc hc-bl', hudRoot), bc = el('div', 'hc hc-bc', hudRoot), br = el('div', 'hc hc-br', hudRoot);
-
-    // objective (top left)
-    D.obj = el('div', 'sw-obj plate tab', tl); D.obj.setAttribute('data-box', 'objective');
-    D.obj.innerHTML = '<div class="obj-head">' + icon('pin', 'ic-acc') + '<span class="obj-title lbl"></span><span class="obj-clock num"></span><span class="obj-dist num"></span></div><div class="obj-text"></div><div class="obj-gauge"><span class="og-l"></span><span class="og-bar"><i></i></span></div>';
-    D.objClock = D.obj.querySelector('.obj-clock'); show(D.objClock, false);
-    D.objTitle = D.obj.querySelector('.obj-title'); D.objDist = D.obj.querySelector('.obj-dist'); D.objText = D.obj.querySelector('.obj-text');
-    D.gauge = D.obj.querySelector('.obj-gauge'); D.gaugeL = D.gauge.querySelector('.og-l'); D.gaugeI = D.gauge.querySelector('i'); show(D.gauge, false);
-    show(D.obj, false);
-
-    // minimap (bottom left; top left under the objective on touch screens)
-    D.mini = el('div', 'sw-mini plate', SW.touch ? tl : bl); D.mini.setAttribute('data-box', 'minimap');
-    D.miniC = el('canvas', 'mini-c', D.mini); D.miniCtx = D.miniC.getContext('2d');
-    D.miniDist = el('div', 'mini-dist', D.mini); show(D.miniDist, false);
-
-    // heat (top right)
-    D.heat = el('div', 'sw-heat plate', tr); D.heat.setAttribute('data-box', 'heat'); D.heat.setAttribute('role', 'status');
-    let chev = '';
-    const built = SW.TUNING.heat.built;                    // one flag for each level there is, no empty ones for levels that are not built
-    for (let i = 0; i < built; i++) { const x = i * 27; chev += '<polygon class="chev" points="' + [x, 2, x + 15, 2, x + 27, 16, x + 15, 30, x, 30, x + 12, 16].join(',') + '"/>'; }
-    D.heat.innerHTML = '<div class="heat-row"><span class="heat-lbl">' + T('HEAT') + '</span><svg class="heat-flags" style="width:' + Math.round((built * 27 + 2) * 1.0625) + 'px" viewBox="-2 0 ' + (built * 27 + 2) + ' 32" aria-hidden="true">' + chev + '</svg></div>' +
-      '<div class="heat-foot"><span class="heat-state"></span><span class="heat-bar"><i></i></span></div>';
-    D.chevs = Array.prototype.slice.call(D.heat.querySelectorAll('.chev'));
-    D.heatState = D.heat.querySelector('.heat-state'); D.heatBar = D.heat.querySelector('.heat-bar'); D.heatBarI = D.heatBar.firstChild;
-    show(D.heat, false);
-
-    // status (bottom right; top right under the heat meter on touch screens)
-    D.status = el('div', 'sw-status', SW.touch ? tr : br);
-    D.speed = el('div', 'sw-speed plate tab tab-teal', D.status); D.speed.setAttribute('data-box', 'speed');
-    D.speed.innerHTML = '<div class="spd-row"><span class="spd-n num"></span><span class="spd-u">' + T('km/h') + '</span></div><div class="spd-type">' + icon('car', 'ic-teal') + '<span></span></div><div class="spd-cond" role="img" aria-label="' + T('Condition of the car') + '"><i></i></div>';
-    D.speedCond = D.speed.querySelector('.spd-cond'); D.speedCondI = D.speedCond.firstChild;
-    D.speedN = D.speed.querySelector('.spd-n'); D.speedType = D.speed.querySelector('.spd-type span');
-    show(D.speed, false);
-    D.health = el('div', 'sw-health plate', D.status); D.health.setAttribute('data-box', 'health');
-    D.health.innerHTML = icon('cross', 'ic-ok') + '<span class="hp-segs">' + '<i></i>'.repeat(10) + '</span>';
-    D.hpSegs = Array.prototype.slice.call(D.health.querySelectorAll('.hp-segs i'));
-    D.health.setAttribute('aria-label', T('Health')); show(D.health, false);
-    D.cashRow = el('div', 'sw-cash plate', SW.touch ? tl : D.status); D.cashRow.setAttribute('data-box', 'cash');
-    D.cashRow.innerHTML = '<span class="cash-n num"></span><span class="cash-pop num"></span><span class="cash-sep"></span>' + icon('compass', 'ic-teal') + '<span class="dist-n"></span>';
-    D.cashN = D.cashRow.querySelector('.cash-n'); D.cashPop = D.cashRow.querySelector('.cash-pop'); D.distN = D.cashRow.querySelector('.dist-n');
-    show(D.cashPop, false);
-
-    // top centre: banner, district tag, toasts
-    D.banner = el('div', 'sw-banner', tc); D.banner.setAttribute('data-box', 'banner');
-    D.bannerT = el('div', 'bn-t', D.banner); D.bannerS = el('div', 'bn-s', D.banner); show(D.banner, false);
-    D.dist = el('div', 'sw-district plate', tc); D.dist.setAttribute('data-box', 'district');
-    D.dist.innerHTML = '<span class="lbl">' + T('Now entering') + '</span><span class="dn"></span>'; D.distT = D.dist.querySelector('.dn'); show(D.dist, false);
-    D.toasts = el('div', 'sw-toasts', tc); D.toasts.setAttribute('aria-live', 'polite');
-
-    // bottom centre: tip, caught bar, prompt, subtitles
-    D.hint = el('div', 'sw-hint plate', bc); D.hint.setAttribute('data-box', 'hint'); D.hint.setAttribute('role', 'status'); D.hint.innerHTML = '<span class="hint-k">' + T('Tip') + '</span><span class="hint-t"></span>'; D.hintT = D.hint.lastChild; show(D.hint, false);
-    D.caught = el('div', 'sw-caught plate', bc); D.caught.setAttribute('data-box', 'caught');
-    D.caught.innerHTML = '<span class="ct-l">' + T('CAUGHT') + '</span><span class="ct-bar"><i></i></span>';
-    D.caughtL = D.caught.firstChild; D.caughtI = D.caught.querySelector('i'); show(D.caught, false);
-    D.prompt = el('div', 'sw-prompt plate', bc); D.prompt.setAttribute('data-box', 'prompt'); D.promptT = el('span', '', D.prompt); show(D.prompt, false);
-    D.subs = el('div', 'sw-subs plate', bc); D.subs.setAttribute('data-box', 'subs'); D.subs.setAttribute('aria-live', 'polite');
-    D.subsWho = el('span', 'sub-who', D.subs); D.subsLine = el('span', 'sub-line', D.subs); show(D.subs, false);
-
-    // feedback layers
-    D.vig = el('div', 'sw-vig', hudRoot); D.flash = el('div', 'sw-flash', hudRoot);
-    if (pendingPrompt !== null) H.prompt(pendingPrompt);
-  }
-
-  // =========================================================================================== screens
-  const btn = (act, label, primary) => '<button type="button" class="btn' + (primary ? ' primary' : '') + '" data-act="' + act + '"><span class="face">' + T(label) + '</span></button>';
-  const home = '<a class="btn" href="/e63334287a3deaa3/"><span class="face">' + T('Back Room') + '</span></a>';
-  const kc = (k, wide) => '<kbd class="key' + (wide ? ' wide' : '') + '">' + k + '</kbd>';
-  function buildScreens() {
-    scrRoot = el('div', 'sw-screens', document.getElementById('screens'));
-    const mk = (name, html, extra) => { const s = el('section', 'scr scr-' + name + (extra ? ' ' + extra : ''), scrRoot); s.innerHTML = html; s.hidden = true; s.setAttribute('data-s', name); S[name] = s; return s; };
-
-    mk('title', '<div class="title-band"><div class="title-in">' +
-      (window.SW_PREVIEW ? '<span class="tag">' + T('Preview build') + '</span>' : '') +
-      '<h1 class="wordmark"><span class="wm-a">' + T('Grand') + ' </span><span class="wm-b">' + T('Burglary') + '</span></h1>' +
-      '<div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>' +
-      '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p><p class="left-note" hidden></p>' +
-      '<div class="menu">' + btn('play', 'Play', true) + btn('jobs', 'Jobs') + btn('howto', 'How to play') + btn('settings', 'Settings') + home + '</div>' +
-      '</div></div>');
-
-    const touchHow = '<div class="how-touch">' +
-      '<svg class="touch-pic" viewBox="0 0 320 160" aria-hidden="true">' +
-      '<path class="tp-phone" d="M14 6h292l8 8v132l-8 8H14l-8-8V14z"/>' +
-      '<path class="tp-zone" d="M18 60h120v86H18z"/><circle class="tp-stick" cx="70" cy="112" r="26"/><circle class="tp-knob" cx="78" cy="104" r="10"/>' +
-      '<path class="tp-zone2" d="M150 18h150v74H150z"/><path class="tp-arrow" d="M200 55h52 M244 47l8 8-8 8 M208 47l-8 8 8 8"/>' +
-      '<path class="tp-btn" d="M236 104h28v28h-28z M270 98h32v34h-32z"/><path class="tp-btn2" d="M262 18h18v18h-18z M284 18h18v18h-18z"/>' +
-      '</svg><ul class="legend">' +
-      '<li><b>' + T('Left thumb') + '</b> ' + T('Drag anywhere on the left to walk or steer.') + '</li>' +
-      '<li><b>' + T('Right thumb') + '</b> ' + T('Drag on the right half to look around.') + '</li>' +
-      '<li><b>' + T('Buttons') + '</b> ' + T('Run and Drive on foot; Gas, Brake, Handbrake, Horn and Exit in a car.') + '</li>' +
-      '<li><b>' + T('Top') + '</b> ' + T('Map and Pause.') + '</li></ul></div>';
-    const keysHow = '<div class="how-keys">' +
-      '<div class="krow"><span class="kset">' + kc('W') + kc('A') + kc('S') + kc('D') + '</span><span>' + T('Walk, or drive and steer') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc(T('Mouse'), true) + '</span><span>' + T('Look around (click the view first)') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc(T('Shift'), true) + '</span><span>' + T('Run') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc('E') + '</span><span>' + T('Get in or out of a car') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc(T('Space'), true) + '</span><span>' + T('Handbrake') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc('H') + kc('C') + kc('R') + '</span><span>' + T('Horn, camera, radio') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc('M') + kc(T('Esc'), true) + '</span><span>' + T('City map, pause') + '</span></div></div>';
-    mk('howto', '<div class="panel wide"><h2>' + T('How to play') + '</h2><div class="how-grid">' + (SW.touch ? touchHow : keysHow) +
-      '<ul class="basics">' +
-      '<li>' + T('Walk up to any car and get in. Parked ones are quieter to take.') + '</li>' +
-      '<li>' + T('Coral diamonds on the map start jobs. Finish them for cash.') + '</li>' +
-      '<li>' + T("Spend it in the teal bay at Odell's Garage: resprays, wheels, horns and cars. The first car is free.") + '</li>' +
-      '<li>' + T('If someone sees you break the rules and calls it in, your HEAT goes up and the Harbor Patrol comes looking.') + '</li>' +
-      '<li>' + T('To lose them, get out of the red ring and stay out of sight until the HEAT meter empties.') + '</li>' +
-      '</ul></div><div class="menu row">' + btn('back', 'Back', true) + '</div></div>', 'sub');
-
-    const seg = (k, opts) => '<div class="seg" role="radiogroup" data-set="' + k + '">' + opts.map((o) => '<button type="button" role="radio" class="seg-b" data-v="' + o[0] + '"><span class="face">' + T(o[1]) + '</span></button>').join('') + '</div>';
-    mk('settings', '<div class="panel"><h2>' + T('Settings') + '</h2><div class="set-list">' +
-      '<div class="set-row"><span class="set-l">' + T('Graphics quality') + '</span>' + seg('quality', [['auto', 'Auto'], ['low', 'Low'], ['high', 'High']]) + '</div>' +
-      '<p class="set-note" hidden>' + T('Quality changes apply when you reload the page.') + '</p>' +
-      (window.BackRoomLang ? '<div class="set-row"><span class="set-l">' + T('Language') + '</span><div class="seg" role="radiogroup" data-set="lang"><button type="button" role="radio" class="seg-b" data-v="en"><span class="face">English</span></button><button type="button" role="radio" class="seg-b" data-v="es"><span class="face">Español</span></button></div></div>' +
-      '<p class="set-note lang-note" hidden>' + T('The new language applies when you reload the page.') + '</p>' : '') +
-      '<label class="set-row"><span class="set-l">' + T('Look sensitivity') + '</span><span class="set-c"><input type="range" min="0.3" max="2.5" step="0.1" data-set="sens"><output class="num"></output></span></label>' +
-      '<label class="set-row"><span class="set-l">' + T('Volume') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="vol"><output class="num"></output></span></label>' +
-      '<label class="set-row"><span class="set-l">' + T('Music') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="music"><output class="num"></output></span></label>' +
-      '<div class="set-row"><span class="set-l">' + T('Radio') + '</span>' + seg('radio', [['brine', 'Brine'], ['bilge', 'Bilge'], ['ferry', 'Ferry'], ['off', 'Off']]) + '</div>' +
-      '<div class="set-row"><span class="set-l">' + T('Invert look up and down') + '</span><button type="button" class="tog" data-set="invertY" aria-pressed="false"><span class="face"></span></button></div>' +
-      '<div class="set-row"><span class="set-l">' + T('Camera further back') + '</span><button type="button" class="tog" data-set="farCam" aria-pressed="false"><span class="face"></span></button></div>' +
-      '<div class="set-row"><span class="set-l">' + T('Reduce motion and flashes') + '</span><button type="button" class="tog" data-set="reduceMotion" aria-pressed="false"><span class="face"></span></button></div>' +
-      '</div><div class="menu row">' + btn('back', 'Done', true) + '</div></div>', 'sub');
-
-    mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('jobs', 'Jobs') + btn('giveup', 'Give up this job') + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + home + '</div></div>');
-    mk('jobs', '<div class="panel wide"><h2>' + T('Jobs') + '</h2><div class="jobs-list"></div><div class="menu row">' + btn('back', 'Back', true) + '</div></div>', 'sub');
-    mk('garage', '<div class="panel wide"><div class="gar-head"><h2>' + T("Odell's Garage") + '</h2><span class="gar-cash num"></span></div><div class="seg gar-tabs" role="tablist"></div><div class="gar-list"></div><p class="gar-note"></p><div class="menu row">' + btn('back', 'Drive off', true) + '</div></div>', 'sub');
-    mk('caught', '<div class="panel alert"><span class="kicker">' + T('Run to ground') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
-      '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p><p class="lost-note"></p>' +
-      '<div class="menu row">' + btn('again', 'Try again', true) + btn('respawn', 'Continue', true) + '</div></div>');
-    mk('down', '<div class="panel alert"><span class="kicker">' + T('Out cold') + '</span><h2>' + T('Knocked out') + '</h2>' +
-      '<p>' + T('You come round on a bench by the pier with a sore head and a fuzzy memory of the last few minutes.') + '</p><p class="lost-note"></p>' +
-      '<div class="menu row">' + btn('again', 'Try again', true) + btn('respawn', 'Continue', true) + '</div></div>');
-
-    // mission result card: not a game state; shows over play, closes itself
-    S.result = el('section', 'scr-result', scrRoot); S.result.hidden = true; S.result.setAttribute('data-box', 'result');
-    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p><p class="res-m"></p></div>';      // a tap or any key closes it
-
-    // the big map
-    S.map = el('section', 'sw-bigmap', scrRoot); S.map.hidden = true;
-    S.map.innerHTML = '<div class="panel map-panel"><div class="map-head"><h2>' + T('Slickwater') + '</h2><span class="map-hint">' + (SW.touch ? T('Tap to close') : T('M or Esc to close')) + '</span></div><canvas class="big-c"></canvas>' +
-      '<div class="map-key"><span><i class="k-you"></i>' + T('You') + '</span><span><i class="k-obj"></i>' + T('Objective') + '</span><span><i class="k-job"></i>' + T('Job') + '</span><span><i class="k-place"></i>' + T('Place') + '</span><span><i class="k-bay"></i>' + T('Your garage') + '</span><span><i class="k-heat"></i>' + T('Patrol search') + '</span></div></div>';
-    S.bigC = S.map.querySelector('canvas');
-    let down = false;      // the finger that opened the map (a touch button acts as it goes down) lifts over it: only a tap that began on the map closes it
-    S.map.addEventListener('pointerdown', () => { down = true; }); S.map.addEventListener('click', () => { if (down) setMap(false); down = false; });
-
-    // rotate card (portrait phones)
-    S.rotate = el('section', 'sw-rotate', scrRoot);
-    S.rotate.innerHTML = '<div class="rot-in">' + icon('phone', 'rot-ph') + icon('turn', 'rot-turn') + '<h2>' + T('Turn your phone sideways') + '</h2><p>' + T('Grand Burglary plays in landscape.') + '</p><div class="menu row">' + home + '</div></div>';
-
-    scrRoot.addEventListener('click', onScreenClick);
-    scrRoot.addEventListener('input', onSetting);
-    syncSettings();
-  }
-
-  function onScreenClick(e) {
-    const b = e.target.closest('[data-act], [data-job], .seg-b, .tog'); if (!b) return;
-    if (b.hasAttribute('data-slot')) { slotTab = b.getAttribute('data-slot'); armedItem = ''; drawGarage(); return; }
-    if (b.hasAttribute('data-item')) { pickItem(b.getAttribute('data-item') | 0); return; }
-    if (b.hasAttribute('data-job')) { playJob(b.getAttribute('data-job'), b.hasAttribute('data-hot')); return; }
-    const a = b.getAttribute('data-act'), G = SW.game;
-    if (a === 'play') { G.start(); }
-    else if (a === 'giveup') { G.resume(); if (SW.mission && SW.mission.abandon) SW.mission.abandon(); }
-    else if (a === 'howto' || a === 'settings' || a === 'jobs') { sub = a; renderScreens(); }
-    else if (a === 'back') { closeSub(); }
-    else if (a === 'resume') { G.resume(); }
-    else if (a === 'quit') { G.quit(); }
-    else if (a === 'respawn') { G.respawn(); }
-    else if (a === 'again') { const o = SW.mission.lost; G.respawn(); SW.mission.retry(o); }                 // the fine is still paid
-    else if (a === 'left') { const o = SW.save.left; G.start(); SW.mission.retry(o); }
-    else if (a === 'closeresult') { closeResult(); }
-    else if (b.classList.contains('seg-b')) { setSetting(b.parentNode.getAttribute('data-set'), b.getAttribute('data-v')); }
-    else if (b.classList.contains('tog')) { const k = b.getAttribute('data-set'); setSetting(k, !SW.settings[k]); }
-  }
-  function onSetting(e) { const k = e.target.getAttribute('data-set'); if (k && e.target.type === 'range') setSetting(k, parseFloat(e.target.value)); }
-  const loadedQuality = SW.settings.quality;
-  const loadedLang = window.BackRoomLang ? BackRoomLang.get() : 'en';
-  function setSetting(k, v) {
-    if (k === 'lang') { BackRoomLang.set(v); if (SW.state === 'title' && v !== loadedLang) { location.reload(); return; } syncSettings(); return; }      // the whole Back Room's setting (lang.js), not this game's: words are put in place as the page is built
-    SW.settings[k] = v; SW.store(); syncSettings(); calmClass(); SW.emit('settings', k, v);
-  }
-  function calmClass() { document.documentElement.classList.toggle('sw-calm', !!SW.settings.reduceMotion); }
-  function syncSettings() {
-    const st = SW.settings, s = S.settings; if (!s) return;
-    s.querySelectorAll('.seg-b').forEach((b) => { const k = b.parentNode.getAttribute('data-set'), on = b.getAttribute('data-v') === (k === 'lang' ? BackRoomLang.get() : String(st[k])); b.setAttribute('aria-checked', on); b.classList.toggle('on', on); });
-    s.querySelectorAll('input[type=range]').forEach((r) => { const k = r.getAttribute('data-set'), loud = k === 'vol' || k === 'music', v = num(st[k], loud ? 0.8 : 1); r.value = v; r.nextSibling.textContent = loud ? Math.round(v * 100) + '%' : v.toFixed(1) + '×'; });
-    s.querySelectorAll('.tog').forEach((b) => { const on = !!st[b.getAttribute('data-set')]; b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? T('On') : T('Off'); });
-    s.querySelector('.set-note').hidden = st.quality === loadedQuality; const ln = s.querySelector('.lang-note'); if (ln) ln.hidden = BackRoomLang.get() === loadedLang;
-  }
-  // ---- the Jobs list: what there is, what is open, best times, and any finished job again
-  /* A medal: a word and a number (1 gold, 2 silver, 3 bronze) in its own shape, so the colour is never the only sign. */
-  const MEDAL = ['', 'Bronze', 'Silver', 'Gold'];
-  function medal(box, n) { const b = el('span', 'medal m' + n, box); el('i', '', b, String(4 - n)); el('span', '', b, T(MEDAL[n])); }
-  function nextMedal(box, d) {
-    const x = SW.mission && SW.mission.next ? SW.mission.next(d) : null; if (!x) return;
-    el('span', 'med-n', box, x.prize ? T('{m} at {t}: +{c}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time), c: fmtCash(x.prize) }) : T('{m} at {t}', { m: T(MEDAL[x.medal]), t: fmtTime(x.time) }));
-  }
-  function drawJobs() {
-    const box = S.jobs.querySelector('.jobs-list'), ms = SW.mission, L = ms ? ms.list : []; box.textContent = '';
-    for (let i = 0; i < L.length; i++) {
-      const d = L[i], st = ms.status(d), hot = !ms.canHot(d) ? 0 : ms.best(d, true) || -1, row = el('div', 'job ' + st + (ms.active === d ? ' now' : ''), box), tx = el('div', 'job-t', row);
-      el('b', '', tx, st === 'locked' ? '???' : T(d.title)); el('span', '', tx, st === 'locked' ? T('Do {t} first.', { t: ms.missing(d).map((n) => T(n)).join(', ') })
-        : d.repeat ? (SW.save.orders.n ? T('For {g}. Delivered {n}, best pay {c}.', { g: T(d.giver), n: SW.save.orders.n, c: fmtCash(SW.save.orders.best) }) : T('For {g}. As many as you like, and the pay goes up.', { g: T(d.giver) }))
-        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(ms.best(d)) }) + (hot > 0 ? ' ' + T('Hot: {t}.', { t: fmtTime(hot) }) : '') + (d.again != null ? ' ' + T('Again: {a}, or {b} unseen.', { a: fmtCash(d.again), b: fmtCash(d.again + d.unseen) }) : '') : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
-      if (st === 'done' && (d.medals || d.noMedal)) { const m = el('div', 'job-m', tx), h = ms.held(d); if (h) medal(m, h); if (d.noMedal) el('span', 'med-n', m, T(d.noMedal)); else nextMedal(m, d); }
-      const now = ms.active === d, go = (label, h) => { const b = el('button', 'btn small' + (h ? ' hot' : ''), box2); b.type = 'button'; b.setAttribute('data-job', d.id); if (h) b.setAttribute('data-hot', '1'); el('span', 'face', b, label); }, box2 = ms.canReplay(d) ? el('div', 'job-go', row) : null;
-      if (box2) { go(now && !ms.hot ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); if (hot) go(now && ms.hot ? T('Start over') : T('Play hot'), 1); }
+  // A weapon's outline, side on, drawn once by the game's own renderer from the real model (with its fitted parts) and
+  // kept as a picture. Long guns fill the width; smaller things keep some of their real size next to them.
+  var guns = {}, IW = 512, IH = 192, gi = null, LEAST = { melee: 0.5, pistol: 0.46, smg: 0.7, throw: 0.26 };
+  H.gunIcon = function (id, mods, soon, fresh) {
+    var on = mods ? Object.keys(mods).filter(function (k) { return mods[k]; }).sort() : [], key = id + ':' + on.join('+');
+    if (!fresh && guns[key] !== undefined) return guns[key];
+    if (id === 'fists') return (guns[key] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 64 24" fill="none" stroke="#eef0ec" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + RP.Icons.L.fist + '"/></svg>'));
+    if (gunSheet && !on.length && !fresh) {   // the plain ones were drawn beforehand: tools/screens/guns.js
+      if (!gunSheet.ok) return '';   // (on its way)
+      if (gunSheet.at[id]) { var q = gunSheet.at[id], sc = document.createElement('canvas'); sc.width = gunSheet.w; sc.height = gunSheet.h; sc.getContext('2d').drawImage(gunSheet.img, -q[0] * gunSheet.w, -q[1] * gunSheet.h); return (guns[key] = sc.toDataURL()); }
     }
-    el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus. A burglary pays less: its line says how much.'));
-    if (L.some((d) => d.medals && ms.status(d) === 'done')) el('p', 'job-note', box, T('Medals are for time alone, on ordinary runs. The first gold on a job pays a prize once; bonuses for care are paid as always.'));
-    if (L.some(ms.canHot)) box.insertBefore(el('p', 'job-note hot', null, T('Play hot: the Patrol is looking for you from the start. Full pay, and its own best time.')), box.firstChild);
+    var g = null; try { g = WP.model(id); } catch (e) {}
+    if (!g) return (guns[key] = ''); g.userData.icon = id;
+    if (on.length) WP.dress(g, mods);
+    if (soon && RP.R.renderer.readRenderTargetPixelsAsync) {   // read back without making the page wait for the graphics card
+      if (gi && gi.busy) return ''; draw(g); gi.busy = key; RP.R.renderer.readRenderTargetPixelsAsync(gi.rt, 0, 0, IW, IH, gi.px2).then(function () { gi.busy = null; if (guns[key] === undefined) guns[key] = cut(gi.px2); }, function () { gi.busy = null; });
+      RP.R.renderer.setRenderTarget(gi.was); return '';
+    }
+    draw(g); RP.R.renderer.readRenderTargetPixels(gi.rt, 0, 0, IW, IH, gi.px); return (guns[key] = cut(gi.px));
+  };
+  function draw(g) {
+    var id = g.userData.icon, r = RP.R.renderer;
+    if (!gi) {
+      gi = { rt: new T.WebGLRenderTarget(IW, IH), sc: new T.Scene(), cam: new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10), px: new Uint8Array(IW * IH * 4), px2: new Uint8Array(IW * IH * 4), busy: null, was: null, cc: new T.Color(), cv: document.createElement('canvas') };
+      gi.sc.overrideMaterial = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide }); gi.cv.width = IW; gi.cv.height = IH;
+    }
+    gi.sc.add(g); g.updateMatrixWorld(true);
+    var box = new T.Box3().setFromObject(g), s = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3());
+    var wide = Math.max(s.z, s.y * IW / IH, LEAST[WP.DEFS[id].cat] || 0) * 1.05, cam = gi.cam;
+    cam.left = -wide / 2; cam.right = wide / 2; cam.top = wide / 2 * IH / IW; cam.bottom = -cam.top; cam.updateProjectionMatrix();
+    cam.position.set(c.x - 5, c.y, c.z); cam.lookAt(c.x, c.y, c.z); cam.updateMatrixWorld(true);
+    var ca = r.getClearAlpha(), was = r.getRenderTarget(), auto = r.shadowMap.autoUpdate; r.getClearColor(gi.cc); r.shadowMap.autoUpdate = false;
+    r.setRenderTarget(gi.rt); r.setClearColor(0, 0); r.clear(); r.render(gi.sc, cam);
+    r.setRenderTarget(was); gi.was = was; r.setClearColor(gi.cc, ca); r.shadowMap.autoUpdate = auto; gi.sc.remove(g);
   }
-  function playJob(id, hot) {
-    const G = SW.game; subResume = false;
-    if (SW.state === 'title') G.start(); else if (SW.state === 'pause') G.resume();
-    if (SW.state === 'play' && SW.mission) SW.mission.replay(id, hot);
-  }
-  // ---- the garage: one tab a slot, one button an item; an item that costs something takes a second press
-  function drawGarage() {
-    const G = SW.garage, s = S.garage; if (!G) return; const P = SW.player, cash = P ? P.cash | 0 : 0;
-    s.querySelector('.gar-cash').textContent = fmtCash(cash);
-    const tabs = s.querySelector('.gar-tabs'), list = s.querySelector('.gar-list'), had = document.activeElement && s.contains(document.activeElement) ? document.activeElement.getAttribute('data-item') : null; tabs.textContent = ''; list.textContent = '';
-    G.slots.filter((q) => !q.hidden).forEach((q) => { const b = el('button', 'seg-b' + (q.id === slotTab ? ' on' : ''), tabs); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', q.id === slotTab); b.setAttribute('data-slot', q.id); el('span', 'face', b, T(q.name)); });
-    const worn = G.worn(slotTab), items = G.items(slotTab).filter((it) => it.n < 100); if (slotTab !== 'car') items.unshift({ n: 0, name: slotTab === 'horn' ? 'Its own horn' : 'As it came' });
-    items.forEach((it) => {
-      const own = G.owned(slotTab, it.n), on = worn === it.n, dear = !own && it.cost > cash, arm = armedItem === slotTab + it.n, b = el('button', 'gar-it' + (on ? ' on' : '') + (own ? ' own' : '') + (dear ? ' dear' : ''), list);
-      b.type = 'button'; b.setAttribute('data-act', 'item'); b.setAttribute('data-item', it.n);
-      if (it.key) el('i', 'sw', b).style.background = 'var(--sw-' + it.key + ')';
-      el('b', '', b, T(it.name)); el('span', 'num', b, on ? T('On your car') : own ? T('Yours') : arm ? T('Press again to buy') : fmtCash(it.cost));
-      if (String(it.n) === had) b.focus({ preventScroll: true });
+  function cut(px) {   // its alpha, in chalk
+    var x = gi.cv.getContext('2d'), im = x.createImageData(IW, IH), d = im.data;
+    for (var j = 0; j < IH; j++) for (var i = 0; i < IW; i++) { var o = (j * IW + i) * 4; d[o] = 238; d[o + 1] = 240; d[o + 2] = 236; d[o + 3] = px[((IH - 1 - j) * IW + i) * 4 + 3]; }
+    x.putImageData(im, 0, 0);
+    // drawn again a little smaller so its edge is smooth
+    var cv = document.createElement('canvas'); cv.width = IW / 2; cv.height = IH / 2; var y = cv.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(gi.cv, 0, 0, IW / 2, IH / 2);
+    return cv.toDataURL('image/png');
+  };
+  H.warmIcons = function () {};   // (main.js still asks; the sheet needs no warming)
+  var gunSheet = {};
+  fetch('assets/screens/guns.json').then(function (r) { return r.json(); }).then(function (o) { var m = new Image(); m.onload = function () { gunSheet.at = o.at; gunSheet.w = o.w; gunSheet.h = o.h; gunSheet.img = m; gunSheet.ok = true; }; m.onerror = function () { gunSheet = null; }; m.src = 'assets/screens/guns.webp'; }, function () { gunSheet = null; });
+
+  // ------------------------------------------------------------------ set-up
+  H.init = function () {
+    var e = H.el = {};
+    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'awS1', 'awS2', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse', 'by', 'way', 'here', 'meters', 'tr', 'patrol', 'clues', 'purse', 'choice', 'dip'].forEach(function (id) { e[id] = $(id); });
+    H.mm = e.minimap.getContext('2d'); H.sp = e.speed.getContext('2d');
+    window.addEventListener('resize', scale); scale(); prefs(); RP.on('setting', function () { scale(); prefs(); });
+    // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
+    RP.on('hitmark', function (k) {
+      var hm = e.hitmark; hm.className = ''; void hm.offsetWidth; hm.className = 'on ' + k;
+      clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240);
+      RP.Audio.ui(k === 'kill' || k === 'head' ? k : 'hit'); RP.haptic(k === 'kill' || k === 'head' ? k : 'hit'); H.lastAction = RP.G.time;
     });
-    s.querySelector('.gar-note').textContent = SW.Locker && SW.Locker.instead(slotTab) || T(slotTab === 'car' ? 'The car you pick waits for you at Pier 4, and wears everything you have bought.' : slotTab === 'horn' ? 'Press one to hear it.' : 'It shows on your own car, whichever one that is.');
-  }
-  function pickItem(n) {
-    const G = SW.garage; if (!G) return; const id = slotTab + n, it = G.item(slotTab, n), own = G.owned(slotTab, n), snd = SW.audio && SW.audio.play;
-    if (it && it.seq && snd) SW.audio.play('horn', { seq: it.seq, preview: true, src: it });
-    if (own) { armedItem = ''; G.wear(slotTab, n); } else if (armedItem !== id && it && it.cost <= (SW.player ? SW.player.cash : 0)) armedItem = id;
-    else { armedItem = ''; if (G.buy(slotTab, n) === 'cash') { drawGarage(); S.garage.querySelector('.gar-note').textContent = T('Not enough cash. Car orders pay well.'); return; } }
-    drawGarage();
-  }
-  function closeSub() { if (!sub) return; if (subResume) { subResume = false; sub = null; SW.game.resume(); return; } const was = sub; sub = null; renderScreens(); const back = base && S[base] && S[base].querySelector('[data-act="' + was + '"]'); if (back) back.focus(); }
-  function renderScreens() {
-    if (sub === 'jobs') drawJobs(); else if (sub === 'garage') { armedItem = ''; drawGarage(); }
-    S.pause.querySelector('[data-act="giveup"]').hidden = !(SW.mission && SW.mission.active);
-    ['title', 'pause', 'caught', 'down', 'howto', 'settings', 'jobs', 'garage'].forEach((n) => { S[n].hidden = !(sub ? n === sub : n === base); });
-    cls(scrRoot, 'dim', !!(sub || (base && base !== 'title')));
-    cls(scrRoot, 'under-title', base === 'title');
-    if (base === 'title') drawLeft(); else if (base === 'caught' || base === 'down') drawLost(S[base]);
-    const cur = sub || base;
-    if (cur) { const p = S[cur].querySelector('.btn.primary'); if (p) p.focus({ preventScroll: true }); }
-  }
-  /* Caught or knocked out in the middle of a job: "Try again" comes first and starts it over at once. With no job going, only Continue. */
-  function drawLost(s) {
-    const ms = SW.mission, o = ms && ms.lost, d = o && ms.known(o), a = s.querySelector('[data-act=again]'), p = s.querySelector('.lost-note');
-    a.hidden = p.hidden = !d; s.querySelector('[data-act=respawn]').classList.toggle('primary', !d); a.classList.toggle('primary', !!d);
-    if (d) p.textContent = T(o.hot ? 'Your hot run of {t} is over. You can start it over right away.' : 'That is the end of {t}. You can start it over right away.', { t: T(d.title) });
-  }
-  /* The page was closed, or the game left, in the middle of a job: the title says so and offers it again. */
-  function drawLeft() {
-    const s = S.title, o = SW.save.left, d = SW.mission && o ? SW.mission.known(o) : null, p = s.querySelector('.left-note'), b = s.querySelector('[data-act=left]');
-    if (d && !b) s.querySelector('[data-act=play]').insertAdjacentHTML('afterend', btn('left', 'Try again')); else if (!d && b) b.remove();
-    p.hidden = !d; s.querySelector('.pitch').hidden = !!d; cls(s, 'has-left', !!d);
-    if (d) p.textContent = T(o.hot ? 'You left your hot run of {t} unfinished. You can start it over.' : 'You left {t} unfinished. You can start it over.', { t: T(d.title) });
-  }
-  function openResult(m, ok, detail) {
-    const card = S.result, title = (m && (m.title || m.id)) || T('Job');
-    card.querySelector('.kicker').textContent = ok ? (detail && detail.hot ? T('Done hot, full pay') : detail && detail.replay ? T(m && m.again != null ? 'Done again, less pay' : 'Done again, half pay') : T('Job done')) : T('Job failed');
-    card.querySelector('h2').textContent = T(String(title));
-    let d = '';
-    let t = '';
-    if (ok) {
-      const r = num(detail && detail.reward, num(m && m.reward, 0)), b = num(detail && detail.bonus, 0);        // reward already holds the bonus
-      d = !r ? T('Nicely done.') : b ? T('You earned {cash}, with a {bonus} bonus.', { cash: fmtCash(r), bonus: fmtCash(b) }) : T('You earned {cash}.', { cash: fmtCash(r) });
-      if (detail && detail.note) d += ' ' + detail.note;
-      if (detail && detail.time) t = detail.best ? T('Time {t}. Your best yet!', { t: fmtTime(detail.time) }) : T('Time {t}. Best {b}.', { t: fmtTime(detail.time), b: fmtTime(num(detail.bestTime, detail.time)) });
-    }
-    else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');
-    card.querySelector('.res-d').textContent = d; card.querySelector('.res-t').textContent = t; card.querySelector('.res-t').hidden = !t;
-    const rm = card.querySelector('.res-m'), prize = ok ? num(detail && detail.prize, 0) : 0; rm.textContent = ''; rm.hidden = !(ok && m && m.medals && detail && !detail.hot);
-    if (!rm.hidden) { if (detail.medal) medal(rm, detail.medal); if (prize) { el('span', 'med-n', rm, T('First gold here: +{c}', { c: fmtCash(prize) })); timers.gold = 0.9; } else nextMedal(rm, m); }
-    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = prize ? 6 : ok ? 4.5 : 4; restartAnim(card.firstChild);
-    if (ok && SW.Locker) SW.Locker.won(card.querySelector('.res-d'));                      // one small note, once ever: where the looks are
-  }
-  function closeResult() { resultOn = false; cls(hudRoot, 'result-on', false); if (S.result) S.result.hidden = true; timers.result = 0; const v = document.getElementById('view'); if (v && SW.state === 'play') v.focus({ preventScroll: true }); }
-
-  // keyboard: Esc closes the map or a sub-screen before main.js sees it; M toggles the map; arrows move menu focus
-  function onKey(e) {
-    if (SW.Locker && SW.Locker.isOpen()) return;                                            // the Locker has its own keys
-    if (resultOn && !e.repeat && clock - resultAt > 0.6) closeResult();                    // any fresh key press; the key still does its own job
-    if (e.code === 'Escape' && (mapOpen || sub)) { e.stopPropagation(); e.preventDefault(); if (mapOpen) setMap(false); else closeSub(); return; }
-    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey) { if (SW.state === 'play' || mapOpen) setMap(!mapOpen); return; }
-    const cur = sub || base;
-    if (cur && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) {
-      const list = Array.prototype.slice.call(S[cur].querySelectorAll('button,input')); if (!list.length) return;
-      const i = list.indexOf(document.activeElement), d = e.code === 'ArrowDown' ? 1 : -1;
-      list[(i + d + list.length) % list.length].focus(); e.preventDefault();
-    }
-  }
-
-  // =========================================================================================== touch controls
-  const tc = { stick: null, look: null, gas: 0, brk: 0, car: false, sx: 0, sz: 0, ox: 0, oy: 0, lx: 0, ly: 0 };
-  function buildTouch() {
-    tRoot = el('div', 'sw-tc', document.getElementById('touch'));
-    const zl = el('div', 'tz tz-l', tRoot), zr = el('div', 'tz tz-r', tRoot);
-    D.stick = el('div', 'stick', tRoot); D.stick.setAttribute('data-box', 'stick'); D.knob = el('div', 'knob', D.stick);
-    const mkb = (c, label, ic, down, up, parent) => {
-      const b = el('button', 'tb ' + c, parent); b.type = 'button'; b.setAttribute('data-no-ad-refresh', ''); b.setAttribute('data-box', 'btn-' + c); b.setAttribute('aria-label', T(label));
-      b.innerHTML = icon(ic) + '<span>' + T(label) + '</span>';
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (x) {} b.classList.add('down'); down(); });
-      const rel = (e) => { if (!b.classList.contains('down')) return; b.classList.remove('down'); up(); };
-      b.addEventListener('pointerup', rel); b.addEventListener('pointercancel', rel); b.addEventListener('lostpointercapture', rel);
-      b.addEventListener('contextmenu', (e) => e.preventDefault());
-      return b;
-    };
-    const I = SW.input, nop = () => {};
-    const foot = el('div', 'tset t-foot', tRoot), car = el('div', 'tset t-car', tRoot), sys = el('div', 'tset t-sys', tRoot);
-    mkb('b-run', 'Run', 'run', () => I.set('sprint', 1), () => I.set('sprint', 0), foot);
-    mkb('b-use', 'Drive', 'door', () => I.set('use', 1), () => I.set('use', 0), foot);
-    mkb('b-exit', 'Exit', 'exit', () => I.set('use', 1), () => I.set('use', 0), car);
-    mkb('b-hb', 'Handbrake', 'hand', () => I.set('brake', 1), () => I.set('brake', 0), car);
-    mkb('b-brake', 'Brake', 'brake', () => { tc.brk = 1; pedals(); }, () => { tc.brk = 0; pedals(); }, car);
-    mkb('b-gas', 'Gas', 'gas', () => { tc.gas = 1; pedals(); }, () => { tc.gas = 0; pedals(); }, car);
-    mkb('b-map', 'Map', 'map', () => setMap(!mapOpen), nop, sys);
-    mkb('b-pause', 'Pause', 'pause', () => SW.game.pause(), nop, sys);
-    mkb('b-horn', 'Horn', 'horn', () => I.set('horn', 1), () => I.set('horn', 0), sys);      // shown only in a car
-    D.tFoot = foot; D.tCar = car;
-
-    const R = 52;
-    zl.addEventListener('pointerdown', (e) => {
-      if (tc.stick !== null) return; tc.stick = e.pointerId; try { zl.setPointerCapture(e.pointerId); } catch (x) {}
-      const r = D.stick.getBoundingClientRect(); tc.ox = e.clientX; tc.oy = e.clientY;      // the stick is at rest here, so r is its home
-      sty(D.stick, 'transform', 'translate(' + Math.round(e.clientX - (r.left + r.width / 2)) + 'px,' + Math.round(e.clientY - (r.top + r.height / 2)) + 'px)');
-      D.stick.classList.add('live'); stickMove(0, 0);
+    RP.on('sub', function (text, dur) {
+      if (RP.settings.subtitles === false) return; for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }   // two guards saying the same line at once show it once
+      if (H.lineNow && !/^Radio/.test(text)) return;                               // (somebody of the story is talking: shouts can be heard, not read)
+      H.subs.push({ text: text, t: dur || 2.5 }); if (H.subs.length > (RP.touch ? 1 : 2)) H.subs.shift(); renderSubs();
     });
-    zl.addEventListener('pointermove', (e) => { if (e.pointerId === tc.stick) stickMove(e.clientX - tc.ox, e.clientY - tc.oy); });
-    const stickEnd = (e) => { if (e.pointerId !== tc.stick) return; tc.stick = null; sty(D.stick, 'transform', 'none'); D.stick.classList.remove('live'); stickMove(0, 0); };
-    zl.addEventListener('pointerup', stickEnd); zl.addEventListener('pointercancel', stickEnd);
-    function stickMove(dx, dy) {
-      const d = Math.hypot(dx, dy), k = d > R ? R / d : 1; dx *= k; dy *= k;
-      sty(D.knob, 'transform', 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px)');
-      let x = dx / R, z = -dy / R; const m = Math.hypot(x, z);
-      if (m < 0.14) { x = 0; z = 0; } else { const s = (m - 0.14) / 0.86 / m; x *= s; z *= s; }
-      tc.sx = x; tc.sz = z; I.set('moveX', x); if (!tc.car) I.set('moveZ', z);
-    }
-    zr.addEventListener('pointerdown', (e) => { if (tc.look !== null) return; tc.look = e.pointerId; tc.lx = e.clientX; tc.ly = e.clientY; try { zr.setPointerCapture(e.pointerId); } catch (x) {} });
-    zr.addEventListener('pointermove', (e) => { if (e.pointerId !== tc.look) return; I.addLook((e.clientX - tc.lx) * 1.4, (e.clientY - tc.ly) * 1.4); tc.lx = e.clientX; tc.ly = e.clientY; });
-    const lookEnd = (e) => { if (e.pointerId === tc.look) tc.look = null; };
-    zr.addEventListener('pointerup', lookEnd); zr.addEventListener('pointercancel', lookEnd);
-    tRoot.addEventListener('contextmenu', (e) => e.preventDefault());
+    RP.on('line', function (l) { H.lineNow = l; if (l) H.subs = []; renderSubs(); });
+    RP.on('choice', choice);
+    RP.on('toast', feed);
+    RP.on('callout', callout); H.el.count = document.getElementById('count');
+    RP.on('hurt', function (p, info) {
+      H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
+      if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
+    });
+    RP.on('shot', function () { H.lastAction = RP.G.time; });
+    RP.on('street', here); RP.on('district', here); RP.on('cash', cash); RP.on('nocash', function () { cash(0); feed('Not enough money'); });
+    RP.on('heat', function (l, was) { H.heatT = 3; if (l > (was || 0)) RP.Audio.ui('objective'); });
+    buildPatrol(); buildWheel();
+    if (RP.touch) H.buildTouch();
+    words(); document.addEventListener('backroom:lang', words);
+  };
+  // the HUD is data-noi18n (much of it is written every frame), so it says its own words again when the language changes
+  function words() {
+    var e = H.el, o = H.obj, p = RP.G.player;
+    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t(H.obj && H.obj.lead ? 'Next job' : 'New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], H.keyed(o.sub)); snug(); H._rects = null;
+    (H.cardWas || []).forEach(function (w, i) { txt(e.card.children[i], again(w)); });
+    renderSubs(); if (H.callWas) txt(e.callout, again(H.callWas)); Array.prototype.forEach.call(e.feed.children, function (d) { d.textContent = again(d._k) + (d._n > 1 ? '  x' + d._n : ''); });
+    if (H.interact) H.interact = again(H.interact); here(); H._pr = null; H._cl = null; H._spd = null; H._way = null; Object.keys(H.metre || {}).forEach(function (k) { H.metre[k].el.firstChild.textContent = again(k); });
+    if (p && RP.G.running) { txt(e.wName, t(RP.Player.def(p).name)); H.update(0, p); }
   }
-  function pedals() { if (tc.car) SW.input.set('moveZ', tc.gas - tc.brk); }
-  function touchRelease() {
-    if (!tRoot) return;
-    tc.gas = tc.brk = 0; tc.stick = tc.look = null; tc.sx = tc.sz = 0;
-    ['moveX', 'moveZ', 'sprint', 'brake', 'use', 'horn'].forEach((a) => SW.input.set(a, 0));
-    tRoot.querySelectorAll('.tb.down').forEach((b) => b.classList.remove('down'));
-    if (D.stick) { sty(D.stick, 'transform', 'none'); sty(D.knob, 'transform', 'none'); D.stick.classList.remove('live'); }
+  // the size of everything: drawn for a window 900 px high, larger on higher ones (js/main.js), times what Settings say
+  function scale() { var s = M.clamp(window.innerHeight / 900, 1, 1.6), k = +RP.settings.hudScale || 1; RP.uiScale = RP.touch ? 1 : Math.min(s * k, window.innerWidth / 1100 * 1.25); document.documentElement.style.setProperty('--ui', RP.uiScale.toFixed(3)); measure(); }
+  function prefs() { var S = RP.settings, b = document.body; b.setAttribute('data-hud', S.hud || 'full'); b.setAttribute('data-sub', S.subSize || 'm'); b.classList.toggle('bare', S.subBack === false); H._way = H._spd = null; if (H.el.objective) H._rects = null; }
+  // the canvases' own pixels, and the corners the goal's marker steps round
+  function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
+  function measure() { H._rects = null; snug(); H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
+  // a mission starts (or starts again): nothing of the last one stays on screen
+  H.reset = function () { H.countT = 0; if (H.el.count) H.el.count.classList.remove('on');
+    var e = H.el;
+    H.subs = []; renderSubs(); e.feed.textContent = ''; e.dmgDir.textContent = '';
+    H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null }; H.lineNow = null; renderSubs(); H.meter(null); H.hereT = 0; H.cashT = 0; H.heatT = 0; choice(null); cls(e.dip, 'on', false);
+    ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
+    cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
+    H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = -99; H.seen = 0; H.hpLag = null; H.span = null;
+    H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
+  };
+
+  // ------------------------------------------------------------------ words
+  // A hint can be written once for everyone, or as { keys, pad, touch } when what you press is part of it
+  H.say = function (s) { if (!s || typeof s === 'string') return s || ''; return (RP.In.lastDevice === 'touch' || RP.touch && RP.In.lastDevice !== 'pad' ? s.touch : RP.In.lastDevice === 'pad' ? s.pad : s.keys) || s.keys || ''; };
+  // the job's words in lines of about one length, and their plate no wider than the longest: once, when the words change or the window does
+  var range = document.createRange();
+  function snug() {
+    var e = H.el.objective, i, j, b, w, L, k; if (!e) return; for (i = 1; i < 3; i++) e.children[i].style.width = '';
+    for (i = 1; i < 3; i++) { b = e.children[i]; if (!b.offsetWidth || !b.firstChild) continue; range.selectNodeContents(b); L = range.getClientRects(); k = b.getBoundingClientRect().width / b.offsetWidth || 1; w = 0; for (j = 0; j < L.length; j++) w = Math.max(w, L[j].width); if (L.length > 1) b.style.width = Math.ceil(w / k + 0.5) + 'px'; }
+  }
+  // '{switch}' in the words under a job is the key or button that does it here, whatever the player has put it on
+  H.keyed = function (s) { var pad = RP.In.lastDevice === 'pad'; return again(s || '').replace(/\{(\w+)\}/g, function (m, a) { return pad && a === 'horn' ? RP.In.padName(10) : t(RP.In.label(a, pad)) || m; }); };
+  function setObjective(text, sub, lead) {
+    var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw); o.lead = !!lead; if (text) txt(e.children[0], t(lead ? 'Next job' : 'New objective'));
+    o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
+    if (text) { txt(e.children[1], again(text)); txt(e.children[2], H.keyed(sub)); }   // (nothing next: the last words fade away as they stand)
+    cls(e, 'done', false); if (text) cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); if (text) snug(); H._rects = null;
+  }
+  H.objective = function (text, sub) {
+    var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
+    if (text === (o.next ? o.next.text : o.text)) {   // the same job, a new count: show the line under it again for a moment
+      if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], H.keyed(sub)); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); snug(); }
+      return;
+    }
+    if (o.text && text && !o.lead) { o.next = { text: text, sub: raw }; o.swapT = 1; cls(e, 'done', true); cls(e, 'new', false); cls(e, 'calm', true); }   // tick the old one first
+    else setObjective(text, raw);
+  };
+  // between jobs: what the way on the small map leads to, once, a little after a job (or after coming back to the game)
+  function lead(dt) {
+    var o = H.obj, R = RP.Marks.route, m; if (RP.Run.cur) { H.leadT = 0; return; }
+    if (o.lead && o.text && (o.hintT <= 0 || !R || R.indexOf('job.'))) { o.text = o.sub = o.raw = ''; o.hintT = 0; cls(H.el.objective, 'on', false); return; }
+    if (!(H.leadT > 0) || (H.leadT -= dt) > 0) return; m = R && !R.indexOf('job.') && RP.Marks.all[R]; if (!m || o.text) return;
+    setObjective(m.name, 'Follow the orange way, or look around first: it will wait.', true);
+  }
+  // the keyboard put down for a gamepad (or back): a hint that names a button names the new one
+  function newDevice() {
+    H._dev = RP.In.lastDevice; var o = H.obj; if (!o.raw || typeof o.raw === 'string') return;
+    o.sub = H.say(o.raw); txt(H.el.objective.children[2], H.keyed(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false); snug();
+  }
+  var ended = ''; RP.on('mission', function (id, what) { ended = what === 'done' ? id : ''; if (what === 'done' || what === 'quit') H.leadT = 11; });
+  H.card = function (kicker, title, place, secs) {
+    var c = H.el.card; H.cardWas = [kicker || '', title || '', place || '']; H.cardWas.forEach(function (w, i) { txt(c.children[i], again(w)); });
+    c.children[3].innerHTML = ended ? RP.Menu.medals(ended) : ''; cls(c, 'done', !!ended); ended = '';   // (a job that is done shows its medals, at the wheel as well)
+    cls(c, 'on', true); H.cardT = secs || 5;
+  };
+  function renderSubs() {
+    H._rects = null;   // (the arrow over the goal keeps off the subtitles)
+    var l = H.lineNow, L = l && RP.settings.subtitles !== false ? [[l.name, l.text, l.via, l.who]] : H.subs.map(function (s) { var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : ''; return [who && again(who), again(who ? s.text.slice(i + 2) : s.text)]; });
+    H.el.subs.innerHTML = L.map(function (s) { return '<div' + (s[3] === 'mara' || s[3] === 'jonah' ? ' class="' + s[3] + '"' : '') + '>' + (s[0] ? '<b>' + (s[2] && s[2] !== 'tape' ? RP.Icons.svg(s[2] === 'radio' || s[2] === 'loud' ? 'horn' : 'phone') : '') + esc(s[0]) + '</b> ' : '') + '<span>' + esc(s[1]) + '</span></div>'; }).join('');
+  }
+  // ---- an answer to give: 1 to 4, the cross of a gamepad, or a tap. js/talk.js counts the time and takes the keys
+  var CROSS = ['left', 'up', 'right', 'down'];
+  function choice(c) {
+    var b = H.el.choice; H.ask = c; cls(b, 'on', !!c); if (!c) return; var pad = RP.In.lastDevice === 'pad';
+    b.innerHTML = '<i' + (c.time ? '' : ' hidden') + '><u></u></i>' + c.opts.map(function (t, i) { return '<button type="button" data-no-ad-refresh>' + (RP.touch && !pad ? '' : '<kbd class="' + (pad ? 'pad ' + CROSS[i] : '') + '">' + (pad ? RP.Icons.svg('go') : i + 1) + '</kbd>') + '<span>' + esc(t) + '</span></button>'; }).join('');
+    Array.prototype.forEach.call(b.querySelectorAll('button'), function (q, i) { q.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); RP.Talk.pick(i); }); });
+  }
+  // ---- how much of something there is, or how long is left: a ruler of 24 ticks under the objective
+  H.meter = function (name, v, warn) {
+    var L = H.metre || (H.metre = {}), m, k; if (name == null) { for (k in L) L[k].el.remove(); H.metre = {}; return; }
+    if (v == null) { if (L[name]) { L[name].el.remove(); delete L[name]; } return; }
+    m = L[name]; if (!m) { m = L[name] = { el: document.createElement('div') }; m.el.innerHTML = '<span></span><i><u></u></i>'; m.el.firstChild.textContent = again(name); H.el.meters.appendChild(m.el); }
+    css(m.el.lastChild.firstChild, 'width', (Math.round(M.clamp(v, 0, 1) * 24) / 24 * 100).toFixed(2) + '%'); cls(m.el, 'warn', warn);
+  };
+  H.fade = function (fn) {
+    var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dip = setTimeout(function () { try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
+  };
+  // ---- the start of a race, big and in the middle: RP.HUD.count(3), (2), (1), then (0) for Go!
+  H.count = function (n) {
+    var e = H.el.count; if (!e) return; n = Math.max(0, Math.round(n)); e.textContent = n ? String(n) : RP.t('Go!'); e.classList.toggle('go', !n); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); H.countT = n ? 1.05 : 0.9; RP.Audio.ui(n ? 'tick' : 'objective');
+  };
+  // ---- where you are, when it changes; money, when it changes
+  var hereWas = '';
+  function here() {
+    var S = RP.Gps, h = H.el.here, d = S.district ? t(S.district) : '', a = S.nice(S.street); if (!a && !d) return; txt(h.children[0], a || d); txt(h.children[1], a ? d : ''); if (a + d !== hereWas) { hereWas = a + d; H.hereT = 4.5; }
+  }
+  function money(n) { return (n < 0 ? '\u2212$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+  function cash(n) { var b = H.el.purse; txt(b.children[0], money(RP.Cash.n)); H.cashT = 5; H.cashN = (H.cashT0 > 0 ? H.cashN || 0 : 0) + n; H.cashT0 = 3.2; txt(b.children[1], H.cashN ? (H.cashN > 0 ? '+' : '') + money(H.cashN) : ''); cls(b.children[1], 'out', H.cashN < 0); }
+  function callout(text) { H.callWas = text; txt(H.el.callout, again(text)); cls(H.el.callout, 'on', true); H.callT = 1.8; }
+  function feed(text) {
+    if (RP.touch) { if (H.calls.indexOf(text) < 0 && H.calls.length < 4) H.calls.push(text); return; }   // a phone has one place for messages: they take turns there
+    var f = H.el.feed, last = f.lastChild, d;
+    if (last && last._k === text && !last._out) { last._n++; last.textContent = again(text) + '  x' + last._n; d = last; clearTimeout(d._a); clearTimeout(d._b); }
+    else { d = document.createElement('div'); d._k = text; d._n = 1; d.textContent = again(text); f.appendChild(d); while (f.children.length > 4) f.removeChild(f.firstChild); }
+    d._a = setTimeout(function () { d._out = true; d.className = 'out'; }, 2600); d._b = setTimeout(function () { d.remove(); }, 3000);
+  }
+  H.dmgArc = function (a) {
+    var d = document.createElement('div'); d.className = 'arc'; d.style.transform = 'rotate(' + (-a * DEG) + 'deg)';
+    H.el.dmgDir.appendChild(d); setTimeout(function () { d.remove(); }, 1200);
+  };
+  // the key or button for an action, as it is set now (js/input.js)
+  var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R', phone: 'T' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X', phone: '↑' };
+  function keyCap(a) { var pad = RP.In.lastDevice === 'pad', n = RP.In.label ? RP.In.label(a, pad) : pad ? PADS[a] : KEYS[a]; return '<kbd' + (pad ? ' class="pad"' : '') + '>' + esc(t(n || '')) + '</kbd>'; }
+  H.keyCap = keyCap;
+
+  // ------------------------------------------------------------------ the weapon wheel
+  function owned(p, cat) { return WP.byCat(cat).filter(function (id) { return p.inv[id]; }); }
+  function rounds(p, id) { var d = WP.DEFS[id], v = p.inv[id]; return !d || d.melee || !v ? '' : d.cat === 'throw' ? 'x' + v.reserve : v.mag + ' / ' + v.reserve; }
+  function polar(r, a) { return [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)]; }
+  function buildWheel() {
+    var w = H.el.wheel; H.wheelPick = {};   // the weapon remembered in each category
+    if (RP.touch) {
+      w.className = 'cards'; w.innerHTML = '<div class="wtop"><b>Weapons</b><button class="btn" id="wDrop" data-no-ad-refresh></button><button class="btn" id="wClose" data-no-ad-refresh>Close</button></div><div class="wgrid"></div>';
+      $('wClose').onclick = function () { H.closeWheel(false); };
+      $('wDrop').onclick = function () { var p = RP.G.player; H.closeWheel(false); if (p && p.cur !== 'fists') RP.Items.playerDrop(p, p.cur); };
+      return;
+    }
+    var svg = '', html = '', h = 21.6 / DEG;
+    WP.CATS.forEach(function (c, i) {
+      var a = (i * 45 - 90) / DEG, p0 = polar(97, a - h), p1 = polar(97, a + h), p2 = polar(47, a + h * 0.97), p3 = polar(47, a - h * 0.97), m = polar(37.5, a);
+      svg += '<path data-cat="' + c + '" d="M' + p0 + ' A97 97 0 0 1 ' + p1 + ' L' + p2 + ' A47 47 0 0 0 ' + p3 + ' Z"/>';
+      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + m[0] * 0.943) + '%;top:' + (50 + m[1] * 0.943) + '%"><img alt=""><span></span><u></u></div>';
+    });
+    w.innerHTML = '<div class="wring"><svg viewBox="-106 -106 212 212"><circle r="46.2" class="hub"/>' + svg + '<circle class="tk" r="101" pathLength="100" stroke-dasharray=".18 .82" stroke-dashoffset=".09"/><g class="ix"><path d="M0 -99l-3.4 -6.500h6.800z"/></g></svg>' + html + '<div class="wmid"></div></div>';
+    H.wPaths = w.querySelectorAll('path'); H.wSlots = w.querySelectorAll('.ws'); H.wMid = w.querySelector('.wmid'); H.wIx = w.querySelector('.ix');
+    H.wPaths.forEach(function (b) {   // a mouse that isn't captured can point and click
+      b.addEventListener('mouseenter', function () { if (!RP.In.locked) H.wheelSel = b.getAttribute('data-cat'); });
+      b.addEventListener('click', function () { H.wheelSel = b.getAttribute('data-cat'); H.closeWheel(true); });
+    });
+  }
+  H.openWheel = function (p) {
+    if (H.wheelOn || !p.alive) return;
+    H.wheelOn = true; p.wheelOpen = true; H.wheelVec = { x: 0, y: 0 }; H.wheelT = performance.now(); H.wheelCat = null;
+    var cat = WP.DEFS[p.cur].cat; H.wheelSel = cat; H.wheelPick[cat] = p.cur; H.wheelPick.throw = p.throwId;
+    H.el.wheel.classList.add('on'); RP.G.scale = 0.25; RP.Audio.ui('tick');
+    if (RP.touch) cards(p); else H.renderWheel(p);
+  };
+  H.closeWheel = function (apply) {
+    if (!H.wheelOn) return;
+    var p = RP.G.player;
+    H.wheelOn = false; if (p) p.wheelOpen = false; H.el.wheel.classList.remove('on'); RP.G.scale = 1;
+    if (apply && p && H.wheelSel) take(p, H.wheelPick[H.wheelSel] || owned(p, H.wheelSel)[0]);
+  };
+  function take(p, id) {
+    if (!id || !p.inv[id]) return;
+    if (WP.DEFS[id].cat === 'throw') { p.throwId = id; feed(t('{w} ready', { w: t(WP.DEFS[id].name) })); } else RP.Player.equip(p, id);
+  }
+  // phones: everything you carry, one tap each
+  function cards(p) {
+    var g = H.el.wheel.querySelector('.wgrid'), html = '';
+    WP.CATS.forEach(function (c) {
+      owned(p, c).forEach(function (id) {
+        var on = id === p.cur || id === p.throwId, n = rounds(p, id);
+        html += '<button class="wcard' + (on ? ' sel' : '') + (WP.DEFS[id].cat === 'throw' && !p.inv[id].reserve ? ' empty' : '') + '" data-id="' + id + '" data-no-ad-refresh><img alt="" src="' + H.gunIcon(id, p.inv[id].mods) + '"><b>' + esc(t(WP.DEFS[id].name)) + '</b><span>' + n + '</span></button>';
+      });
+    });
+    g.innerHTML = html;
+    g.querySelectorAll('.wcard').forEach(function (b) { b.onclick = function () { var q = RP.G.player; H.closeWheel(false); if (q) take(q, b.getAttribute('data-id')); }; });
+    var dr = $('wDrop'); dr.hidden = p.cur === 'fists'; dr.textContent = t('Drop the {w}', { w: t(WP.DEFS[p.cur].name) });
+  }
+  H.stepWheel = function (p) {
+    var I = RP.In;
+    // (taken, not just read: a press stays on the list until the next simulation step, several frames away in slow motion)
+    if (I.take('wheel')) { if (H.wheelOn && RP.touch) H.closeWheel(false); else H.openWheel(p); }
+    if (!H.wheelOn) return;
+    if (!p.alive) { H.closeWheel(false); return; }
+    if (RP.touch) return;
+    // let go at once without pointing anywhere: the weapon you had before
+    if (I.released('wheel')) { if (performance.now() - H.wheelT < 220 && H.wheelSel === WP.DEFS[p.cur].cat && p.inv[p.prevW]) { H.closeWheel(false); take(p, p.prevW); } else H.closeWheel(true); return; }
+    // pick by pointer or stick direction
+    var v = H.wheelVec;
+    v.x += I.look.x * 18; v.y += I.look.y * 18;
+    if (Math.abs(I.move.x) + Math.abs(I.move.y) > 0.5 && I.pad) { v.x = I.move.x; v.y = -I.move.y; }
+    var L = Math.hypot(v.x, v.y);
+    if (L > 1) { v.x /= L; v.y /= L; }
+    if (L > 0.5) {
+      var a = (Math.atan2(v.y, v.x) * DEG + 90 + 360 + 22.5) % 360, sel = WP.CATS[Math.floor(a / 45) % 8];
+      if (sel !== H.wheelSel) { H.wheelSel = sel; RP.Audio.ui('tick'); }
+    }
+    // scroll goes through the weapons of the slice
+    if (I.wheel) {
+      var list = owned(p, H.wheelSel);
+      if (list.length > 1) { var i = list.indexOf(H.wheelPick[H.wheelSel]); H.wheelPick[H.wheelSel] = list[(i + (I.wheel > 0 ? 1 : -1) + list.length) % list.length]; RP.Audio.ui('tick'); }
+    }
+    H.renderWheel(p);
+  };
+  H.renderWheel = function (p) {
+    for (var i = 0; i < H.wSlots.length; i++) {
+      var s = H.wSlots[i], cat = s.getAttribute('data-cat'), list = owned(p, cat), sel = cat === H.wheelSel;
+      if (!H.wheelPick[cat] || list.indexOf(H.wheelPick[cat]) < 0) H.wheelPick[cat] = list[0];
+      var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods, true) : '';
+      if (s._src !== src) { s._src = src; s.firstChild.style.visibility = src ? '' : 'hidden'; if (src) s.firstChild.src = src; }
+      txt(s.children[1], id ? rounds(p, id) : t(WP.CAT_NAMES[cat])); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
+      cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id); if (sel) css(H.wIx, 'transform', 'rotate(' + i * 45 + 'deg)');
+    }
+    var pick = H.wheelPick[H.wheelSel], d = pick && (p.inv[pick].mods ? WP.eff(pick, p.inv[pick].mods) : WP.DEFS[pick]), html;
+    if (!d) html = '<small>' + esc(t(WP.CAT_NAMES[H.wheelSel])) + '</small><b>' + t('None') + '</b>';
+    else {
+      var bars = d.melee ? [['Damage', d.dmg / 50], ['Reach', d.reach / 1.8], ['Speed', d.speed / 1.3]] : d.cat === 'throw' ? [['Damage', d.dmg / 160], ['Radius', d.radius / 7]] :
+        [['Damage', Math.min(1, d.dmg * (d.pellets || 1) / 120)], ['Fire rate', Math.min(1, d.rpm / 850)], ['Accuracy', 1 - Math.min(1, d.spread[1] / 5)], ['Range', Math.min(1, (d.range[1] || 120) / 250)]];
+      html = '<small>' + esc(t(WP.CAT_NAMES[d.cat])) + '</small><b>' + esc(t(d.name)) + '</b>' + bars.map(function (b) { return '<div class="bar"><span>' + t(b[0]) + '</span><i><u style="width:' + Math.round(M.clamp(b[1], 0.05, 1) * 100) + '%"></u></i></div>'; }).join('') + (owned(p, H.wheelSel).length > 1 ? '<em>' + t('Scroll for the next') + '</em>' : '');
+    }
+    if (H.wMid._h !== html) { H.wMid._h = html; H.wMid.innerHTML = html; }
+  };
+
+  // ------------------------------------------------------------------ phone buttons
+  // could you change over to the other of the two right now? (RP.Switch says no by itself; this is only for what is offered)
+  H.maySwap = function () { var S = RP.Switch, p = RP.G.player, w; if (!S || !S.ask || !p || !p.alive || S.busy || RP.Alert.level > 0) return false; w = p.who === 'mara' ? 'jonah' : 'mara'; return !RP.Run.cur || !!(S.may && (S.mate && S.mate.who === w || RP.Talk.as && RP.Talk.as[w])); };
+  H.buildTouch = function () {
+    document.querySelectorAll('#touch [data-ic]').forEach(function (b) { b.innerHTML = H.icon(b.getAttribute('data-ic')) + (b.getAttribute('data-word') ? '<i>' + b.getAttribute('data-word') + '</i>' : ''); });
+    var e = H.el, w = $('tWheel'); w.appendChild(e.wIcon); w.appendChild(e.wAmmo); w.appendChild(e.wLoad); $('tThrow').appendChild(e.wThrowN);
+    $('tl').appendChild(e.by);
+    // a tap on the objective brings its hint back (the touch layer lies over it, so the tap is looked for there)
+    $('touch').addEventListener('touchstart', function (ev) {
+      var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
+      if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
+    }, { passive: true });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel', 'tSwitch', 'tHorn'].forEach(function (id) { H.tb[id] = $(id); });
+  };
+  // the one contextual button: what it would do is written on it
+  function useButton(act, text) {
+    var b = H.el.tUse, on = !!text; if (!b) return;
+    if (on) { txt(b, text); if (b._act !== act) { b._act = act; b.setAttribute('data-act', act); } }
+    if (H._use !== on) { H._use = on; b.classList.toggle('show', on); document.body.classList.toggle('use', on); }
   }
 
-  // =========================================================================================== maps
-  const M = 64;                                    // m of sea drawn round the world
-  let city = null;                                 // { img, ppm, size }
-  const MC = {};                                   // map colours
-  function mapColours() {
-    MC.sea = mix('seaDeep', 'ink', 0.25); MC.seaLine = mix('sea', 'paper', 0.25); MC.walk = mix('ink', 'walk', 0.42); MC.road = mix('ink', 'paper', 0.7);
-    MC.park = mix('ink', 'grass', 0.5); MC.tree = mix('ink', 'grass', 0.85); MC.sand = mix('ink', 'sand', 0.6);
-    const tint = { docks: 'steel', downtown: 'wallE', oldtown: 'wallD', heights: 'sand', park: 'grass' };
-    MC.lot = {}; MC.bld = {};
-    for (const k in tint) { MC.lot[k] = mix('ink', tint[k], 0.26); MC.bld[k] = mix('ink', tint[k], 0.6); }
-    MC.accent = PAL.accent; MC.danger = PAL.danger; MC.paper = PAL.paper; MC.ink = PAL.ink; MC.teal = PAL.sea;
-    MC.zone = rgba('danger', 0.12); MC.zoneLine = rgba('danger', 0.85); MC.shade = rgba('ink', 0.55);
-  }
-  function buildCityImage() {
-    const C = SW.city; if (!C) return;
-    const W = C.W, CH = C.CH, N = C.N, RD = SW.TUNING.world.road, wk = SW.TUNING.world.walk;
-    const ppm = SW.touch ? 1.6 : 2, size = Math.ceil((W + 2 * M) * ppm);
-    const cv = document.createElement('canvas'); cv.width = cv.height = size; const g = cv.getContext('2d');
-    g.fillStyle = MC.sea; g.fillRect(0, 0, size, size);
-    // world (x, z) -> pixels ((W + M - x) ppm, (W + M - z) ppm): +z (north) up and the view not mirrored
-    g.setTransform(-ppm, 0, 0, -ppm, (W + M) * ppm, (W + M) * ppm);
-    g.fillStyle = MC.sand; g.fillRect(-3, -3, W + 6, W + 6);
-    g.fillStyle = MC.walk; g.fillRect(0, 0, W, W);
-    g.fillStyle = MC.road;
-    for (let i = 0; i <= N; i++) { g.fillRect(i * CH + wk, 0, RD - 2 * wk, W); g.fillRect(0, i * CH + wk, W, RD - 2 * wk); }
-    for (let k = 0; k < C.chunks.length; k++) {
-      const ch = C.chunks[k]; if (!ch.hasLot) continue;
-      const lx = ch.x + RD, lz = ch.z + RD, L = CH - RD;
-      g.fillStyle = ch.district === 'park' ? MC.park : MC.lot[ch.district] || MC.lot.heights; g.fillRect(lx, lz, L, L);
-      g.fillStyle = MC.bld[ch.district] || MC.bld.heights;
-      for (let b = 0; b < ch.buildings.length; b++) { const B = ch.buildings[b]; g.fillRect(B.x0, B.z0, B.x1 - B.x0, B.z1 - B.z0); }
-      g.fillStyle = MC.tree;
-      for (let p = 0; p < ch.props.length; p++) { const P = ch.props[p]; if (P.type === 'tree') g.fillRect(P.x - 1.6, P.z - 1.6, 3.2, 3.2); }
+  // ------------------------------------------------------------------ every frame
+  var _mz = new T.Vector3(), _md = new T.Vector3(), _om = new T.Vector3();
+  H.update = function (dt, p) {
+    var e = H.el, d = RP.Player.def(p), inv = p.inv[p.cur], A = RP.Alert, i;
+    // ---- the red edge: what is left of the last hit's pulse, or the standing warning under 40 health
+    H.hurtK = Math.max(0, (H.hurtK || 0) - dt * 1.6);
+    var low = p.alive ? M.clamp((40 - p.hp) / 40, 0, 1) * (0.62 + 0.14 * Math.sin(RP.G.time * 4.2)) : 0.8;
+    // with the HDR frame path the edge is drawn in its final pass (darker, redder and drained of colour near death,
+    // after Midnight Ops); on Low it is this page's red ring
+    if (RP.R.post) { RP.R.hurt = H.hurtK; RP.R.low = low; } else css(e.hurt, 'opacity', Math.max(H.hurtK, low).toFixed(2));
+    // ---- crosshair: shown when aiming or firing; the gap is the real cone of fire
+    var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
+    var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
+    var gap = Math.max(3, (Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3) / (RP.uiScale || 1));   // CSS px inside the scaled HUD
+    css(e.cross, '--gap', gap.toFixed(1) + 'px');
+    cls(e.cross, 'on', showX); cls(e.cross, 'enemy', H.overEnemy); cls(e.cross, 'lock', RP.Cam.lock); cls(e.cross, 'blocked', H.blocked && showX);
+    if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
+    // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
+    var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
+    if (key !== H._wKey) { var had = H._wKey; H._wKey = key; H._wIcon = null; txt(e.wName, t(d.name)); if (had) { H.nameT = 2.5; H.lastAction = RP.G.time; } }   // (not for the one you start with)
+    if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
+    cls(e.wAmmo, 'none', d.melee);
+    if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
+    var rl = p.reload && !d.melee ? (p.reload.type === 'shell' ? (inv.mag + p.reload.t / (p.reload.per || 0.5)) / d.mag : p.reload.t / p.reload.dur) : 0;
+    css(e.wLoad, 'transform', 'scaleX(' + M.clamp(rl, 0, 1).toFixed(3) + ')');
+    var tw = p.inv[p.throwId], tn = tw ? tw.reserve : 0;
+    // (a picture may be a moment away: asked for again until it is there. Reading one back at once would wait for everything the card still has to do)
+    if (H._wIcon === null) { var ps = H.gunIcon(p.cur, inv.mods, true); if (ps) { H._wIcon = 1; e.wIcon.src = ps; } }
+    if (H._tw !== p.throwId) { var ts = H.gunIcon(p.throwId, null, true); if (ts) { H._tw = p.throwId; e.wThrowI.src = ts; } }
+    txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
+    var active = RP.G.time - H.lastAction < (p.cur === 'fists' ? 0 : 3.5) || p.aiming || H.nameT > 0 || p.reload || (A.level > 0 && !p.vehicle && p.cur !== 'fists');   // only while it matters
+    H.seen = M.approach(H.seen, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.seen.toFixed(2)); if (RP.touch) css(H.tb.tWheel, 'opacity', (0.5 + 0.5 * H.seen).toFixed(2));
+    // ---- map and ring; faint while aiming, when your back is over that corner
+    if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
+    drawMap(p, dt); beside(p, dt); patrol(dt); cls(e.stealthTag, 'on', p.stealth);
+    if (H._drv !== !!p.vehicle) { H._drv = !!p.vehicle; document.body.classList.toggle('driving', H._drv); }
+    speed(p.vehicle);
+    if (RP.touch) cruise(p, dt);
+    if (H.ask && H.ask.time) css(e.choice.firstChild.firstChild, 'width', (M.clamp(H.ask.left / H.ask.time, 0, 1) * 100).toFixed(1) + '%');
+    // ---- prompts
+    if (RP.touch) {
+      if (p.locked) useButton('', ''); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');   // (while a scene holds you it would do nothing)
+      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
+    } else {
+      var pr = '';
+      if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
+      else if (H.interact) { var hold = RP.Use.best && RP.Use.best.hold; pr = (hold ? '<i class="hold">' + keyCap('interact') + '</i>' : keyCap('interact')) + esc(H.interact); if (hold) css(e.prompt, '--h', M.clamp((RP.Use.held || 0) / hold, 0, 1).toFixed(3)); }
+      else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
+      else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
+      if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
+      cls(e.prompt, 'on', !!pr);
     }
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    city = { img: cv, ppm: ppm, size: size, W: W };
-    // district label groups: flood-fill neighbouring lots of the same district
-    const seen = {}, groups = [];
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      if (seen[i + ',' + j]) continue; const id = C.district(i, j), q = [[i, j]], g2 = { id: id, n: 0, x: 0, z: 0 }; seen[i + ',' + j] = 1;
-      while (q.length) { const c = q.pop(); g2.n++; g2.x += c[0] * CH + RD + (CH - RD) / 2; g2.z += c[1] * CH + RD + (CH - RD) / 2;
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((d) => { const a = c[0] + d[0], b = c[1] + d[1]; if (a >= 0 && b >= 0 && a < N && b < N && !seen[a + ',' + b] && C.district(a, b) === id) { seen[a + ',' + b] = 1; q.push([a, b]); } }); }
-      g2.x /= g2.n; g2.z /= g2.n; groups.push(g2);
-    }
-    const best = {}; groups.forEach((g2) => { if (!best[g2.id] || g2.n > best[g2.id].n) best[g2.id] = g2; });
-    city.labels = groups.filter((g2) => g2 === best[g2.id] || g2.n >= 3).sort((a, b) => a.n - b.n).map((g2) => ({ x: g2.x, z: g2.z, name: T((SW.DISTRICTS[g2.id] || {}).name || g2.id) }));
-  }
-
-  function missionMarks() {
-    const out = [], ms = SW.mission, list = (ms && typeof ms.available === 'function' && ms.available()) || (ms && ms.list) || (SW.missions && SW.missions.list);
-    if (!list || (ms && ms.active)) return out;
-    const arr = Array.isArray(list) ? list : Object.keys(list).map((k) => list[k]);
-    for (let i = 0; i < arr.length; i++) {
-      const m = arr[i]; if (!m) continue;
-      let x = num(m.x, NaN), z = num(m.z, NaN);
-      if (isNaN(x) && m.pos) { x = m.pos.x; z = m.pos.z; }
-      if (isNaN(x) && hasXZ(m.start)) { x = m.start.x; z = m.start.z; }
-      if (isNaN(x) && m.start && SW.city.places[m.start]) { x = SW.city.places[m.start].x; z = SW.city.places[m.start].z; }
-      if (!isNaN(x)) out.push({ x: x, z: z, done: !!(SW.save.missions[m.id] && SW.save.missions[m.id].done) });
-    }
-    return out;
-  }
-  const unitPos = (u) => (u && (u.pos || (u.veh && u.veh.pos) || (u.vehicle && u.vehicle.pos) || u));
-  const unitSees = (u) => !!(u && (u.sees || u.seesPlayer || u.canSee || u.seeing || u.spotted));
-
-  const hasXZ = (o) => !!o && typeof o.x === 'number' && typeof o.z === 'number' && isFinite(o.x) && isFinite(o.z);      // an objective with no place has x = null, and isFinite(null) is true
-
-  // shapes, drawn in pixel space
-  function diamond(g, x, y, r, fill, stroke, lw) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } }
-  function arrow(g, x, y, a, r, fill, stroke, lw) {
-    g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, -r); g.lineTo(r * 0.78, r * 0.85); g.lineTo(0, r * 0.4); g.lineTo(-r * 0.78, r * 0.85); g.closePath();
-    g.fillStyle = fill; g.fill(); if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.lineJoin = 'miter'; g.stroke(); } g.restore();
-  }
-  function carMark(g, x, y, a, dp) {                // a patrol car: a small block, nose marked, never an arrow like the player's
-    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = MC.danger; g.fillRect(-4.5 * dp, -7 * dp, 9 * dp, 14 * dp);
-    g.lineWidth = 1.5 * dp; g.strokeStyle = MC.paper; g.strokeRect(-4.5 * dp, -7 * dp, 9 * dp, 14 * dp); g.fillStyle = MC.paper; g.fillRect(-4.5 * dp, -7 * dp, 9 * dp, 3 * dp); g.restore();
-  }
-  function square(g, x, y, r, fill, stroke, lw) { g.fillStyle = fill; g.fillRect(x - r, y - r, 2 * r, 2 * r); if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.strokeRect(x - r, y - r, 2 * r, 2 * r); } }
-
-  const mini = { size: 0, dpr: 1, last: -1, R: 95 };
-  function measureMini() {
-    const w = D.mini.clientWidth; if (!w) return;
-    mini.dpr = Math.min(2, window.devicePixelRatio || 1); mini.size = Math.round(w * mini.dpr);
-    if (D.miniC.width !== mini.size) { D.miniC.width = D.miniC.height = mini.size; }
-  }
-  function playerView() {
-    const P = SW.player; let x = SW.city.start.x, z = SW.city.start.z, yaw = SW.city.start.yaw, cam = yaw;
-    if (P && P.pos) { x = num(P.pos.x, x); z = num(P.pos.z, z); yaw = num(P.yaw, yaw); cam = num(P.camYaw, yaw); }
-    if (P && P.mode === 'car' && P.vehicle) yaw = num(P.vehicle.yaw, yaw);
-    return { x: x, z: z, yaw: yaw, cam: cam };
-  }
-  const PV = { x: 0, z: 0, yaw: 0, cam: 0 };
-  function drawMini(dt) {
-    if (!city || !mini.size) return;
-    const g = D.miniCtx, Sz = mini.size, dp = mini.dpr, v = playerView(), P = SW.player;
-    PV.x = v.x; PV.z = v.z; PV.yaw = v.yaw; PV.cam = v.cam;
-    const spd = P && P.mode === 'car' && P.vehicle ? Math.abs(num(P.vehicle.speed, 0)) : 0;
-    mini.R = SW.damp(mini.R, 85 + Math.min(110, spd * 3.2), 3, dt);
-    const k = (Sz / 2) / mini.R, cx = Sz / 2, cy = Sz * 0.58, rot = v.cam, cs = Math.cos(rot), sn = Math.sin(rot);
-    // world -> screen: rel = (px - x, pz - z) rotated by rot, scaled by k
-    const sx = (x, z) => cx + ((v.x - x) * cs - (v.z - z) * sn) * k, sy = (x, z) => cy + ((v.x - x) * sn + (v.z - z) * cs) * k;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = MC.sea; g.fillRect(0, 0, Sz, Sz);
-    g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(k, k);
-    const E = mini.R * 1.9, pp = city.ppm, up = (city.W + M - v.x) * pp, vp = (city.W + M - v.z) * pp;
-    const u0 = Math.max(0, up - E * pp), v0 = Math.max(0, vp - E * pp), u1 = Math.min(city.size, up + E * pp), v1 = Math.min(city.size, vp + E * pp);
-    if (u1 > u0 && v1 > v0) g.drawImage(city.img, u0, v0, u1 - u0, v1 - v0, (u0 - up) / pp, (v0 - vp) / pp, (u1 - u0) / pp, (v1 - v0) / pp);
-    g.restore();
-    const Hh = SW.heat, lvl = Hh ? num(Hh.level, 0) : 0;
-    if (lvl > 0 && Hh.zone && num(Hh.zone.r, 0) > 0) {
-      g.beginPath(); g.arc(sx(Hh.zone.x, Hh.zone.z), sy(Hh.zone.x, Hh.zone.z), Hh.zone.r * k, 0, TAU); g.fillStyle = MC.zone; g.fill();
-      g.lineWidth = 2 * dp; g.setLineDash([6 * dp, 4 * dp]); g.strokeStyle = MC.zoneLine; g.stroke(); g.setLineDash([]);
-    }
-    const pl = SW.city.places; for (const n in pl) square(g, sx(pl[n].x, pl[n].z), sy(pl[n].x, pl[n].z), 3.5 * dp, MC.paper, MC.ink, 1.5 * dp);
-    const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x, by.z), sy(by.x, by.z), 5 * dp, MC.teal, MC.paper, 2 * dp);
-    if (SW.finds) SW.finds.marks(g, sx, sy, dp);
-    const mm = missionMarks(); for (let i = 0; i < mm.length; i++) diamond(g, sx(mm[i].x, mm[i].z), sy(mm[i].x, mm[i].z), 7 * dp, mm[i].done ? null : MC.accent, mm[i].done ? MC.accent : MC.ink, 2 * dp);
-    if (lvl > 0 && Hh.units && Hh.units.length) {
-      const all = Hh.state === 'pursuit';
-      for (let i = 0; i < Hh.units.length; i++) {
-        const u = Hh.units[i], p = unitPos(u); if (!p || !(all || unitSees(u))) continue;
-        const ux = sx(p.x, p.z), uy = sy(p.x, p.z); if (ux < -10 || uy < -10 || ux > Sz + 10 || uy > Sz + 10) continue;
-        const uy2 = num(u.yaw, u.veh ? num(u.veh.yaw, NaN) : NaN);
-        carMark(g, ux, uy, isNaN(uy2) ? 0 : rot - uy2, dp);
+    // ---- objective, card, callout, subtitles
+    var o = H.obj;
+    if (H._dev !== RP.In.lastDevice) newDevice();
+    if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
+    else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5 && !o.lead) cls(e.objective, 'new', false); if (o.hintT <= 0 && !o.lead) cls(e.objective, 'calm', true); }
+    lead(dt);
+    if (H.countT > 0 && (H.countT -= dt) <= 0) cls(e.count, 'on', false);
+    if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
+    if (H.callT > 0) H.callT -= dt;
+    if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
+    var ch = false;
+    for (i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
+    if (ch) renderSubs();
+    alertRow(A, dt); marker(p, dt); awareness(p, A); grenades(p);
+    // ---- what is under the crosshair (for the red one)
+    H._xt = (H._xt || 0) + dt;
+    if (showX && H._xt > 0.1) {
+      H._xt = 0; var r = RP.Cam.aimRay(), hit = RP.Combat.hitEnts(r.o, r.dir, 150, p);
+      H.overEnemy = !!(hit && hit.ent.team === 'guard' && hit.ent.alive && RP.W.los(r.o.x, r.o.y, r.o.z, hit.point.x, hit.point.y, hit.point.z));
+      // the gun can't see what the camera sees (a wall edge or the step in front of the muzzle): grey it out with an x,
+      // since the shot would hit that instead (bullets go from the muzzle to the point under the crosshair)
+      H.blocked = false;
+      if (p.model && p.model.userData.muzzle && !d.proj) {
+        var ap = RP.Cam.aimPoint(r, 300), mz = p.model.userData.muzzle.getWorldPosition(_mz), L = ap.distanceTo(mz);
+        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, { noWater: true, skip: RP.W.SHOT.skip }); H.blocked = !!(wh && wh.t < 40); }
       }
     }
-    const ob = SW.mission && SW.mission.objective;
-    let off = false;
-    if (hasXZ(ob)) {
-      const ox = sx(ob.x, ob.z), oy = sy(ob.x, ob.z), m = 14 * dp;
-      if (ox < m || oy < m || ox > Sz - m || oy > Sz - m) {
-        off = true; const dx = ox - cx, dy = oy - cy, t = Math.min((dx > 0 ? Sz - m - cx : cx - m) / Math.abs(dx || 1e-6), (dy > 0 ? Sz - m - cy : cy - m) / Math.abs(dy || 1e-6));
-        arrow(g, cx + dx * t, cy + dy * t, Math.atan2(dx, -dy), 10 * dp, MC.accent, MC.ink, 2 * dp);
-      } else {
-        if (ob.r) { g.beginPath(); g.arc(ox, oy, Math.max(6 * dp, ob.r * k), 0, TAU); g.lineWidth = 2 * dp; g.strokeStyle = MC.accent; g.stroke(); }
-        diamond(g, ox, oy, 8 * dp, MC.accent, MC.ink, 2 * dp);
-      }
-    }
-    show(D.miniDist, off);
-    // north tick on the rim
-    const nx = Math.sin(rot), ny = -Math.cos(rot), tn = Math.min((Sz / 2 - 11 * dp) / Math.abs(nx || 1e-6), (Sz / 2 - 11 * dp) / Math.abs(ny || 1e-6));
-    const Nx = Sz / 2 + nx * tn, Ny = Sz / 2 + ny * tn;
-    g.fillStyle = MC.shade; g.fillRect(Nx - 9 * dp, Ny - 9 * dp, 18 * dp, 18 * dp);
-    g.fillStyle = MC.paper; g.font = (13 * dp) + "px 'Archivo Black','Arial Black',Impact,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', Nx, Ny + dp);
-    arrow(g, cx, cy, rot - v.yaw, 9 * dp, MC.accent, MC.ink, 2 * dp);
+  };
+  function alertRow(A, dt) {
+    var a = H.el.alert, l = A.level, hunt = l > 0 && A.coolT > 0.8;
+    if (H._al > 0 && l === 0) H.lostT = 3; H._al = l; if (H.lostT > 0) H.lostT -= dt;
+    cls(a, 'on', l > 0 || H.lostT > 0); cls(a, 'hunt', hunt); cls(a, 'lost', l === 0);
+    txt(a.children[0], t(l === 0 ? 'You lost them' : hunt ? 'Guards searching' : 'Guards on you'));
+    var pips = a.children[1].children; for (var i = 0; i < 5; i++) cls(pips[i], 'on', i < l);
+    css(a.children[2].firstChild, 'transform', 'scaleX(' + (hunt ? M.clamp(1 - A.coolT / (TU.alertCool[l] || 20), 0, 1) : l > 0 ? 1 : 0).toFixed(3) + ')');
   }
-
-  function setMap(on) {
-    if (!built || on === mapOpen) return;
-    if (on && SW.state !== 'play') return;
-    mapOpen = on; S.map.hidden = !on; cls(hudRoot, 'map-open', on);
-    if (on) { big.size = 0; drawBig(); }
+  // City Patrol: an arc of five blocks and the number, steady while an officer sees you, breathing while they look; and what they know
+  function buildPatrol() { var g = H.el.patrol.querySelector('g'), h = ''; for (var i = 0; i < 5; i++) { var a = Math.PI + (i + 0.07) * Math.PI / 5, b = Math.PI + (i + 0.93) * Math.PI / 5, f = function (r, q) { return (42 + r * Math.cos(q)).toFixed(1) + ' ' + (43 + r * Math.sin(q)).toFixed(1); }; h += '<path d="M' + f(39, a) + 'A39 39 0 0 1 ' + f(39, b) + 'L' + f(28, b) + 'A28 28 0 0 0 ' + f(28, a) + 'Z"/>'; } g.innerHTML = h; }
+  var CLUE = { car: 'Your car', clothes: 'Your clothes', face: 'Your face', gun: 'A gun', plate: 'Your plate', mask: 'A mask' };
+  function patrol(dt) {
+    var q = RP.Police, l = q && q.level || 0, b = H.el.patrol, i, C = q && q.clues || []; if (H.heatT > 0) H.heatT -= dt; cls(b, 'on', l > 0 || H.heatT > 0 || C.length > 0); if (!l && !C.length && !(H.heatT > 0)) return;
+    var P = b.querySelectorAll('path'); if (H._heat !== l) { H._heat = l; for (i = 0; i < 5; i++) P[i].classList.toggle('on', i < l); txt(b.children[2], l); } cls(b, 'look', l > 0 && !q.seen); txt(b.children[3], t(!l ? C.length ? 'They remember' : 'You got away' : q.seen ? 'City Patrol sees you' : 'City Patrol is looking'));
+    var key = C.map(function (c) { return c.kind + c.color + c.sure; }).join(); if (key !== H._cl) { H._cl = key; H.el.clues.innerHTML = C.map(function (c) { return '<span class="' + (c.sure === false ? 'half' : '') + '" title="' + esc(t(CLUE[c.kind] || '')) + '"' + (/^#[0-9a-f]{6}$/i.test(c.color || '') ? ' style="--c:' + c.color + '"' : '') + '>' + RP.Icons.svg(c.kind) + '</span>'; }).join(''); }
   }
-  const big = { size: 0, dpr: 1 };
-  function drawBig() {
-    if (!city || !mapOpen) return;
-    if (!big.size) {
-      const r = S.bigC.getBoundingClientRect(); big.dpr = Math.min(2, window.devicePixelRatio || 1); big.size = Math.round(r.width * big.dpr);
-      if (!big.size) return; S.bigC.width = S.bigC.height = big.size;
+  // beside the map: the next turn and how far, else the street you came into
+  function beside(p, dt) {
+    var S = RP.Gps, n = p.vehicle && !p.vehicle.ty.water && !p.vehicle.ty.air && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
+    var end = p.vehicle && S.way && !n; if (n || end) { dir = n ? n.d > 900 ? 'straight' : n.dir : 'goal'; far = H.dist(n ? n.d : S.left); var key = dir + far + (n && n.name); if (H._way !== key) { H._way = key; if (w._d !== dir) { w._d = dir; w.children[0].innerHTML = RP.Icons.svg(dir); } txt(w.children[1], far); txt(w.children[2], n ? n.name || '' : ''); } cls(w, 'near', n && n.d < 60); }
+    cls(w, 'on', n || end); cls(H.el.here, 'on', H.hereT > 0 && p.alive);
+  }
+  // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
+  // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
+  // what the arrow keeps off: x0, y0, x1, y1 of each part that can be seen, one after the other
+  var boxT = 0, KEEP = ['objective', 'meters', 'way', 'here', 'place', 'minimap', 'speed', 'br', 'feed', 'alert', 'patrol', 'purse', 'hint', 'subs', 'prompt', 'radioTag', 'radioBtn', 'tUse', 'tMap', 'tTel', 'tSwitch', 'tWheel', 'tPause', 'tel'], keepB = [];
+  function boxes(sw, sh) {
+    var B = keepB, n = 0; for (var i = 0; i < KEEP.length; i++) {
+      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1 && !e.classList.contains('on')) continue;   // (what fades in counts from the start)
+      if (KEEP[i] === 'subs') { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (var j = 0; j < e.children.length; j++) { var q = e.children[j].getBoundingClientRect(); a = Math.min(a, q.left); b = Math.min(b, q.top); c = Math.max(c, q.right); d = Math.max(d, q.bottom); } B[n++] = a; B[n++] = b; B[n++] = c; B[n++] = sh; continue; }   // (never under them)
+      var r = e.getBoundingClientRect(); if (!r.height) continue; B[n++] = r.left; B[n++] = r.top; B[n++] = r.right; B[n++] = r.bottom;
     }
-    const g = S.bigC.getContext('2d'), Sz = big.size, dp = big.dpr, f = Sz / city.size, pp = city.ppm * f;
-    const sx = (x) => (city.W + M - x) * pp, sy = (z) => (city.W + M - z) * pp;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(city.img, 0, 0, Sz, Sz);
-    const Hh = SW.heat;
-    if (Hh && num(Hh.level, 0) > 0 && Hh.zone && Hh.zone.r) { g.beginPath(); g.arc(sx(Hh.zone.x), sy(Hh.zone.z), Hh.zone.r * pp, 0, TAU); g.fillStyle = MC.zone; g.fill(); g.lineWidth = 2 * dp; g.strokeStyle = MC.zoneLine; g.stroke(); }
-    g.textBaseline = 'middle'; g.lineJoin = 'round';
-    const fs = Math.max(14, Math.min(22, Sz / dp / 34)) * dp, fp = Math.round(fs * 0.72), placed = [];
-    const hits = (r) => placed.some((q) => r.x0 < q.x1 && q.x0 < r.x1 && r.y0 < q.y1 && q.y0 < r.y1);
-    const label = (s, x, y, align, font, lw) => { g.font = font; g.textAlign = align; g.lineWidth = lw; g.strokeStyle = MC.ink; g.strokeText(s, x, y); g.fillStyle = MC.paper; g.fillText(s, x, y); };
-    // places first (they are tied to their markers), on whichever side of the marker has room
-    const pl = SW.city.places, pFont = '600 ' + Math.max(14 * dp, fp) + "px 'Archivo','Segoe UI',system-ui,Arial,sans-serif";
-    g.font = pFont;
-    for (const n in pl) {
-      const x = sx(pl[n].x), y = sy(pl[n].z), s = T(pl[n].name), w = g.measureText(s).width, left = x + 9 * dp + w > Sz - 6 * dp;
-      square(g, x, y, 4.5 * dp, MC.paper, MC.ink, 2 * dp);
-      const tx = left ? x - 9 * dp : x + 9 * dp; label(s, tx, y, left ? 'right' : 'left', pFont, 3.5 * dp);
-      placed.push({ x0: left ? tx - w : x - 6 * dp, x1: left ? x + 6 * dp : tx + w, y0: y - fp * 0.7, y1: y + fp * 0.7 });
-    }
-    // district names: nudged up or down until they clear every label already drawn, or split over two lines
-    const dFont = fs + "px 'Archivo Black','Arial Black',Impact,sans-serif";
-    g.font = dFont;
-    city.labels.forEach((l) => {
-      const s = l.name.toUpperCase(), cut = s.lastIndexOf(' '), ways = cut > 0 ? [[s], [s.slice(0, cut), s.slice(cut + 1)]] : [[s]]; let r = null, best = null, use = ways[0], x = 0, y = 0;
-      for (let q = 0; q < ways.length && !best; q++) {             // on one line; if there is no room anywhere near, on two
-        const w = Math.max.apply(null, ways[q].map((t) => g.measureText(t).width)), h = fs * (ways[q].length > 1 ? 1.15 : 0.6), cx = SW.clamp(sx(l.x), w / 2 + 6 * dp, Sz - w / 2 - 6 * dp);
-        for (let k = 0; k < 9; k++) {
-          const cy = SW.clamp(sy(l.z) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * fs * 1.05, h, Sz - h), o = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h, y1: cy + h };
-          if (!r) { r = o; x = cx; y = cy; }
-          if (!hits(o)) { best = r = o; use = ways[q]; x = cx; y = cy; break; }
+    if (RP.touch) { var bk = 214 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); B[n++] = sw - bk; B[n++] = sh - bk; B[n++] = sw; B[n++] = sh; }   // the thumb's buttons
+    B.length = n; return B;
+  }
+  function free(L, x, y, up, dn, sd) { for (var i = 0; i < L.length; i += 4) if (x + sd > L[i] && x - sd < L[i + 2] && y + dn > L[i + 1] && y - up < L[i + 3]) return false; return true; }
+  function marker(p, dt) {
+    var ob = RP.Gps.goal || RP.G.objPos, om = H.el.objMark, on = false;
+    if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
+      var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 40 * ui;
+      var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
+      if (dist > 3) {
+        on = true;
+        _om.set(ob.x, ob.y + M.clamp(dist * 0.03, 1.6, 5), ob.z).applyMatrix4(cam.matrixWorldInverse);
+        var behind = _om.z > -0.2, ox, oy;
+        if (behind) { ox = _om.x * 1e4; oy = (Math.abs(_om.z) + 0.5) * 1e4; }   // behind you: on the bottom edge, to the side it lies
+        else { _om.applyMatrix4(cam.projectionMatrix); ox = _om.x * 0.5 * sw; oy = -_om.y * 0.5 * sh; }
+        var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
+        if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
+        var x = sw / 2 + ox, y = sh / 2 + oy; if (edge && RP.Gps.way && dist > 60) on = false;   // (the way there says it better)
+        if (H._veh !== p.vehicle) { H._veh = p.vehicle; boxT = 0.03; }   // (in or out of a car: other buttons, the next picture)
+        if ((boxT -= dt || 0.016) <= 0 || !H._rects) { boxT = 0.3; H._rects = boxes(sw, sh); }
+        // off the words and buttons: the nearest spot that is free. (up, down, side: how much room the arrow and its distance take)
+        var up = (edge ? 26 : 38) * ui, dn = (edge ? 30 : 6) * ui, sd = 32 * ui, L = H._rects, nx = x, ny = y;
+        if (!free(L, x, y, up, dn, sd)) {
+          var bd = 1e9; for (var a = -2; a < L.length; a += 2) for (var b = -2; b < L.length; b += 2) {   // (each edge of a box, and where two edges meet)
+            var X = a < 0 ? x : a & 2 ? L[(a >> 2) * 4 + 2] + sd + 1 : L[(a >> 2) * 4] - sd - 1, Y = b < 0 ? y : b & 2 ? L[(b >> 2) * 4 + 3] + up + 1 : L[(b >> 2) * 4 + 1] - dn - 1, d = Math.abs(X - x) + Math.abs(Y - y);
+            if (d < bd && X >= sd && X <= sw - sd && Y >= up && Y <= sh - dn && free(L, X, Y, up, dn, sd)) { bd = d; nx = X; ny = Y; }
+          }
         }
+        // (it slides there, it doesn't jump)
+        var e = H._om ? 1 - Math.exp(-(dt || 0.016) * 14) : 1; H._ox = M.lerp(H._ox || 0, nx - x, e); H._oy = M.lerp(H._oy || 0, ny - y, e); x = M.clamp(x + H._ox, sd, sw - sd); y = M.clamp(y + H._oy, up, sh - dn); H._om = on; if (!free(L, x, y, up, dn, sd)) { x = nx; y = ny; H._ox = nx - (sw / 2 + ox); H._oy = ny - (sh / 2 + oy); }   // (over words it does jump)
+        om.style.transform = 'translate(' + (x / ui).toFixed(1) + 'px,' + (y / ui).toFixed(1) + 'px)';
+        css(om, '--r', Math.atan2(oy, ox).toFixed(2) + 'rad'); cls(om, 'edge', edge); cls(om, 'dim', p.aiming);
+        txt(om.lastChild, H.dist(dist));
       }
-      placed.push(r); use.forEach((t, i) => label(t, x, y + (i - (use.length - 1) / 2) * fs * 1.1, 'center', dFont, 4 * dp));
-    });
-    const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x), sy(by.z), 5.5 * dp, MC.teal, MC.paper, 2 * dp);
-    if (SW.finds) SW.finds.marks(g, sx, (x, z) => sy(z), dp, true);
-    missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
-    const ob = SW.mission && SW.mission.objective;
-    if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
-    const v = playerView(); arrow(g, sx(v.x), sy(v.z), -v.yaw, 11 * dp, MC.accent, MC.paper, 2.5 * dp);
-    // north
-    g.fillStyle = MC.shade; g.fillRect(Sz - 40 * dp, 10 * dp, 30 * dp, 30 * dp); arrow(g, Sz - 25 * dp, 25 * dp, 0, 9 * dp, MC.paper);
-  }
-
-  // =========================================================================================== per-frame HUD update
-  let lastHeat = { lvl: -1, state: '' };
-  function updateHeat() {
-    const Hh = SW.heat, lvl = Hh ? SW.clamp(Math.round(num(Hh.level, 0)), 0, 5) : 0, st = Hh && lvl > 0 ? String(Hh.state || 'pursuit') : '';
-    show(D.heat, lvl > 0);
-    if (lvl !== lastHeat.lvl) { D.chevs.forEach((c, i) => c.classList.toggle('on', i < lvl)); D.heat.setAttribute('aria-label', T('Heat level {n} of {m}', { n: lvl, m: D.chevs.length })); lastHeat.lvl = lvl; }
-    if (st !== lastHeat.state) { D.heat.setAttribute('data-state', st); txt(D.heatState, st === 'search' ? T('SEARCHING') : st === 'pursuit' ? T('PURSUIT') : T(st.toUpperCase())); lastHeat.state = st; }
-    const lose = SW.TUNING.heat.lose || 6, tm = st === 'search' && Hh ? SW.sat(num(Hh.timer, 0) / lose) : 0;
-    show(D.heatBar, st === 'search');
-    sty(D.heatBarI, 'transform', 'scaleX(' + tm.toFixed(2) + ')');
-    let bust = Hh ? num(Hh.bust, 0) : 0; if (bust > 1) bust = bust / (SW.TUNING.heat.bustTime || 2.5);
-    bust = SW.sat(bust);
-    show(D.caught, bust > 0.005 && lvl > 0); txt(D.caughtL, bust >= 1 ? T('CAUGHT') : SW.player && SW.player.mode === 'car' ? T('Hemmed in! Go') : T('Cornered! Run'));
-    sty(D.caughtI, 'transform', 'scaleX(' + bust.toFixed(2) + ')');
-  }
-  function updateObjective(v) {
-    const ms = SW.mission, ob = ms && ms.objective, ck = ms && ms.clock;
-    show(D.objClock, !!ck); if (ck) { txt(D.objClock, fmtTime(ck.left)); cls(D.objClock, 'late', ck.left <= 10); }
-    const gg = ms && ms.gauge; show(D.gauge, !!gg); if (gg) { txt(D.gaugeL, T(gg.label)); sty(D.gaugeI, 'transform', 'scaleX(' + gg.v.toFixed(2) + ')'); cls(D.gauge, 'bad', gg.bad); cls(D.gauge, 'hot', gg.bad && gg.v > 0.5); }
-    const has = !!(ob && ob.text);
-    show(D.obj, has);
-    if (!has) return;
-    txt(D.objText, T(String(ob.text)));
-    const title = ms.active && (ms.active.title || ms.active.id); txt(D.objTitle, title ? T(String(title)) : T('Objective'));
-    if (hasXZ(ob)) { const d = Math.hypot(ob.x - v.x, ob.z - v.z); txt(D.objDist, fmtDist(d)); txt(D.miniDist, fmtDist(d)); show(D.objDist, true); } else show(D.objDist, false);
-  }
-  function vehName(veh) {
-    if (veh.spec && veh.spec.name) return veh.spec.name;
-    const ty = SW.vehicles && SW.vehicles.TYPES && SW.vehicles.TYPES[veh.type]; if (ty && ty.name) return ty.name;
-    const t = String(veh.type || T('Car')); return t.charAt(0).toUpperCase() + t.slice(1);
-  }
-  let wreckCar = null;          // the last car the player was told is wrecked
-  function updateStatus(v, dt) {
-    const P = SW.player, veh = P && P.mode === 'car' && P.vehicle;
-    show(D.speed, !!veh);
-    if (veh) { txt(D.speedN, Math.round(Math.abs(num(veh.speed, 0)) * 3.6)); const bad = num(veh.health, 100) < 1; txt(D.speedType, bad ? T('Wrecked') : T(vehName(veh))); cls(D.speed, 'wreck', bad);
-      if (bad && wreckCar !== veh) { wreckCar = veh; H.toast(T('This car is wrecked and barely pulls. Take another one.'), 5); }
-      const h = SW.sat(num(veh.health, 100) / 100); sty(D.speedCondI, 'transform', 'scaleX(' + h.toFixed(2) + ')'); cls(D.speedCond, 'low', h < 0.3); }
-    // health: only while below full or for a moment after it changes
-    const max = SW.TUNING.player.health || 100, hp = P ? num(P.health, max) : max;
-    if (lastHealth !== null && hp !== lastHealth) { timers.health = 2.5; if (hp < lastHealth - 0.5) flash(SW.sat((lastHealth - hp) / 40) * 0.6 + 0.4); }
-    lastHealth = hp;
-    if (timers.health > 0) timers.health -= dt;
-    show(D.health, P && (hp < max - 0.01 || timers.health > 0));
-    const segs = Math.ceil(SW.sat(hp / max) * 10 - 1e-6);
-    if (D.health.__segs !== segs) { D.health.__segs = segs; for (let i = 0; i < 10; i++) D.hpSegs[i].classList.toggle('on', i < segs); cls(D.health, 'low', segs <= 3); }
-    // cash counts up toward the total
-    const pc = P ? num(P.cash, NaN) : NaN; if (!isNaN(pc) && pc !== cashTarget && !timers.cashPop) cashTarget = pc;
-    if (cashShown !== cashTarget) { const d = cashTarget - cashShown, st = Math.max(1, Math.abs(d) * 4 * dt); cashShown = Math.abs(d) <= st ? cashTarget : cashShown + Math.sign(d) * st; }
-    txt(D.cashN, fmtCash(cashShown));
-    if (timers.cashPop > 0) { timers.cashPop -= dt; if (timers.cashPop <= 0) { timers.cashPop = 0; show(D.cashPop, false); } }
-    // district
-    const ch = SW.city.chunkAt(v.x, v.z), id = ch ? ch.district : null;
-    if (id && id !== lastDistrict) {
-      const nm = T((SW.DISTRICTS[id] || {}).name || id); txt(D.distN, nm); txt(D.distT, nm);
-      show(D.dist, true); timers.dist = 2.6; restartAnim(D.dist); lastDistrict = id;
     }
-    // speed vignette above 25 m/s
-    const sp = veh ? Math.abs(num(veh.speed, 0)) : 0, vg = calm() ? 0 : Math.round(SW.sat((sp - 25) / 15) * 20) / 20;
-    sty(D.vig, 'opacity', String(vg));
+    cls(om, 'on', on); if (!on) H._om = false;
   }
-  function flash(strength) {
-    if (calm() || clock - lastFlash < 0.35 || !D.flash.animate) return;
-    lastFlash = clock;
-    D.flash.animate([{ opacity: strength }, { opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  // the guard nearest to noticing you: an eye on a ring round the middle, on the side they are on, filling as they grow sure
+  function awareness(p, A) {
+    var aw = 0, ag = null, e = H.el; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
+    var on = aw > 0.05 && A.level === 0 && ag;
+    css(e.aware, 'opacity', on ? Math.min(1, 0.35 + aw * 1.2).toFixed(2) : '0');
+    if (!on) return;
+    var k = Math.min(1, aw).toFixed(3), aa = Math.atan2(ag.pos.x - p.pos.x, ag.pos.z - p.pos.z) - RP.Cam.yaw;
+    css(e.aware, '--a', (-aa * DEG).toFixed(1) + 'deg');
+    if (H._awk !== k) { H._awk = k; e.awS1.setAttribute('offset', k); e.awS2.setAttribute('offset', k); }
+    cls(e.aware, 'hot', aw > 0.75);
   }
-  function tickTimers(dt) {
-    if (timers.banner > 0 && (timers.banner -= dt) <= 0) show(D.banner, false);
-    if (timers.dist > 0 && (timers.dist -= dt) <= 0) show(D.dist, false);
-    if (timers.subs > 0 && (timers.subs -= dt) <= 0) nextSub();
-    if (timers.gold > 0 && (timers.gold -= dt) <= 0 && SW.audio && SW.audio.play) SW.audio.play('objective');       // a second small chime for a first gold
-    if (timers.result > 0 && (timers.result -= dt) <= 0) closeResult();
-    for (let i = toasts.length - 1; i >= 0; i--) {
-      const t = toasts[i]; t.t -= dt;
-      if (t.t <= 0 && !t.out) { t.out = 1; t.node.classList.add('out'); t.t = calm() ? 0 : 0.22; }
-      else if (t.t <= 0 && t.out) { t.node.remove(); toasts.splice(i, 1); }
+  // a live grenade near enough to hurt: an icon the way it lies, blinking faster as its fuse runs down
+  function grenades(p) {
+    var box = H.el.nades, n = 0, L = RP.Combat.projs;
+    for (var i = 0; i < L.length && n < 3; i++) {
+      var g = L[i]; if (g.owner === p || g.dead || (g.kind !== 'frag' && g.kind !== 'grenade' && g.kind !== 'sticky')) continue;
+      var dx = g.p.x - p.pos.x, dz = g.p.z - p.pos.z; if (Math.hypot(dx, dz, g.p.y - p.pos.y) > (g.def.radius || 6) + 1.5) continue;
+      var d = box.children[n]; if (!d) { d = document.createElement('div'); d.innerHTML = '<b></b>' + H.icon('throw'); box.appendChild(d); }
+      var a = (-(Math.atan2(dx, dz) - RP.Cam.yaw) * DEG).toFixed(0), left = Math.max(0, (g.def.fuse || 3) - g.t);
+      css(d, '--a', a + 'deg'); css(d, 'opacity', Math.sin(RP.G.time * (left < 1.2 ? 34 : 14)) > -0.35 ? '1' : '0.25'); n++;
     }
+    for (i = n; i < box.children.length; i++) css(box.children[i], 'opacity', '0');
+  }
+  // on a phone, once you simply drive: the gun and "Get out" step back (they still answer a thumb). Slow down, aim, fire, or have the patrol after you, and they are back
+  function cruise(p, dt) {
+    var v = p.vehicle, s = v ? Math.abs(v.v || 0) : 0, on = !!v && !RP.Alert.level && !(RP.Police && RP.Police.level) && !p.aiming && RP.G.time - H.lastAction > 3.5 && s > (H._cr ? 5 : 8);
+    H._crT = on ? (H._crT || 0) + dt : 0; on = H._crT > 3; if (H._cr !== on) { H._cr = on; document.body.classList.toggle('cruise', on); }
+  }
+  // the speed: a dial of ticks, lit up to where you are; the car's health is a small car under it once it matters
+  function speed(v) {
+    var cv = H.el.speed; cls(cv, 'on', !!v); if (!v) return; var mi = H.miles(), kn = v.ty.water, up = v.ty.air ? M.clamp(v.high || 0, 0, 999) : -1, hi = up < 0 ? '' : up < 0.3 ? t('On the ground') : mi ? t('{n} ft up', { n: up < 12 ? Math.round(up * 3.281) : Math.round(up * 0.3281) * 10 }) : t('{n} m up', { n: up < 20 ? Math.round(up) : Math.round(up / 5) * 5 }), n = Math.round(Math.abs(v.v) * (kn ? 1.944 : mi ? 2.237 : 3.6)), hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1), bad = hp < 0.35 ? 2 : hp < 0.65 ? 1 : 0, key = n + '|' + bad + (mi ? 'm' : 'k') + (kn ? 'n' : '') + hi; if (H._spd === key) return; H._spd = key;
+    var c = H.sp, k = H.spK * cv.width / (H.spK * 168), W = 168, i, top = kn ? 60 : mi ? 120 : 200, N = 48, a0 = Math.PI * 0.86, sw = Math.PI * 1.28; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, 140); var X = 84, Y = 82, on = M.clamp(n / top, 0, 1) * N;
+    var gr = c.createRadialGradient(X, Y, 20, X, Y, 82); gr.addColorStop(0, 'rgba(12,17,22,.62)'); gr.addColorStop(0.8, 'rgba(12,17,22,.5)'); gr.addColorStop(1, 'rgba(12,17,22,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, 140);
+    for (var pass = 0; pass < 2; pass++) { c.beginPath(); for (i = 0; i <= N; i++) { if ((i <= on && n > 0) !== !!pass) continue; var a = a0 + sw * i / N, r = i % 8 ? 66 : 62; c.moveTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); c.lineTo(X + Math.cos(a) * 73, Y + Math.sin(a) * 73); } c.lineWidth = 2.2; c.strokeStyle = pass ? '#eef0ec' : 'rgba(238,240,236,.34)'; c.stroke(); }
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#eef0ec'; c.font = '600 50px Jost, sans-serif'; c.fillText(n, X, Y + 13); c.font = '500 14px "Hanken Grotesk", sans-serif'; c.fillStyle = 'rgba(238,240,236,.85)'; c.fillText(t(kn ? 'kn' : mi ? 'mph' : 'km/h'), X, Y + 32);
+    if (hi) { c.font = '600 15px "Hanken Grotesk", sans-serif'; c.fillStyle = '#ffd9ae'; c.fillText(hi, X, Y + 53); }
+    if (bad) { c.save(); c.translate(X - 11 + (hi ? 56 : 0), Y + 34); c.scale(22 / 24, 22 / 24); c.fillStyle = bad > 1 ? '#ff4b45' : '#ff9a3c'; c.fill(new Path2D(RP.Icons.F.car), 'evenodd'); c.restore(); }
   }
 
-  let lastState = '', lastCar = null, resized = true;
-  function frame(dt) {
-    if (!built) return;
-    const st = SW.state, play = st === 'play';
-    if (st !== lastState) { lastState = st; cls(hudRoot, 'on', play); if (tRoot) cls(tRoot, 'on', play); }
-    if (!play) return;
-    clock += dt;
-    if (resized) { resized = false; measureMini(); big.size = 0; }
-    tickTimers(dt);
-    const v = playerView();
-    updateHeat(); updateObjective(v); updateStatus(v, dt);
-    if (clock - mini.last >= 0.1) { drawMini(clock - mini.last > 1 ? 0.1 : clock - mini.last); mini.last = clock; }
-    if (mapOpen && clock - (big.last || 0) >= 0.2) { big.last = clock; drawBig(); }
-    if (tRoot) {
-      const car = !!(SW.player && SW.player.mode === 'car');
-      if (car !== lastCar) { lastCar = car; touchRelease(); tc.car = car; cls(tRoot, 'is-car', car); show(D.tFoot, !car); show(D.tCar, car); }
+  // ------------------------------------------------------------------ the map
+  // The city round you is painted north up on a sheet larger than the dial (js/map.js: RP.Plan) and only painted again when you come near
+  // its edge or drive so fast that the view widens; each picture turns the sheet under the dial.
+  var patch = { cv: document.createElement('canvas'), x: 0, z: 0, s: 0, half: 0, stamp: -1, t: 0 };
+  function sheet(at, s, half, dt) {
+    var q = patch, N = RP.touch ? 512 : 896, far = Math.max(Math.abs(at.x - q.x), Math.abs(at.z - q.z)); q.t += dt;
+    if (q.s && far + half * 1.05 < q.half && s / q.s < 1.12 && s / q.s > 0.6 && (q.stamp === RP.Plan.stamp || q.t < 0.7)) return q; q.t = 0;
+    if (q.cv.width !== N) q.cv.width = q.cv.height = N; q.s = Math.min(s, N / 2 / (half * 1.3)); q.half = N / 2 / q.s; q.x = at.x; q.z = at.z; q.stamp = RP.Plan.stamp; var c = q.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, 0, N, N); c.setTransform(q.s, 0, 0, q.s, N / 2 - q.x * q.s, N / 2 - q.z * q.s);
+    RP.Plan.draw(c, q.x - q.half, q.z - q.half, q.x + q.half, q.z + q.half, q.s); return q;
+  }
+  // ticks of the ring between two angles: n of them, the first k in one colour, up to l in the second, the rest in the third
+  function ticks(c, C, r0, r1, a0, a1, n, k, l, w, A, B, D) {
+    for (var pass = 0; pass < 3; pass++) { var any = false; c.beginPath(); for (var i = 0; i < n; i++) { if ((i < k ? 0 : i < l ? 1 : 2) !== pass) continue; any = true; var a = a0 + (a1 - a0) * i / (n - 1), x = Math.cos(a), y = Math.sin(a), q = i % 5 ? r0 : r0 - (r1 - r0) * 0.35; c.moveTo(C + x * q, C + y * q); c.lineTo(C + x * r1, C + y * r1); } if (any) { c.lineWidth = w; c.strokeStyle = pass ? pass > 1 ? D : B : A; c.stroke(); } }
+  }
+  function drawMap(p, dt) {
+    var c = H.mm, S = H.el.minimap.width, k = H.mmK, C = S / 2; if (RP.settings.hud === 'off' || !RP.Plan.base) return;
+    var R = C - (RP.touch ? 13 : 17) * k, turn = RP.settings.mapTurn !== false, yaw = turn ? RP.Cam.yaw : Math.PI, cy = Math.cos(yaw), sy = Math.sin(yaw), at = p.rpos || p.pos, car = p.vehicle;
+    var want = car ? 190 + Math.min(230, Math.abs(car.v) * 8) : 130; H.span = H.span == null ? want : M.damp(H.span, want, 1.6, dt);
+    // in a car you look ahead: you are a little below the middle
+    H.low = M.damp(H.low || 0, car && turn ? 0.3 : 0, 2, dt); var s = 2 * R / H.span, half = H.span / 2, by = C + R * H.low, q = sheet(at, s, half * (1 + H.low), dt);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S, S); c.beginPath(); c.arc(C, C, C, 0, 6.2832); c.fillStyle = 'rgba(12,17,22,.66)'; c.fill(); c.save();
+    c.beginPath(); c.arc(C, C, R, 0, 6.2832); c.clip(); c.fillStyle = RP.Plan.INK[0]; c.fillRect(0, 0, S, S);
+    // the way you look is up: metres on the ground straight to pixels
+    c.setTransform(-cy * s, -sy * s, sy * s, -cy * s, C + (cy * at.x - sy * at.z) * s, by + (sy * at.x + cy * at.z) * s); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(q.cv, q.x - q.half, q.z - q.half, q.half * 2, q.half * 2); RP.Plan.way(c, s, 5.5 * k); c.setTransform(1, 0, 0, 1, 0, 0);
+    function X(x, z) { return C + (-cy * (x - at.x) + sy * (z - at.z)) * s; } function Y(x, z) { return by - (sy * (x - at.x) + cy * (z - at.z)) * s; }
+    // where they are looking for you: guards red, City Patrol blue
+    var A = RP.Alert, z = H.search();
+    if (z) { var cop = RP.Police && RP.Police.level > 0 && RP.Police.area; c.beginPath(); c.arc(X(z.x, z.z), Y(z.x, z.z), z.r * s, 0, 6.2832); c.fillStyle = cop ? 'rgba(111,182,255,.2)' : 'rgba(255,75,69,.17)'; c.fill(); c.strokeStyle = cop ? '#6fb6ff' : 'rgba(255,110,100,.85)'; c.lineWidth = 1.4 * k; c.stroke(); }
+    // first aid, armour and ammunition nearby
+    var L = RP.Items.list || [], i; for (i = 0; i < L.length; i++) {
+      var it = L[i]; if (it.gone || (it.kind !== 'health' && it.kind !== 'armour' && it.kind !== 'ammo')) continue; var ip = it.g.position, x = X(ip.x, ip.z), y = Y(ip.x, ip.z), u = 3.2 * k; if (Math.hypot(x - C, y - C) > R) continue; c.fillStyle = it.kind === 'health' ? '#eef0ec' : it.kind === 'armour' ? '#8fc3ff' : '#ffcf8f';
+      if (it.kind === 'health') { c.fillRect(x - u, y - u / 3, u * 2, u * 2 / 3); c.fillRect(x - u / 3, y - u, u * 2 / 3, u * 2); } else c.fillRect(x - u * 0.7, y - u * 0.7, u * 1.4, u * 1.4);
     }
+    // guards' cars, then guards: red once they are after you, pale (with the way they look) while they are calm. An arrow head up or down
+    // instead of a dot: on another floor
+    L = RP.Vehicles.list; for (i = 0; i < L.length; i++) { var v = L[i]; if (v.ai && !v.dead && !v.traffic) tri(c, X(v.pos.x, v.pos.z), Y(v.pos.x, v.pos.z), 6 * k, -(v.yaw - yaw), v.police ? '#6fb6ff' : '#ff4b45'); }
+    L = RP.G.guards; for (i = 0; i < L.length; i++) {
+      var g = L[i]; if (!g.alive || g.ghost) continue; var calm = g.state !== 'combat' && g.state !== 'search', gd = g.pos.distanceTo(p.pos); if (calm && gd > 50) continue; x = X(g.pos.x, g.pos.z); y = Y(g.pos.x, g.pos.z);
+      var dy = g.pos.y - p.pos.y, col = g.state === 'combat' ? '#ff4b45' : calm && g.state !== 'suspicious' ? '#d8dcd8' : '#ffcf8f';
+      if (calm) { var ga = -(g.yaw - yaw) - Math.PI / 2, f = (g.ty.fov || 110) / 2 / DEG, l = 13 * s; c.fillStyle = 'rgba(238,240,236,.2)'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, l, ga - f, ga + f); c.closePath(); c.fill(); }
+      if (Math.abs(dy) > 3) tri(c, x, y, 4.8 * k, dy > 0 ? 0 : Math.PI, col); else { c.beginPath(); c.arc(x, y, 3.6 * k, 0, 6.2832); c.fillStyle = col; c.fill(); c.lineWidth = k; c.strokeStyle = 'rgba(12,16,20,.85)'; c.stroke(); }
+    }
+    c.restore();
+    // marks: on the map when it reaches them; the goal, your own mark and whatever asks for it wait on the ring
+    var K = RP.Marks, id; for (id in K.all) if (id !== K.route) mark(K.all[id], false); if (K.route && K.all[K.route]) mark(K.all[K.route], true); else if (RP.G.objPos) mark({ id: 'obj', icon: 'goal', x: RP.G.objPos.x, z: RP.G.objPos.z }, true);
+    function mark(o, goal) {
+      var own = RP.Run.cur && RP.Run.cur.marks && RP.Run.cur.marks.indexOf(o.id) >= 0, a = K.where(o); if (!a || o.near && Math.hypot(a.x - at.x, a.z - at.z) > o.near) return; var x = X(a.x, a.z) - C, y = Y(a.x, a.z) - C, d = Math.hypot(x, y), lim = R - 1 * k, out = d > lim - 5 * k; if (out) { if (!goal && !o.edge && !own) return; x *= lim / d; y *= lim / d; } var lk = RP.Map.look(o); if (own && !o.color) lk.back = '#ffcf8f'; RP.Icons.mark(c, o.icon, C + x, C + y, (goal ? 9 : 7.8) * k * (RP.touch ? 0.84 : 1), lk);   // (own: a second place the job talks about)
+    }
+    tri(c, C, by, (RP.touch ? 7.5 : 8.5) * k, -(p.yaw - yaw), '#fff', true);
+    // ---- the dial round it
+    var hp = M.clamp(p.hp / TU.maxHealth, 0, 1), ar = M.clamp(p.armour / TU.maxArmour, 0, 1), r0 = C - 11 * k, r1 = C - 4 * k, low = hp < 0.35, was = H._hp; if (was != null && Math.abs(was - hp) > 0.004) H.hpT = 5; H._hp = hp; H.hpT = Math.max(0, (H.hpT || 0) - dt);
+    H.hpLag = H.hpLag == null || H.hpLag < hp ? hp : M.approach(H.hpLag, hp, 0.5, dt); var full = hp > 0.995 && !(H.hpT > 0), N = 36; c.lineCap = 'butt';
+    ticks(c, C, r0, r1, 104 / DEG, 256 / DEG, N, Math.ceil(hp * N - 0.01), Math.ceil(H.hpLag * N), 2.3 * k, low ? Math.sin(RP.G.time * 8) > 0 ? '#ff4b45' : '#c23530' : full ? 'rgba(238,240,236,.62)' : '#eef0ec', '#ff4b45', 'rgba(238,240,236,.2)');
+    if (ar > 0) ticks(c, C, r0, r1, 76 / DEG, -76 / DEG, N, Math.ceil(ar * N), 0, 2.3 * k, '#8fc3ff', '', 'rgba(143,195,255,.18)');
+    if (p.stamina < 0.98) { c.lineWidth = 2.6 * k; c.lineCap = 'round'; c.strokeStyle = p.stamina < 0.2 ? '#ff9a3c' : '#eef0ec'; c.beginPath(); c.arc(C, C, R - 4 * k, Math.PI / 2 - 0.85 * p.stamina, Math.PI / 2 + 0.85 * p.stamina); c.stroke(); }
+    // north, on the ring
+    var na = -Math.PI / 2 - Math.PI + yaw; c.fillStyle = '#0c1116'; c.beginPath(); c.arc(C + Math.cos(na) * (C - 8 * k), C + Math.sin(na) * (C - 8 * k), 7.6 * k, 0, 6.2832); c.fill(); c.fillStyle = '#ff9a3c'; c.font = '600 ' + (13 * k).toFixed(1) + 'px Jost, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', C + Math.cos(na) * (C - 8 * k), C + Math.sin(na) * (C - 8 * k) + 0.8 * k);
   }
-  function reset() {
-    if (!built) return;
-    for (const k in timers) timers[k] = 0;
-    toasts.forEach((t) => t.node.remove()); toasts.length = 0; subsQ.length = 0;
-    show(D.hint, false); show(D.subs, false); show(D.banner, false); show(D.dist, false); show(D.cashPop, false); H.prompt(null); closeResult(); setMap(false);
-    lastDistrict = null; lastHealth = null; lastHeat = { lvl: -1, state: '' };
-    const P = SW.player; cashTarget = cashShown = P ? num(P.cash, SW.save.cash || 0) : (SW.save.cash || 0);
-    mini.last = -1; touchRelease(); lastCar = null;
+  function tri(c, x, y, r, a, col, notch) {   // an arrow head pointing up, turned by a
+    c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.75, r * 0.85); if (notch) c.lineTo(0, r * 0.4); c.lineTo(-r * 0.75, r * 0.85); c.closePath();
+    c.lineWidth = r * 0.3; c.strokeStyle = 'rgba(12,16,20,.9)'; c.stroke(); c.fillStyle = col; c.fill(); c.restore();
   }
-
-  function init() {
-    cssVars(); mapColours();
-    document.documentElement.classList.toggle('sw-is-touch', !!SW.touch); calmClass();
-    buildHud(); buildScreens(); if (SW.touch) buildTouch();
-    built = true; buildCityImage();
-    cls(hudRoot, 'touch', SW.touch);
-    window.addEventListener('keydown', onKey, true);
-    window.addEventListener('resize', () => { resized = true; });
-    const view = document.getElementById('view'); if (view) view.style.touchAction = 'none';
-    reset();
-
-    SW.on('state', (s) => {
-      sub = null; if (s !== 'pause') subResume = false; base = s === 'title' || s === 'pause' || s === 'caught' || s === 'down' ? s : null;
-      if (s !== 'play') { setMap(false); touchRelease(); if (resultOn) closeResult(); }
-      renderScreens();
-      if (s === 'play') { resized = true; const v = document.getElementById('view'); if (v) v.focus({ preventScroll: true }); }
-    });
-    SW.on('garage:worn', () => { if (sub === 'garage') drawGarage(); });
-    SW.on('respawn', () => { timers.health = 0; lastHealth = null; });
-    SW.on('heat:change', (lvl, old) => { if (lvl > (old || 0) && !calm() && D.heat.animate) D.heat.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-    SW.on('heat:lost', () => SW.mission && SW.mission.active && SW.mission.hot ? H.toast(T('You lost them. It still counts as a hot run'), 5) : H.toast(T('You lost them'), 3));
-    SW.on('heat:spotted', () => { if (clock - lastSpotToast > 5) { lastSpotToast = clock; H.toast(T('Spotted by the Harbor Patrol'), 2.4); } });
-    SW.on('mission:start', () => { closeResult(); toasts.forEach((t) => t.node.remove()); toasts.length = 0; });      // a new job: nothing left over from the last one
-    SW.on('mission:start', (m) => H.banner((m && (m.title || m.id)) || T('New job'), m && m.giver ? T('Job from {who}', { who: m.giver }) : T('New job')));
-    SW.on('mission:objective', () => { if (!calm() && D.obj.animate) D.obj.animate([{ transform: 'translateX(-10px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-    SW.on('mission:done', (m, detail) => openResult(m, true, detail));
-    SW.on('mission:fail', (m, why) => openResult(m, false, why));
-    SW.on('cash', (amount, total) => {
-      const a = num(amount, 0); cashTarget = num(total, cashTarget + a);
-      if (a) { txt(D.cashPop, (a > 0 ? '+' : '−') + fmtCash(Math.abs(a))); cls(D.cashPop, 'neg', a < 0); show(D.cashPop, true); timers.cashPop = 2.2; restartAnim(D.cashPop); }
-    });
-    SW.on('veh:crash', (veh, other, speed) => { const P = SW.player; if (veh && P && (veh === P.vehicle || veh.driver === 'player') && num(speed, 0) > 8) flash(SW.sat((speed - 8) / 14) * 0.5 + 0.45); });
-  }
-
-  SW.system({ name: 'hud', order: 80, init: init, reset: reset, frame: frame });
+  RP.sys.add('hud', { order: 90, init: function () { H.init(); }, start: function () { txt(H.el.purse.children[0], money(RP.Cash.n)); hereWas = ''; H.hpT = 4; H.leadT = 7; H._hp = null; }, frame: function (dt, sdt, on) { if (!on) H.warmIcons(); else if (sdt && RP.G.player) H.update(dt, RP.G.player); } });
 })();

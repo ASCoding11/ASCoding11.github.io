@@ -1,0 +1,55 @@
+/*
+ * Sheridan Square and Seventh Avenue South as somebody coming up the subway stairs sees them, after photographs of 2008-2026 (December 2026; credits/villages.md names them; only looked at): the club on the point with its slate roof,
+ * the old bank house under copper, the grey metal corner, the long tan box with a glass floor on top.
+ */
+(function () {
+  'use strict';
+  var S = RP.Landmarks.style, V = RP.Villages, O = V.own, own = O.own, piers = O.piers, rings = O.rings, blocks = O.blocks, bays = O.bays, door = O.door, P0 = { plain: true };
+  function look(n, tex, wall, mu, o) { S('u' + n + 'W', Object.assign({ kind: 1, bay: 2.4, fh: 3.5, w: 1.1, h: 1.9, sill: 0.8, px: 1, py: 2, fr: 0.06, dep: 0.22, tex: tex, wall: wall, mu: mu, bl: 0.45, lit: 0.9, e: 0.35, rough: 0.9 }, o || {})); S('u' + n + 'P', { kind: 0 }, 'u' + n + 'W'); }
+  function flat(n, wall, tex, o) { S('u' + n, Object.assign({ kind: 0, tex: tex || 'stucco', wall: wall, rough: 0.7, grit: 0.4 }, o || {})); }
+  function pane(k, x0, x1, y0, y1, s, z) { V.pane(k, [x0, y0, x1, y0, x1, y1, x0, y1], z || 0.05, s); }
+  // a roof with sloping sides over any outline: P at y0, drawn in by t (0-1) towards its middle at y1; returns the upper outline
+  function slope(k, P, y0, y1, t, s, top) {
+    var n = P.length / 2, cx = 0, cz = 0, Q = [], i; for (i = 0; i < n; i++) { cx += P[i * 2] / n; cz += P[i * 2 + 1] / n; }
+    for (i = 0; i < n; i++) Q.push(P[i * 2] + (cx - P[i * 2]) * t, P[i * 2 + 1] + (cz - P[i * 2 + 1]) * t);
+    for (i = 0; i < n; i++) { var a = i * 2, b = ((i + 1) % n) * 2, nx = (P[a] + P[b]) / 2 - cx, nz = (P[a + 1] + P[b + 1]) / 2 - cz; if ((P[b] - P[a]) * nz - (P[b + 1] - P[a + 1]) * nx < 0) { var c = a; a = b; b = c; } k.quad([P[a], y0, P[a + 1]], [P[b], y0, P[b + 1]], [Q[b], y1, Q[b + 1]], [Q[a], y1, Q[a + 1]], s, P0); }
+    k.cap(Q, y1, top || s); return Q;
+  }
+
+  // ------------------------------------------------------------------ the club at 61 Christopher Street, on the point opposite the park: a street floor of old yellow plaster with fan windows, three floors of red brick under white lintels, a tall slate roof with skylights
+  look('Dup', 'brick', '#6e4238', '#d6d2c6', { h: 1.85, w: 1.0 }); flat('Och', '#8f8872', 'stucco', { rough: 0.95, grit: 1 }); flat('Lin', '#b3b0a6', 'stone'); flat('Sla', '#575d63', 'stucco', { rough: 0.6 });
+  var DUP = [47.7, 3043.8, 45.9, 3025.9, 55.5, 3037.2];
+  own('christopher61', [51.6, 3040.5], DUP, { H: 14.4, near: 110, w: 'uDupP', par: 0, f: [[57, 3046], [34, 3036]],
+    b: [[0, 4.7, 'uOch'], [4.7, 13.9, 'uDupW', 2.5, 3], [13.9, 14.4, 'uLin']], m: [[4.5, 0.4, 0.35, 'uOch', 1], [13.6, 0.8, 0.6, 'uLin']],
+    fs: function (k, len, i) { bays(len, Math.round((len - 0.6) / 2.9), function (x) { V.pane(k, V.round(x, 0.35, 1.7, 2.6), 0.05, 'vSash'); }); }, sh: function (k) { slope(k, DUP, 14.4, 18.2, 0.4, 'uSla'); },
+    d: [0, 1].map(function () { return function (k, len, i) { bays(len, Math.round((len - 0.6) / 2.9), function (x) { V.ring(k, x, 2.95, 1.7, 0.24, 0.14, 'uOch', { n: 9, inner: false }); });
+      bays(len, Math.round((len - 0.6) / 2.5), function (x, a) { for (var f = 0; f < 3; f++) { V.slab(k, x - 0.68, x + 0.68, 5.32 + f * 3.07, 5.5 + f * 3.07, 0.13, 'uLin', { under: true }); V.slab(k, x - 0.72, x + 0.72, 7.35 + f * 3.07, 7.7 + f * 3.07, 0.1, 'uLin', { under: true }); }
+        if (a && x < len - 1.2) { var y = 15.3 + (a % 2) * 1.1, z = -0.27 * (y - 14.4), q = 0.27; k.quad([x - 0.35, y, z + 0.09], [x + 0.35, y, z + 0.09], [x + 0.35, y + 1, z - q + 0.09], [x - 0.35, y + 1, z - q + 0.09], 'vPane', P0); } }); blocks(k, len, 0.6, 13.2, 13.6, 0.4, 'uLin');
+      if (!i) { V.escape(k, len * 0.72, 3, [5.1, 8.2, 11.3], { bars: 0.4 }); k.box(len * 0.72, 0.75, 2.7, 0.24, 3.4, 4.3, 'vBlack', { plain: true }); V.text(k, 'THE PAIR', len * 0.72, 3.62, 0.44, 0.92, 'neonRed', { neon: 0.03 }); V.awning(k, len * 0.72 - 1, len * 0.72 + 1, 3.0, 1.2, 'awBlack'); }
+      else { [1, -1].forEach(function (q) { V.blade(k, len - 1.2, 4.9, 0.4, 'CABARET', 0.4, q, 'vBlack', 'neonRed', 4); }); door(k, len * 0.5, 0.1, 1.2, 2.5, 'vDoor'); } }; }) });
+
+  // ------------------------------------------------------------------ the bank house between Grove Street and Washington Place (1920s): dark red brick, tall round windows in small panes with a stone key over each, a stone band, low windows above, a green copper roof with dormers, square chimneys
+  look('Bnk', 'brick', '#54403a', '#b9bdb4', { bay: 3.4, fh: 3, w: 1.35, h: 1.5, sill: 0.8, px: 3, py: 2 }); flat('Cop', '#5f8272', 'stucco', { rough: 0.6 }); flat('Tru', '#9b9484', 'stone'); flat('Chi', '#573a30', 'brick');
+  var BNK = [60.4, 3098.3, 66.8, 3089.5, 91.8, 3102.9, 83, 3114.9];
+  own('cornBank', [77.9, 3103.3], BNK, { H: 9, near: 115, w: 'uBnkP', par: 0, f: [[79.9, 3095.1], [62.6, 3093.2]], b: [[0, 6.2, 'uBnkP'], [6.2, 9, 'uBnkW', 3.4]], m: [[5.9, 0.6, 0.35, 'uTru'], [8.8, 0.3, 0.45, 'uCop', 1]],
+    fs: function (k, len) { bays(len, Math.round((len - 0.6) / 3.8), function (x) { V.pane(k, V.round(x, 0.9, 2.4, 3.1), 0.04, 'vSash'); }); },
+    sh: function (k) { var Q = slope(k, BNK, 9.1, 12, 0.3, 'uSla', 'uCop'); [[72.5, 3096, 14.6], [84, 3102.4, 15.8], [68.4, 3100.6, 14.9]].forEach(function (q) { k.box(q[0], q[1], 1.1, 1.5, 9.5, q[2], 'uChi', P0); k.box(q[0], q[1], 1.3, 1.7, q[2], q[2] + 0.2, 'uTru', P0); }); k.box(77, 3102.4, 2.6, 2.6, 12, 13.4, 'uCop', P0); },
+    d: [0, 1].map(function () { return function (k, len, i) { var n = Math.round((len - 0.6) / 3.8), y; rings(k, len, n, 4, 2.4, 0.42, 0.12, 'uChi', 0.3);
+      bays(len, n, function (x, a) { V.slab(k, x - 0.2, x + 0.2, 5.15, 5.75, 0.26, 'uTru', { under: true }); V.slab(k, x - 1.4, x + 1.4, 0.65, 0.9, 0.2, 'uTru', { under: true }); for (y = 1.5; y < 4.9; y += 0.58) V.slab(k, x - 1.15 + (y > 4.4 ? 0.4 : 0), x + 1.15 - (y > 4.4 ? 0.4 : 0), y - 0.03, y + 0.03, 0.08, 'uBnkP'); [-0.72, -0.24, 0.24, 0.72].forEach(function (u) { V.slab(k, x + u - 0.03, x + u + 0.03, 0.9, 5, 0.08, 'uBnkP', { top: false }); }); if (a < n - 1) V.slab(k, x + 1.45, x + 3.8 - 1.45, 3.7, 3.95, 0.09, 'uTru'); });
+      bays(len, Math.round((len - 0.6) / 3.4), function (x, a) { V.slab(k, x - 0.95, x + 0.95, 8.55, 8.75, 0.12, 'uTru', { under: true }); V.slab(k, x - 0.9, x + 0.9, 6.82, 7, 0.14, 'uTru', { under: true }); if (a % 2 === (i ? 1 : 1) && x > 2.4 && x < len - 2.4) { V.slab(k, x - 0.75, x + 0.75, 9.3, 10.9, -0.35, 'uCop', { z0: -1.9 }); pane(k, x - 0.5, x + 0.5, 9.6, 10.6, 'vSash', -0.3); V.slab(k, x - 0.9, x + 0.9, 10.9, 11.1, -0.2, 'uCop', { z0: -2.1, under: true }); } });
+      V.slab(k, 0, len, 0, 0.5, 0.12, 'uTru'); V.slab(k, 0, len, 9.1, 9.3, 0.25, 'uCop'); if (i) { door(k, len / 2, 0.3, 1.9, 2.9, 'vGold', 'uTru'); } else { [0, 1].forEach(function (q) { V.lantern(k, len * (0.35 + q * 0.3), 3.2, 0.5, 0.6); }); k.box(len * 0.12, 0.7, 0.14, 1.0, 5.1, 7.4, 'snBlue', P0); } }; }) });
+
+  // ------------------------------------------------------------------ 101 Seventh Avenue South: old brick on the narrow side, a front of dark grey pressed metal to the avenue, four windows side by side with a row of diamonds between the floors; pizza below
+  look('One', 'brick', '#6d4d44', '#3b3431', { bay: 2.4, fh: 3.35, w: 1.05, h: 2.15, sill: 0.7 }); look('Met', 'stucco', '#4c4d48', '#33291f', { bay: 1.27, fh: 3.35, w: 1.05, h: 2.15, sill: 0.75, fr: 0.08, dep: 0.16 }); flat('Mus', '#857350'); flat('Dia', '#5d5e58');
+  own('seventhS101', [62.9, 3113.9], [55.7, 3111.8, 54.4, 3110.8, 54.0, 3105.7, 55.6, 3103.4, 66.6, 3111.4, 62.6, 3116.8, 59.2, 3114.4, 58.9, 3112.8, 57.4, 3111.8], { H: 18.4, near: 105, par: 0.2, w: 'uOneP', f: [[47, 3108.6], [50, 3101.5]], each: function (i) { return i ? [[0, 4, 'uMus'], [4, 17.4, 'uOneW', 2.4, 4], [17.4, 18.4, 'uMetP']] : [[0, 4, 'uMus'], [4, 17.4, 'uMetW', 1.27, 4], [17.4, 18.4, 'uMetP']]; }, m: [[3.75, 0.4, 0.3, 'uMus'], [17.9, 0.55, 0.4, 'uMetP']],
+    sh: function (k) { [[13, [66.8, 3120, 70.9, 3114.4, 79.1, 3120.5, 75, 3126.1]], [6.4, [66.8, 3120, 62.5, 3116.9, 66.6, 3111.3, 70.9, 3114.4]]].forEach(function (q) { k.prism(q[1], 0, q[0], 'uOneP'); k.cap(q[1], q[0], 'cityRoof'); }); },
+    d: [function (k, len) { var f, x, y; for (f = 0; f < 4; f++) { y = 4 + f * 3.35; for (x = 0.7; x < len - 0.3; x += 1.2) { V.stroke(k, x - 0.42, y + 0.33, x, y + 0.53, 0.07, 0.08, 'uDia'); V.stroke(k, x, y + 0.53, x + 0.42, y + 0.33, 0.07, 0.08, 'uDia'); V.stroke(k, x - 0.42, y + 0.33, x, y + 0.13, 0.07, 0.08, 'uDia'); V.stroke(k, x, y + 0.13, x + 0.42, y + 0.33, 0.07, 0.08, 'uDia'); } V.slab(k, 0, len, y + 0.6, y + 0.74, 0.16, 'uMetP', { under: true }); V.slab(k, 0, len, y + 2.95, y + 3.1, 0.12, 'uMetP', { under: true }); } [0.12, len - 0.12].forEach(function (u) { V.slab(k, u - 0.12, u + 0.12, 4, 17.6, 0.12, 'uMetP', { top: false }); }); },   // the shop below is the Shops chat's
+    function (k, len) { for (var f = 0; f < 4; f++) { V.slab(k, len / 2 - 0.75, len / 2 + 0.75, 4.5 + f * 3.35, 4.7 + f * 3.35, 0.13, 'uMetP', { under: true }); V.slab(k, len / 2 - 0.75, len / 2 + 0.75, 6.85 + f * 3.35, 7.1 + f * 3.35, 0.1, 'uMetP', { under: true }); } k.box(len / 2, 0.2, 0.66, 0.5, 4.75, 5.15, 'vCream', P0); k.box(len / 2, 0.2, 0.66, 0.5, 11.45, 11.85, 'vCream', P0); V.text(k, '101', len / 2, 3.0, 0.3, 0.08, 'vBlack'); door(k, len / 2, 0.15, 1.2, 2.5, 'vDoor'); }] });
+
+  // ------------------------------------------------------------------ 125 Seventh Avenue South: a long box in tan panels, slit windows in pairs, and a storey and a half of blue glass on top; shops below, a sports club above them
+  look('Box', 'stone', '#857b6c', '#5c6f7c', { bay: 4, fh: 5.8, w: 2.3, h: 3.6, sill: 1.1, n: 2, mw: 0.62, px: 1, py: 4, dep: 0.35, jw: 1.3, jh: 1.3 }); S('uGla', { kind: 1, bay: 1.35, fh: 2.6, w: 1.27, h: 2.5, sill: 0.05, px: 2, py: 2, fr: 0.045, dep: 0.05, tex: 'stucco', wall: '#7d8a92', mu: '#8b989f', bl: 0.05, lit: 0.9, e: 0.3, rough: 0.35, f0: 0.12 }); flat('Bnd', '#75695a', 'stone');
+  own('seventhS115', [54.5, 2988.3], [64.0, 2992.7, 58.0, 2997.7, 61.5, 3001.9, 45.1, 3015.6, 42.1, 2975.0, 46.2, 2971.5], { H: 17, near: 120, par: 0.15, w: 'uBoxP', f: [[36, 2995.4], [42, 2971], [60, 2978]], b: [[0, 4.8, 'uBoxP'], [4.8, 10.6, 'uBoxW', 4], [10.6, 11.5, 'uBnd'], [11.5, 16.7, 'uGla', 1.35, 2], [16.7, 17, 'uBnd']], m: [[4.6, 0.3, 0.2, 'uBnd', 1], [11.2, 0.35, 0.3, 'uBnd', 1], [16.7, 0.35, 0.25, 'uBnd', 1]],
+    sh: function (k) { [[19.8, [56.8, 2984.1, 52.6, 2987.6, 48.9, 2983.2, 50.1, 2982.2, 46.4, 2977.7, 49.3, 2975.2]], [20.5, [62.3, 2990.7, 59.3, 2993.2, 56.8, 2990.2, 54.8, 2991.9, 53.3, 2990.2, 58.3, 2986.0]]].forEach(function (q) { k.prism(q[1], 17, q[0], 'uBnd'); k.cap(q[1], q[0], 'cityRoof'); }); },
+    d: [function (k, len) { var i; V.text(k, 'SEVENTH AVENUE SPORTS CLUB', len * 0.42, 5.05, 0.6, 0.25, 'neonRed', { w: 1.3, neon: 0.03 }); for (i = 0; i <= 10; i++) V.slab(k, Math.max(0, i * len / 10 - 0.02), i * len / 10 + 0.02, 4.9, 10.6, 0.02, 'uBnd', { top: false }); },
+    function () { }, function (k, len) { door(k, len * 0.3, 0.15, 2, 2.7, 'vDoor', 'uBnd'); }] });
+})();

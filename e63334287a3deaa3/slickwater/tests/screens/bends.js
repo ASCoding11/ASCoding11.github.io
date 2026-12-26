@@ -1,0 +1,8 @@
+// The turn sign speaks of turns only: 200 ways across the island. Where a street bends and nothing else goes on straighter there is no sign, and no real corner has lost its own (two lefts across a median are one sign: turn back).   node tests/play.js tests/screens/bends.js
+await ev(async () => { await __RP__.start('new'); });
+const o = await ev(() => { const R = RP.Roads, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)); let r = 7, all = 0, quiet = 0, own = 0, lost = [], ways = 0; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647, L = R.E.filter(e => e.ok);
+  const yaw = (q, end) => { const e = q[0], l = Math.min(9, e.L / 2), a = R.at(e, end === (q[1] > 0) ? e.L - l : l, 0, {}); return q[1] > 0 ? a.yaw : a.yaw + Math.PI; };
+  for (let i = 0; i < 200; i++) { const p = L[Math.floor(rnd() * L.length)], q = L[Math.floor(rnd() * L.length)], a = R.at(p, p.L / 2, 0, {}), b = R.at(q, q.L / 2, 0, {}), w = RP.Gps.find(a.x, a.z, b.x, b.z, false, 0, 0), E = w && R.route(a.x, a.z, b.x, b.z, 0, 0, false).E; if (!w) continue; ways++;
+    for (let k = 1; k < E.length; k++) { const t = wrap(yaw(E[k], false) - yaw(E[k - 1], true)); if (Math.abs(t) < 0.62) continue; all++; const n = R.N[E[k - 1][1] > 0 ? E[k - 1][0].b : E[k - 1][0].a], said = w.turns.some(u => Math.hypot(u.x - n.x, u.z - n.z) < (u.dir === 'uturn' ? 60 : 26)), same = E[k][0].name === E[k - 1][0].name; if (!said) { quiet++; if (!same) lost.push([E[k - 1][0].name, E[k][0].name, Math.round(n.x), Math.round(n.z)]); } else if (same) own++; } }
+  return { ways, all, quiet, own, lost }; });
+log(JSON.stringify(o)); ok(o.ways + ' ways, ' + o.all + ' corners: ' + o.quiet + ' bends without a sign, ' + o.lost.length + ' real corners without one', o.ways > 150 && o.quiet > 0 && !o.lost.length);

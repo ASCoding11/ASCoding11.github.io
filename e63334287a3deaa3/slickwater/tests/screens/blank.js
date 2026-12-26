@@ -1,0 +1,14 @@
+// No picture comes out blank, whatever AutoRes does at that moment: changing the size of the canvas empties it. The game's own loop runs, and the canvas keeps
+// nothing between two pictures, as for a player.   LIVE=1 INIT=tests/screens/blank-init.js W=800 H=500 OUT=/tmp/b_ node tests/play.js tests/screens/blank.js
+const kept = await ev(() => RP.R.renderer.getContext().getContextAttributes().preserveDrawingBuffer); ok('the canvas keeps nothing, as in the real game', kept === false);
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
+const look = `window.dark = b => createImageBitmap(b).then(i => { const c = document.createElement('canvas'); c.width = 32; c.height = 20; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 32, 20); const d = x.getImageData(0, 0, 32, 20).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (d[k] + d[k + 1] + d[k + 2] < 24) n++; return n / 640; });
+  window.sizes = () => { const r = RP.R.renderer, q = [0.6, 1, 0.7, 0.9]; window._sz = (window._sz || 0) + 1; r.__set(r.__want * q[_sz % 4]); };`;
+await ev(look);
+// the phone: the size changes before the press, right after it, at every picture, and just after the grab
+const F = await ev(async () => { const out = [], was = HTMLCanvasElement.prototype.toBlob, got = []; HTMLCanvasElement.prototype.toBlob = function (fn, a, b) { was.call(this, z => { got.push(z); fn(z); }, a, b); };
+  RP.Phone.open('camera'); await new Promise(r => setTimeout(r, 1500)); RP.Phone.nav('a'); await new Promise(r => setTimeout(r, 1500)); const wait = () => new Promise(r => requestAnimationFrame(r)); let run = false; (function all() { requestAnimationFrame(all); if (run) sizes(); })();
+  for (let i = 0; i < 12; i++) { run = i % 4 === 2; if (i % 4 === 0) sizes(); const n = got.length; document.getElementById('fShot').click(); if (i % 4 === 1) sizes(); if (i % 4 === 3) { await wait(); sizes(); } for (let k = 0; k < 60 && got.length === n; k++) await new Promise(r => setTimeout(r, 100)); if (got.length > n) out.push(+(await dark(got[n])).toFixed(2)); else out.push('none'); } run = false; RP.Phone.close(); HTMLCanvasElement.prototype.toBlob = was; return out; });
+log('phone, how much of each is black: ' + F.join(' ')); ok('12 pictures with the phone, none blank', F.length === 12 && F.every(v => v < 0.5));
+const Q = await ev(async () => { const out = []; RP.Game.pause(true); RP.Photo.open(); await new Promise(r => setTimeout(r, 1000)); HTMLAnchorElement.prototype.click = () => {}; for (let i = 0; i < 6; i++) { if (i % 3 === 0) sizes(); const q = RP.Photo.save(); if (i % 3 === 1) sizes(); const l = await q; out.push(l ? +(await dark(l.blob)).toFixed(2) : 'none'); await new Promise(r => setTimeout(r, 200)); } RP.Photo.close(); return out; });
+log('photo mode: ' + Q.join(' ')); ok('6 pictures in photo mode, none blank', Q.length === 6 && Q.every(v => v < 0.5));

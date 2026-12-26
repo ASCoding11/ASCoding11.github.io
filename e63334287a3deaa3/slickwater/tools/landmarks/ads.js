@@ -1,0 +1,4 @@
+// node ads.js <folder of cut-outs> <out.png>: draws ads.html (web server on the repo's root, port 8971). See ads.md
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [, , CUT, OUT] = process.argv;
+(async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('console', m => m.type() === 'error' && console.log(m.text())); p.on('pageerror', e => console.log(e.stack)); await p.route('**/cut/*.png', r => { const f = path.join(CUT, path.basename(new URL(r.request().url()).pathname)); fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort(); });
+  await p.goto('http://127.0.0.1:8971/e63334287a3deaa3/slickwater/tools/landmarks/ads.html'); await p.waitForFunction(() => window.DONE, null, { timeout: 60000 }); fs.writeFileSync(OUT, Buffer.from((await p.evaluate(() => window.OUT)).split(',')[1], 'base64')); await b.close(); })();

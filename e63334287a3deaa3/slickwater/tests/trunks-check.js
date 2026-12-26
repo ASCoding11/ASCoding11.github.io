@@ -1,0 +1,17 @@
+// People and the real trees: on narrow sidewalks they go round the trunks, not through them, and nobody gets stuck. (node tests/play.js tests/trunks-check.js; ONLY=W 21)
+// Every trunk is taken from the trees as they are drawn, not from the walls, so a tree that isn't solid shows too.
+const env = process.env, SPOTS = [['W 21 St', '8 Av', '9 Av'], ['E 10 St', '2 Av', '1 Av'], ['W 4 St', 'Perry St', 'W 11 St'], ['Mott St', 'Bayard St', 'Canal St'], ['E 70 St', 'Lexington Av', '3 Av']];
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; WebGL2RenderingContext.prototype.drawArrays = function () {}; });
+for (const [st, a, b] of SPOTS.filter(v => !env.ONLY || v[0].startsWith(env.ONLY))) {
+  const r = await ev(async ([st, a, b]) => {
+    const R = RP.Roads, at = n => new Set(R.N[n].e.map(i => R.E[i].name)); let L = R.E.filter(e => e.name === st && e.ok && e.kind === 'street'), e = L.filter(e => { const p = at(e.a), q = at(e.b); return p.has(a) && q.has(b) || p.has(b) && q.has(a); })[0] || L.filter(e => at(e.a).has(a) || at(e.b).has(a)).sort((x, y) => y.L - x.L)[0]; if (!e) return { none: true, some: L.length };
+    RP.Clock.day = 3; RP.Clock.set(15); const w = R.at(e, e.L / 2, e.wr + 1.8, {}); await __RP__.go(w.x, w.z, w.yaw); __RP__.sim(2); RP._noDraw = true; __RP__.step(900);
+    const POOL = RP.Pool, T = [], o = { L: Math.round(e.L), at: [Math.round(w.x), Math.round(w.z)], trees: 0, soft: 0, n: 0, in: 0, held: 0, lost: 0, closed: 0, sides: [] }; const seen = new Set();
+    for (let tx = -1; tx < 2; tx++) for (let tz = -1; tz < 2; tz++) { const t = RP.City.at(w.x + tx * 90, w.z + tz * 90); if (!t || seen.has(t) || !t.props) continue; seen.add(t); const D = POOL.sets['tree ' + t.k]; if (D) for (let i = 0; i < D.n; i++) { const w0 = i * POOL.N, m = POOL.models[D.a[w0 + 7]]; if (m.far < 0) continue; const X = D.a[w0], Z = D.a[w0 + 2]; if (Math.hypot(X - w.x, Z - w.z) < 80) o.trees++, T.push([X, Z, Math.max(0.09, m.r * D.a[w0 + 4])]); } }
+    const near = T.filter(t => t.length > 2); for (const t of near) if (Math.hypot(t[0] - w.x, t[1] - w.z) < 40 && RP.Collide.ready(t[0], t[1]) && !RP.W.blocked(t[0], 0.6, t[1], 0.05, 1)) o.soft++; o.v2 = [Math.min(...near.map(t => t[2])), Math.max(...near.map(t => t[2]))];
+    for (const h of R.near(w.x, w.z, 60)) if (h.e.kind === 'street' && h.e.ok && h.e.L > 25) for (const s of [1, -1]) { const q = RP.Peds.side(h.e, s); if (!RP.Peds.good(q)) { o.closed++; o.sides.push(h.e.name + s); } }
+    const was = new Map(), lost0 = new Map(RP.Peds.list.map(m => [m.id, m.lost || 0]));
+    for (let i = 0; i < 80; i++) { __RP__.step(45); for (const m of RP.Peds.list) { if (m.near > 60 || m.spot || m.keep || m.door || !['go', 'cross', 'mate'].includes(m.state)) continue; o.n++; for (const t of near) if (Math.abs(t[0] - m.pos.x) < 0.5 && Math.hypot(t[0] - m.pos.x, t[1] - m.pos.z)< t[2]) { o.in++; break; } const p = was.get(m.id); if (p && !m.lead && !m.mate && Math.hypot(p[0] - m.pos.x, p[1] - m.pos.z) < 0.12) o.held++; was.set(m.id, [m.pos.x, m.pos.z]); } }
+    for (const m of RP.Peds.list) o.lost += (m.lost || 0) - (lost0.get(m.id) || 0); o.ways = (RP.Peds.ways || []).map(v => +v.toFixed(1)); return o; }, [st, a, b]);
+  log(st, JSON.stringify(r)); ok(`${st}: ${r.trees} trees, ${r.soft} of them not solid; ${r.in} in a trunk of ${r.n} looks, ${r.held} standing still, ${r.lost} gave up, ${r.closed} sidewalks nobody uses`, r.n > 150 && r.soft === 0 && r.in < r.n * 0.005 && r.held < r.n * 0.03);
+}

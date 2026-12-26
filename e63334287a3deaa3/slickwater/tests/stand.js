@@ -1,0 +1,5 @@
+// every kind of vehicle, put down in a real street, stands on the road and doesn't climb itself; then drives off
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1009, 1669, 1.57); });
+const r = await ev(() => { const V = RP.Vehicles, p = RP.G.player, x = p.pos.x, z = p.pos.z, bad = [], L = []; for (const k of Object.keys(RP.Cars.kinds)) { const t = V.type(k); if (t.water || t.air) continue; const v = V.spawn(k, x + 3, z, 1.57); let hi = 0, tilt = 0; for (let i = 0; i < 10; i++) { __RP__.sim(6); hi = Math.max(hi, Math.abs(v.pos.y)); tilt = Math.max(tilt, Math.abs(v.pitch)); }
+  p.state = 'move'; p.st = 1; const got = V.enter(p, v); __RP__.move(0, 1); __RP__.sim(80); __RP__.move(0, 0); const go = Math.hypot(v.vx, v.vz); hi = Math.max(hi, Math.abs(v.pos.y)); p.vehicle = null; v.driver = null; p.state = 'move'; p.pos.set(x, 0.05, z); V.remove(v); L.push(k + ' ' + hi.toFixed(2) + ' ' + tilt.toFixed(2) + ' ' + go.toFixed(1)); if (hi > 0.2 || tilt > 0.08 || !got || go < 1) bad.push(k); } return { bad, L }; });
+log(r.L.join(' | ')); ok('all stand on the road and drive off ' + r.bad.join(), !r.bad.length);

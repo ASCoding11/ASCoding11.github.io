@@ -1,296 +1,293 @@
-/* Grand Burglary: how the people on the street are drawn. js/peds.js decides who they are and what they do; this file
-   gives each of them a body, clothes and a way of moving.
-   SW.crowd = { LOOKS, init(max), body(), dress(b, p), begin(dt), put(b, m), end(), stats }
-
-   A person is people.js's person (the same joints, the same planted walk as the player), but nobody has a mesh of their own.
-   Every frame each body's 17 joints go into one row of a small picture, uFolk, together with its colours, and a shape is
-   drawn once for everybody who wears it: the vertex shader looks up the row (aRow) and bends the shape itself. So the
-   street costs one draw call for everybody further off, one for each look that is close, and one for all their shadows.
-     close up      a LOOKS entry: a people.js model made at detail 0 with a face, 2,900 to 3,900 triangles. High only, the
-                   nearest T.nearMax people within T.nearIn m. Made one a frame after the game starts.
-     further off, their shadows, and everybody on Low      one plain figure of about 1,100 triangles (800 for a shadow) that holds every kind of
-                   hair, hat, sleeve and skirt; the bits of a person say which of them that person shows.
-
-   Colours. A shape is not painted: each corner has a slot (SLOT) and a shade, and the row has the colour of every slot. In
-   LOOKS the slots are written as the pure colours in TAG; any other colour is a fixed one and stays as it is. peds.js
-   picks top, legs, skin and hair (its random numbers stay in step with older saves of a test); the rest is chosen here
-   from the person's id. */
+/*
+ * The crowd (RP.Crowd): many people for little. Those near you are full actors (RP.Chars); everybody else is drawn together, in one
+ * call and one more for their shadows: one big mesh with all the bodies in it (T.BatchedMesh), one stack of small pictures, and a
+ * table of poses, baked here from the same motion library the actors use, that the graphics card reads. Going from one to the
+ * other keeps the body, the clothes and the step, so you don't see it.
+ *
+ *   var h = RP.Crowd.add({ x, y, z, yaw, act: 'walk', speed: 1.3, kind: 'guest', body: 'nym02', tint })   somebody (all but x, z may be left out)
+ *       body: left out, the one seen least near there. Move them yourself: h.pos (feet), h.yaw, h.speed (m/s), h.act:
+ *       'walk' (stands still at speed 0; runs above 2.8), 'stand', 'chat', 'phone', 'text', 'cower', and any act of
+ *                  js/motion.js: 'lean', 'leanText', 'sit', 'film', 'handsUp' (the others are only seen near you: far away they stand)
+ *       h.pack     the colour of the backpack they wear, or null (add() decides, or takes o.pack)
+ *       h.carry    what they carry (js/motion.js), null for nothing; left out of add(), some have a coffee or a bag
+ *       h.brolly   has an umbrella, and puts it up when it rains (left out: six in ten)
+ *       h.style    how they walk (actor.gait)
+ *       h.actor    the full actor while they are near, else null. h.onNear(h, actor), h.onFar(h, actor): told when that changes
+ *       h.own      set it while something else moves the actor (RP.AI.spawnCiv(spot, { actor: h.actor })): this file then leaves it
+ *                  alone, and keeps it. Set it back to false, with h.pos and h.yaw right, to give it back
+ *       h.far      set it, and they are never drawn in full
+ *   RP.Crowd.remove(h), RP.Crowd.clear()
+ *   RP.Crowd.update(dt)    once a frame, after you have moved them (the system 'crowdview' does it)
+ *   RP.Crowd.MAX           how many there can be at most
+ */
 (function () {
   'use strict';
-  const SW = window.SW, MK = window.MK, A = SW.people;
-  const T = SW.TUNING.crowd = {
-    nearIn: 15, nearOut: 18, nearMax: 8,         // m from the camera: into the close shape, out of it; how many at once
-    shadow: 46,                                  // m: further than this from the middle of the shadow map nobody casts one
-    poseK: 14, fallK: 20,                        // 1/s: how fast a pose is reached, walking and falling
-    tall: 0.05                                   // everybody is up to this much taller or shorter than people.js's person
-  };
-  const H = A.H, N = 17, COLS = 60, C0 = N * 3;            // a row: three texels a joint, then the bits, then the colours
-  const SLOT = { fixed: 0, skin: 1, hair: 2, top: 3, legs: 4, accent: 5, shoe: 6, second: 7 };
-  const TAG = { skin: '#ff00ff', hair: '#00ffff', top: '#ff0000', legs: '#00ff00', accent: '#0000ff', shoe: '#ffff00', second: '#00ff80' };
-  const SK = TAG.skin, HR = TAG.hair, TP = TAG.top, LG = TAG.legs, AC = TAG.accent, SH = TAG.shoe, SC = TAG.second;
-  // what the plain figure can show
-  const BIT = { long: 1, bare: 2, pants: 4, shins: 8, short: 16, mane: 32, bun: 64, brim: 128, cap: 256, hard: 512, skirt: 1024, vest: 2048, front: 4096, pack: 8192, phone: 16384, bag: 32768 };
+  var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 300, near: 0, drawn: 0 }, W = 256, NB = 67;
+  // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
+  //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
+  var Q = { low: [2, 11, 13, 90, 22, 38, 62], medium: [6, 17, 12, 150, 25, 42, 78], high: [10, 28, 42, 200, 75, 130, 170] };   // (near ones, how near; the finer far shape up to; seen up to; the simple shape from; the next, some 40 pixels tall, from; the simplest, some 20, from)
+  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
+  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
-  // ---- clothes. All in metres on somebody standing still, 1.76 tall (people.js has the list of what S can do)
-  const on = (S, bone, x, y, dir, fn) => { const z = S.z(x, y, dir); S.add(bone, (g) => g.at(x, y, z, 0, dir < 0 ? Math.PI : 0, 0, () => fn(g))); };
-  const face = (S) => S.add('head', (g) => {
-    const y = S.HY, n = [[-0.017, y - 0.03, 0.111], [0.017, y - 0.03, 0.111], [0, y - 0.026, 0.139], [0, y + 0.014, 0.109]];
-    g.tri(n[0], n[2], n[3], SK).tri(n[2], n[1], n[3], SK).tri(n[0], n[1], n[2], SK);
-    g.flat([[-0.026, y - 0.069], [0.026, y - 0.069], [0.014, y - 0.079], [-0.014, y - 0.079]], 0.1165, '#8f4a42', 1);
-    for (let s = -1; s <= 1; s += 2) g.at(s * 0.039, y + 0.044, 0.1035, -0.12, s * 0.3, s * -0.08, () => g.box(0, 0, 0, 0.036, 0.008, 0.008, 0.002, HR));
-  });
-  const skirt = (S, y0, y1, w0, d0, w1, d1, col, n) => S.add('skirt', (g) => {
-    const at = (i, t, k) => { const a = i / n * Math.PI * 2; return [Math.sin(a) * (w0 + (w1 - w0) * t - k), y0 + (y1 - y0) * t, Math.cos(a) * (d0 + (d1 - d0) * t - k)]; };
-    for (let j = 0; j < 3; j++) for (let i = 0; i < n; i++) { const a = at(i, j / 3, 0), b = at(i + 1, j / 3, 0), c = at(i + 1, (j + 1) / 3, 0), d = at(i, (j + 1) / 3, 0); g.tri(a, d, c, col).tri(a, c, b, col); if (j === 2) g.tri(a, c, d, col).tri(a, b, c, col); }
-  });
-  const jacket = (S, y0) => { S.shape('top collar', 1, [[-0.075, 1.5], [0.075, 1.5], [0.012, y0], [-0.012, y0]], SC); for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.06, 1.5], [s * 0.125, 1.46], [s * 0.115, 1.36], [s * 0.012, y0 - 0.02], [s * 0.012, y0 + 0.02]], SHADE); };
-  const SHADE = '#1c2329', LEATHER = '#6b452c', SILVER = '#d6dde0', INK = '#14202a';
-  const glasses = (S) => S.add('head', (g) => { const y = S.HY; for (let s = -1; s <= 1; s += 2) g.at(s * 0.036, y + 0.012, 0.114, 0, s * 0.24, 0, () => g.box(0, -0.018, 0, 0.056, 0.01, 0.017, 0.004, [INK, 'pane'])); g.box(0, y + 0.012, 0.122, 0.03, 0.008, y + 0.02, 0.002, INK); });
-  const pack = (S) => { for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.075, 1.6], [s * 0.115, 1.6], [s * 0.125, 1.1], [s * 0.085, 1.1]], SHADE); const z = S.z(0, 1.2, -1); S.add('chest', (g) => g.box(0, 1.0, z - 0.065, 0.3, 0.15, 1.38, 0.05, SC, 0.26, 0.12).box(0, 1.03, z - 0.15, 0.21, 0.04, 1.2, 0.02, AC).box(0, 1.36, z - 0.05, 0.05, 0.04, 1.42, 0.01, SHADE)); };
-  const dome = (S, col, brim) => S.add('head', (g) => g.at(0, S.HY, 0, -0.05, 0, 0, () => {
-    const Y = [0.028, 0.075, 0.12, 0.155]; for (let i = 0; i < 3; i++) g.rings(S.head(Math.min(0.128, Y[i]), 0.022 + i * 0.004, 0, 10), Y[i], S.head(Math.min(0.128, Y[i + 1]), 0.026 + i * 0.004, 0, 10).map((q) => (i === 2 ? [q[0] * 0.72, q[1] * 0.72] : q)), Y[i + 1], col, i < 2);
-    g.rings(S.head(0.028, 0.034, brim, 10), 0.02, S.head(0.028, 0.03, brim * 0.9, 10), 0.034, col); g.box(0, 0.05, 0, 0.03, 0.26, 0.168, 0.008, col, 0.03, 0.12); }));
-  const straw = (S) => S.add('head', (g) => g.at(0, S.HY, 0, -0.08, 0, 0, () => {
-    const n = 12, e = (o, k) => S.head(0.05, o, 0, n).map((q) => [q[0] * k, q[1] * k]);
-    g.rings(e(0.115, 1), 0.02, e(0.016, 1), 0.058, '#e8d3a0', true); g.rings(e(0.016, 1), 0.054, e(0.115, 1), 0.016, '#cdb27c', true);        // the brim, from above and from below
-    g.rings(e(0.017, 1), 0.056, e(0.014, 1), 0.092, AC, true); g.rings(e(0.013, 1), 0.09, e(0.0, 0.86), 0.16, '#e8d3a0'); }));
-  const band = (S, y, w, col) => S.band('top', y, y + w, col);
-  const MAN = { shoulder: 1.12, chest: 1.1, waist: 1.1, arm: 1.08 };
-  const WOMAN = { shoulder: 0.99, chest: 1.05, waist: 0.98, hip: 1.17, arm: 1.02, leg: 1.04, hand: 1.04, foot: 1.0, neck: 0.9 };
-
-  /* bits: what the plain figure shows for this look. accent and second: palettes for those two slots; shoe: for the shoes.
-     both: the legs take the colour of the top (a suit). sleeves: who among 'local' wears it: true long, false bare arms. */
-  const LOOKS = {
-    tee:     { sleeves: false, bits: ['bare', 'pants', 'short'], accent: ['clothE', 'clothF', 'clothA'], shoe: ['clothE', 'clothF', 'roof'],
-      top: 'tee', slen: 0.19, style: 'flat', draw(S) { band(S, 1.2, 0.028, AC); band(S, 1.26, 0.028, AC); } },
-    dress:   { sleeves: false, woman: true, bits: ['bare', 'shins', 'bun', 'skirt'], accent: ['clothE', 'clothC'], shoe: ['clothE', LEATHER, 'ink'], dressed: true,
-      top: 'tee', slen: 0.09, bottom: 'shorts', style: 'bun', tuck: true, draw(S) { S.band('top', 1.03, 1.075, AC); skirt(S, 1.05, 0.56, 0.165, 0.125, 0.235, 0.215, TP, 14); } },
-    cap:     { sleeves: false, bits: ['bare', 'shins', 'cap', 'short'], accent: ['clothB', 'clothA', 'clothF', 'clothE'], shoe: ['clothE', 'clothF'],
-      top: 'tee', slen: 0.21, bottom: 'shorts', beard: 0.95, socks: { c: '#f1ece0', h: 0.3 }, hat: { top: true, draw: (S) => S.cap(AC) }, draw(S) { S.shape('top', 1, [[-0.07, 1.2], [0.07, 1.2], [0.07, 1.31], [-0.07, 1.31]], AC); } },
-    shirt:   { sleeves: true, bits: ['long', 'pants', 'short', 'front'], accent: ['clothF', 'brick'], second: ['clothE', 'wallC'], shoe: [LEATHER, 'clothF', 'roof'], style: 'side', tuck: true,
-      draw(S) { S.band('top legs', 0.985, 1.025, LEATHER); on(S, 'hips', 0, 1.005, 1, (g) => g.box(0, -0.018, 0.004, 0.045, 0.012, 0.018, 0.004, [SILVER, 'metal'])); S.shape('top collar', 1, [[-0.04, 1.5], [0.04, 1.5], [0, 1.39]], SC); S.shape('top', 1, [[-0.008, 1.4], [0.008, 1.4], [0.008, 1.02], [-0.008, 1.02]], SC); S.shape('top', 1, [[0.06, 1.23], [0.13, 1.23], [0.13, 1.31], [0.06, 1.31]], AC); } },
-    hood:    { sleeves: true, bits: ['long', 'pants', 'short'], accent: ['clothE', 'clothC'], second: ['clothE'], shoe: ['clothE', 'clothA'],
-      draw(S) { S.shape('top', 1, [[-0.115, 0.96], [0.115, 0.96], [0.08, 1.1], [-0.08, 1.1]], SHADE); S.shape('top', 1, [[-0.108, 0.967], [0.108, 0.967], [0.075, 1.093], [-0.075, 1.093]], TP); for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.022, 1.45], [s * 0.032, 1.45], [s * 0.03, 1.3], [s * 0.022, 1.3]], AC);
-        S.add('chest', (g) => g.at(0, 1.47, -0.1, -0.35, 0, 0, () => g.box(0, -0.13, -0.03, 0.15, 0.05, -0.04, 0.02, TP, 0.25, 0.12).box(0, -0.04, -0.03, 0.25, 0.12, 0.03, 0.045, TP, 0.27, 0.15).box(0, 0.03, -0.03, 0.23, 0.11, 0.036, 0.04, SHADE))); } },
-    cardi:   { sleeves: true, woman: true, bits: ['long', 'pants', 'mane', 'front', 'bag'], accent: ['brick', 'clothF', 'clothA'], second: ['clothE', 'clothC', 'wallD'], shoe: [LEATHER, 'clothF', 'clothE'], style: 'long',
-      draw(S) { S.shape('top collar', 1, [[-0.055, 1.6], [0.055, 1.6], [0.075, 0.8], [-0.075, 0.8]], SC); S.shape('top collar', 1, [[-0.012, 1.46], [0.012, 1.46], [0.17, 1.02], [0.15, 1.0]], AC); S.shape('top collar', -1, [[-0.012, 1.46], [0.012, 1.46], [0.17, 1.02], [0.15, 1.0]], AC); S.add('hips', (g) => g.at(0.215, 0.8, -0.01, 0, 0, 0.06, () => g.box(0, 0, 0, 0.075, 0.25, 0.2, 0.02, AC, 0.06, 0.23))); } },
-    suit:    { type: 'suit', both: 0.75, bits: ['long', 'pants', 'short', 'front', 'bag'], accent: ['clothA', 'clothB', 'clothC', 'brick'], second: ['clothE', 'wallF', 'wallC'], shoe: ['ink', LEATHER], style: 'side', c: { cuff: SC },
-      draw(S) { jacket(S, 1.13); S.shape('top collar', 1, [[-0.015, 1.45], [0.015, 1.45], [0.022, 1.2], [0, 1.16], [-0.022, 1.2]], AC); S.shape('top', 1, [[0.075, 1.3], [0.125, 1.3], [0.12, 1.325], [0.08, 1.32]], SC); on(S, 'body', 0.004, 1.09, 1, (g) => g.box(0, -0.01, 0.002, 0.02, 0.01, 0.01, 0.003, SHADE));
-        S.add('haL', (g) => g.box(0.215, 0.5, 0.01, 0.09, 0.4, 0.73, 0.02, LEATHER).box(0.215, 0.73, 0.01, 0.02, 0.1, 0.775, 0.006, SHADE).box(0.262, 0.66, 0.01, 0.006, 0.05, 0.69, 0.002, [SILVER, 'metal'])); } },
-    blazer:  { type: 'suit', woman: true, both: 0.5, bits: ['long', 'pants', 'bun', 'front'], accent: ['clothC', 'clothA'], second: ['clothE', 'wallD', 'wallC'], shoe: ['ink', LEATHER], style: 'bun',
-      draw(S) { jacket(S, 1.1); S.scale(S.band('legs', -1, 0.55, LG), 0.86); on(S, 'chest', 0.085, 1.37, 1, (g) => g.box(0, -0.012, 0.002, 0.024, 0.01, 0.012, 0.004, [AC, 'metal'])); } },
-    holiday: { type: 'tourist', bits: ['bare', 'shins', 'brim', 'short', 'bag'], accent: ['clothA', 'clothB', 'accent'], second: ['clothE'], shoe: [LEATHER, 'clothE'], top: 'tee', slen: 0.24, bottom: 'shorts', hat: { top: true, draw: straw },
-      draw(S) { [[-0.1, 1.3], [0.07, 1.33], [-0.03, 1.14], [0.12, 1.14], [-0.13, 1.06], [0.03, 0.99]].forEach((q, i) => { for (let d = -1; d <= 1; d += 2) { const x = q[0] * d, r = 0.034; S.shape('top', d, [0, 1, 2, 3, 4].map((k) => { const a = k * 1.2566 + i; return [x + Math.cos(a) * r, q[1] + Math.sin(a) * r]; }), i & 1 ? SC : AC); } });
-        glasses(S); S.shape('top collar', 1, [[-0.075, 1.5], [-0.06, 1.5], [0.006, 1.16], [-0.006, 1.16]], INK); S.shape('top collar', 1, [[0.06, 1.5], [0.075, 1.5], [0.006, 1.16], [-0.006, 1.16]], INK);
-        on(S, 'chest', 0, 1.13, 1, (g) => { g.box(0, -0.035, 0.028, 0.12, 0.05, 0.04, 0.008, INK); g.box(-0.02, 0.04, 0.028, 0.04, 0.03, 0.054, 0.004, SHADE); g.at(0, 0, 0.05, Math.PI / 2, 0, 0, () => g.turn(0, 0, [[0.03, 0], [0.03, 0.035], [0.024, 0.036]], 8, SHADE).turn(0, 0, [[0.022, 0.03], [0.02, 0.0365]], 8, [INK, 'pane'])); }); } },
-    hiker:   { type: 'tourist', woman: true, bits: ['bare', 'shins', 'cap', 'mane', 'pack'], accent: ['clothA', 'clothC', 'clothB'], second: ['clothB', 'clothD', 'clothA'], shoe: [LEATHER, 'roof'], top: 'tee', slen: 0.13, bottom: 'shorts', style: 'pony', socks: { c: '#d9d2c0', h: 0.35 }, hat: { draw: (S) => S.cap(AC) }, draw(S) { pack(S); } },
-    docker:  { type: 'docker', bits: ['long', 'pants', 'hard', 'vest'], accent: ['clothC', 'wallF', 'pntCoral'], second: ['amber', 'pntQuay', 'accent'], shoe: [LEATHER, 'ink'], beard: 0.9, c: { top: SC, glove: '#c9a45c' }, hat: { top: true, draw: (S) => dome(S, AC, 0.03) },
-      draw(S) { S.shape('top collar', 1, [[-0.05, 1.6], [0.05, 1.6], [0.006, 1.2], [0.006, 0.8], [-0.006, 0.8], [-0.006, 1.2]], TP); const R = [SILVER, 'satin']; S.band('top', 1.03, 1.075, R); for (let s = -1; s <= 1; s += 2) for (let d = -1; d <= 1; d += 2) S.shape('top', d, [[s * 0.09, 1.6], [s * 0.125, 1.6], [s * 0.125, 1.075], [s * 0.09, 1.075]], R); S.band('sleeve', 1.13, 1.16, R); S.scale(S.band('legs', -1, 0.19, SH), 0.92);
-        for (let s = -1; s <= 1; s += 2) S.shape('legs', 1, [[s * 0.05, 0.44], [s * 0.14, 0.44], [s * 0.14, 0.58], [s * 0.05, 0.58]], SHADE); } },
-    runner:  { type: 'jogger', bits: ['bare', 'shins', 'short'], accent: ['clothE', 'clothC', 'accent'], shoe: ['accent', 'clothC', 'clothE'], top: 'tee', slen: 0.12, bottom: 'shorts', socks: { c: '#f1ece0', h: 0.22 },
-      draw(S) { for (let s = -1; s <= 1; s += 2) S.paint('top', [[s, 0, 0, 0.165], [0, 0, 1, -0.05], [0, 0, -1, -0.05]], AC); S.seam('legs', AC, 0.02); S.add('head', (g) => g.at(0, S.HY, 0, -0.06, 0, 0, () => g.rings(S.head(0.05, 0.017, 0, 12), 0.05, S.head(0.078, 0.017, 0, 12), 0.078, AC, true))); S.add('elL', (g) => g.box(0.207, 0.88, 0, 0.066, 0.072, 0.915, 0.014, INK)); } },
-    sprint:  { type: 'jogger', woman: true, bits: ['bare', 'pants', 'bun'], accent: ['clothC', 'accent', 'clothE'], shoe: ['clothE', 'accent'], top: 'tee', slen: 0.08, bottom: 'tights', style: 'pony', tuck: true, draw(S) { S.seam('legs', AC, 0.022); S.band('top', 1.0, 1.03, AC); } }
-  };
-  const FOR = { local: [], suit: [], tourist: [], docker: [], jogger: [] };
-  for (const k in LOOKS) { const L = LOOKS[k]; L.id = k; FOR[L.type || 'local'].push(L); L.mask = L.bits.reduce((m, b) => m | BIT[b], 0); L.geo = null; }
-
-  // ---- shapes
-  const tags = []; for (const k in TAG) { const c = SW.lin(TAG[k]), m = Math.max(c.r, c.g, c.b); tags.push([SLOT[k], c.r / m, c.g / m, c.b / m, k === 'skin' || k === 'hair' ? 0.42 : 0.06]); }
-  // the slot of a baked colour, and its shade (modelkit mixes a little of other colours into skin and hair)
-  const slotOf = (r, g, b, out) => {
-    const m = Math.max(r, g, b); out[0] = 0; if (m < 1e-5) return; let best = 9;
-    for (let i = 0; i < tags.length; i++) { const t = tags[i], d = Math.hypot(r / m - t[1], g / m - t[2], b / m - t[3]); if (d < t[4] && d < best) { best = d; out[0] = t[0]; out[1] = m; } }
-  };
-  /* One geometry from people.js's triangles or modelkit's: corners that are the same are kept once, colours become slots. */
-  function pack2(g, bits) {
-    const P = g.attributes.position, Q = g.attributes.normal, K = g.attributes.color, F = g.attributes.surf, I = g.attributes.skinIndex, W = g.attributes.skinWeight, n = P.count, src = g.index ? g.index.array : null, m = src ? src.length : n;
-    const seen = new Map(), ix = [], p = [], q = [], c = [], s = [], bi = [], bw = [], part = [], o = [0, 1], w = [0, 0, 0, 0];
-    for (let j = 0; j < m; j++) {
-      const i = src ? src[j] : j; slotOf(K.getX(i), K.getY(i), K.getZ(i), o); const f = o[0] === 0, r = f ? K.getX(i) : o[1], gg = f ? K.getY(i) : o[1], b = f ? K.getZ(i) : o[1], kind = F && F.itemSize === 1 ? F.getX(i) : 0, bit = bits ? bits[i] : 0;
-      const key = [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 4000)).join() + '|' + [Q.getX(i), Q.getY(i), Q.getZ(i)].map((v) => Math.round(v * 40)).join() + '|' + [r, gg, b].map((v) => Math.round(v * 60)).join() + '|' + o[0] + '|' + kind + '|' + bit;
-      let k = seen.get(key);
-      if (k === undefined) {
-        k = seen.size; seen.set(key, k); p.push(P.getX(i), P.getY(i), P.getZ(i)); q.push(Q.getX(i), Q.getY(i), Q.getZ(i)); c.push(r, gg, b); s.push(kind); part.push(o[0], bit);
-        w[0] = W.getX(i); w[1] = W.getY(i); w[2] = W.getZ(i); w[3] = W.getW(i); bi.push(I.getX(i), I.getY(i), I.getZ(i), I.getW(i)); bw.push(w[0], w[1], w[2], w[3]);
+  // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
+  function record(sex, name, act, from) {
+    var a = new RP.Chars.Actor(name, { body: name }), n = ACTS[act], gait = act === 'walk' || act === 'run', v = act === 'run' ? 4.6 : 1.35, D = bones.image.data, inv = new T.Matrix4(), m = new T.Matrix4(), i, b, R = REF[sex];
+    a.lodLevel = 2; a.root.position.set(0, 0, 0); a.noFootIK = true; var was = RP.Faces; var cam = RP.R.camera; RP.R.camera = null; RP.Faces = null;
+    try {
+      if (!gait) a.act(act, { fade: 0, start: 0 });
+      a.drive({ speed: gait ? v : 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: act === 'run' ? 1 : 0, turnRate: 0 });
+      for (i = 0; i < 90; i++) a.update(1 / 60);
+      var take = function (row, k) {      // k: how much of it (the end of a long clip runs over into its beginning)
+        inv.copy(a.root.matrixWorld).invert();
+        for (b = 0; b < NB; b++) { var bn = a.bones[R.names[b]]; m.multiplyMatrices(inv, bn.matrixWorld).multiply(R.inv[b]); var e = m.elements, o = (row * NB * 3 + b * 3) * 4; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) D[o + r * 4 + c] = D[o + r * 4 + c] * (1 - k) + e[c * 4 + r] * k; }
+      };
+      if (gait) {
+        var p0 = a.phase, steps = 0, laps = 0, next = 0; var dt = 1 / 240, at0 = null, t0 = 0, last = a.phase;
+        for (i = 0; i < 1600 && next <= n; i++) {
+          a.update(dt); steps++; var p = a.phase; if (p < last - 0.5) { laps++; if (at0 == null) { at0 = laps; t0 = steps; } } last = p;
+          if (at0 != null) { var u = (laps - at0) + p; if (u * n >= next) { take(from + next, 1); next++; } if (u >= 1 && !R[act]) R[act] = v * (steps - t0) * dt / u; }
+        }
+        if (!R[act]) R[act] = act === 'run' ? 2.6 : 1.45;
+      } else {
+        var h = SEC[act] / n; for (i = 0; i <= n + 6; i++) { take(from + (i <= n ? i : i - n), i <= n ? 1 : 1 - (i - n) / 7); a.update(h); }      // (six moments past the end blend back into the start)
+        D.copyWithin((from + n) * NB * 12, from * NB * 12, (from + 1) * NB * 12);
       }
-      ix.push(k);
-    }
-    const a = (v, z) => new THREE.BufferAttribute(v, z), out = new THREE.InstancedBufferGeometry();
-    out.setAttribute('position', a(new Float32Array(p), 3)); out.setAttribute('normal', a(new Float32Array(q), 3)); out.setAttribute('color', a(new Float32Array(c), 3)); out.setAttribute('surf', a(new Uint8Array(s), 1));
-    out.setAttribute('fBone', a(new Uint8Array(bi), 4)); out.setAttribute('fWeight', a(new Float32Array(bw), 4)); out.setAttribute('fPart', a(new Uint16Array(part), 2)); out.setIndex(ix); out.tris = ix.length / 3; g.dispose(); return out;
+    } finally { RP.Faces = was; RP.R.camera = cam; a.root.removeFromParent(); if (a.dispose) a.dispose(); }
   }
-  const HY = 0.934 + 0.045 * 0.34, HK = 1.34;
-  // the phone, in the right hand (shown only while somebody calls something in)
-  const phone = (bone) => MK.bind(MK.paint(MK.at(new THREE.BoxGeometry(0.016 / H, 0.15 / H, 0.075 / H), -0.186 / H, 0.765 / H, 0.012 / H), INK), bone);
-
-  /* The plain figure, in heights (as modelkit has it) and then in metres. Every part is [geometry, slot colour, joints, bit]. */
-  function plain() {
-    const B = {}; MK.bones.forEach((n, i) => { B[n] = i; }); const L = [], bits = [], sm = MK.smooth;
-    const add = (g, col, bind, bit) => { MK.paint(g, col); MK.bind(g, typeof bind === 'string' ? B[bind] : bind); L.push(g); bits.push([g.attributes.position.count, bit || 0, col === INK]); return g; };
-    const loft = (rings, seg, cap, axis) => MK.loft(rings, { seg: seg, sub: 1, cap: cap || 'none', axis: axis });
-    const body = (x, y) => { if (y < 0.56) return [B.hips, 1]; if (y < 0.625) { const t = sm(0.56, 0.625, y); return [B.hips, 1 - t, B.spine, t]; } const t = sm(0.625, 0.72, y); return [B.spine, 1 - t, B.chest, t]; };
-    const BD = [{ y: 0.487, w: 0.108, f: 0.071, b: 0.082, n: 2.4 }, { y: 0.60, w: 0.099, f: 0.071, b: 0.063, n: 2.4 }, { y: 0.715, w: 0.115, f: 0.083, b: 0.07, n: 2.6 }, { y: 0.79, w: 0.109, f: 0.066, b: 0.068, n: 2.4 }, { y: 0.832, w: 0.07, f: 0.043, b: 0.052 }, { y: 0.852, w: 0.044, f: 0.035, b: 0.041 }];
-    add(loft(BD, 8, ['flat', 'flat']), TP, body);
-    const skin = (rings, out) => rings.map((r) => Object.assign({}, r, { w: r.w + out, f: r.f + out, b: (r.b || r.f) + out }));
-    add(loft(skin([{ y: 0.6, w: 0.099, f: 0.071, b: 0.063, n: 2.4 }, { y: 0.715, w: 0.115, f: 0.083, b: 0.07, n: 2.6 }, { y: 0.79, w: 0.109, f: 0.066, b: 0.068, n: 2.4 }, { y: 0.832, w: 0.074, f: 0.045, b: 0.054 }], 0.004), 8, 'none'), SC, body, BIT.vest);
-    add(loft(skin([{ y: 0.6, w: 0.0995, f: 0.0715, b: 0.0635, n: 2.4 }, { y: 0.622, w: 0.1025, f: 0.074, b: 0.065, n: 2.4 }], 0.007), 8, 'none'), SILVER, body, BIT.vest);
-    const tri = (pts, nz) => { const g = new THREE.BufferGeometry(), v = []; pts.forEach((q) => v.push(q[0], q[1], q[2])); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pts.map(() => [0, 0, nz || 1]).flat(), 3)); const ix = []; for (let i = 1; i < pts.length - 1; i++) ix.push(0, i, i + 1); g.setIndex(ix); return g; };
-    add(tri([[0, 0.655, 0.081], [0.034, 0.84, 0.05], [0, 0.846, 0.049], [-0.034, 0.84, 0.05]]), SC, body, BIT.front);
-    add(tri([[0, 0.665, 0.0845], [0.0095, 0.69, 0.0865], [0.0075, 0.83, 0.0555], [-0.0075, 0.83, 0.0555], [-0.0095, 0.69, 0.0865]]), AC, body, BIT.front);
-    add(loft([{ y: 0.842, w: 0.034, f: 0.03, b: 0.034 }, { y: 0.905, z: 0.003, w: 0.031, f: 0.03, b: 0.033 }], 6), SK, (x, y) => (y < 0.87 ? [B.neck, 1] : [B.head, 1]));
-    // --- head, eyes, hair and hats
-    const k = HK, head = (d, o) => { const dn = Math.max(0, -d[1]), m = 1 + (o || 0); return [d[0] * 0.0415 * k * (1 - 0.34 * dn * dn) * m, (HY + d[1] * (d[1] > 0 ? 0.0605 : 0.066) * k * (d[1] > 0 ? m : 1)), d[2] * 0.051 * k * (1 - (d[2] > 0 ? 0.1 : 0.4) * dn * dn) * m]; };
-    add(MK.blob(8, 5, (d) => head(d)), SK, 'head');
-    const hair = (style) => MK.blob(8, 6, (d) => { const line = d[2] > 0.1 ? 0.12 + 0.42 * sm(0.1, 0.72, d[2]) : 0.12 - (style === 1 ? 1.3 : 0.55) * sm(0.05, -0.5, d[2]), q = head(d, d[1] > line ? 0.13 : -0.12); if (style === 1 && d[1] < 0 && d[2] < 0.1) q[1] -= 0.045 * sm(0, -0.7, d[1]); return q; });
-    add(hair(0), HR, 'head', BIT.short | BIT.bun | BIT.cap | BIT.brim); add(hair(1), HR, 'head', BIT.mane); add(MK.at(MK.ball(0.027, 0.025, 0.027, 6), 0, HY + 0.05, -0.066), HR, 'head', BIT.bun);
-    for (let s = -1; s <= 1; s += 2) add(tri([[s * 0.0215 - 0.007, HY + 0.001, 0.0668], [s * 0.0215 + 0.007, HY + 0.001, 0.0668], [s * 0.0215 + 0.006, HY + 0.012, 0.067], [s * 0.0215 - 0.006, HY + 0.012, 0.067]]), INK, 'head');
-    const hat = (rows, n) => loft(rows.map((r) => ({ y: HY + r[0], w: r[1], f: r[2], b: r[3] === undefined ? r[2] : r[3] })), n || 8, ['none', 'flat']);
-    add(hat([[0.018, 0.061, 0.072], [0.05, 0.061, 0.072], [0.083, 0.036, 0.042]]), AC, 'head', BIT.cap); add(MK.at(new THREE.BoxGeometry(0.085, 0.006, 0.06), 0, HY + 0.024, 0.095, 0.16), AC, 'head', BIT.cap);
-    add(hat([[0.014, 0.076, 0.088], [0.022, 0.064, 0.074], [0.06, 0.063, 0.074], [0.09, 0.04, 0.048]]), AC, 'head', BIT.hard);
-    add(MK.at(hat([[0.012, 0.118, 0.13], [0.032, 0.063, 0.074], [0.088, 0.05, 0.06]]), 0, 0, 0), '#e8d3a0', 'head', BIT.brim);
-    // --- arms, hands, legs, shoes
-    for (let s = -1; s <= 1; s += 2) {
-      const X = s * 0.1005 * 1.08, sh = s > 0 ? 'shL' : 'shR', el = B[s > 0 ? 'elL' : 'elR'], ha = s > 0 ? 'haL' : 'haR', arm = (x, y) => { const t = sm(0.657, 0.617, y); return [B[sh], 1 - t, el, t]; };
-      add(loft([{ y: 0.815, x: X - s * 0.02, w: 0.016, f: 0.026 }, { y: 0.79, x: X - s * 0.002, w: 0.0345, f: 0.041 }, { y: 0.705, x: X, w: 0.034, f: 0.038 }], 5, ['flat', 'none']), TP, sh);
-      add(loft([{ y: 0.712, x: X, w: 0.0335, f: 0.037 }, { y: 0.637, x: X, w: 0.029, f: 0.031 }, { y: 0.49, x: X, w: 0.0225, f: 0.0265 }], 5, 'none'), TP, arm, BIT.long);
-      add(loft([{ y: 0.72, x: X, w: 0.0305, f: 0.033 }, { y: 0.637, x: X, w: 0.027, f: 0.028 }, { y: 0.485, x: X, w: 0.0165, f: 0.021 }], 5, 'none'), SK, arm, BIT.bare);
-      add(loft([{ y: 0.492, x: X, w: 0.0135, f: 0.02 }, { y: 0.45, x: X - s * 0.004, w: 0.0135, f: 0.027 }, { y: 0.40, x: X - s * 0.014, w: 0.0095, f: 0.018 }], 4, ['none', 'flat']), SK, ha);
-      const lx = s * 0.053, th = B[s > 0 ? 'thL' : 'thR'], kn = B[s > 0 ? 'knL' : 'knR'], ft = s > 0 ? 'ftL' : 'ftR', leg = (x, y) => { if (y > 0.46) { const t = sm(0.555, 0.47, y); return [B.hips, 1 - t, th, t]; } const t = sm(0.31, 0.257, y); return [th, 1 - t, kn, t]; };
-      add(loft([{ y: 0.545, x: lx, w: 0.049, f: 0.056, b: 0.062 }, { y: 0.44, x: lx + s * 0.003, w: 0.058, f: 0.062, b: 0.062 }, { y: 0.283, x: lx, w: 0.043, f: 0.047, b: 0.042 }], 6, ['flat', 'none']), LG, leg);
-      add(loft([{ y: 0.287, x: lx, w: 0.043, f: 0.047, b: 0.042 }, { y: 0.19, x: lx, w: 0.04, f: 0.036, b: 0.049 }, { y: 0.045, x: lx, w: 0.033, f: 0.035, b: 0.039 }], 6, ['none', 'flat']), LG, leg, BIT.pants);
-      add(loft([{ y: 0.32, x: lx, w: 0.036, f: 0.041, b: 0.036 }, { y: 0.2, x: lx, w: 0.036, f: 0.031, b: 0.045 }, { y: 0.05, x: lx, w: 0.021, f: 0.023, b: 0.025 }], 5, 'none'), SK, leg, BIT.shins);
-      add(loft([{ z: -0.042, x: lx, y: 0.024, w: 0.017, f: 0.022, b: 0.022, n: 3 }, { z: 0.012, x: lx, y: 0.026, w: 0.024, f: 0.03, b: 0.026, n: 3 }, { z: 0.085, x: lx + s * 0.004, y: 0.015, w: 0.028, f: 0.016, b: 0.015, n: 3 }, { z: 0.122, x: lx, y: 0.011, w: 0.015, f: 0.007, b: 0.011, n: 3 }], 5, ['none', 'flat'], 'z'), SH, ft);
-    }
-    add(loft([{ y: 0.6, w: 0.095, f: 0.073, b: 0.07 }, { y: 0.45, w: 0.118, f: 0.102, b: 0.108 }, { y: 0.32, w: 0.135, f: 0.124, b: 0.124 }], 10, 'none'), TP, (x, y) => { const t = 0.85 * sm(0.557, 0.42, y), l = sm(-0.057, 0.057, x); return [B.hips, 1 - t, B.thL, t * l, B.thR, t * (1 - l)]; }, BIT.skirt);
-    add(MK.at(MK.cube(0.165, 0.215, 0.085, 0.018), 0, 0.68, -0.115), SC, 'chest', BIT.pack); add(MK.at(new THREE.BoxGeometry(0.045, 0.115, 0.15), 0.123, 0.36, 0), LEATHER, 'haL', BIT.bag);
-    const ph = phone(B.haR); L.push(ph); bits.push([ph.attributes.position.count, BIT.phone, false]);
-    const balls = [[0, 0.7, 0, 0.055], [0, 0.545, 0, 0.055], [0, HY - 0.05, 0.01, 0.036], [0.117, 0.746, 0, 0.026], [-0.117, 0.746, 0, 0.026], [0.053, 0.42, 0, 0.036], [-0.053, 0.42, 0, 0.036]]; L.forEach((g) => MK.shade(g, balls, 0.75));
-    // what shows in a shadow goes first, so the shadows can stop there
-    const small = BIT.vest | BIT.front | BIT.short | BIT.bun | BIT.cap | BIT.hard | BIT.phone, late = L.map((q, i) => i).filter((i) => (bits[i][1] & small) || bits[i][2]), early = L.map((q, i) => i).filter((i) => late.indexOf(i) < 0), all = [];
-    early.concat(late).forEach((i) => { for (let j = 0; j < bits[i][0]; j++) all.push(bits[i][1]); });
-    const cut = early.reduce((n, i) => n + L[i].index.count, 0), g = MK.join(early.concat(late).map((i) => L[i])); g.scale(H, H, H); g.deleteAttribute('surf'); const out = pack2(g, all); out.cut = cut; return out;
-  }
-  function close(L) {
-    const m = A.model(Object.assign({ detail: 0, skin: SK, hair: HR }, L, { build: Object.assign({}, L.woman ? WOMAN : MAN, L.build), c: Object.assign({ top: TP, sleeve: L.type === 'docker' ? TP : null, collar: L.type === 'docker' ? TP : null, legs: L.dressed ? TP : LG, shoe: SH, sole: '#e6e0d2' }, L.c), draw: (S) => { face(S); if (L.draw) L.draw(S); } }));
-    const g = m.geo.clone(); m.dispose(); const ph = phone(MK.bones.indexOf('haR')); ph.scale(H, H, H); ph.deleteAttribute('surf'); const p = ph.toNonIndexed(), n = g.attributes.position.count;
-    // the phone goes on the end
-    const cat = (k, z, F) => { const a = g.attributes[k], b = p.attributes[k], o = new F((n + p.attributes.position.count) * z); o.set(a.array); if (b) o.set(b.array, n * z); g.setAttribute(k, new THREE.BufferAttribute(o, z)); };
-    cat('position', 3, Float32Array); cat('normal', 3, Float32Array); cat('color', 3, Float32Array); cat('surf', 1, Uint8Array); cat('skinIndex', 4, Uint16Array); cat('skinWeight', 4, Float32Array);
-    const bits = []; for (let i = 0; i < g.attributes.position.count; i++) bits.push(i < n ? 0 : BIT.phone); p.dispose(); ph.dispose(); return pack2(g, bits);
+  function skeleton(tpl) {
+    var s = null; tpl.traverse(function (o) { if (o.isSkinnedMesh && !s) s = o; }); tpl.updateMatrixWorld(true);
+    return { names: s.skeleton.bones.map(function (b) { return b.name; }), inv: s.skeleton.boneInverses.map(function (m) { return m.clone().multiply(s.bindMatrix); }), h: tpl.userData.h };
   }
 
-  // ---- the material: the city's own, bent by a row of uFolk
-  let tex = null, data = null, mat = null, dep = null, far = null, shade = null, maxN = 0, rows = 0, base = null, dt = 0, builds = [];
-  const bodies = [], order = [], mFr = new THREE.Matrix4(), fru = new THREE.Frustum(), sph = new THREE.Sphere(new THREE.Vector3(), 2.4), v = new THREE.Vector3(), e = new THREE.Euler(0, 0, 0, 'YXZ');
-  const K = SW.crowd = { LOOKS: LOOKS, TUNING: T, bodies: bodies, stats: { near: 0, far: 0, shadow: 0, tris: 0 } };
-  const HEADER = `
-    uniform highp sampler2D uFolk; attribute float aRow; attribute vec4 fBone; attribute vec4 fWeight; attribute vec2 fPart; vec4 fR0, fR1, fR2;
-    void folk() {
-      int r = int(aRow + 0.5); fR0 = fR1 = fR2 = vec4(0.0);
-      for (int k = 0; k < 4; k++) { float w = fWeight[k]; if (w > 0.0) { int c = int(fBone[k] + 0.5) * 3; fR0 += w * texelFetch(uFolk, ivec2(c, r), 0); fR1 += w * texelFetch(uFolk, ivec2(c + 1, r), 0); fR2 += w * texelFetch(uFolk, ivec2(c + 2, r), 0); } }
-      int b = int(fPart.y + 0.5); if (b != 0 && (b & int(texelFetch(uFolk, ivec2(${C0}, r), 0).x + 0.5)) == 0) fR0 = fR1 = fR2 = vec4(0.0);      // not theirs: shrunk to nothing
-    }`;
-  const PLACE = '\n transformed = vec3(dot(fR0, vec4(position, 1.0)), dot(fR1, vec4(position, 1.0)), dot(fR2, vec4(position, 1.0)));';
-  function material() {
-    const vc = SW.R.vc, m = SW.low ? new THREE.MeshLambertMaterial({ vertexColors: true }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: vc.roughness, metalness: vc.metalness, envMapIntensity: vc.envMapIntensity }), own = Object.prototype.hasOwnProperty.call(vc, 'onBeforeCompile') ? vc.onBeforeCompile : null;
-    m.onBeforeCompile = (sh, r) => {
-      if (own) own.call(vc, sh, r); sh.uniforms.uFolk = { value: tex };
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + HEADER)
-        .replace('#include <color_vertex>', `#include <color_vertex>\n if (fPart.x > 0.5) vColor.rgb *= texelFetch(uFolk, ivec2(${C0} + int(fPart.x + 0.5), int(aRow + 0.5)), 0).rgb;`)
-        .replace('#include <beginnormal_vertex>', 'folk(); vec3 objectNormal = vec3(dot(fR0.xyz, normal), dot(fR1.xyz, normal), dot(fR2.xyz, normal));')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>' + PLACE);
-      if (sh.vertexShader.indexOf('folk();') < 0 || sh.vertexShader.indexOf(PLACE) < 0) SW.errors.push('crowd: the shader patch did not apply');
+  // ------------------------------------------------------------------ shapes
+  // A body's two far shapes, stood in the reference skeleton of its sex, so that all share one table of poses; and round the head,
+  // where the hair is, a plain shell in the hair's colour, or a woman with an afro would lose it at 25 metres.
+  function shape(name, lod, tpl, R) {
+    var src = null, hair = [], S = skeleton(tpl), fix = [], i, k, j; tpl.traverse(function (o) { if (o.name === 'LOD' + lod) src = o; if (/^HairT?$/.test(o.name)) hair.push(o); });      // (Hair: the fur; HairT: long hair, a tail or a bun, which are cards)
+    for (i = 0; i < NB; i++) { j = S.names.indexOf(R.names[i]); fix[i] = R.inv[i].clone().invert().multiply(S.inv[j]); }
+    var toR = S.names.map(function (n) { return R.names.indexOf(n); }), g = src.geometry, I = g.index, at = g.attributes, map = new Map(), out = { p: [], n: [], u: [], b: [], i: [] }, v = new T.Vector3(), n = new T.Vector3(), a = new T.Vector3(), q = new T.Vector3(), mats = at._mat;
+    for (i = 0; i < I.count; i++) {
+      var x = I.getX(i), y = map.get(x);
+      if (y == null) {
+        y = map.size; map.set(x, y); v.fromBufferAttribute(at.position, x); n.fromBufferAttribute(at.normal, x);
+        var w = [], tot = 0; for (k = 0; k < 4; k++) w.push([toR[at.skinIndex.getComponent(x, k)], at.skinWeight.getComponent(x, k)]); w.sort(function (c, d) { return d[1] - c[1]; }); tot = w[0][1] + w[1][1] || 1;
+        q.set(0, 0, 0); a.set(0, 0, 0); for (k = 0; k < 2; k++) { var f = w[k][1] / tot; q.addScaledVector(v.clone().applyMatrix4(fix[w[k][0]]), f); a.addScaledVector(n.clone().transformDirection(fix[w[k][0]]), f); } a.normalize();
+        out.p.push(q.x, q.y, q.z); out.n.push(a.x, a.y, a.z); out.u.push(at.uv.getX(x), at.uv.getY(x)); out.b.push(w[0][0], w[1][0], Math.round(w[0][1] / tot * 255), Math.round((mats ? mats.getW(x) : 0) * 100));
+      }
+      out.i.push(y);
+    }
+    var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
+    else if (hair.length) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
+    o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
+  }
+  // The simplest shape, for people some forty pixels tall: the points of the one before it that share a cell of CELL metres become one. (Points far
+  // apart in the picture stay apart, at the same place, so that no sleeve takes on the colour of the trousers.)
+  var CELL = 0.085;
+  function simple(g, size) {
+    var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, B = g.attributes.aB, I = g.index, cells = {}, pts = {}, of = [], cell = [], out = { p: [], n: [], u: [], b: [], i: [] }, i, k, c, v, no = 0;
+    for (i = 0; i < P.count; i++) { var fine = P.getY(i) > 1.4 ? 0.7 : 1, z = (size || CELL) * fine; k = Math.round(P.getX(i) / z) + ',' + Math.round(P.getY(i) / z) + ',' + Math.round(P.getZ(i) / z); c = cells[k] || (cells[k] = { p: [0, 0, 0], n: 0, id: k, b: B.getX(i) }); c.p[0] += P.getX(i); c.p[1] += P.getY(i); c.p[2] += P.getZ(i); c.n++; cell[i] = k; }
+    for (i = 0; i < P.count; i++) { k = cell[i] + '/' + Math.round(U.getX(i) * 6) + ',' + (U.getX(i) > 1 ? 0 : Math.round(U.getY(i) * 6)); v = pts[k]; c = cells[cell[i]]; if (!v) { v = pts[k] = { i: no++, n: [0, 0, 0] }; v.at = v.i * 3; out.p.push(c.p[0] / c.n, c.p[1] / c.n, c.p[2] / c.n); out.u.push(U.getX(i), U.getY(i)); out.b.push(B.getX(i), B.getY(i), B.getZ(i), B.getW(i)); } v.n[0] += N.getX(i); v.n[1] += N.getY(i); v.n[2] += N.getZ(i); of[i] = v; }
+    for (k in pts) { v = pts[k]; var l = Math.hypot(v.n[0], v.n[1], v.n[2]); if (!(l > 0.05)) { v.n = [out.p[v.at], 0.02, out.p[v.at + 2]]; l = Math.hypot(v.n[0], v.n[1], v.n[2]); } /* (points that face opposite ways cancel out, and light on no direction at all is not a number: the glow made a burning white ball of it) */ out.n[v.at] = v.n[0] / l; out.n[v.at + 1] = v.n[1] / l; out.n[v.at + 2] = v.n[2] / l; }
+    var had = {}; for (i = 0; i < I.count; i += 3) { var a = I.getX(i), b = I.getX(i + 1), d = I.getX(i + 2); if (cell[a] === cell[b] || cell[b] === cell[d] || cell[a] === cell[d]) continue; k = [cell[a], cell[b], cell[d]].sort().join('|'); if (had[k]) continue; had[k] = 1; out.i.push(of[a].i, of[b].i, of[d].i); }
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2)); o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = g.boundingSphere.clone(); return o;
+  }
+  // A dome over the crown, and below it rows going straight down for as long as there is hair; each corner as far out as most of the hair in that direction.
+  // Where there is none the corner lies inside the head, so the edge closes against the skin and leaves the face free.
+  function shell(out, hair, fx, head, lod) {
+    var P = null, L = [].concat(hair), nu = lod === 1 ? 18 : 12, nd = lod === 1 ? 5 : 3, step = lod === 1 ? 0.045 : 0.075, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [], nv;
+    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); }); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13); nv = nd + Math.max(1, Math.min(lod === 1 ? 7 : 4, Math.round((c.y - B.min.y) / step)));
+    for (i = 0; i < nu * (nv + 1); i++) D.push([]);
+    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(fx).sub(c); var r = v.y > 0 ? v.length() : Math.hypot(v.x, v.z), k = v.y > 0 ? Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * 2 * nd) : Math.min(nv, nd + Math.floor(-v.y / step + 0.3)); D[k * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu].push(r); } });
+    // how far out the head itself comes in each of those directions: the hair stays outside it, or the painted scalp shows through in patches (white hair was the worst)
+    var bone = D.map(function () { return 0; }), bin = function (v) { var r = v.y > 0 ? v.length() : Math.hypot(v.x, v.z), k = v.y > 0 ? Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * 2 * nd) : Math.min(nv, nd + Math.floor(-v.y / step + 0.3)); k = k * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu; if (r > bone[k]) bone[k] = r; };
+    for (i = 0; i < out.i.length; i += 3) { var t = [out.i[i], out.i[i + 1], out.i[i + 2]]; if (t.some(function (x) { return out.b[x * 4] !== head; })) continue; for (j = 0; j < 28; j++) { var e0 = (j % 7) / 6, e1 = (j / 7 | 0) / 3 * (1 - e0), e2 = 1 - e0 - e1; v.set(0, 0, 0); [e0, e1, e2].forEach(function (e, q) { v.x += out.p[t[q] * 3] * e; v.y += out.p[t[q] * 3 + 1] * e; v.z += out.p[t[q] * 3 + 2] * e; }); bin(v.sub(c)); } }
+    var base = out.p.length / 3, rad = D.map(function (L, k) { var row = Math.floor(k / nu), front = Math.cos(k % nu / nu * 6.2832); if (L.length < (row > nd ? 14 : 5) || row >= nd - (lod === 1 ? 1 : 0) && front > 0.6) return 0.04; L.sort(function (a, b) { return a - b; }); return Math.max(L[Math.floor(L.length * 0.72)], row <= nd + 1 ? Math.min(bone[k], 0.14) + (lod === 1 ? 0.006 : 0.009) : 0); }), m = 0;      // (never over the face: a lock on the forehead would become a lid over the eye)
+    for (i = 0; i < nu; i++) m = Math.max(m, rad[i]); for (i = 0; i < nu; i++) rad[i] = m;
+    for (j = 0; j <= nv; j++) for (i = 0; i < nu; i++) {
+      var th = Math.min(j / nd, 1) * Math.PI / 2, ph = i / nu * 6.2832, q = rad[j * nu + i]; v.set(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph));
+      out.p.push(c.x + v.x * q, c.y + v.y * q - Math.max(0, j - nd) * step, c.z + v.z * q); out.n.push(v.x, v.y, v.z); out.u.push(2, 0.7 * ((Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1) + 0.3 * ((Math.sin((i + 31 * j) * 78.233) * 9631.7 % 1 + 1) % 1)); out.b.push(head, head, 255, 0);      // (u of 2: the hair's own colour; v: how light this lock of it is)
+    }
+    for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) {
+      var a = j * nu + i, b = j * nu + (i + 1) % nu, d = a + nu, e = b + nu, no = 0; [a, b, d, e].forEach(function (k) { if (rad[k] <= 0.05) no++; }); if (no > 2) continue;
+      if (j) out.i.push(base + a, base + d, base + b); out.i.push(base + b, base + d, base + e);
+    }
+  }
+
+  // ------------------------------------------------------------------ drawing them
+  var PARS = ['attribute vec4 aB; uniform highp sampler2D uBones, uInfo; flat varying vec2 vWho; flat varying vec3 vHair, vDye; flat varying vec4 vCoat; varying vec4 vC;',
+    'mat4 poseOf(float b, float f) { int x = int(b + 0.5) * 3, y = int(f); vec4 a = mix(texelFetch(uBones, ivec2(x, y), 0), texelFetch(uBones, ivec2(x, y + 1), 0), fract(f)), c = mix(texelFetch(uBones, ivec2(x + 1, y), 0), texelFetch(uBones, ivec2(x + 1, y + 1), 0), fract(f)), d = mix(texelFetch(uBones, ivec2(x + 2, y), 0), texelFetch(uBones, ivec2(x + 2, y + 1), 0), fract(f)); return transpose(mat4(a, c, d, vec4(0.0, 0.0, 0.0, 1.0))); }',
+    'mat4 bodyPose(vec4 i) { float w = aB.z / 255.0; mat4 m = poseOf(aB.x, i.x) * w; if (w < 0.99) m += poseOf(aB.y, i.x) * (1.0 - w); if (i.w > 0.01) { mat4 o = poseOf(aB.x, i.y) * w; if (w < 0.99) o += poseOf(aB.y, i.y) * (1.0 - w); m = m * (1.0 - i.w) + o * i.w; } return m; }'].join('\n') + '\n';
+  var AT = '#include <batching_vertex>\n int whoI = int(getIndirectIndex(gl_DrawID)); vec4 who = texelFetch(uInfo, ivec2(whoI, 0), 0); mat4 bodyM = bodyPose(who);';
+  function patch(m, key, lit) {
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uBones = { value: bones }; sh.uniforms.uInfo = { value: info }; sh.uniforms.uAtlas = { value: atlas }; 
+      sh.vertexShader = PARS + sh.vertexShader.replace('#include <batching_vertex>', AT).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n objectNormal = mat3(bodyM) * objectNormal; if (dot(objectNormal, objectNormal) < 1e-6) objectNormal = vec3(0.0, 1.0, 0.0);')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (bodyM * vec4(position, 1.0)).xyz; { vec4 i1 = texelFetch(uInfo, ivec2(whoI, 1), 0); vWho = vec2(floor(who.z), i1.x); vHair = i1.yzw; vCoat = texelFetch(uInfo, ivec2(whoI, 2), 0); vDye = texelFetch(uInfo, ivec2(whoI, 3), 0).xyz; } vC = vec4(uv, aB.w / 100.0, position.y);');
+      if (lit) sh.fragmentShader = 'uniform highp sampler2DArray uAtlas; flat varying vec2 vWho; flat varying vec3 vHair, vDye; flat varying vec4 vCoat; varying vec4 vC;\n' + RP.Chars.DYE + sh.fragmentShader
+        .replace('#include <map_fragment>', 'diffuseColor.rgb *= vC.x > 1.0 ? vHair * (0.72 + 0.62 * vC.y) : dye(texture(uAtlas, vec3(vC.xy, vWho.x)).rgb, vDye, vCoat, vC.z, vC.w);')
+        .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if (!(dot(normal, normal) > 0.5)) normal = normalize(vViewPosition);');
     };
-    m.customProgramCacheKey = () => 'sw-crowd-1' + (own ? vc.customProgramCacheKey() : ''); return m;
+    m.customProgramCacheKey = function () { return key; }; if (lit) RP.Chars.lit(m, true); return m;
   }
-  function depth() {
-    const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-    m.onBeforeCompile = (sh) => { sh.uniforms.uFolk = { value: tex }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + HEADER).replace('#include <begin_vertex>', '#include <begin_vertex>\n folk();' + PLACE); };
-    m.customProgramCacheKey = () => 'sw-crowd-depth-1'; return m;
+  function build() {
+    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
+    bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
+    info = new T.DataTexture(new Float32Array(C.MAX * 4 * 4), C.MAX, 4, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
+    C.layers = nb; packed = RP.Squeeze && RP.Squeeze.array(W, W, nb, 'c', { aniso: low ? 1 : 4 }); if (packed) atlas = packed.tex;   // (packed where the card can read it: squeeze.js)
+    else { atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; }
+    C.TINTS = [null].concat(RP.Chars.CLOTH || []);
+    cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
+    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 4100, nb * 15500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
+    brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), RP.Chars.lit(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), false, true), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
+    var many = function (g, n, name) { var o = new T.InstancedMesh(g, RP.Chars.lit(new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), false, true), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; sacks = many(sack(), C.MAX, 'sacks'); sacks.material.side = T.DoubleSide; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
+    if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
+      // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
+      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : h.d < 25 ? 3 : 4; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
+      mesh.onAfterShadow = function () { was.forEach(function (h) { mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[h.lod]); }); was.length = 0; }; }
   }
-  // a shape with a list of rows to draw it for
-  function wearers(geo, name) {
-    const g = new THREE.InstancedBufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setIndex(geo.index);
-    const a = new THREE.InstancedBufferAttribute(new Float32Array(maxN), 1); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aRow', a); g.instanceCount = 0; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    const m = new THREE.Mesh(g, mat); m.name = 'crowd-' + name; m.frustumCulled = false; m.matrixAutoUpdate = false; m.visible = false; m.receiveShadow = false; m.userData.tris = geo.index.count / 3; m.userData.n = 0; SW.R.scene.add(m); return m;
+  // one more body: its shapes, its small picture; the first of each sex also gives the poses
+  function take(name) {
+    var tpl = RP.Chars.template(name), B = RP.Chars.BODIES[name], sex = B.fem ? 'f' : 'm', col = null; if (!tpl || made >= C.layers) return false;
+    if (!REF[sex]) {
+      REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
+    }
+    var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
+    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2), simple(g2, 0.135), simple(g2, 0.2)], id;
+    // (about 3500 points a body. Should the room ever run out it grows: a full buffer throws, and the whole crowd would be switched off)
+    var nv = 0, ni = 0; gs.forEach(function (g) { nv += g.attributes.position.count; ni += g.index.count; }); if (nv > mesh.unusedVertexCount || ni > mesh.unusedIndexCount) { var haveV = mesh.geometry.attributes.position ? mesh.geometry.attributes.position.count : 0, haveI = mesh.geometry.index ? mesh.geometry.index.count : 0; if (haveV) { console.warn('crowd: more room for bodies'); mesh.setGeometrySize(haveV + nv * 6, haveI + ni * 6); } }
+    id = gs.map(function (g) { return mesh.addGeometry(g); });
+    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else if (col.isCompressedTexture) { console.warn('crowd: no small picture of ' + name + ' (chars.js, small)'); cx.fillStyle = '#777'; cx.fillRect(0, 0, W, W); } else cx.drawImage(col.image, 0, 0, W, W);
+    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; var coat = tpl.userData.coat || [0.5, 0.5, 0.5, 0];
+    var px = cx.getImageData(0, 0, W, W).data, S = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, coat: coat, hair: RP.col(hx || '#241a14'), hat: !!ht, h: tpl.userData.h / R.h }; coming[name] = 1;
+    if (packed) packed.lay(S.layer, { px: new Uint8Array(px.buffer), w: W, h: W }).then(function () { SHAPE[name] = S; }, function (e) { console.warn('crowd', e); });
+    else { atlas.image.data.set(px, S.layer * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(S.layer); atlas.needsUpdate = true; SHAPE[name] = S; }
+    return true;
   }
 
-  K.init = (n) => {
-    maxN = n; rows = 0; if (!SW.R || !SW.R.scene || !MK || far) return;
-    K.data = data = new Float32Array(COLS * maxN * 4); K.COLS = COLS; tex = new THREE.DataTexture(data, COLS, maxN, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
-    mat = material(); const g = plain(); K.plain = g; far = wearers(g, 'far');
-    if (!SW.low) { dep = depth(); shade = wearers(g, 'shadow'); shade.geometry.setDrawRange(0, g.cut); shade.userData.tris = g.cut / 3; shade.castShadow = true; shade.customDepthMaterial = dep; shade.onBeforeRender = () => { shade.geometry.instanceCount = 0; }; shade.onBeforeShadow = () => { shade.geometry.instanceCount = shade.userData.n; }; builds = Object.keys(LOOKS); }
-    base = A.model({ detail: 0, skin: SK, hair: HR });
+  // ------------------------------------------------------------------ people
+  var APART = 17;      // nobody this near (m) has the same body, as long as there is another to be had
+  function twin(n, x, z, d) { return C.list.some(function (h) { return h.body === n && Math.hypot(h.pos.x - x, h.pos.z - z) < d; }); }
+  function pick(kind, x, z, like) {
+    var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n] && (!like || !RP.Chars.BODIES[n].fem === !RP.Chars.BODIES[like].fem && (!RP.Chars.BODIES[n].job)); }), best = null, b = 1e9, mix = RP.Peds && RP.Peds.mix, wear = RP.Peds && RP.Peds.WEAR; if (!L.length) return null;
+    if (kind !== 'doorman' && mix && wear) { var fit = L.filter(function (n) { var w = mix[wear[n]]; return w == null || w > 0.25; }); if (fit.length > 5) L = fit; }   // (work clothes at the hours and in the places for them: js/peds.js, S)
+    // the body used least, and least near here: nobody meets their own double
+    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0) - 3 * Math.log(C.fit(n, x, z));      // (one at work for four others)
+      C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < APART) s += 40 + 3 * (APART - d); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
+  }
+  // ---- who belongs where: the bodies by what they wear, the districts (RP.Gps.zone) by who is out there, and how many times likelier than elsewhere that makes them
+  var WEARS = {}; [['smart', 'nyf02 nyf05 nyf07 nyf11 nym01 nym06 nym11'], ['young', 'nyf03 nyf04 nyf06 nyf08 nyf12 nym02 nym04 nym08 nym12 nym13'], ['home', 'nyf01 nyf09 nyf10 nym03 nym05 nym07 nym09 nym10 nym22 nym24'], ['suit', 'nyf13 nyf14 nyf15 nyf16 nym14 nym15 nym16 nym17 nym18 nym19'], ['vest', 'nym20 nym21 nyf17'], ['sport', 'nym25 nyf19']].forEach(function (g) { g[1].split(' ').forEach(function (n) { WEARS[n] = g[0]; }); });
+  var AREA = {}; [['office', "Midtown|Midtown East|Midtown South|Murray Hill|Flatiron District|Hudson Yards|Financial District|Civic Center|Garment District"], ['sights', "Theater District|The Battery|Central Park|Seaport|Dumbo"], ['posh', "Upper East Side|Upper West Side|SoHo|Tribeca|West Village|Brooklyn Heights|Battery Park City|Nolita|Gramercy|Meatpacking District|Chelsea|Hudson Square"], ['young', "Greenwich Village|East Village|Alphabet City|Lower East Side|Union Square|Williamsburg"], ['home', "Chinatown|Little Italy|East Harlem|Two Bridges|Long Island City|Greenpoint|Vinegar Hill|Roosevelt Island|Downtown Brooklyn|Hell's Kitchen|Kips Bay|Navy Yard"]].forEach(function (g) { g[1].split('|').forEach(function (n) { AREA[n] = g[0]; }); });
+  var FIT = {   // style: how those walk and stand who have no way of their own (js/motion.js); pack, bag: how many times as many
+    any: { style: ['own', 'own', 'office', 'tourist', 'young', 'cool'], pack: 1, bag: 1 },
+    office: { smart: 1.8, young: 0.6, home: 0.7, style: ['own', 'office', 'office', 'office', 'tourist', 'cool'], pack: 0.8, bag: 0.8 },
+    sights: { smart: 0.7, young: 1.3, home: 1.3, suit: 0.5, style: ['tourist', 'tourist', 'tourist', 'own', 'young', 'tourist'], pack: 0.9, bag: 1.2 },
+    posh: { smart: 2, young: 0.9, home: 0.5, vest: 0.6, style: ['own', 'office', 'cool', 'own', 'cool'], pack: 0.5, bag: 1.5 },
+    young: { smart: 0.5, young: 2.4, home: 0.7, suit: 0.4, style: ['young', 'young', 'cool', 'own', 'young', 'cool'], pack: 1.8, bag: 0.7 },
+    home: { smart: 0.6, young: 0.9, home: 2, suit: 0.6, style: ['own', 'own', 'own', 'young', 'cool'], pack: 0.7, bag: 1.8 }
   };
-  /* A body, for as long as the game runs: its joints and its row. */
-  K.body = () => {
-    if (!far) return null; const r = A.rig(base), b = { row: rows++, r: r, bones: MK.bones.map((n) => r.B[n]), rest: new Float32Array(N * 3), look: null, k: 1, t: 0, P: {}, snap: true, near: false, d: 0, x: 0, y: 0, z: 0, phone: false, seen: true };
-    r.g.remove(r.mesh); r.g.rotation.order = 'YXZ'; bodies.push(b); return b;
+  function area(x, z) { return RP.Gps && RP.Gps.zone && AREA[RP.Gps.zone(x, z)] || 'any'; }
+  // how well a body goes with a place and the hour: 1 as elsewhere. Vests go home when the work ends, whatever the place
+  C.fit = function (n, x, z) { var w = WEARS[n], h = RP.Clock ? RP.Clock.h : 12, k = w && FIT[area(x, z)][w] || 1; if (w === 'vest') k *= h > 6 && h < 16.5 && !(RP.Traffic && RP.Traffic.rest && RP.Traffic.rest()) ? 0.4 : 0.06; if (w === 'smart' && (h > 21 || h < 5)) k *= 0.6; if (w === 'young' && (h > 20 || h < 4)) k *= 1.5; return k; };
+  C.area = area;
+  // who has what in their hands: a coffee, shopping, a case with a suit
+  function shops(o) { return o.x > -60 && o.x < 640 && o.z > 3720 && o.z < 4560 || o.x > 380 && o.x < 640 && o.z > -900 && o.z < 200; }     // (SoHo and Fifth Avenue)
+  function load(n, o) { var r = Math.random(), b = 0.12 + 0.18 * FIT[area(o.x, o.z)].bag; if (shops(o) && r > 0.35 && r < 0.6) return 'bag'; return r < 0.12 ? 'coffee' : r < b ? 'bag' : r < b + 0.05 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
+  // and a backpack on some: students and visitors most of all, nobody at work or in a suit
+  var PACK = ['#23262c', '#2b3a55', '#5b2a2a', '#3f4a35', '#23262c', '#6a5a44', '#7a7f86'];
+  function packs(n, h) { if (RP.Chars.BODIES[n].job || h.style === 'office' || h.style === 'old' || h.carry === 'duffel' || h.carry === 'case' || h.carry === 'stroller') return null; return Math.random() < (h.style === 'young' ? 0.42 : h.style === 'tourist' ? 0.36 : 0.14) * FIT[area(h.pos.x, h.pos.z)].pack ? PACK[Math.floor(Math.random() * PACK.length)] : null; }
+  function worn(h) { return h.pack && h.act !== 'sit' && h.act !== 'lean' && h.act !== 'leanText' ? h.pack : null; }     // (not against a wall or the back of a bench)
+  // the colours that fewest of the same body have near here
+  // (two dyes that look alike count as the same clothes: the dark suits had five colours of which three were navy)
+  var LIKE = {};
+  function likes(n) {
+    if (LIKE[n]) return LIKE[n]; var q = SHAPE[n].coat, f = function (v) { return Math.pow(Math.max(0, v), 1 / 2.2); }, L = C.TINTS.map(function (t, i) { if (!i) return [f(q[0]), f(q[1]), f(q[2])]; var c = RP.col(RP.Chars.dyeOf(n, t)); return [f(c.r), f(c.g), f(c.b)]; });
+    return LIKE[n] = L.map(function (a) { return L.map(function (b) { return M.clamp(1.25 - Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 0.16, 0, 1); }); });
+  }
+  function wash(n, x, z) { var S = [], K = likes(n), i, b = 0; for (i = 0; i < C.TINTS.length; i++) S[i] = Math.random() * 0.2; C.list.forEach(function (h) { if (h.body === n) { var w = 40 / (8 + Math.hypot(h.pos.x - x, h.pos.z - z)), k = K[h.tint]; for (var j = 0; j < S.length; j++) S[j] += w * k[j]; } }); for (i = 1; i < S.length; i++) if (S[i] < S[b]) b = i; return b; }
+  C.likes = likes;
+  C.add = function (o) {
+    if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null;
+    // (somebody asked for a kind of look that is already standing here: another one like it, but the one who was a passer-by a moment ago stays who they are)
+    if (o.body && !C.again && o.tint == null && RP.Chars.BODIES[n].ny && !RP.Chars.BODIES[n].job && twin(n, o.x, o.z, APART)) n = pick('guest', o.x, o.z, n) || n; count[n] = (count[n] || 0) + 1;
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? wash(n, o.x, o.z) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n, FIT[area(o.x, o.z)].style), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    h.pack = o.pack !== undefined ? o.pack : packs(n, h);
+    h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h);
+    // somebody who sat here a moment ago (js/idlers.js): the same clothes, whatever anybody picks for them
+    var g = C.again; if (g) { C.again = null; h.size = g.size; Object.defineProperty(h, 'tint', { get: function () { return g.tint; }, set: function () {} }); }
+    return h;
   };
-  const hash = (id, n) => { let h = Math.imul(id + 1, 0x9E3779B1) ^ Math.imul(n + 7, 0x85EBCA6B); h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
-  const cols = {}, colour = (k) => cols[k] || (cols[k] = SW.lin(SW.PAL[k] || k));
-  const put3 = (row, slot, c, k) => { const o = (row * COLS + C0 + slot) * 4; data[o] = c.r * (k || 1); data[o + 1] = c.g * (k || 1); data[o + 2] = c.b * (k || 1); data[o + 3] = 1; };
-  /* Clothes for whoever takes this body now. p is peds.js's person: id, type, cTop, cLegs, cSkin, cHair, cArm. */
-  K.dress = (b, p) => {
-    if (!b) return; const id = p.id, long = p.cArm === p.cTop, L0 = FOR[p.type] || FOR.local, list = p.type === 'local' || !FOR[p.type] ? L0.filter((q) => q.sleeves === long) : L0, L = list[(hash(id, 1) * list.length) | 0], pick = (a, n) => colour(a[(hash(id, n) * a.length) | 0]);
-    b.look = L; b.k = 1 + (hash(id, 2) * 2 - 1) * T.tall - (L.woman ? 0.035 : 0); b.t = hash(id, 3) * 40; b.snap = true; b.near = false; b.phone = false;
-    const w = L.woman ? WOMAN : { shoulder: MAN.shoulder, hip: 1.06 }, sx = 0.1005 * w.shoulder * H, hx = 0.05 * w.hip * H, B = b.r.B; B.shL.position.x = sx; B.shR.position.x = -sx; B.thL.position.x = hx; B.thR.position.x = -hx;
-    b.r.root.updateMatrixWorld(true); const R = b.r; R.B.hips.position.y = R.hipY; for (let i = 0; i < N; i++) { let x = 0, y = 0, z = 0, q = b.bones[i]; while (q && q.isBone) { x += q.position.x; y += q.position.y; z += q.position.z; q = q.parent; } b.rest[i * 3] = x; b.rest[i * 3 + 1] = y; b.rest[i * 3 + 2] = z; }
-    const tone = 0.86 + hash(id, 4) * 0.18, same = L.both && hash(id, 5) < L.both; let top = p.cTop, acc = pick(L.accent || ['clothE'], 6), sec = pick(L.second || ['clothE'], 7); if (acc === top) acc = colour('clothE') === top ? colour('clothF') : colour('clothE'); if (sec === top) sec = colour('wallC');
-    put3(b.row, SLOT.skin, p.cSkin, tone); put3(b.row, SLOT.hair, p.cHair); put3(b.row, SLOT.top, top); put3(b.row, SLOT.legs, L.dressed || same ? top : p.cLegs); put3(b.row, SLOT.accent, acc); put3(b.row, SLOT.shoe, pick(L.shoe, 8)); put3(b.row, SLOT.second, sec);
-    // sleeves of the plain figure: shown by its bits, as is everything else
-    data[(b.row * COLS + C0) * 4] = L.mask;
-  };
-
-  // ---- a frame
-  K.begin = (step) => {
-    dt = step; order.length = 0; if (!far) return;
-    if (builds.length) { const L = LOOKS[builds.shift()]; L.geo = close(L); L.mesh = wearers(L.geo, L.id); L.n = 0; }
-    const cam = SW.R.camera; mFr.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fru.setFromProjectionMatrix(mFr);
-  };
-  const smooth = (t) => t * t * (3 - 2 * t), LOW = { ftL: 0.05, ftR: 0.05, haL: 0.05, haR: 0.05, elL: 0.05, elR: 0.05, head: 0.06, hips: 0.15 };      // m, how much there is of somebody below a joint that lies on the ground
-  /* Where somebody is and what they are doing: m is { x, y, z, yaw, pitch, ph (peds.js's step phase), speed, cycle (m walked
-     in one whole turn of ph), arm 0..1 (the phone arm), state, fall 0..1 (getting up), spin (a number that keeps changing) }. */
-  K.put = (b, m) => {
-    if (!b || !b.look) return; const r = b.r, P = b.P, g = r.g; b.t += dt; b.x = m.x; b.z = m.z; b.y = m.y; let k = b.snap ? 1 : 1 - Math.exp(-T.poseK * dt);
-    const cam = SW.R.camera.position; b.d = Math.hypot(m.x - cam.x, m.z - cam.z, 1 - cam.y); sph.center.set(m.x, m.y + 0.9, m.z); b.seen = fru.intersectsSphere(sph);
-    if (m.state === 'tumble' || m.state === 'down' || m.state === 'getup') {
-      for (const q in P) P[q] = 0; P.float = 1; if (!b.snap) k = 1 - Math.exp(-T.fallK * dt);
-      if (m.state === 'tumble') { const f = Math.sin(m.spin); P.ll = -f * 0.8; P.rl = f * 0.6; P.lk = 0.5 + f * 0.4; P.rk = 0.5 - f * 0.4; P.la = 2 - f * 0.5; P.ra = 2.2 + f * 0.5; P.lo = P.ro = 0.5; P.le = 0.5; P.re = 0.4; P.sx = 0.2; }
-      else if (m.state === 'down') { P.ll = 0.03; P.lk = 0.08; P.lz = 0.14; P.rl = 0.75; P.rk = 1.4; P.rz = 0.12; P.la = 2.85; P.lo = 0.4; P.le = 0.35; P.ra = 0.05; P.ro = 0.75; P.re = 0.6; P.nx = 0.12; P.ny = 0.5; }          // flat on their back, one knee up
-      else { const f = smooth(m.fall); P.ll = 0.45 * f; P.lk = 1.9 * f; P.rl = 0.8 * f; P.rk = 1.7 * f; P.la = P.ra = -0.75 * f; P.lo = P.ro = 0.3; P.le = P.re = 0.25; P.sx = P.cx = 0.3 * Math.sin(Math.PI * f); P.nx = 0.3 * f; }
-      const c = Math.cos(m.pitch), s = Math.sin(m.pitch), hip = m.y + r.hipY - (r.hipY - 0.18) * s * s; g.rotation.set(m.pitch, m.yaw, 0); g.position.set(m.x - Math.sin(m.yaw) * s * r.hipY, hip - c * r.hipY, m.z - Math.cos(m.yaw) * s * r.hipY);
-      A.show(r, P, k); g.updateMatrixWorld(true); let up = 0; for (const n in LOW) up = Math.max(up, m.y + LOW[n] - r.B[n].matrixWorld.elements[13]); g.position.y += up;       // no hand or foot in the ground
-    } else {
-      g.position.set(m.x, m.y, m.z); g.rotation.set(0, m.yaw, 0); A.walk(P, m.ph, m.speed, b.t);
-      if (m.arm > 0.01) { const a = smooth(Math.min(1, m.arm)), l = SW.lerp; P.ra = l(P.ra || 0, 1.02, a); P.re = l(P.re || 0, 2.42, a); P.ro = l(P.ro || 0, 0.34, a); P.rt = l(P.rt || 0, -0.5, a); P.la = l(P.la || 0, 0.15, a); P.nz = -0.12 * a; }
-      A.stride(r, P, m.ph, m.speed, m.cycle, k, dt);
+  C.remove = function (h) { var i = C.list.indexOf(h); if (i < 0) return; C.list.splice(i, 1); count[h.body]--; if (h.actor && !h.own) store(h); mesh.deleteInstance(h.id); };
+  C.clear = function () { while (C.list.length) { C.list[0].own = false; C.remove(C.list[0]); } };
+  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (a.act) { a.act(null, { fade: 0 }); a.carry(null, null, true); a._speak = a._spW = 0; a._to = null; if (a.lookAt) a.lookAt(null); } if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
+  function fetchActor(h) {
+    var k = h.body + '/' + h.tint, a = pool[k] && pool[k].pop(); if (a) slots.splice(slots.indexOf(k), 1); else a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true });
+    a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
+  }
+  // what they have in the hand: an umbrella when it rains, if they have one
+  function wet(h) { return h.brolly && RP.Weather && RP.Weather.rain > 0.08 && h.act !== 'sit'; }
+  // (js/peds.js has actors of its own for those near you: they get what they carry from here too. No coffee while on the phone or in fear)
+  var BUSY = { text: 1, phone: 1, film: 1, cower: 1, run: 1 };
+  function holds(h) { var w = h.carry === 'stroller' ? 'stroller' : wet(h) ? 'umbrella' : h.carry || null; return w === 'coffee' && (BUSY[h.act] || h.speed > 2.8) ? null : w; }
+  function hue(h, w) { var L = w === 'umbrella' ? HUES : RP.Motion.HOLD[w].colors; return L[h.hue % L.length]; }
+  // (what they are doing is asked of the body itself: for people js/peds.js moves, h.act stands still while they have one, and packs went through the backs of benches)
+  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); if (a.backpack) a.backpack(a._act && /^(sit|lean$|leanText)/.test(a._act.name) ? null : worn(h)); }
+  var HUES = ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'], brollies = null, _c = new T.Color();
+  function pose(h, dt) {
+    var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
+    a.act(h.act === 'walk' || h.act === 'stand' ? null : h.act, { fade: dt ? 0.35 : 0 }); hold(h, a);
+    a.drive({ speed: go, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: go > 4 ? 1 : 0, turnRate: 0 }); a.update(dt); h.phase = a.phase;
+  }
+  var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), _t = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
+  // where a far person's hand is, in their own frame: from the same table of poses their shape is drawn with
+  var things = null, prams = null, sacks = null, HB = {};
+  // a backpack seen from some way off: rounded, a pocket below with a dark seam over it, two straps going over the shoulders. Its middle is the middle, the wearer looks along +z
+  function sack() {
+    var P = [], C2 = [], I = [], N = 12, R = [[-0.21, 0.09, 0.03, 0.7], [-0.2, 0.135, 0.07, 0.8], [-0.17, 0.148, 0.095, 0.95], [-0.04, 0.148, 0.1, 1], [-0.02, 0.147, 0.082, 0.45], [0, 0.146, 0.08, 1], [0.1, 0.14, 0.076, 1.04], [0.17, 0.12, 0.062, 1.1], [0.205, 0.075, 0.035, 1.15]], i, j;
+    R.forEach(function (r) { for (j = 0; j < N; j++) { var a = j / N * Math.PI * 2, c = Math.cos(a), q = Math.sin(a), e = 0.55; P.push(Math.sign(c) * Math.pow(Math.abs(c), e) * r[1], r[0], q > 0 ? 0.055 * Math.pow(q, 0.4) : -Math.pow(-q, e) * r[2]); C2.push(r[3], r[3], r[3]); } });
+    for (i = 0; i < R.length - 1; i++) for (j = 0; j < N; j++) { var k = (j + 1) % N, a0 = i * N + j, b0 = i * N + k; I.push(a0, a0 + N, b0, b0, a0 + N, b0 + N); }
+    for (j = 1; j < N - 1; j++) I.push((R.length - 1) * N, (R.length - 1) * N + j + 1, (R.length - 1) * N + j);
+    [-1, 1].forEach(function (s) { var at = P.length / 3, S1 = [[0.14, 0.04], [0.22, 0.09], [0.235, 0.15], [0.19, 0.205], [0.04, 0.235]]; S1.forEach(function (q) { P.push(s * 0.078, q[0], q[1], s * 0.13, q[0], q[1]); C2.push(0.7, 0.7, 0.7, 0.7, 0.7, 0.7); }); for (i = 0; i < S1.length - 1; i++) { var o = at + i * 2; I.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } });
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C2, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+  }
+  function hand(sex, s, f, out) {
+    var R = REF[sex], k = sex + s, i, e, D = bones.image.data, r = Math.floor(f), o; if (!HB[k]) { i = R.names.indexOf('middle_01_' + s); if (i < 0) return false; HB[k] = { i: i, p: new T.Vector3().setFromMatrixPosition(R.inv[i].clone().invert()) }; } e = HB[k]; o = (r * NB * 3 + e.i * 3) * 4;
+    out.set(D[o] * e.p.x + D[o + 1] * e.p.y + D[o + 2] * e.p.z + D[o + 3], D[o + 4] * e.p.x + D[o + 5] * e.p.y + D[o + 6] * e.p.z + D[o + 7], D[o + 8] * e.p.x + D[o + 9] * e.p.y + D[o + 10] * e.p.z + D[o + 11]); return true;
+  }
+  var HAIRS = {}, DYES = {}, PLAIN = new T.Color(1, 1, 1);
+  function dyes(h) { if (!h.tint) return PLAIN; var k = h.body + h.tint; return DYES[k] || (DYES[k] = RP.col(RP.Chars.dyeOf(h.body, C.TINTS[h.tint]))); }
+  function hairs(h, S) { if (!h.tint || S.hat) return S.hair; var k = h.body + h.tint; if (HAIRS[k]) return HAIRS[k]; var x = RP.Chars.hairOf(h.body, C.TINTS[h.tint]); return (HAIRS[k] = x ? RP.col(x) : S.hair); }
+  C.update = function (dt) {
+    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0, ns = 0;
+    // one new body at a time: it takes a few milliseconds
+    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
+    C.list.sort(function (a, b) { return a.d - b.d; });
+    for (i = 0; i < C.list.length; i++) {
+      h = C.list[i]; var S = SHAPE[h.body], full = h.own || !h.far && h.d < q[1] * (h.actor ? 1.15 : 1) && n < q[0] + (h.actor ? 2 : 0);
+      if (full && !h.actor && fresh >= (h.d < 8 ? 3 : 1)) full = false; if (full) { n++; if (!h.actor) { fresh++; fetchActor(h); } } else if (h.actor) store(h);
+      if (h.actor && !h.own) pose(h, dt); else if (h.actor && h.own && h.actor.root.visible) hold(h, h.actor);
+      var see = !full && h.d < q[3]; if (see !== h.seen) { h.seen = see; mesh.setVisibleAt(h.id, see); } if (!see) continue; drawn++;
+      // which rows of the table: where in the step, or in the long clip, they are; a change of what they do is blended over a third of a second
+      var act = h.act === 'walk' ? h.speed > 2.8 ? 'run' : h.speed > 0.15 ? 'walk' : 'stand' : h.act, N = ACTS[act] || ACTS.stand, r = 0; if (!ACTS[act] || !REF[S.sex].done[act]) act = 'stand'; r = ROW[S.sex + act]; N = ACTS[act];
+      if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
+      var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
+      var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; var t4 = C.MAX * 4 + o, hc = hairs(h, S); D[t4] = h.tint; D[t4 + 1] = hc.r; D[t4 + 2] = hc.g; D[t4 + 3] = hc.b; t4 += C.MAX * 4; D[t4] = S.coat[0]; D[t4 + 1] = S.coat[1]; D[t4 + 2] = S.coat[2]; D[t4 + 3] = S.coat[3] || 0; t4 += C.MAX * 4; hc = dyes(h); D[t4] = hc.r; D[t4 + 1] = hc.g; D[t4 + 2] = hc.b;
+      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[6] * (h.lod === 4 ? 0.93 : 1) ? 4 : h.d > q[5] * (h.lod >= 3 ? 0.93 : 1) ? 3 : h.d > q[4] * (h.lod >= 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
+      _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
+      var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
+      if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
+      else if (F && nt < C.MAX && hand(S.sex, w === 'coffee' ? 'r' : 'l', f, _s)) { if (w === 'coffee') _s.y += F[3]; _s.multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(F[0], F[1], F[2])); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(hue(h, w)))); }
+      if (h.d < 75 && ns < C.MAX && worn(h)) { _s.set(0, 1.255, -0.165).multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); sacks.setMatrixAt(ns, _m); sacks.setColorAt(ns++, _c.copy(RP.col(h.pack)).multiplyScalar(0.8)); }
+      if (w === 'umbrella') { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
     }
-    b.snap = false; g.updateMatrixWorld(true);
-    // the joints into the row: each one's place now, from where it was on the figure standing still, all sized about the feet
-    const s = b.k, px = m.x * (1 - s), py = 0.04 * (1 - s), pz = m.z * (1 - s), R = b.rest; let o = b.row * COLS * 4;
-    for (let i = 0; i < N; i++) {
-      const E = b.bones[i].matrixWorld.elements, x = R[i * 3], y = R[i * 3 + 1], z = R[i * 3 + 2];
-      data[o] = E[0] * s; data[o + 1] = E[4] * s; data[o + 2] = E[8] * s; data[o + 3] = (E[12] - E[0] * x - E[4] * y - E[8] * z) * s + px;
-      data[o + 4] = E[1] * s; data[o + 5] = E[5] * s; data[o + 6] = E[9] * s; data[o + 7] = (E[13] - E[1] * x - E[5] * y - E[9] * z) * s + py;
-      data[o + 8] = E[2] * s; data[o + 9] = E[6] * s; data[o + 10] = E[10] * s; data[o + 11] = (E[14] - E[2] * x - E[6] * y - E[10] * z) * s + pz; o += 12;
-    }
-    const call = m.arm > 0.3 && m.state === 'report'; if (call !== b.phone) { b.phone = call; data[(b.row * COLS + C0) * 4] = b.look.mask | (call ? BIT.phone : 0); }
-    order.push(b);
+    brollies.count = nb; brollies.visible = nb > 0; if (nb) { brollies.instanceMatrix.needsUpdate = true; brollies.instanceColor.needsUpdate = true; }
+    things.count = nt; things.visible = nt > 0; prams.count = np; prams.visible = np > 0; sacks.count = ns; sacks.visible = ns > 0; [[things, nt], [prams, np], [sacks, ns]].forEach(function (p) { if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
+    info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
-  K.again = (b) => { if (b.look) { fru.setFromProjectionMatrix(mFr); const c = SW.R.camera.position; b.d = Math.hypot(b.x - c.x, b.z - c.z, 1 - c.y); order.push(b); } };       // tests: where it was
-  K.end = () => {
-    if (!far) return; const S = K.stats; tex.needsUpdate = order.length > 0; S.near = S.far = S.shadow = S.tris = 0;
-    for (const k in LOOKS) LOOKS[k].n = 0;
-    // the nearest few get the close shape
-    order.sort((a, b) => a.d - b.d); let n = 0, nf = 0, ns = 0; const f = far.geometry.attributes.aRow, sh = shade && shade.geometry.attributes.aRow, c = SW.R.sun ? SW.R.sun.target.position : null;
-    for (let i = 0; i < order.length; i++) {
-      const b = order[i], L = b.look; b.near = !!L.mesh && n < T.nearMax && b.d < (b.near ? T.nearOut : T.nearIn); if (b.near) n++;
-      if (sh && c && Math.hypot(b.x - c.x, b.z - c.z) < T.shadow) sh.array[ns++] = b.row;
-      if (!b.seen) continue;
-      if (b.near) { L.mesh.geometry.attributes.aRow.array[L.n++] = b.row; S.near++; S.tris += L.mesh.userData.tris; } else { f.array[nf++] = b.row; S.tris += far.userData.tris; }
-    }
-    const set = (m, q) => { m.geometry.instanceCount = q; m.visible = q > 0; m.userData.n = q; if (q) m.geometry.attributes.aRow.needsUpdate = true; };
-    set(far, nf); if (shade) set(shade, ns); for (const k in LOOKS) if (LOOKS[k].mesh) set(LOOKS[k].mesh, LOOKS[k].n); S.far = nf; S.shadow = ns; if (SW.R.renderer && SW.R.renderer.shadowMap.enabled) S.tris += ns * shade.userData.tris;
-  };
+  C.Q = Q; C.shapes = SHAPE;
+  // how many bodies there are to choose from. (js/peds.js waits for six: the four that come before the title count as those)
+  C.ready = function () { var n = mesh ? Object.keys(SHAPE).length : 0; return n >= 4 ? n + 2 : n; };
+  RP.sys.add('crowdview', { order: 42, init: function () { build(); setTimeout(RP.Chars.readyLooks, 0); }, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });
 })();

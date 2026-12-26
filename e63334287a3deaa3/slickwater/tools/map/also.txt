@@ -1,0 +1,79 @@
+# What people type in the search of the big map, and the door it is at. Found, never shown: the map answers with our own name of the house or with
+# its address. In js/atlas.js: ALSO (a house we have a name for, by its key) and AT (the others, with their address).
+# what people type | house number (City address points)
+katzs delicatessen | 205 E Houston St
+macys herald square | 151 W 34th St
+plaza hotel, plaza | 768 5th Ave
+fao schwarz | =rockefeller
+apple store fifth avenue cube | 767 5th Ave
+tiffanys tiffany and co | 727 5th Ave
+trump tower | 725 5th Ave
+strand bookstore | 828 Broadway
+charging bull wall street bull | 26 Broadway
+joes pizza | 7 Carmine St
+lombardis pizza | 32 Spring St
+johns of bleecker pizza | 278 Bleecker St
+magnolia bakery | 401 Bleecker St
+friends apartment building | 90 Bedford St
+ghostbusters firehouse hook and ladder 8 | 14 N Moore St
+ed sullivan theater late show | 1697 Broadway
+radio city music hall | 1260 6th Ave
+top of the rock observation deck | =rockefeller
+rockefeller plaza, 30 rock | =rockefeller
+saks fifth avenue | 611 5th Ave
+bergdorf goodman | 754 5th Ave
+bloomingdales | 1000 3rd Ave
+waldorf astoria hotel | 301 Park Ave
+chelsea hotel | 222 W 23rd St
+beacon theatre | 2124 Broadway
+zabars | 2245 Broadway
+levain bakery | 167 W 74th St
+russ and daughters | 179 E Houston St
+mcsorleys old ale house | 15 E 7th St
+veselka | 144 2nd Ave
+serendipity 3 | 225 E 60th St
+carbone | 181 Thompson St
+comedy cellar | 117 MacDougal St
+blue note jazz club | 131 W 3rd St
+village vanguard | 178 7th Ave S
+caffe reggio | 119 MacDougal St
+cooper union | 7 E 7th St
+irving plaza | 17 Irving Pl
+bowery ballroom | 6 Delancey St
+cbgb | 315 Bowery
+studio 54 | 254 W 54th St
+birdland | 315 W 44th St
+sardis | 234 W 44th St
+madame tussauds | 234 W 42nd St
+new amsterdam theatre | 214 W 42nd St
+frick collection | 1 E 70th St
+neue galerie | 1048 5th Ave
+morgan library | 225 Madison Ave
+92nd street y 92y | 1395 Lexington Ave
+rubin museum | 150 W 17th St
+nintendo store | 10 Rockefeller Plaza
+lego store | 636 5th Ave
+american girl store | 75 Rockefeller Plaza
+seagram building | 375 Park Ave
+lever house | 390 Park Ave
+citigroup center | 601 Lexington Ave
+432 park avenue | 432 Park Ave
+steinway tower | 111 W 57th St
+central park tower | 217 W 57th St
+one vanderbilt summit | 1 Vanderbilt Ave
+puck building | 295 Lafayette St
+nyu bobst library | 70 Washington Sq S
+new school | 66 W 12th St
+ellens stardust diner | 1650 Broadway
+gershwin theatre wicked | 222 W 51st St
+majestic theatre | 245 W 44th St
+al hirschfeld theatre | 302 W 45th St
+keens steakhouse | 72 W 36th St
+eataly | 200 5th Ave
+harry potter store | 935 Broadway
+fraunces tavern | 54 Pearl St
+federal reserve gold | 33 Liberty St
+nom wah tea parlor dim sum | 13 Doyers St
+the edge observation deck sky deck | 30 Hudson Yards
+the shed | 545 W 30th St
+abc studios good morning america | 1500 Broadway

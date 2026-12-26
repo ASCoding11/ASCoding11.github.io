@@ -1,0 +1,2 @@
+// a map of ground kinds: node kinds.js x0 z0 x1 z1 step
+const g=require('/home/user/ASCoding11.github.io/e63334287a3deaa3/slickwater/tools/yards/ground.js')(process.env.S+'/gcache3'); const [x0,z0,x1,z1,st]=process.argv.slice(2).map(Number); const C='.scLgpPm=cdt#oLTb'; for(let z=z0;z<=z1;z+=st){let s='';for(let x=x0;x<=x1;x+=st){const k=g.at(x,z);s+=k===254?'B':k===255?'~':(C[k]||'?')}console.log(String(z).padStart(6),s)}

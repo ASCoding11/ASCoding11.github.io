@@ -1,0 +1,14 @@
+// The United Nations' edge (node tests/play.js tests/landmarks-un.js): nobody walks in, a jump over an arm gets you in, a slow car stays out and a fast one breaks through
+await ev(async () => { await __RP__.start('new'); });
+const there = async (x, z, yaw, car) => ev(async a => { await __RP__.go(a[0], a[1], a[2], a[3] ? { car: a[3] } : {}); for (let i = 0; i < 260; i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 20)); if (i > 40 && RP.UNSite.ARMS[0].box && !RP.Parks.busy) break; } }, [x, z, yaw, car]);
+await there(1664, -9, Math.PI / 2); ok('the arms are down', await ev(() => RP.UNSite.ARMS.every(a => a.box && a.mesh)));
+ok('the steel posts have a model', await ev(() => RP.Pool.id.unpost != null));
+// from the street straight at the line, at every kind of place along it
+const put = `(x, z) => { const p = RP.G.player; p.pos.set(x, RP.City.floor(x, z) + 0.05, z); p.vel && p.vel.set && p.vel.set(0, 0, 0); p.yaw = Math.PI / 2; if (RP.Cam && RP.Cam.yaw != null) RP.Cam.yaw = Math.PI / 2; }`; await ev(s => { window.__put = eval(s); }, put);
+const drive = (v0, z) => ev(a => { const p = RP.G.player, arm = RP.UNSite.ARMS.find(o => Math.abs(o.z - a[1]) < 3); __put(1650, a[1] + 8); const v = RP.Vehicles.spawn('muscle', arm.x - 9, arm.z, Math.PI / 2, null, 0.3); v.keep = true; let far = -1e9;
+  for (let i = 0; i < 70; i++) { v.vx = a[0]; v.vz = 0; v.v = a[0]; __RP__.sim(2); far = Math.max(far, v.pos.x); if (far > arm.x + 8) break; } const r = [arm.x, far, !arm.box]; RP.Vehicles.remove(v); RP.UNSite.mend(); return r; }, [v0, z]);
+const slow = await drive(4, 149), fast = await drive(14, 149); log(JSON.stringify([slow, fast])); ok('a slow car stops at the arm', !slow[2] && slow[1] < slow[0]); ok('a fast one breaks through', fast[2] && fast[1] > fast[0] + 4);
+const walk = async (x, z) => ev(a => { const p = RP.G.player; __put(a[0], a[1]); __RP__.sim(2); __RP__.move(0, 1); __RP__.sim(120); __RP__.move(0, 0); __RP__.sim(2); return [p.pos.x, p.pos.z]; }, [x, z]);
+let inside = []; for (const q of [[1677.5, -200], [1677.5, -157.7], [1677.5, -153], [1677.5, -150], [1677.5, -146.5], [1677.5, -90], [1677.5, -30], [1670.5, -11], [1670.5, -8.4], [1670.5, -6], [1665.5, 60], [1667, 140], [1667, 145], [1667, 149], [1667, 153], [1667, 170], [1667, 188.7], [1669, 205]]) { const e = await walk(q[0], q[1]); if (e[0] > (q[1] < -14 ? 1682.6 : q[1] < 0 ? 1676 : 1674.5)) inside.push(q.join(',') + ' -> ' + e.map(v => v.toFixed(1)).join(',')); }
+ok('nobody walks in ' + inside.join(' | '), !inside.length);
+const j = await ev(async () => { const p = RP.G.player; __put(1668, -11); __RP__.sim(2); let far = 0; __RP__.move(0, 1); for (let i = 0; i < 60; i++) { if (i % 6 === 3) __RP__.press('jump', true); __RP__.sim(5); __RP__.press('jump', false); far = Math.max(far, p.pos.x); } __RP__.move(0, 0); return far; }); ok('a jump over the arm gets you in: x ' + j.toFixed(1), j > 1676);

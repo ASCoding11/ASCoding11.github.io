@@ -1,126 +1,250 @@
-/* Slickwater: core. The SW namespace, maths, seeded random, events, the systems list, TUNING and the save.
-   Read DESIGN.md in this folder first: it is the contract every file here follows.
-
-   STYLE BRIEF (game-art-direction)
-   1. Mood: salt-bright, sun-bleached, breezy. A small port city on a clear afternoon.
-   2. Palette: SW.PAL below. Background family warm sand and pale sky; dominant teal (sea, glass, signs); accent coral
-      (the player's markers, objectives); danger signal red-orange (heat, police lights). No hex values outside SW.PAL.
-   3. Shape language: blocky with chamfered corners. Buildings, cars, people and HUD plates all use flat faces and
-      small bevels; HUD corners are cut at 45 degrees, never rounded.
-   4. Lighting: one warm late-afternoon sun with a soft shadow, a cool sky fill plus reflections of the sky (an
-      environment map made from the sky dome), distance haze. Flat-shaded low-poly forms with physically based
-      surfaces: matte asphalt and plaster, glossy paint, reflective glass and water (render.js, R.SURF).
-   5. Realism level: polished-stylized, leaning realistic in light and material. Real-world sizes in metres, simple
-      forms, surface detail drawn in the shader from world position (no photo textures).
-   6. Type: Archivo Black for titles and numbers, Archivo for everything else. */
+/*
+ * Grand Burglary: core namespace (window.RP), tuning numbers, settings, save data, small maths helpers and the
+ * registries for maps and missions. Every other file adds itself to RP. DESIGN.md is the plan they all follow; sys.js, loaded
+ * next, holds the pieces parts plug into. (Forked from Agent 00X, ../blacktie/js/core.js.)
+ *
+ * Units: metres, seconds, radians unless a comment says otherwise. +Y up, +X crosstown east, +Z downtown (south).
+ * A character's facing angle `yaw` is measured so that yaw 0 faces +Z and positive yaw turns toward +X.
+ */
 (function () {
   'use strict';
-  const SW = window.SW = { GAME_NAME: 'Grand Burglary', CITY_NAME: 'Slickwater' };
-  const P = SW.params = new URLSearchParams(location.search);
+  var RP = window.RP = {};
+  RP.GAME_NAME = 'Grand Burglary';
+  RP.VERSION = '1';
+  RP.SLUG = 'slickwater';
 
-  // ---- maths
-  SW.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  SW.sat = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  SW.lerp = (a, b, t) => a + (b - a) * t;
-  SW.damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));          // frame-rate independent ease
-  SW.angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
-  SW.dampAng = (a, b, k, dt) => a + SW.angDiff(a, b) * (1 - Math.exp(-k * dt));
-  SW.rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-  SW.hash2 = (x, y) => { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  SW.dist2 = (ax, az, bx, bz) => { const dx = ax - bx, dz = az - bz; return dx * dx + dz * dz; };
-  /* Headings: yaw 0 faces +Z, and the forward vector of yaw is (sin yaw, 0, cos yaw). An Object3D with
-     rotation.y = yaw has its local +Z pointing forward. Every file uses this. */
-  SW.fwdX = (yaw) => Math.sin(yaw); SW.fwdZ = (yaw) => Math.cos(yaw);
-  SW.yawTo = (dx, dz) => Math.atan2(dx, dz);
-
-  // ---- the palette (sRGB hex; SW.lin turns one into the linear colour three.js lights with)
-  SW.PAL = {
-    sky: '#bfe3f2', skyTop: '#4f97cf', haze: '#dcebe8', cloud: '#fbf8f1', cloudShade: '#b9c6d0', sun: '#ffe9c7', fill: '#9fc4dc',
-    sea: '#2f8f95', seaDeep: '#1f6b78',
-    road: '#4a4e52', roadLine: '#e9e2c8', walk: '#b9b3a4', curb: '#8f8a7e', lot: '#a9a48f', grass: '#7fae6a', sand: '#e2d3a6',
-    wallA: '#e8dcc0', wallB: '#d9b99a', wallC: '#c9d4cf', wallD: '#e3a88a', wallE: '#9fb7c4', wallF: '#f1ece0', brick: '#b5694f', steel: '#7d8b92',
-    roof: '#6f6a63', glass: '#3f7f8c', glassLit: '#8fd0d6', awning: '#2f8f95',
-    carA: '#d8563f', carB: '#2f8f95', carC: '#f1ece0', carD: '#3b4046', carE: '#e2b23e', carF: '#5d7fb0', tyre: '#1e2022',
-    patrol: '#f1ece0', patrolBand: '#234a6b', lightRed: '#ff5a36', lightBlue: '#3f8cff',
-    skinA: '#e9c3a0', skinB: '#b9825c', skinC: '#7a5238', clothA: '#d8563f', clothB: '#2f6f8f', clothC: '#e2b23e', clothD: '#4c5a50', clothE: '#f1ece0', clothF: '#3b4046',
-    pntFerry: '#f7f5ee', pntTar: '#22262a', pntMoss: '#6b7d4f', pntTide: '#7fb3b8', pntCoral: '#ff7a59', pntQuay: '#f0c419', pntPlum: '#6d4566', pntCopper: '#a65f34',      // garage.js: resprays and wheels
-    rimWhite: '#ffffff', rimSoot: '#2c3034', rimBrass: '#c9962f', rimCoral: '#ff6a47', rimSea: '#4fb0a6',
-    accent: '#ff7a59', danger: '#ff4a26', amber: '#ffa400', ok: '#58c08a', ink: '#14202a', paper: '#f6f1e4', plate: 'rgba(16,26,34,.72)'
-  };
-  SW.lin = (hex, mul) => { const c = new THREE.Color(hex), f = (v) => Math.pow(v, 2.2) * (mul || 1); return new THREE.Color(f(c.r), f(c.g), f(c.b)); };
-
-  // ---- events
-  const subs = {};
-  SW.on = (n, f) => { (subs[n] = subs[n] || []).push(f); };
-  SW.emit = (n, a, b, c) => { const l = subs[n]; if (l) for (let i = 0; i < l.length; i++) l[i](a, b, c); };
-
-  // ---- systems: SW.system({ name, order, init(), reset(), step(dt), frame(dt, alpha) }). main.js runs them by order.
-  SW.systems = [];
-  SW.system = (s) => { SW.systems.push(s); SW.systems.sort((a, b) => (a.order || 0) - (b.order || 0)); return s; };
-
-  // ---- words (English in the code; js/es.js is the Spanish, through the Back Room's lang.js)
-  SW.T = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
-
-  /* ---- TUNING: every feel number, with its unit. Systems read these; none of them keeps a magic number.
-     A file may add its own block (SW.TUNING.vehicle = {...}) at load, but the shared ones are fixed here. */
-  SW.TUNING = {
-    step: 1 / 60,                       // s, the fixed simulation step
-    world: { chunk: 96, road: 16, walk: 3, lane: 2.5, n: 10 },      // m: chunk size, road width curb to curb plus both sidewalks, sidewalk width, lane centre offset from the road centre; n chunks a side
-    stream: { load: 2, keep: 3, msPerFrame: 1.5, fog: 0.0042 },     // chunks (Chebyshev) built around the player; chunks kept before unloading (hysteresis); build budget ms a frame; FogExp2 density
-    player: { walk: 2.2, run: 5.6, accel: 22, radius: 0.35, height: 1.75, health: 100, useRange: 3.2 },      // m/s, m/s, m/s2, m, m, points, m to a car door
-    cam: { footDist: 4.6, footHeight: 1.9, carDist: 7.4, carHeight: 2.7, far: 1.6, fov: 62, fovSpeed: 12, sens: 0.0024 },   // m, m, m, m, x the distance and height with the far camera (C), degrees, extra degrees at top speed, radians a pixel
-    budget: { cars: 18, carsLow: 10, fullSim: 7, peds: 28, pedsLow: 14, police: 4, drawCalls: 200 },             // hard caps on live things
-    /* Spawning (after Obbe Vermeij's account of GTA 3: far when the spot is on screen, near when it is not; a thing
-       must be off screen for a grace time before it may be removed). Distances in m from the camera. */
-    traffic: { spawnSeen: 95, spawnUnseen: 32, despawnSeen: 125, despawnUnseen: 48, grace: 2, fullSimR: 28, cruise: 11, gap: 9 },   // cruise m/s, following gap m
-    peds: { spawnSeen: 60, spawnUnseen: 18, despawnSeen: 80, despawnUnseen: 30, grace: 2, walk: 1.3, flee: 4.6, witnessR: 40, reportTime: 3.5 },   // witnessR m, reportTime s from seeing a crime to heat going up
-    heat: { max: 5, built: 2, zoneR: [0, 140, 200, 260, 320, 380], lose: 6, seeR: 60, bustSpeed: 1.5, bustTime: 4.5, coldT: 5, coldV: 10, coldR: 40 }   // zone radius m per level; s out of the zone and unseen to clear; m a unit can see; caught when slower than m/s for s beside a unit
-                                        // unseen for coldT s, the zone shrinks by coldV m/s down to coldR m, so a chase nobody can follow ends
+  // ------------------------------------------------------------------ tuning (all feel numbers live here)
+  RP.TUNING = {
+    step: 1 / 60,              // s, fixed simulation step
+    // locomotion speeds, m/s
+    walk: 1.55, jog: 3.9, sprint: 6.6, stealthWalk: 1.25, stealthJog: 2.3, aimWalk: 1.3, aimJog: 2.2,
+    accel: 9,                  // m/s^2 ground acceleration toward the wanted speed (jog)
+    sprintAccel: 6,            // m/s^2 when building up to a sprint (weight)
+    decel: 12,                 // m/s^2 when stopping from walk/jog
+    sprintDecel: 7.5,          // m/s^2 when stopping from a sprint (short slide/stop)
+    turnRate: 9,               // rad/s facing turn while jogging
+    sprintTurnRate: 4.2,       // rad/s while sprinting (momentum on sharp turns)
+    sharpTurnSlow: 0.55,       // fraction of speed kept when a sprint turns more than ~100 degrees
+    stamina: 7,                // s of sprint from full
+    staminaRegen: 0.55,        // stamina per second as a fraction of drain rate while not sprinting
+    radius: 0.32,              // m, character collision radius
+    stepUp: 0.42,              // m, highest step walked up without a vault
+    gravity: 22,               // m/s^2 (a little more than real so jumps feel snappy)
+    jumpV: 5.6,                // m/s initial jump speed
+    vaultMax: 1.25,            // m, obstacles up to this height (above feet) are vaulted
+    climbMax: 2.35,            // m, ledges up to this are climbed; higher is blocked
+    fallStagger: 3.2,          // m, landings from higher than this stagger
+    fallRagdoll: 6.5,          // m, landings from higher than this ragdoll and hurt
+    fallLethal: 16,            // m, falls this high are fatal
+    rollTime: 0.62, rollSpeed: 5.6, rollCooldown: 0.9,
+    dodgeTime: 0.38, dodgeSpeed: 5.2, dodgeCooldown: 0.55,
+    // health
+    maxHealth: 100, maxArmour: 100,
+    regenTo: 0.5,              // regenerates up to half health only
+    regenDelay: 5,             // s after the last hit
+    regenRate: 6,              // hp/s
+    // camera
+    camDist: 3.1, camHeight: 1.62, camShoulder: 0.62, camFov: 62,
+    aimDist: 1.85, aimShoulder: 0.62, aimFov: 46, aimHeight: 1.6,
+    sprintDist: 3.5, sprintFov: 68,
+    coverDist: 2.7,
+    sens: 0.0023,              // rad per mouse pixel
+    // stealth
+    noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 1.2,   // m, hearing radius of footsteps
+    // alert
+    alertCool: [0, 18, 24, 30, 38, 46],   // s out of sight to lose each tier
   };
 
-  // ---- shared state every system may read. The owner of each is named in DESIGN.md.
-  SW.state = 'boot';            // boot, title, play, pause, caught, down (main.js)
-  SW.time = 0;                  // s of play simulated (main.js)
-  SW.low = false;               // low quality: phones and ?low (render.js)
-
-  /* ---- settings and save. localStorage 'slickwater:save' =
-       { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam, music, radio}, missions: {id: {done, best}}, cash,
-         hints: {id: 1},                       the first-run tips already shown; hints.finds is finds.js's (see there why)
-         left: {id, hot},                      only while a job is going on: the one to offer again if the page is closed in the middle (mission.js)
-         gold: {id: 1},                        jobs whose prize for a first gold time has been paid (mission.js)
-         orders: {n, best},                    car orders delivered, the most one has paid (orders.js)
-         garage: {owned: {slot: [n]}, worn: {slot: n}} }       (garage.js)
-     Older v: 1 saves have fewer fields; every field is checked here, so a missing or damaged one gets its default. */
-  const KEY = 'slickwater:save';
-  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false, farCam: false, music: 0.7, radio: 'brine' };
-  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0, hints: {}, orders: { n: 0, best: 0 }, garage: { owned: {}, worn: {} } };
-  const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+  // ------------------------------------------------------------------ settings (local to this browser)
+  var SKEY = 'slickwater:settings';
+  RP.settings = {
+    quality: null,             // 'low' | 'medium' | 'high' (null: picked on first run)
+    targeting: null,           // 'assistFull' | 'assistPartial' | 'freeAssist' | 'free'
+    sens: 1, aimSens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
+    blood: false,              // content toggle: off by default (hits show dust instead)
+    camShake: true, subtitles: true, firstPerson: false,
+    carView: null,             // at the wheel: 0 behind the car, 1 further back, 2 close, 3 from the seat (null: the seat with firstPerson on, else behind)
+    vibrate: true,             // haptic feedback: phone vibration and gamepad rumble (RP.haptic)
+    aaV: 0,                    // 1 once aim assist became the default on computers too
+    difficulty: 'normal'       // 'easy' | 'normal' | 'hard'
+  };
   try {
-    const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (isObj(j) && j.v === 1) {
-      if (isObj(j.settings)) for (const k in j.settings) if (!(k in DEF) || (typeof j.settings[k] === typeof DEF[k] && j.settings[k] === j.settings[k])) S.settings[k] = j.settings[k];
-      if (isObj(j.missions)) S.missions = j.missions;
-      if (typeof j.cash === 'number' && isFinite(j.cash)) S.cash = Math.round(SW.clamp(j.cash, 0, 1e9));
-      if (isObj(j.hints)) S.hints = j.hints;
-      if (isObj(j.gold)) S.gold = j.gold; else if ('gold' in j) S.gold = { '?': 1 };      // damaged: mission.js counts the golds already there as paid
-      if (isObj(j.left) && typeof j.left.id === 'string') S.left = { id: j.left.id, hot: j.left.hot === true };
-      const whole = (n) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(Math.min(n, 1e9)) : 0);
-      if (isObj(j.orders)) { S.orders.n = whole(j.orders.n); S.orders.best = whole(j.orders.best); }
-      if (isObj(j.garage)) {
-        const o = j.garage.owned, w = j.garage.worn;
-        if (isObj(o)) for (const k in o) if (Array.isArray(o[k])) S.garage.owned[k] = o[k].filter((n, i, a) => whole(n) === n && a.indexOf(n) === i);
-        if (isObj(w)) for (const k in w) if (whole(w[k])) S.garage.worn[k] = whole(w[k]);
-      }
-    }
+    var s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+    if (s && typeof s === 'object') for (var k in s) if (k in RP.settings) RP.settings[k] = s[k];
   } catch (e) {}
-  if (!(S.settings.music >= 0 && S.settings.music <= 1)) S.settings.music = DEF.music;
-  if (['brine', 'bilge', 'ferry', 'off'].indexOf(S.settings.radio) < 0) S.settings.radio = DEF.radio;
-  SW.settings = S.settings;
-  SW.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  /* Touch controls only where a finger is the main pointer. A laptop or Chromebook with a touch screen has a trackpad
-     or mouse as its main pointer: it gets the mouse and keyboard game and the High look. */
-  SW.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch') && (!window.matchMedia || window.matchMedia('(pointer: coarse)').matches);
-  SW.test = P.has('test');
-  SW.errors = [];
-  window.addEventListener('error', (e) => { SW.errors.push(String(e.message || e)); });
+  if (!s && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) RP.settings.camShake = false;   // until they choose otherwise in Settings
+  RP.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  if (!RP.settings.targeting) RP.settings.targeting = 'assistPartial';
+  // aim assist used to start off on computers (and only worked with the right mouse button held): move that old
+  // default over to assisted once; a choice made after this stays
+  if (RP.settings.aaV !== 1) { if (RP.settings.targeting === 'free') RP.settings.targeting = 'assistPartial'; RP.settings.aaV = 1; }
+
+  // ------------------------------------------------------------------ haptics: RP.haptic(kind, strength)
+  // Phones: navigator.vibrate (Android). iPhone Safari has no vibrate; from iOS 18 toggling a hidden switch-style
+  // checkbox plays the system's own light tick, used instead (it may only play from inside a touch, so the fire
+  // button also asks for one when pressed). Gamepads: the controller's rumble. Off with Settings > Vibration.
+  // kind: [ms or pattern, strong motor, weak motor]
+  var HAP = { fire: [12, 0.25, 0.12], fireBig: [30, 0.6, 0.3], hit: [10, 0.1, 0.3], head: [16, 0.2, 0.45], kill: [[20, 45, 35], 0.55, 0.6],
+    hurt: [45, 0.75, 0.5], boom: [[80, 30, 60], 1, 0.8], tick: [7, 0, 0.25] };
+  var hapT = 0, iosSw = null;
+  RP.haptic = function (kind, k) {
+    var h = HAP[kind]; if (!h || !RP.settings.vibrate) return;
+    var now = performance.now(), urgent = kind === 'hurt' || kind === 'boom' || kind === 'kill';
+    if (now - hapT < 45 && !urgent) return; hapT = now;
+    k = k == null ? 1 : Math.min(1.5, k);
+    var pat = Array.isArray(h[0]) ? h[0] : null, ms = pat ? pat.reduce(function (a, b) { return a + b; }, 0) : Math.round(h[0] * k);
+    try {
+      var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      for (var i = 0; i < pads.length; i++) {
+        var gp = pads[i]; if (!gp || !gp.connected || !gp.vibrationActuator) continue;
+        var pr = gp.vibrationActuator.playEffect('dual-rumble', { duration: ms * 2, strongMagnitude: Math.min(1, h[1] * k), weakMagnitude: Math.min(1, h[2] * k) });
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+    } catch (e) {}
+    if (!RP.touch) return;
+    try {
+      if (navigator.vibrate) { navigator.vibrate(pat || ms); return; }
+      if (!iosSw) {
+        iosSw = document.createElement('label'); iosSw.setAttribute('aria-hidden', 'true'); iosSw.style.display = 'none';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('switch', ''); cb.tabIndex = -1; iosSw.appendChild(cb);
+        iosSw.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.body.appendChild(iosSw);
+      }
+      iosSw.click();
+      if (pat) setTimeout(function () { iosSw.click(); }, pat[0] + pat[1]);
+    } catch (e) {}
+  };
+  RP.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {} };
+
+  // ------------------------------------------------------------------ save data: {v:1, done:{missionId:{best, stealth}}, ...}
+  var GKEY = 'slickwater:save';
+  RP.save = { v: 1, done: {} };
+  try {
+    var g = JSON.parse(localStorage.getItem(GKEY) || 'null');
+    if (g && g.v === 1) { if (!g.done || typeof g.done !== 'object' || Array.isArray(g.done)) g.done = {}; RP.save = g; }
+  } catch (e) {}
+  RP.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(RP.save)); } catch (e) {} };
+
+  // ------------------------------------------------------------------ difficulty
+  RP.DIFF = {
+    easy:   { react: 1.5, acc: 0.6, aggr: 0.7, hp: 0.8, aware: 0.75, dmgTaken: 0.6 },
+    normal: { react: 1.0, acc: 1.0, aggr: 1.0, hp: 1.0, aware: 1.0, dmgTaken: 1.0 },
+    hard:   { react: 0.7, acc: 1.3, aggr: 1.3, hp: 1.2, aware: 1.25, dmgTaken: 1.35 }
+  };
+  RP.diff = function () { return RP.DIFF[RP.settings.difficulty] || RP.DIFF.normal; };
+
+  // ------------------------------------------------------------------ maths
+  var M = RP.M = {
+    clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lerp: function (a, b, t) { return a + (b - a) * t; },
+    // frame-rate independent smoothing: move a fraction of the way each second
+    damp: function (a, b, rate, dt) { return a + (b - a) * (1 - Math.exp(-rate * dt)); },
+    approach: function (v, t, rate, dt) { var d = t - v, m = rate * dt; return Math.abs(d) <= m ? t : v + Math.sign(d) * m; },
+    wrap: function (a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; },
+    dampAngle: function (a, b, rate, dt) { return a + M.wrap(b - a) * (1 - Math.exp(-rate * dt)); },
+    approachAngle: function (a, b, rate, dt) { var d = M.wrap(b - a), m = rate * dt; return Math.abs(d) <= m ? b : a + Math.sign(d) * m; },
+    smooth: function (x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); },
+    // seeded random (mulberry32), so maps build the same every time
+    rng: function (seed) {
+      var a = seed >>> 0;
+      return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    },
+    hash2: function (x, z) { var h = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return h - Math.floor(h); },
+    // smooth value noise, 2D
+    noise2: function (x, z) {
+      var xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi;
+      var u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+      var a = M.hash2(xi, zi), b = M.hash2(xi + 1, zi), c = M.hash2(xi, zi + 1), d = M.hash2(xi + 1, zi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    },
+    fbm: function (x, z, oct) { var s = 0, amp = 0.5, f = 1; for (var i = 0; i < (oct || 4); i++) { s += amp * M.noise2(x * f, z * f); f *= 2.03; amp *= 0.5; } return s; }
+  };
+
+  // sRGB hex authored colour -> linear THREE.Color (the r187 page runs with colour management off, like r128)
+  RP.col = function (hex) { return new THREE.Color(hex).convertSRGBToLinear(); };
+
+  // A one-draw-call stand-in for a model seen from a distance: every mesh under `root` (except skinned ones, meshes
+  // named 'far*' and any in `skip`) merged into one mesh in root's own space, coloured per vertex from its material
+  // (o.userData.farCol overrides, for textured parts). Hidden until the caller shows it; add it to root.
+  var FARMAT = null;
+  RP.farMat = function () { return FARMAT || (FARMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.3 })); };
+  RP.farMesh = function (root, skip) {
+    var T = THREE, pos = [], nrm = [], col = [], inv = new T.Matrix4(), mx = new T.Matrix4(), nm = new T.Matrix3();
+    var v = new T.Vector3(), n = new T.Vector3();
+    root.updateMatrixWorld(true); inv.copy(root.matrixWorld).invert();
+    root.traverse(function (o) {
+      if (!o.isMesh || o.isSkinnedMesh || /^far/.test(o.name) || (skip && skip.indexOf(o) >= 0) || !o.geometry.attributes.normal) return;
+      var c = o.userData.farCol || (o.material && o.material.userData && o.material.userData.farCol) || (o.material && o.material.color) || RP.col('#808080');
+      mx.multiplyMatrices(inv, o.matrixWorld); nm.getNormalMatrix(mx);
+      var P = o.geometry.attributes.position, N = o.geometry.attributes.normal, idx = o.geometry.index, cnt = idx ? idx.count : P.count;
+      for (var i = 0; i < cnt; i++) {
+        var j = idx ? idx.getX(i) : i;
+        v.fromBufferAttribute(P, j).applyMatrix4(mx); n.fromBufferAttribute(N, j).applyMatrix3(nm).normalize();
+        pos.push(v.x, v.y, v.z); nrm.push(n.x, n.y, n.z); col.push(c.r, c.g, c.b);
+      }
+    });
+    var g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nrm, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    g.computeBoundingSphere();
+    var m = new T.Mesh(g, RP.farMat()); m.name = 'far'; m.castShadow = false; m.visible = false;
+    return m;
+  };
+
+  // the graphics card keeps its own copy of a mesh: numbers nobody here reads again go as soon as they are there (keep: a list of the attributes
+  // that stay, 'index' too), or everything would lie in memory twice. The bounding sphere has to be known before
+  RP.upOnly = function (g, keep) { function gone() { this.array = null; } var k, a; for (k in g.attributes) { a = g.attributes[k]; a = a.data || a; if (!keep || keep.indexOf(k) < 0) a.onUpload(gone); } if (g.index && (!keep || keep.indexOf('index') < 0)) g.index.onUpload(gone); return g; };
+
+  // the same for a picture: a bitmap is closed and a canvas shrinks to a dot once it is on the card (not for one that is drawn on again)
+  RP.picOnce = function (t) { t.onUpdate = function () { var m = this.image; this.onUpdate = null; if (m && m.close) m.close(); else if (m && m.getContext) m.width = m.height = 1; }; return t; };
+
+  // several plain geometries (position, normal, uv, index) as one
+  RP.B = { mergeGeos: function (list) {
+    var T = THREE, pos = [], nrm = [], uv = [], idx = [], base = 0, i;
+    list.forEach(function (g) {
+      var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, I = g.index;
+      for (i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nrm.push(N.getX(i), N.getY(i), N.getZ(i)); uv.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0); }
+      for (i = 0; i < (I ? I.count : P.count); i++) idx.push(base + (I ? I.getX(i) : i)); base += P.count;
+    });
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(nrm, 3)); o.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); o.setIndex(idx); return o;
+  } };
+
+  // ------------------------------------------------------------------ registries
+  RP.maps = { list: {}, register: function (m) { this.list[m.id] = m; } };
+  RP.missions = { list: {}, order: [], register: function (m) { this.list[m.id] = m; this.order.push(m.id); } };
+
+  // ------------------------------------------------------------------ tiny event bus
+  var subs = {};
+  RP.on = function (n, f) { (subs[n] = subs[n] || []).push(f); };
+  RP.emit = function (n, a, b, c) { var l = subs[n]; if (l) for (var i = 0; i < l.length; i++) l[i](a, b, c); };
+
+  // ------------------------------------------------------------------ words
+  // RP.t(english, { parts }): the player's language (../lang.js, js/es.js), kept so the HUD can ask every frame. Translate
+  // the parts too: RP.t('Picked up {w}', { w: RP.t(name) }). For showing only: never save it or compare it.
+  // RP.again(text): the same text in the language of now, whether it is English or something RP.t made before a switch.
+  var made = new Map(), from = new Map();
+  RP.t = function (en, vars) {
+    if (typeof en !== 'string' || !en) return en == null ? '' : String(en);
+    var k = en; if (vars) for (var v in vars) k += '\u0001' + vars[v];
+    var s = made.get(k); if (s !== undefined) return s;
+    var L = window.BackRoomLang; s = L ? L.t(en, vars) : en.replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? vars[n] : m; });
+    if (made.size > 600) made.clear(); if (from.size > 600) from.clear();
+    made.set(k, s); if (s !== en) from.set(s, [en, vars]); return s;
+  };
+  RP.again = function (s) {
+    var f = from.get(s); if (!f) return RP.t(s); if (!f[1]) return RP.t(f[0]);
+    var v = {}; for (var k in f[1]) v[k] = typeof f[1][k] === 'string' ? RP.again(f[1][k]) : f[1][k]; return RP.t(f[0], v);
+  };
+  document.addEventListener('backroom:lang', function () { made.clear(); });
+
+  // ------------------------------------------------------------------ the live game state (filled by main.js)
+  RP.G = {
+    time: 0,          // s of simulation since the mission started
+    scale: 1,         // time scale (the weapon wheel slows time)
+    player: null, ents: [], actors: [], guards: [], civilians: [], mission: null, map: null, paused: true,
+    focus: null       // { x, y, z, vx, vz }: the place the city is built round (the player, or a test page's camera)
+  };
+  // numbers every shader and part may read (DESIGN.md, 5): the wind's clock, how dark it is (0 day, 1 night), how wet the street is
+  RP.windU = { value: 0 }; RP.nightU = { value: 0 }; RP.wetU = { value: 0 };
+  Object.defineProperty(RP, 'night', { get: function () { return RP.nightU.value; }, set: function (v) { RP.nightU.value = v; } });
+  RP.test = /[?&]test\b/.test(location.search);
 })();
