@@ -6,6 +6,8 @@ e63334287a3deaa3/peoplekit/assets/b_hoops.glb
 e63334287a3deaa3/peoplekit/assets/b_hoops_s.glb
 e63334287a3deaa3/peoplekit/assets/b_soldier.glb
 e63334287a3deaa3/peoplekit/assets/b_soldier_s.glb
+e63334287a3deaa3/peoplekit/assets/b_swim_s.glb
+e63334287a3deaa3/peoplekit/assets/b_swim.glb
 e63334287a3deaa3/peoplekit/assets/h_afro.glb
 e63334287a3deaa3/peoplekit/assets/h_afro_s.glb
 e63334287a3deaa3/peoplekit/assets/h_blond.glb

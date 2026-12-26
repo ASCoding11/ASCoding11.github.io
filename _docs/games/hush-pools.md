@@ -6,16 +6,30 @@ Dark Splash (formerly Blackwade; Back Room, Horror section; first released as Hu
 prefix `hp`, the `hushpools:` storage keys and the stats, Elo and leaderboard id `hush-pools` all keep that name on
 purpose, so invite links, saved progress, coins, upgrades and ratings carry over), an original co-op horror obby for
 1 to 4 players in flooded pool halls that were shut and left dark for decades (`index.html` for the game and
-`figures.js` for the models, three.js r128 with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
+`figures.js` for the models, `real.js` for the photo-real swimmers, the site's three.js r187 (`/lib/three/r187/`, which
+lights and colours as r128 did) with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
 Web Audio, Firebase Realtime Database rooms under `rooms/hp-<code>`, same project and rules as Rumble Karts; invite
 links go through the home page as `#hp-<code>`; Quick match uses `hp-pub-1` to `hp-pub-6`; rooms hold up to 4). The
-name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code;
-no image or sound files).
+name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code,
+with no image or sound files, except the swimmers' bodies and faces, which come from `../peoplekit`).
 
 **Models** (`figures.js`, `DarkFigures(THREE, …)`): shapes only; every position, pose value and rule stays in
-`index.html`. Swimmers are `MK.human` people in wetsuits, swim caps and goggles; the suit is painted pink and
-`teamMask` turns that into "the player's own colour" (`S.cm.color`), and skin tone and eyes come from the colour, so
-they match in every browser. `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
+`index.html`. Swimmers are the site's photo-real people (`real.js`, below) in wetsuits, swim caps and goggles. Until
+their files have come, and for good if they are blocked or take over 12 s, they are the built ones: `MK.human` people
+whose suit is painted pink, which `teamMask` turns into "the player's own colour" (`S.cm.color`), with skin tone and
+eyes picked from the colour.
+
+**Photo-real swimmers** (`real.js`, `DarkReal(THREE, MK)`; `_docs/site/peoplekit.md`): one bare body (`swim`) and eight heads, one for each player colour (`FACES`), so faces match in every browser.
+The wetsuit, and an outfit's shirt, shorts, hem, sleeves, gloves, socks and the cap, are painted on him by where a point
+is on the figure as modelled, keeping the body's creases; the pale strips and belt of the plain suit are paint too. The
+material is the game's own `wet`, so lamps, rim, team colour and the Locker's glow are unchanged. Goggles, hats, shoes
+and loose cloth are still made by the old code round the old figure, then moved onto this body joint by joint
+(`retarget`; `BACKOUT` and `FRONTOUT` keep them clear of the chest and back, and `puff` is how loose a shirt and trousers hang). Under a hat that covers the whole crown
+(`hair: 'bald'`) the cap is painted too, so no hair comes through. Plain swimmers are barefoot. Phones and Low load the
+half-size files. The files are asked for when the page opens (`FIG.real.load`); the menu's warm-up waits for them unless
+somebody presses Play, and if they land after that, `upgrade()` builds and compiles the new swimmers a step a frame and
+swaps them in. Rules, hit boxes, poses and what is sent to the room don't change.
+ `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
 floating (down) and being held. The monster is one skinned mesh of about 40,000 triangles whose bones are the same
 pivots `poseMonster` has always turned (hip, knee, ankle, torso, neck, head, jaw, arms, fingers, hair), so the way
 it moves is unchanged; keep `headP`'s face where it is, because the scare camera aims at (0, 0.13, 0.19) in it.
@@ -205,7 +219,7 @@ Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for 
 **Looks:** `locker.js` (`window.SplashLooks`) draws every item in `../shop/catalog/hush-pools.js` (15 outfits, 12
 heads, 10 lights and 10 charms) and opens the game's Locker (the Locker button beside Settings on the menu, from
 `../lockerkit.js`; captains only while payments are off). `DarkFigures.swimmer(colour, me, look)` builds the suit as
-usual and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
+usual (painted on the photo-real body when there is one) and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
 with no look it builds exactly the plain swimmer. Cloth (capes, coats, the gown) is made of flat squares hung on the
 same bones as the body, and `SplashLooks.carry` hangs the light and the charm from the hips, where they swing as you
 move. An outfit always keeps the player's own colour as its main colour (paint it with `own` or `TM(f)`, never mixed

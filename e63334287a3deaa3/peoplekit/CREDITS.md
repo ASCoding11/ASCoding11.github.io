@@ -13,6 +13,7 @@ characters, not real ones, and so is everyone in the games that use them.
 | `b_hoops` | Professions/Sports_Male_04 |
 | `b_soldier` | Professions/Military_Male_06 |
 | `b_golf` | Adults/Male_Adult_11 |
+| `b_swim` | Professions/Sports_Male_01 |
 | `h_fair` | Professions/Sports_Male_02 |
 | `h_stubble` | Professions/Sports_Male_01 |
 | `h_locs` | Professions/Sports_Male_03 |

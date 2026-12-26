@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone and Golf Tour so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone, Golf Tour and Dark Splash so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -22,7 +22,8 @@ his height, from the middle of the skull: head and hair outside that ellipsoid a
 and `oneMesh` (`extra` is welded into his own mesh, so there is no second draw call and no `rig.extra`). **Always keep the game's old people as the fallback**: ask
 `RealPeople.ready` first, and don't wait for the files for ever (Pitchside gives them 12 seconds).
 
-**The bodies.** `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
+**The bodies.** `swim`, a bare swimmer in trunks with no kit picture: Dark Splash paints its own suits on him and lights
+him with its own material (`hush-pools/real.js`), using `human()` with `extra` and `oneMesh` for its gear. `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
 socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a kit picture goes on it). `hoops` also:
 edges its arm holes and neck in `top.trim` (the arm holes are a band marked at three fifths of the kit mask, `aw` in the
 cast); paints `socks.h` up the shin and, with `shoes.high` over 0.7, a collar round the ankle (left out with `ownShoes`);
@@ -58,4 +59,4 @@ measurements in `uBox`, `uBox2` and `uTop`.
 **Weight.** A body is about 160 KB and a head 60 to 200 KB (half that with `small`). Close up a person is about 5,000 to 9,000
 triangles, far off under 1,500. Pitchside loads one body and 15 heads: 1.5 MB on computers, about half on phones.
 Fastbreak loads one body and 13 heads: 1.1 MB on computers, 0.8 MB on phones. Blitzline loads one body and
-10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones.
+10 heads: 1.1 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones. Dark Splash loads one body and 8 heads.
