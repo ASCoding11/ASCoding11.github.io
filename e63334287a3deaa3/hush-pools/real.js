@@ -51,10 +51,11 @@ window.DarkReal = function (THREE, MK) {
     const q = row(CHAIN[name], y), s = name.endsWith('L') ? 1 : name.endsWith('R') ? -1 : x < 0 ? -1 : 1;
     let nz = q[6] + (z - q[5]) * q[7];
     if (CHAIN[name] === TRUNK) { const d = z - q[5]; nz += (d < 0 ? -(curve(BACKOUT, q[1]) + puff[0]) : curve(FRONTOUT, q[1]) + puff[0]) * clamp(Math.abs(d) / 0.04, 0, 1);
-      if (puff[2] && y < 1.16) { const k = 1 - 0.13 * sm(1.16, 1.0, y); return [s * (s * x - q[2]) * q[4] * k, q[1], q[6] + (nz - q[6]) * k]; }      // (a jacket's hem hangs straight down from the chest, not out over the hips)
+      if (puff[2] && y < 1.16) { const k = 1 - 0.14 * sm(1.16, 1.10, y) + 0.04 * sm(1.02, 0.90, y); return [s * (s * x - q[2]) * q[4] * k, q[1], q[6] + (nz - q[6]) * k]; }      // (a jacket's hem hangs straight down from the chest, not out over the hips)
     }
     else if (CHAIN[name] === LEG && q[1] > 0.45) nz += (z < q[5] ? -1 : 1) * puff[1] * clamp(Math.abs(z - q[5]) / 0.03, 0, 1);
-    return [s * (q[3] + (s * x - q[2]) * q[4]), q[1], nz];
+    let out = s * x - q[2]; if (puff[1] && CHAIN[name] === LEG && out > 0) out -= 0.006 * sm(0.62, 0.42, y) * sm(0.12, 0.28, y);      // (the stripe down trousers lies on them)
+    return [s * (q[3] + out * q[4]), q[1], nz];
   }
   function retarget(g, eyeY, puff, back) {
     const P = g.attributes.position, I = g.attributes.skinIndex, W = g.attributes.skinWeight;

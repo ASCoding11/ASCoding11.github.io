@@ -24,7 +24,7 @@ The wetsuit, and an outfit's shirt, shorts, hem, sleeves, gloves, socks and the 
 is on the figure as modelled, keeping the body's creases; the pale strips and belt of the plain suit are paint too. The
 material is the game's own `wet`, so lamps, rim, team colour and the Locker's glow are unchanged. Goggles, hats, shoes
 and loose cloth are still made by the old code round the old figure, then moved onto this body joint by joint
-(`retarget`; `BACKOUT` and `FRONTOUT` keep them clear of the chest and back). Under a hat that covers the whole crown
+(`retarget`; `BACKOUT` and `FRONTOUT` keep them clear of the chest and back, and `puff` is how loose a shirt and trousers hang). Under a hat that covers the whole crown
 (`hair: 'bald'`) the cap is painted too, so no hair comes through. Plain swimmers are barefoot. Phones and Low load the
 half-size files. The files are asked for when the page opens (`FIG.real.load`); the menu's warm-up waits for them unless
 somebody presses Play, and if they land after that, `upgrade()` builds and compiles the new swimmers a step a frame and
