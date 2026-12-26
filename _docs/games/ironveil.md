@@ -43,6 +43,11 @@ shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes ba
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
 whose post stays empty when you come back (`downs`) still counts.
 
+**From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
+without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
+you were facing when it hit. `P.sideOf(x, z)` in `js/player.js` picks the words, and Warzone's death line uses it too.
+Blasts keep their own line: they come from the ground beside you, not from whoever fired.
+
 **The Château's quiet way in (23 December 2026):** an old clipped hedge walk (`clip` in `js/maps/chateau.js`, 1.2 m,
 tagged `leaf`, so it blocks sight) from the breach to behind the man at the kitchen door, x -21.5 to -18.3, z -57.5
 to -36.5. The two patrols' beats end short of it and the first man in the kitchen faces away from the door; keep it

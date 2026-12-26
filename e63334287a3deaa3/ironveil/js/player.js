@@ -35,6 +35,8 @@
     P.cap = P.hp = TP.hp; wound = healing = false; blood = wet = 0; SPL.forEach((q) => { q.w = 0; }); };
   P.mend = () => { if (!P.alive) return; P.cap = P.hp = TP.hp; wound = healing = saved = false; };      // a checkpoint: whole again, the worn-down cap too, as coming back in at it would be (mission.js)
   P.chest = () => MO.lerp(1, 0.42, P.proneK);      // how high above his feet a blast has to reach to find him: lying down, no higher than his eyes, so what hides him covers him
+  /* which side a place is on, as he is facing now (for the line on both games' death screens: mission.js, mp.js) */
+  P.sideOf = (x, z) => { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(x - P.pos.x, z - P.pos.z)), a = Math.abs(rel); return a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right'; };
   P.damage = (n, fx, fz, how) => {      // (how: who or what it was, for the line on the death screen: mission.js BY)
     if (!P.alive || P.god) return; const heavy = n >= TP.heavy;
     if (!heavy && MO.time < guardUntil) return;      // just hit: for a moment (Difficulty) the next bullet does not count, so a burst from two men is not a death in a blink
