@@ -145,7 +145,8 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float split = smoothstep(0.012, 0.0, abs(fx - 0.25 - 0.5 * hash(vec2(pl, 4.4))) - 0.003) * step(0.55, fbm(vec2(uv.x, uv.y + id), vec2(10.0, 5.0), 3));      // splits along the grain
       float nail = smoothstep(0.03, 0.012, length((vec2(fx, fract(uv.y * 2.0 + id)) - vec2(0.5, 0.5)) * vec2(1.0, 5.0)));
       s.alb = c * (0.4 + 0.6 * gap) * (1.0 - 0.6 * knot) * (0.9 + 0.2 * fine) * (1.0 - 0.75 * split) * (1.0 - 0.6 * nail) + vec3(0.07, 0.03, 0.01) * nail * 0.3;
-      s.h = gap * (0.6 + 0.25 * g + 0.1 * fine) - knot * 0.2 - split * 0.25; s.r = 0.86; s.ao = (0.5 + 0.5 * gap) * (1.0 - 0.5 * split);` },
+      s.h = gap * (0.6 + 0.25 * g + 0.1 * fine) - knot * 0.2 - split * 0.25; s.r = 0.86; s.ao = (0.5 + 0.5 * gap) * (1.0 - 0.5 * split);
+      s.tint = 1.0;      // so that planks_dark below can be a wood of its own (planks is white: no change)` },
     slate: { tile: 2, bump: 2.0, src: `
       vec2 p = uv * vec2(7.0, 9.0); float row = floor(p.y); p.x += mod(row, 2.0) * 0.5; float cx = floor(p.x); vec2 f = fract(p);
       float id = hash(vec2(mod(cx, 7.0), mod(row, 9.0))), n = fbm(uv, vec2(48.0), 4);
@@ -584,7 +585,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     /* wall: what the material is to a building, for the wear (see the weathering layer): 1 plaster, 2 stone, 3 wood, 4
        concrete, 5 a roof */
     stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, plaster_in: { f: 'plaster_in', wet: 0, grime: 0.35, dust: 0.3, snow: 0 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
-    planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0x8a8378, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
+    planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0xe2cbb3, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
     /* painted wood (shutters, doors): one material for every colour, the paint's colour in the vertex colour (vtint: see
        patchStd; MO.props passes it as a colour of the paint's own brightness), faded and peeling to grey wood */
     shutter: { f: 'peel', wet: 0.7, wall: 3, vtint: true },
