@@ -19,6 +19,7 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from
   one frame to the next. Ten seconds. `PORT=` compares with another copy. Also puts a wall between you and one of them: he finds the way round, starts nothing until he sees you, and nothing reaches you through it.
+  And their blows: hands and feet never hold one shape for long while warning you or afterwards, and the pulling line is hauled in one hand after the other.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.
 - `node tests/saves.js`: the saved place and the best times, by the real menus, in seconds: an older chapter never takes the story's place, a slip loses nothing, and saves from before open as they did.
