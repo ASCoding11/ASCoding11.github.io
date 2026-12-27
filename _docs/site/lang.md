@@ -16,7 +16,7 @@ re-translates the page in place.
 
 **Adding Spanish:** a page or game calls `BackRoomLang.add({ English: Spanish })` with its own words, written in our
 own words in Latin American Spanish; `{name}` parts (`'Storm moves in {t}'`) are copied across. Every text node, and
-`placeholder`, `title`, `aria-label` and `alt`, whose whole trimmed text matches is shown in Spanish, including text
+`placeholder`, `title`, `aria-label`, `alt` and `label` (a menu's group headings), whose whole trimmed text matches is shown in Spanish, including text
 added later (a MutationObserver), and the English is remembered so switching back restores it exactly. `data-noi18n`
 keeps an element and everything in it as it is (player names, chat, word-game answers, HUD text updated every
 frame). Text drawn on a canvas or built in code uses `BackRoomLang.t(en, vars)`; `num()` and `date()` format the
