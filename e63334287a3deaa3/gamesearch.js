@@ -259,7 +259,7 @@
       'Look through a type instead:': 'Mira un tipo de juego:',
       'All': 'Todos', 'All games': 'Todos los juegos', 'Every ASCoding game, A to Z. Pick how you want to play.': 'Todos los juegos de ASCoding, de la A a la Z. Elige cómo quieres jugar.',
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
-      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios', '{n} games': '{n} juegos',
+      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
       'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
@@ -417,7 +417,7 @@
     var n = 0, all = 0;
     host.querySelectorAll('.al-it').forEach(function (it) { var on = !filter || it.getAttribute('data-how').indexOf(filter) >= 0; it.classList.toggle('al-out', !on); all++; if (on) n++; });
     var hd = phone ? document.querySelector('.mode.all .n') : document.querySelector('.br-games .gs-all .gs-n'), sm = phone && document.querySelector('#mt-all small');   // the heading's count, and the phone tab's (layout.js counts the Back Room page's tab)
-    if (hd) hd.textContent = T('{n} games', { n: n });
+    if (hd) hd.textContent = T('{n} games', { n: n });   // es.js has each number's Spanish: a '{n} games' pattern would also catch sentences that end in "games"
     if (sm) sm.textContent = String(all);
   }
 

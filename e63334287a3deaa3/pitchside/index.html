@@ -43,8 +43,14 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* the dark green behind the menu until the stadium stands; with the name on it (say) while a match gets ready */
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:56px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font:56px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
 #loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
+/* under the name: what the wait is for (loadSay()); not there at all when the wait is short */
+#loadSay{margin:2px 16px 14px;font:500 18px/1.3 var(--f-b);letter-spacing:0;font-variant-numeric:tabular-nums}#loadBar{width:240px;height:6px;border-radius:3px;overflow:hidden}
+#loadBar i{display:block;height:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0)}#loadSay,#loadBar{visibility:hidden}
+#loading.say #loadSay,#loading.say #loadBar{color:var(--ink);background:none;animation:loadIn 0s .7s both}#loading.say #loadBar{background:var(--bg2)}
+#loadBar.wait i{width:35%;animation:loadGo 1.4s ease-in-out infinite}
+@keyframes loadIn{from{visibility:hidden}to{visibility:visible}}@keyframes loadGo{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
 #back,#pauseB{position:fixed;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--plate2);border:1px solid var(--line);color:var(--ink);text-decoration:none;z-index:30}
@@ -170,13 +176,13 @@ body:not(.touch) .help .tc,.help span.tc,body.touch .help .nt{display:none}
 @media (max-height:500px){#banner b{font-size:44px}body.touch #hint{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}.tbtn{width:54px;height:54px;font-size:17px}.tbtn.big{width:66px;height:66px}#stick{width:116px;height:116px}body.touch #radar{width:120px;height:77px}}
 @media (max-height:500px){#pause,#brk,#over{padding-top:calc(16px + env(safe-area-inset-top))}#pause .col{display:grid;grid-template-columns:1fr 1fr;justify-content:center}#pause .btn{min-width:0}#pause .btn:first-child{grid-column:1/-1}#brk,#over{padding-bottom:0}#brk .final,#over .final{font-size:52px;margin:0}#bT,#oT{font-size:40px!important}#hud.menu #sb{visibility:hidden}#brk .col.row,#over .col.row{position:sticky;bottom:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:#0a1610;border-radius:12px 12px 0 0;flex-wrap:nowrap}}
 @media (orientation:portrait) and (pointer:coarse){body.touch #banner{top:33%}body.touch #note{left:10px;transform:none;max-width:calc(100vw - 180px);white-space:normal;flex-wrap:wrap;gap:4px 10px}body.touch #pens{top:calc(104px + env(safe-area-inset-top))}body.touch #radar{top:calc(112px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}}
-@media (prefers-reduced-motion:reduce){#banner,.btn,#loading{transition:none}}
+@media (prefers-reduced-motion:reduce){#banner,.btn,#loading{transition:none}#loadBar.wait i{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Football pitch"></canvas>
 <div id="vig"></div>
-<div id="loading">PITCHSIDE</div>
+<div id="loading">PITCHSIDE<p id="loadSay" data-noi18n></p><div id="loadBar" aria-hidden="true"><i></i></div></div>
 <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <div id="hud" hidden>
   <button id="pauseB" class="pe" aria-label="Pause (Esc)" title="Pause (Esc)" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -2660,7 +2666,7 @@ document.addEventListener('visibilitychange', stir); canvas.addEventListener('we
 // graphics chip one by one and every shader made ready, and only then does the match behind the menu start. Someone who presses Kick off
 // before that, or picks other clubs, waits behind the loading screen while the rest is made in bigger steps.
 // up: it all stands. busy: a match is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
-const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null, files: false }; // (files: still waiting for the people's files)
 let curtain = true, resting = false; // the loading screen is in front; nothing is being drawn
 function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -2670,7 +2676,8 @@ async function run(it) { // works through a list of small steps
 }
 function* building(teams) {
   yield wait(0); // the page first
-  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = !!people && !STAGE.rush; if (STAGE.files) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = false;
   for (let i = 0; i < 3; i++) { officials.push(official(i)); yield; }
   while (!letters.in && !STAGE.rush && performance.now() - letters.t < 1500) yield wait(16);
   yield* getReady(teams);
@@ -2707,12 +2714,20 @@ function* drawOnce() {
 function arrive() { if (STAGE.up) return; STAGE.up = true; attract(G.teams); }
 function finish() { STAGE.rush = true; while (!STAGE.it.next().done); arrive(); }
 // Kick off, and Play again: at once if the men and the grass are there (they are, for the two clubs behind the menu)
+// Behind the loading screen. The people's files all come in side by side, so there is nothing to count until they are here: the bar only moves
+// then. After that it fills with how much of toMake() (22 men, 12 for the grass) is done. Counted, never guessed.
+function loadSay(teams) {
+  const say = WORDS(STAGE.files ? 'Loading the players' : 'Getting the match ready'), bar = $('loadBar');
+  if ($('loadSay').textContent !== say) $('loadSay').textContent = say;
+  bar.className = STAGE.files ? 'wait' : ''; bar.firstChild.style.transform = 'scaleX(' + (STAGE.files ? 0 : 1 - Math.min(34, toMake(teams)) / 34).toFixed(3) + ')';
+}
 async function kickOff() {
   if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp];
   if (STAGE.up && toMake(teams) < 7) return startGame();
   audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); $('loading').className = 'say'; curtain = true; rest(true);
+  loadSay(teams); const telling = setInterval(loadSay, 200, teams);
   try { await STAGE.done; G.teams = teams; await run(getReady(teams)); } catch (e) { console.error(e); } // (then startGame makes the rest itself)
-  STAGE.busy = false;
+  STAGE.busy = false; clearInterval(telling);
   startGame();
 }
 rest(true); titleScreen(); G.teams = [SAVE.mine, SAVE.opp];

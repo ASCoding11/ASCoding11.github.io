@@ -1,11 +1,14 @@
 // Boostball. You are blue (team 0) and score at the +z end; the pitch is 2 × AL long
 const phase = () => __bb.R && __bb.phaseOf(__bb.nowMs());
-const kickedOff = t => t.needs(() => __bb.R && __bb.phaseOf(__bb.nowMs()) === 'play', 9000, 'no kickoff');
+const kickedOff = t => t.needs(() => __bb.R && __bb.phaseOf(__bb.nowMs()) === 'play', 14000, 'no kickoff');
 // the ball right in front of the goal at that end with your car behind it, everybody else far away: then drive
 const chance = (t, end) => t.eval(end => { const b = __bb; for (const c of b.cars) if (c !== b.me) { b.placeCar(c, 40, -end * 60, 0); c.boost = 0; } b.placeCar(b.me, 0, end * 72, end > 0 ? 0 : Math.PI); b.me.boost = 100; b.ball.pos.set(0, 1.8, end * 84); b.ball.vel.set(0, 0, 0); b.ball.ang.set(0, 0, 0); }, end);
 const shoot = async (t, end) => { await chance(t, end); const g = await t.eval(() => __bb.R.g | 0); await t.page.keyboard.down('w'); const ok = await t.until(g => (__bb.R.g | 0) > g, 4000, g); await t.page.keyboard.up('w'); t.need(ok, 'the ball was driven into the goal and nothing happened'); await kickedOff(t); };
 const timeUp = async t => { await t.eval(() => { const b = __bb; b.ball.pos.set(0, 1.8, 0); b.ball.vel.set(0, 0, 0); for (const c of b.cars) b.placeCar(c, 40, c.team ? 60 : -60, 0); b.R.rem = b.nowMs() - b.R.ko + 200; }); };
-const ended = t => t.needs(() => !document.querySelector('#end').hidden, 6000, 'time is up and the match goes on');
+const ended = t => t.needs(() => !document.querySelector('#end').hidden, 11000, 'time is up and the match goes on');
+// drive the ball in and stop as the replay starts
+const replayed = async (t, end) => { await chance(t, end); await t.page.keyboard.down('w'); const ok = await t.until(() => __bb.RP.on, 9000); await t.page.keyboard.up('w'); t.need(ok, 'a goal against bots and no replay of it'); };
+const tag = t => t.eval(() => document.querySelector('#rpTag').hidden ? '' : [...document.querySelector('#rpTag').children].map(e => e.textContent).join('|'));
 const one = async t => { await t.press('#sizeSeg [data-s="1"]'); await t.press('#practice'); await kickedOff(t); };
 
 export default {
@@ -86,6 +89,25 @@ export default {
       await one(t); await up(40, 8, 38); await t.run(500); t.same((await at()).slice(0, 2), ['playing', '0:00'], 'the match and its clock at 0:00 with the ball on its way to the goal'); await ended(t); t.same(await t.eval(() => [__bb.R.sb, __bb.R.so]), [1, 0], 'the score after the ball went in with no time left'); t.same(await t.text('#endTitle'), 'Victory!', 'the end'); t.check(!/overtime/.test(await t.text('#endSub')), 'the end says it was won in overtime: ' + await t.text('#endSub'));
       await t.press('#again'); await kickedOff(t); await shoot(t, 1); await up(0, 18, 0); await t.run(1000); t.same(await at(), ['playing', '0:00', true], 'the match, its clock and whether the ball is in the air, a second later with a goal more than they have'); await ended(t); t.same(await t.eval(() => [__bb.R.sb, __bb.ball.pos.y < 3]), [1, true], 'your goals, and whether the ball has come down, at the end');
     },
+    'a goal against bots is shown again, and the clock, the score, the cars and the kickoff wait for it': async t => {
+      const still = () => t.eval(() => { const b = __bb; return [b.R.sb, b.R.so, b.R.rem, document.querySelector('#clock').textContent, ...b.cars.concat(b.ball).flatMap(o => [o.pos.x, o.pos.y, o.pos.z].map(v => v.toFixed(3)))]; });
+      await one(t); await replayed(t, 1); const was = await still(), eye = [], seen = []; t.check(/^REPLAY\|.+ · \d+ km\/h\|.+ to skip$/.test(await tag(t)), 'the words under the replay: ' + await tag(t));
+      for (let i = 0; i < 90 && await t.eval(() => __bb.RP.on); i++) { eye.push(await t.eval(() => __bb.camera.position.z)); seen.push(await t.eval(() => __bb.RP.rate)); if (i === 20) t.same(await still(), was, 'the score, the time left, the cars and the ball in the middle of the replay'); await t.run(100); }
+      t.check(eye.length > 20 && eye.length < 70, `the replay took ${eye.length / 10} seconds`); t.check(eye.at(-1) > eye[3] + 5, `the camera did not follow the ball to the goal: from ${eye[3]} to ${eye.at(-1)}`); t.check(seen.includes(1) && seen.some(r => r < .6), 'no slow motion at the goal'); t.check(Math.max(...eye.map(Math.abs)) < 92, 'the camera went through the wall');
+      const left = await t.eval(() => [__bb.phaseOf(__bb.nowMs()), Math.ceil((__bb.R.ko - __bb.nowMs()) / 1000), document.querySelector('#hud').classList.contains('rp')]); t.same(left, ['countdown', 3, false], 'the kickoff, the seconds to it and the hidden dials, right after the replay'); t.same(await tag(t), '', 'the words after the replay'); t.same((await still()).slice(0, 4), was.slice(0, 4), 'the score and the time left after the replay');
+      await kickedOff(t); await t.run(1000); t.same(await t.eval(() => [__bb.R.sb, __bb.R.so]), [1, 0], 'the score in the next kickoff');
+    },
+    'jump skips the replay, but not a press from before it or the one that closes the pause menu': async t => {
+      const on = () => t.eval(() => __bb.RP.on); await one(t); await chance(t, 1); await t.page.keyboard.down('w'); await t.until(() => __bb.RP.want, 9000); await t.page.keyboard.up('w'); await t.page.keyboard.down('Space'); await t.needs(() => __bb.RP.on, 4000, 'no replay with jump held'); await t.run(400); t.same(await on(), true, 'the replay with jump held since the goal'); await t.page.keyboard.up('Space'); await t.run(100);
+      await t.key('Escape'); const at = () => t.eval(() => [__bb.RP.on, __bb.RP.t]), a = await at(); await t.run(1500); t.same(await at(), a, 'the replay a second and a half into a pause'); await t.press('#resume'); await t.run(300); t.check((await at())[0] && (await at())[1] > a[1], 'the replay did not go on after the pause: ' + await at());
+      await t.key('Space', 60); t.same(await t.eval(() => [__bb.RP.on, __bb.phaseOf(__bb.nowMs())]), [false, 'countdown'], 'the replay and the match after a press of jump');
+    },
+    'a goal that wins the match is shown before the end, an own goal is called one, and free play has no replays': async t => {
+      await one(t); await t.eval(() => { const b = __bb; b.R.rem = b.nowMs() - b.R.ko + 1500; }); await replayed(t, 1); t.same(await t.eval(() => [document.querySelector('#end').hidden, document.querySelector('#clock').textContent]), [true, '0:00'], 'the end and the clock while the goal that won it is shown'); await ended(t); t.same([await t.text('#endTitle'), await tag(t)], ['Victory!', ''], 'the end after it');
+      await t.press('#again'); await kickedOff(t); await replayed(t, -1); t.check(/\|Own goal · /.test(await tag(t)), 'an own goal in the replay: ' + await tag(t));
+      await t.eval(() => __bb.toMenu()); await t.run(300); t.same([await t.eval(() => __bb.RP.on), await tag(t)], [false, ''], 'the replay after leaving the match in it');
+      await t.eval(() => __bb.startLocal('free')); await t.run(1500); const g = await t.eval(() => __bb.RP.n); await chance(t, 1); await t.page.keyboard.down('w'); t.same(await t.until(() => __bb.RP.on || __bb.RP.want, 6000), false, 'a replay in free play'); await t.page.keyboard.up('w'); t.same(g, 0, 'what is written down in free play');
+    },
     'a ball you knock out of the way of your own goal is a save, worth 50, and one that was not going in is not': async t => {
       await one(t); const go = (x, v) => t.eval(([x, v]) => { const b = __bb; for (const c of b.cars) if (c !== b.me) b.placeCar(c, 40, 60, 0); b.placeCar(b.me, x, -88, 0); b.me.vel.set(0, 0, 20); b.me.boost = 0; b.ball.pos.set(x, 1.8, -70); b.ball.vel.set(0, 0, v); b.ball.ang.set(0, 0, 0); }, [x, v]), mine = async () => { await t.page.keyboard.down('Tab'); await t.run(300); const n = await t.eval(() => [...document.querySelectorAll('#board .me td')].slice(1).map(e => +e.textContent)); await t.page.keyboard.up('Tab'); await t.run(50); return n; };
       await go(30, -20); await t.run(900); const a = await mine(); t.same([a[1], a[3], a[5]], [0, 0, 1], 'goals, saves and touches after stopping a ball that was going wide'); await go(0, -30); await t.run(900); const b = await mine(); t.same([b[1], b[3], b[5]], [0, 1, 2], 'the same after stopping one that was going in'); t.same(b[0] - a[0] - 2 - 10 * (b[4] - a[4]), 50, 'the points for the save (without the touch and the shot)'); t.same(await t.eval(() => __bb.R.so), 0, 'their goals');
@@ -133,5 +155,12 @@ export default {
     { name: 'the four worst go on', file: 'solo.js', find: 'b.w-a.w||', put: 'a.w-b.w||', test: 'the four best go on, and winning the final wins the cup, once' },
     { name: 'a rival is judged after the bump', find: 'const oOut=wrecks(a,av,o,ov,1,now),aOut=wrecks(o,ov,a,av,-1,now);', put: 'const oOut=wrecks(a,a.vel,o,o.vel,1,now),aOut=false;', test: 'a rival at top speed takes you out just as well' },
     { name: 'head-on only the rival goes', find: 'if(aOut){a.demoGuard', put: 'if(aOut&&!oOut){a.demoGuard', test: 'head-on at top speed both cars are out' },
+    { name: 'no replay', find: 'if(RP.want&&!RP.on&&rpDue(now))rpStart(now);', put: '', test: 'a goal against bots is shown again, and the clock, the score, the cars and the kickoff wait for it' },
+    { name: 'the kickoff does not wait for the replay', find: 'rpDrop();R.ko=now+COUNT_MS;', put: 'rpDrop();', test: 'a goal against bots is shown again, and the clock, the score, the cars and the kickoff wait for it' },
+    { name: 'the replay leaves the cars where it drew them', find: 'if(RP.held)rpOut();', put: 'if(RP.held)RP.held=false;', test: 'a goal against bots is shown again, and the clock, the score, the cars and the kickoff wait for it' },
+    { name: 'the replay cannot be skipped', find: 'if(d&&!RP.jw){rpEnd(now);return false}', put: '', test: 'jump skips the replay, but not a press from before it or the one that closes the pause menu' },
+    { name: 'a held jump skips the replay', find: 'RP.jw=jumpWas||jumpPad;\n', put: 'RP.jw=false;\n', test: 'jump skips the replay, but not a press from before it or the one that closes the pause menu' },
+    { name: 'a goal that wins the match is not shown', find: 'if(!rpOk()||RP.on||', put: 'if(!rpOk()||remainingAt(nowMs())<=0||RP.on||', test: 'a goal that wins the match is shown before the end, an own goal is called one, and free play has no replays' },
+    { name: 'free play has replays', find: "const rpOk=()=>mode==='practice'&&", put: 'const rpOk=()=>', test: 'a goal that wins the match is shown before the end, an own goal is called one, and free play has no replays' },
   ],
 };

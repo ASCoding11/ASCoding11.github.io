@@ -103,7 +103,7 @@
       if (f.st !== 'stag') return; AN.mix(T1, PO.slumpA, on); AN.mix(T1, PO.slumpB, on * (M.smooth((t - .46) / .4) * (1 - .8 * M.smooth((t - .98) / .42))));
     }; a.tiltH = .95; a._fresh = 3;
     function show(n, rate) { for (var i in L) { L[i].to = i === n ? 1 : 0; L[i].rate = i === n ? rate || 9 : 6; } }
-    function set(s, t) { if (f.st === 'wind' || f.st === 'hit') { if (s !== 'hit') { if (f.turn) { f.turn = false; turns--; } } } f.st = s; f.t = t || 0; f.n = 0; }
+    function set(s, t) { if (f.st === 'wind' || f.st === 'hit') { if (s !== 'hit') { if (f.turn) { f.turn = false; turns--; } } } for (var i in L) a.cut(L[i], s === 'hit' ? .1 : .24); f.st = s; f.t = t || 0; f.n = 0; }
     f.set = set; f.show = show; var mv = { r: k.r * .8, breakV: 26, br: 1.3 * Math.max(1, k.r), cost: 1.5, float: .8 };
 
     f.hurt = function (dmg, h) {

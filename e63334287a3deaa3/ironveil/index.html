@@ -99,9 +99,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* ---- HUD ---- */
 /* the words have a dark rim (--shadow), and the quieter ones are a solid grey here: as a see-through white over their own shadow they were lost on snow, a dusk sky or pale concrete */
 #hud{--dim:#b9b5a9;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
-body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
-/* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
-@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
+body:not(.touch) #hud,body:not(.touch) #radio,body:not(.touch) #intro{zoom:var(--ui,1)}
+body:not(.touch) #intro{padding:0 var(--gr) calc(var(--gb) + var(--rs) + 7px) var(--gl)}body:not(.touch) #intro span{line-height:20px}      /* the date (Warzone: the rules) stands between the map and the tip box, clear of the radio line */
+/* a small window on a computer: the radio stays between the radar and the ammunition */
+@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}

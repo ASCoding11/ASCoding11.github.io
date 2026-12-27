@@ -100,8 +100,29 @@ export default {
         t.check(await t.eval(() => { const g = document.getElementById('goal'), b = document.getElementById('hTR').getBoundingClientRect(), pad = document.createElement('div'); pad.textContent = 'a longer line of words than any goal has, so that the card is as wide as it can be'; g.appendChild(pad); const r = g.getBoundingClientRect(); pad.remove(); return r.width > 200 && r.right <= b.left - 4; }), 'the goal card reaches the buttons at the top right in a window ' + w + ' wide');
       }
     } },
+    'a banner hides neither the stack\'s count nor the boxes along the top': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.page.addStyleTag({ content: '#gTwo{display:block!important;min-height:64px}' }); await t.run(300);   // the goal box at its tallest, as on later days
+      const now = () => t.eval(() => {
+        const box = q => { const e = document.querySelector(q); return e && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect(); };
+        const over = (a, b) => !!a && !!b && a.width > 0 && b.width > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const b = box('#banner'), S = Heartwood.core.S, hold = document.querySelector('.slab');
+        return { up: document.querySelector('#banner').classList.contains('in'), count: !!hold && hold.getBoundingClientRect().width > 0, on: ['.slab', '#goal', '#hTL', '#hTR', '#hAds'].filter(q => over(b, box(q))).join(), under: Math.round(parseFloat(getComputedStyle(document.body).getPropertyValue('--bnb')) - b.bottom) };
+      });
+      for (const [w, h] of [[740, 700], [900, 640], [1000, 600], [1102, 602], [1280, 720], [1440, 800]]) {
+        await t.page.setViewportSize({ width: w, height: h }); await t.run(300);
+        await t.eval(() => { const st = Heartwood.core.S.p.stack; while (st.length < 3) st.push(['log', 'pine', 1]); Heartwood.core.ev.push({ e: 'boatNew' }); });
+        await t.until(() => document.querySelector('#banner').classList.contains('in'), 8000); await t.run(700);
+        const r = await now(), at = w + ' by ' + h;
+        t.check(r.up && r.count, at + ': no banner or no count to look at (' + JSON.stringify(r) + ')');
+        t.same(r.on, '', at + ': what the banner lies over');
+        t.check(Math.abs(r.under) < 8, at + ': the messages under it start ' + r.under + 'px from its bottom edge');
+        await t.run(5000);
+        t.same(await t.eval(() => [document.querySelector('#banner').classList.contains('in'), getComputedStyle(document.getElementById('goal')).visibility].join()), 'false,visible', at + ': the goal box is back afterwards');
+      }
+    } },
   },
   breaks: [
+    { name: 'the banner hangs over your head', find: 'max-height:820px){\n  #banner{--bnh:1;', put: 'max-height:420px){\n  #banner{--bnh:1;', test: 'a banner hides neither the stack\'s count nor the boxes along the top' },
     { name: 'the goal card slides under the buttons', find: 'max-width:min(440px,calc(100vw - 456px))', put: 'max-width:min(440px,calc(100vw - 420px))', test: 'the goal card stays clear of the buttons in half a screen' },
     { name: 'an area stops at a straight line', file: 'js/world.js', find: 'rim.name = \'rim-\' + a.id; scene.add(rim);', put: 'scene.add(rim);', test: 'every area\'s ground fades out over its neighbours instead of stopping at a straight line' },
     { name: 'every forklift makes its own shapes', file: 'js/yard.js', find: 'FORK = FORK || forkShapes();', put: 'FORK = forkShapes();', test: 'every forklift shares the same three shapes, however often the crew is built again' },

@@ -99,6 +99,26 @@ why) before changing it.
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.
+- **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
+  between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
+  mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 40 cm to 3 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 44 cm. The Tally fly, so a blow swings their legs in
+  the air; the swing goes as they come down to the street, or both feet left the ground behind a standing man.
+- **Blow after blow in the air** (December 2026; `AP.cut` in `js/chars.js`, used in `blow` and the rush in `js/hero.js` and in `set` in
+  `js/foe.js`; `tests/moves.js`, `tests/film.js` strip `airCombo`): the hero's air blows and the Tally's poses are layers drawn
+  straight from a function, so a new blow over an old one, or a new state over an old one, used to appear whole in one frame.
+  `actor.cut(layer, seconds)` makes a layer ease to its new pose from the last one it showed: call it whenever a layer's pose
+  changes at once. The furthest his hand or foot jumps between blows went from 1.47 m to .22 m, theirs from 2.04 m to .70 m. The blow
+  itself is left out of that measurement: a fist really does travel half a metre a frame. Still to do: an enemy
+  sent flying out of a stagger, which can still move a hand or foot over half a metre in a frame.
+- **Blow after blow on the street** (December 2026; `punch`, `rush` and the rush's arrival in `js/hero.js`, `m.quick` in `js/chars.js`;
+  `tests/moves.js`): the furthest a hand or foot jumps in one frame went from .96 m to .43 m, the blows themselves included. Three causes:
+  reaching the enemy skipped the rest of the wind-up (now it is played through quickly, in .05 to .08 s, by `m.quick`, and the blow lands
+  that much after he arrives instead of .035 s); a punch thrown in the air still held the last ground punch in `S.mv` and wound it back
+  (`punch` now lets go of it); and the two big swings went out in .06 s (now .09 s). In the air chain the damage still comes as the swing
+  starts, so there the fist arrives .13 s after it, not .08 s.
 - **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and

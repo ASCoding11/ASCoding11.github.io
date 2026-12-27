@@ -269,7 +269,10 @@ at the top, so you always see your character.
   the Oak Forest · $300"), the order. Never add a third line: put it in `secondLine`. While the line is about the
   treehouse or the boat an arrow with a house, a boat or a present at the edge of the screen points there; two
   arrows on the same side stand next to each other. On a computer the toasts hang under the box (`--boxb`, from
-  `placeBox`), and anywhere they step under a banner while one is up (`body.bn`, `--bnb`). With the phone sideways
+  `placeBox`), and anywhere they step under a banner while one is up (`body.bn`, `--bnb`).
+  In a computer window no taller than 820px a banner takes the goal box's place at the top (`body.bn #goal` is
+  hidden for those seconds): lower down it lay over your head and hid how full your stack was. `--bnh` on `#banner`
+  says how much of it is below its top edge, for `--bnb`. Taller windows and phones keep theirs. With the phone sideways
   the box stays low enough to leave the words of the pad you stand at clear.
 - **The arrow** (`core.goal`) stays with what it said until you get there, it is no use any more, or something that
   matters more comes up (a pad you can finish, money to collect, a slacker); a full machine calls you back only once
