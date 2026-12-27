@@ -109,7 +109,8 @@
   rlN = texture2D(normalMap, vNormalMapUv); { vec3 c = tx.rgb; float up = vRest.y - uNeck; rpSkin = vMat.x; rpEye = vMat.z;
     if (vMat.z > 0.5) { c = rpEyeball(); rlN = vec4(0.5, 0.5, 1.0, 0.0); rpSkin = 0.0; }
     else if (rpMouth(vMapUv, up, uAcross) > 0.5) { c *= 0.3; rpSkin = 0.0; }
-    else { float dark = 1.0 - smoothstep(0.30, 0.62, dot(c, vec3(0.333)) / dot(uFlat, vec3(0.333))); c = mix(c, uFlat * 0.85, smoothstep(0.22, 0.6, vLidOn) * 0.85); vec3 po = rpPores(vMapUv * 30.0); rpCav = max(po.z, 0.0) * vMat.x; rlN.xy += po.xy * 0.17 * vMat.x; c *= 1.0 - 0.13 * po.z * vMat.x; rpSkin *= 1.0 - 0.7 * dark; }
+    else { rpSky = mix(tx.a, 0.8, smoothstep(0.12, 0.45, vLidOn)); c *= mix(1.0, rpSky, 0.5);      // (a head's alpha: how much sky each point sees)
+      float dark = 1.0 - smoothstep(0.30, 0.62, dot(tx.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333))); { float ld = smoothstep(0.12, 0.45, vLidOn); c = mix(c, uFlat * 0.88, ld * 0.95); rlN.xy = mix(rlN.xy, vec2(0.5), ld); } vec3 po = rpPores(vMapUv * 30.0); rpCav = max(po.z, 0.0) * vMat.x; rlN.xy += po.xy * 0.17 * vMat.x; c *= 1.0 - 0.13 * po.z * vMat.x; rpSkin *= 1.0 - 0.7 * dark; }
     diffuseColor.rgb = mix(vec3(dot(c, vec3(0.3, 0.55, 0.15))), c, rpEye > 0.5 ? 1.0 : 0.74) * vec3(0.62, 0.6, 0.6); }`,
       // (the light every figure gives off so he can be seen at night (tex.js) is meant for dark cloth: on a pale face it glowed like a lamp)
       fend: '{ vec3 own = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2 * 0.12; reflectedLight.directDiffuse -= uFig * own * (rpEye > 0.5 ? 0.5 : 0.62); }\n' + F.wet });

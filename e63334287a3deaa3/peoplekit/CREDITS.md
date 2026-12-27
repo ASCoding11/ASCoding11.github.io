@@ -4,7 +4,7 @@ The bodies, faces, hair, hands and cloth in `assets/` come from avatars of the *
 (https://github.com/microsoft/microsoft-rocketbox), MIT, Copyright (c) 2020 Microsoft. They were changed for this site by
 `tools/` and `../longspur/tools/people/`: each avatar is cut in two at the base of the neck and bound to the site's own
 skeleton, the stripes, number and lettering are taken off the clothes, the cloth is bleached so a game can put its own
-colours and kit on it, a blink, a smile and a few other moves are made from the avatars' own face shapes, and lighter copies are made for people far away and for phones. The library's people are made-up
+colours and kit on it, a blink, a smile and a few other moves are made from the avatars' own face shapes, the faces are given real depth from the avatars' own surface pictures and their skin, brows and beards are painted afresh in code, and lighter copies are made for people far away and for phones. The library's people are made-up
 characters, not real ones, and so is everyone in the games that use them.
 
 | File | Rocketbox avatar |

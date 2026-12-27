@@ -14,14 +14,14 @@
  *
  * A person is ONE draw call (plus one for the extras): body, throat, head and hair are one mesh of one material that looks in
  * the body's picture or the head's. The mesh is shared by everyone with that body and head. It has three sizes, picked by
- * rig.level (0 close, 1, 2 far) just before each draw; shadows use the smallest and leave out the hair.
+ * rig.level (0 close, 1, 2 far) just before each draw; shadows use the smallest and leave out the hair and the head's neck.
  * How it works, how to add a body, and what must not break: _docs/site/peoplekit.md.
  */
 (function () {
 'use strict';
 const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)), rgb: (c) => (T ? new T.Color(c).convertSRGBToLinear().toArray() : null), linear: true };      // (rgb: for a game that does not load modelkit.js)
 if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '6', TAU = Math.PI * 2, { clamp } = MK;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '7', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
@@ -132,11 +132,15 @@ function join(bk, hk, fingers, tight) {
   }
   if (tight) tighten(P, N, M, S, W, b.geo.Body);
   const hems = [], hb = base.get(h.geo.Head), neckY = (h.info.neckY || 1.54) + lift, hem = skirt(h, neckY + 0.045, (i) => P[(i + hb) * 3 + 1], (i) => hems.push(i + hb) - 1 + n), n0 = n;
-  if (hems.length) { const more = (A, k) => { const q = new A.constructor((n0 + hems.length) * k); q.set(A); hems.forEach((i, w) => { for (let c = 0; c < k; c++) q[(n0 + w) * k + c] = A[i * k + c]; }); return q; }; P = more(P, 3); N = more(N, 4); U = more(U, 2); M = more(M, 4); K = more(K, 4); S = more(S, 4); W = more(W, 4); if (F) F = F.map((a) => more(a, 4)); hems.forEach((i, w) => { P[(n0 + w) * 3 + 1] -= 0.045; M[(n0 + w) * 4 + 1] = 255; }); n += hems.length; }
+  // two necks lie in the same place there and would show through each other in patches: the head's goes a hair's breadth inside the body's
+  { const c = h.geo.Head.attributes.position.count, ny = (h.info.neckY || 1.54) + lift; for (let i = hb; i < hb + c; i++) { const k = 1 - clamp((P[i * 3 + 1] - ny - 0.006) / 0.02, 0, 1); if (k > 0) for (const a of [0, 2]) P[i * 3 + a] -= N[i * 4 + a] / 127 * 0.0028 * k; } }
+  if (hems.length) { const more = (A, k) => { const q = new A.constructor((n0 + hems.length) * k); q.set(A); hems.forEach((i, w) => { for (let c = 0; c < k; c++) q[(n0 + w) * k + c] = A[i * k + c]; }); return q; }; P = more(P, 3); N = more(N, 4); U = more(U, 2); M = more(M, 4); K = more(K, 4); S = more(S, 4); W = more(W, 4); if (F) F = F.map((a) => more(a, 4)); hems.forEach((i, w) => { P[(n0 + w) * 3 + 1] -= 0.045; if (N[i * 4 + 2] > 0) P[(n0 + w) * 3 + 2] -= N[i * 4 + 2] / 127 * 0.02; M[(n0 + w) * 4 + 1] = 255; }); n += hems.length; }
   const fur = shells(hk, h, base.get(h.geo.Head), P, M), far = (A, k) => { const q = new A.constructor((n + fur.n) * k); q.set(A); for (let l = 0, w = n; l < fur.layers; l++) for (const i of fur.verts) { for (let c = 0; c < k; c++) q[w * k + c] = A[i * k + c]; w++; } return q; };
   if (fur.n) { P = far(P, 3); N = far(N, 4); U = far(U, 2); M = far(M, 4); K = far(K, 4); S = far(S, 4); W = far(W, 4); if (F) F = F.map((a) => far(a, 4)); for (let l = 0, w = n; l < fur.layers; l++) for (let i = 0; i < fur.verts.length; i++, w++) { K[w * 4] = 170; K[w * 4 + 1] = Math.round((l + 1) / fur.layers * 255); } }
   const I = [], ranges = [], put = (g, own) => { if (!g) return; const o = base.get(own || g), ix = g.index; for (let i = 0; i < ix.count; i++) I.push(ix.getX(i) + o); };
-  for (let l = 0; l < 3; l++) { const s = I.length; put(l ? b.geo['LOD' + l] : b.geo.Body, b.geo.Body); put(b.geo.Collar); put(l ? h.geo['LOD' + l] : h.geo.Head, h.geo.Head); for (const i of hem[l]) I.push(i >= n0 ? i : i + hb); const e = I.length; put(h.geo.Hair); if (!l) for (let k = 0; k < fur.layers; k++) for (const i of fur.tris) I.push(n + k * fur.verts.length + i); ranges.push([s, I.length - s, e - s]); }
+  for (let l = 0; l < 3; l++) { const s = I.length; put(l ? b.geo['LOD' + l] : b.geo.Body, b.geo.Body); put(b.geo.Collar); put(l ? h.geo['LOD' + l] : h.geo.Head, h.geo.Head); const e = I.length; for (const i of hem[l]) I.push(i >= n0 ? i : i + hb); put(h.geo.Hair); if (!l) for (let k = 0; k < fur.layers; k++) for (const i of fur.tris) I.push(n + k * fur.verts.length + i); ranges.push([s, I.length - s, e - s]); }
+  { // what casts his shadow: the smallest size, without the hair and the head's own neck: the two necks lie so close that they threw jagged shadows on each other
+    const s = I.length, L = h.geo.LOD2 || h.geo.Head, ix = L.index, ny = neckY + 0.03; put(b.geo.LOD2 || b.geo.Body, b.geo.Body); for (let t = 0; t < ix.count; t += 3) { const q = [0, 1, 2].map((k) => ix.getX(t + k) + hb); if (q.some((i) => P[i * 3 + 1] > ny)) I.push(...q); } ranges.push([s, I.length - s, I.length - s]); }
   const g = new T.BufferGeometry(), at = (nm, a, k, z) => g.setAttribute(nm, new T.BufferAttribute(a, k, z));
   at('position', P, 3); at('normal', N, 4, true); at('uv', U, 2, true); at('aMat', M, 4, true); at('aPart', K, 4); at('skinIndex', S, 4); at('skinWeight', W, 4, true); if (F) F.forEach((a, k) => at('aMv' + k, a, 4, true)); g.setIndex(new T.BufferAttribute(n + fur.n > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1)); g.boundingSphere = new T.Sphere(new T.Vector3(0, 0.95, 0), 2);
   return (joined[key] = { g, ranges, keep });
@@ -176,7 +180,7 @@ RP.face = {
   // (which way the head is turned, for the front of the eye)
   vend: ' vLook = mat3(modelViewMatrix) * mat3(bindMatrixInverse) * mat3(boneMatX) * mat3(bindMatrix) * vec3(sin(uGaze.x) * cos(uGaze.y), sin(uGaze.y), cos(uGaze.x) * cos(uGaze.y));',
   fpars: `
-uniform sampler2D uPore; uniform vec4 uFace, uGaze; uniform vec3 uIris; uniform float uGloss; varying vec3 vBall; float rpLid = 1.0; float rpCornea = 0.0; vec3 rpSun = vec3(0.0); varying vec3 vLook; varying float vLidOn; vec3 rpStrand = vec3(0.0, 1.0, 0.0); float rpShift = 0.0, rpGlint = 1.0;
+uniform sampler2D uPore; uniform vec4 uFace, uGaze; uniform vec3 uIris; uniform float uGloss; varying vec3 vBall; float rpLid = 1.0, rpSky = 1.0; float rpCornea = 0.0; vec3 rpSun = vec3(0.0); varying vec3 vLook; varying float vLidOn; vec3 rpStrand = vec3(0.0, 1.0, 0.0); float rpShift = 0.0, rpGlint = 1.0;
 float rpStrands(vec3 c) { float l = dot(c, vec3(0.333)); rpGlint = clamp(l * 9.0, 0.15, 1.6); return (l - 0.05) * 1.0; }
 float rpHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float rpFib(float a, float r) { float x = a * 14.0, i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); float k = floor(r * 3.0); return mix(rpHash(vec2(mod(i, 88.0), k)), rpHash(vec2(mod(i + 1.0, 88.0), k)), f); }
@@ -198,16 +202,16 @@ vec3 rpPores(vec2 uv) { return texture2D(uPore, uv).xyz * 2.0 - 1.0; }
   // light on skin goes a little past the edge of the shadow, red furthest; its shine is two layers, a broad dull one and a tight oily one. Hair: two bands across the strands
   direct: `
 void RE_Direct_RP(const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight) {
-  rpSun += directLight.color; float nl = dot(geometryNormal, directLight.direction); vec3 hv = normalize(directLight.direction + geometryViewDir);
+  rpSun += directLight.color; vec3 sky = mix(vec3(1.0), vec3(pow(rpSky, 0.8), rpSky, rpSky), 0.6); float nl = dot(geometryNormal, directLight.direction); vec3 hv = normalize(directLight.direction + geometryViewDir);
   if (rpHair > 0.02) {
     float th1 = dot(normalize(rpStrand + geometryNormal * (rpShift - 0.10)), hv), th2 = dot(normalize(rpStrand + geometryNormal * (rpShift + 0.16)), hv), fr = smoothstep(-0.25, 0.4, nl) * rpHair * uGloss * rpGlint;
     float s1 = pow(max(1.0 - th1 * th1, 0.0), 60.0), s2 = pow(max(1.0 - th2 * th2, 0.0), 11.0); reflectedLight.directSpecular += min(directLight.color, vec3(3.5)) * fr * (s1 * 0.016 + s2 * (material.diffuseColor * 0.2 + 0.002));
     if (rpHair > 0.9) { reflectedLight.directDiffuse += directLight.color * RECIPROCAL_PI * material.diffuseColor * clamp((nl + 0.35) / 1.35, 0.0, 1.0); return; }
   }
   float dull = 1.0 - rpHair; if (rpSkin < 0.02) { vec3 sp = reflectedLight.directSpecular; RE_Direct_Physical(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directSpecular = mix(sp, reflectedLight.directSpecular, dull); return; }
-  vec3 w = vec3(0.34, 0.17, 0.12) * rpSkin, df = clamp((nl + w) / (1.0 + w), 0.0, 1.0); reflectedLight.directDiffuse += df * df * (3.0 - 2.0 * df) * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor + df * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor;
+  vec3 w = vec3(0.34, 0.17, 0.12) * rpSkin, df = clamp((nl + w) / (1.0 + w), 0.0, 1.0); reflectedLight.directDiffuse += sky * (df * df * (3.0 - 2.0 * df) * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor + df * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor);
   float n1 = saturate(nl), nv = saturate(dot(geometryNormal, geometryViewDir)), nh = saturate(dot(geometryNormal, hv)), vh = saturate(dot(geometryViewDir, hv)), a1 = pow2(material.roughness), a2 = pow2(material.roughness * 0.62), F = 0.028 + 0.972 * pow(1.0 - vh, 5.0);
-  reflectedLight.directSpecular += n1 * directLight.color * F * (D_GGX(a1, nh) * V_GGX_SmithCorrelated(a1, n1, nv) * 0.8 + D_GGX(a2, nh) * V_GGX_SmithCorrelated(a2, n1, nv) * 0.2) * (1.0 - 0.45 * rpCav) * dull;
+  reflectedLight.directSpecular += n1 * directLight.color * F * (D_GGX(a1, nh) * V_GGX_SmithCorrelated(a1, n1, nv) * 0.8 + D_GGX(a2, nh) * V_GGX_SmithCorrelated(a2, n1, nv) * 0.2) * (1.0 - 0.45 * rpCav) * dull * sky.g;
 }
 #undef RE_Direct
 #define RE_Direct RE_Direct_RP
@@ -276,7 +280,7 @@ const PRE = `
 uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uA, uB2, uSleeve, uCuff, uTrim, uSock, uSockT, uShoe, uSole, uGlove, uBandL, uBandR, uLegL, uLegR;
 uniform vec4 uOn, uOn2, uSh, uEl, uHand, uBox, uBox2, uTop, uHB, uHBy, uCrew; uniform vec3 uArm, uShoeT; uniform float uVest; varying vec4 vMat; varying float vPart; varying vec3 vRest;
 uniform vec4 uTrou, uBelt, uArmL, uArmR; uniform vec3 uStripe; varying vec3 vTint, vSurf; float rpGlow = 0.0, rpMetal = 0.0;
-uniform float uNeck, uAcross, uPale; varying float vLayer; uniform sampler2D uStrand; vec3 rpN = vec3(0.5, 0.5, 0.1); float rpCav = 0.0, rpSeam = 0.0, rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0; vec2 rpKit = vec2(0.5, 0.02);
+uniform float uNeck, uAcross, uPale, uSculpt; varying float vLayer; uniform sampler2D uStrand; vec3 rpN = vec3(0.5, 0.5, 0.1); float rpCav = 0.0, rpSeam = 0.0, rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0; vec2 rpKit = vec2(0.5, 0.02);
 float rpLit(vec3 c) { return clamp(dot(c, vec3(0.3333)) / 0.617, 0.0, 1.6); }`;
 const MAP = `
  vec2 rpUv = vMapUv, rdx = dFdx(vMapUv), rdy = dFdy(vMapUv); vec4 rc, rn;
@@ -291,14 +295,15 @@ const MAP = `
  }
  else if (vPart > 150.0) { if (rc.a < 0.4) discard; rpHair = 1.0; rpRough = 0.72; diffuseColor.rgb = rc.rgb * 1.5 + 0.014; rpShift = rpStrands(rc.rgb); }
  else {
+  if (vPart > 50.0 && uSculpt > 0.5) rpSky = mix(rc.a, 1.0, max(vMat.y, vMat.z));      // how much sky this point of the head sees (a sculpted head's picture says; Longspur's own heads have nothing there)
   rn.xyz = mix(rn.xyz, vec3(0.5, 0.5, 0.1), vMat.y); rc.rgb = mix(rc.rgb, uFlat, vMat.y); rpN = rn.xyz; rpEye = vMat.z; rpSkin = vMat.x;
   vec3 col = rc.rgb * mix(vec3(1.0), vPart < 50.0 ? uSkinB : uSkinH, vMat.x);
   if (vMat.z > 0.5) { col = rpEyeball(); rpN = vec3(0.5, 0.5, 1.0); }
   else if (vPart > 50.0 && vPart < 150.0 && rpMouth(vMapUv, vRest.y - uNeck, uAcross) > 0.5) { col *= 0.28 + 0.4 * uFace.y; rpSkin = 0.0; }      // inside the mouth it is dark
   else if (vPart > 50.0 || vMat.x > 0.02) {
    // where the head meets the body: two people's necks, so both sides run into one plain skin colour, with their own fine detail kept
-   rpSeam = (1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck)) * step(abs(vRest.x), 0.14) * mix(vMat.x, 1.0, (1.0 - smoothstep(0.004, 0.03, vRest.y - uNeck)) * smoothstep(-0.03, 0.0, vRest.z)); if (rpSeam > 0.0) { vec3 soft = textureLod(uHeadC, vMapUv, 5.0).rgb; col = mix(col, uFlat * uSkinH * mix(clamp(rc.rgb / max(soft, vec3(0.02)), 0.93, 1.06), vec3(1.0), vMat.y), vPart > 50.0 ? rpSeam : 0.0); rpN.xy = mix(rpN.xy, vec2(0.5), rpSeam); }
-   if (vPart > 50.0 && vPart < 150.0) col = mix(col, uFlat * uSkinH * 0.85, smoothstep(0.22, 0.6, vLidOn) * 0.85);      // (a lid that is down shows skin that was folded away, and the picture has only the crease)
+   rpSeam = (1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck)) * step(abs(vRest.x), 0.14) * mix(vMat.x, 1.0, (1.0 - smoothstep(0.004, 0.03, vRest.y - uNeck)) * smoothstep(-0.03, 0.0, vRest.z)); if (rpSeam > 0.0) { vec3 soft = textureLod(uHeadC, vMapUv, 5.0).rgb; col = mix(col, uFlat * uSkinH * mix(clamp(rc.rgb / max(soft, vec3(0.02)), 0.93, 1.06), vec3(1.0), vMat.y), vPart > 50.0 ? rpSeam : 0.0); rpN.xy = mix(rpN.xy, vec2(0.5), rpSeam); rpSky = mix(rpSky, 1.0, rpSeam); }
+   if (vPart > 50.0 && vPart < 150.0) { float ld = smoothstep(0.12, 0.45, vLidOn); col = mix(col, uFlat * uSkinH * vec3(0.95, 0.90, 0.89), ld * 0.95); rpSky = mix(rpSky, 0.8, ld); rpN.xy = mix(rpN.xy, vec2(0.5), ld); }      // (a lid that is down shows skin that was folded away, and the picture has only the crease)
    vec3 po = rpPores(vMapUv * (vPart > 50.0 ? 30.0 : 24.0)); rpCav = max(po.z, 0.0) * vMat.x; rpN.xy += po.xy * 0.17 * vMat.x; col *= 1.0 - 0.13 * po.z * vMat.x;
    if (vPart > 50.0 && vPart < 150.0) { float hr = smoothstep(0.0, 0.05, vRest.y - uNeck - 0.09) * (1.0 - smoothstep(0.30, 0.62, dot(rc.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333)))) * (1.0 - vMat.x * 0.6); rpHair = hr * 0.85; rpShift = rpStrands(rc.rgb); rpSkin *= 1.0 - 0.85 * hr; }
   }
@@ -382,6 +387,7 @@ function material(o, body, head, u) {
       .replace('#include <normal_fragment_maps>', 'if (rpHair < 0.9) {\n' + NMAP + '\n}\n if (rpEye > 0.5) { vec3 lk = normalize(vLook); normal = normalize(normal + (normal - lk * dot(normal, lk)) * rpCornea); }\n if (rpHair > 0.02) { vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz + vec3(0.0, 0.0, 0.25)); rpStrand = normalize(up - normal * dot(up, normal) + 0.001); }')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(0.3, 1.0, max(max(rpSkin, rpEye), rpN.b)); if (rpHair > 0.3) { material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12; }')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + RP.face.wet)
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.indirectDiffuse *= vec3(pow(rpSky, 0.85), rpSky, rpSky); reflectedLight.indirectSpecular *= rpSky * rpSky;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * rpGlow;' + (rim ? '\n { float rf = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0); totalEmissiveRadiance += (diffuseColor.rgb * 0.7 + 0.12 * (1.0 - rpHair)) * vec3(' + rc + ') * (rf * rf * rf * ' + (rim * 0.6).toFixed(3) + ' * (0.35 + 0.65 * clamp(normal.y * 0.5 + 0.5, 0.0, 1.0))); }' : ''));
   };
   m.customProgramCacheKey = () => 'rp2:' + (low ? 'l' : 's') + rim + rc;
@@ -423,7 +429,7 @@ RP.human = function (o) {
     uHB: val(new T.Vector4(...MK.rgb((o.face || {}).band || '#000000'), on((o.face || {}).band))), uHBy: val(new T.Vector4(at.head.y + hi.skull.brow + 0.004, at.head.y + hi.skull.brow + 0.032, at.head.z, 0)),
     uBox: val(new T.Vector4(...(own.box || OWN.kit.box))), uBox2: val(new T.Vector4(...(own.box2 || OWN.kit.box2))), uTop: val(new T.Vector4(...(own.top || OWN.kit.top))),
     uTrou: val(new T.Vector4(on(tr), on(tr && tr.stripe), tr && tr.glow || 0, 0)), uStripe: val(v3(tr && tr.stripe)), uBelt: val(four(tr && tr.belt)), uArmL: val(four(arms[0])), uArmR: val(four(arms[1])), uPads: val(o.pads || 0), uCap: val(new T.Vector2(...(o.helmet ? [body.at.head.y + hi.eyes[1] - 0.008 + o.helmet[0] * 1.8, o.helmet[1] * 1.8] : [0, 0]))), uCapR: val(new T.Vector3(...(o.helmet ? o.helmet.slice(2).map((v) => v * 1.8) : [0, 0, 0]))), uGirth: val(new T.Vector3(...(o.girth || [0, 0, 0]))) };
-  Object.assign(uni, RP.face.uniforms(head, rise(body, head), (HEADS[hk] || {}).shine)); uni.uNeck = val((hi.neckY || 1.54) + rise(body, head)); uni.uAcross = val(hi.uS || 1); uni.uStrand = val(RP.face.strands()); uni.uFuzz = val((HEADS[hk] || {}).fuzz == null ? 0.0055 : HEADS[hk].fuzz); uni.uPale = val((HEADS[hk] || {}).pale || 0);
+  Object.assign(uni, RP.face.uniforms(head, rise(body, head), (HEADS[hk] || {}).shine)); uni.uNeck = val((hi.neckY || 1.54) + rise(body, head)); uni.uAcross = val(hi.uS || 1); uni.uStrand = val(RP.face.strands()); uni.uFuzz = val((HEADS[hk] || {}).fuzz == null ? 0.0055 : HEADS[hk].fuzz); uni.uPale = val((HEADS[hk] || {}).pale || 0); uni.uSculpt = val(hi.sculpt ? 1 : 0);
   const g = new T.Group(), root = new T.Group(), B = {}; g.add(root);
   const bones = J.keep.map((i) => { const j = body.joints[i], b = new T.Bone(); b.name = j.name; b.position.copy(j.p).multiplyScalar(s); b.quaternion.copy(j.q); B[j.name] = b; return b; });
   J.keep.forEach((i, k) => { const up = body.joints[i].up; (up < 0 ? root : B[body.joints[up].name]).add(bones[k]); });
@@ -437,7 +443,7 @@ RP.human = function (o) {
   // the face lives by itself: each time he is drawn, by the clock and by how fast he has been going. rig.look(point) and rig.mood({ smile, brow, jaw, effort }) steer it
   const life = RP.face.life(uni, (o.seed || 0) + faces++ * 0.37 + 1), was = new T.Vector3(1e9, 0, 0), now3 = new T.Vector3(); let last = 0, speed = 0; rig.look = life.look; rig.mood = life.mood;
   rig.live = (t) => { const dt = t - last; if (dt < 0.004 && dt >= 0) return; last = t; const m = root.matrixWorld.elements; now3.set(m[12], 0, m[14]); const d = now3.distanceTo(was); was.copy(now3); if (dt > 0 && dt < 0.2 && d < dt * 14) speed += (d / dt - speed) * Math.min(1, dt * 4); if (rig.level < 2) life.tick(t, speed, B.head); };
-  mesh.onBeforeRender = () => { rig.live(performance.now() / 1000); const r = ranges[rig.level]; geo.setDrawRange(r[0], r[1]); }; mesh.onBeforeShadow = () => { const r = ranges[2]; geo.setDrawRange(r[0], r[2]); };
+  mesh.onBeforeRender = () => { rig.live(performance.now() / 1000); const r = ranges[rig.level]; geo.setDrawRange(r[0], r[1]); }; mesh.onBeforeShadow = () => { const r = ranges[3]; geo.setDrawRange(r[0], r[2]); };
   if (o.extra) { // what the game hangs on a person, made where he stands at rest in metres (as for MK.human): taken back to where the modelled figure has it
     const L = []; o.extra((e, bone) => { MK.bind(e, typeof bone === 'string' ? MK.bones.indexOf(bone) : bone); L.push(e); return e; }, Object.assign({ headK: 1 }, Jm));
     if (L.length) { const e = MK.join(L), P = e.attributes.position, N = e.attributes.normal, SI = e.attributes.skinIndex, SW = e.attributes.skinWeight, el = M1.elements;

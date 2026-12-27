@@ -257,7 +257,12 @@ def build(kind, root, outdir, over=None):
         lab, ik = isles(used, pl); pl['isle'] = lambda *k: np.isin(ik[lab], k); pl['lab'] = lab; pl['bone'] = lambda n_: P[IDX[n_]]
         pl['normal'] = lambda m=m: np.asarray(Image.open(find(m, 'normal')).convert('RGB').resize((A, A))).astype(np.float32) / 127.5 - 1      # the surface's tilt, for a rule that wants its folds
         for op in spec.get('ops', {}).get(which, []) + ([even] if which == 'head' else []): a = op(a, pl)
-        wa = wb = np.zeros((A, A), np.float32)
+        wa = wb = np.zeros((A, A), np.float32); sc = None
+        if which == 'head' and spec.get('sculpt') is not None:         # (peoplekit) the features are given real height and the skin is painted in code: ../../../peoplekit/tools/sculpt.py
+            import importlib.util; sp_ = importlib.util.spec_from_file_location('sculpt', os.path.join(os.environ.get('CAST_DIR', HERE), 'sculpt.py')); sc = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(sc)
+            pn = place(uv, t, N, dom[me['vert']], A); H = sc.Head(np.stack([pl[k] for k in 'xyz'], -1), np.stack([pn[k] for k in 'xyz'], -1), used, EC, sum(map(ord, kind)), 'Female' in name, cover(a.shape, uv[~flesh(t) & (eye[vt].max(1) < 0.5) & is_skin(t)]) & ~cover(a.shape, uv[flesh(t)]))
+            tilt = np.asarray(Image.open(find(m, 'normal')).convert('RGB')).astype(np.float32); hgt = sc.relief(H, tilt); sky = sc.ao(H, hgt); a, Zs = sc.paint(H, hgt, sky, a, face, spec['sculpt'])
+            wa = np.asarray(Image.fromarray(sky).resize((A, A), Image.BILINEAR))      # (a head has no cloth to dye: its picture's alpha says how much sky each point sees)
         if which == 'body':
             pl['rgb'] = a.copy(); za = spec.get('a'); zb = spec.get('b')
             if za: wa = ndimage.gaussian_filter((za(pl) & used).astype(np.float32), 1.2); a = bleach(a, wa, spec.get('pale', 206.0), spec.get('keep', 0.0))
@@ -275,16 +280,18 @@ def build(kind, root, outdir, over=None):
         f = find(m, 'normal'); nm = np.asarray(Image.open(f).convert('RGB')).astype(np.float32) if f else np.full((A, A, 3), (128, 128, 255), np.float32)
         f = find(m, 'specular'); sp = lum(np.asarray(Image.open(f).convert('RGB').resize((A, A), Image.BOX)).astype(np.float32)) if f else np.zeros((A, A), np.float32)
         for op in spec.get('gloss', {}).get(which, []): sp = op(sp, pl)
-        nm = np.dstack([nm[..., 0], nm[..., 1], np.clip(sp * 1.6, 0, 255)]); nim = Image.fromarray(pad(nm, used).astype(np.uint8)).resize((S // 2, S // 2), Image.LANCZOS)
+        nm = np.dstack([nm[..., 0], nm[..., 1], np.clip(sp * 1.6, 0, 255)]); Sn = S if sc else S // 2
+        if sc: nm = sc.surface(H, nm, Zs, sky)
+        nim = Image.fromarray(pad(nm, used).astype(np.uint8)).resize((Sn, Sn), Image.LANCZOS)
         hair = by.get('opacity') if which == 'head' and 'opacity' not in spec.get('skip', []) else None
         if hair:
             So = size['opacity']; ho = Image.open(find(hair[1], 'color')).convert('RGBA'); oa = np.asarray(ho).astype(np.float32)
             for op in spec.get('ops', {}).get('opacity', []): oa = op(oa, None)
             ho = bleed(Image.fromarray(np.clip(oa, 0, 255).astype(np.uint8))).resize((So, So), Image.LANCZOS)
             atlas = np.zeros((S, S + So, 4), np.uint8); atlas[..., 3] = 255; atlas[:, :S, :3] = np.asarray(im); atlas[:, :S, 3] = np.asarray(mk); atlas[:So, S:] = np.asarray(ho)
-            na = np.zeros((S // 2, (S + So) // 2, 4), np.uint8); na[...] = (128, 128, 40, 0); na[:, :S // 2, :3] = np.asarray(nim)
+            na = np.zeros((Sn, (S + So) * Sn // S, 4), np.uint8); na[...] = (128, 128, 40, 0); na[:, :Sn, :3] = np.asarray(nim)
         else:
-            atlas = np.dstack([np.asarray(im), np.asarray(mk)]); na = np.dstack([np.asarray(nim), np.asarray(mk2)]); So = 0
+            atlas = np.dstack([np.asarray(im), np.asarray(mk)]); na = np.dstack([np.asarray(nim), np.asarray(mk2.resize((Sn, Sn)))]); So = 0
         AW, AH = atlas.shape[1], atlas.shape[0]
         # ---- triangles: which mesh each goes in
         groups = {}
@@ -326,6 +333,7 @@ def build(kind, root, outdir, over=None):
                     near = np.mean([a[py + dy, px + dx, :3] for dx in (-2, 0, 2) for dy in (-2, 0, 2)], 0); L = near.sum(1) + 1e-3
                     d = np.abs(near / L[:, None] - fc).sum(1); bright = L / face.sum(); skin = np.clip(1 - (d - 0.05) / 0.06, 0, 1) * np.clip((bright - 0.3) / 0.15, 0, 1)
                     hw = np.isin(BASES[dom[vv]], ('ha', 'el', 'neck', 'head') + tuple(f + k for f in FING for k in '123') + (('kn', 'th', 'sh', 'chest', 'ft') if spec.get('bare') else ()))
+                    if sc: skin = np.where(sc.look(H.skin, u2) > 0.5, 1 - np.clip(sc.look(np.maximum(Zs['scalp'], Zs['beard']), u2), 0, 1), skin)
                     skin = skin * hw; sk = spec.get('skin')
                     if sk is not None: skin = skin * sk(where(V[vv][:, 0], V[vv][:, 1], V[vv][:, 2], dom[vv], near))
                     mt[:, 0] = skin; mt[:, 2] = (eye[vv] > 0.5) * 1.0
@@ -338,7 +346,9 @@ def build(kind, root, outdir, over=None):
                 nn = unit_rows(o + 0.4 * nn * np.where((nn * o).sum(1, keepdims=True) < 0, -1, 1))
             key = np.c_[vv, np.round(u3 * 32768).astype(np.int64), np.round(nn * 128).astype(np.int64)]
             _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
-            meshes.append({'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': u3[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1), 'mv': {k_: d_[vv[first]] for k_, d_ in mv.items()} if mv and gname == 'Head' else None})
+            made_ = {'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': u3[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1), 'mv': {k_: d_[vv[first]] for k_, d_ in mv.items()} if mv and gname == 'Head' else None}
+            if sc and gname == 'Head': made_['uv'] = made_['uv'] * [AW / S, AH / S]; made_ = sc.shape(H, hgt, made_, EC, float(neck_y), scalp=Zs["scalp"]); made_['uv'] = made_['uv'] * [S / AW, S / AH]
+            meshes.append(made_)
         # ---- joints
         J = []
         for j, n in enumerate(NAMES):
@@ -347,6 +357,7 @@ def build(kind, root, outdir, over=None):
         thigh = float(np.linalg.norm(P[IDX['knL']] - P[IDX['thL']])); shin = float(np.linalg.norm(P[IDX['ftL']] - P[IDX['knL']])); ankle = float(P[IDX['ftL']][1])
         man = {'kind': kind, 'part': which, 'src': name, 'woman': bool(spec.get('woman', 'Female' in name)), 'h': round(float(V[:, 1].max()), 4), 'tone': [round(float(c)) for c in face], 'joints': J,
                'hipY': round(ankle + shin + thigh + float(P[IDX['hips']][1] - P[IDX['thL']][1]), 4), 'thigh': round(thigh, 4), 'shin': round(shin, 4), 'ankle': round(ankle, 4), 'neckY': round(float(neck_y), 4), 'meshes': []}
+        if sc: man['sculpt'] = 1
         if which == 'head':
             e0 = V[eye > 0.5]; hd = P[IDX['head']]; el, er = e0[e0[:, 0] > 0].mean(0) - hd, e0[e0[:, 0] < 0].mean(0) - hd
             man['eyes'] = [round(float((el[0] - er[0]) / 2), 4), round(float((el[1] + er[1]) / 2), 4), round(float((el[2] + er[2]) / 2), 4)]; man['uS'] = round(S / AW, 4); man['iris'] = iris(find(m, 'color')); man['ball'] = [[round(float(c), 4) for c in e_] for e_ in EC]; man['throat'] = [round(float(c)) for c in throat]
@@ -363,7 +374,7 @@ def build(kind, root, outdir, over=None):
                 if m_['mv'] is not None: e['at']['mv'] = f.tell(); f.write(np.ascontiguousarray(m_['mv']).astype('f4').tobytes())       # n x 4 shapes x 4
                 man['meshes'].append(e)
         Image.fromarray(atlas).save(os.path.join(out, which + '_color.webp'), quality=spec.get('q', 80), method=6, alpha_quality=80, exact=True)
-        Image.fromarray(na).save(os.path.join(out, which + '_normal.webp'), quality=82, method=6, alpha_quality=70, exact=True); json.dump(man, open(os.path.join(out, which + '.json'), 'w'))
+        Image.fromarray(na).save(os.path.join(out, which + '_normal.webp'), quality=86 if sc else 82, method=6, alpha_quality=70, exact=True); json.dump(man, open(os.path.join(out, which + '.json'), 'w'))
         # the same two pictures at half size, for phones and slow computers (colour and mask are halved apart: an image
         # library that halves them together throws away the colour wherever the mask is nought)
         half = lambda x: np.dstack([np.asarray(Image.fromarray(np.ascontiguousarray(x[..., :3])).resize((x.shape[1] // 2, x.shape[0] // 2), Image.LANCZOS)), np.asarray(Image.fromarray(np.ascontiguousarray(x[..., 3])).resize((x.shape[1] // 2, x.shape[0] // 2), Image.LANCZOS))])

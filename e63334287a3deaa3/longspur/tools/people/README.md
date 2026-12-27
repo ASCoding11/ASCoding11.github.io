@@ -45,7 +45,7 @@ face shapes into a blink, an open jaw, a smile, a raised brow and effort, and `p
 The manifest gains `moves` (metres for a full one of each), `ball` (the middle of each eye) and `iris` (its colour). The
 head's picture is 1024 across (512 in `_s`), some of the light baked into the photograph is evened out, and the inside of the
 mouth is kept (`'shut': 1` in a cast leaves it out). Longspur's own heads in `../../assets/people/` were built before that and
-have none of it: its game would need `../../../peoplekit/people.js`'s `RP.face` first, so don't rebuild them on their own.
+have none of it (nor of `../../../peoplekit/tools/sculpt.py`, which a cast entry's `sculpt` turns on: features with real height, skin painted in code): its game would need `../../../peoplekit/people.js`'s `RP.face` first, so don't rebuild them on their own.
 
 ## Adding a person
 
