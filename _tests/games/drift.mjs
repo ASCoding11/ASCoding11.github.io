@@ -10,6 +10,8 @@ const RACE = 'a race is all its laps, the place you take pays, the first win pay
 const GARAGE = 'every step of a part costs its price and the car gets quicker, a look is tried on first, and both stay';
 const STREAK = 'the Daily slide counts days in a row: each pays more, short of the target it is not done, and a missed day starts again';
 const CHAIN = 'swapping sides raises the multiplier, a hard knock loses the chain, and in a free drift every slide you bank pays';
+const PICK = 'all six places fit on a laptop screen, and a message never covers one';
+const HUD = 'the race list agrees with the big place number at once, and the gaps and the speed can be read';
 const DONE = 'Done stays in view in Settings on a short window, and a message never covers it';
 // the race goes on, without its pictures, until you have this many laps behind you or it is over
 const laps = (t, n) => t.eval(n => { const r = DBG.G.race; for (let i = 0; i < 120 * 900 && r.phase !== 'end' && r.me.n0 < n; i++) { r.ev.length = 0; r.step({ steer: 0, thr: 0, brk: 0, hb: 0 }); } return [r.me.n0, r.phase]; }, n);
@@ -57,6 +59,23 @@ export default {
       const at = () => t.eval(() => { const b = document.querySelector('#setX'), r = b.getBoundingClientRect(), m = document.querySelector('#toast'), q = m.getBoundingClientRect(); return [r.top >= 0 && r.bottom <= innerHeight && !m.hidden, document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b, q.bottom > r.top && q.top < r.bottom]; });
       t.same(await at(), [true, true, false], 'Done is on the screen, takes the click, and has a message over it'); await t.press('#setX'); t.check(!await t.seen('#set'), 'Done does not close Settings');
     },
+    [PICK]: async t => {
+      await t.press('#mDrive');
+      for (const [width, height] of t.touch ? [] : [[1366, 768], [1280, 660], [1920, 1000]]) {
+        await t.page.setViewportSize({ width, height }); await t.eval(() => { document.querySelector('#pick').scrollTop = 0; const m = document.querySelector('#toast'); m.textContent = 'Low graphics are on, to keep it smooth. Change it in Settings.'; m.hidden = false; });
+        t.same(await t.eval(() => { const q = document.querySelector('#toast').getBoundingClientRect(), L = [...document.querySelectorAll('#places [data-p]')].map(b => [b.dataset.p, b.getBoundingClientRect()]); return [L.length, L.filter(([, r]) => r.top < 0 || r.bottom > innerHeight).map(e => e[0]), L.filter(([, r]) => q.bottom > r.top && q.top < r.bottom).map(e => e[0])]; }), [6, [], []], `places, those off the edge and those under the message, at ${width} by ${height}`);
+      }
+    },
+    [HUD]: async t => {
+      await drive(t, 'race', 'lot'); await t.needs(() => DBG.G.race.phase === 'go', 15000, 'the lights never went out');
+      // you are put first, third and last, a moment ahead of the next car, and one picture is drawn after each
+      const out = await t.eval(() => { const r = DBG.G.race, me = r.me, $ = q => document.querySelector(q), seen = [];
+        DBG.tick(1 / 60); for (const want of [1, 6, 3, 1, 5]) { const L = r.order.filter(e => !e.me); L.splice(want - 1, 0, me); L.forEach((e, i) => { e.pos = i + 1; }); r.order = L; me.ahead = want > 1 ? 0.02 : null; me.behind = want < 6 ? 0.04 : null; const step = r.step; r.step = () => {}; DBG.tick(1 / 60); r.step = step;
+          seen.push([want, parseInt($('#rPos').textContent), [...$('#rOrder').children].findIndex(li => li.className === 'me') + 1, [$('#rAhead'), $('#rBehind')].map(e => e.textContent ? +/[\d.]+$/.exec(e.textContent)[0] >= 0.1 : e.offsetHeight === 0)]); }
+        return seen; });
+      for (const [want, big, list, gaps] of out) t.same([big, list, gaps], [want, want, [true, true]], `the big number, your line in the list and the two gaps (never 0.0, and no empty plate) when you are number ${want}`);
+      if (!t.touch) t.check(await t.eval(() => { const $ = q => document.querySelector(q); $('#spd').textContent = '208'; $('#angN').textContent = '48°'; return $('#angN').getBoundingClientRect().left - $('#spdU').getBoundingClientRect().right; }) >= 4, 'km/h runs into the angle at a three-digit speed');
+    },
     [RACE]: async t => {
       await t.press('#mDrive'); await t.press('#modeSeg [data-v=race]'); const n = +(await t.text('[data-p=lot] .lp')).match(/\d+/)[0]; t.check(n > 1 && !await t.seen('[data-p=lot] .pos'), 'the card shows a place before the first race'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'the race never started'); const front = m => t.eval(m => { const r = DBG.G.race; r.cars.forEach(e => { e.run -= (e.me ? m : m + 2) * r.env.len; }); }, m);
       // the computer drives you, and the others are put two laps behind
@@ -100,7 +119,13 @@ export default {
   },
   breaks: [
     { name: 'Done is below the edge of a short window', file: 'index.html', find: '.box>.acts{position:sticky;', put: '.box>.acts{', test: DONE },
-    { name: 'a message covers Done', file: 'index.html', find: '.dlg:not([hidden])~#toast{', put: '.dlg.none~#toast{', test: DONE },
+    { name: 'a message covers Done', file: 'index.html', find: '.dlg:not([hidden])~#toast,', put: '', test: DONE },
+    { name: 'a message covers the places', file: 'index.html', find: ',#pick:not([hidden])~#toast{', put: '{', test: PICK },
+    { name: 'the last places are off the screen', file: 'index.html', find: 'height:clamp(84px,calc((100vh - 484px)/2),190px)', put: 'height:190px', test: PICK },
+    { name: 'the race list lags behind the place number', file: 'js/game.js', find: 'if (hudT <= 0 || moved)', put: 'if (hudT <= 0)', test: HUD },
+    { name: 'a gap of 0.0 seconds', file: 'js/game.js', find: 'sec = (v) => Math.max(0.1, v)', put: 'sec = (v) => v', test: HUD },
+    { name: 'an empty plate where the gap was', file: 'index.html', find: '#rAhead:empty,#rBehind:empty{display:none}', put: '', test: HUD },
+    { name: 'the angle runs into km/h', file: 'index.html', find: '#angN{position:absolute;right:-10px', put: '#angN{position:absolute;right:26px', test: HUD },
     { name: 'banking adds nothing', file: 'js/core.js', find: 'S.total += p;', put: '', test: 'a slide only counts once you straighten up, and going back to the road loses it' },
     { name: 'going back to the road banks the chain', file: 'js/game.js', find: "if (G.S.chain) DR.lose(G.S, 'reset');", put: 'if (G.S.chain) DR.bank(G.S);', test: 'a slide only counts once you straighten up, and going back to the road loses it' },
     { name: 'a medal pays every time', file: 'js/game.js', find: 'if (h && !b.g[i])', put: 'if (h)', test: 'two minutes end a run, a medal pays once, and the best is kept' },
