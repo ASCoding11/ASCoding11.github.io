@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Keyed Up: see what you type": "Keyed Up: mira lo que escribes",
+    "A bar under the passage shows the word you're typing, with every wrong letter in red.": "Una barra bajo el texto muestra la palabra que escribes, con cada letra equivocada en rojo.",
     "Stringwatch: a bang means it's clear": "Stringwatch: un golpe significa que ya no hay nadie",
     "Stringwatch": "Stringwatch",
     "From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there.": "Desde la Noche 3, el Apuntador ya no comparte puerta con Vell ni con Pirouette: cuando uno golpea la persiana y se va, no queda nadie más ahí.",
