@@ -98,4 +98,4 @@ const Words = (() => {
   function read(s) { const r = run(s), C = text(r), p = place(r, C) || []; return { text: C.map(c => CH[c]).join('').trim(), at: p }; }
   return { run, text, place, read, CH, NC };
 })();
-Words.tune = { a: 1.2, word: .95, len: 2.8, beam: 50, cut: -8, pair: 1 }; // how much spelling counts against what the network saw, tuned on real photos
+Words.tune = { a: .9, word: .95, len: .7, beam: 80, cut: -6, pair: 1 }; // how much spelling counts against what the network saw, tuned on real photos

@@ -62,14 +62,20 @@ into letters first, so writing that touches or leans together beat it. This one 
 - If nearly everything comes out as single letters it is a letter sheet, and `guess` in `app.js` reads it again one mark at a time.
 - If these two files fail to load, the letter reader does the job alone, less well.
 - Learned from NIST Special Database 19 (public domain; its writers' own rows, and new rows put together from their letters), UJI Pen Characters
-  v2 and openly licensed handwriting typefaces, with text from the sources listed above for the letter table.
-- Tested on 27 real photos it never learned from, mostly the GNHK set by GoodNotes (CC BY 4.0). Share of the words on the page it finds, against
-  the letter reader alone: 26% to 65% on the pages used to set `Words.tune`, 34% to 61% on the pages kept aside. Photos whose words we know
-  (the alphabet, practice sentences) don't use it and score the same as before.
-- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 0.5): about 4 letters in
-  10, of which about 9% are wrong on real pages. The letter reader alone, at its own limit of 0.25, saved 3 in 10 and got about 25% wrong.
+  v2 and openly licensed handwriting typefaces, with text from the sources listed above for the letter table. Since 27 December 2026 also from
+  real photos: the training pages of the GNHK handwriting dataset (GoodNotes, CC BY 4.0, keep the credit in `words-data.js`). 456 pages teach it,
+  cut into rows by this page's own code, and 55 more (whole blocks of page numbers) are kept back to set `Words.tune` and `doubt`.
+- Tested on the 163 GNHK test pages that were never used for either (`GT=…/gx rd.js`, `bag.js`, `cal2.js`), against the version before real photos:
+  letters wrong in a row 26.3% to 15.8%, words found on the page 52.2% to 61.5%, words written that are right 51.8% to 63.0%. The first 27 test
+  photos (easier ones): 63.1% to 72.7% found; the letter reader alone found about 30% of those. GNHK doesn't say who wrote which page, so some
+  writers may be in both halves. Photos whose words we know (the alphabet, practice sentences) don't use the word reader.
+- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 1): 56% of letters, 3.7% of
+  them wrong, on those 163 pages (before: 44%, 5.5% wrong). Another 1 in 100 is a mark that isn't on any word. `cal2.js` checks each letter against
+  the word it sits on; the older `cal.js` compares whole pages in order, so words out of order count as wrong.
 - To train it again, everything is in the project files, `handwriting/training/words/` (`corpus.py` text, `lines.py` practice rows, `mkl.py` makes
-  them, `wtrain.py` trains, `wexport.py` writes `words-data.js`, `rd.js` and `bag.js` score real photos). Two and a half hours on 4 cores.
+  them, `wtrain.py` trains on made-up rows, `realrows.js` cuts labelled rows out of real photos, `wt5.py` goes on with both kinds mixed, `mix.py`
+  blends the result with the network before it (90/10, which reads neat writing better), `wexport.py` writes `words-data.js`). Two and a half hours
+  on 4 cores, then 70 minutes for the real photos. It stopped getting better on the pages kept back, so more real writing would help more than more time.
 
 Separate and half-joined letters work; fully joined cursive is still hard, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
 `preview-1920.webp`: make them again if the picture is retaken.
