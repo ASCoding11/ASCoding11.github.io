@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: every name and chip count fits": "Showdown: todos los nombres y las fichas caben",
+    "Showdown": "Showdown",
+    "On smaller windows, opponents' names and chip counts now fit on their plates.": "En ventanas más pequeñas, los nombres y las fichas de tus rivales ahora caben en sus placas.",
     "Slide Squad: your first tap counts": "Slide Squad: tu primer toque cuenta",
     "Slide Squad": "Slide Squad",
     "Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.": "Toca un botón del menú mientras Slide Squad todavía carga y se abrirá en cuanto el juego esté listo. Antes, con una conexión lenta, ese toque se perdía.",
