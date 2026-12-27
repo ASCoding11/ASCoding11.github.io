@@ -90,16 +90,16 @@
   }
 
   // ------------------------------------------------------------------ a round
-  var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 }, ball: { shots: 5, show: 3.4 }, scarf: { shots: 5, show: 3.4 }, ducks: { shots: 5, show: 3.4 }, fans: { shots: 5, show: 3.6 }, sneeze: { shots: 5, show: 3.4 }, seesaw: { shots: 5, show: 3.4 }, wedding: { shots: 5, show: 3.4 }, pano: { shots: 12, show: 3.6 }, camera: { shots: 6, show: 3.4 }, hats: { shots: 5, show: 3.4 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
+  var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 }, ball: { shots: 5, show: 3.4 }, scarf: { shots: 5, show: 3.4 }, ducks: { shots: 5, show: 3.4 }, fans: { shots: 5, show: 3.6 }, sneeze: { shots: 5, show: 3.4 }, seesaw: { shots: 5, show: 3.4 }, wedding: { shots: 5, show: 3.4 }, pano: { shots: 12, show: 3.6 }, camera: { shots: 6, show: 3.4 }, hats: { shots: 5, show: 3.4 }, mirror: { shots: 6, show: 3.4 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
   var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark', 'sea'], PHASES = ['ready', 'go', 'show', 'over'];
-  function halfFor(n) { return 1.45 + 0.11 * n; }
+  function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n; }      // Bad Mirror has a stage each side of the glass
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
   function feel(tw, kind) { var f = {}; for (var k in F) f[k] = F[k]; f.glide = f.run; if (kind === 'pile') { f.hop = 8.3; f.lunge = 1.6; f.glide = 2; f.wait = 0.35; } if (kind === 'seesaw') { f.hop = SEE.hop; f.lunge = 3.4; } if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
   // o: { kind, n, seed, bots: [skill, or null for a person], shots, tw, dbl, sums }
   function newRound(o) {
     var a, i, k, seat = [], rand = rng(o.seed), n = o.n, kind = KINDS[o.kind] ? o.kind : 'class';
-    var S = { kind: kind, n: n, seed: o.seed >>> 0, rand: rand, tick: 0, ph: 'ready', t: 1.6, len: 6, shot: 0, shots: o.shots || KINDS[kind].shots, ps: [], ev: [], pics: [], bots: o.bots || [], half: halfFor(n), tw: o.tw || '', f: feel(o.tw, kind), dbl: o.dbl ? 2 : 1, frame: null, to: null, star: null, props: [], order: '', said: [], hold: BITS[kind] ? 0 : -1, held: 0, phone: null };
+    var S = { kind: kind, n: n, seed: o.seed >>> 0, rand: rand, tick: 0, ph: 'ready', t: 1.6, len: 6, shot: 0, shots: o.shots || KINDS[kind].shots, ps: [], ev: [], pics: [], bots: o.bots || [], half: halfFor(n, kind), tw: o.tw || '', f: feel(o.tw, kind), dbl: o.dbl ? 2 : 1, frame: null, to: null, star: null, props: [], order: '', said: [], hold: BITS[kind] ? 0 : -1, held: 0, phone: null };
     for (i = 0; i < n; i++) seat.push(i); for (i = n - 1; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = seat[i]; seat[i] = seat[k]; seat[k] = a; }      // places are drawn, not given
     for (i = 0; i < n; i++) { a = body(i, (seat[i] - (n - 1) / 2) * (S.half * 1.7 / n), 0.8 + (seat[i] % 3) * 1.1); a.sum = o.sums ? o.sums[i] | 0 : 0; S.ps.push(a); }
     if (kind === 'camera') S.shots = CAM.shots[n]; aim(S); return S;
@@ -165,6 +165,7 @@
         var c = clamp(Math.round(n * [0.75, 0.6, 0.5, 0.35, 0][Math.round(S.shot * 4 / Math.max(1, S.shots - 1))] || 0), 1, 6); S.props = []; S.ps.forEach(function (p) { p.g = 0; p.sit = false; p.lock = p.duck = p.mine = p.snug = 0; });
         for (i = 0; i < c; i++) { q = 0; do { x = (rand() * 2 - 1) * (S.half - 0.6); w = 0.4 + rand() * (DEEP - 0.8); q++; } while (q < 40 && S.props.some(function (b) { return Math.hypot(b.x - x, b.z - w) < 1.25; })); S.props.push({ x: x, z: w, k: 5, down: 0 }); }
         S.len = lands(c - 1) + 2.4 + rand() * 0.8;
+      } else if (S.kind === 'mirror') { S.len = 4.4 + rand() * 2.8; stand(S);
       } else if (S.kind === 'hats') { S.len = 6.6 + rand() * 1.4; milliner(S);
       } else if (S.kind === 'pie') { S.len = 5.8 + rand() * 1.4; S.props = trolleys(S); S.ps.forEach(function (p) { put(S, p.i, 0); p.goo = p.arm = 0; p.by = -1; }); }
     else if (S.kind === 'ball') { S.len = 6.4 + rand() * 1.8; serve(S); }
@@ -222,7 +223,7 @@
     if (S.kind === 'pie') S.ps.forEach(function (p) { toss(S, p); });
     for (i = 0; i < S.n; i++) move(S, S.ps[i]);
     for (k = 0; k < 2; k++) for (i = 0; i < S.n; i++) { a = S.flip ? S.n - 1 - i : i; for (j = a + 1; j < S.n; j++) touch(S, S.ps[a], S.ps[j], k); } S.flip = !S.flip;
-    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); } if (S.kind === 'ducks') waddle(S); if (S.kind === 'cake') S.ps.forEach(function (p) { cake(S, p); }); else if (S.kind === 'stools') stools(S); else if (S.kind === 'pile') pile(S); else if (S.kind === 'pie') pies(S); else if (S.kind === 'ball') roll(S); else if (S.kind === 'scarf') tug(S); else if (S.kind === 'fans') { if (S.ph === 'go') spot(S); } else if (S.kind === 'sneeze') nose(S); else if (S.kind === 'seesaw') teeter(S); else if (S.kind === 'hats') hatStep(S);
+    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); } if (S.kind === 'ducks') waddle(S); if (S.kind === 'cake') S.ps.forEach(function (p) { cake(S, p); }); else if (S.kind === 'stools') stools(S); else if (S.kind === 'pile') pile(S); else if (S.kind === 'pie') pies(S); else if (S.kind === 'ball') roll(S); else if (S.kind === 'scarf') tug(S); else if (S.kind === 'fans') { if (S.ph === 'go') spot(S); } else if (S.kind === 'sneeze') nose(S); else if (S.kind === 'seesaw') teeter(S); else if (S.kind === 'hats') hatStep(S); else if (S.kind === 'mirror') glass(S);
     if (S.phone) for (i = 0; i < S.n; i++) { p = S.ps[(i + S.tick) % S.n]; if (!p.off && p.down <= 0 && Math.hypot(p.x - S.phone.x, p.z - S.phone.z) < 0.75) { give(S, p); break; } }
     if (S.ph === 'go' && (S.t <= 0 || S.kind === 'camera' && S.ps[S.hold] && S.ps[S.hold].hop && ready(S))) snap(S);
   }
@@ -232,11 +233,11 @@
     var F = S.f; p.cd = Math.max(0, p.cd - DT); p.flat = Math.max(0, p.flat - DT); p.down = Math.max(0, p.down - DT); p.ouch = Math.max(0, p.ouch - DT); p.safe = Math.max(0, p.safe - DT);
     if (behind(S, p.i)) { p.off = 1; return; }
     if (p.off > 0) { p.off -= DT; if (p.off <= 0) { p.off = 0; p.y = 0; p.x = clamp((S.rand() * 2 - 1) * S.half, -S.half + 0.6, S.half - 0.6); p.z = DEEP; p.vx = p.vz = p.vy = 0; p.air = false; S.ev.push({ k: 'back', p: p.i }); } return; }
-    var m = Math.hypot(p.mx, p.mz), mx = p.mx, mz = p.mz, slow = p.flat > 0 ? 0.5 : ahh(S, p.i) ? AH.slow : p.on >= 0 ? (p.push < 0 ? 0.06 : 0.45) : p.load ? (S.kind === 'cake' ? 0.62 : 0.75) : S.kind === 'hats' ? 1 - HATS.slow * slot(S, p.i) : 1; p.lock = Math.max(0, p.lock - DT); p.mine = Math.max(0, p.mine - DT); p.snug = Math.max(0, p.snug - DT); if (m > 1) { mx /= m; mz /= m; m = 1; } if (m < 0.12 || p.down > 0) mx = mz = m = 0;
+    var c, m = Math.hypot(p.mx, p.mz), mx = p.mx, mz = p.mz, slow = p.flat > 0 ? 0.5 : ahh(S, p.i) ? AH.slow : p.on >= 0 ? (p.push < 0 ? 0.06 : 0.45) : p.load ? (S.kind === 'cake' ? 0.62 : 0.75) : S.kind === 'hats' ? 1 - HATS.slow * slot(S, p.i) : S.kind === 'mirror' && cast(S)[p.i] < 0 ? MIRROR.drag : 1; p.lock = Math.max(0, p.lock - DT); p.mine = Math.max(0, p.mine - DT); p.snug = Math.max(0, p.snug - DT); if (m > 1) { mx /= m; mz /= m; m = 1; } if (m < 0.12 || p.down > 0) mx = mz = m = 0;
     if (!p.air) {
       if (p.on < 0 && p.y !== p.g) p.y = p.y > p.g ? Math.max(p.g, p.y - 5 * DT) : Math.min(p.g, p.y + 5 * DT);
       var g = m ? F.grip : p.down > 0 ? Math.min(4, F.stop) : F.stop, tx = mx * F.run * slow, tz = mz * F.run * slow, k = Math.min(1, g * DT); p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k;
-      if (p.hop && !p.cd && p.down <= 0 && !ahh(S, p.i)) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.duck = p.sit && !m ? 1 : 0; p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
+      if (p.hop && !p.cd && p.down <= 0 && !ahh(S, p.i)) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { c = F.lunge * (S.kind === 'mirror' && cast(S)[p.i] < 0 ? MIRROR.drag : 1); p.vx = mx * c; p.vz = mz * c; } p.duck = p.sit && !m ? 1 : 0; p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
     } else { p.vx += (mx * F.glide - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.glide - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.duck = 0; p.cd = S.kind === 'pie' ? PIE.wait : F.wait; S.ev.push({ k: 'land', p: p.i }); } }
     p.x += p.vx * DT; p.z += p.vz * DT; if (S.tw === 'wind' || S.tw === 'sea') p.x += blow(S, p) * DT; if (S.kind === 'seesaw' && !p.air) p.x += downhill(S, p) * DT; if (Math.abs(p.vx) > 0.4) p.face = p.vx < 0 ? -1 : 1;
   }
@@ -257,7 +258,7 @@
   // p hopped up off their stool, and q goes by underneath. Whoever dived at them finds nobody there, and lies down
   function dodge(S, p, q) { if (!q.air || q.used || q.duck) return; q.used = true; fell(S, q, p.x - q.x); S.ev.push({ k: 'dodge', p: p.i, by: q.i }); }
   function touch(S, a, b, again) {
-    if (a.off || b.off) return; var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = R * 2 * 0.96; if (d >= min) return;
+    if (a.off || b.off || S.kind === 'mirror' && twins(S, a, b)) return; var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = R * 2 * 0.96; if (d >= min) return;
     if (a.duck || b.duck) return dodge(S, a.duck ? a : b, a.duck ? b : a);
     var up = a.y > b.y ? a : b, lo = up === a ? b : a; if (up.y > lo.y + high(lo)) return;
     if (S.kind === 'pile' && (up.air && up.vy > 0 || up.y - lo.y > 0.8)) return;     // on the way up, or standing on them
@@ -323,6 +324,35 @@
     }
     S.drop -= DT; if (S.drop <= 0 && S.t > HATS.last) { S.drop = HATS.drop * (S.n < 4 ? 1.3 : 1); if (worn(S) + S.props.length < supply(S)) { dropHat(S); S.ev.push({ k: 'drop', x: S.props[S.props.length - 1].x, z: S.props[S.props.length - 1].z }); } }
   }
+  // ---- Bad Mirror: a sheet of glass down the middle. Left of it are the real ones, right of it their reflections, who are paid for copying: the same distance from the glass, the same
+  // depth, in the air when they are. A real one is paid for every bit of the copy that is wrong. Who is which, and whose, comes from the seed and the photo's number alone, so nothing is
+  // sent. How well a reflection has been doing lately is in p.held (0 to 1); the photo counts half that and half the instant of the flash
+  var MIRROR = { pay: 160, near: 0.2, far: 0.95, up: 0.8, tau: 0.55, now: 0.7, wall: 0.5, slack: 0, drag: 0.85, pow: 1 };
+  // of[i]: whose reflection i is, or -1 for a real one. With an odd number one real one has two, and twins pass through each other
+  function cast(S) {
+    var c = S.cast; if (c && c.k === S.shot && c.n === S.n) return c.of;
+    var r = rng(S.seed + 57), l = [], of = [], n = S.n, h = Math.floor(n / 2), i, j, q, a = S.shot * h; for (i = 0; i < n; i++) l.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); q = l[i]; l[i] = l[j]; l[j] = q; }
+    for (i = 0; i < h; i++) of[l[(a + i) % n]] = -1; for (i = 0; i < n - h; i++) of[l[(a + h + i) % n]] = l[(a + (i + Math.floor(S.shot / 2)) % h) % n];
+    S.cast = { k: S.shot, n: n, of: of }; return of;
+  }
+  function twins(S, a, b) { var of = cast(S); return of[a.i] >= 0 && of[a.i] === of[b.i]; }
+  // how good a copy i is, 0 to 1: against where theirs is now or was in the last MIRROR.slack of a second, whichever is nearest, so a slow line doesn't lose the photo
+  function likeness(S, i) {
+    var p = S.ps[i], j = cast(S)[i], q = S.ps[j]; if (!q) return 0; var l = S.trail && S.trail[j] || [], d = 99, k;
+    for (k = l.length - 1; k >= -1; k--) { var o = k < 0 ? q : l[k]; d = Math.min(d, Math.hypot(p.x + o.x, p.z - o.z, (p.y - o.y) * MIRROR.up)); }
+    return Math.pow(clamp((MIRROR.far - d) / (MIRROR.far - MIRROR.near), 0, 1), MIRROR.pow);
+  }
+  // what the photo makes of i's copying so far
+  function copied(S, i) { return MIRROR.now * likeness(S, i) + (1 - MIRROR.now) * clamp(S.ps[i].held, 0, 1); }
+  // everybody takes their places: real ones spread from front to back, each reflection where theirs shows it (a twin stands just behind)
+  function stand(S) {
+    var of = cast(S), h = Math.floor(S.n / 2), k = 0, taken = [];
+    S.trail = []; S.ps.forEach(function (p) { p.y = p.vx = p.vy = p.vz = p.flat = p.down = p.off = p.smile = p.cd = p.safe = 0; p.air = false; p.held = of[p.i] < 0 ? 0 : 1; });
+    S.ps.forEach(function (p) { if (of[p.i] >= 0) return; p.z = DEEP * (k + 0.5) / h; p.x = -(k % 2 ? 0.62 : 0.38) * S.half - 0.1; k++; });
+    S.ps.forEach(function (p) { var q = S.ps[of[p.i]]; if (!q) return; p.x = -q.x; p.z = q.z + (taken[q.i] ? (q.z < DEEP / 2 ? 0.45 : -0.45) : 0); taken[q.i] = 1; });
+  }
+  function glass(S) { if (S.ph !== 'go') return; var of = cast(S), k = Math.min(1, DT / MIRROR.tau), len = Math.round(MIRROR.slack * HZ); if (!S.trail) S.trail = []; S.ps.forEach(function (p) { var l = S.trail[p.i] || (S.trail[p.i] = []); if (of[p.i] >= 0) l.length = 0; else { l.push({ x: p.x, y: p.y, z: p.z }); if (l.length > len) l.shift(); } }); S.ps.forEach(function (p) { p.held = of[p.i] < 0 ? 0 : p.held + (likeness(S, p.i) - p.held) * k; }); }
+  function pane(S, p) { var real = cast(S)[p.i] < 0, a = real ? -S.half : MIRROR.wall, b = real ? -MIRROR.wall : S.half; if (p.x < a) { p.x = a; if (p.vx < 0) p.vx *= -0.2; } if (p.x > b) { p.x = b; if (p.vx > 0) p.vx *= -0.2; } }
   // ---- Grandma's Cake: a slice at the table if your hands are empty, into the basket if they aren't. Three a nap is all a basket holds
   // How much cake is left. A slice that was dropped or confiscated is back on the plate
   function cakeLeft(S) { var n = Math.round(S.n * 1.4) + 1; for (var i = 0, v; i < S.n; i++) { v = slot(S, i); n -= (v >> 1) + (v & 1); } return Math.max(0, n); }
@@ -364,7 +394,7 @@
   function load(S, p) { var n = 0; S.ps.forEach(function (o) { var k = 0; while (o.on >= 0 && k++ < 8) { if (o.on === p.i) { n++; break; } o = S.ps[o.on]; } }); return n; }
   function pile(S) { S.ps.slice().sort(function (a, b) { return a.y - b.y || a.i - b.i; }).forEach(function (p) { ride(S, p); }); S.ps.forEach(function (p) { p.load = load(S, p); put(S, p.i, p.air || p.off ? 0 : high2(S, p)); }); }
   function edges(S, p) {
-    if (p.off) return; if (S.kind === 'seesaw') narrow(p); if (p.z < 0) { p.z = 0; if (p.vz < 0) p.vz *= -0.2; } if (p.z > DEEP) { p.z = DEEP; if (p.vz > 0) p.vz *= -0.2; }
+    if (p.off) return; if (S.kind === 'seesaw') narrow(p); if (S.kind === 'mirror') pane(S, p); if (p.z < 0) { p.z = 0; if (p.vz < 0) p.vz *= -0.2; } if (p.z > DEEP) { p.z = DEEP; if (p.vz > 0) p.vz *= -0.2; }
     if (Math.abs(p.x) > S.half + 0.25) { p.off = 1.5; p.smile = 0; p.flat = p.down = 0; p.side = p.x < 0 ? -1 : 1; p.st.off++; p.on = -1; p.g = 0; S.ev.push({ k: 'off', p: p.i, s: p.side }); if (S.kind === 'hats') lose(S, p, 7, null); if (S.kind === 'selfie' && S.hold === p.i) { S.hold = -1; S.phone = { x: clamp(p.x, -S.half + 0.9, S.half - 0.9), z: clamp(p.z, 0.6, DEEP - 0.6) }; } }
   }
   // Pie Fight: there are never enough pies. Touch a trolley with one on it and it's yours. The button throws it, and without one the button hops as usual,
@@ -560,7 +590,7 @@
   }
   function smile(S, p) {
     var v = Math.hypot(p.vx, p.vz), still = Math.hypot(p.mx, p.mz) < 0.12 && v < S.f.still; p.calm = still && !p.air && !p.off && p.down <= 0 ? p.calm + DT : 0;
-    if (S.kind === 'hide' || S.kind === 'cake' || S.kind === 'pie' || S.kind === 'ball' || S.kind === 'scarf' || S.kind === 'ducks') { p.smile = 0; return; } if (p.off || p.down > 0 || p.flat > 0 || p.ouch > 0 || p.air) { p.smile = Math.max(0, p.smile - DT * (p.air ? 1 : 4)); return; }
+    if (S.kind === 'hide' || S.kind === 'cake' || S.kind === 'pie' || S.kind === 'ball' || S.kind === 'scarf' || S.kind === 'ducks' || S.kind === 'mirror') { p.smile = 0; return; } if (p.off || p.down > 0 || p.flat > 0 || p.ouch > 0 || p.air) { p.smile = Math.max(0, p.smile - DT * (p.air ? 1 : 4)); return; }
     if (still) { if (p.smile > 0.98 && !BITS[S.kind]) p.held += DT; if (p.held > F.tired) p.smile = Math.max(0.2, p.smile - DT * 1.2); else p.smile = Math.min(1, p.smile + DT / F.grin); } else { p.smile = Math.max(0, p.smile - DT * 3.5); if (v > 0.6 && S.kind !== 'fans') p.held = Math.max(0, p.held - DT * 12); }
   }
   // did they do as they were told?
@@ -816,6 +846,7 @@
       else if (S.kind === 'fans') { n = got(S, i, j) ? 1 : 0; var fn = fanOf(S, i), sf = v > 0.1 && !p.off && fn >= 0 && !got(S, fn, j); q = v; j[i].by = fn; st = n > 0 && (sf || fn < 0); pts = n * FANS.got + (sf ? FANS.safe : 0); }     // by: whose idol they were
       else if (S.kind === 'pile') { q = slot(S, i); st = q > 0 && q === tall; j[i].by = p.load; pts = q * 60 + p.load * 25 + (st ? 40 : 0); }                                            // by: how many they carry
       else if (S.kind === 'hats') { n = p.off ? 0 : slot(S, i); q = n; j[i].by = n; st = n > 0 && n === tall; pts = n * HATS.per + (st ? HATS.top : 0); }     // by: how many hats
+      else if (S.kind === 'mirror') { var of = cast(S), c = 0, m = 0; n = of[i]; if (n >= 0) { q = copied(S, i); pts = Math.round(MIRROR.pay * q); } else { S.ps.forEach(function (o, k) { if (of[k] === i) { c += copied(S, k); m++; } }); q = m ? 1 - c / m : 0; pts = Math.round(MIRROR.pay * q); } j[i].by = n; st = pts >= MIRROR.pay * 0.75; }     // by: whose reflection they were, -1 for a real one
       else { st = i === star && v > 0; pts = S.kind === 'camera' && v < CAM.out ? 0 : Math.round(100 * q) * (st ? 2 : 1); }
       pts *= S.dbl; p.sum += pts; p.st.best = Math.max(p.st.best, pts); if (!pts) p.st.none++; if (st) p.st.star++; return { see: v, out: j[i].out, by: j[i].by, smile: p.smile, star: st, pts: pts };
     });
@@ -864,6 +895,36 @@
     return d > 1 ? inside(S, p, best.x, best.z) : inside(S, p, p.x + (p.x - best.x), p.z + A.side * 0.4);
   }
   // in the wind the good ones choose a place for where they will end up, not for where they are
+  // Bad Mirror: the real one runs about, stops, turns back and hops, and saves the worst of it for just before the flash
+  // the real one can't know when the mirror will snap, so a good one never stops turning: short legs, mostly back the way they came
+  function slippery(S, p, skill, A) {
+    var w = MIRROR.wall, a, x, z;
+    if (A.shot !== S.shot) { A.shot = S.shot; A.t = 0; A.pause = 0; A.x = p.x; A.z = p.z; }
+    if (A.t <= 0) {
+      A.t = 0.25 + S.rand() * (1.35 - skill); A.pause = S.rand() < 0.35 - 0.2 * skill ? 1 : 0; if (S.rand() < skill * 0.18) A.hop = 0.1;
+      a = S.rand() < skill * 0.6 && Math.hypot(p.vx, p.vz) > 1 ? Math.atan2(-p.vz, -p.vx) + (S.rand() - 0.5) * 2 : S.rand() * 6.283;
+      x = p.x + Math.cos(a) * 1.8; z = p.z + Math.sin(a) * 1.8; if (x < -S.half || x > -w) x = p.x * 2 - x; if (z < 0.2 || z > DEEP - 0.2) z = p.z * 2 - z;
+      A.x = clamp(x, -S.half, -w); A.z = clamp(z, 0.2, DEEP - 0.2);
+    }
+    if (A.pause && A.t > 0.001) return { mx: 0, mz: 0, hop: A.hop > 0 };
+    return Math.hypot(A.x - p.x, A.z - p.z) > 0.18 ? go(p, A.x, A.z, A.hop > 0) : { mx: 0, mz: 0, hop: A.hop > 0 };
+  }
+  // the reflection sees the real one a moment late (more over the internet: S.lag, for the tests), and a good one runs to where they are going, not where they were
+  function copycat(S, p, skill, A, left) {
+    var q = S.ps[cast(S)[p.i]], late = Math.round((0.32 - 0.2 * skill + (S.lag && S.lag[p.i] || 0)) * HZ), s, o, x, z, vx, vz, turn, c, sn, n, d, k;
+    if (A.shot !== S.shot) { A.shot = S.shot; A.h = []; A.nap = 0; A.took = A.every = 0; A.up = false; }
+    A.h.push([q.x, q.z, q.vx, q.vz, q.air]); if (A.h.length > 60) A.h.shift(); n = Math.max(0, A.h.length - 1 - late); s = A.h[n];
+    if (A.nap > 0) { A.nap -= DT; return STAY; } if (S.rand() < (1 - skill) * 0.006) A.nap = 0.3 + S.rand() * 0.5;       // lost in their own reflection
+    // carry on the way they were going, and the way they were turning: round and round fools nobody
+    o = A.h[Math.max(0, n - 6)]; turn = Math.hypot(s[2], s[3]) > 1 && Math.hypot(o[2], o[3]) > 1 ? clamp(Math.atan2(o[2] * s[3] - o[3] * s[2], o[2] * s[2] + o[3] * s[3]) / 6, -0.09, 0.09) : 0;
+    x = s[0]; z = s[1]; vx = s[2]; vz = s[3]; c = Math.cos(turn); sn = Math.sin(turn); for (k = Math.round(skill * late); k > 0; k--) { x += vx * DT; z += vz * DT; d = vx * c - vz * sn; vz = vx * sn + vz * c; vx = d; }
+    x = clamp(-x, MIRROR.wall, S.half) - p.x - p.vx * 0.05; z = clamp(z, 0.1, DEEP - 0.1) - p.z - p.vz * 0.05; d = Math.hypot(x, z);
+    // hops: after one, a good one feels the rhythm and goes with the next
+    if (s[4] && !A.up) { k = S.tick - late; if (p.cd <= 0 && S.rand() < 0.35 + 0.65 * skill) A.hop = 0.1; A.every = A.took && k - A.took < 130 ? k - A.took : 0; A.took = k; } A.up = s[4];
+    if (A.every && S.tick === A.took + A.every && S.rand() < skill) A.hop = 0.1;
+    x = x / 0.3 - (d < 1.2 ? vx * skill : 0) / F.run; z = z / 0.3 + (d < 1.2 ? vz * skill : 0) / F.run;
+    k = Math.hypot(x, z); return { mx: k > 1 ? x / k : d > 0.07 ? x : 0, mz: k > 1 ? z / k : d > 0.07 ? z : 0, hop: A.hop > 0 };
+  }
   function think(S, p, skill) {
     if (S.tw !== 'wind' && S.tw !== 'sea' || S.ph !== 'go' || p.off) return plan(S, p, skill); var k = clamp(skill * 1.25, 0, 1), d = drift(S, p) * k, g = blow(S, p) * k / F.run, to = S.to, star = S.star, o;
     // a good place in the picture is one to be carried to, so to them the picture is further upwind than it is
@@ -874,7 +935,7 @@
   function plan(S, p, skill) {
     var A = p.ai; if (!A) A = p.ai = { t: S.rand() * 0.4, x: p.x, z: p.z, hop: 0, bold: S.rand(), late: 0.45 + S.rand() * 0.6, shot: -1 };
     var left = S.ph === 'go' ? S.t : 9, i, q, a, ex, e; A.t -= DT; A.hop = Math.max(0, A.hop - DT);
-    if (S.kind === 'ducks') return herder(S, p, skill, A, left); if (S.kind === 'fans') return groupie(S, p, skill, A, left); if (S.kind === 'wedding') return kin(S, p, skill, A, left); if (S.kind === 'pano') return tourist(S, p, skill, A, left); if (S.kind === 'camera') return S.hold === p.i ? cutter(S, p, skill, A, left) : chaser(S, p, skill, A, left); if (S.kind === 'sneeze') return sniffle(S, p, skill, A, left); if (S.kind === 'seesaw') return rider(S, p, skill, A, left); if (S.kind === 'orders') return obey(S, p, skill, A, left); if (S.kind === 'scarf') return tangler(S, p, skill, A, left); if (S.kind === 'cake') return thief(S, p, skill, A); if (S.kind === 'stools') return sitter(S, p, skill, A, left); if (S.kind === 'pile') return climber(S, p, skill, A, left); if (S.kind === 'pie') return thrower(S, p, skill, A, left); if (S.kind === 'ball') return booter(S, p, skill, A, left); if (S.kind === 'hats') return hatter(S, p, skill, A, left);
+    if (S.kind === 'mirror') return cast(S)[p.i] < 0 ? slippery(S, p, skill, A) : copycat(S, p, skill, A, left); if (S.kind === 'ducks') return herder(S, p, skill, A, left); if (S.kind === 'fans') return groupie(S, p, skill, A, left); if (S.kind === 'wedding') return kin(S, p, skill, A, left); if (S.kind === 'pano') return tourist(S, p, skill, A, left); if (S.kind === 'camera') return S.hold === p.i ? cutter(S, p, skill, A, left) : chaser(S, p, skill, A, left); if (S.kind === 'sneeze') return sniffle(S, p, skill, A, left); if (S.kind === 'seesaw') return rider(S, p, skill, A, left); if (S.kind === 'orders') return obey(S, p, skill, A, left); if (S.kind === 'scarf') return tangler(S, p, skill, A, left); if (S.kind === 'cake') return thief(S, p, skill, A); if (S.kind === 'stools') return sitter(S, p, skill, A, left); if (S.kind === 'pile') return climber(S, p, skill, A, left); if (S.kind === 'pie') return thrower(S, p, skill, A, left); if (S.kind === 'ball') return booter(S, p, skill, A, left); if (S.kind === 'hats') return hatter(S, p, skill, A, left);
     // the less skill, the more often they daydream: they wander about and only notice the camera when it is nearly too late, or not at all
     if (A.shot !== S.shot) { A.shot = S.shot; A.dream = S.rand() < 0.62 - 0.75 * skill ? S.rand() * 2.6 - 0.6 : 9; A.wx = (S.rand() * 2 - 1) * (S.half - 0.6); A.wz = 0.4 + S.rand() * (DEEP - 0.8); }
     if (left > A.dream) return Math.hypot(A.wx - p.x, A.wz - p.z) > 0.25 && S.tick % 90 < 55 ? go(p, A.wx, A.wz) : STAY;
@@ -1037,7 +1098,7 @@
   function unpack(s) {
     var a = String(s || '').split('|'); if (a.length !== 3) return null; var h = a[0].split(',').map(f36), l = a[1].split(';'); if (h.length !== 25 || !NAMES[h[0]] || !PHASES[h[3]] || h[8] < 2 || h[8] > 8 || l.length !== h[8]) return null;
     function lim(v, m) { return clamp(v, -m, m) / 100; } function box(i) { return { x: lim(h[i], 900), y: lim(h[i + 1], 900), w: clamp(h[i + 2] / 100, 0.5, 9), h: clamp(h[i + 3] / 100, 0.5, 9) }; }
-    var q, S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: Math.max(0, h[2]), ph: PHASES[h[3]], t: clamp(h[4] / 100, -1, 30), len: clamp(h[5] / 100, 0, 30), shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: BITS[NAMES[h[0]]] ? clamp(h[22], 0, Math.pow(8, h[8]) - 1) : h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: NAMES[h[0]] !== 'selfie' || h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8]), said: [], held: 0, props: [] };
+    var q, S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: Math.max(0, h[2]), ph: PHASES[h[3]], t: clamp(h[4] / 100, -1, 30), len: clamp(h[5] / 100, 0, 30), shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: BITS[NAMES[h[0]]] ? clamp(h[22], 0, Math.pow(8, h[8]) - 1) : h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: NAMES[h[0]] !== 'selfie' || h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8], NAMES[h[0]]), said: [], held: 0, props: [] };
     S.f = feel(S.tw, S.kind); S.rand = rng(S.seed + S.tick);
     l.forEach(function (q, i) { var v = (q + ',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0').split(',').map(f36), p = body(i, lim(v[0], 900), lim(v[2], 900)), b = v[13] | 0; p.y = clamp(v[1] / 100, 0, 9); p.vx = clamp(v[3] / 20, -20, 20); p.vy = clamp(v[4] / 20, -20, 20); p.vz = clamp(v[5] / 20, -20, 20); p.flat = clamp(v[6] / 100, 0, 9); p.down = clamp(v[7] / 100, 0, 9); p.side = v[8] < 0 ? -1 : 1; p.off = clamp(v[9] / 100, 0, 9); p.smile = clamp(v[10] / 50, 0, 1); p.held = clamp(v[11] / 20, 0, 99); p.ouch = clamp(v[12] / 50, 0, 9); p.air = !!(b & 1); p.used = !!(b & 2); p.mx = b & 4 ? 0 : 1; p.face = b & 8 ? 1 : -1; p.cd = clamp(v[14] / 50, 0, 9); p.safe = clamp(v[15] / 20, 0, 9); p.sum = v[16] | 0; p.calm = (v[17] | 0) / 20; S.ps.push(p); });
     if (a[2]) a[2].split(';').slice(0, 12).forEach(function (q) { var v = (q + ',0,0,0').split(',').map(f36); S.props.push({ x: lim(v[0], 900), z: lim(v[1], 900), k: clamp(v[2], 0, 13), down: v[2] > 11 ? clamp(v[3], 0, HATS.styles - 1) : v[2] === 6 ? lim(v[3], 100) : v[2] === 9 ? clamp(v[3], 0, S.n) : v[2] === 11 ? clamp(v[3], 0, 2) : clamp(v[3], -1, 1) }); });
@@ -1063,9 +1124,9 @@
   function sight(S, i) { if (behind(S, i) && S.eye && S.eye.k === S.shot && (S.ph === 'go' || S.ph === 'ready')) S.frame.x = S.eye.x; }
   // one person's own thumb, on their own phone, among the others as this phone draws them. Nobody else is changed: what happens to them is for the phone running the match to say
   function solo(S, i, input) {
-    var p = S.ps[i], k, q, b; S.ev.length = 0; if (behind(S, i)) { swing(S, p, input); return; } if (p.off) { p.off = Math.max(0.02, p.off - DT); return; } thumb(p, input); if (S.kind === 'pie') lob(S, p); move(S, p); // off the stage: only the runner says when you are back, and where
+    var p = S.ps[i], k, q, b; S.ev.length = 0; if (behind(S, i)) { swing(S, p, input); return; } if (p.off) { p.off = Math.max(0.02, p.off - DT); return; } thumb(p, input); if (S.kind === 'pie') lob(S, p); move(S, p); if (S.kind === 'mirror') pane(S, p); // off the stage: only the runner says when you are back, and where
     for (k = 0; k < S.n; k++) {
-      q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.duck || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
+      q = S.ps[k]; if (q === p || q.off) continue; if (S.kind === 'mirror' && twins(S, p, q)) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.duck || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
       if (p.air && !q.air && p.y > 0.45 && S.kind !== 'pile') { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;
       var nx = dx / d, nz = dz / d, w = mass(q) / (mass(p) + mass(q)), rv = p.vx * nx + p.vz * nz - q.vx * nx - q.vz * nz; p.x -= nx * (min - d) * w * 0.8; p.z -= nz * (min - d) * w * 0.8; if (rv <= 0) continue;
       if (p.air && !p.used && rv > 1.8) { p.used = true; p.vx *= 0.35; p.vz *= 0.35; } else { p.vx -= nx * rv * F.push * w * 1.2; p.vz -= nz * rv * F.push * w * 1.2; }
@@ -1085,6 +1146,6 @@
     }
   }
 
-  G.SQ = { HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { MIRROR: MIRROR, cast: cast, likeness: likeness, copied: copied, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);
