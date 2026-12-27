@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Game info in Spanish for nine more games": "Información en español de nueve juegos más",
+    "Phone page": "Página del celular",
+    "With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.": "Con el español activado, la información de Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot y Sumo Duel ya está en español de principio a fin.",
+    "The phone page describes nine more games in Spanish too.": "La página del celular también describe nueve juegos más en español.",
     "Slide Squad is easier to read at speed": "Slide Squad se lee mejor a toda velocidad",
     "Slide Squad": "Slide Squad",
     "All six places fit on a laptop screen, so there is no scrolling to pick one.": "Los seis lugares caben en la pantalla de un portátil, así que no hay que desplazarse para elegir uno.",

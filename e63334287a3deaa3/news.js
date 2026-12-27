@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.244.3', title: 'Game info in Spanish for nine more games', kind: 'fix',
+     tags: ['Back Room', 'Phone page', 'Español'], items: [
+      'With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.',
+      'The phone page describes nine more games in Spanish too.']},
     {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
      tags: ['Slide Squad'], items: [
       'All six places fit on a laptop screen, so there is no scrolling to pick one.',
