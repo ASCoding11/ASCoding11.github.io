@@ -466,21 +466,23 @@
     over: { back: -.80, head: -.70, turn: 0, look: 0, tip: 0, give: .22, hips: .04 }, burst: { back: .45, head: .75, turn: 0, look: 0, tip: 0, give: .05, hips: .22 }
   };
   C.HITS = HITS;
-  var HW = [12, 12, 13, 15, 15, 16, 10, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees and hips)
+  var HW = [12, 12, 13, 15, 15, 16, 10, 11, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees, and the hips to the side and forward)
   AP.flinch = function (fx, fz, k, how) {
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(8), v: new Float64Array(8), d: [0, 0] }), r = .88 + Math.random() * .24, f = lz / l, i, to;
-    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, h.hips]; b.d = [-lx, -lz];
-    for (i = 0; i < 8; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(9), v: new Float64Array(9) }), r = .88 + Math.random() * .24, f = lz / l, i, to;
+    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, -lx * h.hips, -lz * h.hips];   // (the hips' way is in the springs: a second blow from the other side turns it, never flips it)
+    for (i = 0; i < 9; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
   };
   AP._takeBlow = function (dt) {
-    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 8; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
+    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 9; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
     var x = h.x, sp = [['spine_01', .40], ['spine_02', .32], ['spine_03', .28]], hd = [['neck_01', .42], ['Head', .58]];
     for (i = 0; i < 3; i++) { j = b[sp[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[0] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[1] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[2] * sp[i][1])); }
     for (i = 0; i < 2; i++) { j = b[hd[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[3] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[4] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[5] * hd[i][1])); }
     // the arms are left behind by the chest
     ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
     // off the ground nothing holds the legs either: they swing on under him
-    if (this.loose || this.airborne) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(x[0] * (q ? 1.1 : .7), -.9, .9))); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(x[0]) * (q ? .7 : 1.2)))); });
+    // (a flier who is standing on the street has his feet on it: the swing goes as he comes down to it)
+    var R = this.root.position, lg = this.airborne ? 1 : this.loose ? (GB.W ? M.sat((R.y - GB.W.ground(R.x, R.z, R.y + .55, .05, _fg).y - .1) / .5) : 1) : 0;
+    if (lg > 0) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(x[0] * (q ? 1.1 : .7), -.9, .9) * lg)); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(x[0]) * (q ? .7 : 1.2)) * lg)); });
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -1090,7 +1092,7 @@
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     drop *= free;
     // a blow: the hips go with it and the knees give, over feet that stay
-    if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
+    if (this._hb) { var hb = this._hb; drop -= Math.max(-.06, hb.x[6]); hx += AXL.x * hb.x[7] + AXF.x * hb.x[8]; hz += AXL.z * hb.x[7] + AXF.z * hb.x[8]; }
     var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
     if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (sd && sd.w > .002) sd.hips(this._turn);

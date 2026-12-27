@@ -102,6 +102,10 @@ why) before changing it.
 - **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
   between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
   mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 40 cm to 3 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 44 cm. The Tally fly, so a blow swings their legs in
+  the air; the swing goes as they come down to the street, or both feet left the ground behind a standing man.
 - **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
