@@ -41,8 +41,9 @@ toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, th
 
 **The rock beside the mine** (`js/deep.js`): on a computer the mine is a narrow column, so the rest of the screen has layers
 of rock that get darker with depth, roots under the trees, the depth of each shaft and finds on a loose grid: fossils,
-geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes that
-duck for 3 seconds when clicked. `KINDS` lists what lies in each mine; the same mine always has the same finds
+geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes. Each
+one answers a click (`o.hit`, `o.tap`): the animals duck for 3 seconds, pools and lava splash, the rest shake for half a
+second (`SHAKE`) and throw a little dust (`DUST` has the colors). `KINDS` lists what lies in each mine; the same mine always has the same finds
 (`MLDeep.at`), nothing is saved and nothing pays. A new mine needs a line in `KINDS`. Finds that stand still are drawn once
 and copied, so all of it costs about half a millisecond a frame; on the low graphics setting and with reduced motion
 nothing moves. Keep them paler than the mine (`SINK`), and keep the mine's own column free.

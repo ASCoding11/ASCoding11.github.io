@@ -31,6 +31,23 @@ export default {
       t.same([r.head, r.me], ['You win', '1'], 'the results'); t.same(r.pay, [['1st place', '+Cr 3,000'], ['First win here', '+Cr 1,500'], ['Clean race: you touched nobody', '+Cr 450'], ['You have', 'Cr 8,950']], 'what it pays (you start with Cr 4,000)');
       await t.load(true); await t.needs(() => document.querySelector('#home'), 3000, 'no menu'); t.check(/1 of 17 won/.test(await t.text('#home .toc')), 'the menu does not count the event'); t.check(/Cr 8,950/.test(await t.text('#home .toc')), 'the money on the menu after opening the game again');
     },
+    'you are told who you pass and who passes you': async t => {
+      await quick(t); await lights(t);
+      // the only rival `d` m ahead of you (behind you when minus), both of you well into the race
+      const rival = d => t.eval(d => { const G = Game.g, c = G.me, q = G.r.cars.find(q => q !== c), P = Object.getPrototypeOf(c).place; G.r.time = Math.max(G.r.time, 50); P.call(c, G.t, 200, 0, 40); P.call(q, G.t, 200 + d, 0, 40); c.pv = q.pv = null; return q.name; }, d);
+      const said = () => t.eval(() => [...document.querySelectorAll('#msg div')].map(d => d.textContent).filter(s => /^Passed|got past$/.test(s))), who = await rival(90);
+      await t.needs(() => Game.g.ord && Game.g.ord[1] === Game.g.me, 5000, 'you were never second'); t.same(await said(), [], 'said before anybody passed');
+      await rival(-90); await t.needs(() => /Passed/.test(document.querySelector('#msg').textContent), 5000, 'nothing was said when you passed'); t.same(await said(), ['Passed ' + who], 'said when you passed'); t.check(await t.eval(() => document.querySelector('#posBox').classList.contains('up')), 'your place did not turn green');
+      await t.needs(() => !document.querySelector('#msg').children.length, 5000, 'the words stayed up');
+      await rival(90); await t.needs(() => /got past/.test(document.querySelector('#msg').textContent), 5000, 'nothing was said when you were passed'); t.same(await said(), [who + ' got past'], 'said when you were passed');
+      await t.needs(() => !document.querySelector('#msg').children.length, 5000, 'the words stayed up');
+      await rival(-90); await t.needs(() => Game.g.heldT > 0, 3000, 'getting past was not noticed'); await rival(90); await t.run(2000); t.same(await said(), [], 'said after a pass that lasted a moment');
+    },
+    'the chase camera sees the road close in front of every car': async t => {
+      // on a flat road at 100 and 300 km/h: how far ahead of the car the road comes back into sight over its roof (a car length is about 5 m)
+      const far = await t.eval(() => { const cam = Game.cam.clone(), out = []; for (const C of FP.CARS) { const v = new FPView.Car(C.id, {}), at = { x: 0, y: 0, z: 0, h: 0, rx: 0, len: v.len, hi: v.hi }, rig = new FPView.Rig(cam); for (const s of [28, 84]) { for (let i = 0; i < 200; i++) rig.follow(at, { vx: 0, vz: s, ax: 0, off: 0 }, 0, 1 / 60, false, true, false); const up = cam.position.y, back = -cam.position.z, d = up > v.hi ? back * up / (up - v.hi) - back : 999; if (d > 17) out.push(C.id + ' ' + d.toFixed(0) + ' m'); } } return out; });
+      t.same(far, [], 'cars that hide more than 17 m of road');
+    },
     'second over the line is no win': async t => { await quick(t); await lights(t); await last(t, 90, [20]); await gas(t, 3500); await results(t); const r = await res(t); t.same([r.head, r.me], ['2nd of 2', '2'], 'the results'); t.same(r.pay[0], ['2nd place', '+Cr 450'], 'the pay for three laps against one'); t.same(await t.eval(() => [Game.save.st.races, Game.save.st.wins]), [1, 0], 'races and wins'); },
     'a time trial lap counts only if you stay on the road': async t => {
       await quick(t, 'Time trial'); await lights(t); const lap = (ago, off) => lapOf(t, ago, off);
@@ -65,6 +82,15 @@ export default {
       await go(t, 'Licence tests'); await go(t, 'Stop in the box'); await go(t, 'Start', 60000); await lights(t); await t.eval(() => { const c = Game.g.me; c.place(Game.g.t, 60, 0, 6); c.fresh = 1; c.pv = null; }); await t.key('ArrowDown', 1500); await t.needs(() => document.querySelector('#res .gift'), 9000, 'the fifth test was passed and nothing is said about a licence');
       await t.load(true); t.same(await open(), [true, true, false], 'the same three with the licence, after opening the game again'); const gift = await t.eval(() => FP.LICS[0].gift); t.same(await t.eval(() => Object.keys(Game.save.own)), ['pim', gift], 'your cars with the licence');
     },
+    'the Career page says what to do next, opens it, and marks the events your car fits': async t => {
+      const page = async (what, set) => { await t.eval(f => { (0, eval)(f)(Game.save); Game.store(); }, String(set)); await t.load(true); await go(t, 'Career'); const p = await t.eval(() => { const n = document.querySelector('.next'); return n && { name: n.querySelector('h2').textContent, text: n.innerText, button: n.querySelector('.cta').textContent, maps: document.querySelectorAll('.evr svg').length, marks: [...document.querySelectorAll('.evr .fit')].map(x => x.textContent) }; }); if (p) t.check(!/undefined|NaN|\[object|\{/.test(p.text), `${what}: the panel reads "${p.text.replace(/\s+/g, ' ')}"`); return p; };
+      const click = async () => { await t.eval(() => document.querySelector('.next .cta').click()); return t.eval(() => document.querySelector('#menu').innerText); };
+      const fresh = await page('a new save', () => {}); t.same([fresh.name, fresh.button], ['Town Cup', 'Go to this event'], 'what comes next in a new save'); t.same(fresh.maps, await t.eval(() => FP.EVENTS.length), 'events with the shape of their circuit'); t.same(fresh.marks, Array(4).fill('Your car fits'), 'the marks on the four open events in the first car'); const ev = await click(); t.check(/^Town Cup/m.test(ev) && ev.includes('Enter'), 'the button for the Town Cup did not open the Town Cup');
+      const won = await page('one event won', S => { S.ev.town = { p: 1 }; }); t.same(won.name, 'Front Runners', 'what comes next after winning the Town Cup');
+      const mid = await page('a championship under way', S => { S.run = { ev: 'week', car: 'pim', r: 1, pts: [10, 8, 6, 5, 4, 3, 2, 1], seed: 1 }; }); t.same([mid.name, mid.button], ['Club Championship', 'Go to the next round'], 'what comes next in the middle of a championship'); t.check(mid.text.includes('Round 2 of 3 next'), `the round is missing: "${mid.text}"`);
+      const all = await page('the four open events won', S => { S.run = null; ['town', 'front', 'open', 'week'].forEach(e => { S.ev[e] = { p: 1 }; }); }); t.same([all.name, all.button], ['Club licence', 'Take the tests'], 'what comes next with every open event won'); t.check((await click()).includes('Stop in the box'), 'the button for the tests did not open the tests');
+      const both = await page('a tuned first car and every licence', S => { S.run = null; FP.TESTS.forEach(x => { S.lic[x.id] = 1; }); const p = S.own.pim, t = FP.cleanTune(); ['bal', 'gear', 'wing', 'bias'].forEach(k => delete t[k]); Object.keys(t).forEach(k => { t[k] = 99; }); p.tune = p.had = FP.cleanTune(t); }); t.same(both.marks, await t.eval(() => FP.EVENTS.map(e => !FP.mayEnter(e, 'pim') ? 'You need a car for this' : FP.rating('pim', Game.save.own.pim.tune) > e.cap ? 'Your car is too quick' : 'Your car fits')), 'the marks on all the events in one tuned car'); t.same(new Set(both.marks).size, 3, 'different marks on the page (all three should be there)');
+    },
     'a time trial pays for each medal once, and your best lap comes back as a ghost': async t => {
       await quick(t, 'Time trial'); await lights(t); const money = () => t.eval(() => Game.save.money), start = await money(), [bronze, silver, gold] = await t.eval(() => { const G = Game.g, c = G.me; return FP.medalTimes(c.id, c.s.t, G.cfg.track, G.r.grip); }), pay = await t.eval(() => FP.MEDPAY); t.check(!await t.eval(() => Game.g.ghost), 'there is a ghost before the first lap');
       await lapOf(t, bronze + 5); t.same(await money(), start, 'the money after a lap slower than bronze'); await lapOf(t, (bronze + silver) / 2 - 2); t.same(await money(), start + pay[1], 'the money after a bronze lap'); await lapOf(t, gold - 5); t.same(await money(), start + pay[3], 'the money after a gold lap'); const [best] = await lapOf(t, gold - 9); t.same(await money(), start + pay[3], 'the money after a second gold lap'); t.check(best < gold - 5, `the best lap is ${best}, gold is ${gold}`);
@@ -80,6 +106,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'the chase camera sits low again', file: 'js/view.js', find: '(kind ? 2.20 : 1.58) + view.hi', put: '(kind ? 2.20 : 1.30) + view.hi', test: 'the chase camera sees the road close in front of every car' },
+    { name: 'a pass is called at once', file: 'js/game.js', find: 'const PLACE = 0.8;', put: 'const PLACE = 0;', test: 'you are told who you pass and who passes you' },
+    { name: 'the wrong name is called', file: 'js/game.js', find: '.find((q) => G.ord.indexOf(q) > was)', put: '.find((q) => q === c) || c', test: 'you are told who you pass and who passes you' },
+    { name: 'nothing is said about places', file: 'js/game.js', find: 'if (race) { places(0.066);', put: 'if (race) {', test: 'you are told who you pass and who passes you' },
     { name: 'the first win pays no extra', file: 'js/career.js', find: '(first && place === 1 ? 1.5 : 1)', put: '1', test: 'winning the Town Cup pays the prize, half as much again the first time' },
     { name: 'events are not kept', file: 'js/career-ui.js', find: 'save.ev[id] = {', put: 'const lost = {', test: 'winning the Town Cup pays the prize, half as much again the first time' },
     { name: 'every race is a win', file: 'js/menus.js', find: 'if (p === 1) save.st.wins++;', put: 'save.st.wins++;', test: 'second over the line is no win' },
@@ -97,5 +127,8 @@ export default {
     { name: 'the ghost is not kept', file: 'js/game.js', find: 'localStorage.setItem(GK, JSON.stringify(ghosts));', put: '', test: 'a time trial pays for each medal once, and your best lap comes back as a ghost' },
     { name: 'the pause does not stop the race', file: 'js/game.js', find: 'if (!G.cfg.net) G.paused = true;', put: '' },
     { name: 'other people’s cars stand still', file: 'js/online.js', find: 'c.x = o.x; c.z = o.z;', put: '', test: 'online' },
+    { name: 'the panel forgets the championship you are in', file: 'js/career.js', find: "if (R) return { kind: 'run'", put: "if (0) return { kind: 'run'", test: 'the Career page says what to do next, opens it, and marks the events your car fits' },
+    { name: 'an event you won comes up again', file: 'js/career.js', find: 'e.lic <= L && !(save.ev[e.id] && save.ev[e.id].p === 1)', put: 'e.lic <= L', test: 'the Career page says what to do next, opens it, and marks the events your car fits' },
+    { name: 'every car fits every event', file: 'js/career.js', find: 'Object.keys(save.own).filter((id) => !fits(e, id, save.own[id].tune))', put: 'Object.keys(save.own)', test: 'the Career page says what to do next, opens it, and marks the events your car fits' },
   ],
 };

@@ -60,18 +60,20 @@
     }
 
     update(S, dt, mode, a) {
-      if (!this.W) return; this.time += dt; const U = SF.U; U.uT.value += dt; if (S.over) this.dead += dt; else this.dead = 0; const e = (a || 0) * SF.DT, t = this.t = S.t + (S.over ? this.dead : e), W = this.W;
+      if (!this.W) return; this.time += dt; const U = SF.U; U.uT.value += dt; if (S.over) { this.dead += dt; if (!this.met && this.dead > 1.6) this.onBody(1); if (this.sunk < 0 && this.dead > 1.8) this.onUnder(); } else { this.dead = 0; this.sunk = -1; this.met = false; } const e = (a || 0) * SF.DT, t = this.t = S.t + (S.over ? this.dead : e), W = this.W;
       const at = this.at = SF.where(S); if (!S.over && S.mode !== 'paddle') { at.p[2] -= (S.vx || 0) * e; if (S.mode === 'air') { at.p[1] += S.vy * e; at.p[0] -= W.dir * S.vs * e; } }
       const x = -at.p[2]; this.inn = (this.inn || 0) + ((S.over ? 0 : S.tube) - (this.inn || 0)) * ease(6, dt); U.uIn.value = this.inn;
-      this.camera(S, t, dt, mode, at); const B = this.ocean.u; B.uBoard.value.set(at.p[0], at.p[1], at.p[2], S.mode === 'air' || S.over ? 0 : 1); B.uBoardF.value.set(at.f[0], at.f[1], at.f[2]); B.uCut.value.set(at.p[0] + at.n[0] * 0.8, at.p[1] + at.n[1] * 0.8, at.p[2] + at.n[2] * 0.8, mode === 'title' || S.over ? 0 : 1);
+      this.camera(S, t, dt, mode, at); const B = this.ocean.u; this.hole = (this.hole || 1) + ((S.mode === 'air' ? 0.55 : 1) - (this.hole || 1)) * ease(5, dt); B.uBoard.value.set(at.p[0], at.p[1], at.p[2], S.mode === 'air' || S.over ? 0 : 1); B.uBoardF.value.set(at.f[0], at.f[1], at.f[2]); B.uCut.value.set(at.p[0] + at.n[0] * 0.8, at.p[1] + at.n[1] * 0.8, at.p[2] + at.n[2] * 0.8, mode === 'title' || S.over ? 0 : this.hole);
       if (this.surfer) this.surfer.update(S, dt, at, this); this.ocean.update(S, t, dt, this.cam, at, x); this.sky.position.copy(this.cam.position); if (SF.skyU) SF.skyU.uDrift.value += dt * 0.0011;
       if (this.land) this.land.update(x, W.c * t, dt, this.cam); if (this.shadow) this.shadow.update(at, this.R);
-      this.wet *= Math.exp(-(S.tube > 0.5 ? 0.9 : 1.5) * dt); this.blur = this.calm || mode === 'title' ? 0 : smooth(9.5, 15, S.v) * (S.over ? 0 : 1) + (S.boost > 0 ? 0.6 : 0); this.under = S.over ? 0.42 * smooth(0.25, 0.45, this.dead) * smooth(1.0, 0.6, this.dead) : 0;
+      this.wet *= Math.exp(-(S.tube > 0.5 ? 0.9 : 1.5) * dt); this.blur = this.calm || mode === 'title' ? 0 : smooth(9.5, 15, S.v) * (S.over ? 0 : 1) + (S.boost > 0 ? 0.6 : 0); this.under = S.over && this.sunk >= 0 ? 0.42 * smooth(0.05, 0.25, this.dead - this.sunk) * smooth(0.8, 0.4, this.dead - this.sunk) : 0;
     }
+    onBody(k) { this.met = true; if (this.heard) this.heard(k); } // the falling body meets the water: the splash starts here, not when the board lets go
+    onUnder() { if (this.sunk < 0) { this.sunk = this.dead; if (this.gone) this.gone(); } } // the waist is a hand deep: only now the wash over the picture, as you can skim down the face in plain sight first
     event(e, S) {
       if (!this.at) return; const o = this.ocean, at = SF.where(S); if (this.surfer && this.surfer.event) this.surfer.event(e, S);
       if (e.t === 'land') { o.burst('splash', S, at, 0.6 + e.into * 0.08); this.shake = Math.max(this.shake, 0.5 + e.into * 0.08); } else if (e.t === 'lip') { o.burst('lip', S, at, clamp(e.into / 7, 0.4, 1.3)); this.shake = Math.max(this.shake, 0.35); } else if (e.t === 'spit') { o.burst('spit', S, at); this.wet = 1; this.shake = 1; }
-      else if (e.t === 'in') this.wet = Math.max(this.wet, 0.55); else if (e.t === 'foam') { o.burst('splash', S, at, 0.35); this.shake = Math.max(this.shake, 0.6); } else if (e.t === 'air') o.burst('lip', S, at, 0.6); else if (e.t === 'fall') { o.burst('fall', S, at); this.shake = 1.6; this.wet = 1; if (this.surfer) this.surfer.fall(S); if (this.c && this.c.k > 0.25) { this.c = null; this.cut = 1.2; } } // a fall in the barrel cuts to the view from outside: there is no way out through the water
+      else if (e.t === 'in') this.wet = Math.max(this.wet, 0.55); else if (e.t === 'foam') { o.burst('splash', S, at, 0.35); this.shake = Math.max(this.shake, 0.6); } else if (e.t === 'air') o.burst('lip', S, at, 0.6); else if (e.t === 'fall') { /* no burst here: the board's own spray is still in the air, and the splash comes when the body lands */ this.shake = 1.6; this.wet = 1; if (this.surfer) this.surfer.fall(S); if (this.c && this.c.k > 0.25) { this.c = null; this.cut = 1.2; } } // a fall in the barrel cuts to the view from outside: there is no way out through the water
     }
     render() { if (!this.W) return; if (this.shadow) this.shadow.render(); if (this.post) this.post.render(this.scene, this.cam, this.blur, this.wet, this.under); else { this.R.setRenderTarget(null); this.R.render(this.scene, this.cam); } }
     dispose() { for (const k of ['ocean', 'land', 'surfer', 'shadow']) if (this[k] && this[k].dispose) this[k].dispose(); if (this.post) this.post.free(); this.R.dispose(); }

@@ -328,6 +328,13 @@ plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how 
 a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
 while a film runs, and back as it was for the mission (`strike` in `cine.js`).
 
+**The arm bands bend with the sleeve (27 December 2026).** A band used to be a stiff tube hung on the upper arm, so a bent
+elbow pushed the sleeve out through its lower edge and the band looked torn. `EN.armBands(s, h, name)` in `js/enemy.js` makes
+them for both games now (the squad's here, both sides' marks in Warzone): each point of the cloth follows the same bones as
+the sleeve under it. The band is 11 cm tall, and is drawn 3.5 cm nearer than it is, so a fold in the crook of the arm can't
+bite a piece out. The two bands are children of the soldier's `group`, not of the arm bones: to find one in a script, use the
+arm bone, and to size one, set `userData.grow` (wider, taller), never `scale`.
+
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
 start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,
@@ -876,8 +883,11 @@ the tone curve, with `lift`, how much more its dark part gets (`render.js`: all 
 before exposure, none of it above 0.09, which is about a moonlit wall): night is `exp` 1.15 with `lift` 1.3, so the
 darks get 1.5 and what the moon lights 1.15, and dawn is 1.3 all over. Both were a little too dark until December
 2026; night was then made 1.5 times brighter all over, which turned walls and soldiers facing the low moon a
-daylight grey, as if floodlit, so a few days later the lift took its place), how much rain falls and whether there
-is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+daylight grey, as if floodlit, so a few days later the lift took its place), `cool`, how blue the darkest parts of the
+picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
+under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
+everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
+pictures use 0.25), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
@@ -1388,6 +1398,17 @@ shared random stream on Low, which moved everything built after them, so on Low 
 heights differed slightly from Medium and High in all three missions. Each tree and hedge now takes High's count of
 numbers on every quality, and Low just builds fewer of the shapes (keep it that way: anything quality-dependent
 takes its numbers from a stream of its own, or takes the same count on every quality).
+
+**Bare winter trees (December 2026):** on a map with snow (`PR.winter`, only The Radio Mast) every tree that is not a
+spruce stands without leaves, 68 of them. `bareCrown()` (`props.js`) builds the crown: a leader and four or five
+crooked limbs that taper, smaller branches all round each limb, and on every end a card of fine twigs (`twigcard` in
+`tex.js`: a crooked stem, side twigs turn about, finer ones on those). The twig cards are lit as part of one round
+crown, so the side towards the moon looks frosted and the side against the sky is black. Until then a bare tree was a
+trunk with a few straight, thick arms that stopped short. The card's alpha test is lower than the leaves' (`cut: 0.16`
+in the material's line, 0.4 without it), because thin twigs fade out first when seen small. The normal passed to
+`b.add` is a list of three numbers; a `Vector3` there gives NaN colours, which draw black with a white glow. The
+trunk's collider, the shared-stream draws and the rule that nothing hangs below 2.5 x the tree's scale are the old
+tree's. At the mission's start High went from 1.28 to 1.34 million triangles and Low from 369,000 to 374,000.
 
 **Hedgerows and bushes (December 2026):** a hedgerow (`PR.hedge`) is a long leafy mass on a rounded earth bank, both
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
