@@ -712,7 +712,7 @@
     var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
-      m.t += dt * m.speed;
+      if (m.quick) { m.t = Math.min(m.to, m.t + dt * m.speed * m.quick); if (m.t >= m.to) m.quick = 0; } else m.t += dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }

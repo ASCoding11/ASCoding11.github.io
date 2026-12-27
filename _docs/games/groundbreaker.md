@@ -111,8 +111,14 @@ why) before changing it.
   straight from a function, so a new blow over an old one, or a new state over an old one, used to appear whole in one frame.
   `actor.cut(layer, seconds)` makes a layer ease to its new pose from the last one it showed: call it whenever a layer's pose
   changes at once. The furthest his hand or foot jumps between blows went from 1.47 m to .22 m, theirs from 2.04 m to .70 m. The blow
-  itself is left out of that measurement: a fist really does travel half a metre a frame. Still to do: a new ground move over a
-  haymaker, and an enemy sent flying out of a stagger, which can still move a hand or foot over half a metre in a frame.
+  itself is left out of that measurement: a fist really does travel half a metre a frame. Still to do: an enemy
+  sent flying out of a stagger, which can still move a hand or foot over half a metre in a frame.
+- **Blow after blow on the street** (December 2026; `punch`, `rush` and the rush's arrival in `js/hero.js`, `m.quick` in `js/chars.js`;
+  `tests/moves.js`): the furthest a hand or foot jumps in one frame went from .96 m to .43 m, the blows themselves included. Three causes:
+  reaching the enemy skipped the rest of the wind-up (now it is played through quickly, in .05 to .08 s, by `m.quick`, and the blow lands
+  that much after he arrives instead of .035 s); a punch thrown in the air still held the last ground punch in `S.mv` and wound it back
+  (`punch` now lets go of it); and the two big swings went out in .06 s (now .09 s). In the air chain the damage still comes as the swing
+  starts, so there the fist arrives .13 s after it, not .08 s.
 - **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
