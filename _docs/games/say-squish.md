@@ -18,8 +18,8 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`; Bad Photographer is 46 to 56). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so two
-shows never repeat a kind: they bring ten of the nineteen, at least eight of the fifteen in `FAR` among them (there is only room for eight), the third brings five more, and the fourth the last four. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, then one of the fifteen kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+shows never repeat a kind: they bring ten of the twenty, at least eight of the sixteen in `FAR` among them (there is only room for eight), the third brings five more, and the fourth the last five. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, then one of the sixteen kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -132,6 +132,20 @@ there were other rounds.
   with 0.2 s of extra delay the reflection still makes 57 to 64 (62 to 69% of that) and wins 35 to 39% of pairs. **Still weak**: the
   real one wins only 37% of pairs at 6 and 8, circling or hopping does no better than ordinary play, and the reflection's job is harder
   for a friend than for whoever runs the room. Not tried with people.
+- **Who Was It?** (`who`, preview only like the rest): one player, or the dog, has a tummy ache and lets out three little
+  green puffs a photo. Only the culprit's own screen says so. A puff comes up 0.6 to 2 s after it is let out (`late`, `later`)
+  and up to 1.65 away (`off`), so it is a clue and not a pointer. At the flash a big green cloud goes off round the culprit:
+  anybody within `cloud` (a dashed ring on the finished photo) is caught and scores little, anybody clear scores, and more for
+  being beside somebody who isn't the culprit (`company`), which is why nobody can just sit in a corner. The culprit scores for
+  each person caught, at a rate set by how many are playing (`head`), and should act normal and get close. It moves on every
+  photo (`culprit`, from the seed and the photo's number, weighted to even out turns); the dog is likelier with few players
+  (`dog`). The numbers are `WHO` in `core.js`. Measured with bots over 100 rounds a size with 0.2 s of delay, 2 to 8 players:
+  the culprit makes 64 to 103 a photo and somebody innocent 60 to 96, within about a tenth of each other; a careful watcher
+  names the culprit by the flash 92% of the time with two, 84% with three and 74 to 79% with four to eight. **Still weak**:
+  skill pays the innocent only a little at big tables, watching is easy with two or three, and it has not been tried with
+  people. Nothing on anybody
+  else's screen gives the culprit away before the flash, but the line under the culprit's own picture says it, so somebody who
+  can see that phone knows.
 - **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
   could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
@@ -178,6 +192,8 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Nor does Ah-Choo!: who has the sneeze, who was blown over and who stopped it are three bits a seat in `hold`. The slow walk and no hop
   while the nose is going are inside `move`, so a friend's phone gets them right by itself, and `itch` in `game.js` sees the sneeze there.
   Nor does Bad Mirror: who copies whom comes from the seed and the photo's number, and how good a copy is from where the two stand.
+  Nor does Who Was It?: the culprit and the dog's walk come from the seed and the photo's number. The puffs are props (`k` 14,
+  `down` which one of the three), and the dog is one in the finished photo (`k` 15, `down` the way it faces).
   Nor does See-Saw: the plank's tilt and the cat go as the two props. **A new kind of prop has to be let through in both readers**, `unpack` in
   `core.js` and `unpackPic` in `show.js`: they cap `k`, and the plank and the cat first came out as two ducks on friends' screens. `rules.js text` catches that.
   Nor does Bad Photographer: `to` is where the picture will be in 0.4 s (`CAM.see`), so its speed is sent too. A friend who has the camera steers it on their own screen at once (`SQ.sight` in `game.js`), and the host hears of it with their stick and
@@ -185,7 +201,7 @@ In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In
   Beach Ball's `down` is only sent as falling or landed on purpose; `bounce` in `draw.js` runs the fall on its own clock.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are 30 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are 31 jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Secret dares
@@ -201,7 +217,7 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
   same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
   so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
-- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush, Panorama, Bad Photographer, Too Many Hats and Bad Mirror each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan, Ah-Choo!, See-Saw, Wedding Crush, Panorama, Bad Photographer, Too Many Hats, Bad Mirror and Who Was It? each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
 - `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`. Every round has its own place, in `SETS`: a painting carried on across the whole wall by `spread()` (`sky` its colours, `how` it repeats, `hi` the band along the top), or one of the four plain walls in `walls()` (`wall`, `top`, and `bare` for no lamps). `roomFor()` paints a room once, as wide as the screen needs, and keeps the last four; `around()` gives the colours above and below it.
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
@@ -260,9 +276,9 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
-  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's, the hats' and the mirror's rules one by one. `fair` has
+  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's, the hats', the mirror's and Who Was It?'s rules one by one. `fair` has
   Bad Photographer's: turns, pay, who can steer and snap, the length of a round, both jobs at 2 to 8 players, and that skill pays in each.
-  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
+  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck, and 40 of Who Was It?).
   `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard, the camera in your hands and in somebody else's) and `tests/online.js play|kinds|hand|camera|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
