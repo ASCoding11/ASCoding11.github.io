@@ -1,0 +1,28 @@
+{
+  "kind": "feature",
+  "title": "Slide Squad: race for a cup",
+  "cover": "Race for a cup",
+  "tags": [
+    "Slide Squad",
+    "Racing"
+  ],
+  "games": [
+    "Slide Squad"
+  ],
+  "items": [
+    "Three cups to win: Street, Mountain and Squad, with three or six races each.",
+    "The same five rivals come back in every race, and every finish is worth points.",
+    "Standings after each race show who you have to beat next.",
+    "The top three win extra credits, and Pro and Ace pay more."
+  ],
+  "es": {
+    "Slide Squad: race for a cup": "Slide Squad: compite por una copa",
+    "Race for a cup": "Compite por una copa",
+    "Slide Squad": "Slide Squad",
+    "Racing": "Carreras",
+    "Three cups to win: Street, Mountain and Squad, with three or six races each.": "Tres copas por ganar: Urbana, de Montaña y Squad, con tres o seis carreras cada una.",
+    "The same five rivals come back in every race, and every finish is worth points.": "Los mismos cinco rivales vuelven en cada carrera, y cada llegada a meta vale puntos.",
+    "Standings after each race show who you have to beat next.": "La clasificación después de cada carrera muestra a quién tienes que ganar.",
+    "The top three win extra credits, and Pro and Ace pay more.": "Los tres primeros ganan créditos extra, y Profesional y As pagan más."
+  }
+}
