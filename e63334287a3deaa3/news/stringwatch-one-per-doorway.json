@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch: a bang means it's clear",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there."
+  ],
+  "es": {
+    "Stringwatch: a bang means it's clear": "Stringwatch: un golpe significa que ya no hay nadie",
+    "Stringwatch": "Stringwatch",
+    "From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there.": "Desde la Noche 3, el Apuntador ya no comparte puerta con Vell ni con Pirouette: cuando uno golpea la persiana y se va, no queda nadie más ahí."
+  }
+}

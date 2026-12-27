@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X, Longspur (done, #2037; see below), Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
+6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch (done, #2039; see below), Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -190,6 +190,25 @@ along it. In 120 scripted fights a player type, Kell's riders stood still 56 to 
 and fights not over after 4 minutes went from 27 to 11 of 240. Damage and losses stayed about the same. Left alone: gunmen
 on foot who lose sight of you (all 157 found the player again within a minute) and wolves catching on buildings. A rider who loses
 sight of you for too long still stops and waits until they see you again. An admin-only preview, so nothing for players yet.
+
+**Agent 00X** (December 2026, not changed): guards never shoot when they lean out of cover. `g.outT` is both the lean-out timer and,
+since the car chases came in, the timer for climbing out of a car (`js/guards.js`, the "still climbing out of a car" line), so a man
+leaning out is frozen: 1,449 lean-outs in 40 scripted runs, no shots. Giving cars their own timer mends it, but the missions seem to
+have been tuned with it there: damage a minute in Hold the Square went 16 to 43 on Easy, 45 to 78 on Normal and 71 to 115 on
+Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. Mending it
+means a harder game or retuning Normal and Hard, which is for an owner to choose.
+
+**Wet Paint** (December 2026, not changed): each guard picks which doubles and corners to check without looking at the other guards'
+lists (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight head for the same spot in 451 of 1,843 searches.
+Having each prefer places nobody else has listed cut that to 189 in 360 scripted rounds a side, but the game got harder for players
+who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at 157. An owner
+chooses whether to build it. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
+
+**Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
+player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
+cell, false bangs fell over 99%; an ordinary stand-in wins 8 to 9 points more of Nights 4 to 6 and a careful one about 3 points
+less of the Encore. Left alone: keeping everything shut and holding the crank wins every night (300 of 300), because any cure makes
+the game harder.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
