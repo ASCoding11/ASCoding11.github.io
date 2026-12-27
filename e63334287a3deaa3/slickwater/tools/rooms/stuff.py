@@ -24,7 +24,8 @@ from drawn import worn   # rubbed and dirty: drawn.py, which repaint.py shares
 def sign(w, h, bg, lines, border=None, seed=None):   # lines: [(text, font, colour, middle y 0..1, height 0..1)]
     im, d = pic(w, h, bg)
     if border: d.rounded_rectangle([h * .04, h * .04, w - h * .04, h - h * .04], h * .07, outline=border, width=max(2, int(h * .025)))
-    for t, f, c, y, k in lines: text(d, (w / 2, h * y), t, fit(d, t, f, w * .9, h * k), c)
+    tw = min(w * .9, w - h * .17) if border else w * .9   # (inside the border: its place goes by the height, so on a tall sign it stands further in than a tenth of the width)
+    for t, f, c, y, k in lines: text(d, (w / 2, h * y), t, fit(d, t, f, tw, h * k), c)
     return worn(im, seed, .16) if seed else im
 def blob(w, h, seed, dark=.6, n=60, soft=5, col=(40, 34, 28)):   # a spill, for a mul decal: white where there is nothing
     r = np.random.default_rng(seed); m = Image.new('L', (w, h), 0); d = ImageDraw.Draw(m)

@@ -19,8 +19,9 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Rooms, looked at one by one (27 December).** Museum and cathedral did not build on High (a picture named 2048 was 1024). The light baked into every room had blotches on narrow faces and wide panels: `tools/rooms/even.py` took them
   out of all 53 packs, once; **never run it on a packed room again** (a room baked anew has it done by `bake.py`). Chrome, brass, paint and the shiny floors showed a mosaic, which was the relief pictures' own packing: they are kept
   without loss now (`relief` in `surfs.py`, `smooth.py`). The veil on a shop's front window goes while you are inside (`uVeil` in `js/rooms.js`). Still plain: the bare floors and walls of the precinct, the records office and the
-  tower's lobby, the walls of the apartment on the park, the bookshop's right front wall, the laundry's right wall, the oculus' floor. Changing those means building the room again
-  (see the next line).
+  tower's lobby, the walls of the apartment on the park, the bookshop's right front wall, the laundry's right wall. Changing those means building the room again (see the next line).
+- **The Oculus' floor** is slabs of pale marble now, not a white speckle. **Signs whose words ran over their border** (about a dozen, in eight rooms) are drawn again: `sign()` in `stuff.py` keeps words inside the border, and
+  `tools/rooms/repaint.py` swaps a sign in a packed room without lighting it again.
 - **Baking a room in a cloud session works.** `python3 -m venv` somewhere outside the repo, then pip: numpy scipy shapely mapbox_earcut trimesh embreex meshoptimizer pillow fonttools brotli. The fonts for signs come from npm
   (`@fontsource/<name>`, turned into `.ttf` with fonttools; `tools/rooms/README.md` lists them) and go into `$ROOMS/fonts`. Then `ROOMS=<work folder> python bake.py <room> --quick`, about two minutes; without `--quick` for the
   one you keep. Rooms that use scanned props also need those props' `.npz`, which are not in the repo: only rooms without them (arch, bakery, buttons, church, clock, grocer, library, oculus, pharmacy, slice, subway, tavern, vinyl)
