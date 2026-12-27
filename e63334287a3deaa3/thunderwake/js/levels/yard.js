@@ -4,7 +4,7 @@
   var T = THREE, M = TW.M, G = TW.G, K = TW.Kit; TW.Levels = TW.Levels || {};
   TW.Levels.yard = function () {
     var L = { id: 'yard', people: ['draug', 'draugb', 'jotun', 'jotunb'], atmos: 'yard', water: { level: 0, swell: .8, chop: .8 }, storm: true, bounds: { x0: -58, x1: 58, z0: -58, z1: 58 }, assets: function (p) { return K.load('yard', p).then(function (l) { L.lv = l; }); } };
-    L.build = function () { K.use(L, L.lv); TW.W.buildNav(1); };
+    L.build = function () { K.use(L, L.lv); K.yardNav(L.root); };
     var LESSONS = [
       ['{aim} throws. Look round while it flies. {aim} calls it back', [['draug', 6, -10], ['draug', -6, -11], ['draugb', 0, -15]]],
       ['Keep the strike held: an upswing that throws them into the air', [['jotun', 4, -13], ['draug', -7, -9], ['draug', 0, -12]]],
