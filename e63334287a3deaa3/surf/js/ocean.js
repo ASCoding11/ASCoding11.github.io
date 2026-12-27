@@ -159,17 +159,18 @@
             vD.y *= (d.z > 0.5 ? smoothstep(2.0, 8.0, z) * (1.0 - 0.85 * uIn) : smoothstep(0.5, 1.8, z)) * min(1.0, s * 0.4) * smoothstep(520.0, 160.0, s); gl_PointSize = d.y < 0.004 ? 0.0 : clamp(s, 1.0, 512.0); vS.w = clamp(s / vN.y * 0.5 - 0.35, 0.0, 1.0); }`,
         fragmentShader: SF.GLSL + `uniform sampler2D uFoamT, uNoise; uniform float uPlank; varying vec4 vD, vS; varying vec2 vN; varying vec3 vW; // size, how solid, mist or drops, which look
           vec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }
-          float bits(vec2 p, float full) { vec2 i = floor(p); vec3 h = h3(i); float r = 0.16 + 0.30 * h.z * h.z; vec2 f = p - i - 0.5 - (h.xy - 0.5) * (1.0 - 2.0 * r); return smoothstep(r, r * 0.35, length(f)) * step(fract(h.z * 17.3 + h.x), full); }
+          float bits(vec2 p, float full) { vec2 i = floor(p); vec3 h = h3(i); float r = 0.16 + 0.30 * h.z * h.z; vec2 f = p - i - 0.5 - (h.xy - 0.5) * (1.0 - 2.0 * r); return smoothstep(r, r * 0.35, length(f)) * clamp((full - fract(h.z * 17.3 + h.x)) * 9.0, 0.0, 1.0) * (0.35 + 0.65 * fract(h.y * 9.1 + h.z)); }
           void main() { vec2 c = gl_PointCoord - 0.5; float r = length(c) * 2.0; if (r > 1.0) discard; vec2 o = vec2(vD.w, vD.w * 7.31); float a;
-            if (vD.z > 0.5) { vec4 t = texture2D(uFoamT, c * 0.17 + o); a = (1.0 - r * r) * smoothstep(0.24, 0.92, t.b * 0.75 + t.a * 0.40 + 0.10 - r * 0.45); }
+            if (vD.z > 0.5) { vec4 t = texture2D(uFoamT, c * 0.17 + o); a = (1.0 - r * r) * smoothstep(0.24, 0.92, t.b * 0.75 + t.a * 0.40 + 0.10 - r * 0.45) * vD.y; }
             else { vec2 d = vec2(dot(c, vS.xy), dot(c, vec2(-vS.y, vS.x))); float e = length(vec2(d.x, d.y / vS.z)) * 2.0; if (e > 1.0) discard; vec2 k = d * vN + o * 91.0;
-              float tear = texture2D(uNoise, vec2(d.x * 0.10, d.y * 0.34) * (0.6 + vD.x) + o).g, full = clamp((1.0 - e) * 1.5, 0.0, 1.0) * smoothstep(0.30, 0.62, tear + 0.10 * (1.0 - e));
-              float dots = bits(k, full * 0.9);
+              vec4 n = texture2D(uNoise, vec2(d.x * 0.10, d.y * 0.34) * (0.6 + vD.x) + o); float full = clamp((1.0 - e) * 4.0, 0.0, 1.0) * smoothstep(0.02, 0.62, 1.0 - e + (n.b - 0.5) * 1.5) * smoothstep(0.30, 0.62, n.g + 0.20 * (1.0 - e)); /* a ragged edge, never a circle */
+              float live = full * smoothstep(0.0, 1.0, vD.y); /* as it thins, drops go one by one */
+              float dots = bits(k, live * 0.9);
               #ifndef LOW
-              dots = max(dots, bits(k * 1.83 + 17.0, full * 0.75) * 0.8);
+              dots = max(dots, bits(k * 1.83 + 17.0, live * 0.75) * 0.8);
               #endif
-              a = mix(full * 0.34, dots * 0.92, vS.w) + full * full * 0.13; }
-            a *= vD.y; if (a < 0.004) discard; vec3 V = normalize(vW - cameraPosition); float s = max(dot(V, uSun), 0.0); vec3 col = uShade * (0.66 - c.y * 0.26) + uSunC * (0.15 - c.y * 0.14 + 0.40 * s * s + mix(0.9, 0.35, vD.z) * pow(s, 14.0) * (1.0 - a * 0.5)); col *= mix(1.0, 0.55, uIn * 0.7); col += vec3(0.01, 0.14, 0.3) * uPlank; gl_FragColor = vec4(finish(haze(col, vW, 0.0)) * a, a); }` });
+              float veil = full * (1.0 - e) * vD.y; /* the wet haze between drops: thickest in the middle, gone well before the edge */ a = mix(veil * 0.55, dots * min(1.0, 0.25 + 0.85 * vD.y), vS.w) + veil * vD.y * 0.20; }
+            if (a < 0.004) discard; vec3 V = normalize(vW - cameraPosition); float s = max(dot(V, uSun), 0.0); vec3 col = uShade * (0.66 - c.y * 0.26) + uSunC * (0.15 - c.y * 0.14 + 0.40 * s * s + mix(0.9, 0.35, vD.z) * pow(s, 14.0) * (1.0 - a * 0.5)); col *= mix(1.0, 0.55, uIn * 0.7); col += vec3(0.01, 0.14, 0.3) * uPlank; gl_FragColor = vec4(finish(haze(col, vW, 0.0)) * a, a); }` });
       this.o = new T.Points(g, this.m); this.o.frustumCulled = false; this.o.renderOrder = 30; scene.add(this.o); this.scene = scene; this.clear();
     }
     clear() { this.k.fill(0); this.d.fill(0); this.ad.needsUpdate = true; this.acc = {}; }
@@ -189,7 +190,7 @@
         this.board(S, W, t, dt, at);
       }
       // move them all
-      const p = this.p, v = this.v, k = this.k, d = this.d, al = this.al, wx = this.D * (W.c * 0.35 + 3.5 * wind); if (al) for (let i = 0; i < this.n; i++) { const h = i * 4; if (k[h] <= 0) continue; const o = i * 3; k[h] -= dt; if (k[h] <= 0) { d[h + 1] = 0; continue; } const f = Math.exp(-k[h + 3] * dt); v[o] = wx + (v[o] - wx) * (1 - (1 - f) * (d[h + 2] > 0.5 ? 1 : 0.6)); v[o + 1] = v[o + 1] * f - 9.8 * k[h + 2] * dt; v[o + 2] *= f; p[o] += v[o] * dt; p[o + 1] += v[o + 1] * dt; p[o + 2] += v[o + 2] * dt; const a = k[h] / k[h + 1]; d[h + 1] = al[i] * Math.min(1, a * 2.2) * Math.min(1, (1 - a) * 9 + 0.25); if (d[h + 2] > 0.5) d[h] += dt * 1.1; if (p[o + 1] < -0.3) { k[h] = 0; d[h + 1] = 0; } }
+      const p = this.p, v = this.v, k = this.k, d = this.d, al = this.al, wx = this.D * (W.c * 0.35 + 3.5 * wind); if (al) for (let i = 0; i < this.n; i++) { const h = i * 4; if (k[h] <= 0) continue; const o = i * 3; k[h] -= dt; if (k[h] <= 0) { d[h + 1] = 0; continue; } const f = Math.exp(-k[h + 3] * dt); v[o] = wx + (v[o] - wx) * (1 - (1 - f) * (d[h + 2] > 0.5 ? 1 : 0.6)); v[o + 1] = v[o + 1] * f - 9.8 * k[h + 2] * dt; v[o + 2] *= f; p[o] += v[o] * dt; p[o + 1] += v[o + 1] * dt; p[o + 2] += v[o + 2] * dt; const a = k[h] / k[h + 1]; d[h + 1] = al[i] * Math.min(1, a * 2.2) * Math.min(1, (1 - a) * 9 + 0.25); d[h] += dt * (d[h + 2] > 0.5 ? 1.1 : 0.55); if (p[o + 1] < -0.3) { k[h] = 0; d[h + 1] = 0; } }
       this.ap.needsUpdate = this.ad.needsUpdate = this.ae.needsUpdate = true;
     }
     // what the board throws: a fan off the edge that bites, and the thin line off the tail
