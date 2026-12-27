@@ -351,7 +351,7 @@ function begin(cv, opt = {}) {
     if (!R.P.boxes.length) toast('No writing found. Try a clearer photo, or change Ink pickup.');
   }, 30);
 }
-const doubt = b => !b.ch || b.e > (R.own ? .5 : SURE) || [...b.ch].length > 1, SURE = 1.6; // e is 0 when certain; over SURE (stricter while nobody has checked the words) a letter is shown in red and not saved
+const doubt = b => !b.ch || b.e > (R.own ? 1 : SURE) || [...b.ch].length > 1, SURE = 1.6; // e is 0 when certain; over SURE (stricter while nobody has checked the words) a letter is shown in red and not saved
 const fits = () => { const B = R.P.boxes.filter(b => b.n > R.P.U * R.P.U * .03), n = B.filter(b => !doubt(b)).length; return !B.length || n > B.length * .6; };
 function view() {
   const c = $('photo'), { cv, P, sel } = R; c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(cv, 0, 0);
