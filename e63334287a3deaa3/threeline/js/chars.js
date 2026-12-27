@@ -305,14 +305,23 @@
   // The clips (and weights) that make a speed in one direction. A person walks faster and faster and then breaks into a
   // run; nobody moves half a walk and half a run. So a gait is kept to 1.3 times its own speed, the next one takes over
   // by 0.8 of its own, and the two are mixed only in between.
-  function speedBlend(names, s, out) {
+  // how far up its list of clips (0 the slowest, 1 the next) a gait stands at this speed
+  function gaitAt(names, s) {
     for (var i = names.length - 1; i > 0; i--) {
       var a = A.clips[names[i - 1]], b = A.clips[names[i]], lo = a.speed * 1.3, hi = b.speed * 0.8;
       if (hi < lo + 0.25) { var mid = (lo + hi) / 2; lo = mid - 0.12; hi = mid + 0.12; }
-      if (s >= hi) { out.push(b, 1); return; }
-      if (s > lo) { var u = M.smooth((s - lo) / (hi - lo)); out.push(a, 1 - u, b, u); return; }
+      if (s >= hi) return i;
+      if (s > lo) return i - 1 + M.smooth((s - lo) / (hi - lo));
     }
-    out.push(A.clips[names[0]], 1);
+    return 0;
+  }
+  // the two clips there. The band of speed between a walk and a run is narrow, and anyone braking crosses it in one
+  // frame: so the change takes a little time as well (at most MIX of a change a second), or the arms jump from one to the other
+  var MIX = 7;
+  function speedBlend(names, s, out, was, k, dt) {
+    var at = gaitAt(names, s); if (dt && was[k] >= 0) at = M.approach(was[k], at, MIX, dt); was[k] = at;
+    var i = Math.min(names.length - 1, Math.floor(at)), u = at - i;
+    out.push(A.clips[names[i]], 1 - u); if (u > 0) out.push(A.clips[names[i + 1]], u);
   }
   // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
@@ -839,12 +848,13 @@
     // (stepping sideways, the walk and the run hold the hips a good way apart: somebody who stops in three frames went from one to the other in one of them, and the whole trunk with it)
     var gs = this._gs == null || snap ? s : s < 0.05 && this._mW > 0.02 ? this._gs : M.approach(this._gs, s, this._sw > 0.5 ? M.lerp(3.5, 70, M.sat(Math.max(s, this._gs) - 1.3)) : 70, dt); this._gs = gs;
     var gl = this._gl; gl.length = 0;
+    var at = this._mix || (this._mix = []), still = snap || this._mW < 0.02;   // standing: nothing to change from
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], gs / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], gs / sc, _gl2, at, g * 4 + i, still ? 0 : dt);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
