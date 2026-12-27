@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch, Long
+6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch (done, #NUM; see below), Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -203,6 +203,12 @@ lists (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight
 Having each prefer places nobody else has listed cut that to 189 in 360 scripted rounds a side, but the game got harder for players
 who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at 157. An owner
 chooses whether to build it. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
+
+**Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
+player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
+cell, false bangs fell over 99%; an ordinary stand-in wins 8 to 9 points more of Nights 4 to 6 and a careful one about 3 points
+less of the Encore. Left alone: keeping everything shut and holding the crank wins every night (300 of 300), because any cure makes
+the game harder.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
