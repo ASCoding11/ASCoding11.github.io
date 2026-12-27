@@ -41,7 +41,18 @@ flips. Keys are rebindable (keybinds.js, id `surf`).
 - **Looks** (`js/look.js` light, sky and textures; `js/ocean.js` water, spray and wake; `js/land.js` the shore; `js/surfer.js`;
   `js/view.js` scene and camera). The style brief is the comment at the top of `index.html`; each place's light is `LIGHT` in
   `look.js`. Low, Medium and High; High adds bloom, blur at speed and water on the lens. Where the falling lip comes between the camera and
-  the surfer it is cut away (`uCut`), so it doesn't hide the surfer. The camera never turns faster than 2.6 radians a second.
+  the surfer it is torn open with a ragged edge (`uCut`), smaller in the air, so it doesn't hide the surfer. The camera never turns faster than
+  2.6 radians a second.
+- **White water.** The falling lip is streaks of tinted water between white foam with a frayed edge (the `torn` part of the water shader). The broken part
+  boils with puffs (`BOIL`), and the lower face has ripples and thin veins of foam. Spray patches have ragged edges, spread out and thin drop by drop.
+- **Falls.** The body tumbles with loose limbs and the board kicks on its leash. The order matters: no burst when the board lets go (it looked like a puff
+  from nowhere), the splash and the heavy sound on the first touch of water (`onBody`), and the underwater wash and muffled sound (`onUnder`) only once
+  the waist has stayed 0.25 m under for 0.14 s. A bad landing dips the body for a moment and throws it out again, and starting the wash there turned the
+  picture green with the surfer in plain sight. If a touch is never found the splash comes at 1.6 s and the wash at 1.8 s. Three bursts at most in a fall.
+  Slow motion is 0.45 (0.75 with calm motion on) and the end screen comes at 2.6 s, so all of it has to fit before then.
+- **Speed.** The water shader reads the foam pictures only where there can be foam. Low also leaves out the fine puffs, the second ripple read and the
+  faint spray, and draws spray 20% smaller. The barrel is the slowest place to draw: on Low, without a graphics card, it takes about 15 to 30% longer than
+  it did before the lip was torn, so measure there first. Run a drawing-time check alone, or the numbers mean nothing.
 - **Leaves.** Bushes, coast trees and palms are flat cards cut out by one picture that `leafSheet()` in `land.js` draws in code: a spray of small
   leaves, a fan leaf and one side of a palm frond (red is leaf or gap, green is lightness; colour comes from the card). `Pile.leafy()` turns the
   picture on and `lf(u, v)` places it; a part left at 9 stays solid. `propMat({cut})` cuts it out, and lets more of the leaf through far away so
