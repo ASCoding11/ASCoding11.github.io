@@ -1496,6 +1496,10 @@ over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
 
+**The place and date on a computer (27 December 2026; test: `tests/lines.js`).** The line at the start of a mission (`#intro`; in Warzone it says the rules) was printed over the
+round map in a big window and through the first hint in a small one. It now stands just above the map, at the left, as big as the rest of the HUD (`--ui`), and on every window size it is
+clear of the map, the hint and the radio line. Its place is worked out from the map's own size (`--gb`, `--rs`), so a bigger map moves it too. Touch screens are as they were.
+
 **Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
 used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while
 the two share a place: words first, then goal markers (the compass still has them), then names, the nearer man's first. The one that moves instead is a Warzone letter over
