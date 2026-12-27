@@ -88,7 +88,9 @@ record stays on the page and is not saved. Test: `ironveil/tests/versus-even.js`
 **Telling the sides apart (December 2026):** besides the name tags, `mark()` in `js/mp.js` puts lit bands on every
 other player's soldier, by which side he is on for the one looking: orange on both arms and in a stripe over the
 helmet from front to back for the other side, pale blue on the arms and round the helmet for your own (so it does
-not rest on colour alone). They go out when he falls. They grow with distance past 20 m (`markSize()`), so they
+not rest on colour alone). They go out when he falls. The arm bands
+are cut to the sleeve and bend with it (`EN.armBands` in `js/enemy.js`, shared with the campaign's squad). They are
+narrow close to, half as tall again by 14 m, and grow with distance past 20 m (`markSize()`), so they
 still show at 40 m on low quality in the rain. In Warzone the other side also always wears the flared helmet and
 your own the round one (the kits in `gear.js` are changed on this page only). A Locker outfit can't cover the bands,
 and there is no switch for them. On the night map both sides also catch 14 times the campaign's light on figures

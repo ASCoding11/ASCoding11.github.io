@@ -83,13 +83,14 @@
   const MARK = { foe: [1.0, 0.17, 0.03], own: [0.16, 0.5, 1.0], k: 0.9 }, markGeo = {}, markMat = {};
   function mark(s, foe) {
     const M = markMat[foe] || (markMat[foe] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(foe ? MARK.foe : MARK.own)).multiplyScalar(MARK.k) }));
-    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); markGeo.crest = new THREE.CylinderGeometry(1, 1, 0.05, 10, 1, true, 0.7, 1.74).rotateZ(Math.PI / 2).scale(1, 0.2, 0.19); }
-    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = [];
-    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (foe) put('head', markGeo.crest, 0.1, -0.038, 1); else put('head', markGeo.head, 0.2, 0, 1.16);
+    if (!markGeo.head) { markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); markGeo.crest = new THREE.CylinderGeometry(1, 1, 0.05, 10, 1, true, 0.7, 1.74).rotateZ(Math.PI / 2).scale(1, 0.2, 0.19); }
+    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = MO.enemies.armBands(s, 0.11, 'mark'); for (const m of s.marks) m.material.color.copy(M.color);      // (the arm bands are measured and cut in enemy.js)
+    if (foe) put('head', markGeo.crest, 0.1, -0.038, 1); else put('head', markGeo.head, 0.2, 0, 1.16);
   }
   /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels
-     (the stripe grows wider, not taller: it lies on the helmet) */
-  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) if (m.geometry === markGeo.crest) m.scale.set(1 + (k - 1) * 1.5, 1, 1); else m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
+     (the stripe grows wider, not taller: it lies on the helmet). The arm bands are narrow close to, where a wide one looks like a
+     plate, and half as tall again by 14 m. */
+  function markSize(s) { const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = clamp(d / 20, 1, 1.9); for (const m of s.marks) if (m.geometry === markGeo.crest) m.scale.set(1 + (k - 1) * 1.5, 1, 1); else if (m.userData.grow) m.userData.grow.set(1 + (k - 1) * 0.6, k * clamp(1 + (d - 3) * 0.05, 1, 1.55)); else m.scale.set(1 + (k - 1) * 0.6, k, m.userData.z * (1 + (k - 1) * 0.6)); }
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 

@@ -328,6 +328,13 @@ plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how 
 a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
 while a film runs, and back as it was for the mission (`strike` in `cine.js`).
 
+**The arm bands bend with the sleeve (27 December 2026).** A band used to be a stiff tube hung on the upper arm, so a bent
+elbow pushed the sleeve out through its lower edge and the band looked torn. `EN.armBands(s, h, name)` in `js/enemy.js` makes
+them for both games now (the squad's here, both sides' marks in Warzone): each point of the cloth follows the same bones as
+the sleeve under it. The band is 11 cm tall, and is drawn 3.5 cm nearer than it is, so a fold in the crook of the arm can't
+bite a piece out. The two bands are children of the soldier's `group`, not of the arm bones: to find one in a script, use the
+arm bone, and to size one, set `userData.grow` (wider, taller), never `scale`.
+
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
 start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,
