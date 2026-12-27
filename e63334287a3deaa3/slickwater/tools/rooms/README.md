@@ -18,10 +18,14 @@ Every room of Grand Burglary is written as a Python script, lit here, once, by f
 | `stuff.py` | what many rooms have: doors, light fittings, benches, racks, books, pipes, dirt, signs |
 | `rooms/<id>.py` | one room: `make()` returns a `Room` |
 | `bake.py` | light and packing; the format is in its docstring |
+| `drawn.py` | pictures that are drawn both by a bake and by `repaint.py` (the names behind the clock) |
+| `repaint.py` | corrects such a picture in a packed room without lighting it again: `ROOMS=... python3 tools/rooms/repaint.py clock.names`. Needs only pillow, numpy and the fonts (`.ttf` or `.woff2`) |
 
 The room's own frame: the origin is on the floor in the middle of its street front, z goes in, **x runs to the left** as you walk in. Lamps are in two groups, A (open, awake) and B (shut, asleep), and daylight is a third; `js/rooms.js` mixes them. The fonts (all Open Font Licence, from github.com/google/fonts) go in `$ROOMS/fonts/<Name>.ttf`: AbrilFatface AlfaSlabOne Anton ArchivoBlack BebasNeue Caveat CourierPrime Limelight Lobster Monoton Oswald Pacifico PermanentMarker PlayfairDisplay RobotoCondensed SpecialElite.
 
 To find a front for a room: the wall must be at least as wide as the hole and stand on the ground, and the building behind it deep enough. The hole's top is the building's ground floor height (`gh`, less 0.15), its sides best on the shop bays (n = floor(L / 6.2 + .5) of them).
+
+**Pictures have the size in their name.** `js/squeeze.js` lays each sheet in a stack of sheets of just that size and gives up on any other; a room with such a sheet doesn't come in at all (the museum and the cathedral on High, until 27 December 2026). `tests/list-check.js` looks at every file.
 
 Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" /tmp/a_ "in:0,1.6,1,0,-5"` (the room's own metres and degrees; `a`, `b`: the lamps, `open=street,roll0`). Check it: `node tests/rooms-check.js garage`.
 
