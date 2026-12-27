@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* PREVIEW GATE. While DRIFT_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'drift:preview' = '1', set by the "Slide Squad (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then add its card and the rest (../new-games-launch.md has the steps).
+/* PREVIEW GATE, off since 27 Dec 2026: the game is open to everyone. While DRIFT_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'drift:preview' = '1'), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
    Page-only gating like Curb Club's: it is not security. */
-window.DRIFT_PREVIEW = true;
+window.DRIFT_PREVIEW = false;
 (function () {
   if (!window.DRIFT_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -24,7 +22,8 @@ window.DRIFT_PREVIEW = true;
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Slide Squad</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/drift/">
 <meta name="description" content="Slide Squad: a 3D drifting game. Throw the car sideways, hold it on the throttle, link the corners and build your garage. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,6 +287,7 @@ body.race #pops b{padding:5px 16px 6px;background:rgba(16,18,23,.82);border-radi
 #lvRow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 10px}#lvRow[hidden]{display:none}#lvRow .note{margin:0}
 body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
 #tNit{right:calc(138px + var(--sr));bottom:calc(98px + var(--sb));width:74px;height:74px;display:none;opacity:.55}body.race #tNit{display:block}#tNit.ready{opacity:1;background:#c2410c}#tNit.on{background:var(--cone)}
+@media (orientation:landscape){body.touch.race #map{top:calc(80px + var(--st))}}
 @media (max-width:1100px){#rGaps{top:calc(112px + var(--st))}#rNitro{width:240px}}
 @media (max-width:820px),(max-height:520px){
   #rPos{font-size:40px}#rOf{font-size:15px}#rPosBox{padding:2px 20px 4px 8px}#rLap{font-size:17px}#rOrder{width:128px;font-size:12px;margin-top:5px}#rOrder li{padding:2px 5px;margin-bottom:1px}#rOrder i{height:9px}

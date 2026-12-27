@@ -11,6 +11,7 @@ Serve the repo first: `python3 -m http.server 8000` from its root.
   (add `&cp=2` to begin at a save point; several at once is the quick way to play a whole chapter).
 * `spanish.js` the same in Spanish, and lists any words on the screen that have none.
 * `hammer.js` the hammer in numbers, in the practice yard. Every line should begin with `ok`.
+* `shut.js` the two houses on the yard: nobody can get in, and an enemy has a way to everywhere the player can stand. `ok` or `BAD`.
 * `live.js` the page as a player gets it, with real keys, mouse and taps, saves, and the script time of a step.
 * `sheet.py <prefix> <columns> <width> <names...>` puts pictures side by side (`<prefix>-sheet.png`).
 

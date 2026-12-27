@@ -2393,6 +2393,7 @@
     const J = c.J, f = c.fr, bn = body.bones;
     const mi = body.hi && body.hi.morphTargetInfluences;
     if (mi) { mi[0] = Math.max(c.blinkK || 0, 0.3 * (c.winceK || 0)); if (mi.length >= NM) { mi[1] = c.mouthK || 0; mi[2] = c.winceK || 0; } }
+    if (body.mat.userData.life) { body.mat.userData.life.tick(performance.now() / 1000, 0); body.mat.userData.real.uFace.value.x = 0.2; }      // (where the eyes look: ../peoplekit/people.js; the lids are the game's own)
     if (body.mat.userData.real) body.mat.userData.real.uBlink.value = Math.max(c.blinkK || 0, 0.3 * (c.winceK || 0));
     o.copy(off);
     L0.copy(f.pR).negate(); L1.copy(f.cr).negate(); L2.copy(f.hr).negate();      // (the pelvis turns on its own: f.pR, f.pF)

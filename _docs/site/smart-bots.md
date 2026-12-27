@@ -17,20 +17,19 @@ Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
-   Smash Dudes (done, #2018), Lokop, WWII: Frontline, WWII: Ironwing, WWII Frontline: Warzone.
-3. **Sports and duels:** Boostball, Rimshot, Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
-   Pitchside, Golf Tour.
-4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
-5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
-   Rascals, Curb Club, Showdown, Puffer Party, Deepword.
-6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
-   Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
+   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
+3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
+   Pitchside and Golf Tour (studied, left as they are: see below).
+4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
+   they are: see below).
+5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
+   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
+6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
+   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig, Grand Burglary.
 
-**Usage limit** (Arjun, December 2026): this whole project must stay under 50% of Arjun's weekly usage. Claude can't see
-that meter, so it works to a small team, reports what each game cost, and starts the next game only while Arjun's own
-reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask for the reading.
+**Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
-**The team for each game,** small to save usage:
+**The team for each game** (more people where the work splits cleanly, up to the sizes in the `agent-team` skill):
 
 | Who | Model | Job |
 |---|---|---|
@@ -39,7 +38,9 @@ reading (`/usage`, or Settings > Usage) leaves room. When unsure, stop and ask f
 | `checker` | Haiku | plays the same matches before and after and reports the numbers |
 | `reviewer` | Opus | one read at the end, only when bots play in online rooms or the change is large |
 
-A lead joins only if a game fails its numbers twice. One measuring run before and one after, with the limits written first.
+A lead joins if a game fails its numbers twice, or when two games run at once and need one. Measure before and after, with
+the limits written first and never moved. Two games at once share the machine's two browsers, one each, and the second
+game's team works in its own worktree.
 
 **What bots choose between, by kind of game** (each game's plan keeps only what fits it):
 
@@ -57,6 +58,189 @@ Warzone and Deepword had some on 24 December 2026).
 
 **Merging:** a change only to how bots decide merges once tested. One that touches what is sent between players, rooms,
 hosts, sign-in or saved data waits for an owner, as `CLAUDE.md` says.
+
+**Studied and left alone.** Rimshot (26 December 2026): the bots already play well. Two habits are real, and neither fix
+earned its place on a scratch copy. A bot who gets the ball under the rim often dribbles back to the line (about once a
+match); stopping that made Normal bots slightly weaker (48.1% against the old ones). A bot level or behind holds the ball
+at the buzzer in about 1 match in 8 on Normal; a fix was neutral, but would spare a player one such ending in about 18
+matches. Both were counted against scripted opponents, not people.
+
+Boostball (26 December 2026): the bots already defend, take turns, save high shots and recover well. About 3 crosses a
+match have nobody to meet them, but moving a mate up (one was there 60 to 66% of the time) brought no more goals: bots
+can't finish a cross, and teaching them is a new skill, not a better choice. A bot mate also charges the same kickoff as
+the player in 12 to 17% of 2v2 kickoffs and up to 35% in 3v3 Pro. It looks clumsy but costs nothing (the player's team
+still touched first in 57 of 58), and the general fix may make a sensible player lose more. Scripted players again.
+
+Glidepuck (26 December 2026): one real fault. While it waits, the bot never checks whether the puck is behind it, so a
+rebound off the end rail can hit the back of its mallet and go in: 1.1 goals a match on Easy, 1.6 Normal, 2.2 Hard, 1.9
+Expert. Stepping aside every time made it much harder (the scripted player lost 18 points of win rate to Hard and 17 to
+Expert, limit 6; Expert went from 75% to 92% wins), and stepping aside 35% of the time barely helped (13% and 8% fewer
+such goals, needed 40%). Fixing it properly means an owner choosing harder bots, or slower ones to make up for it.
+
+Tank Duel (26 December 2026): own rebounds, mines, pick-ups and getting unstuck are fine. Two habits are real. A bot
+parks and keeps firing for over 4 s, 1 to 2 times a match on Easy; making it drive on after three shots made Easy harder
+(15.5% to 19.8% wins against a clumsy scripted player, limit 4 points) and Normal far weaker (26.7% against the old one).
+It also flicks between aiming and driving at corners (0.7 times a match on Normal, 1.3 Hard, 3.3 Expert); making it
+commit for 0.4 s weakened Normal and Hard past their limits. Expert alone stayed inside them, on 300 matches of the
+1,000 planned, so that one is unproven.
+
+Golf Tour (26 December 2026): its computer golfers don't play shots. Their scores are drawn to suit their level, so
+there are no choices to improve.
+
+Blitzline (26 December 2026): one real gap. The defence never notices a repeated play: Quick Slants every down on Pro won
+64% of 250 games between computers. Leaning towards calls that hold a play seen 3 or more times in the last 8 cut its
+yards a play from 7.2 to 6.1, but its wins only to 58%, short of the 10 points asked for (a limit tighter than the noise,
+about 11). Not built. Coverage, blocking and receivers looked sound.
+
+Pitchside (26 December 2026): one real gap, on World Class. Sprinting straight at goal, doing a skill move as a defender
+closes and shooting from about 11 m won a scripted player 83% of 96 matches, because only the two pressers ever meet the
+ball. Sending the nearest defender across cut that to 54%, but made World Class about 1.2 goals a match harder for an
+ordinary scripted player (25 wins in 48 down to 14). Not built: how hard World Class should be is an owner's choice.
+
+Slide Squad (26 December 2026; races only): racers pass, get unstuck and hold their line well. The one gap is bumping the
+tail in front: within 4.9 m a racer stops following and brakes late, so the player is knocked from behind just under once
+a race on Pro and Ace. Two tries at braking sooner cut knocks by 18% at best (35% was asked for) and slowed Rookie laps.
+Not built. Racers never defend, which would make them harder: an owner's choice. Battle bots weren't studied.
+
+Full Paddock (26 December 2026): rivals really drive, with the player's physics and no help when behind. The one gap is
+turning in on a car beside them, about 5.5 times in a 3-lap race on Relaxed and Club (half of them hard), 1.6 on Fast and
+0.1 on Expert. Leaving the other car its width cut that by over 90%, but the field then took 87 s to pass a parked car on
+Porto Selvo (34 s now; the race check fails) and hard hits rose in the V8 and single-seater fields. Not built. Ramming
+without ever lifting won a scripted player 14 of 16 on Club, as contact has no penalty: a rules choice for an owner.
+
+Slipstream (26 December 2026): bots see a slow or stopped car too late (they brake for it inside 18 m; stopping from top
+speed takes about 92 m), so on Normal the player is hit from behind about once a race. Two tries at braking sooner cut
+staged crashes but slowed Normal laps by 3.9 s, then 1.2 s (0.3 s was allowed). Not built. Bots never defend, so always
+diving inside gains about five places on Normal: a fair move, and defending would make Easy harder. How well they overtake
+wasn't settled. PR #1343 edits the same bot loop.
+
+Rumble Karts (26 December 2026; an arena battle, not a race): bots use items well and get no help when behind. Built: they
+no longer fire the Gandiva bow at someone behind a wall (about 4 of 9 arrows a round before). Left: each bot noses into a
+wall about 2.6 times a minute; two tries cut that by about 30% (35% was asked for). In Zone, just parking in the zone won a
+scripted player about three rounds in four: how hard bots contest it is an owner's choice.
+
+Tumble Trials (27 December 2026): built: on Springboard Skyway bots no longer all wait in one spot on the ledge, where about
+one in three was shoved off (now about one in ten). Left: about 40% of the bots knocked out in Whirlwind Dish and Last Spin
+walk into a hole that has been open over a second. Two tries fixed the Dish but not Last Spin, and made the Dish longer and
+harder for an ordinary scripted player (88% through down to 75%). In Last Spin, leaning on the post in the middle won a
+scripted player the crown 82% of the time against 33% for ordinary play, as the middle tile never drops: a level choice for
+an owner.
+
+Props vs Hunters (27 December 2026; its bots are only in practice): built: on Normal a prop that is hit no longer runs back past
+the hunter so often (about 1 run in 10, was 3 to 4). Left: the same on Hard, where the drop against ordinary shooting was 13, 15 and
+10 points in three checks and 12 was asked for (an owner may still want it); a prop that gets wedged while running (two tries at making it give up at once missed the
+limit), and hunter bots that wander off after losing you, about 0.4 times a round on Normal, since fixing that makes hiding
+harder. The hunter bots don't know more than they should.
+
+Patch Attack (27 December 2026): built (#2033): bots no longer run home from a rival while their own white ring still protects
+them (about 45 times a round between 11 bots, now about 15). They look smarter but win no more. Left: running home past
+the very rival they flee, about one avoidable snip a round; mostly there was nowhere better to go. Also left: a bot
+knocked out in the middle of a loop starts again still marked as looping but with no plan, and drifts, for up to about two
+minutes (about 5% of all bot time). Two fixes in `spawn` were tried. Starting it on `rest` made bots hold less land. Starting it
+on `home` stopped the drifting and stayed inside every other limit measured, but land a second after the ring rose by 42, 31 and 18
+cells (Easy, Normal, Hard) where the limits, reused from the first fix, asked for 30. An owner may still want it.
+
+Road Rascals (27 December 2026): built: a bot pushed part-way through a crossing thinks again instead of carrying on with
+its old hops (out by its own hop after such a push: 15% of the time, now 2%). Race bots are sound. Left: Hard is no harder
+than Easy in Last one standing, because better bots only get further ahead. Making them rest missed its limits twice, as
+it takes the win from a player who waits too; a faster sweeper on Hard is untried and an owner's decision.
+
+Slither Snake (27 December 2026): studied, left as it is. Bots use only what is near them and the levels are in order. Bots
+cutting a snake off do drive into its head (about 120 crashes in 5 minutes across a Hard arena, about 4 of them into the player),
+but the best fix cut that by only 35% (limit 50%) and took the player's kills from 6.2 to 1.95. Bots also circle food that a snake
+has dragged away; players hardly ever see it, and the fix missed its limit. Measure this game at 60 frames a second: food
+is pulled to a mouth by a fixed share each frame, so slower screens play differently.
+
+**Chromaflage** (December 2026, practice only). The seeker bot came to check a squeak and could then stare at the empty
+spot for up to 31 seconds, because its suspicion fades slowly. It now leaves after about six seconds unless it has
+glimpsed you in the last five. Over 1,080 simulated rounds a setting, stares of more than 12 seconds went from 42 to 0
+(Normal) and 70 to 0 (Hard) when the hider slips away, and rounds won by the hider moved by 2.1 points at most. Left alone: a
+touch through a wall can count as a find (0.4% of rounds); if anyone reports it, add a wall check at `if(dist<.9)`.
+
+**Puffer Party** (December 2026): studied, left as it is. Now and then a bot types an answer the game won't take ("Pepperoni"
+for a vegetable topping) and freezes until the puffer pops, because `planBot` never asks whether its answer counts: about
+0.2% of bot turns, in 8-10% of matches. Picking again until the answer counts cost too much (worst call 220 ms against 28 ms).
+Doing that only once somebody has answered in the category cut the freezes by 77-79%, but the first answer in each category stayed
+unchecked, so it missed its worst-category limit. Bots play in online rooms here, planned by the host.
+
+**Curb Club** (December 2026): studied, left as it is. In trick duels bots press a copied grind's direction too late (`air()` in
+`bots.js` waits for the hop to slow, but the rail catches first), so 75-80% of the other grinds they try become a 50-50, and
+they never hold up for a Nose Manual. Holding both directions for the whole hop, on a share of lines that grows with skill, made
+grinds other than the 50-50 land at 89% of its rate on hard and Easy got no harder, but after its one correction it still missed two limits as written:
+no Easy duel past 40 minutes (2 of 200; today's bots 4 of 200) and cost (4.5 against 3.7 microseconds a step on Normal in three
+runs, equal over nine). An owner can still choose it; measure it again first, on new seeds. Second gap: bots start a long line again on every
+jump. Fixing that took the scripted player's wins on Hard from 16% to 0%, and a gentler version missed its limit too. Timed battles are fine.
+
+**Deepword** (December 2026): studied, left as it is. Once a list's bank file has loaded, bots answer letter questions with obscure
+bank-only spellings ("krung thep" for Bangkok): about 20% of all their answers. Picking from `listEntries` instead of `e.core`
+(the `known=` line where bots plan) took that to 0 over 3,000 matches a player type, and the scripted players won about as often as before
+(23.1 to 21.1%, 27.6 to 27.3%, 5.4 to 6.0%). It missed its limit on the slowest single choice twice, the second time by 15 ms (237 ms against 127);
+a rerun gave 30 against 83, so it may be timing noise. An owner can still choose it; measure the speed again first. #1343 moves
+this block into `planBots`. Bots play in online rooms here, planned by the host.
+
+**Showdown** (December 2026): studied, left as it is. The bots never looked at a hidden card in about 27,000 hands, and Easy, Normal and
+Hard rank in order. The gap: Normal judges a river bet against a random hand and ignores what the bet says, so with a 30-50% chance on that
+measure it called about 667 of 714 ordinary bets in 9,000 bot-only hands and won none. Fixing Normal alone cut weak calls by 69%, but
+Hard no longer clearly beat it; fixing Normal and Hard took Hard's heads-up lead from 24 to 8 big blinds per 100 hands (just under its limit), and
+Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for three or more players is untried. Heads-up, Normal
+folds 55% of its buttons and Hard 45% against Easy's 25%; the fix for that showed no clear gain.
+
+**Longspur** (December 2026): the gang's horses stood jammed against the edge of a Main Street porch in the last fight; now they slide
+along it. In 120 scripted fights a player type, Kell's riders stood still 56 to 10% of the time in the open and 28 to 9% from cover,
+and fights not over after 4 minutes went from 27 to 11 of 240. Damage and losses stayed about the same. Left alone: gunmen
+on foot who lose sight of you (all 157 found the player again within a minute) and wolves catching on buildings. A rider who loses
+sight of you for too long still stops and waits until they see you again. An admin-only preview, so nothing for players yet.
+
+**Agent 00X** (December 2026, not changed): guards never shoot when they lean out of cover. `g.outT` is both the lean-out timer and,
+since the car chases came in, the timer for climbing out of a car (`js/guards.js`, the "still climbing out of a car" line), so a man
+leaning out is frozen: 1,449 lean-outs in 40 scripted runs, no shots. Giving cars their own timer mends it, but the missions seem to
+have been tuned with it there: damage a minute in Hold the Square went 16 to 43 on Easy, 45 to 78 on Normal and 71 to 115 on
+Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. An owner
+chose to mend it and retune. The last version let one man lean out for a single burst every 16, 13 or 8 s and cut the damage of bullets
+from men on foot to 60%, 38% and 72% on Easy, Normal and Hard
+(100%, 58% and 72% in the first final). Easy, Hard and Saint's Square passed both, but Normal in Hold the Square missed twice
+on fresh fights: 59.6 damage a minute against a limit of 55.7, then 59.1 against 51.5, with 7 deaths of 10 both times (limit 6), so it was dropped.
+On another 12 and 10 fights Normal had been within its limits, so ten fights are a noisy test. In 18 tuning fights a level, split by who did
+the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
+try should start from those two and judge on many more fights.
+
+**Long Hunt** (December 2026, left alone): frightened land animals run into the lake or marsh pools and gallop along the bottom, where the
+player can't see or hit them. `Animal.move` in `js/wild.js` tries left and right in turn for a clear way every 0.12 to 0.2 s, so it keeps
+changing its mind and swings round through the water. In scripted hunts it happened in view for over half a second in 2 to 73% of hunts on the
+missions counted, and in 98% on Heat (m2). Following one side of the water until past it nearly ended that (Heat 11.6 to 0.13 animals a
+hunt) but missed two limits: on Heat animals galloped in circles for 10 s a hunt (0.3 today), and the animals' update cost 8 to 11% more
+(limit 5%). Heat also got much easier (wins 40 to 70%). An untried idea: work out dry routes round the water once a hunt and let
+animals look them up. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run towards it.
+
+**Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
+(`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
+each prefers places nobody else searching has listed: 189 in 360 scripted rounds a side. An owner chose this knowing it is harder
+for players who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at
+157. Level 1 is as easy as before. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
+
+**Backrooms Escape** (December 2026, left alone): while searching, the monster can pick a spot outside the map and push at the outer
+wall until it hears or sees the player, 0.2 to 0.3 times a run and 3 to 5 s on average. The player could see it in 5 of 1,000 runs.
+Keeping its spots inside the map cured 96 to 98% but took 1.4 ± 0.3 points off a stand-in's wins on Easy, which must not get harder.
+
+**Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
+player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
+cell, false bangs fell over 99%; an ordinary stand-in wins 8 to 9 points more of Nights 4 to 6 and a careful one about 3 points
+less of the Encore. Left alone: keeping everything shut and holding the crank wins every night (300 of 300), because any cure makes
+the game harder.
+
+**Groundbreaker** (December 2026): an enemy hauling you in on its chalk line went on pulling after you staggered or threw it, and its
+follow-up palm wiped out the stagger you had earned (about one stagger in ten for a scripted beginner on Normal). Now either cuts the
+line. Fights last as long as before and Easy is no harder. The line itself had never been drawn on screen; it is now.
+
+**Threeline** (December 2026): a thrower you staggered or tied up in the last .22 s before the thing left his hand threw it anyway (165 of
+2,405 throws in simulated fights, most of them beside the two partners). Now nothing flies and he throws again later. Damage, fight length
+and Easy are the same within the noise. Left: the partners sometimes swing with nothing in reach (about one swing in eight, a rough count),
+and the Giant's second ring may go out just after it is tied (seen in the code, not counted).
+
+**Thunderwake** (December 2026): anybody standing in either house on the yard, or tight against its outside wall, could never be reached
+(enemies there stood still 90% of the time and never landed a blow), so the long night could be stood out for ever. Both houses now have
+shut doors. In 40 simulated nights at each setting, damage and deaths stay close to the old game (Easy 0% and -7%, Normal +4%,
+Hard -11%) and enemies waste far less time stuck (299 s before, 86 s now, over all of them).
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and

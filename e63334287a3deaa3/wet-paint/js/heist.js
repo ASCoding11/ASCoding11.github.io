@@ -307,9 +307,12 @@
     }
     function near(h) { return (h.p.x - pos.x) * (h.p.x - pos.x) + (h.p.z - pos.z) * (h.p.z - pos.z); }
     function hunt(g, own) {                             // to where you were last seen, then your doubles, then a couple of corners nearby
-      var ax = last.x + (own ? last.vx * 1.2 : 0), az = last.z + (own ? last.vz * 1.2 : 0), twins, posts; set(g, 'search'); if (!floor.straight('guard', last.x, last.z, ax, az)) { ax = last.x; az = last.z; }
-      twins = crowd.people.filter(function (p) { return p.id === o.who() && !p.gone && (p.x - ax) * (p.x - ax) + (p.z - az) * (p.z - az) < 90; }).sort(function (a, b) { return Math.abs(a.x - ax) + Math.abs(a.z - az) - Math.abs(b.x - ax) - Math.abs(b.z - az); }).slice(0, own ? 2 : 1);
-      posts = floor.posts.filter(function (q) { var d = (q.x - ax) * (q.x - ax) + (q.z - az) * (q.z - az); return d > 9 && d < 220; }).sort(function () { return Math.random() - 0.5; }).slice(0, 2);
+      var ax = last.x + (own ? last.vx * 1.2 : 0), az = last.z + (own ? last.vz * 1.2 : 0), twins, posts, held = []; set(g, 'search'); guards.forEach(function (h) { if (h !== g && h.mode === 'search') h.stops.forEach(function (q) { held.push(q.who || q); }); });
+      // somewhere no other guard who is searching has on their list comes first
+      function taken(q) { return held.some(function (h) { return h === q || (h.x === q.x && h.z === q.z); }) ? 1 : 0; }
+      if (!floor.straight('guard', last.x, last.z, ax, az)) { ax = last.x; az = last.z; }
+      twins = crowd.people.filter(function (p) { return p.id === o.who() && !p.gone && (p.x - ax) * (p.x - ax) + (p.z - az) * (p.z - az) < 90; }).sort(function (a, b) { return Math.abs(a.x - ax) + Math.abs(a.z - az) - Math.abs(b.x - ax) - Math.abs(b.z - az); }).sort(function (a, b) { return taken(a) - taken(b); }).slice(0, own ? 2 : 1);
+      posts = floor.posts.filter(function (q) { var d = (q.x - ax) * (q.x - ax) + (q.z - az) * (q.z - az); return d > 9 && d < 220; }).sort(function () { return Math.random() - 0.5; }).sort(function (a, b) { return taken(a) - taken(b); }).slice(0, 2);
       g.stops = (blend && twins.length ? [] : [{ x: ax, z: az, t: 1.6 }]).concat(twins.map(function (p) { return { who: p, t: 1.5 }; }), posts.map(function (q) { return { x: q.x, z: q.z, t: 1.6 }; })); g.wait = 0;
     }
     // a double by the collar. Never with their last arrest: that one they keep for somebody they are sure of

@@ -26,9 +26,11 @@ the player watches their camera. At a door they wait a few seconds: a closed shu
 open one ends the night. Gully crawls Fly Loft (far, near) → the rafters (no camera, a creak) → the vent, ringing
 bells while he waits there; a closed vent sends him back. The Prompter sits in the Prompt Box (CAM 8): his curtain
 opens, he leans out, then the box is empty and he runs at a random side with a dragging sound; Lights up on CAM 8
-(2.5 % power, 5 s cooldown) sends him back a stage. Night 1 has Vell and Pirouette only, Gully joins on Night 2, the
+(2.5 % power, 5 s cooldown) sends him back a stage. Only one puppet at a time uses a doorway (`sideBusy()`, December
+2026), so a bang always means it's clear: he runs at the side nobody is standing in, tries again in a few seconds if
+both are taken, and Vell or Pirouette waits in the hall while he runs at that door. Night 1 has Vell and Pirouette only, Gully joins on Night 2, the
 Prompter on Night 3, Night 6 is the Encore. A test bot that reacts after about a second and knows where everyone is
-wins Nights 1 to 4 every time, Night 5 most of the time and the Encore rarely (mostly running out of power); a
+wins every night, the Encore included (12 of 12 each in `tests/play.js nights`, December 2026); a
 player who checks the lights uses more power, so it's harder for people.
 
 **At the booth** a puppet moves (`act()` in `index.html`; the poses are only looks, `step()` decides when it comes in):

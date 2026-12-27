@@ -588,7 +588,7 @@ function stand(len, x, z, rotY, rows) {
   put(W + 2, 1.2, 0.4, y + 6.1 - Math.sin(0.07) * rw / 2, -d + rw - 1, '#20252c');
   for (let px = -len / 2; px <= len / 2 + 0.1; px += len / Math.max(2, Math.round(len / 20))) { L.push(MK.paint(MK.tube([[px, 0, -d - 0.1], [px, y + 6, -d - 0.1]], 0.2, 6), '#aab2bc', { r: 0.5 }), MK.paint(MK.tube([[px, y + 2.6, -d - 0.1], [px, y + 5.7 - Math.sin(0.07) * rw * 0.2, -d + rw * 0.62]], 0.11, 5), '#aab2bc', { r: 0.5 }), MK.paint(MK.tube([[px, y + 5.6, -d], [px, y + 5.5 - Math.sin(0.07) * rw * 0.5, -d + rw - 1.2]], 0.1, 5), '#aab2bc', { r: 0.5 })); }
   const m = new THREE.Mesh(MK.join(L), MK.mat({ low: true })); m.position.set(x, 0, z); m.rotation.y = rotY;
-  const fans = MK.crowd(seats, { far: true, shirts: SHIRTS, more: { color: 0xd2d6de } });
+  const fans = MK.crowd(seats, { far: true, people: true, shirts: SHIRTS, more: { color: 0xd2d6de } });
   stands.push({ all, fans, box: new THREE.Box3().setFromObject(m).expandByScalar(1) }); all.add(m, fans.mesh); scene.add(all);
 }
 stand(118, 0, -40, 0, 26); stand(74, -60, 0, Math.PI / 2, 19); stand(74, 60, 0, -Math.PI / 2, 19);

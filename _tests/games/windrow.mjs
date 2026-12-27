@@ -1,5 +1,5 @@
 // Leaf Sweep
-const grab = async t => { if (t.touch) await t.press('#tUse'); else await t.page.mouse.click(683, 384); await t.run(600); };   // (the leaves count as the hand closes on them, half a second after the click)
+const grab = async t => { if (t.touch) await t.press('#tUse'); else await t.page.mouse.click(683, 384); await t.run(750); };   // (the leaves count as the hand closes on them, 0.6 s after the click)
 const info = t => t.eval(() => { const i = WR.test.info(), s = WR.test.state(); return { ...i, left: i.alive[WR.YARD], units: s.bagUnits[WR.YARD] }; }), stand = (t, x, z) => t.eval(([x, z]) => { const p = WR.test.p; p.x = x; p.z = z; p.vx = p.vz = 0; }, [x, z]);
 const atBin = async t => { await stand(t, 1.2, 18.2); await t.run(400); }, use = t => (t.touch ? t.press('#tAct') : t.key('e'));
 // look down at this leaf from a step away
