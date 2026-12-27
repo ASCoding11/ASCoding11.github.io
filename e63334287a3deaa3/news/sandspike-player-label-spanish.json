@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Sandspike: the player picker reads out in Spanish",
+  "items": ["Using a screen reader in Spanish? The player picker in Sandspike's room lobby is now announced as \"Tu jugador\"."],
+  "tags": ["Sandspike", "Spanish"],
+  "es": {
+    "Sandspike: the player picker reads out in Spanish": "Sandspike: el selector de jugador se lee en español",
+    "Using a screen reader in Spanish? The player picker in Sandspike's room lobby is now announced as \"Tu jugador\".": "¿Usas un lector de pantalla en español? El selector de jugador en la sala de Sandspike ahora se anuncia como \"Tu jugador\".",
+    "Spanish": "Español"
+  }
+}
