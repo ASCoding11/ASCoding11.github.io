@@ -92,6 +92,13 @@ export default {
       await t.eval(away); await late(t, await t.eval(() => (__cf.G.rs.t0 + __cf.G.rs.dur - Date.now()) / 1000 - 0.5)); const won = await over(3000, 'the time was up but the round went on'); t.same([won.title, won.pts], ['You stayed hidden!', ['+3', '+0']], 'the title, and the points of you and the bot'); t.check(/Stayed hidden/.test(won.mine), 'your line in the results: ' + won.mine);
       await t.press('#again'); await t.run(300); await t.eval(() => __cf.practiceReady()); await t.run(200); await t.eval(() => { const s = __cf.ents.get('ai').pos; __cf.me.pos.set(s.x + 0.5, 0, s.z); }); const lost = await over(4000, 'the seeker bot stood against you and did not find you'); t.same([lost.title, lost.pts], ['Spotted!', ['+0', '+2']], 'the title, and the points of you and the bot, once it found you');
     },
+    'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you': async t => {
+      await t.press('#pracHide'); await t.run(300); await t.eval(away); await t.eval(() => __cf.practiceReady()); await t.run(300);
+      // it arrives, very suspicious, at a spot beside it with nobody there: you are at the far end of the map
+      const arrive = () => t.eval(() => { const s = __cf.ents.get('ai'), b = s.bot, v = s.pos.clone(); v.x += 1; v.y += 0.8; b.invPos = v; b.path = []; b.pi = 0; b.sus = 1.2; b.seenT = 0; b.state = 'investigate'; }), staring = () => t.eval(() => __cf.ents.get('ai').bot.state === 'peer');
+      await arrive(); await t.run(1500); t.check(await staring(), 'it did not stop to look at the spot at all'); await t.run(6000); t.check(!await staring(), 'it still stared at an empty spot after 7.5 seconds');
+      await arrive(); for (let i = 0; i < 9; i++) { await t.eval(() => { const b = __cf.ents.get('ai').bot; b.seenT = __cf.clock; b.sus = 1.2; }); await t.run(1000); } t.check(await staring(), 'it walked off while it could still glimpse you');
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __cf.G.mode === 'online' && __cf.Net.refs && __cf.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -124,6 +131,8 @@ export default {
     { name: 'the seeker bot is as quick on every level', find: 'const sp=D.speed*', put: 'const sp=3*', test: 'the map and the level you choose are what you play, and stay chosen' },
     { name: 'one look is never enough', find: 'if((b.sus>.35||plain)&&', put: 'if(b.sus>.35&&', test: 'one look at a plain white hider is enough for the seeker bot to come and check' },
     { name: 'the seeker bot is deaf', find: 'else heardTaunt(me);', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
+    { name: 'the seeker bot stares at an empty spot', find: 'b.sus>=.3&&clock-Math.max(b.peerT||0,b.seenT||0)>5', put: 'false', test: 'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you' },
+    { name: 'the seeker bot forgets that it glimpses you', find: 'Math.max(b.peerT||0,b.seenT||0)>5', put: '(b.peerT||0)>5', test: 'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you' },
     { name: 'staying hidden is worth nothing', find: 'pts[u]+=3;', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
     { name: 'the seeker bot walks through you', find: 'if(dist<.9){aiFound(e,tgt);return}', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
     { name: 'the pause does not stop the round', find: 'pausedAt=now();G.paused=true;', put: 'pausedAt=now();' },

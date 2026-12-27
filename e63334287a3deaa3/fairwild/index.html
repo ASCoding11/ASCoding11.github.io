@@ -584,6 +584,8 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
+<script src="../peoplekit/people.js"></script> <!-- the photo-real people (_docs/site/peoplekit.md) -->
+<script src="person.js"></script> <!-- the golfer as one of them; without their files he is the figure built below -->
 <script>
 window.GolfLooks = {};   // what a player has won in this game's drops: locker.js fills it in, only for someone who may see it (gameshop.js)
 /*
@@ -4587,10 +4589,11 @@ const gShadow = []; let addShadow = null;
   addShadow = (o) => { if (!o.isMesh) return; const m = new THREE.Mesh(o.geometry, sm); m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 2; m.userData.src = o; scene.add(m); gShadow.push(m); };
   golfer.traverse(addShadow);
 }
+const PERSON = window.GolfPerson ? GolfPerson({ golfer, scene, shadows: gShadow, shadowMat: gShadow[0].material, low: () => GFX() === 'low' }) : null;
 const _pm = new THREE.Matrix4();
 function updateGolferShadow() {
   const on = golfer.visible && !!H;
-  for (const m of gShadow) m.visible = on && m.userData.src.visible;
+  for (const m of gShadow) m.visible = on && m.userData.src.visible && (m.userData.skinned || m.userData.src.layers.isEnabled(0));
   if (!on) return;
   golfer.updateMatrixWorld(true);
   const L = skyU.uSunDir.value, p = golfer.position, hl = Math.hypot(L.x, L.z) || 1, ux = -L.x / hl, uz = -L.z / hl;
@@ -4605,7 +4608,7 @@ function updateGolferShadow() {
   _pm.set(1 - L.x * nx / k, -L.x * ny / k, -L.x * nz / k, L.x * d / k,
     -L.y * nx / k, 1 - L.y * ny / k, -L.y * nz / k, L.y * d / k,
     -L.z * nx / k, -L.z * ny / k, 1 - L.z * nz / k, L.z * d / k, 0, 0, 0, 1);
-  for (const m of gShadow) m.matrix.multiplyMatrices(_pm, m.userData.src.matrixWorld);
+  for (const m of gShadow) if (m.userData.skinned) m.matrix.copy(_pm); else m.matrix.multiplyMatrices(_pm, m.userData.src.matrixWorld);
 }
 
 // ---------- game state ----------
@@ -6420,6 +6423,7 @@ function frame(now) {
   }
   sky.position.copy(camera.position);
   if (GolfLooks.frame) GolfLooks.frame(dt);
+  if (PERSON) PERSON.frame(skyU.uTime.value, GS.mode === 'aim' && !GS.paused && !REDUCED);
   updateGolferShadow();
   meterUI();
   drawMini();

@@ -104,7 +104,7 @@ orange down markers on the right sideline show the ball, the line to gain and th
 the goal line as the carrier nears it (`boundaryGlow`) and the sideline glows red when he's about to step out. The
 stadium is one bowl with rounded corners swept round the field (`bowl()`, `sweep()`): two stepped decks, light
 boards, a roof, light towers, a sky with stars and a big screen with the score (`drawJumbo`). Its fans (about 14,000
-on computers, 8,000 on phones) are `MK.crowd` with `far: true`, one draw call of little pictures that stand and wave
+on computers, 8,000 on phones) are `MK.crowd` with `far: true, people: true` ([photographs of the photo-real people](../site/peoplekit.md)), one draw call of little pictures that stand and wave
 when `roar()` plays; each sideline has benches and players in the colours of whoever is playing (`sideline()`).
 Over a match it averages about 65 draw calls and 155,000 triangles on computers, shadows included, and 45 and 73,000
 on phones (the code-made players were 187,000 and 113,000).

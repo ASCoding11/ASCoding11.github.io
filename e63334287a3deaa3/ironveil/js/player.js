@@ -149,7 +149,9 @@
       // crosses the sights at the same rate), times 0.8 to steady it. This follows the Field of view setting.
       const W = MO.weapon, adsFov = aimFov(S.fov, W.zoom), adsK = 0.8 * Math.tan(adsFov * Math.PI / 360) / Math.tan(S.fov * Math.PI / 360);      // (a gun with its own zoom, the M1 rifle, narrows it more)
       // behind a scope the view is W.scope times narrower, so the same rule gives 0.8 / W.scope
-      const zoomK = MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0), sens = 0.0021 * S.sens * zoomK * ((MO.touch || MO.input.padOn()) && !MO.mp ? aimHelp(dt, zoomK) : 1);
+      const zoomK = MO.lerp(1 - (1 - adsK) * P.aimK, W.scope ? 0.8 / W.scope : 1, W.scopeK || 0);
+      // "Aiming speed" in the settings (aimSens, 1 as it comes) is on top of that, and only as far as the gun is up
+      const sens = 0.0021 * S.sens * zoomK * (1 + (S.aimSens - 1) * P.aimK) * ((MO.touch || MO.input.padOn()) && !MO.mp ? aimHelp(dt, zoomK) : 1);
       P.yaw -= I.lx * sens; P.pitch = MO.clamp(P.pitch - I.ly * sens * (S.invertY ? -1 : 1), -1.45, 1.45);
       // climb or vault (above): Jump at something too high to step onto, or forward into an edge while in the air
       if (!man && P.proneK < 0.5 && rollT <= 0 && (I.jumpP || (!P.grounded && I.my > 0.5 && P.vel.y < 2.5))) {

@@ -136,6 +136,8 @@ why) before changing it.
   on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
   The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
+  Staggering, throwing or flooring the one who drew the line cuts it, and with it the palm that would have followed (`f.levy` in `js/foe.js`). The line is drawn from the enemy's own `draw`, which runs before `FX.update`,
+  so the ribbon list in `js/fx.js` is emptied after it is handed over, never before: until December 2026 it was emptied first and the line pulled you without ever being seen. `tests/foes.js` checks both.
 - **The Tally never freeze between blows** (December 2026; `own` and `pair` in `js/foe.js`, `collectorFly2` and the like in
   `js/poses.js`): each kind has two poses for flying at you, hanging in the air and standing in the street, and drifts between
   them. Back, left arm, right arm and legs each drift on a clock of their own, so there is no moment when all of him is still.

@@ -1569,8 +1569,8 @@ body.pad #pauseKeys{display:none}
   // the landing and timing help: where a player should stand for the ball that is theirs, and how long they have.
   // kind 'pass' or 'set' or 'over' (in = seconds until it is at hand height) or 'jump' (jumpIn = seconds until the jump)
   function aid(S, i) {
-    if (S.phase !== 'rally') return null;
-    brain(S);
+    // only step() works out whose ball it is: the page asks between steps, when the look-ahead can be from before the touch
+    if (S.phase !== 'rally' || S.brK !== S.ball.hid + ':' + S.netN) return null;
     var p = S.P[i], n = nextTouch(S, p.tm); if (S.ask !== i) return null;
     if (S.atkT && (n === 3 || S.lastKind === 'hi') && S.atkT - S.t > -0.1) {
       var j = S.atkT - upT(p) - S.t;

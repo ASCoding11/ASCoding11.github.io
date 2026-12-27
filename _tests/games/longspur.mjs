@@ -123,6 +123,10 @@ export default {
       await pays('depot', 'Dry Wells'); t.same([await near('agent', 15), (await now())[0]], [[true, true], cash], 'you and your horse at Dry Wells, and the cash'); await again(t); t.same([await near('agent', 25), (await now())[0]], [[true, true], cash], 'the same going on from the saved game'); await pays('station', 'Longspur'); t.same([await near('depot', 15), (await now())[0]], [[true, true], cash], 'you and your horse back at the depot, and the cash');
       const apart = () => t.eval(() => { const h = __ls.player.horse, a = __ls.player.a; return Math.hypot(h.x - a.x, h.z - a.z); }), put = d => t.eval(d => { __ls.player.a.place(-400, 300, 0); __ls.player.horse.place(-400 + d, 300, 0); __ls.player.horse.mode = 'stay'; }, d), reach = await t.eval(() => __ls.TUNING.horse.call); await put(reach + 40); await t.key('h'); await t.run(2500); t.check(await apart() > reach + 38, 'a horse out of hearing comes when you whistle'); await put(60); await t.run(1000); t.check(await apart() > 58, 'the horse comes before you whistle'); await t.key('h'); await t.needs(() => { const h = __ls.player.horse, a = __ls.player.a; return Math.hypot(h.x - a.x, h.z - a.z) < 6; }, 15000, 'fifteen seconds after a whistle the horse, sixty metres off, is not here');
     },
+    "an outlaw's horse slides along a porch instead of stopping dead": async t => {
+      await fresh(t); const r = await t.eval(() => { const L = __ls, h = new L.folk.Mount('bay', 55.6, 5.8, Math.PI * 1.35, false); h.owner = 'gang'; h.rider = {}; const x = h.x, z = h.z; let up = 0; for (let i = 0; i < 90; i++) { h.ctl.a = Math.PI * 1.35; h.ctl.v = 6; h.step(1 / 30); up = Math.max(up, h.y - L.land.h(h.x, h.z)); } return [Math.hypot(h.x - x, h.z - z), up]; });
+      t.check(r[0] > 6, `three seconds against a Main Street porch took the horse ${r[0].toFixed(1)} m`); t.check(r[1] < 0.12, `the horse is ${r[1].toFixed(2)} m up on a porch`);
+    },
     'a small push of the stick walks, a full one runs': { size: 'phone', test: async t => {
       await fresh(t); const speed = async dy => { await t.finger('touchStart', [[90, 560]]); await t.finger('touchMove', [[90, 560 - dy]]); await t.run(1200); const v = await t.eval(() => __ls.player.a.sp); await t.finger('touchEnd'); await t.run(900); return v; };
       const a = await speed(20), b = await speed(56); t.check(b > 2, `a full push goes ${b.toFixed(2)} m a second`); t.check(a < b * 0.8 && a > 0.2, `a third of the way out goes ${a.toFixed(2)} m a second, all the way ${b.toFixed(2)}`);
@@ -135,6 +139,7 @@ export default {
   },
 
   breaks: [
+    { name: 'a porch stops an outlaw’s horse dead', file: 'js/folk.js', find: "this.owner === 'player' ? 1 : 2", put: "1", test: "an outlaw's horse slides along a porch instead of stopping dead" },
     { name: 'a bad volume in the save is kept', file: 'js/core.js', find: ": num(o[k][j])) S[k][j]", put: ": true) S[k][j]", test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'a bad place in the save is kept', file: 'js/core.js', find: "if (!obj(S.at) || ![S.at.x, S.at.z, S.at.a].every(num)) S.at = null;", put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'one bad part in the save wipes its good neighbours', file: 'js/core.js', find: "S[k] = f[k]; if (obj(o[k])) for", put: "S[k] = f[k]; if (obj(o[k]) && Object.values(o[k]).every(num)) for", test: 'a save with a bad part in it still opens, and keeps the rest' },

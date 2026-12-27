@@ -4,7 +4,7 @@
 
 ranked ratings (Elo), one per game, for the online games that end with a winner: Boostball, Rumble Karts, Backrooms
 1v1–4v4, Battle Royale, Slipstream, Turbo Trail, Tumble Trials, Chromaflage, Props vs Hunters, Puffer Party,
-Deepword's Brawl, Lokop, Sky Duel and Dark Splash. Shell Crackers keeps its own older rating (`shellcr-rank`,
+Deepword's Brawl, Lokop, Sky Duel, Dark Splash and Keyed Up (not its handicap races). Shell Crackers keeps its own older rating (`shellcr-rank`,
 `rooms/sc-ratings`) and doesn't load this file; the maths here is the same as its. Each game loads it next to
 stats.js (`<script src="/e63334287a3deaa3/elo.js" data-game="<folder>" defer></script>`) and calls
 `BackRoomElo.report({ id, won, opp: [{ u: uid, s }, { bot: 1, s }] })` once where its online match or round ends
