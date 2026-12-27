@@ -180,7 +180,7 @@
     if (!$('banner').hidden) { if (bannerQ.length < 3) bannerQ.push([title, sub, cls, sec]); return; }
     var b = $('banner'); $('bnT').textContent = title; $('bnS').textContent = sub || ''; $('bnS').hidden = !sub;
     b.className = 'show ' + (cls || ''); b.hidden = false; void b.offsetWidth; b.classList.add('in'); hudN = 0;
-    document.documentElement.style.setProperty('--bnb', Math.round(b.offsetTop + b.offsetHeight / 2) + 'px'); document.body.classList.add('bn');   // toasts go under it meanwhile
+    document.documentElement.style.setProperty('--bnb', Math.round(b.offsetTop + b.offsetHeight * (+getComputedStyle(b).getPropertyValue('--bnh') || 0.5)) + 'px'); document.body.classList.add('bn');   // toasts go under it meanwhile (--bnh: how much of it is below its top edge)
     clearTimeout(bannerT); bannerT = setTimeout(function () { b.classList.remove('in'); bannerT = setTimeout(function () { b.hidden = true; document.body.classList.remove('bn'); if (bannerQ.length) banner.apply(null, bannerQ.shift()); }, 450); }, (sec || 3.2) * 1000);
   }
   function float(text, x, y, z, cls) {

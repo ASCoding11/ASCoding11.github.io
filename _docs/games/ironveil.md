@@ -504,7 +504,8 @@ hedges, a ruined barn and the road the lorries use; a belt of wire right across 
 east end (a striped pole and a sentry box); a sap at x -42.5 that runs north through the wire into the trench line;
 the trench line, bays 16 m long zig-zagging along the north foot of an earth bank from the command post's door at
 the west end to the point at the east (walls 1.8 m high, two machine-gun nests laid north over the wire); under the
-bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, trolleys, store
+bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, whose light hangs a metre under the ceiling, over
+half a metre below the bulb: level with the lintels and the air duct it left their undersides navy blue; trolleys, store
 rooms to the north at x -32, 0 and 32, the middle one the crew room with bunks, a branch south to the back door of
 each casemate, a machine gun at the east end laid down its length, and a door out at each end); the command post at
 its west end (the officer at the map table, the wireless operator and the man at the periscope, all with their backs
@@ -1317,7 +1318,9 @@ stains, moss low down and on north faces, lichen on roofs, and on a burnt buildi
 relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
 laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
 broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
-shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+shapes of all sizes with no courses, which read as crazy paving stood on end. Where the concrete
+has broken away (`sp` in `concrete`) gravel of about 2 cm shows, set in cement, close to it in colour; the 5 cm stones
+it had before 27 December 2026, near-black next to cream, looked like camouflage paint. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The

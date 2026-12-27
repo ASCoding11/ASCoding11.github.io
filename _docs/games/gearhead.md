@@ -630,6 +630,11 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
 - **Layout notes.**
   - In a window 701 to 1000 px wide (half a Mac screen) the job line and its arrow chip may take two rows (`#jRow`
     wraps), because beside each other the job was squeezed to a word a line. `_tests/games/gearhead.mjs` checks it.
+  - **Half a computer's screen (27 December 2026).** With a mouse, in a window 701 to 1099 px wide and over 500 tall, the
+    goals sit under the menu buttons on the right (390 px wide, 16 px text), not between the money and the buttons, where
+    they had 230 px and broke into five lines of 12 px. The buttons take the whole line beside the money, so they stay on one
+    row. Two cases keep the old place: a race (its distance and clock are at the top middle) and a laptop's touch screen in
+    use (`body.touch`). `_tests/games/gearhead.mjs` checks six window sizes.
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).
   - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it. A car called
