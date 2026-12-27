@@ -239,6 +239,19 @@ export default {
       const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
       t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
     } },
+    'Play again asks for the mouse once, and says Click to play when the browser does not give it': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.damageEntity(p, 999, false, [...D.bots.keys()][0], p.pos.clone(), 'ar'); });
+      await t.needs(() => !document.querySelector('#end').hidden, 20000, 'the match never ended');
+      await t.run(800);
+      // (a browser that takes the request and never gives the mouse)
+      await t.eval(() => { window.__asks = 0; Element.prototype.requestPointerLock = () => { window.__asks++; }; });
+      await t.press('#again'); await t.run(1500);
+      const r = await t.eval(() => ({ asks: window.__asks, paused: !document.querySelector('#pause').hidden, chip: [...document.querySelectorAll('#hud *')].some(e => !e.children.length && e.textContent === 'Click to play' && e.offsetParent !== null) }));
+      t.check(r.asks === 1, `Play again asked for the mouse ${r.asks} times in one go`);
+      t.check(!r.paused, 'the new match opened on the pause screen');
+      t.check(r.chip, 'with no mouse, nothing said Click to play');
+    },
     'stepping sideways, no thigh comes up in front of the belt': async t => {
       await field(t); await t.run(600);
       // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
@@ -407,6 +420,8 @@ export default {
     { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
+    { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },

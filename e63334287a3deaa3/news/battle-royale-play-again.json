@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Play again starts playing",
+  "tags": ["Battle Royale"],
+  "items": ["Play again drops you straight into the next match instead of opening on the pause screen"],
+  "es": {
+    "Play again starts playing": "Jugar otra vez ya te pone a jugar",
+    "Battle Royale": "Battle Royale",
+    "Play again drops you straight into the next match instead of opening on the pause screen": "Jugar otra vez te lleva directo a la siguiente partida en lugar de abrir en la pantalla de pausa"
+  }
+}

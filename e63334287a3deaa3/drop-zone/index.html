@@ -7685,9 +7685,9 @@ function updateHud(dt){
   let netTxt='';
   if(inPlay()){
     if(spec){const tg=camTarget();if(tg&&tg!==player)netTxt=T('Watching {n}',{n:tg.name})+(specCandidates().length>1?T(touchUI?' · tap Next':' · click for the next'):'');else if(!inMatch)netTxt=T(GM==='br'?'Watching · you\'ll drop in the next match':'Watching · you\'ll join at the next round')}
+    else if(!locked&&!fallback&&!touchUI&&!paused&&!bigMap&&!toolsOpen)netTxt=T('Click to play');   // the browser did not give the mouse
     else if(p.st==='bus')netTxt=t<busLine.tIn||t<0?T('Red light · green over the island in {n}',{n:Math.ceil(Math.max(0,busLine.tIn)-t)}):T('Green light · {k} · auto-drop in {n}',{k:touchUI?T('tap Jump'):T('{k} to jump',{k:T(KB.name(KB.keys('jump')[0]||'Space'))}),n:Math.ceil(busLine.tOut-t)});
     else if(p.st==='fall')netTxt=T('{k} opens the glider',{k:touchUI?T('Jump'):T(KB.name(KB.keys('jump')[0]||'Space'))});
-    else if(online&&!locked&&!fallback&&!touchUI&&!paused)netTxt=T('Click to play');
   }
   hud.net.hidden=!netTxt;if(netTxt&&hud.net.textContent!==netTxt)hud.net.textContent=netTxt;
   placeT-=dt;if(placeT<=0)hud.place.classList.remove('on');
@@ -8721,17 +8721,22 @@ const firing=()=>lmb||!!tAct.fire;
 function clearInput(){lmb=false;keys.clear();for(const k in tAct)tAct[k]=false;editHold=null}
 const view=renderer.domElement;
 let lockFromClick=false;
+let lockAsked=-1e9;   // when the browser was last asked for the mouse and has not answered yet
 function requestLock(fromClick){
   if(fallback||locked||touchUI||state!=='playing')return;
-  lockFromClick=!!fromClick;
+  // One request at a time: a second one while the first is pending made the browser drop the mouse for a moment, which
+  // paused the new match (Play again asked twice in one go).
+  if(performance.now()-lockAsked<1000){lockFromClick=lockFromClick||!!fromClick;return}
+  lockAsked=performance.now();lockFromClick=!!fromClick;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(onLockError)}catch(e){onLockError()}
 }
 function onLockError(){
+  lockAsked=-1e9;
   if(!everLocked&&lockFromClick){fallback=true;if(paused)resumeGame();return}
   if(paused)$('pauseMsg').textContent='Your browser needs a second before it gives the mouse back. Click Resume again.';
 }
 document.addEventListener('pointerlockerror',onLockError);
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===view;if(locked)everLocked=true;else if(state==='playing'&&!lobbyShown&&$('end').hidden&&!bigMap&&!toolsOpen)pauseGame()});
+document.addEventListener('pointerlockchange',()=>{lockAsked=-1e9;locked=document.pointerLockElement===view;if(locked)everLocked=true;else if(state==='playing'&&!lobbyShown&&$('end').hidden&&!bigMap&&!toolsOpen)pauseGame()});
 const canLook=()=>state==='playing'&&!paused&&!lobbyShown&&!toolsOpen&&inMatch&&player.alive&&inPlay()&&!cheering();
 document.addEventListener('mousemove',e=>{
   if(!canLook())return;
