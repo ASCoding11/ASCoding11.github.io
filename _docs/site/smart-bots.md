@@ -22,7 +22,7 @@ Mark each line when it is merged.
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
+5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack (done; see below), Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
@@ -131,6 +131,10 @@ the hunter so often (about 1 run in 10, was 3 to 4). Left: the same on Hard, whe
 10 points in three checks and 12 was asked for (an owner may still want it); a prop that gets wedged while running (two tries at making it give up at once missed the
 limit), and hunter bots that wander off after losing you, about 0.4 times a round on Normal, since fixing that makes hiding
 harder. The hunter bots don't know more than they should.
+
+Patch Attack (27 December 2026): built: bots no longer run home from a rival while their own white ring still protects
+them (about 45 times a round between 11 bots, now about 15). They look smarter but win no more. Left: running home past
+the very rival they flee, about one avoidable snip a round; mostly there was nowhere better to go.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
