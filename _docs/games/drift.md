@@ -23,6 +23,8 @@ Credits are only ever earned by driving; nothing is for real money.
   canvas is new. The cut is remembered in `drift:lite`; a setting the player picked is kept); `js/garage.js` the
   garage scene; `js/audio.js` every sound, made in code; `js/net.js` online; `js/game.js` the menus, modes, camera,
   controls and saving; `es.js` the Spanish; `places/` the pictures on the place cards.
+  `earlytap.js` is the first script in the page, so a menu tap made while the game is still loading counts
+  ([earlytap.md](../site/earlytap.md)); keep it first.
   On Low graphics nothing casts a shadow, so races at the lot, pass, lake and city don't keep casting scenery apart
   from the rest (`put` in `world.js`), which saves draw calls; a race on the pass also draws its big still meshes in
   32 m patches (`slice`, `look`), only the ones in view. A race may cost 131,000 triangles and 100 calls on Low.
