@@ -36,6 +36,9 @@
     spill: function (v) { for (var i = 0; i < 5; i++) { tone('sawtooth', 900 + 130 * (i * 3 % 5), 640 + 90 * (i * 3 % 5), 0.08 * v, 0.06, 0.02 + i * 0.075); } hiss('highpass', 2600, 1500, 0.8, 0.12 * v, 0.3); },
     phone: function (v, r) { tone('square', 880 * r, 880 * r, 0.05 * v, 0.06); tone('square', 1320 * r, 1320 * r, 0.05 * v, 0.09, 0.07); },
     // the big fan: it starts up, then it blows
+    // a puff showing up, and the big one when the photo is taken: soft air, then a sorry two notes
+    puff: function (v, r) { hiss('bandpass', 700 * r, 1500 * r, 2.2, 0.12 * v, 0.2, 0, 0.05); tone('sine', 340 * r, 520 * r, 0.09 * v, 0.14); },
+    stink: function (v) { hiss('bandpass', 300, 1200, 0.9, 0.2 * v, 0.7, 0.05, 0.2); wob(tone('triangle', 260, 246, 0.14 * v, 0.28, 0.2), 9, 6, 0.28); wob(tone('triangle', 196, 150, 0.16 * v, 0.6, 0.52), 8, 8, 0.6); },
     fan: function (v) { tone('sawtooth', 38, 118, 0.07 * v, 0.75, 0, 0.12); tone('triangle', 76, 236, 0.09 * v, 0.75, 0, 0.12); hiss('bandpass', 260, 900, 1, 0.12 * v, 0.6, 0, 0.3); },
     // the ship leans over: old wood, then water along the side
     creak: function (v) { wob(tone('sawtooth', 96, 74, 0.035 * v, 0.5, 0, 0.12), 23, 12, 0.5); hiss('bandpass', 300, 620, 0.8, 0.13 * v, 1.2, 0.1, 0.4); },
@@ -76,7 +79,7 @@
   function shake(ms) { if (buzz && !mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
 
   // ------------------------------------------------------------------ the band: tuba on the beat, squeezebox off it, a whistled tune on top
-  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, pie: -2, ball: 1, scarf: -1, ducks: 4, wedding: 1, pano: 4, fans: 2, sneeze: 0, camera: 1, mirror: 4, seesaw: 3, ice: 3, moon: -5, sea: -6, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
+  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, pie: -2, ball: 1, scarf: -1, ducks: 4, wedding: 1, pano: 4, fans: 2, sneeze: 0, camera: 1, mirror: 4, who: 6, seesaw: 3, ice: 3, moon: -5, sea: -6, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
   function hz(n) { return 261.6 * Math.pow(2, n / 12); }
   function bar() {
     if (!A || !band.k || A.state !== 'running') return; if (band.t < A.currentTime) band.t = A.currentTime + 0.05;

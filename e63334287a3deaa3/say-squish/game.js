@@ -320,6 +320,8 @@
       n = SQ.nap(S); V.eye = n.eye; if (S.ph === 'go') { if (n.wake && !V.woke) { Snd.play('gasp'); Snd.shake(40); } if (n.stir && !V.stir) Snd.play('stir'); V.snore = (V.snore || 0) - dt; if (n.wake || n.stir) V.snore = 0.9; else if (V.snore <= 0) { V.snore = 2.3; Snd.play('snore', 0.9); } } V.woke = n.wake; V.stir = n.stir; S.ps.forEach(function (p) { p.shock = n.wake && S.ph === 'go'; });
     } else if (S.kind === 'stools') S.props.forEach(function (b, j) { var up = SQ.above(S, j); b.due = S.ph === 'go' ? SQ.lands(j) - (S.len - S.t) : S.ph === 'show' || S.ph === 'over' ? 0 : 9; if (b.up > 0 && !up && S.ph === 'go') { puff(b, 7); Snd.play('thunk', 0.8); shake = Math.max(shake, 0.3); } b.up = up; });
   }
+  // Who Was It?: a soft sound as each puff shows, the same on every phone, so it gives nothing away
+  function puffSound(S) { var n = S.ph === 'go' ? S.props.filter(function (b) { return b.k === 14 && SQ.puffAge(S, b) >= 0; }).length : 0; if (n > (V.puffs | 0)) Snd.play('puff', 0.8); V.puffs = n; if (S.ph === 'show' && !V.stank) Snd.play('stink', 1); V.stank = S.ph === 'show'; }
   // Too Many Hats. A friend's screen is told where a loose hat is, but net.js only takes its kind and design again when it has moved: take them from the newest, and time the flight here
   function hats(S, dt) {
     if (mode === 'net' && !Net.host) { var n = Net.newest && Net.newest.S.props; S.props.forEach(function (b, j) { if (n && n[j]) { b.k = n[j].k; b.down = n[j].down; } if (b.k === 13) b.age = (b.age || 0) + dt; else b.age = 0; }); }
@@ -328,7 +330,7 @@
   }
   var counted = 0, liveT = 0, lineAt = -1;
   function tick(dt) {
-    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); if (S.kind === 'fans') mob(S); if (S.kind === 'sneeze') itch(S); if (S.kind === 'seesaw') tip(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
+    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); if (S.kind === 'fans') mob(S); if (S.kind === 'sneeze') itch(S); if (S.kind === 'seesaw') tip(S); if (S.kind === 'who') puffSound(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
     var g = SQ.gust(S), q = g > 0 ? 1 : g < 0 ? -1 : 0; if (q !== (V.gq || 0)) { V.gq = q; if (q) Snd.play(q > 0 ? 'whoosh' : 'fan'); } g = SQ.heel(S); q = g > 0.1 ? 1 : g < -0.1 ? -1 : g ? V.hq || 0 : 0; if (q !== (V.hq || 0)) { V.hq = q; if (q) Snd.play('creak'); }
     if (S.ph === 'go' || S.ph === 'ready') {
       $('say').hidden = false; var cake = S.kind === 'cake', hush = cake || S.kind === 'mirror', strips = S.kind === 'pano' ? SQ.PANO.n : 1, mid = S.shot % strips > 0, n = S.ph === 'go' && !hush && !mid ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
@@ -337,7 +339,7 @@
     if (!$('hint').hidden) { var th = input(); if (th.mx || th.mz) moved += dt; if (moved > 0.6) { hint(false); store.set('moved', 1); } } liveT -= dt; if (liveT <= 0) { liveT = 0.12; live(S); }
   }
   function live(S, P) {
-    if (me < 0 || !P && (S.ph === 'show' && S.kind !== 'fans' && S.kind !== 'mirror' || S.ph === 'over')) return; var p = S.ps[me], os = S.ps.map(SQ.outline), k = S.kind, r = SQ.look(S.ps, os, me, S.frame, S.props, S.props.map(SQ.cutout)), t, cls = 'ok', sc = r.see * (0.5 + 0.5 * p.smile), by = r.by >= 100 ? 'a cutout' : r.by >= 0 ? V.names[r.by] : '';
+    if (me < 0 || !P && (S.ph === 'show' && S.kind !== 'fans' && S.kind !== 'mirror' && S.kind !== 'who' || S.ph === 'over')) return; var p = S.ps[me], os = S.ps.map(SQ.outline), k = S.kind, r = SQ.look(S.ps, os, me, S.frame, S.props, S.props.map(SQ.cutout)), t, cls = 'ok', sc = r.see * (0.5 + 0.5 * p.smile), by = r.by >= 100 ? 'a cutout' : r.by >= 0 ? V.names[r.by] : '';
     if (SQ.behind(S, me)) { var end = M.pics[M.pics.length - 1]; if (!P && end && end.r === M.at && end.s === S.shot) P = end; var lost = SQ.missed(P || { rows: SQ.judge(S.ps, S.frame, S.props), hold: me }), most = S.n - 1; sc = lost / most; cls = lost ? 'ok' : 'bad'; t = lost === most ? P ? 'Not one of them made it!' : 'Nobody in it. ' + (SQ.ready(S) ? 'Snap!' : 'Keep it there!') : lost + ' of ' + most + ' cut out'; }
     else if (p.off) { t = 'You fell off!'; cls = 'gone'; }
     else if (k === 'camera' && S.ph === 'ready') t = 'Stay in the picture!';
@@ -382,6 +384,21 @@
       if (snap && snap.rows && snap.rows[me]) { sc = clamp(snap.rows[me].pts / S.dbl / SQ.MIRROR.pay, 0, 1); cls = sc >= 0.5 ? 'ok' : 'bad'; t = his >= 0 ? sc >= 0.75 ? 'A perfect reflection!' : sc >= 0.5 ? 'Nearly ' + V.names[his] : sc > 0 ? 'Not much of a reflection' : V.names[his] + ' got away' : sc >= 0.5 ? 'You shook them off!' : 'They copied you'; }
       else if (his >= 0) { sc = SQ.likeness(S, me); cls = sc >= 0.75 ? 'ok' : sc > 0 ? 'bad' : 'gone'; t = S.ph === 'ready' ? 'You are the reflection. Copy ' + V.names[his] + '!' : sc >= 0.75 ? 'Spot on! Stick with ' + V.names[his] : 'Get into ' + V.names[his] + '’s outline'; }
       else { sc = mates.length ? 1 - mates.reduce(function (a, i) { return a + SQ.likeness(S, i); }, 0) / mates.length : 0; cls = sc >= 0.75 ? 'ok' : sc >= 0.35 ? 'bad' : 'gone'; var them = mates.map(function (i) { return V.names[i]; }).join(' and '); t = S.ph === 'ready' ? 'You are the real one. Shake off ' + them + '!' : sc >= 0.75 ? 'They’ve lost you. Keep it up!' : them + (mates.length > 1 ? ' are' : ' is') + ' copying you. Dodge!'; }
+    }
+    else if (k === 'who') {
+      // this line is on your own phone only. Nothing in it may tell an innocent who it is before the flash
+      var its = SQ.culprit(S), pic = S.ph === 'show' && M.pics[M.pics.length - 1];
+      if (pic && pic.rows && pic.rows[me]) {
+        var src = its < S.n ? pic.at[its] : (pic.props || []).filter(function (b) { return b.k === 15; })[0], held = src ? pic.at.filter(function (q, i) { return i !== its && SQ.fumed(null, q, src); }).length : 0;
+        if (its === me) { sc = held / Math.max(1, S.n - 1); cls = held ? 'ok' : 'bad'; t = held ? 'You got ' + (held > 1 ? held + ' of them!' : 'one of them!') : 'Nobody was near enough'; }
+        else { var hit2 = src && SQ.fumed(null, pic.at[me], src); sc = hit2 ? 0.1 : 1; cls = hit2 ? 'bad' : 'ok'; t = (hit2 ? 'Phew-ee! You were caught. ' : 'You got clear! ') + (its < S.n ? 'It was ' + V.names[its] : 'It was the dog'); }
+      } else if (its === me) {
+        var due = SQ.nextPuff(S), reachers = S.ps.filter(function (q) { return q !== p && SQ.fumed(S, q, p); }).length; sc = reachers / Math.max(1, S.n - 1); cls = 'ok';
+        t = S.ph === 'ready' ? 'It\u2019s you. Act normal.' : due !== null && due < SQ.WHO.warn ? 'It\u2019s you. Here comes one\u2026' : 'It\u2019s you. Act normal. ' + reachers + ' in reach';
+      } else {
+        var friend = SQ.company(S, p); sc = friend ? 1 : 0.5; cls = r.out > 0.6 && S.ph === 'go' ? 'gone' : 'ok';
+        t = S.ph === 'ready' ? 'Who keeps doing that? Watch the puffs' : cls === 'gone' ? 'Get in the photo!' : friend ? 'You have company. Is it safe company?' : 'Find somebody safe to stand by';
+      }
     }
     else if (k === 'hats') { var on = SQ.slot(S, me), top = 0; S.ps.forEach(function (q, i) { top = Math.max(top, SQ.slot(S, i)); }); sc = on / Math.max(1, top); cls = !on ? 'gone' : on === top ? 'ok' : 'bad'; t = S.ph === 'ready' ? 'Grab hats. Bump into people to knock theirs off' : !on ? 'No hats! Walk over one' : on >= SQ.HATS.max ? 'No more room up there. Keep away!' : on === top ? on + (on > 1 ? ' hats' : ' hat') + ', the most. Don’t get bumped!' : on + (on > 1 ? ' hats. ' : ' hat. ') + 'Go for the tallest pile!'; }
     else if (k === 'pile') { var lv = SQ.slot(S, me), most = 0; S.ps.forEach(function (q, i) { most = Math.max(most, SQ.slot(S, i)); }); sc = lv / 3; cls = lv || p.under ? 'ok' : 'gone'; t = lv ? (lv === most ? 'Top of the pile! ' : 'Level ' + lv + '. ') + (p.under ? 'Hold them up!' : lv === most ? 'Stay up!' : 'Go higher!') : p.under ? 'Carrying. Stand still!' : 'Hop onto somebody!'; }

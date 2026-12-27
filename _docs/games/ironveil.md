@@ -1399,6 +1399,17 @@ heights differed slightly from Medium and High in all three missions. Each tree 
 numbers on every quality, and Low just builds fewer of the shapes (keep it that way: anything quality-dependent
 takes its numbers from a stream of its own, or takes the same count on every quality).
 
+**Bare winter trees (December 2026):** on a map with snow (`PR.winter`, only The Radio Mast) every tree that is not a
+spruce stands without leaves, 68 of them. `bareCrown()` (`props.js`) builds the crown: a leader and four or five
+crooked limbs that taper, smaller branches all round each limb, and on every end a card of fine twigs (`twigcard` in
+`tex.js`: a crooked stem, side twigs turn about, finer ones on those). The twig cards are lit as part of one round
+crown, so the side towards the moon looks frosted and the side against the sky is black. Until then a bare tree was a
+trunk with a few straight, thick arms that stopped short. The card's alpha test is lower than the leaves' (`cut: 0.16`
+in the material's line, 0.4 without it), because thin twigs fade out first when seen small. The normal passed to
+`b.add` is a list of three numbers; a `Vector3` there gives NaN colours, which draw black with a white glow. The
+trunk's collider, the shared-stream draws and the rule that nothing hangs below 2.5 x the tree's scale are the old
+tree's. At the mission's start High went from 1.28 to 1.34 million triangles and Low from 369,000 to 374,000.
+
 **Hedgerows and bushes (December 2026):** a hedgerow (`PR.hedge`) is a long leafy mass on a rounded earth bank, both
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
 that rises and falls and ends that round off. The leafy body is shaded like the trees' leaf masses, its leaf cards
