@@ -887,7 +887,7 @@ daylight grey, as if floodlit, so a few days later the lift took its place), `co
 picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
 under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
 everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
-pictures use 0.25), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+pictures use 0.25. At half strength or less it also fades out on near-black, below 0.03: the tint is added, so on black steel it is all there is to see, and by day the held gun looked navy in the open. Under a moon it stays whole), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in

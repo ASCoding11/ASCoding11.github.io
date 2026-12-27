@@ -148,7 +148,7 @@
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(vec3(l), c, 1.08);                                   // filmic curve, pulled a little toward neutral so bright lights don't go neon
         vec3 t = aces(c); float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 0.9 - 0.25 * smoothstep(0.6, 1.0, tl));
-        t += uCool * vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows: the moon's blue, so half of it by day and a fifth under a roof (uCool)
+        t += uCool * mix(smoothstep(0.0, 0.03, tl), 1.0, clamp(uCool * 2.0 - 1.0, 0.0, 1.0)) * vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows: the moon's blue, so half of it by day and a fifth under a roof (uCool). It is added, so on near-black it is all there is to see: only the moon may turn black blue, elsewhere it fades out below 0.03
         t *= mix(vec3(1.0), vec3(1.05, 1.0, 0.93), smoothstep(0.45, 1.0, tl));     // warm highlights
         float vig = smoothstep(0.95, 0.25, sqrt(r2) * (1.25 - 0.15 * uAim)); t *= mix(0.42, 1.0, vig);
         float tg = dot(t, vec3(0.299, 0.587, 0.114)); t = mix(t, vec3(tg) * vec3(1.0, 0.9, 0.88), uLow * 0.6);
