@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
+   Hunt (studied, left alone: see below), Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -203,6 +203,14 @@ on fresh fights: 59.6 damage a minute against a limit of 55.7, then 59.1 against
 On another 12 and 10 fights Normal had been within its limits, so ten fights are a noisy test. In 18 tuning fights a level, split by who did
 the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
 try should start from those two and judge on many more fights.
+
+**Long Hunt** (December 2026, left alone): frightened land animals run into the lake or marsh pools and gallop along the bottom, where the
+player can't see or hit them. `Animal.move` in `js/wild.js` tries left and right in turn for a clear way every 0.12 to 0.2 s, so it keeps
+changing its mind and swings round through the water. In scripted hunts it happened in view for over half a second in 2 to 73% of hunts on the
+missions counted, and in 98% on Heat (m2). Following one side of the water until past it nearly ended that (Heat 11.6 to 0.13 animals a
+hunt) but missed two limits: on Heat animals galloped in circles for 10 s a hunt (0.3 today), and the animals' update cost 8 to 11% more
+(limit 5%). Heat also got much easier (wins 40 to 70%). An untried idea: work out dry routes round the water once a hunt and let
+animals look them up. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run towards it.
 
 **Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
 (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
