@@ -1301,7 +1301,9 @@ interior mapping, with the stone reveal, wallpaper, floor, ceiling, a curtain, t
 room its lamp), and marks on surfaces are one mesh per map (`MO.decalMat`, `MO.decalGeo`: soot over openings, scorch
 on the ground, runs under sills, stains; each mark's seed is its vertex colour); both carry their data in their UVs,
 so they are added with `keepUV`. Houses take shell holes, burnt roofs and soot (`damage()` in `props.js`); the huts
-were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). New props:
+were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). A hut stands on piers 45 cm
+high: the space under it is a dark block closed by rough boards between the piers, because the lit ground showing
+straight through made the huts look as if they hovered. New props:
 `wreckTruck`, `wreckCar`, `wreckTank` (now in `vehicles.js`), `crater`, `rubble` (low cover), `litter`, `kit`,
 `brokenWall`, `fallenTree`, `tinSheet`, `timber`, `snowBank`, and `PR.blaze`, a fire that burns on. Each map has a
 December 2026 section of wrecks, craters, rubble and cover inside `PR.apart(k, fn)`, which gives it a random stream
