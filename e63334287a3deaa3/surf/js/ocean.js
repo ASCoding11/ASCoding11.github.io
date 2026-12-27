@@ -116,11 +116,18 @@
       br = max(br, e == 0.0 ? smoothstep(3.1, 4.2, b) * smoothstep(1.15, 1.5, q) * smoothstep(2.1, 1.7, q) * 0.33 : 0.0);
       float lipf = e == 0.0 ? smoothstep(1.1, 1.45, q) * smoothstep(6.6, 5.4, b) : 0.0; br = mix(br, min(br, 0.24 + 0.24 * big + 0.36 * smoothstep(4.4, 6.2, b)), lipf);
       float bk = smoothstep(4.4, 6.2, b) * smoothstep(0.04, 0.3, br), g = vR - vU.y, h = 0.5; vec2 bp = vec2(vU.x, vR); if (bk > 0.01) { h = boil(bp, uT, g); br = clamp(br + (h - 0.40) * 3.2 * br * (1.0 - br) * bk, 0.0, 1.0); }
-      float roll = smoothstep(4.4, 6.6, b) * smoothstep(0.35, 0.85, br) * (e == 0.0 ? 1.0 : 0.7), fo = clamp(max(br, past), 0.0, 1.0); vec2 fp = u, wu = u + (texture2D(uNoise, u * 0.23).rg - 0.5) * 2.2 + (texture2D(uNoise, u * 0.9 + 0.4).gb - 0.5) * 0.5;
-      vec4 f1 = mix(texture2D(uFoamT, wu * 0.21), texture2D(uFoamT, wu * vec2(0.34, 0.11) + 0.4), max(face, lipf)), f2 = texture2D(uFoamT, wu * vec2(0.62, 0.40) + 0.3), z1 = texture2D(uNoise, fp * 0.17 + vec2(0.0, uT * 0.06)), z2 = texture2D(uNoise, fp * 0.62 + vec2(uT * 0.09, 0.3)), z3 = texture2D(uFoamT, fp * 0.9 + vec2(0.0, uT * 0.12));
-      float lumps = z1.r * 0.62 + z2.g * 0.27 + z3.a * 0.11, lace = max(f1.r, f2.r * 0.70) * 0.74 + f1.b * 0.26 + f2.g * 0.10, solid = 0.30 + 0.85 * lumps;
-      float w = smoothstep(1.02 - fo, 1.40 - fo, mix(lace, solid, smoothstep(0.55, 0.95, br) * mix(0.35, 1.0, roll))) * smoothstep(0.02, 0.2, fo); float thin = smoothstep(0.75, 0.40, br); w *= 1.0 - thin * (0.38 + 0.62 * smoothstep(0.66, 0.30, z3.a * 0.7 + f2.a * 0.3)); rim = max(rim, torn); w = max(max(w, rim * smoothstep(0.25, 0.60, z3.a * 0.6 + f2.a * 0.4)), roll * smoothstep(0.75, 1.0, br) * mix(0.10, 1.0, smoothstep(0.14, 0.40, h * 0.58 + 0.34 * max(f1.r, f2.r * 0.9) + 0.55 * (z3.a - 0.45))));
-      vec3 fn = N; if (w > 0.004) { float k = max(mix(0.18, 1.0, roll), 0.55 * lipf) * smoothstep(160.0, 12.0, cd), a0 = z1.r * 0.62 + z2.g * 0.17; fn = normalize(N - (tx * (lump(fp + vec2(0.10, 0.0)) - a0) + ty * (lump(fp + vec2(0.0, 0.10)) - a0)) * 14.0 * k + (tx * (z3.a - 0.5) + ty * (z3.g - 0.4)) * 0.35 * k); }
+      float roll = smoothstep(4.4, 6.6, b) * smoothstep(0.35, 0.85, br) * (e == 0.0 ? 1.0 : 0.7), fo = clamp(max(br, past), 0.0, 1.0); vec2 fp = u;
+      rim = max(rim, torn); float w = 0.0, lumps = 0.5; vec4 f1 = vec4(0.4), f2 = f1, z1 = f1, z2 = f1, z3 = f1;
+      // most of the sea has no foam on it, so it skips all of this. Reads inside an if can pick the wrong mip along its edge, which doesn't show: foam has faded to nothing there
+      if (fo > 0.08 || rim > 0.0) { vec2 wu = u + (texture2D(uNoise, u * 0.23).rg - 0.5) * 2.2;
+      #ifndef LOW
+      wu += (texture2D(uNoise, u * 0.9 + 0.4).gb - 0.5) * 0.5;
+      #endif
+      float ff = max(face, lipf); f1 = vec4(0.0); if (ff < 0.99) f1 += texture2D(uFoamT, wu * 0.21) * (1.0 - ff); if (ff > 0.01) f1 += texture2D(uFoamT, wu * vec2(0.34, 0.11) + 0.4) * ff;
+      f2 = texture2D(uFoamT, wu * vec2(0.62, 0.40) + 0.3); z1 = texture2D(uNoise, fp * 0.17 + vec2(0.0, uT * 0.06)); z2 = texture2D(uNoise, fp * 0.62 + vec2(uT * 0.09, 0.3)); z3 = texture2D(uFoamT, fp * 0.9 + vec2(0.0, uT * 0.12));
+      lumps = z1.r * 0.62 + z2.g * 0.27 + z3.a * 0.11; float lace = max(f1.r, f2.r * 0.70) * 0.74 + f1.b * 0.26 + f2.g * 0.10, solid = 0.30 + 0.85 * lumps;
+      w = smoothstep(1.02 - fo, 1.40 - fo, mix(lace, solid, smoothstep(0.55, 0.95, br) * mix(0.35, 1.0, roll))) * smoothstep(0.02, 0.2, fo); float thin = smoothstep(0.75, 0.40, br); w *= 1.0 - thin * (0.38 + 0.62 * smoothstep(0.66, 0.30, z3.a * 0.7 + f2.a * 0.3)); w = max(max(w, rim * smoothstep(0.25, 0.60, z3.a * 0.6 + f2.a * 0.4)), roll * smoothstep(0.75, 1.0, br) * mix(0.10, 1.0, smoothstep(0.14, 0.40, h * 0.58 + 0.34 * max(f1.r, f2.r * 0.9) + 0.55 * (z3.a - 0.45)))); }
+      vec3 fn = N; if (w > 0.004 && roll < 0.99) { float k = max(mix(0.18, 1.0, roll), 0.55 * lipf) * smoothstep(160.0, 12.0, cd), a0 = z1.r * 0.62 + z2.g * 0.17; fn = normalize(N - (tx * (lump(fp + vec2(0.10, 0.0)) - a0) + ty * (lump(fp + vec2(0.0, 0.10)) - a0)) * 14.0 * k + (tx * (z3.a - 0.5) + ty * (z3.g - 0.4)) * 0.35 * k); }
       float fz = 0.5, fr2 = 0.5; if (roll > 0.01 && w > 0.004) { // up close: smaller puffs on the big ones, down to froth
         vec2 e1 = vec2(0.09, 0.0), s1 = vec2(bp.x + 0.7 * uT, bp.y + 2.3 * uT) * 0.150, s2 = vec2(bp.x - 0.5 * uT, bp.y - 0.5 * g) * 0.46; float near = smoothstep(70.0, 8.0, cd), m = 0.72 * sqrt(H / 3.3);
         #define FZ(o) (0.15 * puff(texture2D(uNoise, s1 + (o) * 0.150).b) + 0.10 * puff(texture2D(uNoise, s2 + (o) * 0.46).b))
