@@ -487,7 +487,9 @@ is, `legTo` bends the leg to get there. While a foot is down it goes back exactl
 it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
 turn up to 46 degrees toward the way the body is moving, sideways too, and step sideways
 or backward for the rest (`u.lt_`). Sideways and at a slant each foot has its own lane, `LANE` apart across the way it
-goes, so the feet step past each other; straight forward and back have no lanes. Stepping sideways, the passing foot is
+goes, so the feet step past each other; straight forward and back have no lanes. When the other foot has to lead (strafing,
+then forward or back pressed too) the lanes swing round through a wider stance instead of crossing on one spot: they are
+eased as a width and a direction, never as two straight numbers. Stepping sideways, the passing foot is
 lifted less than going straight: with the lanes, a knee raised as high as running forward brought the thigh up in front
 of the belt. A wider lane did the same, so the boots can still brush. The hips come down as far as the legs need
 to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the

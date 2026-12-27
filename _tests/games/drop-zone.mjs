@@ -276,6 +276,23 @@ export default {
         t.check(r.left > -.5 && r.right > -.5 && r.edge < .5, `at ${w}x${h} the storm chip's words stick ${(-r.right).toFixed(0)} px out of it on the right`);
       }
     },
+    'going from a sidestep to a slant, the two feet do not go through each other': async t => {
+      await field(t); await t.run(600);
+      // (the other foot has to lead: strafing, then forward or back pressed too, at six moments of the stride)
+      const feet = () => t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
+        const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); });
+      for (const [a, b] of [['KeyA', 'KeyW'], ['KeyA', 'KeyS'], ['KeyD', 'KeyW'], ['KeyD', 'KeyS']]) {
+        let least = 9;
+        for (let hold = 500; hold < 900; hold += 68) {
+          await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(40, 80); D.player.yaw = 0; }); await t.run(400);
+          await t.eval(a => { __dz.keys.add(a); }, a); await t.run(hold);
+          await t.eval(b => { __dz.keys.add(b); }, b);
+          for (let i = 0; i < 10; i++) { await t.run(34); least = Math.min(least, await feet()); }
+        }
+        t.check(least > 0.3, `the feet came within ${least.toFixed(2)} of each other, ${a} then ${b} too`);
+      }
+      await t.eval(() => { __dz.keys.clear(); });
+    },
     'stepping sideways, no thigh comes up in front of the belt': async t => {
       await field(t); await t.run(600);
       // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
@@ -450,6 +467,8 @@ export default {
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'the storm chip held to the width of the map', find: '#stormT{align-self:flex-end;min-width:100%}', put: '#stormT{}', test: 'a storm chip with wider letters than the map grows leftward and stays on the screen' },
+    { name: 'the lanes swap straight across', find: 'u.lx=wr*Math.cos(u.la);u.lf=u.lr*Math.sin(u.la);', put: 'u.lx=(u.qx||0)+(tx-(u.qx||0))*eo;u.lf=(u.qf||0)+(tf-(u.qf||0))*eo;u.qx=u.lx;u.qf=u.lf;', test: 'going from a sidestep to a slant, the two feet do not go through each other' },
+    { name: 'no wider step while the other foot takes the lead', find: 'const wr=u.lr+.12*', put: 'const wr=u.lr+0*', test: 'going from a sidestep to a slant, the two feet do not go through each other' },
     { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
