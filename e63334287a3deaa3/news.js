@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.6', title: 'Slither Snake calls you Tú in Spanish', kind: 'fix',
+     tags: ['Slither Snake', 'Spanish'], items: [
+      'Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.']},
+    {date: '2026-12-27', version: '2.245.5', title: 'Deepword\'s waiting line is in Spanish too', kind: 'fix',
+     tags: ['Deepword', 'Spanish'], items: [
+      'Playing in Spanish in a room? The line you see while the next prompt loads now matches: "Ya viene la ronda 2…".']},
+    {date: '2026-12-27', version: '2.245.4', title: 'The leaderboard\'s game menu is fully in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Leaderboard'], items: [
+      'With the site in Spanish, the menu\'s group headings and the Daily Puzzles board now show in Spanish too.']},
     {date: '2026-12-27', version: '2.245.3', title: 'Showdown: every name and chip count fits', kind: 'fix',
      tags: ['Showdown'], items: [
       'On smaller windows, opponents\' names and chip counts now fit on their plates.']},

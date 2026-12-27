@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake calls you Tú in Spanish": "Slither Snake te llama Tú en español",
+    "Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.": "Juega Práctica en español sin elegir un nombre y tu serpiente ahora se llama Tú en la tabla de posiciones.",
+    "Spanish": "Español",
+    "Deepword's waiting line is in Spanish too": "La línea de espera de Deepword también está en español",
+    "Deepword": "Deepword",
+    "Spanish": "Español",
+    "Playing in Spanish in a room? The line you see while the next prompt loads now matches: \"Ya viene la ronda 2…\".": "¿Juegas en español en una sala? La línea que ves mientras llega la siguiente consigna ya está en español: \"Ya viene la ronda 2…\".",
+    "The leaderboard's game menu is fully in Spanish": "El menú de juegos de la tabla de posiciones está todo en español",
+    "With the site in Spanish, the menu's group headings and the Daily Puzzles board now show in Spanish too.": "Con el sitio en español, los títulos de los grupos del menú y la tabla de Puzles diarios ahora también se ven en español.",
+    "Spanish": "Español",
+    "Leaderboard": "Tabla de posiciones",
     "Showdown: every name and chip count fits": "Showdown: todos los nombres y las fichas caben",
     "Showdown": "Showdown",
     "On smaller windows, opponents' names and chip counts now fit on their plates.": "En ventanas más pequeñas, los nombres y las fichas de tus rivales ahora caben en sus placas.",
