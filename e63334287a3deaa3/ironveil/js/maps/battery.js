@@ -96,12 +96,13 @@
   }
   /* an unseen wall along a line: it stops walking, not bullets or eyes, and the map leaves it out */
   function edge(b, x1, z1, x2, z2, h) { const k = b.colliders.length; b.colSeg(x1, z1, x2, z2, 0.5, 0, h || 3.4, 'dirt'); for (let i = k; i < b.colliders.length; i++) { b.colliders[i].thin = true; b.colliders[i].hide = true; } }
-  /* a caged lamp on a ceiling at height y; adds it to the lamps the light pool follows */
+  /* a caged lamp on a ceiling at height y; adds it to the lamps the light pool follows. The light hangs over half a metre under
+     the bulb: level with the lintels and the duct, it left their undersides to the blue of the night */
   function lamp(b, x, y, z, warm) {
     b.cyl('steel_dark', 0.012, 0.012, 0.25, x, y - 0.12, z, { seg: 4 }); b.sph('glow_warm', 0.07, x, y - 0.34, z, { seg: 8, seg2: 6, col: warm || 1 });
     for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4; b.box('steel_dark', 0.012, 0.2, 0.012, x + Math.cos(a) * 0.09, y - 0.34, z + Math.sin(a) * 0.09, { ch: 0 }); }
     b.cyl('steel_dark', 0.1, 0.1, 0.012, x, y - 0.44, z, { seg: 8 });
-    PR.lights.push({ x: x, y: y - 0.5, z: z, c: [1, 0.72, 0.42], i: 2.2, d: 11, gal: 1 });      // (gal: a gun firing makes it jump)
+    PR.lights.push({ x: x, y: y - 1, z: z, c: [1, 0.72, 0.42], i: 2.2, d: 11, gal: 1 });      // (gal: a gun firing makes it jump)
   }
   /* a shaded lantern hung on a trench wall's face; nz: the side the trench is on (+1 south, -1 north) */
   function lantern(b, x, z, nz) {
@@ -144,9 +145,9 @@
     for (let x = GX0 + 4; x < GX1; x += 8) lamp(b, x, GH, 18.5);
     PR.sandbags(b, MGP.x - 0.9, G0 + 0.9, MGP.x - 0.9, G1 - 0.7, 4); b.box('paint_olive', 0.5, 0.3, 0.3, MGP.x + 0.2, 0.15, G1 - 0.35, { ch: 0.02 });      // the gun's sandbag rest across most of the gallery, its ammunition box
     // pipes and a cable run along the north wall, a duct along the ceiling, numbers stencilled by the branches
-    for (const [y, r, m] of [[2.35, 0.07, 'steel_dark'], [2.55, 0.045, 'paint_grey'], [2.18, 0.03, 'rubber']]) b.cyl(m, r, r, GX1 - GX0, (GX0 + GX1) / 2, y, G0 + 0.16, { rz: PI / 2, seg: 8 });
+    for (const [y, r, m] of [[2.35, 0.07, 'steel_dark'], [2.55, 0.045, 'paint_tan'], [2.18, 0.03, 'rubber']]) b.cyl(m, r, r, GX1 - GX0, (GX0 + GX1) / 2, y, G0 + 0.16, { rz: PI / 2, seg: 8 });
     for (let x = GX0 + 2; x < GX1; x += 4) b.box('steel_dark', 0.05, 0.5, 0.12, x, 2.4, G0 + 0.06, { ch: 0 });
-    b.box('paint_grey', GX1 - GX0, 0.32, 0.42, (GX0 + GX1) / 2, GH - 0.18, G1 - 0.4, { ch: 0.02, col: 0.7 });
+    b.box('paint_tan', GX1 - GX0, 0.32, 0.42, (GX0 + GX1) / 2, GH - 0.18, G1 - 0.4, { ch: 0.02 });
     CX.forEach((c, i) => { b.box('paint_dark', 0.7, 0.5, 0.04, c - 2.6, 1.9, G1 - 0.02, { ch: 0, col: 0.6 }); for (let k = 0; k <= i; k++) b.box('paint_tan', 0.06, 0.34, 0.03, c - 2.78 + k * 0.12, 1.9, G1 - 0.05, { ch: 0, col: 1.6 }); });      // the gun's number in bars by its branch
     // shell trolleys and stacked crates along the walls: something to get behind in a corridor 120 m long
     for (const [x, side] of [[-40, -1], [-24, 1], [-8, -1], [8, 1], [24, 1], [40, -1]]) {

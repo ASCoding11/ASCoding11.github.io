@@ -164,7 +164,8 @@ h2{font:italic 800 36px/1 var(--fd);margin:0}
 .pl .im{aspect-ratio:16/8.4;background:#333 center/cover;position:relative}.pl .tx{padding:10px 14px 13px;flex:1;display:flex;flex-direction:column}.pl h3{margin:0;font:italic 800 26px/1 var(--fd)}.pl p{margin:4px 0 9px;font-size:14px;line-height:1.35;color:var(--dim);flex:1}
 .pl .g{display:flex;gap:9px;align-items:center;font:700 16px/1 var(--fd)}.pl .g .b{margin-left:auto;font-variant-numeric:tabular-nums}.pl .g .tk{color:var(--dim)}.pl .g .tk.y{color:var(--mint)}
 /* on a computer all six places fit without scrolling: the pictures take the height that is left */
-@media (min-width:821px) and (min-height:521px){.pl .im{aspect-ratio:auto;height:clamp(84px,calc((100vh - 484px)/2),190px);background-position:50% 62%}}
+@media (min-width:821px) and (min-height:521px){.pl .im{aspect-ratio:auto;height:clamp(84px,calc((100vh - 484px)/2),190px);background-position:50% 62%}#places.cups .im{height:clamp(120px,34vh,280px)}}
+.pl .im.cut{display:flex;gap:3px;background:none}.im.cut i{flex:1;background:#333 center/cover}.pl .via{font-size:13px;flex:0 0 auto}
 /* garage */
 #gar{align-items:stretch;justify-content:flex-end}
 #garP{width:min(440px,46vw);padding:calc(66px + var(--st)) calc(22px + var(--sr)) calc(14px + var(--sb)) 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
@@ -362,7 +363,7 @@ body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
   </section>
 
   <section class="scr" id="pick" hidden><div id="pickP" class="sheet"><div class="inner">
-    <div class="hd"><h2>Where to?</h2><div class="seg" id="modeSeg" role="group" aria-label="What to do"><button type="button" data-v="race">Race</button><button type="button" data-v="run">Score run</button><button type="button" data-v="free">Free drift</button><button type="button" data-v="battle">Beat the bots</button></div></div>
+    <div class="hd"><h2>Where to?</h2><div class="seg" id="modeSeg" role="group" aria-label="What to do"><button type="button" data-v="race">Race</button><button type="button" data-v="cup">Cup</button><button type="button" data-v="run">Score run</button><button type="button" data-v="free">Free drift</button><button type="button" data-v="battle">Beat the bots</button></div></div>
     <p class="note" id="modeNote"></p>
     <div id="lvRow"><div class="seg" id="lvSeg" role="group" aria-label="Rivals"><button type="button" data-v="rookie">Rookie</button><button type="button" data-v="pro">Pro</button><button type="button" data-v="ace">Ace</button></div><p class="note" id="lvNote"></p></div>
     <div id="places"></div>
@@ -393,9 +394,9 @@ body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
 
   <section class="scr dlg" id="res" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="resT">
     <h2 id="resT" data-noi18n></h2><div class="num" id="resN" data-noi18n>0</div><div id="resM" data-noi18n></div><div id="resC" data-noi18n></div>
-    <ul class="gl" id="resG" data-noi18n></ul><ol id="resB" data-noi18n hidden></ol>
+    <ul class="gl" id="resG" data-noi18n></ul><p id="resH" class="sec" data-noi18n hidden></p><ol id="resB" data-noi18n hidden></ol>
     <div class="st" id="resS" data-noi18n></div>
-    <div class="row"><button class="cta" id="rAgain" type="button">Go again</button><button class="gh" id="rNext" type="button" hidden>Next place</button><button class="gh" id="rPick" type="button">Another place</button><button class="gh" id="rGar" type="button">Garage</button><button class="gh" id="rMenu" type="button">Menu</button></div>
+    <div class="row"><button class="cta" id="rCup" type="button" hidden>Next race</button><button class="cta" id="rAgain" type="button">Go again</button><button class="gh" id="rNext" type="button" hidden>Next place</button><button class="gh" id="rPick" type="button">Another place</button><button class="gh" id="rGar" type="button">Garage</button><button class="gh" id="rMenu" type="button">Menu</button></div>
   </div></section>
 
   <section class="scr dlg" id="set" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="setT">
