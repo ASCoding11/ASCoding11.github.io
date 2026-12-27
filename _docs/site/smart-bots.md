@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake, Threeline, Stormrig, Grand Burglary.
+   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake, Threeline (done; see below), Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -231,6 +231,11 @@ the game harder.
 **Groundbreaker** (December 2026): an enemy hauling you in on its chalk line went on pulling after you staggered or threw it, and its
 follow-up palm wiped out the stagger you had earned (about one stagger in ten for a scripted beginner on Normal). Now either cuts the
 line. Fights last as long as before and Easy is no harder. The line itself had never been drawn on screen; it is now.
+
+**Threeline** (December 2026): a thrower you staggered or tied up in the last .22 s before the thing left his hand threw it anyway (165 of
+2,405 throws in simulated fights, most of them beside the two partners). Now nothing flies and he throws again later. Damage, fight length
+and Easy are the same within the noise. Left: the partners sometimes swing with nothing in reach (about one swing in eight, a rough count),
+and the Giant's second ring may go out just after it is tied (seen in the code, not counted).
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
