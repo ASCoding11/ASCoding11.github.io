@@ -23,7 +23,7 @@ Mark each line when it is merged.
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
-   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown, Puffer Party (studied, left as it is: see below), Deepword.
+   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown, Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
@@ -170,6 +170,13 @@ grinds other than the 50-50 land at 89% of its rate on hard and Easy got no hard
 no Easy duel past 40 minutes (2 of 200; today's bots 4 of 200) and cost (4.5 against 3.7 microseconds a step on Normal in three
 runs, equal over nine). An owner can still choose it; measure it again first, on new seeds. Second gap: bots start a long line again on every
 jump. Fixing that took the scripted player's wins on Hard from 16% to 0%, and a gentler version missed its limit too. Timed battles are fine.
+
+**Deepword** (December 2026): studied, left as it is. Once a list's bank file has loaded, bots answer letter questions with obscure
+bank-only spellings ("krung thep" for Bangkok): about 20% of all their answers. Picking from `listEntries` instead of `e.core`
+(the `known=` line where bots plan) took that to 0 over 3,000 matches a player type, and the scripted players won about as often as before
+(23.1 to 21.1%, 27.6 to 27.3%, 5.4 to 6.0%). It missed its limit on the slowest single choice twice, the second time by 15 ms (237 ms against 127);
+a rerun gave 30 against 83, so it may be timing noise. An owner can still choose it; measure the speed again first. #1343 moves
+this block into `planBots`. Bots play in online rooms here, planned by the host.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
