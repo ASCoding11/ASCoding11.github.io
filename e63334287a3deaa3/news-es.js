@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The leaderboard's game menu is fully in Spanish": "El menú de juegos de la tabla de posiciones está todo en español",
+    "With the site in Spanish, the menu's group headings and the Daily Puzzles board now show in Spanish too.": "Con el sitio en español, los títulos de los grupos del menú y la tabla de Puzles diarios ahora también se ven en español.",
+    "Spanish": "Español",
+    "Leaderboard": "Tabla de posiciones",
     "Showdown: every name and chip count fits": "Showdown: todos los nombres y las fichas caben",
     "Showdown": "Showdown",
     "On smaller windows, opponents' names and chip counts now fit on their plates.": "En ventanas más pequeñas, los nombres y las fichas de tus rivales ahora caben en sus placas.",
