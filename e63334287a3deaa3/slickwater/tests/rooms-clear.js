@@ -1,11 +1,11 @@
 /*
  * Is every room of the game still open to walk into? A house rebuilt by hand brings its own solid walls, and can fill a room that was there first.
- *   node tests/play.js tests/rooms-clear.js            ONLY=records,bank   some of them
+ *   node tests/play.js tests/rooms-clear.js            ONLY=records,bank   some of them; PART=0/6 ... 5/6   a sixth at a time (all of them in one go take longer than the 1500 s a script gets)
  * Goes to each room's door, waits for the room, opens its doors and looks for walls of the city in it (higher than 12 m: the room's own are lower): how many of its spots (points) are blocked.
  */
-const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean), PART = (process.env.PART || '').split('/').map(Number);
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Rooms.now = true; });
-const ids = (await ev(() => Object.keys(RP.Rooms.all))).filter(i => !ONLY.length || ONLY.includes(i)), bad = [], none = [];
+const ids = (await ev(() => Object.keys(RP.Rooms.all))).filter((i, k) => PART[1] ? k % PART[1] === PART[0] : !ONLY.length || ONLY.includes(i)), bad = [], none = [];
 for (const id of ids) {
   const at = await ev(id => { const r = RP.Rooms.all[id], q = r.def.lazy ? null : r.at(0, 0, -2.2); return q && [q.x, q.z]; }, id); if (!at) { none.push(id); continue; }
   await ev(async a => { await Promise.race([__RP__.go(a[0], a[1], 0), new Promise(r => setTimeout(r, 20000))]); }, at); let st = '';
