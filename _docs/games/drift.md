@@ -55,6 +55,10 @@ Credits are only ever earned by driving; nothing is for real money.
   or E, gamepad B or X, a touch button that shows only in a race). If older saved keys already use one of those, the
   default moves to a free key (`boostKeys` in `game.js`) and the player's saved keys are left as they were. Racing pays
   credits (a race you didn't finish pays 60, "Taking part"), adds one to the `runs` stat and sends nothing to Elo.
+- **What you read while racing** (computer sizes, tested). The race list redraws in the same frame as the big place
+  number. The gaps ahead and behind sit on dark plates, vanish when there is nobody there, and never read 0.0. All six
+  place cards fit on "Where to?" without scrolling (the pictures take whatever height is left), and a message goes to
+  the top of the screen while that page or a dialog is open, so it never covers a card or a button.
 - **Scoring.** A chain earns by angle, speed and time; swapping sides, posts, walls and tandems raise its multiplier
   (up to x8). It banks 1.7 seconds (`SC.grace`) after the car straightens, and is lost to a spin, a hard hit or a
   reset. Call `DR.bank` when a run ends.

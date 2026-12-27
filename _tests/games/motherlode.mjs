@@ -121,8 +121,28 @@ export default {
         t.check(got.n > 0 && got.p > 0 && got.ores > 0, 'numbers, shares and ore are drawn at ' + y + ': ' + JSON.stringify(got)); t.same([got.under, got.small], ['', ''], 'words with ore under them, and words under 16px, at ' + y);
       }
     } },
+    'a crystal or a gold vein never hides a shaft\'s number and share': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core, M = c.S.mines[c.S.cur]; while (M.shafts.length < 4) M.shafts.push(JSON.parse(JSON.stringify(M.shafts[0])));
+        const A = window.MLArt, rr = A.rr, x = A.text, r = window.__plate = { last: null, words: [], discs: [] }, arc = CanvasRenderingContext2D.prototype.arc, here = (c2, X, Y) => { const k = c2.getTransform(); return [k.a * X + k.e, k.d * Y + k.f, k.a]; };
+        A.rr = function (c2, X, Y, W, H) { const a = here(c2, X, Y); r.last = [a[0], a[1], a[0] + W * a[2], a[1] + H * a[2]]; return rr.apply(this, arguments); };
+        CanvasRenderingContext2D.prototype.arc = function (X, Y, R) { if (R === 21) { const a = here(this, X, Y); r.discs.push([a[0], a[1], R * a[2]]); } return arc.apply(this, arguments); };
+        A.text = function (c2, s, X, Y, z, f, al) { if (al === 'right' && /^#2$|^<?[\d.]+%$/.test(s)) { c2.save(); c2.font = '700 ' + z + 'px Fredoka,ui-rounded,system-ui,sans-serif'; const w = c2.measureText(s).width, a = here(c2, X, Y); c2.restore(); r.words.push({ s, box: [a[0] - w * a[2], a[1] - z / 2 * a[2], a[0], a[1] + z / 2 * a[2]], plate: r.last }); } return x.apply(this, arguments); };
+        c.vein.tick = () => {}; c.jobs.tick = () => {}; r.set = k => { const m = c.S.cur; c.crystal = k < 0 ? { m, i: 1, hp: 6, max: 6, id: 99 } : null; c.vein.now = k < 0 ? null : { m, i: 1, hp: 14, max: 20, spot: k, id: 50 }; r.words = []; r.discs = []; };
+        Motherlode.scrollTo(300); });
+      for (let k = -1; k < 4; k++) {
+        await t.eval(k => { __plate.set(k); }, k); await t.run(200);
+        const got = await t.eval(() => { const r = __plate, at = r.words.findIndex(w => w.s === '#2'), two = r.words.slice(at, at + 2), on = (w, d) => d[0] + d[2] > w.box[0] && d[0] - d[2] < w.box[2] && d[1] + d[2] > w.box[1] && d[1] - d[2] < w.box[3];
+          return { n: two.length, bare: two.filter(w => !w.plate || w.plate[0] > w.box[0] || w.plate[1] > w.box[1] || w.plate[2] < w.box[2] || w.plate[3] < w.box[3]).map(w => w.s).join(), under: two.filter(w => r.discs.some(d => on(w, d))).map(w => w.s).join(), discs: r.discs.length }; });
+        const what = k < 0 ? 'a crystal' : 'a vein with its bright spot at place ' + k;
+        t.same([got.n, got.bare, got.under], [2, '', ''], 'words drawn, those with no dark plate behind them, and those the bright spot touches, for ' + what); t.check(k < 0 || got.discs > 0, 'the bright spot is drawn for ' + what);
+      }
+      const near = await t.eval(() => { const V = Motherlode.world.VEIN; let d = 1e9; V.forEach((a, i) => V.forEach((b, j) => { if (i < j) d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1])); })); return [V.length, d]; });
+      t.same(near[0], 4, 'places for the bright spot'); t.check(near[1] > 34, 'the places are far enough apart to tell a hit from a miss: ' + near[1]);
+    } },
   },
   breaks: [
+    { name: 'no plate behind the number', file: 'js/game.js', find: 'if (cry || vn) { A.rr(g, WW - 78', put: 'if (false) { A.rr(g, WW - 78', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
+    { name: 'the bright spot under the number', file: 'js/game.js', find: 'var VEIN = [[FACE - 4, 130]', put: 'var VEIN = [[FACE + 32, 52]', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
     { name: 'ore under the shaft share', file: 'js/game.js', find: 'y0 + 86 + (k >> 1) * 23', put: 'y0 + 60 + (k >> 1) * 23', test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
     { name: 'a shaft share too small to read', file: 'js/game.js', find: "WW - 14, y0 + 61, 20, shr", put: "WW - 14, y0 + 61, 13, shr", test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
     { name: 'grown letters run off a button', file: 'js/game.js', find: 'if (sm > 13) {', put: 'if (false) {', test: 'the words on the lift and minecart buttons stay inside them in a short window' },

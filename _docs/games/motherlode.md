@@ -96,7 +96,8 @@ x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest
 **Gold veins** (`js/vein.js`, `D.VEIN`, `core.vein`, nothing saved) are the quick hand work of a mine that runs itself:
 from the second mine or the first cash-in on, a shaft on the screen hits gold 75 seconds into a visit, and again 200
 seconds after the last one was cracked. 30 taps open it, but one on the bright spot (`VEIN` in `game.js`; the nearest
-of its four places counts, so a thumb needn't aim) is worth three and the spot then jumps, so it is ten good taps. It
+of its four places counts, so a thumb needn't aim; all four stay under the shaft's number and share, which get a dark plate
+while a crystal or a vein glows there) is worth three and the spot then jumps, so it is ten good taps. It
 pays 120 seconds of what the mines earn by themselves (`core.cashFor(s, true)`, as an ad does, no boosts), a tenth at
 each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1 (and more with Rich Veins, a Star Power). It waits: no countdown,
 nobody else cracks it, and it comes along to the mine the player goes to. The page picks the shaft (`veinTick`), never

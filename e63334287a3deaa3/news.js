@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'All six places fit on a laptop screen, so there is no scrolling to pick one.',
+      'The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.',
+      'The race list changes at the same moment as your place.']},
     {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',
