@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch's camera map in Spanish": "El mapa de cámaras de Stringwatch, en español",
+    "Stringwatch": "Stringwatch",
+    "Español": "Español",
+    "The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera's name in Spanish too.": "La marca de tu lugar en el mapa de cámaras ahora dice TÚ en español, y los lectores de pantalla también dicen el nombre de cada cámara en español.",
+    "Slide Squad: race for a cup": "Slide Squad: compite por una copa",
+    "Race for a cup": "Compite por una copa",
+    "Slide Squad": "Slide Squad",
+    "Racing": "Carreras",
+    "Three cups to win: Street, Mountain and Squad, with three or six races each.": "Tres copas por ganar: Urbana, de Montaña y Squad, con tres o seis carreras cada una.",
+    "The same five rivals come back in every race, and every finish is worth points.": "Los mismos cinco rivales vuelven en cada carrera, y cada llegada a meta vale puntos.",
+    "Standings after each race show who you have to beat next.": "La clasificación después de cada carrera muestra a quién tienes que ganar.",
+    "The top three win extra credits, and Pro and Ace pay more.": "Los tres primeros ganan créditos extra, y Profesional y As pagan más.",
     "Game info in Spanish for nine more games": "Información en español de nueve juegos más",
     "Phone page": "Página del celular",
     "With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.": "Con el español activado, la información de Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot y Sumo Duel ya está en español de principio a fin.",
