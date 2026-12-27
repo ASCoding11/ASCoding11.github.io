@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale explains connection trouble in Spanish": "Battle Royale explica los problemas de conexión en español",
+    "Spanish": "Español",
+    "If the game server can't be reached, the menu now tells you why, and what to try, in Spanish too.": "Si no se puede conectar con el servidor del juego, el menú ahora te dice por qué, y qué probar, también en español.",
     "Backrooms explains connection trouble in Spanish": "Backrooms explica en español los problemas de conexión",
     "With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.": "Con el juego en español, el mensaje que sale cuando la red de la escuela o del trabajo bloquea las salas en línea ya está en español.",
     "Spanish": "Español",

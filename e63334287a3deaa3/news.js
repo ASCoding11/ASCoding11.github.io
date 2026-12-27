@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.8', title: 'Battle Royale explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Spanish'], items: [
+      'If the game server can\'t be reached, the menu now tells you why, and what to try, in Spanish too.']},
     {date: '2026-12-27', version: '2.245.7', title: 'Backrooms explains connection trouble in Spanish', kind: 'fix',
      tags: ['Backrooms 1v1–4v4', 'Spanish'], items: [
       'With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.']},
