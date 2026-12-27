@@ -157,7 +157,13 @@
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
-    a.update(dt); if (this.gone) return; if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!this.a.rag) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1, 1.78 * (1 - .32 * this.crouch), 1, a); else { if (!this.a.rag.frozen || this.lieY == null) { var gy = SR.W.floor(this.c.x, this.c.y + .3, this.c.z, _fl); this.lieY = gy && gy.y > -1e3 ? gy.y : a.root.position.y; } if (SR.R.camera.position.distanceToSquared(this.c) < 2500) F.lying(a.bones, this.lieY + SR.W.rise(this.c.x, this.lieY, this.c.z)); }
+    a.update(dt); if (this.gone) return;
+    // the patch of shade under him; lying, one that comes as he comes to rest and goes as he gets up
+    var rag = this.a.rag, near = SR.R.camera.position.distanceToSquared(this.c) < 2500;
+    if (rag && near && (!rag.frozen || !this.lay || !this.lay.length)) this.lay = F.lie(a.bones, this.c.y, this.lay);
+    this.shade = M.damp(this.shade || 0, rag ? rag.still > 0 || rag.frozen ? 1 : .8 : 0, rag ? 6 : 4, dt);
+    if (near && this.lay && this.shade > .02) F.lying(this.lay, this.shade); else if (!rag) this.lay = null;
+    if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!rag) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1, 1.78 * (1 - .32 * this.crouch), 1, a);
     if (this.cone) { var h = a.bones.Head; h.getWorldPosition(this.cone.pos); h.getWorldQuaternion(q0); this.cone.dir.copy(a._headFwd).applyQuaternion(q0).normalize(); this.cone.pos.addScaledVector(this.cone.dir, .135); v2.set(0, 1, 0); this.cone.pos.addScaledVector(v2, .175); this.cone.dir.y -= .12; this.cone.dir.normalize(); }
   };
   // the hands stay on the rope: one over the other, slipping a little

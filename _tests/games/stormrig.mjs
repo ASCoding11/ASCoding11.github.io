@@ -286,6 +286,35 @@ export default {
       }
     },
 
+    'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player, W = SR.W, x = 183, z = 767; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
+        P.place(x - 4, W.floor(x - 4, 80, z - 5).y, z - 5, 0);
+        const m = window.__m = SR.Foes.man('hand', x, null, z, {}); if (!m.a.root.parent) SR.R.scene.add(m.a.root);
+        m.pos.set(x, W.floor(x, 80, z).y, z); m.pp.copy(m.pos); m.hush = true; m.o.hush = false; m.steer = function () { this.vel.set(0, 0, 0); };
+        const F = SR.FX, blob = F.blob; window.__shade = []; F.blob = function (x, y, z, s, tall, wide, body, gx, gz, k) { if (!tall && !body && gx !== undefined) window.__shade.push({ x, y, z, gx, gz, k }); return blob.apply(F, arguments); }; });
+      await t.run(800);
+      // (the patches asked for in one picture: those of the last frame, taken after it)
+      const look = () => t.eval(() => { const m = window.__m, lv = SR.G.level.lv, ray = new THREE.Raycaster(), V = THREE.Vector3; window.__shade.length = 0; m.draw(1, 0);
+        const drawn = (x, y, z) => { ray.set(new V(x, y + 1.5, z), new V(0, -1, 0)); const h = ray.intersectObject(lv.rockBatch, false); return h.length ? h[0].point.y : 1e4; };
+        const at = window.__shade.filter(q => Math.hypot(q.x - m.c.x, q.z - m.c.z) < 2.5);
+        // each patch against the rock you see: at its middle, and a hand out to the side and along, where the patch's own tilt puts it
+        const off = at.map(q => Math.max(Math.abs(q.y - drawn(q.x, q.y, q.z)), Math.abs(q.y + q.gx * .25 - drawn(q.x + .25, q.y, q.z)), Math.abs(q.y + q.gz * .25 - drawn(q.x, q.y, q.z + .25))));
+        off.sort((a, b) => a - b);
+        return { n: at.length, k: at.length ? Math.max(...at.map(q => q.k)) : 0, typical: off.length ? off[off.length >> 1] : 0, full: SR.R.q.shadow ? .45 : 1, rag: !!m.rag, up: m.upT || 0 }; });
+      const before = await look();
+      t.check(before.n === 0, 'standing, he has the patches of a man lying down: ' + JSON.stringify(before));
+      await t.eval(() => { const m = window.__m; m.hp = m.hpMax = 1e6; m.throwBy(new THREE.Vector3(1.2, 1, 0)); });
+      await t.run(120);
+      const flying = await look();
+      t.check(flying.k < .6 * flying.full, 'still going over, the shade is already all there: ' + JSON.stringify(flying));
+      let rest = flying, gone = null;
+      for (let i = 0; i < 40; i++) { await t.run(250); const s = await look(); if (s.rag && s.k >= rest.k) rest = s; if (!s.rag && i > 4) { await t.run(1500); gone = await look(); break; } }
+      t.check(rest.n >= 6 && rest.k > .85 * rest.full, 'lying still, there is no shade under him: ' + JSON.stringify(rest));
+      t.check(rest.typical < .03, 'the shade does not lie along the hill he is on: ' + JSON.stringify(rest));
+      t.check(gone && gone.n === 0, 'up again, the shade is still on the ground: ' + JSON.stringify(gone));
+    },
+
     'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
       await from(t, 4, 1);
       const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; P.god = true; P.place(428, 3.2, 734, -1.57);
@@ -515,6 +544,7 @@ export default {
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
+    { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
     { name: 'a fallen man sinks into the harbour paving', file: 'js/rag.js', find: 'return any ? q : p;', put: 'return p;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },

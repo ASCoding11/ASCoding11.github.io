@@ -264,7 +264,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   alpha below 0 brightens what is there, which is how broken edges catch light; Low clamps it and shows the dark half.
 * **Smoke behind a rocket** (`F.trail`, `look: 2`) curls, frays, widens and thins out with age. One that comes at the hero has `near`, or it lies across them.
 * **Whoever stands on the ground has a shadow under them on every quality** (`F.blob`, one sheet for all): soft, on the side away from the light that is baked into that place.
-  `F.lying(bones, y)` for somebody on the floor.
+  `F.lie(bones, y)` and `F.lying(patches, k)` for somebody on the floor.
 * **The coast's stone takes its colour from the weather**: `rock` in `R.ATMOS` is how much of its own warm colour it keeps, and how light it stays.
 * **Faces that point inward** are not drawn, and a hull closed by a script can have some: `heal` (mat.js) turns them by their normals.
 * **Things carried in both arms** are given by `P.carry({ mesh, hold })`: `at` from the breastbone, how it is turned, and for each hand where it is, where its fingers point and where its palm
@@ -410,6 +410,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
 
 **Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
+
+**Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
+a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
+drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
+real shadows it is drawn at under half strength, so the two do not add up to a black hole.
 
 ## Rules the game plays by
 
