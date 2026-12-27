@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.9', title: 'Showdown: practice tables call you "Tú" in Spanish', kind: 'fix',
+     tags: ['Showdown', 'Spanish'], items: [
+      'Play a practice game in Spanish without a saved name and your seat now says "Tú" instead of "You".']},
     {date: '2026-12-27', version: '2.245.8', title: 'Battle Royale explains connection trouble in Spanish', kind: 'fix',
      tags: ['Battle Royale', 'Spanish'], items: [
       'If the game server can\'t be reached, the menu now tells you why, and what to try, in Spanish too.']},

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: practice tables call you \"Tú\" in Spanish": "Showdown: las mesas de práctica te llaman \"Tú\" en español",
+    "Play a practice game in Spanish without a saved name and your seat now says \"Tú\" instead of \"You\".": "Juega una partida de práctica en español sin un nombre guardado y tu asiento ahora dice \"Tú\" en vez de \"You\".",
+    "Spanish": "Español",
     "Battle Royale explains connection trouble in Spanish": "Battle Royale explica los problemas de conexión en español",
     "Spanish": "Español",
     "If the game server can't be reached, the menu now tells you why, and what to try, in Spanish too.": "Si no se puede conectar con el servidor del juego, el menú ahora te dice por qué, y qué probar, también en español.",
