@@ -273,7 +273,7 @@
       var tiny = app.classList.contains('tiny');
       $('text').style.width = '';
       var lh = parseFloat(getComputedStyle($('text')).lineHeight) || 40, total = Math.max(1, Math.round($('text').scrollHeight / lh));
-      var want = tiny ? 2 : H <= 560 ? 3 : Math.max(3, Math.floor(H * (W <= 640 ? .3 : .34) / lh));
+      var want = tiny ? 2 : H <= 560 ? 3 : Math.max(3, Math.floor(H * (W <= 640 ? .35 : .4) / lh));
       lines = Math.max(tiny ? 2 : 3, Math.min(want, total));
       $('view').style.height = lines * lh + 'px';
       // a tall phone screen: a track taller than it is wide only shows more desk

@@ -18,6 +18,10 @@ them. Phone and Mac punctuation (curly quotes, long dashes, the full stop iOS ma
 as the plain ones. Pasting is refused and a held key types once. The text box is a real input laid over the passage, so a tap opens the
 phone's keyboard.
 
+**Letter size** (made bigger after a player found the passage hard to see): `--fs`, `--lh` (a whole number of pixels, the lines are
+counted with it) and the panel's `--wide` in `index.html`, stepped by screen size; `layout()` in `main.js` gives the passage up to 40 % of the
+height, 35 % on phones, and at least three lines. The track takes what is left.
+
 **Passages** travel as an id, `s:<index>` for a sentence and `w:` or `n:` with a seed and length for made-up word and number
 lines, so **never renumber, reorder or delete a sentence**: add new ones at the end. All are our own words.
 
