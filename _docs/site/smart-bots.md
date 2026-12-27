@@ -23,7 +23,7 @@ Mark each line when it is merged.
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack (done; see below), Road
-   Rascals, Curb Club, Showdown, Puffer Party, Deepword.
+   Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
@@ -132,9 +132,18 @@ the hunter so often (about 1 run in 10, was 3 to 4). Left: the same on Hard, whe
 limit), and hunter bots that wander off after losing you, about 0.4 times a round on Normal, since fixing that makes hiding
 harder. The hunter bots don't know more than they should.
 
-Patch Attack (27 December 2026): built: bots no longer run home from a rival while their own white ring still protects
+Patch Attack (27 December 2026): built (#2033): bots no longer run home from a rival while their own white ring still protects
 them (about 45 times a round between 11 bots, now about 15). They look smarter but win no more. Left: running home past
-the very rival they flee, about one avoidable snip a round; mostly there was nowhere better to go.
+the very rival they flee, about one avoidable snip a round; mostly there was nowhere better to go. Also left: a bot
+knocked out in the middle of a loop starts again still marked as looping but with no plan, and drifts, for up to about two
+minutes (about 5% of all bot time). Two fixes in `spawn` were tried. Starting it on `rest` made bots hold less land. Starting it
+on `home` stopped the drifting and stayed inside every other limit measured, but land a second after the ring rose by 42, 31 and 18
+cells (Easy, Normal, Hard) where the limits, reused from the first fix, asked for 30. An owner may still want it.
+
+Road Rascals (27 December 2026): built: a bot pushed part-way through a crossing thinks again instead of carrying on with
+its old hops (out by its own hop after such a push: 15% of the time, now 2%). Race bots are sound. Left: Hard is no harder
+than Easy in Last one standing, because better bots only get further ahead. Making them rest missed its limits twice, as
+it takes the win from a player who waits too; a faster sweeper on Hard is untried and an owner's decision.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and

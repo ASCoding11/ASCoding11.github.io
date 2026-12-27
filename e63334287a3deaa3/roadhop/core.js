@@ -496,6 +496,7 @@
   function newBot(seed, skill) { return { rnd: rng(seed), sk: skill, next: 0.2, mv: [], think: 0, hesT: 0 }; }
   function stepBot(Rn, p, b) {
     if (!p.alive || p.hop || p.q.length || p.fin) { if (!p.alive) { b.mv.length = 0; b.next = Rn.t + 1.6 + b.rnd() * 0.5; } return; }
+    if (b.ns !== p.ns) { b.ns = p.ns; b.mv.length = 0; }      // pushed (or put back): the old plan starts from the wrong place, so think again
     if (Rn.t < b.next) return;
     var sk = b.sk, rnd = b.rnd, d;
     if (!b.mv.length || b.think <= 0) {
