@@ -148,7 +148,7 @@
      way `out` points) round the elbow to the shoulder. The forearm is always `fore` long; the upper arm takes up the rest
      and is mostly out of the picture. arm.pose(at, out, side, elbow, shoulder), all in the space of its parent; side: which
      way is across the wrist. Its own place is the wrist, turned along the forearm, for what locker.js hangs there. */
-  var BONES = 19, BR = 0.76;
+  var BONES = 19, BR = 0.73;
   function reachArm() {
     var b = new Builder(), F = WR.fine; shell(b, function (t, a) {
       // narrow at the wrist, full below the elbow; the cloth creases across at the inside of the elbow and hangs in loose folds

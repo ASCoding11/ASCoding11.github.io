@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Leaf Sweep: get right down to the leaves",
+  "tags": [
+    "Leaf Sweep"
+  ],
+  "items": [
+    "Grab a handful and you now squat down over the leaves, as you would in a real garden.",
+    "Your arm is a real arm's length and no longer stretches across the screen."
+  ],
+  "es": {
+    "Leaf Sweep: get right down to the leaves": "Leaf Sweep: agáchate hasta las hojas",
+    "Leaf Sweep": "Leaf Sweep",
+    "Grab a handful and you now squat down over the leaves, as you would in a real garden.": "Al coger un puñado, ahora te agachas sobre las hojas, como en un jardín de verdad.",
+    "Your arm is a real arm's length and no longer stretches across the screen.": "Tu brazo mide lo que un brazo de verdad y ya no se estira por la pantalla."
+  }
+}
