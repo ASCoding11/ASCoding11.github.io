@@ -1534,7 +1534,11 @@ const r3 = v => Math.round(v * 1000) / 1000;
 let _myColor = null;
 function myColor() { if (!_myColor || _myColor.seed !== profile.look) _myColor = { seed: profile.look, c: makeLook(profile.look).shirt }; return /^#[0-9a-f]{6}$/i.test(_myColor.c) ? _myColor.c : '#33a6ff'; }
 
-async function netInit() {
+// one at a time: the menu's own look at the public lobbies is often still loading Firebase when Join is pressed, and a second
+// copy of firebase-app wipes the sign-in part of the first ("firebase.auth is not a function"). A load that failed can be tried again.
+let _netInit = null;
+function netInit() { return _netInit || (_netInit = netInit0().finally(() => { _netInit = null; })); }
+async function netInit0() {
   if (NET.ready) return;
   if (!window.firebase || !firebase.database) {
     try { await loadScript(FIREBASE_SDK + 'firebase-app-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-auth-compat.js'); await loadScript(FIREBASE_SDK + 'firebase-database-compat.js'); }
@@ -1542,8 +1546,8 @@ async function netInit() {
   }
   if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
   // a slow phone on school Wi-Fi can take 10-20 s to sign in: say so after 8 s, give up after 25 s
-  const m = $('#netMsg'), m0 = m ? m.textContent : '';
-  const slow = setTimeout(() => { if (m && m.textContent && !m.classList.contains('bad')) setNetMsg('Still signing in…'); }, 8000);
+  const m = $('#netMsg'); let m0 = '';
+  const slow = setTimeout(() => { if (m && m.textContent && !m.classList.contains('bad')) { m0 = m.textContent; setNetMsg('Still signing in…'); } }, 8000);
   try { await withTimeout((a => new Promise(r => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in to the game server timed out. Check your connection, or play Solo vs bots.'); }
   catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off for the game server.' : /network-request-failed/.test(c) ? 'Signing in to the game server timed out. Check your connection, or play Solo vs bots.' : 'Sign-in failed: ' + (err.message || c)); }
   finally { clearTimeout(slow); if (m && m.textContent === 'Still signing in…') setNetMsg(m0); }

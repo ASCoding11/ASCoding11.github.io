@@ -23,7 +23,9 @@ before the game's module) wraps `THREE.WebGLRenderer` as in the other 3D games; 
 meant retuning all its lighting and colours.
 
 **Online:** rooms under `rooms/bs-<code>` in the Firebase Realtime Database (same project and rules as the other
-games), up to 12 people (`MAX_PLAYERS`), invite links `#bs-<code>`. Quick match uses the public lobbies `bs-pub-1`
+games), up to 12 people (`MAX_PLAYERS`), invite links `#bs-<code>`. `netInit()` runs one at a time: the menu loads
+Firebase by itself to count the public lobbies, and a Join pressed meanwhile used to load it a second time, which
+removed the sign-in part ("firebase.auth is not a function"). Quick match uses the public lobbies `bs-pub-1`
 to `4` (free-for-all) and `bs-ctf-pub-1` and `2` (capture the flag), which start by themselves with 9 medium bots,
 run 5 minutes and start the next match 12 s after one ends; any other code is a private room where the host picks
 the mode and bots (none, medium, hard, extreme) in the lobby and presses Start. A party launch (party.js's room `p` +

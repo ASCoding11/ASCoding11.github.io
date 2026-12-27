@@ -170,7 +170,7 @@ function makeProxy(lab, line, root, patch) {
     }
     const port = portOf(host); if (port) return forward(q, r, port, port === lab.rtdbPort ? withNs : null);
     if (/^(www\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/.test(host) && /\.(m?js|css|wasm)$/.test(url.pathname)) {
-      try { const f = download(url.href, path.join(CACHE, 'libs', host, url.pathname)); r.writeHead(200, { 'Content-Type': TYPES[path.extname(f).slice(1)] }); return fs.createReadStream(f).pipe(r); } catch {}
+      try { const f = download(url.href, path.join(CACHE, 'libs', host, url.pathname)); return setTimeout(() => { r.writeHead(200, { 'Content-Type': TYPES[path.extname(f).slice(1)] }); fs.createReadStream(f).pipe(r); }, line.libs || 0); } catch {}   // line.libs: how long (ms) each library file takes to come
     }
     lab.blocked.add(host); r.writeHead(404); r.end();   // an error, not an empty answer: phones wait half a minute for Google's sign-in script otherwise
   });
@@ -202,11 +202,11 @@ const NO_DRAW = () => {
   let n = 0; const dead = new Set(); self.requestAnimationFrame = f => { const id = ++n; q.push(t => dead.delete(id) || f(t)); if (!going) { going = true; raf(go); } return id; }; self.cancelAnimationFrame = id => dead.add(id);
 };
 // The page's own idea of being on screen, so a test can lock the phone: hidden, no frames, then no timers at all.
-const HIDE = () => { let hid = false; const raf = self.requestAnimationFrame.bind(self), held = [];
+const HIDE = off => { let hid = false; const raf = self.requestAnimationFrame.bind(self), held = [];
   Object.defineProperty(document, 'hidden', { get: () => hid, configurable: true }); Object.defineProperty(document, 'visibilityState', { get: () => hid ? 'hidden' : 'visible', configurable: true });
   self.requestAnimationFrame = f => hid ? (held.push(f), -1) : raf(f);
   const send = WebSocket.prototype.send; WebSocket.prototype.send = function (d) { const n = typeof d === 'string' ? d.length : d.byteLength ?? d.size; if (/colyseus/.test(this.url) && n > (self.__lab.big || 0)) self.__lab.big = n; return send.call(this, d); };   // the biggest message to the relay, which takes 4096 bytes
-  self.__lab = { hide(h) { if (h === hid) return; hid = h; if (!h) held.splice(0).forEach(f => raf(f)); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); self.dispatchEvent(new Event(h ? 'blur' : 'focus')); } }; };
+  self.__lab = { hide(h) { if (h === hid) return; hid = h; if (!h) held.splice(0).forEach(f => raf(f)); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); self.dispatchEvent(new Event(h ? 'blur' : 'focus')); } }; if (off) self.__lab.big = 0; };   // off: no relay, so no messages to it
 
 const SKEW = ms => { const D = Date, now = D.now.bind(D); self.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(now() + ms); } static now() { return now() + ms; } }; };
 
@@ -221,7 +221,7 @@ async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, dr
   const browser = await chromium.launch({ channel: 'chromium', proxy: { server: 'http://127.0.0.1:' + proxy.address().port, bypass: '<-loopback>' }, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--mute-audio', '--ignore-certificate-errors', '--disable-quic'] });
   if (COMPUTER) phone = false; const { defaultBrowserType, ...ph } = devices['iPhone 13'];
   const ctx = await browser.newContext({ ...(phone ? { ...ph, deviceScaleFactor: 1 } : { viewport: { width: 960, height: 600 } }), ignoreHTTPSErrors: true, serviceWorkers: 'block', storageState: storage });
-  if (!draw) await ctx.addInitScript(NO_DRAW); await ctx.addInitScript(HIDE); if (skew) await ctx.addInitScript(SKEW, skew);
+  if (!draw) await ctx.addInitScript(NO_DRAW); await ctx.addInitScript(HIDE, RELAY_OFF); if (skew) await ctx.addInitScript(SKEW, skew);
   const p = { name, phone, line, ctx, browser, errors: [], logs: [], page: null, setRoot: r => { at = r; } };
   p.open = async url => {
     const page = p.page = await ctx.newPage();

@@ -25,7 +25,7 @@ at a time runs on a machine, whoever starts it; `SLOTS=3` allows three (about wh
 
 ## The files
 
-- `lab.mjs`: the stand-ins and the players. `lab.player()` gives a browser with `line` (`slow(ms, jitter)`, `stall()` a dead spot where nothing arrives and
+- `lab.mjs`: the stand-ins and the players. `lab.player()` gives a browser with `line` (`libs = ms` makes every Firebase or library file take that long to arrive, for faults that need a slow first load, `slow(ms, jitter)`, `stall()` a dead spot where nothing arrives and
   nothing says so, `cut()` Wi-Fi off, `restore()`), `lock(ms)` (a locked phone: hidden, then frozen, then its connections gone), `reload()`, `leave()`
   (closes the tab), `errors`. `lab.stranger('relay' | 'fb', room)` is somebody who isn't a browser and writes what it likes: for full rooms and cheats.
   `lab.db(method, path, value, uid)` and `lab.peek(room, path)` read the rooms themselves.

@@ -73,6 +73,12 @@ for (const [game, first, next] of [['blockstorm', ['btnCreate'], ['']], ['backro
     };
     await go('first visit', first); await p.reload(); await go('next visit', next);
   });
+// Its menu loads Firebase by itself to count the public lobbies, so somebody quick (or on a slow signal) presses Join in the middle of that.
+test('blockstorm: Join pressed while the menu is still loading loads the game server once', { game: 'blockstorm', players: 0 }, async ({ lab, ok }) => {
+  const p = await newPlayer(lab, 'blockstorm', { name: 'Ann' }); p.line.libs = 1000; await openGame(p, 'blockstorm');
+  ok(await join(p, 'QUICK7', 'Ann'), 'no room: ' + (await says(p)).join(' / '));
+  const n = await p.eval(() => [...document.scripts].filter(s => /app-compat/.test(s.src)).length); ok(n === 1, `Firebase was loaded ${n} times`);
+});
 // Firebase allows a limited number of connections at once for the whole site, so a page keeps one only while it is using it:
 // saving play time (stats.js) must not leave one open, and the next save and the leaderboards must still get through.
 const fbLines = p => { const open = new Set(); p.ctx.on('page', g => g.on('websocket', w => { if (/\.ws\?/.test(w.url())) { open.add(w); w.on('close', () => open.delete(w)); } })); return open; };
