@@ -67,6 +67,10 @@ room's name in the top bar sideways, so it never lies on your cards. The `.cs` d
 are gone. Cards of the seats along the top (`.seat.down`) start just below the name plate, so their ranks can be read
 when hands are shown.
 
+**Narrow name plates (December 2026):** when a plate is under 140 px (`pw` in `layout()`), `#app` gets `.slim`: the BOT tag
+sits on the player's picture instead of after the chips, and the name is 12 px, so every name in `BOT_NAMES` and the whole
+chip count fit. A new opponent name should be no longer than "Calloway". Long names people type still end in dots.
+
 **The notch:** `#bar` and the menu's `.inner` keep at least the phone's own side margins (`safe-area-inset-left/right`).
 The table another player deals is rebuilt from plain numbers and short text (`cleanTable`) before anything draws or uses
 it: a new field in the public table has to be added there too, or it is dropped.

@@ -51,7 +51,8 @@ and one overlay tile every other segment in place of the sheen dot; patterns tha
 with one setTransform each), hats are one cached sprite, and every pattern keeps a bright halo and outline round the
 body so it never melts into the floor. Bots still wear the plain skins. It has Spanish: its words and the Wardrobe's
 are in `coil/es.js` (lang.js), with a Language switch on the menu and the pause screen; bot names, and Wardrobe item
-names from cosmetics.js, stay as they are.
+names from cosmetics.js, stay as they are. A practice player with no name is "You" in the player's language; an
+online one is sent as "Guest" in English, since other players see it.
 
 **Phones:** `setTouch()` puts `touch` on `#app` (at once with a coarse pointer, else on the first touch); every phone
 rule in the styles hangs on it, so the computer page never changes. The pause button (`#pauseBtn`, 44 px, above the

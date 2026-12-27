@@ -712,7 +712,7 @@ function sid(){return online&&Net.uid?Net.uid.replace(/[^a-zA-Z0-9]/g,'').slice(
 function spawnPlayer(){
   const p=safeSpot();spawnSeq++;
   if(player)snakes.delete(player.id);
-  player=newSnake({id:online?Net.uid:'me',name:myName||(online?'Guest':'You'),skin:mySkin,x:p.x,y:p.y,h:p.h,score:START,local:true,sp:spawnSeq,look:myLook});
+  player=newSnake({id:online?Net.uid:'me',name:myName||(online?'Guest':LT('You')),skin:mySkin,x:p.x,y:p.y,h:p.h,score:START,local:true,sp:spawnSeq,look:myLook});
   layPath(player);buildSegs(player);snakes.set(player.id,player);
   run={t0:clock,peak:START,best:99,kills:0};
   cam.follow=player;state='playing';

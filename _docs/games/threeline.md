@@ -168,6 +168,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
   ground, and the three run into each other. One shape held all the way round looked like a statue being spun. The test does each turn
   off a running jump: no shape may be held for more than 0.2 s (it was up to 0.63 s), and no limb may jerk.
+- **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
+  between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
+  mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 45 cm to 4 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 53 cm.
 - **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
   line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
   the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.

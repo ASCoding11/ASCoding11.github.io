@@ -117,6 +117,65 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
+     tags: ['Blitzline', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.2', title: 'Fastbreak shows your game loading', kind: 'fix',
+     tags: ['Fastbreak', 'Loading'], items: [
+      'On a slow connection, the wait after Tip off in Fastbreak now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.1', title: 'Pitchside shows your match loading', kind: 'fix',
+     tags: ['Pitchside', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Pitchside now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246', title: 'Boostball: goal replays', kind: 'feature',
+     cover: 'Goal replays', tags: ['Boostball'], items: [
+      'Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.',
+      'See who scored and how fast the shot was.',
+      'The clock and the kickoff wait for you. Press jump to skip it.']},
+    {date: '2026-12-27', version: '2.245.10', title: 'Sandspike: the player picker reads out in Spanish', kind: 'fix',
+     tags: ['Sandspike', 'Spanish'], items: [
+      'Using a screen reader in Spanish? The player picker in Sandspike\'s room lobby is now announced as "Tu jugador".']},
+    {date: '2026-12-27', version: '2.245.9', title: 'Showdown: practice tables call you "Tú" in Spanish', kind: 'fix',
+     tags: ['Showdown', 'Spanish'], items: [
+      'Play a practice game in Spanish without a saved name and your seat now says "Tú" instead of "You".']},
+    {date: '2026-12-27', version: '2.245.8', title: 'Battle Royale explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Spanish'], items: [
+      'If the game server can\'t be reached, the menu now tells you why, and what to try, in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.7', title: 'Backrooms explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4', 'Spanish'], items: [
+      'With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.']},
+    {date: '2026-12-27', version: '2.245.6', title: 'Slither Snake calls you Tú in Spanish', kind: 'fix',
+     tags: ['Slither Snake', 'Spanish'], items: [
+      'Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.']},
+    {date: '2026-12-27', version: '2.245.5', title: 'Deepword\'s waiting line is in Spanish too', kind: 'fix',
+     tags: ['Deepword', 'Spanish'], items: [
+      'Playing in Spanish in a room? The line you see while the next prompt loads now matches: "Ya viene la ronda 2…".']},
+    {date: '2026-12-27', version: '2.245.4', title: 'The leaderboard\'s game menu is fully in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Leaderboard'], items: [
+      'With the site in Spanish, the menu\'s group headings and the Daily Puzzles board now show in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.3', title: 'Showdown: every name and chip count fits', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'On smaller windows, opponents\' names and chip counts now fit on their plates.']},
+    {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},
+    {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
+     tags: ['Stringwatch', 'Español'], items: [
+      'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
+    {date: '2026-12-27', version: '2.245', title: 'Slide Squad: race for a cup', kind: 'feature',
+     cover: 'Race for a cup', games: ['Slide Squad'], tags: ['Slide Squad', 'Racing'], items: [
+      'Three cups to win: Street, Mountain and Squad, with three or six races each.',
+      'The same five rivals come back in every race, and every finish is worth points.',
+      'Standings after each race show who you have to beat next.',
+      'The top three win extra credits, and Pro and Ace pay more.']},
+    {date: '2026-12-27', version: '2.244.3', title: 'Game info in Spanish for nine more games', kind: 'fix',
+     tags: ['Back Room', 'Phone page', 'Español'], items: [
+      'With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.',
+      'The phone page describes nine more games in Spanish too.']},
+    {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'All six places fit on a laptop screen, so there is no scrolling to pick one.',
+      'The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.',
+      'The race list changes at the same moment as your place.']},
     {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',

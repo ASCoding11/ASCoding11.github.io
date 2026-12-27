@@ -121,8 +121,50 @@ export default {
         t.check(got.n > 0 && got.p > 0 && got.ores > 0, 'numbers, shares and ore are drawn at ' + y + ': ' + JSON.stringify(got)); t.same([got.under, got.small], ['', ''], 'words with ore under them, and words under 16px, at ' + y);
       }
     } },
+    'a crystal or a gold vein never hides a shaft\'s number and share': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core, M = c.S.mines[c.S.cur]; while (M.shafts.length < 4) M.shafts.push(JSON.parse(JSON.stringify(M.shafts[0])));
+        const A = window.MLArt, rr = A.rr, x = A.text, r = window.__plate = { last: null, words: [], discs: [] }, arc = CanvasRenderingContext2D.prototype.arc, here = (c2, X, Y) => { const k = c2.getTransform(); return [k.a * X + k.e, k.d * Y + k.f, k.a]; };
+        A.rr = function (c2, X, Y, W, H) { const a = here(c2, X, Y); r.last = [a[0], a[1], a[0] + W * a[2], a[1] + H * a[2]]; return rr.apply(this, arguments); };
+        CanvasRenderingContext2D.prototype.arc = function (X, Y, R) { if (R === 21) { const a = here(this, X, Y); r.discs.push([a[0], a[1], R * a[2]]); } return arc.apply(this, arguments); };
+        A.text = function (c2, s, X, Y, z, f, al) { if (al === 'right' && /^#2$|^<?[\d.]+%$/.test(s)) { c2.save(); c2.font = '700 ' + z + 'px Fredoka,ui-rounded,system-ui,sans-serif'; const w = c2.measureText(s).width, a = here(c2, X, Y); c2.restore(); r.words.push({ s, box: [a[0] - w * a[2], a[1] - z / 2 * a[2], a[0], a[1] + z / 2 * a[2]], plate: r.last }); } return x.apply(this, arguments); };
+        c.vein.tick = () => {}; c.jobs.tick = () => {}; r.set = k => { const m = c.S.cur; c.crystal = k < 0 ? { m, i: 1, hp: 6, max: 6, id: 99 } : null; c.vein.now = k < 0 ? null : { m, i: 1, hp: 14, max: 20, spot: k, id: 50 }; r.words = []; r.discs = []; };
+        Motherlode.scrollTo(300); });
+      for (let k = -1; k < 4; k++) {
+        await t.eval(k => { __plate.set(k); }, k); await t.run(200);
+        const got = await t.eval(() => { const r = __plate, at = r.words.findIndex(w => w.s === '#2'), two = r.words.slice(at, at + 2), on = (w, d) => d[0] + d[2] > w.box[0] && d[0] - d[2] < w.box[2] && d[1] + d[2] > w.box[1] && d[1] - d[2] < w.box[3];
+          return { n: two.length, bare: two.filter(w => !w.plate || w.plate[0] > w.box[0] || w.plate[1] > w.box[1] || w.plate[2] < w.box[2] || w.plate[3] < w.box[3]).map(w => w.s).join(), under: two.filter(w => r.discs.some(d => on(w, d))).map(w => w.s).join(), discs: r.discs.length }; });
+        const what = k < 0 ? 'a crystal' : 'a vein with its bright spot at place ' + k;
+        t.same([got.n, got.bare, got.under], [2, '', ''], 'words drawn, those with no dark plate behind them, and those the bright spot touches, for ' + what); t.check(k < 0 || got.discs > 0, 'the bright spot is drawn for ' + what);
+      }
+      const near = await t.eval(() => { const V = Motherlode.world.VEIN; let d = 1e9; V.forEach((a, i) => V.forEach((b, j) => { if (i < j) d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1])); })); return [V.length, d]; });
+      t.same(near[0], 4, 'places for the bright spot'); t.check(near[1] > 34, 'the places are far enough apart to tell a hit from a miss: ' + near[1]);
+    } },
+    'every find in the rock beside the mine answers a click, and none of them pays': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core; c.S.cash = 1e12; for (let i = 0; i < 6; i++) c.build(0); }); await t.run(1500);
+      // where each find is, which of them answered, and how many of them are turned while they are drawn
+      await t.eval(() => { const draw = MLDeep.draw; window.FIND = { at: [], told: [], turns: 0 }; MLDeep.draw = (g, o) => { const F = window.FIND, hit = o.hit, tap = o.tap, turn = g.rotate, at = []; F.turns = 0; F.hit = !!hit;
+        if (hit) o.hit = (x, y, w, h, fn) => { at.push([x + w / 2, y + h / 2]); hit(x, y, w, h, fn); }; o.tap = (x, y, kind, cols) => { F.told.push(kind); tap(x, y, kind, cols); }; g.rotate = a => { F.turns++; turn.call(g, a); };
+        draw(g, o); delete g.rotate; F.at = at; }; });
+      const stills = {}; let clicked = 0;
+      for (const y of [300, 700]) {
+        await t.eval(y => Motherlode.scrollTo(y), y); await t.run(900);
+        const spots = await t.eval(() => FIND.at.map(a => Motherlode.toScreen(a[0], a[1])).filter(q => q.x > 50 && q.x < innerWidth - 50 && q.y > 150 && q.y < innerHeight - 120).filter(q => (document.elementFromPoint(q.x, q.y) || {}).tagName === 'CANVAS').map(q => [q.x, q.y]));
+        for (const [x, yy] of spots) {
+          const was = await t.eval(() => [FIND.told.length, FIND.turns]), purse = () => t.eval(() => { const S = Motherlode.core.S; return JSON.stringify([S.cash, S.runEarn, S.stars, S.troph, S.dig]); }), had = await purse(); await t.tapAt(x, yy); await t.tapAt(x, yy); t.same(await purse(), had, 'money, stars, trophies and dig after the click'); await t.run(120); const now = await t.eval(() => [FIND.told.length, FIND.turns, FIND.told[FIND.told.length - 1]]);
+          t.same(now[0] - was[0], 1, 'answers to a double click on the find at ' + Math.round(x) + ', ' + Math.round(yy)); clicked++;
+          if (!/mole|eyes|worm|pool|lava/.test(now[2])) { t.same(now[1] - was[1], 1, 'finds shaking after a click on a ' + now[2]); stills[now[2]] = 1; }
+          await t.run(700); if (!/mole|eyes|worm/.test(now[2])) t.same(await t.eval(() => FIND.turns), was[1], 'turns once the ' + now[2] + ' is still again');
+        }
+      }
+      t.check(clicked >= 6 && Object.keys(stills).length >= 2, 'too few finds to say anything: ' + clicked + ', ' + Object.keys(stills));
+    } },
   },
   breaks: [
+    { name: 'finds that ignore a click', file: 'js/deep.js', find: 'if (o.hit) (function (key, x, y, kind, wait, ore)', put: 'if (o.hit && animal) (function (key, x, y, kind, wait, ore)', test: 'every find in the rock beside the mine answers a click, and none of them pays' },
+    { name: 'finds that pay', file: 'js/game.js', find: "tap: function (x, y, kind, cols) { AU", put: "tap: function (x, y, kind, cols) { core.S.cash += 5e12; AU", test: 'every find in the rock beside the mine answers a click, and none of them pays' },
+    { name: 'finds that never stop shaking', file: 'js/deep.js', find: 'if (back && o.t > back + 0.1) delete hid[key];', put: '', test: 'every find in the rock beside the mine answers a click, and none of them pays' },
+    { name: 'no plate behind the number', file: 'js/game.js', find: 'if (cry || vn) { A.rr(g, WW - 78', put: 'if (false) { A.rr(g, WW - 78', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
+    { name: 'the bright spot under the number', file: 'js/game.js', find: 'var VEIN = [[FACE - 4, 130]', put: 'var VEIN = [[FACE + 32, 52]', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
     { name: 'ore under the shaft share', file: 'js/game.js', find: 'y0 + 86 + (k >> 1) * 23', put: 'y0 + 60 + (k >> 1) * 23', test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
     { name: 'a shaft share too small to read', file: 'js/game.js', find: "WW - 14, y0 + 61, 20, shr", put: "WW - 14, y0 + 61, 13, shr", test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
     { name: 'grown letters run off a button', file: 'js/game.js', find: 'if (sm > 13) {', put: 'if (false) {', test: 'the words on the lift and minecart buttons stay inside them in a short window' },

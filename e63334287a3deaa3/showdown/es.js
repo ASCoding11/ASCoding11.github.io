@@ -40,7 +40,7 @@
     'Hand log, chat and players (L)': 'Registro, chat y jugadores (L)', 'Four-color deck': 'Mazo de cuatro colores', 'Sound (M)': 'Sonido (M)', 'Leave': 'Salir',
     'Hands': 'Manos', 'Chat': 'Chat', 'Players': 'Jugadores', 'Say something': 'Escribe algo', 'Chat message': 'Mensaje', 'Send': 'Enviar',
     'Sound off': 'Sonido apagado', 'Sound on': 'Sonido encendido', 'Your turn': 'Te toca', 'Open seat': 'Lugar libre', 'Away': 'Ausente', 'Busted': 'Sin fichas',
-    'Sitting out': 'Fuera de juego', 'Main {a}': 'Principal {a}', 'Side {a}': 'Secundario {a}', 'Pot {a}': 'Pozo {a}', 'Total {a}': 'Total {a}', 'Pot': 'Pozo',
+    'Sitting out': 'En pausa', 'Main {a}': 'Principal {a}', 'Side {a}': 'Secundario {a}', 'Pot {a}': 'Pozo {a}', 'Total {a}': 'Total {a}', 'Pot': 'Pozo',
     '½ pot': '½ pozo', '¾ pot': '¾ pozo', 'Min': 'Mín', 'All-in': 'All-in', 'Bet size': 'Tamaño de apuesta', 'Bet amount': 'Monto', 'Fold': 'Retirarse', 'Check': 'Pasar',
     'Call': 'Igualar', 'Bet': 'Apostar', 'Raise': 'Subir', 'Raise to': 'Subir a', 'Muck': 'Tirar', 'Next hand starting…': 'Empieza otra mano…',
     'Waiting for another player…': 'Esperando a otro jugador…', 'Waiting for players…': 'Esperando jugadores…',

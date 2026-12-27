@@ -83,13 +83,14 @@
   const MARK = { foe: [1.0, 0.17, 0.03], own: [0.16, 0.5, 1.0], k: 0.9 }, markGeo = {}, markMat = {};
   function mark(s, foe) {
     const M = markMat[foe] || (markMat[foe] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(foe ? MARK.foe : MARK.own)).multiplyScalar(MARK.k) }));
-    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); markGeo.crest = new THREE.CylinderGeometry(1, 1, 0.05, 10, 1, true, 0.7, 1.74).rotateZ(Math.PI / 2).scale(1, 0.2, 0.19); }
-    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = [];
-    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (foe) put('head', markGeo.crest, 0.1, -0.038, 1); else put('head', markGeo.head, 0.2, 0, 1.16);
+    if (!markGeo.head) { markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); markGeo.crest = new THREE.CylinderGeometry(1, 1, 0.05, 10, 1, true, 0.7, 1.74).rotateZ(Math.PI / 2).scale(1, 0.2, 0.19); }
+    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = MO.enemies.armBands(s, 0.11, 'mark'); for (const m of s.marks) m.material.color.copy(M.color);      // (the arm bands are measured and cut in enemy.js)
+    if (foe) put('head', markGeo.crest, 0.1, -0.038, 1); else put('head', markGeo.head, 0.2, 0, 1.16);
   }
   /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels
-     (the stripe grows wider, not taller: it lies on the helmet) */
-  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) if (m.geometry === markGeo.crest) m.scale.set(1 + (k - 1) * 1.5, 1, 1); else m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
+     (the stripe grows wider, not taller: it lies on the helmet). The arm bands are narrow close to, where a wide one looks like a
+     plate, and half as tall again by 14 m. */
+  function markSize(s) { const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = clamp(d / 20, 1, 1.9); for (const m of s.marks) if (m.geometry === markGeo.crest) m.scale.set(1 + (k - 1) * 1.5, 1, 1); else if (m.userData.grow) m.userData.grow.set(1 + (k - 1) * 0.6, k * clamp(1 + (d - 3) * 0.05, 1, 1.55)); else m.scale.set(1 + (k - 1) * 0.6, k, m.userData.z * (1 + (k - 1) * 0.6)); }
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -750,7 +751,7 @@ svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
 @media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 192px) var(--gr) 0 var(--gl)}}
 @media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}@media (max-height:460px) and (max-width:700px) and (orientation:landscape){body.mp.touch #intro div{max-width:calc(96vw - var(--gl) - var(--gr) - 320px)}}
-#hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
+#hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 154px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
