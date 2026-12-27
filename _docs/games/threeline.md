@@ -171,6 +171,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
   between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
   mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 45 cm to 4 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 53 cm.
 - **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
   line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
   the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.

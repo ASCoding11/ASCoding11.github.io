@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},
     {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
      tags: ['Stringwatch', 'Español'], items: [
       'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
