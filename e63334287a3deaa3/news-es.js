@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.": "Props vs Hunters: en «Práctica: cazar», los objetos a los que aciertas ahora pasan justo a tu lado muchas menos veces al huir.",
+    "Props vs Hunters": "Props vs Hunters",
+    "On Normal, a prop you hit looks for an escape that keeps clear of you, so you'll have to chase it.": "En Normal, un objeto al que aciertas busca una huida lejos de ti, así que tendrás que perseguirlo.",
     "Tumble Trials: no more pile-ups on Springboard Skyway": "Tumble Trials: se acabaron los amontonamientos en Springboard Skyway",
     "Tumble Trials": "Tumble Trials",
     "Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.": "Los jugadores de la computadora ahora se reparten a lo largo del borde antes de las plataformas que se mueven, así que muchos menos se empujan al vacío.",

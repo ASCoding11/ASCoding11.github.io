@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.6', title: 'Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'On Normal, a prop you hit looks for an escape that keeps clear of you, so you\'ll have to chase it.']},
     {date: '2026-12-26', version: '2.242.5', title: 'Tumble Trials: no more pile-ups on Springboard Skyway', kind: 'fix',
      tags: ['Tumble Trials'], items: [
       'Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.']},
