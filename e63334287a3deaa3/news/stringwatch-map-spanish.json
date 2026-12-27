@@ -1,0 +1,14 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch's camera map in Spanish",
+  "tags": ["Stringwatch", "Español"],
+  "items": [
+    "The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera's name in Spanish too."
+  ],
+  "es": {
+    "Stringwatch's camera map in Spanish": "El mapa de cámaras de Stringwatch, en español",
+    "Stringwatch": "Stringwatch",
+    "Español": "Español",
+    "The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera's name in Spanish too.": "La marca de tu lugar en el mapa de cámaras ahora dice TÚ en español, y los lectores de pantalla también dicen el nombre de cada cámara en español."
+  }
+}
