@@ -20,9 +20,9 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Rumble Karts (bow fix built, the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
+4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
+5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials (ledge fix built, the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
@@ -118,6 +118,13 @@ Rumble Karts (26 December 2026; an arena battle, not a race): bots use items wel
 no longer fire the Gandiva bow at someone behind a wall (about 4 of 9 arrows a round before). Left: each bot noses into a
 wall about 2.6 times a minute; two tries cut that by about 30% (35% was asked for). In Zone, just parking in the zone won a
 scripted player about three rounds in four: how hard bots contest it is an owner's choice.
+
+Tumble Trials (27 December 2026): built: on Springboard Skyway bots no longer all wait in one spot on the ledge, where about
+one in three was shoved off (now about one in ten). Left: about 40% of the bots knocked out in Whirlwind Dish and Last Spin
+walk into a hole that has been open over a second. Two tries fixed the Dish but not Last Spin, and made the Dish longer and
+harder for an ordinary scripted player (88% through down to 75%). In Last Spin, leaning on the post in the middle won a
+scripted player the crown 82% of the time against 33% for ordinary play, as the middle tile never drops: a level choice for
+an owner.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
