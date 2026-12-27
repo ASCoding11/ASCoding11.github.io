@@ -441,6 +441,16 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
   #banner{top:max(24%,calc(var(--boxb,0px) + 64px))}   /* never over the goal box, which is taller here */
   .card{zoom:1.2}.lgCmp span,.lgUpT small,.wbHead small,.bdg small,.mkT small{font-size:13px}
 }
+/* a window no taller than a laptop's: a banner takes the goal box's place for its few seconds, because where it hangs otherwise
+   is right over your head and hides how full your stack is */
+@media (pointer:fine) and (min-width:721px) and (min-height:521px) and (max-height:820px){
+  #banner{--bnh:1;top:calc(10px + var(--st));max-width:min(560px,calc(100vw - 456px));transform:translate(-50%,0) scale(.4);z-index:3}
+  #banner.in{transform:translate(-50%,0) scale(1)}
+  body.bn #goal{visibility:hidden}
+}
+@media (pointer:fine) and (min-width:721px) and (max-width:999px) and (min-height:521px) and (max-height:820px){
+  #banner{padding:8px 14px 10px}#banner b{font-size:23px;-webkit-text-stroke:4px var(--ink)}#banner span{font-size:16px;line-height:1.2}
+}
 @media (prefers-reduced-motion:reduce){.lgChip.ready,.hbub,.edgeA span,.crewb.alert,.zlab.collect,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card{animation:none}}
 .lgChip,.adb,.seg button{position:relative}.lgChip::after,.adb::after,.seg button::after{content:'';position:absolute;inset:-7px -3px}   /* (for a thumb: the button looks the same) */
 </style>
