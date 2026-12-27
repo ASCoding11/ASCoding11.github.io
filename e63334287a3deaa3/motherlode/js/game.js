@@ -40,7 +40,7 @@
   var WALK0 = 226, FACE = 488;                            // miners walk between here and the rock face
   var UPB = { x: 292, y: 22, w: 140, h: 52 };             // a shaft's level button, with its output under the level (relative to the row)
   var CRYS = FACE + 30;                                   // the middle of a crystal job's crystal, in the rock face
-  var VEIN = [[FACE + 32, 52], [FACE + 4, 88], [FACE + 40, 128], [FACE + 54, 90]];   // where a gold vein's bright spot can be (in the shaft)
+  var VEIN = [[FACE - 4, 130], [FACE + 15, 97], [FACE + 34, 130], [FACE + 53, 97]];   // where the bright spot of a gold vein (js/vein.js) can be, all under the shaft's number and share
   var MGR = { x: 162, y: 52, r: 27 };                     // a shaft's manager slot
   var LIFTB = { x: 8, y: -330, w: 124, h: 52 }, LIFTM = { x: 168, y: -306 };
   var YARDB = { x: 274, y: -258, w: 134, h: 52 }, YARDM = { x: 440, y: -232 };
@@ -596,8 +596,10 @@
     g.restore();
     addHit(bx - 6, by - 6, UPB.w + 12, UPB.h + 14, function () { openPanel(m, 'shaft', i); }, 2);
     // shaft number, and its share of what this mine digs (the newest shaft takes nearly all of it)
+    // Dark behind both while something glows in the rock there, or they get lost in it.
+    var many = M.shafts.length > 1; if (cry || vn) { A.rr(g, WW - 78, y0 + 24, 70, many ? 50 : 28, 11); g.fillStyle = 'rgba(38,20,74,.86)'; g.fill(); }
     A.text(g, '#' + (i + 1), WW - 14, y0 + 38, 21, '#ffe14a', 'right');
-    if (M.shafts.length > 1) A.text(g, pctTx(shr), WW - 14, y0 + 61, 20, shr >= 0.5 ? '#ffe14a' : shr >= 0.1 ? '#fff' : '#cfc5df', 'right');
+    if (many) A.text(g, pctTx(shr), WW - 14, y0 + 61, 20, shr >= 0.5 ? '#ffe14a' : shr >= 0.1 ? '#fff' : '#cfc5df', 'right');
     // manager slot
     drawMgrSlot(m, 'shaft', i, MGR.x, y0 + MGR.y);
     // power on: glow
@@ -606,14 +608,14 @@
   // The crystal of a crystal job (js/jobs.js): three shards in the rock face that lose a piece at every other tap, with a
   // soft light round them so it can be found while scrolling. It sits still for people who ask for less motion.
   function drawCrystal(c, y0, dt) {
-    var v = V('crys'), y = y0 + 130, quiet = calm(); if (v.id !== c.id) { v.id = c.id; v.hit = 0; v.in = quiet ? 1 : 0; }
+    var v = V('crys'), y = y0 + 140, quiet = calm(); if (v.id !== c.id) { v.id = c.id; v.hit = 0; v.in = quiet ? 1 : 0; }
     v.in = Math.min(1, (v.in || 0) + dt * 4); v.hit = Math.max(0, (v.hit || 0) - dt * 6);
     var pul = quiet ? 0.8 : 0.72 + 0.28 * Math.sin(tNow * 3.2), sh = quiet ? 0 : Math.sin(tNow * 70) * 4 * v.hit, k = backOut(v.in) * (1 + 0.08 * v.hit);
     var gl = g.createRadialGradient(CRYS, y - 42, 6, CRYS, y - 42, 92); gl.addColorStop(0, 'rgba(160,245,255,' + (0.85 * pul) + ')'); gl.addColorStop(0.5, 'rgba(190,140,255,' + (0.38 * pul) + ')'); gl.addColorStop(1, 'rgba(190,140,255,0)');
     g.fillStyle = gl; g.fillRect(CRYS - 92, y0 + 22, WW - CRYS + 92, 128);
     g.save(); g.translate(CRYS + sh, y); g.scale(k, k); g.lineJoin = 'round';
     var left = Math.ceil(c.hp / c.max * 4);   // 4 whole ... 1 nearly gone
-    [[-24, -0.5, 46, 15, '#b98cff', '#e6d4ff', 3], [23, 0.45, 52, 16, '#ff9ad5', '#ffe0f2', 2], [0, 0, 82, 22, '#5fe3ff', '#e2fcff', 1]].forEach(function (s) {
+    [[-28, -0.5, 44, 16, '#b98cff', '#e6d4ff', 3], [27, 0.45, 46, 16, '#ff9ad5', '#ffe0f2', 2], [0, 0, 62, 23, '#5fe3ff', '#e2fcff', 1]].forEach(function (s) {
       if (left < s[6]) return;
       var h = s[6] === 1 ? s[2] * (0.62 + 0.38 * c.hp / c.max) : s[2], w = s[3];
       g.save(); g.translate(s[0] * 0.55, 0); g.rotate(s[1]);
@@ -644,7 +646,7 @@
     // the seam and its branches: ink, gold, a light edge
     var w = (9 + 13 * done) * backOut(u.in), seam = function () {
       g.beginPath(); g.moveTo(FACE + 40, y0 + 16); g.lineTo(FACE + 22, y0 + 44); g.lineTo(FACE + 38, y0 + 66); g.lineTo(FACE + 12, y0 + 92); g.lineTo(FACE + 34, y0 + 118); g.lineTo(FACE + 26, y0 + 156);
-      g.moveTo(FACE + 38, y0 + 66); g.lineTo(FACE + 58, y0 + 84); g.lineTo(WW + 4, y0 + 78); g.moveTo(FACE + 34, y0 + 118); g.lineTo(FACE + 54, y0 + 130);
+      g.moveTo(FACE + 38, y0 + 66); g.lineTo(FACE + 58, y0 + 84); g.lineTo(WW + 4, y0 + 78); g.moveTo(FACE + 34, y0 + 118); g.lineTo(FACE + 54, y0 + 130); g.moveTo(FACE + 12, y0 + 92); g.lineTo(FACE + 2, y0 + 108); g.lineTo(FACE - 4, y0 + 132);
     };
     seam(); g.lineWidth = w + 7; g.strokeStyle = A.INK; g.stroke(); seam(); g.lineWidth = w; g.strokeStyle = '#ffb21f'; g.stroke();
     g.save(); g.translate(-w * 0.16, -w * 0.12); seam(); g.lineWidth = Math.max(2, w * 0.36); g.strokeStyle = '#fff0a0'; g.stroke(); g.restore();
@@ -1904,7 +1906,7 @@
     get S() { return core.S; }, get redeemed() { return core.redeemed; } };
   window.Motherlode = { core: core, save: save, store: store, openPanel: openPanel, openMines: openMines, openSettings: openSettings, openStars: openStars, openTrophies: openTrophies,
     openCrew: openCrew, openJobs: openJobs, openMenu: openMenu, welcome: welcome, cine: cine, slackPos: slackPos, trainX: trainX,
-    scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, openDig: openDig, dig: dv, caveRow: caveRow, toScreen: toScreen, world: { ROW: ROW, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
+    scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, openDig: openDig, dig: dv, caveRow: caveRow, toScreen: toScreen, world: { ROW: ROW, VEIN: VEIN, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
   T.onSize(function () { resize(); dv.resize(); updateHud(true); if (tBusy) placeToasts(); });
   resize(); camY = homeCam();
   applySound();
