@@ -286,6 +286,49 @@ export default {
       }
     },
 
+    'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player, W = SR.W, lv = SR.G.level.lv, V = THREE.Vector3; SR.R.q.lod = [5000, 6000]; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
+        const m = window.__m = SR.Foes.man('hand', 200, null, 760, {}); if (!m.a.root.parent) SR.R.scene.add(m.a.root); m.ghost = m.hush = true; m.o.hush = false; m.think = function () {};
+        const ray = new THREE.Raycaster(), v = new V(), drawn = (x, y, z) => { ray.set(new V(x, y + 1, z), new V(0, -1, 0)); const h = ray.intersectObject(lv.rockBatch, false); return h.length && h[0].point.y > y - .7 ? h[0].point.y : W.ground(x, z, y + .4, .2).y; };
+        window.__drawn = drawn;
+        // the underside of a boot: the points of the skin that go with the foot and lie lowest as the model was made
+        const soles = a => a.__s || (a.__s = (() => { const out = { l: [], r: [] }; a.root.traverse(o => { if (!o.isSkinnedMesh) return; const sk = o.skeleton, g = o.geometry.attributes, at = n => new V().setFromMatrixPosition(sk.boneInverses[sk.bones.findIndex(b => b.name === n)].clone().invert());
+          for (const s of ['l', 'r']) { const idx = []; for (let i = 0; i < g.position.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const n = sk.bones[g.skinIndex.getComponent(i, k)].name; if (n === 'foot_' + s || n === 'ball_' + s) w += g.skinWeight.getComponent(i, k); } if (w > .8) idx.push(i); }
+            if (!idx.length) continue; const up = at('pelvis').sub(at('foot_' + s)).normalize(), h = idx.map(i => new V().fromBufferAttribute(g.position, i).applyMatrix4(o.bindMatrix).dot(up)), low = Math.min(...h); idx.filter((i, j) => h[j] < low + .014).filter((i, j, l) => !(j % Math.ceil(l.length / 40))).forEach(i => out[s].push([o, i])); } }); return out; })());
+        // centimetres of the lowest point of each sole over the drawn ground under it, and whether each knee still points the way he faces
+        window.__boots = a => { a.root.updateMatrixWorld(true); const S = soles(a), r = { low: [], off: [], knee: [] }, fwd = new V(Math.sin(a.root.rotation.y), 0, Math.cos(a.root.rotation.y));
+          for (const s of ['l', 'r']) { let lo = 1e9, hi = -1e9; for (const [o, i] of S[s]) { v.fromBufferAttribute(o.geometry.attributes.position, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld); const c = (v.y - drawn(v.x, v.y, v.z)) * 100; lo = Math.min(lo, c); hi = Math.max(hi, c); }
+            const [h, k, f] = ['thigh_', 'calf_', 'foot_'].map(n => a.bones[n + s].getWorldPosition(new V())), line = f.clone().sub(h).normalize(), off = k.sub(h); off.addScaledVector(line, -off.dot(line));
+            r.low.push(Math.round(lo)); r.off.push(Math.round(hi - lo)); r.knee.push(Math.round(off.dot(fwd) * 100)); }
+          return r; };
+      });
+      // hills of 20 to 28 degrees, stood across them, so that one foot is well above the other
+      for (const [x, z] of [[188.7, 705.8], [183, 767], [308, 784]]) {
+        await t.eval(([x, z]) => { const P = SR.G.player, W = SR.W, m = window.__m, y = W.floor(x, 80, z).y, d = window.__drawn;
+          const gx = d(x + .35, y, z) - d(x - .35, y, z), gz = d(x, y, z + .35) - d(x, y, z - .35), yaw = Math.atan2(-gz, gx), mx = x + Math.sin(yaw) * 2.2, mz = z + Math.cos(yaw) * 2.2;
+          window.__at = { x, y, z, yaw, mx, mz }; P.place(x, y, z, yaw); m.pos.set(mx, W.floor(mx, 80, mz).y, mz); m.pp.copy(m.pos); m.a.up = null; m.yaw = m.want = yaw; m.steer = function () { this.speed = 0; this.path = null; this.vel.set(0, 0, 0); }; }, [x, z]);
+        const look = () => t.eval(() => ({ you: window.__boots(SR.G.player.actor), man: window.__boots(window.__m.a) }));
+        const check = (b, what, top) => { const how = what + ' at ' + x + ',' + z + ' ' + JSON.stringify(b);
+          // (on the flat your soles are 3 cm up and a man's on the ground)
+          t.check(b.you.low[0] > -3 && b.you.low[0] < 7 && b.you.low[1] > -3 && b.you.low[1] < top, 'your boots are off the hill, ' + how);
+          t.check(b.man.low[0] > -7 && b.man.low[0] < 5 && b.man.low[1] > -7 && b.man.low[1] < top - 1, 'his are, ' + how);
+          t.check(Math.min(...b.you.knee, ...b.man.knee) > -2, 'a knee bends backwards, ' + how); };
+        await t.run(2500); const still = await look(); check(still, 'standing', 7);
+        // (lying along the slope, a sole is the same height off it all over, to within the roll of its toe)
+        t.check(Math.max(...still.you.off, ...still.man.off) <= 7, 'a boot does not lie along the hill at ' + x + ',' + z + ' ' + JSON.stringify(still));
+        await t.eval(() => { SR.G.player.actor.move('bigSwing'); window.__m.a.move('bigSwing'); });
+        await t.run(300); check(await look(), 'swinging', 13);   // (the right foot is up on its toe in this blow, on the flat too)
+        await t.run(1400);
+        // walking along the hill: the boot that is down, over a second and a bit
+        await t.eval(() => { const m = window.__m, a = window.__at; m.steer = function (dt) { this.speed = 1.3; this.path = null; const vx = Math.sin(a.yaw) * 1.3, vz = Math.cos(a.yaw) * 1.3; this.vel.set(vx, 0, vz); this.yaw = this.want = a.yaw; const nx = this.pos.x + vx * dt, nz = this.pos.z + vz * dt; this.pos.set(nx, SR.W.floor(nx, this.pos.y + 1, nz).y, nz); this.pp.copy(this.pos); }; });
+        await t.run(600); const down = [];
+        for (let i = 0; i < 24; i++) { await t.run(50); const b = await t.eval(() => { const a = window.__m.a, on = a._fp; return window.__boots(a).low.filter((v, j) => on[j ? 'r' : 'l'].on); }); down.push(...b); }
+        down.sort((p, q) => p - q);
+        t.check(down.length > 8 && down[down.length >> 1] > -5 && down[down.length >> 1] < 4 && down[1] > -8, 'walking, the boot he stands on is off the hill at ' + x + ',' + z + ': ' + JSON.stringify(down));
+      }
+    },
+
     'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player, W = SR.W, x = 183, z = 767; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
@@ -576,6 +619,8 @@ export default {
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
     { name: 'a blow on the door leaves him as he stood', file: 'js/hatch.js', find: 'a.brace = back || t > .8', put: 'a.brace = true || t > .8', test: 'a heavy blow on a door shield is taken: the knees give, a foot goes back, the door comes in to him, and he sets himself again' },
+    { name: 'a boot lies level on a side slope', file: 'js/chars.js', find: 'if (tl > 1e-5) {', put: 'if (tl > 1e9) {', test: 'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow' },
+    { name: 'a blow lifts your feet off the hill', file: 'js/chars.js', find: '(1 - Fb) * (1 - this._MN)', put: 'free', test: 'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow' },
     { name: 'a hill is sorted the moment it is stood on', file: 'js/mat.js', find: 'if (wait) return null;', put: 'if (wait) skin.work(1e9);', test: 'the drawn hills are sorted a little each frame, not all at once when somebody first stands on them' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
