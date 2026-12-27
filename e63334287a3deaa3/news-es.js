@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tumble Trials: no more pile-ups on Springboard Skyway": "Tumble Trials: se acabaron los amontonamientos en Springboard Skyway",
+    "Tumble Trials": "Tumble Trials",
+    "Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.": "Los jugadores de la computadora ahora se reparten a lo largo del borde antes de las plataformas que se mueven, así que muchos menos se empujan al vacío.",
     "Rumble Karts: computer drivers aim before they fire": "Rumble Karts: los pilotos de la computadora apuntan antes de disparar",
     "Rumble Karts": "Rumble Karts",
     "Computer drivers no longer waste the Gandiva bow on the wall you're hiding behind. They hold it until they have a clear shot.": "Los pilotos de la computadora ya no malgastan el arco Gandiva contra la pared tras la que te escondes. Lo guardan hasta tener un tiro limpio.",

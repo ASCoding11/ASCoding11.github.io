@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.5', title: 'Tumble Trials: no more pile-ups on Springboard Skyway', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.']},
     {date: '2026-12-26', version: '2.242.4', title: 'Rumble Karts: computer drivers aim before they fire', kind: 'fix',
      tags: ['Rumble Karts'], items: [
       'Computer drivers no longer waste the Gandiva bow on the wall you\'re hiding behind. They hold it until they have a clear shot.']},
