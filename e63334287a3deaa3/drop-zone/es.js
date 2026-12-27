@@ -138,6 +138,7 @@
     'Rounds won': 'Rondas ganadas', 'Back to the lobby': 'Volver a la sala',
     'BOT': 'BOT', 'round': 'ronda', 'rounds': 'rondas',
     'Could not reach the game server. Check your connection, or play Practice.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión o juega Práctica.',
+    'Couldn\'t reach the game server. A school or work network may be blocking it; try another network, or play Practice.': 'No se pudo conectar con el servidor del juego. Quizás la red de la escuela o del trabajo lo bloquea; prueba con otra red o juega Práctica.',
     'Sign-in failed': 'No se pudo iniciar sesión', 'Connecting…': 'Conectando…', 'Finding a room…': 'Buscando una sala…',
     'That room is full ({n} players). Pick another code.': 'Esa sala está llena ({n} jugadores). Elige otro código.',
 
