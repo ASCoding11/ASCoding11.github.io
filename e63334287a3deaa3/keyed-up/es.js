@@ -39,7 +39,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   '{n} s left': 'quedan {n} s', 'Head start: {n} %': 'Ventaja: {n} %', 'Head start: none': 'Sin ventaja',
   'Tap here to bring up the keyboard': 'Toca aquí para abrir el teclado', 'Click here to type': 'Haz clic aquí para escribir', 'Backspace to fix': 'Borra con Retroceso',
   'Get ready to type this text': 'Prepárate para escribir este texto', 'Type this text now!': '¡Escribe este texto ya!', 'Caps Lock is on': 'Bloq Mayús está activado',
-  'Type the passage here': 'Escribe aquí el texto', 'Pasting is switched off': 'Aquí no se puede pegar',
+  'What you type shows here': 'Aquí ves lo que escribes', 'Type the passage here': 'Escribe aquí el texto', 'Pasting is switched off': 'Aquí no se puede pegar',
   'Paused': 'En pausa', 'The clock is stopped.': 'El reloj está parado.', 'Carry on': 'Seguir', 'Menu': 'Menú', 'Leave': 'Salir',
   // results
   '{n} wins!': '¡Gana {n}!', 'Didn\'t finish': 'No llegó', 'You win!': '¡Ganaste!', 'You came {n}': 'Quedaste {n}', 'Letters': 'Letras',

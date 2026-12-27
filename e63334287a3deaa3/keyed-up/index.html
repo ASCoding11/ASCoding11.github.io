@@ -198,6 +198,15 @@ details.how li{margin:4px 0}
 #text i.ok{color:#a49c8b}
 #text i.skip{color:#c3bba8}
 #text i.bad{background:var(--red);color:#fff;border-radius:3px}
+/* what you have typed of this word, mistakes in red; it empties after each finished word */
+#echo{--es:calc(var(--fs)*.9);position:relative;flex:0 0 auto;display:flex;align-items:center;height:calc(var(--fs)*1.5);margin-top:8px;padding:0 12px;overflow:hidden;white-space:pre;border:2px solid var(--cream-lo);border-radius:10px;background:#fff;
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.09);font-family:var(--mono);font-weight:500;font-size:var(--es);line-height:1.2;color:var(--char);font-variant-ligatures:none}
+#echo.bad{border-color:var(--red);background:#fdf0ec}
+#echo b{font-weight:500;background:var(--red);color:#fff;border-radius:3px}
+#echo b:empty{display:none}
+#echo u{flex:0 0 auto;width:3px;height:1.2em;margin-left:1px;border-radius:2px;background:var(--orange)}
+#echo small{margin-left:8px;font-family:var(--title);font-size:max(13px,calc(var(--es)*.55));font-weight:500;color:var(--soft)}
+#pass.wait #echo{visibility:hidden}
 #caret{position:absolute;left:0;top:0;width:3px;height:calc(var(--fs)*1.25);margin-top:calc((var(--lh) - var(--fs)*1.25)/2);background:var(--orange);border-radius:2px;transition:transform .09s ease-out;animation:blink 1.1s step-end infinite}
 #caret.busy{animation:none}
 /* nothing typed yet: this is where to begin */
@@ -295,10 +304,15 @@ tr.me td{background:rgba(232,85,45,.12)}
 #app.compact #stats small{font-size:9.5px;letter-spacing:.04em}
 #app.compact #pass{padding:6px 12px;margin-bottom:2px;box-shadow:0 4px 0 var(--walnut)}
 #app.compact #enTag{display:none}
+#app.compact #echo{height:calc(var(--fs)*1.3);margin-top:4px;border-radius:7px}
 #app.compact #count b{min-width:64px;height:64px;font-size:38px;border-radius:14px}
 @media (min-width:641px){#app.compact{--fs:30px;--lh:44px}}
 #app.tiny{--fs:20px;--lh:30px}
 #app.tiny #brand{display:none}
+/* hardly any height: beside the passage instead of under it */
+#app.tiny #pass{display:flex;align-items:center;gap:10px}
+#app.tiny #view{flex:1 1 0;min-width:0}
+#app.tiny #echo{flex:0 0 30%;height:calc(var(--fs)*1.8);margin:0}
 #app.tiny .stat small{display:none}
 #app.tiny .stat:nth-child(2) small{display:inline}
 #app.tiny #race #stats{position:absolute;top:-32px;left:calc(140px + env(safe-area-inset-left));right:calc(150px + env(safe-area-inset-right));width:auto}
@@ -411,6 +425,7 @@ tr.me td{background:rgba(232,85,45,.12)}
     </div>
     <div id="pass">
       <div id="view" aria-hidden="true"><div id="text" data-noi18n></div></div>
+      <div id="echo" aria-hidden="true" data-noi18n><span></span><b></b><u></u><small></small></div>
       <input id="type" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Type the passage here" data-gramm="false">
       <div id="hint" hidden data-noi18n></div>
       <span id="enTag"></span>
