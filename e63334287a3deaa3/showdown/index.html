@@ -1208,7 +1208,7 @@ function startPractice(){
   G.mode='practice';G.host=true;G.me='me';G.logs.clear();G.chat=[];G.preCF=false;
   const set=Object.assign(tableSet(),{timer:0});
   const E=new Table(set,()=>Date.now());
-  useEngine(E);E.seatHuman('me',myName||'You',myAv);
+  useEngine(E);E.seatHuman('me',myName||(window.BackRoomLang?BackRoomLang.t('You'):'You'),myAv);
   startLoop(()=>{E.tick();practiceStats()});
   enterTable('Practice · '+(['','Easy','Normal','Hard'][set.diff])+' bots');
 }
