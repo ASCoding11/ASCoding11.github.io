@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.7', title: 'Chromaflage: the seeker bot moves on', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.']},
     {date: '2026-12-26', version: '2.242.6', title: 'Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.', kind: 'fix',
      tags: ['Props vs Hunters'], items: [
       'On Normal, a prop you hit looks for an escape that keeps clear of you, so you\'ll have to chase it.']},

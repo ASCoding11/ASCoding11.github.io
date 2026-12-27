@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Chromaflage: the seeker bot moves on": "Chromaflage: el buscador de la computadora sigue su camino",
+    "Chromaflage": "Chromaflage",
+    "In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.": "En la práctica, el buscador ya no se queda mirando un lugar del que ya te fuiste. Mira unos segundos y luego sigue buscando.",
     "Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.": "Props vs Hunters: en «Práctica: cazar», los objetos a los que aciertas ahora pasan justo a tu lado muchas menos veces al huir.",
     "Props vs Hunters": "Props vs Hunters",
     "On Normal, a prop you hit looks for an escape that keeps clear of you, so you'll have to chase it.": "En Normal, un objeto al que aciertas busca una huida lejos de ti, así que tendrás que perseguirlo.",
