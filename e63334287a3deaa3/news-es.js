@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sandspike: the player picker reads out in Spanish": "Sandspike: el selector de jugador se lee en español",
+    "Using a screen reader in Spanish? The player picker in Sandspike's room lobby is now announced as \"Tu jugador\".": "¿Usas un lector de pantalla en español? El selector de jugador en la sala de Sandspike ahora se anuncia como \"Tu jugador\".",
+    "Spanish": "Español",
     "Showdown: practice tables call you \"Tú\" in Spanish": "Showdown: las mesas de práctica te llaman \"Tú\" en español",
     "Play a practice game in Spanish without a saved name and your seat now says \"Tú\" instead of \"You\".": "Juega una partida de práctica en español sin un nombre guardado y tu asiento ahora dice \"Tú\" en vez de \"You\".",
     "Spanish": "Español",
