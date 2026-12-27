@@ -70,6 +70,10 @@ money.
   which cars may enter and a rating cap, and its rivals' cars and pace are fixed. Credits come from prizes, medals
   and quick races only; parts (`FP.TUNE`) cost more on dearer cars. Quick races and time trials can use any car for
   nothing. After a race the last ten minutes can be watched back (`Game.replay`, trackside cameras in `js/view.js`).
+- **What to do next.** The Career page opens with a Next up panel: the next round of a championship under way, else
+  the first open event you haven't won that one of your cars may enter, else the licence tests, else the car you are
+  missing (`nextUp`, `carFor` in `career.js`). Each event shows its circuit's shape and whether a car of yours fits.
+  Both are worked out from the save each time and store nothing. The event buttons stay in `EVENTS` order: tests count on it.
 - **Online** (`js/net.js`, `js/online.js`; rooms `rooms/fp-<code>`, open rooms `fp-open-1…5`, up to 8 people,
   through the game relay, prefix `fp`). Everybody drives a standard car. The host (longest in the room) sends the
   settings and the race in `rd`: its grid, and `t0`, the server time of the green light, which every browser runs
