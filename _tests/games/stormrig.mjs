@@ -281,6 +281,48 @@ export default {
       for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
     },
 
+    'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 724, 0); });
+      await t.run(600);
+      await t.eval(() => { window.__men = SR.G.foes.filter(f => f.a && f.alive && f.kind === 'hand' && !f.friend && f.pos.y < 4); });
+      for (const [way, clip, dur] of [[1, 'getUpF', 1.15], [-1, 'getUpB', 1.224]]) {
+        const r = await t.eval(way => {
+          const m = window.__men.pop(), T = THREE, R = SR.R, draw = R.draw; R.draw = d => SR.emit('drawn', d);
+          const run = () => { SR.In.update(1 / 60); SR.Main.tick(1 / 60); };
+          try {
+            m.ghost = m.hush = m.o.hush = false; m.pos.set(428, 3.2, 738); m.pp.copy(m.pos); m.vel.set(0, 0, 0); m.speed = 0; m.path = null; m.yaw = m.want = 0; for (let i = 0; i < 20; i++) run();
+            m.throwBy(new T.Vector3(0, 1.2, 0)); const y0 = m.a.root.rotation.y; SR.Rag.push(m.a, new T.Vector3(Math.sin(y0) * 4 * way, 0, Math.cos(y0) * 4 * way), m.a.bones.Head.getWorldPosition(new T.Vector3()));
+            for (let i = 0; i < 900 && (m.rag || !(m.upT > 0)); i++) run();
+            const a = m.a, mv = a.moveOf('getUp'); if (!mv) return { never: true };
+            const out = { clip: mv.c.name, dur: mv.dur, wide: 0, slide: 0, sunk: 0, jump: 0, hands: [9, 9], kneel: false, end: null };
+            const yaw = a.root.rotation.y, names = ['pelvis', 'Head', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'hand_l', 'hand_r'], held = {}; let last = null;
+            for (let i = 0; i < 90 && mv.t < mv.dur * .95; i++) {
+              a.root.updateMatrixWorld(true); const q = {}; names.forEach(n => { q[n] = a.bones[n].getWorldPosition(new T.Vector3()); q[n].y -= a.root.position.y; });
+              if (last && i < 30) names.forEach(n => { out.jump = Math.max(out.jump, q[n].distanceTo(last[n])); });
+              const side = (x, y) => Math.abs((q[x].x - q[y].x) * Math.cos(yaw) - (q[x].z - q[y].z) * Math.sin(yaw));
+              out.hands = [Math.min(out.hands[0], q.hand_l.y), Math.min(out.hands[1], q.hand_r.y)];
+              if (i > 22) {   // (by now the fall has handed over)
+                out.wide = Math.max(out.wide, side('calf_l', 'calf_r'));
+                for (const [n, low] of [['calf_l', .05], ['calf_r', .05], ['foot_l', .06], ['foot_r', .06], ['hand_l', .03], ['hand_r', .03]]) out.sunk = Math.max(out.sunk, low - q[n].y);
+                for (const [n, h] of [['foot_l', .14], ['foot_r', .14], ['hand_l', .1], ['hand_r', .1]]) { const down = q[n].y < h && Math.abs(q[n].y - last[n].y) < .006; if (!down) held[n] = null; else { held[n] = held[n] || q[n].clone(); out.slide = Math.max(out.slide, Math.hypot(q[n].x - held[n].x, q[n].z - held[n].z)); } }
+                for (const [k, f] of [['calf_l', 'foot_r'], ['calf_r', 'foot_l']]) if (q[k].y < .2 && q[f].y < .15 && q[f === 'foot_r' ? 'calf_r' : 'calf_l'].y > .25) out.kneel = true;
+              }
+              out.end = { apart: side('foot_l', 'foot_r'), hips: q.pelvis.y }; last = q; run();
+            }
+            return out;
+          } finally { R.draw = draw; }
+        }, way);
+        const how = `${way > 0 ? 'face down' : 'on his back'}: ${JSON.stringify(r)}`;
+        t.check(!r.never && r.clip === clip && Math.abs(r.dur - dur) < .005, 'another move, or another length, ' + how);
+        t.check(r.hands[0] < .1 && r.hands[1] < .15 && r.kneel, 'no hand to the ground or no knee under him, ' + how);
+        t.check(r.wide < .46, `his knees are ${(r.wide * 100).toFixed(0)} cm apart, ` + how);
+        t.check(r.slide < .05, 'a planted hand or foot slides, ' + how);
+        t.check(r.sunk < .02, 'he goes into the ground, ' + how);
+        t.check(r.jump < .12, 'he jumps as the fall hands over, ' + how);
+        t.check(r.end.apart > .12 && r.end.apart < .55 && r.end.hips > .8, 'he does not end on his feet, ' + how);
+      }
+    },
     'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const G = SR.G, P = G.player; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 734, -1.57); });
@@ -431,5 +473,6 @@ export default {
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
+    { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping' },
   ],
 };

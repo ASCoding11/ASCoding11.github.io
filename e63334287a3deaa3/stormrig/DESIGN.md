@@ -243,6 +243,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
 * **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
+* **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
+  wide like a frog. He pushes up on his hands (or sits up, from his back), brings one knee under him, plants the other foot and
+  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
+  (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
+  a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
