@@ -2343,7 +2343,8 @@ function raceAI(e,L,t,dt,inp){
     if(!b.onGround){const g=ghostAt(cur,t+.2);steer(b,g.pos.x,g.pos.z,inp);return}
     // still on the ground before it: wait at the edge, jump when it will be in front of us
     const edge=n.edge!=null?n.edge:n.ride+2.6;
-    steer(b,0,edge,inp,1);
+    // each bot keeps its own place along the ledge, so they don't all press into one spot and shove each other off
+    steer(b,ai.off*3,edge,inp,1);
     if(Math.abs(b.pos.z-edge)<.8&&ai.jcd<=0){const g=ghostAt(cur,t+.5);if(Math.abs(g.pos.x-b.pos.x)<1.4){inp.jumpP=true;ai.jcd=.6;inp.x=0;inp.z=-1}}
     return;
   }
