@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.8', title: 'Keyed Up: bigger typing text', kind: 'fix',
+     tags: ['Keyed Up'], items: [
+      'The passage you type is bigger and fills more of the screen, on computers and phones.']},
     {date: '2026-12-26', version: '2.242.7', title: 'Chromaflage: the seeker bot moves on', kind: 'fix',
      tags: ['Chromaflage'], items: [
       'In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.']},

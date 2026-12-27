@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Keyed Up: bigger typing text": "Keyed Up: texto más grande para escribir",
+    "The passage you type is bigger and fills more of the screen, on computers and phones.": "El texto que escribes es más grande y ocupa más pantalla, en computadoras y teléfonos.",
     "Chromaflage: the seeker bot moves on": "Chromaflage: el buscador de la computadora sigue su camino",
     "Chromaflage": "Chromaflage",
     "In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.": "En la práctica, el buscador ya no se queda mirando un lugar del que ya te fuiste. Mira unos segundos y luego sigue buscando.",
