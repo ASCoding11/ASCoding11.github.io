@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
+     tags: ['Blitzline', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},
     {date: '2026-12-27', version: '2.246.2', title: 'Fastbreak shows your game loading', kind: 'fix',
      tags: ['Fastbreak', 'Loading'], items: [
       'On a slow connection, the wait after Tip off in Fastbreak now says what is loading, with a bar, instead of sitting on the name.']},
