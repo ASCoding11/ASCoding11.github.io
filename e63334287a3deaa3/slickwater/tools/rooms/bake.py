@@ -14,6 +14,7 @@ from embreex.mesh_construction import TriangleMesh
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *
+from even import even
 OUT = os.path.join(HERE, '../../assets/rooms')
 Q = dict(ts=.075, lamp=14, gather=128, bounce=3, portal=40, vol=512, env=1)
 QUICK = dict(ts=.12, lamp=2, gather=32, bounce=2, portal=10, vol=64, env=1)
@@ -259,7 +260,7 @@ def pack(B):
         w, h = f.lm; s = B.start[id(f)]; x, y = f.at; sl = (slice(y, y + h), slice(x, x + w)); l = B.L[s:s + w * h].reshape(h, w, 7); m[0][sl] = l[..., :3]; m[1][sl] = l[..., 3:6]; m[2][sl] = l[..., 6:]; d = B.D[s:s + w * h]; tx, no = B.ST[s:s + w * h], B.SN[s:s + w * h]; tx = tx - no * (tx * no).sum(1, keepdims=True); tx /= np.maximum(np.linalg.norm(tx, axis=1, keepdims=True), 1e-9); ty = np.cross(no, tx); m[3][sl] = np.stack([(d * tx).sum(1), (d * ty).sum(1), 0 * d[:, 0]], 1).reshape(h, w, 3) * .5 + .5
     head['lmk'] = []
     for i in (0, 1): v = m[i][m[i] > .002]; k = float(np.clip(np.percentile(v, 99.8) if len(v) else 1, .3, 8)); head['lmk'].append(round(k, 3)); m[i] = np.cbrt(m[i].clip(0, k) / k)
-    m[2] = np.sqrt(m[2].clip(0, 1)); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
+    m[2] = np.sqrt(m[2].clip(0, 1)); even(m, [(*f.at, *f.lm) for f in B.LF]); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
     b = io.BytesIO(); Image.fromarray(im.reshape(-1, B.W, 3)).save(b, 'WEBP', quality=95, method=5, use_sharp_yuv=True); lmw = b.getvalue()
     b = io.BytesIO(); R.sheet.save(b, 'WEBP', quality=86, method=5); shw = b.getvalue(); head['print'] = list(R.sheet.size)
     vol = B.vol; head['vol'] = dict(lo=[round(float(x), 3) for x in B.vlo], hi=[round(float(x), 3) for x in B.vhi], n=[int(x) for x in B.vdim]); mx = float(np.abs(vol).max()); head['vol']['m'] = mx
