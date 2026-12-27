@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.3', title: 'Showdown: every name and chip count fits', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'On smaller windows, opponents\' names and chip counts now fit on their plates.']},
     {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
      tags: ['Slide Squad'], items: [
       'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},

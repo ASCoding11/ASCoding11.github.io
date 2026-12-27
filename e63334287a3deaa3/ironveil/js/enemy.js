@@ -810,13 +810,54 @@
      other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by
      the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). The distance is the one he looks to be at:
      a scope or a film's long lens brings him nearer, and a band sized for 25 m was a glaring plate on his arm there. */
-  let bandGeo = null; const BAND = { night: 0.6, day: 0.8, near: 0.14 };      // near: how much of that within 4 m (in full from 20 m)
-  EN.band = (s) => { if (!bandGeo) bandGeo = new THREE.CylinderGeometry(0.084, 0.079, 0.13, 12, 1, true);
-    const mat = new THREE.MeshBasicMaterial();
-    s.bands = ['lUp', 'rUp'].map((k) => { const m = new THREE.Mesh(bandGeo, mat); m.position.set(0, -0.15, 0); m.castShadow = false; m.name = 'band'; s.b[k].add(m); return m; }); EN.bandSize(s); };
+  /* THE BAND ITSELF, for both games (Warzone's side marks are made here too). It is measured on the man who wears it: one plain
+     tube for everybody let the sleeve and the pocket on it poke out, and only scraps of the band showed. So: cut every triangle of his
+     upper arm at a few heights, draw the tightest closed line round what is there (pocket and all), and stand the cloth 4 mm off that.
+     It bends with the sleeve too: each point of it takes its bones from the sleeve under it. A stiff band stayed straight while a bent
+     elbow pushed the sleeve out through its lower edge, which cut a notch in it.
+     Not lit, but not flat either: it fades towards its edges as a round thing does, is a little lighter from above, and has hems and folds. */
+  const bandGeos = {}, BSEG = 28, COS = [], SIN = [];
+  for (let i = 0; i < BSEG; i++) { COS.push(Math.cos(i / BSEG * Math.PI * 2)); SIN.push(Math.sin(i / BSEG * Math.PI * 2)); }
+  function bandGeo(s, bone, h) {
+    const arm = s.group.children.filter((m) => m.isSkinnedMesh && m.visible && m.userData.fine && !m.userData.spare), key = bone + h + arm.map((m) => m.userData.fine.uuid).join();
+    if (bandGeos[key]) return bandGeos[key];
+    const j = J[bone], id = BI[bone], ROWS = 4, out = [], from = [], cuts = [];
+    for (let r = 0; r < ROWS; r++) { out.push(new Array(BSEG).fill(0)); from.push(new Array(BSEG).fill(null)); }
+    for (let c = 0; c <= 8; c++) cuts.push(BAND.y + h * (c / 8 - 0.5));
+    for (const m of arm) {
+      const g = m.userData.fine, P = g.attributes.position, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, ix = g.index, n = ix ? ix.count : P.count, at = (i) => ix ? ix.getX(i) : i;
+      const on = (v) => (SI.getX(v) === id ? SW.getX(v) : 0) + (SI.getY(v) === id ? SW.getY(v) : 0) + (SI.getZ(v) === id ? SW.getZ(v) : 0) + (SI.getW(v) === id ? SW.getW(v) : 0) > 0.4;
+      for (let i = 0; i < n; i += 3) {
+        const t = [at(i), at(i + 1), at(i + 2)], y = t.map((v) => P.getY(v) - j[1]);
+        if (Math.max(...y) < cuts[0] || Math.min(...y) > cuts[8] || !t.every(on)) continue;
+        cuts.forEach((cy, c) => { for (let e = 0; e < 3; e++) { const a = e, b = (e + 1) % 3; if ((y[a] < cy) === (y[b] < cy)) continue;
+          const k = (cy - y[a]) / (y[b] - y[a]), x = P.getX(t[a]) + (P.getX(t[b]) - P.getX(t[a])) * k - j[0], z = P.getZ(t[a]) + (P.getZ(t[b]) - P.getZ(t[a])) * k - j[2];
+          for (let r = 0; r < ROWS; r++) if (Math.abs(c / 8 - r / (ROWS - 1)) < 0.26) for (let q = 0; q < BSEG; q++) { const d = x * COS[q] + z * SIN[q]; if (d > out[r][q]) { out[r][q] = d; from[r][q] = [SI, SW, t[a], t[b], k]; } } } }); } }
+    const line = (H) => H.map((_, i) => { let r = 1; for (let q = 0; q < BSEG; q++) { const c = COS[(q - i + BSEG) % BSEG]; if (c > 0.2) r = Math.min(r, H[q] / c); } return r; }).map((v, i, L) => Math.max(v, (L[(i + 1) % BSEG] + L[(i + BSEG - 1) % BSEG]) / 2));      // the closed line itself, from how far it reaches each way (and its corners eased)
+    const rows = out.map((H) => line(H.map((v) => MO.clamp(v || 0.082, 0.05, 0.13)))), pos = [], nor = [], col = [], idx = [], si = [], sw = [];
+    const bonesAt = from.map((F) => F.map((_, q) => { const w = {}; for (let e = -2; e <= 2; e++) { const f = F[(q + e + BSEG) % BSEG]; if (!f) { w[id] = (w[id] || 0) + 1; continue; }
+      for (const [v, k] of [[f[2], 1 - f[4]], [f[3], f[4]]]) for (let c = 0; c < 4; c++) { const n = f[0].getComponent(v, c); w[n] = (w[n] || 0) + f[1].getComponent(v, c) * k; } }
+      const L = Object.keys(w).map(Number).sort((a, b) => w[b] - w[a]).slice(0, 4), sum = L.reduce((a, n) => a + w[n], 0); while (L.length < 4) { L.push(id); w[id] = w[id] || 0; } return [L, L.map((n, i) => L.indexOf(n) < i ? 0 : w[n] / sum)]; }));
+    const ring = (row, y, off, lit, f) => { const R = rows[row]; for (let i = 0; i <= BSEG; i++) { const q = i % BSEG, w = Math.sin(q * 0.6732 + y * 60) * Math.sin(q * 1.571 - y * 35), r = R[q] + off + w * 0.0016; pos.push(j[0] + COS[q] * r, j[1] + BAND.y + y, j[2] + SIN[q] * r); si.push(...bonesAt[row][q][0]); sw.push(...bonesAt[row][q][1]); nor.push(COS[q], f, SIN[q]); const l = lit * (1 + w * 0.13); col.push(l, l, l); } };
+    ring(0, -h / 2 + 0.006, -0.016, 0.4, -1); ring(0, -h / 2, 0.003, 0.8, -0.3); ring(0, -h / 2 + 0.012, 0.0045, 0.9, 0);
+    for (let r = 1; r < ROWS - 1; r++) ring(r, h * (r / (ROWS - 1) - 0.5), 0.005, 1, 0);
+    ring(ROWS - 1, h / 2 - 0.012, 0.0045, 0.92, 0); ring(ROWS - 1, h / 2, 0.003, 0.84, 0.3); ring(ROWS - 1, h / 2 - 0.006, -0.018, 0.5, 1);
+    const W = BSEG + 1; for (let r = 0; r < pos.length / 3 / W - 1; r++) for (let i = 0; i < BSEG; i++) { const a = r * W + i, b = a + W; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx);
+    return (bandGeos[key] = g);
+  }
+  /* grow: how much wider and taller than the cloth really is (set by how far off he is), about the middle of the arm, before it bends */
+  const bandMat = (at, grow) => { const m = new THREE.MeshBasicMaterial({ vertexColors: true }); m.customProgramCacheKey = () => 'armband';
+    m.onBeforeCompile = (sh) => { sh.uniforms.bandAt = { value: at }; sh.uniforms.bandGrow = { value: grow }; sh.vertexShader = 'uniform vec3 bandAt; uniform vec2 bandGrow;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (transformed - bandAt) * bandGrow.xyx + bandAt;\n vColor.rgb *= 0.62 + 0.44 * max(0.0, normalize(transformedNormal).z) + 0.12 * normalize(mat3(modelMatrix) * objectNormal).y;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n vec4 nearer = projectionMatrix * (mvPosition + vec4(0.0, 0.0, 0.035, 0.0)); gl_Position.z = nearer.z / nearer.w * gl_Position.w;'); }; return m; };      // drawn as if it were 3.5 cm nearer, so a fold of the sleeve in the crook of the arm can't cut a piece out of it
+  EN.armBands = (s, h, name) => ['lUp', 'rUp'].map((k) => { const grow = new THREE.Vector2(1, 1), m = new THREE.SkinnedMesh(bandGeo(s, k, h), bandMat(new THREE.Vector3(J[k][0], J[k][1] + BAND.y, J[k][2]), grow));
+    m.userData.grow = grow; m.castShadow = false; m.name = name; m.bind(s.sh.skeleton, new THREE.Matrix4()); m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.6); s.group.add(m); return m; });      // (his whole body's size, so a raised arm is never cut at the edge of the screen)
+  const BAND = { night: 0.6, day: 0.8, near: 0.14, y: -0.16 };      // near: how much of that within 4 m (in full from 20 m). y: how far down the arm
+  EN.band = (s) => { s.bands = EN.armBands(s, 0.11, 'band'); EN.bandSize(s); };
   EN.bandSize = (s) => { if (!s.bands) return; const cam = MO.R.camera, c = cam.position, d = Math.hypot(s.x - c.x, s.z - c.z) * Math.min(1, Math.tan(cam.fov * Math.PI / 360) / 0.7536), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
-    for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
-    s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
+    for (const m of s.bands) m.userData.grow.set(1 + (k - 1) * 0.5, k);
+    for (const m of s.bands) m.material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
   EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, { actor: true }); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
   EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
     s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
