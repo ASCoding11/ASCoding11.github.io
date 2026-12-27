@@ -7862,6 +7862,8 @@ function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=g
 // or lowered until the sole is as far over the slope as it was over the flat. SOLE: the corners of a shoe's underside in the
 // leg's own space (below the knee, which bends by L.k). Where a leg cannot reach down that far, its top comes down a little
 // into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
+// Stepping sideways (side), a foot raised for the slope is also drawn back under the hips, or its knee would bring the thigh
+// up in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
 const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
 // the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
 // u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
@@ -7875,11 +7877,11 @@ function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
 // how far to tip a shoe so its sole lies along the slope under it (the rise over .4 m of the way the shoe points)
 function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
   return clamp(Math.atan((slopeY(e,u,x+fx,z+fz)-slopeY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
-function fitFeet(e,u,m,pit,more){m.updateMatrix();
+function fitFeet(e,u,m,pit,more){m.updateMatrix();const side=Math.min(1,Math.hypot(u.lx||0,u.lf||0)/(LANE/2));
   for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_,x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
     L.ank=ankleFor(e,u,m,L);
-    for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.3,1.15);
-      const down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
+    for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.1,1.15);
+      const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f-Math.min(side*2.5*Math.max(0,FEET[3*j+2]-more-h),.22),(h-down)/long,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
 // Standing, turning on the spot and coming to a stop: each foot holds its own spot on the ground and the way it points, the
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.

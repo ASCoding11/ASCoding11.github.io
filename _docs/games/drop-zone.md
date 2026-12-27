@@ -496,7 +496,10 @@ again only when it has moved a quarter metre, so it works for others' figures to
 Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
 stretches out; downhill and across, the stride is the flat one. Each shoe is then placed so it is as far above the slope as
 it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole lies
-along it. A leg that can't reach stretches a little (hip down up to .12 units, 14% longer at most). At a ramp's foot and
+along it. Stepping sideways, a foot raised for the slope is also drawn back under the hips (at most .22), or its knee would bring the
+thigh up in front of the belt. A leg that can't reach stretches a little (hip down up to .09 units, 14% longer at most:
+drop it further and a leaning thigh shows its open end under the belt). The rule that stands a wide build on a built ramp
+holds the last two, so they don't depend on which colour or hill a test run draws. At a ramp's foot and
 top a shoe can still dip into the lip for a few frames. On flat ground nothing changes. Head and body stay where they
 were, so the head counts the same on a ramp. A crowbar swing and an emote
 are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down

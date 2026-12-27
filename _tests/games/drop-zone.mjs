@@ -23,6 +23,39 @@ const field = async t => { await land(t); t.need(await foe(t), 'no clear ground 
 const hit = (t, who, amt, by) => t.eval(([who, amt, by]) => { const D = __dz, e = who === 'me' ? D.player : D.bots.get(who); D.damageEntity(e, amt, false, by, e.pos.clone(), 'ar'); }, [who, amt, by]);
 const mode = (id, opts) => ({ flags: { 'driftfall:mode': id, ['driftfall:opts:' + id]: JSON.stringify(opts || {}) } });
 
+// on the page: the part of the belt's front that a thigh is in front of, looked at straight from the hips' front
+const beltHid = () => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const g = m.children.find(c => c.isSkinnedMesh).geometry, B = g.attributes.position, I = g.index, face = [], on = n => g.attributes.skinIndex.getY(n) === 0 && g.attributes.skinWeight.getY(n) > .999; for (let n = 0; n < (I || B).count; n += 3) { const t = [0, 1, 2].map(o => I ? I.getX(n + o) : n + o); if (t.every(on)) face.push(t.map(i => new V().fromBufferAttribute(B, i))); }
+          // where the hips' front face is at x,y (their triangles, looked at from the front; none there: no belt there to hide)
+          const front = (x, y) => { let z = null; for (const [a, b, c] of face) { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y); if (!D) continue; const u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue; const q = u * a.z + v * b.z + (1 - u - v) * c.z; if (z === null || q < z) z = q; } return z; };
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(), tris = [];
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv); for (let n = 0; n < P.count; n += 3) if (Math.max(P.getY(n), P.getY(n + 1), P.getY(n + 2)) > -.3) tris.push([0, 1, 2].map(o => new V().fromBufferAttribute(P, n + o).applyMatrix4(A))); }
+          let hid = 0, all = 0; for (let i = -10; i <= 10; i++) { const x = i * .03; for (let j = 0; j < 5; j++) { const y = .84 + j * .027, z = front(x, y); if (z === null || z > 0) continue; all++;
+            if (tris.some(([a, b, c]) => { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y), u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; return u >= 0 && v >= 0 && u + v <= 1 && u * a.z + v * b.z + (1 - u - v) * c.z < z - .003; })) hid++; } }
+          return hid / all; };
+// on the page: how far below the belt the open top of a trouser leg comes (the belt's lower edge is .826 up the hips)
+const legGap = () => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(); let worst = 0;
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv), c = new V().applyMatrix4(A), top = Array(8).fill(-9);
+            for (let n = 0; n < P.count; n++) { if (P.getY(n) < -.3) continue; const v = new V().fromBufferAttribute(P, n).applyMatrix4(A), k = Math.floor((Math.atan2(v.z - c.z, v.x - c.x) / (2 * Math.PI) + 1) * 8) % 8; if (v.y > top[k]) top[k] = v.y; }
+            worst = Math.max(worst, .826 - Math.min(...top)); }
+          return worst; };
+// on the page: stands you on a ramp (window[which]) heading up it, down it or across it
+const onRamp = ([which, place]) => { const D = __dz, p = D.player, r = window[which], at = [[r.ax0 + 2, r.az0 + .3], [r.ax1 - .3, r.az0 + 2], [r.ax0 + 2, r.az1 - .3], [r.ax0 + .3, r.az0 + 2]],
+          h = at.map(c => D.rampH(r, c[0], c[1])), i = h.indexOf(Math.max(...h)), [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i], cx = r.ax0 + 2, cz = r.az0 + 2;   // (dx, dz: uphill)
+          const [x, z, y, yaw] = place === 'up' ? [cx - dx * 1.8, cz - dz * 1.8, r.base + .6, Math.atan2(-dx, -dz)] : place === 'down' ? [cx + dx * 1.8, cz + dz * 1.8, r.base + 4.15, Math.atan2(dx, dz)]
+            : [cx - Math.abs(dz) * 1.8, cz - Math.abs(dx) * 1.8, r.base + 2.15, Math.atan2(-Math.abs(dz), -Math.abs(dx))];
+          D.keys.clear(); D.teleport(x, z, y); p.yaw = yaw; p.vel.set(0, 0, 0); window.__on = r; };
+// on the page, running on the ramp window.__on: how far the lowest sole corner is over it (null off the ramp or slow)
+const shoeLow = () => { const D = __dz, p = D.player, m = p.model, V = p.pos.constructor, r = window.__on, h = D.rampH(r, p.pos.x, p.pos.z);
+            if (!(p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06 && Math.hypot(p.vel.x, p.vel.z) > 5)) return null; m.updateMatrixWorld(true);
+            let min = 9;
+            for (const L of m.userData.legs) { L.updateMatrix(); const a = L.ank || 0, k = -L.k;
+              for (const x of [-.12, .12]) for (const z0 of [-.27, .16]) {   // the sole's corners: tipped at the ankle, then bent at the knee
+                const y1 = -.095, z1 = z0 + .035, ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
+                const v = new V(x, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+                const g = D.rampH(r, v.x, v.z); if (g >= 0) min = Math.min(min, v.y - g); } }
+            return min; };
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
   start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
@@ -191,17 +224,26 @@ export default {
         await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
       for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
     },
+    'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      // (a wide build, from that colour, on the same ramp every time: what only showed with some random numbers on the hills)
+      const most = async (place, key, measure) => { await t.eval(onRamp, ['__build', place]); await t.run(600); await t.eval(key => { __dz.keys.add(key); }, key); let n = 0;
+        for (let i = 0; i < 22; i++) { await t.run(34); if (await t.eval(() => { const D = __dz, p = D.player, h = D.rampH(window.__on, p.pos.x, p.pos.z); return p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06; })) n = Math.max(n, await measure()); } await t.eval(() => { __dz.keys.clear(); }); return n; };
+      const hid = await most('up', 'KeyA', () => t.eval(beltHid)), gap = await most('down', 'KeyW', () => t.eval(legGap)), soles = [];
+      await most('down', 'KeyW', async () => { const v = await t.eval(shoeLow); if (v !== null && v < 9) soles.push(v); return 0; });
+      t.check(hid < 0.23, `stepping sideways up the ramp, a thigh covered ${Math.round(hid * 100)}% of the belt's front`);
+      t.check(gap < 0.005, `running down the ramp, the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open`);
+      const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
+      t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
+    } },
     'stepping sideways, no thigh comes up in front of the belt': async t => {
       await field(t); await t.run(600);
       // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
       for (const key of ['KeyA', 'KeyD']) { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); let most = 0;
-        for (let i = 0; i < 24; i++) { await t.run(34); most = Math.max(most, await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
-          const g = m.children.find(c => c.isSkinnedMesh).geometry, B = g.attributes.position, belt = []; for (let n = 0; n < B.count; n++) if (g.attributes.skinIndex.getY(n) === 0 && g.attributes.skinWeight.getY(n) > .999 && B.getY(n) > .82 && B.getY(n) < .97) belt.push([B.getX(n), B.getZ(n)]);
-          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(), tris = [];
-          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv); for (let n = 0; n < P.count; n += 3) if (Math.max(P.getY(n), P.getY(n + 1), P.getY(n + 2)) > -.3) tris.push([0, 1, 2].map(o => new V().fromBufferAttribute(P, n + o).applyMatrix4(A))); }
-          let hid = 0, all = 0; for (let i = -10; i <= 10; i++) { const x = i * .03, z = Math.min(...belt.filter(q => Math.abs(q[0] - x) < .03).map(q => q[1])); for (let j = 0; j < 5; j++) { const y = .84 + j * .027; all++;
-            if (tris.some(([a, b, c]) => { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y), u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; return u >= 0 && v >= 0 && u + v <= 1 && u * a.z + v * b.z + (1 - u - v) * c.z < z - .003; })) hid++; } }
-          return hid / all; })); }
+        for (let i = 0; i < 24; i++) { await t.run(34); most = Math.max(most, await t.eval(beltHid)); }
         await t.eval(() => { __dz.keys.clear(); }); await t.run(600); t.check(most < 0.23, `a thigh covered ${Math.round(most * 100)}% of the belt's front (${key})`); }
     },
     'whoever fired sees the hit, and the head stays where a shot at it counts': async t => {
@@ -264,22 +306,10 @@ export default {
       t.need(made, 'the ramp could not be built');
       // how high the lowest corner of either drawn shoe is over the ramp under it, frame after frame while running on it
       const along = async (name, which, place) => {
-        await t.eval(([which, place]) => { const D = __dz, p = D.player, r = window[which], at = [[r.ax0 + 2, r.az0 + .3], [r.ax1 - .3, r.az0 + 2], [r.ax0 + 2, r.az1 - .3], [r.ax0 + .3, r.az0 + 2]],
-          h = at.map(c => D.rampH(r, c[0], c[1])), i = h.indexOf(Math.max(...h)), [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i], cx = r.ax0 + 2, cz = r.az0 + 2;   // (dx, dz: uphill)
-          const [x, z, y, yaw] = place === 'up' ? [cx - dx * 1.8, cz - dz * 1.8, r.base + .6, Math.atan2(-dx, -dz)] : place === 'down' ? [cx + dx * 1.8, cz + dz * 1.8, r.base + 4.15, Math.atan2(dx, dz)]
-            : [cx - Math.abs(dz) * 1.8, cz - Math.abs(dx) * 1.8, r.base + 2.15, Math.atan2(-Math.abs(dz), -Math.abs(dx))];
-          D.keys.clear(); D.teleport(x, z, y); p.yaw = yaw; p.vel.set(0, 0, 0); window.__on = r; }, [which, place]);
+        await t.eval(onRamp, [which, place]);
         await t.run(600); await t.eval(() => { __dz.keys.add('KeyW'); });
         const low = [];
-        for (let i = 0; i < 24; i++) { await t.run(34); const f = await t.eval(() => { const D = __dz, p = D.player, m = p.model, V = p.pos.constructor, r = window.__on, h = D.rampH(r, p.pos.x, p.pos.z);
-            if (!(p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06 && Math.hypot(p.vel.x, p.vel.z) > 5)) return null; m.updateMatrixWorld(true);
-            let min = 9;
-            for (const L of m.userData.legs) { L.updateMatrix(); const a = L.ank || 0, k = -L.k;
-              for (const x of [-.12, .12]) for (const z0 of [-.27, .16]) {   // the sole's corners: tipped at the ankle, then bent at the knee
-                const y1 = -.095, z1 = z0 + .035, ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
-                const v = new V(x, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
-                const g = D.rampH(r, v.x, v.z); if (g >= 0) min = Math.min(min, v.y - g); } }
-            return min; });
+        for (let i = 0; i < 24; i++) { await t.run(34); const f = await t.eval(shoeLow);
           if (f != null && f < 9) low.push(f); }
         await t.eval(() => { __dz.keys.clear(); });
         low.sort((a, b) => a - b); const mid = low[low.length >> 1];
@@ -323,12 +353,7 @@ export default {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
       for (const keys of [['KeyA'], ['KeyD'], ['KeyW'], ['KeyW', 'KeyD'], ['KeyS', 'KeyA']]) { await t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys); await t.run(500); let gap = 0;
-        for (let i = 0; i < 24; i++) { await t.run(34); gap = Math.max(gap, await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
-          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(); let worst = 0;
-          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv), c = new V().applyMatrix4(A), top = Array(8).fill(-9);
-            for (let n = 0; n < P.count; n++) { if (P.getY(n) < -.3) continue; const v = new V().fromBufferAttribute(P, n).applyMatrix4(A), k = Math.floor((Math.atan2(v.z - c.z, v.x - c.x) / (2 * Math.PI) + 1) * 8) % 8; if (v.y > top[k]) top[k] = v.y; }
-            worst = Math.max(worst, .826 - Math.min(...top)); }
-          return worst; })); }
+        for (let i = 0; i < 24; i++) { await t.run(34); gap = Math.max(gap, await t.eval(legGap)); }
         t.check(gap < 0.005, `the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open, running with ${keys.join(' ')}`); }
       await t.eval(() => { __dz.keys.clear(); });
     },
@@ -382,6 +407,9 @@ export default {
     { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
+    { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
