@@ -22,7 +22,7 @@ Mark each line when it is merged.
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack (done; see below), Road
+5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
@@ -144,6 +144,12 @@ Road Rascals (27 December 2026): built: a bot pushed part-way through a crossing
 its old hops (out by its own hop after such a push: 15% of the time, now 2%). Race bots are sound. Left: Hard is no harder
 than Easy in Last one standing, because better bots only get further ahead. Making them rest missed its limits twice, as
 it takes the win from a player who waits too; a faster sweeper on Hard is untried and an owner's decision.
+
+Slither Snake (27 December 2026): studied, left as it is. Bots use only what is near them and the levels are in order. Bots
+cutting a snake off do drive into its head (about 120 crashes in 5 minutes across a Hard arena, about 4 of them into the player),
+but the best fix cut that by only 35% (limit 50%) and took the player's kills from 6.2 to 1.95. Bots also circle food that a snake
+has dragged away; players hardly ever see it, and the fix missed its limit. Measure this game at 60 frames a second: food
+is pulled to a mouth by a fixed share each frame, so slower screens play differently.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
