@@ -175,10 +175,10 @@
       }];
   }
   function slowly(g, to, i) { return function (ms) { var t = performance.now(), r; do r = g.next(); while (!r.done && performance.now() - t < ms); if (!r.done) return false; to[i] = r.value; }; }
-  var todo = null;
+  var todo = null, asked = [];      // asked: bodies somebody wanted before they were drawn; those come first (a museum guard shouldn't wait behind forty passers-by)
   // the next bit of it; `all` (behind the title and the dark picture): one body from end to end
   function bit(all) {
-    if (!todo) { if (wait > 0) return; wait = all ? 0.12 : 0.05; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']), i; for (i = 0; i < L.length && !todo; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) todo = take(L[i]); }
+    if (!todo) { if (wait > 0) return; wait = all ? 0.12 : 0.05; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']), i; L = asked.filter(function (n) { return L.indexOf(n) >= 0; }).concat(L); for (i = 0; i < L.length && !todo; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) todo = take(L[i]); }
     while (todo) { var f = todo.shift(), l = todo; if (!l.length) todo = null; if (f(all ? 1e9 : 2) === false) { l.unshift(f); todo = l; } if (!all) return; }
   }
 
@@ -224,7 +224,7 @@
   function wash(n, x, z) { var S = [], K = likes(n), i, b = 0; for (i = 0; i < C.TINTS.length; i++) S[i] = Math.random() * 0.2; C.list.forEach(function (h) { if (h.body === n) { var w = 40 / (8 + Math.hypot(h.pos.x - x, h.pos.z - z)), k = K[h.tint]; for (var j = 0; j < S.length; j++) S[j] += w * k[j]; } }); for (i = 1; i < S.length; i++) if (S[i] < S[b]) b = i; return b; }
   C.likes = likes;
   C.add = function (o) {
-    if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null;
+    if (!mesh || C.list.length >= C.MAX) return null; if (o.body && !SHAPE[o.body] && asked.indexOf(o.body) < 0) asked.push(o.body); var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null;
     // (somebody asked for a kind of look that is already standing here: another one like it, but the one who was a passer-by a moment ago stays who they are)
     if (o.body && !C.again && o.tint == null && RP.Chars.BODIES[n].ny && !RP.Chars.BODIES[n].job && twin(n, o.x, o.z, APART)) n = pick('guest', o.x, o.z, n) || n; count[n] = (count[n] || 0) + 1;
     var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? wash(n, o.x, o.z) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n, FIT[area(o.x, o.z)].style), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
