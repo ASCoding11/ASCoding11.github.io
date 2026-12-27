@@ -75,6 +75,27 @@ export default {
       t.check(await t.seen('#pause') && await at() === c, 'closing the help over the pause screen loses the pause screen or starts the duel');
       await t.key('p'); await t.run(1000); t.check(!await t.seen('#pause') && await at() > c + 30, 'P does not go on after the help was open over the pause screen');
     },
+    'a parry at the last moment opens the attacker for your answer, a sword held there all along does not': async t => {
+      // one thrusts at middle height into a low sword that comes up in the same moment, or one that was there before; then the other steps in at the same height
+      const answer = async h => { await face(t, 62, 1, h); const keys = h ? ['g'] : ['g', 'ArrowUp']; for (const k of keys) await t.page.keyboard.down(k); await t.run(50); for (const k of keys) await t.page.keyboard.up(k); await t.run(120); const off = await t.eval(() => __ll.G.S.p[0].s === __ll.C.ST.STAG); await t.page.keyboard.down('ArrowLeft'); await t.run(90); await t.key('l', 50); await t.page.keyboard.up('ArrowLeft'); await t.run(300); return [off, (await p(t, 1)).kills, (await p(t, 0)).kills]; };
+      await start(t, '#mLocal'); t.same(await answer(1), [false, 0, 0], 'is the attacker off balance, touches of the other and of the attacker, against a sword held at that height'); t.same(await answer(0), [true, 1, 0], 'the same when the sword comes up as the thrust arrives');
+    },
+    'a defender who is left behind comes back ahead of the runner, and no touch is counted': async t => {
+      const apart = async gap => { await calm(t); await t.eval(gap => { const { G } = __ll, S = G.S, [a, b] = S.p, x = G.w.st[S.room].x0 + 420; S.adv = 0; a.x = x; b.x = x - gap; a.f = b.f = 1; a.vx = b.vx = 0; S.la = 150; S.cam = x + 150; S.cv = 0; }, gap); }, where = () => t.eval(() => { const { G, C } = __ll, [a, b] = G.S.p; return b.s === C.ST.DEAD ? 'gone' : b.x < a.x ? 'behind' : b.x > a.x + 120 ? 'ahead' : 'beside'; });
+      await start(t, '#mLocal'); await apart(120); await t.run(2000); t.same(await where(), 'behind', 'the defender two seconds later, a little behind but still in the picture'); await apart(320); await t.run(500); t.same(await where(), 'behind', 'half a second out of the picture'); await t.run(500); t.same(await where(), 'gone', 'a second out of the picture'); await t.run(1000); t.same(await where(), 'ahead', 'a second after that');
+      const [a, b] = [await p(t, 0), await p(t, 1)]; t.same([a.kills, b.deaths, a.adv], [0, 0, 0], 'touches, deaths and who has the run');
+    },
+    'a touch against you ends your streak, and the results and the menu show the best one': { spec: { flags: { 'lungeline:kills': '4', 'lungeline:streak': '1' } }, test: async t => {
+      const touch = async k => { await calm(t); await t.needs(() => __ll.G.S.p.every(p => !p.inv && p.s === __ll.C.ST.IDLE), 4000, 'they never stood still'); await face(t, 62, ...(k === 'g' ? [1, 2] : [2, 1])); await t.key(k); await t.run(300); }, menu = async () => [await t.text('#sKills'), await t.text('#sStreak')];
+      await start(t, '#mBot'); await t.eval(() => { __ll.G.ctrl[0] = 'p1'; }); for (const k of ['g', 'g', 'l', 'g']) await touch(k); await calm(t); await winAs(t, 0); t.same(await t.eval(() => [...document.querySelectorAll('#oList li span')].map(e => e.textContent.match(/\d+/g).map(Number))), [[3, 2], [1, 1]], 'touches and best streak in the results: yours, and the bot’s');
+      await t.press('#oMenu'); t.same(await menu(), ['7', '2'], 'touches and best streak on the menu, which had 4 and 1'); await start(t, '#mBot'); await touch('g'); await calm(t); await winAs(t, 0); await t.load(true); t.same(await menu(), ['8', '2'], 'the same after a duel with one touch, when the game is opened again');
+    } },
+    'practice counts nothing, puts you back in the middle after a fall, and keeps its dummy': { spec: { flags: { 'lungeline:kills': '4', 'lungeline:streak': '2' } }, test: async t => {
+      const go = async () => { await t.press('#mPrac'); await t.needs(() => __ll.G.mode === 'practice' && __ll.G.S.t > 5, 6000, 'practice did not start'); }, done = () => t.eval(() => [...document.querySelectorAll('#pracList .done')].map(e => e.dataset.m)), dummy = () => t.eval(() => [__ll.G.S.p[1].s !== __ll.C.ST.DEAD, document.querySelector('#dumSeg [aria-pressed=true]').dataset.v]);
+      await t.press('#arenaSeg [data-v="1"]'); await go(); t.same([await done(), await dummy()], [[], [false, '0']], 'moves ticked off, and the dummy, at first'); await t.press('#dumSeg [data-v="1"]'); await t.run(700); t.same(await dummy(), [true, '1'], 'the dummy once you switch it on');
+      await t.eval(() => { Object.assign(__ll.G.prac, { hT: 2, hAt: 1e9 }); }); await t.needs(() => !__ll.G.S.p[1].inv && __ll.G.S.p[1].h === 2, 4000, 'the dummy never held its sword high'); await face(t, 62, 1, 2); await t.key('g'); await t.run(300); t.same([(await p(t, 0)).kills, await done()], [1, ['stab']], 'touches and moves ticked off after a stab at the dummy'); await t.run(2200); t.same(await dummy(), [true, '1'], 'the dummy two and a half seconds later');
+      await atPit(t, 0); await t.key('d', 700); await t.run(1500); const a = await p(t, 0); t.same([a.win, a.dead, a.room], [-1, false, 1], 'winner, are you down, and your stage after dropping into the pit'); await t.press('#leave'); t.same([await t.text('#sKills'), await t.text('#sStreak')], ['4', '2'], 'touches and best streak on the menu'); await t.load(true); await go(); await t.run(700); t.same(await dummy(), [true, '1'], 'the dummy when you practise another day');
+    } },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden && __ll.Net.refs, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -101,5 +122,14 @@ export default {
     { name: 'you can always throw', find: 'p.h === 2 && S.cfg.thr', put: 'p.h === 2', test: 'the length, arena and rules you pick are kept and played' },
     { name: 'the pause does not stop the duel', find: 'else if (!G.paused && !G.ended) {', put: 'else if (!G.ended) {' },
     { name: 'the players never hear each other', find: 'function onRemote(o) {', put: 'function onRemote(o) { return;', test: 'online' },
+    { name: 'a parry is only a block', find: "b.hT <= T.parryWin ? 'parry' : 'block'", put: "'block'", test: 'a parry at the last moment opens the attacker for your answer, a sword held there all along does not' },
+    { name: 'every block is a parry', find: "b.hT <= T.parryWin ? 'parry' : 'block'", put: "'parry'", test: 'a parry at the last moment opens the attacker for your answer, a sword held there all along does not' },
+    { name: 'nobody is left behind', find: 'if (++p.lb <= T.lost) continue;', put: 'continue;', test: 'a defender who is left behind comes back ahead of the runner, and no touch is counted' },
+    { name: 'leaving someone behind is a touch', find: "ev(S, 'lost', {a: p.i,", put: "S.p[1 - p.i].kills++; ev(S, 'lost', {a: p.i,", test: 'a defender who is left behind comes back ahead of the runner, and no touch is counted' },
+    { name: 'a touch does not end a streak', find: 'p.cr = 0; p.deaths++; p.stk = 0;', put: 'p.cr = 0; p.deaths++;', test: 'a touch against you ends your streak, and the results and the menu show the best one' },
+    { name: 'the last streak replaces the best', find: "if (G.best > (+store.get('streak', 0) || 0)) store.set(", put: 'store.set(', test: 'a touch against you ends your streak, and the results and the menu show the best one' },
+    { name: 'practice counts touches', find: 'me: 0, statSeat: -1, cdAt', put: 'me: 0, statSeat: 0, cdAt', test: 'practice counts nothing, puts you back in the middle after a fall, and keeps its dummy' },
+    { name: 'the dummy is forgotten', find: "P.dummy = v; store.set('dummy', v);", put: 'P.dummy = v;', test: 'practice counts nothing, puts you back in the middle after a fall, and keeps its dummy' },
+    { name: 'a fall in practice leaves you by the pit', find: "if (p.i === 0 && p.dh === 'fall') {", put: 'if (false) {', test: 'practice counts nothing, puts you back in the middle after a fall, and keeps its dummy' },
   ],
 };
