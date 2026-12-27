@@ -876,8 +876,11 @@ the tone curve, with `lift`, how much more its dark part gets (`render.js`: all 
 before exposure, none of it above 0.09, which is about a moonlit wall): night is `exp` 1.15 with `lift` 1.3, so the
 darks get 1.5 and what the moon lights 1.15, and dawn is 1.3 all over. Both were a little too dark until December
 2026; night was then made 1.5 times brighter all over, which turned walls and soldiers facing the low moon a
-daylight grey, as if floodlit, so a few days later the lift took its place), how much rain falls and whether there
-is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+daylight grey, as if floodlit, so a few days later the lift took its place), `cool`, how blue the darkest parts of the
+picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
+under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
+everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
+pictures use 0.25), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
