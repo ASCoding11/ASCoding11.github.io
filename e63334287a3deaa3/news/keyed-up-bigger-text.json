@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Keyed Up: bigger typing text",
+  "tags": ["Keyed Up"],
+  "items": [
+    "The passage you type is bigger and fills more of the screen, on computers and phones."
+  ],
+  "es": {
+    "Keyed Up: bigger typing text": "Keyed Up: texto más grande para escribir",
+    "The passage you type is bigger and fills more of the screen, on computers and phones.": "El texto que escribes es más grande y ocupa más pantalla, en computadoras y teléfonos."
+  }
+}
