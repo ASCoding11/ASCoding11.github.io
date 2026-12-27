@@ -175,8 +175,8 @@ def make():
     R.inside = (np.array([-W0, .05, -H + 2]), np.array([W0, 38, H - 2])); R.probe = (0, 5.0, 0); R.roof = [(40, [(-W0 - 2, -H - 1), (W0 + 2, -H - 1), (W0 + 2, H + 1), (-W0 - 2, H + 1)])]
     for k in range(8): R.prints[f'in{k}'] = (inside(k), (230, 146))
     R.prints['pane'] = (panes(), (32, 200)); sk = Image.new('RGB', (128, 32), '#bfe0f4'); d = ImageDraw.Draw(sk); [d.ellipse([x, y, x + 30, y + 12], fill='#eaf5fb') for x, y in ((8, 4), (50, 16), (88, 6))]; R.prints['sky'] = (sk.filter(ImageFilter.GaussianBlur(4)), (128, 32))
-    # the floor: long slabs of pale marble
-    zs = np.linspace(-43, 43, 30); out = [(w(z) + 1.4, z) for z in zs]; R.poly(out + [(-x, z) for x, z in out[::-1]], 0, 'terrazzo', '#f3f6f7'); R.solid(0, -.4, 0, 2 * W0, .4, 2 * H, 0, 'stone'); [R.quad((-w(z) - .6, .003, z + .02), (w(z) + .6, .003, z + .02), (w(z) + .6, .003, z - .02), (-w(z) - .6, .003, z - .02), 'marble', '#b4bab8') for z in np.arange(-34, 34.5, 4)]
+    # the floor: pale marble (the picture has the slabs in it, so no joints of our own: they would cut across them)
+    zs = np.linspace(-43, 43, 30); out = [(w(z) + 1.4, z) for z in zs]; R.poly(out + [(-x, z) for x, z in out[::-1]], 0, 'marble', '#f3f0ea'); R.solid(0, -.4, 0, 2 * W0, .4, 2 * H, 0, 'stone')
     [post(R, s, z) for s in (-1, 1) for z in np.linspace(-H + 1.1, H - 1.1, NP)[7:-7]]; gallery(R); shell(R)
     cuts = [(-36, -25), (-25, -12), (-12, 0), (0, 12), (12, 25), (25, 36)]
     for s in (-1, 1): [shop(R, s, a, b, (0 if s > 0 and i == 3 else 1 + (i * 3 + (s > 0) * 2) % 7), 0) for i, (a, b) in enumerate(cuts)]; [shop(R, s, a, b, 1 + (i * 5 + (s > 0) * 3 + 2) % 7, 1) for i, (a, b) in enumerate(cuts)]
