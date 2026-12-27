@@ -212,20 +212,53 @@
       b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
     }
   }
+  /* a bare crown, for winter and for dead trees: the trunk goes on up as a leader and four or five limbs leave it, every one
+     crooked, thinning towards its end and forking into smaller branches, and all of them end in cards of fine twigs, so
+     the outline against the sky is a haze of twigs and never a cut-off pipe. top is the fork, h how high the tree is.
+     No twig hangs below 2.5 x the tree's scale (as with the leaves: they hide nobody the enemy can see) */
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z), UPV = V3(0, 1, 0), twigG = new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0).toNonIndexed();
+  const taper = (pts, r0, r1, sides, n) => {
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, r0, sides, false), P = g.attributes.position, c = V3(), v = V3();
+    for (let i = 0, o = 0; i <= n; i++) { g.parameters.path.getPointAt(i / n, c); const k = 1 + (r1 / r0 - 1) * i / n; for (let j = 0; j <= sides; j++, o++) { v.fromBufferAttribute(P, o).sub(c).multiplyScalar(k).add(c); P.setXYZ(o, v.x, v.y, v.z); } }
+    return g; };
+  /* the direction d turned by ang away from itself, towards roll round it */
+  const veer = (d, ang, roll) => { const a = Math.abs(d.y) > 0.95 ? V3(1, 0, 0) : V3().crossVectors(d, UPV).normalize(), c = V3().crossVectors(d, a); return d.clone().multiplyScalar(Math.cos(ang)).addScaledVector(a, Math.sin(ang) * Math.cos(roll)).addScaledVector(c, Math.sin(ang) * Math.sin(roll)).normalize(); };
+  function bareCrown(b, q, s, top, h, apple) {
+    const mid = top.clone().addScaledVector(UPV, (h - top.y) * 0.3), floor = 2.5 * s, tone = 0.85 + q() * 0.3;
+    const twig = (p, d, len, roll) => {
+      const wid = len * 0.7, a = veer(d, Math.PI / 2, roll), n = p.clone().sub(mid).normalize().addScaledVector(d, 0.5).normalize();
+      if (p.y + Math.min(0, d.y) * len - Math.abs(a.y) * wid * 0.5 < floor) return;
+      b.add(twigG, 'twigcard', new THREE.Matrix4().makeBasis(d.clone().multiplyScalar(len), a.clone().multiplyScalar(wid), V3().crossVectors(d, a)).setPosition(p.x, p.y, p.z), tone * (0.85 + q() * 0.3), { keepUV: true, normal: [n.x, n.y, n.z] });
+    };
+    const grow = (p, d, len, r, lvl, lift) => {
+      const n = lvl ? 3 : 4, pts = [p.clone()], ds = [d.clone()], e = d.clone();
+      for (let i = 1; i <= n; i++) { e.x += (q() - 0.5) * 0.55; e.z += (q() - 0.5) * 0.55; e.y += (q() - 0.5) * 0.3 + lift; e.normalize(); pts.push(pts[i - 1].clone().addScaledVector(e, len / n)); ds.push(e.clone()); }
+      b.add(taper(pts, r, r * 0.3, lvl ? 3 : LOW ? 4 : 6, LOW ? n - 1 : lvl ? 3 : 5), 'bark');
+      const at = (t) => { const i = Math.min(n - 1, Math.floor(t * n)); return [pts[i].clone().lerp(pts[i + 1], t * n - i), ds[i + 1]]; }, r0 = q() * 6.283;
+      twig(pts[n].clone().addScaledVector(e, -0.06 * s), e, (0.95 + q() * 0.4) * s, r0); if (!LOW) twig(pts[n].clone().addScaledVector(e, -0.06 * s), e, (0.8 + q() * 0.4) * s, r0 + 1.57);
+      if (!lvl) { const K = LOW ? 2 : HIGH ? 5 : 4;      // smaller branches, all round it and longest near the trunk
+        for (let k = 0; k < K; k++) { const t = 0.28 + 0.66 * (k + q() * 0.7) / K, a = at(t); grow(a[0], veer(a[1], 0.6 + q() * 0.45, r0 + k * 2.4 + q() * 0.7), len * (0.66 - 0.32 * t), r * (1 - 0.7 * t) * 0.62, 1, 0.1); } }
+      else for (let k = 0, K = LOW ? 1 : HIGH ? 3 : 2; k < K; k++) { const a = at(0.3 + 0.6 * (k + q() * 0.7) / K); twig(a[0], veer(a[1], 0.55 + q() * 0.4, r0 + k * 2.4 + q()), (0.75 + q() * 0.4) * s, q() * 6.283); }
+    };
+    const L = 4 + Math.floor(q() * 2), a0 = q() * 6.283, up = h - top.y;
+    if (!apple) grow(top.clone().addScaledVector(UPV, 0.1 * s), V3((q() - 0.5) * 0.3, 1, (q() - 0.5) * 0.3).normalize(), up * 0.85, 0.12 * s, 0, 0.12);
+    for (let i = 0; i < L; i++) { const a = a0 + (i + (q() - 0.5) * 0.5) * 6.283 / L, y = apple ? 0.35 + q() * 0.3 : 0.45 + q() * 0.45, len = (apple ? 1.9 : 2.0) * s * (0.8 + q() * 0.4);
+      grow(top.clone().addScaledVector(UPV, -q() * (apple ? 0.25 : 0.7) * s), V3(Math.cos(a), y, Math.sin(a)).normalize(), len, (0.085 + q() * 0.02) * s, 0, apple ? 0.04 : 0.09); }
+  }
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
     const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 15 : HIGH ? 36 : 28;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
     { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
+    if (bare || PR.winter) return bareCrown(b, q, s, new THREE.Vector3(tx, fork, tz), Math.max(h, fork + 2.4 * s), apple);      // (in winter, PR.winter, a broadleaf stands bare: the shared stream's draws are as before)
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
     for (let i = 0; i < L; i++) {
       const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
       const ca = Math.cos(a), sa = Math.sin(a), ex = tx + ca * d, ey = y0 + up, ez = tz + sa * d;
       b.add(limb([[tx, y0, tz], [tx + ca * d * 0.45, y0 + up * 0.38, tz + sa * d * 0.45], [ex, ey, ez]], (apple ? 0.075 : 0.09) * s, 5), 'bark');
-      if (bare || PR.winter || q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
+      if (q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
         b.add(limb([[tx + ca * d * 0.5, y0 + up * 0.45, tz + sa * d * 0.5], [tx + ca * d * 0.5 + Math.cos(b2) * l2, y0 + up * 0.45 + l2 * lift * 0.8, tz + sa * d * 0.5 + Math.sin(b2) * l2]], 0.05 * s, 4), 'bark'); }
       ends.push([ex, ey, ez]);
     }
-    if (bare || PR.winter) return;      // (in winter, PR.winter, a broadleaf stands bare: the shared stream's draws are as before)
     // the crown: a mass on the end of every limb, a core and one or two over it, big enough to run into each other
     const cy = fork + reach * lift * 0.75 + (apple ? 0.4 : 0.8) * s, top = cy + 1.7 * s, sh = (y) => 0.72 + 0.5 * MO.clamp((y - fork) / Math.max(0.5, top - fork), 0, 1);
     for (const [ex, ey, ez] of ends) {
