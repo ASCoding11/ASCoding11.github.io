@@ -4,10 +4,12 @@
 const test = require('node:test'), assert = require('node:assert');
 const { src } = require('./lib.js');
 const party = src('party.js'), at = party.indexOf('var GAMES = [');
+// a game's page with its own scripts: some keep their code in files of their own
+const whole = d => { const html = src(d + '/index.html'); return [html, ...[...html.matchAll(/<script[^>]*\ssrc="(?!\.\.|https?:|\/)([^"?]+\.js)/g)].map(m => src(d + '/' + m[1]))].join('\n'); };
 const GAMES = new Function('return ' + party.slice(at + 12, party.indexOf('\n  ];', at) + 4))();
 
 for (const g of GAMES) if (!g.solo) test(`${g.n}: the party can join its rooms`, () => {
-  const page = src(g.d + '/index.html'), ids = g.ids || { name: 'name', room: 'room', join: 'joinRoom' };
+  const page = whole(g.d), ids = g.ids || { name: 'name', room: 'room', join: 'joinRoom' };
   for (const k of ['name', 'room', 'join']) assert.match(page, new RegExp(`id="${ids[k]}"`), `${g.d} has no #${ids[k]} (${k})`);
   if (g.nk) { const pre = g.nk.replace(/[^:_-]+$/, ''); assert.ok(page.includes(g.nk) || page.includes(`'${pre}'`) && page.includes("'" + g.nk.slice(pre.length) + "'"), `${g.d} saves the name under another key than ${g.nk}`); }
   if (g.pre == null) assert.ok(page.includes(g.k + '-'), `${g.d} has no rooms called ${g.k}-…`);
