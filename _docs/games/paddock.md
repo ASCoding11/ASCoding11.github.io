@@ -59,6 +59,12 @@ money.
   points to save drawing, but stops at each one where the edge of the verge jumps, or a slit shows between the two.
 - **Feeling of speed.** The lens opens from 4 m/s while the camera moves in, and wind and tyre roar grow from low speed,
   so the slowest car feels quick too. With reduced motion the lens stays still and nothing shakes or sways.
+- **Chase camera height.** `Rig.follow` (`view.js`) sets the near camera high enough that the road is back in sight
+  within about 17 m of your nose in every car, and lifts further for bodies over 1.5 m (the pickup). A car right in
+  front used to be hidden behind your own roof. The far camera is as it was.
+- **Places.** `places()` (`game.js`) says who you passed and who passed you, with a sound and a green or red flash on
+  the position box. A change counts once it has held for `PLACE` seconds, so two cars side by side don't set it off, and
+  never in the first 6 s, when facing the wrong way, after the finish or online. It only runs on drawn frames.
 - **Driving help.** Steering, braking, anti-lock, traction, stability, gears and racing line are all on at the start
   and each can be switched off. With `help.hum` (a person driving) the keys ask for a rate of turn, not a steering
   angle; rivals never use that path. `G.lim` is the true limit the brake helper uses, `G.prof` the slightly cautious
