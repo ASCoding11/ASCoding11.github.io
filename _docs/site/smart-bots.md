@@ -23,7 +23,7 @@ Mark each line when it is merged.
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
-   Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party (studied, left as it is: see below), Deepword.
+   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown, Puffer Party (studied, left as it is: see below), Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
@@ -162,6 +162,14 @@ for a vegetable topping) and freezes until the puffer pops, because `planBot` ne
 0.2% of bot turns, in 8-10% of matches. Picking again until the answer counts cost too much (worst call 220 ms against 28 ms).
 Doing that only once somebody has answered in the category cut the freezes by 77-79%, but the first answer in each category stayed
 unchecked, so it missed its worst-category limit. Bots play in online rooms here, planned by the host.
+
+**Curb Club** (December 2026): studied, left as it is. In trick duels bots press a copied grind's direction too late (`air()` in
+`bots.js` waits for the hop to slow, but the rail catches first), so 75-80% of the other grinds they try become a 50-50, and
+they never hold up for a Nose Manual. Holding both directions for the whole hop, on a share of lines that grows with skill, made
+grinds other than the 50-50 land at 89% of its rate on hard and Easy got no harder, but after its one correction it still missed two limits as written:
+no Easy duel past 40 minutes (2 of 200; today's bots 4 of 200) and cost (4.5 against 3.7 microseconds a step on Normal in three
+runs, equal over nine). An owner can still choose it; measure it again first, on new seeds. Second gap: bots start a long line again on every
+jump. Fixing that took the scripted player's wins on Hard from 16% to 0%, and a gentler version missed its limit too. Timed battles are fine.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
