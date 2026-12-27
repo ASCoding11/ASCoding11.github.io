@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
+6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -197,6 +197,12 @@ leaning out is frozen: 1,449 lean-outs in 40 scripted runs, no shots. Giving car
 have been tuned with it there: damage a minute in Hold the Square went 16 to 43 on Easy, 45 to 78 on Normal and 71 to 115 on
 Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. Mending it
 means a harder game or retuning Normal and Hard, which is for an owner to choose.
+
+**Wet Paint** (December 2026, not changed): each guard picks which doubles and corners to check without looking at the other guards'
+lists (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight head for the same spot in 451 of 1,843 searches.
+Having each prefer places nobody else has listed cut that to 189 in 360 scripted rounds a side, but the game got harder for players
+who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at 157. An owner
+chooses whether to build it. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
