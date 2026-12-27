@@ -455,7 +455,7 @@
     g.fillStyle = rockPat; g.fillRect(left, 0, right - left, Math.max(0, bot));
     // what is buried in it, on both sides of the mine (js/deep.js)
     if (bot > 0) MLDeep.draw(g, { m: m, id: MD.id, pal: pal, left: left, right: right, top: top, bot: bot, x0: LX, x1: WW, row: ROW, k: k, t: calm() || gfx() === 'low' ? 1.3 : tNow, calm: calm() || gfx() === 'low', rows: M.shafts.length,
-      trees: MD.tree || MD.id === 'frost' ? null : TREES, ore: function (i) { return oreOf(m, i); }, hit: calm() || gfx() === 'low' ? null : addHit, tap: function (x, y) { AU.play('chunk'); burst(x, y + 14, 5, [pal.rock[0], pal.rock[2], pal.dirt], 160); } });
+      trees: MD.tree || MD.id === 'frost' ? null : TREES, ore: function (i) { return oreOf(m, i); }, hit: calm() || gfx() === 'low' ? null : addHit, tap: function (x, y, kind, cols) { AU.play(kind === 'geode' || kind === 'ice' ? 'lamp' : kind === 'pool' ? 'brush' : 'chunk', 0.8); burst(x, y + (cols ? 0 : 14), cols ? 8 : 5, cols || [pal.rock[0], pal.rock[2], pal.dirt], 160); } });
     g.fillStyle = pal.dirt; g.fillRect(left, 0, right - left, 16);
     g.fillStyle = pal.grass; g.fillRect(left, -12, right - left, 14);
     g.strokeStyle = A.INK; g.lineWidth = 3; g.beginPath(); g.moveTo(left, -12); g.lineTo(right, -12); g.stroke();
