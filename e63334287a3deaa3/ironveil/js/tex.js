@@ -211,6 +211,27 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
         float u = d.x / 0.46, w = 0.25 * (1.0 - u * u) * (1.0 - 0.35 * u), lf = step(abs(u), 1.0) * step(abs(d.y), w);
         if (lf > 0.5) { cov = 1.0; float ab = abs(d.y) / max(w, 0.001); rib = smoothstep(0.0, 0.12, ab); shade = (0.5 + 0.17 * fl) * (0.72 + 0.28 * rib) * (0.86 + 0.14 * step(0.0, d.y)); idd = id; } }
       s.tint = cov; s.alb = mix(vec3(0.013, 0.029, 0.009), vec3(0.052, 0.078, 0.021), idd) * shade * (0.75 + 0.5 * fbm(uv, vec2(5.0), 3)); s.r = 0.8 + 0.1 * idd; s.h = cov * shade; s.ao = 0.55 + 0.45 * shade;` },
+    twigcard: { tile: 1, bump: 0.6, src: `
+      // the end of one bare branch along u, from the wood it grows on (u 0) to its tip (u 1), on v 0.5: a crooked stem and
+      // side twigs turn about on each side, angled forward, each with finer ones of its own, all thinning to nothing. The
+      // card is 0.7 as wide as it is long, so q puts back the same scale both ways
+      vec2 q = vec2(uv.x, (uv.y - 0.5) * 0.7); q.y -= (0.02 * sin(q.x * 8.0) + 0.009 * sin(q.x * 21.0 + 1.0)) * smoothstep(0.0, 0.25, q.x); float cov = 0.0, rd = 0.0, fine = 0.0;
+      { float w = mix(0.013, 0.003, sqrt(q.x)); cov = smoothstep(w, w * 0.5, abs(q.y)) * step(q.x, 0.97); rd = cov * (0.5 + 0.5 * q.y / w); }
+      for (int k = 0; k < 13; k++) {
+        float fk = float(k), h1 = hash(vec2(fk * 1.7, 5.1)), h2 = hash(vec2(fk, 2.3)), uk = 0.05 + fk * 0.069 + (h2 - 0.5) * 0.03, sd = mod(fk, 2.0) < 0.5 ? 1.0 : -1.0;
+        float ang = 0.6 + 0.4 * h1, len = min((0.42 - 0.3 * uk) * (0.7 + 0.5 * h2), min(0.32 / sin(ang), (0.97 - uk) / cos(ang)));
+        vec2 dir = vec2(cos(ang), sd * sin(ang)), d = q - vec2(uk, 0.0); float al = dot(d, dir), ac = dot(d, vec2(-dir.y, dir.x));
+        if (al < -0.1 * len || al > 1.35 * len) continue;
+        ac += sd * (0.22 * len * pow(max(al, 0.0) / len, 2.0) + 0.006 * sin(al * 34.0 + fk));      // it curves forward, and is not straight
+        float tt = al / len, w = 0.0075 * (1.0 - 0.6 * clamp(tt, 0.0, 1.0)), a = smoothstep(w, w * 0.4, abs(ac)) * step(0.0, tt) * step(tt, 1.0); if (a > cov) { cov = a; rd = 0.5 + 0.5 * ac / w; fine = 0.5; }
+        for (int m = 0; m < 5; m++) {
+          float fm = float(m), h3 = hash(vec2(fk * 3.1 + fm, 7.7)), s2 = mod(fm + fk, 2.0) < 0.5 ? 1.0 : -1.0, b2 = 0.5 + 0.5 * h3, l2 = len * (0.42 - 0.05 * fm) * (0.7 + 0.6 * h3);
+          vec2 d2 = vec2(al - len * (0.2 + 0.17 * fm + 0.05 * h3), ac), e2 = vec2(cos(b2), s2 * sin(b2)); float al2 = dot(d2, e2), ac2 = dot(d2, vec2(-e2.y, e2.x)) + s2 * 0.2 * al2 * al2 / l2, t2 = al2 / l2;
+          float w2 = 0.0048 * (1.0 - 0.45 * clamp(t2, 0.0, 1.0)), a2 = smoothstep(w2, w2 * 0.35, abs(ac2)) * step(0.0, t2) * step(t2, 1.0); if (a2 > cov) { cov = a2; rd = 0.5 + 0.5 * ac2 / w2; fine = 1.0; }
+        }
+      }
+      cov *= smoothstep(1.0, 0.98, uv.x) * smoothstep(0.0, 0.02, uv.y) * smoothstep(1.0, 0.98, uv.y);
+      s.tint = cov; s.alb = mix(vec3(0.075, 0.062, 0.05), vec3(0.058, 0.043, 0.034), fine) * (0.7 + 0.6 * fbm(uv, vec2(24.0), 3)); s.r = 0.9; s.h = cov * rd; s.ao = 1.0;` },
     needlecard: { tile: 1, bump: 1.5, src: `
       // one spruce branch along u, from the trunk (u 0) to its tip (u 1), on v 0.5: a stem, bare near the trunk, and two
       // rows of shoots angled forward, turn about on each side, every one a bottle brush of needles, reaching out to a
@@ -606,6 +627,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
     chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
+    twigcard: { f: 'twigcard', shine: 0.2, wet: 0.0, alpha: true, cut: 0.16, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },      // (cut low: thin twigs still pass the alpha test seen small)
     needlecard: { f: 'needlecard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'glovehide', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 },
@@ -627,7 +649,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normal, aoMap: t.orm, roughnessMap: t.orm, metalnessMap: t.orm,
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
-    if (p.alpha) m.alphaTest = 0.4;
+    if (p.alpha) m.alphaTest = p.cut || 0.4;
     MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, shine: p.shine, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
     return (mats[name] = m);
   };
