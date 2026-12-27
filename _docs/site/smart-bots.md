@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch (done, #2039; see below), Long
+6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -198,11 +198,15 @@ have been tuned with it there: damage a minute in Hold the Square went 16 to 43 
 Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. Mending it
 means a harder game or retuning Normal and Hard, which is for an owner to choose.
 
-**Wet Paint** (December 2026, not changed): each guard picks which doubles and corners to check without looking at the other guards'
-lists (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight head for the same spot in 451 of 1,843 searches.
-Having each prefer places nobody else has listed cut that to 189 in 360 scripted rounds a side, but the game got harder for players
-who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at 157. An owner
-chooses whether to build it. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
+**Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
+(`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
+each prefers places nobody else searching has listed: 189 in 360 scripted rounds a side. An owner chose this knowing it is harder
+for players who run: the running stand-in's wins on those levels fell from 63 to 44 of 180, while the careless walker's stayed at
+157. Level 1 is as easy as before. The thieves are left alone: they do walk near a running guard, but nearly always behind its back.
+
+**Backrooms Escape** (December 2026, left alone): while searching, the monster can pick a spot outside the map and push at the outer
+wall until it hears or sees the player, 0.2 to 0.3 times a run and 3 to 5 s on average. The player could see it in 5 of 1,000 runs.
+Keeping its spots inside the map cured 96 to 98% but took 1.4 ± 0.3 points off a stand-in's wins on Easy, which must not get harder.
 
 **Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
 player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
