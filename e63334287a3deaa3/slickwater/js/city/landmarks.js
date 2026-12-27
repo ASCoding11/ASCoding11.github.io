@@ -125,8 +125,8 @@
     }
     if (!win) { piece(0, len, y0, y1, o.u || 0, len + (o.u || 0), y0, y1, true); return this; }
     var li = len - 2 * e, n = o.n || Math.max(1, Math.round(li / S.bay)), h = y1 - t - v0, fl = o.fl || Math.max(1, Math.round(h / S.fh)), k = fl * S.fh / h, yb = y0 + b;
-    var u0 = (o.u || 0) * S.bay;
-    piece(e, len - e, yb, y1 - t, u0, u0 + n * S.bay, (yb - v0) * k, (y1 - t - v0) * k, false);
+    var u0 = (o.u || 0) * S.bay, uw = S.bay ? n * S.bay : li;   // (bay 0: stripes only, nothing repeats sideways; its brick still runs in metres)
+    piece(e, len - e, yb, y1 - t, u0, u0 + uw, (yb - v0) * k, (y1 - t - v0) * k, false);
     piece(0, e, y0, y1, 0, e, y0, y1, true); piece(len - e, len, y0, y1, len - e, len, y0, y1, true);
     piece(e, len - e, y1 - t, y1, e, len - e, y1 - t, y1, true); piece(e, len - e, y0, yb, e, len - e, y0, yb, true);
     return this;
