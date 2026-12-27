@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
+6. **Enemies, guards and monsters:** Agent 00X, Longspur (done, #2037; see below), Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -184,6 +184,12 @@ measure it called about 667 of 714 ordinary bets in 9,000 bot-only hands and won
 Hard no longer clearly beat it; fixing Normal and Hard took Hard's heads-up lead from 24 to 8 big blinds per 100 hands (just under its limit), and
 Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for three or more players is untried. Heads-up, Normal
 folds 55% of its buttons and Hard 45% against Easy's 25%; the fix for that showed no clear gain.
+
+**Longspur** (December 2026): the gang's horses stood jammed against the edge of a Main Street porch in the last fight; now they slide
+along it. In 120 scripted fights a player type, Kell's riders stood still 56 to 10% of the time in the open and 28 to 9% from cover,
+and fights not over after 4 minutes went from 27 to 11 of 240. Damage and losses stayed about the same. Left alone: gunmen
+on foot who lose sight of you (all 157 found the player again within a minute) and wolves catching on buildings. A rider who loses
+sight of you for too long still stops and waits until they see you again. An admin-only preview, so nothing for players yet.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
