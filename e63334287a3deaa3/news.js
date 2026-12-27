@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.4', title: 'Rumble Karts: computer drivers aim before they fire', kind: 'fix',
+     tags: ['Rumble Karts'], items: [
+      'Computer drivers no longer waste the Gandiva bow on the wall you\'re hiding behind. They hold it until they have a clear shot.']},
     {date: '2026-12-26', version: '2.242.3', title: 'Sandspike: everyone goes for the ball in doubles', kind: 'fix',
      tags: ['Sandspike'], items: [
       'Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.',

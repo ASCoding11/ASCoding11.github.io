@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rumble Karts: computer drivers aim before they fire": "Rumble Karts: los pilotos de la computadora apuntan antes de disparar",
+    "Rumble Karts": "Rumble Karts",
+    "Computer drivers no longer waste the Gandiva bow on the wall you're hiding behind. They hold it until they have a clear shot.": "Los pilotos de la computadora ya no malgastan el arco Gandiva contra la pared tras la que te escondes. Lo guardan hasta tener un tiro limpio.",
     "Sandspike: everyone goes for the ball in doubles": "Sandspike: en dobles todos van por el balón",
     "Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.": "Tu pareja ahora corre por balones que antes veía caer, y salta a rematar los pases que le colocas.",
     "The other pair wakes up too: expect a lot more spikes on Normal and up.": "La otra pareja también despierta: espera muchos más remates en Normal y niveles más altos.",
