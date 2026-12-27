@@ -506,7 +506,7 @@ so its middle has to be nearly on the spot. On their feet `headKeep` turns the c
 (.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and
 in a run it also draws the whole figure back by what is over `HEAD_STAND` (.03 m, at most .17 m; scaled by the run, `u.rn`, which is full from half speed and follows in about .05 s,
 and eased out when going down). The lean stays as it was and a shot anywhere on a runner's head from the side counts, as it
-does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Recoil seen from outside (`bodyKick`, `BODY_KICK`, December 2026):** every shot throws the drawn figure, yours, a bot's or another player's, as a spring started by the shot itself (a new `e.shotAt`, which `muzzleFlash` sets from the `k:'s'` event, so nothing new is sent): the right shoulder turns back with the gun still in it, held in both hands (`armIK`), and the face stays on the target. Per gun in `BODY_KICK`: turn, lean, spring rate, build over a burst and how far the hips' weight goes back. The AR's is short and builds a little over a burst, the SMG's lighter and faster, the shotgun's and sniper's one heavy shove onto the back foot with a slower return. The feet stay planted (`u.rwx`, `u.rwz` are taken back out in `plantFeet`; no hip shift in a run). Not gliding, down or while a hit shows; off with reduced motion. Shots, spread, fire rate, your camera and the hit boxes are untouched. **Slopes (December 2026):** on a ramp, map
+does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Recoil seen from outside (`bodyKick`, `BODY_KICK`, December 2026):** every shot throws the drawn figure, yours, a bot's or another player's, as a spring started by the shot itself (a new `e.shotAt`, which `muzzleFlash` sets from the `k:'s'` event, so nothing new is sent): the right shoulder turns back with the gun still in it, held in both hands (`armIK`), and the face stays on the target. Per gun in `BODY_KICK`: turn, lean, spring rate, build over a burst and how far the hips' weight goes back. The AR's is short and builds a little over a burst, the SMG's lighter and faster, the shotgun's and sniper's one heavy shove onto the back foot with a slower return. The feet stay planted (`u.rwx`, `u.rwz` are taken back out in `plantFeet`; no hip shift in a run). Not gliding, down, holding something to heal with or while a hit shows, and going down, gliding, taking a heal in hand, kneeling or dying drops what is left of a kick (`kickClear`), so it doesn't show later; a gun or item switch lets it run out with the gun that made it. Off with reduced motion. Shots, spread, fire rate, your camera and the hit boxes are untouched. **Slopes (December 2026):** on a ramp, map
 stairs or a hillside the feet are fitted to the ground (`slopeUnder`, `fitFeet`). The slope under the figure is looked up
 again only when it has moved a quarter metre, so it works for others' figures too and isn't a world query every frame.
 Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
@@ -553,13 +553,15 @@ shot can hit does too. In a match on one machine that area follows the kneeling 
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
 Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
-  **Being picked up (December 2026):** as the revive fills, the one on the ground lifts head and shoulders, plants a hand under the
-chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it takes back that
-share of `u.dk` in the drawing only), so standing has no jump; let go and they sink again. The helper presses on them (`pressAt`, no
-sine wave) and comes up with them. Drawn only where the progress is known: your own picking up (seen by you) and the host's bots
-(seen by the host). Nothing is sent for it, so other windows, including the one being picked up, see them lie until it is done.
-Their hit boxes stay the low ones: up to about 70% a shot at the drawn head counts, after that the rising head and chest are above
-the box. Changing that means changing `hitboxes`, which is play, not drawing.
+  **Being picked up (December 2026):** what is drawn depends on who is looking (`ownSide`). On your own side (you, or your team),
+whose figure nobody on this screen can shoot, the one on the ground lifts head and shoulders as the revive fills, plants a hand
+under the chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it
+takes back that share of `u.dk` in the drawing only), so standing has no jump. Anyone else (another team, and everyone if you have
+none, as a spectator from outside a team) keeps the head inside the low hit box until it is done: looks up, plants the hand,
+shifts the weight, then gets up in about 1.1 s. Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
+comes up with them. Drawn only where the progress is known: a revive by you or by a bot this machine runs. Nothing is sent for it,
+so other windows, including that of someone picked up by another player, see them lie until it is done and then get up (also about
+1.1 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.

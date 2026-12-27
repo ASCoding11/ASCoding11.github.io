@@ -7938,6 +7938,10 @@ function legTo(L,x,f,h,pit,turn){
 // its round, on the ground for the first d of it; it leaves and comes down at the speed of the ground, so neither end of it skids.
 const liftAt=p=>.06*sm01((p-.1)/.5)+.94*sm01((p-.68)/.32),pressAt=t=>{const x=t%600/600;return x<.18?sm01(x/.18):x<.34?1:1-sm01((x-.34)/.66)};
 function revOf(e){const id=sqId(e);let q=0;const f=r=>{if(r.revT>0&&r.revId===id&&r.model&&r.model.userData.rvA>0)q=Math.max(q,r.revT/REV_T)};f(player);for(const b of bots.values())if(b.local)f(b);return q}
+// only your own side, which nobody on this screen can shoot, is drawn rising out of the low hit box. Anyone else (another
+// team, and anyone at all if you have none) keeps his head in it until it is done: he looks up, gets his arm under him and
+// shifts his weight, and then takes longer getting up
+const ownSide=e=>e===player||teamOf(myId())!=null&&teamOf(sqId(e))===teamOf(myId());
 const CRAWL_L=1,LOW_H=.5,LOW_B=.45,LOW_P=[new V3(-.7,-.5,.2),new V3(.7,-.5,.2)],_lq2=new THREE.Quaternion(),_cw=[0,0],sm01=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
 function crawlAt(p,d){p-=Math.floor(p);const s=CRAWL_L*d;if(p<d){_cw[0]=s*(.5-p/d);_cw[1]=0}else{const q=(p-d)/(1-d),h=q*q*(3-2*q);_cw[0]=s*(h-.5)+CRAWL_L*(1-d)*(h-q);_cw[1]=Math.sin(Math.PI*q)}return _cw}
 function lowBody(e,u,dt,ey,yr,fwd,lat,flat){
@@ -8009,7 +8013,7 @@ function fallPose(e,u,t,sc){
     F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
-  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.up=u.rp=0;u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
+  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.up=u.rp=0;kickClear(u);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
   const A=F.A,q=Math.min((t+F.sk)/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/(F.sk>0?.24:.12),0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
   const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+F.hy/L*b;
   m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
@@ -8139,15 +8143,15 @@ function animModel(e,dt){
 }
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
-  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
+  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
   for(const l of u.legs){l.position.y=.86;l.scale.y=1;l.ank=0}u.tn=null;   // (fitFeet changes them on a slope)
-  if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
+  if(!e.alive){kickClear(u);e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
-  if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;m.scale.setScalar(BS)}
+  if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;kickClear(u);m.scale.setScalar(BS)}
   u.fall=null;
   if(e!==player)m.visible=true;
   if(e.sy)e.sy=Math.abs(e.sy)<.003?0:e.sy*Math.exp(-dt*13);
@@ -8176,9 +8180,9 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
-  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/.45),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?1.1:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
   u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
-  if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.up=u.rp?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
+  if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.own=!!u.rp&&ownSide(e);u.up=u.own?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
   // slow fall (dv, from the pitch everyone already sends; the fall itself is the same speed either way)
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
@@ -8328,13 +8332,13 @@ function poseModel(e,dt){
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
-  if(u.rp)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);   // (being revived: head and shoulders come up off the ground first)
+  if(u.rp){if(u.own)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);else pf[14]-=.1*sm01((u.rp-.55)/.3)*(dn?1:u.dk)}   // (being revived: your side's head and shoulders come up off the ground first; anyone else only shifts his weight)
   posePut(u,pf);if(lh)lowArms(e,u,0);
   if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
   // a shot: the right shoulder goes back and the chest rocks with it; the gun goes exactly as far as the shoulder does
   // (rc, added to it below), so it stays in the hands and on its line; the head keeps facing where it was
   if(u.rp)u.bones[7].rotation.x+=(.5-.1*u.up)*sm01(u.rp/.2)*(1-u.up);   // (being revived: the head comes up first, to whoever it is)
-  const rc=lo||e.glide||hh?0:bodyKick(e,u,u.gk,dt),R=rc?BODY_KICK[u.gk]:null;u.rwx=u.rwz=0;
+  const still=lo||e.glide||hh;if(still)kickClear(u);const rc=still?0:bodyKick(e,u,u.gk,dt),R=rc?u.rcg:null;u.rwx=u.rwz=0;
   if(R){const b1=u.bones[1];b1.updateMatrix();_rca.set(...ARM_P[1]);_rca.y-=SPINE_Y;_rcb.copy(_rca).applyMatrix4(b1.matrix);
     b1.rotation.y-=rc*R[0];b1.rotation.x+=rc*R[1];b1.updateMatrix();_rca.applyMatrix4(b1.matrix).sub(_rcb);u.bones[7].rotation.y+=rc*R[0]}
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
@@ -8479,9 +8483,11 @@ const BODY_KICK={pi:[.15,.01,22,.15,0],hc:[.3,-.015,12,.2,.045],sm:[.14,.012,30,
 const _rca=new V3(),_rcb=new V3();
 // how much of a kick this frame (1: one shot's worth): each new e.shotAt (your own shot, a bot's, or one another window
 // sent) knocks a critically damped spring, and adds to a slower one that carries a burst
-function bodyKick(e,u,gk,dt){const R=!RM&&e.shotW===gk&&BODY_KICK[gk];
-  if(e.shotAt!==u.rcT){if(R&&performance.now()-e.shotAt<250){u.rcv=(u.rcv||0)+R[2]*Math.E;u.rcb=Math.min(1,(u.rcb||0)+R[3])}u.rcT=e.shotAt}
-  if(!R){u.rcx=u.rcv=u.rcb=u.rcs=0;return 0}
+// (the spring runs on with the gun that knocked it, so changing guns or items doesn't drop it in one frame)
+function kickClear(u){u.rcx=u.rcv=u.rcb=u.rcs=0}
+function bodyKick(e,u,gk,dt){const K=!RM&&e.shotW===gk&&BODY_KICK[gk];
+  if(e.shotAt!==u.rcT){if(K&&performance.now()-e.shotAt<250){u.rcg=K;u.rcv=(u.rcv||0)+K[2]*Math.E;u.rcb=Math.min(1,(u.rcb||0)+K[3])}u.rcT=e.shotAt}
+  const R=u.rcg;if(!R)return 0;
   const w=R[2],x=u.rcx||0,v=u.rcv||0,j=v+w*x,d=Math.exp(-w*dt);u.rcx=(x+j*dt)*d;u.rcv=(v-w*j*dt)*d;
   u.rcb=(u.rcb||0)*Math.exp(-dt*4.5);u.rcs=(u.rcs||0)+(u.rcb-(u.rcs||0))*(1-Math.exp(-dt*14));
   const k=u.rcx+u.rcs*.6;return k<.004?0:Math.min(1.5,k)}
