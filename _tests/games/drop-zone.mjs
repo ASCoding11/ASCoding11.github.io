@@ -56,6 +56,34 @@ const shoeLow = () => { const D = __dz, p = D.player, m = p.model, V = p.pos.con
                 const v = new V(x, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
                 const g = D.rampH(r, v.x, v.z); if (g >= 0) min = Math.min(min, v.y - g); } }
             return min; };
+// on the page: fires `gun` from a figure (you, or the bot as another window's player, told only what a shot sends) through a
+// burst and takes down, every frame, how far the shoulder went back, the gun left the shoulder, the feet moved and the
+// head came off its spot, and at the peaks how much of the drawn head a shot from the side counts
+const kickRun = async ([gun, who]) => { const D = __dz, e = who === 'me' ? D.player : window.__b, m = e.model, u = m.userData, V = e.pos.constructor, W = D.WEAP[gun];
+  const at = (o, x, y, z) => new V(x, y, z).applyMatrix4(o.matrixWorld), ank = L => { L.updateMatrix(); const a = L.ank || 0, k = -L.k, ay = Math.cos(a) * -.095 + Math.sin(a) * .02 - .775, az = Math.sin(a) * -.095 - Math.cos(a) * .02 - .035;
+    return new V(0, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); };
+  const read = () => { m.updateMatrixWorld(true); const s = u.bones[3].getWorldPosition(new V()), fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw);
+    return { back: -(s.x - e.pos.x) * fx - (s.z - e.pos.z) * fz, hold: at(u.gun, 0, 0, .12).distanceTo(s), feet: u.legs.map(ank), head: at(u.bones[1], 0, .83, 0) }; };
+  const covered = () => { const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), S = .04, tris = [], cells = new Set();
+    m.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const G = o.geometry, si = G.attributes.skinIndex, I = G.index, v = new V(), id = k => I ? I.getX(k) : k;
+      for (let i = 0; i < (I ? I.count : G.attributes.position.count); i += 3) { const k = [id(i), id(i + 1), id(i + 2)]; if (k.every(q => si.getX(q) === 7)) tris.push(k.map(q => { o.getVertexPosition(q, v).applyMatrix4(o.matrixWorld); return [(v.x - e.pos.x) * fx + (v.z - e.pos.z) * fz, v.y - e.pos.y]; })); } });
+    for (const [a, b, c] of tris) { const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-10) continue;
+      for (let i = Math.ceil(Math.min(a[0], b[0], c[0]) / S); i <= Math.max(a[0], b[0], c[0]) / S; i++) for (let j = Math.ceil(Math.min(a[1], b[1], c[1]) / S); j <= Math.max(a[1], b[1], c[1]) / S; j++) {
+        const l1 = ((b[1] - c[1]) * (i * S - c[0]) + (c[0] - b[0]) * (j * S - c[1])) / den, l2 = ((c[1] - a[1]) * (i * S - c[0]) + (a[0] - c[0]) * (j * S - c[1])) / den; if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) cells.add(i + ' ' + j); } }
+    let all = 0, hit = 0;
+    for (const s of [-1, 1]) for (const c of cells) { const [i, j] = c.split(' ').map(Number), q = D.raycast([e.pos.x + fx * i * S - fz * s * 2.5, e.pos.y + j * S, e.pos.z + fz * i * S + fx * s * 2.5], [fz * s, 0, -fx * s], 4, null, true).hit;
+      if (q && q.kind === 'map') continue; all++; if (q && q.ent === e && q.head) hit++; }
+    return all ? hit / all : 0; };
+  const shot = () => { if (who === 'me') { D.fire(); return; } const o = e.pos.clone(), fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw); o.x += fx * .6; o.z += fz * .6; o.y += 1.4;
+    D.handleEvent(e.id || D.bots.keys().next().value, { k: 's', m: D.curMatch, w: gun, r: 0, o: [o.x, o.y, o.z], e: [[o.x + fx * 30, o.y, o.z + fz * 30]] }); };
+  const rest = read(), t0 = performance.now(), n = Math.max(3, Math.min(10, Math.round(1.2 / W.rate))), out = { back: 0, one: 0, hold: 0, feet: 0, head: 0, side: 1, after: 0, end: 0 };
+  let fired = 0, next = 0;
+  await new Promise(done => { const step = () => { const t = (performance.now() - t0) / 1000; if (fired < n && t >= next) { shot(); fired++; next += W.rate; }
+      const q = read(), back = q.back - rest.back; out.back = Math.max(out.back, back); if (fired === 1) out.one = Math.max(out.one, back);
+      out.hold = Math.max(out.hold, Math.abs(q.hold - rest.hold)); out.feet = Math.max(out.feet, ...q.feet.map((f, i) => f.distanceTo(rest.feet[i])));
+      out.head = Math.max(out.head, Math.hypot(q.head.x - e.pos.x, q.head.z - e.pos.z)); if (back > out.back - .002 || Math.abs(t - next + W.rate - .06) < .012) out.side = Math.min(out.side, covered());
+      const since = t - (n - 1) * W.rate; if (fired === n && since > 1.2) { out.end = back; done(); return; } if (fired === n && since > 0 && back > .012) out.after = since; setTimeout(step, 16); }; step(); });
+  return out; };
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
   start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
@@ -88,6 +116,26 @@ export default {
       await t.run(300); t.check(await panel(), 'the replay is not offered with the results');
       await t.press('#again'); await t.needs(() => __dz.inMatch && __dz.player.alive, 5000, 'Play again started nothing'); await t.run(600); t.check(!await panel(), 'the last replay is still up over the next match');
       await t.run(5000); await t.eval(() => { BackRoomReplay.end(); }); await t.run(900); t.check(!await panel(), 'a replay that only turns up during a match stays on the screen');
+    },
+    'a shot kicks the body behind the gun, on you and on another player, and the head stays where a shot at it counts': async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz, b = window.__b, at = b.pos.clone(); window.__at = at; window.__aty = 0;
+        window.__pin = setInterval(() => { const a = window.__at; b.local = !window.__far; b.present = b.hittable = true; b.st = 'ground'; b.onGround = true; b.pos.copy(a); b.vel.set(0, 0, 0); b.ai = null; b.yaw = window.__aty; b.pitch = 0; }, 16); });
+      const bad = [], least = { pi: 3, hc: 8, sm: 2.5, ds: 2.5, sg: 10, as: 5.5, ar: 4.5, hr: 5, sr: 11, ss: 7 };
+      for (const ground of ['flat', 'slope']) {
+        if (ground === 'slope') await t.eval(() => { const D = __dz, p = D.player, r = D.ramps.find(r => r.piece == null); D.keys.clear(); D.teleport(r.ax0 + 2, r.az0 + 2, D.rampH(r, r.ax0 + 2, r.az0 + 2)); window.__at.set(r.ax0 + 1, D.rampH(r, r.ax0 + 1, r.az0 + 2), r.az0 + 2); window.__aty = p.yaw = 0; });
+        for (const gun of ground === 'flat' ? Object.keys(least) : ['sm', 'sg', 'ar', 'sr']) for (const who of ground === 'flat' ? ['me', 'bot'] : ['me']) {
+          await t.eval(([gun]) => { for (const e of [__dz.player, window.__b]) { e.inv = [{ t: gun, r: 0, n: 30 }, null, null, null]; e.sel = 0; e.reloadT = 0; e.switchT = 0; e.pitch = 0; } window.__far = false; }, [gun]);
+          await t.run(1500); await t.eval(() => { window.__far = true; });   // (from here the bot is another window's player)
+          await t.run(100);
+          await t.eval(([kick, gun, who]) => { window.__res = null; new Function('return ' + kick)()([gun, who]).then(o => { window.__res = o; }); }, [kickRun.toString(), gun, who]);
+          for (let i = 0; i < 12 && !await t.eval(() => window.__res); i++) await t.run(500);
+          const o = await t.eval(() => window.__res), cm = v => (v * 100).toFixed(1);
+          if (!o || !(o.back * 100 >= least[gun] && o.end < .006 && o.hold < .07 && o.feet < .02 && o.head < .12 && o.side >= .92))
+            bad.push(`${gun} on ${who}, ${ground}: ${o ? `shoulder back ${cm(o.back)} cm, ${cm(o.end)} left 1.2 s on, gun moved ${cm(o.hold)} from the shoulder, feet ${cm(o.feet)}, head ${cm(o.head)} off, ${(o.side * 100).toFixed(0)}% of it counted from the side` : 'never finished'}`);
+        }
+      }
+      t.check(!bad.length, bad.join('; ') || 'every gun kicks');
     },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
@@ -461,6 +509,7 @@ export default {
     { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
+    { name: 'a shot moves only the gun', find: 'const rc=lo||e.glide||hh?0:bodyKick', put: 'const rc=1?0:bodyKick', test: 'a shot kicks the body behind the gun, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },

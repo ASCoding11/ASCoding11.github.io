@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Recoil you can see",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Every gun now kicks the figure that fires it: you, bots and other players"
+  ],
+  "es": {
+    "Recoil you can see": "El retroceso se ve",
+    "Battle Royale": "Battle Royale",
+    "Every gun now kicks the figure that fires it: you, bots and other players": "Cada arma ahora sacude al personaje que dispara: tú, los bots y los demás jugadores"
+  }
+}
