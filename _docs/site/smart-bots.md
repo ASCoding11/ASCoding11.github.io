@@ -126,8 +126,9 @@ harder for an ordinary scripted player (88% through down to 75%). In Last Spin, 
 scripted player the crown 82% of the time against 33% for ordinary play, as the middle tile never drops: a level choice for
 an owner.
 
-Props vs Hunters (27 December 2026; its bots are only in practice): built: on Normal and Hard a prop that is hit no longer runs
-back past the hunter so often. Left: a prop that gets wedged while running (two tries at making it give up at once missed the
+Props vs Hunters (27 December 2026; its bots are only in practice): built: on Normal a prop that is hit no longer runs back past
+the hunter so often (about 1 run in 10, was 3 to 4). Left: the same on Hard, where the drop against ordinary shooting was 13, 15 and
+10 points in three checks and 12 was asked for (an owner may still want it); a prop that gets wedged while running (two tries at making it give up at once missed the
 limit), and hunter bots that wander off after losing you, about 0.4 times a round on Normal, since fixing that makes hiding
 harder. The hunter bots don't know more than they should.
 

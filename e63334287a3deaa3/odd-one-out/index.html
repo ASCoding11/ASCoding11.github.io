@@ -4472,9 +4472,9 @@ function botsTick(dt){
     if(e.onGround&&e.spd>.6){e.stepT-=dt;if(e.stepT<=0){e.stepT=e.look==='hunter'?.36:.3;if(e.look==='hunter')sfx('step',e.pos,.7);else propSfx('scoot',e.pos,.7)}}
   }
 }
-// up to eight spots to choose from: the first whose way there doesn't lead back past the shooter, else the one that keeps furthest off
+// on Normal, up to eight spots to choose from: the first whose way there doesn't lead back past the shooter, else the one that keeps furthest off
 function fleeSpot(e){
-  const h=me&&me.look==='hunter'?me.pos:null;if(!h||G.diff<2)return planHide(e,e.pos,22);
+  const h=me&&me.look==='hunter'?me.pos:null;if(!h||G.diff!==2)return planHide(e,e.pos,22);
   const d0=Math.hypot(h.x-e.pos.x,h.z-e.pos.z),want=Math.min(2.5,d0*.8);let best=null,bv=-1;
   for(let i=0;i<8;i++){
     const g=planHide(e,e.pos,22);if(!g)break;
