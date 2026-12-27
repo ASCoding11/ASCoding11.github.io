@@ -416,6 +416,12 @@ a hillside and popped on and off. Now a soft patch lies under his head, chest, h
 drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
 real shadows it is drawn at under half strength, so the two do not add up to a black hole.
 
+**A blow on the door.** A heavy hit on the hatch man's door used to slide him 28 cm with hardly a change of posture. Now `HP.dent`
+starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0.32 s to 0.77 s): in chars.js his hips drop 17 cm and go
+13 cm back, the right foot steps 24 cm back, the back folds and the head is kept up, and the door is driven about 8 cm more in toward him.
+Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
+for a man past the near distance on Low, or the knees would not give there.
+
 ## Rules the game plays by
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last

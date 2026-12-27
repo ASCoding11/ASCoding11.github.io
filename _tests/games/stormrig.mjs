@@ -315,6 +315,27 @@ export default {
       t.check(gone && gone.n === 0, 'up again, the shade is still on the ground: ' + JSON.stringify(gone));
     },
 
+    'a heavy blow on a door shield is taken: the knees give, a foot goes back, the door comes in to him, and he sets himself again': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player, V = THREE.Vector3; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(425, SR.W.floor(425, 80, 732).y, 732, .6);
+        const m = window.__m = SR.Foes.man('hand', 428, null, 738, { hatch: true }); if (!m.a.root.parent) SR.R.scene.add(m.a.root); if (!m.hatch) m.hatch = SR.Hatch.give(m);
+        m.pos.set(428, SR.W.floor(428, 80, 738).y, 738); m.pp.copy(m.pos); m.yaw = m.want = 0; m.hush = true; m.o.hush = false; m.wait = 99; m.think = function () {}; m.steer = function () { this.speed = 0; this.path = null; this.vel.set(0, 0, 0); }; });
+      await t.run(1500);
+      const look = () => t.eval(() => { const m = window.__m, V = THREE.Vector3, at = n => { const v = new V(); (n ? m.a.bones[n] : m.hatch.o).getWorldPosition(v); return v; }; m.a.root.updateMatrixWorld(true);
+        const hip = at('pelvis'), r = at('foot_r'), l = at('foot_l'), head = at('Head'), door = at(); return { hips: hip.y - m.pos.y, behind: l.z - r.z, door: door.z - m.pos.z, over: head.y - door.y, z: m.pos.z, door1: !!m.hatch }; });
+      const set = await look();
+      await t.eval(() => { const m = window.__m, V = THREE.Vector3; m.hatch.hurt(14, { kind: 'heavy', dir: new V(0, 0, -1), force: 8, at: m.c.clone().add(new V(0, 0, .45)) }); });
+      await t.run(220);
+      const hit = await look();
+      await t.run(1300);
+      const after = await look(), say = JSON.stringify({ set, hit, after });
+      t.check(hit.door1 && set.hips - hit.hips > .1, 'his knees do not give: ' + say);
+      t.check(hit.behind - set.behind > .12, 'no foot goes back to take it: ' + say);
+      t.check(set.door - hit.door > .08, 'the door is not driven in to him: ' + say);
+      t.check(Math.abs(after.hips - set.hips) < .05 && Math.abs(after.behind - set.behind) < .08, 'he does not set himself again: ' + say);
+      t.check(Math.abs(set.z - after.z - .28) < .06, 'he does not slide as far as he did: ' + say);
+    },
+
     'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
       await from(t, 4, 1);
       const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; P.god = true; P.place(428, 3.2, 734, -1.57);
@@ -545,6 +566,7 @@ export default {
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
+    { name: 'a blow on the door leaves him as he stood', file: 'js/hatch.js', find: 'a.brace = back || t > .8', put: 'a.brace = true || t > .8', test: 'a heavy blow on a door shield is taken: the knees give, a foot goes back, the door comes in to him, and he sets himself again' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
     { name: 'a fallen man sinks into the harbour paving', file: 'js/rag.js', find: 'return any ? q : p;', put: 'return p;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
