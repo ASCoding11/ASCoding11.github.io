@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake, Threeline (done; see below), Stormrig, Grand Burglary.
+   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -236,6 +236,11 @@ line. Fights last as long as before and Easy is no harder. The line itself had n
 2,405 throws in simulated fights, most of them beside the two partners). Now nothing flies and he throws again later. Damage, fight length
 and Easy are the same within the noise. Left: the partners sometimes swing with nothing in reach (about one swing in eight, a rough count),
 and the Giant's second ring may go out just after it is tied (seen in the code, not counted).
+
+**Thunderwake** (December 2026): anybody standing in either house on the yard, or tight against its outside wall, could never be reached
+(enemies there stood still 90% of the time and never landed a blow), so the long night could be stood out for ever. Both houses now have
+shut doors. In 40 simulated nights at each setting, damage and deaths stay close to the old game (Easy 0% and -7%, Normal +4%,
+Hard -11%) and enemies waste far less time stuck (299 s before, 86 s now, over all of them).
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
