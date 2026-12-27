@@ -252,6 +252,16 @@ export default {
       t.check(!r.paused, 'the new match opened on the pause screen');
       t.check(r.chip, 'with no mouse, nothing said Click to play');
     },
+    'a storm chip with wider letters than the map grows leftward and stays on the screen': async t => {
+      await field(t);
+      for (const [w, h] of [[1366, 768], [1280, 720], [1920, 1080]]) {
+        await t.page.setViewportSize({ width: w, height: h });
+        const r = await t.eval(() => { const e = document.querySelector('#stormT'), f = e.style.fontFamily; e.style.fontFamily = 'monospace'; e.textContent = 'Storm moves in 0:07';   // (as wide as a fallback font gets)
+          const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), b = e.getBoundingClientRect(), m = document.querySelector('#mapBox').getBoundingClientRect(); e.style.fontFamily = f;
+          return { left: a.left - b.left, right: b.right - a.right, edge: b.right - m.right }; });
+        t.check(r.left > -.5 && r.right > -.5 && r.edge < .5, `at ${w}x${h} the storm chip's words stick ${(-r.right).toFixed(0)} px out of it on the right`);
+      }
+    },
     'stepping sideways, no thigh comes up in front of the belt': async t => {
       await field(t); await t.run(600);
       // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
@@ -422,6 +432,7 @@ export default {
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'the storm chip held to the width of the map', find: '#stormT{align-self:flex-end;min-width:100%}', put: '#stormT{}', test: 'a storm chip with wider letters than the map grows leftward and stays on the screen' },
     { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },

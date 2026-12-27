@@ -23,6 +23,9 @@ a game. Online play never pauses.
 browser dropped the mouse for a moment in between, and the new match opened on the pause screen. Whenever you are in a match
 without the mouse (the browser said no), the HUD chip says Click to play, solo and online. Escape still pauses.
 
+**Storm chip:** the line under the minimap is as wide as the map, and wider only when its words need it (the web font has not
+loaded and a wider one stands in); it then grows leftward, so it never runs off the right edge of the screen.
+
 **Island:** 240 × 240 m, with real terrain since map version 5 (hills, a ridge, cliffs, a reservoir and a shore: see
 Land) (it was 320 m until map version 2: the seven places were moved closer together as whole blocks on the 4 m
 grid, the buildings themselves are unchanged), about 40 s' run across and 57 s corner to corner at 6 m/s, built by
