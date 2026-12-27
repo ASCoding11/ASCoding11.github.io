@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms explains connection trouble in Spanish": "Backrooms explica en español los problemas de conexión",
+    "With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.": "Con el juego en español, el mensaje que sale cuando la red de la escuela o del trabajo bloquea las salas en línea ya está en español.",
+    "Spanish": "Español",
     "Slither Snake calls you Tú in Spanish": "Slither Snake te llama Tú en español",
     "Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.": "Juega Práctica en español sin elegir un nombre y tu serpiente ahora se llama Tú en la tabla de posiciones.",
     "Spanish": "Español",
