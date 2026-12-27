@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.7', title: 'Backrooms explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4', 'Spanish'], items: [
+      'With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.']},
     {date: '2026-12-27', version: '2.245.6', title: 'Slither Snake calls you Tú in Spanish', kind: 'fix',
      tags: ['Slither Snake', 'Spanish'], items: [
       'Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.']},
