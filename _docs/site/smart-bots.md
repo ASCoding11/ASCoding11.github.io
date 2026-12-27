@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch (done, #NUM; see below), Long
+6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (studied, waiting for an owner: see below), Dark Splash, Backrooms Escape, Stringwatch (done, #2039; see below), Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
