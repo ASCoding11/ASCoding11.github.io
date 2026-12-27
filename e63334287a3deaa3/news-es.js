@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slide Squad: throw it sideways and hold it": "Slide Squad: ponlo de lado y aguanta",
+    "Slide Squad": "Slide Squad",
+    "Race five rivals on six circuits, and slide through the bends to fill your boost.": "Corre contra cinco rivales en seis circuitos y derrapa en las curvas para llenar tu turbo.",
+    "Chase points instead: link slides, build your multiplier and bank it before you spin.": "O ve por los puntos: enlaza derrapes, sube tu multiplicador y guárdalo antes de hacer un trompo.",
+    "Six places, from a neon city after the rain to a frozen lake, with medals in each and a new daily slide.": "Seis lugares, desde una ciudad de neón después de la lluvia hasta un lago helado, con medallas en cada uno y un derrape diario nuevo.",
+    "Battle or just cruise with up to 8 online, or take on bots.": "Compite o solo pasea con hasta 8 en línea, o enfréntate a los bots.",
+    "Earn credits by driving, then pick from ten cars and add parts, paint and coloured smoke.": "Gana créditos manejando y luego elige entre diez autos y ponles piezas, pintura y humo de colores.",
+    "Open it by typing ascoding11.com/slide-squad.": "Ábrelo escribiendo ascoding11.com/slide-squad.",
     "Leaf Sweep: get right down to the leaves": "Leaf Sweep: agáchate hasta las hojas",
     "Leaf Sweep": "Leaf Sweep",
     "Grab a handful and you now squat down over the leaves, as you would in a real garden.": "Al coger un puñado, ahora te agachas sobre las hojas, como en un jardín de verdad.",

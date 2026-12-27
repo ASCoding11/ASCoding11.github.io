@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.243', title: 'Slide Squad: throw it sideways and hold it', kind: 'game',
+     games: ['Slide Squad:drift'], img: 'm/thumbs/drift.jpg', tags: ['Slide Squad'], items: [
+      'Race five rivals on six circuits, and slide through the bends to fill your boost.',
+      'Chase points instead: link slides, build your multiplier and bank it before you spin.',
+      'Six places, from a neon city after the rain to a frozen lake, with medals in each and a new daily slide.',
+      'Battle or just cruise with up to 8 online, or take on bots.',
+      'Earn credits by driving, then pick from ten cars and add parts, paint and coloured smoke.',
+      'Open it by typing ascoding11.com/slide-squad.']},
     {date: '2026-12-26', version: '2.242.11', title: 'Leaf Sweep: get right down to the leaves', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Grab a handful and you now squat down over the leaves, as you would in a real garden.',
