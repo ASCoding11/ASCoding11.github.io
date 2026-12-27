@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Showdown: every name and chip count fits",
+  "tags": ["Showdown"],
+  "items": [
+    "On smaller windows, opponents' names and chip counts now fit on their plates."
+  ],
+  "es": {
+    "Showdown: every name and chip count fits": "Showdown: todos los nombres y las fichas caben",
+    "Showdown": "Showdown",
+    "On smaller windows, opponents' names and chip counts now fit on their plates.": "En ventanas más pequeñas, los nombres y las fichas de tus rivales ahora caben en sus placas."
+  }
+}
