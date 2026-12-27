@@ -642,7 +642,7 @@
       for (i = 0; i < DEAD_PTS.length; i++) {
         var bn = b[DEAD_PTS[i][0]]; if (!bn) continue;
         bn.getWorldPosition(_dv);
-        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y; g += W.paved(_dv.x, _dv.z, g);
+        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y; g += W.rise(_dv.x, g, _dv.z);
         gap = Math.min(gap, _dv.y - DEAD_PTS[i][1] - g);
       }
       var lw = gap < 0 ? -gap : -Math.min(gap, 0.6);
@@ -1203,7 +1203,7 @@
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), kg = snap ? 1 : Math.min(1, dt * 16);
     for (i = 0; i < 2; i++) {
       s = FS[i];
-      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y; if (this.up != null) g += SR.W.paved(_ft[s].x, _ft[s].z, g);
+      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y; if (this.up != null) g += SR.W.rise(_ft[s].x, g, _ft[s].z);
       g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (_ft[s].y - ry > 0.25) dd *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * kg;

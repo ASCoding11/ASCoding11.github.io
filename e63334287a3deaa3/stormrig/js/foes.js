@@ -81,7 +81,7 @@
     if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); if (this.fell > 2) landed(this, r.p.pelvis); this.skidT = 0; }
     // and skids on for a bit
     if (r.low && this.hitG && !wet) { var o = r.o.pelvis, q = r.p.pelvis, sp = Math.hypot(q.x - o.x, q.z - o.z) / dt; if (sp > 2) { if (!this.skidT) snd('scrape', q, { vol: .3 + .03 * sp, rate: 1.25 }); this.skidT += dt; if (this.skidT % .06 < dt) F.puff(q.x, q.y - .08, q.z, 1, { s0: .25, s1: .8 + .06 * sp, speed: .5, a: .22 }); } }
-    if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.a.up = SR.W.paved(this.pos.x, this.pos.z, this.pos.y); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
+    if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.a.up = SR.W.rise(this.pos.x, this.pos.y, this.pos.z, true); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
   };
   // thrown against something solid: it shows, it is heard, and it counts
   function splat(m, r) {
@@ -145,7 +145,7 @@
     if (this.o.hush && this.alive && !this.rag && !this.path && !this.friend && (this.seenN = (this.seenN || 0) + 1) > 4 && !inView(this.c)) return;   // standing about where nobody is looking: no need to work out how
     if (!this.rag && this.alive) {
       var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al);
-      var pv = SR.W.paved(this.pos.x, this.pos.z, this.pos.y); a.up = a.up == null ? pv : M.damp(a.up, pv, 14, dt); a.root.position.y += a.up; a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
+      var pv = SR.W.rise(this.pos.x, this.pos.y, this.pos.z, true); a.up = a.up == null ? pv : M.damp(a.up, pv, 14, dt); a.root.position.y += a.up; a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
       // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
       var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
       // (a man who has fired his gun and stays where he is comes up out of the ready crouch and stands easy; the next time he aims he is

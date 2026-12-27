@@ -244,10 +244,11 @@ export default {
           P.place(x, gy + 1.6, z, yaw); P.mode = 'air'; SR.Cam.snap(yaw, -.25); P.vel.set(0, -26, 0); }, [x, z, yaw]);
         await t.until(() => SR.G.player.mode === 'ground', 4000, 'the drop does not land'); await t.run(250);
         return t.eval(() => { const P = SR.G.player, W = SR.W, A = P.actor, V = THREE.Vector3; A.root.updateMatrixWorld(true); const o = { lie: A.plane ? A.plane.length() : 0 };
-          for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) { const q = A.bones[n].getWorldPosition(new V()); o[n] = Math.round((q.y - W.floor(q.x, q.y + .8, q.z).y) * 100);
+          for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) { const q = A.bones[n].getWorldPosition(new V()); const g = W.floor(q.x, q.y + .8, q.z).y; o[n] = Math.round((q.y - g - W.rise(q.x, g, q.z)) * 100);   // (over the ground as it is drawn)
             const s = Math.sin(A.root.rotation.y), c = Math.cos(A.root.rotation.y), h = W.ray(q.x, q.y, q.z, -s, 0, -c, 2); if (n === 'foot_r') o.behind = h && h.box ? Math.round(h.t * 100) : null; }
           // how far the broken stone under him is off the ground a metre to each side of it, along the way it was laid
-          const m = window.__mk; if (m) o.stone = Math.round(Math.max(...[[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => Math.abs(m[1] - (m[3] * dx + m[5] * dz) / m[4] - W.floor(m[0] + dx, m[1] + 1.2, m[2] + dz).y))) * 100);
+          const top = (x, y, z) => { const f = W.floor(x, y, z).y; return f + W.rise(x, f, z); };
+          const m = window.__mk; if (m) o.stone = Math.round(Math.max(...[[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dz]) => Math.abs(m[1] - (m[3] * dx + m[5] * dz) / m[4] - top(m[0] + dx, m[1] + 1.2, m[2] + dz)))) * 100);
           return o; });
       };
       const flat = await land(410, 708, 0);
@@ -260,6 +261,29 @@ export default {
       await t.run(1500); t.check(await t.eval(() => !SR.G.player.actor.lie), 'still leaning after he has got up');
       const w = await land(407.14, 740, -Math.PI / 2);
       t.check(w.behind !== null && w.behind >= 41, 'the back leg is in the wall: ' + JSON.stringify(w));
+    },
+
+    'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
+      // places where the drawn rock is 20 to 30 cm over what stops you, and under it: centimetres of the balls of the feet over the rock straight under them
+      for (const [x, z] of [[308, 784], [183, 767], [268, 744], [585, 965]]) {
+        await t.eval(([x, z]) => { const P = SR.G.player, W = SR.W; P.place(x, W.floor(x, 80, z).y, z, Math.PI / 2);
+          const m = window.__m || (window.__m = SR.Foes.man('hand', x, null, z, {})); if (!m.a.root.parent) SR.R.scene.add(m.a.root); if (m.a.rag) SR.Rag.release(m.a); m.rag = false; m.upT = 0;
+          m.pos.set(x + 1.6, W.floor(x + 1.6, 80, z).y, z); m.pp.copy(m.pos); m.a.up = null; m.ghost = m.hush = true; m.o.hush = false; m.steer = function () { this.vel.set(0, 0, 0); }; }, [x, z]);
+        await t.run(1500);
+        const look = () => t.eval(() => { const P = SR.G.player, m = window.__m, V = THREE.Vector3, ray = new THREE.Raycaster(), lv = SR.G.level.lv;
+          const over = (a, names) => { a.root.updateMatrixWorld(true); return names.map(n => { const q = a.bones[n].getWorldPosition(new V()); ray.set(new V(q.x, q.y + 3, q.z), new V(0, -1, 0)); const h = ray.intersectObject(lv.rockBatch, false); return h.length ? Math.round((q.y - h[0].point.y) * 100) : null; }); };
+          return { you: over(P.actor, ['ball_l', 'ball_r']), man: over(m.a, m.rag ? ['pelvis', 'spine_03', 'Head', 'foot_l', 'foot_r'] : ['ball_l', 'ball_r']), at: [P.pos.y - SR.W.floor(P.pos.x, P.pos.y + 1, P.pos.z).y, m.pos.y - SR.W.floor(m.pos.x, m.pos.y + .5, m.pos.z).y] }; });
+        const up = await look(), how = x + ',' + z + ' ' + JSON.stringify(up);
+        // (a ball of a foot is a few centimetres over its sole; on a side slope the downhill foot of a man cannot always reach)
+        for (const n of up.you) t.check(n !== null && n > -6 && n < 20, 'your boots are not on the hill you see: ' + how);
+        t.check(Math.min(...up.man) > -13 && Math.min(...up.man) < 14, 'his are not: ' + how);
+        await t.eval(() => { const m = window.__m; m.ghost = false; m.hp = m.hpMax = 1e6; m.throwBy(new THREE.Vector3(0, 1, 0)); });
+        await t.run(1100);
+        const down = await look(), say = x + ',' + z + ' ' + JSON.stringify(down);
+        t.check(Math.min(...down.man) > -4 && down.man[0] < 45, 'fallen, he is in the hill or clear of it: ' + say);
+      }
     },
 
     'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
@@ -490,6 +514,7 @@ export default {
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
     { name: 'a fallen man sinks into the harbour paving', file: 'js/rag.js', find: 'return any ? q : p;', put: 'return p;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },

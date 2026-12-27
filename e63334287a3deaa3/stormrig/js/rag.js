@@ -221,7 +221,7 @@
   // the joints as they are drawn: up out of the raised paving where they are on it (the body itself falls onto the floor under it, as before)
   function walked(rag) {
     var p = rag.r, q = rag.d || (rag.d = {}), any = false;
-    for (var i = 0; i < J.length; i++) { var k = J[i], up = W.rise(p[k].x, p[k].y - (rag.rad[k] || RAD[k] || .05), p[k].z); (q[k] || (q[k] = p[k].clone())).copy(p[k]).y += up; if (up > 0) any = true; }
+    for (var i = 0; i < J.length; i++) { var k = J[i], up = W.rise(p[k].x, p[k].y - (rag.rad[k] || RAD[k] || .05), p[k].z); (q[k] || (q[k] = p[k].clone())).copy(p[k]).y += up; if (up) any = true; }
     return any ? q : p;
   }
   function pose(rag, a) {
