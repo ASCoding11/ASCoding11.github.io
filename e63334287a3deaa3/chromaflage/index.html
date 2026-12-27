@@ -4484,7 +4484,7 @@ function aiSeeker(e,dt){
     if(b.lookT<=0)nextPatrol(e);
   }else if(b.state==='patrol'||b.state==='investigate'){
     const path=b.path;
-    if(!path||b.pi>=path.length){if(b.state==='investigate'){b.state='peer';b.lookT=2.2;b.lookBase=b.headYaw}else{b.state='look';b.lookT=2.4;b.lookBase=e.yaw}e.vel.x=e.vel.z=0}
+    if(!path||b.pi>=path.length){if(b.state==='investigate'){b.state='peer';b.lookT=2.2;b.peerT=clock;b.lookBase=b.headYaw}else{b.state='look';b.lookT=2.4;b.lookBase=e.yaw}e.vel.x=e.vel.z=0}
     else{
       const p=path[b.pi],dx=p[0]-e.pos.x,dz=p[1]-e.pos.z,dd=Math.hypot(dx,dz);if(dd<.35)b.pi++;
       const sp=D.speed*(b.state==='investigate'?.8:1)*(MAP.bounds[2]*MAP.bounds[3]>2000?1.15:1);e.vel.x=dx/(dd||1)*sp;e.vel.z=dz/(dd||1)*sp;
@@ -4495,7 +4495,7 @@ function aiSeeker(e,dt){
     }
   }else if(b.state==='peer'){
     b.lookT-=dt;e.vel.x=e.vel.z=0;if(b.invPos){const ty=Math.atan2(-(b.invPos.x-e.pos.x),-(b.invPos.z-e.pos.z));b.headYaw=ty+Math.sin(clock*2)*.3}
-    if(b.lookT<=0){if(b.sus<.3)nextPatrol(e);else{b.lookT=1.2}}
+    if(b.lookT<=0){if(b.sus>=.3&&clock-Math.max(b.peerT||0,b.seenT||0)>5)b.sus=.29;if(b.sus<.3)nextPatrol(e);else{b.lookT=1.2}}
   }
   // where it looks up and down: sweeping when it stops to look, eyes on the spot when it investigates
   if(b.ph==null)b.ph=hashStr(e.id)%7;
