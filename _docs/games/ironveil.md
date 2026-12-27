@@ -1317,7 +1317,9 @@ stains, moss low down and on north faces, lichen on roofs, and on a burnt buildi
 relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
 laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
 broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
-shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+shapes of all sizes with no courses, which read as crazy paving stood on end. Where the concrete
+has broken away (`sp` in `concrete`) gravel of about 2 cm shows, set in cement, close to it in colour; the 5 cm stones
+it had before 27 December 2026, near-black next to cream, looked like camouflage paint. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
