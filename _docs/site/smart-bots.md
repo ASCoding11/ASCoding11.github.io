@@ -22,7 +22,7 @@ Mark each line when it is merged.
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
+5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
@@ -125,6 +125,11 @@ walk into a hole that has been open over a second. Two tries fixed the Dish but 
 harder for an ordinary scripted player (88% through down to 75%). In Last Spin, leaning on the post in the middle won a
 scripted player the crown 82% of the time against 33% for ordinary play, as the middle tile never drops: a level choice for
 an owner.
+
+Props vs Hunters (27 December 2026; its bots are only in practice): built: on Normal and Hard a prop that is hit no longer runs
+back past the hunter so often. Left: a prop that gets wedged while running (two tries at making it give up at once missed the
+limit), and hunter bots that wander off after losing you, about 0.4 times a round on Normal, since fixing that makes hiding
+harder. The hunter bots don't know more than they should.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and

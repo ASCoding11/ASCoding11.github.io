@@ -4472,12 +4472,23 @@ function botsTick(dt){
     if(e.onGround&&e.spd>.6){e.stepT-=dt;if(e.stepT<=0){e.stepT=e.look==='hunter'?.36:.3;if(e.look==='hunter')sfx('step',e.pos,.7);else propSfx('scoot',e.pos,.7)}}
   }
 }
+// up to eight spots to choose from: the first whose way there doesn't lead back past the shooter, else the one that keeps furthest off
+function fleeSpot(e){
+  const h=me&&me.look==='hunter'?me.pos:null;if(!h||G.diff<2)return planHide(e,e.pos,22);
+  const d0=Math.hypot(h.x-e.pos.x,h.z-e.pos.z),want=Math.min(2.5,d0*.8);let best=null,bv=-1;
+  for(let i=0;i<8;i++){
+    const g=planHide(e,e.pos,22);if(!g)break;
+    let q=[e.pos.x,e.pos.z],m=1e9;for(const w of findPath(q[0],q[1],g.x,g.z)||[[g.x,g.z]]){const x=w[0]-q[0],z=w[1]-q[1],k=clamp(((h.x-q[0])*x+(h.z-q[1])*z)/(x*x+z*z||1),0,1);m=Math.min(m,Math.hypot(q[0]+x*k-h.x,q[1]+z*k-h.z));q=w}
+    if(m>bv){bv=m;best=g}if(m>=want)break;
+  }
+  return best;
+}
 function botProp(e,dt,rs){
   const b2=e.bot;if(rs.ph==='lobby'||rs.ph==='end')return;
   if(b2.delay>0){b2.delay-=dt;return}
   // took damage: maybe run somewhere else
   const hf=(rs.hf||{})[e.id]||0;
-  if(hf>b2.hfSeen){b2.hfSeen=hf;if(rs.ph==='hunt'&&b2.state==='hide'&&Math.random()<DIFF[G.diff].flee){const g=planHide(e,e.pos,22);if(g){botGo(e,g,true);b2.fled=true}}}
+  if(hf>b2.hfSeen){b2.hfSeen=hf;if(rs.ph==='hunt'&&b2.state==='hide'&&Math.random()<DIFF[G.diff].flee){const g=fleeSpot(e);if(g){botGo(e,g,true);b2.fled=true}}}
   if(b2.state==='go'){
     if(b2.goal&&e.form!==b2.goal.t&&Math.hypot(b2.goal.x-e.pos.x,b2.goal.z-e.pos.z)<3.5){const ok=tryForm(e,b2.goal.t,e.yaw);if(ok){const c=e.pos.clone();c.y+=e.form.h/2;puff(c,.8);propSfx('transform',c,.8)}}
     const done=walkPath(e,dt,(b2.run?1.15:1)*(e.form?e.form.speed:4));

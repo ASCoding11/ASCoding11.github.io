@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.",
+  "tags": [
+    "Props vs Hunters"
+  ],
+  "items": [
+    "On Normal and Hard, a prop you hit looks for an escape that keeps clear of you, so you'll have to chase it."
+  ],
+  "es": {
+    "Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.": "Props vs Hunters: en «Práctica: cazar», los objetos a los que aciertas ahora pasan justo a tu lado muchas menos veces al huir.",
+    "Props vs Hunters": "Props vs Hunters",
+    "On Normal and Hard, a prop you hit looks for an escape that keeps clear of you, so you'll have to chase it.": "En Normal y Difícil, un objeto al que aciertas busca una huida lejos de ti, así que tendrás que perseguirlo."
+  }
+}
