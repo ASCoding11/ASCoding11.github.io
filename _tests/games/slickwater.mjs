@@ -44,7 +44,7 @@ export default {
       await t.load(true); t.same(await t.eval(() => [RP.save.cash, Object.keys(RP.save.story.done)]), [pay[0] + pay[1], ['borrowed-time']], 'the money and the job after opening the page again');
     },
     'the page closed in the middle of a job: Continue goes on there, with your money': { spec: { flags: flags(save({ cash: 500 })) }, test: async t => {
-      await play(t); await t.key('w', 1500); const was = await t.eval(() => { RP.Game.keep(); return [RP.Run.cur.id, RP.Run.cur.step, RP.save.cash]; }); await t.load(true);
+      await play(t); await t.eval(() => RP.Run.start('borrowed-time', 1)); await t.run(500); const was = await t.eval(() => { RP.Game.keep(); return [RP.Run.cur.id, RP.Run.cur.step, RP.save.cash]; }); t.same(was, ['borrowed-time', 1, 500], 'the job before the page is closed'); await t.load(true);   // (its second step: the first one looks the same as a job begun anew)
       t.check(await t.seen('#btnGoOn'), 'no Continue on the title'); await t.press('#btnGoOn'); await t.needs(free, 60000, 'Continue did not start'); await t.run(500); t.same(await t.eval(() => [RP.Run.cur && RP.Run.cur.id, RP.Run.cur && RP.Run.cur.step, RP.save.cash]), was, 'the job, its step and the money');
     } }
   },
@@ -52,6 +52,6 @@ export default {
     { name: 'Space does nothing in a scene', file: 'js/story/skip.js', find: 'T.short = function', put: 'T.short = function () { return false; }; T.short0 = function', test: 'a scene that holds you: Space shows the important part on a slide, Space again goes on, and the job is where it would have been' },
     { name: 'Try again begins somewhere else', file: 'js/missions.js', find: 'step: c ? c.step : 0, cp: c', put: 'step: (c ? c.step : 0) + 1, cp: c', test: 'a job that goes wrong: the reason is on the screen, and Try again puts you back in it, alive' },
     { name: 'a job pays nothing', file: 'js/missions.js', find: 'if (pay) RP.Cash.add(pay, d.title);', put: '', test: 'a job done pays, opens the next one, and all of it is there after the page is opened again' },
-    { name: 'nothing is saved', file: 'js/main.js', find: 'Game.keep = function', put: 'Game.keep = function () {}; Game.keep0 = function', test: 'the page closed in the middle of a job: Continue goes on there, with your money' }
+    { name: 'nothing is saved', file: 'js/core.js', find: 'RP.writeSave = function () { try', put: 'RP.writeSave = function () { return; try', test: 'the page closed in the middle of a job: Continue goes on there, with your money' }
   ]
 };
