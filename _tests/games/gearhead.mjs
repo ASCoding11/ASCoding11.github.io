@@ -111,12 +111,24 @@ export default {
       t.check(d.length === 2 && Math.abs(d[0] - 1.1) < 0.01 && d[1] < 1.01, 'a mouse notch is about 10%, a small trackpad step is small: ' + d);
     } },
     'the job of the day keeps room for its words in half a screen': { sizes: ['computer'], test: async t => {
-      await t.press('#play'); for (const [w, room] of [[735, 228], [800, 293], [900, 393]]) {   // the room left beside a late garage's money
+      await t.press('#play'); for (const [w, room] of [[701], [900], [1099], [735, 228], [800, 293], [900, 393]]) {   // with a room: a laptop's touch screen in use, where the goals sit beside a late garage's money
         await t.page.setViewportSize({ width: w, height: 800 }); await t.run(400);
-        t.check(await t.eval(room => { const $ = i => document.getElementById(i), r = $('jRow'), l = $('jobLn'), g = $('guide'), home = g.parentNode, was = [$('obj').hidden, r.hidden, l.hidden, g.hidden, l.innerHTML];
-          $('hObj').style.width = $('hObj').style.maxWidth = room + 'px'; $('obj').hidden = r.hidden = l.hidden = g.hidden = false; r.appendChild(g); $('gTxt').textContent = '128 m'; l.innerHTML = '<svg viewBox="0 0 24 24"></svg><span>Ridge Circuit in 75 seconds, 2 times</span><b>0/2</b>';
+        t.check(await t.eval(room => { const $ = i => document.getElementById(i), touch = document.body.classList.contains('touch'), r = $('jRow'), l = $('jobLn'), g = $('guide'), home = g.parentNode, was = [$('obj').hidden, r.hidden, l.hidden, g.hidden, l.innerHTML];
+          if (room) { document.body.classList.add('touch'); $('hObj').style.width = $('hObj').style.maxWidth = room + 'px'; } $('obj').hidden = r.hidden = l.hidden = g.hidden = false; r.appendChild(g); $('gTxt').textContent = '128 m'; l.innerHTML = '<svg viewBox="0 0 24 24"></svg><span>Ridge Circuit in 75 seconds, 2 times</span><b>0/2</b>';
           const s = l.querySelector('span'), lines = Math.round(s.getBoundingClientRect().height / (parseFloat(getComputedStyle(s).lineHeight) || 1.2 * parseFloat(getComputedStyle(s).fontSize))), a = g.getBoundingClientRect(), o = $('hObj').getBoundingClientRect();
-          l.innerHTML = was[4]; home.appendChild(g); $('obj').hidden = was[0]; r.hidden = was[1]; l.hidden = was[2]; g.hidden = was[3]; $('hObj').style.width = ''; return lines >= 1 && lines <= 2 && a.width > 30 && a.right <= o.right; }, room), 'the job takes more than two lines, or its arrow leaves the card, in a window ' + w + ' wide');
+          l.innerHTML = was[4]; home.appendChild(g); $('obj').hidden = was[0]; r.hidden = was[1]; l.hidden = was[2]; g.hidden = was[3]; $('hObj').style.width = ''; document.body.classList.toggle('touch', touch); return lines >= 1 && lines <= 2 && a.width > 30 && a.right <= o.right; }, room), 'the job takes more than two lines, or its arrow leaves the card, in a window ' + w + ' wide');
+      }
+    } },
+    'the goals stay readable in half a screen, clear of the money and the buttons': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); for (const [w, h] of [[701, 520], [756, 800], [1000, 700], [1001, 700], [1020, 700], [1099, 620]]) {
+        await t.page.setViewportSize({ width: w, height: h }); await t.run(400);
+        const m = await t.eval(() => { const $ = i => document.getElementById(i), px = e => parseFloat(getComputedStyle(e).fontSize), r = e => e.getBoundingClientRect(), hid = [$('obj'), $('gNext'), $('mAd')].filter(e => e && e.hidden), n = $('gnX'), was = n.innerHTML;
+          hid.forEach(e => { e.hidden = false; }); n.textContent = 'Next: a second lift for the big bay';   // a late garage's buttons and lines
+          const o = r($('obj')), c = r($('hTL')), b = r($('hTR')), rows = new Set([...$('hTR').children].filter(e => e.getClientRects().length).map(e => Math.round(r(e).top))).size;
+          const out = { text: Math.min(px($('objList').querySelector('.o') || $('objList')), px(n), px($('jobLn')), px($('gTxt'))), wide: o.width, money: o.left - c.right, over: o.top < b.bottom && o.left < b.right && o.right > b.left, rows, out: o.right > innerWidth };
+          n.innerHTML = was; hid.forEach(e => { e.hidden = true; }); return out; });
+        t.check(m.text >= 16, 'the goals are ' + m.text + ' px in a window ' + w + ' wide'); t.check(m.wide >= 380, 'the goals get only ' + Math.round(m.wide) + ' px in a window ' + w + ' wide');
+        t.check(m.money >= 8 && !m.over && !m.out, 'the goals touch the money, the buttons or the edge in a window ' + w + ' wide'); t.check(m.rows === 1, 'the buttons break into ' + m.rows + ' lines in a window ' + w + ' wide');
       }
     } },
     'the goal box names the barn once, and says when the next buy is ready': { sizes: ['computer'], test: async t => {
@@ -145,6 +157,7 @@ export default {
     { name: 'time away has no end', file: 'js/data.js', find: 'cap: 3 * 3600,', put: 'cap: 30 * 3600,', test: 'the crew earns while the game is closed, for three hours at most' },
     { name: 'a new company loses the cars', file: 'js/core.js', find: 'for (k in keep) S[k] = keep[k];', put: "for (k in keep) if (k !== 'cars') S[k] = keep[k];", test: 'a new company trades everything but the cars for Founder Points' },
     { name: 'the old garage is not kept', file: 'js/core.js', find: 'store.shelve(core.S.life); api.done = true; store.wipe();', put: 'api.done = true; store.wipe();', test: 'the garage from before starting over can be brought back' },
+    { name: 'the goals squeezed between the money and the buttons', find: '@media (pointer:fine) and (min-width:701px) and (max-width:1099px)', put: '@media (pointer:fine) and (min-width:701px) and (max-width:702px)', test: 'the goals stay readable in half a screen, clear of the money and the buttons' },
     { name: 'nothing is saved', file: 'js/game.js', find: 'function save() { S.set = SET; saver.save(); }', put: 'function save() { S.set = SET; }' },
     { name: 'the stick does nothing', file: 'js/game.js', find: 'stick.x = dx / m; stick.y = dy / m;', put: '', size: 'phone' },
   ],

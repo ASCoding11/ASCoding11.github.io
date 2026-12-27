@@ -504,7 +504,8 @@ hedges, a ruined barn and the road the lorries use; a belt of wire right across 
 east end (a striped pole and a sentry box); a sap at x -42.5 that runs north through the wire into the trench line;
 the trench line, bays 16 m long zig-zagging along the north foot of an earth bank from the command post's door at
 the west end to the point at the east (walls 1.8 m high, two machine-gun nests laid north over the wire); under the
-bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, trolleys, store
+bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, whose light hangs a metre under the ceiling, over
+half a metre below the bulb: level with the lintels and the air duct it left their undersides navy blue; trolleys, store
 rooms to the north at x -32, 0 and 32, the middle one the crew room with bunks, a branch south to the back door of
 each casemate, a machine gun at the east end laid down its length, and a door out at each end); the command post at
 its west end (the officer at the map table, the wireless operator and the man at the periscope, all with their backs

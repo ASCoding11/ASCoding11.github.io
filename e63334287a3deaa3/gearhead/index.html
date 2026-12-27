@@ -572,6 +572,13 @@ body.touch #jobLn{position:relative}body.touch #jobLn::after{content:'';position
   #panel:not(.look) .card,#dlg .card{zoom:1.2}
 }
 @media (pointer:fine) and (min-width:1400px) and (min-height:600px){.mb .l,.mb.adb b{font-size:16px}}   /* (narrower, and the four buttons would not fit on one line in Spanish) */
+/* half a computer's screen: the same 16 px, and the goals go under the buttons on the right, where there is room for whole lines (between the money and the buttons they broke into five or six) */
+@media (pointer:fine) and (min-width:701px) and (max-width:1099px) and (min-height:501px){
+  body:not(.touch) #cash{min-width:172px}body:not(.touch) :is(#cash .cs,#objList .o,#objList .o b,#guide,#gTxt,#gRow,#gNext,#gnX,#jobLn,#jobLn span,#jobLn b,#till,#back,#mHint){font-size:16px}   /* (a laptop's touch screen in use: the smaller words, because the thumbs' layout keeps the narrow box) */
+  body:not(.touch):not(.racing) #hObj{left:auto;right:calc(10px + var(--sr));transform:none;top:calc(58px + var(--st));width:390px;max-width:calc(100vw - 260px)}
+  body:not(.touch):not(.racing) #obj{width:100%}
+  body:not(.touch) #hTR{max-width:calc(100vw - 270px)}   /* the goals no longer share this line, so the buttons take all of it beside the money (44vw broke them into two lines at 1001 to 1020) */
+}
 /* the four buttons stay on one line in their 44vw: first the count of ads left goes, then, in Spanish, the pictures beside the words */
 @media (min-width:1001px) and (max-width:1180px) and (min-height:501px){.mb.adb .left{display:none}}
 @media (min-width:1001px) and (max-width:1399px) and (min-height:501px){html[lang=es] .mb.adb .left{display:none}}
