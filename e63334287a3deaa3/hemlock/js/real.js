@@ -306,7 +306,7 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
     }
   } else {
     vec4 tx = textureGrad(uHC, ru, dx, dy); rlN = textureGrad(uHN, ru, dx, dy).xyz;
-    vec3 tint = diffuseColor.rgb, col = tx.rgb * tint;
+    vec3 tint = diffuseColor.rgb, col = tx.rgb * tint * mix(1.0, tx.a, 0.7);      // (a head's alpha: how much sky each point sees)
     vec3 q = (vBP - uHead.xyz) / uHead.w;          // where this is on the head, in the head's own units
     float lum = rlL(tx.rgb) / uTone, grain = texture(uDirtN, vec3(vBP.x * 55.0, vBP.y * 20.0, vBP.z * 55.0)).r;
     if (vAR.y < 0.5) {

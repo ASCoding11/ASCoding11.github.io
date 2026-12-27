@@ -109,7 +109,8 @@ window.DarkReal = function (THREE, MK) {
       if (vPart > 50.0 && vPart < 150.0) {      // the eyes, the mouth, the lids, and the neck run into one colour with the body's
         if (vMat.z > 0.5) { skin = pow(rpEyeball(), vec3(0.4545)); rpN = vec3(0.5, 0.5, 0.0); }
         else if (rpMouth(vMapUv, vRest.y - uNeck, uAcross) > 0.5) skin *= 0.45;
-        else { skin = mix(skin, uFlat * uSkinH * 0.92, smoothstep(0.22, 0.6, vLidOn) * 0.85); float foot = 1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck); skin = mix(skin, uFlat * uSkinH, foot); rpN.xy = mix(rpN.xy, vec2(0.5), foot); }
+        else { float foot = 1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck), ld = smoothstep(0.12, 0.45, vLidOn); skin = mix(skin * mix(1.0, rc.a, 0.6 * (1.0 - foot)), uFlat * uSkinH * 0.92, ld * 0.95); rpN.xy = mix(rpN.xy, vec2(0.5), ld);      // (a head's alpha: how much sky each point sees)
+          skin = mix(skin, uFlat * uSkinH, foot); rpN.xy = mix(rpN.xy, vec2(0.5), foot); }
       }
       vec3 col = skin; dsS = vec3(mix(0.56, 0.2, vMat.z), 0.0, 0.0);
       vec4 cloth = vec4(0.0); float on = 0.0, rough = 0.6, glow = 0.0;

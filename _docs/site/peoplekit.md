@@ -37,6 +37,19 @@ shine, and a jagged cut at the neck. So now:
 - *The neck*: a head is moved until its joint is where the body has it (`rise()`: use the joint, not `neckY`, which depends on
   where a body was cut), both sides run into one skin colour, and the cut edge goes on down inside the collar (`skirt()`),
   or one could look in from behind.
+**The heads are sculpted and painted in code** (`tools/sculpt.py`; Arjun, 27 December 2026: "still looks like a face image has been
+pasted on a head"). Under its photograph a Rocketbox head is a smooth, soft shape: the photograph drew every feature, with its
+own light baked in. So the photograph is gone from the skin, and a head with `sculpt` in the cast is made like this:
+- *Shape.* The avatar's fine surface (its `_head_normal` picture, which has sockets, lids, nostrils, lips, folds and ears in it) is
+  turned from a tilt into height, and the mesh is cut finer where that needs it and moved there. The edges of the lids and of the
+  neck stay put (or eyes close, and heads stop fitting), and ears move less.
+- *Paint.* Skin by place (blood in cheeks, nose and ears, thin lids, a shaved jaw, lips), with brows, stubble and beards drawn hair by
+  hair. The photograph is only asked where hair grows, where the lips end and what colours they are; **the hair on the scalp is still its own**.
+  The number after `sculpt` is how dark the shaved jaw is (0 to 1).
+- *Shade.* How much sky each point sees is in the picture's alpha, on its own, so a game's light can use it: `rpSky`, on when the
+  file says `sculpt` (`uSculpt`). Alpha on a head is this and not see-through; only the loose hair beside it uses alpha to cut.
+A game's own material that ignores all this still gets the shape and the paint. At the neck the head's skin goes just
+inside the body's (`join()`), or the two show through each other in patches.
 **A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
 `moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpPores()`), `direct` and `wet` (light, for a standard
 material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
@@ -72,7 +85,7 @@ the person's.
 
 **How a person is one draw call.** Body, throat, head and hair are joined into one mesh (`join()`), and one material looks in
 the body's picture or the head's (`aPart`). The three sizes are ranges of one index list, chosen just before drawing;
-shadows use the smallest and leave out the hair. A kit picture isn't looked up by the mesh's own uv but by where a point is on
+shadows have a range of their own: the smallest, without the hair and without the head's own neck (it lies so close to the body's that the two threw jagged shadows on each other). A kit picture isn't looked up by the mesh's own uv but by where a point is on
 the figure at rest (`vRest`): round the body like a label on a bottle for the shirt, round each leg for the shorts. What
 is shirt, sleeve, shorts, sock or boot is written into the pictures and `aMat` by the build. `#define vMapUv rpKit` is what keeps
 the shader effects of `sportlooks.js` (shimmer, rolling colour) landing where they did on `MK.human`; don't take it out.
@@ -88,7 +101,9 @@ each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `p
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
 measurements in `uBox`, `uBox2` and `uTop`.
 
-**Weight.** A body is about 160 KB and a head 100 to 280 KB (60 to 125 with `small`). Close up a person is about 9,000 to 10,500
-triangles (some 3,500 of them the shells of short hair), at a middle distance about 4,000, far off under 1,500. Pitchside loads one body and 15 heads: 2.5 MB on computers, about half on phones.
-Fastbreak loads one body and 13 heads: 2.0 MB on computers, 1.0 MB on phones. Blitzline loads one body and
-10 heads: 0.9 MB. WWII: Frontline loads one body and 4 heads. Golf Tour loads one body and one head: about 0.3 MB, half on phones. Dark Splash loads one body and 8 heads. Hunger Trials loads three bodies and eight heads: about 2.9 MB on computers, 1.8 MB on phones.
+**Weight.** A body is about 160 KB, a head 260 to 580 KB (125 to 220 with `small`): a sculpted head has more points and a full-size
+tilt picture, so heads are about twice what they were before December 27. Close up a person is about 13,000 to 16,000 triangles
+(some 3,500 of them the shells of short hair, which is why the scalp isn't given the finer mesh), at a middle distance about
+3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body: Pitchside (15 heads) 6.2 MB on computers and
+2.6 MB on phones; Fastbreak (12) 5.1 and 2.1; Blitzline (10) 4.3 and 1.8; WWII: Frontline (5) 2.6 and 1.0; Golf Tour (1) 0.6 and 0.3;
+Hunger Trials (10) about 5.0 and 2.3. Dark Splash loads one body and 8 heads.
