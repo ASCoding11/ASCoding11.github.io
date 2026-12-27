@@ -343,7 +343,8 @@ possession that was on starts again with the same score and clock (`R.resume()`)
 and a match that was already won, or whose clock had run out, ends. A shot in the air when the page goes is played out
 first, so one at the buzzer counts. The match stands still until the room has the host again and the guest is there too,
 so it also outlasts a guest whose connection drops during that reload. A guest on a page from before December 2026 may be
-in the lobby by then; a new match can start there. After 45 s (`WAIT_MS`), or at once when the other player leaves on
+in the lobby by then; a new match can start there. A guest can also give up just as the host is coming back and still
+has the match: a host who sees them in the room without it for 5 s (`OUT_MS`) goes to the lobby too. After 45 s (`WAIT_MS`), or at once when the other player leaves on
 purpose (`bye: 1` in their node just before it goes; a closed tab can't be told from a reload, so that one is waited
 for), you are back in the lobby. Somebody else who comes into the room meanwhile can't take a seat or touch the match,
 and is told the room is full. A page from before December 2026 still ends the match by itself after a few seconds, and

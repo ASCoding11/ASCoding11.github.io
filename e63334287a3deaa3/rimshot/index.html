@@ -4801,7 +4801,7 @@ var FIREBASE_CONFIG = {
   appId: '1:910009166464:web:cb0f8872c8f06749fc9465'
 };
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-var NAME_KEY = 'rimshot:name', SEND_MS = 60, SEND_RELAY_MS = 33, FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, KEEP_MS = 1500, KEEP_RELAY_MS = 600, FULL_MS = 2000;
+var NAME_KEY = 'rimshot:name', SEND_MS = 60, SEND_RELAY_MS = 33, FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, OUT_MS = 5000, KEEP_MS = 1500, KEEP_RELAY_MS = 600, FULL_MS = 2000;
 var NET_BLOCKED = 'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.';
 var ST_C = ['stand', 'air', 'shoot', 'fake', 'swipe', 'lock', 'cross', 'dunk', 'hang', 'layup', 'down', 'getup', 'stumble', 'step', 'hesi'];
 var BM_C = ['hold', 'pass', 'shot', 'loose', 'dead'], PH_C = ['check', 'live', 'made', 'dead', 'over', 'ft'], DK_C = ['one', 'two', 'wind', 'pump'];
@@ -5041,7 +5041,7 @@ function matchTick() {
   var v = NET.others[NET.mate], t = performance.now(), live = !!v && netNow() - (+v.ts || 0) < AWAY_MS;
   if (G.S.over) { NET.wait = 0; NET.hereAt = t; return; }
   if (live && (G.me === 0 ? v.mi : v.g && v.g.id) === NET.mid) {
-    NET.hereAt = t;
+    NET.hereAt = t; NET.outAt = 0;
     if (NET.wait) {
       NET.wait = 0; NET.inQ = []; NET.gIn = 0; NET.lagIn = inLag(); NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.lastBits = -1; NET.own = null;
       G.intro = 1; if (NET.waitS) toast(TX('{n} is back', { n: NET.mateN }), 1400);
@@ -5049,6 +5049,10 @@ function matchTick() {
     return;
   }
   if (live && G.me === 1 && t - NET.hereAt > 1500) return netEnd('This match can’t go on. You can start a new one here.');      // the host is back, but without the match
+  // the guest is here, but gave the match up (one who reloaded is back in it within a second or two)
+  if (!live || G.me !== 0) NET.outAt = 0;
+  else if (!NET.outAt) NET.outAt = t;
+  else if (t - NET.outAt > OUT_MS) return netEnd('This match can’t go on. You can start a new one here.');
   if (!NET.wait && v && t - NET.hereAt < AWAY_MS) return;
   if (!NET.wait) { NET.wait = t; NET.waitS = 0; }
   if (t - NET.wait > WAIT_MS) return netEnd('The connection was gone too long, so the match is over.');
@@ -5129,7 +5133,7 @@ function netBegin(m, me) {
   G.demo = false; G.me = me;
   G.S = R.newMatch({ chars: [c0, c1], len: G.cfg.len, to: G.cfg.to, one: G.cfg.one, make: G.cfg.make, foul: G.cfg.foul, gold: G.cfg.gold, clear: G.cfg.clear, bots: [null, null], seed: m.seed >>> 0 });
   NET.mid = m.id; NET.rd = 0; NET.guest = me === 0 ? m.gu : null; NET.guestJ = 0;
-  NET.mate = me === 0 ? m.gu : NET.host; NET.mateN = names[1 - me]; NET.hereAt = performance.now(); NET.wait = 0;
+  NET.mate = me === 0 ? m.gu : NET.host; NET.mateN = names[1 - me]; NET.hereAt = performance.now(); NET.wait = NET.outAt = 0;
   NET.mateAt = null; NET.out = []; NET.seq = 0; NET.inQ = []; NET.inSeq = 0; NET.gIn = 0; NET.lagIn = inLag(); NET.playT = 0;
   NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.evQ = []; NET.evSeq = 0; NET.myIn = []; NET.mySeq = 0; NET.lastBits = -1; NET.lm = null; NET.hist = []; NET.inDue = 0; NET.liveAt = 0; NET.own = null;
   resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null; G.big = [0, 0]; G.gp = 0; G.relStep = false;

@@ -159,6 +159,21 @@ for (const game of HOSTS) test(`${game}: a host who is back after the guest went
   await join(a, code); await until(() => inLobby(a), 6000, 200); await sleep(1500);
   ok(await inLobby(a) && await inLobby(b) || same(await look(a), await look(b)), 'not together: ' + await both(a, b));     // (Glidepuck starts the next match by itself)
 });
+// The same race, made certain: the guest's page believes for a moment that the host is back without the match and gives up,
+// while the host still has it. The host may not stand there for the whole 45 s.
+const GAVE = { rimshot: `H.NET, { g: null, m: null }`, sandspike: `H.N, { m: 0, hs: { ph: 'lobby', mid: 0 } }` };      // what it would have read
+for (const game of Object.keys(GAVE)) test(`${game}: a guest who gave up while the host still has the match leaves nobody waiting`, { game, players: 2 }, async ({ ps: [a, b], ok }) => {
+  await begin(a, b);
+  await b.page.evaluate(`((N, bare) => {
+    const o = { ...N.others[N.mate], ...bare }; window.__gave = [N.others, N.mate];
+    Object.defineProperty(N.others, N.mate, { get: () => (o.ts = N.others.__ts || Date.now(), o), set(v) { N.others.__ts = v.ts; }, configurable: true, enumerable: true });
+    Object.defineProperty(N.others, '__ts', { writable: true, enumerable: false, value: o.ts });
+  })(...(H => [${GAVE[game]}])(window.${DUEL[game].hook}))`);
+  await until(() => inLobby(b), 8000, 60); await b.eval(() => { const [o, k] = window.__gave; delete o[k]; });
+  if (!ok(await inLobby(b), 'the guest did not give up')) return;
+  ok(await until(() => inLobby(a), 9000, 200), 'the host still stands in the match: ' + await both(a, b));
+  await begin(a, b).then(() => ok(true), e => ok(false, 'no new match: ' + e.message));
+});
 // The last point is in, but the game hasn't called the match yet (it stands still here until the reload).
 const LAST = {
   rimshot: S => { S.score = [9, 4]; S.clock = 0; S.buzz = true; S.phase = 'dead'; S.pt = -60; S.next = 1; },

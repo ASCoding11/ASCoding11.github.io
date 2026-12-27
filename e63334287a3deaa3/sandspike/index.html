@@ -3192,7 +3192,7 @@ var FIREBASE_CONFIG = {
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 var NAME_KEY = 'sandspike:name', PRE = 'vb-';
 var NET_BLOCKED = 'Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play the bot.';
-var SEND_MS = 50, FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, HIST = 150, GRACE = 0.5;
+var SEND_MS = 50, FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, OUT_MS = 5000, HIST = 150, GRACE = 0.5;
 var NOIN = { l: 0, r: 0, h: 0, jP: 0, hP: 0 };
 var N = { on: false, ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: {}, host: null, amHost: false, opp: null, oppName: '',
   hs: null, mid: 0, seat: 0, pubT: 0, tickT: 0, lastKey: '', lastSent: 0, seen: {}, busy: false,
@@ -3374,12 +3374,15 @@ function matchTick() {
     N.oppName = o.n; N.opp = { uid: N.mate, n: o.n, ch: o.ch, j: o.j };
     if (N.seat === 1 && hs && hs.ph === 'play' && hs.mid && hs.mid !== N.mid && (!hs.g || hs.g === N.uid)) { startOnline(hs); return; }      // a rematch
     if (S.over ? N.seat === 0 || (hs && hs.mid === N.mid) : o.m === N.mid) {
-      N.hereAt = t;
+      N.hereAt = t; N.outAt = 0;
       if (N.wait) { N.wait = 0; N.rem = { lag: null, snaps: [] }; if (!S.over) G.intro = 1; if (N.waitS) toast(TX('{n} is back', { n: N.oppName }), 1400); }
       return;
     }
     if (N.seat === 1 && t - N.hereAt > 1500) { toLobby(); toast(TX('This match can’t go on. You can start a new one here.'), 3200); return; }      // the host is back, but without the match
-  }
+    // the guest is here, but gave the match up (one who reloaded is back in it within a second or two)
+    if (N.seat === 0 && !N.outAt) N.outAt = t;
+    if (N.seat === 0 && t - N.outAt > OUT_MS) { toLobby(); toast(TX('This match can’t go on. You can start a new one here.'), 3200); return; }
+  } else N.outAt = 0;
   if (!N.wait && o && t - N.hereAt < AWAY_MS) return;
   if (!N.wait) { N.wait = t; N.waitS = 0; }
   if (t - N.wait > WAIT_MS) { toLobby(); toast(TX('The connection was gone too long, so the match is over.'), 3200); return; }
@@ -3391,7 +3394,7 @@ function matchTick() {
 function startOnline(hs) {
   var c = [clamp(hs.c[0] | 0, 0, CH.length - 1), clamp(hs.c[1] | 0, 0, CH.length - 1)], c0 = CH[c[0]], c1 = CH[c[1]];
   if (c[0] === c[1]) c1 = away(c1);
-  N.mid = hs.mid; N.seat = N.amHost ? 0 : 1; N.mate = N.opp.uid; N.oppName = N.opp.n; N.hereAt = performance.now(); N.wait = 0; N.was = null;
+  N.mid = hs.mid; N.seat = N.amHost ? 0 : 1; N.mate = N.opp.uid; N.oppName = N.opp.n; N.hereAt = performance.now(); N.wait = N.outAt = 0; N.was = null;
   G.cfg = { mode: 'online', typ: 'solo', to: hs.to === 15 ? 15 : 7, beach: clamp(hs.bch | 0, 0, 2), c: c, lvl: null }; G.demo = false; G.online = true;
   G.beach = G.cfg.beach;
   var S = R.newMatch({ chars: [c0, c1], to: G.cfg.to, bots: [null, null], seed: hs.seed >>> 0 });
