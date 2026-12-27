@@ -53,6 +53,37 @@ export default {
       t.same(await open(), [3, 8], 'rivals you may play, and how many there are, with two beaten'); await play(1); await last(t, true); await t.press('#oMenu'); t.same(await open(), [3, 8], 'the same after beating the first one again'); await play(3); await last(t, false); await t.load(true); t.same(await open(), [3, 8], 'the same after losing to the third, once the game is opened again');
       t.same(await t.eval(() => { const r = JSON.parse(localStorage['glidepuck:ladder']).rec; return __gp.R.RIVALS.slice(0, 3).map(k => r[k]); }), [[2, 0], [1, 0], [0, 1]], 'won and lost against the first three');
     } },
+    'in practice each shot kept out is a point and one let in is none, and its stars are its own and stay': async t => {
+      // the shot comes straight down the middle; your mallet is in its way, or beside it
+      const shot = async kept => { await t.needs(() => __gp.G.S.phase === 'live', 4000, 'no shot came'); await t.eval(kept => { const S = __gp.G.S; Object.assign(S.puck, { x: 0, y: 0.2, vx: 0, vy: 2.5 }); Object.assign(S.P[0], { x: kept ? 0 : 0.4, y: 0.8, vx: 0, vy: 0 }); }, kept); await t.needs(() => __gp.G.S.phase === 'done', 3500, 'the shot never counted'); await t.run(50); return +await t.text('#scA'); };
+      const stars = async () => { const n = async s => (await t.text(s)).split('★').length - 1; return [await n('#saveSt'), await n('#shootSt')]; }, end = async () => { await t.needs(() => !document.querySelector('#over').hidden, 6000, 'no results after the last shot'); return (await t.text('#winT')).split('★').length - 1; };
+      await t.press('#savePlay'); t.same([await shot(true), await shot(false), await shot(true)], [1, 1, 2], 'the points after one kept out, one let in and one kept out'); const two = await t.eval(() => { const D = __gp.G.S.drill; D.n = D.of - 1; D.pts = D.stars[1] - 1; return D.stars[1]; });
+      t.same([await shot(true), await end()], [two, 2], 'the points after the last shot, just enough for two stars, and the stars in the results'); await t.press('#againBtn'); await t.needs(() => __gp.G.S.phase === 'live', 4000, 'it does not begin again'); await t.eval(() => { const D = __gp.G.S.drill; D.n = D.of; });
+      t.same([await shot(false), await end()], [0, 0], 'the points and stars of a worse go'); await t.press('#oMenu'); t.same(await stars(), [2, 0], 'the stars on the menu for saving, and for shooting, which was never tried'); await t.load(true); t.same(await stars(), [2, 0], 'the same once the game is opened again');
+    },
+    'the results count goals, shots, saves, goals off a rail and own goals for the right player': async t => {
+      const set = (p, a, b) => t.eval(([p, a, b]) => { const S = __gp.G.S, at = (o, q) => Object.assign(o, { x: q[0], y: q[1], vx: 0, vy: 0 }); at(S.puck, p); at(S.P[0], a); at(S.P[1], b); S.stallT = 0; S.warned = false; S.side = Math.sign(p[1]); }, [p, a, b]);
+      const goal = async (what, now) => { await t.needs(() => /goal|over/.test(__gp.G.S.phase), 3500, what + ' was no goal'); await t.run(50); t.same(await score(t), now, 'the score after ' + what); }, again = () => t.needs(() => __gp.G.S.phase === 'live', 4000, 'the puck never came back');
+      await t.press('#toSeg [data-v="5"]'); await start(t, '#twoPlay'); await set([0, 0.5], [0, 0.8], [0.4, -0.8]); await t.key('d', 250); await goal('a straight shot', [1, 0]); await again();
+      await set([0, 0.42], [-0.0589, 0.75], [-0.4, -0.5]); await t.key('d', 200); await goal('a shot off the side rail', [2, 0]); await again();
+      await set([0, -0.5], [0.055, 0.8], [0, -0.8]); await t.key('ArrowLeft', 250); await t.run(1900); t.same([await score(t), await t.eval(() => __gp.G.S.last)], [[2, 0], 0], 'the score, and who touched the puck last, after a shot at a mallet in the slot');
+      await set([0, 0.85], [0, 0.65], [0.4, -0.8]); await t.key('a', 250); await goal('the left player knocking it into their own slot', [2, 1]); await again();
+      await t.eval(() => { __gp.G.S.score[0] = 4; }); await set([0, 0.5], [0, 0.8], [0.4, -0.8]); await t.key('d', 250); await goal('the last straight shot', [5, 1]); await t.needs(() => !document.querySelector('#over').hidden, 12000, 'no results after the last goal');
+      t.same(await t.eval(() => [...document.querySelectorAll('#boxT tr')].slice(1, 6).map(r => [...r.children].slice(-2).map(e => +e.textContent))), [[3, 1], [3, 1], [1, 0], [1, 0], [1, 0]], 'goals, shots on goal, saves, goals off a rail and own goals, left and right');
+    },
+    'the bot is the one you picked, and each level beats the one below': async t => {
+      for (const l of ['expert', 'easy']) { await t.press(`#lvlSeg [data-v="${l}"]`); await start(t, '#botPlay'); t.same(await t.eval(() => __gp.G.S.P.map(m => m.bot)), [null, l], 'who holds the two mallets'); await t.press('#pauseBtn'); await t.press('#pMenu'); }
+      // forty matches between the two, half of them on each side
+      const wins = await t.eval(() => { const R = __gp.R, L = ['easy', 'normal', 'hard', 'expert'], of = (up, low) => { let w = 0; for (let i = 1; i <= 40; i++) { const s = i % 2, S = R.newMatch({ to: 7, bots: s ? [low, up] : [up, low], seed: i * 7919, face: true }); for (let n = 0; !S.over && n < 120 * 900; n++) { R.step(S, null, null); S.ev.length = 0; } if (S.over && S.winner === s) w++; } return w; }; return [of(L[1], L[0]), of(L[2], L[1]), of(L[3], L[2])]; });
+      t.check(wins.every(w => w > 20), `of 40 matches Normal won ${wins[0]} against Easy, Hard ${wins[1]} against Normal, Expert ${wins[2]} against Hard`);
+    },
+    'your very first puck is yours; after that nobody can touch it until it drops': async t => {
+      const go = async how => { await t.press(how); await t.needs(() => __gp.G.mode === 'play' && !(__gp.G.intro > 0) && __gp.G.S.pt > 0, 8000, 'the match never began'); }, puck = () => t.eval(() => { const S = __gp.G.S; return [S.phase, S.puck.x, S.puck.y]; });
+      await go('#botPlay'); let p = await puck(); t.check(p[0] === 'live' && p[2] > 0.1, `the first match ever begins with the puck ${p[2].toFixed(2)} from the middle (yours is above 0), ${p[0]}`); await t.press('#pauseBtn'); await t.press('#pMenu');
+      await go('#twoPlay'); t.same(await puck(), ['face', 0, 0], 'the start of the next match'); await t.page.keyboard.down('d'); await t.run(900); const [phase, x, y, gap] = await t.eval(() => { const S = __gp.G.S, m = S.P[0]; return [S.phase, S.puck.x, S.puck.y, Math.hypot(m.x - S.puck.x, m.y - S.puck.y)]; }); const far = await t.eval(() => __gp.R.C.pr + __gp.R.C.mr);
+      t.check(phase === 'face' && !x && !y && gap > far && gap < far + 0.05, `D held for 0.9 s before the drop: ${phase}, the puck is ${Math.hypot(x, y).toFixed(2)} from the middle and the mallet ${gap.toFixed(3)} from it (${far.toFixed(3)} is touching)`);
+      await t.needs(() => __gp.G.S.phase !== 'face', 1500, 'the puck never dropped'); await t.run(400); await t.page.keyboard.up('d'); p = await puck(); t.check(p[2] < -0.1, `D still held as it dropped, and the puck is at ${p[2].toFixed(2)} (the other side is below 0)`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __gp.ON.on, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -79,5 +110,13 @@ export default {
     { name: 'the ladder is not saved', find: 'storeAs(LAD_KEY, ladder);', put: '', test: 'beating a rival on the ladder opens the next' },
     { name: 'the pause does not stop the match', find: "(net && G.mode === 'pause'));", put: "G.mode === 'pause');" },
     { name: 'the guest’s mallet is not sent', find: 'o.m = [r3(m.x), r3(m.y)];', put: 'o.m = [0, 0];', test: 'online' },
+    { name: 'a goal let in counts in practice', find: 'result(S, save ? (g === 2 ? 1 : 0)', put: 'result(S, save ? 1', test: 'in practice each shot kept out is a point and one let in is none, and its stars are its own and stay' },
+    { name: 'the two practices share one best', find: "starText(starsOf('save', practice.save))", put: "starText(starsOf('save', practice.shoot))", test: 'in practice each shot kept out is a point and one let in is none, and its stars are its own and stay' },
+    { name: 'own goals go to the one who got the point', find: 'if (own) S.P[1 - scorer].own++;', put: 'if (own) S.P[scorer].own++;', test: 'the results count goals, shots, saves, goals off a rail and own goals for the right player' },
+    { name: 'saves go to the shooter', find: 'if (sh.on) S.P[n.i].saves++;', put: 'if (sh.on) S.P[sh.i].saves++;', test: 'the results count goals, shots, saves, goals off a rail and own goals for the right player' },
+    { name: 'the level you pick is not the one you get', find: '[null, cfg.rival || cfg.lvl]', put: "[null, cfg.rival || 'normal']", test: 'the bot is the one you picked, and each level beats the one below' },
+    { name: 'Expert is slow', find: 'expert: { vmax: 4.3, react: 0.07,', put: 'expert: { vmax: 2.5, react: 0.3,', test: 'the bot is the one you picked, and each level beats the one below' },
+    { name: 'every match begins with the puck on your side', find: 'face: !first, first: first ? 0 : null', put: 'face: false, first: 0', test: 'your very first puck is yours; after that nobody can touch it until it drops' },
+    { name: 'mallets go through the waiting puck', find: 'if (d < min) { if (d < 1e-6)', put: 'if (false) { if (d < 1e-6)', test: 'your very first puck is yours; after that nobody can touch it until it drops' },
   ],
 };

@@ -64,6 +64,29 @@ export default {
       const cook = async l => { for (const s of l) { await t.eval(s => { const p = __er.G.W.btns.find(p => p.btn.sym === s); Object.assign(__er.me, { x: p.stand[0], y: 0.02, z: p.stand[1], vx: 0, vy: 0, vz: 0 }); }, s); await t.run(100); await t.key('e'); await t.run(50); } return t.eval(f => __er.flagOn(__er.G.W, f, __er.G.t), set); };
       t.same(order.length, 3, 'things in the recipe'); t.same(await cook([...order].reverse()), false, 'the pantry after the recipe backwards'); t.same(await cook([order[0], order[1], other, order[2]]), false, 'the pantry with something else in between'); t.same(await cook(order), true, 'the pantry after the recipe in its order');
     },
+    'red kills: the floor, a low beam, and a curtain while it is lit but not while it is out': async t => {
+      // put down facing it, and W held for as long as it takes to walk through
+      const go = async (x, z, ms) => { const n = await t.eval(([x, z]) => { Object.assign(__er.me, { x, y: 0.02, z, vx: 0, vy: 0, vz: 0 }); return __er.G.deaths; }, [x, z]); await t.key('w', ms); const r = await t.eval(n => [__er.G.deaths - n, __er.me.z], n); if (r[0]) await t.needs(() => !__er.G.respawnAt && !__er.me.dead, 2000, 'it never came back'); return r; };
+      const curtain = on => t.needs(on => { const { W, t } = __er.G, k = W.byName.get('cur0').timed; return Escapade.phaseOn(k, t + 0.05) === on && Escapade.phaseOn(k, t - 0.05) !== on; }, 6000, 'the curtain never went ' + (on ? 'on' : 'off'), on);
+      await t.press('#playBtn'); await t.run(200); t.same((await go(3, -4.8, 300))[0], 1, 'falls after walking onto the red floor of the first level'); await t.eval(() => __er.startLevel(1)); await t.run(200); t.same((await go(0, -15.3, 300))[0], 1, 'falls after walking into the low beam in the lab');
+      await curtain(true); t.same((await go(0, -4.8, 300))[0], 1, 'falls after walking into the curtain while it is lit'); await curtain(false); const [n, z] = await go(0, -4.8, 300); t.same(n, 0, 'falls after walking through it while it is out'); t.check(z < -6.6, `it never got through: it is at ${z.toFixed(1)}, and the curtain is at -6`);
+    },
+    'in the sewer the valve holds the gate open for a few seconds, and a fall shuts it': async t => {
+      const at = (x, z) => t.eval(([x, z]) => { Object.assign(__er.me, { x, y: 0.02, z, vx: 0, vy: 0, vz: 0 }); }, [x, z]), through = async () => { await at(-4, -43); await t.key('w', 350); return t.eval(() => __er.me.z < -44.6); }, valve = async () => { await at(-4.2, -35.8); await t.run(100); await t.key('e'); };
+      await t.eval(() => __er.startLevel(4)); await t.run(300); const sec = await t.eval(() => __er.G.W.byName.get('valve').btn.dur); t.same(await through(), false, 'walking through the gate before the valve is turned'); await valve(); t.same(await through(), true, 'walking through right after turning it'); await t.run(sec * 1000 - 1600); t.same(await through(), true, `the same nearly ${sec} seconds later`); await at(-4, -40.5); await t.run(1500); t.same(await through(), false, 'the same after its time is up');
+      await valve(); t.same(await through(), true, 'walking through after turning it again'); await t.key('r'); await t.needs(() => __er.G.respawnAt, 500, 'R did not start it over'); await t.needs(() => !__er.G.respawnAt, 2000, 'it never came back'); t.same(await through(), false, 'walking through after starting over from the checkpoint');
+    },
+    'the Warden’s door opens after all three switches, and a switch stays on after a fall': async t => {
+      const press = async s => { await t.eval(s => { const p = __er.G.W.btns.find(p => p.btn.set === s); Object.assign(__er.me, { x: p.stand[0], y: 3.42, z: p.stand[1], vx: 0, vy: 0, vz: 0 }); }, s); await t.run(100); await t.key('e'); await t.run(50); }, through = async () => { await t.eval(() => { Object.assign(__er.me, { x: 0, y: 0.02, z: -42.6, vx: 0, vy: 0, vz: 0 }); }); await t.key('w', 350); return t.eval(() => __er.me.z < -44.6); };
+      await t.eval(() => __er.startLevel(7)); await t.run(300); await press('s3'); await press('s1'); t.same(await through(), false, 'walking out with two of the three switches on'); await t.key('r'); await t.needs(() => __er.G.respawnAt, 500, 'R did not start it over'); await t.needs(() => !__er.G.respawnAt, 2000, 'it never came back');
+      t.same(await through(), false, 'the same after a fall'); await press('s2'); t.same(await through(), true, 'walking out with the third switch on, the other two pressed before the fall');
+    },
+    'the block goes home after a fall until it is on the star, and on the star it opens the door': async t => {
+      const at = (x, z) => t.eval(([x, z]) => { Object.assign(__er.me, { x, y: 0.02, z, vx: 0, vy: 0, vz: 0 }); }, [x, z]), block = () => t.eval(() => { const c = __er.G.W.byName.get('block'); return [+c.x.toFixed(1), +c.z.toFixed(1)]; }), through = async () => { await at(6, -26.6); await t.key('w', 350); return t.eval(() => __er.me.z < -28.6); };
+      const push = async (key, fn, text) => { await t.page.keyboard.down(key); const ok = await t.until(fn, 6000); await t.page.keyboard.up(key); await t.run(300); t.need(ok, text); }, fall = async () => { await t.key('r'); await t.needs(() => __er.G.respawnAt, 500, 'R did not start it over'); await t.needs(() => !__er.G.respawnAt, 2000, 'it never came back'); };
+      await t.eval(() => __er.startLevel(3)); await t.run(300); const home = await block(); await at(-10, -11); await push('d', () => __er.G.W.byName.get('block').x > -6, 'walking into the block does not push it'); await fall(); t.same(await block(), home, 'where the block is after being pushed halfway and a fall'); t.same(await through(), false, 'walking through the door meanwhile');
+      await at(-10, -11); await push('d', () => __er.G.W.byName.get('block').x > -4.05, 'the block never got level with the star'); await at(-4, -8.4); await push('w', () => __er.flagOn(__er.G.W, 'block', __er.G.t), 'the block is on the star and nothing happened'); const star = await block(); await fall(); t.same(await block(), star, 'where the block is after another fall, once it is on the star'); t.same(await through(), true, 'walking through the door with the block on the star');
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __er.G.mode === 'online' && __er.Net.refs && __er.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -90,5 +113,13 @@ export default {
     { name: 'the pause does not stop the clock', find: "G.paused=G.mode!=='online';", put: 'G.paused=false;' },
     { name: 'nothing is saved', find: "function saveProf(){store.set('prof',prof)}", put: 'function saveProf(){}' },
     { name: 'the room does not hear of an escape', find: "Net.upd({f:G.room.rr+':'", put: "void({f:G.room.rr+':'", test: 'online' },
+    { name: 'red does nothing', find: 'if(xzDist(p,b,pl.x,pl.z,_h)<P.R+.04){pl.dead=true;', put: 'if(false){pl.dead=true;', test: 'red kills: the floor, a low beam, and a curtain while it is lit but not while it is out' },
+    { name: 'a curtain that is out still kills', find: 'return p.kill&&(!p.timed||phaseOn(p.timed,t))&&', put: 'return p.kill&&', test: 'red kills: the floor, a low beam, and a curtain while it is lit but not while it is out' },
+    { name: 'the gate stays open', find: 'if(a.timed){st.f[a.timed]=t+a.dur;', put: 'if(a.timed){st.f[a.timed]=true;', test: 'in the sewer the valve holds the gate open for a few seconds, and a fall shuts it' },
+    { name: 'a fall leaves the gate open', find: "if(typeof W.st.f[k]==='number')delete W.st.f[k];", put: '{}', test: 'in the sewer the valve holds the gate open for a few seconds, and a fall shuts it' },
+    { name: 'two switches are enough', find: "['p3',n>=3]", put: "['p3',n>=2]", test: 'the Warden’s door opens after all three switches, and a switch stays on after a fall' },
+    { name: 'a fall takes the switches back', find: "if(typeof W.st.f[k]==='number')delete W.st.f[k];", put: 'delete W.st.f[k];', test: 'the Warden’s door opens after all three switches, and a switch stays on after a fall' },
+    { name: 'the block stays where you left it', find: 'if(!c.locked){c.x=c.home[0];c.z=c.home[1];c.sv=null}', put: '{}', test: 'the block goes home after a fall until it is on the star, and on the star it opens the door' },
+    { name: 'the block goes home from the star too', find: 'if(!c.locked){c.x=c.home[0];', put: '{c.x=c.home[0];', test: 'the block goes home after a fall until it is on the star, and on the star it opens the door' },
   ],
 };

@@ -85,6 +85,27 @@ export default {
       await from(t, 1, 4); await t.run(20000); await t.eval(() => TL.Menu.checkpoint(7)); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TL.Menu.at === 'end', 30000, 'the last scene of chapter 1 does not end it');
       const s = await t.eval(() => JSON.parse(localStorage['threeline:save']).done[1].t); t.check(s > 25, `5 s saved and more than 20 s played, and the time kept is ${Math.round(s)} s`);
     },
+    'Easy or Hard: how much a blow takes from you, how much it takes to put a man down, and the choice stays': async t => {
+      await from(t, 1, 2); await t.page.mouse.move(640, 380); const got = {}; for (const lv of ['Easy', 'Hard']) {
+        await paused(t); await tap(t, 'Settings'); await tap(t, lv); await tap(t, 'Back'); await t.press('.pane .go'); await foe(t); const man = await t.eval(() => { TL.G.player.hp = TL.G.player.hpMax; __f.wait = 0; return __f.hp; }); await t.needs(() => TL.G.player.hp < TL.G.player.hpMax, 8000, `on ${lv} he stands still and is never hit`); got[lv] = [await t.eval(() => TL.G.player.hpMax - TL.G.player.hp), man]; await t.eval(() => { __f.hurt(99999, { kind: 'blow', dir: new THREE.Vector3(0, 0, 1), by: TL.G.player }); }); await t.run(1500);
+      }
+      t.check(got.Hard[0] > got.Easy[0] * 1.5, `one blow took ${got.Easy[0].toFixed(1)} on Easy and ${got.Hard[0].toFixed(1)} on Hard`); t.check(got.Hard[1] > got.Easy[1] * 1.2, `the same man has ${got.Easy[1]} health on Easy and ${got.Hard[1]} on Hard`);
+      await t.load(true); await tap(t, 'Settings'); t.same(await t.eval(() => ['easy', 'normal', 'hard'].map(c => !!document.querySelector('.pane .seg .' + c + '.on'))), [false, false, true], 'Easy, Normal or Hard in the settings once the game is opened again');
+    },
+    'knocked out in a fight, you begin again at the last save point with full health': async t => {
+      await from(t, 1, 3); await t.needs(() => TL.Foes.alive('w') > 1, 9000, 'the fight on the roof never began'); await t.run(500); await t.eval(() => { TL.G.foes.filter(f => f.alive)[0].hurt(99999, { kind: 'blow', dir: new THREE.Vector3(0, 0, 1), by: TL.G.player }); TL.G.player.hp = 1; }); await t.needs(() => TL.G.player.dead, 20000, 'he stands still with next to no health and is never knocked out');
+      await t.needs(() => TL.Menu.failing, 3000, 'he was knocked out and nothing came of it'); await back(t); t.same(await t.eval(() => [TL.Kit.i, TL.G.player.dead, TL.G.player.hp === TL.G.player.hpMax]), [3, false, true], 'the part of the story, knocked out or not, and full health'); await t.needs(() => TL.Hud.goalText && TL.Foes.alive('w') > 1, 9000, 'the fight did not begin again'); t.same((await t.text('#goal span')).split(' ')[0], '0', 'men put down as the fight begins again'); t.same(await kept(t), [1, 3], 'the chapter and the save point');
+    },
+    'a fight on a roof: off the edge, a line brings you back up, and only the last man down ends it': async t => {
+      await from(t, 1, 3); await t.needs(() => TL.Kit.fighting && TL.Foes.alive('w') > 1, 9000, 'the fight on the roof never began'); const down = async () => (await t.text('#goal span')).split('/').map(Number), one = () => t.eval(() => { TL.G.player.hp = TL.G.player.hpMax; TL.G.foes.find(f => f.alive && f.tag === 'w').hurt(99999, { kind: 'blow', dir: new THREE.Vector3(0, 0, 1), by: TL.G.player }); });
+      await one(); await t.run(1000); t.same((await down())[0], 1, 'men put down after the first one'); await t.eval(() => { const r = TL.Kit.ring; TL.G.player.place(r.x1 + 8, 0.2, (r.z0 + r.z1) / 2, 0); TL.G.player.hp = 60; }); const up = await t.until(() => { const r = TL.Kit.ring, p = TL.G.player; return !r || (p.pos.y > r.y - 1 && p.pos.x < r.x1 + 1); }, 25000); t.need(up, 'down in the street for 25 seconds, and no line brought him back up');
+      const [n, of] = await down(); t.same([await t.eval(() => TL.Kit.fighting), n], [true, 1], 'still a fight, and the men put down, back on the roof'); t.check(of > 4, `only ${of} men in the fight`); for (let i = n; i < of - 1; i++) { await t.needs(() => TL.Foes.alive('w'), 4000, `nobody came after ${i} of ${of}`); await one(); await t.run(1500); }
+      t.same([await down(), await t.eval(() => TL.Foes.alive('w'))], [[of - 1, of], 1], 'men put down, and how many still stand, before the last'); await t.eval(() => { TL.G.player.hp = TL.G.player.hpMax; }); await t.run(3000); t.same(await t.eval(() => [TL.Kit.i, TL.Kit.fighting]), [3, true], 'the part of the story, and still a fight, while the last one stands'); await one(); await t.needs(() => TL.Kit.i === 4, 9000, 'everybody is down and the story did not go on'); t.same(await kept(t), [1, 4], 'the chapter and the save point');
+    },
+    'only a faster time through a chapter is a new best, and the end shows the time you took': async t => {
+      const go = async best => { await from(t, 1, 7, { done: { 1: { t: best } } }); await skip(t, () => TL.Menu.at === 'end', 30000, 'the last scene of chapter 1 does not end it'); const [m, s] = (await t.text('.end .row b')).split(':').map(Number); return [m * 60 + s, await t.eval(() => JSON.parse(localStorage['threeline:save']).done[1].t)]; };
+      const [took, best] = await go(9999); t.check(best >= 5 && best < 120, `the best was 9999 s, five seconds and one scene were enough this time, and the best is ${Math.round(best)} s`); t.check(Math.abs(took - best) < 1.1, `the end of the chapter says ${took} s, and ${best.toFixed(1)} s was kept`); t.same((await go(3))[1], 3, 'the best after a slower time than 3 seconds');
+    },
   },
 
   breaks: [
@@ -104,5 +125,12 @@ export default {
     { name: 'all three together whenever you like', file: 'js/mates.js', find: "if (Tm.k < 1 && !force) { TL.emit('notYet'); return; }", put: '', test: 'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused) { TL.Cam.turn(In.look); acc += dt;', put: '{ TL.Cam.turn(In.look); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(TL.save));', put: '' },
+    { name: 'a blow takes the same whatever you pick', file: 'js/fight.js', find: 'd *= TL.diff().hurt; H.hp -= d;', put: 'H.hp -= d;', test: 'Easy or Hard: how much a blow takes from you, how much it takes to put a man down, and the choice stays' },
+    { name: 'the settings are not kept', file: 'js/menu.js', find: 'function done(k) { TL.saveSettings();', put: 'function done(k) {', test: 'Easy or Hard: how much a blow takes from you, how much it takes to put a man down, and the choice stays' },
+    { name: 'knocked out, and that is that', file: 'js/kit.js', find: "TL.on('down', function (H) { if (H !== G.player) return;", put: "TL.on('down', function (H) { return;", test: 'knocked out in a fight, you begin again at the last save point with full health' },
+    { name: 'off the roof you stay there', file: 'js/kit.js', find: 'if (!haul && (offT > 16 ||', put: 'if (false && (offT > 16 ||', test: 'a fight on a roof: off the edge, a line brings you back up, and only the last man down ends it' },
+    { name: 'the fight ends with a man still up', file: 'js/kit.js', find: 'var tail = i < waves.length - 1 ? 1 : 0;', put: 'var tail = 1;', test: 'a fight on a roof: off the edge, a line brings you back up, and only the last man down ends it' },
+    { name: 'any time is a new best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'only a faster time through a chapter is a new best, and the end shows the time you took' },
+    { name: 'the first best stays for good', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = d.t || t;', test: 'only a faster time through a chapter is a new best, and the end shows the time you took' },
   ],
 };
