@@ -23,7 +23,7 @@ Mark each line when it is merged.
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
-   Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party, Deepword.
+   Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party (studied, left as it is: see below), Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
@@ -156,6 +156,12 @@ spot for up to 31 seconds, because its suspicion fades slowly. It now leaves aft
 glimpsed you in the last five. Over 1,080 simulated rounds a setting, stares of more than 12 seconds went from 42 to 0
 (Normal) and 70 to 0 (Hard) when the hider slips away, and rounds won by the hider moved by 2.1 points at most. Left alone: a
 touch through a wall can count as a find (0.4% of rounds); if anyone reports it, add a wall check at `if(dist<.9)`.
+
+**Puffer Party** (December 2026): studied, left as it is. Now and then a bot types an answer the game won't take ("Pepperoni"
+for a vegetable topping) and freezes until the puffer pops, because `planBot` never asks whether its answer counts: about
+0.2% of bot turns, in 8-10% of matches. Picking again until the answer counts cost too much (worst call 220 ms against 28 ms).
+Doing that only once somebody has answered in the category cut the freezes by 77-79%, but the first answer in each category stayed
+unchecked, so it missed its worst-category limit. Bots play in online rooms here, planned by the host.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
