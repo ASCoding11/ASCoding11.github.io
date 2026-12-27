@@ -19,8 +19,12 @@ as the plain ones. Pasting is refused and a held key types once. The text box is
 phone's keyboard.
 
 **Letter size** (made bigger after a player found the passage hard to see): `--fs`, `--lh` (a whole number of pixels, the lines are
-counted with it) and the panel's `--wide` in `index.html`, stepped by screen size; `layout()` in `main.js` gives the passage up to 40 % of the
-height, 35 % on phones, and at least three lines. The track takes what is left.
+counted with it) and the panel's `--wide` in `index.html`, stepped by screen size; `layout()` in `main.js` gives the passage and the bar
+under it up to 42 % of the height, 35 % on phones, and at least three lines (two on a phone held sideways). The track takes what is left.
+
+**The bar under the passage** (`#echo`, `paintEcho()`): what was really typed of this word, wrong letters in red, empty again after each
+finished word, like TypeRacer's box. It only shows `typer`; the real input is still the see-through one over the whole card. With
+hardly any height (`tiny`) it sits beside the passage.
 
 **Passages** travel as an id, `s:<index>` for a sentence and `w:` or `n:` with a seed and length for made-up word and number
 lines, so **never renumber, reorder or delete a sentence**: add new ones at the end. All are our own words.
