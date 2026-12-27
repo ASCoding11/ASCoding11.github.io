@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (studied, waiting for an owner: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
+6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -195,8 +195,13 @@ sight of you for too long still stops and waits until they see you again. An adm
 since the car chases came in, the timer for climbing out of a car (`js/guards.js`, the "still climbing out of a car" line), so a man
 leaning out is frozen: 1,449 lean-outs in 40 scripted runs, no shots. Giving cars their own timer mends it, but the missions seem to
 have been tuned with it there: damage a minute in Hold the Square went 16 to 43 on Easy, 45 to 78 on Normal and 71 to 115 on
-Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. Mending it
-means a harder game or retuning Normal and Hard, which is for an owner to choose.
+Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. An owner
+chose to mend it and retune. The last version let one man lean out for a single burst every 16, 13 or 8 s and cut the damage of bullets
+from men on foot to 60%, 38% and 72% on Easy, Normal and Hard. Easy, Hard and Saint's Square passed, but Normal in Hold the Square missed twice
+on fresh fights: 59.6 damage a minute against a limit of 55.7, then 59.1 against 51.5, with 7 deaths of 10 both times (limit 6), so it was dropped.
+On another 12 and 10 fights Normal had been within its limits, so ten fights are a noisy test. In 18 tuning fights a level, split by who did
+the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
+try should start from those two and judge on many more fights.
 
 **Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
 (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
