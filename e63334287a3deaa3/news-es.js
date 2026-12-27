@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword's waiting line is in Spanish too": "La línea de espera de Deepword también está en español",
+    "Deepword": "Deepword",
+    "Spanish": "Español",
+    "Playing in Spanish in a room? The line you see while the next prompt loads now matches: \"Ya viene la ronda 2…\".": "¿Juegas en español en una sala? La línea que ves mientras llega la siguiente consigna ya está en español: \"Ya viene la ronda 2…\".",
     "The leaderboard's game menu is fully in Spanish": "El menú de juegos de la tabla de posiciones está todo en español",
     "With the site in Spanish, the menu's group headings and the Daily Puzzles board now show in Spanish too.": "Con el sitio en español, los títulos de los grupos del menú y la tabla de Puzles diarios ahora también se ven en español.",
     "Spanish": "Español",
