@@ -197,7 +197,8 @@ leaning out is frozen: 1,449 lean-outs in 40 scripted runs, no shots. Giving car
 have been tuned with it there: damage a minute in Hold the Square went 16 to 43 on Easy, 45 to 78 on Normal and 71 to 115 on
 Hard. Allowing only one short burst every 11 to 16 s gave 20, 66 and 89: Easy passed its limits, Normal and Hard didn't. An owner
 chose to mend it and retune. The last version let one man lean out for a single burst every 16, 13 or 8 s and cut the damage of bullets
-from men on foot to 60%, 38% and 72% on Easy, Normal and Hard. Easy, Hard and Saint's Square passed, but Normal in Hold the Square missed twice
+from men on foot to 60%, 38% and 72% on Easy, Normal and Hard
+(100%, 58% and 72% in the first final). Easy, Hard and Saint's Square passed both, but Normal in Hold the Square missed twice
 on fresh fights: 59.6 damage a minute against a limit of 55.7, then 59.1 against 51.5, with 7 deaths of 10 both times (limit 6), so it was dropped.
 On another 12 and 10 fights Normal had been within its limits, so ten fights are a noisy test. In 18 tuning fights a level, split by who did
 the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
