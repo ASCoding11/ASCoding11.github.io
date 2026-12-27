@@ -20,10 +20,7 @@ def fit(d, s, name, w, h, wt=None):   # the largest size at which s fits w by h
         if b[2] - b[0] <= w and b[3] - b[1] <= h: return f
         z -= max(1, z * .04)
     return font(name, 6, wt)
-def worn(im, seed=1, k=.25, col=(120, 105, 85)):   # rubbed and dirty
-    r = np.random.default_rng(seed); w, h = im.size; n = np.zeros((h, w))
-    for s, a in ((8, .5), (24, .3), (90, .2)): g = r.random((max(2, h * s // max(w, h) + 2), max(2, w * s // max(w, h) + 2))); n += a * np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255
-    n = np.clip((n - .5) * 3.2, 0, 1)[..., None] * k; a = np.asarray(im).astype(float); return Image.fromarray((a * (1 - n) + np.array(col) * n).clip(0, 255).astype(np.uint8))
+from drawn import worn   # rubbed and dirty: drawn.py, which repaint.py shares
 def sign(w, h, bg, lines, border=None, seed=None):   # lines: [(text, font, colour, middle y 0..1, height 0..1)]
     im, d = pic(w, h, bg)
     if border: d.rounded_rectangle([h * .04, h * .04, w - h * .04, h - h * .04], h * .07, outline=border, width=max(2, int(h * .025)))
