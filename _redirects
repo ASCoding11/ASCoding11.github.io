@@ -49,6 +49,8 @@
 /deadline-day/  /go/deadline-day  200
 /deepword  /go/deepword  200
 /deepword/  /go/deepword  200
+/drift  /go/drift  200
+/drift/  /go/drift  200
 /driftfall  /go/driftfall  200
 /driftfall/  /go/driftfall  200
 /drop-zone  /go/drop-zone  200
@@ -171,6 +173,8 @@
 /sky-duel/  /go/sky-duel  200
 /sleight  /go/sleight  200
 /sleight/  /go/sleight  200
+/slide-squad  /go/slide-squad  200
+/slide-squad/  /go/slide-squad  200
 /slipstream  /go/slipstream  200
 /slipstream/  /go/slipstream  200
 /slither-snake  /go/slither-snake  200
