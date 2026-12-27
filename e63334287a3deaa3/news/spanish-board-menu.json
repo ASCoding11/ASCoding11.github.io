@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "tags": [
+    "Spanish",
+    "Leaderboard"
+  ],
+  "title": "The leaderboard's game menu is fully in Spanish",
+  "items": [
+    "With the site in Spanish, the menu's group headings and the Daily Puzzles board now show in Spanish too."
+  ],
+  "es": {
+    "The leaderboard's game menu is fully in Spanish": "El menú de juegos de la tabla de posiciones está todo en español",
+    "With the site in Spanish, the menu's group headings and the Daily Puzzles board now show in Spanish too.": "Con el sitio en español, los títulos de los grupos del menú y la tabla de Puzles diarios ahora también se ven en español.",
+    "Spanish": "Español",
+    "Leaderboard": "Tabla de posiciones"
+  }
+}
