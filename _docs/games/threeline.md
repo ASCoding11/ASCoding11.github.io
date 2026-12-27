@@ -104,6 +104,16 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
   A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that. He looks about him
   only when nobody is near: in the guard his eyes stay on the enemy (within 15 degrees, measured there too).
+- **No hand or foot jumps in one frame** (December 2026; `js/chars.js`, `js/anim.js`, `tests/moves.js`): bones are blended the shortest way
+  round, and past half a turn the shortest way changes sides, so a spin or a roll cut into another move used to whip the body round in
+  one frame. A move that turns the hips (`turns`) is blended by its own turn (`A.turned`, `yawPel`), and any other full-body move starts
+  from the way the hips face when it begins (`holdPel`). The striking limb is pulled onto the victim by `m.reach`, which keeps the spot and
+  lets go of it over the end of the blow: `strikeAt` goes away on the frame somebody goes down. Landing, a foot far behind takes a quick step,
+  and `absorb` needs its .08 s fade in. `tests/moves.js` cuts moves into each other, takes the target away and drops each hero from five
+  heights, and measures how much further a hand or foot goes in one frame than in the frames either side (at most .3 m).
+  A man getting up out of a fall had the same fault: his limbs are blended from how he landed into the get-up move, both ends move, and
+  a leg could swap to the other way round halfway (up to 1.03 m in one frame). `A.toward` remembers which way round it started and keeps
+  to it (`_blendWas` in `_ragBlend`). The test throws 24 men every way round and lets each get up (at most .15 m).
 - **Enemies square up too** (December 2026; `WAY` in `js/foes.js`, `tests/foes.js`, strips `foeRound`, `foeRoundThrower`, `foeRoundHeavy`): once
   one has seen you he has a guard of his own kind, on the same `actor.stand` as the heroes: the cutter low behind his tool (`guardHand`), the
   thrower side-on with the next one ready (`guardThrower`), the big man with his hammer across him (`guardHeavy`). It stays up as he walks
@@ -134,6 +144,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
   that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
   arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
+  Hit or tied inside that .22 s he throws nothing and his arm drops (December 2026; before, about one throw in fourteen came from a man who
+  was already reeling). `me.due = 0` there matters: it gives back the moment he had booked for his blow, or the others would wait for it.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.

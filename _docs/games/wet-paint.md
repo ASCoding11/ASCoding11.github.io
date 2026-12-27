@@ -131,6 +131,9 @@ real ones in the public domain (`CREDITS.md`).
     rooms and, once they are searching, your face, unless you are in the crowd (close to two or more visitors and
     not running).
 
+    **Guards who search spread out** (`hunt()`): a guard who has lost you checks your doubles and corners that no
+    other searching guard has on their list first, and shares one only when nothing else is near.
+
     **The crowd works during a chase, too:** a guard more than 1.4 m off (`MELT`) can't tell which one you are once
     you stand or walk among visitors, and slows down to look at the faces (`FACES`). **Doors** (`js/doors.js`,
     `WP.doors`; only alone, as the thief): chased through a public doorway, the button shuts it behind you for 7, 6,

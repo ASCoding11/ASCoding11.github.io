@@ -13,6 +13,7 @@ const drop = (t, who) => t.eval(who => { for (const e of __ko.ents.values()) if 
 const stats = t => t.eval(() => JSON.parse(localStorage['tumble-stats'] || '{}'));
 const podium = async (t, words) => { await t.needs(() => !document.querySelector('#podium').hidden, 9000, words); await t.run(50); return t.eval(() => __ko.G.rs.win.map(i => __ko.G.rs.ro[i])); };
 const CROWN = 'in Crown Dash the first to touch the crown wins, and when the time is up whoever got furthest', HEX = 'a honeycomb tile falls away a second after you step on it, and below the last floor the crown goes to the other one', LAST = 'a survival sends on everyone still up when the time runs out, or ends once few enough are left', LOOK = 'your look, your name and the practice round you picked are kept, and your bean wears them';
+const LEDGE = 'computer players spread out along the ledge on Springboard Skyway';
 
 export default {
   ready: () => window.__ko && __ko.L,
@@ -77,6 +78,13 @@ export default {
       const at = await on(), want = at.map((i, k) => (i + 1 + k) % 5); for (const [k, id] of ['colors', 'faceSeg', 'patSeg', 'pcolors'].entries()) await t.press(`#${id} button:nth-child(${want[k] + 1})`); await t.page.fill('#name', 'Wobbly'); await t.page.selectOption('#pracMap', String(await lv(t, 'gates'))); t.same(await on(), want, 'the look picked'); const a = await go(); t.same([a[0], a[1].f, a[1].p, a[2]], ['gates', want[1], want[2], 'Wobbly'], 'the round, and the face, pattern and name of your bean');
       t.same([a[1].c, a[1].pc], await t.eval(w => ['colors', 'pcolors'].map((id, k) => document.getElementById(id).children[w[k * 3]].getAttribute('aria-label')), want), 'the colours of your bean'); await t.load(true); t.same([await on(), await t.eval(() => document.querySelector('#name').value)], [want, 'Wobbly'], 'the look and the name after opening the game again'); t.same(await go(), a, 'the round and your bean after opening the game again');
     },
+    [LEDGE]: async t => {
+      // two bots side by side behind the ledge, one that keeps left and one that keeps right: where is each when it reaches the edge?
+      await t.press('#solo'); await show(t, ['spring', 12], ['spin', 1]);
+      await t.eval(() => { window.__at = {}; ['b1', 'b2'].forEach((id, i) => { const e = __ko.ents.get(id), s = i ? 1 : -1; e.b.pos.set(s * 0.6, 3.6, -19); e.b.vel.set(0, 0, 0); e.cp = 1; Object.assign(e.ai, { node: 5, off: s, stuck: 0, best: 1e9 }); }); });
+      await t.needs(() => { for (const id of ['b1', 'b2']) { const e = __ko.ents.get(id); if (!(id in __at) && e.b.pos.z < -23.5) __at[id] = e.b.pos.x; } return Object.keys(__at).length === 2; }, 5000, 'the two bots never reached the edge');
+      const [a, b] = await t.eval(() => [__at.b1, __at.b2]); t.check(a < -1.7 && b > 1.7, `at the edge they stand at ${a.toFixed(1)} and ${b.toFixed(1)}, not to either side`);
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ko.G.mode === 'online' && __ko.Net.refs && __ko.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -107,6 +115,7 @@ export default {
     { name: 'places left over stay empty', find: 'if(end&&!isFinal&&q.length<want){', put: 'if(false){', test: LAST },
     { name: 'the look is not kept', find: "function lookChanged(){store.set('look',myLook);", put: 'function lookChanged(){', test: LOOK },
     { name: 'the practice round is not kept', find: "sel.onchange=()=>store.set('pmap',+sel.value)", put: 'sel.onchange=()=>0', test: LOOK },
+    { name: 'computer players all wait in one spot', find: 'steer(b,ai.off*3,edge,inp,1);', put: 'steer(b,0,edge,inp,1);', test: LEDGE },
     { name: 'the pause does not stop the show', find: "if(G.mode!=='online')G.paused=true;", put: '' },
     { name: 'nothing is saved', find: "store.set('stats',stats);", put: '' },
     { name: 'the show does not reach the others', find: "if(G.mode==='online'&&G.host)Net.pubRS(rs);", put: '', test: 'online' },

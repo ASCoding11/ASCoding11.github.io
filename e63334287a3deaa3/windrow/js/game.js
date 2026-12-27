@@ -353,7 +353,7 @@
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.lean(dt, camera, vm.ring.position, Math.max(0, leaves.freeDist(p.x, p.z, fx2, fz2, 1) - 0.35)); vm.grab.step(dt, vm.ring.position, reach, camera, raise);
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.lean(dt, camera, vm.ring.position, Math.max(0, leaves.freeDist(p.x, p.z, fx2, fz2, 2.4) - 0.35)); vm.grab.step(dt, vm.ring.position, reach, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground

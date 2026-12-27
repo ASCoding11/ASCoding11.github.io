@@ -4,13 +4,16 @@ The bodies, faces, hair, hands and cloth in `assets/` come from avatars of the *
 (https://github.com/microsoft/microsoft-rocketbox), MIT, Copyright (c) 2020 Microsoft. They were changed for this site by
 `tools/` and `../longspur/tools/people/`: each avatar is cut in two at the base of the neck and bound to the site's own
 skeleton, the stripes, number and lettering are taken off the clothes, the cloth is bleached so a game can put its own
-colours and kit on it, and lighter copies are made for people far away and for phones. The library's people are made-up
+colours and kit on it, a blink, a smile and a few other moves are made from the avatars' own face shapes, the faces are given real depth from the avatars' own surface pictures and their skin, brows and beards are painted afresh in code, and lighter copies are made for people far away and for phones. The library's people are made-up
 characters, not real ones, and so is everyone in the games that use them.
 
 | File | Rocketbox avatar |
 |---|---|
 | `b_kit` | Professions/Sports_Male_02 |
 | `b_hoops` | Professions/Sports_Male_04 |
+| `b_soldier` | Professions/Military_Male_06 |
+| `b_golf` | Adults/Male_Adult_11 |
+| `b_swim` | Professions/Sports_Male_01 |
 | `h_fair` | Professions/Sports_Male_02 |
 | `h_stubble` | Professions/Sports_Male_01 |
 | `h_locs` | Professions/Sports_Male_03 |
@@ -24,8 +27,19 @@ characters, not real ones, and so is everyone in the games that use them.
 | `h_goatee` | Professions/Police_Male_07 |
 | `h_quiff` | Adults/Male_Adult_20 |
 | `h_waves` | Adults/Male_Adult_06 |
+| `h_vest` | Professions/Business_Male_04 |
+| `h_suit` | Professions/Business_Male_05 |
+| `h_shirt` | Professions/Business_Male_06 |
+| `h_wool` | Adults/Male_Adult_07 |
+| `h_rolled` | Adults/Male_Adult_08 |
+| `h_h_curly` | Adults/Male_Adult_12 |
+| `h_h_dark` | Professions/Medical_Male_01 |
+| `h_coatf` | Adults/Female_Adult_09 |
+| `h_knit` | Adults/Female_Adult_02 |
+| `h_sheriff` | Adults/Female_Adult_04 |
+| `h_leatherf` | Adults/Female_Adult_07 |
 
-Each `..._s` file is the same with half-size pictures. Heads and bodies a game takes from `../longspur/assets/people/` are
+Each `..._s` file is the same with half-size pictures. Bodies a game takes from `../longspur/assets/people/` are
 listed in `../longspur/CREDITS.md`. Kits, numbers, crests, special boots and shoes, headbands, helmets and flags are made in code for each game.
 
 The files are unpacked by the **meshoptimizer** decoder by Arseny Kapoulkine (`../motionkit/meshopt_decoder.js`), MIT,

@@ -400,7 +400,7 @@
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
    "Check the mini-map before a tee shot on a dogleg.",
-    "Hit a few balls on the practice ground to learn how far each club really carries."
+   "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
@@ -787,6 +787,49 @@
   "tips": [
    "Moving your sword across theirs disarms them.",
    "A high guard stops thrown swords."
+  ]
+ },
+ {
+  "slug": "keyed-up",
+  "folder": "keyed-up",
+  "name": "Keyed Up",
+  "cat": "Racing",
+  "players": "2 to 8 online, or solo",
+  "tag": "Typing race: type the passage to drive your car, and see who is fastest.",
+  "about": "Keyed Up is a typing race. Everyone gets the same passage, and each letter you type correctly drives your keycap car a little further across the desk. A one-minute typing test measures your words per minute and gives you a handicap, so a slower typist can start further along and still win a fair race.",
+  "how": [
+   "Make a room and send your friends the invite link, or practice against computer racers.",
+   "When the count reaches GO, type the passage you see. A wrong letter turns red: press Backspace and fix it.",
+   "The first car over the finish line wins. Your words per minute and accuracy show at the end."
+  ],
+  "controls": "Type on a keyboard, or tap the passage to use your phone's keyboard.",
+  "tips": [
+   "Read one or two words ahead of the one you are typing.",
+   "Slow down a little if you keep making mistakes: fixing them costs more time than typing carefully.",
+   "Take the typing test again now and then to see your slowest keys."
+  ]
+ },
+ {
+  "slug": "slide-squad",
+  "folder": "drift",
+  "name": "Slide Squad",
+  "cat": "Racing",
+  "players": "1, or up to 8 online",
+  "tag": "3D drift racing: slide to charge your boost, then blast past your rivals.",
+  "about": "Slide Squad is a 3D drift racing game. Race five rivals on six circuits, from a mountain pass to a frozen lake, and use every bend to slide: sliding fills the boost bar, and boost gets you past. If you would rather drift for points, a score run gives you two minutes to link slides into one long chain, with medals and goals in every place. Credits you earn by driving buy ten different cars, parts, paint and coloured smoke. Online, up to eight people battle for the most points or just drive around together.",
+  "how": [
+   "New to drifting? Press Learn to slide for a two-minute lesson in an empty car park.",
+   "To start a slide, turn in and tap the handbrake, or lift off, turn hard and get back on the gas.",
+   "Stay on the gas to hold the slide. Steer into the bend for more angle and away from it for less.",
+   "In a score run, straighten up to bank your points. Spin or hit something hard and the chain is lost.",
+   "In a race, hold boost on the straights to get past."
+  ],
+  "controls": "Arrow keys or WASD to drive, Space for the handbrake and Shift or E to boost. Every key can be changed in Settings. A gamepad works too, and touch controls appear on phones.",
+  "tips": [
+   "Swapping from one side to the other raises your multiplier, so link left and right bends together.",
+   "Sitting right behind another car also fills your boost.",
+   "Steering help starts at 80%. Turn it down in Settings as you get better.",
+   "The frozen lake is the slipperiest place: brake early and steer gently."
   ]
  }
 ]

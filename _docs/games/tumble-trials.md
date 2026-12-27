@@ -111,7 +111,9 @@ bounce pads (the node only counts once the pad has thrown the bot up), `safe` wi
 has to be clear), `wait` (a test of the clock), `on` with `board` (a spot on a lift or ferry, walked to only while
 it can be boarded), `comp` (lean against a belt or a turning barrel), `near` (must be reached, not just passed). A
 bot that stops getting nearer its node hops, tries another line, backs off up the course and across, then goes back
-a node (`unstick`), and one whose jump will land short dives. No two bots are alike: skill comes with the roster,
+a node (`unstick`), and one whose jump will land short dives. Before the drifting platforms on Springboard Skyway
+(`ride` nodes) each bot waits at its own place along the ledge (`ai.off`, up to 3 m either side): when they all
+waited in the middle, about one in three got shoved off. No two bots are alike: skill comes with the roster,
 and nerve (how tight a gap it runs, how long it waits), pace and lane choice come from the show id and the bot's id,
 with a good or bad round from the round number (`botTraits`), so whoever takes the bots over works out the same
 ones. Keys are rebindable through `keybinds.js` (saved as `keybinds:tumble-trials`). On computers, clicking the game

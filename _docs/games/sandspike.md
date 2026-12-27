@@ -72,6 +72,12 @@ serve is faster; the meter's green part is worked out for each serve (`serveBand
 the blocker), and `S.ask` is always the one player whose ball it is, so two never chase the same ball; on your side
 it calls Mine! or Yours!. Your partner plays at the bots' level, but at Normal when they are on Easy.
 
+**Drawing must never call `brain()`** (doubles). It works out `S.ask` and `S.atkT` once a touch, and only `step()` may
+do it. Until 26 December 2026 `aid()`, which draws the landing ring, called it too, between steps, with the ball's path
+from before the touch: about half of the balls bumped over then belonged to nobody and about half of the sets lost
+their spike (nearly all of them on a 120 Hz screen). Matches that are never drawn didn't show it, so test doubles with
+`D.predict()` and `D.aid(S, 0)` after each step.
+
 **Doubles numbers** (bots of one level against each other, 150 matches to 15 per level): rallies average 7.9, 6.6,
 6.1 and 5.8 s from Easy to Expert, side-outs 52, 61, 62 and 62%, aces 15, 7, 4 and 2% of rallies, block points 0.3,
 4, 8 and 8%, kills 35, 42, 49 and 51% of attacks; Normal beats Easy 99%, Hard beats Normal 99%, Expert beats Hard

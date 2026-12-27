@@ -198,6 +198,13 @@ own code, but they are kept in a map of their own (`bots`, never `others`), so n
 takes one for a player, and falls of bots count for nothing. Each is named "Bot ...". The old practice soldiers now
 come only with bots off. Test: `ironveil/tests/versus-bots.js`; the older tests turn bots off.
 
+**Getting away from a grenade (26 December 2026).** A bot runs from a live grenade of the other side's: not on Easy,
+and people's own bots do it as on Regular. He only knows of one he could see (in front, clear line, within 6.5 m) or
+has heard bounce within 5 m, takes a moment to take it in (`duck`, per level), and never uses its time left. Then he
+stops shooting and runs for a spot away from it, preferably behind a wall, and stays there until it has gone off (`duck`, `spot`, `flee`; `TB.nade`). With
+no live grenade none of this runs, and nothing new is sent. Tests: `ironveil/tests/versus-nades.js`; to measure it,
+`versus-odds.js --measure --nades`.
+
 **Levels, and how much the player matters (23 December 2026).** The room shows four choices at once, Off, Easy,
 Regular and Hard (`#mp-bots`), and a guest which it is; somebody with no finished match in the service record starts
 on Easy (`firstLv`). The match's `lv` is 0 for easy, 2 for hard and missing for regular. While all the people are on

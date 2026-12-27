@@ -49,7 +49,7 @@
   var OWN = {
     '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', drift: 'drift:', ebbwork: 'ebbwork:',
     escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', halfsky: 'halfsky:',
-    'hush-pools': 'hushpools:', ironveil: 'ironveil:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
+    'hush-pools': 'hushpools:', ironveil: 'ironveil:', 'keyed-up': 'keyedup:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
     rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:',
     spire: 'spire:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', windrow: 'windrow:',
     ninefold: ['ninefold:', 'daily:ninefold']

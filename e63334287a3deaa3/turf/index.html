@@ -801,10 +801,11 @@ function think(S, b) {
   const R = b.br, sk = skillOf(S, b), K = KINDS[R.kind], Q = paceOf(S);
   if (S.t >= R.next) {
     R.next = S.t + Math.round((16 - sk * 10) * Q.quick);
-    let danger = false, homeD = 0, hx = 0, hy = 0;
+    let danger = false, calm = false, homeD = 0, hx = 0, hy = 0;
     if (b.out) {
       const nl = nearLand(S, b.land, b.x, b.y); if (nl) { hx = nl[0]; hy = nl[1]; homeD = nl[2]; }
       const back = homeD + 26 + Math.abs(wrap(Math.atan2(hy - b.y, hx - b.x) - b.h)) * 16;
+      calm = S.calm * 60 - (S.t - b.born) > back / Q.speed * 60 + 24;   // the white ring outlasts the way home: nobody can cut this ribbon yet
       for (const e of S.bodies) {
         if (!e.alive || !enemies(e, b) || e.id === R.blind) continue;
         const d = reach(e, b); if (d > 900) continue;
@@ -827,7 +828,7 @@ function think(S, b) {
       if (bv) { R.hunt = bv.id; R.huntT = S.t + 150 + sk * 120; }
     }
     if (b.out) {
-      if (danger) { R.go = 'home'; if (R.hunt) { const v = bodyOf(S, R.hunt); if (!v || reachMe(b, v) > 90) R.hunt = null; } }
+      if (danger && !calm) { R.go = 'home'; if (R.hunt) { const v = bodyOf(S, R.hunt); if (!v || reachMe(b, v) > 90) R.hunt = null; } }
       if (R.go !== 'home' && b.tr.length > R.max) R.go = 'home';
     } else if (R.go !== 'rest' && R.go !== 'loop') { R.go = 'rest'; R.rest = (4 + S.rnd() * 26) * (1.5 - sk) * Q.quick; }
     if (!b.out && R.go === 'rest') {

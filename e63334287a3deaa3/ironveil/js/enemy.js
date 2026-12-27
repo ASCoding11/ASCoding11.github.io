@@ -54,6 +54,7 @@
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
     limp: { at: 20, speed: 0.6, clutch: 0.45 },             // leg wounds (health they took) that set him limping; how much of his speed he keeps; the share of the time he walks with a hand on the wound
+    back: { hp: 0.5, stay: 12 },                           // campaign: below this share of his health a rifleman falls back to cover, once, and keeps to it for up to this many seconds
     down: { at: 45, acc: 0.7, again: 1.4, turn: 1.6 }       // leg wounds that put him on the ground (he sits up and fights on): his chance to hit and the time between his shots against standing, how fast he turns (radians a second)
   };
   const wk = (s) => (s.mg ? 'mg' : s.kind === 's' ? 's' : 'r');
@@ -81,7 +82,7 @@
       low: [-0.12, 1.1, 0.15], lowR: [0.62, 0.42, 0.3], run: [-0.1, 1.17, 0.17], runR: [0.85, -0.45, 0.35], pocket: [-0.1, 0.165, 0.11], blade: [0.45, 0.18, 0.3], elb: [[0.1, -1, 0.15], [-1, -0.3, -0.35]] },
     s: { rh: [0, -0.055, -0.012], rhE: [-1.2, 0, 0.1], lh: [0, -0.03, 0.115], lhE: [0, 0, -1.75], butt: [0, -0.02, -0.34],
       low: [-0.11, 1.07, 0.19], lowR: [0.45, 0.5, 0.25], run: [-0.1, 1.15, 0.2], runR: [0.7, -0.35, 0.3], pocket: [-0.1, 0.17, 0.11], blade: [0.4, 0.15, 0.25], elb: [[0.1, -1, 0.15], [-1, -0.35, -0.3]] } };
-  EN.GS = GS;      // (read by the tests and for tuning)
+  EN.J = J; EN.BI = BI; EN.GS = GS;      // (read by the tests and for tuning)
   const HOLE = [0.026, -0.072, 0];          // where a fist's grip is, from the wrist (x mirrored per side)
   let matsMade = false;
   function makeMats() {                     // a darker, greyer skin than the presets, so faces don't glow under warm lamps; and the soldiers' kit (gear.js)
@@ -112,7 +113,7 @@
     // shirt and trousers in camouflage, gloves and boots, and gear.js dresses him in his loadout (vest, belt, pouches, pads, helmet,
     // mask), in the enemy's greys or our tan and olive. On a winter mission (gear.js) the loadout is its winter version: snow
     // overwhites or an olive smock, mittens or leather gloves with knit cuffs, canvas leggings for ours, snow caked on the legs.
-    const C = kind === 'c', K = C ? null : MO.gear.kit(kind, ki), b = new MO.Builder(), on = (n) => { b.bone = BI[n]; }, WK = !C && !!K.winter;
+    const C = kind === 'c', K = C ? null : MO.gear.kit(kind, ki), b = new MO.Builder(), on = (n) => { b.bone = BI[n]; }, WK = !C && !!K.winter, coat = C ? MO.real.coat(EN) : null, RL = C ? !!coat : MO.real.on, face = RL && (C || K.face === 'scarf') ? MO.real.face(EN, MO.real.who(kind, ki), !C && K.side !== 'f') : null;      // (RL: he has a photo-real body, real.js; face: and a face)
     const U = C ? 'wool_khaki' : MO.gear.uniform(K), SK = 'mo_skin_night', LD = 'leather_dark', NY = WK ? 'kit_nylon_w' : 'kit_nylon', HD = WK ? 'kit_hard_w' : 'kit_hard', ST = 'steel_dark';
     const BT = C ? LD : HD, BC = C ? 1.15 : MO.gear.col(HD, K.boot);
     const TR = C ? [0.72, 0.8, 0.92] : [0.93, 0.93, 0.91];      // trousers: the civilian's dark grey under his coat; a soldier's a shade darker than his shirt
@@ -124,32 +125,33 @@
 
     if (C) {
       // --- the civilian: the coat to above the knee, belted, over his trousers
-      Object.assign(cx, { col: 1, loose: 1.1 }); BD.shirt(cx);
-      BD.skirt(cx, { hem: 0.6, top: 1.03, rx: [0.262, 0.178], rz: [0.2, 0.141], keep: 0.7, folds: 0.011, col: 1 });
-      on('hips'); for (const y of [0.86, 0.96]) b.cyl('paint_grey', 0.0085, 0.0085, 0.006, 0.02, y, lerp(0.152, 0.2, (1.03 - y) / 0.43) + 0.008, { rx: PI / 2, seg: 8, col: 0.6 });
-      for (const s of [-1, 1]) b.add(BD.pad({ a0: s > 0 ? 0.42 : -0.98, a1: s > 0 ? 0.98 : -0.42, y0: 0.87, y1: 0.925, rx: [0.206, 0.196], rz: [0.163, 0.158], t: 0.012, n: 6, m: 4 }), U, null, 0.85);      // lower pocket flaps
+      Object.assign(cx, { col: 1, loose: 1.1 }); if (!RL) BD.shirt(cx);
+      if (!RL) BD.skirt(cx, { hem: 0.6, top: 1.03, rx: [0.262, 0.178], rz: [0.2, 0.141], keep: 0.7, folds: 0.011, col: 1 });
+      on('hips'); if (!RL) for (const y of [0.86, 0.96]) b.cyl('paint_grey', 0.0085, 0.0085, 0.006, 0.02, y, lerp(0.152, 0.2, (1.03 - y) / 0.43) + 0.008, { rx: PI / 2, seg: 8, col: 0.6 });
+      if (!RL) for (const s of [-1, 1]) b.add(BD.pad({ a0: s > 0 ? 0.42 : -0.98, a1: s > 0 ? 0.98 : -0.42, y0: 0.87, y1: 0.925, rx: [0.206, 0.196], rz: [0.163, 0.158], t: 0.012, n: 6, m: 4 }), U, null, 0.85);      // lower pocket flaps
       // --- the belt, the satchel at the back of his left hip on its strap over the right shoulder
       on('spine'); b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.006, y1: 1.052, rx: 0.172, rz: 0.134, t: 0.01, n: 20, m: 4, e: 0.006 }), LD, null, 1); raw(LD); box('paint_grey', 0.052, 0.04, 0.008, 0, 1.029, 0.124, { ch: 0.003, col: 0.8 });
       on('hips'); b.add(BD.soft(0.29, 0.23, 0.07, { r: 0.018, puff: 0.02, sag: 0.4, lo: lo }), LD, MO.xf(0.19, 0.9, -0.115, 0, PI - 0.75, 0), [2.6, 1.8, 1.1]); b.add(BD.soft(0.3, 0.13, 0.03, { r: 0.012, puff: 0.012, lo: lo }), LD, MO.xf(0.215, 0.95, -0.142, 0.06, PI - 0.75, 0), [2.1, 1.45, 0.9]);
-      on('chest'); for (const g of [[0.0, 1], [PI, -1]]) { const L = []; for (let i = 0; i <= 6; i++) { const t = i / 6; L.push(BD.onTrunk(g[0] + g[1] * lerp(-0.62, 1.05, t), lerp(1.47, 1.05, t), 0.008)); } L.unshift([-0.105, 1.532, g[1] * 0.012]); BD.ribbon(b, LD, L, 0.032, 0.004, [2.3, 1.6, 1.0], { m: lo ? 7 : 16 }).bl = ['spine', 1.08, 1.26]; }
+      on('chest'); for (const g of [[0.0, 1], [PI, -1]]) { const L = []; for (let i = 0; i <= 6; i++) { const t = i / 6; L.push(BD.onTrunk(g[0] + g[1] * lerp(-0.62, 1.05, t), lerp(1.47, 1.05, t), 0.008 + (coat ? 0.022 * (1 - t) : 0))); } L.unshift([-0.105, coat ? 1.546 : 1.532, g[1] * 0.012]); BD.ribbon(b, LD, L, 0.032, 0.004, [2.3, 1.6, 1.0], { m: lo ? 7 : 16 }).bl = ['spine', 1.08, 1.26]; }
       // --- the collar turned down, the lapels, the buttons
-      b.add(MO.lathe([[0.071, 1.515], [0.079, 1.54], [0.076, 1.572], [0.072, 1.585], [0.082, 1.58], [0.1, 1.545], [0.112, 1.522], [0.106, 1.519]], lo ? 10 : 18), U, MO.xf(0, 0, -0.004, 0, 0, 0, 1, 1, 0.96), 0.8); raw(U);
+      if (!RL) { b.add(MO.lathe([[0.071, 1.515], [0.079, 1.54], [0.076, 1.572], [0.072, 1.585], [0.082, 1.58], [0.1, 1.545], [0.112, 1.522], [0.106, 1.519]], lo ? 10 : 18), U, MO.xf(0, 0, -0.004, 0, 0, 0, 1, 1, 0.96), 0.8); raw(U);
       for (const s of [-1, 1]) { b.add(MO.extrude([[0, 0], [0.052, 0.1], [0.062, 0.135], [0.03, 0.15], [0.004, 0.138]], 0.004, null, 0.0015), U, MO.xf(s * 0.006, 1.375, 0.1515, -0.27, s * 0.12, 0, s, 1, 1), 0.92); raw(U); }
-      for (let i = 0; i < 4; i++) { const y = 1.1 + i * 0.082, q = BD.onTrunk(0.06, y, 0.006); b.cyl('paint_grey', 0.009, 0.009, 0.006, q[0], y, q[2], { rx: PI / 2, seg: 8, col: 0.9 }); raw('paint_grey'); }
+      for (let i = 0; i < 4; i++) { const y = 1.1 + i * 0.082, q = BD.onTrunk(0.06, y, 0.006); b.cyl('paint_grey', 0.009, 0.009, 0.006, q[0], y, q[2], { rx: PI / 2, seg: 8, col: 0.9 }); raw('paint_grey'); } }
       // --- his head, bare-faced and unshaven, and a beret: a band round it and a soft crown pulled down to one side
-      BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, beard: 1 }); on('head');
+      if (!face) BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, beard: 1 }); on('head');
       b.add(new THREE.CylinderGeometry(0.0935, 0.0955, 0.026, 18, 1, true), U, MO.xf(0, 1.722, 0.001, 0.05, 0, 0, 0.99, 1, 1.17), 0.3);
       { const g = new THREE.SphereGeometry(0.13, lo ? 12 : 20, lo ? 7 : 11), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = MO.vnoise(x * 24 + 3, z * 24 + 9) - 0.5; p.setXYZ(i, x * (1 + n * 0.05), y * (y > 0 ? 0.3 : 0.24) + n * 0.02 - 0.2 * Math.max(0, x) * 0.6, z); } g.computeVertexNormals(); b.add(g, U, MO.xf(0.014, 1.747, -0.01, -0.02, 0, 0.1), 0.24); }
       b.cyl(U, 0.005, 0.004, 0.018, 0.02, 1.789, -0.016, { seg: 5, col: 0.2 });
     } else {
       // --- a soldier: the shirt tucked in under the belt, a standing collar; gear.js puts the vest over it
-      Object.assign(cx, { col: 1, loose: WK ? 1.25 : 1 }); BD.shirt(cx); on('chest');
-      b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.512, y1: (a) => 1.585 - 0.012 * Math.max(0, Math.cos(a)), rx: [0.079, 0.068], rz: [0.074, 0.068], cz: -0.003, t: 0.009, n: lo ? 10 : 18, m: 4, e: 0.01 }), U, null, 0.86); raw(U);
-      if (K.face === 'scarf') BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, paint: K.paint ? PAINT([0.6, 0.66, 0.5]) : null });
+      Object.assign(cx, { col: 1, loose: WK ? 1.25 : 1 }); if (!RL) BD.shirt(cx); on('chest');
+      if (!RL) b.add(BD.pad({ a0: -PI, a1: PI, y0: 1.512, y1: (a) => 1.585 - 0.012 * Math.max(0, Math.cos(a)), rx: [0.079, 0.068], rz: [0.074, 0.068], cz: -0.003, t: 0.009, n: lo ? 10 : 18, m: 4, e: 0.01 }), U, null, 0.86), raw(U);
+      if (K.face === 'scarf' && !face) BD.head({ b: b, BI: BI, lo: lo, mat: SK, col: 1, hair: HAIR, paint: K.paint ? PAINT([0.6, 0.66, 0.5]) : null });
     }
     // --- arms and hands: bare for the civilian; gloved for a soldier, with a hard plate over the knuckles
     cx.col = 1; if (C) cx.loose = 0.75; for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', W = J[n + 'Ha'];
-      BD.sleeve(cx, s); on(n + 'Ha');
+      if (!RL) BD.sleeve(cx, s); on(n + 'Ha');
+      if (C && RL) continue;
       if (C) { b.add(new THREE.CylinderGeometry(0.03, 0.034, 0.05, 8, 1, true), SK, MO.xf(W[0], W[1] + 0.018, W[2]), 0.8); raw(SK); BD.hand({ b: b, lo: lo, mat: SK, col: 0.8, k: 0.94 }, s); }      // (hands a shade darker than the face: weathered, and never the brightest thing on him)
       else if (WK) {      // winter: a long knit gauntlet over the cuff of the sleeve (on the forearm, its wrist end on the hand, so it bends
         //                 there), its top rolled; and wool mittens (the fingers in one bag, the thumb apart) or leather gloves
@@ -162,13 +164,13 @@
         else BD.hand({ b: b, lo: lo, mat: GM, col: g(0.95), k: 1.14 }, s); }
       else { const gl = MO.gear.col(NY, K.side === 'f' ? 0x4f4636 : 0x222321), g = (v) => [gl[0] * v, gl[1] * v, gl[2] * v];
         on(n + 'Fo'); b.add(MO.lathe([[0.034, -0.024], [0.0385, -0.012], [0.0415, 0.004], [0.047, 0.02], [0.0525, 0.034], [0.055, 0.05], [0.055, 0.056], [0.052, 0.059], [0.046, 0.058]], lo ? 8 : 14), NY, MO.xf(W[0], W[1], W[2], 0, 0, 0, 1, 1, 1.07), g(0.8)); Object.assign(b.b[NY][b.b[NY].length - 1], { bl: [n + 'Ha', W[1] - 0.006, W[1] + 0.04], raw: true, ns: true });      // the glove's cuff, over the sleeve
-        on(n + 'Ha'); BD.hand({ b: b, lo: lo, mat: NY, col: g(0.98), k: 1.1 }, s); b.bone = BI[n + 'Ha'];
+        on(n + 'Ha'); if (!RL) BD.hand({ b: b, lo: lo, mat: NY, col: g(0.98), k: 1.1 }, s); b.bone = BI[n + 'Ha'];
         b.add(BD.soft(0.012, 0.03, 0.078, { r: 0.005, puff: 0.002, lo: lo }), HD, MO.xf(W[0] + s * 0.0225, W[1] - 0.072, W[2], 0, 0, s * -0.12), MO.gear.col(HD, K.hard, 0.85)); raw(HD); } }
     // --- legs: trousers bloused over laced boots, mud and dust climbing them from the ground (in winter the cloth there is wet and
     //     grey instead: the snow caked on it is gear.js's frost)
     Object.assign(cx, { col: TR, loose: C ? 0.8 : 1, plain: C, mud: !C, wet: WK, tuck: !C && K.legging, pad: !C && K.knee });
-    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', x = J[n + 'Th'][0]; BD.trousers(cx, s);
-      BD.boot({ b: b, BI: BI, lo: lo, mat: BT, col: BC, sole: C ? 0.5 : MO.gear.col(HD, 0x17150f), lace: C || K.legging ? null : MO.gear.col(HD, K.boot, 0.45), mud: !C, wet: WK }, s);
+    for (const s of [1, -1]) { const n = s > 0 ? 'l' : 'r', x = J[n + 'Th'][0]; if (!RL) BD.trousers(cx, s);
+      if (!RL) BD.boot({ b: b, BI: BI, lo: lo, mat: BT, col: BC, sole: C ? 0.5 : MO.gear.col(HD, 0x17150f), lace: C || K.legging ? null : MO.gear.col(HD, K.boot, 0.45), mud: !C, wet: WK }, s);
       if (!C && K.legging) {      // winter, ours: canvas leggings from under the knee over the boot top (the snow cakes on them), hooks up the outside
         const cr = BD.creases([{ m: 1, k: 80, p: 1.4, d: 0.004, w: 5 }, { m: -2, k: 40, p: 3, d: 0.003, w: 4 }], 7 + s), m = lo ? 9 : 16, R = [[0.455, 0.08, 0.087, 0.004, 0.55], [0.449, 0.0925, 0.1, 0.004, 0.9], [0.42, 0.092, 0.1, 0.002, 1], [0.385, 0.092, 0.1, 0, 1], [0.35, 0.095, 0.103, -0.003, 1.02], [0.315, 0.0955, 0.1035, -0.004, 1], [0.28, 0.091, 0.099, -0.004, 0.97], [0.245, 0.083, 0.091, -0.004, 1], [0.21, 0.078, 0.087, -0.003, 1], [0.175, 0.0745, 0.085, -0.001, 0.97], [0.148, 0.074, 0.087, 0.003, 0.9], [0.13, 0.072, 0.09, 0.008, 0.85], [0.122, 0.064, 0.08, 0.008, 0.5]];
         const P = (r, q, flat) => { const p = [], sh = []; for (let k = 0; k < q; k++) { const a = -PI / 2 + k / q * 2 * PI, g = flat || r[0] > 0.44 || r[0] < 0.14 ? [0, 1] : cr(a, r[0]); p.push([s * (x * s + Math.sin(a) * (r[1] + g[0])), r[0], r[3] + Math.cos(a) * (r[2] + g[0])]); sh.push(r[4] * g[1] * (1 - 0.22 * sat(-Math.sin(a)))); } return { p: p, sh: sh, b: [BI[n + 'Sh'], BI[n + 'Ft']], w: r[0] > 0.15 ? 1 : 0.85 }; };
@@ -182,7 +184,7 @@
       if (WK && K.side === 'e') for (const [z, y, l, w, h] of [[0.29, 0.018, 0.05, 0.026, 0.044], [0.5, 0.018, 0.07, 0.026, 0.044], [-0.2, -0.024, 0.08, 0.025, 0.053]])      // winter: white tape wound round the fore-end and the butt
         b.add(new THREE.CylinderGeometry(1, 1, l, 8, 1, true), NY, MO.xf(g[0], g[1] + y, g[2] + z, PI / 2, 0, 0, w, 1, h), MO.gear.col(NY, 0xa9aaa3));
     }
-    if (!C) MO.gear.dress({ b: b, J: J, lo: lo, on: on, kind: kind, BI: BI }, K);
+    if (!C) MO.gear.dress({ b: b, J: J, lo: lo, on: on, kind: kind, BI: BI, real: RL, face: !!face }, K);
     // --- build. The rigid parts are widened about the line of their own bone: the trunk about the spine (deeper front to back,
     //     a little narrower at the ribs so the arms stand off it), the hands about the arm, the neck thicker. Done here, on the
     //     finished parts, so pockets, straps and kit stay on the surface they were placed on. Skins are already full size, and so is
@@ -195,13 +197,17 @@
         const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l;
         if (trunk) { const k = 1 - 0.3 * sat((Math.abs(q.P[i]) - 0.12) / 0.06) * sat((1.47 - q.P[i + 1]) / 0.07) * sat((q.P[i + 1] - 1.0) / 0.1); q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; } }      // the flanks, under the arms, sit in shade
       if (q.S) for (let i = 0; i < q.S.length; i += 3) { let fx = KX[nm] || 1, fz = KZ[nm] || fx; if (nm === 'head') { if (q.S[i + 1] > 1.615) continue; fx = fz = 1.17; } q.S[i] = ax + (q.S[i] - ax) * fx; q.S[i + 2] *= fz; } }
-    if (C) for (const q of b.b[U]) for (let i = 0; i < q.C.length; i += 3) { q.C[i] *= 0.6; q.C[i + 1] *= 0.5; q.C[i + 2] *= 0.42; }
+    if (C) for (const q of b.b[U] || []) for (let i = 0; i < q.C.length; i += 3) { q.C[i] *= 0.6; q.C[i + 1] *= 0.5; q.C[i + 2] *= 0.42; }
     if (WK) for (const q of b.b[U]) for (let i = 0; i < q.C.length; i += 3) { const x = q.P[i], y = q.P[i + 1], z = q.P[i + 2];      // winter: the cloth stained in big blotches over its own pattern, and
       const k = (K.tone || 1) * (1 - 0.26 * MO.smooth(0.5, 0.74, MO.vnoise(x * 5.3 + z * 3.1 + 2.2, y * 4.7 - z * 2.9 + 7.7)));      // worn darker if the loadout says (the greatcoat is grey: gear.js)
       q.C[i] *= k; q.C[i + 1] *= k; q.C[i + 2] *= k; }      // tint: the khaki wool darkened to a brown overcoat
     // a part marked bl: [bone, y0, y1] is shared with that bone below y1 (all of it below y0): a vest bends with the body
     for (const mat in b.b) for (const q of b.b[mat]) if (q.bl) { const c = q.P.length / 3, W = new Float32Array(c); for (let i = 0; i < c; i++) W[i] = MO.smooth(q.bl[1], q.bl[2], q.P[i * 3 + 1]); q.W = W; q.bone2 = BI[q.bl[0]]; }
-    const geos = {};
+    // a point with no normal (the tip of a cord) takes its triangle's: with none it was drawn as a black speck in a white glow
+    for (const mat in b.b) for (const q of b.b[mat]) for (let i = 0; i < q.N.length; i += 3) if (Math.abs(q.N[i]) + Math.abs(q.N[i + 1]) + Math.abs(q.N[i + 2]) < 0.5) { const t = i - i % 9, P = q.P, u = [0, 1, 2].map((h) => P[t + 3 + h] - P[t + h]), v = [0, 1, 2].map((h) => P[t + 6 + h] - P[t + h]), x = u[1] * v[2] - u[2] * v[1], y = u[2] * v[0] - u[0] * v[2], z = u[0] * v[1] - u[1] * v[0], l = Math.hypot(x, y, z); q.N[i] = l ? x / l : 0; q.N[i + 1] = l ? y / l : 1; q.N[i + 2] = l ? z / l : 0; }
+    const geos = {}, col0 = MO.gear.col, real = C ? coat && coat.lod : RL ? MO.real.body(EN, { cut: WK, tone: 0.92 * (WK ? K.tone || 1 : 1), wet: WK, boot: col0(null, K.boot, 1.5), glove: col0(null, K.side === 'f' ? 0x4f4636 : 0x222321, 1.3), frost: WK ? (q) => MO.gear.frost(q, K.frost) : null }) : null;      // (the photo-real body in its three sizes: real.js)
+    if (real) { const g = geos[C ? coat.mat : 'real_' + U] = real[lo ? 1 : 0]; g.userData.thin = real[2]; }
+    if (face) { const g = geos[face.mat] = face.lod[lo ? 1 : 0]; g.userData.thin = face.lod[2]; }
     /* The figure's shadow is cast by one stand-in, not by its meshes: the bigger parts merged (positions and bone weights only),
        drawn once in the shadow pass (layer 2, which only the sun's shadow camera sees) and hidden beyond the tier's figShadow
        distance. Small things (straps, buttons, pouches, what is under 12 cm, what gear.js marks ns) are left out of it, and a
@@ -210,7 +216,9 @@
       for (const mat in b.b) for (const q of b.b[mat]) { if (q.ns || q.P.length <= 108) continue; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
         for (let i = 0; i < q.P.length; i += 3) { const x = q.P[i], y = q.P[i + 1], z = q.P[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
         if (Math.max(x1 - x0, y1 - y0, z1 - z0) < 0.12) continue; const S = q.SH ? q.SH.P : q.S && !q.W ? q.S : q.P; big.push([q, S]); n += S.length / 3; }
+      const RG = [real && real[2], face && face.lod[2]].filter(Boolean); for (const g of RG) n += g.index.count;      // (a little inside the body it is the shadow of, or it shades it)
       const P = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); let o = 0;
+      for (const g of RG) { const A = g.attributes; for (let i = 0; i < g.index.count; i++, o++) { const j = g.index.getX(i); for (let h = 0; h < 3; h++) P[o * 3 + h] = A.position.array[j * 3 + h] - A.normal.array[j * 3 + h] * 0.016; for (let h = 0; h < 4; h++) { si[o * 4 + h] = A.skinIndex.array[j * 4 + h]; sw[o * 4 + h] = A.skinWeight.array[j * 4 + h]; } } }
       for (const [q0, S] of big) { const c = S.length / 3, q = q0.SH || q0; P.set(S, o * 3); for (let i = 0; i < c; i++) { const w = q.W && S === q.P ? q.W[i] : 1; si[(o + i) * 4] = q.VB ? q.VB[i] : q.bone; sw[(o + i) * 4] = w; if (w < 1) { si[(o + i) * 4 + 1] = q.VB ? q.V2[i] : q.bone2; sw[(o + i) * 4 + 1] = 1 - w; } } o += c; }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); shadowGeo[key] = BD.weld(g); }
@@ -224,7 +232,7 @@
   }
   /* the figure once more for a man further off than figThin metres (MO.body.thin), made with the rig, before play */
   const thins = {}, CELL = 0.035;
-  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
+  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = rigs[key][mat].userData.thin || MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
   const dressed = {};
   function makeBody(kind) {
     const group = new THREE.Group(), bones = {}, list = [];
@@ -232,7 +240,7 @@
     NAMES.forEach((n) => { const p = PARENT[n], j = J[n]; if (p) { bones[p].add(bones[n]); bones[n].position.set(j[0] - J[p][0], j[1] - J[p][1], j[2] - J[p][2]); } else { group.add(bones[n]); bones[n].position.set(j[0], j[1], j[2]); } });
     group.updateMatrixWorld(true); const sk = new THREE.Skeleton(list), kits = MO.gear.KITS[kind], ki = kits ? MO.gear.pick(kind) : 0;
     const lo = MO.R.Q.name === 'low', add = (key, hide, far, spare) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
-      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; if (spare) m.userData.spare = true; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
+      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); if (m.material.userData.live) m.onBeforeRender = m.material.userData.live; m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; if (spare) m.userData.spare = true; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
       const sh = new THREE.SkinnedMesh(shadowGeo[key], shadowMat); sh.castShadow = true; sh.layers.set(2); sh.bind(sk, new THREE.Matrix4()); if (hide) sh.visible = false; group.add(sh); return sh; };
     const sh = add(rig(kind, ki), false, lo ? null : rig(kind, ki, true));
     // The first figure of a kind (the one the loading screen draws while the shaders are built: see main.js) also carries every
@@ -288,6 +296,7 @@
   const newFoot = () => ({ down: true, x: 0, z: 0, yaw: 0, p: 0, q: 0, x0: 0, y0: 0, z0: 0, yaw0: 0, p0: 0, ax: 0, ay: 0.085, az: 0, dur: 0.24, h: 0.07 });
   const newGait = () => ({ px: NaN, pz: 0, vx: 0, vz: 0, ox: 0, oz: 0, sx: 0, sz: 0, dx: 0, dz: 1, u: Math.random(), on: false, mv: 0, hip: 0, back: false, c: 0, a: 0, cT: 0, aT: 0, lag: 0, f: [newFoot(), newFoot()] });      // f: left, right
 
+  const smart = () => !!MO.flank && !MO.mp;      // the campaign's men act on what they know and look after themselves (flank.js is only loaded there; Warzone's practice men stay as they were)
   const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
   /* the hit reactions' springs (Soldier.rx): stiffness and damping of each (trunk pitch, roll, turn; head pitch, roll, turn; hips
      pitch, roll; weapon pitch, turn; hips dropped). About a third of a second to settle, with a little overshoot. */
@@ -335,14 +344,34 @@
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
       const tall = 0.965 + Math.random() * 0.07, wide = tall * (0.97 + Math.random() * 0.075); this.group.scale.set(wide, tall, wide);      // no two quite the same height and girth
     }
-    /* low cover near him: hidden from the player kneeling, a clear view standing; the nearest of a dozen tries, or null */
-    findCover(px, pz, ey) {
-      let best = null, bc = 1e9;
-      for (let k = 0; k < 12; k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 6.5, x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
-        if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > 34) continue;
-        if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
-        const c = r + Math.abs(dd - 16) * 0.3; if (c < bc) { bc = c; best = { x: x, z: z }; } }
+    /* low cover near him: hidden from the player kneeling, a clear view standing; the best of a dozen tries, or null: the near
+       one at a fair range that (campaign) no mate has. Without a line to you he goes by where he last saw or heard you,
+       whatever he was given. back: a way out for a badly hurt man: further from you than he is, hidden, seeing or not. */
+    findCover(px, pz, ey, back) {
+      const camp = smart();
+      if (camp && !this.los) { px = this.seen.x; pz = this.seen.z; ey = MO.phys.floor(px, this.y, pz, 0.2) + 1.45; }
+      const now = Math.hypot(this.x - px, this.z - pz); let best = null, bc = 1e9;
+      for (let k = 0; k < (back ? 120 : 12); k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * (back ? 8.5 : 6.5), x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+        if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > (back ? 45 : 34)) continue;
+        if (back && dd < now + 1.5) continue;
+        let c = r + (back ? 0 : Math.abs(dd - 16) * 0.3);
+        if (camp) for (const o of EN.list) if (o !== this && o.alive && Math.hypot(x - (o.cover ? o.cover.x : o.x), z - (o.cover ? o.cover.z : o.z)) < 1.6) c += 5;
+        if (c >= bc) continue;      // (the lines of sight cost the most, so only a spot that would win is tried)
+        if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !back && !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
+        if (back) { const ux = -(z - pz) / dd * 0.4, uz = (x - px) / dd * 0.4; if (MO.phys.los(x + ux, this.y + 0.62, z + uz, px, ey, pz) || MO.phys.los(x - ux, this.y + 0.62, z - uz, px, ey, pz)) continue; }      // (well behind it, not at its edge: he stops a little short or wide)
+        if (back) { const way = MO.phys.path(this.x, this.z, x, z); if (!way) continue; let len = 0, ax = this.x, az = this.z; for (const w of way) { len += Math.hypot(w.x - ax, w.z - az); ax = w.x; az = w.z; } if (len > r * 1.5 + 3) continue; }      // (not a spot that looks near but is a long way round)
+        bc = c; best = { x: x, z: z }; }
       return best;
+    }
+    /* campaign: where a hit (or a mate's fall) tells him you are. His own eyes first; else what he heard (your gun, a few
+       metres out, as for any shot: below) or felt: the way the round came. Never your true place through a wall. */
+    heard(dx, dz, w) {
+      const P = MO.player;
+      if (!smart() || this.los || w.kind === 'melee') return { x: P.pos.x, z: P.pos.z };
+      if (w.gun && w.kind !== 'blast') return { x: P.pos.x + (Math.random() - 0.5) * 6, z: P.pos.z + (Math.random() - 0.5) * 6 };
+      if (MO.time - this.seen.t < 6) return { x: this.seen.x, z: this.seen.z };
+      if (w.kind === 'blast') return { x: w.x === undefined ? this.x - dx : w.x, z: w.z === undefined ? this.z - dz : w.z };
+      const l = Math.hypot(dx, dz) || 1; return { x: this.x - dx / l * 14, z: this.z - dz / l * 14 };
     }
     goTo(x, z) {
       if (MO.time < this.noPathT || this.perch !== undefined || this.downT >= 0) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch, or on the ground with his legs shot, never walks)
@@ -360,10 +389,10 @@
       if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; if (this.tok) { this.tok = false; EN.tokens--; }
         this.kill = { x: w.x === undefined ? this.x : w.x, y: w.y === undefined ? this.y + 1.2 : w.y, z: w.z === undefined ? this.z : w.z, dx: dx, dy: w.dy || 0, dz: dz, f: w.f || T.fall.push, kind: w.kind || 'shot', head: head, vx: this.vx, vz: this.vz, zone: zone, gun: w.gun || '', burst: this.hitN };
         EN.kills++; if (MO.jobs) MO.jobs.fell(this); MO.audio && MO.audio.play('enemy_down', { x: this.x, y: 1, z: this.z, vol: 0.9 }); MO.emit('kill', this, head);
-        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
+        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) { const at = this.heard(dx, dz, w); EN.shout(this.x, this.z, 22, at.x, at.z); } return true; }
       this.react(zone, dx, dz, dmg, w);
       if (zone === 'legL' || zone === 'legR') this.legHit(zone === 'legL' ? 0 : 1, dmg);
-      this.alert(P.pos.x, P.pos.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, P.pos.x, P.pos.z); return false;
+      const at = this.heard(dx, dz, w); this.alert(at.x, at.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, at.x, at.z); return false;
     }
     /* a hit that does not kill moves him: the way it was going and by where it struck (kicks to the springs in rx, which pose()
        adds to whatever he is doing), a step the way it pushed him (sv), and his aim knocked off for a moment (wildT) */
@@ -395,7 +424,7 @@
     /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
        (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you). True: he let it go */
     lob(tx, tz) {
-      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && (smart() || Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5))) return false;      // (campaign: he throws at where he saw you, and you may well have left)
       const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
       tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z);
       const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (MO.phys.floor(tx, P.pos.y, tz, 0.2) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
@@ -440,6 +469,8 @@
           if (MO.time > this.mkT) { this.mkT = MO.time + T.mate.again[0] + Math.random() * T.mate.again[1]; this.mkPick = Math.random() < T.mate.share; } }
       }
       this.noLosT = this.los ? 0 : this.noLosT + dt;
+      // --- where he takes you to be: in the campaign, without a line to you, the last place he saw or heard you
+      const know = this.los || !smart(), kx = know ? px : this.seen.x, kz = know ? pz : this.seen.z, toYou = know ? Math.atan2(dx, dz) : Math.atan2(kx - this.x, kz - this.z);
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
       const Fo = this.focus, hunt = this.hunting = !!(Fo && Fo.live) && this.state !== 'combat', fd = hunt ? Math.hypot(Fo.x - this.x, Fo.z - this.z) : 0;
@@ -451,7 +482,7 @@
         this.path = null; this.wantCrouch = true; face = this.post.face;
         if (this.state === 'combat') {
           if (this.los) { wantAim = true; face = Math.atan2(dx, dz); }
-          else if (d < 6.5 || MO.time - this.hitT < 0.3) { this.hold = this.mg = false; this.b.gun.scale.setScalar(1); }       // you are on top of him, or hitting him, from outside his arc: he leaves the gun
+          else if (d < 6.5 && (know || P.noise > 0.3 || Math.hypot(kx - this.x, kz - this.z) < 6.5) || MO.time - this.hitT < 0.3) { this.hold = this.mg = false; this.b.gun.scale.setScalar(1); }       // you are on top of him, or hitting him, from outside his arc: he leaves the gun
           else if (MO.time - this.seen.t > 20) { this.state = 'idle'; this.aware = 0; } }
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
@@ -463,9 +494,14 @@
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
         if (this.nade > 0 && MO.time > EN.nadeAt && this.noLosT > 2.2 && MO.time - this.seen.t < 6 && !(cv && cv.up) && MO.mission.state === 'play' && P.alive) {
           this.lob(this.seen.x, this.seen.z); }
-        if (cv && (MO.time > cv.until || d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6)) this.cover = null;       // time is up, you are close, or you have moved round him
-        if (this.cover) { const c = this.cover; face = Math.atan2(dx, dz);
-          if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
+        if (cv && (MO.time > cv.until || know && (d < 5.5 || Math.hypot(cv.px - px, cv.pz - pz) > 6))) this.cover = null;       // time is up, you are close, or you have moved round him (as far as he can tell)
+        /* a badly hurt rifleman falls back, once, to something solid further from you (campaign; not an officer, a man on
+           his charge or anyone the mission has sent) */
+        if (smart() && !this.fell && this.kind === 'r' && this.hp < T.hp.r * T.back.hp && this.job !== 'officer' && !(this.rushT > MO.time) && Math.hypot(kx - this.x, kz - this.z) >= 5.5 && !this.runTo && !this.climb && !(this.onto > MO.time) && this.perch === undefined && this.downT < 0 && MO.time > (this.backT || 0) && MO.time - this.seen.t < 8) {
+          this.backT = MO.time + 0.7; const c = this.findCover(px, pz, P.pos.y + P.eye - 0.15, true);
+          if (c) { this.fell = true; if (this.role) MO.flank.drop(this, true); this.cover = { x: c.x, z: c.z, px: kx, pz: kz, until: MO.time + T.back.stay, t: 2, up: false, back: true }; this.path = null; this.noPathT = 0; this.goTo(c.x, c.z); } }
+        if (this.cover) { const c = this.cover; face = toYou;
+          if (Math.hypot(c.x - this.x, c.z - this.z) > (c.back ? 0.47 : 0.7)) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los && !c.back; if (c.back) this.mk = null; }
           else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
             this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
         else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt; if (this.role) MO.flank.drop(this, true);
@@ -484,7 +520,7 @@
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
       if (this.downT >= 0) { this.downT += dt; this.path = null; this.cover = null; run = false; this.wantCrouch = this.wantDuck = false;
-        if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
+        if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : toYou; wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
       // --- his job, if it has something for him to do (jobs.js)
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
       // --- your rounds close by, or a grenade at his feet (nerve.js)

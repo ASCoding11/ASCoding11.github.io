@@ -10,8 +10,8 @@ itself once `IV_PREVIEW` is false; the card, phone row, typed addresses and What
 opens, the way pull request #454 did it. Back Room folder; the folder keeps the working title `ironveil`, and the
 display name is `MO.GAME_NAME` in `js/core.js`), a single-player first-person Second World War shooter.
 
-**Rebuilt from scratch** so that everything is made in code when the page opens: there are no model, texture or
-sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
+**Rebuilt from scratch** so that everything but the soldiers' bodies and faces (see The photo-real soldiers) is made
+in code when the page opens: there are no other model, texture or sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
 with its own `es.js`; Web Audio; no Firebase, nothing online. The approach (part-list geometry merged per material,
 textures baked on the graphics card, an HDR render with bloom and tone mapping, a wet ground with a mirrored
 reflection, a separate camera for the gun, effects on fixed budgets, synthesised sound) follows the techniques
@@ -160,6 +160,26 @@ magazine or the bolt on it), at rest in Warzone and for everyone who is not relo
 fight stays as hard, he waits less between shots while he has rounds (`pace`): without that a man who only sprints got to Rail Yard's truck in 14 tries of 20
 on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
 
+**Smarter soldiers (26 December 2026; test: `tests/squad.js`).** Campaign only: `squad.js` is not run in Warzone, and
+everything new in `enemy.js` is behind `smart()` (`js/flank.js` is loaded and it is not Warzone), so Warzone's
+practice men behave as before. Looks, sounds, damage, aim, rate of fire, health, numbers and saves are unchanged.
+The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
+- **A live enemy grenade** lying within `scare` 6.5 m that he saw or heard land: after 0.25 to 0.6 s he runs from it
+  and stays down till it has gone off (as `nerve.js` does for the enemy).
+- **Under half health (`hurt`), or just hit:** he goes to a spot near his place that hides him, kneeling, from the men
+  he has seen (where he saw them), and kneels there. He comes back when better, or when you have moved `reach` 6 m.
+  Never if he is more than `far` 12 m from you, running in, or holding a post. A hidden man does not shoot.
+- **Whom he shoots:** not simply the nearest (`rank`): a man about to throw first, then a machine gunner, then one
+  aiming at you or near you, and one your other man has not taken. He stays with a target for about a second
+  (`keep`, `stick`, `jump`), so he does not flick. Only men he can see.
+The enemy (`enemy.js`):
+- **A rifleman under half health falls back once** (`MO.TUNE.enemy.back`) to a spot further from you with something
+  solid in the way. Not an officer, a man in the middle of a charge, one sent after you by the mission, or with you
+  within 5.5 m.
+- **Cover is chosen, not first found:** near, at a fair range, and not where a mate is.
+- **Without sight of you** he picks cover, faces and moves by where he last saw or heard you, and a hit or a mate's
+  death tells him only what he could have heard or felt (`heard`), never your true place through a wall.
+  Two older things still do give your true place: a man sent forward by an officer's whistle, and any grenade going off.
 **No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
 walked to by filling the map, 9000 cells at a time and again through a list of crossings each mission named: 5 to 28 ms. A squad man without a route asked again in every picture, so with
 you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
@@ -405,9 +425,10 @@ wagons in rakes, a steam engine and tender, the engine shed, a water tower, a si
 piles, coal heaps and the satchel charge), and it added two textures to `tex.js`: `boards`, painted planks that take
 a tint (the wagons, `wagon_red`), and `soot`, grimy black paint with no rust chips (the engines and tank wagons,
 `loco_black` and `tank_grey`). A material's colour (`c`) only shows
-where its texture sets `s.tint`, which starts at 0: the `planks` texture sets none, so `planks_dark`'s colour has
-never done anything, and the coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
-stone. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
+where its texture sets `s.tint`, which starts at 0. The `planks` texture set none until 26 December 2026, so
+`planks_dark` (doors, frames, beams, wheels, stair rails) was the same grey as plain planks; now it is about two
+thirds as bright and browner, and plain planks are unchanged. The coal, which borrowed the `stone` texture with a near-black colour, was heaps of pale
+stone for the same reason. Since 26 December 2026 coal has a texture of its own (`coal`: lumps with small broken faces, some that glint),
 with the black in it.
 Two more presets: `charred` (`soot`, nearly black and barely wet) takes the place of the scorched tank wagons' paint
 once they blow, and `concrete_in` is concrete the rain doesn't wet, for the floor under the shed's roof. `PR.truck`
@@ -560,7 +581,8 @@ is left there. You come in with Hale and Marsh, the Thompson in your hands and t
 to hold it until a relief column comes up the north road. It is the first mission where you defend instead of
 raiding, and the first with armour. The village: two roads 7 m wide cross at a square (a well, a tree, a signpost),
 and terraces of houses (the town's `row()`, as in The Clocktower) front them 6 m out from each road's centre line,
-with gaps between the rows for lanes; in the village the setts run from house front to house front, and out of it
+with gaps between the rows for lanes; in the village the setts (`cobble` in `js/tex.js`: squared stones laid in 22 rows to 3 m, each row with its own height and
+  stone widths, earth packed into some joints; until December 2026 cracked-glass shapes that read as crazy paving) run from house front to house front, and out of it
 the roads are earth and gravel. A barricade of sandbags with a cart behind it closes the south road at z 11.5, with
 five steel hedgehogs 14 m further out; the bakery (a two-room `PR.farmhouse` with its door on the barricade side)
 stands just behind it on the east side of the street. Gardens (low walls, two sheds, apple trees) lie behind the
@@ -586,7 +608,9 @@ the farm's west and east gates). Once you are in the yard (a checkpoint) the far
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
 lane mouth (a checkpoint), firing down the lane into the yard. It is 35 s on the road (43 before `road: 5.4` on its target, the speed of its first stretch, 25 December 2026), so two riflemen come ahead
 of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
-stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
+stopped); until 25 December 2026 there was nothing to do but wait. Those two were beaten in about ten seconds, which
+left 24 s with nobody there, so since 26 December 2026 two more set off as soon as they are, between 11 and 24 s in,
+and you are told; a player still busy with the first two never gets the others on top (test: `tests/lull.js`). You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
@@ -756,6 +780,24 @@ so the enemy looked like ghosts) with charcoal and grey kit, and no markings but
 trucks and flak guns are a dark field grey too, `paint_field` 0x4a4d42 in `tex.js`: they were `paint_grey` until
 December 2026, which the moon turned a pale toy blue, and `paint_grey` is still his kit, the mast, the lockers, the
 bollards and the searchlight.
+
+**The photo-real soldiers (26 December 2026, Arjun: the shared people in every realistic 3D game).** `js/real.js`
+(`MO.real`), for the campaign and Warzone. The uniform, boots and hands are one avatar body of the shared people kit
+(`soldier`, `_docs/site/peoplekit.md`), and so are the faces that show: the squad's (`stubble`, `crop`, `fair`), the
+enemy sergeant's above his scarf (`goatee`) and Marcel's (`h_dark`, with the `duster` body as his coat; those two files
+are only fetched for a mission whose `figures` has `c`). Everything worn over them (helmet, mask, vest, pads, pouches, the
+winter smocks, mittens and leggings) and every weapon are still the ones made in code, and so are the skeleton, the
+poses, the ragdoll, the wounds and the hit zones: nothing about how the game plays knows which body is drawn. `cut()` stands the avatar in the
+game's rest pose with its fists closed, moves every joint to where `enemy.js` has it (`EN.J`) and brings its width at each
+height and side to `body.js`'s figure, which is what the kit is cut to, so **`body.js` stays: it is the measure for the
+fit and the fallback**. The cloth is the kit's own camouflage laid on by where a point is at rest, shaded by the avatar's creases
+(`real_kit_camo_e/f`, `real_kit_snow_e`, `real_kit_olive_w`); boots, gloves and mud are vertex colours. A figure is as many draw calls as
+before, give or take one for a face. The far copy uses the avatar's middle size and the shadow its smallest, drawn in by 1.6 cm so
+the kit keeps its own shadow. The files come before the figures are built (`main.js` waits up to 25 s); if they don't,
+`MO.real.on` stays false and everybody is made in code as before. `?coded` shows that. Small pictures on Low.
+A face that shows is alive (`RP.face` in the kit: blinks, moving eyes, skin and eyes drawn as in the other games), brought to
+this skull's size in `R.face`; two men with the same head share one material, so they blink together. The glow every figure
+gives off at night (`uFig`, `tex.js`) is mostly taken off a face again (`fend`), or pale skin shone orange beside dark cloth.
 
 **Files** (plain scripts on one `window.MO` namespace, loaded in this order by `index.html`): `js/title.js` (the
 loading screen and the title menu, first of all: see Hurt, the HUD and the menus), `js/core.js` (maths, seeded
@@ -1056,7 +1098,7 @@ round through the men it strikes: a rifle round goes on into a man behind with a
 (`MO.TUNE.wounds.pierce`), a Thompson round only through an arm or a leg; a headshot still always kills. With Blood
 effects off: dust off the cloth, grey holes, no stains, drops or pools. It also stops `fx.js` drawing its old round
 red puff for a `'flesh'` impact), `body.js` (the soldier under the kit, December 2026: shirt, sleeves, trousers,
-boots, gloved and bare hands with fingers and a modelled head, each lofted from rings of points with creases in the
+boots, gloved and bare hands with fingers and a modelled head, since 26 December 2026 only the fallback and the measure `real.js` cuts the photo-real body to; each lofted from rings of points with creases in the
 cloth itself, strongest at the elbow, the knee and over the boot; its header says how, and `weld()` in it shares the
 corners of a finished figure), `arms.js` (the weapons soldiers carry, as everyone else sees them: a bolt-action
 rifle for the enemy, a self-loading one for ours and a submachine gun, each stock one lofted piece; grips, muzzle
@@ -1169,8 +1211,8 @@ from him: `M.say` leaves them out). A man who went down is back at the next rest
 next mission, because each mission adds its squad again: the story's named men (Hale, Marsh, Dunning, Abbott, Reyes)
 are hurt in a mission and never written out of the campaign, so the films and the later missions still have them.
 Soldiers who have not noticed you take no notice of the squad, so they still never give you away; they hold their
-fire until the shooting has started, then each fires an aimed shot every second or two at the nearest enemy he can
-see; a name shows over each when he is near. They are the soldiers' rig in its friendly look, kind `f` (`gear.js`):
+fire until the shooting has started, then each fires an aimed shot every second or two at the most dangerous enemy
+he can see (see Smarter soldiers); a name shows over each when he is near. They are the soldiers' rig in its friendly look, kind `f` (`gear.js`):
 a tan camouflage kept muted and green (a warmer tan turns mustard in the dawn sun and glows under the moon), tan and
 olive kit, a round full-cut helmet or a boonie, a scarf over the face with glasses or goggles, and a big pack or a
 radio set, so they read apart from the enemy by outline as well as colour. A mission adds them with
@@ -1419,6 +1461,8 @@ different for each round. Times, rounds, sounds and stopping with a shot are wha
 **The words on the picture read on anything (25 December 2026).** Every word of the HUD has a dark rim (`--shadow`,
 `index.html`), the quieter ones are a solid grey (`--dim` on `#hud`), and the bars, pips and diamonds have a thin dark
 edge. Before, white over lit snow or a dusk sky was as good as gone, because a see-through white shows its own shadow.
+On a computer the goal, the ammunition and the radio line also stand on a soft dark patch (26 December 2026), because the rim alone was not enough: on
+the brightest snow the speaker's name had a contrast of 1.1 to 1 and the spare rounds 1.0, now 4.2 and 3.6. Its shadow spreads as far as it blurs, or the edge of the box shows. No goal, no patch; Warzone has it too.
 Check a change here on a nearly white picture. On a computer, a goal's marker that would lie on a radio line stands just
 over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has the same rim, but its letters don't make way for radio lines.
 
@@ -1819,6 +1863,12 @@ button turns aiming on and the next press turns it off, for both sets of keys. P
 forward also ends the aim, except through a sniper scope, where that key steadies your breath. A pause, a death or
 leaving the page ends it too (`I.drop`, `mode`). The touch Aim button always worked this way and controllers always hold
 the trigger, so neither reads the setting. Warzone shares it. Old saves have no `aimTap` and get the default.
+
+**Aiming speed (26 December 2026; test: `tests/aimspeed.js`).** A second slider under Look speed (`aimSens`, 0.4 to 1.6, 1 as it
+comes, `s-asens`). Look speed moves everything; this one is on top of it and only as far as the gun is up (`P.aimK` in
+`player.js`), a scope included, so the hip never feels it. At 1 aiming turns exactly as it did before there was such a setting:
+less than at the hip by the narrower view (`adsK`), and through a scope by its power. A thumb and a stick go through the same
+line, so they follow it too. Warzone shares it. Old saves have no `aimSens` and get 1; `core.js` puts a wrong value right.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

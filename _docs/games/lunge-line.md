@@ -115,9 +115,8 @@ it sees the opponent's sword height `react` ticks late, and the four levels diff
 **Easy** (the default for new players) is a clumsy beginner: 34-tick reactions, long pauses (`idle`), a visible stop
 before each strike (`tele`), often the wrong height (`match`, `wrongH`), sometimes walks onto a held blade
 (`blunder`), slow to chase a runner (`chase`), slow to turn (`face`), and never parries, disarms, throws or dodges a
-throw; **Normal** is about the old Easy, with a short `tele` and the odd pause; **Hard** and **Expert** are the old
-Normal and Hard. The level is saved as `lungeline:bot`; an older `lungeline:diff` maps easy to Normal, normal to
-Normal and hard to Expert, and a saved tournament list without `lungeline:tourv` is mapped the same way. Tuned
+throw; **Normal** has a short `tele` and the odd pause; **Expert** is the old Hard. Normal and Hard make plans (below). The level is saved as `lungeline:bot`; an older `lungeline:diff` maps easy to Normal, normal to
+Normal and hard to Expert, and a saved tournament list without `lungeline:tourv` is mapped the same way. First tuned
 against a scripted novice human (walks at the bot, sees it 15 ticks late, picks its height at random half the time,
 attacks every 40 to 90 ticks in reach, never rolls, kicks or dive-kicks; the bot's pathing, without those moves,
 gets it round the arena): over 200 matches on 3 long stages the novice beat Easy 198 times (99 %, median match 145
@@ -134,6 +133,26 @@ Bots break a long standoff with matched blades by switching height every couple 
 for 6 s, keep running as the runner when the other is right behind them, attack a turned back, and settle a tie over
 a dropped sword by punching or shuffling closer. Before a change to the bots, play old against new headlessly over a
 couple of hundred matches; single results swing a lot.
+
+**Bots that plan** (December 2026, offline only; online duels have no bot): **Normal** (`plans: 1`) and **Hard**
+(`plans: 2`) know the other fencer only as they were `react` ticks ago, carried forward from that late speed. They hit
+back at a missed strike (`punish`), guard against one (`parryO`), choose after a kill between running and fighting
+(`seize`), set up strikes (`setup`), and when unarmed and cornered for 3 s rush in and punch. Only Hard feints and
+learns what you do most (`habit`). **Easy** and **Expert** have `plans: 0` and must play tick for tick as before:
+they read the other's height late but where they are live. The choices are the pure functions in `BOTC`, and
+`tests/bots-check.js` (`node`, 44 checks) guards all of this. Easy must never get harder.
+Old against new, scripted players, 200 to 400 matches a row (wins of the player, median match):
+
+| | before | after |
+|---|---|---|
+| novice v Normal | 38 %, 335 s | 37.5 %, 229 s |
+| ordinary v Normal | 86 %, 207 s | 86.5 %, 149 s |
+| novice v Hard | 2 %, 96 s | 6 %, 83 s |
+| ordinary v Hard | 14 %, 135 s | 25 %, 108 s |
+
+Normal's shorter matches are under the limit set beforehand (75 % of the old length); Arjun was shown this and
+said to go on. Each level still beats the one below: Normal beats Easy 97 %, Hard beats Normal 92 %, Expert beats Hard 95.5 %.
+Upgrading Expert was tried and dropped: no setting both beat the old Expert and stayed fair to ordinary players.
 
 **Drawing:** the canvas is 180 game pixels high and up to 320 wide (the camera's whole 640-px window; narrower on
 upright phones, which show the part of the window nearest the focus that keeps your own fencer at least 100 px from

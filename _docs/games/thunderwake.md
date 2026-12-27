@@ -25,6 +25,11 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
   makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
   copy is its own, so a fix in one doesn't reach the other.
+- **The two houses on the yard are shut** (December 2026; `K.yardNav` in `js/scene.js`, `tests/shut.js`). Foes walk by 1 m squares
+  (`W.buildNav`) and a doorway is narrower than that, so whoever stood inside, or tight against the outside of a wall, could never be
+  reached: the long night has no clock, so it could be stood out for ever. Now each doorway has a door (ours, from the `plank` prop, with a
+  box for bodies and throws), no square under a house counts as open, and the long night only puts foes on open squares. If the houses move
+  in `tools/world/yard.py`, move them in `HOUSES` too. Not looked at: whether the houses in chapters 1, 2 and 5 can be stood in the same way.
 - **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
   best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
 - **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it). One press of jump (Space)

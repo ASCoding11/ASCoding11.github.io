@@ -112,6 +112,8 @@
   // edge a triangle must be to hide what is under it
   const CUT = [{ most: 1, thin: 2, eps: 0.009, tint: 0.3, wall: 9, lid: 0 }, { most: 1, thin: 3, eps: 0.004, tint: 0.25, wall: 0.0095, lid: 0.004 }, { most: 2, thin: 3, eps: 0.0024, tint: 0.12, wall: 0, lid: 0.006 }];
   const lite = () => HK.Game.coverQ === 'low';
+  // (a photo-real body's triangles are smaller and less even than the built one's, so its gear needn't be cut as finely)
+  const cutFor = lv => HK.Real.on ? Object.assign({}, CUT[lv], { eps: CUT[lv].eps * 3, tint: CUT[lv].tint * 2 }) : CUT[lv];
   const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
   // One shell: o.on the garments, o.f(v) how far inside the piece a corner is, in metres (cut along 0), o.h how far it
   // is lifted (a number, or of the corner), o.c its colour (a hex, or a THREE.Color of the corner), o.k its kind, o.d
@@ -120,7 +122,7 @@
   // long: hair down the back, under which every piece lies flatter, or the thick ones come through it
   const flat = v => 1 - 0.6 * (v.z < 0 ? smooth(0.15, 0.115, Math.abs(v.x)) * smooth(1.2, 1.25, v.y) : 0);
   function shell(out, src, lv, o, long) {
-    const Q = CUT[lv];
+    const Q = cutFor(lv);
     const h0 = typeof o.h === 'function' ? o.h : () => o.h, H = long ? v => h0(v) * flat(v) : h0;
     const seen = new Map(), kind = o.k || 'cloth';
     const col = typeof o.c === 'function' ? o.c : () => hx(o.c), T = o.t || (() => 1);
@@ -195,6 +197,7 @@
     ext('wear', 4, each(4, (i, k) => { const y = gear.p[i * 3 + 1]; return [k[1], k[2] * clamp(1.25 - y / 0.55, 0, 1.25), 0, 0.5 * k[2] * smooth(1.5, 1.42, y)]; }));
     ext('cloth', 4, each(4, (i, k) => [+(k[3] === 1), +(k[3] === 2), +(k[3] === 3), gear.g[i]]));
     ext('wnd', 1, each(1, (i, k) => [k[4]]));
+    if (geo.attributes.aR) { ext('uv2r', 2, () => {}); ext('aR', 2, () => {}); }
     const I0 = geo.index.array, I = new Uint32Array(I0.length + gear.idx.length);
     I.set(I0); for (let i = 0; i < gear.idx.length; i++) I[I0.length + i] = gear.idx[i] + n0;
     geo.setIndex(new THREE.BufferAttribute(I, 1));
@@ -241,7 +244,7 @@
   // (under a scarf there is none, and long hair lies over it behind)
   function furRing(gear, L, c, r) {
     if (L.scarf) return;
-    const n = LV ? 15 : 9;
+    const n = LV ? (HK.Real.on ? 13 : 15) : 9;
     for (let k = 0; k < n; k++) {
       const a = k / n * 2 * PI, cp = Math.cos(a);
       if (L.hairStyle === 1 && cp < -0.1) continue;
@@ -333,7 +336,7 @@
     o.s({ on: [ARM], f: v => band(arm(v), 0.45, 0.515), h: 0.013, c: 0xffffff, k: 'fur', gar: 0, t: v => 0.9 + 0.1 * Math.sin(roundArm(v) * 9) });
     o.s({ on: [LEG], f: v => band(v.y, 0.27, 0.35), h: 0.014, c: 0xffffff, k: 'fur', gar: 0, t: v => 0.9 + 0.1 * Math.sin(round(v) * 30) });
     furRing(o.gear, o.L, 0xffffff);
-    crown(o.gear, o.L, o.near ? 16 : 10, (at, a, k) => [ballAt(at(brim([0.064, 0.043, -0.034], a) + 0.012, a, 0.012), (k % 2 ? 0.0185 : 0.0165) * (o.near ? 1 : 1.4), 0xffffff, 'fur')]);
+    crown(o.gear, o.L, o.near ? (HK.Real.on ? 14 : 16) : 10, (at, a, k) => [ballAt(at(brim([0.064, 0.043, -0.034], a) + 0.012, a, 0.012), (k % 2 ? 0.0185 : 0.0165) * (o.near ? 1 : 1.4), 0xffffff, 'fur')]);
   } };
   O[9] = { look: { pants: 0xb23a2c, boots: 0xe0a93a, belt: 0xd23a2a, wear: 1, wearC: 0xd23a2a }, band: true, make(o) {
     // Golden Tracker: rows of golden scales front and back, golden forearms and shins, a red sash and headband
@@ -372,14 +375,14 @@
     // Sunfire Regent: a red cape edged in gold, a rising sun across a golden breastplate, tall shoulders, a crown of rays
     o.s({ on: [TORSO], d: 1, f: v => all(band(v.y, 1.05, 1.49), 0.15 - ax(v), v.z), h: 0.009, c: 0xffbe2e, k: 'metal' });
     o.s({ on: [TORSO], d: 2, thin: true, f: v => v.z < 0 ? -1 : 0.04 - Math.hypot(v.x, v.y - 1.2), h: 0.0135, c: 0xe0341c, k: 'metal' });
-    o.gear.solid([-3, -2, -1, 0, 1, 2, 3].map(k => { const a = k * 0.52, l = k % 2 ? 0.108 : 0.128; return o.bar(Math.sin(a) * 0.036, 1.2 + Math.cos(a) * 0.036, Math.sin(a) * l, 1.2 + Math.cos(a) * l, 0.036, 0.0125, 0xe0341c, 'metal'); }), 1);
+    o.gear.solid((HK.Real.on ? [-2.5, -1.25, 0, 1.25, 2.5] : [-3, -2, -1, 0, 1, 2, 3]).map(k => { const a = k * 0.52, l = k % 2 ? 0.108 : 0.128; return o.bar(Math.sin(a) * 0.036, 1.2 + Math.cos(a) * 0.036, Math.sin(a) * l, 1.2 + Math.cos(a) * l, 0.036, 0.0125, 0xe0341c, 'metal'); }), 1);
     const cape = v => v.z < 0 ? all(-v.z - 0.01, v.y - 1.045) : -1;
     o.s({ on: [TORSO], d: 1, f: cape, h: 0.0095, c: 0xd8241c, t: v => 0.9 + 0.14 * Math.sin(v.x * 75) });
     o.s({ on: [TORSO], d: 2, f: v => all(cape(v), 0.026 - cape(v)), h: 0.0125, c: 0xffc531, k: 'metal' });
     lames((i, r) => { for (const e of [0, 1]) o.s({ on: [ARM], d: 1, f: v => all(e ? 0.014 - (r - arm(v)) : 1, r - arm(v), v.y - 1.405, arm(v) + 0.05), h: 0.0155 - i * 0.004 + e * 0.002, c: e ? 0xffc531 : 0xd8241c, k: e ? 'metal' : 'leather', gar: 0 }); }, 3, 0.03, 0.045);
     o.dye({ on: [SKIRT], f: v => v.z < 0.03 ? smooth(1.0, 0.98, v.y) : 0, c: 0xd8241c }); o.dye({ on: [SKIRT], f: v => smooth(0.86, 0.842, v.y), c: 0xffc531 });
-    if (!o.L.scarf) o.gear.solid(Array.from({ length: 13 }, (_, k) => { const a = PI + (k - 6) * 0.3; return blade([Math.sin(a) * 0.094, 1.5, Math.cos(a) * 0.09], [Math.sin(a) * 0.118, 1.567, Math.cos(a) * 0.108], outOf(a), 0.05, k % 2 ? 0xd8241c : 0xffc531, k % 2 ? 'cloth' : 'metal', 0.005); }), 1);
-    crown(o.gear, o.L, 13, (at, a, k, top, lo) => [blade(at(lo + 0.004, a, 0.0075), at(Math.min(0.115, top + (k % 2 ? 0.014 : 0.032)), a, 0.022), outOf(a), 0.022, k % 2 ? 0xffe08a : 0xffc531, 'metal', 0.006)].concat(k ? [] : ballAt(at(0.074, a, 0.013), 0.012, 0xe5281f, 'metal')));
+    if (!o.L.scarf) o.gear.solid(Array.from({ length: HK.Real.on ? 7 : 13 }, (_, k) => { const a = PI + (HK.Real.on ? (k - 3) * 0.6 : (k - 6) * 0.3); return blade([Math.sin(a) * 0.094, 1.5, Math.cos(a) * 0.09], [Math.sin(a) * 0.118, 1.567, Math.cos(a) * 0.108], outOf(a), 0.05, k % 2 ? 0xd8241c : 0xffc531, k % 2 ? 'cloth' : 'metal', 0.005); }), 1);
+    crown(o.gear, o.L, HK.Real.on ? 9 : 13, (at, a, k, top, lo) => [blade(at(lo + 0.004, a, 0.0075), at(Math.min(0.115, top + (k % 2 ? 0.014 : 0.032)), a, 0.022), outOf(a), 0.022, k % 2 ? 0xffe08a : 0xffc531, 'metal', 0.006)].concat(k || HK.Real.on ? [] : ballAt(at(0.074, a, 0.013), 0.012, 0xe5281f, 'metal')));
     cuffs(o, 0xffc531, 'metal'); greaves(o, 0xffc531, 'metal', 0xd8241c);
   } };
   O[61] = { look: { pants: 0xc9a35c, boots: 0xb5573a, belt: 0xe8dcc0 }, make(o) {
@@ -558,7 +561,7 @@
   function gearUp(geo, L, o, lv, own) {
     LV = lv; const near = lv > 0, gear = new Gear(), src = new Source(geo);
     // (how far forward the chest is at x, y: where a brooch or a badge goes)
-    const front = (x, y) => { let z = 0; for (const t of src.tris(TORSO)) for (const v of t) if (Math.abs(v.x - x) < 0.045 && Math.abs(v.y - y) < 0.045) z = Math.max(z, v.z); return z || 0.12; };
+    const front = (x, y) => { if (HK.Real.on) { const ray = new THREE.Ray(new THREE.Vector3(x, y, 1), new THREE.Vector3(0, 0, -1)), at = new THREE.Vector3(); let top = 0; for (const t of src.tris(TORSO)) if (ray.intersectTriangle(t[0], t[1], t[2], false, at)) top = Math.max(top, at.z); if (top) return top; } let z = 0; for (const t of src.tris(TORSO)) for (const v of t) if (Math.abs(v.x - x) < 0.045 && Math.abs(v.y - y) < 0.045) z = Math.max(z, v.z); return z || 0.12; };
     // (exactly how far forward it is there; and a small flat bar lying on it from one place to another, h off it)
     const on = (x, y) => { let z = 0; for (const [a, b, c] of src.tris(TORSO)) { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y); if (Math.abs(D) < 1e-9) continue; const u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, w = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; if (u > -0.01 && w > -0.01 && u + w < 1.01) z = Math.max(z, u * a.z + w * b.z + (1 - u - w) * c.z); } return z || front(x, y); };
     const bar = (x0, y0, x1, y1, w, h, c, k) => { const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, d = Math.max(0, on(mx, my) - (on(x0, y0) + on(x1, y1)) / 2) + h; return blade([x0, y0, on(x0, y0) + d], [x1, y1, on(x1, y1) + d], [mx * 2.5, 0, 1], w, c, k, 0.005); };
