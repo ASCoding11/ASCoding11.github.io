@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting reads real photos much better": "Handwriting lee mucho mejor las fotos reales",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.": "El lector ya ha practicado con 456 fotos de escritura real, no solo con renglones de práctica hechos por nosotros.",
+    "On photos it had never seen, it makes about 4 in 10 fewer letter mistakes.": "En fotos que nunca había visto, comete unos 4 de cada 10 errores menos en las letras.",
+    "It also keeps more of your letters for your handwriting, with fewer wrong ones among them.": "También guarda más letras tuyas para tu escritura, con menos equivocadas entre ellas.",
     "Sculpted heads in the realistic 3D games": "Cabezas esculpidas en los juegos 3D realistas",
     "Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.": "Jugadores, golfistas y soldados tienen ahora caras con relieve de verdad: cuencas de los ojos, narices, labios y orejas que reciben la luz, en lugar de una foto sobre una cabeza lisa.",
     "Skin, eyebrows, stubble and beards are painted fresh, and head and neck are one skin.": "La piel, las cejas y las barbas están pintadas de nuevo, y la cabeza y el cuello comparten una sola piel.",

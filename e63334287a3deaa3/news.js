@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',
+      'On photos it had never seen, it makes about 4 in 10 fewer letter mistakes.',
+      'It also keeps more of your letters for your handwriting, with fewer wrong ones among them.']},
     {date: '2026-12-27', version: '2.244', title: 'Sculpted heads in the realistic 3D games', kind: 'feature',
      items: [
       'Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.',
