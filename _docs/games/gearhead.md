@@ -77,8 +77,11 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
       trees, hedges, flower beds, benches and picnic tables, and by the old garage tires, drums and pallets. `PLOTS`
       are the buildings still to come: bare earth, four stakes, a rope and a board with the pad's name, so a new player
       sees what the lot will be. `lot.sync` (from `W.sync`) takes a plot away when its building comes, and lays a
-      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. All of it is looks: nothing is saved
-      or pays. It costs about 8 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
+      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. `CREST` is the company's badge, painted
+      on the asphalt in front of bay 1: a gear with the company's number between two wings. The first company has
+      none, the second starts with three short pairs of feathers and each one after adds a pair. At ten pairs they turn
+      gold one at a time, then ice blue; it is read from `S.cycleN`, so old saves get theirs at once. All of it is looks:
+      nothing is saved or pays. It costs about 9 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
       that nothing in `lot.js` stands in the way. The flat sheets lie by depth offset, over the paving and under `M.blob`.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
