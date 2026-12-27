@@ -12,7 +12,7 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
   6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
 
-- `main` was merged in on the night of 25 December. Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
+- `main` was last merged in on the evening of 27 December (UTC). Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
 
 ## New since the evening of 25 December
 
