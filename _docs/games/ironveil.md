@@ -1301,7 +1301,9 @@ interior mapping, with the stone reveal, wallpaper, floor, ceiling, a curtain, t
 room its lamp), and marks on surfaces are one mesh per map (`MO.decalMat`, `MO.decalGeo`: soot over openings, scorch
 on the ground, runs under sills, stains; each mark's seed is its vertex colour); both carry their data in their UVs,
 so they are added with `keepUV`. Houses take shell holes, burnt roofs and soot (`damage()` in `props.js`); the huts
-were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). New props:
+were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). A hut stands on piers 45 cm
+high: the space under it is a dark block closed by rough boards between the piers, because the lit ground showing
+straight through made the huts look as if they hovered. New props:
 `wreckTruck`, `wreckCar`, `wreckTank` (now in `vehicles.js`), `crater`, `rubble` (low cover), `litter`, `kit`,
 `brokenWall`, `fallenTree`, `tinSheet`, `timber`, `snowBank`, and `PR.blaze`, a fire that burns on. Each map has a
 December 2026 section of wrecks, craters, rubble and cover inside `PR.apart(k, fn)`, which gives it a random stream
@@ -1493,6 +1495,10 @@ over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**The place and date on a computer (27 December 2026; test: `tests/lines.js`).** The line at the start of a mission (`#intro`; in Warzone it says the rules) was printed over the
+round map in a big window and through the first hint in a small one. It now stands just above the map, at the left, as big as the rest of the HUD (`--ui`), and on every window size it is
+clear of the map, the hint and the radio line. Its place is worked out from the map's own size (`--gb`, `--rs`), so a bigger map moves it too. Touch screens are as they were.
 
 **Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
 used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while

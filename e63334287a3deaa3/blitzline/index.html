@@ -44,8 +44,14 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .slant{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:800 44px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font:800 44px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
 #loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
+/* under the name: what the wait is for (loadSay()); not there at all when the wait is short */
+#loadSay{margin:2px 16px 14px;font:500 18px/1.3 var(--f-b);letter-spacing:0;font-variant-numeric:tabular-nums}#loadBar{width:240px;height:6px;border-radius:3px;overflow:hidden}
+#loadBar i{display:block;height:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0)}#loadSay,#loadBar{visibility:hidden}
+#loading.say #loadSay,#loading.say #loadBar{color:var(--ink);background:none;animation:loadIn 0s .7s both}#loading.say #loadBar{background:var(--bg2)}
+#loadBar.wait i{width:35%;animation:loadGo 1.4s ease-in-out infinite}
+@keyframes loadIn{from{visibility:hidden}to{visibility:visible}}@keyframes loadGo{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
@@ -230,12 +236,12 @@ body.paused #hud,body.paused #hud *,body.paused #kick{visibility:hidden}
 @media (max-width:760px){#help,#setup{padding-top:calc(62px + env(safe-area-inset-top))}}
 @media (max-width:560px) and (orientation:portrait){body.touch #kick{bottom:calc(180px + env(safe-area-inset-bottom))}}
 body.calling #touch{display:none!important}
-@media (prefers-reduced-motion:reduce){#banner,.card,.btn,#loading{transition:none}#coin.spin,#fl{animation:none}}
+@media (prefers-reduced-motion:reduce){#banner,.card,.btn,#loading{transition:none}#coin.spin,#fl,#loadBar.wait i{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Football field"></canvas>
-<div id="loading">BLITZLINE</div>
+<div id="loading">BLITZLINE<p id="loadSay" data-noi18n></p><div id="loadBar" aria-hidden="true"><i></i></div></div>
 <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 
 <div id="hud" hidden>
@@ -3198,8 +3204,8 @@ function frame(now) {
 // The menu is there at once. The field, the sidelines and the 22 men behind it are made a few milliseconds at a time, their pictures sent to the
 // graphics chip one by one and every shader made ready, and only then does the picture behind the menu come up. Someone who presses Kick off
 // before that, or picks other teams, waits behind the loading screen while the rest is made in bigger steps.
-// up: it all stands. busy: a match is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
-const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+// up: it all stands. busy: a match is getting ready. files: the people's files are still coming in. ms: how long to work before letting the page have a turn. rush: all at once (tests)
+const STAGE = { up: false, busy: false, files: false, ms: 10, rush: false, it: null, done: null };
 let curtain = true, resting = false, coverT = 0; // the loading screen is in front; nothing is being drawn
 function cover(on) { const l = $('loading'); clearTimeout(coverT); curtain = on; l.hidden = false; l.className = on ? 'say' : 'off'; if (!on) coverT = setTimeout(() => { l.hidden = true; }, 350); }
 function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
@@ -3210,7 +3216,8 @@ async function run(it) { // works through a list of small steps
 }
 function* building() {
   yield wait(0); // the page first
-  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = !!people && !STAGE.rush; if (STAGE.files) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = false;
   if (!STAGE.rush) yield* askShaders((o) => o !== field); // (the field has no picture yet)
   while (performance.now() < waiting && !STAGE.rush) yield wait(16);
   yield* getReady(G.teams);
@@ -3250,13 +3257,22 @@ function* drawOnce() {
 }
 function arrive() { if (STAGE.up) return; STAGE.up = true; for (const k in meshPool) scene.remove(meshPool[k].g); if (SHOT) shotSetup(SHOT); else if (G.mode === 'title') titleScene(G.teams); }
 function allNow() { STAGE.rush = true; while (!STAGE.it.next().done); arrive(); }
+// Under the name while somebody waits: what for, and a bar. The files come in side by side, so there is nothing to count and the bar just moves;
+// after that it fills with what has really been made: the 22 men, and the field (which counts as twelve of them)
+function loadSay(teams) {
+  const say = WORDS(STAGE.files ? 'Loading the players' : 'Getting the game ready'), bar = $('loadBar'), all = 34;
+  const left = teams[0] === G.teams[0] && teams[1] === G.teams[1] ? toMake(teams) : all; // (other teams: nothing of theirs yet)
+  if ($('loadSay').textContent !== say) $('loadSay').textContent = say;
+  bar.className = STAGE.files ? 'wait' : ''; bar.firstChild.style.transform = 'scaleX(' + (STAGE.files ? 0 : 1 - Math.min(all, left) / all).toFixed(3) + ')';
+}
 // Kick off, and Play again: at once if the men and the field are there (they are, for the two teams behind the menu)
 async function kickOff() {
   if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp];
   if (STAGE.up && toMake(teams) < 5) return startGame();
   audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); cover(true); rest(true);
+  loadSay(teams); const telling = setInterval(loadSay, 200, teams);
   try { await STAGE.done; clearPlayers(); making = null; G.teams = teams; freeRigs(); await run(getReady(teams)); } catch (e) { console.error(e); } // (then startGame makes the rest itself)
-  STAGE.busy = false;
+  clearInterval(telling); STAGE.busy = false;
   startGame();
 }
 // ?shot=title|pass|run|call|kick|toss on localhost sets up scenes for the card pictures

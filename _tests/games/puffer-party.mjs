@@ -1,4 +1,5 @@
 // Puffer Party: name something in the category before the pufferfish pops on you
+import { onlineTest } from '../lib/online.mjs';
 const mine = (t, ms = 40000) => t.needs(() => __pf.B.rs && __pf.B.rs.ph === 'turn' && __pf.B.rs.cur === __pf.Net.uid, ms, 'it was never your turn');
 const fits = t => t.eval(() => { const r = __pf.B.rs; return __pf.CATS[r.ck].ents.find(e => /^[a-z ]{3,16}$/i.test(e.raw) && !r.used.includes(e.n)).raw; });
 const say = async (t, w) => { if (t.touch) { await t.press('#ans'); await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(w); await t.press('#send'); } else { await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(w); await t.key('Enter'); } await t.run(200); };
@@ -13,6 +14,11 @@ const quick = t => t.eval(() => { window.__mute = []; let tn = -1; setInterval((
 const pop = async t => { const was = await t.eval(() => { const r = __pf.B.rs; r.t0 -= r.dur; return r.cur; }); await t.needs(() => __pf.B.rs.ph === 'pop', 3000, 'the time is up and the puffer does not pop'); return was; };
 const ring = t => t.eval(() => { const r = __pf.B.rs, i = r.pl.indexOf(__pf.Net.uid); return r.pl.slice(i).concat(r.pl.slice(0, i)); });      // everybody in the order they get the puffer, you first
 const topic = (t, k) => t.eval(k => { const r = __pf.B.rs; Object.assign(r, { ck: k, used: [], cc: 0, cn: 15, cs: r.cs + 1 }); __pf.setRS(r); }, k);
+
+const ROOM = {
+  join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __pf.G.scene === 'lobby', 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
+  players: () => (__pf.Net.refs ? 1 + [...__pf.Net.others.keys()].filter(k => __pf.Net.live(k)).length : 0),
+};
 
 export default {
   ready: () => window.__pf && __pf.CATL.length > 100 && __pf.DWE,
@@ -67,10 +73,31 @@ export default {
       await quick(t); await solo(t, 1); await mine(t); await topic(t, 'countries'); await say(t, 'Untied States'); t.same([await me(t), await t.eval(() => ((__pf.B.rs.last || {}).a || '').toLowerCase())], [{ lives: 3, said: 1, turn: false, ph: 'turn' }, 'united states'], 'after “Untied States”'); await mine(t); await say(t, 'USA'); t.same((await me(t)).said, 1, 'your answers after “USA”'); t.check(/already said/.test(await t.text('#hint')), 'it says: ' + await t.text('#hint'));
       await topic(t, 'w-b'); await say(t, 'bannana'); t.same((await me(t)).said, 1, 'your answers after “bannana” as a word with a B'); await say(t, 'cat'); t.same((await me(t)).said, 1, 'your answers after “cat” as a word with a B'); await say(t, 'banana'); t.same((await me(t)).said, 2, 'your answers after “banana”');
     },
+    'after a pop the next one begins a new round, with another category and more time again, but less than in the round before': async t => {
+      await quick(t); await solo(t, 3); await t.needs(() => __pf.B.rs.ph === 'turn', 9000, 'it never began'); const dur = () => t.eval(() => __pf.B.rs.dur), first = await dur(); await mine(t); await say(t, await fits(t)); await mine(t); const [, next] = await ring(t), short = await dur(), was = await t.eval(() => [__pf.B.rs.rd, __pf.B.rs.ck]);
+      await pop(t); await t.needs(() => __pf.B.rs.ph === 'count', 6000, 'no new round after the pop'); t.same(await t.eval(() => [__pf.B.rs.rd, __pf.B.rs.cur, __pf.B.rs.used.length]), [was[0] + 1, next, 0], 'the round, who begins it, and what was said in it'); t.check(await t.eval(() => __pf.B.rs.ck) !== was[1], 'the category is the one of the round before');
+      await t.needs(() => __pf.B.rs.ph === 'turn', 6000, 'the new round never began'); const now = await dur(); t.check(now > short, `${now} ms for its first turn, and ${short} for the last one before the pop`); t.check(now < first, `${now} ms for its first turn, and ${first} for that of the round before`);
+    },
+    'an answer sent a blink after the time is up still counts, a little later it is too late': async t => {
+      const at = async ms => { await mine(t); await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(await fits(t)); await t.run(await t.eval(() => __pf.B.rs.t0 + __pf.B.rs.dur - __pf.Net.now()) + ms); await t.key('Enter'); await t.run(50); return me(t); };
+      await quick(t); await solo(t, 1); t.same(await at(150), { lives: 3, said: 1, turn: false, ph: 'turn' }, 'after an answer a sixth of a second late'); const m = await at(480); t.same([m.lives, m.said, m.turn], [3, 1, true], 'your lives, your answers and is it your turn, after an answer half a second late'); await t.needs(() => __pf.B.rs.ph === 'pop', 1500, 'the puffer does not pop'); t.same((await me(t)).lives, 2, 'your lives after that pop');
+    },
+    'you play as many bots as you pick, another day too, and the results name your deepest answer': async t => {
+      const picked = () => t.eval(() => [...document.querySelectorAll('#botSeg [aria-pressed=true]')].map(b => +b.dataset.n)), n = await t.eval(() => Math.max(...[...document.querySelectorAll('#botSeg button')].map(b => +b.dataset.n))); t.check(!(await picked()).includes(n), 'the most bots are picked from the start: the test has to pick another'); await quick(t); await solo(t, n); await mine(t); t.same(await t.eval(() => [__pf.B.rs.pl.length, document.querySelectorAll('#ring .seat').length]), [n + 1, n + 1], 'players, and seats on the ring');
+      await t.load(true); t.same(await picked(), [n], 'the bots picked when the page is opened again'); await quick(t); await t.press('#solo'); await mine(t); t.same(await t.eval(() => __pf.B.rs.pl.length), n + 1, 'players then');
+      // three answers: a common one, the rarest there is, a common one
+      await topic(t, 'countries'); const [a, deep, b] = await t.eval(() => { const c = __pf.CATS.countries, l = c.ents.filter(e => /^[a-z]{4,12}$/i.test(e.raw)).map(e => [__pf.rarity(c, e), e.raw]).sort((x, y) => x[0] - y[0]); return [l[0], l[l.length - 1], l[1]]; }); t.check(deep[0] > b[0] && b[0] > 0, `how rare they are: ${a}, ${b} and ${deep}`);
+      for (const w of [a, deep, b]) { await t.eval(() => { const r = __pf.B.rs; r.cn = 40; r.used = []; }); await say(t, w[1]); await mine(t); } t.same((await me(t)).said, 3, 'your answers'); await last(t, false); await pop(t); await t.needs(() => __pf.G.scene === 'over', 9000, 'the game goes on without any lives'); t.same((await t.text('#oList li.me .deep b')).toLowerCase(), deep[1].toLowerCase(), 'your deepest answer in the results');
+    },
+    'online, when the host leaves the match goes on without them, and they can only watch when they come back': { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      const out = u => b.eval(u => [__pf.B.host, __pf.B.rs.ph !== 'lobby' && __pf.B.rs.ph !== 'over', __pf.B.rs.out.includes(u)], u); await quick(a); await quick(b); a.need(await both(6000, () => a.eval(() => __pf.B.host)), 'nobody became the host'); await a.press('#startGame'); a.need(await both(9000, () => b.eval(() => __pf.B.rs.ph === 'turn')), 'the match did not start in the other window');
+      const bot = await a.eval(() => { const r = structuredClone(__pf.B.rs), u = r.pl.find(u => r.bots[u]); r.lv[u] = 2; __pf.setRS(r); return u; }), all = await a.eval(() => __pf.B.rs.pl.length); a.check(all > 2, 'there are no bots in the match'); if ((await me(a)).turn) { await say(a, await fits(a)); await both(500); } a.need(await both(20000, async () => (await me(b)).turn), 'the guest never got the puffer');
+      await a.press('#quit'); await both(1500); a.same(await out(a.uid), [true, true, true], 'the other window: is it the host now, does the match go on, is the one who left out'); a.same(await b.eval(u => [__pf.B.rs.lv[u], __pf.B.rs.pl.length - __pf.B.rs.out.length], bot), [2, all - 1], 'the lives of a bot that had lost one, and how many are left'); a.need(await both(9000, () => b.eval(() => __pf.B.rs.ph === 'turn' && __pf.B.rs.cur === __pf.Net.uid)), 'the turn of the one who stayed never began'); await say(b, await fits(b)); a.same((await me(b)).said, 1, 'the answers of the one who stayed'); a.need(await both(9000, () => b.eval(() => __pf.B.rs.ph === 'turn' && __pf.B.rs.cur !== __pf.Net.uid)), 'nobody has the puffer after that answer');
+      await a.press('#joinRoom'); a.need(await both(9000, () => a.eval(() => __pf.G.scene === 'game')), 'whoever comes back does not see the match'); await both(1000); a.same(await out(a.uid), [true, true, true], 'the same once the one who left is back');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __pf.G.scene === 'lobby', 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
-    players: () => (__pf.Net.refs ? 1 + [...__pf.Net.others.keys()].filter(k => __pf.Net.live(k)).length : 0),
+    ...ROOM,
     then: async (a, b, both) => {
       a.need(await both(6000, () => a.eval(() => __pf.B.host)), 'nobody became the host'); await a.press('#botsChk'); await both(500); await a.press('#startGame'); a.need(await both(12000, async () => await b.eval(() => __pf.B.rs.ph === 'turn')), 'the match did not start in the other window');
       const answer = async (x, y) => { const w = await fits(x); await say(x, w); a.need(await both(5000, async () => (await me(y)).turn), `the answer in the ${x === a ? 'first' : 'second'} window never reached the other`); a.same((await y.eval(() => __pf.B.rs.last.a)).toLowerCase(), w.toLowerCase(), 'the answer the other window shows'); };
@@ -98,5 +125,16 @@ export default {
     { name: 'typing has to be perfect', find: 'if(p){let e;try{e=DWE.check(p,text)}', put: 'if(p){let e;try{e=c.map.get(norm(text))||null}', test: 'a slip of the finger counts, another spelling of the same does not, and a word has to be right' },
     { name: 'word rounds take a slip too', find: 'if(p){let e;try{e=DWE.check(p,text)}catch(err){e=undefined}if(e!==undefined)', put: 'if(c.words)return check0(Object.assign({},c,{words:0}),text);if(p){let e;try{e=DWE.check(p,text)}catch(err){e=undefined}if(e!==undefined)', test: 'a slip of the finger counts, another spelling of the same does not, and a word has to be right' },
     { name: 'a match keeps the lives of the last one', find: 'rs.lv[u]=LIVES;rs.sc[u]=0;', put: 'rs.lv[u]=prev&&prev.lv[u]||LIVES;rs.sc[u]=0;' },
+    { name: 'a new round keeps the category', find: 'o.rd++;o.ra=0;setCat(o,pickCat(o));', put: 'o.rd++;o.ra=0;o.used=[];', test: 'after a pop the next one begins a new round, with another category and more time again, but less than in the round before' },
+    { name: 'whoever popped begins the new round', find: 'o.cur=nextAlive(o,o.pop?o.pop.u:o.cur);', put: '', test: 'after a pop the next one begins a new round, with another category and more time again, but less than in the round before' },
+    { name: 'the new round keeps the short fuse', find: 'o.rd++;o.ra=0;', put: 'o.rd++;', test: 'after a pop the next one begins a new round, with another category and more time again, but less than in the round before' },
+    { name: 'every round is as long as the first', find: 'FUSE0-ROUND_CUT*(rs.rd-1)', put: 'FUSE0', test: 'after a pop the next one begins a new round, with another category and more time again, but less than in the round before' },
+    { name: 'the puffer pops the moment the time is up', find: 'rs.dur+POP_LAG', put: 'rs.dur', test: 'an answer sent a blink after the time is up still counts, a little later it is too late' },
+    { name: 'answers after the time is up count too', find: 'const GRACE=400;', put: 'const GRACE=4000;', test: 'an answer sent a blink after the time is up still counts, a little later it is too late' },
+    { name: 'there are always three bots', find: 'Net.solo?1+G.soloBots', put: 'Net.solo?4', test: 'you play as many bots as you pick, another day too, and the results name your deepest answer' },
+    { name: 'the number of bots is not kept', find: "store.set('bots',G.soloBots);", put: '', test: 'you play as many bots as you pick, another day too, and the results name your deepest answer' },
+    { name: 'the deepest answer is the last one', find: 'if(R&&R>=(o.dp[u]|0))', put: 'if(R)', test: 'you play as many bots as you pick, another day too, and the results name your deepest answer' },
+    { name: 'a new host begins all over', find: 'const base=B.lastRS?copy(B.lastRS):lobbyRS(null);', put: 'const base=lobbyRS(null);', test: 'online, when the host leaves the match goes on without them, and they can only watch when they come back' },
+    { name: 'whoever left stays in the match', find: 'if(isBot(u)||isHere(u)||u===rs.cur)continue;', put: 'continue;', test: 'online, when the host leaves the match goes on without them, and they can only watch when they come back' },
   ],
 };

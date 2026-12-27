@@ -119,7 +119,7 @@ of the two teams (28 more, for kicks and other formations) are made after that i
 while a play is live, kickoff men first (`queueRigs()`); one needed sooner is made on the spot by `getMesh()`. `nextRig()`
 works 2 ms in one picture, or 6 on a computer that draws slowly (`frameMs`); with more than that a busy computer
 stutters through the coin toss. Kick off starts at once if the field and nearly all the 22 are there. Before
-that, or with other teams, it waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()` calls
+that, or with other teams, it waits behind the loading screen (`kickOff()`). After 0.7 seconds that screen says what it is waiting for, with a bar (`loadSay()`): "Loading the players" while the people's files download, then "Getting the game ready" as the players and the field are made. Tests don't wait: `startGame()` calls
 `allNow()`, which makes the rest at once. Anything new that is drawn in a game should be in the scene when
 `drawOnce()` runs, or its first showing is a hitch. Every wait for the graphics chip has a limit of about a second, so
 one that never answers can't keep a player out.
