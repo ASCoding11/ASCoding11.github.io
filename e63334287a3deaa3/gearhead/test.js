@@ -1484,6 +1484,35 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     for (const k in G.FLOORS) { const f = G.FLOORS[k], w = new RegExp('walls\\(g, A\\.' + k + '\\[0\\], A\\.' + k + '\\[1\\], (\\d+), (\\d+)').exec(src('js/world.js')); assert.strictEqual([f[2] - f[0], f[3] - f[1]].join('x'), w[1] + 'x' + w[2], 'the floor of ' + k + ' is not the size of its walls'); }
     const old = mk(); for (const p of D.PADS) next(old, p.id); const t2 = town(); t2.W.sync(old); assert.strictEqual(t2.W.lot.plots().length, 0);   // a finished save opens with none
   });
+  test('lot: the painted badge grows with every company, and never goes back', () => {
+    const G = town().GH.LotPlan, worth = (b) => b.pairs.reduce((a, r) => a + 1 + r, 0);
+    assert.strictEqual(JSON.stringify(G.crest(0)), '{"n":0,"pairs":[]}', 'the first company has no badge');
+    assert.strictEqual(JSON.stringify(G.crest(undefined)), '{"n":0,"pairs":[]}', 'an old save without the count');
+    let was = G.crest(0);
+    for (let c = 1; c <= 40; c++) {
+      const b = G.crest(c);
+      assert.strictEqual(b.n, c + 1, 'company number at ' + c);
+      b.pairs.forEach((r, i) => assert(r >= (was.pairs[i] || 0), 'company ' + b.n + ': feather ' + i + ' lost its color'));
+      assert(b.pairs.length >= was.pairs.length, 'company ' + b.n + ': lost feathers');
+      if (c <= 28) assert(worth(b) > worth(was), 'company ' + b.n + ': the badge looks the same as the one before');
+      was = b;
+    }
+  });
+  test('lot: the badge is painted when a company is founded, on clear asphalt', () => {
+    const t = town(), { L } = t, G = t.GH.LotPlan, c = mk(), [x0, z0, x1, z1] = G.CREST;
+    c.S.cycleN = 0; t.W.sync(c);
+    assert(!t.W.lot.badge(), 'nothing is painted in the first company');
+    c.S.cycleN = 1; t.W.sync(c);
+    const one = t.W.lot.badge(); assert(one, 'the second company has a badge');
+    t.W.sync(c); assert.strictEqual(t.W.lot.badge(), one, 'not painted again when nothing changed');
+    c.S.cycleN = 2; t.W.sync(c);
+    const two = t.W.lot.badge(); assert(two && two !== one, 'painted again for the third company');
+    assert.strictEqual(one.parent, null, 'the old one is taken away');
+    assert(x0 > -34.5 && x1 < 33 && z1 < -13.4, 'on the asphalt in front of the bays');
+    assert(z0 > -18.5, 'clear of the lane line and the bay numbers');
+    Object.keys(L.PADPOS).forEach((k) => { const p = L.PADPOS[k]; assert(!inBox(p[0], p[1], G.CREST, 1.5), 'pad ' + k + ' is on the badge'); });
+    L.GIFTS.forEach((p, i) => assert(!inBox(p.x, p.z, G.CREST, 0.6), 'gift spot ' + i + ' is on the badge'));
+  });
   test('balloons: one the camera is right at does not fill the view', () => {
     const { W } = town(), c = mk(), b = W.balloons[6].g; W.sync(c);
     W.update(0.016, c, { x: b.position.x + 1, y: 4, z: b.position.z }); assert.strictEqual(b.visible, false);
