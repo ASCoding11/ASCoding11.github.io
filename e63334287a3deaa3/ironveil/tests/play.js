@@ -417,6 +417,10 @@ async function soundRun(DUR) {
     { const r = await ev(() => { const P = MO.player, M = MO.mission, o = {}; P.god = false; for (const k of ['tank', 'tankmg', 'crush', 'mortar', 'shell', 'nade', undefined]) { M.begin(false); __mo.step(1); M.state = 'play'; P.damage(999, P.pos.x + 9, P.pos.z, k); o[k] = document.getElementById('d-line').textContent.split('. ')[0]; } M.begin(false); return o; });
       const own = Object.keys(r).filter((k) => k !== 'undefined'), bare = own.filter((k) => !r[k] || r[k] === r.undefined || /[{}]/.test(r[k]));
       (!bare.length && new Set(own.map((k) => r[k])).size === own.length ? pass : fail)('the death screen names what killed you: ' + own.map((k) => r[k]).join(', ')); }
+    // a bullet's line also says from which side, as you were facing
+    { const r = await ev(() => { const P = MO.player, M = MO.mission, o = []; P.god = false; for (const [ahead, right] of [[20, 0], [0, 20], [-20, 0], [0, -20]]) { M.begin(false); __mo.step(1); M.state = 'play'; P.yaw = 0.7; const s = Math.sin(P.yaw), c = Math.cos(P.yaw);
+        P.damage(999, P.pos.x - s * ahead + c * right, P.pos.z - c * ahead - s * right, 'r'); o.push(document.getElementById('d-line').textContent.split('. ')[0]); } M.begin(false); return o; });
+      (r.join('|') === ['in front of you', 'on your right', 'behind you', 'on your left'].map((w) => 'A rifleman shot you from 20 m away, ' + w).join('|') ? pass : fail)('and from which side: ' + r.join(' | ')); }
     { const up = () => ev(() => [document.getElementById('b-easy'), document.getElementById('d-easy')].map((e) => !!e.offsetParent || !e.hidden).join()), o = [];
       const fall = async () => { await toPlay(); await ev(() => { const P = MO.player; P.god = false; P.damage(999, 0, 0); }); await page.waitForFunction(() => MO.mission.state === 'dead', null, { timeout: 30000 }); await wait(1700); o.push(await up()); };
       await ev(() => { MO.settings.diff = 'regular'; MO.applyDiff(); __mo.deploy(false); }); await back(); await toPlay(); await ev(() => { const P = MO.player; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); });

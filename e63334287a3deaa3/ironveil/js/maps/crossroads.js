@@ -134,7 +134,6 @@
     views: [[-1, 2.0, 5, 1, 1.6, 40], [-15, 2.4, -25, -34, 1.2, -30], [12, 1.9, 22, 34, 1.6, 36]],
     paint: paint, par: [540, 780],
     exitLabel: 'Relief column', exitTitle: 'Meet the relief column on the north road',
-    via: [[0, 0], [0, BAR], [-26.5, 10], [26.5, 10], [0, -25], [-16, -25], [26.5, -25], [-16, -44], [0, -48], [-10, 40], [10, 40]],
     mapNotes: [[0, -1, 'Square'], [0, BAR - 1.5, 'Barricade'], [BK.x, BK.z, 'Bakery'], [-29, -30, 'Farm'], [-28, 28, 'Gardens'], [32, 33, 'Orchard']],
     build: (b, L, rnd) => {
       // --- the terraces along the four roads, fronts 6 m out from each road's centre line (houses about 6 m wide)
@@ -244,7 +243,7 @@
       { x: 0, z: BAR - 1, y: 1.6, label: MO.T('Barricade'), get hide() { return phase(M.state_()) !== 0; } },
       { x: FY.x1, z: -25, y: 1.8, label: MO.T('Farm'), get hide() { return phase(M.state_()) !== 4; } },
       M.foeSide(0, 48, (st) => phase(st) === 1), M.foeSide(50, 0, (st) => phase(st) === 2 && st.sent), M.foeSide(-54, -42, (st) => phase(st) === 5)      // each attack's own gates (below): the street, the east road, the fields west of the farm
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     lean: () => (['w1', 'hold'].includes(MO.mission.state_().phase) ? 0.25 : 1),      // (squad.js: in the first attack and in the yard's last hold your men hold on without you, but the fight is yours to win. In between you leave them for the tanks)
     skipPost: () => true,      // (the posts are only the tanks' men, put out by spawnPart)
     intro: (M) => { M.say(WHO, 'They will come up the south road first. Get down to the barricade with Abbott and Reyes.', 5.5); },
@@ -298,6 +297,9 @@
         M.say(WHO, 'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.', 5); }
       // (it is half a minute on the road, forty seconds before `road` above, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
       if (ph === 6 && !st.scouts && st.t > 3) { st.scouts = 1; if (tank(2).tank.state === 'drive') EN.wave(2, 0, [G_W, G_NW]); }
+      // (and those two were beaten ten seconds in, with 24 s of nothing left before it stopped: two more set off once they are, never on top of them, and not so late that they arrive with the tank)
+      if (ph === 6 && st.scouts === 1 && st.t > 11 && st.t < 24 && !EN.queue.length && EN.alive() <= 1 && tank(2).tank.state === 'drive') { st.scouts = 2; EN.wave(2, 0, [G_W, G_NW]);
+        M.say(WHO, 'Two more in the west field. Deal with them before the tank gets here.', 4); }
       // --- mortars: the second attack and the fall-back
       if ((ph === 2 && st.sent) || ph === 4) { mortT -= dt; if (mortT <= 0) { mortT = 2.6 + Math.random() * 2.8; mortar(); } }
       for (let i = bombs.length - 1; i >= 0; i--) { const q = bombs[i]; q.t -= dt; if (q.t <= 0) { bombs.splice(i, 1); burst(q); } }

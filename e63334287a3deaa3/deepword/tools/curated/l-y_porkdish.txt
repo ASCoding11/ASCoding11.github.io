@@ -41,3 +41,21 @@ head cheese
 
 [drop]
 bacon soft drink
+
+[add]
+Frankfurter|frankfurters
+Brawn
+Lard
+Mortadella
+Hog roast
+Saveloy
+Cumberland sausage
+Chipolata|chipolatas
+Full English
+pork chops|chop
+pork crackling|crackling
+Pork luncheon meat|luncheon meat
+braised pork trotters|trotters|pig's trotters
+Pork dripping|dripping
+quiche lorraine|quiche
+Pork pate|pate

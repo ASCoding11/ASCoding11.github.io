@@ -43,7 +43,7 @@ When editing a game, read its notes in `_docs/games/` first and keep its existin
 Two owner rules for how every game is made (December 2026):
 
 - **Graphics match what the game is based on.** A Roblox-style game is blocky; a game about something real and realistic (a war, a sport, a real place) looks as close to real life as the browser can manage.
-- **Everything is built from scratch in code**: models, textures, scenery, effects and sounds. Online models and photos are for looking at only; never download, import, convert or trace one into a game. Art already in the repo stays until an owner asks for it to be replaced. A git hook (`.githooks/pre-commit`) stops commits that add 3D model files; never skip it with `--no-verify`.
+- **Everything is built from scratch in code**: models, textures, scenery, effects and sounds. Online models and photos are for looking at only; never download, import, convert or trace one into a game. One exception (Arjun, 26 December 2026): the people in realistic 3D games are the photo-real ones in `e63334287a3deaa3/peoplekit/` (Microsoft Rocketbox avatars, MIT; `_docs/site/peoplekit.md`), and new avatars from that library may be added there. It covers people only. Art already in the repo stays until an owner asks for it to be replaced. A git hook (`.githooks/pre-commit`) stops commits that add 3D model files; never skip it with `--no-verify`.
 
 When adding a game, or restyling one, use the `new-game` skill (`.claude/skills/new-game/SKILL.md`): it explains both rules and has the full checklist (folder and pictures, room prefix, loading screen, typed address, shop, notes, What's new, phone page). Don't call a new game finished until every line that applies is done.
 

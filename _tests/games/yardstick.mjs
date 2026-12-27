@@ -1,4 +1,5 @@
 // Yardstick: stretch one shape until it is the right size beside another
+import { night, ownBreaks } from './_daily.mjs';
 const st = t => t.eval(() => ({ phase: __ys.st.phase, i: __ys.st.i, g: __ys.st.g, n: __ys.st.rounds.length }));
 const lock = async t => { await t.press('#lockBtn'); await t.run(700); }, next = async t => { await t.press('#nextBtn'); await t.run(300); };
 // the real size (its top or bottom end where the real thing has a range) times this, locked in
@@ -21,6 +22,10 @@ export default {
   toSave: async t => { await t.press('.seg button:nth-child(1)'); await t.run(500); }, saves: ['yardstick:day', 'daily:yardstick'], saved: () => [__ys.st.rounds, document.querySelector('#rows').textContent, localStorage['daily:yardstick']],
 
   rules: {
+    ...night('yardstick', {
+      at: () => [__ys.st.day, __ys.st.phase === 'done'], did: () => __ys.st.rounds,
+      part: t => times(t, 1), win: async t => { await next(t); for (let i = 0; i < 4; i++) { await times(t, 1); await next(t); } },
+    }),
     'twice too big scores the same as half the size': async t => {
       t.same(await t.eval(() => [1, 1.03, 1.1, 1.25, 1.5, 2, 3, 6].map(__ys.scoreOf)), [100, 100, 92, 72, 46, 20, 5, 0], 'points for 1, 1.03, 1.1, 1.25, 1.5, 2, 3 and 6 times out');
       await t.press('.seg button:nth-child(2)'); const one = range => t.eval(range => { const p = __ys.PAIRS.find(p => (__ys.BY[p[1]].lo != null) === range); return __ys.play(p[0], p[1]); }, range), got = [];
@@ -52,6 +57,7 @@ export default {
     },
   },
   breaks: [
+    ...ownBreaks("K.Daily.due(st.day, st.phase === 'done', ", 'st.t0', 'K.Daily.put(SLUG, '),
     { name: 'the height is said twice', find: "/.test(o.note || '') ? '' : OB(o, 'note');", put: "/.test(o.note || '') ? OB(o, 'note') : OB(o, 'note');", test: 'the fact says nothing twice, and a size stays with its unit' },
     { name: 'the unit drops to a line of its own', find: "'$1\\u00a0')", put: "'$1 ')", test: 'the fact says nothing twice, and a size stays with its unit', size: 'phone' },
     { name: 'half the size scores in full', find: 'return Math.max(g / a, a / g); }', put: 'return g / a; }', test: 'twice too big scores the same as half the size' },

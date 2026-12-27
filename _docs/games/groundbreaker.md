@@ -35,6 +35,13 @@ why) before changing it.
   `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
+- **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
+  where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
+  furthest one while it is unfinished (once the story is done, whatever was played last). Begin that chapter again and it has two places, the story's (`cp`) and the furthest (`at`): "Carry on" in the Chapters list opens the story's, and "From your furthest save point" the other. Every other chapter keeps its own place in `at`, so playing an older one again takes
+  nothing away, and the Chapters list, Next chapter and Continue ask whether to carry on or start over when a chapter has one. Nothing is written before a run's first save
+  point, so a wrong tap loses nothing. `ct` and `tm` are the seconds up to those places: a best time counts the whole run, also
+  over a reload. `at`, `ct` and `tm` were added to the old format; a save without them opens where it did, and gives no best
+  time for the run it was in the middle of.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
@@ -53,22 +60,42 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The two charges, the crouch before the big leap (`act.coil`) and the held haymaker (`act.hayWind`), must never freeze:
+  each has a first, a loaded and a strained pose (`coilA`, `coil`, `coilD`, `coilE`; `hayWind`, `hayLoad`, and `hayAir`
+  with nothing under him), driven by how full the charge is, with `gust(..., .5)` for the strain so it can't go quiet.
+  On the ground the wind-up's strain leaves the legs alone, or the planted feet slide.
   The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
   the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
+  The haymaker let go on the ground must not freeze where it lands: `lunge` has `thru: 'hay'`, and `actor.thru` in `hero.js`
+  carries the fist on across him, turns the chest after it and brings him back up to guard (`PO.hayThru`, `PO.hayUp`). It is
+  only how he looks after the hit: when it lands, its reach, damage and length are the move's own. A move without `thru` is untouched.
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
-  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
-  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
+  up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
+  with both sides the same he looked like a puppet (`tests/moves.js` checks the feet). At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
-- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
-  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+- **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
+  between (`cruiseB`, `boostB`), mixed by `blown()` in `hero.js`: the back, each arm and the legs have a gust of their own, about one a second.
+  The legs scissor from the hip between the two ends (a thigh going forward while its shin goes back leaves the foot where it was).
+  `tests/moves.js` flies ten seconds of each and checks how long one shape is held and how far each hand and foot goes. Hanging still has three:
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on a gust each for his trunk, his left arm, his right arm
+  and his legs, so they are never all at rest together,
+  so he really reaches both ends (the .6 given to `gust` there leaves out its small swings, which used to leave him nearly still
+  for a few seconds now and then). A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). The climb from a
+  hover (`swept()`) and the wind on a turn (`blown()`) work the same way: one shape laid over another on four separate gusts. Never put
+  `M.smooth` round a gust, it flattens both ends and he stops there. After a hard landing with nobody about he dusts himself off: `DUST` in
+  `hero.js` is handed to `actor.next` once, at `touchdown`, and is dropped if a foe comes or he moves. Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
-  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. The last
+  of the speed takes another second to go, and `brakeC` then `brakeD` carry him through it, picked by how fast he still is and
+  not by the clock (`haltK`): one arm drops while the other is still held out, one leg trails, then he rocks back. In a pose,
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.
@@ -99,6 +126,27 @@ why) before changing it.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
+- **The Tally's blows keep moving** (December 2026; `L.blow` and `own` in `js/foe.js`): the wind-up goes on gathering until
+  the blow leaves, and afterwards nobody stands like a statue. The pulling line is hauled in with one hand and then the other
+  (`PO.haulR`, `PO.haulL`, for as long as `HAUL`), any other blow is drawn back to a guard, the body first and the arms after,
+  and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
+  on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
+  are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
+  The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
+  Staggering, throwing or flooring the one who drew the line cuts it, and with it the palm that would have followed (`f.levy` in `js/foe.js`). The line is drawn from the enemy's own `draw`, which runs before `FX.update`,
+  so the ribbon list in `js/fx.js` is emptied after it is handed over, never before: until December 2026 it was emptied first and the line pulled you without ever being seen. `tests/foes.js` checks both.
+- **The Tally never freeze between blows** (December 2026; `own` and `pair` in `js/foe.js`, `collectorFly2` and the like in
+  `js/poses.js`): each kind has two poses for flying at you, hanging in the air and standing in the street, and drifts between
+  them. Back, left arm, right arm and legs each drift on a clock of their own, so there is no moment when all of him is still.
+  On the street the weight goes from one foot to the other: the hips move and the legs are worked out so the feet stay put.
+  Only how it looks: speed, aim and blows are the same. `tests/foes.js` fails if one shape is held for longer than .6 s flying
+  or .9 s waiting, or if a foot slides more than 3 cm.
+- **Walls count for the Tally too** (December 2026; `look`, `route`, `follow` in `js/foe.js`): five times a second a foe who is
+  coming at you checks whether he can see you. If not, he finds the shortest way to somewhere he can (round a corner, level
+  with you, or up over the roofs) and goes there. He starts no blow until he sees you, and a palm, a stamp or the pulling line
+  never reaches you through a wall. The one exception: close by, with no way round for 2.5 seconds, he may stamp his way
+  through the wall, which breaks it. They used to lean on the far side of a building and hit you through it. Chapter 3's
+  and 5's scripted people (`ai`, `quiet`) are left out.
 - **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
   later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
   appears (on a computer its shadow has a shader too: that is made with it). The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only

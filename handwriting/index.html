@@ -72,7 +72,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 10px}p{margin:0 0 12px;max-width:6
 #tools summary{display:none}
 #tools .in{display:grid;gap:12px}label{display:block}
 .inks{display:flex;gap:6px;flex-wrap:wrap}.inks button{width:32px;min-height:32px;height:32px;border-radius:50%;padding:0;border:3px solid var(--field)}
-.inks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.inks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}.inks button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 7px var(--go)}
 .save{display:grid;gap:8px}
 .pages{position:relative;display:grid;gap:22px;cursor:text}
 .page{position:relative;box-shadow:0 10px 0 -4px #0003,0 2px 14px #0003;border-radius:3px;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -108,6 +108,19 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
 @media(max-width:860px){#write,#review,.two{grid-template-columns:minmax(0,1fr)}#write{gap:16px}#tools,#side{position:static}
 #tools summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}#tools .in{grid-template-columns:1fr 1fr}.save{grid-template-columns:repeat(3,1fr)}.save .wide{grid-column:1/-1}h1{height:46px}.site{grid-row:1;grid-column:1/-1}.site a{padding:4px 0}}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}}
+/* On paper: only the written pages, one to a sheet. The Letters tab prints in dark ink on white. */
+@page{margin:0}
+@media print{
+  :root:root:root{color-scheme:light; --bg:#FFFFFF}
+  html,body{background:#FFFFFF !important}
+  header,footer,#banner,#tools,#toast,.caret,#text{display:none !important}
+  main,#v-write,#write{padding:0 !important; margin:0 !important; max-width:none !important; width:auto !important; border:0; box-shadow:none}
+  #write,.pages{display:block !important}
+  .page{margin:0 !important; border-radius:0; box-shadow:none; break-after:page; break-inside:avoid}
+  .page:last-child{break-after:auto}
+  .page canvas{width:100%; max-height:100vh; object-fit:contain}
+  #v-letters{padding:14mm !important}
+}
 </style>
 </head>
 <body>
@@ -143,10 +156,10 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
         <fieldset class="kinds" id="kinds"><legend>What is in the photo?</legend>
           <label><input type="radio" name="k" value="sheet" checked>The alphabet<small>Best place to start. Gets every letter, number and mark.</small></label>
           <label><input type="radio" name="k" value="lines">Practice sentences<small>Gives you several versions of each letter, so typing looks less repeated.</small></label>
-          <label><input type="radio" name="k" value="own">Something I already wrote<small>A note, list or letter. Separate letters work; joined-up cursive mostly doesn't.</small></label>
+          <label><input type="radio" name="k" value="own">Something I already wrote<small>A note, list or letter. The words are read for you. Clear, separate letters read best. Fully joined-up cursive is still hard.</small></label>
         </fieldset>
         <div class="row"><label class="btn go" for="file">Take or choose a photo</label><input type="file" id="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div>
-        <p class="small" style="margin-top:12px">You can also drop or paste a picture here. Your photo never leaves this device: only the letter shapes are kept, in this browser.</p>
+        <p class="small" style="margin-top:12px">You can also drop or paste a picture here. Your photo stays on this device unless you choose Read with Claude. Only the letter shapes are kept, in this browser.</p>
         <p class="bad" id="err" role="alert"></p>
       </div>
       <div class="eg" id="eg"></div>
@@ -157,7 +170,8 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
         <h2 style="margin:0">Check the letters</h2>
         <p class="small" id="count" style="margin:0"></p>
         <label>What the photo says<textarea id="says" rows="4" placeholder="Type the words in the photo, one row per line"></textarea></label>
-        <div class="row"><button id="match">Match letters</button></div>
+        <div class="row"><button id="match">Match letters</button><button id="claude" hidden aria-describedby="cnote">Read with Claude</button></div>
+        <p class="small" id="cnote" style="margin:0" hidden>Messy writing? Claude, an AI made by Anthropic, reads it better. Pressing the button sends this photo to it. <a href="../privacy.html">Privacy</a></p>
         <div class="pick"><canvas id="zoom" width="192" height="192"></canvas><label>This letter is<input type="text" id="ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
         <div class="row"><button id="prev">Back</button><button id="next">Next</button><button id="drop">Remove</button><button id="join">Join next</button><button id="cut">Split</button><button id="undo" disabled>Undo</button></div>
         <details><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Fix the photo</summary>
@@ -173,8 +187,8 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
 </main>
 <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 <noscript><p style="padding:16px">Handwriting Typewriter needs JavaScript turned on.</p></noscript>
-<dialog id="dlg"><h2 id="dt"></h2><div class="vars" id="vars"></div><p class="small">Draw one with your finger or mouse. The letter sits on the solid line.</p><canvas id="pad" width="400" height="260"></canvas><div class="row"><button class="go" id="padok">Add this one</button><button id="padno">Clear</button><button id="dx">Done</button></div></dialog>
-<dialog id="sure"><h2>Delete all your letters?</h2><p>You would need to photograph your handwriting again.</p><div class="row"><button id="yes" class="go">Delete all</button><button id="no">Keep them</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div class="vars" id="vars"></div><p class="small">Draw one with your finger or mouse. The letter sits on the solid line.</p><canvas id="pad" width="400" height="260"></canvas><div class="row"><button class="go" id="padok">Add this one</button><button id="padno">Clear</button><button id="dx">Done</button></div></dialog>
+<dialog id="sure" aria-labelledby="st"><h2 id="st">Delete all your letters?</h2><p>You would need to photograph your handwriting again.</p><div class="row"><button id="yes" class="go">Delete all</button><button id="no">Keep them</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="vision.js"></script>
 <script src="sample.js"></script>

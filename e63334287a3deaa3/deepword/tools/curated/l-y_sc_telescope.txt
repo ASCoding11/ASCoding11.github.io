@@ -45,3 +45,14 @@ Orion Nebula
 supernova
 Halley's Comet
 sunspots
+
+[add]
+The sea|sea
+Wildlife
+Space|outer space
+space station|ISS
+Big Dipper|the Plough|Plough
+neighbors|your neighbour|neighbours
+solar eclipse|eclipse
+Saturn's rings|rings of Saturn
+airplane|Aeroplane

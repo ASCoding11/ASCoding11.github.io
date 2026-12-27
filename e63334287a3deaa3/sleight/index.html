@@ -85,7 +85,7 @@ body.sideways .kb button{height:32px}
     </div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/sleight/clues.js"></script>
 <script>
 'use strict';
@@ -119,7 +119,7 @@ const boxes = $('boxes'), endBox = $('endBox');
 function letters(a) { return a.replace(/[^A-Z]/g, ''); }
 function enumOf(a) { return '(' + a.split(' ').map(w => w.length).join(',') + ')'; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
-function save() { if (st.mode === 'daily') K.store.set(SLUG + ':day', { day: st.day, idx: st.idx, hints: st.hints, typed: st.typed, wrong: st.wrong, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
+function save() { if (st.mode === 'daily') K.Daily.put(SLUG, { day: st.day, idx: st.idx, hints: st.hints, typed: st.typed, wrong: st.wrong, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
 function start(m) {
   let saved = null;
   if (m === 'daily') {
@@ -289,7 +289,7 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && st.day !== K.today() && (st.done || !st.t0)) start('daily'); }, 1000);
+setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && K.Daily.due(st.day, st.done, st.t0)) start('daily'); }, 1000);
 start('daily');
 if (navigator.webdriver) window.__sl = { get st() { return st; }, start, hint, type, back, check, C, shareText, hintText, typeWord: w => Array.from(w.replace(/ /g, '')).forEach(ch => type(ch.toUpperCase())) };
 })();

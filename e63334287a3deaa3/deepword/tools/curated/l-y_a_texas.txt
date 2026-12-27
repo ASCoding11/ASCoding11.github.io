@@ -895,3 +895,8 @@ apple snail
 freshwater mussel
 texas fatmucket
 zebra mussel
+Black bear|bear
+Javelina|peccary
+Bison|buffalo
+Pronghorn|antelope
+Vulture|buzzard

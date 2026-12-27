@@ -165,3 +165,24 @@ zoo biscuits
 [add]
 Taco dip
 Banana pudding
+Fish pie
+Viennetta
+Arctic roll
+Battenberg|battenburg|battenberg cake
+Gateau|gateaux
+Strudel|apple strudel
+Lancashire hotpot|hotpot|hot pot
+Knickerbocker glory
+Banoffee pie
+Cheesecake
+Terrine
+Bread and butter pudding
+Jaffa cake|jaffa cakes
+Liquorice allsorts
+millionaire shortbread|millionaires shortbread|caramel slice|caramel shortbread
+neapolitan ice cream|neapolitan
+Angel layer cake|angel cake
+cake|tiered cake
+pancakes|pancake stack|stack of pancakes
+phyllo|filo pastry
+danish|danish pastry

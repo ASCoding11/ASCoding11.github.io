@@ -882,7 +882,6 @@ Traumatophobia
 Tremophobia
 Trichinophobia
 Trichopathophobia
-Triskadekaphobia
 Tropophobia
 Tuberculophobia
 Tyrannophobia
@@ -1580,3 +1579,4 @@ fear of jelly
 fear of soup
 fear of bread
 The number 13|thirteen
+The number 13|triskadekaphobia

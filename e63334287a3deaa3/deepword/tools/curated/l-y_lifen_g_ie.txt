@@ -196,7 +196,7 @@ Mungo
 Murdo
 Ninian
 Ruaraidh
-Ruairidh
+Ruairidh|ruairi|ruari
 Seumas
 Somerled
 Sorley
@@ -340,3 +340,4 @@ Elliw
 Nansi
 Gwennol
 Owena
+Dervla

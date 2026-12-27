@@ -26,11 +26,21 @@ colour, skin, beard and clothes, and everyone you play with sees you that way. M
 blades really meet, and every weapon has its own swings, guards and footwork.
 
 **Built** on three.js r187 (`/lib/three/r187/`, then `../autores.js` and `../netsmooth.js`) as plain scripts in
-`js/` under one namespace `HK`; contenders and animals are skinned bodies modelled in code (`js/body.js`,
-`js/fauna.js`) and animated procedurally (`js/rig.js`; the animals' gaits in `js/fauna.js`); gameplay never reads
+`js/` under one namespace `HK`; contenders are skinned bodies on the game's own bones (`js/body.js`, dressed in
+photo-real parts by `js/real.js`), animals are skinned bodies modelled in code (`js/fauna.js`), both animated procedurally (`js/rig.js`; the animals' gaits in `js/fauna.js`); gameplay never reads
 drawn meshes.
 
-**The look** is all made in code when the page loads, no pictures or models fetched: `js/flora.js` draws one leaf
+**The photo-real contenders** (`js/real.js`, `HK.Real`; the site's shared people, `peoplekit.md`). `body.js` keeps its
+bones, hit shapes, tunic skirt, belt, strap, scarf, hood, guard, hair and headwear; `real.js` replaces the trunk, arms,
+hands, legs, feet, neck and face with parts of the avatars (Longspur's `work`, `rolled` and `jacketf` bodies, four men's
+and four women's heads), moved onto the game's bind pose and fitted to its girth, so every pose, grip, Locker gear and
+tell-tale sign stays where it was. The avatar pictures only give shading and folds: the colour is still the look's own
+(tunic, trousers, boots, skin, hair, eyes, beard, face marks). A look picks the same head on every screen (by skin tone
+and seed), and nothing about it is sent or saved. If the files don't arrive within 12 seconds (or with `?coded`, for
+testing) everyone is the body made in code, as before. Phones and Fast load the half-size pictures. The Locker cuts its
+gear coarser over these bodies (`cutFor` in `locker.js`).
+
+**The rest of the look** is made in code when the page loads, no pictures or models fetched: `js/flora.js` draws one leaf
 picture and builds the tree crowns, pine boughs, bushes, grass and ferns from sprays cut out of it (a spray fades
 out when it comes between you and the camera: `W.watch`), `js/stones.js` the boulders, the stone ring, the Old Arch
 and the Spire, `js/fur.js` the animals' smooth skin and their coat (thin shells drawn only within 15 m,
@@ -170,6 +180,14 @@ climbs, not which tree, so `upTree` works that out: a bot on the branches stays 
 two climbs down, and one still on the ground thinks again. Before December 2026 the match froze if a bot was climbing.
 `node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
 database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
+
+**Nothing jumps from one frame to the next (December 2026).** The game puts people in new places in one step: up onto a
+stone, onto a trunk, off it onto the branches. In `js/rig.js`, `stepUp` draws the body (and `js/main.js` the camera)
+going over there in about a quarter of a second (`drO`, `drP`, `dYaw`), and `pos` is never touched. `carry` does the same
+for a hand or a foot whose place changes at once (stopping dead, taking off, starting a pickup), but never a hand in the
+middle of a blow or a shot, because where a blade goes decides what it hits. `swivel` stops an elbow or a knee flipping
+from one side to the other. `node e63334287a3deaa3/hemlock/tests/jump-check.js` plays three short matches and fails if
+limbs jump again.
 
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and

@@ -140,9 +140,9 @@
     MO.audio.play('mission_done', { vol: 0.9 }); MO.audio.setIntensity(0); MO.emit('state', 'done');
   };
   /* what killed you, first on the death screen (23 December 2026; before it said only where you come back in) */
-  const BY = { r: 'A rifleman shot you from {d} m away.', s: 'A man with a submachine gun shot you from {d} m away.', mg: 'The machine gun got you, from {d} m away.', nade: 'A grenade got you.', own: 'Your own grenade got you.', blast: 'You were too close to the blast.',
-    tank: 'A tank shell got you.', tankmg: 'The tank\'s machine gun got you, from {d} m away.', crush: 'The tank ran you down.', mortar: 'A mortar bomb got you.', shell: 'A shell came down too close to you.' };
-  const killer = () => { const P = MO.player, b = P.by; return b && BY[b.how] ? T(BY[b.how], { d: Math.max(1, Math.round(Math.hypot(b.x - P.pos.x, b.z - P.pos.z))) }) + ' ' : ''; };
+  const BY = { r: 'A rifleman shot you from {d} m away, {w}.', s: 'A man with a submachine gun shot you from {d} m away, {w}.', mg: 'The machine gun got you, from {d} m away, {w}.', nade: 'A grenade got you.', own: 'Your own grenade got you.', blast: 'You were too close to the blast.',
+    tank: 'A tank shell got you.', tankmg: 'The tank\'s machine gun got you, from {d} m away, {w}.', crush: 'The tank ran you down.', mortar: 'A mortar bomb got you.', shell: 'A shell came down too close to you.' };
+  const killer = () => { const P = MO.player, b = P.by; return b && BY[b.how] ? T(BY[b.how], { d: Math.max(1, Math.round(Math.hypot(b.x - P.pos.x, b.z - P.pos.z))), w: T(P.sideOf(b.x, b.z)) }) + ' ' : ''; };      // (and from which side, as you were facing: where to look when you come back in)
   MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
     M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
     document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)

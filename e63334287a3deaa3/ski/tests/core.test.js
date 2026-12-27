@@ -4,9 +4,10 @@ const PART = process.argv[4] || 'all'; // 'safe' or 'tricks' runs one half, so t
 const PF = require('../js/core.js'), N = +process.argv[2] || 400, M = +process.argv[3] || 7000;
 let bad = 0, longest = 0, T = 0, minGap = 9, airs = [], speeds = []; const why = {}, t0 = Date.now(); let steps = 0;
 if (PART !== 'tricks') for (let s = 1 + (+process.argv[5] || 0); s <= N + (+process.argv[5] || 0); s++) {
-  const m = new PF.Mountain(s * 7717, { first: s % 5 === 0 }), S = PF.newRun(m); let mv = 99;
-  while (!S.over && S.d < M && S.t < 900) { const I = PF.bot(S, 0); if (s % 3 === 0 && !S.rail) I.j = S.g || S.ld.t > 0.35; else if (s % 3 === 1 && S.g) I.y = S.v > 15 ? -0.6 : 0; PF.step(S, I); steps++; if (S.d > 150 && S.g) mv = Math.min(mv, S.v); for (const e of S.ev) if (e.t === 'land') airs.push(e.air); if (!Number.isFinite(S.y + S.v)) { S.why = 'NaN'; S.over = true; } }
+  const m = new PF.Mountain(s * 7717, { first: s % 5 === 0 }), S = PF.newRun(m); let mv = 99, over = 0;
+  while (!S.over && S.d < M && S.t < 900) { const I = PF.bot(S, 0); if (s % 3 === 0 && !S.rail) I.j = S.g || S.ld.t > 0.35; else if (s % 3 === 1 && S.g) I.y = S.v > 15 ? -0.6 : 0; PF.step(S, I); steps++; if (S.d > 150 && S.g) mv = Math.min(mv, S.v); for (const e of S.ev) if (e.t === 'land') airs.push(e.air); else if (e.t === 'gapped') over++; if (!Number.isFinite(S.y + S.v)) { S.why = 'NaN'; S.over = true; } }
   T += S.t; speeds.push(S.dist / S.t);
+  if (m.feats.filter((f) => f.done).length !== over) { bad++; why.paid = (why.paid || 0) + 1; } // a crevasse nobody has jumped yet must still pay
   if (S.over || S.t >= 900) { bad++; why[S.why || 'stuck'] = (why[S.why || 'stuck'] || 0) + 1; if (bad <= 12) { const mo = m.mods.filter((q) => q.d0 <= S.d).pop(); console.log('seed', s * 7717, 'fell', S.why, 'at', S.d.toFixed(0), PF.PLACES[S.place].id, mo.k, '+' + (S.d - mo.d0).toFixed(0), 'v', S.v.toFixed(1), 'off line', (S.x - m.at(m.L, S.d)).toFixed(1)); } }
 }
 if (PART !== 'tricks') airs.sort((a, b) => a - b); const pc = (a, p) => a[Math.floor((a.length - 1) * p)].toFixed(2);

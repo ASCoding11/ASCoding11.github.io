@@ -374,7 +374,7 @@ Carbon dioxide|co2
 Pollution
 Emissions
 Carbon footprint
-Noise level
+Noise level|noise|volume of noise
 Decibels
 Sound level
 Echo

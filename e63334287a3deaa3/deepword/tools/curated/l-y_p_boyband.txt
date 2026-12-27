@@ -31,6 +31,10 @@ Katseye
 Westlife
 New Edition
 The Cheetah Girls
+Take That
+Girls Aloud
+Pussycat Dolls
+--- 30
 
 [gem]
 The Monkees
@@ -39,3 +43,17 @@ Menudo
 S Club 7
 Bananarama
 En Vogue
+
+[add]
+Pussycat Dolls|The Pussycat Dolls
+A1
+Bros
+Cleopatra
+Honeyz
+Mis-Teeq
+Liberty X
+Stooshe
+Salt-N-Pepa|Salt n Pepa
+The Nolans|Nolan Sisters
+One Direction|1D
+S Club 7|S Club

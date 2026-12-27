@@ -39,3 +39,8 @@ Stickleback
 Spiny mouse
 Stonefish
 Lumpsucker
+
+[add]
+Pufferfish|blowfish
+Tenrec|hedgehog tenrec
+Sea urchin|sea hedgehog

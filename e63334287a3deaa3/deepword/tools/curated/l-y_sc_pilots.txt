@@ -28,6 +28,7 @@ Yuri Gagarin
 Alan Shepard
 Louis Bleriot
 Jimmy Stewart
+Amy Johnson
 
 [gem]
 Harriet Quimby
@@ -37,3 +38,14 @@ Douglas Bader
 Jacqueline Cochran
 Steve Fossett
 Beryl Markham
+
+[add]
+Biggles
+Iceman
+Brian Trubshaw|Trubshaw
+Johnnie Johnson
+Sailor Malan
+Eric Brown|Winkle Brown
+Dick Dastardly
+John Alcock|Alcock and Brown
+Red Baron|Baron von Richthofen

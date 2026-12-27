@@ -466,3 +466,10 @@ Rowan
 Bud
 Rover the cat
 Katrina
+Tabby McTat
+Mog|Meg's cat
+Larry the Cat|Larry|Downing Street cat
+Thomas O'Malley|O'Malley
+Mr. Mistoffelees|Mistoffelees
+Bob the Street Cat|Street Cat Bob|Bob
+Orlando the Marmalade Cat|Orlando

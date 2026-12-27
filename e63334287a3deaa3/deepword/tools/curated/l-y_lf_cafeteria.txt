@@ -198,7 +198,7 @@ Side salad
 Caesar salad
 Chef salad
 Fruit salad
-Mixed vegetables
+Mixed vegetables|vegetables|veg
 Steamed vegetables
 Spinach
 Cauliflower
@@ -254,7 +254,7 @@ Flavored water
 Sparkling water
 Milkshakes
 Hot chocolate
-Water pitchers
+Water pitchers|water jug|jug|jugs
 Ice
 Ice machine
 Soda machine
@@ -293,7 +293,7 @@ Cafeteria manager
 Cook
 Dietitian
 Lunch aide
-Lunch monitor
+Lunch monitor|lunchtime supervisor|monitors|dinner monitor
 Recess aide
 Custodian
 Nurse
@@ -621,7 +621,7 @@ Delivery truck
 Loading dock
 Pallets
 Dollies
-Carts
+Carts|trolley
 Food carts
 Rolling carts
 Warming cabinet
@@ -707,3 +707,23 @@ Portion cups
 Souffle cups
 Toothpicks
 Coffee stirrers
+Serving hatch|hatch
+Serving counter|counter
+Packed lunch|packed lunches
+Slop bucket
+Card reader
+Custard
+Hot plate|hotplate
+Spilt food|spilled food
+Drinks|drink
+Silverware|cutlery
+Lunch ladies|dinner ladies
+Cash register|till
+Trash|bins
+Yogurt|yoghurt
+Chips|crisps
+Principal|head teacher
+Line|queue
+Kids|children|pupils
+Pudding|sponge pudding
+Mop bucket|bucket

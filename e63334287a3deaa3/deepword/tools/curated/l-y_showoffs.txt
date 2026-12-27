@@ -45,3 +45,6 @@ Praying mantis
 Guppy
 Mandrill
 Lyrebird
+
+[add]
+Pufferfish|blowfish

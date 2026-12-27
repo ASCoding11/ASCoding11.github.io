@@ -35,6 +35,8 @@ cannoli
 peppers
 cored apple
 --- 30
+polo mints
+Hula Hoops
 
 [gem]
 rigatoni
@@ -44,4 +46,11 @@ king cake
 medu vada
 linzer cookies
 crullers
-polo mints
+
+[add]
+Hula Hoops|hula hoop
+Spaghetti hoops
+Haribo rings|haribo ring|fizzy rings
+polo mints|polo|polos|polo fruits
+calamari|squid rings|squid ring
+party rings|iced ring biscuit|iced ring biscuits

@@ -24,6 +24,12 @@ export default {
   saves: ['fastbreak:save'], saved: () => __fb.SAVE.rec,
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('fastbreak:save', JSON.stringify(v)), v), is = () => t.eval(() => { const S = __fb.SAVE; return [S.mine, S.opp, S.diff, S.rec.rookie, S.rec.pro, S.rec.allstar]; });
+      await set({ v: 1, mine: 'x', opp: 99, diff: 7, len: 'x', rec: { rookie: [4, 1], pro: null, allstar: 'x' } }); await t.load(true); t.same(await is(), [0, 1, 'pro', [4, 1], [0, 0], [0, 0]], 'the bad parts'); await start(t);
+      await set({ v: 1, mine: 3, opp: 2, diff: 'rookie', len: 60, rec: { rookie: [12, 1], pro: [30, 14], allstar: [5, 9] } }); await t.load(true); t.same(await is(), [3, 2, 'rookie', [12, 1], [30, 14], [5, 9]], 'a good save'); await start(t);
+      await set({ v: 1, rec: [] }); await t.load(true); t.same(await t.eval(() => JSON.parse(JSON.stringify(__fb.SAVE.rec)).rookie), [0, 0], 'a record that would be lost when it is saved');
+    },
     'inside the arc is 2, behind it 3, and they get the ball': async t => {
       await start(t); await ball(t, 8, 0, { score: [0, 0] }); await shoot(t, 0); await t.needs(() => __fb.G.score[0], 3000, 'the shot went up and never in'); await t.run(50); t.same(await score(t), [2, 0], 'the score after a shot from 4.7 m'); t.same(await t.eval(() => [__fb.G.poss, __fb.G.inb && __fb.G.inb.team]), [1, 1], 'whose ball it is after that');
       await ball(t, 5, 0, { score: [0, 0] }); await shoot(t, 0); await t.needs(() => __fb.G.score[0], 3000, 'the shot from behind the arc never went in'); await t.run(50); t.same(await score(t), [3, 0], 'the score after a shot from 7.7 m');
@@ -36,6 +42,10 @@ export default {
     'a shot in the air at the buzzer counts, and the record is kept': async t => {
       await start(t); await ball(t, 8, 0, { q: 4, clock: 9, score: [20, 20] }); await shoot(t, 0); await t.eval(() => { __fb.G.clock = 0.05; }); await over(t); await luck(t); t.same([await t.text('#oT'), await t.eval(() => __fb.G.score)], ['YOU WIN', [22, 20]], 'the results'); await t.press('#oAgain'); await t.run(200); await time(t, 18, 21); await over(t); t.same(await t.text('#oT'), 'FINAL', 'the results after a loss');
       await t.load(true); t.same(await t.eval(() => __fb.SAVE.rec.pro), [1, 1], 'the record once the game is opened again'); t.check((await t.text('#tRec')).includes('1–1'), 'the title shows the record as “' + await t.text('#tRec') + '”');
+    },
+    'with the clock running out the computer lets it go from anywhere, unless it is ahead in the last quarter': async t => {
+      await start(t); const last = async (q, score) => { await ball(t, -6, 0, { q, clock: 100, score }); await t.eval(() => { const { G } = __fb, h = __fb.mate(1, 0); __fb.newPoss(1); Object.assign(h, { x: 6, z: 0, face: -Math.PI / 2, dr: null, post: false, fake: 0, th: 9, held: 1 }); Object.assign(G, { clock: 0.6, shot: 24, front: false }); Object.assign(G.ball, { st: 'held', h: h.i }); window.__let = false; clearInterval(window.__w); window.__w = setInterval(() => { if (G.ball.st === 'shot' && G.pl[G.ball.shooter].team === 1) window.__let = true; }, 4); }); await t.needs(() => __fb.G.mode === 'break' || __fb.G.mode === 'over', 6000, 'the quarter never ended'); return t.eval(() => window.__let); };
+      t.check(await last(2, [10, 10]), 'level in the second quarter, and the computer never let it go'); await t.press('#bGo'); await t.run(300); t.check(!await last(4, [10, 12]), 'ahead in the last quarter, and the computer threw it away');
     },
     'level after four quarters goes to overtime': async t => { await start(t); await time(t, 20, 20); await t.needs(() => !document.querySelector('#brk').hidden, 4000, 'level at the buzzer, and no break'); t.same(await t.text('#bT'), 'Tied: overtime', 'the break'); await t.press('#bGo'); await t.run(300); t.same(await t.eval(() => [__fb.G.q, __fb.G.mode, __fb.G.score]), [5, 'tip', [20, 20]], 'the period, what is on and the score'); },
     'fouls add up: past the team’s limit it is two free throws, and a man at his own limit is out for good': async t => {
@@ -71,10 +81,16 @@ export default {
     },
   },
   breaks: [
+    { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad record in the save is kept', find: 'if (!won(SAVE.rec[d]))', put: 'if (false)', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a list for a record in the save is kept', find: ' || Array.isArray(SAVE.rec)', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good record is wiped with the bad', find: 'if (!won(SAVE.rec[d]))', put: 'if (true)', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'every basket is two', find: "launchShot(p, make, three ? 3 : 2, kind);", put: 'launchShot(p, make, 2, kind);', test: 'inside the arc is 2, behind it 3, and they get the ball' },
     { name: 'a free throw is worth two', find: "launchShot(p, good, 1, 'ft');", put: "launchShot(p, good, 2, 'ft');", test: 'a free throw is one, if it goes in' },
     { name: 'the shot clock never ends', find: "if (G.shot <= 0 && b.st !== 'shot'", put: "if (false && b.st !== 'shot'", test: 'when the shot clock runs out it is their ball' },
     { name: 'the buzzer stops a ball in the air', find: "if (G.clock <= 0 && !(b.st === 'shot' ||", put: "if (G.clock <= 0 && !(", test: 'a shot in the air at the buzzer counts, and the record is kept' },
+    { name: 'the computer holds the ball at the buzzer', find: 'if (G.clock < 0.65 && G.clock < G.shot', put: 'if (false', test: 'with the clock running out the computer lets it go from anywhere, unless it is ahead in the last quarter' },
+    { name: 'the computer throws it up when it is ahead', find: '(G.q < 4 || G.score[team] <= G.score[1 - team])', put: 'true', test: 'with the clock running out the computer lets it go from anywhere, unless it is ahead in the last quarter' },
     { name: 'a level game just ends', find: 'if (G.q >= 4 && G.score[0] !== G.score[1]) return endGame();', put: 'if (G.q >= 4) return endGame();', test: 'level after four quarters goes to overtime' },
     { name: 'no foul is ever one too many for the team', find: 'const pen = G.tf[d.team] + 1 >= LEN().bonus;', put: 'const pen = false;', test: 'fouls add up: past the team’s limit it is two free throws, and a man at his own limit is out for good' },
     { name: 'a man who fouled out comes back in', find: 'if (onCourt(c) || c.pf >= lim && G.fouls) continue;', put: 'if (onCourt(c)) continue;', test: 'fouls add up: past the team’s limit it is two free throws, and a man at his own limit is out for good' },

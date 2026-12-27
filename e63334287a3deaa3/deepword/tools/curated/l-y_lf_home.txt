@@ -35,6 +35,8 @@ Dorm
 Flat
 Log cabin
 --- 30
+Detached house
+Terraced house
 
 [lure]
 Boat
@@ -104,7 +106,7 @@ housing estate
 prefab|post-war prefab
 back-to-back house
 two-up two-down
-end of terrace
+end of terrace|end terrace
 mews house
 townhome
 coach house
@@ -327,7 +329,7 @@ cluster home
 villa home
 carriage home
 twin home
-semi
+semi|semi detached
 quadplex
 multiplex
 garden-style apartment
@@ -641,6 +643,10 @@ senior housing
 supported living
 care home
 sheltered housing
+detached house|detached
+terraced house|terrace
+Static caravan
+Barn conversion
 
 [drop]
 hammock

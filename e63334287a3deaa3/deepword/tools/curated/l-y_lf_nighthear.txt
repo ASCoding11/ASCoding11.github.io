@@ -84,7 +84,7 @@ Cat litter box scratching|litter box
 Cat playing with a toy
 Cat chasing something
 Bird in the chimney
-Mouse in the wall|mice in the walls
+Mouse in the wall|mice in the walls|mice scratching
 Rat in the attic
 Bats in the attic
 Something in the attic
@@ -219,7 +219,7 @@ Recycling truck
 Bottles clinking
 Glass bottles in recycling
 Dumpster lid slamming
-Delivery truck
+Delivery truck|lorry
 Mail truck
 Pizza delivery
 Food delivery driver
@@ -479,7 +479,7 @@ Neighbors kids
 Neighbors fighting
 Neighbors talking
 Neighbors yelling
-Someone shouting outside
+Someone shouting outside|shouting
 People walking by
 Footsteps outside
 Gravel crunching
@@ -489,7 +489,7 @@ Something knocking
 Branch tapping
 Scratching at the door
 Clawing
-Squeaking
+Squeaking|bed creaking
 Squeaky floorboard
 Squeaky door
 Squeaky hinge
@@ -505,7 +505,7 @@ Popping
 Crackling
 Ticking
 Chirping
-Dripping
+Dripping|tap dripping|dripping tap
 Whooshing
 Howling
 Growling
@@ -603,3 +603,16 @@ Katydids singing
 Night birds
 Whippoorwill calling
 Mockingbird singing all night
+Central heating|heating
+Milk float|milkman
+Hedgehog|hedgehogs
+Smoke detector|smoke alarm
+Vacuum|hoover
+The refrigerator humming|fridge humming
+Your own heartbeat|my heartbeat
+TV|telly
+Motorcycle|motorbike
+Bird|birdsong
+Fox screaming|foxes screaming
+Garbage truck|bin lorry|bin men
+Cat|cats

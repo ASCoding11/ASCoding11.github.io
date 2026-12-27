@@ -299,3 +299,4 @@ Energy bar|protein bar|granola bar|snacks|snack
 Banana|bananas
 Pickle juice
 Chewing gum|gum
+Jockstrap

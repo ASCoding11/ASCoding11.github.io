@@ -32,11 +32,27 @@ Jungkook
 Anitta
 Tyla
 Selena
+Sting
+Elvis
+--- 30
 
 [gem]
 Björk
 Enya
 Seal
-Sting
 Moby
 Fergie
+
+[add]
+Kylie
+Elvis
+Yungblud
+Zayn
+Morrissey
+Ye|Kanye
+Toyah
+Sinitta
+Sonia
+Shanice
+Jamelia
+Cheryl

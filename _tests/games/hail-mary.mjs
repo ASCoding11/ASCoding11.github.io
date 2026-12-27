@@ -13,6 +13,12 @@ const handoff = async t => { await t.key('5'); await t.needs(() => __hm.stage ==
 const dive = async t => { await t.key(' '); await t.needs(() => __hm.play && __hm.play.done, 2000, 'you dived and the play went on'); const x = await t.eval(() => __hm.play.res.x); await next(t); return x; };
 // hold the button on this place on the field, let go: the pass
 const pass = async (t, x, y) => { const p = await t.eval(([x, y]) => __hm.scr(x, y), [x, y]); await t.page.mouse.move(p.x, p.y); await t.page.mouse.down(); await t.run(100); await t.page.mouse.up(); await t.needs(() => __hm.play.ball.st === 'air', 500, 'you let go of the button and nothing was thrown'); };
+// the numbers a play is drawn with: with these every catch and tackle that can happen does (the game takes a play's seed from Math.random as it is called)
+const sure = t => t.eval(() => { window.__rnd ||= Math.random; Math.random = () => 0.10858376590403147; }), chance = t => t.eval(() => { Math.random = window.__rnd; });
+const call = async (t, k) => { await sure(t); await t.key(k); await t.needs(() => __hm.stage === 'live', 1000, 'the play never began'); await chance(t); };
+// only these players stay on their feet, each where the test puts him
+const only = (t, who) => t.eval(who => { __hm.play.P.forEach(p => { p.fall = 99; }); who.forEach(([i, x, y]) => { const p = __hm.play.P[i]; p.fall = 0; if (x != null) Object.assign(p, { x, y, vx: 0, vy: 0 }); }); }, who);
+const runner = t => t.needs(() => __hm.play.ball.st === 'held' && __hm.play.ball.who === 1, 2000, 'the runner never got the ball');
 
 export default {
   ready: () => window.__hm && !document.querySelector('#menu').hidden,
@@ -75,6 +81,35 @@ export default {
       [x, g] = await end(); t.same(g, [3, 180, 'A', 1, 85], 'quarter, clock, whose ball, down and place after half time, when you started the game'); t.same([await t.text('#bQ'), await t.text('#bClock')], ['Q3', '3:00'], 'the board');
       await leave(t); await ball(t, { q: 2, los: 40, fd: 60, rcv: 'A' }); [x, g] = await end(); t.same(g, [3, 180, 'H', 1, 35], 'the same when they started it');
     },
+    'a pass right at the other team is theirs where the man goes down, and six points when he takes it all the way': async t => {
+      const picked = async () => { await ball(t, { los: 60, fd: 70 }); await call(t, '3'); await only(t, [[0], [13, 75, 26]]); await t.run(100); await pass(t, 75, 26); await t.needs(() => __hm.play.ball.st === 'held' && __hm.play.ball.who === 13, 3000, 'a pass right at a defender with nobody else near was not picked off'); };
+      await picked(); await t.run(700); const x = await t.eval(() => { const c = __hm.play.P[13]; c.y = -0.5; return c.x; }); await next(t); const g = await t.eval(() => [__hm.G.poss, __hm.G.dn, __hm.G.los, __hm.G.sH, __hm.G.sA]); t.same([g[0], g[1], g[3], g[4]], ['A', 1, 0, 0], 'whose ball, down and score after an interception'); t.check(x < 74 && Math.abs(g[2] - x) < 0.5, `he went out at ${x.toFixed(1)} and they start at ${g[2]}`);
+      await leave(t); await picked(); await t.eval(() => { __hm.play.P[13].x = 10.4; }); await t.needs(() => __hm.G.sA > 0, 5000, 'an interception taken all the way back scored nothing'); t.same([await score(t), await t.text('#bRsc')], [[0, 6, 'A'], '6'], 'the score, whose try it is, and their score on the board'); await t.needs(() => __hm.stage === 'call' && __hm.G.ph === 'C', 12000, 'the game did not go on after their try'); t.same(await t.eval(() => [__hm.G.poss, __hm.G.los]), ['H', 35], 'whose ball and where after their try');
+      await t.eval(() => { Object.assign(__hm.G, { q: 4, ck: 0.1 }); }); await handoff(t); await dive(t); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the game did not end'); t.same([await t.text('#endTitle'), ...await t.eval(() => [...document.querySelectorAll('#eStats tr:nth-child(2) td')].filter((e, i) => i === 1 || i === 4).map(e => e.textContent))], ['YOU LOSE', '0/1', '1'], 'the end screen: the title, your passes, and your interceptions');
+    },
+    'on defense you move one man, E takes the one nearest the ball, and his dive stops the runner: on fourth down the ball is yours': async t => {
+      await t.press('#play'); await sure(t); await t.eval(() => { Object.assign(__hm.G, { poss: 'A', los: 60, fd: 59, dn: 4, rcv: 'H' }); }); await t.needs(() => __hm.stage === 'call', 4000, 'no play could be called'); t.same(await t.eval(() => [__hm.callSide, document.querySelectorAll('#callGrid .card').length > 1]), ['def', true], 'what you are asked to pick, and that there is a choice'); await call(t, '1'); await runner(t);
+      await only(t, [[1, 66, 26], [9, 40, 45], [13, 63, 26]]); const at = () => t.eval(() => [9, 13].map(i => __hm.play.P[i].x)); await t.eval(() => { __hm.play.P[13].stun = 9; });
+      const a = await at(); await t.key('d', 200); const b = await at(); t.check(b[0] > a[0] + 0.5, `the man you play stood at ${a[0].toFixed(1)}, and after holding D at ${b[0].toFixed(1)}`); await t.eval(() => { const P = __hm.play.P; Object.assign(P[1], { x: 66, y: 26, vx: 0, vy: 0 }); Object.assign(P[13], { x: 64.2, y: 26, vx: 0, vy: 0, stun: 0, tcd: 9 }); });
+      await t.key('e'); await t.eval(() => { __hm.play.P[13].tcd = 0; }); await t.key(' '); t.same(await t.eval(() => [__hm.play.P[13].lunged, __hm.play.P[9].lunged]), [true, false], 'who dives after you changed to the man next to the runner: he, and not the one you had'); await t.needs(() => __hm.play.done, 400, 'the dive did not bring the runner down'); const x = await t.eval(() => __hm.play.res.x); await next(t);
+      const g = await t.eval(() => [__hm.G.poss, __hm.G.dn, __hm.G.los]); t.same(g.slice(0, 2), ['H', 1], 'whose ball and which down after you stopped them on fourth down'); t.check(Math.abs(g[2] - x) < 0.05, `he went down at ${x.toFixed(1)}, and you start at ${g[2]}`);
+    },
+    'a juke gets you past a tackler who brings you down without it': async t => {
+      const meet = async juke => { await ball(t, { los: 40, fd: 50 }); await call(t, '5'); await runner(t); await only(t, [[1, 40, 26], [13, 46, 26]]); await t.until(() => { const { P, done } = __hm.play; return done || Math.hypot(P[1].x - P[13].x, P[1].y - P[13].y) < 1.2; }, 3000); if (juke) await t.key('ShiftLeft'); await t.until(() => __hm.play.done || __hm.play.P[1].x > 55, 4000); const r = await t.eval(() => [__hm.play.done, __hm.play.P[1].x]); await leave(t); return r; };
+      const a = await meet(false), b = await meet(true); t.check(a[0] && a[1] < 50, `without a juke the runner ${a[0] ? 'went down' : 'was still going'} at ${a[1].toFixed(1)}, with the tackler waiting at 46`); t.check(!b[0] && b[1] > 55, `with one he ${b[0] ? 'went down' : 'was still going'} at ${b[1].toFixed(1)}`);
+    },
+    'the harder the setting, the faster the other team, and never your own': async t => {
+      const speeds = []; for (const d of ['easy', 'normal', 'hard']) {
+        await t.press(`[data-d=${d}]`); await ball(t, { los: 30, fd: 40 }); await call(t, '5'); await runner(t); await only(t, [[1, 35, 45], [13, 90, 45]]); await t.run(1500);
+        speeds.push(await t.eval(() => [13, 1].map(i => { const p = __hm.play.P[i]; return Math.hypot(p.vx, p.vy); }))); await leave(t);
+      }
+      const [e, n, h] = speeds.map(s => s[0]), mine = speeds.map(s => s[1].toFixed(2)); t.check(e > 1 && n > e * 1.03 && h > n * 1.03, `their man runs at ${[e, n, h].map(v => v.toFixed(2)).join(', ')} yards a second on easy, normal and hard`); t.check(mine[0] > 1 && mine.every(v => v === mine[0]), 'your runner at ' + mine.join(', '));
+    },
+    'if you never pick, a play is called when the time shown is up, and after a touchdown the kick': async t => {
+      const wait = async () => { const n = await t.eval(() => parseInt(document.querySelector('#callTimer').textContent)); t.need(n > 3, 'the clock for picking shows ' + n); await t.run(n * 1000 - 1500); t.same(await t.eval(() => __hm.stage), 'call', 'what is going on just before the time is up'); await t.run(2000); };
+      await ball(t, {}); await wait(); t.same(await t.eval(() => [__hm.stage, __hm.play && __hm.play.O]), ['live', 'H'], 'what is going on after it, and who has the ball'); await leave(t);
+      await ball(t, { ph: 'P', sH: 6, los: 110, fd: 110 }); await wait(); t.same(await t.eval(() => [__hm.stage, !!__hm.kickSt && __hm.kickSt.kind]), ['kick', 'xp'], 'the same after a touchdown'); await kick(t, true); await next(t); t.same(await score(t), [7, 0, 'A'], 'the score and whose ball after that kick');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#hud').hidden && __hm.mode === 'online', 12000, 'could not get into the room'); },
@@ -95,6 +130,15 @@ export default {
     { name: 'a punt into the end zone is not brought out', find: "{startDrive(g,D,ownYd(D,20));sub='Touchback'}else startDrive(g,D,spot);", put: '{startDrive(g,D,spot)}else startDrive(g,D,spot);', test: 'a punt hands the ball over far down the field, and going down in your own end zone costs two points and the ball' },
     { name: 'no points for a safety', find: "g['s'+D]+=2;msg='SAFETY'", put: "msg='SAFETY'", test: 'a punt hands the ball over far down the field, and going down in your own end zone costs two points and the ball' },
     { name: 'the same team has the ball after half time', find: 'const t=other(g.rcv);startDrive', put: 'const t=g.rcv;startDrive', test: 'half time gives the ball to the team that did not start with it, the other breaks change nothing' },
+    { name: 'an interception goes back to the 25', find: '{startDrive(g,D,R.x);g.by=clamp(R.y,21,32.3)}', put: '{startDrive(g,D,ownYd(D,25));g.by=clamp(R.y,21,32.3)}', test: 'a pass right at the other team is theirs where the man goes down, and six points when he takes it all the way' },
+    { name: 'an interception taken all the way back is your touchdown', find: "g.poss=D;g['s'+D]+=6;msg='PICK SIX!'", put: "g.poss=D;g['s'+O]+=6;msg='PICK SIX!'", test: 'a pass right at the other team is theirs where the man goes down, and six points when he takes it all the way' },
+    { name: 'interceptions are not counted', find: 'if(R.int)so.it++', put: 'if(false)so.it++', test: 'a pass right at the other team is theirs where the man goes down, and six points when he takes it all the way' },
+    { name: 'E does not change the man you play', find: 'if(sw)it.sw=nearestDef();', put: '', test: 'on defense you move one man, E takes the one nearest the ball, and his dive stops the runner: on fourth down the ball is yours' },
+    { name: 'every dive bounces off', find: 'let pt=e.lungeT>0?.9:', put: 'let pt=e.lungeT>0?0:', test: 'on defense you move one man, E takes the one nearest the ball, and his dive stops the runner: on fourth down the ball is yours' },
+    { name: 'a juke fools nobody', find: 'if(car.jukeT>0&&e.lungeT<=0){', put: 'if(false){', test: 'a juke gets you past a tackler who brings you down without it' },
+    { name: 'every setting is the same', find: "return mode==='practice'&&t!==myTeam?DIFF[diffKey]:NEUT", put: 'return NEUT', test: 'the harder the setting, the faster the other team, and never your own' },
+    { name: 'the setting is for your own team too', find: "return mode==='practice'&&t!==myTeam?DIFF", put: "return mode==='practice'?DIFF", test: 'the harder the setting, the faster the other team, and never your own' },
+    { name: 'the time to pick never runs out', find: 'if(left>0)return;', put: 'return;', test: 'if you never pick, a play is called when the time shown is up, and after a touchdown the kick' },
     { name: 'the pause screen does not stop the game', find: "if(mode==='practice')paused=true;", put: '' },
     { name: 'the team name is not kept', find: "||'Rivals';store.set('team',myName)});", put: "||'Rivals'});" },
     { name: 'the result of a play stays in one window', find: "if(mode==='online')Net.send(e);", put: '', test: 'online' },

@@ -35,6 +35,7 @@ Bar
 Pizza
 TV
 --- 30
+Cutlery
 
 [lure]
 Tablecloth
@@ -699,3 +700,12 @@ Cold bar
 Toppings bar
 Chocolate fountain
 Ice sculpture
+Brown sauce|HP sauce
+Ketchup|red sauce
+Mayonnaise|mayo
+Restroom|loo
+Pitcher|jug of water
+Dessert cart|dessert trolley
+Cash register|till
+Card reader|card machine
+Plates|crockery

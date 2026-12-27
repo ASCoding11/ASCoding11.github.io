@@ -181,7 +181,7 @@ Rows of chairs|chairs|seating
 Rocking chairs
 Massage chairs
 Sleeping pods|nap pods
-Sleeping passengers|people sleeping
+Sleeping passengers|people sleeping|sleeping people
 Outlets|power outlets|plugs|sockets
 USB ports
 Phone chargers
@@ -1700,3 +1700,5 @@ People putting shoes back on
 Belt being put back on
 Lost laptop
 Forgotten tray items
+Stairs|steps
+Marshal|high vis workers

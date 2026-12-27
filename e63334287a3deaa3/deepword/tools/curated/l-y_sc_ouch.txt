@@ -35,6 +35,7 @@ scissors
 bed of nails
 snow
 --- 30
+Stone
 
 [gem]
 sea urchin
@@ -90,7 +91,7 @@ Sea holly
 Teasel
 Pineapple top
 Chestnut burr
-Horse chestnut case|conker case
+Horse chestnut case|conker case|conker shell
 Beech nut husks
 Sycamore balls
 Buckeye husk
@@ -519,7 +520,7 @@ Aquarium rocks
 Scallop shell
 Cockle shell
 Whelk shell
-Snail shell
+Snail shell|snail
 Sea snail
 Barnacle covered rock
 Coral rubble
@@ -613,7 +614,7 @@ Tussock moth caterpillar
 Hickory tussock caterpillar
 Flannel moth caterpillar
 Slug caterpillar
-Stinging nettle patch
+Stinging nettle patch|nettle|nettles
 Bull nettle
 Spurge nettle
 Wood nettle
@@ -639,3 +640,11 @@ Crab trap
 Lobster trap
 Mouse trap snap|snap trap
 Rat trap
+Stone
+Needle
+Prickles
+Shingle
+Tarmac|hot tarmac
+Meccano
+Brio train track|brio
+plug|upturned plug

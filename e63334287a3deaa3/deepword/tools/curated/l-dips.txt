@@ -1008,7 +1008,7 @@ Cheese and garlic dip
 Garlic and herb dip
 Sour cream dip
 Onion dip
-Chive dip
+Chive dip|cheese and chive
 Blue cheese and bacon dip
 Bacon cheddar ranch dip
 Hormel chili dip

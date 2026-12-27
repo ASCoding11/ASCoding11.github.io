@@ -182,7 +182,7 @@ Self-rising cornmeal
 Cornmeal mix
 Pancake mix
 Waffle mix
-Cake mix
+Cake mix|sponge mix
 Brownie mix
 Muffin batter
 Bread mix
@@ -864,3 +864,8 @@ Lefse dough
 Flatbrød dough
 Rieska dough
 Karelian pie dough
+pie dough|pastry
+almond flour|ground almonds
+yorkshire pudding batter|yorkshire batter
+tempura batter|tempura
+wholemeal|wholemeal flour

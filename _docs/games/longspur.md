@@ -36,7 +36,8 @@ taken up again.
 **Storage:** one localStorage key, `longspur:v1` (cash, health, where you and your horse stand, the hour and day,
 how far the story has gone, guns, rounds, the saddlebag, which hints were shown, and settings: look speed, invert,
 graphics, sound, music, camera shake, hold-to-aim); it is saved every 25 seconds when no fight is on, when a job
-ends, at a shop, on Save and leave and when the tab is hidden or closed. Language is the Back Room's shared
+ends, at a shop, on Save and leave and when the tab is hidden or closed. `mend` in `core.js` puts a part of a damaged save
+that isn't a number (or a part) back to a new player's and keeps the rest, so a new field that is neither needs a line there. Language is the Back Room's shared
 `backroom:lang`; every line is in `es.js` (`#app` has `data-noi18n`, the game translates itself with `LS.t`). No
 Firebase, nothing online, no ads, no files from outside the site except the two Google fonts (Rye, Zilla Slab). It
 opens with the shared loading screen (`../loadscreen.js`, set up at the top of `<body>`: its picture is `load.webp`,
@@ -63,8 +64,9 @@ each other missing.
 step aside for each other, and outlaws on horses ride round them to reach you; before, everyone walked straight at things.
 It uses Recast from the shared engine tools (`Engine.pathWorld` in `/lib/engine/engine.js`): squares of 36 m, made only
 where someone is walking, about 5 ms each here (the town's are made while the title is up, and those round a gang's posts
-when the gang is made, slowly, so a fight doesn't start with a stutter). Horses keep off the porches. `life.js` calls
-`LS.paths.go`, so anything new that walks should too. Wildlife still steers for itself.
+when the gang is made, slowly, so a fight doesn't start with a stutter). Horses keep off the porches: yours stops at the edge, and
+everyone else's slides along it (`travel` in `folk.js`; before, Kell's riders could stand jammed against a Main Street porch).
+`life.js` calls `LS.paths.go`, so anything new that walks should too. Wildlife still steers for itself.
 
 **Loose things** (`js/loose.js`, December 2026): the 22 barrels, 44 crates and 44 bottles are no longer part of the
 buildings' meshes. `build.js` lists them in `LS.town.loose`; `loose.js` draws them (one draw call a kind) and, once one is

@@ -64,7 +64,9 @@ for 2.5 s (`core.jam`; full crates behind a slow minecart don't blame the lift, 
 **The rule: each new thing makes the one before it small change.** A shaft digs 8 times what the one above does and
 a mine dwarfs the last, and the game shows it: every shaft button carries a thin share-of-income strip and its
 percentage, the shaft panel and Crew list say "Share of this mine", and Mines shows each mine's share of all income
-and what the next one is worth (`core.shaftShare`, `core.mineShares`). Six mines, 10 shafts each, 13 ores (`mult`,
+and what the next one is worth (`core.shaftShare`, `core.mineShares`). The shaft's number and its share
+stand in the top right corner of the rock face, so the ore there starts under them and never behind the words.
+Six mines, 10 shafts each, 13 ores (`mult`,
 price, `unlockG`): Sunny Hollow (×1, free, 12), Ruby Ridge (×50K, $10M, 14), Frostfang Peak (×2.5B, $100B, 16),
 Cinder Gorge (×5e15, $2e20, 23; dusk), Comet Crater (×5e23, $8e28, 53; night with a moon) and Prism Deep (×5e33,
 $4e42, 80; crystal trees). A new mine comes with the manager of its first shaft (`openMine`), so it earns from the

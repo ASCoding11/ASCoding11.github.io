@@ -64,6 +64,18 @@ export default {
       await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0); t.check((await wall())[0], 'the boots do not catch the wall'); await t.run(1200); t.same((await wall()).slice(0, 2), [false, 0], 'some time after the wall: still on it, the pose');
       await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0, true); await t.eval(() => { SR.Cam.yaw = Math.PI; }); await t.run(450); const v = await t.eval(() => [SR.G.player.mode, SR.G.player.vel.z]); await k.up('w'); await k.up('Shift'); t.check(v[0] === 'fly' && v[1] < -35, 'fly held and the view turned round, and it does not shoot off the wall: ' + v);
     },
+    'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
+      const hover = async () => { await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; }); await t.run(1300); };
+      // how long the legs are from hip to ankle, and how steeply the toes point down (1: straight down, and the jets under the soles would blow backwards)
+      const legs = () => t.eval(() => { const B = SR.G.player.actor.bones, at = n => B[n].getWorldPosition(new THREE.Vector3()), l = s => { const f = at('foot_' + s), b = at('ball_' + s); return [at('thigh_' + s).distanceTo(f), (f.y - b.y) / f.distanceTo(b)]; }, a = l('l'), b = l('r'); return [(a[0] + b[0]) / 2, Math.max(a[1], b[1]), SR.G.player.pos.y]; });
+      await hover(); const rest = await legs(); let drawn = 9, y1 = 0; await k.down('Space'); for (let i = 0; i < 12; i++) { await t.run(17); const l = await legs(); drawn = Math.min(drawn, l[0]); if (i === 5) y1 = l[2]; }
+      await t.run(600); const up = await legs(); await k.up('Space');
+      t.check(y1 > rest[2] + .05, 'the climb waits for the pose: ' + (y1 - rest[2]).toFixed(2) + ' m after a tenth of a second'); t.check(drawn < rest[0] - .06, 'no drawing in before the push: ' + [rest[0], drawn].map(v => v.toFixed(2)));
+      t.check(up[0] > drawn + .06, 'it does not stretch out again: ' + [drawn, up[0]].map(v => v.toFixed(2))); t.check(up[1] < .8, 'the toes hang and the jets blow backwards: ' + up[1].toFixed(2));
+      await hover(); let n = 0, low = false; for (let i = 0; i < 10; i++) for (let j = 0; j < 12; j++) { if (!j) await k.down('Space'); if (j === 3) await k.up('Space'); await t.run(17); const l = (await legs())[0]; if (l < rest[0] - .06 && !low) { n++; low = true; } else if (l > rest[0] - .04) low = false; }
+      t.check(n && n <= 5, 'tapped ten times in two seconds, and it draws in ' + n + ' times');
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -128,14 +140,51 @@ export default {
       await tap(t, '2'); await opens(t, 'Chapter 2'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [2, 0], 'where it starts'); t.same(await end(900), '15:00', 'the time on the last card'); await tap(t, 'Play it again'); await opens(t, 'Chapter 2 again'); await t.eval(() => { window.__t = SR.save.done[2].t; }); t.same(await t.eval(() => __t), 400, 'the best time after a slower run'); await end(200);
       await tap(t, 'Quit to title'); await t.needs(() => SR.Menu.at === 'title', 9000, 'the title does not come'); await t.load(true); await tap(t, 'Chapters'); t.same((await list()).find(c => c.n === '2').best, '3:20', 'the best time after a quicker run'); await tap(t, '3'); await tap(t, 'Carry on'); await opens(t, 'Chapter 3'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [3, 2], 'the chapter and the save point it carries on from');
     },
+
+    // How far each plate of its arms turns from one picture to the next, and where the hips are while a foot is in the air
+    'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm': async t => {
+      await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
+      await t.eval(() => { const b = SR.G.level.peek().b, P = SR.G.player, q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), m = new THREE.Matrix4(), last = {}; let sd = 7, a = 0;
+        Math.random = () => { sd = (sd + 0x6D2B79F5) | 0; let x = Math.imul(sd ^ (sd >>> 15), 1 | sd); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+        P.hurt = () => {}; const w = window.__w = { b, turn: 0, who: '', over: 0, up: 0, modes: {} };
+        SR.on('drawn', () => { a += .0035; w.modes[b.mode] = 1; if (b.mode !== 'held') P.place(b.pos.x + Math.sin(a) * 70, 28 + 12 * Math.sin(a * 5), b.pos.z + Math.cos(a) * 70, a + Math.PI);
+          b.group.updateMatrixWorld(true); for (const k of ['arm_l', 'arm_r', 'fore_l', 'fore_r']) { const pl = b.by[k]; if (!pl.on) continue; m.copy(b.group.matrixWorld).multiply(pl.m).decompose(v, q, s);
+            if (last[k]) { const d = 2 * Math.acos(Math.min(1, Math.abs(last[k].dot(q)))) * 57.3; if (d > w.turn) { w.turn = d; w.who = k + ' in ' + b.mode; } } last[k] = q.clone(); }
+          const f = b.mover; if (f && b.mode === 'stalk' && f.u > .25 && f.u < .5) { w.up++; w.over -= f.side * b.sp.sx.x; } }); });
+      await t.run(9000);
+      for (const go of ['swipe', 'slam', 'toss', 'slag', 'strike']) { await t.eval(m => { __w.b.end(); __w.b.go(m); }, go); await t.run(4200); }
+      const w = await t.eval(() => ({ turn: __w.turn, who: __w.who, up: __w.up, over: __w.over / __w.up }));
+      t.check(w.turn < 60, 'a plate of its arms turns ' + w.turn.toFixed(0) + ' degrees from one picture to the next (' + w.who + ')');
+      t.check(w.up > 30 && w.over > .8, 'its hips are not over the foot it stands on: ' + w.over.toFixed(2) + ' m to that side in ' + w.up + ' pictures of a step');
+      await t.eval(() => { const b = __w.b, a = b.arms.l; b.end(); a.weak.open = true; b.wound(a.weak, 1e5, { at: a.weak.c.clone(), dir: new THREE.Vector3(0, 0, 1), kind: 'bolt' }); __w.modes = {}; });
+      t.same(await t.eval(() => __w.b.live()), 1, 'arms left');
+      await t.needs(() => Object.keys(__w.modes).some(m => !/stalk|stagger|roar/.test(m)), 16000, 'it does not fight on when an arm comes off');
+    },
+
+    'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed': async t => {
+      await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
+      await t.eval(() => { window.__b = SR.G.level.peek().b; SR.G.player.hurt = () => {}; __b.end(); __b.go('stomp'); });
+      await t.needs(() => __b.legs.some(l => l.up > .3), 6000, 'it lifts no foot to stomp');
+      t.same(await t.eval(() => { __b.stun(1, .1); return __b.legs.map(l => l.up).join(); }), '0,0', 'feet still in the air after a stagger');
+      await t.run(1500); await t.eval(() => { __b.end(); __b.go('slam'); });
+      await t.needs(() => __b.hit1, 8000, 'its slam never lands');
+      t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
+    },
   },
 
   breaks: [
+    { name: 'the elbow of the giant is no hinge', file: 'js/breakwater.js', find: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2, true);", put: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2);", test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
+    { name: 'the hips of the giant stay in the middle', file: 'js/breakwater.js', find: 'H.x + st * 2.4 * on', put: 'H.x', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
+    { name: 'the giant keeps its foot in the air when it is staggered', file: 'js/breakwater.js', find: 'this.legs[0].up = this.legs[1].up = 0;', put: '', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
+    { name: 'a blow of the giant still counts as landed after a stagger', file: 'js/breakwater.js', find: 'this.hit1 = this.wh = 0; this.fast', put: 'this.fast', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
+    { name: 'the giant stops fighting when an arm comes off', file: 'js/breakwater.js', find: 'this.stun(3.6, .1);', put: 'this.stun(999, .1);', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the gate never gives', file: 'js/levels/mine.js', find: 'if (s.t <= 0) broken();', put: '', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'N.tried = 1; N.play(N.id, N.cp || 0, N.fresh);', put: 'N.tried = 1; N.play(N.id, 0, N.fresh);', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'half a chapter counts as a time', file: 'js/menu.js', find: 'if (N.whole) d.t =', put: 'd.t =', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
+    { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
+    { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },

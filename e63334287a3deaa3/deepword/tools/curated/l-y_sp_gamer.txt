@@ -555,3 +555,6 @@ Fudge
 Kaiser
 Quad
 Beastmode
+Myth
+Caedrel
+Technoblade

@@ -217,7 +217,7 @@ Chaplin
 Buddy Holly Story|the buddy holly story
 Tina
 Whitney Houston I Wanna Dance with Somebody
-Bob Marley One Love
+Bob Marley One Love|bob marley
 Maria
 Neruda
 Pollock
@@ -373,6 +373,10 @@ Jesus of Montreal
 Jesus Revolution
 Barabbas
 Joseph King of Dreams
+Nanny McPhee
+Saving Private Ryan
+Kevin & Perry Go Large|kevin and perry
+Georgy Girl
 
 [drop]
 vera cruz

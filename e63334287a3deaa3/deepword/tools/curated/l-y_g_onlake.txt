@@ -353,7 +353,7 @@ Hamar
 Gjovik
 Silkeborg
 Viborg
-Bowness-on-Windermere|bowness on windermere
+Bowness-on-Windermere|bowness on windermere|bowness
 Windermere
 Ambleside
 Keswick

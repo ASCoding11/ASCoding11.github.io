@@ -184,7 +184,7 @@ Ophiocordyceps
 Penicillium chrysogenum
 Mucor
 Fusarium
-Candida|thrush fungus
+Candida|thrush fungus|thrush
 Baker's yeast|saccharomyces|brewers yeast|Saccharomyces cerevisiae
 Cryptococcus
 Trichophyton
@@ -1815,3 +1815,6 @@ aspen bolete|Leccinum insigne
 foxy bolete|Leccinum vulpinum
 manzanita bolete|Leccinum manzanitae
 hazel bolete|Leccinellum pseudoscabrum
+Flat mushroom
+Closed cup mushroom|closed cup
+Fairy ring mushroom|fairy ring

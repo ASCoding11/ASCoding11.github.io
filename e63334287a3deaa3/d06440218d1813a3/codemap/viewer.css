@@ -35,9 +35,17 @@ h1{font:800 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;
 #flag{margin:0;padding:8px 16px;background:#3b2f0b;color:#fde68a;font-size:13px}
 
 main{flex:1;min-height:0;display:flex}
+#stage{position:relative;flex:1;min-width:0;min-height:0;display:flex}
 #board{flex:1;min-width:0;overflow:auto;padding:12px}
+/* the graph: it fills the stage and is dragged and zoomed, over a ground of dots */
+#board.graph{overflow:hidden;padding:0;cursor:grab;touch-action:none;background-image:radial-gradient(rgba(134,239,172,.13) 1px,transparent 1px);background-size:22px 22px}
+#board.graph.drag{cursor:grabbing}
+#board.graph svg{display:block}
+#board.graph .card{cursor:pointer}
+#zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#zoom .sm{min-width:38px;background:var(--panel-2)}
 #panel{flex:none;width:340px;overflow:auto;padding:16px;border-left:1px solid var(--line);background:var(--panel)}
-@media (max-width:760px){main{flex-direction:column}#board{flex:1 1 55%}#panel{width:auto;flex:1 1 45%;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){main{flex-direction:column}#stage{flex:1 1 55%}#panel{width:auto;flex:1 1 45%;border-left:0;border-top:1px solid var(--line)}}
 
 /* ---- the board ---- */
 svg{display:block}
@@ -62,6 +70,13 @@ svg{display:block}
 .card:focus-visible .cb{stroke:#fff;stroke-width:2.5;stroke-dasharray:none}
 #panel h2:focus{outline:none}
 .w{fill:none;stroke-width:1.4;opacity:.8;pointer-events:none}
+/* the standing lines of the graph: thin ones inside a group, one counted arrow between two groups */
+.e{fill:none;stroke:var(--ink-3);stroke-width:1;opacity:.5;pointer-events:none}
+.bp{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:.4}
+.bc{fill:var(--panel);stroke:var(--accent);opacity:.9}
+.bl{font:600 11px var(--mono);fill:var(--accent)}
+.a-e{fill:var(--ink-3)}.a-o{fill:var(--accent)}.a-i{fill:var(--up)}.a-b{fill:var(--accent)}
+.has .e{opacity:.1}.has .bd{opacity:.25}
 .w.out{stroke:var(--accent)}
 .w.in{stroke:var(--up);stroke-dasharray:4 3}
 

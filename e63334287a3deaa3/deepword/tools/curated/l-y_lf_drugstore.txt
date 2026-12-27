@@ -50,3 +50,27 @@ Epsom salt
 Heating pad
 Crutches
 Antacid
+
+[add]
+Antihistamine|hay fever tablets
+Lemsip
+TCP
+Germolene
+Savlon
+Sudocrem
+Calpol
+Pads|sanitary towels|sanitary towel
+Antacid|indigestion tablets|rennies|gaviscon
+Diapers|nappies
+Pacifier|dummy
+Sunscreen|sun cream
+Q-tips|cotton buds
+Cotton balls|cotton wool
+Nail polish|nail varnish
+Contact solution|contact lens solution
+Antiseptic|antiseptic cream
+Cough drops|cough sweets|strepsils
+Tylenol|paracetamol
+Reading glasses|glasses
+Heating pad|heat pack
+Candy|sweets

@@ -45,3 +45,15 @@ hoverboard
 pager
 stud finder
 AirTag
+
+[add]
+Air fryer
+Smart meter
+Furby
+phone|mobile
+smart speaker|Google Home
+video game console|games console
+radio|DAB radio
+DVD player|Blu-ray
+USB drive|USB stick
+fax machine|fax

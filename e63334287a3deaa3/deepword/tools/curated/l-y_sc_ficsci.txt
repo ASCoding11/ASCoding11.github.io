@@ -64,7 +64,7 @@ Teddy Altman
 Addison Montgomery
 Preston Burke
 Jo Wilson
-Doug Ross
+Doug Ross|dr ross
 John Carter
 Mark Greene
 Peter Benton
@@ -92,7 +92,7 @@ Nyssa
 Walter White
 Gale Boetticher
 Reed Richards
-Victor von Doom|doctor doom
+Victor von Doom|doctor doom|dr doom
 Otto Octavius
 Curt Connors Lizard
 Moira MacTaggert
@@ -263,7 +263,7 @@ Sylvia Tilly
 Dr Who Fourteenth Doctor|fourteenth doctor
 Fifteenth Doctor
 Fugitive Doctor
-Dr Temperance Brennan|temperance brennan|bones
+Dr Temperance Brennan|temperance brennan|bones|dr brennan
 Jack Hodgins
 Angela Montenegro
 Camille Saroyan
@@ -510,7 +510,7 @@ Dr Stockmann
 Dr Gibbs
 Dr Iannis
 Henry Higgins|professor higgins
-Professor Branestawm
+Professor Branestawm|professor brainstorm
 Jack Shephard
 Juliet Burke
 Pierre Chang
@@ -526,6 +526,16 @@ Ogden Wernstrom|wernstrom
 Amy Wong
 Professor Calamitous
 hal emmerich|otacon
+Doc Hudson
+Doctor Who|dr who
+Bunsen Honeydew|bunsen
+Grey|dr grey
+Leonard McCoy|dr mccoy
+Beverly Crusher|dr crusher
+Alan Grant|dr grant
+Ellie Sattler|dr sattler
+Doctor Neo Cortex|dr neo cortex
+Dr. Eggman|dr ivo robotnik
 
 [drop]
 aethicus ister

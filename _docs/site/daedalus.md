@@ -99,3 +99,6 @@ picture is retaken. No ads on this page, and nothing is stored. Its parts:
   zoom the page when one is opened. Computers don't get it. The workbench stays dark in Light mode, so its links use
   the dark theme's orange there. The contents list has a few pixels more between its lines, and Show the code takes a
   tap above and below its words.
+
+**Whiteboard text in Light mode:** the board is always dark, so every kind of text on it (`p`, `li`, links) needs its own
+light colour (`--bt`). Anything that inherits the page colour is unreadable there in Light mode.

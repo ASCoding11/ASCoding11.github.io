@@ -55,7 +55,8 @@ flips. Keys are rebindable (keybinds.js, id `surf`).
   board. Add goals only at the end and never change an id. Nothing is sold in it.
 - **Today's swell:** the seed is the date on this computer. The best is kept in this browser only: no online ranking.
 - **Saved in this browser:** `greenroom:v1` (bests, runs, goals done, what you wear, hints seen, settings, daily bests; `slow` is
-  how far a slow machine has stepped itself down). While `SURF_PREVIEW` is on, Settings has **Unlock everything** (`greenroom:test`): every
+  how far a slow machine has stepped itself down). A part of a damaged save that isn't what it should be starts again and the rest is
+  kept (`mend` in `game.js`). While `SURF_PREVIEW` is on, Settings has **Unlock everything** (`greenroom:test`): every
   surfer, suit and board, and a start at any place, played on a copy of the save so bests and goals aren't touched. Nothing
   is sent anywhere: no account, stats, Firebase or ads.
 - Automated browsers get `window.__sf`, and `?gfx=0|1|2`, `seed`, `kit` and `all` work only there. The site's own test is

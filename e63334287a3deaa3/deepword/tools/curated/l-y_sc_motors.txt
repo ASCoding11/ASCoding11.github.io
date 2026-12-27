@@ -49,7 +49,7 @@ Rotisserie
 Pellet grill
 Ice maker
 Range hood
-Bathroom fan
+Bathroom fan|extractor fan
 Attic fan
 Box fan
 Tower fan
@@ -62,7 +62,7 @@ Bladeless fan
 Swamp cooler|evaporative cooler
 Dehumidifier
 Air purifier
-Space heater
+Space heater|heater|fan heater
 Motorized blinds
 Motorized curtains
 Projector screen
@@ -344,3 +344,16 @@ Rally car
 Drift car
 Lowrider
 Muscle car
+Strimmer
+Pump
+Milk float
+clothes dryer|tumble dryer
+vacuum|hoover
+electric razor|razor|shaver
+hair clippers|clippers
+elevator|lift
+garage door opener|garage door
+golf cart|golf buggy
+mixer|food mixer|electric whisk|whisk
+windshield wiper|windscreen wipers
+power window|electric window

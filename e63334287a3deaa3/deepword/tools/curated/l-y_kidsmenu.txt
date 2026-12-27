@@ -155,7 +155,7 @@ Swedish meatballs
 Meatball slider
 Chicken parm
 Pasta with meatballs
-Spaghetti bolognese
+Spaghetti bolognese|spag bol
 Mini lasagna
 Garlic knots
 Cornbread muffin
@@ -219,7 +219,7 @@ Baby carrots
 Carrot sticks
 Celery sticks
 Ants on a log
-Cucumber slices
+Cucumber slices|cucumber
 Veggie sticks
 Veggies and ranch
 Ranch dip
@@ -236,7 +236,7 @@ Sweet corn
 Buttered corn
 Mashed potatoes and gravy
 Baked potato fries
-Smiley fries
+Smiley fries|smiley faces
 Crinkle fries
 Shoestring fries
 Seasoned fries
@@ -562,3 +562,18 @@ Organic milk
 Lactose free milk
 Soy milk
 Juice cup
+Sausage and mash
+Scampi
+Jelly and ice cream
+Fruit Shoot
+Squash|orange squash
+Roast dinner
+Curry|mild curry
+chicken tenders|goujons
+dino nuggets|turkey dinosaurs
+yogurt|yoghurt
+lasagna|lasagne
+popsicle|ice lolly
+chicken nuggets|nuggets
+chicken tenders|chicken goujons
+grilled cheese|cheese on toast

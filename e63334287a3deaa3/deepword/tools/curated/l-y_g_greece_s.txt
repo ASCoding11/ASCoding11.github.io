@@ -44,3 +44,17 @@ Vikos Gorge
 Antikythera
 Erechtheion
 Lion Gate
+
+[add]
+Blue Caves
+Parga
+Piraeus
+Patras
+Faliraki
+Kavos
+Laganas
+Cephalonia|Kefalonia
+Syntagma Square|Syntagma
+Agora|Ancient Agora
+Meteora|Meteora monasteries
+Elafonisi|Elafonissi

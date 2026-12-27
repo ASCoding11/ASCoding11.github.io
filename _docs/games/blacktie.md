@@ -143,6 +143,13 @@ those chatting talk, listen, phone or text (`CHAT`, with a phone in the hand: `_
 anyone behind low cover squats (`hide`); arms swing as captured, with nothing swinging them in code. Bone edits
 after the clips go through `rotWorld`; `endMove` takes a name or a pattern (`/^jump/` ends either jump).
 
+**Nothing jumps between two frames** (December 2026): everything that switches is faded: the gait (`gaitAt`, `_gx`: a run into a
+wall brakes through a jog and a walk), the leg IK (`_lgs`), a move cut off by another (0.1 s), a strike's reach, the draw over the
+shoulder (`m.cold`), the turn to a wall before a climb (`p.trav.yaw`), leaning out of cover. Getting up from a ragdoll keeps one way
+round for every joint (`oneWay` in `_ragBlend`): a plain slerp changes its mind near half a turn, and a hand skipped half a metre.
+`tests/jump-check.js` plays three missions at random and fails if a limb moves more than 20 cm in a frame more than in the frames
+around it (a jab at full speed is 18). Run it after touching `chars.js` or `player.js`.
+
 **Fights** (`MOVES`): a jab and a cross out of a high guard, two hooks and an uppercut from one boxer's rounds (CMU
 14_01), a front kick (135_04), a baseball swing for the bat, the nine iron and the pry bar (124_07: both hands on
 the handle, the whole body turning through, facing forward at contact), an overhead chop for the claw hammer and the

@@ -27,6 +27,13 @@ export default {
   saves: ['blitzline:save'], saved: () => __bl.SAVE.rec,
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('blitzline:save', JSON.stringify(v)), v), is = () => t.eval(() => { const S = __bl.SAVE; return [S.mine, S.opp, S.diff, S.qlen, S.rec.rookie, S.rec.pro, S.rec.allstar]; });
+      await set({ v: 1, mine: 'x', opp: 99, diff: 7, qlen: 'x', rec: { rookie: [4, 1], pro: null, allstar: 'x' } }); await t.load(true); t.same(await is(), [0, 1, 'pro', 4, [4, 1], [0, 0], [0, 0]], 'the bad parts'); await start(t);
+      await set({ v: 1, mine: 3, opp: 2, diff: 'allstar', qlen: 6, rec: null }); await t.load(true); t.same(await is(), [3, 2, 'allstar', 6, [0, 0], [0, 0], [0, 0]], 'a lost record');
+      await set({ v: 1, mine: 3, opp: 2, diff: 'rookie', qlen: 3, rec: { rookie: [12, 1], pro: [30, 14], allstar: [5, 9] } }); await t.load(true); t.same(await is(), [3, 2, 'rookie', 3, [12, 1], [30, 14], [5, 9]], 'a good save'); await start(t);
+      await set({ v: 1, rec: [] }); await t.load(true); t.same(await t.eval(() => JSON.parse(JSON.stringify(__bl.SAVE.rec)).rookie), [0, 0], 'a record that would be lost when it is saved');
+    },
     'a touchdown is six, and the kick after it one': async t => { await start(t); await ball(t, 94); await card(t, false); await snap(t); await t.page.keyboard.down('w'); await t.needs(() => __bl.G.mode === 'dead', 4000, 'he ran for the end zone and nothing happened'); await t.page.keyboard.up('w'); await t.run(50); t.same(await score(t), [6, 0], 'the score after a touchdown'); await t.needs(() => document.querySelector('#askB button'), 5000, 'nobody asked: kick, or go for two?'); await t.press('#askB button'); await kick(t, true); t.same(await score(t), [7, 0], 'the score after the kick'); },
     'a field goal is three, but not past the posts': async t => { await start(t); await ball(t, 80, 4); await t.press('#cards .kick'); await kick(t, true); t.same(await score(t), [3, 0], 'the score after a kick stopped in the green'); await ball(t, 80, 4); await t.press('#cards .kick'); await kick(t, false); t.same(await score(t), [3, 0], 'the score after a kick stopped far out of the green'); await t.needs(() => __bl.G.poss === 1, 4000, 'they did not get the ball after the miss'); },
     'ten yards give four new downs, four tries without them the ball away': async t => {
@@ -66,6 +73,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad record in the save is kept', find: 'if (!won(SAVE.rec[d]))', put: 'if (false)', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a list for a record in the save is kept', find: ' || Array.isArray(SAVE.rec)', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good record is wiped with the bad', find: 'if (!won(SAVE.rec[d]))', put: 'if (true)', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'a touchdown is worth seven', find: 'const n = G.tryFor ? 2 : 6; G.score[team] += n;', put: 'const n = G.tryFor ? 2 : 7; G.score[team] += n;', test: 'a touchdown is six, and the kick after it one' },
     { name: 'every kick is good', find: 'K.good = Math.abs(off) < 3.08 && !short;', put: 'K.good = !short;', test: 'a field goal is three, but not past the posts' },
     { name: 'a new first down never comes', find: 'if (r.first) { G.down = 1; setFirstDown(); }', put: 'if (false) {}', test: 'ten yards give four new downs, four tries without them the ball away' },

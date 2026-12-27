@@ -129,9 +129,6 @@ bright tree village
 docking bay 94
 ord mantell
 
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
-
 [add]
 # ---- more spellings for answers the list already has
 tatooine|tatoine|tattooine|tatooin|tatooine desert|tatuine
@@ -286,7 +283,7 @@ Wild Space
 Hutt Space
 Tibanna gas mine
 Carbon freezing chamber
-Chalmun's Cantina
+Chalmun's Cantina|Cantina
 Jabba's sail barge
 Khetanna
 Dune Sea of Tatooine
@@ -840,5 +837,3 @@ malachor v
 neimodia
 # A bounty hunter, not a place.
 montross
-
-[show]

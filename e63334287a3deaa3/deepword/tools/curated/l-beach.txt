@@ -169,8 +169,6 @@ sarong
 sandbar
 portuguese man o war
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 swell|swells
@@ -915,7 +913,7 @@ Wet wipes|baby wipes|wipes|hand sanitizer|sanitizer
 Napkins|paper towels|tissues|kitchen roll
 Trash bag|garbage bag|bin bag|plastic bag|plastic bags|trash bags|rubbish bag|ziploc bags|ziplock bags
 # ---- toys and games
-Sand toys|beach toys|toys|sand molds|sand moulds|sandcastle molds|castle molds|sand sifter|sifter|sieve|sand rake|rake|watering can
+Sand toys|beach toys|toys|sand molds|sand moulds|sandcastle molds|castle molds|sand sifter|sifter|sieve|sand rake|rake|watering can|moulds
 Toy truck|toy trucks|dump truck|toy boat|toy boats|digger
 Ball|football|soccer ball|rugby ball|tennis ball|balls|nerf ball
 Paddle ball|paddleball|beach tennis|beach paddles|kadima|smashball|frescobol|beach bats|bat and ball|beach rackets
@@ -1337,7 +1335,3 @@ Hippies
 Lifeguards on ATVs
 Police
 Park rangers
-
-[drop]
-
-[show]

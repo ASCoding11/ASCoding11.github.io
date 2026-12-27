@@ -459,6 +459,12 @@ Popeyes chicken
 Chick-fil-A|chick fil a
 Waffle House hash browns
 Church's chicken
+Gravy
+Mashed potatoes|mash
+Green beans
+Squirrel
+sweet tea|iced tea
+chicken and waffles|waffles
 
 [drop]
 pastrami on rye

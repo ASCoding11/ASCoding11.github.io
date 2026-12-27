@@ -19,7 +19,7 @@
   const MO = window.MO, PR = MO.props;
   const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150, BACK = 90;      // s: how long the enemy's guns take to be called, and the least you get when you come back in with them being called
   const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
-  const WOODS = [{ x: -67, z: -40 }, { x: -66, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
+  const WOODS = [{ x: -63, z: -44 }, { x: -63, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
   let shells = [];                                                              // what is falling on the compound; not part of the saved state
   /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
   const alarm = (M, st) => { st.called = true; st.clockOn = true; st.clock = CLOCK;
@@ -49,7 +49,6 @@
     views: [[-34, 1.8, 34, -6, 5, -12], [16, 1.7, 2, 8, 14, -20], [-6, 1.65, -16, -18, 1.4, -27]],
     paint: paint, flow: [-0.5, 0], exitLabel: 'Treeline', exitTitle: 'Get to the treeline', par: [360, 540],
     mood: 'blizzard',      // December 2026: the winter map (sky.js): snow lying and falling, a cold light, the floodlights full of flakes
-    via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
     ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],
     mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -37.5, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
@@ -131,7 +130,7 @@
         { k: 'r', x: 21, z: -24.5, face: -0.6 },
         { k: 'r', x: -8, z: 36, path: [[-8, 36], [-18, 26], [-2, 25]] }, { k: 's', x: 26, z: 24, path: [[26, 24], [46, 0], [46, -30]] }
       ];
-      L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
+      L.woods = WOODS; L.gates = [{ x: roadX(74), z: 74 }, { x: 58, z: -10 }, { x: 40, z: -72 }, { x: -58, z: 12 }, { x: -10, z: -72 }];
 
       // --- December 2026: winter (mood 'snow'), and the yard full of what the last raid left: a lorry still burning, a
       //     staff car burnt out by the gate, a tank knocked out on the road in, craters, sandbags thrown up round the yard,
@@ -167,7 +166,7 @@
     },
     after: (L, S) => {
       L.mg = NESTS.map((n) => { const g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); return { g: g, s: null, x: n.x, z: n.z }; });
-      L.search = PR.searchTower(S, TOWER.x, TOWER.z);
+      L.search = PR.searchTower(S, TOWER.x, TOWER.z); L.search.light.intensity = 22;      // (70 until 26 December 2026: on snow it burnt out to flat white, and it holds on you for the whole fight)
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },

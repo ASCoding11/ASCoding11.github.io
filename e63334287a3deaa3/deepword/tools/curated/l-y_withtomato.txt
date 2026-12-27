@@ -30,6 +30,7 @@ ravioli
 sloppy joes
 guacamole
 gazpacho
+bolognese
 
 [gem]
 shakshuka
@@ -169,3 +170,12 @@ happy pizza
 
 [add]
 chicken tikka masala|tikka masala
+Passata
+Goulash
+Cannelloni
+chili|chilli con carne
+baked beans|beans
+bolognese|ragu
+pasta sauce|napolitana|napoletana sauce|napoli sauce
+tomato chutney|chutney
+tomato relish|relish

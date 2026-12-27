@@ -61,7 +61,7 @@ inflatable swan
 pizza float
 watermelon float
 pineapple float
-swim ring
+swim ring|rubber ring
 arm floats
 puddle jumper
 swim vest
@@ -180,7 +180,7 @@ natural pool
 above ground pool
 inground pool
 plunge
-lap lanes
+lap lanes|lanes
 lane lines
 lane markers
 backstroke flags
@@ -581,7 +581,7 @@ fruit cup
 ice cream truck
 concession stand
 kiosk
-pool cafe
+pool cafe|cafe
 cafe tables
 patio
 pergola
@@ -644,7 +644,7 @@ swim parka
 deck parka
 warm up jacket
 sweatpants
-slides sandals
+slides sandals|sliders
 shower shoes
 water bottle with team logo
 heat and lane card
@@ -684,3 +684,16 @@ lazy river tube
 tube rental
 cabana rental
 locker rental
+Wave machine
+Inflatables|inflatable
+Signs
+Hoist|pool hoist
+slide|flume
+pool noodle|woggle
+swim trunks|swimming trunks
+swimsuit|swimming costume
+swim cap|swimming hat
+life ring|lifebuoy
+safety hook|rescue pole
+umbrella|parasol
+basketball hoop|hoops

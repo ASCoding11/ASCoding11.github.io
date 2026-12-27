@@ -730,7 +730,7 @@ Cook
 Caterer
 Canteen worker
 Food truck operator
-Driver
+Driver|lorry driver
 Courier
 Delivery man
 Truck loader
@@ -933,3 +933,6 @@ Health inspector
 OSHA inspector
 Safety auditor
 Auditor
+Tea boy
+Concrete layer|concreter
+Carpenter|chippie

@@ -101,8 +101,6 @@ prince rupert's cube
 steinmetz solid
 hyperboloid
 
-[deep]
-
 [add]
 tetracube
 pentacube
@@ -686,6 +684,7 @@ Icositrigonal prism
 Icosipentagonal prism
 Icosihexagonal prism
 Icosioctagonal prism
+cuboid|oblong
 
 
 [drop]

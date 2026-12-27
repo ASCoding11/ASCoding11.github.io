@@ -450,7 +450,7 @@ Shadows|shadow
 Tarp|tarps|rain cover|field cover|rain tarp
 Groundskeeper|groundskeepers|grounds crew|ground crew|groundsman|grounds keeper|groundsmen
 Airplane|plane|airplanes|planes|helicopter|flyover
-Fight|fighting|brawl|players fighting|pushing and shoving
+Fight|fighting|brawl|players fighting|pushing and shoving|a fight
 Vending machine|vending machines|soda machine
 Water fountain|drinking fountain|water fountains|water refill station
 Dancing|dance|people dancing|dancing fans
@@ -535,3 +535,5 @@ Bug spray|insect repellent|bugspray
 Hill|grassy hill|grass bank|berm
 Ants|dragonfly|spider|ant
 Hose|watering the field|garden hose
+Cheerleaders
+Coach|manager

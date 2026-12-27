@@ -17,12 +17,13 @@ only facts we were sure of; anything doubtful was left out. `kit.js` (`window.FB
 for 4 hours and pages not at all, so a new page would meet the old script and not start) builds the top bar, How to play
 and Stats modals, the player picker (accents, case and punctuation ignored; unique surnames and listed aliases like
 "Mbappe" or "CR7" work), shares, and the storage contract: `daily:<slug>` = `{v:1,
-days:{YYYYMMDD:{done,win,score,tries,time}} (60 days), played, wins, streak, maxStreak, last, dist}`; the daily
+days:{YYYYMMDD:{done,win,score,tries,time}} (60 days), played, wins, streak, maxStreak, last, dist, was?}`; the daily
 puzzle is `dailyIndex(n, slug)`, a fixed shuffled order walked one per day from 2026-11-01 (#1), so nothing repeats
 until every puzzle has been used. A puzzle opened before midnight stays that day's: the game calls `openDay()` as it
 opens the daily puzzle, and `day()` is used for what it saves, counts and shares (`today()` is the real date). On a later
 day the new puzzle opens when the player comes back to the page or closes the stats (`newDay` in `setup`), unless the
-old one is half played. `cats.js` (`window.FBCAT`) defines the grid/group categories (`c:` club, `n:`
+old one is half played. The streak follows the same rules as every daily puzzle's ("At midnight" in `daily-puzzles.md`):
+`liveStreak` is what is shown, and what is saved is never cut short just by opening the page. `cats.js` (`window.FBCAT`) defines the grid/group categories (`c:` club, `n:`
 nation, `l:` league country, `wc`, `wy:` World Cup year, `bdo`, `d:` birth decade, `y:` birth year, `p:` position).
 
 **After any data edit run `node e63334287a3deaa3/football-data/check.js`**: it checks clubs/nations, careers in

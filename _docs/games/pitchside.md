@@ -98,9 +98,11 @@ versions of the control parts: `.tc` names these buttons and shows on touch scre
 hidden on phones (a touch laptop gets both, buttons first), `.nt` is the short phone note computers keep. Change a
 control in both. While a menu is open on a touch screen the banner is hidden, or it showed through PAUSED.
 
-**The look**: players are `MK.human` rigs from `../modelkit.js` in loose shirts, shorts, long socks and boots
-(`buildMesh()`); each club has its own cloth pattern (`kitTex()`: hoops, stripes, a sash, thin hoops, halves,
-chevrons) with a crest, a number front and back and the surname; hair, height, skin and boots are fixed by club and
+**The look**: players and officials are photo-real people from `../peoplekit/people.js` ([notes](../site/peoplekit.md)) in
+the game's own kits, socks and boots (`buildMesh()`, `human()`). Their files load behind the menu; if they fail, or take
+over 12 seconds, everyone is an `MK.human` from `../modelkit.js` instead, with the same kit, so keep both working.
+`faceOf()` shares 15 faces out over a club's eighteen so that few look alike; each club has its own cloth pattern (`kitTex()`: hoops, stripes, a sash, thin hoops, halves,
+chevrons) with a crest, a number front and back and the surname; face, height, skin and boots are fixed by club and
 place in the squad, so a club always fields the same men. A player is one draw call. `animatePlayers()` fills a pose
 from what the simulation says (`MK.stride()` for running, then jockeying, the shot wind-up, strike and
 follow-through, poke tackles, slides, falls, headers, the keeper's set stance, dives and catches with both hands on
@@ -110,13 +112,14 @@ the simulation still has it at his feet. The referee and two assistants (`offici
 only: the simulation never looks at them. A goal is followed by a short replay from the side of the box that any key
 skips (`REC`: 30 frames a second of plain numbers for the last 8 seconds, put back into the players while the
 simulation waits). Stands (`stand()`) are stepped rows with an LED ribbon, a roof on trusses and floodlight masts,
-filled by `MK.crowd({ far: true })` (about 9,600 fans on computers, 5,500 on phones, one draw call a stand) who get
+filled by `MK.crowd({ far: true, people: true })` (about 9,600 fans on computers, 5,500 on phones, one draw call a stand) who get
 up when `roar()` or `G.cheer` says so. There's also a sky dome with a hazy town and parkland under the skyline, seen
 in the gaps between the stands (its clouds are painted three times, one picture-width apart, so there is no line
 where the picture's ends meet), a mowed pitch with worn goalmouths, contact shadows and a close camera on the scorer
-(`G.cele`). In play it draws about 45 calls and 120,000 triangles on computers, shadows included (70 and 180,000
-with nearly everyone on screen), and 22 and 23,000 on phones (42 and 51,000); a simulated second costs about 2 ms.
-Two functions keep it there. `slim()` gives every body a second, coarser list of triangles over the same points,
+(`G.cele`). In play it draws about 35 calls and 40,000 triangles on computers, shadows included (46 and 62,000 in the busiest
+moments), and about 30 and 30,000 on phones; before the photo-real people it was 36 and 90,000 on computers. What they cost
+is the download: 1.8 MB before you can play instead of 0.5 (the limit in `budgets-computer.json` was raised for it); a simulated second costs about 2 ms.
+Two functions keep it there. A photo-real player has three sizes of his own (`m.size()`). `slim()` gives every `MK.human` body a second, coarser list of triangles over the same points,
 used for every shadow and for anyone under `SMALL` drawn pixels tall, so a player is still one shape and one draw
 call. `lighten()` runs after the camera moves and picks who gets it, and leaves out any stand, and the shadow of any
 player or goal, that is out of the picture. The default camera is a lower, closer TV camera; C switches to the old
@@ -161,7 +164,8 @@ matches. Behind the title the computer plays itself.
 
 **Saved in this browser only**: `pitchside:save` (`{ v: 1, mine, opp, diff, len, rec: { amateur, pro, world: [wins,
 draws, losses] }, mute, keys, cam, type, form, ment, offside, fouls, replay, subs }`; everything after `mute` may be
-missing in an older save and has a default). A shoot-out win counts as a win.
+missing in an older save and has a default). A part that can't be read goes back to how a new player has it as the
+game opens, and the rest stays. A shoot-out win counts as a win.
 
 **Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('goals')` for each of your team's
 goals (not shoot-out kicks); the Leaderboards show Wins and Goals. **Looks** (`pitchside/locker.js`, the shared

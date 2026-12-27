@@ -35,6 +35,8 @@ Elephant & Piggie
 Amulet
 Ivy + Bean
 --- 30
+The Lord of the Rings
+Twilight
 
 [gem]
 The Hardy Boys
@@ -43,3 +45,33 @@ Amelia Bedelia
 Frog and Toad
 Ramona
 Sideways Stories from Wayside School
+
+[add]
+Twilight
+A Song of Ice and Fire|Game of Thrones
+Biggles
+Just William
+The Railway Series|Thomas the Tank Engine
+Peter Rabbit
+Jack Reacher
+James Bond
+Hercule Poirot|Poirot
+Miss Marple
+The Thursday Murder Club|Thursday Murder Club
+Bridgerton
+Outlander
+Dune
+Foundation
+The Dark Tower|Dark Tower
+The Hitchhiker's Guide to the Galaxy|Hitchhiker's Guide
+Throne of Glass
+A Court of Thorns and Roses|ACOTAR
+Shadow and Bone
+Heartstopper
+Millennium
+The Mortal Instruments|Shadowhunters
+The Saga of Darren Shan|Darren Shan|Cirque du Freak
+The Murderbot Diaries|Murderbot
+The 13-Story Treehouse|13 Storey Treehouse
+Mortal Engines Quartet|Mortal Engines
+Biff, Chip and Kipper|oxford reading tree|biff and chip|biff chip kipper

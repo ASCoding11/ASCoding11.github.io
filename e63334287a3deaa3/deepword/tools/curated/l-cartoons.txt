@@ -370,7 +370,7 @@ Atom Ant
 Secret Squirrel
 Hong Kong Phooey
 Jabberjaw
-Dastardly
+Dastardly|Dick Dastardly
 Scrappy-Doo|Scrappy
 Jonny Quest
 Droopy
@@ -552,6 +552,10 @@ Frosty the Snowman|Frosty
 Oogie Boogie
 Coraline
 Emmet
+Danger Mouse
+Roobarb
+Bagpuss
+maggie simpson|Maggie
 
 [show]
 # The data files the cartoon Spider-Man under one of his clones.

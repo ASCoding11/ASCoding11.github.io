@@ -15,12 +15,19 @@
 
   // ---------- the save ----------
   const KEY = 'greenroom:v1', S0 = { v: 1, slow: 0, best: { s: 0, d: 0, n: '', p: 0, tube: 0, waves: 0 }, runs: 0, done: {}, kit: { r: 0, o: 0, b: 0 }, told: {}, day: {}, set: { gfx: 'auto', music: 0.7, sfx: 0.9, calm: REDUCE } };
-  let save = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1) for (const k in S0) if (o[k] != null) save[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {}
+  // A damaged save: a part that isn't what it should be starts again as in a new save, and the rest is kept
+  const like = (a, b) => typeof a === 'number' ? typeof b === 'number' && b >= 0 : b !== null && typeof b === typeof a && !Array.isArray(b), WEAR = { r: SF.RIDERS, o: SF.OUTFITS, b: SF.BOARDS };
+  const mend = (k, o) => {
+    const s = S0[k]; if (typeof s !== 'object') return like(s, o) ? o : s;
+    const m = Object.assign({}, s); if (like(s, o)) for (const j in o) if (k === 'kit' ? WEAR[j] && Number.isInteger(o[j]) && WEAR[j][o[j]] : like(j in s ? s[j] : 0, o[j])) m[j] = o[j];
+    return m;
+  };
+  let save = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1) for (const k in S0) save[k] = mend(k, o[k]); } catch (e) {}
   // While the game is a preview, testers get "Unlock everything" in Settings (greenroom:test = { on, at, kit }): every surfer, suit and board, and a
   // start at any of the places. It plays on a copy of the save, so only settings are written back: no bests, no goals.
   const PRE = window.SURF_PREVIEW === true, TK = 'greenroom:test'; let test = { on: false, at: 0, kit: null }, kept = null; if (PRE) try { Object.assign(test, JSON.parse(localStorage.getItem(TK)) || {}); } catch (e) {}
   const store = () => { try { if (kept) { kept.set = save.set; kept.slow = save.slow; test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } localStorage.setItem(KEY, JSON.stringify(kept || save)); } catch (e) {} };
-  const testing = (on) => { test.on = on; if (on && !kept) { kept = save; save = JSON.parse(JSON.stringify(save)); if (test.kit) save.kit = Object.assign({}, S0.kit, test.kit); } else if (!on && kept) { try { test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } catch (e) {} kept.set = save.set; kept.slow = save.slow; save = kept; kept = null; } store(); };
+  const testing = (on) => { test.on = on; if (on && !kept) { kept = save; save = JSON.parse(JSON.stringify(save)); if (test.kit) save.kit = mend('kit', test.kit); } else if (!on && kept) { try { test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } catch (e) {} kept.set = save.set; kept.slow = save.slow; save = kept; kept = null; } store(); };
   if (PRE && test.on === true) testing(true);
 
   // ---------- today's swell: the same waves for everyone, by the date on this computer. The best is kept here and nowhere else ----------

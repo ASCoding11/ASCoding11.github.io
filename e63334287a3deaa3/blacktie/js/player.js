@@ -335,7 +335,7 @@
     // a vault's root peaks just under a metre below the top: the clip tucks the feet up about that far, so they clear it
     p.trav = { kind: kind, from: p.pos.clone(), to: new T.Vector3(to.x, toY, to.z), dur: dur, top: Math.max(p.pos.y, toY, overY == null ? -1e9 : overY - 0.9),
       n: new T.Vector3(n.x, 0, n.z).normalize(), face: f, grip: new T.Vector3(p.pos.x + n.x * f, edgeY, p.pos.z + n.z * f) };
-    p.yaw = Math.atan2(n.x, n.z);
+    p.trav.yaw = Math.atan2(n.x, n.z);   // (he turns to it as he goes: stepTraverse)
     if (kind === 'vault') { p.actor.playFull('vault', { fade: 0.08, speed: 1.1 / dur }); p.actor.move('vaultLean', { speed: 1 / dur }); }
     else p.actor.move(kind === 'climb' ? 'climb' : 'mantle', { speed: (kind === 'climb' ? 0.95 : 0.6) / dur });
     p.reload = null;
@@ -345,7 +345,7 @@
   P.climb = function (p, n, top, face) { var H = top - p.pos.y; startTraverse(p, H <= TU.vaultMax ? 'climbLow' : 'climb', n, p.pos.clone().addScaledVector(n, face + 0.45), top, 0.6, null, face); };
   function seg(u, a, b) { return M.smooth(M.clamp((u - a) / (b - a), 0, 1)); }
   function stepTraverse(p, dt) {
-    var t = p.trav, u = Math.min(1, p.st / t.dur);
+    var t = p.trav, u = Math.min(1, p.st / t.dur); p.yaw = M.approachAngle(p.yaw, t.yaw, 15, dt);
     if (t.kind === 'vault') {
       // across: the clip's feet are tucked highest at about 0.42, so the body is just past the near side then
       // (steady up to there, keeping the run-up's speed, then easing out down the far side)
@@ -567,8 +567,8 @@
     c.peek = M.approach(c.peek, peekT, c.low ? 6 : 4.6, dt);
     if (!c.low && c.edge && c.peek > 0) {
       if (!c.anchor) { c.anchor = p.pos.clone(); c.lean = 0.55 + coverRoom(p, p.pos, c, c.edge); }
-      var base = c.anchor;
-      p.pos.x = base.x + tan.x * c.edge * c.lean * c.peek + c.n.x * 0.15 * c.peek; p.pos.z = base.z + tan.z * c.edge * c.lean * c.peek + c.n.z * 0.15 * c.peek;
+      var base = c.anchor, lk = M.smooth(c.peek);
+      p.pos.x = base.x + tan.x * c.edge * c.lean * lk + c.n.x * 0.15 * lk; p.pos.z = base.z + tan.z * c.edge * c.lean * lk + c.n.z * 0.15 * lk;
     } else if (c.peek <= 0) c.anchor = null;
     // blind fire: firing without aiming from cover
     c.blind = c.low && I.down('fire') && !p.aiming && gun;
@@ -1030,7 +1030,8 @@
     var cb = p.cover && p.state === 'cover' && !p.cover.entering && !p.aiming && !p.cover.blind && !p.lob ? (1 - p.cover.peek) : 0;
     var covT = Math.min(cb * (p.cover && p.cover.low ? 0.1 : 0.15), p._covMax == null ? 1 : p._covMax);
     p._covOff = M.damp(p._covOff || 0, covT, covT < (p._covOff || 0) ? 20 : 8, dt);
-    if (p._covOff > 0.002 && p.cover) a.root.position.addScaledVector(p.cover.n, -p._covOff);
+    if (p.cover) (p._covN || (p._covN = new T.Vector3())).copy(p.cover.n);   // (kept for the moment after he has left it)
+    if (p._covOff > 0.002 && p._covN) a.root.position.addScaledVector(p._covN, -p._covOff);
     if (p.state === 'dead' || p.state === 'ragdoll') { a.update(dt); return; }
     if (p.state === 'swim') {
       // breaststroke when moving (body tipped forward, arms and legs sweeping), treading water when still

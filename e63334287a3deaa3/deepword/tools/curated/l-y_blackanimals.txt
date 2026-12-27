@@ -181,3 +181,10 @@ deepwater arrowtooth eel
 sailfin snake eel
 bernhards mantella
 drongo fantail
+
+[add]
+Black moor
+Mynah bird
+Dog|black labrador
+Horse|black horse
+Angus|aberdeen angus

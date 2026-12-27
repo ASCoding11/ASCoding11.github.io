@@ -32,6 +32,7 @@ phone
 spine
 toes
 neck
+rubber band
 
 [gem]
 palm tree in a hurricane
@@ -335,7 +336,7 @@ Toffee
 Nougat
 Marzipan
 Fondant
-Jello|jell-o
+Jello|jell-o|jelly
 Rubber chicken
 Rubber spatula
 Silicone baking mat
@@ -620,3 +621,7 @@ Straw in water
 Pencil in water
 Ruler in water
 Funhouse mirror|fun house mirror
+Plasticine
+licorice|liquorice
+hose|hosepipe
+desk lamp|lamp

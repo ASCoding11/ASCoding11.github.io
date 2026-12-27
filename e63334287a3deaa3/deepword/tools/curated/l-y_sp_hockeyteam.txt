@@ -35,6 +35,8 @@ Henderson Silver Knights
 Hartford Wolf Pack
 Calgary Hitmen
 --- 30
+Nottingham Panthers
+Canada
 
 [gem]
 Macon Whoopee
@@ -45,3 +47,32 @@ Flin Flon Bombers
 Moose Jaw Warriors
 Greenville Swamp Rabbits
 Jacksonville Icemen
+
+[add]
+Basingstoke Bison
+Swindon Wildcats
+Telford Tigers
+Hull Pirates
+Leeds Knights
+Slough Jets
+Ak Bars Kazan|Ak Bars
+Dynamo Moscow|HC Dynamo Moscow
+Great Britain|Team GB
+Canada
+USA
+Sweden
+Finland
+Russia
+New York Sirens
+Ottawa Charge
+Sheffield Steelers|Steelers
+Belfast Giants|Giants
+Coventry Blaze|Blaze
+Frölunda HC|Frolunda
+Färjestad BK|Farjestad
+Djurgårdens IF Hockey|Djurgarden
+SKA Saint Petersburg|SKA
+Eisbären Berlin|Eisbaren
+HC Davos|Davos
+HC Sparta Praha|Sparta Prague
+EC Red Bull Salzburg|Red Bull Salzburg

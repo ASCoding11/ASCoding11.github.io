@@ -45,3 +45,12 @@ ylang-ylang
 banyan
 air plant
 walking palm
+
+[add]
+Spider plant
+swiss cheese plant|cheese plant
+black pepper|pepper
+cinnamon tree|cinnamon
+fig tree|fig
+rattan palm|rattan
+giant Amazon water lily|giant water lily

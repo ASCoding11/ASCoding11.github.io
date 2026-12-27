@@ -107,7 +107,7 @@ Half mile
 80 meter dash
 150 meters
 300 meters
-1500 meters
+1500 meters|1500m
 1600 meters
 3200 meters
 5k run|5k
@@ -120,7 +120,7 @@ Medley relay
 Shuttle relay
 Shuttle race
 Distance run
-Long distance race
+Long distance race|long distance
 Endurance run
 Hurdle race
 Low hurdles
@@ -167,7 +167,7 @@ Home run derby
 Wiffle ball home run derby
 T-ball home run
 Hitting contest
-Throwing contest
+Throwing contest|throwing
 Catching contest
 Pitching contest
 Accuracy throw
@@ -869,3 +869,11 @@ Kangaroo race
 Hopping relay
 Jumping race
 Hopping sack
+Crawling race
+Slow bike race
+Tyre rolling|tire rolling
+egg and spoon race|egg and spoon
+jump rope|skipping
+200 meters|200m
+400 meters|400m
+800 meters|800m

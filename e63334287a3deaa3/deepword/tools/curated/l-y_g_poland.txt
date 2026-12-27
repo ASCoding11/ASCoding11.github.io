@@ -30,3 +30,7 @@ Malbork
 Wieliczka
 Kazimierz Dolny
 Sandomierz
+
+[add]
+Oświęcim|auschwitz
+Gorzów Wielkopolski|gorzow

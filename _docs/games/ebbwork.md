@@ -117,6 +117,7 @@ unchanged.
 
 **Storage:** localStorage `ebbwork:v1` only: `{v, coins, gear, load, jobs: {<id>: {stars, best, n, seen}}, set:
 {sens, vol, q, inv}, tut}`; keep `v: 1` and these names working if you change it. Nothing is sent anywhere.
+A part of the save that can't be read goes back to how a new player has it as the game opens, and the rest stays.
 
 **Drawing:** the ground and the water are each one mesh with a vertex at every cell centre. The ground
 (`terrainMat`) is three's own lit material with our patterns added in `onBeforeCompile` (grain, paving joints, and

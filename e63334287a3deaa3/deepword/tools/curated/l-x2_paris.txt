@@ -373,7 +373,7 @@ Place Vauban
 Place du Louvre
 Colonne de Juillet|july column
 Vendome Column|colonne vendome
-Luxor Obelisk|obelisk of luxor|concorde obelisk
+Luxor Obelisk|obelisk of luxor|concorde obelisk|Obelisk
 Fontaine des Mers|fountains of the concorde
 Fontaine des Innocents|fountain of the innocents
 Stravinsky Fountain|fontaine stravinsky
@@ -1372,3 +1372,4 @@ Le Bon Marche|le bon marche rive gauche
 Printemps|printemps haussmann
 Galeries Lafayette|galeries lafayette haussmann
 La Madeleine|madeleine church
+Opera Garnier|Opera House|Paris Opera House

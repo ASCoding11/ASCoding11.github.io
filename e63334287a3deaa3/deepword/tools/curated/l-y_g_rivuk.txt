@@ -64,3 +64,7 @@ murrell river
 orqueta creek
 san carlos river
 warrah river
+
+[add]
+River Effra|Effra
+River Towy|Tywi

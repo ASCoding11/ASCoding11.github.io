@@ -48,3 +48,27 @@ Corn on the cob
 Babybel
 Mummy
 Tamale
+
+[add]
+Crisps|packet of crisps
+Biscuits|biscuit|cookie|cookies
+Ice cream
+Crackers|cracker
+Kebab
+Fish and chips|chips
+Bread
+Lego|lego set
+Plaster|plasters|band aid
+Muffin
+Pizza
+Magazine
+Football stickers|stickers
+Pasty
+Sausage roll
+Candy|sweets
+Popsicle|ice lolly
+Toilet paper|toilet roll
+Package|parcel
+Pokemon cards|card pack
+Granola bar|cereal bar
+Video game|game

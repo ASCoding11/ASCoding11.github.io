@@ -38,6 +38,28 @@ Bar-headed goose
 
 [add]
 Great horned owl
+Blackhead gull
+Bluethroat
+Razorbill
+Waxwing
+Redwing
+Lapwing
+White-eye
+Wryneck
+Sharp-shinned hawk
+Yellowthroat
+Thick-knee
+Broadbill
+Frogmouth
+Flatbill
+Pinkfoot
+Fantail
+Pintail
+Wagtail
+Pied wagtail
+Yellow wagtail
+Goldcrest
+Firecrest
 
 [drop]
 tricolored heron

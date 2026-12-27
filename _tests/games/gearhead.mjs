@@ -119,8 +119,17 @@ export default {
           l.innerHTML = was[4]; home.appendChild(g); $('obj').hidden = was[0]; r.hidden = was[1]; l.hidden = was[2]; g.hidden = was[3]; $('hObj').style.width = ''; return lines >= 1 && lines <= 2 && a.width > 30 && a.right <= o.right; }, room), 'the job takes more than two lines, or its arrow leaves the card, in a window ' + w + ' wide');
       }
     } },
+    'the goal box names the barn once, and says when the next buy is ready': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.eval(() => { const c = Gearhead.core, b = c.barn; Gearhead.state.cash = 1e6; b.crates = () => 41; b.now = () => ({ m: 0, job: 0, of: 5, nth: 0 }); }); await t.run(600);
+      const box = () => t.eval(() => { const on = id => { const e = document.getElementById(id); return !!e && e.getClientRects().length > 0; }, tx = id => (on(id) ? document.getElementById(id).textContent : ''); return { barn: /barn/i.test(tx('goalX')), next: tx('gnX') }; });
+      let b = await box(); t.check(b.barn, 'a barn that has just opened is not named'); t.check(/^Ready to buy: /.test(b.next) || /step on its pad$/.test(b.next), 'nothing says the next pad can be paid for: "' + b.next + '"');
+      await t.eval(() => { const o = Gearhead.core.objective(); Gearhead.core.objective = () => Object.assign({}, o, { id: 'barn22', k: 'barn', n: 22 }); }); await t.run(600);
+      b = await box(); t.check(!b.barn, 'the goal is about the barn, and the line under it says so again');
+    } },
   },
   breaks: [
+    { name: 'the barn is named twice', file: 'js/game.js', find: "if (!told && barnNew()) return 'barn';", put: "if (barnNew()) return 'barn';", test: 'the goal box names the barn once, and says when the next buy is ready' },
+    { name: 'a buy that is ready does not say so', file: 'js/game.js', find: 'nw2.can && nw2.go || nw2.tx', put: 'nw2.tx', test: 'the goal box names the barn once, and says when the next buy is ready' },
     { name: 'the arrow squeezes the job', find: '#jRow{flex-wrap:wrap;gap:2px 8px}', put: '', test: 'the job of the day keeps room for its words in half a screen' },
     { name: 'every wheel step zooms alike', file: 'js/game.js', find: 'cam.dist * T.zoomBy(e)', put: 'cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)', test: 'the mouse wheel zooms the camera by the size of the step' },
     { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },

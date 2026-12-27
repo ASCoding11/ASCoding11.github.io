@@ -1771,7 +1771,7 @@ jason kidd
 dwight howard
 blake griffin
 jeremy lin
-julius erving
+julius erving|dr j
 karl malone
 john stockton
 isiah thomas
@@ -1843,3 +1843,5 @@ rose
 robin
 ming yao
 emanuel ginobili
+John Amaechi
+Pops Mensah-Bonsu

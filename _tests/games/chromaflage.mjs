@@ -55,6 +55,10 @@ export default {
       // the bot looks at small pictures of you: those are drawn, the screen still isn't
       await t.eval(() => { const R = __cf.renderer, f = R.render; R.render = function (...a) { const d = __clk.draw; __clk.draw = !!R.getRenderTarget(); f.apply(this, a); __clk.draw = d; }; }); await t.press('#pracHide'); await t.run(300); await t.eval(() => __cf.practiceReady()); await t.run(300); await t.eval(() => { const s = __cf.ents.get('ai'), m = __cf.me; m.pos.set(s.pos.x - Math.sin(s.yaw) * 3.5, 0, s.pos.z - Math.cos(s.yaw) * 3.5); }); await t.needs(() => !document.querySelector('#end').hidden, 20000, 'the seeker bot walked past an unpainted hider'); t.same(await t.text('#endTitle'), 'Spotted!', 'the title');
     },
+    'one look at a plain white hider is enough for the seeker bot to come and check': async t => {
+      // the bot looks at small pictures of you: those are drawn, the screen still isn't
+      await t.eval(() => { const R = __cf.renderer, f = R.render; R.render = function (...a) { const d = __clk.draw; __clk.draw = !!R.getRenderTarget(); f.apply(this, a); __clk.draw = d; }; }); await t.press('#pracHide'); await t.run(300); await t.eval(() => __cf.practiceReady()); await t.run(300); await t.eval(() => { const s = __cf.ents.get('ai'), m = __cf.me; m.pos.set(s.pos.x - Math.sin(s.yaw) * 3.5, 0, s.pos.z - Math.cos(s.yaw) * 3.5); }); await t.eval(() => { const s = __cf.ents.get('ai'), b = s.bot; b.state = 'look'; b.lookBase = b.headYaw = s.yaw; b.lookT = 0.12; b.perT = 0.08; b.sus = 0; }); await t.run(150); t.same(await t.eval(() => /^(investigate|peer)$/.test(__cf.ents.get('ai').bot.state)), true, 'the seeker bot goes to check (or stops to stare) after its one look');
+    },
     'undo takes back a stroke, fill covers all of you, and the eyedropper takes the colour you click': async t => {
       const share = () => t.eval(() => { const d = __cf.me.av.paint.d, c = __cf.PC.rgb; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - c[0]) + Math.abs(d[i + 1] - c[1]) + Math.abs(d[i + 2] - c[2]) < 4) n++; return Math.round(n * 400 / d.length); }), colour = () => t.eval(() => [...__cf.PC.rgb, document.querySelector('#hex').value]), tool = a => t.press(`#tools [data-a=${a}]`);
       await t.press('#pracHide'); await paint(t); t.check(await t.eval(painted) > 40, 'a stroke of the brush left no paint'); await tool('undo'); t.same(await t.eval(painted), 0, 'spots of paint after Undo'); await tool('fill'); const teal = await colour(); t.same(await share(), 100, 'how much of you has the colour of the brush after Fill, in %'); await tool('undo'); t.check(await share() < 5, `Undo after Fill left ${await share()}% of it`); await tool('fill');
@@ -88,6 +92,13 @@ export default {
       await t.eval(away); await late(t, await t.eval(() => (__cf.G.rs.t0 + __cf.G.rs.dur - Date.now()) / 1000 - 0.5)); const won = await over(3000, 'the time was up but the round went on'); t.same([won.title, won.pts], ['You stayed hidden!', ['+3', '+0']], 'the title, and the points of you and the bot'); t.check(/Stayed hidden/.test(won.mine), 'your line in the results: ' + won.mine);
       await t.press('#again'); await t.run(300); await t.eval(() => __cf.practiceReady()); await t.run(200); await t.eval(() => { const s = __cf.ents.get('ai').pos; __cf.me.pos.set(s.x + 0.5, 0, s.z); }); const lost = await over(4000, 'the seeker bot stood against you and did not find you'); t.same([lost.title, lost.pts], ['Spotted!', ['+0', '+2']], 'the title, and the points of you and the bot, once it found you');
     },
+    'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you': async t => {
+      await t.press('#pracHide'); await t.run(300); await t.eval(away); await t.eval(() => __cf.practiceReady()); await t.run(300);
+      // it arrives, very suspicious, at a spot beside it with nobody there: you are at the far end of the map
+      const arrive = () => t.eval(() => { const s = __cf.ents.get('ai'), b = s.bot, v = s.pos.clone(); v.x += 1; v.y += 0.8; b.invPos = v; b.path = []; b.pi = 0; b.sus = 1.2; b.seenT = 0; b.state = 'investigate'; }), staring = () => t.eval(() => __cf.ents.get('ai').bot.state === 'peer');
+      await arrive(); await t.run(1500); t.check(await staring(), 'it did not stop to look at the spot at all'); await t.run(6000); t.check(!await staring(), 'it still stared at an empty spot after 7.5 seconds');
+      await arrive(); for (let i = 0; i < 9; i++) { await t.eval(() => { const b = __cf.ents.get('ai').bot; b.seenT = __cf.clock; b.sus = 1.2; }); await t.run(1000); } t.check(await staring(), 'it walked off while it could still glimpse you');
+    },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __cf.G.mode === 'online' && __cf.Net.refs && __cf.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -118,7 +129,10 @@ export default {
     { name: 'the map is not kept', find: "store.set('pmap',G.pracMap);", put: '', test: 'the map and the level you choose are what you play, and stay chosen' },
     { name: 'every map button opens the same map', find: "v=>{G.pracMap=+v;", put: 'v=>{', test: 'the map and the level you choose are what you play, and stay chosen' },
     { name: 'the seeker bot is as quick on every level', find: 'const sp=D.speed*', put: 'const sp=3*', test: 'the map and the level you choose are what you play, and stay chosen' },
+    { name: 'one look is never enough', find: 'if((b.sus>.35||plain)&&', put: 'if(b.sus>.35&&', test: 'one look at a plain white hider is enough for the seeker bot to come and check' },
     { name: 'the seeker bot is deaf', find: 'else heardTaunt(me);', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
+    { name: 'the seeker bot stares at an empty spot', find: 'b.sus>=.3&&clock-Math.max(b.peerT||0,b.seenT||0)>5', put: 'false', test: 'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you' },
+    { name: 'the seeker bot forgets that it glimpses you', find: 'Math.max(b.peerT||0,b.seenT||0)>5', put: '(b.peerT||0)>5', test: 'the seeker bot leaves an empty spot after a few seconds, and stays while it still glimpses you' },
     { name: 'staying hidden is worth nothing', find: 'pts[u]+=3;', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
     { name: 'the seeker bot walks through you', find: 'if(dist<.9){aiFound(e,tgt);return}', put: '', test: 'a squeak calls the seeker bot; hidden till the end you win, and if it walks into you it does' },
     { name: 'the pause does not stop the round', find: 'pausedAt=now();G.paused=true;', put: 'pausedAt=now();' },

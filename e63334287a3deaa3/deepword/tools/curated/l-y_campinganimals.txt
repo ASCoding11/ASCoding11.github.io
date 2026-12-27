@@ -105,7 +105,7 @@ Hare
 Mountain hare
 Eastern cottontail
 Desert cottontail
-Wild boar
+Wild boar|boar
 Feral pig
 Peccary
 Bighorn
@@ -633,3 +633,4 @@ Alpaca
 Rhea
 Condor bird
 Penguin
+Deer|stag

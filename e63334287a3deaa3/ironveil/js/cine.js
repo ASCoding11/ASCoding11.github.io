@@ -161,7 +161,7 @@
     strike(!!skipped); slideT = -1; el.box.classList.remove('on'); el.brief.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
     const cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); MO.fx.shake = 0;
     (MO.save.seen = MO.save.seen || {})[id] = 1; MO.store();
-    C.lostMouse = lockSeen && !MO.touch && !MO.input.locked;      // the player let the mouse go during the film (Esc): main.js pauses, so that Resume takes it back
+    C.lostMouse = lockSeen && !MO.touch && !MO.input.padOn() && !MO.input.locked;      // the player let the mouse go during the film (Esc): main.js pauses, so that Resume takes it back
     if (cb) cb(skipped);
   };
   const v3 = (a, o, k) => (a.length >= 6 ? [lerp(a[0], a[3], k), lerp(a[1], a[4], k), lerp(a[2], a[5], k)] : [a[0], a[1], a[2]]);

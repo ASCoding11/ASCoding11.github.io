@@ -49,3 +49,25 @@ Retainer
 Hockey stick
 Bed slats
 Secret diary
+
+[drop]
+Candy|candy wrappers
+Candy|wrappers
+Candy|wrapper
+
+[add]
+Sweet wrappers|sweet wrapper|candy wrappers|candy wrapper|wrappers|wrapper
+Crisp packet|crisp packets
+Bedding|spare bedding
+Hot water bottle
+Dust|fluff
+Stuffed animal|cuddly toy
+Extra blankets|spare duvet
+Flashlight|torch
+Trash|rubbish
+Socks|odd sock|odd socks
+Clothes|dirty washing
+Board game|games
+Hair ties|hair bobble|bobble
+Hair clip|hair grip|kirby grip
+Chamber pot|potty

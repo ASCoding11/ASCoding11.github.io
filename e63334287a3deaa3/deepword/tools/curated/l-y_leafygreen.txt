@@ -298,7 +298,7 @@ Shogoin turnip greens
 Purple top turnip greens
 Collard tops
 Brussels sprout tops
-Beet leaves
+Beet leaves|beetroot leaves
 Dandelion greens
 Escarole hearts
 Frisee hearts
@@ -332,6 +332,7 @@ Romaine lettuce
 Leaf lettuce
 Stem lettuce leaves
 butter|butterhead
+Round lettuce
 
 [drop]
 2006 north american e coli o157 h7 outbreaks

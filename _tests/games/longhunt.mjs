@@ -74,8 +74,17 @@ export default {
       const third = async miss => { await go(t, 'a1'); await t.eval(miss => { __lh.H.taken = { hind: 2 }; __lh.H.clean = miss ? 0 : 2; __lh.H.miss = miss; }, miss); await pin(t, 'hind', 'vital'); await t.needs(over, 4000, 'three deer and the hunt goes on'); return (await saved(t)); }; const a = await third(0); t.same(a.stars.a1, [1, 1, 1], 'stars of a clean hunt');
       const b = await third(9); t.same(b.stars.a1, [1, 1, 1], 'stars after a worse one'); t.check(b.cash > a.cash && b.cash - a.cash < a.cash, `the first time paid ${a.cash}, the second ${b.cash - a.cash}`); await t.load(true); await t.press('[data-go="hunts"]'); await t.press('[data-go="hunts:plains"]'); await t.press('[data-go="brief:p1"]'); t.check(await t.seen('[data-go="start:p1"]'), 'the first hunt on the plains can not be started'); await t.press('[data-go="hunts"]'); await t.press('[data-go="hunts:frost"]'); t.check(!await t.seen('[data-go="brief:f1"]'), 'the mountains are open with six stars');
     },
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const open = async o => { await t.eval(o => { localStorage['longhunt:v1'] = JSON.stringify(Object.assign({ v: 1, cash: 300 }, o)); }, o); await t.load(true); await t.needs(() => window.__lh && document.querySelector('.home'), 5000, 'the menu did not open'); return t.eval(() => { const s = __lh.S; return [s.cash, s.stars, s.kit.barrel, s.kit.scope, s.set.vol, s.set.sens, s.took]; }); };
+      t.same(await open({ stars: null, kit: { barrel: 2, scope: 'x' }, set: { vol: null, sens: 2 }, took: { deer: 4, boar: {} } }), [300, {}, 2, 0, 0.8, 2, { deer: 4 }], 'money, stars, barrel, scope, volume, look speed and animals taken');
+      t.same(await open({ stars: { a1: [1, 0, 1], a2: 5, a3: [1] }, kit: [3], set: 'x', took: [1] }), [300, { a1: [1, 0, 1], a3: [1, 0, 0] }, 0, 0, 0.8, 1, {}], 'the same with one bad hunt among the good ones, and lists where there should be parts');
+      await t.press('[data-go="hunts"]'); await t.needs(() => document.querySelector('[data-go$=":a1"]'), 3000, 'the list of hunts did not open'); await go(t, 'a1');
+    },
   },
   breaks: [
+    { name: 'lost stars in the save stop the game', file: 'js/game.js', find: 'S.stars = {}; for (const [id, s] of map(o.stars))', put: 'for (const [id, s] of map(o.stars))', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad setting in the save is kept', file: 'js/game.js', find: ": num(v)) S[k][j] = v;", put: ": true) S[k][j] = v;", test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'one bad hunt in the save wipes the other stars', file: 'js/game.js', find: 'for (const [id, s] of map(o.stars)) if (Array.isArray(s))', put: 'if (map(o.stars).every((q) => Array.isArray(q[1]))) for (const [id, s] of map(o.stars))', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the bullet drops more than the marks say', file: 'js/game.js', find: 'b.v.y -= G9 * h;', put: 'b.v.y -= G9 * 1.6 * h;', test: 'three deer finish the first hunt, for a star and the money' },
     { name: 'stars are not kept', file: 'js/game.js', find: 'Math.max(v, st[i])', put: 'v', test: 'three deer finish the first hunt, for a star and the money' },
     { name: 'protected animals can be hit', file: 'js/game.js', find: "if (r === 'safe') {", put: "if (r === 'safe') { return; }\n  if (false) {", test: 'a protected animal ends the hunt' },

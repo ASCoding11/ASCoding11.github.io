@@ -217,10 +217,6 @@ orangery
 sod house
 quonset hut
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 chapel of rest
 oratory
@@ -1484,7 +1480,7 @@ outpatient clinic
 dental surgery
 gp surgery
 surgery
-doctors surgery
+doctors surgery|doctors|the doctors
 veterinary hospital
 pet hospital
 general hospital
@@ -1788,6 +1784,8 @@ mushroom house
 nursery greenhouse
 plant nursery
 garden centre
+Maisonette
+courthouse|court
 
 [drop]
 # Data answers that are not kinds of building: a manor's land, an entrance room, a tuna-fishing trap, a movement's

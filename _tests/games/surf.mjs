@@ -19,6 +19,12 @@ export default {
   saves: ['greenroom:v1'], saved: () => { const s = JSON.parse(localStorage['greenroom:v1']); return [s.runs, s.best.s, Object.keys(s.done).sort()]; },
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      // (the page that is closing must not save over the damaged save)
+      const open = async o => { await t.eval(o => { localStorage['greenroom:v1'] = JSON.stringify({ v: 1, ...o }); Storage.prototype.setItem = () => {}; }, o); await t.load(true); await t.needs(() => window.__sf && __sf.scr === 'title', 15000, 'the menu did not open'); await t.press('#ui .go'); await t.needs(() => __sf.mode === 'play', 5000, 'Play did not start a wave'); await t.run(600); return t.eval(() => { const s = __sf.save; return [s.runs, s.best.s, s.best.tube, s.kit, s.done, s.day, s.set.gfx, s.set.music, s.set.calm]; }); };
+      t.same(await open({ runs: 7, best: { s: 500, tube: 'x' }, kit: { r: 99, o: 'length', b: '0' }, done: 3, day: { 20260101: 40, 20260102: 'x' }, set: { gfx: 'low', music: 'x', calm: true }, told: 5, slow: 'x' }), [7, 500, 0, { r: 0, o: 0, b: 0 }, {}, { 20260101: 40 }, 'low', 0.7, true], 'waves surfed, best score, longest tube, what the surfer wears, goals, daily bests and settings');
+      t.same(await open({ runs: 'x', best: [9], kit: { r: 1, o: 0, b: 0 }, done: { a: 1 }, day: [5], set: 4 }), [0, 0, 0, { r: 1, o: 0, b: 0 }, { a: 1 }, {}, 'auto', 0.7, false], 'the same with lists where there should be parts');
+    },
     'standing up and touching nothing rides the wave to its end, and points come only from riding': async t => {
       await t.press('#ui .go'); await t.run(300); await up(t); await t.needs(() => __sf.S.waves === 1, 90000, 'the wave did not end, or the surfer fell with nobody touching a key');
       const [o, s, shown] = await t.eval(() => [__sf.S.over, __sf.S.score, document.querySelector('#score').textContent]); t.check(!o && s > 100, `over: ${o}, ${s} points`); await t.needs(() => __sf.S.n === 1 && !__sf.turn, 9000, 'no second wave');
@@ -64,6 +70,10 @@ export default {
     { name: 'leaving a run throws its score away', file: 'js/game.js', find: "function home(to) { bank();", put: 'function home(to) {', test: 'leaving a run through the menu keeps its score' },
     { name: 'moves are worth nothing', file: 'js/core.js', find: 'S.score += pts;', put: '', test: 'a turn up the face and off the top scores a move' },
     { name: 'the back does not bend to reach the board', file: 'js/surfer.js', find: 'this.fold(s);', put: '', test: 'in all six grabs the hand is on the board' },
+    { name: 'a bad part of a save is kept', file: 'js/game.js', find: 'like(j in s ? s[j] : 0, o[j])', put: 'true', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad part of a save wipes the rest', file: 'js/game.js', find: 'for (const k in S0) save[k] = mend(k, o[k]);', put: 'for (const k in S0) if (o[k] != null && !like(S0[k], o[k])) throw 0; else save[k] = mend(k, o[k]);', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'the surfer in a bad save wears what is not there', file: 'js/game.js', find: 'WEAR[j] && Number.isInteger(o[j]) && WEAR[j][o[j]]', put: 'WEAR[j]', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'the surfer in a bad save wears a word', file: 'js/game.js', find: 'Number.isInteger(o[j]) && ', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'open to everyone', find: 'window.SURF_PREVIEW = true;', put: 'window.SURF_PREVIEW = false;', test: 'the page is only for browsers with the preview flag' },
     { name: 'the pause does not stop the sea', file: 'js/game.js', find: "mode = 'pause'; A.hold(true);", put: 'A.hold(true);' },
   ],

@@ -45,3 +45,12 @@ Lothar Matthäus
 Hristo Stoichkov
 Chris Wondolowski
 Cavan Sullivan
+
+[add]
+Olivier Giroud|giroud
+Federico Bernardeschi|bernardeschi
+Tyler Adams
+Christian Benteke|benteke
+Riqui Puig
+Freddy Adu|adu
+Rodrigo De Paul|de paul

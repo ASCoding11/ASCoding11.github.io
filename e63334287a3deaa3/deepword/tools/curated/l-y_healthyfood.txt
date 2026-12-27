@@ -48,3 +48,15 @@ flaxseed
 
 [drop]
 body sushi
+
+[add]
+Weetabix
+Mackerel
+Seeds
+Muesli
+Brown bread|wholemeal bread
+Wholemeal pasta|whole wheat pasta
+Soup
+Liver
+Greens|leafy greens
+vegetables|veg

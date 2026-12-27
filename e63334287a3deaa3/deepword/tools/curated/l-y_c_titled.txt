@@ -39,3 +39,24 @@ Uncle Fester
 Count Chocula
 Professor Plum
 Sergeant Tibbs
+
+[add]
+Doctor Who|the doctor
+Mr Tumble
+Mr Happy
+Mr Tickle
+Little Miss Sunshine
+Sir Topham Hatt|fat controller|the fat controller
+Mrs Brown
+Sergeant Bilko|sgt bilko
+Reverend Green
+Mrs Peacock
+Captain Birdseye
+Aunt Mabel|auntie mabel
+Grandpa Pig
+Mummy Pig
+Daddy Pig
+Granny Smith
+Miss Scarlet|miss scarlett
+Dr. Dolittle|doctor dolittle
+Lord Vader|darth vader

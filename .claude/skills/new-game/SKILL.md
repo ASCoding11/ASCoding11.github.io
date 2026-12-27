@@ -44,6 +44,9 @@ style, its shapes, surfaces and light, and check every model against them.
 - What is fine to use: three.js, the engine tools in `lib/engine/` (physics, paths, noise; see the `engine-tools` skill,
   and use it for every new high-end 3D game), and this repo's own shared code (`modelkit.js`, `carkit.js`, `scenery.js`,
   `motionkit/`, `netsmooth.js`). MotionKit's recorded moves are already in the repo and credited.
+- **People in a realistic 3D game are the exception** (Arjun, 26 December 2026): start from the photo-real people in
+  `peoplekit/` (`_docs/site/peoplekit.md`), not from `MK.human` or a new body in code. Dress them, and make what they hold
+  and wear on top, in code. Stylised and blocky games still make their own people in code.
 - Older games with downloaded art keep it until an owner asks for a replacement. Don't add more to them.
 - If something truly can't be made in code (a famous painting, say), ask the owner before using a file.
 
@@ -94,6 +97,6 @@ people" until it opens, except its notes file and README line.
 ### Before the pull request
 
 - [ ] Put a real screenshot next to pictures of what the game is based on. Would a player name the style straight away?
-- [ ] No downloaded art: `git diff --name-only origin/main...HEAD | grep -iE '\.(glb|gltf|fbx|obj|bin|hdr|mp3|ogg|wav)$'` prints nothing. Any other new picture is a screenshot of the game itself.
+- [ ] No downloaded art: `git diff --name-only origin/main...HEAD | grep -iE '\.(glb|gltf|fbx|obj|bin|hdr|mp3|ogg|wav)$'` prints nothing but `peoplekit/` files. Any other new picture is a screenshot of the game itself.
 - [ ] Played at desktop and phone widths, upright and sideways, and with two browser windows if it is multiplayer.
 - [ ] The tests for anything touched pass, including `node e63334287a3deaa3/shop/tests/gameshop.test.mjs` once the game has a card (serve the repo first: `python3 -m http.server 8962`).

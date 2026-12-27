@@ -73,7 +73,8 @@ class Rider {
     if (st === 'ground' || st === 'lip') { P.x += clamp(-this.an * 0.0095, -0.24, 0.06); P.la += clamp(this.af * 0.011, -0.20, 0.16); } // pressed down through the bottom of a ramp, tall over the top of it
     if (st !== 'ground' && this.pu > 0) { this.skip(); this.pu = this.pw = this.po = 0; this.lock = null; }
     if (st === 'ground') this.ride(s, P, B, f0, f1, dt, sp, tilt); if (this.slide > 0.01) yaw += F * 1.32 * this.slide;
-    if (st === 'air') this.fly(s, P, B, f0, f1, dt, sp, v); if (st === 'grind' && s.gd) { yaw += s.gd.yaw * TAU * F; this.grind(s, P, B, f0, f1, dt); } if (st === 'lip') yaw += this.lip(s, P, B, f0, f1, dt); else this.inv *= Math.exp(-dt * 14);
+    if (st === 'air') this.fly(s, P, B, f0, f1, dt, sp, v); else if (this.gn && (this.gw = Math.max(0, this.gw - dt * 8)) === 0) this.letGo(); /* a grab still held at touchdown fades out on the ground */
+    if (st === 'grind' && s.gd) { yaw += s.gd.yaw * TAU * F; this.grind(s, P, B, f0, f1, dt); } if (st === 'lip') yaw += this.lip(s, P, B, f0, f1, dt); else this.inv *= Math.exp(-dt * 14);
     this.root(p, f, n, yaw, dt, st); this.springs(P, dt); this.deck(B, dt, sp, v, st, tilt); this.pose(s, P, f0, f1, dt); this.st = st;
   }
   arms(P, fo, fu, ff, bo, bu, bf) { P.fo = fo; P.fu = fu; P.ff = ff; P.bo = bo; P.bu = bu; P.bf = bf; } // hands from their shoulders, in arm lengths: out to the side, up, to the chest's front. Front hand, then back
@@ -171,7 +172,7 @@ class Rider {
     const out = smooth(0.0, 0.16, k), c1 = k > 0.4 ? smooth(0.62, 0.10, left) : 0, c0 = k > 0.4 ? smooth(0.40, 0.03, left) : 0, kick = D.roll ? Math.sign(D.roll) : 0, sn = Math.abs(Math.sin(r * e)), cs = Math.cos(r * e);
     P.x = Math.max(P.x, lerp(0.66, 0.74, k)); P.pp += 0.06; P.sp -= 0.04; P.fu += 0.06; P.bu += 0.10; P.look = 0; P.down = 1; // eyes on the board
     if (pi) { // wrapped round the back foot, which it turns about; the front foot kicks out past the nose, out of its way
-      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; const d = 0.085; /* the grip always faces the foot, half a shoe away from its middle */ B.a = F * x + d * Math.sin(a) + 0.17 * Math.cos(a); B.y = RIDE + 0.03 * smooth(0, 0.08, k) * (1 - smooth(0.9, 1, k)) + d * (1 - Math.cos(a)) + 0.17 * Math.sin(a); B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06; f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - smooth(0, 0.10, k), smooth(0.86, 0.97, k)); const go = smooth(0, 0.10, k) * (1 - smooth(0.62, 0.90, k)); f0.fr = f1.fr = 1; f0.fa = 0.24 + 0.27 * go; f0.fy = RIDE + 0.06 + 0.26 * go; f0.ft = -0.05 - 0.06 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
+      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; const d = 0.085; /* the grip always faces the foot, half a shoe away from its middle */ B.a = F * x + d * Math.sin(a) + 0.17 * Math.cos(a); B.y = RIDE + 0.03 * smooth(0, 0.08, k) * (1 - smooth(0.9, 1, k)) + d * (1 - Math.cos(a)) + 0.17 * Math.sin(a); B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06 + 0.035 * Math.max(0, Math.sin(a)); f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - smooth(0, 0.10, k), smooth(0.86, 0.97, k)); const go = smooth(0, 0.10, k) * (1 - smooth(0.62, 0.90, k)); f0.fr = f1.fr = 1; f0.fa = 0.24 + 0.27 * go; f0.fy = RIDE + 0.06 + 0.26 * go; f0.ft = -0.05 - 0.06 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
     }
     const clr = r ? Math.max(0.115 * sn + 0.012 * cs, 0.112 * sn - 0.092 * cs, 0.02) + 0.03 : 0.075, fw = this.bo.y, nose = Math.max(0, Math.sin(this.bp), Math.sin(B.pit)); // the feet clear the edge as it comes past, and the nose while that is still up
     f1.w = Math.max(1 - smooth(0.0, 0.09, k), c1); f1.fa = -0.24 - 0.05 * hump(k * 1.4); f1.ft = -0.045 - (y ? 0.09 * hump(k / 0.4) * Math.sign(D.yaw) : 0); f1.fy = RIDE + fw + clr + 0.035 * hump(k); f1.fp = 0.30 * hump(k / 0.8);
@@ -180,13 +181,13 @@ class Rider {
   }
   // Grabs: the body folds down to where the hand can hold the deck; TWEAK then turns the lot. The signature ones are shapes of their own.
   grab(s, P, B, f0, f1, dt) {
-    const g = s.grab, on = g && g.d; this.gw = clamp(this.gw + dt * (on ? 7.5 : -8), 0, 1); if (on && this.gn !== g.d) { this.gn = g.d; } if (this.gw <= 0) { this.gt = this.mi = this.miss = 0; this.gn = null; return; } const d = this.gn; if (!d) return; this.gt += dt; const w = smooth(0, 1, this.gw), hold = HOLD[d.n]; P.cm = 1 - 0.6 * w; const mix = (k, v) => { P[k] = lerp(P[k], v, w); }, tw = TWEAK[d.n], F = this.F; P.down = 0;
+    const g = s.grab, on = g && g.d; this.gw = clamp(this.gw + dt * (on ? 7.5 : -8), 0, 1); if (on && this.gn !== g.d) { this.gn = g.d; } if (!on && this.gn && this.gn.pose === 'star' && this.bo.y > 0.02) this.gw = Math.max(this.gw, 0.01); /* feet that are off the board wait for it to come back down */ if (this.gw <= 0) { this.letGo(); return; } const d = this.gn; if (!d) return; this.gt += dt; const w = smooth(0, 1, this.gw), hold = HOLD[d.n]; P.cm = 1 - 0.6 * w; const mix = (k, v) => { P[k] = lerp(P[k], v, w); }, tw = TWEAK[d.n], F = this.F; P.down = 0;
     if (tw) { const b = Math.min(1, w) * (0.92 + 0.08 * Math.sin(this.gt * 3)); this.tw = [tw[0] * b, tw[1] * b * F, tw[2] * b * F]; }
     if (hold) { mix('x', hold.x); mix('pp', hold.p); mix('sp', hold.s); mix('py', hold.y * 0.45); mix('sy', hold.y * 0.8); mix('ht', hold.z); mix('pr', (hold.l || 0)); mix('ha', hold.l ? hold.l * 0.5 : 0); mix('sr', hold.h * (hold.r || 0.16)); const mi = this.mi = clamp((this.mi || 0) + (this.miss > 0.004 ? this.miss * 9 : -0.15) * dt, 0, 0.32); P.x -= mi * 0.5; P.sp += mi * 1.3 * (hold.back ? 0 : 1); P.sr += hold.h * mi * 1.6; /* not quite there: fold a little further */ const o = Math.sin(this.gt * 2.6) * 0.05; // the free arm is up and out for balance
       if (hold.h > 0) this.armsTo(P, w, 0.4, -0.8, 0.2, 0.80, 0.42 + o, -0.18); else this.armsTo(P, w, 0.80, 0.40 + o, 0.10, 0.4, -0.8, 0.2); B.k = 20;
       if (hold.back) { B.t = -0.30 * w; B.y = RIDE + 0.36 * w; B.roll = F * 1.0 * w; f0.y = f1.y = 0; } else B.y = RIDE + 0.03 * w; this.hold = { h: hold.h, a: hold.a, t: hold.t, w }; return; }
     const o = Math.sin(this.gt * 3) * 0.05; B.k = 16; mix('pr', 0); mix('ht', 0); mix('ha', 0);
-    if (d.pose === 'star') { mix('x', 0.98); mix('pp', 0); mix('sp', -0.12); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.86, 0.46 + o, 0, 0.90, 0.36 - o, 0.05); this.free(f0, 0.62, 0.02, 0, w); this.free(f1, -0.62, 0.02, 0, w); this.carry(B, -0.78, 1.50, 0.06, 0.9, 0, w); this.hold = { h: -1, a: 0.16, t: 1, w }; }
+    if (d.pose === 'star') { mix('x', 0.98); mix('pp', 0); mix('sp', -0.12); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.86, 0.46 + o, 0, 0.90, 0.36 - o, 0.05); /* the feet are off the ends before the board swings up between them, and wait there until it is back down */ const wb = smooth(0.3, 1, this.gw), wf = Math.max(smooth(0, 0.5, this.gw), smooth(0.02, 0.3, this.bo.y)); this.free(f0, 0.62, 0.02, 0, wf); this.free(f1, -0.62, 0.02, 0, wf); this.carry(B, -0.78, 1.50, 0.06, 0.9, 0, wb); this.hold = { h: -1, a: 0.16, t: 1, w: wb }; }
     else if (d.pose === 'chair') { mix('x', 0.80); mix('pp', -0.30); mix('sp', 0.10); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.80, 0.10 + o, -0.42, 0.80, 0.10 - o, -0.42); B.t = 0.62 * w; B.y = lerp(RIDE, 0.62, w); B.roll = -F * 1.15 * w; }
     else if (d.pose === 'glide') { mix('x', 0.95); mix('pp', 0.62); mix('sp', 0.10); mix('py', 0); mix('sy', 0); this.armsTo(P, w, 0.35, 0.85, 0.3, 0.35, 0.85, 0.3); this.free(f0, 0.12, 0.42, -0.60, w); this.free(f1, -0.12, 0.34, -0.66, w); this.carry(B, 0, 1.78, 0.62, 0, 0.25 * F, w); this.hold = { h: 2, a: 0.24, t: 0.4, w }; }
     else if (d.pose === 'tower') { mix('x', 0.985); mix('pp', 0); mix('sp', -0.06); mix('py', 0.1); mix('sy', 0.1); this.armsTo(P, w, 0.16, 0.97 + o * 0.3, 0.05, 0.12, -0.96, 0.02); foot(f0, 0.10, -0.05, 0.1); foot(f1, -0.10, -0.045, 0); }
@@ -269,19 +270,26 @@ class Rider {
     const base = _g.set(this.bP.x * (st === 'ground' || st === 'grind' ? 0 : 0.6), lerp(RIDE + this.bo.y * (st === 'grind' ? 0.7 : 1) * (this.gw > 0 ? 0.4 : 1), 0, rest) + this.deckY(0) * (1 - rest), 0); _h.set(c.hx[0], this.A + this.L * c.hy[0], c.hz[0]).applyQuaternion(lean).add(base); B.hips.position.copy(_h);
     B.hips.quaternion.copy(lean).multiply(_q.setFromAxisAngle(Y, c.py[0])).multiply(_q.setFromAxisAngle(X, c.pp[0])).multiply(_q.setFromAxisAngle(Z, c.pr[0])); const sp = c.sp[0], sy = c.sy[0], sr = c.sr[0]; B.spine.quaternion.setFromEuler(_eu.set(sp * 0.46, sy * 0.42, sr * 0.5, 'YXZ')); B.chest.quaternion.setFromEuler(_eu.set(sp * 0.54, sy * 0.58, sr * 0.5, 'YXZ'));
     const hq = B.hips.quaternion, cq = this.cq || (this.cq = Qn()), cp = this.cp || (this.cp = V()); cq.copy(hq).multiply(B.spine.quaternion); cp.copy(B.chest.position).applyQuaternion(cq); _a.copy(B.spine.position).applyQuaternion(hq); cp.add(_a).add(B.hips.position); cq.multiply(B.chest.quaternion);
-    this.head(s, P, dt, st); if (this.reachUp(feet, dt)) B.hips.position.y -= this.dip;
+    this.head(s, P, dt, st); B.hips.position.y -= this.reachUp(feet, dt);
     for (const i of [0, 1]) this.leg(i ? F < 0 : F > 0, feet[i].p, feet[i].q);
     // arms hang in a frame that turns with the chest but stays upright
     const aq = this.aq || (this.aq = Qn()); aq.copy(lean).multiply(_q.setFromAxisAngle(Y, c.py[0] + sy * 0.92)); for (const l of [true, false]) { const n = l ? 'l' : 'r', sg = l ? 1 : -1, sh = l ? B.shL : B.shR; _a.set(sg * c[n + 'x'][0], c[n + 'y'][0], c[n + 'z'][0]); if (_a.x * sg < 0.05) _a.x = sg * 0.05; const len = _a.length(); if (len > 0.985) _a.multiplyScalar(0.985 / len); if (len < 0.45) _a.multiplyScalar(0.45 / Math.max(0.01, len)); _a.multiplyScalar(this.AL).applyQuaternion(aq); _b.copy(sh.position).applyQuaternion(cq).add(cp); _a.add(_b); _c.set(sg * 0.55, -0.45, -0.75).applyQuaternion(aq); this.arm(l, _b, _a, _c, 1); }
     const h = this.hold; if (h) { this.hold = null; for (const sd of h.h === 2 ? [1, -1] : [h.h]) { const l = sd * F > 0; _a.set(-F * h.t * BW, 0, h.h === 2 ? sd * h.a : h.a).applyQuaternion(this.bQ).add(this.bP); _b.copy((l ? B.shL : B.shR).position).applyQuaternion(cq).add(cp); _c.set(l ? 0.8 : -0.8, 0.1, h.t < 0 ? -0.3 : 0.3).applyQuaternion(aq); this.miss = this.arm(l, _b, _a, _c, h.w); } }
   }
   // The most a leg can stretch: if a foot is out of reach the hips come down to it rather than the foot coming off
-  reachUp(feet, dt) { const B = this.rig.B, F = this.F, m = this.L - 0.004; let d = 0; for (const i of [0, 1]) { if (feet[i].w < 1) continue; const th = (i ? F < 0 : F > 0) ? B.thL : B.thR; _a.copy(th.position).applyQuaternion(B.hips.quaternion).add(B.hips.position).sub(feet[i].p); const h2 = _a.x * _a.x + _a.z * _a.z, y = Math.sqrt(Math.max(0.01, m * m - h2)); d = Math.max(d, _a.y - y); } this.dip = Math.max(0, d, (this.dip || 0) * Math.exp(-dt * 13)); return this.dip > 0.0005; }
+  reachUp(feet, dt) {
+    const B = this.rig.B, F = this.F, m = this.L - 0.004, n = 0.2, soft = 0.022; let d = 0, up = 0, room = 9; const g = this.lg || (this.lg = [[0, 0], [0, 0]]);
+    for (const i of [0, 1]) { const th = (i ? F < 0 : F > 0) ? B.thL : B.thR; _a.copy(th.position).applyQuaternion(B.hips.quaternion).add(B.hips.position).sub(feet[i].p); const h2 = g[i][0] = _a.x * _a.x + _a.z * _a.z; g[i][1] = _a.y; if (feet[i].w >= 1) d = Math.max(d, _a.y - Math.sqrt(Math.max(0.01, m * m - h2))); }
+    this.dip = Math.max(0, d, (this.dip || 0) * Math.exp(-dt * 13)); if (this.dip < 0.0005) this.dip = 0;
+    // nor can it fold away to nothing: when the board comes up under a deep crouch it carries the hips up with it, or the shoe would be pushed out through the deck
+    for (const i of [0, 1]) { if (feet[i].w < 1) continue; const h2 = g[i][0], y = g[i][1] - this.dip, o = n * n - h2, lo = o > 0 ? Math.sqrt(o) : -Math.sqrt(-o), x = (y - lo) / soft; if (x < 6) up = Math.max(up, x < -20 ? lo - y : soft * Math.log(1 + Math.exp(-x))); room = Math.min(room, Math.sqrt(Math.max(0.01, m * m - h2)) - y); }
+    return this.dip - Math.min(up, Math.max(0, room));
+  }
   // the ankle, for a foot standing at p (under the ankle), turned by yaw, heel up by pit (about the ball of the foot), rolled on to its outer edge
   ankle(p, yaw, pit, roll, q, out) { const b = (pit >= 0 ? 0.105 : -0.05) * this.k * Math.min(1, Math.abs(pit) * 12), x = roll * 0.055; return out.set(x, 0, b).applyAxisAngle(Y, yaw).add(_h.set(-x, this.A, -b).applyQuaternion(q)).add(p); }
   // a loose foot stays above the deck, kicked ends and all, however it is turned just now. The push comes and goes smoothly as the board passes under.
   over(e, dt, on) {
-    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ), ny = Math.abs(N.y); if (on && ny > 0.12) { _u.copy(this.bQ).invert(); for (const z of FOOT) { _b.set(0, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP).applyQuaternion(_u); const need = N.y > 0 ? (this.deckY(this.end ? -_b.z : _b.z) + 0.015 - _b.y) / N.y : _b.y / ny + 0.03; if (need > 0) up = Math.max(up, Math.min(need, 0.32) * smooth(BW + 0.05, BW, Math.abs(_b.x)) * smooth(BL + 0.02, BL - 0.05, Math.abs(_b.z)) * smooth(0.12, 0.35, ny) * smooth(0.50, 0.34, need)); } }
+    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ), ny = Math.abs(N.y); if (on && ny > 0.12) { _u.copy(this.bQ).invert(); for (const z of SHOE) for (const x of WIDE) { _b.set(x, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP).applyQuaternion(_u); const need = N.y > 0 ? (this.deckY(this.end ? -_b.z : _b.z) + 0.015 - _b.y) / N.y : _b.y / ny + 0.03; if (need > 0) up = Math.max(up, Math.min(need, 0.32) * smooth(BW + 0.05, BW, Math.abs(_b.x)) * smooth(BL + 0.04, BL - 0.01, Math.abs(_b.z)) * smooth(0.12, 0.35, ny) * smooth(0.50, 0.34, need)); } }
     e.up = up > (e.up || 0) ? Math.min(up, (e.up || 0) + dt * 3) : lerp(e.up || 0, up, ease(dt, 16)); e.p.y += e.up;
   }
   onDeck(e, a, t, yaw, pit, roll, side) {
@@ -318,10 +326,11 @@ class Rider {
   }
 
   // ---- back on the board after a fall ----
-  rise() { this.fall = null; this.has = false; this.snap = 2; this.fresh = 1; this.sk = 0; this.pu = 0; this.end = 0; this.bp = this.by = this.br = 0; this.bo.set(0, 0, 0); this.slide = 0; this.pw = 0; this.idle = 0; this.still = 0; }
+  letGo() { this.gw = this.gt = this.mi = this.miss = 0; this.gn = null; }
+  rise() { this.letGo(); this.fall = null; this.has = false; this.snap = 2; this.fresh = 1; this.sk = 0; this.pu = 0; this.end = 0; this.bp = this.by = this.br = 0; this.bo.set(0, 0, 0); this.slide = 0; this.pw = 0; this.idle = 0; this.still = 0; }
 }
 CG.Rider = Rider;
-const FOOT = [-0.04, 0.04, 0.12], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
+const FOOT = [-0.04, 0.04, 0.12], SHOE = [...FOOT, 0.16], WIDE = [-0.04, 0, 0.04], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
 const foot = (f, a, t, y) => { f.a = a; f.t = t; f.y = y; f.pit = f.roll = 0; f.w = 1; f.fa = a; f.ft = t; f.fy = 0; f.fp = 0; f.fyaw = y; f.fr = 0; };
 // Two bones from _a... along _b (a unit vector) with the middle joint towards _c (square to _b): _q is how the upper one is
 // turned and BE the bend. way: 1 the lower bone folds back (a knee), -1 forward (an elbow)

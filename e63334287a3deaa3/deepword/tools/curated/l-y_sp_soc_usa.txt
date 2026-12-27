@@ -66,3 +66,6 @@ erwin kostedde
 giovanni savarese
 noah sadaoui
 emery welshman
+
+[add]
+Freddy Adu|Adu

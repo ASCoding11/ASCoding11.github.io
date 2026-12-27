@@ -411,7 +411,7 @@ Technical director
 Vision mixer
 Audio mixer
 Sound mixer
-Sound recordist
+Sound recordist|sound man
 Sound engineer
 Sound designer
 Foley artist
@@ -430,7 +430,7 @@ Scenic artist
 Set builder
 Set dresser
 Wardrobe stylist
-Wardrobe assistant
+Wardrobe assistant|wardrobe
 Costume maker
 Makeup assistant
 Hairdresser
@@ -687,3 +687,9 @@ Newsvendor
 Kiosk owner
 Distribution manager
 Subscription manager
+Travel reporter|travel news reporter
+Weather forecaster|forecaster
+Lighting technician|lighting man
+Talk show host|chat show host
+TV presenter|radio presenter|kids presenter|childrens presenter|presenter for kids
+Broadcast technician|engineer

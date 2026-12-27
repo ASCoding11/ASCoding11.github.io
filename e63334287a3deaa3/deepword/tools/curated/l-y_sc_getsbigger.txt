@@ -35,6 +35,7 @@ hole
 popcorn
 fruit
 --- 30
+Weight
 
 [gem]
 black hole
@@ -45,3 +46,21 @@ snowman
 crystal
 coral reef
 population
+
+[add]
+Expanding water toy|water toy
+Yeast
+Tummy
+Weight
+Porridge
+Snail shell|shell
+Antlers
+Horns
+Knowledge
+Age
+Tumour|tumor
+Rubbish pile|rubbish
+coral reef|coral
+waist|waistline
+mold|mould
+pile|heap

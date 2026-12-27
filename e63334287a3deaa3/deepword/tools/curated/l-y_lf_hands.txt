@@ -318,7 +318,7 @@ Stamp|rubber stamp
 Paint pottery
 Throw pottery|throw a pot|use a pottery wheel
 Model clay|play with clay|play with play doh|play doh
-Mold|mold clay
+Mold|mold clay|mould
 Shape
 Sculpt ice
 Carve a pumpkin
@@ -868,3 +868,11 @@ Hang a stocking
 Light a menorah
 Light birthday candles
 Carve a turkey
+Play games
+Make things
+Craft|crafts|crafting
+Tie your shoes|tie shoelaces|tying shoelaces|tie laces
+Hug|cuddle
+Wash|wash up|washing up
+Snap|click fingers
+Button a shirt|button up|do up buttons

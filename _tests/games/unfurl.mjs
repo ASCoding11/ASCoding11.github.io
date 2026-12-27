@@ -1,6 +1,6 @@
 // Unfurl: name the country from its flag, one more tile of it after every wrong guess
 import { six, say, FAR } from './_six.mjs';
-import { TODAY, EVE, fourInARow, untouched, mode } from './_daily.mjs';
+import { TODAY, EVE, fourInARow, untouched, mode, TYPING } from './_daily.mjs';
 const answer = t => t.eval(() => Geo.byId[__uf.st.answer].name), wrong = async t => { const a = await answer(t); return FAR.filter(n => n !== a); };
 // what a player sees of the puzzle: the countries named, which tiles are lifted, and which flag is under them
 const look = t => t.eval(() => [[...document.querySelectorAll('.g:not(.empty) .nm')].map(e => e.textContent), [...document.querySelectorAll('#tiles i')].flatMap((e, i) => (e.classList.contains('off') ? [i + 1] : [])), document.querySelector('#img').src.split('/').pop()]);
@@ -31,24 +31,20 @@ export default six('unfurl', {
     } },
     [NIGHT]: { spec: LATE, test: async t => {
       const [w] = await wrong(t); await say(t, w); await winLate(t); const days = () => t.eval(() => { const o = JSON.parse(localStorage['daily:unfurl']); return [Object.keys(o.days).filter(d => o.days[d].win).sort(), o.played, o.wins, o.last]; }), want = [[EVE, TODAY], 7, 6, TODAY];
-      t.same(await days(), want, 'the days won, played, wins and the last day'); await t.run(4000); await t.press('.modal .x'); await t.run(1500); t.same([await t.eval(() => [__uf.st.day, __uf.st.done, __uf.st.guesses.length]), await days()], [['20261221', false, 0], want], 'the new flag, and the record beside it');
+      t.same(await days(), want, 'the days won, played, wins and the last day'); await t.run(4000); await t.press('.modal .x'); await t.run(62000); t.same([await t.eval(() => [__uf.st.day, __uf.st.done, __uf.st.guesses.length]), await days()], [['20261221', false, 0], want], 'the new flag, and the record beside it');
     } },
     [KEEPS]: { spec: LATE, test: async t => {
       const [w] = await wrong(t); await say(t, w); await past(t); t.same((await look(t))[0], [w], 'the guesses left after midnight');
       await t.eval(() => localStorage.removeItem('unfurl:day')); await t.load(true); await winLate(t); t.same(await t.eval(() => JSON.parse(localStorage['daily:unfurl']).streak), 5, 'the streak after a win past midnight');
     } },
   },
-  known: [
-    { test: KEEPS, has: 'the guesses left after midnight', bug: 'at midnight a half-done flag of the day is swapped for the next one, and its guesses are gone (Outline and Hotspot too)' },
-    { test: KEEPS, has: 'the streak after a win past midnight', bug: 'a daily flag named after midnight counts for its day, but the streak starts again at 1 (Outline and Hotspot too)' },
-  ],
   breaks: [
     { name: 'a wrong guess lifts no tile', find: 'Math.min(6, 1 + info.wrong)', put: '1', test: 'a wrong country shows how far off it is, the right one wins' },
     { name: 'other tiles are lifted every time', find: "G.rng('unfurl-tiles-' + st.answer + st.day)", put: 'Math.random', test: TILES },
     { name: 'the next flag is the last one again', find: 'if (shownFor !== key) {', put: 'if (!shownFor) {', test: NEXT },
     { name: 'the tiles stay off after a win', find: 't.classList.toggle(\'off\', order.indexOf(i) < open)', put: "order.indexOf(i) < open && t.classList.add('off')", test: NEXT },
-    { name: 'an unlimited flag is saved over the day', file: '../geo-data/six.js', find: "function save() { if (st.mode === 'daily')", put: 'function save() { if (true)', test: NEXT },
+    { name: 'an unlimited flag is saved over the day', file: '../geo-data/six.js', find: "function save() { if (st.mode === 'daily') G.Daily.put(SLUG, {", put: "function save() { G.store.set(SLUG + ':day', {", test: NEXT },
     { name: 'a flag counts for the day it is named on', file: '../geo-data/six.js', find: 'G.Daily.finish(SLUG, st.day,', put: 'G.Daily.finish(SLUG, G.today(),', test: NIGHT },
-    { name: 'midnight takes away what you are typing', file: '../geo-data/six.js', find: '&& !box.input.value) start', put: ') start', test: NIGHT },
+    { name: 'midnight takes away what you are typing', file: '../geo-data/six.js', find: '&& !box.input.value) start', put: ') start', test: TYPING },
   ],
 });

@@ -32,6 +32,10 @@ Jake LaMotta
 Marvin Hagler
 Roy Jones Jr
 Julio Cesar Chavez
+Mike Tyson
+Floyd Mayweather
+--- 30
+Conor McGregor
 
 [lure]
 Georges St-Pierre
@@ -45,3 +49,18 @@ Nicola Adams
 Teofilo Stevenson
 Archie Moore
 Amanda Serrano
+
+[add]
+Mike Tyson|tyson
+Conor McGregor|mcgregor
+Floyd Mayweather|floyd mayweather jr
+Rocky Balboa
+Jake Paul
+Logan Paul
+Jon Jones
+Bruce Lee
+Sonny Liston
+Derek Chisora|chisora
+Gervonta Davis
+John Conteh
+Muhammad Ali|ali

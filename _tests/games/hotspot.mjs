@@ -1,4 +1,5 @@
 // Hotspot: find the country, from how far away each guess is
+import { night, ownBreaks, TYPING } from './_daily.mjs';
 const ROWS = ['qwertyuiop', 'asdfghjkl', '-zxcvbnm'];
 const guess = async (t, name) => {
   for (const c of name.toLowerCase()) { if (t.touch) { const r = ROWS.findIndex(x => x.includes(c)); await t.press(`.kb div:nth-child(${r + 1}) button:nth-child(${ROWS[r].indexOf(c) + 1})`); } else await t.key(c, 17); }
@@ -23,6 +24,7 @@ export default {
   toSave: t => t.press('.seg button:nth-child(1)'), saves: ['hotspot:day', 'daily:hotspot'], saved: () => [__hs.st.guesses, __hs.st.win, document.querySelector('#list').textContent, localStorage['daily:hotspot']],
 
   rules: {
+    ...night('hotspot', { box: 'input[enterkeyhint=go]', at: () => [__hs.st.day, !!__hs.st.done], did: () => __hs.st.guesses, part: async t => guess(t, (await away(t, 900, 9000))[0]), win: find }),
     'finding the country counts once, with its streak': async t => {
       await yesterday(t); await guess(t, (await away(t, 900, 9000))[0]); t.need(await t.eval(() => !__hs.st.done), 'a wrong country ended the game'); const name = await answer(t); await find(t); await t.run(300);
       t.same(await t.text('#endBox h2'), 'Found it in 2 guesses!', 'the end card'); t.check((await t.text('#endBox p')).includes(name), 'the end card does not name the country'); t.same(await day(t), [6, 6, 6, 6, true, true, 2], 'the record after finding it in two'); await t.load(true); t.same(await t.text('#endBox h2'), 'Found it in 2 guesses!', 'the end card after opening the game again'); t.same(await day(t), [6, 6, 6, 6, true, true, 2], 'the record after opening the game again');
@@ -50,7 +52,9 @@ export default {
     'every day has a country of its own': async t => { const r = await t.eval(() => { const l = []; for (let i = 0, k = Geo.today(); i < 100; i++, k = Geo.addDays(k, 1)) l.push(Geo.answerFor('hotspot', k)); return [new Set(l.slice(0, 60)).size > 50, l.every((x, i) => Geo.byId[x] && Geo.rings(x).length && x !== l[i - 1])]; }); t.same(r, [true, true], 'more than 50 different countries in 60 days, every one drawn on the globe and none twice running'); },
   },
   breaks: [
-    { name: 'wins are not counted', file: '../geo-data/geo.js', find: 'if (res.win) { o.wins++;', put: 'if (res.win) {', test: 'finding the country counts once, with its streak' },
+    { name: 'midnight takes away what you are typing', find: '&& !box.input.value) start', put: ') start', test: TYPING },
+    ...ownBreaks('G.Daily.due(st.day, st.done, ', 'st.t0', 'G.Daily.put(SLUG, '),
+    { name: 'wins are not counted', file: '../geo-data/geo.js', find: 'if (res.win) o.wins++;', put: '', test: 'finding the country counts once, with its streak' },
     { name: 'countries are measured from middle to middle', file: '../geo-data/geo.js', find: 'if (A && A.nb.indexOf(b) >= 0) d = 0;', put: 'if (true) d = km(a, b);', test: 'the nearest is on top, and neighbours are 0 km away' },
     { name: 'the furthest is on top', find: 'sort((a, b) => dist(a) - dist(b)', put: 'sort((a, b) => dist(b) - dist(a)', test: 'the nearest is on top, and neighbours are 0 km away' },
     { name: 'giving up is never offered', find: 'st.guesses.length >= 10', put: 'st.guesses.length >= 100', test: 'giving up is offered after ten guesses, shows the country and ends the streak' },

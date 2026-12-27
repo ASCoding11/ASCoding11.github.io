@@ -68,6 +68,11 @@ Arthur Melin|Spud Melin
 William Morrison
 Fujio Masuoka
 Pieter van Musschenbroek|Musschenbroek
+Elon Musk|musk
+Maria Montessori|montessori
+Jan Matzeliger|matzeliger
+Franz Mesmer|mesmer
+Wilhelm Maybach|maybach
 
 [drop]
 maria de betancourt y molina

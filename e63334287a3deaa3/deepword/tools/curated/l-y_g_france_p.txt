@@ -78,3 +78,18 @@ genes
 stura
 sesia
 taro
+
+[add]
+South of France
+Val d'Isere
+Courchevel
+Gascony
+Roscoff
+D-Day beaches
+Millau Viaduct
+Moulin Rouge
+Boulogne-sur-Mer|Boulogne
+Dunkirk|Dunkerque
+Languedoc-Roussillon|Languedoc
+Saint-Malo|St Malo
+Verdon Gorge|Gorges du Verdon

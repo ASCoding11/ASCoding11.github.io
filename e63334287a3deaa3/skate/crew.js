@@ -40,10 +40,12 @@ attribute vec4 jnt;
 const FDECL = `varying vec3 vSf, vRp; varying vec4 vDt; varying vec2 vCu; varying float vBd; flat varying float vId; int kId; float kPx, kNear, kStr; vec4 kN, kM; vec3 kTan;
   #define IS(a) (kId == a)
   #define CLOTH (kId == 1 || kId == 2 || kId == 3 || kId == 4 || kId == 11)
+  // cloth is drawn from the inside too, darker, so an armhole or a short sleeve shows shirt and not the sky; a lining turned in at a hem (vDt.z, its shade, is low there) and everything else only from the outside
+  #define INSIDE if (!gl_FrontFacing) { if (!CLOTH || vDt.z < 0.3) discard; diffuseColor.rgb *= 0.55; }
   float kHgt(vec2 u) { // small creases, in millimetres: two sets of slack ridges leaning opposite ways, each coming and going
     vec4 n = textureLod(uNz, u * 0.9 + 0.17, 2.0), m = textureLod(uNz, u * vec2(2.1, 1.3), 2.0); float a = 0.5 + 0.5 * sin(u.y * 105.0 + u.x * 46.0 + n.r * 26.0), b = 0.5 + 0.5 * sin(u.y * 84.0 - u.x * 60.0 + n.g * 26.0);
     return a * a * a * 2.6 * smoothstep(0.42, 0.62, m.r) + b * b * b * 2.4 * smoothstep(0.42, 0.62, m.g); }`;
-const COLOR = `kId = int(vId + 0.5); if (kId == 14) { if (vDt.w < 0.0) discard; kId = 1; } kPx = max(length(dFdx(vRp)), length(dFdy(vRp))); kNear = 1.0 - smoothstep(0.0005, 0.0016, kPx); vec2 kq = vRp.xy * 1.0 + vRp.zy * vec2(0.71, 0.37);
+const COLOR = `kId = int(vId + 0.5); if (kId == 14) { if (vDt.w < 0.0) discard; kId = 1; } INSIDE kPx = max(length(dFdx(vRp)), length(dFdy(vRp))); kNear = 1.0 - smoothstep(0.0005, 0.0016, kPx); vec2 kq = vRp.xy * 1.0 + vRp.zy * vec2(0.71, 0.37);
   kN = texture2D(uNz, kq * 2.3); kM = texture2D(uNz, kq * 9.0 + 0.4); vec4 kG = texture2D(uGr, vCu * 14.0); kStr = 0.5; vec3 c0 = diffuseColor.rgb;
   if (IS(0)) { diffuseColor.rgb *= 0.91 + 0.18 * kN.g; if (vDt.w < 1.0) diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.66, 0.46, 0.36), smoothstep(0.58, 0.70, texture2D(uGr, vCu * 6.0).g) * (1.0 - vDt.w) * 0.8 * kNear); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 0.90, 0.86), smoothstep(0.45, 0.75, kM.r) * 0.5); diffuseColor.rgb *= 1.0 - 0.10 * (1.0 - kG.r) * kNear; }
   else if (CLOTH) {
@@ -84,16 +86,18 @@ const LIGHT = `{ vec3 V = normalize(vViewPosition), Ls = normalize((viewMatrix *
 const EMIS = 'totalEmissiveRadiance += diffuseColor.rgb * vSf.z * 2.6; if (IS(13) && vDt.w < 0.0) totalEmissiveRadiance += mix(#a0500c * 0.35, #ffb648 * 1.7, kStr);'; // a candle inside the pumpkin
 const mats = {};
 CG.personMat = function (low) {
-  const k = low ? 1 : 0; if (mats[k]) return mats[k]; const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+  const k = low ? 1 : 0; if (mats[k]) return mats[k]; const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, side: T.DoubleSide, shadowSide: T.BackSide });
   // Low: the same colours and shapes, with only hair and eyes worked out in the shader
-  const lowC = 'kId = int(vId + 0.5); kStr = 1.0; if (kId == 14 && vDt.w < 0.0) discard; if (IS(10)) { float r = length(vCu); diffuseColor.rgb = mix(diffuseColor.rgb * 0.5, #ab9d92, smoothstep(0.44, 0.54, r)); } else if (IS(7) || IS(12)) { float s = texture2D(uNz, vec2(vCu.x * 1.9, vCu.y * 0.45)).b; if (vDt.y < 0.95 && s > vDt.y * 0.6 + 0.2) discard; diffuseColor.rgb *= 0.55 + 0.9 * s; }';
+  const lowC = 'kId = int(vId + 0.5); kStr = 1.0; if (kId == 14) { if (vDt.w < 0.0) discard; kId = 1; } INSIDE if (IS(10)) { float r = length(vCu); diffuseColor.rgb = mix(diffuseColor.rgb * 0.5, #ab9d92, smoothstep(0.44, 0.54, r)); } else if (IS(7) || IS(12)) { float s = texture2D(uNz, vec2(vCu.x * 1.9, vCu.y * 0.45)).b; if (vDt.y < 0.95 && s > vDt.y * 0.6 + 0.2) discard; diffuseColor.rgb *= 0.55 + 0.9 * s; }';
   CG.lit(m, low ? { key: 'personL', vdecl: VERT, vert: 'vSf = surf; vDt = det; vId = det.x; vCu = uv; vRp = position; vBd = 0.0;', fdecl: FDECL, color: lowC, rough: 'roughnessFactor = vSf.x; metalnessFactor = vSf.y;', emis: EMIS, ao: 'ccAo *= vDt.z;' }
     : { key: 'person', vdecl: VERT, vert: `vSf = surf; vDt = det; vId = det.x; vCu = uv; vRp = position; vBd = 0.0;
 #ifdef USE_SKINNING
  vBd = clamp(1.0 - dot(normalize(boneMatX[1].xyz), normalize(boneMatY[1].xyz)), 0.0, 1.4) * 4.0 * skinWeight.x * skinWeight.y;
 #endif`, fdecl: FDECL, color: COLOR, rough: ROUGH, normal: NORMAL, emis: EMIS, light: LIGHT, ao: AOC });
   // a bent knee or elbow keeps its thickness: a spot is put back as far from the joint as it was, instead of folding flat
-  const f = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <skinning_vertex>', `#include <skinning_vertex>
+  const f = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { f.call(m, s, r);
+    s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if (!gl_FrontFacing) normal = -normal;').replace('(gl_FrontFacing ? 1.0 : -1.0)', '1.0'); // the inside of the cloth takes the light of its outside: turned to the sun it would sparkle along every shaded edge
+    s.vertexShader = s.vertexShader.replace('#include <skinning_vertex>', `#include <skinning_vertex>
 #ifdef USE_SKINNING
  if (jnt.w > 0.0) { vec4 jb = bindMatrix * vec4(jnt.xyz, 1.0); vec3 jc = (bindMatrixInverse * (boneMatX * jb * skinWeight.x + boneMatY * jb * skinWeight.y + boneMatZ * jb * skinWeight.z + boneMatW * jb * skinWeight.w)).xyz, jd = transformed - jc; transformed = jc + jd * mix(1.0, clamp(length(position - jnt.xyz) / max(length(jd), 1e-4), 1.0, 1.8), jnt.w); }
 #endif`); }; return (mats[k] = m);

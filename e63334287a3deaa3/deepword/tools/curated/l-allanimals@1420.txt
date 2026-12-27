@@ -231,3 +231,7 @@ velvet gecko
 
 [add]
 Steelhead
+Ironclad beetle
+Tinfoil barb
+Amberjack
+Silvertip shark

@@ -41,3 +41,13 @@ Bobwhite quail
 Narragansett turkey
 Capercaillie
 Ayam Cemani
+
+[add]
+Teal
+Wigeon|widgeon
+Pintail
+Pigeon|wood pigeon|woodpigeon
+Dove|mourning dove
+Chicken|poussin
+Goose|canada goose|greylag|greylag goose
+Indian runner duck|runner duck

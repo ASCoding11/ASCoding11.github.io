@@ -240,7 +240,7 @@ Porina moth
 Kauri snail
 Brown trout
 Rainbow trout
-Chinook salmon|quinnat salmon
+Chinook salmon|quinnat salmon|salmon
 Perch
 Tench
 Koi carp
@@ -426,3 +426,7 @@ Brown tree frog|whistling frog
 Green and golden bell frog
 Southern bell frog|growling grass frog
 Archey's frog
+Shag
+Mohua
+Sheep|lamb
+Kākāriki|parakeet

@@ -3,6 +3,10 @@ const move = async (t, k) => { if (t.touch) { const [x, y] = await t.mid('canvas
 // a saved game with this board, opened as the page would open it
 const put = async (t, b, s = 0) => { await t.eval(([b, s]) => { localStorage['g48:game'] = JSON.stringify({ v: 1, b, s, w: false, wp: false, u: null, a: false, m: 5 }); window.onbeforeunload = null; __g48.save = () => {}; }, [b, s]); await t.page.addInitScript(g => { if (!sessionStorage.__put) { sessionStorage.__put = 1; localStorage['g48:game'] = g; } }, JSON.stringify({ v: 1, b, s, w: false, wp: false, u: null, a: false, m: 5 })); await t.load(true); t.same(await t.eval(() => __g48.board), b, 'a saved game opens as it was'); };
 const row = (...a) => [...a, ...Array(16 - a.length).fill(0)];
+// a board where nothing touches its like once the first line is pushed to the wall; `pair`: only the last two tiles of the last line do. `turned`: rows for columns
+const tight = (n, pair, turned) => { const at = (r, c) => 8 << (2 * r + c) % 5, line = i => Math.floor(i / n); return Array.from({ length: n * n }, (_, i) => { const [r, c] = turned ? [i % n, line(i)] : [line(i), i % n]; return r ? at(pair && r === n - 1 && c === n - 1 ? r - 1 : r, c) : c && at(0, c - 1); }); };
+const WIN = 'the 2048 screen waits for an answer, also when the game is opened again, and comes only once', FULL = 'a full board goes on as long as one pair touches, side by side or one above the other, in Mega too';
+const ASK = 'New game asks before it throws a game away, and Keep playing gives it back', DROP = 'each push adds one tile, a 2 and now and then a 4, and quick pushes all count';
 
 export default {
   ready: () => window.__g48,
@@ -53,8 +57,40 @@ export default {
       await put(t, stuck, 700); t.same(await end(), [true, '700', '700'], 'the lost screen, its score and its best'); const best = await t.text('#ovMsg'); await t.press('#restartBtn'); await t.run(300); t.same(await t.eval(() => [__g48.state, __g48.score, __g48.best, __g48.board.filter(x => x).length, __g48.board.every(x => x <= 4)]), ['ready', 0, 700, 2, true], 'state, score, best, tiles, and nothing above 4, after Restart'); t.check(!await t.seen('#overOv'), 'the lost screen is still there after Restart');
       await t.eval(b => __g48.setBoard(b, 90), stuck); t.same(await end(), [true, '90', '700'], 'the lost screen of a worse game'); t.check(await t.text('#ovMsg') !== best, 'a worse game says what a best one says: “' + best + '”');
     },
+    [WIN]: async t => {
+      const far = () => t.eval(() => __g48.setRand(() => 0.99)); await put(t, row(1024, 1024, 4), 500); await far(); await t.key('ArrowLeft', 900); const at = () => t.eval(() => [__g48.board, __g48.score]), won = await at(); t.check(await t.seen('#winOv'), 'nothing comes up at 2048'); await t.key('ArrowRight', 400); t.same(await at(), won, 'board and score after a push under the 2048 screen');
+      await t.load(true); t.same([await t.seen('#winOv'), await at()], [true, won], 'is the 2048 screen there after opening the game again, and board and score'); await far(); await t.press('#keepBtn'); await t.key('ArrowRight', 900); t.same([await t.seen('#winOv'), await t.eval(() => [__g48.state, ...__g48.board.slice(2, 4)])], [false, ['active', 2048, 4]], 'the 2048 screen, the game and the end of the first row after Keep going and a push to the right');
+      await t.eval(b => __g48.setBoard(b, __g48.score, __g48.won), row(2048, 1024, 1024)); await t.key('ArrowLeft', 900); t.same([await t.eval(() => __g48.board.slice(0, 2)), await t.seen('#winOv')], [[2048, 2048], false], 'a second 2048 in the same game, and whether the screen comes again'); await t.load(true); t.check(!await t.seen('#winOv'), 'the 2048 screen is back after opening the game again');
+    },
+    [FULL]: async t => {
+      for (const [mode, n] of [['classic', 4], ['mega', 6]]) {
+        if (n > 4) await t.press(`#modes [data-mode=${mode}]`);
+        for (const [turned, fill, join, words] of [[false, 'ArrowLeft', 'ArrowUp', 'one above the other'], [true, 'ArrowUp', 'ArrowLeft', 'side by side']]) {
+          const full = async pair => { await t.eval(b => __g48.setBoard(b, 0), tight(n, pair, turned)); await t.key(fill, 500); return t.eval(() => [__g48.board.filter(x => !x).length, __g48.state]); };
+          t.same(await full(true), [0, 'active'], `${mode}: empty squares and the game with one pair left, ${words}`); await t.key(join, 500); t.check(await t.eval(() => __g48.score) > 0, `${mode}: the last pair, ${words}, does not join`); t.same(await full(false), [0, 'over'], `${mode}: empty squares and the game with no pair left`);
+        }
+      }
+    },
+    [ASK]: async t => {
+      const at = () => t.eval(() => [__g48.board, __g48.score, __g48.moves]); await t.eval(b => __g48.setBoard(b, 300), row(2, 4, 8, 16)); const was = await at(); await t.press('#newBtn'); await t.run(400); t.same([await t.seen('#confirmOv'), await at()], [true, was], 'does it ask, and the game under the question'); await t.key('ArrowDown', 400); t.same(await at(), was, 'the game after a push under the question');
+      await t.press('#noNewBtn'); await t.run(400); t.same([await t.seen('#confirmOv'), await at()], [false, was], 'the question and the game after Keep playing'); await t.key('ArrowDown', 400); t.same(await t.eval(() => __g48.board.slice(12)), [2, 4, 8, 16], 'the last row after a push down then'); await t.key('n'); await t.press('#yesNewBtn'); await t.run(400);
+      const fresh = await at(); t.same([fresh[0].filter(x => x).length, fresh[1], fresh[2]], [2, 0, 0], 'tiles, score and pushes of the new game'); await t.key('n'); await t.run(400); t.check(!await t.seen('#confirmOv'), 'it asks about a game without a point'); t.same((await at())[1], 0, 'the score then');
+    },
+    [DROP]: async t => {
+      await t.eval(b => { __g48.setBoard(b, 0); __g48.setRand(() => 0); }, row(0, 0, 0, 8)); const n = await t.eval(() => __g48.moves); for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowDown']) await t.page.keyboard.press(k); t.same(await t.eval(() => [__g48.board, __g48.moves]), [[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 8, 2], n + 3], 'the board and the pushes after left, right and down at once (each new tile a 2 in the first empty square)'); await t.run(600); t.same(await t.eval(() => __g48.state), 'active', 'the game then');
+      const [four, put] = await t.eval(() => { const put = [0, 0, 0, 0]; let four = 0; for (let i = 0; i < 3000; i++) { const b = Array(16).fill(8); b[1] = b[6] = b[15] = 0; __g48.spawnTile(b); put[[1, 6, 15].findIndex(k => b[k])]++; if ([b[1], b[6], b[15]].includes(4)) four++; if (b[1] + b[6] + b[15] > 4) put[3]++; } return [four / 3000, put]; }); t.check(four > 0.05 && four < 0.16, `${(four * 100).toFixed(1)}% of the new tiles are a 4, and not about 10%`); t.check(put[3] === 0 && put.slice(0, 3).every(k => k > 800), 'how often each of three empty squares gets the tile, of 3000, and how often more than one does: ' + put.join(', '));
+    },
   },
   breaks: [
+    { name: 'the 2048 screen comes at every push', find: 'if(!G.won&&maxTile(G.board)>=WIN)', put: 'if(maxTile(G.board)>=WIN)', test: WIN },
+    { name: 'the 2048 screen is forgotten', find: 'G.winPending=G.won&&!!d.wp;', put: 'G.winPending=false;', test: WIN },
+    { name: 'a pair one above the other does not count', find: 'if(i<N-n&&board[i+n]===v)return false;', put: '', test: FULL },
+    { name: 'a pair side by side does not count', find: 'if(i%n<n-1&&board[i+1]===v)return false;', put: '', test: FULL },
+    { name: 'the end of Mega is looked for in rows of four', find: 'const n=sizeOf(board),N=n*n;', put: 'const n=4,N=board.length;', test: FULL },
+    { name: 'New game never asks', find: "if(G.state==='over'||G.state==='won'||G.score===0){newGame();return}", put: '{newGame();return}', test: ASK },
+    { name: 'Keep playing leaves the game standing', find: "if(G.state==='paused'){G.state=G.paused||'active';G.paused=null}", put: '', test: ASK },
+    { name: 'a quick push is lost', find: "if(G.state==='resolving'){if(G.pending)return false;finishAnim()}", put: "if(G.state==='resolving')return false;", test: DROP },
+    { name: 'only twos come', find: 'const v=rand()<0.9?2:4;', put: 'const v=2;rand();', test: DROP },
     { name: 'joining gives no points', find: 'G.score+=r.gained;', put: '', test: 'equal tiles join once and score their sum' },
     { name: 'the best is not kept', find: 'store.set(keys.best,G.best)', put: '', test: 'the best outlives the game it was made in' },
     { name: 'a push that does nothing still adds a tile', find: 'if(!r.moved)return false;', put: '', test: 'a push that moves nothing adds nothing' },

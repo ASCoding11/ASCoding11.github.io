@@ -758,7 +758,7 @@ Scunthorpe
 Cleethorpes
 Mablethorpe
 Skegness
-Bognor Regis
+Bognor Regis|Bognor
 Piddlehinton
 Weston-super-Mare
 Budleigh Salterton
@@ -2202,3 +2202,4 @@ Bikini Atoll|bikini
 Inaccessible Island
 Deception Island
 Lake Disappointment
+Slack Bottom

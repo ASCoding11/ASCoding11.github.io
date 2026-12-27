@@ -48,7 +48,7 @@ twitch
 
 [add]
 Heart pounding|heart pounds|pounding heart
-Racing heart|heart races
+Racing heart|heart races|heart racing
 Heart rate goes up|faster heartbeat|rapid heartbeat
 Heart in your throat
 Palpitations
@@ -61,7 +61,7 @@ Jittery|jitters
 Shaky legs|legs shake
 Jelly legs|legs turn to jelly|wobbly legs
 Weak knees
-Knees buckle
+Knees buckle|knees go weak
 Rubber legs
 Breathing fast|rapid breathing|fast breathing
 Hyperventilate|hyperventilating
@@ -86,7 +86,7 @@ Feel sick
 Vomit|vomiting|puke
 Gag|gagging
 Diarrhea
-Have to pee|need to pee
+Have to pee|need to pee|need a wee|need the toilet
 Pee your pants|wet yourself
 Have to poop
 Frequent urination
@@ -123,7 +123,7 @@ Back pain
 Jaw clenches
 Grind your teeth
 Chest pain
-Chest tightness
+Chest tightness|chest tightens
 Chest feels heavy
 Heavy breathing
 Fight or flight
@@ -245,7 +245,7 @@ Fist pump
 Bounce around|bouncing
 Can't stop moving
 Hyper
-Energy rush|burst of energy
+Energy rush|burst of energy|energy
 Full of energy
 Sugar rush feeling
 Wide awake
@@ -874,3 +874,4 @@ Whine
 Screech
 Howl
 Holler
+hot face|hot

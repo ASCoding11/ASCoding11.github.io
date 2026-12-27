@@ -208,15 +208,13 @@ eye drops
 miso
 flowers
 
-[deep]
-
 [add]
 # ---- answers split out of a hand-written answer that lumped them together (the old spelling is dropped below)
 Chicken|chicken|rotisserie chicken|cooked chicken|chicken breasts|raw chicken|chicken thighs
 Ham|ham|sliced ham|ham slices
 Bacon|bacon|streaky bacon|back bacon|turkey bacon
 Sausages|sausages|sausage|bratwurst|breakfast sausages
-Lunch meat|deli meat|lunch meat|cold cuts|luncheon meat|sliced meat|cold meats|lunchmeat
+Lunch meat|deli meat|lunch meat|cold cuts|luncheon meat|sliced meat|cold meats|lunchmeat|sandwich meat
 Salami|salami|pepperoni|chorizo|prosciutto|parma ham|charcuterie
 Hot dogs|hot dogs|hot dog|frankfurters|wieners|franks
 Turkey|turkey|sliced turkey|leftover turkey|turkey slices
@@ -654,15 +652,15 @@ Champagne
 Wine
 White wine
 Rose wine
-Beer
+Beer|lager
 Cider
 Hard seltzer
 Mixers
 Cocktail cherries|maraschino cherries
 Olive brine
 Cocktail onions
-Ice cubes
-Ice trays
+Ice cubes|ice
+Ice trays|ice cube tray
 Ice packs for lunch
 Lunch box ice pack
 Teething ring
@@ -1209,6 +1207,7 @@ Pureed baby food
 Teething biscuits
 Frozen teethers
 Squeeze pouches
+eggs|egg box
 
 [drop]
 # ---- spellings moved to their own answer above

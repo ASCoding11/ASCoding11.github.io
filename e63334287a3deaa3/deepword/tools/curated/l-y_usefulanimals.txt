@@ -48,3 +48,11 @@ Reindeer
 
 [drop]
 red chested buttonquail
+
+[add]
+Mole
+Squirrel
+Rooster|cockerel
+Sheep|ewe
+Goat|nanny goat
+Cow|dairy cow

@@ -43,3 +43,12 @@ surstromming
 stinky tofu
 hakarl
 fish sauce
+
+[add]
+Kidneys|kidney
+Mouldy food
+eggs|rotten egg|rotten eggs
+cabbage|boiled cabbage
+brussels sprouts|sprouts
+milk|off milk
+fish|microwave fish

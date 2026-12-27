@@ -131,7 +131,7 @@ Fran Stalinovskovichdavidovitchsky
 Me'Shell Jones
 Kate Veatch
 Reese Bobby
-Derice Bannock
+Derice Bannock|Derice
 Sanka Coffie
 Junior Bevil
 Yul Brenner
@@ -717,3 +717,7 @@ Shravan Singh
 Arjun Talwar
 Vince LaSalle
 Donnie Stevens
+Jimmy Grimble
+Adonis Creed|Creed
+Santiago Muñez|Santiago
+Forrest Gump|Forrest

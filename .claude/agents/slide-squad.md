@@ -14,7 +14,7 @@ Slide Squad (Back Room), an original 3D drifting game: ten cars and six places, 
 
 - Folder: `e63334287a3deaa3/drift/`: `index.html`, `js/core.js` (driving, scoring and bots, no drawing), `js/places.js`, `js/world.js`, `js/cars.js`, `js/fx.js`, `js/garage.js`, `js/audio.js`, `js/net.js`, `js/game.js`, `es.js`, `places/`, `tests/`, `preview.jpg`
 - Docs: `_docs/games/drift.md`. Read it in full before changing anything, and update it when behaviour, storage or file layout changes.
-- Phone page thumbnail, ready for opening day: `e63334287a3deaa3/m/thumbs/drift.jpg`.
+- Phone page thumbnail: `e63334287a3deaa3/m/thumbs/drift.jpg`.
 - Team: `.claude/teams/slide-squad.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
@@ -30,7 +30,6 @@ Slide Squad (Back Room), an original 3D drifting game: ten cars and six places, 
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, typed address, Games page, What's new entry or leaderboard. Keep it that way until an owner opens it; `e63334287a3deaa3/new-games-launch.md` has the steps.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work

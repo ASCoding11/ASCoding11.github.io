@@ -33,6 +33,12 @@ Bee Movie
 Finding Dory
 Wonder Woman
 Turning Red
+Die Hard
+--- 30
+Mamma Mia!
+Love Actually
+Pretty Woman
+dirty dancing
 
 [gem]
 Galaxy Quest
@@ -41,3 +47,14 @@ Roman Holiday
 October Sky
 Duck Soup
 Paper Moon
+
+[add]
+Die Hard
+Fight Club
+Pulp Fiction
+Mad Max
+Reservoir Dogs
+Lethal Weapon
+Bad Boys
+American Pie
+Hot Fuzz

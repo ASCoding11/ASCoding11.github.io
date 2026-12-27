@@ -35,6 +35,7 @@ unlock things
 beat a boss
 play with friends
 --- 30
+Shoot
 
 [gem]
 glitch
@@ -180,7 +181,7 @@ Outrun the storm
 Get the victory royale
 Win a chicken dinner
 Get eliminated
-Get a kill
+Get a kill|kill
 Get a double kill
 Get an assist
 Carry the team
@@ -235,7 +236,7 @@ Shapeshift
 Morph
 Use magic
 Use mana
-Drink a health potion
+Drink a health potion|drink
 Eat food to heal
 Rest at a bonfire
 Sit at a campfire
@@ -252,7 +253,7 @@ Retry
 Continue from a checkpoint
 Start a new game
 New game plus
-Pick a difficulty
+Pick a difficulty|change the difficulty
 Change settings
 Adjust the volume
 Change the controls
@@ -277,7 +278,7 @@ Find easter eggs
 Find hidden items
 Find a secret level
 Unlock a secret character
-Use a cheat code
+Use a cheat code|cheat
 Enter a cheat
 Use a mod
 Install mods
@@ -361,7 +362,7 @@ Design a room
 Place furniture
 Landscape a yard
 Plant trees
-Grow crops
+Grow crops|grow plants|plant crops
 Water crops
 Milk cows
 Shear sheep
@@ -577,7 +578,7 @@ Play co-op
 Play split screen
 Play online
 Play offline
-Play local multiplayer
+Play local multiplayer|multiplayer
 Play solo
 Play duos
 Play squads
@@ -610,7 +611,7 @@ Dress a pet
 Feed your character
 Bathe your character
 Style hair
-Change outfits
+Change outfits|change your outfit|change outfit
 Try on clothes
 Shop for clothes
 Put on makeup
@@ -804,3 +805,17 @@ Run through loops
 Grind on rails
 Collect chaos emeralds
 Become Super Sonic
+Shoot|shooting
+Collect items
+Ride
+Raise pets
+beat a boss|fight a boss|defeat the boss
+buy|buy things
+sneak|stealth
+score a goal|score goals
+tame|tame animals
+open a chest|open chests
+craft|craft weapons
+cast a spell|cast spells
+complete a quest|complete quests|do missions
+use a map|open the map

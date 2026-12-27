@@ -270,3 +270,13 @@ lisnagarvey
 moylagh
 reenard
 rostellan
+
+[add]
+Imber
+Oradour-sur-Glane
+St Kilda
+Wharram Percy
+Derwent
+Capel Celyn
+Herculaneum
+Angkor|Angkor Wat

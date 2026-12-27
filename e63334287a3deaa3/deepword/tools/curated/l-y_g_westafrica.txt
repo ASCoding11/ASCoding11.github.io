@@ -37,3 +37,7 @@ Saint-Louis
 Agadez
 Elmina
 Tamale
+
+[add]
+Kpando
+Obuase|Obuasi

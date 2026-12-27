@@ -28,6 +28,7 @@ Stockport
 Kingsport
 Bridport
 Port Angeles
+Port Talbot
 
 [gem]
 Port Stanley

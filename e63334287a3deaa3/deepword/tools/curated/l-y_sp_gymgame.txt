@@ -35,6 +35,7 @@ indoor cricket
 netball
 flag football
 --- 30
+Indoor football
 
 [gem]
 gaga ball
@@ -100,7 +101,7 @@ octopus tag
 crows and cranes
 rats and rabbits
 ships and sailors
-ship to shore
+ship to shore|shipwreck
 captain's coming
 dance freeze|freeze dance
 musical chairs
@@ -162,7 +163,7 @@ parachute popcorn
 parachute mushroom
 parachute merry-go-round
 cat and mouse
-shark attack parachute
+shark attack parachute|shark attack
 parachute volleyball
 parachute ball
 hippity hop races|space hopper races
@@ -323,7 +324,7 @@ rock paper scissors evolution
 evolution tag
 chicken egg dinosaur
 Silent Ball|Silent ball
-heads up seven up|heads up 7 up
+heads up seven up|heads up 7 up|heads up sevens up
 four corners classroom
 Mother May I
 What time is it Mr. Fox|What's the time Mr Wolf
@@ -645,6 +646,11 @@ rocket tag
 astronaut tag
 alien tag
 UFO tag
+Kabaddi
+pirate ship|pirates
+red light green light|traffic lights
+basketball|hoops
+tag|tig|it
 
 [drop]
 bosu ball

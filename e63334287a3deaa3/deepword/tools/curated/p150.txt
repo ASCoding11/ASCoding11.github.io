@@ -209,8 +209,6 @@ cracker jack
 bamba
 fairy bread
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 chips|bag of chips|potato crisps|plain chips|chip|tater chips|chips and dip|bbq chips|barbecue chips|sour cream and onion chips|salt and vinegar chips|salt and vinegar
@@ -730,7 +728,7 @@ Peanut butter and jelly|pbj|pb&j|pb and j|peanut butter sandwich|peanut butter a
 Grilled cheese|grilled cheese sandwich|cheese toastie|toastie|quesadilla|cheese quesadilla|quesadillas
 Bagel|bagels|bagel and cream cheese|bagel with cream cheese|mini bagel|mini bagels|bagel thins
 babybel|mini babybel|babybel cheese|baby bel
-Laughing cow|laughing cow cheese|cheese triangles|cheese wedges|dairylea|dairylea triangles|dairylea dunkers
+Laughing cow|laughing cow cheese|cheese triangles|cheese wedges|dairylea|dairylea triangles|dairylea dunkers|dunkers
 Easy cheese|cheez whiz|spray cheese|cheese spread|squeeze cheese|pimento cheese|cheese log
 Cream cheese|cream cheese and crackers|crackers and cream cheese
 Kraft singles|american cheese slice|cheese single|cheese singles
@@ -1190,6 +1188,8 @@ Party pie
 Chiko roll
 Dim sim
 Potato cake
+Snack a Jacks|snackajacks
+cheese and crackers|cheese and biscuits
 
 [drop]
 # Data answers that only repeat a hand-written one (their spellings are given to it above), and one company name.

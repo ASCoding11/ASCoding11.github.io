@@ -9,6 +9,9 @@ const put = (t, who, rest) => t.eval(([who, rest]) => { let n = 0; for (const c 
 const rival = t => t.eval(() => kw.cars().find(c => c.ctrl !== 'me').seat);
 // the last metres of the last lap: you `left` m from the line, one rival `his` m from it
 const finish = async (t, left, his) => { const L = 3 * await t.eval(() => kw.L), s = await rival(t); await put(t, { me: [L - left, 3, 22], [s]: [L - his, -3, his > 100 ? 0 : 22] }, L - 900); if (!t.touch) await t.page.keyboard.down('ArrowUp'); await t.needs(() => kw.me().fin, 6000, 'crossing the line on the last lap does not finish the race'); if (!t.touch) await t.page.keyboard.up('ArrowUp'); await t.needs(() => !document.querySelector('#results').hidden, 9000, 'no results after the finish'); };
+// gives you an item (and nobody else anything); and how often these karts were hit
+const hold = (t, item) => t.eval(it => { kw.me().item = it; kw.me().itemN = 1; }, item), hits = (t, seats) => t.eval(l => l.map(s => (s === 'me' ? kw.me() : kw.cars()[s]).hits), seats), two = t => t.eval(() => kw.cars().filter(c => c.ctrl !== 'me').slice(0, 2).map(c => c.seat));
+const ODDS = 'out in front the gems hold nothing strong, and at the back nothing weak', BEHIND = 'oil stays lying behind you for whoever comes over it, and a ball goes ahead, or back with the brake held', STRONG = 'a Comet goes over everybody to the leader, and a Supernova bowls over whom you touch and lets nothing stop you', WEIGHT = 'a light racer is away quicker, a heavy one has more speed and pushes harder';
 const mine = t => t.eval(() => [...document.querySelectorAll('#resTable tr.me td')].map(c => c.textContent).filter(Boolean));
 
 export default {
@@ -60,6 +63,41 @@ export default {
       const a = await top(50); await pause(t); await t.press('#leave'); const b = await top(150); t.check(b[0] > a[0] + 2 && b[1] > a[1] + 2, `after a second and a half: ${a.map(v => v.toFixed(1))} m/s with 50cc (you, a bot), ${b.map(v => v.toFixed(1))} with 150cc`);
       const L = await t.eval(() => kw.L); await t.eval(() => { kw.me().best = 0; }); await put(t, { me: [2 * L - 15, 3, 22] }, L - 500); await t.key('ArrowUp', 900); const one = await t.eval(() => [kw.me().k, kw.me().best]); await finish(t, 25, 400); const two = await t.eval(() => [kw.me().best, kw.me().fin]); t.check(one[0] === 2 && two[0] < one[1], `a shorter last lap is not the best one: ${one[1]} then ${two[0]}`); const row = await mine(t), sec = s => { const [m, r] = s.split(':'); return m * 60 + +r; }; t.check(Math.abs(sec(row[2]) - two[1]) < .02 && Math.abs(sec(row[3]) - two[0]) < .02, `the results show ${row.slice(2)}, and it was ${two[1].toFixed(2)} with a best lap of ${two[0].toFixed(2)}`);
     },
+    [ODDS]: async t => {
+      await single(t); const L = await t.eval(() => kw.L), got = { first: [], last: [] };
+      // through one gem after another (four side by side, at three places on the lap; one that was taken needs a moment); the item key stops the wheel early
+      for (let i = 0; i < 80; i++) {
+        const who = i % 2 ? 'last' : 'first', P = L + [.045, .36, .82][i % 3] * L - 9; await put(t, { me: [P, [-5.4, -1.8, 1.8, 5.4][i % 4], 20] }, who === 'first' ? P - 150 : P + 380); await t.until(() => kw.me().roulT > 0, 900); if (await t.eval(() => kw.me().roulT <= 0)) continue;
+        const place = await t.text('#placeN'); if (place !== (who === 'first' ? '1' : '8')) continue; await t.key('e', 60); await t.run(200); got[who].push(await t.eval(() => kw.me().item)); if (got.first.length >= 18 && got.last.length >= 18) break;
+      }
+      const of = l => [...new Set(l)].sort().join(', '); t.need(got.first.length >= 18 && got.last.length >= 18 && got.first.concat(got.last).every(Boolean), `only ${got.first.filter(Boolean).length} items in front and ${got.last.filter(Boolean).length} at the back`);
+      t.same(got.first.filter(i => /pepper3|nova|comet/.test(i)), [], `the strong items for the leader, who got ${of(got.first)}`); t.same(got.last.filter(i => /slick|shield/.test(i)), [], `the weak items for the last one, who got ${of(got.last)}`);
+    },
+    [BEHIND]: async t => {
+      await single(t); const [a, b] = await two(t);
+      // (rolling slowly: oil that came out in front would have been run over)
+      await put(t, { me: [50, 2, 5] }, -60); await hold(t, 'slick'); await t.key('e', 60); await t.run(900); t.same(await hits(t, ['me']), [0], 'slips on the oil you have just dropped'); await put(t, { me: [36, 2, 15] }, -60); await t.needs(() => kw.me().hits, 1500, 'over the oil and nothing happens'); const P = await t.eval(() => kw.me().P); t.check(Math.abs(P - 47) < 3, `you slipped at ${P.toFixed(1)} m, and dropped the oil at 50`); await put(t, { me: [36, 2, 15] }, -60); await t.run(1200); t.same(await hits(t, ['me']), [1], 'slips, after going over the same place again');
+      for (const back of [false, true]) { await put(t, { me: [40, 2, 6], [a]: [58, 2, 0], [b]: [22, 2, 0] }, -60); const was = await hits(t, [a, b]); await hold(t, 'bumper'); if (back) await t.page.keyboard.down('ArrowDown'); await t.key('e', 60); await t.run(500); if (back) await t.page.keyboard.up('ArrowDown'); t.same((await hits(t, [a, b])).map((n, i) => n - was[i]), back ? [0, 1] : [1, 0], `hits on the one ahead and the one behind, with the ball thrown ${back ? 'back' : 'ahead'}`); }
+    },
+    [STRONG]: async t => {
+      await single(t); const [a, b] = await two(t), ago = async (seats, was) => (await hits(t, seats)).map((n, i) => n - was[i]), all = ['me', a, b];
+      await put(t, { me: [20, 2, 10], [a]: [90, 2, 15], [b]: [50, -2, 15] }, -60); let was = await hits(t, all); await hold(t, 'comet'); await t.key('e', 60); await t.run(4000); t.same(await ago(all, was), [0, 1, 0], 'hits on you, on the leader and on the one between, after a Comet');
+      // the same with a Supernova and without: into the kart ahead, then over oil
+      for (const nova of [false, true]) {
+        await put(t, { me: [20, 2, 8] }, -60); await hold(t, 'slick'); await t.key('e', 60); await put(t, { me: [2, 2, 20], [a]: [8, 2, 4] }, -60); was = await hits(t, all); if (nova) { await hold(t, 'nova'); await t.key('e', 40); } await t.page.keyboard.down('ArrowUp'); await t.run(400); t.same(await ago([a], [was[1]]), [nova ? 1 : 0], `hits on the kart you drive into ${nova ? 'with' : 'without'} a Supernova`);
+        await t.eval(([a, P]) => { const c = kw.cars()[a], p = kw.posAt(P, -5); Object.assign(c, { x: p.x, z: p.z }); const m = kw.me(), q = kw.posAt(8, 2); Object.assign(m, { x: q.x, z: q.z, h: q.h, vx: Math.cos(q.h) * 18, vz: Math.sin(q.h) * 18, v: 18 }); }, [a, 0]); await t.run(900); await t.page.keyboard.up('ArrowUp'); t.same(await ago(['me'], [was[0]]), [nova ? 0 : 1], `slips on the oil ${nova ? 'with' : 'without'} a Supernova`);
+      }
+      const left = await t.eval(() => kw.me().starT); t.check(left > 2, `a Supernova is over after ${(7.5 - left).toFixed(1)} s`); await t.needs(() => kw.me().starT === 0, 9000, 'a Supernova never ends');
+    },
+    [WEIGHT]: async t => {
+      const drive = async gas => { await put(t, gas, -200); await t.page.keyboard.down('ArrowUp'); await t.run(700); return t.eval(() => kw.me().v); }, out = {};
+      for (const [what, seat] of [['light', 1], ['heavy', 2]]) {
+        await t.press(`#chars [data-s="${seat}"]`); await single(t); t.same(await t.eval(() => kw.me().seat), seat, 'the kart you are in'); const away = await drive({ me: [0, 0, 0] }); await t.page.keyboard.up('ArrowUp'); await drive({ me: [2, 0, 29] }); await t.run(1500); const top = await t.eval(() => kw.me().v); await t.page.keyboard.up('ArrowUp');
+        // from behind into one of middle weight who stands still
+        await put(t, { me: [20, 2, 20], 5: [26, 2, 0] }, -200); let push = 0; for (let i = 0; i < 20; i++) { await t.run(17); push = Math.max(push, await t.eval(() => kw.cars()[5].v)); } out[what] = [away, top, push]; await pause(t); await t.press('#leave');
+      }
+      const [l, h] = [out.light, out.heavy], say = i => `${l[i].toFixed(1)} m/s for the light one and ${h[i].toFixed(1)} for the heavy one`; t.check(l[0] > h[0] + 1.5, `after 0.7 s of gas: ${say(0)}`); t.check(h[1] > l[1] + .5, `flat out: ${say(1)}`); t.check(h[2] > l[2] + 2, `the push they give: ${say(2)}`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 20000, 'could not get into the room'); },
@@ -83,6 +121,17 @@ export default {
     { name: 'the barrier stops nobody', file: 'index.html', find: 'const lim=WALL-1.1;', put: 'const lim=99;', test: 'on Nebula Run you fall off the edge and are put back on the road, on Meadow Loop the barrier stops you' },
     { name: 'every engine is the same', file: 'index.html', find: '50:{v:.84,skill:.9}', put: '50:{v:1,skill:.99}', test: 'a bigger engine is faster, for you and for the bots, and the results show your best lap' },
     { name: 'the best lap is the last one', file: 'index.html', find: 'if(!c.best||lt<c.best)c.best=lt;', put: 'c.best=c.best?Math.max(c.best,lt):lt;', test: 'a bigger engine is faster, for you and for the bots, and the results show your best lap' },
+    { name: 'the leader gets what the last one should', file: 'index.html', find: 'ODDS[clamp(Math.round((place-1)*7/(SEATS-1)),0,7)]', put: 'ODDS[7-clamp(Math.round((place-1)*7/(SEATS-1)),0,7)]', test: ODDS },
+    { name: 'the place makes no difference to the items', file: 'index.html', find: 'const place=race.place.get(c)||SEATS;', put: 'const place=4;', test: ODDS },
+    { name: 'oil comes out in front', file: 'index.html', find: "bk=it==='slick'||back;", put: 'bk=back;', test: BEHIND },
+    { name: 'oil never goes away', file: 'index.html', find: "h.dead=true;\n        if(isLocal(c)){hitKart(c,'slip',-1);", put: "h.dead=false;\n        if(isLocal(c)){hitKart(c,'slip',-1);", test: BEHIND },
+    { name: 'nothing can be thrown back', file: 'index.html', find: "h:bk&&it!=='slick'?c.h+Math.PI:c.h", put: 'h:c.h', test: BEHIND },
+    { name: 'the Comet takes the one just in front', file: 'index.html', find: 'const lead=race.order.find(o=>!o.fin);', put: 'const lead=race.order[race.place.get(c)-2];', test: STRONG },
+    { name: 'a Supernova bowls over nobody', file: 'index.html', find: "if(a.starT>0&&b.starT<=0&&lb)hitKart(b,'spin',a.seat);", put: '', test: STRONG },
+    { name: 'a Supernova slips on oil', file: 'index.html', find: 'if(k.starT>0||k.respT>0||k.fallT>0)return false;', put: 'if(k.respT>0||k.fallT>0)return false;', test: STRONG },
+    { name: 'every racer is of middle weight', file: 'index.html', find: 'const statsOf=c=>WEIGHT[c.ch.w];', put: 'const statsOf=c=>WEIGHT[1];', test: WEIGHT },
+    { name: 'a heavy racer is no faster', file: 'index.html', find: 'v:1,   m:1.3', put: 'v:.965,m:1.3', test: WEIGHT },
+    { name: 'weight pushes nobody', file: 'index.html', find: 'const ma=statsOf(a).m*(a.starT>0?6:1),mb=statsOf(b).m*(b.starT>0?6:1);', put: 'const ma=1,mb=1;', test: WEIGHT },
     { name: 'the pause does not stop the race', file: 'index.html', find: "paused=mode==='solo';", put: 'paused=false;' },
     { name: 'choices are not saved', file: 'index.html', find: "set(k,v){try{localStorage.setItem('kw:'+k,JSON.stringify(v))}catch(e){}}", put: 'set(k,v){}' },
     { name: 'karts do not move in the other window', file: 'index.html', find: 'function applySnap(c,s){', put: 'function applySnap(c,s){return;', test: 'online' },

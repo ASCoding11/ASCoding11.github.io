@@ -53,6 +53,8 @@ button guards close, Jump contests, and players box out by themselves.
 picks shots by what they're worth against the clock; defense plays man to man, a 2-3 zone or a full-court press
 (`defense()`), with help at the rim and switches on screens. Each team leans to its own sets and schemes (`TEAMS`),
 and the computer changes them during the game; you can choose yours with R or in the pause screen.
+With under 0.65 s left in a quarter whoever has the ball lets it go from anywhere, unless that team is ahead in the last
+quarter or overtime (near the top of `handler()`; 0.65 because a jump shot leaves the hand at about 0.43).
 
 **Difficulty** (`DIFFS`) is only how the computer plays: how fast it reacts, how close it stays to its men and to a
 shooter, how often it helps, goes up for the ball, reaches, drives and plays zone, and how picky it is about shots.
@@ -69,7 +71,8 @@ Behind the title the computer plays itself.
 
 **Saved in this browser only**: `fastbreak:save` (`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins,
 losses] }, mute, size: 5 or 3, fouls, meter, assist }`; the last four are newer and get defaults, so older saves
-still load, and both sizes share one record).
+still load, and both sizes share one record). A part that can't be read goes back to how a new player has it as the
+game opens, and the rest stays.
 
 **Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('threes')` and `add('dunks')` for
 yours. **On touch screens**: a stick and six buttons whose names follow the moment: Shoot, Pass, Turbo, Move, Pick
@@ -80,20 +83,24 @@ keeps below the scoreboard.
 **Controllers** go through [controls.js](../site/controls.md) (`PAD`): the buttons change with the moment, so `padPoll()` asks `PAD.me` what was
 pressed, the shared script does the menus, `HINTS` has `{a}` where the player's own controller names the button, and `table` puts those names in
 How to play. **The look** (December 2026):
-colours are converted for the lights (`lin()`). Players are `MK.human` rigs from `../modelkit.js` (one skinned mesh
-each), with a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
+colours are converted for the lights (`lin()`). Players are the photo-real people of
+[peoplekit](../site/peoplekit.md) (`../peoplekit/people.js`, body `hoops`), one skinned mesh each; if their files are
+blocked or take more than 12 seconds, everyone is an `MK.human` from `../modelkit.js` instead (`real()` decides once, with
+the first man). `human(o, mem)` makes either from the same look, `faceOf()` gives each squad spot the same head every game
+(picked by skin tone from `FACE_POOL`, hardly any twins in a team) and `sizePeople()` tells each how big he is on screen.
+Each has a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
 spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in (see **The start**).
 `animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased
 off the simulated ball so it meets the hand; neither changes where anyone is or whether a shot drops. The arena
-(stands, rails, LED boards, hoops) is built once and joined, and the fans are instanced (`MK.crowd`): full ones in
-the rows by the court and two-triangle ones above, which pays for the ten players. The LED boards are one mesh, and
+(stands, rails, LED boards, hoops) is built once and joined, and the fans are instanced (`MK.crowd` with
+`people: true`, [photographs of the photo-real people](../site/peoplekit.md)): two triangles each, which pays for the ten players. The LED boards are one mesh, and
 so are the backboards; the nets, the lamps' glow and the soft spots under the players and the ball are instanced.
 
 **The shadows** come from `shade`, one instanced mesh with a plain round shape inside each limb of every player
 (`shapes()`, `castShadows()`), so the ten figures are drawn once a frame, not twice; a new bone or prop needs its own
 shape there to cast a shadow. `shade` itself is sent to the graphics chip for the shadows only. Phones and Low get
-simpler people, fewer rows and no reflections or real shadows. About 22 draw calls and 158,000 triangles on High in
-play, and about 14 to 21 calls and 42,000 to 65,000 triangles on a phone; three on three is lighter.
+half-size pictures for the people, simpler lighting, fewer rows and no reflections or real shadows. About 21 draw calls and
+117,000 triangles on High in play, and about 20 calls and 37,000 triangles on a phone; three on three is lighter.
 
 **The start** (December 2026). The menu is plain HTML and is there before the scripts are: a small script right under
 it fills in your record and remembers a button pressed too early (`soon`). Behind it `building()` makes the court and

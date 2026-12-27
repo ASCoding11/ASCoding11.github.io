@@ -1,4 +1,5 @@
 // Thereabouts: three estimates a day, scored by how many times out they are
+import { night, ownBreaks, TYPING, late, midnight, TODAY, NEXT } from './_daily.mjs';
 const lock = async (t, text) => { await t.press('#guess'); await t.page.keyboard.type(String(text)); await t.run(50); await t.press('#lockBtn'); await t.run(300); };
 const want = t => t.eval(() => { const s = __tb.st; return __tb.list.find(q => q.id === s.ids[s.i]).a; });
 const times = async (t, m) => { const a = await want(t); await lock(t, a * m); };
@@ -17,6 +18,18 @@ export default {
   toSave: t => t.press('.seg button:nth-child(1)'), saves: ['thereabouts:day', 'thereabouts:stats', 'daily:thereabouts'], saved: () => [__tb.st.g, (document.querySelector('.lines') || {}).textContent, localStorage['daily:thereabouts'], localStorage['thereabouts:stats']],
 
   rules: {
+    ...night('thereabouts', {
+      box: '#guess',
+      at: () => [__tb.st.day, [0, 1, 2].every(i => __tb.st.g[i] > 0)], did: () => __tb.st.g,
+      part: t => times(t, 1), win: async t => { for (let i = 0; i < 2; i++) { await t.press('#nextBtn'); await times(t, 1); } },
+    }),
+    'finishing yesterday\'s puzzle in an old tab counts once, and today\'s stays counted': { spec: late('thereabouts'), test: async t => {
+      await times(t, 1); await midnight(t); const games = () => t.eval(() => { const s = JSON.parse(localStorage['thereabouts:stats']); return [s.games, s.last]; });
+      // the newer tab: today's three are done there
+      await t.eval(n => { localStorage['thereabouts:stats'] = JSON.stringify({ v: 1, games: 7, sum: 14, best: 1.5, bestDay: n, nq: 21, slog: 0, hi: 10, lo: 11, last: n }); localStorage['daily:thereabouts'] = JSON.stringify({ v: 1, days: { [n]: { done: true, win: true, score: 200 } }, played: 7, wins: 7, streak: 1, maxStreak: 3, last: n, dist: {} }); }, NEXT);
+      for (let i = 0; i < 2; i++) { await t.press('#nextBtn'); await times(t, 1); } await t.press('#nextBtn'); await t.run(200); t.same(await games(), [8, NEXT], 'games and last day once yesterday\'s is finished');
+      await t.load(true); await t.run(300); t.same([await t.eval(() => __tb.st.day), await games()], [TODAY, [8, NEXT]], 'games and last day with the game opened again where it is still yesterday');
+    } },
     'How to play is all in Spanish when the game is': async t => {
       await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); await t.press('#helpBtn'); const foot = await t.text('.modal .foot');
       t.check(foot.startsWith('Un desafío nuevo cada día') && /Las respuestas se revisaron/.test(foot) && !/puzzle|midnight|Unlimited|Answers/.test(foot), `the note under How to play: ${foot}`);
@@ -41,14 +54,18 @@ export default {
     },
   },
   breaks: [
+    { name: 'midnight takes away what you are typing', find: " || $('guess') && $('guess').value)", put: ')', test: TYPING },
+    ...ownBreaks('K.Daily.due(st.day, firstOpen() < 0, ', 'st.g.some(okGuess)', 'K.Daily.put(SLUG, '),
+    { name: 'an older day is counted again', find: ' && !(had && had.done)', put: '', test: 'finishing yesterday\'s puzzle in an old tab counts once, and today\'s stays counted' },
+    { name: 'an older day becomes the last one', find: 'if (!(s.last > st.day)) s.last = st.day;', put: 's.last = st.day;', test: 'finishing yesterday\'s puzzle in an old tab counts once, and today\'s stays counted' },
     { name: 'the note under How to play stays in English', find: "toString: () => ' <span>' + (DATA", put: "toString: () => ' ' + (DATA", test: 'How to play is all in Spanish when the game is' },
     { name: 'a guess that is too low scores under 1', file: 'core.js', find: 'return Math.max(g / a, a / g);', put: 'return g / a;', test: 'double and half are both 2×, and the day is the average of its three' },
-    { name: 'the day is counted again each time', find: 'if (s.last !== st.day) {', put: '{', test: 'double and half are both 2×, and the day is the average of its three' },
+    { name: 'the day is counted again each time', find: 'if (s.last !== st.day && !(had && had.done)) {', put: '{', test: 'double and half are both 2×, and the day is the average of its three' },
     { name: 'k means a million', file: 'core.js', find: 'mul = MULT[m[4]];', put: "mul = m[4] === 'k' ? 1e6 : MULT[m[4]];", test: 'numbers are read the way people write them' },
     { name: 'a guess of nothing is taken', file: 'core.js', find: "if (v === 0) return { err:", put: "if (v === 0) return { v: 1, no:", test: 'numbers are read the way people write them' },
     { name: 'the calculator goes from left to right', file: 'core.js', find: "if (c === '+') { i++; v += term(); }", put: "if (c === '+') { i++; v += unary(); ws(); if (s[i] === '*') { i++; v *= unary(); } }", test: 'the calculator multiplies before it adds' },
     { name: 'the same three for two days', file: 'core.js', find: 'return cycle(list, c)[i - c * D].slice();', put: 'return cycle(list, c)[(i - c * D) & ~1].slice();', test: 'no question comes twice in a round, and the three of a day are of different kinds' },
-    { name: 'the guesses of the day are not kept', find: "K.store.set(SLUG + ':day',", put: "(() => {})(SLUG + ':day'," },
+    { name: 'the guesses of the day are not kept', find: 'K.Daily.put(SLUG,', put: '(() => {})(SLUG,' },
     { name: 'the answer never shows after a guess', find: 'else if (okGuess(st.g[st.i])) qcol', put: 'else if (false) qcol' },
   ],
 };

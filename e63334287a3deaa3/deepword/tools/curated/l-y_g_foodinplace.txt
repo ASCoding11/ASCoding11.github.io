@@ -32,6 +32,7 @@ Strawberry Fields
 Salmon
 Plum
 Bacon
+Champagne
 
 [gem]
 Pie Town
@@ -157,7 +158,7 @@ Jamestown
 Jamaica
 Bunbury
 Riceville
-Honey Island Swamp
+Honey Island Swamp|Honey Island
 Big Pineapple
 Big Prawn
 Big Lobster
@@ -223,3 +224,8 @@ Wineglass Bay
 Winesburg
 Beerse
 Beersheba
+Darjeeling
+Assam
+Ceylon
+Spice Islands
+Bourbon Street

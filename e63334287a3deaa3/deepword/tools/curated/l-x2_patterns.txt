@@ -458,7 +458,7 @@ Versace print|barocco
 Chains print|chain print
 Scarf print|silk scarf print
 Equestrian print|horsebit print
-Monogram|logo print|monogram print
+Monogram|logo print|monogram print|logo
 Logomania
 Initials
 Crest|crests
@@ -603,7 +603,7 @@ Flocked|flocking
 Velvet flock
 Anaglypta
 Lincrusta
-Faux brick
+Faux brick|brick
 Faux stone
 Faux wood
 Grasscloth
@@ -1058,7 +1058,7 @@ Micro print
 Conversational print
 Novelty print
 Kids print
-Cartoon print
+Cartoon print|cartoon characters
 Superhero print
 Disney print
 Mickey Mouse print
@@ -1847,3 +1847,6 @@ Green tartan
 Red tartan
 Yellow tartan
 Grey tartan
+Polka dots|spotty
+Houndstooth|dogtooth
+Checkered|checked

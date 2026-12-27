@@ -67,7 +67,7 @@ Rush hour traffic
 Gridlock
 Construction zone traffic
 School zone
-Semi truck going uphill
+Semi truck going uphill|lorry going uphill
 RV|motorhome
 House being moved
 Freight train
@@ -83,7 +83,7 @@ Progress bar
 Software update
 Old computer
 Dot matrix printer
-Postal service
+Postal service|post
 Bureaucracy
 Congress
 Customer service hold|on hold
@@ -131,7 +131,7 @@ Seasons
 Aging
 Weight loss
 Crawling baby
-Grandpa
+Grandpa|grandad
 Grandma
 Senior citizen
 Person on crutches
@@ -211,3 +211,12 @@ Franklin the Turtle
 Morla
 Brian the Snail
 Turbo the snail
+Stairlift
+Milk float
+line|queue|line at the post office
+anemone|sea anemone
+molasses|treacle
+snail|snails pace
+baby|baby crawling
+buffering video|buffering
+minute hand|clock hand

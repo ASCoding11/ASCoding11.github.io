@@ -610,3 +610,7 @@ Penalty corner routine
 Variation|corner variation
 Dummy drag
 Upright|upright tackle
+Pitch
+mouthguard|gum shield
+bully-off|bully
+seven-meter throw|seven metres|7 metres

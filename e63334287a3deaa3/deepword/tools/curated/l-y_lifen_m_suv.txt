@@ -58,3 +58,49 @@ Pontiac Aztek
 
 [drop]
 ford pilot
+
+[add]
+Volkswagen Sharan|sharan
+Volkswagen Touran|touran
+Ford Galaxy|galaxy
+Ford S-Max|s max|smax
+Vauxhall Zafira|zafira
+Peugeot 3008|3008
+Citroen Picasso|picasso
+Citroen Berlingo|berlingo
+Nissan Qashqai|qashqai
+Nissan X-Trail|x trail|xtrail
+Ford Kuga|kuga
+Ford Puma|puma
+BMW X1|x1
+BMW X3|x3
+BMW X7|x7
+Audi Q3|q3
+Audi Q5|q5
+Audi Q7|q7
+Volvo XC60|xc60
+Volkswagen T-Roc|t roc|troc
+Opel Mokka|mokka
+Opel Crossland|crossland
+Opel Grandland|grandland
+Renault Captur|captur
+Renault Duster/Dacia Duster|duster
+Peugeot 5008|5008
+Peugeot 2008|2008
+Mitsubishi ASX|asx
+Mitsubishi Pajero|shogun
+Suzuki Jimny|jimny
+Kia Carnival|carnival
+Toyota Previa|previa
+Renault Scénic E-Tech|scenic
+Hyundai ix35|ix35
+Bentley Bentayga|bentayga
+Mercedes G-Wagon|g class
+Mercedes GLC|glc
+Mercedes GLE|gle
+Land Rover Freelander|freelander
+Mini Countryman|countryman
+Škoda Yeti|yeti
+Škoda Karoq|karoq
+Škoda Kodiaq|kodiaq
+SEAT Arona|arona

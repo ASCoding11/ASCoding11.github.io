@@ -115,7 +115,7 @@ screwdriver bit holder
 nail magnet
 welding magnet
 magnetic clamp
-crane magnet
+crane magnet|crane
 scrapyard crane|lifting magnet
 magnetic separator
 cyclotron
@@ -188,7 +188,7 @@ fish tank cleaner
 pool pump
 hot tub pump
 robot vacuum|Roomba
-cordless drill
+cordless drill|drill
 circular saw
 angle grinder
 power tool
@@ -265,7 +265,7 @@ wristwatch
 smartwatch band
 magnetic watch band
 Apple Watch band
-magnetic clasp
+magnetic clasp|bag clasp
 magnetic necklace clasp
 jewelry clasp
 magnetic jewelry
@@ -413,7 +413,7 @@ magnetic toothbrush holder
 magnetic spice jars
 magnetic paper towel holder
 paper towel holder
-magnetic bottle opener
+magnetic bottle opener|bottle opener
 magnetic measuring spoons
 magnetic timer
 kitchen timer
@@ -771,3 +771,10 @@ car subwoofer
 speaker cabinet
 stomach of a cow|cow stomach
 magnetotactic bacteria
+Cupboard door
+Noticeboard|magnetic noticeboard
+refrigerator|fridge door
+vacuum|vacuum cleaner|hoover
+toy|brio
+iPad case|ipad cover
+MagSafe charger|charger

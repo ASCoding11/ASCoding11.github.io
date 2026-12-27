@@ -83,7 +83,7 @@ Plastic fork
 Plastic knife
 Chopsticks
 Wooden spoon
-Ice cream stick
+Ice cream stick|lolly stick
 Ice cream cone
 Ice cream cup
 Corn dog stick
@@ -91,9 +91,9 @@ Skewer
 Kebab stick
 Cotton candy stick
 Candy stick
-Cotton swab|Q-tip
+Cotton swab|Q-tip|cotton bud
 Band-aid|bandage
-Diaper
+Diaper|nappy
 Baby wipe
 Pacifier
 Baby bottle
@@ -198,7 +198,7 @@ Matchbook
 Lighter fluid bottle
 Charcoal bag
 Grill
-Disposable grill
+Disposable grill|disposable barbecue|barbecue|bbq
 Barbecue skewer
 Aluminum tray
 Pie tin
@@ -233,7 +233,7 @@ Cork
 Wine bottle
 Beer bottle
 Bottle cap from beer|crown cap
-Pull tab
+Pull tab|ring pull|can ring pull
 Glass shard
 Sea glass
 Pottery shard
@@ -497,7 +497,7 @@ Sea sponge
 Horseshoe crab shell
 Shark tooth
 Bones
-Dog poop|poop
+Dog poop|poop|dog poo
 Bird poop
 Pet waste bag
 Horse manure
@@ -933,3 +933,17 @@ Jolly Rancher wrapper
 Werther's wrapper
 Peppermint wrapper
 Life Savers wrapper
+Ball
+Vape
+Poo bag|dog poop bag
+Takeaway box
+Food packaging
+shopping cart|shopping trolley
+plastic bag|carrier bag
+can|drinks can
+wrapper|sweet wrapper
+chip bag|crisp packet
+tire|tyre
+trash|litter
+gum|chewing gum
+aluminum foil|foil|tin foil

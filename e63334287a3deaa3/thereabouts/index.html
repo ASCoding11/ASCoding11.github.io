@@ -201,7 +201,7 @@
     </div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/thereabouts/core.js"></script>
 <script src="/e63334287a3deaa3/thereabouts/questions.js"></script>
 <script>
@@ -263,7 +263,7 @@ function validIds(ids, n) { return Array.isArray(ids) && ids.length === n && ids
 // thereabouts:day   today's game { day, ids, g }            thereabouts:arch  past days played from the archive { days: { YYYYMMDD: { ids, g } } }
 // thereabouts:stats this player's own numbers (daily only)   thereabouts:free  the last questions seen in Unlimited { recent: [ids] }
 function save() {
-  if (st.mode === 'daily') K.store.set(SLUG + ':day', { day: st.day, ids: st.ids, g: st.g });
+  if (st.mode === 'daily') K.Daily.put(SLUG, { day: st.day, ids: st.ids, g: st.g });
   else if (st.mode === 'arch') {
     const a = loadArch(); a.days[st.day] = { ids: st.ids, g: st.g };
     const keys = Object.keys(a.days).sort(); while (keys.length > 90) delete a.days[keys.shift()];
@@ -279,10 +279,12 @@ function loadStats() {
 function finishDaily() {
   const avg = average(); if (avg == null) return;
   const s = loadStats();
-  if (s.last !== st.day) {
+  const had = K.Daily.load(SLUG).days[st.day]; // an old tab can finish a day after a newer one is in
+  if (s.last !== st.day && !(had && had.done)) {
     s.games++; s.sum += avg; if (!s.best || avg < s.best) { s.best = avg; s.bestDay = st.day; }
     st.ids.forEach((id, i) => { const lg = Math.log10(st.g[i] / q(i).a); s.nq++; s.slog += lg; if (lg > 0.0022) s.hi++; else if (lg < -0.0022) s.lo++; });
-    s.last = st.day; K.store.set(SLUG + ':stats', s);
+    if (!(s.last > st.day)) s.last = st.day;
+    K.store.set(SLUG + ':stats', s);
   }
   // the shared daily record the Daily Puzzles page reads: score is the day's average × 100 (137 = 1.37×)
   K.Daily.finish(SLUG, st.day, { win: true, score: Math.round(avg * 100), dist: bucket(avg) });
@@ -574,7 +576,7 @@ $('calcToggle').addEventListener('click', () => setCalc($('calc').classList.cont
 drawTape();
 
 // a new day while the page is open: move on to it once today's three are done or untouched
-document.addEventListener('visibilitychange', () => { if (!document.hidden && st && st.mode === 'daily' && st.day !== K.today()) start('daily'); });
+setInterval(() => { if (st && st.mode === 'daily' && K.Daily.due(st.day, firstOpen() < 0, st.g.some(okGuess) || $('guess') && $('guess').value)) start('daily'); }, 1000);
 window.addEventListener('resize', () => { if (st && st.i >= 0 && okGuess(st.g[st.i])) { const m = qcol.querySelector('.meter'); if (m) m.replaceWith(meter(st.g[st.i], q(st.i).a)); } });
 
 if (!L.length) qcol.appendChild(h('div', { class: 'card' }, [h('p', { class: 'tip', text: 'The questions didn\'t load. Check your connection and reload the page.' })]));

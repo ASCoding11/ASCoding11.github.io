@@ -288,3 +288,9 @@ Spring water
 Mineral water
 Seltzer
 slushie|slush puppy
+Beer|lager|cold beer|ice cold beer
+Cider
+Wine|white wine|rose wine|rose
+Pimm's|pimms
+Gin and tonic|gin
+Prosecco

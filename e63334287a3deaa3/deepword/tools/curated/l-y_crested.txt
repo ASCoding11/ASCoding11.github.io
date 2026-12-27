@@ -52,7 +52,7 @@ Bufflehead
 Stellers eider
 King eider
 Spectacled eider
-Great egret
+Great egret|egret
 Little egret
 Cattle egret
 Grey heron|gray heron
@@ -186,6 +186,11 @@ Whiskered yuhina
 Stripe throated yuhina
 White naped yuhina
 White crested helmetshrike|white helmetshrike
+Pheasant
+Heron
+Jay
+Rooster|cockerel
+turaco|touraco
 
 [drop]
 japanese quail

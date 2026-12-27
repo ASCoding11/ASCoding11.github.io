@@ -42,3 +42,17 @@ Saiga antelope
 Pallas's cat
 Tarsier
 Slow loris
+
+[add]
+Reindeer
+Flying squirrel
+Gazelle
+Antelope
+Monitor lizard
+Salamander
+Striped hyena|hyena
+Golden jackal|jackal
+Asiatic cheetah|cheetah
+Asian black bear|black bear
+Leopard|panther|black panther
+Golden snub-nosed monkey|golden monkey

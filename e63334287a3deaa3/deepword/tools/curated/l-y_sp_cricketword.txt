@@ -659,3 +659,8 @@ Full member
 Test nation
 Test status
 Associate member
+Rain stopped play
+Snick
+wicketkeeper|keeper
+pace bowler|pace
+odi|one day

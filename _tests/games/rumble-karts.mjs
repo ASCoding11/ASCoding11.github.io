@@ -45,6 +45,16 @@ export default {
       await go(t, 'gun'); await duel(t, 'rocket'); await t.key(' ', 50); await t.needs(() => __bot.dead, 2500, 'the rocket missed'); await t.run(1500); t.same(await t.eval(() => [__rumble.S.me.score, __rumble.S.me.item || __rumble.S.me.blast && 'blaster']), [1, 'blaster'], 'level and weapon after the first wreck'); await t.run(2500);
       await duel(t, 'gandiva'); await t.eval(() => { __rumble.S.me.gg = __rumble.S.me.score = 13; }); await t.key(' ', 50); await t.needs(() => !document.querySelector('#results').hidden, 5000, 'a wreck with the last weapon did not win'); t.same(await t.text('#rWinner'), 'You won Gun Game', 'the results');
     },
+    'a computer driver does not fire the bow at a wall': async t => {
+      await go(t); const got = await t.eval(() => {
+        const R = __rumble, me = R.S.me, bot = [...R.karts.values()].find(k => k !== me && k.ai), out = {}, free = (x, z) => !R.pointBlocked(x, z, 2);
+        const ask = (x, z) => { for (const [k, d] of [[bot, 0], [me, 30]]) Object.assign(k, { x, z: z + d, h: 0, vx: 0, vz: 0, fwd: 0, dead: false, hp: 100, shield: 0, ghost: 0 }); Object.assign(bot, { item: 'gandiva', arrows: 3, itemHeld: 3 }); Object.assign(bot.ai, { target: me, retarget: 9, delay: .5, rev: 0, stuck: 0 }); return !!bot.ai.think(1 / 30).fire; };
+        for (let x = -80; x <= 80; x += 8) for (let z = -80; z <= 50; z += 8) {
+          if (!free(x, z) || !free(x, z + 30)) continue; let solid = 0, near = 0; for (let d = 0; d <= 30; d += .5) { if (R.pointBlocked(x, z + d, 0)) solid++; if (R.pointBlocked(x, z + d, 2)) near++; }
+          if (solid > 3 && !('wall' in out)) out.wall = ask(x, z); if (!near && !('open' in out)) out.open = ask(x, z);
+        } return out;
+      }); t.same([got.wall, got.open], [false, true], 'does it fire with a wall in the way, and in the open');
+    },
     'lava burns, and whoever knocked you in gets the wreck': async t => {
       await go(t); await t.eval(() => { __rumble.setMap(__rumble.MAPS.findIndex(m => m.id === 'foundry')); }); await duel(t, null); const into = who => t.eval(who => { const R = __rumble, z = R.ZONES.find(z => z.k === 'lava'), k = who ? __bot : R.S.me; Object.assign(k, { x: z.x, z: z.z, vx: 0, vz: 0, fwd: 0 }); }, who);
       await t.eval(() => { __bot.damage(10, __rumble.S.me.id, __rumble.S.me.name, 'rocket', 0, 0); }); await into(true); t.need(await t.until(() => __bot.dead, 3000), 'the lava did not wreck the kart in it'); await t.run(200); t.same(await t.eval(() => [__rumble.S.me.score, __bot.score]), [1, 0], 'wrecks of the one who hit it before it went in, and its own');
@@ -84,6 +94,7 @@ export default {
     { name: 'the zone counts with rivals in it', find: 'zone.holder = inside.length === 1 ? inside[0] : null;', put: 'zone.holder = inside[0] || null;', test: 'Zone: a point a second alone, none with a rival inside' },
     { name: 'the last weapon does not win', find: 'if (k.gg >= GG_LADDER.length) { ggWin(k); return; }', put: 'if (k.gg >= GG_LADDER.length) return;', test: 'Gun Game: a wreck gives the next weapon, the last one wins' },
     { name: 'a push into the lava is worth nothing', find: "this.die(lb ? lb.o : ''", put: "this.die(''", test: 'lava burns, and whoever knocked you in gets the wreck' },
+    { name: 'the bow fires at walls', find: 'Math.abs(ae) < .6 && lineClear(k.x, k.z, e.x, e.z)', put: 'Math.abs(ae) < .6', test: 'a computer driver does not fire the bow at a wall' },
     { name: 'lava only glows', find: 'this.hp -= 60 * dt;', put: '', test: 'lava burns, and whoever knocked you in gets the wreck' },
     { name: 'specials cannot be picked up', find: 'claimDrop(k, d); break;', put: 'break;', test: 'special weapons land on the map, and driving over one gives it' },
     { name: 'the last special never lands', find: 'const DROP_AT = [30, 60, 90, 120, 150];', put: 'const DROP_AT = [30, 60, 90, 120, 999];', test: 'special weapons land on the map, and driving over one gives it' },

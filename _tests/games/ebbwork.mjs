@@ -10,6 +10,11 @@ const say = t => t.eval(() => (document.querySelector('#say').classList.contains
 // the yard with everything done: the leaves off the drains, nothing coming in, the water gone
 const dryYard = async t => { await t.eval(() => { const w = __ew.world; __ew.pl.walked = 9; w.leaks.forEach(l => { l.on = false; l.fixed = true; }); w.debris.forEach(p => { p.x = 13; p.z = 12; }); w.S.d.fill(0.0005); }); await t.needs(() => __ew.state === 'result', 9000, 'a dry yard does not finish the job'); };
 const YARD = { yard: { stars: 1, best: 200, n: 1, seen: 1 } };
+// a job with these tools on the bar, whether it is open yet or not; and one of the tools in your hand
+const go = async (t, id, tools, more = {}) => { const load = ['rake', 'bucket', 'wrench', ...tools]; await save(t, { gear: Object.fromEntries([...load, ...(more.has || [])].map(g => [g, 1])), load, jobs: YARD, coins: more.coins || 0 }); await t.load(true); await t.eval(id => __ew.start(id), id); await t.page.mouse.click(683, 384); };
+const hold = async (t, g) => { const n = await t.eval(g => __ew.bar.indexOf(g) + 1, g); t.need(n > 0, `the ${g} is not on the bar`); await t.key(String(n)); await t.run(300); };
+const other = async t => { await t.page.mouse.down({ button: 'right' }); await t.run(60); await t.page.mouse.up({ button: 'right' }); await t.run(500); };
+const BETTER = 'what makes a tool better needs the tool first, and then does what it says', SACK = 'the debris sack takes leaves away for good, until it is full', GEN = 'a generator runs the pump where there is no socket, as long as it stays dry', LEFT = 'a job left or started over pays nothing and is full of water again, and none is done while water comes in';
 
 export default {
   ready: () => window.__ew,
@@ -24,6 +29,13 @@ export default {
   saves: ['ebbwork:v1'], saved: () => { const s = JSON.parse(localStorage['ebbwork:v1']); return [s.coins, s.jobs, s.gear, s.load]; },
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = async v => { await t.eval(v => localStorage.setItem('ebbwork:v1', JSON.stringify(v)), v); await t.load(true); await t.press('#bStart'); await t.run(300); t.check(await t.eval(() => [__ew.pl.yaw, __ew.pl.pitch].every(Number.isFinite)), 'the view is broken'); await t.eval(() => __ew.save.tut = 1); return t.eval(() => __ew.save); };
+      const jobs = { yard: { stars: 3, best: 80, n: 2, seen: 1 } };
+      let p = await set({ v: 1, coins: 'x', gear: { rake: 1, bucket: 1, wrench: 1, rack: 1 }, load: 5, jobs: { ...jobs, chapel: null, kiln: [], metro: { stars: 'x', best: 40, n: 1 } }, set: { sens: { x: 1 }, vol: 'x', q: 7, inv: 1 } });
+      t.same([p.coins, p.gear.rack, p.load, p.jobs.yard, 'chapel' in p.jobs, 'kiln' in p.jobs, p.jobs.metro.stars, p.jobs.metro.best], [0, 1, ['rake', 'bucket', 'wrench'], jobs.yard, false, false, 0, 40], 'the progress'); t.same([p.set.sens, p.set.vol, p.set.q, p.set.inv], [1, 0.8, 'auto', 1], 'the settings');
+      p = await set({ v: 1, coins: 345, gear: { rake: 1, bucket: 1 }, load: ['rake', 'bucket'], jobs, set: { sens: 1.4, vol: 0, q: 'low', inv: 0 } }); t.same([p.coins, p.load, p.jobs.yard.stars, p.set.sens, p.set.vol, p.set.q], [345, ['rake', 'bucket'], 3, 1.4, 0, 'low'], 'a good save');
+    },
     'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle': { spec: { limit: 180 }, test: async t => {
       await t.press('#bStart'); t.same([await job(t), await t.eval(() => __ew.bar)], ['yard', ['rake']], 'a new player’s first job and tools'); t.check(/move/i.test(await say(t)), 'nobody says how to move: ' + await say(t)); await t.page.mouse.click(683, 384); await t.key('w', 1500); t.same(await say(t), 'Rake the leaves off the drain', 'after walking');
       await rake(t); await t.run(300); t.same(await say(t), 'Water is still coming in. Shut it off at the tap', 'after raking the drain');
@@ -79,8 +91,39 @@ export default {
       t.same([slow.stars, mid.stars, quick.stars], [1, 2, 3], 'stars for a slow, a middling and a quick job'); t.check(slow.pay > 0 && slow.pay < mid.pay && mid.pay < quick.pay, `the pay for them: ${slow.pay}, ${mid.pay}, ${quick.pay}`);
       await t.press('#bAgain'); const worse = await run(1.8); t.same([worse.stars, worse.kept], [1, quick.kept], 'the stars of a slow run after a quick one, and the stars and best time that are kept'); await t.load(true); await t.press('#bStart'); await t.eval(() => __ew.open('board')); await t.run(100); t.same((await t.eval(() => document.querySelector('#jobList .job .st').firstChild.textContent)).length, 3, 'stars on the job board after opening the game again');
     },
+    [BETTER]: async t => {
+      const gi = name => t.eval(name => { const d = [...document.querySelectorAll('#gearList .gi')].find(d => d.querySelector('b').textContent === name), b = d.querySelector('button'); if (b) b.dataset.buy = name; return b ? (b.disabled ? 'no' : 'yes') : 'owned'; }, name), shop = async () => { await t.press('#bStart'); await t.eval(() => __ew.open('shop')); await t.run(100); }, buy = async name => { t.same(await gi(name), 'yes', 'whether you can buy: ' + name); await t.press(`[data-buy="${name}"]`); t.same(await gi(name), 'owned', 'after buying it: ' + name); };
+      // under the bridge, over the knees in water: how far you wade in a second, what is on the van, and whether a hose reaches ten metres
+      const trip = async () => { await t.eval(() => __ew.start('under')); await t.page.mouse.click(683, 384); await t.needs(() => document.querySelector('#cover').hidden, 5000, 'the place never shows'); await t.run(300); await face(t, 6, 16.5, 6, 10); const z = await t.eval(() => __ew.pl.z); await t.key('w', 1000); const wade = z - await t.eval(() => __ew.pl.z), n = await t.eval(() => [__ew.inv.sandbags, __ew.inv.pump]); await hold(t, 'pump'); await face(t, 6, 14, 6, 11.9); await click(t); t.same(await t.eval(() => __ew.world.pumps.length), 1, 'pumps down after a click'); await face(t, 6, 3.6, 6, 1.4); await click(t); return { wade, bags: n[0], pumps: n[1], hose: await t.eval(() => !!__ew.world.pumps[0].hose) }; };
+      await save(t, { coins: 5000, jobs: { ...YARD, street: { stars: 1, best: 300, n: 1, seen: 1 } } }); await t.load(true); await shop(); const extras = ['More sandbags', 'Long hose', 'Second pump']; for (const x of extras) t.same(await gi(x), 'no', 'whether you can buy it without the tool it is for: ' + x);
+      await buy('Sandbags'); await buy('Pump'); const a = await trip(); t.same(a.hose, false, 'a hose laid ten metres off with the short one'); await t.load(true); await shop(); for (const x of [...extras, 'Waders']) await buy(x); await t.load(true); const b = await trip();
+      t.check(b.bags > a.bags, `rows of sandbags on the van: ${a.bags}, and ${b.bags} after buying more`); t.check(b.pumps > a.pumps, `pumps on the van: ${a.pumps}, and ${b.pumps} after buying another`); t.same(b.hose, true, 'a hose laid ten metres off with the longer one'); t.check(a.wade > 1 && b.wade > a.wade * 1.15, `a second’s wading: ${a.wade.toFixed(2)} m, and ${b.wade.toFixed(2)} m in waders`);
+    },
+    [SACK]: async t => {
+      await go(t, 'street', ['sack']); await hold(t, 'sack'); const now = () => t.eval(() => [__ew.world.debris.length, __ew.inv.sack, __ew.world.drains[0].clear]), [n, room, choked] = await now(); t.need(n > room && choked < 0.5, `${n} bits of debris, room for ${room}, the gully ${choked} clear`);
+      // the gully by the kerb first, then wherever the most is lying
+      for (let i = 0; i < 40 && (await now())[1] > 0; i++) { const [x, z] = i < 5 ? [5, 13.4] : await t.eval(() => { const D = __ew.world.debris, at = p => D.filter(q => Math.hypot(p.x - q.x, p.z - q.z) < 0.9).length, p = D.filter(p => p.x > 2 && p.x < 22 && p.z > 11 && p.z < 18).sort((a, b) => at(b) - at(a))[0]; return [p.x, p.z]; }); await face(t, x, z > 14 ? z - 1.4 : z + 1.4, x, z); await click(t); if (i === 4) { const [d, r, clear] = await now(); t.same(n - d, room - r, 'bits gone from the road, and in the sack'); t.check(clear > 0.85, `after five goes the gully is ${clear.toFixed(2)} clear`); } }
+      const [d, r] = await now(); t.same([n - d, r], [room, 0], 'bits gone and room left once the sack is full'); const p = await t.eval(() => { const p = __ew.world.debris.find(p => p.x > 2 && p.x < 22 && p.z > 11 && p.z < 18); return [p.x, p.z]; }); await face(t, p[0], p[1] - 1.4, p[0], p[1]); await click(t); t.same((await now()).slice(0, 2), [d, 0], 'the same after one more go with a full sack');
+      await t.eval(() => __ew.ff(20)); t.same((await now())[0], d, 'bits on the road twenty seconds later');
+    },
+    [GEN]: async t => {
+      await go(t, 'field', ['pump', 'generator']); await hold(t, 'pump'); await face(t, 24, 14, 24, 12); await click(t); await face(t, 29.6, 12, 31.5, 12); await click(t); const P = () => t.eval(() => { const p = __ew.world.pumps[0]; return p ? [!!p.hose, p.run] : 'none'; }), gone = secs => t.eval(secs => { const l = __ew.world.left; __ew.ff(secs); return l - __ew.world.left; }, secs), G = () => t.eval(() => [__ew.world.gens.length, __ew.inv.generator]);
+      await t.eval(() => { __ew.world.leaks.forEach(l => { l.on = false; l.fixed = true; }); }); const still = await gone(5); t.same(await P(), [true, false], 'the pump in a field with no socket: its hose laid, and running'); await hold(t, 'generator'); await face(t, 22, 14, 22, 12); await click(t); t.same(await G(), [0, 1], 'generators down and on the van after a click in the deepest water');
+      await face(t, 27, 14, 28.6, 12.4); await click(t); t.same(await G(), [1, 0], 'generators down and on the van after a click on the dry bank'); const going = await gone(5); t.same(await P(), [true, true], 'the pump with a generator: its hose laid, and running'); t.check(going > still + 0.15, `five seconds took ${still.toFixed(3)} cubic metres off the field without it and ${going.toFixed(3)} with it`);
+      await other(t); t.same([await G(), (await P())[1]], [[0, 1], false], 'generators down and on the van, and the pump running, after a right click on it');
+      await face(t, 27, 14, 28.6, 12.4); await click(t); await t.eval(() => __ew.ff(1)); t.same((await P())[1], true, 'running with the generator put down again'); await t.eval(() => { const w = __ew.world; for (let i = 0; i < w.S.d.length; i++) if (!w.S.solid[i]) w.S.d[i] = Math.max(w.S.d[i], 1.2 - w.S.g[i]); __ew.ff(0.5); }); t.same((await P())[1], false, 'running with the generator under water');
+    },
+    [LEFT]: async t => {
+      await go(t, 'street', []); const now = () => t.eval(() => { const s = JSON.parse(localStorage['ebbwork:v1']); return [__ew.save.coins, __ew.save.jobs.street.n, s.coins, s.jobs.street.stars]; }), full = () => t.run(400).then(() => t.eval(() => [__ew.def.id, __ew.world.fraction() > 0.95, __ew.world.leaks.some(l => l.on), __ew.world.drains[0].clear < 0.5, __ew.world.t < 3])), dry = () => t.eval(() => { const w = __ew.world; w.debris.forEach(p => { p.x = 12; p.z = 8; }); w.S.d.fill(0.0005); }), asNew = ['street', true, true, true, true]; t.same(await full(), asNew, 'the job, full, leaking, its gully choked and the clock at nought');
+      await dry(); await t.run(5000); t.same([await t.eval(() => [__ew.state, __ew.world.fraction() < 0.03]), await now()], [['play', true], [0, 0, 0, 0]], 'all but dry, with a joint still dripping: the job, and coins and times done'); await t.key('p'); await t.press('#bRestart'); t.same([await full(), await now()], [asNew, [0, 0, 0, 0]], 'after Start over: the job, and coins and times done');
+      await dry(); await t.run(1000); await t.key('p'); await t.press('#bQuit'); t.same([await t.eval(() => __ew.def.id), await now()], ['depot', [0, 0, 0, 0]], 'after leaving: where you are, and coins and times done'); await t.eval(() => __ew.open('board')); await t.run(100); const open = () => t.eval(() => [...document.querySelectorAll('#jobList .job')].map(b => !b.disabled).slice(0, 3)); t.same(await open(), [true, true, false], 'jobs that can be taken after leaving the second');
+      await t.press('#jobList .job:nth-child(2)'); await t.press('#bTake'); t.same(await full(), asNew, 'the job taken again'); await dry(); await t.eval(() => __ew.world.leaks.forEach(l => { l.on = false; l.fixed = true; })); await t.needs(() => __ew.state === 'result', 9000, 'dry with nothing coming in, and the job is not done'); t.check((await now())[0] > 0, 'the job done, and no pay'); await t.press('#bBack'); await t.eval(() => __ew.open('board')); await t.run(100); t.same(await open(), [true, true, true], 'jobs that can be taken once it is done');
+    },
   },
   breaks: [
+    { file: 'game.js', name: 'a bad look speed in the save is kept', find: 'if(!ok(save.set.sens))save.set.sens=1;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { file: 'game.js', name: 'a bad job in the save is kept', find: "if(!r||typeof r!=='object'||Array.isArray(r))delete save.jobs[id];else{", put: 'if(r){', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { file: 'game.js', name: 'a list for a job in the save is kept', find: '||Array.isArray(r))delete', put: ')delete', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the rake moves nothing', file: 'game.js', find: 'var n=world.rake(px,pz,dx,dz,false);', put: 'var n=0;', test: 'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle' },
     { name: 'the bucket never fills', file: 'game.js', find: 'var got=world.scoop(aim.x,aim.z,BUCKET-bucketVol);', put: 'var got=0;', test: 'Marlow Row: rake the drain, shut the tap, mend the joint, empty the puddle' },
     { name: 'a repeat pays in full', file: 'game.js', find: '*(again?0.5:1))', put: '*1)', test: 'a job pays once in full, then half, and opens the next' },
@@ -99,5 +142,16 @@ export default {
     { name: 'a roof rack adds no room', file: 'game.js', find: 'return save.gear.rack?7:5', put: 'return 5', test: 'the van takes five kinds of tool, and you choose which' },
     { name: 'every job earns three stars', file: 'game.js', find: 'stars=1+(t<=def.par*1.6?1:0)+(t<=def.par&&fr<=0.015?1:0)', put: 'stars=3', test: 'a slow job earns fewer stars and less pay, and never takes a good one away' },
     { name: 'the last run is the best', file: 'game.js', find: 'r.stars=Math.max(r.stars,stars);', put: 'r.stars=stars;', test: 'a slow job earns fewer stars and less pay, and never takes a good one away' },
+    { name: 'more sandbags without a sandbag', file: 'game.js', find: 'locked=g.need&&!save.gear[g.need]', put: 'locked=false', test: BETTER },
+    { name: 'the longer hose is no longer', file: 'game.js', find: 'hoseLen:save.gear.hose2?16:9', put: 'hoseLen:9', test: BETTER },
+    { name: 'more sandbags are no more', file: 'game.js', find: 'inv.sandbags=save.gear.bags2?8:4', put: 'inv.sandbags=4', test: BETTER },
+    { name: 'waders change nothing', file: 'game.js', find: 'save.gear.waders?0.4:0.85', put: '0.85', test: BETTER },
+    { name: 'the sack never fills up', file: 'game.js', find: 'inv.sack-=got2.length;', put: '', test: SACK },
+    { name: 'what goes in the sack is still on the road', file: 'core.js', find: 'out.push(p);w.debris.splice(j,1)', put: 'out.push(p)', test: SACK },
+    { name: 'a generator gives no power', file: 'core.js', find: 'return this.sockets.concat(this.gens)', put: 'return this.sockets', test: GEN },
+    { name: 'a generator runs under water', file: 'core.js', find: 'p.src.dead=S.d[p.src.i]>0.14', put: 'p.src.dead=false', test: GEN },
+    { name: 'a job is done while water still comes in', file: 'core.js', find: 'this.fraction()<=World.DONE&&!this.incoming()&&', put: 'this.fraction()<=World.DONE&&', test: LEFT },
+    { name: 'a job you leave counts as done', file: 'game.js', find: 'function toDepot(){', put: "function toDepot(){if(state==='pause'&&!def.depot){save.jobs[def.id].stars=1;persist()}", test: LEFT },
+    { name: 'start over goes on with the same water', file: 'game.js', find: "$('bRestart').onclick=function(){enter(def)}", put: "$('bRestart').onclick=resume", test: LEFT },
   ],
 };

@@ -241,6 +241,8 @@ for (const [sz, vp] of SIZES.concat([['phone-sideways', { width: 844, height: 39
     await openShop(page, {}); await tab(page, 'emeralds');
     const finals = await page.$$eval('.pack button[data-emerald]', bs => bs.map(b => (b.nextElementSibling && b.nextElementSibling.className === 'final' && b.nextElementSibling.textContent) || ''));
     assert.equal(finals.length, 6); finals.forEach(f => assert.equal(f, 'All sales are final. No refunds.'));
+    const terms = await page.$eval('[data-terms]', a => ({ href: new URL(a.href).pathname, blank: a.target, line: a.parentElement.textContent }));
+    assert.deepEqual(terms, { href: '/terms/', blank: '_blank', line: 'Under 18? Ask a parent or guardian before you buy. · Terms' });
     await page.locator('[data-payhelp]').first().scrollIntoViewIfNeeded();
     assert.equal(await page.isVisible('[data-payhelp]'), true);
     assert.deepEqual(await noOverlap(page), []);
@@ -287,8 +289,9 @@ test('Spanish: the new shop words follow the Back Room language', async () => {
   world(); CATALOG.PUBLIC = true; seed(ALICE, { balance: 10 });
   const { browser, page } = await open(SIZES[1][1], { uid: ALICE, paymentsOn: true, lang: 'es' });
   await openShop(page, {}); await tab(page, 'emeralds');
-  await page.waitForFunction(() => document.querySelector('.pack .final') && document.querySelector('.pack .final').textContent === 'Todas las ventas son finales. No hay reembolsos.');
+  await page.waitForFunction(() => document.querySelector('.pack .final') && document.querySelector('.pack .final').textContent === 'Todas las ventas son definitivas. No hay reembolsos.');
   assert.equal((await page.textContent('[data-payhelp]')).trim(), 'Ayuda con un pago');
+  assert.equal(await page.$eval('[data-terms]', a => a.parentElement.textContent), '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar. · Términos');
   await page.click('[data-payhelp]');
   await page.fill('#hmail', 'x'); await page.click('#hyes');
   await page.waitForFunction(() => document.getElementById('herr').textContent === 'Escribe un email válido para que podamos responderte.');
@@ -296,6 +299,36 @@ test('Spanish: the new shop words follow the Back Room language', async () => {
   await page.waitForFunction(() => document.getElementById('hok').textContent === 'Enviado. Te escribiremos por email, normalmente en unos días.');
   assert.ok((await page.evaluate(() => window.__sent[0])).startsWith('Payment help: No llegaron'), 'the note itself stays "Payment help:" for the admin filter');
   await shot(page, 'phone-payhelp-es');
+  await browser.close();
+});
+
+test('Spanish: what a buyer reads, from prices to the wallet, and back to English', async () => {
+  world(); CATALOG.PUBLIC = true;
+  const T = Date.now(), rows = ['Bought Emerald Pouch (39 emeralds)', 'Bought Skin Chest', 'Back for a duplicate', 'Back for 3 duplicates', 'Duplicate given back for a reroll', 'Reroll: Night Owl to Red Fox',
+    'Gift to Bob: Skin Chest', 'Gift from Bob: Skin Chest', 'Taken back (refund): Emerald Pouch', 'Given back (chargeback won): Emerald Sack'];
+  seed(ALICE, { balance: 1709, recent: rows.map((w, i) => ({ t: T - (i + 1) * 6e4, d: 17, b: 100, w, r: 'x' + i })) });
+  const { browser, page } = await open(SIZES[0][1], { uid: ALICE, paymentsOn: true, lang: 'es' });
+  const says = (sel, re) => page.waitForFunction(([s, r]) => { const e = document.querySelector(s); return e && new RegExp(r).test(e.innerText || e.textContent); }, [sel, re.source], { timeout: 8000 });
+  await openShop(page, {});
+  await says('#t-packs', /Común 60%[\s\S]*Uno repetido te devuelve 1 esmeralda 11 mangos\./);
+  await tab(page, 'emeralds');
+  await says('#t-emeralds', /39 esmeraldas para gastar en la tienda\.[\s\S]*Comprar por \$4\.99/);
+  await tab(page, 'history');
+  await says('#t-history', /Compraste Bolsita de esmeraldas \(39 esmeraldas\)/);
+  const h = await page.innerText('#t-history');
+  for (const w of ['Compraste Cofre de skins', 'Devuelto por algo repetido', 'Devuelto por 3 cosas repetidas', 'Algo repetido, devuelto para un cambio', 'Cambio: Night Owl por Red Fox', 'Regalo para Bob: Cofre de skins', 'Regalo de Bob: Cofre de skins', 'Retirado (reembolso): Bolsita de esmeraldas', 'Devuelto (disputa resuelta): Saco de esmeraldas']) assert.ok(h.includes(w), w);
+  assert.doesNotMatch(h, /\b(Bought|Back for|Gift|Taken back|Given back|emeralds?)\b/);
+  assert.equal(await page.evaluate(() => window.BackRoomWallet.format(9)), '9 mangos');
+  assert.equal(await page.evaluate(() => window.BackRoomWallet.format(17)), '1 esmeralda');
+  await shot(page, 'laptop-wallet-es');
+  // the way back from Stripe after leaving its page
+  await openShop(page, { query: '?purchase=cancel&sku=emeralds_39' });
+  await says('#toast', /Cancelaste el pago: no se te cobró nada\./);
+  assert.equal(await page.evaluate(() => window.BackRoomWallet.balance()), 1709);
+  // switching the language redraws words the page put together itself
+  await page.evaluate(() => window.BackRoomLang.set('en')); await tab(page, 'history');
+  await says('#t-history', /Bought Emerald Pouch \(39 emeralds\)/);
+  assert.doesNotMatch(await page.innerText('#t-history'), /Compraste|esmeralda|Devuelto|Regalo/);
   await browser.close();
 });
 

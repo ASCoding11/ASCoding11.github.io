@@ -28,7 +28,7 @@
     $('stage').appendChild(gc);
 
     function wrong() { return st.guesses.filter(function (id) { return id !== st.answer; }).length; }
-    function save() { if (st.mode === 'daily') G.store.set(SLUG + ':day', { day: st.day, guesses: st.guesses, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
+    function save() { if (st.mode === 'daily') G.Daily.put(SLUG, { day: st.day, guesses: st.guesses, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
     function start(m) {
       if (m === 'daily') {
         var day = G.today(), saved = G.store.get(SLUG + ':day', null);
@@ -125,7 +125,7 @@
       }
       setView(view);
     }
-    setInterval(function () { var e = $('nextIn'); if (e) e.textContent = 'Next in ' + G.countdown(); if (st && st.mode === 'daily' && st.day !== G.today() && !box.input.value) start('daily'); }, 1000);
+    setInterval(function () { var e = $('nextIn'); if (e) e.textContent = 'Next in ' + G.countdown(); if (st && st.mode === 'daily' && G.Daily.due(st.day, st.done, st.t0) && !box.input.value) start('daily'); }, 1000);
     window.addEventListener('resize', function () { if (st && view === 'pic') cfg.draw(st, { wrong: wrong(), done: st.done }); });
     start('daily');
     box.focus();

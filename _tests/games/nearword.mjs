@@ -1,4 +1,5 @@
 // Nearword, and what Warmer (warmer.mjs) shares with it: the same page (sem-data/sem.js) with another way to say how near a word is
+import { night, nightBreaks, ownBreaks, TYPING } from './_daily.mjs';
 const ROWS = ['qwertyuiop', 'asdfghjkl', '-zxcvbnm'];
 export const guess = async (t, w) => {
   for (const c of w) { if (t.touch) { const r = ROWS.findIndex(x => x.includes(c)); await t.press(`.kb div:nth-child(${r + 1}) button:nth-child(${ROWS[r].indexOf(c) + 1})`); } else await t.key(c, 17); }
@@ -25,6 +26,7 @@ export const semGame = (slug, hook) => {
     saved: js(() => [HOOK.st.mode, document.querySelector('#list').textContent, localStorage['daily:SLUG']]), savedAt: async t => { t.check(await t.eval(js(() => HOOK.st.mode === 'daily' && HOOK.st.win)), 'the word of the day found before is not there any more'); await t.press('.seg button:nth-child(2)'); await t.needs(js(() => HOOK.P), 3000, 'Unlimited did not open'); await t.run(100); },
 
     rules: {
+      ...night(slug, { box: 'input[enterkeyhint=go]', at: js(() => [HOOK.st.day, !!HOOK.st.done]), did: js(() => HOOK.st.g.map(x => x.w)), part: async t => guess(t, await outside(t, 2000, 9000)), win: async t => guess(t, await secret(t)) }),
       'finding the word counts once, with its streak': async t => {
         await yesterday(t, slug, 3); await t.load(true); await guess(t, await word(t, 40)); t.need(await t.eval(js(() => !HOOK.st.done)), 'a wrong word ended the game'); const w = await secret(t); await guess(t, w);
         t.same(await t.text('.end h2'), 'You found it: ' + w, 'the end card'); t.same(await day(t), [10, 9, 4, 6, true, true, 2], 'the record after finding it in two'); await t.load(true); t.same(await t.text('.end h2'), 'You found it: ' + w, 'the end card after opening the game again'); t.same(await day(t), [10, 9, 4, 6, true, true, 2], 'the record after opening the game again');
@@ -41,7 +43,10 @@ export const semGame = (slug, hook) => {
       },
     },
     breaks: [
-      { name: 'wins are not counted', file: '../sem-data/sem.js', find: 'if (res.win) { o.wins++;', put: 'if (res.win) {', test: 'finding the word counts once, with its streak' },
+      ...nightBreaks('../sem-data/sem.js'),
+      { name: 'midnight takes away what you are typing', find: '&& !box.input.value) start', put: ') start', file: '../sem-data/sem.js', test: TYPING },
+      ...ownBreaks('Daily.due(st.day, st.done, ', 'st.t0', 'Daily.put(SLUG, ', '../sem-data/sem.js'),
+      { name: 'wins are not counted', file: '../sem-data/sem.js', find: 'if (res.win) o.wins++;', put: '', test: 'finding the word counts once, with its streak' },
       { name: 'giving up keeps the streak', file: '../sem-data/sem.js', find: 'else o.streak = 0;\n', put: '\n', test: 'giving up shows the word and ends the streak' },
       { name: 'a hint is the word itself', file: '../sem-data/sem.js', find: 'var wn = P.top(r - 1);', put: 'var wn = P.secret;', test: 'a hint is nearer than the best guess, and never the word itself' },
       { name: 'a word guessed twice counts twice', file: '../sem-data/sem.js', find: 'if (had) {', put: 'if (false) {', test: 'a word it does not know, or one you had, costs nothing' },

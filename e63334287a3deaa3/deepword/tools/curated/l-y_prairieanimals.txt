@@ -48,3 +48,6 @@ Giant anteater
 
 [drop]
 grass klipfish
+
+[add]
+Giant anteater|anteater

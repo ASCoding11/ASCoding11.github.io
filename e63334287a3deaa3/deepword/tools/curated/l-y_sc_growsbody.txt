@@ -122,7 +122,7 @@ Skin flora
 Mouth bacteria
 Head lice
 Nits
-Pinworms
+Pinworms|worms
 Roundworms
 Hookworms
 Parasites
@@ -791,3 +791,5 @@ Neural pathways
 Dendrites
 Axons
 Myelin sheath
+pimple|spots
+fungus|mould

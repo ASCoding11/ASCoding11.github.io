@@ -291,7 +291,7 @@ Triangle leaf bursage
 Jojoba bush
 Desert lavender
 Desert sage
-Purple sage
+Purple sage|sage
 White sage
 Bladder sage
 Turpentine bush
@@ -653,3 +653,5 @@ Blue barrel cactus
 Twisted rib cactus|turks head
 Horse crippler cactus
 Glory of texas
+palm tree|palm
+golden barrel cactus|golden barrel

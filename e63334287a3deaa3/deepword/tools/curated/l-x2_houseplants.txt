@@ -1395,3 +1395,6 @@ Licuala
 Mexican fan palm
 Ruffle palm
 Fiji fan palm
+Monstera|cheese plant
+Burro's tail|donkey tail
+Spider plant|spider

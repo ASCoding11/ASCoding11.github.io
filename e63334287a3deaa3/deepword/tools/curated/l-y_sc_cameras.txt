@@ -32,6 +32,7 @@ airport
 smart glasses
 helicopter
 TV studio
+CCTV camera
 
 [gem]
 Mars rover
@@ -294,10 +295,10 @@ spy camera
 hidden camera
 nanny cam
 button camera
-pen camera
+pen camera|pen
 smoke detector camera
 clock camera
-teddy bear camera
+teddy bear camera|teddy bear
 keychain camera
 lipstick camera
 sunglasses camera
@@ -333,7 +334,7 @@ solar security camera
 trail cam
 game camera
 deer camera
-bird box camera
+bird box camera|bird box
 nest box camera
 smart bird feeder
 Bird Buddy
@@ -779,7 +780,7 @@ Amazon Go store
 self-checkout kiosk
 smart cart
 Amazon Dash Cart
-ATM machine
+ATM machine|cash machine
 bitcoin ATM
 metro station
 subway station
@@ -929,3 +930,8 @@ Volkswagen ID.4
 Jeep Grand Cherokee
 Toyota RAV4
 Honda CR-V
+phone|mobile
+CCTV camera|CCTV
+smart glasses|glasses
+smartwatch|watch
+Mars rover|rover

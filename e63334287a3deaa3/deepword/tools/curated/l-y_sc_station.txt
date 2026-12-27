@@ -35,6 +35,8 @@ telescope
 robot arm
 pajamas
 --- 30
+drink
+Food packets
 
 [gem]
 exercise bike
@@ -209,7 +211,7 @@ Juggle
 Spin tops
 Fly paper airplanes
 Read bedtime stories
-Play video games
+Play video games|play games
 Puzzles
 Draw
 Paint
@@ -236,7 +238,7 @@ Torque wrench
 Hammer
 Pliers
 Multimeter
-Flashlight
+Flashlight|torch
 Headlamp
 Glovebox
 Freezer
@@ -303,7 +305,7 @@ Launch suit
 Orange pumpkin suit
 EMU
 Orlan suit
-Space diaper|maximum absorbency garment
+Space diaper|maximum absorbency garment|nappy|diaper
 Snoopy cap
 Long johns
 Thermal underwear
@@ -667,3 +669,14 @@ Hand towel
 Washcloth
 Bath towel
 Body wash
+Medicine
+Sick bag
+Cutlery|utensils
+Wash|washing|have a wash
+freeze-dried food|dried food
+experiments|science experiments
+toothbrush|brush teeth
+rinseless shampoo|shampoo
+camera|take photos
+movies|watch films|films
+candy|sweets

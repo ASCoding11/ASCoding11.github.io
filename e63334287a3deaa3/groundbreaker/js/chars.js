@@ -188,6 +188,9 @@
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
     MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.trunk = A.mask(function (n) { return MASK.upper[A.idx[n]] && !ARMRE.test(n) ? 1 : 0; });
+    MASK.armL = A.mask(function (n) { return ARMRE.test(n) && /_l$/.test(n) ? 1 : 0; });
+    MASK.armR = A.mask(function (n) { return ARMRE.test(n) && /_r$/.test(n) ? 1 : 0; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
@@ -307,7 +310,7 @@
     right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
     left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
     haymaker: { dur: 0.86, hit: [0.17, 0.26], go: 0.115, step: true, clip: 'haymaker', c0: 0.08, c1: 1.1, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.12, out: 0.3, soft: 0.34 },
-    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36 },
+    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36, thru: 'hay' },
     hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
@@ -806,7 +809,7 @@
   AP._idles = function (dt, s, snap) {
     var L = this._ovs, i, o, n = 0;
     for (i = 0; i < L.length; i++) {
-      o = L[i]; o.t += dt; if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
+      o = L[i]; o.t += dt * (o.speed || 1); if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
       o.w = snap ? o.to : M.approach(o.w, o.to, o.to ? o.rate : 3.5, dt); if (o.w > 0 || o.to > 0) L[n++] = o;
     }
     L.length = n;
@@ -822,7 +825,8 @@
     var W = this.stand && !this.held && this.stand.way.wait;
     this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W ? W[0] * (1 + Math.random()) : 8 + Math.random() * 8)) || n) return;
     this._still = 0; this._habitAt = W ? W[1] * (1 + Math.random() * 1.5) : 9 + Math.random() * 14;
-    o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
+    var ask = this.next; this.next = null;   // (the hero can ask for one by name: { clip, t, speed })
+    o = A.clips[ask ? ask.clip : list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: ask ? ask.t : 0, speed: ask ? ask.speed : 1, w: 0, to: 1, rate: 4, once: true });
   };
 
   // ---- 2: the pose, in the library's arrays
@@ -864,7 +868,7 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m); A.sample(m.c, ct, T1);
+        var ct = clipTime(m); A.sample(m.c, ct, T1); if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
         if (d.mask === 'full') A.mix(P, T1, w);
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }

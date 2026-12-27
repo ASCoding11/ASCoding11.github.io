@@ -98,7 +98,9 @@ sight's card up until you walk away from it, even where a neighbour's is nearer)
 **A place's folder:** `place.js` (sights, where each one's map pin takes you, tour flights, seasons, start),
 `landmarks.js`, `place.json` + `ground.bin` + `sky.bin` (made by the scripts in `.github/scripts/explore/`; their
 README says how to add a place), and for a place with a view, `far.json` + `far.webp`, `preview.jpg` and its WebP
-copies.
+copies (Princeton's 1920 one is for its card on Web Apps). On the list page, each card's `sizes` says how wide the picture is really shown (about 640 px on a computer), so a
+Retina screen takes the 1280 WebP and not the full `preview.jpg`. The second value, 680 px, is for ordinary screens:
+at 640 they would take the 640 WebP, which looks soft there.
 
 **Light indoors and at night:** `rooms` in `place.js` lists places under a roof, where daylight thins out away from
 the door and a lamp takes over, and floodlights that come on at dusk (the fields are explained at `S.rooms` in

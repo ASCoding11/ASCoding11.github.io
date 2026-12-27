@@ -98,7 +98,7 @@
      A page builds one map as it opens (?map=<id>, the hamlet if none), so changing it opens the page again (changeMap). */
   MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.36, 0.36, 0.27], hemiI: 1.7, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
     zen: [0.13, 0.23, 0.42], hor: [0.4, 0.46, 0.52], cloudA: [0.2, 0.22, 0.26], cloudB: [0.8, 0.79, 0.77], rim: [1.0, 0.92, 0.8], halo: [1.0, 0.92, 0.78], band: [0, 0, 0], below: [0.05, 0.055, 0.06], cover: 0.14, rain: 0, rainVol: 0.12, wet: 0.08 });      // a dry morning with high cloud
-  /* The hamlet's own night, with more light on the soldiers. The campaign hides men in the dark on purpose; here the bots see through it, and
+  /* The hamlet's own night, with more light on the soldiers. Made from `night` (Night Drop itself has `storm`, so its light can change without this one); the bots see in the dark, and
      at 25 m a man was about 10 levels of 255 from what stood behind him; now about 30, as on the day map. Both sides are lit alike. */
   { const N = MO.sky.MOODS[MO.missions.byId.nightdrop.mood] || MO.sky.MOODS.night; MO.sky.MOODS.nightmp = Object.assign({}, N, { fig: N.fig.map((v) => v * 14) }); }
   const MAPS = {
@@ -269,7 +269,7 @@
   /* once a second, by a timer: drawing stops in a hidden tab, and a player must not fall out of the room for looking at another one */
   let actT = performance.now(), overAt = 0, autoT = 0; ['keydown', 'pointerdown', 'pointermove', 'mousemove', 'touchstart', 'touchmove', 'wheel'].forEach((k) => addEventListener(k, () => { actT = performance.now(); }, { capture: true, passive: true }));
   function beat() {
-    if (!Net.refs) return; const now = performance.now(), idle = (now - actT) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
+    if (!Net.refs) return; const now = performance.now(), idle = (now - Math.max(actT, MO.input.padAt)) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
     if (MP.state === 'match') { endCheck(); if (idle > TV.afk && foes()) { note('You were away, so you left the match.'); UI.toTitle(); } return; }
     if (!Net.pub) return;
     if (idle > TV.afkRoom) { leaveRoom(); err(T('You were away, so you left the room.')); return; }
@@ -409,8 +409,7 @@
   /* what brought you down: with what, from how far and from which side, as you were facing (read as you fall, before the view tips over) */
   function fromWhere(by) {
     const P = MO.player, gun = T(HOW[by.how] || 'rifle'); if (by.how === 'grenade' || by.how === 'melee' || !isFinite(by.x) || !isFinite(by.z)) return gun;
-    const dx = by.x - P.pos.x, dz = by.z - P.pos.z, rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz)), a = Math.abs(rel);
-    return T('{g}, {d} m, {w}', { g: gun[0].toUpperCase() + gun.slice(1), d: Math.max(1, Math.round(Math.hypot(dx, dz))), w: T(a < 0.6 ? 'in front of you' : a > 2.4 ? 'behind you' : rel > 0 ? 'on your left' : 'on your right') });
+    return T('{g}, {d} m, {w}', { g: gun[0].toUpperCase() + gun.slice(1), d: Math.max(1, Math.round(Math.hypot(by.x - P.pos.x, by.z - P.pos.z))), w: T(P.sideOf(by.x, by.z)) });
   }
   /* what bots.js may use, and how it tells the room (its page is the judge's) */
   MP.forBots = { map: MAP, SP: SP, points: (d) => { if (!d[0] && !d[1]) return; for (const t of [0, 1]) sc[t] = Math.min(round.lim, sc[t] + d[t]); Net.refs.rounds.hold.child('sc').set(sc.slice()).catch(() => {}); }, TV: TV, round: () => round, inMatch: inMatch, bots: bots, safe: () => protectT > 0, spawnAt: spawnAt, teamOf: teamOf, take: take,
@@ -792,6 +791,9 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
 @media (max-width:460px){#mp-over .mp-r,#mp-board .mp-r{gap:6px}#mp-over .mp-r:not(.hd) em,#mp-board .mp-r:not(.hd) em{min-width:44px}}
 @media (max-height:460px){#mp-over .t-btns{position:sticky;bottom:-24px;margin:8px -4px -22px;padding:8px 4px 14px;background:#0b0d0f;box-shadow:0 24px 0 #0b0d0f;z-index:1}#mp-over .t-btns .btn{min-height:32px;height:32px;font-size:12px;padding:0 14px}#mp-over .card{padding-top:10px}#mp-over .card h2{float:left;font-size:21px;line-height:26px;margin:0 16px 0 0}#mp-over #mp-ol{font-size:17px;line-height:26px;margin:0 0 4px}#mp-over .mp-teams{clear:both;margin-top:4px}#mp-over .mp-r{min-height:21px;margin-top:1px}#mp-over .mp-r.hd{min-height:17px}#mp-over .mp-col h3{margin:0 0 2px;font-size:14px;line-height:18px}#mp-over .rc{margin-top:5px;padding-top:4px;font-size:13px;line-height:17px}#mp-over .rc-bar{margin:3px 0}#mp-over #mp-tip{margin:4px 0 0;font-size:13px;line-height:17px}}
 #mp-over .mp-r:not(.hd) span,#mp-board .mp-r:not(.hd) span{flex:0 1 auto;margin-right:auto}.mp-r .rk-t{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* a wide screen: a name is whole in the lobby too, there is room for a rank beside it, and a rank there is still no room for goes (the badge says it) instead of being cut: its words drop to a second line that is not shown */
+@media (min-width:1000px){#mp-lobby:has(#mp-room:not([hidden])) .card{width:min(800px,100%)}#mp-over .card{width:min(880px,100%)}#mp-board{width:min(860px,86vw)}
+#mp-lobby .mp-r:not(.hd):not(.open) span{flex:0 1 auto;margin-right:auto}.mp-r .rk-t{flex:0 1000000 auto;display:flex;flex-wrap:wrap;height:18px;line-height:18px}.mp-r .rk-t::before{content:'';width:0;height:18px}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };

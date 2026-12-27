@@ -45,3 +45,13 @@ Bjørn Dæhlie
 Philip Boit
 Phil Mahre
 Lucas Pinheiro Braathen
+
+[add]
+Dave Ryding|ryding
+Matti Nykanen|nykanen
+Lucas Pinheiro Braathen|lucas braathen
+Aksel Lund Svindal|aksel svindal
+Kjetil André Aamodt|kjetil aamodt
+Marit Bjørgen|marit bjorgen
+Johannes Høsflot Klæbo|klaebo
+Bjørn Dæhlie|bjorn daehlie

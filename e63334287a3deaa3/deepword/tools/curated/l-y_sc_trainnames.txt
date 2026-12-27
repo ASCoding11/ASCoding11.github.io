@@ -35,13 +35,28 @@ Gordon
 James
 Toby
 --- 30
+Flying Scotsman
 
 [gem]
 Snowpiercer
 Eurostar
-Flying Scotsman
 Trans-Siberian Express
 Zephyr
 Big Boy
 TGV
 Tom Thumb
+
+[add]
+Night Mail
+Ivor the Engine|Ivor
+Cornish Riviera Express|Cornish Riviera
+Golden Arrow
+Brighton Belle
+Coronation Scot
+Last Train to Clarksville
+Puffing Billy
+Locomotion No. 1|Locomotion
+Sir Nigel Gresley
+Heart of Midlothian
+Tootle
+Trans-Siberian Express|Trans-Siberian

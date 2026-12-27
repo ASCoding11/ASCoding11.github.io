@@ -353,7 +353,6 @@
     mood: 'dusk', edge: 64, guns: [2, 0], figures: ['c'],      // (figures: who else the loading screen must make: Marcel, main.js)
     views: [[7, 1.7, 17, 0, 9, -11.8], [0.2, 14.7, -9.3, -4, 3, 12], [-30, 1.7, -30.5, 0, 4, -27]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck in the orchard lane', exitHold: true, par: [480, 720],
-    via: [[-40, -38], [-40, -46], [-36, -30], [36, -30], [-36, -4], [36, -4], [0, -24], [0, -6], [-13, 26], [13, 26], [19, -46], [22, -32]],
     mapNotes: [[0, -11.8, 'Clocktower'], [0, 8, 'Fountain'], [-27, -4, 'Checkpoint'], [26.5, 15.5, 'Café'], [BAKERY.x, BAKERY.z, 'Bakery'], [TRUCK.x, TRUCK.z, 'Truck'], [-40, -70, 'Start']],
     build: (b, L, rnd) => {
       tower(b); stair(b);
@@ -451,8 +450,8 @@
       { x: 0, z: -11.8, y: BELL + 1.7, label: MO.T('Belfry'), get hide() { return M.state_().phase !== 'climb'; } },
       { x: STAIR.x, z: STAIR.z, y: BELL + 1.2, label: MO.T('Stairs'), get hide() { return M.state_().phase !== 'shelled' || MO.player.pos.y < BELL - 0.6; } },      // (under the mortars, with 17 seconds to leave and the square in front of you: the stairs are behind)
       { get x() { return CR.x; }, get z() { return CR.z; }, get y() { return CR.y + 2.3; }, label: MO.T('Marcel'), get hide() { return M.state_().phase !== 'watch' || !CR.live || CR.gone; } },
-      { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
-      { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
+      { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, ammo: true, said: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
+      { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return M.state_().phase !== 'escape'; } }
     ],
     skipPost: (p, st) => (p.part === 'in' && !!st.phase && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),      // (from the top there is no phase yet when the men are posted: until 25 December 2026 that left out all six on the way in, the lookout too)
     intro: (M) => { M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street Marcel has to use.', 6); },

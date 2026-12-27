@@ -39,20 +39,22 @@
     // mission 5: the evening after, the sun just down behind the roofs in the north-west, the cloud breaking up red and the
     // last of the shower blowing through
     dusk: { sun: [-0.82, 0.1, -0.56], light: [1.0, 0.6, 0.4], lightI: 1.1, hemiSky: [0.18, 0.2, 0.32], hemiGnd: [0.06, 0.05, 0.045], hemiI: 0.9, fog: [0.09, 0.095, 0.125], fogD: 0.011, env: 1.3,
-      zen: [0.03, 0.045, 0.1], hor: [0.2, 0.15, 0.17], cloudA: [0.03, 0.03, 0.045], cloudB: [0.38, 0.24, 0.22], rim: [1.4, 0.65, 0.35], halo: [1.0, 0.6, 0.35], disc: 0.6, fire: 0.3, band: [1.0, 0.45, 0.2], fig: [0.16, 0.12, 0.1], far: 17, exp: 1.25, lift: 1.25,
+      zen: [0.03, 0.045, 0.1], hor: [0.2, 0.15, 0.17], cloudA: [0.03, 0.03, 0.045], cloudB: [0.38, 0.24, 0.22], rim: [1.4, 0.65, 0.35], halo: [1.0, 0.6, 0.35], disc: 0.6, fire: 0.3, band: [1.0, 0.45, 0.2], fig: [0.85, 0.66, 0.56], far: 3.1, exp: 1.25, lift: 1.25,
       below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45,
       wet: 0.16, dust: 0.65, snow: 0, grime: 1, fade: 0.28, spec: 0.6, roomAmb: 0.1, ash: 0.6, wind: [1.4, 0, -0.8] }
   };
   /* A light of its own for each mission (23 December 2026; four of the eight shared two nights before, and looked alike): made
      from the moods above. A mission names one as `light` when Warzone reads its `mood` as well (Night Drop), else as `mood` */
   const like = (k, o) => Object.assign({}, MOODS[k], o);
+  /* fig in these night missions was a third to a fifth of this until 25 December 2026: in nearly half of all views of a man in plain sight at 10 to 30 m he was as dark
+     as what stood behind him, and shot at you unseen (tests/seen.js). far (Low's own share, on top) went down by as much, so Low is as it was at a distance */
   // mission 1: the storm, with more of the sky's own light in the shadows
-  MOODS.storm = like('night', { hemiSky: [0.13, 0.18, 0.3], hemiGnd: [0.04, 0.038, 0.036], hemiI: 1.0, fig: [0.21, 0.225, 0.265] });
+  MOODS.storm = like('night', { hemiSky: [0.13, 0.18, 0.3], hemiGnd: [0.04, 0.038, 0.036], hemiI: 1.0, fig: [1.05, 1.12, 1.3], far: 2.4 });
   // mission 3: 01:20, a town on fire behind the yard. A black night, the glow low on the horizon and on the underside of the smoke,
   // no moon and no disc of any kind (until 23 December 2026 the whole sky was orange with a pale round glow in it, and it read as a
   // sunset). What you play by is the ground's own light: enough of it, cold from above and warm from the fire's side, to see a man
-  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.7, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 1.05, fog: [0.024, 0.020, 0.024], fogD: 0.0115, env: 1.35,
-    zen: [0.006, 0.008, 0.016], hor: [0.020, 0.017, 0.022], cloudA: [0.007, 0.008, 0.013], cloudB: [0.030, 0.017, 0.016], rim: [0.015, 0.006, 0.003], halo: [0, 0, 0], disc: 0, fire: 0.6, band: [0.035, 0.011, 0.003], below: [0.008, 0.006, 0.006], fig: [0.4, 0.29, 0.2], cover: 0.1, ash: 1, dust: 0.75, wet: 0.2 });
+  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.9, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 1.35, fog: [0.034, 0.028, 0.034], fogD: 0.0115, env: 1.35,
+    zen: [0.006, 0.008, 0.016], hor: [0.020, 0.017, 0.022], cloudA: [0.007, 0.008, 0.013], cloudB: [0.030, 0.017, 0.016], rim: [0.015, 0.006, 0.003], halo: [0, 0, 0], disc: 0, fire: 0.6, band: [0.035, 0.011, 0.003], below: [0.008, 0.006, 0.006], fig: [1.2, 0.9, 0.65], far: 4.7, cover: 0.1, ash: 1, dust: 0.75, wet: 0.2 });
   // mission 5: the hour before sunrise over the sea. No moon and no hard shadows: a pale green east, mist off the water
   MOODS.sea = like('clear', { sun: [0.8, 0.3, -0.5], light: [0.62, 0.86, 0.9], lightI: 0.85, hemiSky: [0.17, 0.27, 0.32], hemiGnd: [0.055, 0.065, 0.062], hemiI: 1.05, fog: [0.07, 0.104, 0.114], fogD: 0.0115, env: 1.3,
     zen: [0.022, 0.045, 0.07], hor: [0.13, 0.19, 0.2], cloudA: [0.026, 0.042, 0.052], cloudB: [0.16, 0.23, 0.25], rim: [0.45, 0.7, 0.66], halo: [0.35, 0.55, 0.5], disc: 0, fire: 0.2, band: [0.36, 0.62, 0.5], below: [0.012, 0.018, 0.02], fig: [0.66, 0.76, 0.78], cover: 0.02, ash: 0.2 });
@@ -61,7 +63,7 @@
     zen: [0.17, 0.185, 0.2], hor: [0.24, 0.255, 0.265], cloudA: [0.13, 0.142, 0.155], cloudB: [0.28, 0.3, 0.31], rim: [0.2, 0.22, 0.24], halo: [0.12, 0.13, 0.14], disc: 0, fire: 0.1, band: [0.03, 0.03, 0.03], below: [0.05, 0.053, 0.056], cover: 0.34, rain: 0.2, rainVol: 0.35, wet: 0.45 });
   // mission 7: a full moon high in a clear sky. Silver on everything it reaches and hard shadows to keep to
   MOODS.moon = like('clear', { sun: [0.46, 0.66, -0.6], light: [0.74, 0.84, 1.0], lightI: 1.75, hemiSky: [0.12, 0.17, 0.27], hemiGnd: [0.05, 0.054, 0.056], hemiI: 0.95, fog: [0.042, 0.058, 0.082], fogD: 0.0075, env: 1.4,
-    zen: [0.012, 0.022, 0.05], hor: [0.055, 0.08, 0.12], fire: 0, cover: -0.3, ash: 0.1, dust: 0.4 });
+    fig: [0.8, 0.9, 1.05], far: 2.6, zen: [0.012, 0.022, 0.05], hor: [0.055, 0.08, 0.12], fire: 0, cover: -0.3, ash: 0.1, dust: 0.4 });
   // mission 8: the snow, a little lighter
   MOODS.blizzard = like('snow', { lightI: 0.95, hemiI: 0.9, exp: 1.05 });
   K.moonDir = new THREE.Vector3(); K.fogColor = new THREE.Color();

@@ -207,7 +207,14 @@
   const ask = (r) => { if (!R.hdr) { const s = r.getDrawingBufferSize(new THREE.Vector2()); targets(Math.max(2, Math.floor(s.x)), Math.max(2, Math.floor(s.y))); }
     r.setRenderTarget(R.hdr); for (const cam of [R.camera, R.wcam]) { const list = []; R.scene.traverse((o) => { if (o.material && o.layers.test(cam.layers)) list.push(o); });
       r.compile({ traverse: (fn) => list.forEach(fn), traverseVisible: () => {} }, cam, R.scene); } };      // (three asks its first argument for nothing else: the lights come from the scene)
-  R.warm = () => all((r) => { ask(r); R.render(MO.time, 0); });
+  /* The shadows' own shaders. three draws all the shadows with one material, and builds a shader for it the first time it meets a new mix of three things:
+     a figure or not, a picture on it or not, and how many lights the drawing before had. With the gun out of sight (behind the scope, in a film, shot down
+     in Warzone) that is one light fewer, so another set was built in the middle of play, the first time you looked down the scope. And it only looks at the
+     mix again where a figure comes next to something else, so which ones loading built hung on the order of things in the scene. So here every object asks
+     again (each), and the world is drawn twice more by itself, very small: once for its lights, once for the shadows. */
+  const each = (fn) => { const P = THREE.Object3D.prototype, was = P.onBeforeShadow; P.onBeforeShadow = (r, o, c, sc, g, m) => { m.needsUpdate = true; }; try { fn(); } finally { P.onBeforeShadow = was; } };
+  const bare = (r) => { r.setRenderTarget(R.bl[R.bl.length - 1]); for (const on of [false, true]) { r.shadowMap.needsUpdate = on; r.render(R.scene, R.camera); } };
+  R.warm = () => all((r) => { ask(r); each(() => { R.render(MO.time, 0); bare(r); }); });
   /* The first half of that by itself, for the loading screen, which goes on moving while they are built. built(): all of them are there (true too
      where the browser cannot say) */
   R.ask = () => all(ask);

@@ -45,3 +45,19 @@ Bath
 Highlanders
 Hull Kingston Rovers
 Barbarians
+
+[add]
+Red Roses
+South Africa cricket team|proteas
+New Zealand cricket team|black caps|blackcaps
+Italy national rugby union team|italy
+Tonga national rugby union team|tonga
+Hull Kingston Rovers|hull kr
+British and Irish Lions|british lions
+Chennai Super Kings|csk
+Yorkshire County Cricket Club|yorkshire
+Lancashire County Cricket Club|lancashire
+Surrey County Cricket Club|surrey
+Essex County Cricket Club|essex
+Somerset County Cricket Club|somerset
+Kent County Cricket Club|kent

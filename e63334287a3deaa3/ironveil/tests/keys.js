@@ -45,6 +45,11 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     s = await left([['Tab'], ['Tab', 0, 1], ['Space', 0, 1], ['ArrowDown', 0, 1], ['KeyR', 1], ['KeyR', 1, 1], ['KeyF', 1], ['KeyD', 1, 1], ['KeyG', 1]]); check(!s.length, keys + ': a held Tab, Space or arrow, and Control with a letter, stay in the game', s.length ? s : undefined);
   }
   await p.evaluate(() => { dispatchEvent(new Event('blur')); MO.input.active = false; }); s = await left([['Tab'], ['KeyR', 1]]); check(s.length === 2, 'in a menu they are the browser\'s again', s); await p.evaluate(() => { MO.input.active = true; dispatchEvent(new Event('blur')); });
+  /* The mouse the same way: the thumb buttons (3 and 4) leave the page, Control and the wheel zoom it, two fingers sideways go back on a Mac */
+  const mouse = (on) => p.evaluate((on) => { MO.input.active = on; const free = [], c = document.querySelector('canvas'), go = (name, e) => { if (c.dispatchEvent(e)) free.push(name); }, o = { bubbles: true, cancelable: true };
+    for (const button of [3, 4]) for (const type of ['mousedown', 'mouseup']) go(type + button, new MouseEvent(type, { ...o, button }));
+    go('wheel ctrl', new WheelEvent('wheel', { ...o, deltaY: 120, ctrlKey: true })); go('wheel sideways', new WheelEvent('wheel', { ...o, deltaX: -200 })); go('pinch', new Event('gesturestart', o)); MO.input.active = true; return free; }, on);
+  s = await mouse(true); check(!s.length, 'the thumb buttons and the wheel stay in the game', s.length ? s : undefined); s = await mouse(false); check(s.length === 7, 'in a menu they are the browser\'s again', s.length === 7 ? undefined : s);
   let asked = 0; p.on('dialog', (d) => { if (d.type() === 'beforeunload') asked++; d.dismiss().catch(() => {}); });
   const close = async () => { asked = 0; await p.close({ runBeforeUnload: true }); await new Promise((r) => setTimeout(r, 1200)); return asked; };
   await p.mouse.click(700, 450); await p.waitForTimeout(700);      // (longer than a double tap of W, which runs)

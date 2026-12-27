@@ -576,7 +576,7 @@ chevrons|dirac notation|angle bracket|pointy brackets|inner product brackets|ang
 Floor|floor function|floor brackets|floor symbol|floor sign|round down brackets
 Ceiling|ceiling function|ceiling brackets|ceiling symbol|ceiling sign|round up brackets
 Norm|norm bars|double vertical bar
-Overdot|dot above|recurring dot|recurring decimal dot|newton's notation|newtons dot|dot over|repeating dot
+Overdot|dot above|recurring dot|recurring decimal dot|newton's notation|newtons dot|dot over|repeating dot|recurring
 Vector arrow|arrow above|overarrow|vector sign|arrow over|vector symbol
 Underline|underbar|underscore
 Double prime|second derivative|arcsecond|arc second|seconds mark|double dash|inches mark

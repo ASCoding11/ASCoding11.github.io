@@ -83,3 +83,12 @@ chicken salad sandwich filling
 firecake
 reuben egg roll
 peanut butter sandwich girl scout cookie
+french toast|fried bread
+
+[add]
+Fried slice|fried bread
+Treacle tart
+sandwich|butty|sarnie
+soldiers|egg and soldiers|dippy egg
+wrap sandwich|wrap|wraps
+egg in a hole|egg in a basket

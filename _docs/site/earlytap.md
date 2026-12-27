@@ -18,5 +18,10 @@ the kept ones are dropped.
 script is a module, or whose buttons only appear once it's ready (Fairwild, Pitchside, Blitzline, Fastbreak) doesn't
 need it.
 
+**Checked on a slow connection (December 2026):** on the phone page, 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo
+Duel, Sandspike, Geometry Run, Glidepuck, Tank Duel, Melon Merge, Hunch and Stackfall an early tap was lost without it, so they
+have it now. On Blitzline, Fastbreak, Pitchside, Daily, Gridpop, Showdown, Poopdle and Scribble Live early taps already work,
+and Nearword and Halfsky show their buttons only once ready, so they don't. Mainstream and Sudoku showed no clear difference.
+
 **Good to know:** the replayed tap is made by the script (`button.click()`), so a browser won't unlock sound or full screen
 for it; the player's next touch does (see [soundback.md](soundback.md)).

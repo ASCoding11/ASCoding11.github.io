@@ -703,3 +703,7 @@ Air check
 Ascent rate
 Ascend slowly
 Fin kick cycle
+mask clearing|clear your mask
+light|torch
+regulator|reg
+dive flag|flag

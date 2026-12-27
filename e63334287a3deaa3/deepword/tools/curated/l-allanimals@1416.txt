@@ -155,3 +155,6 @@ hedgehog tenrec
 streaked tenrec
 tent caterpillar moth
 honduran tent bat
+
+[add]
+Twenty-two spot ladybird|22 spot ladybird

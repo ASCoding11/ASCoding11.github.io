@@ -35,6 +35,9 @@ oh my goodness
 time out
 here we go
 --- 30
+back of the net
+they think it's all over
+It's a game of two halves
 
 [gem]
 hail mary
@@ -378,7 +381,7 @@ Pass for the lead
 Side by side
 Wheel to wheel
 Bumper to bumper
-Taking the lead
+Taking the lead|in the lead
 Into the lead
 Leads the race
 White flag
@@ -388,7 +391,7 @@ Wins by a nose
 Wins by a length
 Wins by a mile
 Wins going away
-Down the home stretch
+Down the home stretch|into the final stretch
 Into the far turn
 Around the clubhouse turn
 Out of the gate
@@ -845,7 +848,7 @@ Fantastic
 Fabulous
 Wonderful
 Excellent
-Clinical
+Clinical|clinical finish
 Ruthless
 Relentless
 Dominant
@@ -1120,7 +1123,7 @@ Knockdown
 Standing eight count
 Down for the count
 Eight nine ten
-He's out
+He's out|that's out|out
 Saved by the bell
 Ding ding
 Bell rings
@@ -1177,3 +1180,20 @@ Undisputed
 Pound for pound
 Float like a butterfly
 Rope a dope
+It is now
+Over the moon
+Sick as a parrot
+Unstoppable
+So close|close
+World class
+Down and out
+Park the bus|parked the bus
+Squeaky bum time
+Agueroooo|Aguero
+Disaster
+Unlucky
+Keeper's ball
+he shoots he scores|he scores|she scores
+and it's a goal|and it's there
+it's a game of two halves|game of two halves
+knockout|it's a knockout

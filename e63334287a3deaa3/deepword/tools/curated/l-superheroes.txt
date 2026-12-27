@@ -482,6 +482,7 @@ Burka Avenger|Jiya
 Taskmaster
 Kim Possible
 ms marvel|kamala khan
+Hit-Girl
 
 [show]
 # The data files these heroes under their everyday names.

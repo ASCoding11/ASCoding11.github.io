@@ -56,7 +56,7 @@ Sina
 Kakamora
 Captain Haddock
 Captain Birdseye
-Captain Pugwash
+Captain Pugwash|Pugwash
 Sea Captain|captain mccallister
 Bulstrode
 Salty
@@ -508,3 +508,11 @@ Horatio Hornblower|hornblower
 Odysseus
 Jackson Hyde
 Sea-Monkeys|sea monkeys
+Jaws
+Frogger
+Troy Tempest
+Rosie and Jim
+Tarka the Otter|Tarka
+Emma Gilbert|Emma
+H2O's Rikki|Rikki
+Ratty|Rat

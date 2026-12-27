@@ -1,5 +1,5 @@
 // Hunch: a five-letter word in six guesses. (Fourcast runs on the same engine and takes its Unlimited and midnight rules from here)
-import { TODAY, EVE, fourInARow, untouched } from './_daily.mjs';
+import { TODAY, EVE, fourInARow, untouched, night, BEGUN, FRESH, TAB, LONG, MISSED, WEST } from './_daily.mjs';
 const wrong = ['crane', 'moist', 'bulky', 'fudge', 'vapid', 'whelp', 'jumbo'];
 const type = async (t, w) => { for (const c of [...w, 'Enter']) { if (t.touch) await t.press(c === 'Enter' ? '#kb [data-k=enter]' : `#kb [data-k=${c}]`); else await t.key(c); } await t.run(2500); };
 const others = t => t.eval(w => w.filter(x => x !== __wg.G.ans[0] && __wg.VALID.has(x)), wrong);
@@ -12,6 +12,10 @@ export const FREE = 'an Unlimited loss leaves the half-done puzzle of the day an
 // half a minute before midnight, by a player who won yesterday, four in a row
 const late = slug => ({ ...fourInARow(slug), date: '2026-12-20T23:59:30-05:00' }), record = (t, slug) => t.eval(k => { const o = JSON.parse(localStorage[k]); return [Object.keys(o.days).filter(d => o.days[d].win).sort(), o.played, o.wins, o.streak, o.last]; }, 'daily:' + slug), SAYS = 'the days won, played, wins, the streak and the last day';
 export const engine = (slug, rows, others) => ({
+  ...night(slug, {
+    field: 'd', at: () => [__wg.G.day, !!__wg.G.done], did: () => __wg.G.guesses,
+    part: async t => type(t, (await others(t))[0]), win: async t => { for (const w of await answers(t)) await type(t, w); },
+  }),
   [FREE]: { spec: fourInARow(slug), test: async t => {
     const [w] = await others(t); await type(t, w); const day = await answers(t);
     await untouched(t, slug, async () => { await t.press('#mFree'); t.same(await guesses(t), [], 'the guesses on an Unlimited puzzle'); for (const x of (await others(t)).slice(0, rows)) await type(t, x); t.same(await over(t), [true, false], 'over and won after only wrong words'); });
@@ -20,7 +24,7 @@ export const engine = (slug, rows, others) => ({
   } },
   [STROKE]: { spec: late(slug), test: async t => {
     const a = await answers(t), last = a.pop(); for (const w of a) await type(t, w); for (const c of last) await t.key(c); await t.needs(() => Date.now() % 60000 > 59500, 40000, 'midnight never came near'); await t.key('Enter'); await t.run(6000);
-    t.same(await record(t, slug), [[EVE, TODAY], 7, 6, 5, TODAY], SAYS); if (await t.seen('.modal:not([hidden]) .x')) await close(t); await t.needs(() => __wg.G.day === '20261221' && !__wg.G.done && !__wg.G.guesses.length, 5000, 'the next puzzle did not come');
+    t.same(await record(t, slug), [[EVE, TODAY], 7, 6, 5, TODAY], SAYS); if (await t.seen('.modal:not([hidden]) .x')) await close(t); await t.needs(() => __wg.G.day === '20261221' && !__wg.G.done && !__wg.G.guesses.length, 65000, 'the next puzzle did not come');
     for (const w of await answers(t)) await type(t, w); t.same(await record(t, slug), [[EVE, TODAY, '20261221'], 8, 7, 6, '20261221'], SAYS + ', after the next puzzle');
   } },
   [KEEPS]: { spec: late(slug), test: async t => {
@@ -31,13 +35,19 @@ export const engine = (slug, rows, others) => ({
     const [w] = await others(t), a = await answers(t); await type(t, w); await t.press('#mDaily'); await t.press('#mFree'); t.same([await answers(t), await guesses(t)], [a, [w]], 'a half-done Unlimited puzzle on coming back');
   },
 });
-export const engineKnown = [
-  { test: KEEPS, has: 'the guesses left after midnight', bug: 'at midnight a half-done puzzle of the day is swapped for the next one, and its guesses are gone' },
-];
 export const engineBreaks = [
+  { name: 'a half-done puzzle is swapped at midnight', find: ':!G.guesses.length&&!G.cur)', put: ':true)', test: BEGUN },
+  { name: 'the ending goes at once after midnight', find: 'Date.now()-endedAt>60000&&!anyModal()', put: 'true', test: BEGUN },
+  { name: 'yesterday\'s puzzle stays when it was not begun', find: 'G.day&&G.day!==todayKey()&&!G.busy', put: 'false', test: FRESH },
+  { name: 'an ended streak still shows', find: '(o.last===t||o.last===keyAdd(t,-1))&&r&&r.win?o.streak:0', put: 'o.streak', test: MISSED },
+  { name: 'a win in an old tab takes the newer day off the streak', find: 'late=o.last>d&&o.last<=keyAdd(todayKey(),1);', put: 'late=false;', test: TAB },
+  { name: 'a streak that ended is not written down', find: 'o.was={n:o.streak,last:o.last};', put: '', test: MISSED },
+  { name: 'only the days that are kept count', find: 'if(d===was.last)all', put: 'if(false)all', test: LONG },
+  { name: 'an old tab saves over the new day\'s puzzle', find: 'if(p&&p.d>G.day&&p.d<=todayKey())return;', put: '', test: TAB },
+  { name: 'today\'s puzzle is not kept after one from a day still to come', find: 'if(p&&p.d>G.day&&p.d<=todayKey())return;', put: 'if(p&&p.d>G.day)return;', test: WEST },
   { name: 'Unlimited brings the finished puzzle back', find: 'if(p&&!over&&', put: 'if(p&&', test: AGAIN },
   { name: 'Unlimited throws a half-done puzzle away', find: 'if(p&&!over&&', put: 'if(false&&', test: AGAIN },
-  { name: 'an Unlimited puzzle is saved over the day', find: "if(G.mode==='daily')ls.set(SLUG+':day'", put: "if(true)ls.set(SLUG+':day'", test: FREE },
+  { name: 'an Unlimited puzzle is saved over the day', find: "if(G.mode==='daily'){const p=ls.get(SLUG+':day',null);", put: "if(true){const p=ls.get(SLUG+':day',null);", test: FREE },
   { name: 'an Unlimited loss counts for the day', find: "if(G.mode==='daily')recordDaily();", put: 'recordDaily();', test: FREE },
   { name: 'the same Unlimited puzzle comes back', find: 'const w=ANSWERS[Math.floor(Math.random()*ANSWERS.length)]', put: 'const w=ANSWERS[a.length]', test: FREE },
   { name: 'a puzzle counts for the day it is finished on', find: 'const o=loadRec(),d=G.day;', put: 'const o=loadRec(),d=todayKey();', test: STROKE },
@@ -94,10 +104,9 @@ export default {
     ...engine('hunch', 6, others),
     [SWITCH]: async t => { await type(t, (await answers(t))[0]); await close(t); await t.press('#setBtn'); for (const want of ['true', 'false']) { await t.press('#hardSw'); t.same(await hardOn(t), want, 'the hard mode switch after pressing it with the word over'); } },
   },
-  known: engineKnown,
   breaks: [
     { name: 'repeats are marked twice', find: "res[i]='near';left[guess[i]]--", put: "res[i]='near'", test: 'letters are marked right, repeats included' },
-    { name: 'wins are not counted', find: 'if(G.win){o.wins++;', put: 'if(G.win){', test: 'winning today counts once, with its streak' },
+    { name: 'wins are not counted', find: 'if(G.win)o.wins++;', put: '', test: 'winning today counts once, with its streak' },
     { name: 'a loss keeps the streak', find: 'else o.streak=0;', put: '', test: 'six wrong words lose, and end the streak' },
     { name: 'any word goes', find: 'VALID.has(', put: 'VALID.size&&!!(', test: 'a word that is not in the list costs nothing' },
     { name: 'hard mode checks nothing', find: 'if(BOARDS===1&&G.hard){', put: 'if(false){', test: HARD },

@@ -35,6 +35,8 @@ Sergio Agüero
 Lautaro Martínez
 Gabriel Jesus
 --- 30
+Diego Maradona
+Bukayo Saka
 
 [gem]
 Gerd Müller
@@ -43,3 +45,12 @@ Miroslav Klose
 George Weah
 Marco van Basten
 Alan Shearer
+
+[add]
+Diego Maradona|maradona
+Bukayo Saka|saka
+Raheem Sterling|sterling
+Alessia Russo|russo
+Robin van Persie|van persie
+Cristiano Ronaldo|cristiano
+Lautaro Martínez|lautaro

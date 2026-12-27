@@ -2,12 +2,9 @@
 
 `e63334287a3deaa3/drift/` · [All notes](../../README.md)
 
-Slide Squad (Back Room; **preview, admin page only**: `window.DRIFT_PREVIEW` at the top of its `index.html` sends
-anyone without the `drift:preview` flag, which the admin page's "Slide Squad (preview)" button sets, back to the
-Back Room before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone
-row, typed address, Games page, leaderboard, Parties or Online entry, or What's new entry, and invite links open
-nothing: to play together, everyone opens it from the admin page and types the same room code. `new-games-launch.md`
-has the steps to open it), an original 3D drift racing game: race five rivals on six circuits, slide to fill a boost, or slide for points alone;
+Slide Squad (Back Room, in Cars; open to everyone since 27 December 2026, an admin-only preview before that: the switch
+is still `window.DRIFT_PREVIEW` at the top of its `index.html`, now `false`; its own addresses are ascoding11.com/slide-squad
+and /drift), an original 3D drift racing game: race five rivals on six circuits, slide to fill a boost, or slide for points alone;
 build a garage (three.js r187 from `/lib/three/r187/` with `../autores.js`, `../modelkit.js`, `../carkit.js` and
 `../scenery.js`; Web Audio; Firebase only for stats.js and online rooms under the prefix `df`). The ten cars, six
 places, names, art and sounds are ours: no real car makers, badges or models, and nothing from other drifting games.
@@ -43,6 +40,11 @@ Credits are only ever earned by driving; nothing is for real money.
   race. Rivals drive the same cars and tyres through `DR.step`. Rookie, Pro and Ace differ in how well they drive
   (`BRAIN`, and `EVEN` for a circuit that suits people more or less than it suits them) and in how many of your
   garage parts they get too: none, half or all of them. **Nobody is ever sped up for being behind.**
+  `EVEN` touches only the rivals, not the test driver in your seat. December 2026: it eases Pro on the pass, the city and
+  the lake so a practised player in the first car with no parts wins about half of the Pro races on all six circuits (it was
+  none on the lake), and eases Ace so that car can win there at all (race-lab's best driver won 0 of 72 in it). Ace is still the hardest everywhere.
+  Rustwater Dock's Ace is not eased: race-check's R5 wants 75 km/h laps from it and it has nothing to spare. On the lake, easing
+  Rookie under 0.87 leaves some of them never using boost (R16). Measure with `tests/race-lab.js`, 24 races or more: 12 is noise.
   The quicker rivals tend to start further up, but not in order, so they have cars to pass, and they use boost to get by as
   well as on the way out of a bend. Lined up fastest first they strung out from the first corner. A rival stopped nose to
   tail behind a parked car backs straight off to about 13 m and then swings round it (`A.wall`): with 10 m it can't turn
@@ -67,11 +69,14 @@ Credits are only ever earned by driving; nothing is for real money.
   (`data-board-in="#netRank"`), so they can never cover the steering. Whoever has been there longest is the host and
   carries `rd` (round id, place, start time); if they leave, the next one keeps the same round. Other cars are
   projected forward along their curve (`Net.move`), and cars only nudge each other.
+- **Sheets on a short window:** the last buttons of Settings and How to drift sit in `.acts`, which sticks to the bottom
+  of the sheet, so Done is always in view (its offsets are the padding of `.box`). While a sheet is open a message shows
+  at the top, off those buttons.
 - **Saved** in this browser: `drift:save` (credits, cars, parts, tuning, looks, bests, daily, settings,
   and `race`: last strength picked, and best time, lap and finish for each circuit, repaired by `DR.raceClean`; a save without it is fine),
-  `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` is on, Settings has
+  `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` was on, Settings had
   **Unlock everything** (`drift:unlock`): it plays on a copy of the save, `drift:test`, with every car, part and
-  look open, sends nothing to stats or Elo, and never writes the real save; once the game opens, the switch and the
+  look open, sends nothing to stats or Elo, and never writes the real save; with the preview off, the switch and the
   copy are ignored. Stats: `run-<place>`, `chain`, `golds`, `cars`, `daily`, `runs`, `botwins`, `wins`.
 - **Tests.** `node e63334287a3deaa3/drift/tests/core-check.js` (add `quick`, or a place id) drives every car on
   every place with on/off keys and times the basic moves, then checks three race rules (who is home, what an unfinished race

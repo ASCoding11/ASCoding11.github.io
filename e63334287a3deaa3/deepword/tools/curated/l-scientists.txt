@@ -161,6 +161,7 @@ James Lind
 Elizabeth Blackwell
 Ellen Ochoa
 Copernicus|nicolaus copernicus|nicholas copernicus
+Maggie Aderin-Pocock|Maggie Aderin
 
 [drop]
 # Not scientists: business people, leaders, writers, explorers and others the data let in.

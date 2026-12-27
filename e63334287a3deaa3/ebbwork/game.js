@@ -38,6 +38,10 @@ var save={v:1,coins:0,gear:{rake:1,bucket:1,wrench:1},load:['rake','bucket','wre
 (function(){try{var o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(o&&o.v===1){for(var k in o)if(k==='set'||k==='gear'||k==='jobs'||k==='seen'){for(var j in o[k])save[k][j]=o[k][j]}else save[k]=o[k]}}catch(e){}
   // a save from before the rebuilt start (no `seen` in it) already knows the depot: keep its gear bench open
   try{var raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(raw&&!raw.seen&&raw.jobs&&raw.jobs.yard&&raw.jobs.yard.stars)save.seen.shop=save.seen.shopSaid=1}catch(e){}
+  // A part that can't be read goes back to how a new player has it, and the rest stays: a bad look speed used to stop the drawing
+  var ok=function(n){return typeof n==='number'&&isFinite(n)&&n>=0};
+  if(!ok(save.coins))save.coins=0;if(!ok(save.set.sens))save.set.sens=1;if(!ok(save.set.vol))save.set.vol=0.8;if(typeof save.set.q!=='string')save.set.q='auto';
+  for(var id in save.jobs){var r=save.jobs[id];if(!r||typeof r!=='object'||Array.isArray(r))delete save.jobs[id];else{if(!ok(r.stars))r.stars=0;if(!ok(r.best))r.best=0;if(!ok(r.n))r.n=0}}
   if(!Array.isArray(save.load))save.load=['rake','bucket','wrench'];save.load=save.load.filter(function(t){return GEARBY[t]&&GEARBY[t].slot&&save.gear[t]})})();
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
 function slots(){return save.gear.rack?7:5}

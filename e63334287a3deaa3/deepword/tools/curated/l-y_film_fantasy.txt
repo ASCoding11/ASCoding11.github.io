@@ -35,6 +35,7 @@ Mary Poppins
 Encanto
 Pete's Dragon
 --- 30
+Pirates of the Caribbean
 
 [gem]
 The Dark Crystal
@@ -126,3 +127,14 @@ midnight special
 late august at the hotel ozone
 airship destroyer
 green hornet
+
+[add]
+Pan's Labyrinth
+Tangled
+Moana
+Brave
+Conan the Barbarian|Conan
+Excalibur
+Pirates of the Caribbean
+The Green Knight
+Sinbad the Sailor|Sinbad

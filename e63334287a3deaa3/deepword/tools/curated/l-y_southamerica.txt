@@ -576,3 +576,7 @@ Aji charapita
 Huacatay
 Culantro
 Chimichurri casero
+Tomatoes|tomato
+corn|maize
+pabellon criollo|pabellon
+chocolate|cocoa

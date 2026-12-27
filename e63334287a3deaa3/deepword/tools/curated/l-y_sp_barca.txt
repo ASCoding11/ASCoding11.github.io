@@ -85,3 +85,4 @@ mohamed zidan
 [add]
 Keira Walsh
 Marc-André ter Stegen|Marc ter Stegen
+Dani Alves|daniel alves

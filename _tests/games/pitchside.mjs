@@ -25,6 +25,12 @@ export default {
   saves: ['pitchside:save'], saved: () => __ps.SAVE.rec,
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('pitchside:save', JSON.stringify(v)), v), is = () => t.eval(() => { const S = __ps.SAVE; return [S.mine, S.opp, S.diff, S.len, S.ment, S.rec.amateur, S.rec.pro, S.rec.world]; });
+      await set({ v: 1, mine: 'x', opp: 99, diff: 7, len: 'x', ment: 'x', rec: { amateur: [4, 1, 2], pro: null, world: 'x' } }); await t.load(true); t.same(await is(), [0, 1, 'pro', 240, 0, [4, 1, 2], [0, 0, 0], [0, 0, 0]], 'the bad parts'); await start(t);
+      await set({ v: 1, mine: 3, opp: 2, diff: 'amateur', len: 120, ment: -1, rec: { amateur: [12, 1, 0], pro: [30, 14, 6], world: [5, 9, 1] } }); await t.load(true); t.same(await is(), [3, 2, 'amateur', 120, -1, [12, 1, 0], [30, 14, 6], [5, 9, 1]], 'a good save'); await start(t);
+      await set({ v: 1, rec: [] }); await t.load(true); t.same(await t.eval(() => JSON.parse(JSON.stringify(__ps.SAVE.rec)).amateur), [0, 0, 0], 'a record that would be lost when it is saved');
+    },
     'between the posts is a goal, beside them is not': async t => {
       await start(t); await roll(t, 0, 48, 3, 25, 0); t.same([await score(t), await next(t)], [[1, 0], ['kickoff', 1]], 'the score and the restart after a ball inside the post'); await roll(t, 0, 48, 4.3, 25, 0); t.same([await score(t), await next(t)], [[1, 0], ['goalkick', 1]], 'the score and the restart after a ball past the post');
       await roll(t, 1, -48, 0, -25, 0); t.same([await score(t), await next(t)], [[1, 1], ['kickoff', 0]], 'the score and the restart after a ball in our goal');
@@ -73,6 +79,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad record in the save is kept', find: 'if (!won(SAVE.rec[d]))', put: 'if (false)', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a list for a record in the save is kept', find: ' || Array.isArray(SAVE.rec)', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good record is wiped with the bad', find: 'if (!won(SAVE.rec[d]))', put: 'if (true)', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a match is Spanish, and EN brings the English back' },
     { name: 'the goal is as wide as the box', find: 'GW2 = 3.66,', put: 'GW2 = 20,', test: 'between the posts is a goal, beside them is not' },
     { name: 'the side that put it out throws it in', find: "return stopPlay('throw', 1 - b.last,", put: "return stopPlay('throw', b.last,", test: 'over the side is a throw, off a defender behind the goal a corner' },

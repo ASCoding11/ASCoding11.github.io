@@ -315,7 +315,7 @@ Handline
 Cast net
 Seine net
 Gill net
-Trawl net
+Trawl net|trawl
 Drift net
 Dip net
 Throw net
@@ -326,7 +326,7 @@ Trotline
 Jug line
 Limb line
 Yo-yo reel
-Fish trap
+Fish trap|trap
 Weir
 Fish ladder
 Hatchery
@@ -398,7 +398,7 @@ Fish farm
 Aquaculture
 Overfishing
 Bycatch
-Fishing quota
+Fishing quota|quota
 Fleet
 Fishing boat
 Fishing vessel
@@ -735,3 +735,15 @@ Something fishy
 Bigger fish to fry
 Cast a wide net
 Teach a man to fish
+Keepnet|keep net
+Harpoon
+Peg
+Feeder
+Boilie|boilies
+Coarse fishing
+Bivvy|bivvie
+Swim
+spearfishing|spear
+reel|reeling in|reeling
+catch|haul
+deep sea fishing|sea fishing

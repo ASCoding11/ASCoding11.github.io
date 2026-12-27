@@ -151,3 +151,5 @@ vegetables|veg|veggies
 jewelry|jewellery
 apple cider|cider
 olive oil|oil
+Wine
+Beer|craft beer

@@ -40,3 +40,8 @@ Hogfish
 Peacock flounder
 Reindeer
 Scorpionfish
+
+[add]
+Mountain hare
+Flounder|flatfish
+Arctic hare|hare

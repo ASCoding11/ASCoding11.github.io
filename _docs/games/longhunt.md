@@ -53,7 +53,8 @@ starts in one go.
 
 **Saved in this browser** (and with a Google account through account-nudge.js): `longhunt:v1` = `{ v: 1, cash,
 stars: { a1: [1, 0, 1] }, kit: { barrel: 0-3, … }, took: { species: n }, far: { species: metres }, open: { place:
-best }, told: { tip: 1 }, set: { … } }`.
+best }, told: { tip: 1 }, set: { … } }`. `mend` in `game.js` puts a part of a damaged save back to a new player's and keeps
+the rest; it knows only numbers, stars and `set.gfx`, so any other kind of field needs a line there.
 
 **Stats** (stats.js): `add('taken')`, `max('far')` for a heart, head or bird shot, `max('open')`, `max('stars')`,
 `add('hunts')`. **Controls:** mouse look with pointer lock, right click or F scope, left click or Space fire, Shift

@@ -66,4 +66,10 @@ assert.equal(R.verify({ seed: 1 }, 'zz!!'), -1);
 // The first 10 rows are as gentle as ever, and nobody who doesn't ask for the newer rules gets them.
 for (let r = 0; r <= 10; r++) assert.equal(R.diff(r, 2), R.diff(r, 1)); for (let r = 11; r < 900; r++) assert.ok(R.diff(r, 2) > R.diff(r, 1) && R.diff(r, 2) > R.diff(r - 1, 2) && R.diff(r, 2) < 1);
 assert.equal(new R.Course(1, {}).rules, 1);
+// A bot pushed sideways part-way through a crossing thinks again: it doesn't carry on with the hops it planned from its old spot.
+{ let n = 0, out = 0; for (let g = 0; n < 400; g++) { const seed = g * 7919 + 13, q = R.rng(seed), Rn = R.newRun({ seed, world: seed % 5, mode: 'stand', n: 1, rules: V, shoves: true }), p = Rn.ps[0], b = R.newBot(seed, 0.45); b.next = 3;
+    const at = 8 + q() * 12; let pushed = 0, own = 0; while (Rn.i < 120 * 30 && p.alive && !(pushed && Rn.t > pushed + 1.6)) { Rn.busy = 0; const m = p.q.length; if (Rn.t >= 3) R.stepBot(Rn, p, b); if (pushed && p.q.length > m) own++;
+      if (!pushed && Rn.t > at && !p.hop && !p.q.length && b.mv.length && p.r >= 2 && R.shove(Rn.C, p, q() < 0.5 ? 1 : 3, Rn.t)) pushed = Rn.t; R.stepRun(Rn); }
+    if (pushed) { n++; if (!p.alive && own) out++; } }
+  console.log(`${out} of ${n} pushed bots hopped into trouble straight after`); assert.ok(out < n * 0.1); }
 console.log('all good');

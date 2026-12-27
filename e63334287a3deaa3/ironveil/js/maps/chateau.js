@@ -63,7 +63,7 @@
     const solid = (u0, u1, ya, yb) => { if (u1 - u0 < 0.01 || yb - ya < 0.01) return; const mu = (u0 + u1) / 2, my = (ya + yb) / 2;
       put(mat, u0, u1, ya, yb, 0, th, o.col, 0.02);
       if (ax === 'x') b.col(mu, my, c, u1 - u0, yb - ya, th, 'stone'); else b.col(c, my, mu, th, yb - ya, u1 - u0, 'stone');
-      for (const sk of o.skin || []) { put('plaster', u0, u1, ya, yb, sk[0] * (f + 0.011), 0.02, sk[1], 0);
+      for (const sk of o.skin || []) { put('plaster_in', u0, u1, ya, yb, sk[0] * (f + 0.011), 0.02, sk[1], 0);
         if (o.dado && ya < y0 + 0.01) { put('walnut', u0, u1, ya, Math.min(yb, y0 + 1.0), sk[0] * (f + 0.03), 0.04, 0.42, 0.008); put('walnut', u0, u1, Math.min(yb, y0 + 1.0) - 0.05, Math.min(yb, y0 + 1.0) + 0.02, sk[0] * (f + 0.05), 0.05, 0.6, 0.01); } } };
     let at = a0;
     for (const g of holes.slice().sort((p, q) => p[0] - q[0])) {
@@ -150,7 +150,7 @@
     b.box('steel_dark', 2.2, 0.85, 0.75, 0, 0.425, 0.375, { ch: 0.03 }); b.box('steel', 2.26, 0.04, 0.8, 0, 0.87, 0.38, { ch: 0.01, col: 0.6 });
     for (let i = 0; i < 3; i++) { b.box('steel_dark', 0.52, 0.42, 0.02, -0.7 + i * 0.7, 0.42, 0.76, { ch: 0, col: 0.55 }); b.box('brass', 0.12, 0.03, 0.03, -0.7 + i * 0.7, 0.56, 0.78, { ch: 0 }); }
     b.box('brass', 2.1, 0.025, 0.025, 0, 0.76, 0.82, { ch: 0 }); b.box('glow_warm', 0.3, 0.06, 0.01, 0.7, 0.24, 0.766, { ch: 0, col: 0.35 });
-    b.box('plaster', 2.7, 0.9, 0.95, 0, 2.7, 0.47, { ch: 0.04, col: 0.75 }); b.box('planks_dark', 2.8, 0.08, 1.0, 0, 2.21, 0.5, { ch: 0.01 });
+    b.box('plaster_in', 2.7, 0.9, 0.95, 0, 2.7, 0.47, { ch: 0.04, col: 0.75 }); b.box('planks_dark', 2.8, 0.08, 1.0, 0, 2.21, 0.5, { ch: 0.01 });
     b.cyl('steel', 0.15, 0.13, 0.2, -0.5, 0.99, 0.35, { seg: 10, col: 0.7 }); b.cyl('brass', 0.13, 0.11, 0.16, 0.25, 0.97, 0.42, { seg: 10, col: [1.15, 0.55, 0.38] });
     for (let i = 0; i < 4; i++) b.cyl('brass', 0.1, 0.09, 0.14, -0.9 + i * 0.6, 2.0, 1.02, { seg: 8, col: [1.1, 0.55, 0.38] });      // pans hung from the hood's shelf
     const p = new THREE.Vector3(0.7, 0.5, 1.2).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.45, 0.15], i: 1.0, d: 5 });
@@ -266,7 +266,6 @@
     views: [[9, 1.9, 8, -1, 4.2, -14], [-28, 1.8, -52, -6, 3.5, -30], [30.5, 1.8, -15.5, 44, 2.6, -27]],
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
-    via: [[-34, -64], [-17, -31.5], [-17, -27.5], [0, -12.5], [0, -21], [21.5, -20], [28, -20], [49, -20], [58, -20], [0, 62]],
     mapNotes: [[-6, -22, 'House'], [16, -21, 'Study'], [37, -5, 'Signals office'], [38, -17.2, 'Stable yard'], [-34, -66, 'Breach'], [58.5, -24.5, 'Back gate'], [0, 4, 'Forecourt'], [37, 37, 'Huts'], [-40, 6, 'Garden'], [-14, -48, 'Lawn']],
     build: (b, L, rnd) => {
       const HX = [-19.4, -12.65, -12.35, -5.65, -5.35, 5.35, 5.65, 12.35, 12.65, 19.4];      // the rooms' inner faces, west to east
@@ -287,7 +286,7 @@
       wall(b, 'z', E, -26.5, -14, [DOOR(-20), [-16.6, 1.4, SILL, TOP]], { top: H1, out: 1, skin: [[-1, C.study]], dado: 1, drape: [0.35, 0.55, 0.35] });
       // --- the inner walls: the kitchen's east wall (two doors), the corridor's south wall (a door into each room but the
       //     hall, which is open to it), and the walls between the rooms, each with its door on the enfilade
-      const pw = (ax, c, a0, a1, holes, ca, cb, dado) => wall(b, ax, c, a0, a1, holes, { th: 0.3, top: H1, mat: 'plaster', skin: [[-1, ca], [1, cb]], dado: dado });
+      const pw = (ax, c, a0, a1, holes, ca, cb, dado) => wall(b, ax, c, a0, a1, holes, { th: 0.3, top: H1, mat: 'plaster_in', skin: [[-1, ca], [1, cb]], dado: dado });
       pw('z', -12.5, -29.4, -14.6, [DOOR(-28), DOOR(EZ)], C.kit, C.mess);
       pw('x', CZ, -12.35, -5.35, [DOOR(-9)], C.cor, C.mess, 1); pw('x', CZ, 5.35, 12.5, [DOOR(9)], C.cor, C.ops, 1); pw('x', CZ, 12.5, 19.4, [DOOR(16)], C.cor, C.study, 1);
       pw('z', -5.5, -26.35, -14.6, [DOOR(EZ)], C.mess, C.hall, 1); pw('z', 5.5, -26.35, -14.6, [DOOR(EZ)], C.hall, C.ops);
@@ -303,9 +302,12 @@
       rug(b, -9, -20.5, 4.2, 6.4, [0.9, 0.5, 0.42]); rug(b, 16, -20.5, 4.6, 5.2, [0.6, 0.65, 0.85]);
       // the upper floor (and so the ground floor's ceiling), with the stairwell left open over the stair
       const SW = { x0: -5.35, x1: -3.15, z0: -25.6, z1: -18.6 };
-      const slab = (x0, x1, z0, z1) => { b.box('plaster', x1 - x0, U0 - H1, z1 - z0, (x0 + x1) / 2, (H1 + U0) / 2, (z0 + z1) / 2, { ch: 0, col: 0.92 }); b.col((x0 + x1) / 2, (H1 + U0) / 2, (z0 + z1) / 2, x1 - x0, U0 - H1, z1 - z0, 'stone'); };
+      const slab = (x0, x1, z0, z1) => { b.box('plaster', x1 - x0, U0 - H1, z1 - z0, (x0 + x1) / 2, (H1 + U0) / 2, (z0 + z1) / 2, { ch: 0, col: 0.92 });
+        const cx0 = Math.max(x0, W + T / 2), cx1 = Math.min(x1, E - T / 2), cz0 = Math.max(z0, N + T / 2), cz1 = Math.min(z1, S - T / 2);
+        b.box('plaster_in', cx1 - cx0, 0.02, cz1 - cz0, (cx0 + cx1) / 2, H1 - 0.01, (cz0 + cz1) / 2, { ch: 0, col: 1 });      // the ceiling of the rooms below
+        b.col((x0 + x1) / 2, (H1 + U0) / 2, (z0 + z1) / 2, x1 - x0, U0 - H1, z1 - z0, 'stone'); };
       slab(-20, SW.x0, -30, -14); slab(SW.x1, 20, -30, -14); slab(SW.x0, SW.x1, -30, SW.z0); slab(SW.x0, SW.x1, SW.z1, -14);
-      for (let i = 0; i < 9; i++) b.box('plaster', 39, 0.12, 0.12, 0, H1 - 0.06, -29.4 + i * 1.85, { ch: 0, col: 0.85 });      // ceiling ribs (mouldings)
+      for (let i = 0; i < 9; i++) b.box('plaster_in', 39, 0.12, 0.12, 0, H1 - 0.06, -29.4 + i * 1.85, { ch: 0, col: 0.85 });      // ceiling ribs (mouldings)
       // --- the upper storey: a shell. Every window is a hole; most have glass (some lit), the ones men are posted at are open
       const OPEN = { 's-10.8': 1, 's10.8': 1, 's0': 1, 'e-26': 1 }, LIT = { 's-18': 1, 's7.2': 1, 'n-7.2': 1, 'n14.4': 1, 'n-18': 1, 'w-22': 1 };
       const up = (side) => (u) => OPEN[side + u] ? null : (LIT[side + u] ? 'window_lit' : 'glass');
@@ -561,7 +563,7 @@
     exitWhen: (M) => phase(M.state_()) >= 4,
     marks: (M) => [
       { x: -17, z: -30.4, y: 2.6, label: MO.T('Kitchen door'), get hide() { return phase(M.state_()) !== 0; } }
-    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
+    ].concat(SUP.map((s) => ({ x: s.x, z: s.z, y: 1.1, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { const i = phase(M.state_()); return i < s.ph[0] || i > s.ph[1]; } }))),
     shade: (x, z) => z < -64.4,      // the woods outside the wall: nobody on the lawn makes you out there (enemy.js). Until 24 December 2026 the first patrol saw you through the breach two to four seconds after you got control, before Dunning had said to keep low
     // until the safe goes up the men of the house and its front keep their posts: a call or a shot puts them on their guard and no
     // more (enemy.js), save for one a room away once you are in the house. A man who sees you himself still fights. Until 25

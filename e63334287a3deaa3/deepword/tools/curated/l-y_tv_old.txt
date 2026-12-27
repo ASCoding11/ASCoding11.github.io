@@ -33,6 +33,10 @@ The Andy Griffith Show
 The Muppet Show
 Looney Tunes
 Family Matters
+Only Fools and Horses
+--- 30
+Dad's Army
+Postman Pat
 
 [gem]
 Mister Ed
@@ -41,3 +45,33 @@ The Partridge Family
 ALF
 Punky Brewster
 The Twilight Zone
+
+[add]
+Crossroads
+The Good Life
+Last of the Summer Wine
+The Wombles
+Bagpuss
+Clangers|The Clangers
+Trumpton
+Camberwick Green
+Play School
+Jackanory
+Tiswas
+Swap Shop|Multi-Coloured Swap Shop
+Rising Damp
+Bullseye
+Blankety Blank
+Play Your Cards Right
+The Generation Game|Generation Game
+Mr and Mrs
+Crackerjack
+Rainbow
+Danger Mouse
+Postman Pat
+Fireman Sam
+Top of the Pops
+Morecambe and Wise|The Morecambe and Wise Show
+The Two Ronnies
+The Benny Hill Show|Benny Hill
+He-Man and the Masters of the Universe|He-Man

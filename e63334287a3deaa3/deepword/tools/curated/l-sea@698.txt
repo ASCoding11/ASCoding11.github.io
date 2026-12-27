@@ -469,6 +469,7 @@ Southern sea otter
 Sailor's choice
 Spotted rose snapper
 Strawberry grouper
+Coffinfish
 
 [drop]
 # A filter word only inside another word, or (dolphin, sea squirt, oceanic whitetip) only inside a stray spelling.

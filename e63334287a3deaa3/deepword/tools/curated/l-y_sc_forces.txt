@@ -640,3 +640,8 @@ Newton's apple
 Trundle wheel
 Electronic balance
 Triple beam balance
+magnetism|magnetic
+unbalanced force|unbalanced
+centripetal force|centripetal
+centrifugal force|centrifugal
+equal and opposite reaction|equal and opposite

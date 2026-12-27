@@ -50,3 +50,17 @@ Bookmobile
 Book drop
 Rolling ladder
 Story time
+
+[add]
+Children's books|childrens books|kids books
+Reference section
+Bookworm|book worm
+Radiator|radiators
+Reading nook|reading corner
+Book drop|return box
+Card catalog|index cards
+Book cart|trolley
+Study carrels|study booth
+Couch|sofa
+Late fees|fines
+Sheet music book|sheet music

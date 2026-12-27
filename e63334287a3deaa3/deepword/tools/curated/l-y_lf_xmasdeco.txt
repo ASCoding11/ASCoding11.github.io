@@ -180,7 +180,7 @@ Birch branches
 Birch logs
 Yule log
 Yule log centerpiece
-Centerpiece
+Centerpiece|Centrepiece|table centrepiece
 Table runner
 Placemats
 Napkin rings
@@ -853,3 +853,8 @@ Hat ornament
 Sweater ornament
 Ugly sweater ornament
 Santa hat
+Fairy
+Chocolate decorations|chocolates
+Crackers|christmas crackers
+Balloons|balloon
+Santa|light up santa

@@ -1,4 +1,5 @@
 // Sudoku (its folder and saves are still called ninefold)
+import { night, BEGUN, FRESH, TAB, LONG, MISSED, WEST } from './_daily.mjs';
 const fill = async (t, i, d) => { await t.press(`#board [data-i="${i}"]`); if (t.touch) await t.press(`#pad button:nth-child(${d})`); else await t.key(String(d)); };
 const empty = (t, n = 1) => t.eval(n => __nf.st.v.flatMap((v, i) => (v ? [] : [[i, __nf.st.sol[i]]])).slice(0, n), n);
 const right = async (t, n) => { for (const [i, d] of await empty(t, n)) await fill(t, i, d); };
@@ -20,6 +21,7 @@ export default {
   saved: () => [__nf.st.lv, __nf.st.v.join(''), document.querySelector('#board').textContent.replace(/\s/g, ''), localStorage['daily:ninefold'], localStorage['ninefold:levels']],
 
   rules: {
+    ...night('ninefold', { flags: { 'ninefold:renamed': '1' }, key: 'ninefold:day:easy', at: () => [__nf.st.day, !!__nf.st.done], did: () => [...__nf.st.v], part: t => right(t, 3), win: solve }),
     'the Ranked switch is in the statistics, and stays there': async t => {
       const mode = () => t.eval(() => localStorage['ranked:v1'] || '{}'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(2)'); t.same(await mode(), '{"ninefold":0}', 'the choice after pressing Unranked in the statistics'); await t.press('.modal .x');
       t.check(!await t.seen('#brlb-open'), 'the Leaderboard row stayed on the screen after the statistics closed'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(1)'); t.same(await mode(), '{}', 'the choice after pressing Ranked the second time the statistics are open');
@@ -52,10 +54,20 @@ export default {
     },
   },
   breaks: [
+    { name: 'a half-done puzzle is swapped at midnight', find: ': !st.began)) {', put: ': true)) {', test: BEGUN },
+    { name: 'the ending goes at once after midnight', find: "Date.now() - endedAt > 60000 && !document.querySelector('.modal')", put: 'true', test: BEGUN },
+    { name: 'yesterday\'s puzzle stays when it was not begun', find: 'st.day && st.day !== today() && (st.done', put: 'false && (st.done', test: FRESH },
+    { name: 'an ended streak still shows', find: 'o.last !== addDays(t, 1)) o.streak = 0;', put: 'o.last !== addDays(t, 1)) ;', test: MISSED },
+    { name: 'the streak starts again after midnight', find: 'const o = Daily.read();', put: 'const o = Daily.load();', test: BEGUN },
+    { name: 'a win in an old tab takes the newer day off the streak', find: 'late = o.last > k && o.last <= addDays(today(), 1);', put: 'late = false;', test: TAB },
+    { name: 'a streak that ended is not written down', find: 'o.was = { n: o.streak, last: o.last };', put: '', test: MISSED },
+    { name: 'only the days that are kept count', find: 'if (d === was.last) all', put: 'if (false) all', test: LONG },
+    { name: 'an old tab saves over the new day\'s puzzle', find: 's.day > st.day && s.day <= today()) return;', put: 'false) return;', test: TAB },
+    { name: 'today\'s puzzle is not kept after one from a day still to come', find: 's.day > st.day && s.day <= today()) return;', put: 's.day > st.day) return;', test: WEST },
     { name: 'the Ranked switch is nowhere to be found', find: 'body.appendChild(lb); lb.hidden = false;', put: '', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'the switch is lost once the statistics close', find: 'lb.hidden = true; document.body.appendChild(lb);', put: 'lb.hidden = true;', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'tapping a note does not pick its cell', find: "}, true);   // before the cell's own listener", put: "});   // before the cell's own listener", test: 'a cell with a lit note can still be picked' },
-    { name: 'the streak starts again every day', find: 'o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1;', put: 'false) ? o.streak + 1 : 1;', test: 'the last right number wins, and the day counts once' },
+    { name: 'the streak starts again every day', find: 'o.last === k)) o.streak++;', put: 'o.last === k)) o.streak = 1;', test: 'the last right number wins, and the day counts once' },
     { name: 'every level of a day is a win', find: 'if (!d.done) {', put: '{', test: 'the last right number wins, and the day counts once' },
     { name: 'a full grid wins, right or wrong', find: 'if (st.v[i] !== st.sol[i]) { toast', put: 'if (false) { toast', test: 'a wrong number is red, counts as a mistake and does not win' },
     { name: 'mistakes are not counted', find: 'st.miss++;', put: ';', test: 'a wrong number is red, counts as a mistake and does not win' },

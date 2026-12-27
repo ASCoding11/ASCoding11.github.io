@@ -9,6 +9,8 @@
    (tests/parked.js, beside this, starts every mission and presses nothing: none may win itself.)
    landing   by hand with the mouse, direct mouse and touch (both ways the stick can fly); what must still go wrong; the wire holds whatever you do to the
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   smooth    nothing jerks: the aircraft and the view through auto-land and its hand-over, the view when you are shot down, an aircraft going over the
+             top of a loop, and the nose after a touchdown.
    deck      the camera stays above the deck however far up you look; the first prompts are launch and gear; the flaps go with the gear; and
              out of rounds near home you are told how to rearm.
    helper    the mouse helper: the nose keeps up with a moving circle, hard turns hold their height, a dive at a target stays
@@ -205,6 +207,23 @@ const PARTS = {
     r = await p.evaluate(() => { const P = IW.player, U = IW.units; return __IW__.start('school', 0).then(() => { __IW__.step(5); const d = U.decks()[0], w = d.toWorld(0, d.y + 100, d.touchdown().z - 1600), b0 = IW.mission.stats.landedByHand; __IW__.teleport(w.x, w.y, w.z, d.dir.x, -0.06, d.dir.z, 70); P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 1; for (let i = 0; i < 60 * 60 && P.alive && P.state !== 'rearm'; i++) { IW.input.throttle = P.grounded ? 0 : IW.clamp(0.42 + (58 - P.vel.distanceTo(d.vel)) * 0.05, 0, 1); __IW__.step(1); } return { st: P.state, alive: P.alive, hand: IW.mission.stats.landedByHand - b0 }; }); });
     ok(r.st === 'rearm' && r.alive && r.hand === 1, 'touch: lined up with the wheels down and only the throttle worked, she comes down on the deck', r);
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async smooth(b) {
+    const p = await open(b); await start(p, 'dawnstrike');
+    // how far something turns from one frame to the next, at most (degrees); what happens behind the black of a cut is not counted
+    await p.evaluate(() => { const E = THREE, deg = (a, b) => 2 * Math.acos(Math.min(1, Math.abs(a.dot(b)))) * 57.3; IW.world.draw = () => {}; __IW__.god(true); window.black = () => +document.getElementById('fade').style.opacity > 0.5;
+      window.watch = (of, n, each) => { const was = of.map(f => f().clone()), most = of.map(() => 0); for (let i = 0; i < n; i++) { const dark = black(); if (each && each(i) === false) break; __IW__.step(1); __IW__.render(1 / 60); of.forEach((f, k) => { const q = f(), t = deg(q, was[k]); if (!dark && t > most[k]) most[k] = t; was[k].copy(q); }); } return most.map(m => +m.toFixed(1)); };
+      window.view = () => IW.world.camera.quaternion; window.me = () => IW.player.model.root.quaternion;
+      window.away = () => { const P = IW.player, d = IW.units.decks()[0], at = d.toWorld(1900, d.y + 400, -2600), h = d.heading - 0.85; __IW__.teleport(at.x, at.y, at.z, Math.sin(h + 1.2), 0, Math.cos(h + 1.2), 110); IW.camera.point(h, 0); __IW__.step(1); __IW__.render(1 / 60); for (let i = 0; i < 330; i++) { __IW__.step(1); __IW__.render(1 / 60); } }; });
+    let r = await p.evaluate(() => { const P = IW.player; away(); IW.input.sim('land', true); let began = false; const m = watch([me, view], 60 * 25, () => { if (P.state === 'autoland') { began = true; IW.input.sim('land', false); } return !(began && P.landed && P.speed < 12); }); IW.input.sim('land', false); return { began, plane: m[0], view: m[1], down: !!P.landed }; });
+    ok(r.began && r.down && r.plane < 3 && r.view < 4, 'auto-land from the side: neither the aircraft nor the view jerks, from the first moment to the wire', r);
+    await start(p, 'dawnstrike'); r = await p.evaluate(() => { const P = IW.player; IW.world.draw = () => {}; away(); IW.input.sim('land', true); for (let i = 0; i < 60 && P.state !== 'autoland'; i++) __IW__.step(1); IW.input.sim('land', false); __IW__.step(45); __IW__.render(1 / 60); IW.input.sim('land', true); const m = watch([view], 60, i => { if (i === 2) IW.input.sim('land', false); }), back = P.state; IW.camera.point(P.heading ? P.heading() + 0.5 : 0.5, 0.1); for (let i = 0; i < 90; i++) { __IW__.step(1); __IW__.render(1 / 60); } __IW__.god(false); let gone = false; const k = watch([view], 90, i => { if (i === 5) P.damage(1e6, null, 'gun'); gone = gone || !P.alive; }); return { back, handed: m[0], gone, shot: k[0] }; });
+    ok(r.back === 'fly' && r.handed < 4 && r.gone && r.shot < 5, 'the view swings, and does not jump, when you take over from auto-land and when you are shot down', r);
+    await start(p, 'dawnstrike'); r = await p.evaluate(() => { IW.world.draw = () => {}; const U = IW.units, w = U.planes.find(e => e.tag === 'wing'); __IW__.step(30); w.dir.set(0.02, 0.97, 0.24).normalize(); w.orient(); w.fighter = () => [w.dir.clone().add(new THREE.Vector3(0, 0, -1)).normalize(), 130]; let low = 1; const m = watch([() => w.q], 60 * 9, () => { low = Math.min(low, new THREE.Vector3(0, 1, 0).applyQuaternion(w.q).y); }), up = new THREE.Vector3(0, 1, 0).applyQuaternion(w.q).y; return { most: m[0], low: +low.toFixed(2), up: +up.toFixed(2), dir: w.dir.toArray().map(v => +v.toFixed(2)) }; });
+    ok(r.most < 6 && r.low < -0.1 && r.up > 0.8 && r.dir[2] < -0.9, 'an aircraft that pulls over the top is upside down there and rolls upright, instead of being the other way up in the next frame', r);
+    await start(p, 'dawnstrike'); r = await p.evaluate(() => { IW.world.draw = () => {}; const P = IW.player, d = IW.units.decks()[0]; P.vel.copy(d.dir).multiplyScalar(30).add(d.vel); P.q.setFromEuler(new THREE.Euler(-10 * Math.PI / 180, d.heading, 0, 'YXZ')); P.throttle = 0; const m = watch([() => P.q], 80), nose = Math.asin(P.fwd().y) * 57.3; return { most: m[0], nose: +nose.toFixed(1), down: P.grounded }; });
+    ok(r.down && r.most < 1.5 && Math.abs(r.nose) < 1.5, 'rolling out after a landing the nose comes down onto its wheel', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async deck(b) {
     const p = await open(b); await start(p, 'school');

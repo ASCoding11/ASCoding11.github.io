@@ -759,3 +759,9 @@ wagon
 sled
 snowshoes
 cross country skis
+Eraser|rubber
+Sweater|jumper
+Board game|game
+Money|fiver
+Jewelry|Jewellery
+Cake pan|Cake tin

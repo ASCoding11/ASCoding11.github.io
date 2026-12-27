@@ -292,7 +292,7 @@ Statue covered in snow
 Fountain
 School
 Empty school
-School closed sign
+School closed sign|school closed
 Store
 Grocery store
 Coffee shop
@@ -330,7 +330,7 @@ Welcome mat
 Boots by the door
 Wet boots
 Mittens|mitten
-Wool hat|winter hat
+Wool hat|winter hat|woolly hat
 Pom pom hat|bobble hat|toque
 Balaclava
 Neck warmer|neck gaiter
@@ -748,3 +748,12 @@ Arctic hare
 Lemming
 Harp seal
 Walrus
+Grit
+Spade
+Bare trees
+sled|sledge
+kids playing|children playing
+snowplow|snowplough|snow plough
+ice scraper|scraper
+boots|wellies|wellington boots
+car stuck in a ditch|car stuck

@@ -88,7 +88,7 @@ Jute
 Hemp rope
 Rope
 Sisal rope
-Hessian|hessian sack
+Hessian|hessian sack|sackcloth
 Potato sack
 Feed sack
 Wool sweater
@@ -127,17 +127,17 @@ Grinding wheel
 Whetstone
 Sharpening stone
 Wire brush
-Scouring pad
+Scouring pad|scourer
 Brillo pad
 Scrubber
-Scrub brush
+Scrub brush|brush
 Toilet brush
 Pot scrubber
 Dish brush
 Hair brush
 Bristle brush
 Boar bristle brush
-Toothbrush bristles
+Toothbrush bristles|toothbrush
 Stiff broom
 Push broom
 Doormat bristles
@@ -502,7 +502,7 @@ Pom-pom
 Felt
 Yarn ball
 Twine ball
-Steel wool pad
+Steel wool pad|wire wool
 SOS pad
 Loofah sponge
 Natural sponge
@@ -524,3 +524,10 @@ Horse brush
 Antlers
 Horns
 Ram horns
+Bumpy road
+sweater|wool jumper|woolly jumper
+alligator|crocodile skin
+goosebumps|gooseflesh
+road|dirt track
+gravel|gravel path
+pimple|spots

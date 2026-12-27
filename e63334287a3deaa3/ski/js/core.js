@@ -75,17 +75,21 @@
     diff(d) { return this.o.first && d < 900 ? 0 : clamp((d - 250) / 5200, 0, 1); }
     ensure(d) { if (!this.gh) while (this.safe < d) this.work(1e9); }
     // nobody can steer in the air, and two bounces in a row can carry you past any landing strip. So two skiers who only follow the
-    // safe line, one relaxed and one in a tuck, ride everything first, and what they're carried into is taken away before anyone sees it.
+    // safe line, one relaxed and one in a tuck, ride everything first, and what they're carried into is taken away before anyone sees it:
+    // a tree or rock on the spot; for a cabin or a crevasse both ride the stretch again without it.
     // The game calls work() with a small number every frame, so the riding never makes a hitch; the mountain comes out the same either way
     work(n) {
       const to = this.end - 70; if (this.safe >= to) return this.addModule();
       this.gh = true; this.gs = this.gs || [0, 1].map((k) => { const S = PF.newRun(this); S.ghost = k + 1; return S; });
+      this.g0 = this.g0 || this.gs.map(copyRun); // where they stood when this stretch began
       for (const S of this.gs) while (S.d < to && n-- > 0) {
         const I = PF.bot(S, 0); if (S.ghost > 1 && !S.rail) I.j = S.g || S.ld.t > 0.35; PF.step(S, I);
+        if (S.over && S.hitF) { this.remove(S.hitF); this.gs = this.g0.map(copyRun); this.gh = false; return; }
         if (S.over) { S.over = false; S.d += 24; S.x = this.at(this.L, S.d); S.y = this.surface(S.x, S.d); S.g = true; S.v = 14; S.h = S.va = this.dirAt(S.d); S.rail = null; S.spin = S.flip = S.vy = 0; }
       }
-      this.gh = false; if (this.gs[0].d >= to && this.gs[1].d >= to) this.safe = to;
+      this.gh = false; if (this.gs[0].d >= to && this.gs[1].d >= to) { this.safe = to; this.g0 = null; }
     }
+    remove(f) { const cut = (q) => { const i = q ? q.indexOf(f) : -1; if (i >= 0) q.splice(i, 1); }; cut(this.feats); this.bf.forEach(cut); }
 
     // ---- laying the mountain down ----
     addModule() {
@@ -301,13 +305,17 @@
     S.y = M.surface(S.x, S.d); return S;
   };
   const near = (a, m) => a - Math.round(a / m) * m;
-  function grad(M, x, d, k) { const e = 0.35; k.x = (M.surface(x + e, d) - M.surface(x - e, d)) / (2 * e); k.d = (M.surface(x, d + e) - M.surface(x, d - e)) / (2 * e); return k; }
+  // the slope under your skis. On a ramp or a roof it only looks back: ahead of its last step is the drop behind the edge, and that would throw you down it
+  function grad(M, x, d, k) { const e = 0.35, y = M.surface(x, d), f = M.sfK ? 0 : e; k.x = (M.surface(x + e, d) - M.surface(x - e, d)) / (2 * e); k.d = ((f ? M.surface(x, d + f) : y) - M.surface(x, d - e)) / (f + e); return k; }
   const gk = { x: 0, d: 0 };
 
-  function fall(S, why) { if (S.over) return; S.over = true; S.why = why; S.ev.push({ t: 'fall', why, v: S.v }); }
+  // a copy of a run that can be ridden on by itself
+  function copyRun(S) { return Object.assign({}, S, { ld: Object.assign({}, S.ld), hist: Object.assign({}, S.hist), grabs: Object.assign({}, S.grabs), best: Object.assign({}, S.best), ev: [] }); }
+  function fall(S, why, f) { if (S.over) return; S.over = true; S.why = why; S.hitF = f || null; // f: the cabin or crevasse
+    S.ev.push({ t: 'fall', why, v: S.v }); }
   PF.fall = fall;
   function launch(S, pop) {
-    S.g = false; S.air = 0; S.spin = S.flip = S.ws = S.wf = 0; S.grab = null; S.grabT = 0; S.grabs = {}; S.y0 = S.y; S.hi = 0; S.hop = true; S.near = 0; S.pk = 0; S.landIn = 9; S.pit0 = Math.atan2(S.vy, Math.max(4, S.vh)); S.pit = S.pit0; S.swIn = S.sw; S.lc = 0;
+    S.g = false; S.air = 0; S.spin = S.flip = S.ws = S.wf = 0; S.grab = null; S.grabT = 0; S.grabs = {}; S.y0 = S.y; S.hi = 0; S.hop = true; S.near = 0; S.pk = 0; S.gap = null; S.landIn = 9; S.pit0 = Math.atan2(S.vy, Math.max(4, S.vh)); S.pit = S.pit0; S.swIn = S.sw; S.lc = 0;
     S.kx = pop ? 0 : Math.sign(S.ix || 0); S.ky = pop ? 0 : Math.sign(S.iy || 0); // still carving, tucking or braking as the snow drops away: not a trick until you press again
     S.ev.push({ t: 'air', pop: pop || 0 });
   }
@@ -422,7 +430,7 @@
       if (up) {
         let lip = 0; if (wasK && wasK.size !== 'r') { const l = (S.x - wasK.x) * wasK.s + (S.d - wasK.d) * wasK.c; lip = l > -S.v * 0.17 - 0.4 ? 1 : 0; }
         const p = P.POP + P.POP_LOAD * S.load + lip * P.POP_LIP; S.y = Math.max(by, gy) + 0.02; S.vy = vy0 + p; S.load = 0; S.popT = 0; launch(S, 1 + lip); if (lip) S.ev.push({ t: 'lip' }); predict(S);
-      } else if (gy > S.y + 0.75 && M.sfK === 2) return fall(S, 'house');
+      } else if (gy > S.y + 0.75 && M.sfK === 2) return fall(S, 'house', M.sfF);
       else if (gy > S.y + 0.6 && M.sfK === 1) { S.x -= S.vx * dt * 2; S.va *= 0.5; S.y = M.surface(S.x, S.d); }
       else {
         let go = gy < by - 0.035; // the ground dropped away (a lip)
@@ -451,6 +459,7 @@
       const hs = Math.floor((Math.abs(S.spin) + 0.35) / PI) + 2 * Math.floor((Math.abs(S.flip) + 0.5) / TAU); if (hs > S.near) { S.near = hs; S.ev.push({ t: 'rot', n: hs }); }
       const gy = M.surface(S.x, S.d), sk = M.sfK, sf = M.sfF; S.hi = Math.max(S.hi, S.y - gy);
       if (S.railOff > 0) S.railOff -= dt;
+      for (const f of (M.bf[S.d >> 5] || [])) if (f.t === 'g') { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c; if (l > 0 && l < f.L && Math.abs(S.x - f.x) < f.w) S.gap = f; } // over a crevasse: it pays when you land
       // onto a rail
       if (S.vy < 3 && !(S.railOff > 0)) {
         const b = M.bf[S.d >> 5]; if (b) for (const r of b) if (r.t === 'r') {
@@ -463,9 +472,9 @@
         }
       }
       if (S.y <= gy) {
-        if (gy - S.y > 0.9 + Math.max(0, -S.vy) * dt * 2) { if (sk === 2) return fall(S, 'house'); const pit = M.bf[S.d >> 5]; if (pit) for (const f of pit) if (f.t === 'g') { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c; if (l > -1 && l < f.L + 1.5) return fall(S, 'gap'); } }
-        if (sk === 0) { const pit = M.bf[S.d >> 5]; if (pit) for (const f of pit) if (f.t === 'g') { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c, mm = Math.abs((S.x - f.x) * f.c - (S.d - f.d) * f.s); if (l > 0.3 && l < f.L - 0.2 && mm < f.w - 1.5) return fall(S, 'gap'); } }
-        for (const f of (M.bf[S.d >> 5] || [])) if (f.t === 'g' && !f.done) { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c; if (l >= f.L - 0.2 && Math.abs(S.x - f.x) < f.w) { f.done = 1; const p = 200 * S.mult; S.score += p; S.ev.push({ t: 'gapped', pts: p }); } }
+        if (gy - S.y > 0.9 + Math.max(0, -S.vy) * dt * 2) { if (sk === 2) return fall(S, 'house', sf); const pit = M.bf[S.d >> 5]; if (pit) for (const f of pit) if (f.t === 'g') { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c; if (l > -1 && l < f.L + 1.5) return fall(S, 'gap', f); } }
+        if (sk === 0) { const pit = M.bf[S.d >> 5]; if (pit) for (const f of pit) if (f.t === 'g') { const l = (S.x - f.x) * f.s + (S.d - f.d) * f.c, mm = Math.abs((S.x - f.x) * f.c - (S.d - f.d) * f.s); if (l > 0.3 && l < f.L - 0.2 && mm < f.w - 1.5) return fall(S, 'gap', f); } }
+        if (S.gap && !S.ghost && !S.gap.done) { const f = S.gap, l = (S.x - f.x) * f.s + (S.d - f.d) * f.c; if (l >= f.L - 0.2) { f.done = 1; const p = 200 * S.mult; S.score += p; S.ev.push({ t: 'gapped', pts: p }); } }
         land(S, gy, sk, sf); if (S.over) return;
       }
     }

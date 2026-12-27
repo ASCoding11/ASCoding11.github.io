@@ -666,8 +666,15 @@
    * near (rounder, for the front rows), more (material settings, such as color to dim them), rand (a 0..1 function)
    * far: true draws each fan as a little picture on two triangles that turns to the camera: use it for stands more than about
    * 25 m away, where thousands of fans cost less than a hundred modelled ones. Their y is the seat too.
+   * people: true (realistic games) makes the pictures photographs of the photo-real people (peoplekit/assets/crowd.webp, 10 people in 5 poses,
+   * made by peoplekit/tools/crowd.mjs), near or far, seated or standing; cast: which of the ten (their columns). Until that file is here, or without it, they are the drawn ones.
    */
-  let farTex = null;
+  const HERE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  let farTex = null, realTex = null; const waits = [];
+  function realFans(then) {
+    if (realTex) return then(realTex); if (waits.push(then) > 1) return;
+    new T.TextureLoader().load(HERE + 'peoplekit/assets/crowd.webp', (t) => { t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 4; realTex = t; for (const f of waits.splice(0)) f(t); }, undefined, () => { waits.length = 0; });
+  }
   function farCrowd(seats, o) {
     // four pictures of one fan, seen from the front: sitting, leaning, clapping, both arms up. Red marks the shirt, green
     // the skin, blue the hair and legs, each as light as that part should be, so every fan can be coloured one by one.
@@ -686,25 +693,32 @@
       }
       farTex = new T.CanvasTexture(c); farTex.generateMipmaps = true; farTex.minFilter = T.LinearMipmapLinearFilter; farTex.anisotropy = 4;
     }
-    const R = o.rand || Math.random, n = seats.length, G = new T.PlaneGeometry(1, 1), uni = { uT: { value: 0 }, uC: { value: 0 } };
+    const R = o.rand || Math.random, n = seats.length, G = new T.PlaneGeometry(1, 1), uni = { uT: { value: 0 }, uC: { value: 0 }, uReal: { value: 0 }, uUp: { value: o.stand ? 1 : 0 } }, real = !!o.people;
     seats = seats.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), t = seats[i]; seats[i] = seats[j]; seats[j] = t; }
     const shirts = o.shirts || ['#c64b3b', '#3c66c4', '#e2b04c', '#e7dfe9', '#2a9b96', '#4d4456'], skins = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4'];
     const sh = new Float32Array(n * 3), sk = new Float32Array(n * 3), who = new Float32Array(n * 2), mat = new T.MeshBasicMaterial(Object.assign({ map: farTex, alphaTest: 0.45 }, o.more));
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uni);
-      s.vertexShader = 'attribute vec3 aShirt;\nattribute vec3 aSkin;\nattribute vec2 aWho;\nuniform float uT;\nuniform float uC;\nvarying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + s.vertexShader.replace('#include <begin_vertex>', `
+      s.vertexShader = 'attribute vec3 aShirt;\nattribute vec3 aSkin;\nattribute vec2 aWho;\nuniform float uT;\nuniform float uC;\nvarying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + (real ? 'attribute float aMan;\nuniform float uReal;\nuniform float uUp;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', `
  float ex = clamp(uC * 1.6 - aWho.y * 0.6, 0.0, 1.0), beat = uT * (4.0 + 3.0 * aWho.y) + aWho.x * 6.2832;
  float fr = ex > 0.45 ? 3.0 : ex > 0.12 ? 2.0 + floor(fract(beat * 0.35) + 0.5) : fract(uT * 0.05 + aWho.x) > 0.8 ? 2.0 : floor(aWho.y * 2.0);
  vFar = vec2((uv.x + fr) * 0.25, uv.y); vShirt = aShirt; vSkin = aSkin;
  vec3 mid = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz, toC = cameraPosition - mid; vec2 rt = normalize(vec2(toC.z, -toC.x) + vec2(1e-5, 0.0));
  float px = position.x * (aWho.x > 0.5 ? 0.74 : -0.74);
- vec3 transformed = vec3(rt.x * px, position.y * 1.1 + 0.42 + ex * abs(sin(beat)) * 0.24, rt.y * px);`);
-      s.fragmentShader = 'varying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + s.fragmentShader.replace('#include <map_fragment>', ' vec4 ft = texture2D(map, vFar); diffuseColor.a *= ft.a; diffuseColor.rgb *= (vShirt * ft.r * ft.r + vSkin * ft.g * ft.g + vec3(0.035, 0.03, 0.045) * ft.b) * (0.55 + 0.45 * smoothstep(0.1, 0.75, vFar.y));');
+ vec3 transformed = vec3(rt.x * px, position.y * 1.1 + 0.42 + ex * abs(sin(beat)) * 0.24, rt.y * px);` + (real ? `
+ if (uReal > 0.5) { // a photograph: 1.125 m by 2.25 m, from 0.45 m under the seat
+  if (uUp > 0.5 && fr < 2.5) fr = 4.0; float side = aWho.x > 0.5 ? 1.0 : -1.0;
+  vFar = vec2((aMan + uv.x) * 0.1, (4.0 - fr + uv.y) * 0.1); float sway = 0.018 * sin(uT * 0.9 + aWho.x * 20.0) * step(0.5, uv.y);
+  transformed = vec3(rt.x * (position.x * 1.125 * side + sway), position.y * 2.25 + 0.675 - uUp * 0.4 + ex * abs(sin(beat)) * 0.16, rt.y * (position.x * 1.125 * side + sway));
+ }` : '')); if (real) s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+ if (uReal > 0.5 && uUp < 0.5) { vec4 fore = projectionMatrix * vec4(mvPosition.xy, mvPosition.z + 0.5, 1.0); gl_Position.z = fore.z / fore.w * gl_Position.w; } // his legs hang in front of the step he sits on`);
+      s.fragmentShader = 'varying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + (real ? 'uniform float uReal;\n' : '') + s.fragmentShader.replace('#include <map_fragment>', (real ? ' if (uReal > 0.5) { vec4 who = texture2D(map, vFar + vec2(0.0, 0.5)), how = texture2D(map, vFar); diffuseColor.a *= how.g; diffuseColor.rgb *= 0.8 * (who.rgb * who.rgb + mix(vec3(dot(vShirt, vec3(0.3, 0.6, 0.1))), vShirt, 0.9) * how.r * how.r); } else {' : '') + ' vec4 ft = texture2D(map, vFar); diffuseColor.a *= ft.a; diffuseColor.rgb *= (vShirt * ft.r * ft.r + vSkin * ft.g * ft.g + vec3(0.035, 0.03, 0.045) * ft.b) * (0.55 + 0.45 * smoothstep(0.1, 0.75, vFar.y));' + (real ? ' }' : ''));
     };
-    mat.customProgramCacheKey = () => 'mkfar1'; mat.side = T.DoubleSide;
+    mat.customProgramCacheKey = () => (real ? 'mkfar2' : 'mkfar1'); if (real) realFans((t) => { mat.map = t; uni.uReal.value = 1; }); mat.side = T.DoubleSide;
     const mesh = new T.InstancedMesh(G, mat, n), D = new T.Matrix4();
     seats.forEach((p, i) => { const k = (p.s || 1) * (0.92 + R() * 0.16), b = 0.7 + R() * 0.45; D.makeScale(k, k, k); D.setPosition(p.x, p.y, p.z); mesh.setMatrixAt(i, D); const a = MK.rgb(shirts[Math.floor(R() * shirts.length)]), c = MK.rgb(skins[Math.floor(R() * skins.length)]); for (let j = 0; j < 3; j++) { sh[i * 3 + j] = a[j] * b; sk[i * 3 + j] = c[j]; } who[i * 2] = R(); who[i * 2 + 1] = R(); });
     G.setAttribute('aShirt', new T.InstancedBufferAttribute(sh, 3)); G.setAttribute('aSkin', new T.InstancedBufferAttribute(sk, 3)); G.setAttribute('aWho', new T.InstancedBufferAttribute(who, 2));
+    if (real) { const cast = o.cast || [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], m = new Float32Array(n); for (let i = 0; i < n; i++) m[i] = cast[Math.floor(((who[i * 2] * 7.31 + who[i * 2 + 1] * 3.17) % 1) * cast.length)]; G.setAttribute('aMan', new T.InstancedBufferAttribute(m, 1)); }
     mesh.instanceMatrix.needsUpdate = true; mesh.frustumCulled = false;
     return crowdKit(mesh, uni, n, n * 2);
   }
@@ -713,7 +727,7 @@
     return { mesh, tris, cheer(k) { want = Math.max(want, k); }, tick(dt) { uni.uT.value += dt; uni.uC.value += (Math.min(1, want) - uni.uC.value) * Math.min(1, dt * 5); want = Math.max(0, want - dt * 0.45); if (window.AutoRes && AutoRes.scale <= 0.7) mesh.count = Math.ceil(n / 2); } };
   }
   MK.crowd = function (seats, o) {
-    o = o || {}; if (o.far) return farCrowd(seats, o);
+    o = o || {}; if (o.far || o.people) return farCrowd(seats, o);
     const R = o.rand || Math.random, L = [], part = (g, p, arm) => { const n = g.attributes.position.count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = p; a[i * 2 + 1] = arm; } g.setAttribute('part', new T.BufferAttribute(a, 2)); L.push(g); };
     const near = o.near ? 1 : 0, sg6 = near ? 7 : 5;
     part(MK.loft([{ y: 0.0, w: 0.17, f: 0.12 }].concat(near ? [{ y: 0.30, w: 0.19, f: 0.125 }] : []).concat([{ y: 0.47, w: 0.20, f: 0.105 }, { y: 0.56, w: 0.07, f: 0.06 }]), { seg: sg6, sub: 1, cap: 'none' }), 0, 0);

@@ -103,7 +103,7 @@ Matchroom Stadium
 Breyer Group Stadium
 Gaughan Group Stadium
 Cherry Red Records Stadium
-Utilita Arena Birmingham
+Utilita Arena Birmingham|Utilita Arena
 Utilita Arena Sheffield
 Utilita Arena Newcastle
 Motorpoint Arena
@@ -114,9 +114,9 @@ AO Arena
 Manchester Evening News Arena|MEN Arena
 Phones 4u Arena
 Co-op Live|Co op Live
-OVO Arena Wembley
+OVO Arena Wembley|OVO Arena
 SSE Arena Wembley
-OVO Hydro
+OVO Hydro|OVO
 SSE Hydro
 P&J Live|P and J Live
 M&S Bank Arena|M and S Bank Arena
@@ -729,3 +729,15 @@ Dr Pepper Arena
 Dr Pepper Ballpark
 Dr Pepper StarCenter
 Texas Trust CU Theatre
+Etihad Stadium|Etihad
+American Express Community Stadium|Amex|American Express
+Allianz Arena|Allianz
+Aviva Stadium|Aviva
+King Power Stadium|King Power
+bet365 Stadium|bet365
+Gtech Community Stadium|Gtech
+Toughsheet Community Stadium|Toughsheet
+State Farm Stadium|State Farm
+Lucas Oil Stadium|Lucas Oil
+Allegiant Stadium|Allegiant
+Acrisure Stadium|Acrisure

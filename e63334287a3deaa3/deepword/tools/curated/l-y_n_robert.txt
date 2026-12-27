@@ -32,6 +32,7 @@ Bobby Darin
 Bob Newhart
 Bobby Fischer
 Robert Lewandowski
+Robbie Williams
 
 [gem]
 Robert Fulton
@@ -64,7 +65,7 @@ Robert Glenister
 Robert Webb
 Robert Kilroy-Silk|kilroy
 Robert Peston
-Robert Winston
+Robert Winston|Lord Winston
 Robert Rinder|judge rinder|rob rinder
 Robert Llewellyn
 Robert Morley
@@ -468,3 +469,8 @@ Robert Stanfield
 Robert Bourassa
 Robert Baldwin
 Robert Holmes a Court
+Bob Carolgees
+Bobby George
+Bobby Firmino|Roberto Firmino
+Robert Baden-Powell|Baden Powell
+Robert Falcon Scott|Robert Scott

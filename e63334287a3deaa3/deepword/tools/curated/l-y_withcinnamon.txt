@@ -250,7 +250,7 @@ mrouzia
 berbere
 doro wat
 niter kibbeh
-pilau
+pilau|pilau rice
 pilau masala
 Zanzibar pilau
 koeksisters
@@ -537,6 +537,15 @@ Pizza Hut Cinnabon Mini Rolls
 Pillsbury cinnamon rolls
 Moravian sugar cake
 Good Earth Original|Good Earth tea
+Curiously Cinnamon
+Tagine
+cinnamon donuts|donut|doughnut|cinnamon doughnut
+Cinnamon danish|danish pastry
+Fruit loaf
+Curry
+gum|big red
+oatmeal|porridge
+apple cider|cider
 
 [drop]
 zaatar spice

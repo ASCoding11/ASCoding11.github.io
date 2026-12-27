@@ -229,7 +229,7 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
     <div id="stage"></div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/deepword/prompts.js" defer></script> <!-- 1.6 MB: the page draws its frame first and starts when both are in (see the end of the script below) -->
 <script id="boards" src="/e63334287a3deaa3/mainstream/boards.js" defer></script>
 <script>
@@ -402,7 +402,7 @@ function loadStats() {
 }
 function saveDay() {
   if (!st || st.mode !== 'daily') return;
-  K.store.set(SLUG + ':day', { v: 1, sv: SV, day: st.day, picks: st.picks.map(p => p.q), res: st.res, left: st.phase === 'ask' ? Math.max(0, Math.round(T.left)) : null, done: st.done });
+  K.Daily.put(SLUG, { v: 1, sv: SV, day: st.day, picks: st.picks.map(p => p.q), res: st.res, left: st.phase === 'ask' ? Math.max(0, Math.round(T.left)) : null, done: st.done });
 }
 function cleanRes(a, n) {
   const out = [];
@@ -699,8 +699,8 @@ document.addEventListener('keydown', e => {
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
 })();
 
-// A new day while the page is open: an unfinished or finished daily screen from yesterday moves on when it is next looked at.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && st && st.mode === 'daily' && st.day !== K.today() && (st.phase === 'intro' || st.phase === 'done')) start('daily'); });
+// A new day while the page is open: move on to it, unless today's run has begun ("Carry on" is on the screen when it was left half-way) or its end is still being read.
+setInterval(() => { if (st && st.mode === 'daily' && K.Daily.due(st.day, st.phase === 'done', st.phase !== 'intro' || st.res.length > 0 || st.left != null)) start('daily'); }, 1000);
 
 // The frame and a loading line at once; the run starts when the prompts are in (or have failed to come: render() says so).
 drawRiver(); mb.set('daily', true);

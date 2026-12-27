@@ -68,6 +68,13 @@ export default {
       await battle(t, 'slam'); const d = () => t.eval(() => { const d = __cc.G.duel.d; return [d.L.me, d.ph, Math.round(d.end - __clk.now)]; }); await t.eval(() => { Object.assign(__cc.G.duel.d, { ph: 'copy', w: 'b0', tr: ['Kickflip'], ok: { b0: 1 }, L: { me: 0, b0: 0 }, end: __clk.now + 9000 }); }); await t.run(500); const [, , a] = await d();
       await t.key('Escape'); await t.run(20000); await t.press('#pGo'); await t.run(300); const [n, ph, b] = await d(); t.check(n === 0 && ph === 'copy' && b > a - 1500 && b < a, `${a} ms were left to copy a trick; after a break of 20 s you have ${n} letter, and ${ph === 'copy' ? b + ' ms' : 'the turn is over'}`);
     },
+    'a damaged save still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('skate:prog', JSON.stringify(v)), v), is = () => t.eval(() => { const P = __cc.PROG; return [P.g.school, P.b, P.c, P.l]; }), list = async () => { await t.press('#gPlay'); await t.press('#duo [data-i="0"]'); };
+      await set({ g: null, b: { school: 4321 }, c: { school: 900 }, l: 1 }); await t.load(true); t.same(await is(), [[], { school: 4321 }, { school: 900 }, 1], 'no goals in the save'); await list(); t.check(/Best score: 4,321/.test(await t.text('#lvBest')), 'the best score shown: ' + await t.text('#lvBest'));
+      await set({ g: { school: [0, 'x', null, 2] }, b: null, c: [], l: 1 }); await t.load(true); t.same(await is(), [[0, 2], {}, {}, 1], 'bad goals, no best scores and a list of combos'); await list();
+      await set({ g: { school: [0, 1, 2] }, b: { school: 'x' }, c: { school: 900 }, l: 1 }); await t.load(true); t.same(await is(), [[0, 1, 2], {}, { school: 900 }, 1], 'a word for a best score');
+      await set({ g: { school: [0, 1, 2] }, b: { school: 4321 }, c: { school: 900 }, l: 1 }); await t.load(true); t.same(await is(), [[0, 1, 2], { school: 4321 }, { school: 900 }, 1], 'a good save');
+    },
   },
   online: {
     join: async (t, room) => { await skater(t, '#gOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 12000, 'could not get into the room'); },
@@ -98,6 +105,11 @@ export default {
     { name: 'every skater is open from the start', file: 'main.js', find: '`<button data-id="${o.id}" ${!open(o) ? \'disabled\' : \'\'}', put: '`<button data-id="${o.id}"', test: 'three goals open the second spot, with a best of its own, and a new skater who stays' },
     { name: 'the pause does not stop you', file: 'main.js', find: 'if (!NET.room) G.paused = true;', put: '' },
     { name: 'progress is not saved', file: 'main.js', find: "saveProg = () => store.set('prog', PROG);", put: 'saveProg = () => {};' },
+    { name: 'a save with no goals in it stops the game', file: 'main.js', find: "if (!PROG[k] || typeof PROG[k] !== 'object' || Array.isArray(PROG[k])) PROG[k] = {};", put: '', test: 'a damaged save still opens, and keeps the rest' },
+    { name: 'a list in the save is kept', file: 'main.js', find: " || Array.isArray(PROG[k])", put: '', test: 'a damaged save still opens, and keeps the rest' },
+    { name: 'bad goals in the save are kept', file: 'main.js', find: ".filter((i) => Number.isInteger(i))", put: '', test: 'a damaged save still opens, and keeps the rest' },
+    { name: 'a bad best score in the save is kept', file: 'main.js', find: "if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete", put: 'if (false) delete', test: 'a damaged save still opens, and keeps the rest' },
+    { name: 'good scores are wiped with the bad save', file: 'main.js', find: "if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete", put: 'delete', test: 'a damaged save still opens, and keeps the rest' },
     { name: 'scores stay in one window', file: 'main.js', find: "score: o.sc, best: o.cb", put: 'score: 0, best: 0', test: 'online' },
   ],
 };

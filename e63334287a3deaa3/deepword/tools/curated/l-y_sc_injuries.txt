@@ -35,6 +35,8 @@ trip
 dislocated shoulder
 rug burn
 --- 30
+sprain
+fracture
 
 [gem]
 whiplash
@@ -557,7 +559,7 @@ Tickle fight
 Sword fight
 Food fight
 Brawl
-Gunshot wound
+Gunshot wound|gunshot
 Arrow wound
 Paintball welt
 Airsoft welt
@@ -592,7 +594,7 @@ Muscle knot
 Knot
 Pulled ligament
 Overuse injury
-Repetitive strain injury
+Repetitive strain injury|repetitive strain
 Tendinitis
 Tendonitis
 Bursitis
@@ -605,7 +607,7 @@ Slammed finger
 Jammed toe
 Mashed thumb
 Crushed toe
-Crush injury
+Crush injury|crush
 Amputation
 Severed finger
 Degloving
@@ -737,7 +739,7 @@ Jersey finger
 Texting thumb
 Mouse shoulder
 Housemaids knee
-Hamstring tear
+Hamstring tear|hamstring
 Calf strain
 Quad strain
 Groin strain
@@ -777,7 +779,7 @@ Dropping something on your foot
 Dropping a weight on your foot
 Dropping a bowling ball on your foot
 Stubbing your toe
-Banging your head
+Banging your head|bang your head|hit your head
 Bumping your head
 Hitting your elbow
 Hitting your shin
@@ -915,3 +917,15 @@ Crossfit injury
 Yoga injury
 Trampoline injury
 Horse riding injury
+Stab wound|stab|stabbing
+broken bone|break a bone
+sprained ankle|twist your ankle
+fall|fall over|slip
+stubbed toe|stub your toe
+falling off a ladder|fall off a ladder
+falling off a bike|fall off a bike
+falling down stairs|fall down the stairs
+torn ACL|ACL
+jammed finger|trapped finger|shut your finger in a door
+stepping on a Lego|step on Lego
+stepping on a nail|step on a nail
