@@ -89,5 +89,6 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Shoot first time': 'Tirar de primera', 'Pass first time': 'Pasar de primera', 'Head it on or in': 'Cabecear', 'Aim': 'Apuntar', 'Near or far post': 'Primer o segundo palo', 'Cross': 'Centro', 'Short pass': 'Pase corto', 'Bend it': 'Darle efecto', 'Dive left or right': 'Tirarse a un lado',
   'Tackle (hold: close down)': 'Robar (mantén: presionar)', 'Slide tackle': 'Barrida', 'Switch player': 'Cambiar de jugador', 'Call a second man (hold)': 'Llamar a otro (mantén)', 'Jockey (hold)': 'Cubrir (mantén)', 'Left stick': 'Palanca izquierda', 'Right stick': 'Palanca derecha', 'Space': 'Espacio', 'Shift': 'Mayús', 'Q or E': 'Q o E', 'LB or RB': 'LB o RB',
   '{m}: pause and team': '{m}: pausa y equipo', 'T team · C camera · H hides this': 'T equipo · C cámara · H oculta esto',
-  'Lob, slide tackle': 'Globo, barrida', 'Shoot (hold), tackle': 'Tirar (mantén), robar', 'Jockey': 'Cubrir', 'Call a second man': 'Llamar a otro', 'Camera': 'Cámara'
+  'Lob, slide tackle': 'Globo, barrida', 'Shoot (hold), tackle': 'Tirar (mantén), robar', 'Jockey': 'Cubrir', 'Call a second man': 'Llamar a otro', 'Camera': 'Cámara',
+  'Loading the players': 'Cargando a los jugadores', 'Getting the match ready': 'Preparando el partido'
 });
