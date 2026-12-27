@@ -144,6 +144,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
   that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
   arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
+  Hit or tied inside that .22 s he throws nothing and his arm drops (December 2026; before, about one throw in fourteen came from a man who
+  was already reeling). `me.due = 0` there matters: it gives back the moment he had booked for his blow, or the others would wait for it.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.

@@ -112,7 +112,7 @@ the simulation still has it at his feet. The referee and two assistants (`offici
 only: the simulation never looks at them. A goal is followed by a short replay from the side of the box that any key
 skips (`REC`: 30 frames a second of plain numbers for the last 8 seconds, put back into the players while the
 simulation waits). Stands (`stand()`) are stepped rows with an LED ribbon, a roof on trusses and floodlight masts,
-filled by `MK.crowd({ far: true })` (about 9,600 fans on computers, 5,500 on phones, one draw call a stand) who get
+filled by `MK.crowd({ far: true, people: true })` (about 9,600 fans on computers, 5,500 on phones, one draw call a stand) who get
 up when `roar()` or `G.cheer` says so. There's also a sky dome with a hazy town and parkland under the skyline, seen
 in the gaps between the stands (its clouds are painted three times, one picture-width apart, so there is no line
 where the picture's ends meet), a mowed pitch with worn goalmouths, contact shadows and a close camera on the scorer

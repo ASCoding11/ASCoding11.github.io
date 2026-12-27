@@ -51,7 +51,7 @@
 
     // an open hand, and the sack with the other hand on its edge
     var hands = vm.hands = new THREE.Group();
-    var rh = vm.rh = KIT.grabber(), ra = vm.ra = KIT.arm(1); hands.add(rh); hands.add(ra);   // (grab.js moves them)
+    var rh = vm.rh = KIT.grabber(), ra = vm.ra = KIT.reachArm(); hands.add(rh); hands.add(ra);   // (grab.js moves them)
     var sack = vm.sack = new THREE.Group(), bag = new THREE.Group(); bag.add(sackMesh()); sack.add(bag); sack.position.set(-.28, -.4, -.56); hands.add(sack);
     var fill = vm.sackFill = leafPile(0.106, 96); fill.position.set(0, SACK.y - 0.018, 0); bag.add(fill);
     var lh = KIT.fist(-1), lArm = KIT.arm(1); sack.add(lh); sack.add(lArm);

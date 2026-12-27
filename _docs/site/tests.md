@@ -87,6 +87,7 @@ fixed the run says so, and the line comes out.
   runs the site's real code, not a copy. If the code it looks for is renamed, the test says so: point it at the new name.
 - `_tests/changed-games.test.js`: `--changed` picks every game a shared script is in, also when only another shared script loads it (stats.js brings
   in keepsave.js).
+- `_tests/handwriting-claude.test.js`: "Read with Claude" in the Handwriting Typewriter keeps to its limits and sends nothing it shouldn't.
 - `_tests/boards-copy.test.js`: the Leaderboards reuse a download for five minutes on every page, with the player's own scores always fresh.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
   Crackers and Rampline) skip a record they can't read and still show everyone else, and the leaderboards

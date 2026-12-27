@@ -186,10 +186,17 @@
       var cls = i < pos ? 'ok' : i < pos + bad ? 'bad' : '';
       if (letters[i].className !== cls) letters[i].className = cls;
     }
-    painted = pos;
+    painted = pos; paintEcho();
     var at = Math.min(letters.length - 1, pos + bad), wd = wordOf[at] || wordOf[at + 1] || null;
     if (wd !== curWord) { if (curWord) curWord.classList.remove('cur'); if (wd) wd.classList.add('cur'); curWord = wd; }
     placeCaret();
+  }
+  // the bar under the passage: this word as it was really typed, the wrong letters in red
+  function paintEcho() {
+    var e = $('echo'), bad = typer.wrong, c = e.children;
+    setText(c[0], typer.done ? '' : letters.slice(typer.floor(), typer.pos).map(function (l) { return l.textContent; }).join(''));
+    setText(c[1], bad); setText(c[3], typer.all ? '' : T('What you type shows here'));
+    e.classList.toggle('bad', !!bad); e.scrollLeft = 9999;
   }
   function placeCaret() {
     var caret = $('caret'); if (!caret || !letters.length) return;
@@ -200,7 +207,7 @@
     caret.style.transition = line === caretLine ? '' : 'none'; caretLine = line;
     caret.style.transform = 'translate(' + (x - 1) + 'px,' + (line * lh) + 'px)';
     var total = Math.max(1, Math.round($('text').scrollHeight / lh));
-    var top = clamp(line - 1, 0, Math.max(0, total - lines)) * lh;
+    var top = clamp(lines > 2 ? line - 1 : line, 0, Math.max(0, total - lines)) * lh;
     if (top !== scrollY) { scrollY = top; $('text').style.transform = 'translateY(' + -top + 'px)'; }
     caretX = x; caretY = line * lh - top;
   }
@@ -273,8 +280,8 @@
       var tiny = app.classList.contains('tiny');
       $('text').style.width = '';
       var lh = parseFloat(getComputedStyle($('text')).lineHeight) || 40, total = Math.max(1, Math.round($('text').scrollHeight / lh));
-      var want = tiny ? 2 : H <= 560 ? 3 : Math.max(3, Math.floor(H * (W <= 640 ? .3 : .34) / lh));
-      lines = Math.max(tiny ? 2 : 3, Math.min(want, total));
+      var low = tiny || (H <= 420 && W > H), echo = tiny ? 0 : $('echo').offsetHeight + 8;
+      lines = low ? 2 : Math.max(3, H <= 560 ? 3 : Math.min(total, Math.floor((H * (W <= 640 ? .35 : .42) - echo) / lh)));
       $('view').style.height = lines * lh + 'px';
       // a tall phone screen: a track taller than it is wide only shows more desk
       $('track').style.maxHeight = W < H && !G.test ? Math.round(W * 1.05) + 'px' : '';

@@ -59,6 +59,12 @@ export default {
       await back(t, 3); t.same((await me(t)).pos, sp, 'letters done after backspacing into a finished word'); await type(t, text.slice(sp, sp + 2)); await back(t); t.same((await me(t)).pos, sp + 1, 'letters done after two letters of the next word and one backspace');
       await t.run(100); t.same(await t.eval(() => document.querySelectorAll('#text i.ok').length), sp + 1, 'letters shown as done');
     },
+    'the bar under the passage shows this word as it was typed, wrong letters and all, and empties after each finished word': async t => {
+      const bar = () => t.eval(() => { const c = document.querySelector('#echo').children; return [c[0].textContent, c[1].textContent, document.querySelector('#echo').classList.contains('bad')]; });
+      await setup(t); await go(t); const text = await rest(t), w = text.indexOf(' '); t.same(await bar(), ['', '', false], 'the bar before the first letter');
+      await type(t, text[0] + BAD + 'x'); t.same(await bar(), [text[0], BAD + 'x', true], 'the bar after one right letter and two wrong ones'); await back(t, 2); await type(t, text.slice(1, w)); t.same(await bar(), [text.slice(0, w), '', false], 'the bar after fixing it and finishing the letters of the word');
+      await type(t, ' '); t.same(await bar(), ['', '', false], 'the bar after the space'); await t.fits('race with the bar');
+    },
     'the first to finish wins, a slower finish comes behind, and running out of time says so': async t => {
       const even = (r, L) => r.rows.forEach(w => { if (/^[\d.:]+$/.test(w[4])) { const p = w[4].split(':'), ms = p.length > 1 ? (+p[0] * 60 + +p[1]) * 1000 : +w[4] * 1000; t.check(Math.abs(+w[2] - L / 5 / (ms / 60000)) <= 1.5, `${w[1]} is listed with ${w[2]} words a minute for ${L} letters in ${w[4]}`); } });
       await setup(t, { level: 'easy' }); await go(t); let f = await finish(t, 20000); await over(t); let r = await result(t);            // about 20 words a minute against 60 or more
@@ -198,6 +204,7 @@ export default {
     { name: 'the clock runs on in a pause', file: 'main.js', find: 'G.pausedMs += Date.now() - G.pausedAt;', put: '', test: 'a pause, or leaving the tab, leaves the time away out of the race' },
     { name: 'leaving the tab does not pause', file: 'main.js', find: 'if (G.hidden) { pause();', put: 'if (G.hidden) {', test: 'a pause, or leaving the tab, leaves the time away out of the race' },
     { name: 'a pasted passage counts', file: 'main.js', find: "if (ins.length > 30 && !composing) { clearBox(); toast(T('Pasting is switched off')); return; }", put: '', test: 'pasted text is refused' },
+    { name: 'the bar hides the mistakes', file: 'main.js', find: 'setText(c[1], bad);', put: '', test: 'the bar under the passage shows this word as it was typed, wrong letters and all, and empties after each finished word' },
     { name: 'a broken saved handicap is believed', file: 'core.js', find: "if (!isObj(o) || o.v !== 1 || !KINDS.every(function (k) { return typeof o[k] === 'number' && o[k] >= HC_MIN && o[k] <= HC_MAX; })) return null;", put: 'if (!isObj(o)) return null;', test: 'saves from an older or broken copy do not stop the game' },
     { name: 'Practice does not call a join off', file: 'main.js', find: 'if (off()) { Net.leave(); return; }', put: '', test: 'Practice pressed while it is still connecting calls the join off, whether it would have got in or failed' },
     { name: 'a page keeps what the host says about it', file: 'main.js', find: 'var kept = KU.keep({ local: R.racing && R.local, typed: typed, ms: R.finMs,', put: 'var kept = KU.keep({ local: R.racing && !!mine && !!mine.ms, typed: mine && mine.ms ? mine.ch : typed, ms: mine && mine.ms ? mine.ms : R.finMs,', test: 'online' },

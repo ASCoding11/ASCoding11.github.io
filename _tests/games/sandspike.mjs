@@ -44,6 +44,14 @@ export default {
     'the teams change ends every seven points': async t => {
       await start(t, '#botPlay'); await point(t, 0, [2, 2]); await ready(t); t.same(await t.eval(() => __ss.G.S.sd), [-1, 1], 'sides after five points'); await point(t, 1, [3, 3]); await ready(t); t.same(await t.eval(() => [__ss.G.S.sd, __ss.G.S.P.map(p => Math.sign(p.x))]), [[1, -1], [1, 1, -1, -1]], 'sides and where all four stand after seven points');
     },
+    'drawing a doubles match does not change it': async t => {
+      const [plain, drawn] = await t.eval(() => [false, true].map(draw => [3, 4, 5].map(seed => {
+        const D = SSDuo, S = D.newMatch({ chars: SSCore.CHARS.slice(0, 4), to: 7, bots: ['normal', 'normal', 'normal', 'normal'], seed });
+        for (let n = 0; !S.over && n < 200000; n++) { S.ev.length = 0; D.step(S, null); if (draw && S.phase === 'rally') { D.predict(S); D.aid(S, 0); } }
+        return S.score.join('–') + ' after ' + S.t.toFixed(2) + ' s';
+      })));
+      t.same(drawn, plain, 'three doubles matches between bots, with the landing help asked for after every step');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -59,6 +67,7 @@ export default {
     { name: 'touches are not counted', find: "if (S.touch > 3) { ev(S, 'four'", put: "if (false) { ev(S, 'four'", test: 'a fourth touch gives the point away' },
     { name: 'one point ahead is enough', find: 'if (a >= S.to && a - bb >= 2) {\n      S.sets[w]++; S.done', put: 'if (a >= S.to) {\n      S.sets[w]++; S.done', test: 'the game has to be won by two, and the record is kept' },
     { name: 'nobody changes ends', find: 'S.sd = [S.sd[1], S.sd[0]];', put: '', test: 'the teams change ends every seven points' },
+    { name: 'the landing help decides whose ball it is', find: "if (S.phase !== 'rally' || S.brK !== S.ball.hid + ':' + S.netN) return null;", put: "if (S.phase !== 'rally') return null; brain(S);", test: 'drawing a doubles match does not change it' },
     { name: 'the pause does not stop the match', find: "(G.online && (G.mode === 'pause' || G.mode === 'help')));", put: "G.mode === 'pause');" },
   ],
 };

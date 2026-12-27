@@ -218,6 +218,10 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
 #radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #radio span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+#radio p{display:inline;margin:0}
+/* computers: a soft dark patch behind the goal, the ammunition and the line on the radio, or they vanish on lit snow and pale walls */
+body:not(.touch) #radio p{display:inline-block;vertical-align:bottom;background:rgba(8,10,12,.6);box-shadow:0 0 10px 10px rgba(8,10,12,.6)}
+body:not(.touch) :is(.h-ammo,.h-obj:not(:has(b:empty))){background:rgba(8,10,12,.56);box-shadow:0 0 16px 16px rgba(8,10,12,.56)}
 
 /* ---- touch controls (touch screens only) ---- */
 #touch{position:absolute;inset:0;display:none;touch-action:none}
@@ -453,7 +457,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
     <div id="h-status"><h3 id="hs-t"></h3><dl id="hs-l"></dl></div>
     <div id="h-map"><canvas id="h-mapc"></canvas><p id="h-mapk"></p></div>
   </div>
-  <div id="radio" data-noi18n><b id="r-who"></b><span id="r-txt"></span></div>
+  <div id="radio" data-noi18n><p><b id="r-who"></b><span id="r-txt"></span></p></div>
 
   <div id="touch">
     <div id="t-stick"><div id="t-nub"></div></div>

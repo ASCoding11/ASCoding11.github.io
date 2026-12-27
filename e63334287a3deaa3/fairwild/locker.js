@@ -301,7 +301,7 @@
   // Called by the game whenever it dresses the golfer (dressGolfer in index.html). False: the game puts its own clothes on.
   let bits = [], on = 0;
   const FIXED = [COLLAR, WHITE, STEEL, BELT, JTRIM, CREST, SOCK, SADDLE], keep = new Map();
-  function strip() { for (const m of bits) unmade(m); bits = []; for (const [r, c] of keep) B.PAL[r].copy(c); keep.clear(); on = 0; }
+  function strip() { for (const m of bits) unmade(m); bits = []; for (const [r, c] of keep) B.PAL[r].copy(c); keep.clear(); on = 0; GAME.golfer.userData.suit = null; }
   function outfit(no) {
     const L = OUT[no]; if (on === no) return !!L; if (on) strip();
     if (!L) { if (SUIT) painted(false); for (const k of ['thighL', 'thighR', 'shinL', 'shinR']) PART[k].visible = true; return false; }
@@ -314,6 +314,8 @@
     const lg = L.hide || ''; for (const k of ['shinL', 'shinR']) PART[k].visible = !lg; for (const k of ['thighL', 'thighR']) PART[k].visible = lg !== 'leg';
     SUIT.uFx.value = L.fx || 0; SUIT.uGlow.value = L.glow || 1; SUIT.set([L.chest, L.arm, L.leg, L.hat4], W4, H4);
     painted(true); if (L.add) bits = L.add();
+    // the same pictures on the photo-real golfer (person.js): long sleeves 2, to the elbow 1; bare legs from the thigh 1, the knee 2
+    GAME.golfer.userData.suit = { tex: SUIT.tex, fx: SUIT.uFx, glow: SUIT.uGlow, time: uT, no, arms: PART.sleeveFL.visible ? 2 : PART.sleeveUL.visible ? 1 : 0, bare: L.hide === 'leg' ? 1 : L.hide ? 2 : 0 };
     if (PART.sleeveFL.visible) for (const s of [-1, 1]) { B.use(JKT, L.cloth || 0, 0.04); B.ball(0, 0, 0, 0.0505, 0.0505, 0.0505, NS(16)); bits.push(made(s < 0 ? PART.foreL : PART.foreR, SUIT.mat, (x, y, z) => [round(x, z), 0.5 + (0.06 - y) / 0.72, 1])); }      // (cloth over a bent elbow)
     B.paint(); return true;
   }

@@ -258,7 +258,7 @@
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
     time += dt; F.time.value = time; var rl = real == null ? dt : real; if (inkT > 0) inkT -= rl; if (R.inkT > 0) { R.inkT -= rl; if (R.inkT <= 0) R.inked.value = 0; } if (R.burstT > 0) { R.burstT -= real == null ? dt : real; if (R.burstT <= 0) R.burst.z = 0; } F.fogD.value = R.fog.density;
-    rN = 0; rI = 0; GB.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
+    GB.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; } rN = 0; rI = 0;   // emptied after they are handed over, not before: the actors add theirs earlier in the frame
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt);
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap && !GB.test) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {

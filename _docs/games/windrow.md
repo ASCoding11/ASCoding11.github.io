@@ -43,15 +43,26 @@ notice when play starts).
 keeps hold of the sack.** Arjun turned down a scoop with both hands, and then a sweep with a palm-up scoop, and asked
 for the way real people do it. So it follows a recording of a person picking something up (`pickUp` in `motionkit`): the
 head goes down and forward with the hand, the hand is on the ground only a moment, and both come up together.
-- **You bend down.** `lean` moves the garden's camera (after `movePlayer` has set it) up to `BEND` metres straight along
-  the line to the circle, so the circle stays exactly where it was on the screen and aiming is not touched. It never comes
-  nearer than 0.95 m or through a wall, stays down while you keep clicking, and straightens up after, whatever is in hand.
+- **You squat down.** `lean` moves the garden's camera (after `movePlayer` has set it) to `NEAR` (1 m) from the circle,
+  looking down on it at `DOWN` (62 degrees) or as steeply as you already look, with the circle in the middle of the
+  screen; aiming itself is not touched. It never goes through a wall (`free`), stays down while you keep clicking, and
+  comes up after, whatever is in hand. This is what makes the arm look right: before, the hand touched leaves nearly 2 m
+  away, so the arm had to look 2 m long. On the farthest leaves the eyes move at up to 6 m/s; don't make it quicker.
 - **The hand** comes down from above with its fingers spread, rakes back towards you and closes on a clump, comes up (a
   few leaves slip off, copies only), goes into the mouth of the sack, opens there and comes out empty. About 1.5 s for one
   click, in parts (`LONG`, `REACH` to `BACK`). Its poses on the ground turn with the view, so it looks the same however
   steeply you look. The fingers of the open glove are shaped apart (`openGeo` in `hands.js`) and come together as it closes.
+- **The arm** (`reachArm` in `hands.js`, `bendArm` in `grab.js`) is one sleeve on a chain of bones, from the cuff round
+  the elbow to a shoulder off the picture. Arjun turned down a straight tube ("so weird") and then an arm with an elbow
+  that was still far longer than a real one ("way too long", "hyper unnatural"). So `FORE` and `UPPER` are a real arm's
+  lengths beside the glove (29 and 30 cm); **never lengthen them**: when the hand is out of reach the shoulder follows. The
+  model is the recording seen from the person's own eyes: the forearm comes up short from the bottom of the view, the
+  elbow is at or below its edge, and the hand is in line with it (on a tall phone it leaves by the right edge). The wrist
+  turns `limit` at most: past that the hand comes round about what it holds. Locker outfits: `parts` in `locker.js` must
+  copy `skinIndex` and `skinWeight`, and what an outfit hangs at the wrist lies along the forearm. Check outfits 8, 9 and
+  10 (wide cuffs) after any change to the arm.
 - **It is only a picture**: which leaves are taken is settled at the click. They lie where they are until the hand comes
-  for them and count as it closes, about 0.45 s after a click, a little later (at most 1.15 s) if the hand was at the sack.
+  for them and count as it closes, about 0.6 s after a click, a little later (at most 1.2 s) if the hand was at the sack.
   `step` in `leaves.js` draws them in (`vm.grab.target`: `rake`, how far the hand has closed, for how long, and where its
   fingers are), and `onGone` in `game.js` hands each one to `vm.grab.arrive` with where it lay, so it carries on from there
   in its own shape and colour (up to 52, 24 with plain shapes).
