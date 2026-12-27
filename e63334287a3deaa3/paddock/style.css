@@ -28,7 +28,7 @@ body.quiet #hud>*{visibility:hidden}
 #posBox{position:absolute;left:calc(16px + var(--sl));top:calc(14px + var(--st));background:var(--scr);padding:8px 14px 8px 12px;display:flex;align-items:baseline;gap:2px;height:60px}
 #hPos{font-stretch:125%;font-weight:900;font-size:46px;line-height:44px}#hOf{font-weight:600;font-size:18px;opacity:.75}
 #hLap{margin-left:14px;font-weight:700;font-size:17px;white-space:nowrap}
-#posBox.solo #hPos,#posBox.solo #hOf{display:none}#posBox.solo{height:40px;align-items:center}#posBox.solo #hLap{margin-left:2px}
+#posBox{transition:background .3s}#posBox.up{background:rgba(20,96,54,.95);transition:none}#posBox.dn{background:rgba(160,40,14,.92);transition:none}#posBox.solo #hPos,#posBox.solo #hOf{display:none}#posBox.solo{height:40px;align-items:center}#posBox.solo #hLap{margin-left:2px}
 #board{position:absolute;left:calc(16px + var(--sl));top:calc(78px + var(--st));margin:0;padding:0;list-style:none;width:218px;font-size:14px;font-weight:600}
 #board li{display:flex;gap:8px;padding:3px 10px 3px 8px;background:rgba(16,18,21,.62);height:25px;line-height:19px}#board li.me{background:var(--lit);color:var(--ink)}
 #board b{width:18px;text-align:right;font-weight:800}#board span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board em{font-style:normal;font-variant-numeric:tabular-nums;opacity:.85}
