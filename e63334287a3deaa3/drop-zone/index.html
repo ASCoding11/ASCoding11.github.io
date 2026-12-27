@@ -7930,13 +7930,18 @@ function legTo(L,x,f,h,pit,turn){
 // crawl on hands and knees, left hand with right knee: each stays where it came down while the body goes over it and swings
 // forward low over the ground, for the way that hand or knee really goes, so turning on the spot moves the hands sideways and nothing
 // slides. Whoever picks somebody up is on one knee with both hands on them (u.rk). In the figure's own units, on flat ground:
+// Being revived, the downed one lifts his head, gets an arm under him and comes up as the revive fills (u.rp follows its progress,
+// u.up = liftAt of it is how much of u.dk is taken back in the drawing), and sinks again if it is broken off. Only where the
+// progress is known: the picking up runs on this machine (you, and the host's bots). PRESS is the helper working on him.
 // lowBody puts the hips at H and leans the body by L.pit, L.o is how far the figure is lifted for that; L.tilt lays it along a slope.
 // CRAWL_L: the way of one round of all four, .8 m. crawlAt: where a hand or knee is (_cw: along the way, and how far lifted) at p of
 // its round, on the ground for the first d of it; it leaves and comes down at the speed of the ground, so neither end of it skids.
+const liftAt=p=>.06*sm01((p-.1)/.5)+.94*sm01((p-.68)/.32),pressAt=t=>{const x=t%600/600;return x<.18?sm01(x/.18):x<.34?1:1-sm01((x-.34)/.66)};
+function revOf(e){const id=sqId(e);let q=0;const f=r=>{if(r.revT>0&&r.revId===id&&r.model&&r.model.userData.rvA>0)q=Math.max(q,r.revT/REV_T)};f(player);for(const b of bots.values())if(b.local)f(b);return q}
 const CRAWL_L=1,LOW_H=.5,LOW_B=.45,LOW_P=[new V3(-.7,-.5,.2),new V3(.7,-.5,.2)],_lq2=new THREE.Quaternion(),_cw=[0,0],sm01=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
 function crawlAt(p,d){p-=Math.floor(p);const s=CRAWL_L*d;if(p<d){_cw[0]=s*(.5-p/d);_cw[1]=0}else{const q=(p-d)/(1-d),h=q*q*(3-2*q);_cw[0]=s*(h-.5)+CRAWL_L*(1-d)*(h-q);_cw[1]=Math.sin(Math.PI*q)}return _cw}
 function lowBody(e,u,dt,ey,yr,fwd,lat,flat){
-  const m=e.model,L=u.lo||(u.lo={pit:0,o:0,tilt:0,am:0,ys:0,hf:0,hx:0,hw:0,kf:0,kx:0,b:0,hb:0,kn:[0,0,0,0],kl:[0,0]}),rk=u.dk>0?0:sm01(u.rk),k=sm01(Math.max(u.dk/.5,u.rk||0)),b=L.b=sm01((u.dk-.35)/.65),g=e.onGround?1:0;
+  const m=e.model,L=u.lo||(u.lo={pit:0,o:0,tilt:0,am:0,ys:0,hf:0,hx:0,hw:0,kf:0,kx:0,b:0,hb:0,kn:[0,0,0,0],kl:[0,0]}),rk=u.dk>0?0:sm01(u.rk),D=u.dk*(1-(u.up||0)),k=sm01(Math.max(D/.5,u.rk||0)),b=L.b=sm01((D-.35)/.65),g=e.onGround?1:0;
   // how fast the hands (1.1 m ahead of where they stand) and the knees go over the ground, a turn included
   L.ys+=(clamp(yr,-4,4)*g-L.ys)*(1-Math.exp(-dt*12));const hx=lat*g-L.ys*1.13,kx=lat*g-L.ys*.66,f=fwd*g,S=Math.hypot(f,Math.abs(hx)>Math.abs(kx)?hx:kx),q=1-Math.exp(-dt*12);
   L.am+=((S>.08&&!flat?Math.min(1,Math.sqrt(S/1.4))*(1-.25*Math.min(1,Math.abs(kx)/S)):0)-L.am)*q;   // (shorter steps sideways: a knee can only go so far out)
@@ -7967,11 +7972,11 @@ function kneelBy(e,sp,dt){const u=e.model.userData,was=u.kw||0;u.kw=Math.min(0,w
   u.kw=was+dt;return was>.5?sqId(m):null}
 // the hands: on the ground under the shoulders, or on whoever is being picked up (their back)
 function lowArms(e,u,flat){
-  const L=u.lo,c=Math.cos(L.pit),s=Math.sin(L.pit),ph=e.walk/(2*Math.PI),sf=-1.38*s,rv=!(u.dk>0),w=rv?sm01(u.lh?u.rk:(u.rk-.5)*2):sm01(u.lh?(u.dk-.2)/.55:(u.dk-.45)/.4);
-  let mf=sf+.42,mx=0,my=.5;if(rv){const a=u.rv?entById(u.rv):null;if(a){const y=e.yaw,dx=a.pos.x-Math.sin(a.yaw)*.85-e.pos.x,dz=a.pos.z-Math.cos(a.yaw)*.85-e.pos.z,f=(-dx*Math.sin(y)-dz*Math.cos(y))/BS,r=(dx*Math.cos(y)-dz*Math.sin(y))/BS;if(f>.3){const q=Math.min(1,(sf+.62)/f);mf=f*q;mx=r*q;my=(a.pos.y-e.pos.y)/BS+.62}}}
+  const L=u.lo,c=Math.cos(L.pit),s=Math.sin(L.pit),ph=e.walk/(2*Math.PI),sf=-1.38*s,rv=!(u.dk>0),D=u.dk*(1-(u.up||0)),w=rv?sm01(u.lh?u.rk:(u.rk-.5)*2):sm01(u.lh?(D-.2)/.55:(D-.45)/.4),under=sm01(((u.rp||0)-.15)/.3);
+  let mf=sf+.42,mx=0,my=.5;if(rv){const a=u.rv?entById(u.rv):null;if(a){const au=a.model&&a.model.userData.up||0,y=e.yaw,dx=a.pos.x-Math.sin(a.yaw)*(.85-.55*au)-e.pos.x,dz=a.pos.z-Math.cos(a.yaw)*(.85-.55*au)-e.pos.z,f=(-dx*Math.sin(y)-dz*Math.cos(y))/BS,r=(dx*Math.cos(y)-dz*Math.sin(y))/BS;if(f>.3){const q=Math.min(1,(sf+.62)/f);mf=f*q;mx=r*q;my=(a.pos.y-e.pos.y)/BS+.62+.5*au-.07*(u.pr||0)}}}
   for(let k=0;k<2;k++){let F,X,Y;
     if(rv){F=mf+(k?.06:-.06);X=mx+(k?.13:-.13);Y=my}
-    else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31:-.31)+q*L.hx+(k?.14:-.14)*flat;Y=.07+_cw[1]*.15*L.am}
+    else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31-.28*under:-.31)+q*L.hx+(k?.14:-.14)*flat;F-=k?.2*under:0;Y=.07+_cw[1]*.15*L.am}
     Y-=L.o;_ht.set(X,Y*c-F*s,-Y*s-F*c);armIK(u,k,_ht,LOW_P[k],w)}}
 // Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
 // fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
@@ -7995,7 +8000,7 @@ function fallPose(e,u,t,sc){
   const m=e.model;let F=u.fall;
   if(!F||t<F.t){
     const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),hard=on&&(H.sum>=40||H.head),vx=e.vel.x,vz=e.vel.z,v=Math.hypot(vx,vz),run=!hard&&v>2.5,x=run?vx/v:on?H.x:sy,z=run?vz/v:on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy;
-    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,dk:u.dk,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:m.rotation.x};
+    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,dk:u.dk*(1-(u.up||0)),way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:m.rotation.x};
     _fv.set(0,LEG_U*BS,0).applyEuler(m.rotation).add(m.position).sub(e.pos);F.hx=_fv.x;F.hy=_fv.y;F.hz=_fv.z;   // (where the hips are as it begins: ahead of the feet when they were kneeling, and low, so the fall is taken up from there)
     F.sk=0;if(u.rk>0){const h=F.A.h;let i=0;while(i<h.length-1&&h[i]>F.hy/(BS*LEG_U)+.05)i++;F.sk=i*F.A.dt*.6}
     F.turn=F.way>0?Math.atan2(-s,-f):Math.atan2(s,f);F.turn=clamp(F.turn,-1.2,1.2)*-1;   // (the front, or the back, toward where it came from)
@@ -8004,7 +8009,7 @@ function fallPose(e,u,t,sc){
     F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
-  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
+  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.up=u.rp=0;u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
   const A=F.A,q=Math.min((t+F.sk)/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/(F.sk>0?.24:.12),0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
   const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+F.hy/L*b;
   m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
@@ -8172,7 +8177,8 @@ function poseModel(e,dt){
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
   u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/.45),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
-  u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
+  u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
+  if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.up=u.rp?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
   // slow fall (dv, from the pitch everyone already sends; the fall itself is the same speed either way)
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
@@ -8291,7 +8297,7 @@ function poseModel(e,dt){
     const p=((ph/(2*Math.PI))%1+1)%1,v=Math.min(1,am/.8),f=v*cf,a=u.cbw*v,mid=GX.g.am+(GX.n.am-GX.g.am)*GX.k,hy=gaitTab('hy',p,1);
     u.hipT=hy*f;pf[1]+=(gaitTab('cy',p,1)*(.35+.45*u.cbw)-hy)*f;pf[14]+=gaitTab('cr',p,1)*(.3+.4*u.cbw)*f;pf[0]-=(.05+.13*u.cbw)*rk*cf;
     if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
-  else if(u.rk>0&&!(u.dk>0))pf[0]-=.4*sm01(u.rk)+(RM?0:.05*Math.sin(now*.0055)*sm01(u.rk));   // (picking up: bent over them, pressing down)
+  else if(u.rk>0&&!(u.dk>0)){const a=u.rv?entById(u.rv):null,au=a&&a.model&&a.model.userData.up||0;u.pr=RM?0:pressAt(now)*(1-au*1.25);pf[0]-=sm01(u.rk)*(.4*(1-.6*au)+.08*u.pr)}   // (picking up: bent over them, pressing down, then coming up with them)
   else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
   if(u.fp){   // just been hit (hurtFx)
     u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
@@ -8322,10 +8328,12 @@ function poseModel(e,dt){
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
+  if(u.rp)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);   // (being revived: head and shoulders come up off the ground first)
   posePut(u,pf);if(lh)lowArms(e,u,0);
   if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
   // a shot: the right shoulder goes back and the chest rocks with it; the gun goes exactly as far as the shoulder does
   // (rc, added to it below), so it stays in the hands and on its line; the head keeps facing where it was
+  if(u.rp)u.bones[7].rotation.x+=(.5-.1*u.up)*sm01(u.rp/.2)*(1-u.up);   // (being revived: the head comes up first, to whoever it is)
   const rc=lo||e.glide||hh?0:bodyKick(e,u,u.gk,dt),R=rc?BODY_KICK[u.gk]:null;u.rwx=u.rwz=0;
   if(R){const b1=u.bones[1];b1.updateMatrix();_rca.set(...ARM_P[1]);_rca.y-=SPINE_Y;_rcb.copy(_rca).applyMatrix4(b1.matrix);
     b1.rotation.y-=rc*R[0];b1.rotation.x+=rc*R[1];b1.updateMatrix();_rca.applyMatrix4(b1.matrix).sub(_rcb);u.bones[7].rotation.y+=rc*R[0]}

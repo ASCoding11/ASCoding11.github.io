@@ -553,6 +553,13 @@ shot can hit does too. In a match on one machine that area follows the kneeling 
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
 Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
+  **Being picked up (December 2026):** as the revive fills, the one on the ground lifts head and shoulders, plants a hand under the
+chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it takes back that
+share of `u.dk` in the drawing only), so standing has no jump; let go and they sink again. The helper presses on them (`pressAt`, no
+sine wave) and comes up with them. Drawn only where the progress is known: your own picking up (seen by you) and the host's bots
+(seen by the host). Nothing is sent for it, so other windows, including the one being picked up, see them lie until it is done.
+Their hit boxes stay the low ones: up to about 70% a shot at the drawn head counts, after that the rising head and chest are above
+the box. Changing that means changing `hitboxes`, which is play, not drawing.
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
