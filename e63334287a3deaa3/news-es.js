@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: get right down to the leaves": "Leaf Sweep: agáchate hasta las hojas",
+    "Leaf Sweep": "Leaf Sweep",
+    "Grab a handful and you now squat down over the leaves, as you would in a real garden.": "Al coger un puñado, ahora te agachas sobre las hojas, como en un jardín de verdad.",
+    "Your arm is a real arm's length and no longer stretches across the screen.": "Tu brazo mide lo que un brazo de verdad y ya no se estira por la pantalla.",
     "Keyed Up: see what you type": "Keyed Up: mira lo que escribes",
     "A bar under the passage shows the word you're typing, with every wrong letter in red.": "Una barra bajo el texto muestra la palabra que escribes, con cada letra equivocada en rojo.",
     "Stringwatch: a bang means it's clear": "Stringwatch: un golpe significa que ya no hay nadie",

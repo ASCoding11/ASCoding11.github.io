@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.11', title: 'Leaf Sweep: get right down to the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Grab a handful and you now squat down over the leaves, as you would in a real garden.',
+      'Your arm is a real arm\'s length and no longer stretches across the screen.']},
     {date: '2026-12-26', version: '2.242.10', title: 'Keyed Up: see what you type', kind: 'fix',
      tags: ['Keyed Up'], items: [
       'A bar under the passage shows the word you\'re typing, with every wrong letter in red.']},
