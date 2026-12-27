@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch's camera map in Spanish": "El mapa de cámaras de Stringwatch, en español",
+    "Stringwatch": "Stringwatch",
+    "Español": "Español",
+    "The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera's name in Spanish too.": "La marca de tu lugar en el mapa de cámaras ahora dice TÚ en español, y los lectores de pantalla también dicen el nombre de cada cámara en español.",
     "Slide Squad: race for a cup": "Slide Squad: compite por una copa",
     "Race for a cup": "Compite por una copa",
     "Slide Squad": "Slide Squad",

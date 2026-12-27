@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
+     tags: ['Stringwatch', 'Español'], items: [
+      'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
     {date: '2026-12-27', version: '2.245', title: 'Slide Squad: race for a cup', kind: 'feature',
      cover: 'Race for a cup', games: ['Slide Squad'], tags: ['Slide Squad', 'Racing'], items: [
       'Three cups to win: Street, Mountain and Squad, with three or six races each.',
