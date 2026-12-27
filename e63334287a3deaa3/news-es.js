@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slide Squad: your first tap counts": "Slide Squad: tu primer toque cuenta",
+    "Slide Squad": "Slide Squad",
+    "Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.": "Toca un botón del menú mientras Slide Squad todavía carga y se abrirá en cuanto el juego esté listo. Antes, con una conexión lenta, ese toque se perdía.",
     "Stringwatch's camera map in Spanish": "El mapa de cámaras de Stringwatch, en español",
     "Stringwatch": "Stringwatch",
     "Español": "Español",
