@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-26', version: '2.242.9', title: 'Stringwatch: a bang means it\'s clear', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there.']},
     {date: '2026-12-26', version: '2.242.8', title: 'Keyed Up: bigger typing text', kind: 'fix',
      tags: ['Keyed Up'], items: [
       'The passage you type is bigger and fills more of the screen, on computers and phones.']},
