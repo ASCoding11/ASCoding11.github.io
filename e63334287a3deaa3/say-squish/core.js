@@ -33,6 +33,8 @@
  *           takes the photo before the clock does. The others run after the picture. Everybody gets the camera the same number of times.
  *   hats    hats lie about and more drop from above. Walk over one and it goes on top of the ones you wear, up to seven. Run into somebody fast and their top one
  *           flies off; hop onto them and two do. More hats, slower feet. Every hat on your head at the flash is points, and the most of all gets a bonus.
+ *   mirror  pairs on two sides of a pane of glass: one is real, the other is their reflection and must be in the mirrored spot when it flashes, with no warning.
+ *           The reflection is paid for how near that they are, the real one for how far. Roles swap and pairs change every photo (cast()).
  * S.hold: who has the phone (selfie) or the camera (camera), or three bits for everybody (slot()): cake has a slice (1) and slices in the basket (2, 4); hats how many are worn; stools sits; pile how high up; ball the team (1) and who booted it last (2); scarf the seat of whoever is on the other end (your own: the coat stand); sneeze has the sneeze (1), it went off or got you (2), it was squashed or you squashed it (4); pie holds a pie (1), cream on the face, fading from 3 to 0 (2, 4).
  * tw: a twist on a round (ice, moon, wind, dark or sea). dbl: the last round of a show counts double.
  * pack() and unpack() turn a whole round into one short line of text and back: that is what the phone running a match sends the others, and all that
@@ -223,7 +225,7 @@
     if (S.kind === 'pie') S.ps.forEach(function (p) { toss(S, p); });
     for (i = 0; i < S.n; i++) move(S, S.ps[i]);
     for (k = 0; k < 2; k++) for (i = 0; i < S.n; i++) { a = S.flip ? S.n - 1 - i : i; for (j = a + 1; j < S.n; j++) touch(S, S.ps[a], S.ps[j], k); } S.flip = !S.flip;
-    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); } if (S.kind === 'ducks') waddle(S); if (S.kind === 'cake') S.ps.forEach(function (p) { cake(S, p); }); else if (S.kind === 'stools') stools(S); else if (S.kind === 'pile') pile(S); else if (S.kind === 'pie') pies(S); else if (S.kind === 'ball') roll(S); else if (S.kind === 'scarf') tug(S); else if (S.kind === 'fans') { if (S.ph === 'go') spot(S); } else if (S.kind === 'sneeze') nose(S); else if (S.kind === 'seesaw') teeter(S); else if (S.kind === 'hats') hatStep(S); else if (S.kind === 'mirror') glass(S);
+    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); } if (S.kind === 'ducks') waddle(S); if (S.kind === 'cake') S.ps.forEach(function (p) { cake(S, p); }); else if (S.kind === 'stools') stools(S); else if (S.kind === 'pile') pile(S); else if (S.kind === 'pie') pies(S); else if (S.kind === 'ball') roll(S); else if (S.kind === 'scarf') tug(S); else if (S.kind === 'fans') { if (S.ph === 'go') spot(S); } else if (S.kind === 'sneeze') nose(S); else if (S.kind === 'seesaw') teeter(S); else if (S.kind === 'hats') hatStep(S);
     if (S.phone) for (i = 0; i < S.n; i++) { p = S.ps[(i + S.tick) % S.n]; if (!p.off && p.down <= 0 && Math.hypot(p.x - S.phone.x, p.z - S.phone.z) < 0.75) { give(S, p); break; } }
     if (S.ph === 'go' && (S.t <= 0 || S.kind === 'camera' && S.ps[S.hold] && S.ps[S.hold].hop && ready(S))) snap(S);
   }
@@ -326,8 +328,9 @@
   }
   // ---- Bad Mirror: a sheet of glass down the middle. Left of it are the real ones, right of it their reflections, who are paid for copying: the same distance from the glass, the same
   // depth, in the air when they are. A real one is paid for every bit of the copy that is wrong. Who is which, and whose, comes from the seed and the photo's number alone, so nothing is
-  // sent. How well a reflection has been doing lately is in p.held (0 to 1); the photo counts half that and half the instant of the flash
-  var MIRROR = { pay: 160, near: 0.2, far: 0.95, up: 0.8, tau: 0.55, now: 0.7, wall: 0.5, slack: 0, drag: 0.85, pow: 1 };
+  // sent. Only the instant of the flash counts, and nobody is told when that is (no 3, 2, 1: the real one must not be able to time a dodge). A copy within near of the spot is
+  // whole, one further than far is nothing; up is how much height counts; wall is how close to the glass anybody may go; drag slows the real one a touch, for reflections on a slow line
+  var MIRROR = { pay: 160, near: 0.15, far: 0.98, up: 0.8, wall: 0.5, drag: 0.95 };
   // of[i]: whose reflection i is, or -1 for a real one. With an odd number one real one has two, and twins pass through each other
   function cast(S) {
     var c = S.cast; if (c && c.k === S.shot && c.n === S.n) return c.of;
@@ -336,22 +339,18 @@
     S.cast = { k: S.shot, n: n, of: of }; return of;
   }
   function twins(S, a, b) { var of = cast(S); return of[a.i] >= 0 && of[a.i] === of[b.i]; }
-  // how good a copy i is, 0 to 1: against where theirs is now or was in the last MIRROR.slack of a second, whichever is nearest, so a slow line doesn't lose the photo
+  // how good a copy i is, 0 to 1
   function likeness(S, i) {
-    var p = S.ps[i], j = cast(S)[i], q = S.ps[j]; if (!q) return 0; var l = S.trail && S.trail[j] || [], d = 99, k;
-    for (k = l.length - 1; k >= -1; k--) { var o = k < 0 ? q : l[k]; d = Math.min(d, Math.hypot(p.x + o.x, p.z - o.z, (p.y - o.y) * MIRROR.up)); }
-    return Math.pow(clamp((MIRROR.far - d) / (MIRROR.far - MIRROR.near), 0, 1), MIRROR.pow);
+    var p = S.ps[i], q = S.ps[cast(S)[i]]; if (!q) return 0;
+    return clamp((MIRROR.far - Math.hypot(p.x + q.x, p.z - q.z, (p.y - q.y) * MIRROR.up)) / (MIRROR.far - MIRROR.near), 0, 1);
   }
-  // what the photo makes of i's copying so far
-  function copied(S, i) { return MIRROR.now * likeness(S, i) + (1 - MIRROR.now) * clamp(S.ps[i].held, 0, 1); }
   // everybody takes their places: real ones spread from front to back, each reflection where theirs shows it (a twin stands just behind)
   function stand(S) {
     var of = cast(S), h = Math.floor(S.n / 2), k = 0, taken = [];
-    S.trail = []; S.ps.forEach(function (p) { p.y = p.vx = p.vy = p.vz = p.flat = p.down = p.off = p.smile = p.cd = p.safe = 0; p.air = false; p.held = of[p.i] < 0 ? 0 : 1; });
+    S.ps.forEach(function (p) { p.y = p.vx = p.vy = p.vz = p.flat = p.down = p.off = p.smile = p.cd = p.safe = p.held = 0; p.air = false; });
     S.ps.forEach(function (p) { if (of[p.i] >= 0) return; p.z = DEEP * (k + 0.5) / h; p.x = -(k % 2 ? 0.62 : 0.38) * S.half - 0.1; k++; });
     S.ps.forEach(function (p) { var q = S.ps[of[p.i]]; if (!q) return; p.x = -q.x; p.z = q.z + (taken[q.i] ? (q.z < DEEP / 2 ? 0.45 : -0.45) : 0); taken[q.i] = 1; });
   }
-  function glass(S) { if (S.ph !== 'go') return; var of = cast(S), k = Math.min(1, DT / MIRROR.tau), len = Math.round(MIRROR.slack * HZ); if (!S.trail) S.trail = []; S.ps.forEach(function (p) { var l = S.trail[p.i] || (S.trail[p.i] = []); if (of[p.i] >= 0) l.length = 0; else { l.push({ x: p.x, y: p.y, z: p.z }); if (l.length > len) l.shift(); } }); S.ps.forEach(function (p) { p.held = of[p.i] < 0 ? 0 : p.held + (likeness(S, p.i) - p.held) * k; }); }
   function pane(S, p) { var real = cast(S)[p.i] < 0, a = real ? -S.half : MIRROR.wall, b = real ? -MIRROR.wall : S.half; if (p.x < a) { p.x = a; if (p.vx < 0) p.vx *= -0.2; } if (p.x > b) { p.x = b; if (p.vx > 0) p.vx *= -0.2; } }
   // ---- Grandma's Cake: a slice at the table if your hands are empty, into the basket if they aren't. Three a nap is all a basket holds
   // How much cake is left. A slice that was dropped or confiscated is back on the plate
@@ -541,7 +540,7 @@
     S.ps.forEach(function (p) { if (p.tied > 0) { p.tied -= DT * (p.hop ? 1 + SCARF.free : 1); if (p.off > 0) p.tied = 0; else p.down = Math.max(p.down, 0.45); } });          // wound up in it: down for longer than a shove, less if you tap HOP
     S.props.forEach(function (b) {
       var k = Math.max(0, 1 - SCARF.drag * DT); b.vx *= k; b.vz *= k; b.x += b.vx * DT; b.z += b.vz * DT;
-      S.ps.forEach(function (p) { if (p.off > 0 || p.y > 0.9) return; var dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz) || 0.01, o = R + 0.12 - d; if (o <= 0) return; b.x += dx / d * o * 0.7; b.z += dz / d * o * 0.7; p.x -= dx / d * o * 0.3; p.z -= dz / d * o * 0.3; b.vx += dx / d * 0.5; b.vz += dz / d * 0.5; });
+      S.ps.forEach(function (p) { if (p.off > 0 || p.y > 0.9) return; var dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz) || 0.01, o = R + 0.12 - d; if (o <= 0) return; b.x += dx / d * o * 0.7; b.z += dz / d * o * 0.7; p.x -= dx / d * o * 0.3; p.z = clamp(p.z - dz / d * o * 0.3, 0, DEEP); b.vx += dx / d * 0.5; b.vz += dz / d * 0.5; });
       b.x = clamp(b.x, -w, w); b.z = clamp(b.z, 0.3, DEEP - 0.3);
     });
     for (i = 0; i < S.n; i++) {
@@ -846,7 +845,7 @@
       else if (S.kind === 'fans') { n = got(S, i, j) ? 1 : 0; var fn = fanOf(S, i), sf = v > 0.1 && !p.off && fn >= 0 && !got(S, fn, j); q = v; j[i].by = fn; st = n > 0 && (sf || fn < 0); pts = n * FANS.got + (sf ? FANS.safe : 0); }     // by: whose idol they were
       else if (S.kind === 'pile') { q = slot(S, i); st = q > 0 && q === tall; j[i].by = p.load; pts = q * 60 + p.load * 25 + (st ? 40 : 0); }                                            // by: how many they carry
       else if (S.kind === 'hats') { n = p.off ? 0 : slot(S, i); q = n; j[i].by = n; st = n > 0 && n === tall; pts = n * HATS.per + (st ? HATS.top : 0); }     // by: how many hats
-      else if (S.kind === 'mirror') { var of = cast(S), c = 0, m = 0; n = of[i]; if (n >= 0) { q = copied(S, i); pts = Math.round(MIRROR.pay * q); } else { S.ps.forEach(function (o, k) { if (of[k] === i) { c += copied(S, k); m++; } }); q = m ? 1 - c / m : 0; pts = Math.round(MIRROR.pay * q); } j[i].by = n; st = pts >= MIRROR.pay * 0.75; }     // by: whose reflection they were, -1 for a real one
+      else if (S.kind === 'mirror') { var of = cast(S), c = 0, m = 0; n = of[i]; if (n >= 0) { q = likeness(S, i); pts = Math.round(MIRROR.pay * q); } else { S.ps.forEach(function (o, k) { if (of[k] === i) { c += likeness(S, k); m++; } }); q = m ? 1 - c / m : 0; pts = Math.round(MIRROR.pay * q); } j[i].by = n; st = pts >= MIRROR.pay * 0.75; }     // by: whose reflection they were, -1 for a real one
       else { st = i === star && v > 0; pts = S.kind === 'camera' && v < CAM.out ? 0 : Math.round(100 * q) * (st ? 2 : 1); }
       pts *= S.dbl; p.sum += pts; p.st.best = Math.max(p.st.best, pts); if (!pts) p.st.none++; if (st) p.st.star++; return { see: v, out: j[i].out, by: j[i].by, smile: p.smile, star: st, pts: pts };
     });
@@ -1146,6 +1145,6 @@
     }
   }
 
-  G.SQ = { MIRROR: MIRROR, cast: cast, likeness: likeness, copied: copied, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { MIRROR: MIRROR, cast: cast, likeness: likeness, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);
