@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake calls you Tú in Spanish": "Slither Snake te llama Tú en español",
+    "Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.": "Juega Práctica en español sin elegir un nombre y tu serpiente ahora se llama Tú en la tabla de posiciones.",
+    "Spanish": "Español",
     "Deepword's waiting line is in Spanish too": "La línea de espera de Deepword también está en español",
     "Deepword": "Deepword",
     "Spanish": "Español",
