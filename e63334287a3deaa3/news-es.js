@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sculpted heads in the realistic 3D games": "Cabezas esculpidas en los juegos 3D realistas",
+    "Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.": "Jugadores, golfistas y soldados tienen ahora caras con relieve de verdad: cuencas de los ojos, narices, labios y orejas que reciben la luz, en lugar de una foto sobre una cabeza lisa.",
+    "Skin, eyebrows, stubble and beards are painted fresh, and head and neck are one skin.": "La piel, las cejas y las barbas están pintadas de nuevo, y la cabeza y el cuello comparten una sola piel.",
+    "In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.": "En Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline y Warzone.",
     "Slide Squad: throw it sideways and hold it": "Slide Squad: ponlo de lado y aguanta",
     "Slide Squad": "Slide Squad",
     "Race five rivals on six circuits, and slide through the bends to fill your boost.": "Corre contra cinco rivales en seis circuitos y derrapa en las curvas para llenar tu turbo.",

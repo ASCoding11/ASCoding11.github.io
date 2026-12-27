@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.244', title: 'Sculpted heads in the realistic 3D games', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.',
+      'Skin, eyebrows, stubble and beards are painted fresh, and head and neck are one skin.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
     {date: '2026-12-26', version: '2.243', title: 'Slide Squad: throw it sideways and hold it', kind: 'game',
      games: ['Slide Squad:drift'], img: 'm/thumbs/drift.jpg', tags: ['Slide Squad'], items: [
       'Race five rivals on six circuits, and slide through the bends to fill your boost.',
