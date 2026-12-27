@@ -37,7 +37,7 @@
   // ---------- the picture ----------
   const TIER = { low: 0, medium: 1, high: 2 }, auto = () => { let q = COARSE || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2; if (save.slow) q = Math.max(0, q - save.slow); return q; };
   let q = Q.has('gfx') && TEST ? +Q.get('gfx') : TIER[save.set.gfx] == null ? auto() : TIER[save.set.gfx], V, S = null;
-  const view = (cv) => { SF.low = q < 1; V = new SF.View(cv, q); V.calm = !!save.set.calm; V.wear(save.kit); V.size(); };
+  const view = (cv) => { SF.low = q < 1; V = new SF.View(cv, q); V.calm = !!save.set.calm; V.heard = (k) => { if (S && mode !== 'title') A.event({ t: 'body', into: k }, S); }; V.gone = () => { if (S && mode !== 'title') A.event({ t: 'under' }, S); }; V.wear(save.kit); V.size(); };
   try { view($('gl')); } catch (e) { console.error(e); $('nogl').hidden = false; $('load').hidden = true; return; }
   addEventListener('resize', () => V.size());
 
