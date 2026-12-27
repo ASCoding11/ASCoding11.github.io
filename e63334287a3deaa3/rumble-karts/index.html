@@ -1861,7 +1861,7 @@ class BotBrain {
         case 'shrink': go = k.itemHeld > 1; break;
         case 'popper': go = (de > 10 && de < 30 && Math.abs(ae) < .35) || k.itemHeld > 9; break;
         case 'wesley': go = (de < 45 && Math.abs(ae) < .25) || k.itemHeld > 10; break;
-        case 'gandiva': go = (de < 85 && Math.abs(ae) < .6) || k.itemHeld > 16; if (de < 60) inp.steer = clamp(-ae * 3, -1, 1); break;
+        case 'gandiva': go = (de < 85 && Math.abs(ae) < .6 && lineClear(k.x, k.z, e.x, e.z)) || k.itemHeld > 16; if (de < 60) inp.steer = clamp(-ae * 3, -1, 1); break;
         case 'turbo': go = dist > 22 && Math.abs(diff) < .25; break;
         case 'cream': go = (de < 22 && Math.abs(ae) < .3 * this.skill && lineClear(k.x, k.z, e.x, e.z)) || k.itemHeld > 12; if (de < 30 && !inp.park) inp.steer = clamp(-ae * 3, -1, 1); break;
         case 'whip': go = !!whipTarget(k); if (de < 24 && !inp.park) inp.steer = clamp(-ae * 3, -1, 1); break;

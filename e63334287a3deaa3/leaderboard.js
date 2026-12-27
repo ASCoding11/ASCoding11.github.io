@@ -193,6 +193,8 @@
       'Best score (Dessert)': 'Mejor puntaje (Postres)', 'Best score (Sand)': 'Mejor puntaje (Arena)', 'Biggest tile (Classic)': 'Ficha más grande (Clásico)',
       'Most lines in a game (Classic)': 'Más líneas en una partida (Clásico)', 'Fastest escape (Normal or Hard)': 'Escape más rápido (Normal o Difícil)',
       'Escapes (all time)': 'Escapes (histórico)', 'Teammates pulled out (all time)': 'Compañeros rescatados (histórico)',
+      'Best chain': 'Mejor cadena', 'Places with gold (of 6)': 'Lugares con oro (de 6)', 'Online battles won (all time)': 'Batallas en línea ganadas (histórico)',
+      'Battles won': 'Batallas ganadas', 'Runs finished (all time)': 'Carreras terminadas (histórico)',
       'Matches won (all time)': 'Partidas ganadas (histórico)', 'Beds broken (all time)': 'Camas rotas (histórico)',
       'Final knockouts (all time)': 'Eliminaciones finales (histórico)', 'Gloomwardens beaten (all time)': 'Gloomwardens vencidos (histórico)',
       'Wins against the computer': 'Victorias contra la computadora', 'Touchdowns (all time)': 'Touchdowns (histórico)',
@@ -448,6 +450,13 @@
       { k: 'wins', l: 'Matches won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
       { k: 'beds', l: 'Beds broken (all time)', chip: 'Beds broken', f: 'n', u: 'bed', rate: 1 / 20 },
       { k: 'finals', l: 'Final knockouts (all time)', chip: 'Final KOs', f: 'n', u: 'final knockout', rate: 1 / 10 }] },
+    // Slide Squad: a run is two minutes and a battle three; an online battle needs a real opponent to move the Elo.
+    { d: 'drift', n: 'Slide Squad', st: [
+      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+      { k: 'chain', l: 'Best chain', chip: 'Best chain', f: 'n', hi: 2000000 },
+      { k: 'golds', l: 'Places with gold (of 6)', chip: 'Golds', f: 'n', hi: 6 },
+      { k: 'wins', l: 'Online battles won (all time)', chip: 'Battles won', f: 'n', u: 'win', rate: 1 / 150 },
+      { k: 'runs', l: 'Runs finished (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 100 }] },
     { d: 'lanternhold', n: 'Tower Defense', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
     // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.

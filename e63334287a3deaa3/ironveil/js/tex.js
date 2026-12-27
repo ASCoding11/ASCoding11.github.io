@@ -252,8 +252,10 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       // spalled patches with the stones in it showing, rust running from the steel inside, cracks (December 2026)
       float sp = smoothstep(0.66, 0.7, fbm(uv + 0.45, vec2(8.0), 5)), cr = smoothstep(0.94, 0.99, ridge(uv + 0.31, vec2(6.0), 4));
       float rs = smoothstep(0.6, 0.9, fbm(uv + 0.2, vec2(20.0, 2.0), 4)) * smoothstep(0.55, 0.7, fbm(uv + 0.9, vec2(5.0), 3));
-      s.alb = mix(s.alb, mix(vec3(0.07, 0.065, 0.06), vec3(0.24, 0.22, 0.2), v.z) * (0.7 + 0.6 * f), sp);
-      s.alb = mix(s.alb, vec3(0.16, 0.075, 0.03), rs * 0.55) * (1.0 - 0.65 * cr); s.h -= sp * 0.3 * (1.0 - 0.5 * v.z) + cr * 0.25; s.ao *= 1.0 - 0.3 * sp - 0.4 * cr;` },
+      // (fine gravel, 1.5-2 cm, set in cement: with bigger stones and more contrast it looked like camouflage paint)
+      vec3 g = voro(uv + 0.07, vec2(170.0)); float st = smoothstep(0.03, 0.14, g.y - g.x) * step(0.3, g.z);
+      s.alb = mix(s.alb, mix(vec3(0.15, 0.142, 0.128) * (0.7 + 0.6 * f), mix(vec3(0.115, 0.11, 0.104), vec3(0.215, 0.2, 0.178), fract(g.z * 7.3)), st * 0.85), sp);
+      s.alb = mix(s.alb, vec3(0.16, 0.075, 0.03), rs * 0.55) * (1.0 - 0.65 * cr); s.h -= sp * (0.3 - 0.14 * st) + cr * 0.25; s.ao *= 1.0 - 0.3 * sp - 0.4 * cr;` },
     leather: { tile: 0.25, bump: 1.4, src: `
       vec3 v = voro(uv, vec2(46.0)); float n = fbm(uv, vec2(8.0), 4), cr = smoothstep(0.02, 0.1, v.y - v.x);
       s.tint = 1.0; s.alb = vec3(0.62) * (0.6 + 0.4 * cr) * (0.7 + 0.5 * n); s.r = 0.5 + 0.3 * n; s.h = cr * 0.5 + n * 0.3; s.ao = 0.7 + 0.3 * cr;` },

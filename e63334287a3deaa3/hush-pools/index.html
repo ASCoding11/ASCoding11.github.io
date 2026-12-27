@@ -421,9 +421,11 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- better 3D models, made in code (see README) -->
+<script src="../peoplekit/people.js"></script> <!-- the photo-real people the swimmers are made from -->
+<script src="real.js"></script> <!-- the photo-real swimmers -->
 <script src="figures.js"></script> <!-- the swimmers, the monster and the small props -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
@@ -1417,7 +1419,7 @@ const runScore = P => P.revives * 10 + P.help * 4 - P.downs * 6;
 // ==/CORE==
 
 // =====================================================================
-//  Drawing (three.js r128). Colours are authored as they should look on screen (no colour management), so the
+//  Drawing (the site's three.js r187, which lights and colours as r128 did). Colours are authored as they should look on screen (no colour management), so the
 //  water shader, the fog and the tiles agree.
 // =====================================================================
 const $ = id => document.getElementById(id);
@@ -1978,7 +1980,7 @@ const WATER = new THREE.ShaderMaterial({
 // Light falling through the air under a working panel: brightest at the top, soft at the edges, and gone when the camera
 // is close or inside it (so it never washes over the screen).
 const CONE_MAT = new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uTint: { value: new THREE.Color(0x2a261d) } },
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true, uniforms: { uTint: { value: new THREE.Color(0x2a261d) } },
   vertexShader: `varying float vV; varying vec3 vWP; varying vec3 vWN; varying vec3 vC;
     void main(){ vec4 w = vec4(position, 1.0); vec3 n = normal; vC = vec3(1.0);
       #ifdef USE_INSTANCING
@@ -2167,6 +2169,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 const TOUCH = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
 const DEV = /[?&]dev=1\b/.test(location.search);
 const SET = Object.assign({ sens: 1, fov: 75, vol: 0.8, sfx: 1, amb: 0.7, soft: false, inv: false, gfx: TOUCH ? 1 : 2, lag: 0 }, json(store.get('hushpools:set')) || {});
+FIG.real.load(TOUCH || SET.gfx === 0 ? true : 'heads');   // the photo-real swimmers' files (the faces half-size on computers, everything on phones and Low); the built ones stand in until they come
 if (!DEV) SET.lag = 0;
 const saveSet = () => store.set('hushpools:set', JSON.stringify(SET));
 let SAVE = cleanSave(json(store.get('hushpools:save')));
@@ -3052,6 +3055,7 @@ function frame(now) {
   U.time.value += dt;
   if (warm) { warmFrame(dt); return; }
   if (tail) tailFrame(dt);
+  else if (!swapped && FIG.real.ready) { swapped = true; if ((ME && !ME.real) || (spare && !spare.S.real) || [...G.others.values()].some(o => o.view && !o.view.real)) tail = upgrade(); }
   if (G.mode === 'menu') { restDrawing(false); menuFrame(dt); draw(); return; }
   if (!halted()) playFrame(dt);
   // behind the pause menu (alone), in a run or in the lobby: the picture on the screen stays, and is only drawn again if something changes it
@@ -3081,6 +3085,8 @@ soon.port1.onmessage = () => { if (warm && wanted) { warmRun(45); if (warm) soon
 function* warming() {
   yield* levelSteps(G.W, true); G.Wk = '1:0';
   yield;
+  while (!wanted && FIG.real.loading()) yield WAIT;   // (somebody waiting to play gets the built swimmer at once)
+  for (const t of FIG.real.textures()) { renderer.initTexture(t); yield; }
   const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
   spare = { c, w, S: makeSwimmer(c, true, w) }; spare.S.g.visible = spare.S.blob.visible = false;
   yield;
@@ -3099,7 +3105,7 @@ function* firstDraw(what) {
   const gl = renderer.getContext(), dot = new THREE.WebGLRenderTarget(4, 4), marks = [];
   const list = [], mine = []; scene.traverse(o => { if (o.material) list.push(o); }); what.traverse(o => { if (o.material) mine.push(o); });
   // objects with the same kind share one shader (near enough: a wrong guess only puts two new ones in a lot)
-  const kind = o => { const m = o.material; return [o.type, m.isShaderMaterial ? m.uuid : m.type, !!m.map, m.vertexColors, m.transparent, m.fog, !!m.defines, m.skinning, !!o.instanceColor].join(); };
+  const kind = o => { const m = o.material; return [o.type, m.isShaderMaterial ? m.uuid : m.type, !!m.map, m.vertexColors, m.transparent, m.fog, !!m.defines, !!o.instanceColor].join(); };
   const seen = new Set(), todo = mine.filter(o => { const k = kind(o), first = !seen.has(k); seen.add(k); return first || o.isSkinnedMesh; });
   const behind = n => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n; };
   try {
@@ -3114,6 +3120,22 @@ function* firstDraw(what) {
     }
     while (!wanted && behind(0)) yield WAIT;
   } finally { marks.forEach(m => gl.deleteSync(m)); dot.dispose(); }
+}
+// the photo-real files came after somebody was already in: their swimmers are made and sent to the card a step at a time, then swapped in
+let swapped = false;
+function* upgrade() {
+  for (const t of FIG.real.textures()) { renderer.initTexture(t); yield WAIT; }      // (one picture a frame: the card does the work later)
+  const S = makeSwimmer(colorOf(myUid()), true, (LK.wire && LK.wire()) || ''); S.g.visible = S.blob.visible = false;
+  yield WAIT;
+  yield* firstDraw(S.g);
+  yield WAIT;
+  if (spare && !spare.S.real) { dropSwimmer(spare.S); spare = null; }
+  if (ME && !ME.real) {      // (not LK.game.again: only someone with a Locker has LK.wire)
+    const f = ME.face; dropSwimmer(ME); ME = makeSwimmer(colorOf(myUid()), true, (LK.wire && LK.wire()) || ''); ME.face = f; if (G.mode !== 'play') ME.g.visible = false; yield;
+  }
+  for (const o of G.others.values()) if (o.view && !o.view.real) { dropSwimmer(o.view); o.view = null; yield WAIT; }   // (made again by the next picture, one at a time)
+  yield WAIT;
+  dropSwimmer(S);      // (only now: while somebody uses the shader it isn't thrown away and built a second time)
 }
 function warmRun(ms) {
   if (window.AutoRes) AutoRes.hold(true);

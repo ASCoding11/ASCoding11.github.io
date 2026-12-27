@@ -2,12 +2,9 @@
 
 `e63334287a3deaa3/drift/` · [All notes](../../README.md)
 
-Slide Squad (Back Room; **preview, admin page only**: `window.DRIFT_PREVIEW` at the top of its `index.html` sends
-anyone without the `drift:preview` flag, which the admin page's "Slide Squad (preview)" button sets, back to the
-Back Room before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone
-row, typed address, Games page, leaderboard, Parties or Online entry, or What's new entry, and invite links open
-nothing: to play together, everyone opens it from the admin page and types the same room code. `new-games-launch.md`
-has the steps to open it), an original 3D drift racing game: race five rivals on six circuits, slide to fill a boost, or slide for points alone;
+Slide Squad (Back Room, in Cars; open to everyone since 27 December 2026, an admin-only preview before that: the switch
+is still `window.DRIFT_PREVIEW` at the top of its `index.html`, now `false`; its own addresses are ascoding11.com/slide-squad
+and /drift), an original 3D drift racing game: race five rivals on six circuits, slide to fill a boost, or slide for points alone;
 build a garage (three.js r187 from `/lib/three/r187/` with `../autores.js`, `../modelkit.js`, `../carkit.js` and
 `../scenery.js`; Web Audio; Firebase only for stats.js and online rooms under the prefix `df`). The ten cars, six
 places, names, art and sounds are ours: no real car makers, badges or models, and nothing from other drifting games.
@@ -58,6 +55,10 @@ Credits are only ever earned by driving; nothing is for real money.
   or E, gamepad B or X, a touch button that shows only in a race). If older saved keys already use one of those, the
   default moves to a free key (`boostKeys` in `game.js`) and the player's saved keys are left as they were. Racing pays
   credits (a race you didn't finish pays 60, "Taking part"), adds one to the `runs` stat and sends nothing to Elo.
+- **What you read while racing** (computer sizes, tested). The race list redraws in the same frame as the big place
+  number. The gaps ahead and behind sit on dark plates, vanish when there is nobody there, and never read 0.0. All six
+  place cards fit on "Where to?" without scrolling (the pictures take whatever height is left), and a message goes to
+  the top of the screen while that page or a dialog is open, so it never covers a card or a button.
 - **Scoring.** A chain earns by angle, speed and time; swapping sides, posts, walls and tandems raise its multiplier
   (up to x8). It banks 1.7 seconds (`SC.grace`) after the car straightens, and is lost to a spin, a hard hit or a
   reset. Call `DR.bank` when a run ends.
@@ -77,9 +78,9 @@ Credits are only ever earned by driving; nothing is for real money.
   at the top, off those buttons.
 - **Saved** in this browser: `drift:save` (credits, cars, parts, tuning, looks, bests, daily, settings,
   and `race`: last strength picked, and best time, lap and finish for each circuit, repaired by `DR.raceClean`; a save without it is fine),
-  `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` is on, Settings has
+  `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` was on, Settings had
   **Unlock everything** (`drift:unlock`): it plays on a copy of the save, `drift:test`, with every car, part and
-  look open, sends nothing to stats or Elo, and never writes the real save; once the game opens, the switch and the
+  look open, sends nothing to stats or Elo, and never writes the real save; with the preview off, the switch and the
   copy are ignored. Stats: `run-<place>`, `chain`, `golds`, `cars`, `daily`, `runs`, `botwins`, `wins`.
 - **Tests.** `node e63334287a3deaa3/drift/tests/core-check.js` (add `quick`, or a place id) drives every car on
   every place with on/off keys and times the basic moves, then checks three race rules (who is home, what an unfinished race

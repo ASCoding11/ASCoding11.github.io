@@ -117,6 +117,119 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'All six places fit on a laptop screen, so there is no scrolling to pick one.',
+      'The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.',
+      'The race list changes at the same moment as your place.']},
+    {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',
+      'On photos it had never seen, it makes about 4 in 10 fewer letter mistakes.',
+      'It also keeps more of your letters for your handwriting, with fewer wrong ones among them.']},
+    {date: '2026-12-27', version: '2.244', title: 'Sculpted heads in the realistic 3D games', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.',
+      'Skin, eyebrows, stubble and beards are painted fresh, and head and neck are one skin.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-26', version: '2.243', title: 'Slide Squad: throw it sideways and hold it', kind: 'game',
+     games: ['Slide Squad:drift'], img: 'm/thumbs/drift.jpg', tags: ['Slide Squad'], items: [
+      'Race five rivals on six circuits, and slide through the bends to fill your boost.',
+      'Chase points instead: link slides, build your multiplier and bank it before you spin.',
+      'Six places, from a neon city after the rain to a frozen lake, with medals in each and a new daily slide.',
+      'Battle or just cruise with up to 8 online, or take on bots.',
+      'Earn credits by driving, then pick from ten cars and add parts, paint and coloured smoke.',
+      'Open it by typing ascoding11.com/slide-squad.']},
+    {date: '2026-12-26', version: '2.242.11', title: 'Leaf Sweep: get right down to the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Grab a handful and you now squat down over the leaves, as you would in a real garden.',
+      'Your arm is a real arm\'s length and no longer stretches across the screen.']},
+    {date: '2026-12-26', version: '2.242.10', title: 'Keyed Up: see what you type', kind: 'fix',
+     tags: ['Keyed Up'], items: [
+      'A bar under the passage shows the word you\'re typing, with every wrong letter in red.']},
+    {date: '2026-12-26', version: '2.242.9', title: 'Stringwatch: a bang means it\'s clear', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there.']},
+    {date: '2026-12-26', version: '2.242.8', title: 'Keyed Up: bigger typing text', kind: 'fix',
+     tags: ['Keyed Up'], items: [
+      'The passage you type is bigger and fills more of the screen, on computers and phones.']},
+    {date: '2026-12-26', version: '2.242.7', title: 'Chromaflage: the seeker bot moves on', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.']},
+    {date: '2026-12-26', version: '2.242.6', title: 'Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'On Normal, a prop you hit looks for an escape that keeps clear of you, so you\'ll have to chase it.']},
+    {date: '2026-12-26', version: '2.242.5', title: 'Tumble Trials: no more pile-ups on Springboard Skyway', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.']},
+    {date: '2026-12-26', version: '2.242.4', title: 'Rumble Karts: computer drivers aim before they fire', kind: 'fix',
+     tags: ['Rumble Karts'], items: [
+      'Computer drivers no longer waste the Gandiva bow on the wall you\'re hiding behind. They hold it until they have a clear shot.']},
+    {date: '2026-12-26', version: '2.242.3', title: 'Sandspike: everyone goes for the ball in doubles', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.',
+      'The other pair wakes up too: expect a lot more spikes on Normal and up.']},
+    {date: '2026-12-26', version: '2.242.2', title: 'Fastbreak: the computer shoots at the buzzer', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.',
+      'If they\'re ahead in the last quarter, they still hold on to it.']},
+    {date: '2026-12-26', version: '2.242.1', title: 'Handwriting now reads whole words from your photos', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.',
+      'In our tests on real photos it found close to twice as many words as before.',
+      'It runs on your own device, so your photo stays with you.']},
+    {date: '2026-12-26', version: '2.242', title: 'Real-looking fans fill the stands', kind: 'feature',
+     items: [
+      'The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.',
+      'Blitzline\'s sidelines have real-looking staff too.']},
+    {date: '2026-12-26', version: '2.241', title: 'Faces that blink, look around and breathe hard', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.',
+      'New skin, eyes and hair up close, and no more line around the neck.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-26', version: '2.240.6', title: 'Leaf Sweep: a proper arm', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.',
+      'Every Locker outfit bends with it.']},
+    {date: '2026-12-26', version: '2.240.5', title: 'Lokop: computer players that hit back', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.',
+      'Hard bots also throw in fake strikes and learn the moves you use most. Mix it up!',
+      'A cornered bot with no sword now rushes in to punch instead of standing still, and bots fall into pits less often.',
+      'Easy and Expert play just as they did.']},
+    {date: '2026-12-26', version: '2.240.4', title: 'Smash Dudes: computer players that pick their moments', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you\'re nearly out.',
+      'They shield or dodge shots, geysers and charged Smashes, and Hard ones jump out after you at the edge.',
+      'Normal and Hard are tougher than before. Easy is still easy, and computers no longer all gang up on one person.']},
+    {date: '2026-12-26', version: '2.240.3', title: 'Backrooms practice: the Entity has to find you now', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.',
+      'Shots, building and running give you away. Walking while you aim is quiet.',
+      'On Normal and Hard it backs off when it\'s losing and steps round a corner to reload.']},
+    {date: '2026-12-26', version: '2.240.2', title: 'Home page: Play games goes straight to the games', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.']},
+    {date: '2026-12-26', version: '2.240.1', title: 'Battle Royale: bots think before they shoot', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'In Solo and Zone Wars, bots now go by what they see and hear, so you can creep up behind one while aiming.',
+      'Break away from a fight and a bot will come looking where it last saw you.',
+      'A badly hurt bot puts up a wall or takes cover to heal.',
+      'They aim and react exactly as before.']},
+    {date: '2026-12-26', version: '2.240', title: 'Dark Splash: lifelike swimmers', kind: 'feature',
+     cover: 'Real-looking swimmers', tags: ['Dark Splash'], items: [
+      'Swimmers now have lifelike faces, hands and bare feet under their caps and goggles.',
+      'Each team colour has its own face, and the lamps catch every teammate like before.',
+      'Your Locker outfits, hats, lights and charms all come along.']},
+    {date: '2026-12-26', version: '2.239', title: 'Golf Tour: a real-looking golfer', kind: 'feature',
+     cover: 'A lifelike golfer', tags: ['Golf Tour'], items: [
+      'Your golfer is now a lifelike person, with a real face, hands and clothes.',
+      'Both hands wrap the grip through the whole swing, glove on the lead hand.',
+      'Wardrobe tops, hats, course colours and every Locker outfit still fit him.',
+      'Same swing, same shots: only the look has changed.']},
+    {date: '2026-12-26', version: '2.238.1', title: 'Handwriting Typewriter: see exactly which letter it\'s asking about', kind: 'fix',
+     items: [
+      'When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.']},
     {date: '2026-12-26', version: '2.238', title: 'Keyed Up: race your friends by typing', kind: 'game',
      games: ['Keyed Up'], img: 'm/thumbs/keyed-up.jpg', items: [
       'Everyone types the same passage, and every letter drives your little keycap car across the desk.',

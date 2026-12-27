@@ -30,7 +30,8 @@ within reach of a living attacker) and answers `whh` (caught: every computer lif
 stamp for 1.2 s with three cracks, then slams it down, and the target's computer wrecks its own kart with weapon
 `whip`, so the attacker gets the wreck like any other; if another computer hears of the wreck before its own lift
 has finished, it slams the kart down there and then) or `whm` (missed: the whip cracks at empty air). Bots use both
-with the same rules and will Warp or Ghost out of a wind-up if they happen to hold one. Kill-feed text for the two
+with the same rules and will Warp or Ghost out of a wind-up if they happen to hold one. A bot only looses
+the Gandiva with a clear line to its target, or after holding it for 16 s. Kill-feed text for the two
 reads "got creamed by" and "got whipped by". Nothing is stored between sessions except the driver name, paint, last
 room, mode and sound setting in the browser; the Leaderboards get play time, wrecks and wins through `stats.js`. On
 touch screens it shows a stick and a Fire button; `window.__rumble` exposes the game's objects for debugging and

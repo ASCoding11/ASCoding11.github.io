@@ -227,10 +227,12 @@
     H.goT = Math.max(0, H.goT - dt); const lit = r.lit || 0; W.lights(lit, H.goT > 0); cls('lights', r.phase === 'lights' ? 'on n' + lit : H.goT > 0 ? 'on go' : '');
     put('rPos', ORD(me.pos)); put('rOf', X('of {n}', { n: r.cars.length })); put('rLap', X('Lap {a}/{b}', { a: clamp(me.lap, 1, r.laps), b: r.laps }));
     put('rTime', lapT(me.done ? me.time : go ? r.t : 0)); put('rLast', lapT(me.last)); put('rBest', lapT(me.best));
-    hudT -= dt; if (hudT <= 0) { hudT = 0.12;
-      const a = me.pos > 1 && r.order[me.pos - 2], b = r.order[me.pos];
-      put('rAhead', go && a && me.ahead != null ? a.n + '  −' + me.ahead.toFixed(1) : ''); put('rBehind', go && b && me.behind != null ? b.n + '  +' + me.behind.toFixed(1) : '');
-      let key = ''; for (let i = 0; i < r.order.length; i++) key += r.order[i].i; if (key !== H.order) { H.order = key; const L = $('rOrder'); while (L.children.length < r.order.length) { const li = el('li'); li.append(el('b'), el('i'), el('span')); L.append(li); } r.order.forEach((e, i) => { const li = L.children[i]; li.className = e.me ? 'me' : ''; li.children[0].textContent = i + 1; li.children[1].style.background = e.me ? G.look.paint : e.paint; li.children[2].textContent = e.n; }); }
+    // the list changes in the same frame as the big place number, so the two never disagree; only the gaps wait their turn
+    let key = ''; for (let i = 0; i < r.order.length; i++) key += r.order[i].i; const moved = key !== H.order;
+    hudT -= dt; if (hudT <= 0 || moved) { hudT = 0.12;
+      const a = me.pos > 1 && r.order[me.pos - 2], b = r.order[me.pos], sec = (v) => Math.max(0.1, v).toFixed(1);
+      put('rAhead', go && a && me.ahead != null ? a.n + '  −' + sec(me.ahead) : ''); put('rBehind', go && b && me.behind != null ? b.n + '  +' + sec(me.behind) : '');
+      if (moved) { H.order = key; const L = $('rOrder'); while (L.children.length < r.order.length) { const li = el('li'); li.append(el('b'), el('i'), el('span')); L.append(li); } r.order.forEach((e, i) => { const li = L.children[i]; li.className = e.me ? 'me' : ''; li.children[0].textContent = i + 1; li.children[1].style.background = e.me ? G.look.paint : e.paint; li.children[2].textContent = e.n; }); }
     }
     const n = me.nitro, full = n >= 0.999; sty('rFill', 'transform', `scaleX(${n.toFixed(3)})`); cls('rNitro', me.on ? 'on' : full ? 'full' : n >= DR.RACE.min ? 'ready' : ''); cls('tNit', 'tb' + (n >= DR.RACE.min ? ' ready' : '') + (touch.nit ? ' on' : ''));
     put('rHint', me.fill > 0.25 ? X('Filling') : me.draft > 0.3 ? X('In the tow') : '');
@@ -438,7 +440,7 @@
   const on = (id, f) => { $(id).addEventListener('click', f); }, ui = (f) => () => { Snd.start(); Snd.ui(); f(); };
   on('mLearn', ui(() => drive('learn', 'lot'))); on('mDrive', ui(() => show('pick'))); on('mDaily', ui(() => { const d = daily(); store(); drive('daily', d.p.id, { car: d.c.id, up: d.up, look: { kit: 3, style: 1, rim: 2 }, goal: d.goal }); })); on('mGar', ui(() => show('gar'))); on('mNet', ui(() => { $('name').value = save.name; note(''); $('nRoomB').textContent = 'Battle room'; $('nRoomF').hidden = false; show('net'); })); on('homeBtn', ui(() => menu('home')));
   on('nBattle', () => online('battle')); on('nFree', () => online('free')); const code = () => { const c = Net.cleanRoom($('room').value) || ['apex', 'smoke', 'kerb', 'boost', 'slick', 'sway'][Math.floor(Math.random() * 6)] + '-' + (100 + Math.floor(Math.random() * 900)); $('room').value = c; return c; }; on('nRoomB', () => online('battle', code())); on('nRoomF', () => online('free', code()));
-  on('copyBtn', () => { const u = location.origin + location.pathname + '#' + Net.room, ok = () => toast(X('Invite link copied')); if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, () => toast(u, 6000)); else toast(u, 6000); });
+  on('copyBtn', () => { const u = location.origin + '/#' + Net.room, ok = () => toast(X('Invite link copied')); if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, () => toast(u, 6000)); else toast(u, 6000); });
   on('pauseBtn', () => pause()); on('pGo', ui(resume)); on('pAgain', ui(() => again())); on('pSet', () => { segs(); over('set'); }); on('pHow', () => over('how')); on('pQuit', ui(() => menu('home'))); on('setBtn', () => { segs(); over('set'); }); on('setX', closeTop); on('setH', () => over('how')); on('setK', () => KB.open()); on('howX', closeTop); on('lsX', () => { save.learned = true; store(); menu('home'); });
   const again = () => { const g = G; drive(g.mode, g.place, g.o); }; on('rAgain', ui(again)); on('rPick', ui(() => menu('pick'))); on('rGar', ui(() => menu('gar'))); on('rNext', ui(nextPlace)); on('rMenu', ui(() => menu('home')));
   $('garT').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { gar.tab = b.dataset.t; if (gar.prev) { gar.prev = null; GAR.show(save.car, mine().look); } Snd.ui(); garage(); } });

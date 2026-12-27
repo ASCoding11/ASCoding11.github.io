@@ -284,7 +284,7 @@
   const boards = scene.children.filter((o) => o.isMesh && o.material.map && o.material.map.image === adTex.image);
   const adsOf = (L) => { const t = ctex(1024, 64, (g, w, h) => WORDS.forEach((s, i) => { g.fillStyle = L[i][0]; g.fillRect(i * w / 4, 0, w / 4 + 1, h); g.fillStyle = L[i][1]; g.font = '52px ' + FONT8; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, i * w / 4 + w / 8, h / 2 + 5, w / 4 - 30); })); t.wrapS = T.RepeatWrapping; return t; };
   // everything a stadium adds, for the game (r: its renderer) or the Locker's own scene
-  const people = (seats, c, small) => MK.crowd(seats, { far: true, shirts: FANS, more: small ? { color: lin(c).multiplyScalar(3.4), alphaTest: 0.14 } : { color: lin(c) } }); // small: the Locker's picture, where a fan is only a few dots high
+  const people = (seats, c, small) => MK.crowd(seats, { far: true, people: !small, shirts: FANS, more: small ? { color: lin(c).multiplyScalar(3.4), alphaTest: 0.14 } : { color: lin(c) } }); // small: the Locker's picture, where a fan is only a few dots high
   function stadium(no, r, small) {
     const C = GROUND[no], g = new T.Group(), list = [], ticks = [], B = bag(), sky2 = C.sky ? skyMaker(r, C.sky) : null, mat = lawnMat(C); let heaven = null;
     const A = { g, B, tick: (f) => ticks.push(f), stand(o, more) { const b = bag(), P = terrace(b, o), all = new T.Group(); if (more) more(P, b); b.into(all); const box = new T.Box3().setFromObject(all).expandByScalar(1), fans2 = people(P.seats, C.seat, small); all.add(fans2.mesh); g.add(all); list.push({ all, fans: fans2, box, seats: P.seats, x: o.x, z: o.z, ry: o.ry || 0, len: P.W, deep: P.deep, top: P.top }); } };

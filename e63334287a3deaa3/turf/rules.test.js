@@ -46,6 +46,11 @@ T('each pace goes at its own speed, and a turn ends exactly on its heading',()=>
   a.want=2;let n=0;while(a.h!==2){P.step(S);assert(++n<60)}assert(n*P.TICK<=2/Q.turn+.25,'turn '+n)}});
 T('mild bots leave a person\'s ribbon alone far more often',()=>{const n=mild=>{let k=0;for(let m=0;m<10;m++){const S=P.newMatch({seed:50+m,level:.36,pace:1,mild,calm:0}),a=P.addBody(S,{id:'me'});P.spawn(S,a);a.auto=true;for(let i=0;i<9;i++)P.spawn(S,P.addBody(S,{id:'b'+i,bot:true}));
   for(let i=0;i<3600;i++){a.want=a.out&&a.tr.length>60?Math.atan2(0-a.y,0-a.x)+1:i/90;P.step(S);for(const e of S.ev)if(e.k==='ko'&&e.id==='me'&&e.why==='snip')k++;S.ev.length=0}}return k};const a=n(0),b=n(1);assert(b<a*.75,b+' '+a)});
+T('a bot does not run home from a rival while its white ring outlasts the way back, and does once the ring is gone',()=>{const N=60,home=ring=>{let n=0;for(let s=1;s<=N;s++){
+  const S=P.newMatch({seed:s,mode:'match',level:.72,calm:5,lift:true}),b=P.addBody(S,{id:'b',bot:true}),a=P.addBody(S,{id:'a'});P.spawn(S,b,{x:0,y:0});P.spawn(S,a,{x:700,y:700});
+  for(let i=0;i<900&&!(b.out&&b.br.go==='loop'&&b.tr.length>4&&b.br.i<2);i++){a.x=a.y=700;P.step(S)}
+  b.born=S.t-(ring?30:600);a.born=S.t-600;b.br.blind=0;b.br.i=0;a.x=b.x+Math.cos(b.h)*120;a.y=b.y+Math.sin(b.h)*120;   // the rival stands in its way
+  let h=0;for(let k=0;k<20;k++){P.step(S);if(b.br.go==='home')h=1}n+=h}return n/N};const on=home(true),off=home(false);assert(on<.1,'ring on '+on);assert(off>.6,'ring gone '+off)});
 T('same seed, same match',()=>{const h=()=>{const S=mk({seed:9});for(let i=0;i<8;i++){const b=P.addBody(S,{id:'b'+i,bot:true});P.spawn(S,b)}for(let i=0;i<4000;i++)P.step(S);let q=0;for(const o of S.grid)q=(q*31+o)|0;return q+':'+S.bodies.map(b=>b.x).join()};assert.equal(h(),h())});
 // fuzz
 const N=+process.argv[2]||9;let ko={},len=0,steps=0,worst=0,tot=0,maxS=[],evs=0;const t0=Date.now();

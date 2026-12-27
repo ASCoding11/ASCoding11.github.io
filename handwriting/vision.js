@@ -195,17 +195,19 @@ const Vision = (() => {
           if (hue < .09 && Math.max(Math.abs(R[k] - mr), Math.abs(U[k] - mu)) < .2 && Math.abs(L[k] - L[p]) < (hue < .04 ? bright : tint)) { lab[k] = id; q[e++] = k; }
         }
       }
-      if (e < n * .08 || (best && e < best.e)) continue;
+      if (e < n * .08) continue; if (best && e < best.e) { let l = 0; for (let i = 0; i < e; i++) l += L[q[i]]; if (l / e < best.l + .7) continue; }
       const pts = []; for (let i = 0; i < e; i++) { const x = q[i] % w, y = q[i] / w | 0; let c = 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) c += x + a < 0 || y + b < 0 || x + a >= w || y + b >= h || lab[(y + b) * w + x + a] !== id; if (c > 1) pts.push([x, y]); }
-      const u = hull(pts), A = area(u); if (A > 0 && e / A > .8) best = { e, u, A };
+      const u = hull(pts), A = area(u); let l = 0; for (let i = 0; i < e; i++) l += L[q[i]]; l /= e; if (A > 0 && e / A > .8 && (!best || l > best.l - .7)) best = { e, u, A, l, s }; // (a dark desk is never the paper when there is a much lighter sheet)
     }
     if (!best || best.A > w * h * .93) return null;
+    // Far lighter than everything around it (more than any shadow makes): that is the sheet, even when the photo cuts part of it off
+    let ol = 0, on = 0; const mine = lab[best.s]; for (let k = 0; k < n; k++) if (lab[k] !== mine) { ol += L[k]; on++; } const clear = on > n * .1 && best.l - ol / on > .9;
     let u = best.u; while (u.length > 24) u = drop(u); // fewer corners, then the biggest four-sided shape inside
     let quad = null, qa = 0; const m = u.length;
     for (let a = 0; a < m; a++) for (let b = a + 1; b < m; b++) for (let c = b + 1; c < m; c++) for (let e = c + 1; e < m; e++) { const z = area([u[a], u[b], u[c], u[e]]); if (z > qa) { qa = z; quad = [u[a], u[b], u[c], u[e]]; } }
     const out = p => p.map(([x, y]) => [(x + .5) * B, (y + .5) * B]), inside = quad && quad.every(([x, y]) => x > .5 && y > .5 && x < w - 1.5 && y < h - 1.5);
     const four = inside && best.A / qa < 1.07 && quad.every((p, i) => { const a = quad[(i + 3) % 4], b = quad[(i + 1) % 4], u = [a[0] - p[0], a[1] - p[1]], v = [b[0] - p[0], b[1] - p[1]]; return Math.abs(u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v)) < (strict ? .3 : .5); });
-    return four ? { quad: out(quad), hull: out(best.u) } : strict ? null : { hull: out(best.u), quad: null };
+    return four ? { quad: out(quad), hull: out(best.u) } : strict && !clear ? null : { hull: out(best.u), quad: null };
     }
   }
   const area = p => { let a = 0; p.forEach(([x, y], i) => { const [X, Y] = p[(i + 1) % p.length]; a += x * Y - X * y; }); return Math.abs(a) / 2; };
@@ -239,8 +241,8 @@ const Vision = (() => {
     // a third of the size is plenty to find the paper's own brightness
     const B = 3, bw = Math.ceil(W / B), bh = Math.ceil(H / B); let bg = new Float32Array(bw * bh);
     for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let s = 0, n = 0; for (let j = y * B; j < Math.min(H, y * B + B); j++) for (let i = x * B; i < Math.min(W, x * B + B); i++) { s += g[j * W + i]; n++; } bg[y * bw + x] = s / n; }
-    let up = 0, dn = 0; // light pen on dark paper: the marks stand out upwards
-    for (let y = 0; y + 16 < bh; y += 16) for (let x = 0; x + 16 < bw; x += 16) { const a = []; for (let j = 0; j < 16; j += 2) for (let i = 0; i < 16; i += 2) a.push(bg[(y + j) * bw + x + i]); a.sort((p, q) => p - q); const m = a[32], u = (a[62] - m) / (m + 20), l = (m - a[1]) / (m + 20); if (u > .15 || l > .15) u > l ? up += u : dn += l; }
+    let up = 0, dn = 0; const at = cv.keep && mk(1, 1).getContext('2d'); // light pen on dark paper: the marks stand out upwards (what lies around the sheet doesn't count)
+    for (let y = 0; y + 16 < bh; y += 16) for (let x = 0; x + 16 < bw; x += 16) { if (at && !at.isPointInPath(cv.keep, (x + 8) * B, (y + 8) * B)) continue; const a = []; for (let j = 0; j < 16; j += 2) for (let i = 0; i < 16; i += 2) a.push(bg[(y + j) * bw + x + i]); a.sort((p, q) => p - q); const m = a[32], u = (a[62] - m) / (m + 20), l = (m - a[1]) / (m + 20); if (u > .15 || l > .15) u > l ? up += u : dn += l; }
     if (up > dn * 1.5) { for (let i = 0; i < g.length; i++) g[i] = 255 - g[i]; bg = bg.map(q => 255 - q); }
     // fill in the strokes: brightest nearby, then darkest of those. A shadow's edge stays where it is, so it is not taken for ink.
     const slide = (a, r, pick) => {
@@ -496,6 +498,15 @@ const Vision = (() => {
     };
     return P.ready = { F, rows, seg, apart };
   }
+  // A whole row as one long picture for the word reader: small letters 16 px high, standing on px 38 of 56
+  function strip(I, P, R, L) {
+    const pad = 10, H = 56, BASE = 38, u = L.xh / 16, x0 = Math.min(...R.map(b => b.x0)), x1 = Math.max(...R.map(b => b.x1)), w = Math.ceil((x1 - x0) / u) + pad * 2;
+    const ok = new Set(R.flatMap(b => b.ids)), { W, v, level } = I, m = 1 / (2 * level), at = (x, y) => { if (x < 0 || y < 0 || x >= W || y >= I.H) return 0; const k = y * W + x, l = P.lab[k]; if (l) return ok.has(l) ? Math.min(1, v[k] * m) : 0; if (v[k] < level * .3 || v[k] >= level) return 0; for (const d of [-1, 1, -W, W, -W - 1, 1 - W, W - 1, W + 1]) if (ok.has(P.lab[k + d])) return v[k] * m; return 0; }; // (the soft edge of a mark, but not specks or the edges of other rows)
+    const X = i => x0 + (i - pad) * u, o = new Float32Array(w * H), y0 = Math.floor(Math.min(L.c + L.k * x0, L.c + L.k * x1) - BASE * u) - 1, h = Math.ceil(H * u + Math.abs(L.k * (x1 - x0))) + 3, row = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const s = X(i), e = s + u; let a = 0; for (let x = Math.floor(s); x < e; x++) a += at(x, y0 + y) * (Math.min(e, x + 1) - Math.max(s, x)); row[y * w + i] = a / u; }
+    for (let i = 0; i < w; i++) { const b = L.c + L.k * X(i) - y0; for (let j = 0; j < H; j++) { const s = b + (j - BASE) * u, e = s + u; let a = 0; for (let y = Math.max(0, Math.floor(s)); y < e && y < h; y++) a += row[y * w + i] * (Math.min(e, y + 1) - Math.max(s, y)); o[j * w + i] = a / u; } }
+    return { v: o, w, h: H, to: x => (x - x0) / u + pad };
+  }
   const KMAX = 6, twin = c => { const f = c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase(); return f !== c ? [f, ...{ S: ['5'], Z: ['2'], O: ['0'], I: ['1'], l: ['1'] }[c] || []] : { 0: ['O', 'o'], 1: ['l', 'I', '/'], 2: ['Z', 'z'], 5: ['S', 's'], 9: ['g', 'q'], '/': ['1', 'l'], "'": [','], ',': ["'"], '(': ['C', 'c'] }[c] || []; };
   const heavy = k => 1 + (k - 1) * Reader.tune.k; // a letter made of many parts counts for more, or big wrong letters would win
   const junk = (P, b) => b.n < P.U * P.U * .03 ? 1.5 : Reader.tune.skip;
@@ -503,23 +514,35 @@ const Vision = (() => {
   function align(I, P, text) {
     const T = [...text].filter(c => c.trim()), apart = text.split('\n').filter(l => l.trim()).every(l => l.trim().split(/\s+/).every(w => [...w].length === 1));
     if (!T.length || !P.boxes.length) return P.boxes; P.boxes.forEach(b => { b.ch = ''; });
-    const { rows, seg } = prepare(I, P, apart), m = T.length, A = [], IX = Reader.IX; rows.forEach((R, r) => R.forEach((_, i) => A.push([r, i]))); const n = A.length;
+    const ready = prepare(I, P, apart); return P.boxes = tidy(walk(P, ready, ready.rows.map((_, r) => r), T));
+  }
+  // Rows `use` against the letters T. `near(j, box)` adds a cost when we also know roughly where letter j should be.
+  function walk(P, { rows, seg }, use, T, near) {
+    const m = T.length, A = [], IX = Reader.IX; use.forEach(r => rows[r].forEach((_, i) => A.push([r, i]))); const n = A.length;
     const [D, K] = [() => new Float64Array(m + 1).fill(1e9), () => new Array(m + 1)].map(f => [0, 1].map(() => Array.from({ length: n + 1 }, f))); D[0][0][0] = 0; // (the second of each: in a stretch of text nobody wrote. Starting one costs, going on is cheap, so one long stretch beats many short ones)
     const cost = (s, c) => { if (!(c in IX)) return 3; let q = Math.exp(s.p[IX[c]]); for (const t of twin(c)) q += .25 * Math.exp(s.p[IX[t]]); return Math.min(7, -Math.log(q + 1e-4)); };
     for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) for (const g of [0, 1]) {
       const d = D[g][i][j]; if (d > 1e8) continue; const put = (a, b, c, z = 0) => { if (d + c < D[z][a][b]) { D[z][a][b] = d + c; K[z][a][b] = [i, j, g]; } };
       if (j < m) put(i, j + 1, g ? Reader.tune.on : Reader.tune.open, 1); if (i >= n) continue; const [r, x] = A[i]; put(i + 1, j, junk(P, rows[r][x]), g);
-      if (j < m) for (let k = 1; k <= KMAX && x + k <= rows[r].length; k++) { const s = seg(r, x, k); if (!s) break; put(i + k, j + 1, cost(s, T[j]) * heavy(k)); }
+      if (j < m) for (let k = 1; k <= KMAX && x + k <= rows[r].length; k++) { const s = seg(r, x, k); if (!s) break; put(i + k, j + 1, cost(s, T[j]) * heavy(k) + (near ? near(j, s.b) : 0)); }
     }
     const out = []; let i = n, j = m, g = +(D[1][n][m] < D[0][n][m]);
-    while (i || j) { const [a, b, was] = K[g][i][j]; if (i > a) { const [r, x] = A[a], s = seg(r, x, i - a); out.unshift(j > b ? { ...s.b, ch: T[b], e: cost(s, T[b]) } : { ...s.b, ch: '', e: 0 }); } i = a; j = b; g = was; }
-    return P.boxes = tidy(out);
+    while (i || j) { const [a, b, was] = K[g][i][j]; if (i > a) { const [r, x] = A[a], s = seg(r, x, i - a); out.unshift(j > b ? { ...s.b, ch: T[b], e: cost(s, T[b]), j: b } : { ...s.b, ch: '', e: 0 }); } i = a; j = b; g = was; }
+    return out;
   }
   const tidy = B => { B.sort((a, b) => a.line - b.line || a.x0 - b.x0); return B; };
   // The text is not known: read it. English spelling helps to choose between letters that look alike.
   function guess(I, P, apart = false) {
     if (!P.boxes.length) return { text: '', boxes: [] }; const { F, rows, seg } = prepare(I, P, apart), lines = [], all = [], { next, low, ALL, JUNK, tune } = Reader;
     const lm = apart ? 0 : tune.lm;
+    if (!apart && typeof Words !== 'undefined') { // whole words: the word reader says what is there and where, then each letter is matched to its marks
+      rows.forEach((R, r) => {
+        const L = F.line[R[0].line], s = strip(I, P, R, L), q = Words.read(s), at = q.at.filter(a => a.c.trim()), ok = at.some(a => /[a-z0-9]/i.test(a.c) && a.p > -.7), T = ok ? at.map(a => a.c) : []; if (ok) lines.push(q.text); // (a row of table edge or printed line has no sure letter in it)
+        const near = (j, b) => { const c = s.to((b.x0 + b.x1) / 2) / 16, a = at[j].t0 / 4, e = (at[j].t1 + 1) / 4; return 3 * Math.min(2, Math.max(0, a - c - .25, c - e - .25)); };
+        const B = T.length ? walk(P, { rows, seg }, [r], T, near) : R.map(b => ({ ...b, ch: '', e: 0 })); for (const b of B) if (b.ch) b.e = Math.max(b.e, -at[b.j].p); all.push(...B);
+      });
+      return { text: lines.join('\n'), boxes: tidy(all) };
+    }
     rows.forEach((R, r) => {
       const n = R.length, xh = F.line[R[0].line].xh, gaps = []; for (let i = 1; i < n; i++) gaps.push(Math.max(0, R[i].x0 - Math.max(...R.slice(Math.max(0, i - 4), i).map(q => q.x1))) / xh);
       const g = gaps.filter(v => v > .08).sort((a, b) => a - b); let T = .6, bv = -1; // where small gaps end and spaces begin
@@ -593,5 +616,5 @@ const Vision = (() => {
     }
     return s;
   };
-  return { trace, shape, box, fontHand, path, outline, refs, read, align, guess, split, join, metrics, glyph, rotate, crop, mk };
+  return { trace, shape, box, fontHand, path, outline, refs, read, align, guess, prepare, strip, look, split, join, metrics, glyph, rotate, crop, mk };
 })();

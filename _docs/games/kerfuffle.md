@@ -85,6 +85,17 @@ drawn once into their own canvases and slid with the camera (`strip`, `drawStrip
 use their Super and get back to the stage are in `DIFFS`), two players on one keyboard with 0 to 2 computer players
 (hidden on touch screens), and online. The menu shows a fight between four Hard computer players behind it.
 
+**How the computers choose (December 2026).** The sums are in the `[BOT CHOICES` block (`SM`, with the odds for
+each level in `SM.T`), and `botThink` uses them, most urgent first: get back to the stage, get out of danger (shots,
+geysers, runes, a charged Smash, a Super), use an opening (a missed grab or big swing, a broken shield), finish
+someone the next hit would send out, follow up a hit, go out after someone at the edge (Hard; Normal now and then).
+Badly hurt ones shoot and shield more. They skip anyone still protected after a knockout, and at most two go for the
+same person. They act only on what has been on screen for their level's reaction time, and each chance is rolled once
+per event (`botWatch` counts events each step, `botOnce` rolls), never every step. Easy uses only the two target rules, so it plays as before.
+Plans end by themselves and are forgotten on a knockout. Nothing about them is sent online or saved. A scripted
+player's wins, before and after: 1v1 Easy 93% and 93%, Normal 34% and 26%, Hard 15% and 9%. Check with
+`node e63334287a3deaa3/kerfuffle/tests/bots-check.js`.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 

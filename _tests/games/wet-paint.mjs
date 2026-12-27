@@ -54,6 +54,20 @@ export default {
       // (nobody minds you until you have been back among the visitors for five seconds)
       await t.eval(() => { WP.museum.put(22.5, 31.95, Math.PI); WP.museum.job.arrests = 1; }); await t.run(5500); await caught(t, 0); await card(t, 'Caught!'); t.check((await t.text('#cardS')).startsWith('A guard saw you in the staff rooms.'), `the card says: ${await t.text('#cardS')}`); t.same((await levels(t)).thief, [0, 0, 0, 0], 'the best times');
     },
+    'two guards who lose sight of you search different corners': async t => {
+      await t.press('#go'); await alone(t); await pictures(t); const r = await t.eval(() => {
+        const M = WP.museum, J = M.job, F = M.crowd.floor, D = (a, b) => (a.x - b.x) ** 2 + (a.z - b.z) ** 2, near = q => F.posts.filter(p => D(p, q) > 16 && D(p, q) < 200).length, [a, b] = J.guards, out = { spots: 0, searches: 0, same: 0 };
+        // the visitors' place with the most corners round it, where a guard two metres off sees you
+        const q = F.places.filter(s => !s.shut && s.z > 8 && s.z < 30 && J.line(s.x, s.z, s.x, s.z + 2) && F.straight('guard', s.x, s.z, s.x, s.z + 2)).sort((m, n) => near(n) - near(m))[0]; out.spots = near(q);
+        for (let i = 0; i < 40; i++) {
+          M.put(q.x, q.z, 0); J.guards.forEach(g => { M.crowd.gone(g.p, false); M.crowd.take(g.p); g.mode = 'round'; g.stops = []; g.sus = 0; g.p.x = 22.5; g.p.z = 36.6; }); a.mode = 'chase'; a.lost = 0; a.wait = 9; a.p.x = q.x; a.p.z = q.z + 2; a.p.yaw = Math.PI; J.step(0.001);      // seen here
+          a.p.x = b.p.x = 22.5; a.p.z = b.p.z = 36.6; a.p.yaw = b.p.yaw = 0; [a, b].forEach(g => { g.mode = 'chase'; g.lost = 1; g.stops = []; }); J.step(0.001);                                                                                                     // and lost
+          if (a.mode !== 'search' || b.mode !== 'search') continue; out.searches++; const at = g => g.stops.slice(-2).map(s => s.x + ',' + s.z), one = at(a); if (at(b).some(k => one.includes(k))) out.same++;
+        }
+        return out;
+      });
+      t.check(r.spots >= 4 && r.searches === 40, `the two guards never searched together: ${JSON.stringify(r)}`); t.same(r.same, 0, 'searches of 40 where both went for the same corner');
+    },
     'the guard wins by catching the thief, with one mistake': async t => {
       await t.press('#sideGuard'); await t.press('#go'); await arrest(t); t.same(await t.eval(() => [WP.museum.job.arrests, WP.museum.job.state]), [2, 'on'], 'arrests left after arresting a visitor'); t.check((await t.text('#toast')).startsWith('That was a visitor!'), `the words: ${await t.text('#toast')}`); await t.run(2600);
       await arrest(t, true); await card(t, 'Case closed'); const l = await levels(t); t.check(l.guard[0] > 2 && l.thief[0] === 0, `the best times: ${JSON.stringify([l.guard, l.thief])}`); t.same(await t.text('#go'), 'Next level', 'the button on the card');
@@ -94,6 +108,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'guards search the same corners', file: 'js/heist.js', find: 'return h === q || (h.x === q.x && h.z === q.z); }) ? 1 : 0;', put: 'return h === q || (h.x === q.x && h.z === q.z); }) ? 0 : 0;', test: 'two guards who lose sight of you search different corners' },
     { name: 'a sketch takes far too long', file: 'js/heist.js', find: 'w.drawn += dt / SKETCH;', put: 'w.drawn += dt / SKETCH / 9;', test: 'sketch, paint, swap and carry out all three: the next level opens' },
     { name: 'the best time is not kept', file: 'js/heist.js', find: 'if (rec) saved[side][lvl] = Math.round(job.time * 10) / 10; else', put: 'if (rec) ; else', test: 'sketch, paint, swap and carry out all three: the next level opens' },
     { name: 'one picture is enough to win', file: 'js/heist.js', find: '(thief ? n === 3 : true)', put: 'true', test: 'leaving with one picture is a way out, but no win' },
