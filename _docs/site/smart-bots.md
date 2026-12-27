@@ -23,7 +23,7 @@ Mark each line when it is merged.
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
-   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown, Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
+   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
 
@@ -177,6 +177,13 @@ bank-only spellings ("krung thep" for Bangkok): about 20% of all their answers. 
 (23.1 to 21.1%, 27.6 to 27.3%, 5.4 to 6.0%). It missed its limit on the slowest single choice twice, the second time by 15 ms (237 ms against 127);
 a rerun gave 30 against 83, so it may be timing noise. An owner can still choose it; measure the speed again first. #1343 moves
 this block into `planBots`. Bots play in online rooms here, planned by the host.
+
+**Showdown** (December 2026): studied, left as it is. The bots never looked at a hidden card in about 27,000 hands, and Easy, Normal and
+Hard rank in order. The gap: Normal judges a river bet against a random hand and ignores what the bet says, so with a 30-50% chance on that
+measure it called about 667 of 714 ordinary bets in 9,000 bot-only hands and won none. Fixing Normal alone cut weak calls by 69%, but
+Hard no longer clearly beat it; fixing Normal and Hard took Hard's heads-up lead from 24 to 8 big blinds per 100 hands (just under its limit), and
+Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for three or more players is untried. Heads-up, Normal
+folds 55% of its buttons and Hard 45% against Easy's 25%; the fix for that showed no clear gain.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
