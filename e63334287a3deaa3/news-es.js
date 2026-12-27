@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slide Squad is easier to read at speed": "Slide Squad se lee mejor a toda velocidad",
+    "Slide Squad": "Slide Squad",
+    "All six places fit on a laptop screen, so there is no scrolling to pick one.": "Los seis lugares caben en la pantalla de un portátil, así que no hay que desplazarse para elegir uno.",
+    "The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.": "Las distancias con los coches de delante y de detrás van sobre placas oscuras, para que se lean sobre el neón.",
+    "The race list changes at the same moment as your place.": "La lista de la carrera cambia en el mismo momento que tu puesto.",
     "Handwriting reads real photos much better": "Handwriting lee mucho mejor las fotos reales",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",

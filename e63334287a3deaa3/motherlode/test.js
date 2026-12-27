@@ -1180,7 +1180,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   ok(!a.c.vein.due(), 'gold: the next one takes a while'); run(a.c, G.every + 1); ok(a.c.vein.due(), 'gold: and comes');
   const z = make(); run(z, G.first); z.vein.show(0, 1); z.S.mines[0].shafts[1].slk = 5; ok(z.vein.hit(true) === 0 && z.vein.now.hp === G.hp && !(z.S.mines[0].shafts[1].slk > 0), 'gold: a tap on sleepers wakes them first');
   const p = make(); run(p, G.first); p.vein.show(0, 2); p.S.mines[0].shafts.length = 1; run(p, 1); ok(!p.vein.now && !p.vein.due() && p.vein.hit(true) === 0, 'gold: gone with its shaft after a cash-in');
-  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE \+ (\d+)/g, (x, y) => 488 + +y) + ']');
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE ([+-]) (\d+)/g, (x, s, y) => 488 + +(s + y)) + ']');
   ok(at.length === require('./js/vein.js').SPOTS && at.every(q => q[0] < 550 && q[0] > 480 && q[1] > 40 && q[1] < 140), 'gold: a place for every spot, inside the rock');
   ok(/Tap the gold/.test(require('fs').readFileSync(__dirname + '/es.js', 'utf8')), 'gold: in Spanish too');
 }
