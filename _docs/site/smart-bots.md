@@ -22,7 +22,7 @@ Mark each line when it is merged.
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials (ledge fix built, the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
+5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
