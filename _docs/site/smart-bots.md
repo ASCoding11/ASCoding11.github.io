@@ -20,7 +20,8 @@ Mark each line when it is merged.
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
-4. **Racing:** Slipstream, Rumble Karts, Slide Squad, Full Paddock.
+4. **Racing:** Rumble Karts (bow fix built, the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
+   they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters, Tumble Trials, Chromaflage, Slither Snake, Patch Attack, Road
    Rascals, Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
@@ -95,6 +96,28 @@ Pitchside (26 December 2026): one real gap, on World Class. Sprinting straight a
 closes and shooting from about 11 m won a scripted player 83% of 96 matches, because only the two pressers ever meet the
 ball. Sending the nearest defender across cut that to 54%, but made World Class about 1.2 goals a match harder for an
 ordinary scripted player (25 wins in 48 down to 14). Not built: how hard World Class should be is an owner's choice.
+
+Slide Squad (26 December 2026; races only): racers pass, get unstuck and hold their line well. The one gap is bumping the
+tail in front: within 4.9 m a racer stops following and brakes late, so the player is knocked from behind just under once
+a race on Pro and Ace. Two tries at braking sooner cut knocks by 18% at best (35% was asked for) and slowed Rookie laps.
+Not built. Racers never defend, which would make them harder: an owner's choice. Battle bots weren't studied.
+
+Full Paddock (26 December 2026): rivals really drive, with the player's physics and no help when behind. The one gap is
+turning in on a car beside them, about 5.5 times in a 3-lap race on Relaxed and Club (half of them hard), 1.6 on Fast and
+0.1 on Expert. Leaving the other car its width cut that by over 90%, but the field then took 87 s to pass a parked car on
+Porto Selvo (34 s now; the race check fails) and hard hits rose in the V8 and single-seater fields. Not built. Ramming
+without ever lifting won a scripted player 14 of 16 on Club, as contact has no penalty: a rules choice for an owner.
+
+Slipstream (26 December 2026): bots see a slow or stopped car too late (they brake for it inside 18 m; stopping from top
+speed takes about 92 m), so on Normal the player is hit from behind about once a race. Two tries at braking sooner cut
+staged crashes but slowed Normal laps by 3.9 s, then 1.2 s (0.3 s was allowed). Not built. Bots never defend, so always
+diving inside gains about five places on Normal: a fair move, and defending would make Easy harder. How well they overtake
+wasn't settled. PR #1343 edits the same bot loop.
+
+Rumble Karts (26 December 2026; an arena battle, not a race): bots use items well and get no help when behind. Built: they
+no longer fire the Gandiva bow at someone behind a wall (about 4 of 9 arrows a round before). Left: each bot noses into a
+wall about 2.6 times a minute; two tries cut that by about 30% (35% was asked for). In Zone, just parking in the zone won a
+scripted player about three rounds in four: how hard bots contest it is an owner's choice.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
