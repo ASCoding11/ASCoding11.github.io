@@ -429,6 +429,9 @@
     var l = this.layers[name]; if (!l) { l = this.layers[name] = { name: name, pose: null, w: 0, to: 0, rate: 6, mask: null, space: null, t: 0 }; this._ll.push(l); }
     if (o) for (var k in o) l[k] = o[k]; return l;
   };
+  // What a layer is showing is about to change (a new blow, a new state): ease there from the pose it last showed, over
+  // `secs`, instead of being in the new one a frame later. A layer that isn't showing has nothing to ease from.
+  AP.cut = function (l, secs) { if (!l || !l.last || l.w < .01) return; var A = GB.Anim; A.copy(l.from || (l.from = A.pose()), l.last); l.ct = 0; l.cd = secs; };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
   // How this person stands while nothing else moves them: a clip by name ('hide' behind low cover, 'cower', or 'chat'
   // for something to say, hear or read), or null for their own idle. Walking off simply walks.
@@ -730,7 +733,7 @@
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
     this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
-    for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
+    for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; if (ly.cd && (ly.ct += dt) >= ly.cd) ly.cd = 0; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
     this._pistol = pistol;
@@ -864,7 +867,7 @@
     // the poses of the air and the suits
     for (i = 0; i < this._ll.length; i++) {
       var ly = this._ll[i]; if (ly.w < 0.001 || !ly.pose) continue;
-      var src = ly.pose; if (typeof src === 'function') { src(T1, ly, this); src = T1; } else if (src.n) src = A.sample(src, ly.t, T1);
+      var src = ly.pose; if (typeof src === 'function') { src(T1, ly, this); src = T1; if (ly.cd) A.mix(T1, ly.from, 1 - M.smooth(ly.ct / ly.cd)); A.copy(ly.last || (ly.last = A.pose()), T1); } else if (src.n) src = A.sample(src, ly.t, T1);
       var lw2 = ly.smooth === false ? ly.w : M.smooth(ly.w);
       if (ly.space === 'chest') mixUpper(P, src, lw2, T2); else A.mix(P, src, lw2, ly.mask);
     }
