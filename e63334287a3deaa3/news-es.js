@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside shows your match loading": "Pitchside muestra cómo se carga tu partido",
+    "On a slow connection, the wait after Kick off in Pitchside now says what is loading, with a bar, instead of sitting on the name.": "Con una conexión lenta, la espera después del saque inicial en Pitchside ahora dice qué se está cargando, con una barra, en vez de quedarse solo con el nombre.",
+    "Loading": "Carga",
     "Boostball: goal replays": "Boostball: repeticiones de goles",
     "Goal replays": "Repeticiones de goles",
     "Boostball": "Boostball",

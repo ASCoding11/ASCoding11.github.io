@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246.1', title: 'Pitchside shows your match loading', kind: 'fix',
+     tags: ['Pitchside', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Pitchside now says what is loading, with a bar, instead of sitting on the name.']},
     {date: '2026-12-27', version: '2.246', title: 'Boostball: goal replays', kind: 'feature',
      cover: 'Goal replays', tags: ['Boostball'], items: [
       'Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.',
