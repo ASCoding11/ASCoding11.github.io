@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246', title: 'Boostball: goal replays', kind: 'feature',
+     cover: 'Goal replays', tags: ['Boostball'], items: [
+      'Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.',
+      'See who scored and how fast the shot was.',
+      'The clock and the kickoff wait for you. Press jump to skip it.']},
     {date: '2026-12-27', version: '2.245.10', title: 'Sandspike: the player picker reads out in Spanish', kind: 'fix',
      tags: ['Sandspike', 'Spanish'], items: [
       'Using a screen reader in Spanish? The player picker in Sandspike\'s room lobby is now announced as "Tu jugador".']},

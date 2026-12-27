@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: goal replays": "Boostball: repeticiones de goles",
+    "Goal replays": "Repeticiones de goles",
+    "Boostball": "Boostball",
+    "Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.": "Cada gol en un partido contra bots se repite desde detrás del disparo, a cámara lenta cuando entra.",
+    "See who scored and how fast the shot was.": "Mira quién marcó y a qué velocidad iba el disparo.",
+    "The clock and the kickoff wait for you. Press jump to skip it.": "El reloj y el saque te esperan. Pulsa saltar para omitirla.",
     "Sandspike: the player picker reads out in Spanish": "Sandspike: el selector de jugador se lee en español",
     "Using a screen reader in Spanish? The player picker in Sandspike's room lobby is now announced as \"Tu jugador\".": "¿Usas un lector de pantalla en español? El selector de jugador en la sala de Sandspike ahora se anuncia como \"Tu jugador\".",
     "Spanish": "Español",
