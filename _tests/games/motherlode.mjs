@@ -139,8 +139,30 @@ export default {
       const near = await t.eval(() => { const V = Motherlode.world.VEIN; let d = 1e9; V.forEach((a, i) => V.forEach((b, j) => { if (i < j) d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1])); })); return [V.length, d]; });
       t.same(near[0], 4, 'places for the bright spot'); t.check(near[1] > 34, 'the places are far enough apart to tell a hit from a miss: ' + near[1]);
     } },
+    'every find in the rock beside the mine answers a click, and none of them pays': { sizes: ['computer'], test: async t => {
+      await t.eval(() => { const c = Motherlode.core; c.S.cash = 1e12; for (let i = 0; i < 6; i++) c.build(0); }); await t.run(1500);
+      // where each find is, which of them answered, and how many of them are turned while they are drawn
+      await t.eval(() => { const draw = MLDeep.draw; window.FIND = { at: [], told: [], turns: 0 }; MLDeep.draw = (g, o) => { const F = window.FIND, hit = o.hit, tap = o.tap, turn = g.rotate, at = []; F.turns = 0; F.hit = !!hit;
+        if (hit) o.hit = (x, y, w, h, fn) => { at.push([x + w / 2, y + h / 2]); hit(x, y, w, h, fn); }; o.tap = (x, y, kind, cols) => { F.told.push(kind); tap(x, y, kind, cols); }; g.rotate = a => { F.turns++; turn.call(g, a); };
+        draw(g, o); delete g.rotate; F.at = at; }; });
+      const stills = {}; let clicked = 0;
+      for (const y of [300, 700]) {
+        await t.eval(y => Motherlode.scrollTo(y), y); await t.run(900);
+        const spots = await t.eval(() => FIND.at.map(a => Motherlode.toScreen(a[0], a[1])).filter(q => q.x > 50 && q.x < innerWidth - 50 && q.y > 150 && q.y < innerHeight - 120).filter(q => (document.elementFromPoint(q.x, q.y) || {}).tagName === 'CANVAS').map(q => [q.x, q.y]));
+        for (const [x, yy] of spots) {
+          const was = await t.eval(() => [FIND.told.length, FIND.turns]), purse = () => t.eval(() => { const S = Motherlode.core.S; return JSON.stringify([S.cash, S.runEarn, S.stars, S.troph, S.dig]); }), had = await purse(); await t.tapAt(x, yy); await t.tapAt(x, yy); t.same(await purse(), had, 'money, stars, trophies and dig after the click'); await t.run(120); const now = await t.eval(() => [FIND.told.length, FIND.turns, FIND.told[FIND.told.length - 1]]);
+          t.same(now[0] - was[0], 1, 'answers to a double click on the find at ' + Math.round(x) + ', ' + Math.round(yy)); clicked++;
+          if (!/mole|eyes|worm|pool|lava/.test(now[2])) { t.same(now[1] - was[1], 1, 'finds shaking after a click on a ' + now[2]); stills[now[2]] = 1; }
+          await t.run(700); if (!/mole|eyes|worm/.test(now[2])) t.same(await t.eval(() => FIND.turns), was[1], 'turns once the ' + now[2] + ' is still again');
+        }
+      }
+      t.check(clicked >= 6 && Object.keys(stills).length >= 2, 'too few finds to say anything: ' + clicked + ', ' + Object.keys(stills));
+    } },
   },
   breaks: [
+    { name: 'finds that ignore a click', file: 'js/deep.js', find: 'if (o.hit) (function (key, x, y, kind, wait, ore)', put: 'if (o.hit && animal) (function (key, x, y, kind, wait, ore)', test: 'every find in the rock beside the mine answers a click, and none of them pays' },
+    { name: 'finds that pay', file: 'js/game.js', find: "tap: function (x, y, kind, cols) { AU", put: "tap: function (x, y, kind, cols) { core.S.cash += 5e12; AU", test: 'every find in the rock beside the mine answers a click, and none of them pays' },
+    { name: 'finds that never stop shaking', file: 'js/deep.js', find: 'if (back && o.t > back + 0.1) delete hid[key];', put: '', test: 'every find in the rock beside the mine answers a click, and none of them pays' },
     { name: 'no plate behind the number', file: 'js/game.js', find: 'if (cry || vn) { A.rr(g, WW - 78', put: 'if (false) { A.rr(g, WW - 78', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
     { name: 'the bright spot under the number', file: 'js/game.js', find: 'var VEIN = [[FACE - 4, 130]', put: 'var VEIN = [[FACE + 32, 52]', test: 'a crystal or a gold vein never hides a shaft\'s number and share' },
     { name: 'ore under the shaft share', file: 'js/game.js', find: 'y0 + 86 + (k >> 1) * 23', put: 'y0 + 60 + (k >> 1) * 23', test: 'no ore stands under a shaft\'s number or its share, and both read at computer size' },
