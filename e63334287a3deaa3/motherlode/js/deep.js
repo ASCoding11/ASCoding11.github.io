@@ -122,7 +122,10 @@
   }
 
   // ---------------------------------------------------------------- what moves
-  var hid = {};                                             // animals that were just clicked: key -> when they come back
+  var hid = {};                                             // finds that were just clicked: key -> when an animal is back, or a still find has stopped shaking
+  var DUST = { pool: ['#4fc3ff', '#dff6ff'], lava: ['#ff7a1f', '#ffe14a'], ice: ['#cfefff', '#8fd3f5'], shroom: ['#96ffdc', '#e9fff7'], bone: ['#f3e7cf'], skull: ['#f3e7cf'], fish: ['#f3e7cf'], shell: ['#f3e7cf'] };   // what flies off a clicked find; the rest give dust
+  var SHAKE = 0.5, WET = { pool: 1, lava: 1 };              // (seconds; and what splashes instead of shaking)
+  function shake(left) { return left > 0 && left < SHAKE ? Math.sin(left * 48) * 0.13 * left / SHAKE : 0; }
   function blink(t, s) { var u = (t + s * 7) % 4.2; return u < 0.14 ? 0.1 : 1; }
   function eye(c, x, y, r, open, look, col) { c.beginPath(); c.ellipse(x, y, r, Math.max(1.4, r * open), 0, 0, PI2); ink(c, col || '#fff', 2.5); if (open > 0.5) { c.beginPath(); c.arc(x + look * r * 0.4, y, r * 0.48, 0, PI2); ink(c, INK); } }
   var LIVE = {
@@ -182,12 +185,13 @@
       var h1 = hash(o.id, cx + 91, cy + 7), h2 = hash(o.id, cx + 13, cy + 57), x = (cx + 0.5) * CW + (h1 - 0.5) * 46, y = (cy + 0.5) * o.row + (h2 - 0.5) * 40 + (cy ? 0 : 26);
       if (x > o.x0 - 150 && x < o.x1 + 86) continue;                                                      // the mine's own place
       var s = 0.82 + h1 * 0.22, live = LIVE[kind], animal = kind === 'mole' || kind === 'eyes' || kind === 'worm', flip = h2 > 0.5 && kind !== 'chest' ? -1 : 1;
-      g.save(); g.translate(x, y); g.scale(s * flip, s); if (!animal && !live) g.rotate((h2 - 0.5) * 0.5);
+      var key = o.id + cx + ',' + cy, back = o.calm ? 0 : hid[key] || 0;
+      g.save(); g.translate(x, y); g.scale(s * flip, s); if (!animal && !live) g.rotate((h2 - 0.5) * 0.5); if (back && !animal && !WET[kind]) g.rotate(shake(back - o.t));
       g.drawImage(sprite(kind, o.id, o.pal, Math.floor(h1 * 3), o.k * s, o.ore(cy)), -KW / 2, -KH / 2, KW, KH);
-      var key = o.id + cx + ',' + cy, back = hid[key] || 0, up = !back ? 1 : o.t < back - 0.25 ? Math.max(0, 1 - (o.t - (back - 3)) / 0.12) : Math.min(1, (o.t - (back - 0.25)) / 0.25); if (back && o.t > back + 0.1) delete hid[key];
+      var up = !back ? 1 : o.t < back - 0.25 ? Math.max(0, 1 - (o.t - (back - 3)) / 0.12) : Math.min(1, (o.t - (back - 0.25)) / 0.25); if (back && o.t > back + 0.1) delete hid[key];
       if (live) live(g, o, h1, up, o.id);
       g.restore();
-      if (animal && o.hit) (function (key, x, y) { o.hit(x - 46, y - 38, 92, 76, function () { if (hid[key]) return; hid[key] = o.t + 3; o.tap(x, y); }); })(key, x, y);
+      if (o.hit) (function (key, x, y, kind, wait, ore) { o.hit(x - 46, y - 38, 92, 76, function () { if (hid[key]) return; hid[key] = o.t + wait; o.tap(x, y, kind, DUST[kind] || (kind === 'geode' ? [ore.col, '#ffffff'] : null)); }); })(key, x, y, kind, animal ? 3 : SHAKE, o.ore(cy));
     }
     // how deep each shaft is, on the lift's side
     if ((o.x0 - o.left) * o.k > 130) for (var i = Math.max(0, y0); i <= Math.min(y1, o.rows - 1); i++) {

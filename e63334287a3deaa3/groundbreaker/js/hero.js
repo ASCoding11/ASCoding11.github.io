@@ -85,10 +85,10 @@
     // whole of it carries on past the mark, and he comes back to a guard. On his feet it is a captured one (swing)
     var TB = AN.pose(), stand = function (T1) { AN.sample(AN.clips.lunge, .02, TB); AN.mix(T1, TB, 1, LEGS); };   // the captured stance under a pose made for the air
     var hitL = actor.layer('hit', { rate: 16, pose: function (T1) {
-      var a = S.show; if (!a) return; var w = PO[a.a], h = PO[a.b], x = a.t - a.tw; if (x < 0) { AN.copy(T1, w); if (a.b0) AN.mix(T1, PO[a.b0], 1 - M.outCubic(a.t / a.tw)); if (a.legs) stand(T1); return; }
+      var a = S.show; if (!a) return; var w = PO[a.a], h = PO[a.b], x = a.t - a.tw; if (x < 0) { AN.copy(T1, w); if (a.legs) stand(T1); return; }
       GB.Poses.strike(T1, w, h, x / a.ts, x - a.ts, a.past);
       if (a.legs) stand(T1); if (a.t > a.end - .06 && !a.legs) AN.mix(T1, PO.airGuard, .85 * M.smooth((a.t - a.end + .06) / .22)); } });
-    function blow(a, b, tw, ts, hold) { S.show = { a: a, b: b, b0: S.show && S.show.on ? S.show.b : null, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), past: /hay|end|up/i.test(b) ? .22 : .14, on: true }; hitL.to = 1; hitL.rate = tw > .1 ? 12 : 22; }
+    function blow(a, b, tw, ts, hold) { actor.cut(hitL, Math.max(.07, Math.min(.16, tw + (ts || .07)))); S.show = { a: a, b: b, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), past: /hay|end|up/i.test(b) ? .22 : .14, on: true }; hitL.to = 1; hitL.rate = tw > .1 ? 12 : 22; }
     // a blow with his feet on the ground. It waits, wound up, while he crosses to whoever it is for
     function swing(n) { if (S.show) S.show.on = false; hitL.to = 0; hitL.rate = 14; S.mv = actor.move(n); if (S.mv) S.mv.at = S.mv.def.hit[0] + .02; }
     function show(n, w, rate) { var l = act[n]; l.to = w; if (rate) l.rate = rate; }
@@ -224,7 +224,7 @@
     // he crosses the gap himself: the fist arrives with the body behind it
     function stepLunge(dt) {
       var a = S.atk, f = a.f; a.lt += dt; if (!f.alive || a.lt > .5) { S.atk = null; return; } v0.subVectors(f.c, P.cpos.copy(P.pos).setY(P.pos.y + HIP)); var d = v0.length() - f.r - .75, sp = Math.max(a.kind === 'hay' ? 62 : 44, a.spd || 0); v0.normalize(); if (a.far) { P.dir.copy(v0); GB.R.speed = Math.max(GB.R.speed, .6); } P.yaw = Math.atan2(v0.x, v0.z);
-      if (S.show && S.show.on) S.show.t = Math.min(S.show.t, S.show.tw * .98); if (S.mv && S.mv.go !== 1) S.mv.t = Math.min(S.mv.t, S.mv.def.go); if (d < sp * dt * 1.5 + .1) { P.vel.copy(v0).multiplyScalar(Math.max(0, d) / dt * .5); if (P.grounded()) { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); } else go(dt); a.go = false; a.t = a.hit - .035; if (S.show && S.show.on) S.show.t = S.show.tw; if (S.mv && S.mv.go !== 1) { S.mv.go = 1; S.mv.t = Math.max(S.mv.def.go, S.mv.at - .035); } P.vel.multiplyScalar(.1); return; }
+      if (S.show && S.show.on) { /* the last blow's arm goes back to be wound up for this one, it isn't there all at once */ if (S.show.t > S.show.tw + S.show.ts) actor.cut(hitL, .12); S.show.t = Math.min(S.show.t, S.show.tw * .98); } if (S.mv && S.mv.go !== 1) S.mv.t = Math.min(S.mv.t, S.mv.def.go); if (d < sp * dt * 1.5 + .1) { P.vel.copy(v0).multiplyScalar(Math.max(0, d) / dt * .5); if (P.grounded()) { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); } else go(dt); a.go = false; a.t = a.hit - .035; if (S.show && S.show.on) S.show.t = S.show.tw; if (S.mv && S.mv.go !== 1) { S.mv.go = 1; S.mv.t = Math.max(S.mv.def.go, S.mv.at - .035); } P.vel.multiplyScalar(.1); return; }
       P.vel.copy(v0).multiplyScalar(sp); if (P.grounded()) { if (v0.y > .3) { setMode(P.can.fly ? 'air' : 'leap'); P.pos.y += .1; } else { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); return; } } go(dt);
     }
     function strike(a) {

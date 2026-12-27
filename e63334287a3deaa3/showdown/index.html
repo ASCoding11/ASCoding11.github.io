@@ -147,6 +147,11 @@ button:disabled{opacity:.45;cursor:default}
 .meta b{display:block;font:700 calc(10px + var(--pw)*.025) var(--f-u);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta span{display:block;font:800 calc(10px + var(--pw)*.03) var(--f-u);color:var(--gold-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .meta i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:1px}
+/* narrow plates (layout() adds .slim): the BOT tag sits on the player's picture, so names and chips keep the whole line */
+#app.slim .plate{gap:6px;padding-right:8px}
+#app.slim .meta b{font-size:12px}
+#app.slim .meta em{font-size:11px;letter-spacing:-.01em}
+#app.slim .meta i{position:absolute;left:calc(6px + max(28px,var(--pw)*.28)/2);bottom:1px;transform:translateX(-50%);margin:0;padding:1px 3px;line-height:1;background:#0d1410;color:var(--ink-2)}
 .plate{box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
 .av{box-shadow:inset 0 2px 2px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.22),0 0 0 2px rgba(0,0,0,.45)}
 .seat.folded .plate{opacity:.5;filter:saturate(.45)}
@@ -1435,7 +1440,7 @@ function layout(){
   Object.assign(table.style,{left:left+'px',top:top+'px',width:tw+'px',height:th+'px'});
   const app=$('app').style;
   const cw=land?clamp(tw*.062,34,72):clamp(tw*.135,32,60);
-  app.setProperty('--cw',cw+'px');app.setProperty('--pw',pw+'px');
+  app.setProperty('--cw',cw+'px');app.setProperty('--pw',pw+'px');$('app').classList.toggle('slim',pw<140);
   app.setProperty('--hw',clamp(pw*.3,26,40)+'px');app.setProperty('--mw',clamp(pw*.5,46,74)+'px');
   app.setProperty('--rim',clamp(Math.min(tw,th)*.062,11,24)+'px');
   $('side').style.width=sideW?sideW+'px':'';

@@ -3165,7 +3165,7 @@ function applyRS(rs){
     const me=rs.pl.indexOf(Net.uid)>=0&&rs.out.indexOf(Net.uid)<0;
     if(me){focusInput(inp);Snd.tick()}else{inp.disabled=true;$('bSend').disabled=true;$('bHint').textContent=TR(rs.pl.indexOf(Net.uid)<0?'You\'ll join the next match. Watching…':'You popped! Watching the rest…');inp.placeholder='Watching…'}
   }
-  if(rs.ph==='count'&&newPh){setText('bcat',rs.rn?'Next round':'Get ready');setText('bq',rs.rn?'Round '+(rs.rn+1)+' is coming…':'The first prompt is coming…');$('bAsk').hidden=true;$('bReveal').hidden=true;$('bBar').style.transform='scaleX(1)'}
+  if(rs.ph==='count'&&newPh){setText('bcat',rs.rn?'Next round':'Get ready');setText('bq',rs.rn?TR('Round {n} is coming…',{n:rs.rn+1}):TR('The first prompt is coming…'));$('bAsk').hidden=true;$('bReveal').hidden=true;$('bBar').style.transform='scaleX(1)'}
   if(rs.ph==='reveal'&&newPh)renderReveal(rs);
   renderFish();
   setText('bRound','Round '+Math.max(1,rs.rn));setText('bAlive',(rs.pl.length-rs.out.length)+' swimming');
