@@ -117,6 +117,22 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},
+    {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
+     tags: ['Stringwatch', 'Español'], items: [
+      'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
+    {date: '2026-12-27', version: '2.245', title: 'Slide Squad: race for a cup', kind: 'feature',
+     cover: 'Race for a cup', games: ['Slide Squad'], tags: ['Slide Squad', 'Racing'], items: [
+      'Three cups to win: Street, Mountain and Squad, with three or six races each.',
+      'The same five rivals come back in every race, and every finish is worth points.',
+      'Standings after each race show who you have to beat next.',
+      'The top three win extra credits, and Pro and Ace pay more.']},
+    {date: '2026-12-27', version: '2.244.3', title: 'Game info in Spanish for nine more games', kind: 'fix',
+     tags: ['Back Room', 'Phone page', 'Español'], items: [
+      'With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.',
+      'The phone page describes nine more games in Spanish too.']},
     {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
      tags: ['Slide Squad'], items: [
       'All six places fit on a laptop screen, so there is no scrolling to pick one.',

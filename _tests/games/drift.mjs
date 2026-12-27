@@ -12,6 +12,7 @@ const STREAK = 'the Daily slide counts days in a row: each pays more, short of t
 const CHAIN = 'swapping sides raises the multiplier, a hard knock loses the chain, and in a free drift every slide you bank pays';
 const PICK = 'all six places fit on a laptop screen, and a message never covers one';
 const HUD = 'the race list agrees with the big place number at once, and the gaps and the speed can be read';
+const CUP = 'a cup is three races against the same five people, the points add up, the winner is paid once, and a plain race is as it was after it';
 const DONE = 'Done stays in view in Settings on a short window, and a message never covers it';
 // the race goes on, without its pictures, until you have this many laps behind you or it is over
 const laps = (t, n) => t.eval(n => { const r = DBG.G.race; for (let i = 0; i < 120 * 900 && r.phase !== 'end' && r.me.n0 < n; i++) { r.ev.length = 0; r.step({ steer: 0, thr: 0, brk: 0, hb: 0 }); } return [r.me.n0, r.phase]; }, n);
@@ -76,6 +77,25 @@ export default {
       for (const [want, big, list, gaps] of out) t.same([big, list, gaps], [want, want, [true, true]], `the big number, your line in the list and the two gaps (never 0.0, and no empty plate) when you are number ${want}`);
       if (!t.touch) t.check(await t.eval(() => { const $ = q => document.querySelector(q); $('#spd').textContent = '208'; $('#angN').textContent = '48°'; return $('#angN').getBoundingClientRect().left - $('#spdU').getBoundingClientRect().right; }) >= 4, 'km/h runs into the angle at a three-digit speed');
     },
+    [CUP]: async t => {
+      const btns = () => t.eval(() => [...document.querySelectorAll('#res button')].filter(b => b.offsetParent).map(b => b.id).join(' ')), people = () => t.eval(() => DBG.G.race.cars.filter(e => !e.me).map(e => [e.n, e.paint, e.c.sp.id].join('/')).sort().join());
+      // to the results, with the others two laps behind (back) or you standing still. What it brought
+      const race = async back => { await t.eval(back => { const r = DBG.G.race; if (back) r.cars.forEach(e => { if (!e.me) e.run -= 2 * r.env.len; }); }, back); await laps(t, 99); const a = await credits2(); await t.needs(() => !document.querySelector('#res').hidden, 9000, 'the race is over and there are no results'); return await credits2() - a; }, credits2 = () => t.eval(() => DBG.save.cr);
+      const table = () => t.eval(() => [...document.querySelectorAll('#resB li')].map(li => [li.className, +li.lastChild.textContent.replace(/\D/g, ''), li.children[1].textContent]));
+      await t.press('#mDrive'); await t.press('#modeSeg [data-v=cup]'); t.same(await t.eval(() => [...document.querySelectorAll('#places [data-c]')].map(b => b.dataset.c).join(' ')), 'street mountain squad', 'the cups to pick from');
+      await t.press('[data-c=street]'); await t.needs(go, 9000, 'the cup never started'); await t.key('Escape'); t.same([await t.seen('#pAgain'), await t.text('#pQuit')], [false, 'Leave the cup'], 'whether a cup race can be started over, and the way out'); await t.eval(() => { DBG.G.o.auto = 'ace'; DBG.drive('race', 'lot', DBG.G.o); });
+      const at = [], who = []; let prize = 0;
+      for (let i = 1; i <= 3; i++) {
+        await t.needs(go, 9000, `race ${i} never started`); at.push(await t.eval(() => DBG.G.place)); who.push(await people()); const got = await race(true), show = +(await t.text('#resC')).replace(/\D/g, ''), rows = await table(); prize += got - show;
+        t.same([rows.length, rows.reduce((n, q) => n + q[1], 0) <= 28 * i, rows[0].slice(0, 2)], [6, true, ['me', 10 * i]], `the standings after race ${i} of 3, won`); t.check((await t.text('#resT')).includes(`Race ${i} of 3`), `the results of race ${i} say ${await t.text('#resT')}`); t.same(await btns(), 'rCup rMenu', `the buttons after race ${i}`); if (i < 3) await t.press('#rCup');
+      }
+      t.same(at, ['lot', 'dock', 'city'], 'the places of the Street Cup'); t.same([who[1], who[2]], [who[0], who[0]], 'the five people and their cars in races 2 and 3'); t.same(prize, await t.eval(() => DR.cupPay('street', 'rookie', 1)), 'what winning the cup paid on top of the races');
+      const cr = await credits2(); await t.press('#rCup'); t.same([await t.text('#resM'), await btns(), await credits2() - cr], ['You win the cup!', 'rCup rPick rGar rMenu', 0], 'the last screen, its buttons, and credits paid again'); t.check(await t.eval(() => !/"cup/.test(JSON.stringify(DBG.save))), 'the cup is in the save');
+      // stand still in the next one: no points, last. Then a plain race has its own buttons and list
+      await t.eval(() => { DBG.G.o.auto = null; }); await t.press('#rCup'); await t.needs(go, 9000, 'the cup never started again'); await race(false); const last = (await table())[5]; t.same(last.slice(0, 2), ['me', 0], 'the last row after standing still');
+      await t.press('#rMenu'); await t.press('#mDrive'); await t.press('#modeSeg [data-v=race]'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'no plain race after a cup'); await race(true); t.same([await btns(), await t.seen('#resH'), await t.eval(() => DBG.G.cup)], ['rAgain rNext rPick rGar rMenu', false, null], 'the buttons of a plain race after a cup, the standings heading, and the cup');
+      await t.press('#rMenu'); await drive(t); await end(t, 500); t.same(await btns(), 'rAgain rPick rGar rMenu', 'the buttons of a score run after a cup');
+    },
     [RACE]: async t => {
       await t.press('#mDrive'); await t.press('#modeSeg [data-v=race]'); const n = +(await t.text('[data-p=lot] .lp')).match(/\d+/)[0]; t.check(n > 1 && !await t.seen('[data-p=lot] .pos'), 'the card shows a place before the first race'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'the race never started'); const front = m => t.eval(m => { const r = DBG.G.race; r.cars.forEach(e => { e.run -= (e.me ? m : m + 2) * r.env.len; }); }, m);
       // the computer drives you, and the others are put two laps behind
@@ -132,6 +152,13 @@ export default {
     { name: 'the fewest points win', file: 'js/game.js', find: 'list.sort((a, b) => b.p - a.p); const r =', put: 'list.sort((a, b) => a.p - b.p); const r =', test: 'the most points beat the bots' },
     { name: 'cars are free', file: 'js/game.js', find: 'save.cr -= n; store();', put: 'store();', test: 'a car costs its price, and stays yours' },
     { name: 'the Daily pays every time', file: 'js/game.js', find: 'if (won && !D.done)', put: 'if (won)', test: 'the Daily slide pays once a day' },
+    { name: 'new rivals in every race of a cup', file: 'js/game.js', find: 'crew: o.cup ? o.cup.crew : null', put: 'crew: null', test: CUP },
+    { name: 'the points do not add up', file: 'js/race.js', find: 'pts: was.pts + add', put: 'pts: add', test: CUP },
+    { name: 'winning the cup pays nothing', file: 'js/game.js', find: 'if (cup && cup.prize) earn(cup.prize);', put: '', test: CUP },
+    { name: 'the last screen pays the cup again', file: 'js/game.js', find: 'if (cup.prize) Snd.medal();', put: 'if (cup.prize) { earn(cup.prize); Snd.medal(); }', test: CUP },
+    { name: 'a cup race can be started over', file: 'js/game.js', find: "G.mode === 'learn' || !!cup;", put: "G.mode === 'learn';", test: CUP },
+    { name: 'standing still scores in a cup', file: 'js/race.js', find: 'add = q.time == null ? 0 : ', put: 'add = ', test: CUP },
+    { name: 'the cup heading stays on a plain race', file: 'js/game.js', find: "if (k === 'race' || k === 'drift' || k === 'net') $('resH').hidden = true;", put: '', test: CUP },
     { name: 'a race is over after one lap', file: 'js/race.js', find: 'if (e.n0 >= r.laps)', put: 'if (e.n0 >= 1)', test: RACE },
     { name: 'the first win pays every time', file: 'js/race.js', find: '&& !(w && w[lv.id])', put: '', test: RACE },
     { name: 'the last race is the best', file: 'js/race.js', find: 'if (!b.time || res.time < b.time)', put: 'if (res.time)', test: RACE },

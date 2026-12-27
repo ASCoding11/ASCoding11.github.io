@@ -410,10 +410,20 @@
     class: { wall: 'hall', top: '#efe1c4', a: C.slateL, b: C.slate, c: C.slateD }, hide: { wall: 'maze', top: '#8fcbe4', bare: true, f: ['#6fa85a', '#86bd6b', '#9ccf7e'], l: 'rgba(30,80,30,.14)', a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' }, camera: { wall: 'prints', top: '#6d2a42', bare: true, f: ['#7d4a4a', '#a0665c', '#bb8172'], l: 'rgba(60,15,30,.2)', a: '#f2b3bb', b: '#cc6f88', c: '#7b3a58' },
     selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea', sky: ['#ee8f8c', '#ffe2ab'], how: 'mirror' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', sky: ['#7fb2d8', '#e6f6fc'], how: 'mirror', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', sky: ['#14163a', '#3a3f78'], how: 'once', hi: '#14163a', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' },
     hats: { a: '#cfe8dc', b: '#93c7b4', c: '#4f8a7c', paint: 'milliner', sky: ['#7fb8a8', '#dcefe2'], how: 'mirror', tall: 4.4, hi: '#3f6f64', f: ['#a86f4a', '#c08a60', '#d6a474'], l: 'rgba(80,40,20,.2)' },
+    mirror: { a: '#c9c4f0', b: '#9d93d6', c: '#655a9e', paint: 'funhouse', sky: ['#7d74b8', '#d9d3f4'], how: 'mirror', hi: '#4a4178', f: ['#a98bbd', '#bda2cc', '#d3bedd'], l: 'rgba(60,30,100,.16)' },
     sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' }
   };
   function paint(g, k, x, y, w, h, U, rnd) {
     var i, j, a, b; if (k === 'sea') { g.fillStyle = '#fff3c9'; ell(g, x + w * 0.24, y + h * 0.36, U * 0.62, U * 0.62); g.fill(); g.fillStyle = '#4aa6b5'; g.fillRect(x - w, y + h * 0.66, w * 2, h); g.fillStyle = 'rgba(255,255,255,.35)'; for (i = 0; i < 26; i++) { a = x + (rnd() * 2 - 1) * w; g.fillRect(a, y + h * (0.69 + rnd() * 0.3), U * (0.2 + rnd() * 0.4), U * 0.035); } g.strokeStyle = g.fillStyle = '#5a4467'; g.lineWidth = U * 0.14; g.lineCap = 'round'; for (i = -1; i < 2; i += 2) { a = x + i * w * 0.84; b = y + h * 0.3; g.beginPath(); g.moveTo(a, y + h); g.quadraticCurveTo(a + i * U * 0.1, y + h * 0.6, a - i * U * 0.3, b); g.stroke(); for (j = 0; j < 6; j++) { g.save(); g.translate(a - i * U * 0.3, b); g.rotate(j * 1.05 + 0.2); ell(g, U * 0.42, 0, U * 0.44, U * 0.1, 0.25); g.fill(); g.restore(); } } }
+    else if (k === 'funhouse') {
+      // a hall of mirrors: striped wallpaper, a row of wavy mirrors in gold frames and a string of bulbs
+      for (i = -12; i < 12; i++) if (i & 1) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x + i * U * 0.42, y + h - U * 5, U * 0.42, U * 5); }
+      for (i = -3; i <= 3; i++) {
+        a = x + i * U * 1.45; b = y + h - U * 1.55; g.fillStyle = '#e3b341'; ell(g, a, b, U * 0.48, U * (i & 1 ? 1.02 : 1.2)); g.fill(); g.fillStyle = '#bfe4ee'; ell(g, a, b, U * 0.38, U * (i & 1 ? 0.9 : 1.08)); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = U * 0.06; g.lineCap = 'round'; g.beginPath(); g.moveTo(a - U * 0.2, b - U * 0.55); g.quadraticCurveTo(a - U * 0.02, b - U * 0.2, a - U * 0.2, b + U * 0.2); g.stroke();
+      }
+      for (i = -14; i <= 14; i++) { a = x + i * U * 0.36; b = y + h - U * 3.15 + (i & 1) * U * 0.1; g.fillStyle = ['#ffd23f', '#ff6f91', '#7ce0c3'][(i + 30) % 3]; ell(g, a, b, U * 0.075, U * 0.09); g.fill(); }
+    }
     else if (k === 'flowershow') {
       // a flower show in a big tent: striped canvas, a table of prize blooms, two giants by the poles, and far too much pollen
       for (i = -7; i < 7; i++) if (i & 1) { g.fillStyle = 'rgba(240,140,130,.3)'; g.beginPath(); g.moveTo(x + i * U * 0.16, y + h - U * 4.6); g.lineTo(x + (i + 1) * U * 0.16, y + h - U * 4.6); g.lineTo(x + (i + 1) * U * 0.8, y + h - U * 2.2); g.quadraticCurveTo(x + (i + 0.5) * U * 0.8, y + h - U * 1.98, x + i * U * 0.8, y + h - U * 2.2); g.fill(); g.fillStyle = 'rgba(240,140,130,.13)'; g.fillRect(x + i * U * 0.8, y + h - U * 2.1, U * 0.8, U * 2.2); }
@@ -784,6 +794,53 @@
     c.fillStyle = 'rgba(255,232,150,.22)'; ell(c, 0, r * 1.34, r * 0.62, r * 0.62); c.fill(); c.fillStyle = '#ffe9a8'; ell(c, 0, r * 1.32, r * 0.17, r * 0.2); c.fill(); c.fillStyle = '#c98f35'; c.beginPath(); c.moveTo(-r * 0.12, r * 1.02); c.lineTo(r * 0.12, r * 1.02); c.lineTo(r * 0.36, r * 1.26); c.lineTo(-r * 0.36, r * 1.26); c.fill(); c.restore(); }
   }
   function wave(c, r, y, a) { c.beginPath(); c.moveTo(-r * 1.6, r * 2); for (var i = 0; i <= 12; i++) c.lineTo(r * (i / 12 * 3.2 - 1.6), r * (y + 0.07 * Math.sin(i * 1.3 + a))); c.lineTo(r * 1.6, r * 2); c.fill(); }
+  /* Bad Mirror. of[i] is whose reflection i is, -1 for a real one. A pair wears the real one's colour: a ring round both pairs of feet. */
+  function pairs(V) { var of = V.kind !== 'mirror' ? null : V.S && V.S.kind === 'mirror' ? SQ.cast(V.S) : V.of; return of && of.length === V.ps.length ? of : null; }
+  // where a reflection of p would be
+  function across(p) { return { x: -p.x, y: p.y, z: p.z, flat: p.flat, down: p.down, side: -(p.side || 1), vx: 0 }; }
+  // the glass is seen edge on, so it is drawn a little wider than it is: the floor behind it tinted, a pale sheet and a gold frame
+  function glass(c, V, X, Y, U) {
+    function at(x, y, z) { var q = SQ.project(x, y, z); return [X(q.x), Y(q.y)]; }
+    function path(l) { c.beginPath(); l.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.closePath(); }
+    var D = SQ.DEEP, e = V.half + 0.3, w = 0.13, H = 2.15, i;
+    path([at(0, 0, 0), at(e, 0, 0), at(e, 0, D), at(0, 0, D)]); c.fillStyle = 'rgba(120,215,255,.22)'; c.fill();
+    path([at(-w, 0, 0), at(w, 0, 0), at(w, H, 0), at(w * 0.7, H, D), at(-w * 0.7, H, D), at(-w, H, 0)]); c.fillStyle = 'rgba(200,244,255,.55)'; c.fill();
+    c.lineJoin = c.lineCap = 'round';
+    for (i = 0; i < 2; i++) {
+      c.strokeStyle = i ? '#f2c14e' : C.ink; c.lineWidth = U * (i ? 0.075 : 0.13);
+      path([at(-w, 0, 0), at(w, 0, 0), at(w, H, 0), at(-w, H, 0)]); c.stroke(); c.beginPath(); c.moveTo.apply(c, at(0, H, 0)); c.lineTo.apply(c, at(0, H, D)); c.lineTo.apply(c, at(0, 0, D)); c.stroke();
+    }
+    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = U * 0.035; c.beginPath(); c.moveTo.apply(c, at(-w * 0.45, H * 0.62, 0)); c.lineTo.apply(c, at(w * 0.35, H * 0.88, 0)); c.moveTo.apply(c, at(-w * 0.45, H * 0.42, 0)); c.lineTo.apply(c, at(w * 0.45, H * 0.74, 0)); c.stroke();
+  }
+  function rings(c, V, of, me, X, Y, U, t) {
+    V.ps.forEach(function (p, i) {
+      if (p.off) return; var real = of[i] < 0 ? i : of[i], mine = me >= 0 && (real === me || real === of[me]), q = SQ.project(p.x, 0, p.z), r = U * q.s * (mine && !V.photo ? 0.6 + 0.04 * Math.sin(t * 7) : 0.54), k;
+      for (k = 0; k < 2; k++) { c.strokeStyle = k ? look(V, real).c : mine ? C.paper : C.ink; c.lineWidth = U * q.s * (k ? 0.11 : mine ? 0.21 : 0.16); ell(c, X(q.x), Y(q.y), r, r * 0.38); c.stroke(); }
+    });
+  }
+  // the outline of where a copy should be, for your own pair while it is on and for every copy in a photo. Green once it is close enough to pay well
+  function ghosts(c, V, of, me, X, Y, U) {
+    V.ps.forEach(function (p, i) {
+      var j = of[i]; if (j < 0 || !V.ps[j] || p.off || V.ps[j].off || !V.photo && i !== me && j !== me) return;
+      var a = across(V.ps[j]), o = SQ.outline(a), good = Math.hypot(a.x - p.x, a.z - p.z, (a.y - p.y) * SQ.MIRROR.up) < SQ.MIRROR.far - (SQ.MIRROR.far - SQ.MIRROR.near) * 0.75, k;
+      c.save(); c.translate(X(o.x), Y(o.y)); c.rotate(-o.a); c.setLineDash([U * 0.11, U * 0.08]); pillow(c, o.w * U, o.h * U, SQ.PEAR); c.fillStyle = good ? 'rgba(90,230,130,.3)' : 'rgba(255,255,255,.2)'; c.fill();
+      for (k = 0; k < 2; k++) { c.strokeStyle = k ? (good ? '#4fd86b' : look(V, j).c) : C.ink; c.lineWidth = U * o.s * (k ? 0.06 : 0.11); c.stroke(); }
+      c.restore();
+    });
+  }
+  // an arrow from the real one to whoever copies them: yours only
+  function link(c, V, of, me, X, Y, U, t) {
+    V.ps.forEach(function (p, i) {
+      var j = of[i]; if (j < 0 || i !== me && j !== me || p.off || !V.ps[j] || V.ps[j].off) return;
+      var a = SQ.outline(V.ps[j]), b = SQ.outline(p), x0 = X(a.x), y0 = Y(a.y + a.h * 0.55), x1 = X(b.x), y1 = Y(b.y + b.h * 0.55), up = U * 0.75, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - up, d = Math.atan2(y1 - my, x1 - mx), k, s = U * 0.16;
+      c.save(); c.lineCap = c.lineJoin = 'round';
+      for (k = 0; k < 2; k++) {
+        c.strokeStyle = k ? look(V, j).c : C.paper; c.lineWidth = U * (k ? 0.07 : 0.14); c.setLineDash([U * 0.14, U * 0.13]); c.lineDashOffset = -t * U * 0.6; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke();
+        c.setLineDash([]); c.beginPath(); c.moveTo(x1 - Math.cos(d - 0.55) * s, y1 - Math.sin(d - 0.55) * s); c.lineTo(x1, y1); c.lineTo(x1 - Math.cos(d + 0.55) * s, y1 - Math.sin(d + 0.55) * s); c.stroke();
+      }
+      c.restore();
+    });
+  }
   function scene(c, V, o) {
     seen = V.tw === 'dark' && !V.photo && V.S ? [] : null;
     var U = o.U, cx = o.W / 2, pr = o.pr || 1, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft, V.photo ? 0 : 2 * Math.max(cx - o.x * U, (o.all || o.W) - cx + o.x * U) / U + 0.4, pr), rs = U / r.U, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, Math.round((X(0) - r.mid * rs) * pr) / pr, Math.round((o.y - r.base * rs) * pr) / pr, r.c.width * rs, r.c.height * rs);
@@ -796,6 +853,7 @@
     // where the next stool lands
     if (V.kind === 'stools') (V.props || []).forEach(function (b) { if (!(b.due > 0 && b.due < 0.95)) return; q = SQ.project(b.x, 0, b.z); k = U * q.s * (0.5 + 0.45 * b.due); ell(c, X(q.x), Y(q.y), k, k * 0.42); c.fillStyle = 'rgba(255,194,46,.55)'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.09; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.055; c.stroke(); });
     if (V.star) { q = SQ.project(V.star.x, 0, V.star.z); k = V.order === 'star' ? 1.45 : 1; c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.46); c.rotate(o.t * 0.5); star(c, 0, 0, U * 0.62 * k * q.s, 0); c.fillStyle = C.star; c.fill(); c.lineWidth = U * 0.05; c.strokeStyle = C.starD; c.stroke(); c.restore(); }
+    var of = pairs(V), me = !V.photo && o.me >= 0 ? o.me : -1; if (of) { glass(c, V, X, Y, U); rings(c, V, of, me, X, Y, U, o.t); }
     var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && b.k < 12 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
     order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10 || p.k === 11) return; if (p.k >= 12) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.3 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
@@ -807,6 +865,7 @@
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
+    if (of) { ghosts(c, V, of, me, X, Y, U); if (me >= 0) link(c, V, of, me, X, Y, U, o.t); }
     if (V.photo && V.kind === 'ball') verdict(c, V, X, Y, U, o.W, o.H);
     if (V.photo && V.kind === 'wedding') crest(c, Math.min(o.W, o.H) * 0.11, o.H - Math.min(o.W, o.H) * 0.11, Math.min(o.W, o.H) * 0.08, V.win, true);
     if (V.photo && V.kind === 'sneeze') V.ps.forEach(function (p) { if (p.tick === 2 && !p.off) { var n = SQ.outline(p); spray(c, X(n.x), Y(n.y) - U * 0.1, U * 1.55, 0.3); } });
@@ -821,7 +880,7 @@
   function photo(pic, looks, w, bare) {
     if (pic.wide && !bare) return joined(pic.wide, looks, w);
     var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.red = pic.tw === 'dark'; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
-    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, win: wins(pic), bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); if (!bare) corners(c); return c;
+    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, win: wins(pic), bits: SQ.BITS[pic.kind] ? pic.hold : 0, of: pic.kind === 'mirror' && pic.rows ? pic.rows.map(function (r) { return r.by; }) : null, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); if (!bare) corners(c); return c;
   }
   function corners(c) { var w = c.width, h = c.height, g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); }
   // A Panorama: its strips side by side, each a hair higher or lower than the last, as when a phone stitches one together.
@@ -854,6 +913,7 @@
   EX.wedding = [{ frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 64, rows: [{ pts: 100, by: 0 }], at: [at(-0.6, 1), at(0.55, 1.5, { smile: 0.6 }), at(1.8, 1.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 2.7, h: 2.7 }, hold: 72, rows: [{ pts: 0, by: 0 }, { pts: 100, by: 1 }], at: [at(-1.8, 1, { smile: 0 }), at(-0.55, 1.4), at(0.6, 1)] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
   EX.hats = [{ frame: { x: 0, y: 1.5, w: 4.9, h: 3.7 }, hold: 5 | 1 << 3, props: [{ x: 1.9, z: 1.7, k: 12, down: 8 }], at: [at(-0.45, 0.9), at(1.05, 1.4, { smile: 0.6 }), at(-1.75, 2, { smile: 0 })] }, { frame: { x: 0, y: 1.5, w: 4.9, h: 3.7 }, hold: 4 << 3 | 2 << 6, props: [{ x: -0.5, z: 0.5, k: 12, down: 0 }, { x: 0.3, z: 0.7, k: 12, down: 10 }], at: [at(-1.55, 1.1, { smile: 0 }), at(0.3, 1.5), at(1.7, 1.2, { smile: 0.6 })] }];
+  EX.mirror = [{ frame: { x: 0, y: 1.3, w: 3.9, h: 3 }, rows: [{ by: 1 }, { by: -1 }], at: [at(0.95, 1.1, { y: 0.6, air: true }), at(-0.95, 1.1, { y: 0.6, air: true })] }, { frame: { x: 0, y: 1.3, w: 3.9, h: 3 }, rows: [{ by: 1 }, { by: -1 }], at: [at(1.5, 2.1, { smile: 0.2 }), at(-0.75, 0.8, { y: 0.6, air: true })] }];
   EX.camera = [{ frame: { x: 0.35, y: 1.3, w: 2.7, h: 2.7 }, rows: [{ pts: 100 }], at: [at(0.3, 0.9), at(1.62, 1.2, { smile: 0.3 }), at(-2.3, 2, { smile: 0 })] }, { frame: { x: 1.1, y: 1.3, w: 2.7, h: 2.7 }, at: [at(-0.42, 1, { smile: 0 }), at(2.32, 1.3, { smile: 0.2 }), at(-2.2, 2, { smile: 0 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); if (e.wide) return photo({ kind: kind, tw: tw, wide: e.wide.map(function (q) { return Object.assign({ tw: tw }, q); }) }, l, w); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
