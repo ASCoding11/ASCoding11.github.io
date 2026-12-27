@@ -22,7 +22,7 @@ Mark each line when it is merged.
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
-5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage, Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
+5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club, Showdown, Puffer Party, Deepword.
 6. **Enemies, guards and monsters:** Agent 00X, Longspur, Wet Paint, Dark Splash, Backrooms Escape, Stringwatch, Long
    Hunt, Groundbreaker, Thunderwake, Threeline, Stormrig, Grand Burglary.
@@ -150,6 +150,12 @@ cutting a snake off do drive into its head (about 120 crashes in 5 minutes acros
 but the best fix cut that by only 35% (limit 50%) and took the player's kills from 6.2 to 1.95. Bots also circle food that a snake
 has dragged away; players hardly ever see it, and the fix missed its limit. Measure this game at 60 frames a second: food
 is pulled to a mouth by a fixed share each frame, so slower screens play differently.
+
+**Chromaflage** (December 2026, practice only). The seeker bot came to check a squeak and could then stare at the empty
+spot for up to 31 seconds, because its suspicion fades slowly. It now leaves after about six seconds unless it has
+glimpsed you in the last five. Over 1,080 simulated rounds a setting, stares of more than 12 seconds went from 42 to 0
+(Normal) and 70 to 0 (Hard) when the hider slips away, and rounds won by the hider moved by 2.1 points at most. Left alone: a
+touch through a wall can count as a find (0.4% of rounds); if anyone reports it, add a wall check at `if(dist<.9)`.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
