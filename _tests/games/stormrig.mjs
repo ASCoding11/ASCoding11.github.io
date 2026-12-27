@@ -336,6 +336,15 @@ export default {
       t.check(Math.abs(set.z - after.z - .28) < .06, 'he does not slide as far as he did: ' + say);
     },
 
+    'the drawn hills are sorted a little each frame, not all at once when somebody first stands on them': async t => {
+      await from(t, 4, 1);
+      const ask = () => t.eval(() => { const g = SR.W.ground(183, 767, 80).y, v = SR.W.skin(183, 767, g - .9, g + .9); return v === null ? null : Math.round((v - g) * 100); });
+      const first = await ask();
+      await t.run(4000);
+      const later = await ask();
+      t.check(first === null && later !== null, 'a hill nobody had been near was sorted in one go, or never: ' + JSON.stringify({ first, later }));
+    },
+
     'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
       await from(t, 4, 1);
       const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; P.god = true; P.place(428, 3.2, 734, -1.57);
@@ -567,6 +576,7 @@ export default {
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
     { name: 'a blow on the door leaves him as he stood', file: 'js/hatch.js', find: 'a.brace = back || t > .8', put: 'a.brace = true || t > .8', test: 'a heavy blow on a door shield is taken: the knees give, a foot goes back, the door comes in to him, and he sets himself again' },
+    { name: 'a hill is sorted the moment it is stood on', file: 'js/mat.js', find: 'if (wait) return null;', put: 'if (wait) skin.work(1e9);', test: 'the drawn hills are sorted a little each frame, not all at once when somebody first stands on them' },
     { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
     { name: 'you sink into the harbour paving', file: 'js/bird.js', find: 'pos.y += up;   //', put: '//', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },
     { name: 'a fallen man sinks into the harbour paving', file: 'js/rag.js', find: 'return any ? q : p;', put: 'return p;', test: 'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves' },

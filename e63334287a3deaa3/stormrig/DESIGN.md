@@ -411,6 +411,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 
 **Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
 
+**Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
+frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
+first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a
+spot's pieces are ready `W.skin` says null and the old height is drawn.
+
 **Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
 a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
 drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
