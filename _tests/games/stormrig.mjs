@@ -286,6 +286,30 @@ export default {
       }
     },
 
+    'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; });
+        const down = window.__down = {}, od = SR.In.down, op = SR.In.pressed; window.__prs = {}; SR.In.down = x => down[x] || od(x); SR.In.pressed = x => { if (__prs[x]) { __prs[x] = 0; return true; } return op(x); };
+        // the lowest point of the plates of each boot and toe cap, in centimetres over the ground the suit stands on
+        const v = new THREE.Vector3();
+        window.__lows = () => { const P = SR.G.player, a = P.actor, rig = P.suit.rig, ground = a.root.position.y - a.sole; a.root.updateMatrixWorld(true);
+          const low = { l: 1e9, r: 1e9 }, g = rig.meshes[0].geometry, pos = g.attributes.position, si = g.attributes.skinIndex;
+          for (let i = 0; i < pos.count; i++) { const q = rig.plates[si.getX(i)], m = /^(foot|ball)_([lr])$/.exec(q.joint || ''); if (m) low[m[2]] = Math.min(low[m[2]], v.fromBufferAttribute(pos, i).applyMatrix4(q.m).applyMatrix4(a.root.matrixWorld).y); }
+          return [(low.l - ground) * 100, (low.r - ground) * 100]; };
+        SR.on('drawn', () => { if (window.__seen && !SR.G.player.actor.airborne && window.__seen.length < 40) __seen.push(__lows()); }); });
+      const watch = async ms => { await t.eval(() => { window.__seen = []; }); await t.run(ms); return t.eval(() => { const q = window.__seen, lower = q.map(f => Math.min(...f)).sort((a, b) => a - b); return { n: q.length, deepest: +lower[0].toFixed(1), middle: +lower[lower.length >> 1].toFixed(1) }; }); };
+      const stand = () => t.eval(() => { const P = SR.G.player; for (const k in __down) delete __down[k]; P.auto = { x: 0, y: 0 }; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, Math.PI / 2); });
+      for (const kind of ['Kettle', 'Bird']) {
+        await t.eval(k => { SR.G.player.dispose(); const P = SR.G.player = SR[k]({}); P.god = true; SR.Cam.snap(Math.PI / 2, 0); }, kind);
+        const got = {};
+        await stand(); await t.run(2500); got.standing = await watch(600);
+        await t.eval(() => { SR.G.player.auto = { x: 0, y: 1, speed: 1 }; }); await t.run(1000); got.walking = await watch(900);
+        await t.eval(() => { __down.sprint = 1; }); got.running = await watch(500);
+        await stand(); await t.run(1500); await t.eval(() => { __prs.fire = 1; }); got.punching = await watch(900);
+        for (const how in got) { const g = got[how], say = kind + ', ' + how + ': ' + JSON.stringify(g); t.check(g.n > 8, 'not watched on the ground long enough: ' + say); t.check(g.deepest > -1, 'a boot goes into the flat ground: ' + say); t.check(g.middle > -1 && g.middle < 1, 'the boot that is down is not on the ground: ' + say); }
+      }
+    },
+
     'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player, W = SR.W, lv = SR.G.level.lv, V = THREE.Vector3; SR.R.q.lod = [5000, 6000]; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
@@ -310,7 +334,7 @@ export default {
           window.__at = { x, y, z, yaw, mx, mz }; P.place(x, y, z, yaw); m.pos.set(mx, W.floor(mx, 80, mz).y, mz); m.pp.copy(m.pos); m.a.up = null; m.yaw = m.want = yaw; m.steer = function () { this.speed = 0; this.path = null; this.vel.set(0, 0, 0); }; }, [x, z]);
         const look = () => t.eval(() => ({ you: window.__boots(SR.G.player.actor), man: window.__boots(window.__m.a) }));
         const check = (b, what, top) => { const how = what + ' at ' + x + ',' + z + ' ' + JSON.stringify(b);
-          // (on the flat your soles are 3 cm up and a man's on the ground)
+          // (these are the points of your skin, inside the suit's boots: 3 cm up on the flat, where a man's are on the ground)
           t.check(b.you.low[0] > -3 && b.you.low[0] < 7 && b.you.low[1] > -3 && b.you.low[1] < top, 'your boots are off the hill, ' + how);
           t.check(b.man.low[0] > -7 && b.man.low[0] < 5 && b.man.low[1] > -7 && b.man.low[1] < top - 1, 'his are, ' + how);
           t.check(Math.min(...b.you.knee, ...b.man.knee) > -2, 'a knee bends backwards, ' + how); };
@@ -617,6 +641,7 @@ export default {
     { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
