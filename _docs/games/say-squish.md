@@ -35,7 +35,7 @@ there were other rounds.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
-- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
+- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200. Bots take a moment to see that a sitter can be knocked off (about 0.2 s for the best, 0.6 to 0.7 s in a quick game). They used to jump within 0.1 s, so nobody could hold a stool and skill hardly counted: with 5 players the best bot won 25% of rounds, now about 43%.
   Walk into a stool to sit; push again to get up. Hopping into somebody knocks them off, and you are on their stool at once (`rob`,
   `seat`). For the first half second you can't be knocked off (`SNUG`), and you have your breath back, so you can dodge.
   **Dodging:** hop on the spot (thumb let go) as somebody dives at you. They go sprawling underneath (`dodge`), nobody can touch you
