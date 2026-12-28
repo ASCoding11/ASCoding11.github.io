@@ -262,7 +262,7 @@
       hi = list.length ? 0 : -1; moved = false;
       ul.innerHTML = list.map(function (it, i) {
         var used = opts.used && opts.used(it);
-        return '<li role="option" data-i="' + i + '"' + (i === hi ? ' class="on"' : '') + (used ? ' class="used"' : '') + '>' + esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + (used ? '<small>already used</small>' : '') + '</li>';
+        return '<li role="option" data-i="' + i + '" class="' + (i === hi ? 'on ' : '') + (used ? 'used' : '') + '">' + esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + (used ? '<small>already used</small>' : '') + '</li>';
       }).join('') || '<li style="cursor:default;color:var(--ink-3)">No match in our list</li>';
       ul.hidden = false; inp.setAttribute('aria-expanded', 'true');
       // Open upwards when the on-screen keyboard leaves no room below the box.
