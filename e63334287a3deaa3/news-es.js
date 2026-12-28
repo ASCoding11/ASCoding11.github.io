@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: a smaller download before the first hole": "Golf Tour: menos descarga antes del primer hoyo",
+    "Golf Tour": "Golf Tour",
+    "Your golfer's full-size face now waits until you open the Wardrobe, so the first hole needs less.": "La cara a tamaño completo de tu golfista espera ahora a que abras el vestuario, así que el primer hoyo necesita menos.",
     "Putt Putt: missed holes, now in Spanish too": "Putt Putt: los hoyos perdidos, ahora también en español",
     "If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.": "Si tus amigos terminan un hoyo sin ti, el aviso del hoyo que te perdiste ahora sale en español cuando juegas en español.",
     "Spanish": "Español",
