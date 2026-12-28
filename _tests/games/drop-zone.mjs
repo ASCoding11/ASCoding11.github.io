@@ -518,6 +518,23 @@ export default {
       }
       await t.page.keyboard.up('Shift');
     },
+    'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('pi', 0); D.give('bd'); });
+      await t.key('1'); await t.run(700); await t.page.keyboard.down('Shift'); await t.run(700);
+      for (const [k, what] of [['2', 'for a pistol'], ['3', 'for a bandage'], ['v', 'for the crowbar']]) {
+        await t.key('1'); await t.run(900);
+        // every few milliseconds: how far below the middle of the view the gun in front of you is, and whether your body is seen yet
+        await t.eval(() => { const p = __dz.player, c = __dz.camera, V = p.pos.constructor, I = p.model.matrix.clone(), L = window.__vl = []; window.__vi = setInterval(() => { c.updateMatrixWorld(); let low = null;
+          p.model.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const v = new V().setFromMatrixPosition(I).applyMatrix4(c.matrixWorldInverse); if (v.length() < 0.8) low = v.y; } });
+          L.push([p.model.visible, low]); }, 16); });
+        await t.run(100); await t.key(k); await t.run(600);
+        const L = await t.eval(() => { clearInterval(__vi); return __vl.slice(2); }), out = L.findIndex(x => x[0]), rest = L[0][1], seen = L.slice(0, out < 0 ? L.length : out).filter(x => x[1] !== null);
+        const down = rest - Math.min(...seen.map(x => x[1]));
+        t.check(out > 0, what + ': the camera never came back from your eye');
+        t.check(down > 0.12, `${what}: the camera left the sights with the rifle only ${(down * 100).toFixed(0)} cm down`);
+      }
+      await t.page.keyboard.up('Shift');
+    },
     'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, v = p.pos; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('sg'); p.ammo.M = 60; p.ammo.S = 10; p.inv[0].n = 1; p.inv[1].n = 1;
         // looks at the gun and the left hand all through a reload: how far it is along, whether the gun has its magazine, what the hand holds, and how far the hand is from where it holds the gun and how high it is
@@ -1311,6 +1328,7 @@ export default {
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the rifle drops out of the view as it is swapped away', find: 'vg=vmG=vl?vmG:vk&&', put: 'vg=vmG=vk&&', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
+    { name: 'the camera leaves the sights at once', find: 'lw=self&&vmG&&player.alive', put: 'lw=0&&self&&vmG&&player.alive', test: 'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },

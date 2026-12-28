@@ -8964,7 +8964,10 @@ function updateCamera(dt){
   }
   if(MS.ph==='end'&&tgt.chN===MS.id&&tgt===cheerTarget()&&cheerCamera(tgt,dt)){cheerC.on=true;return}   // the match is over: round to the front of the winner
   cheerC.on=false;
-  const self=tgt===player,ads=self&&isADS(),w=self?heldW(player):null,kc=self?killCam():0;
+  // (br40: a rifle aimed at your eye and swapped away keeps the camera there, aiming it, until the view gun is down out of
+  // sight, so the lowering and the camera's way back are one motion; drawing only, the new item is in your hand as before)
+  const self=tgt===player,lw=self&&vmG&&player.alive&&!player.model.visible&&gunLeaving(player.model.userData)?WEAP[vmG]:null,
+    ads=!!lw||self&&isADS(),w=lw||(self?heldW(player):null),kc=self?killCam():0;
   let tf=(ads&&w?w.fov:72)+(self&&player.st==='fall'&&!RM?7*(player.model.userData.dv||0):0);   // a dive widens the view a little
   let vy=tgt.yaw,vp=tgt.pitch;
   if(kc){const g=gotMe,b=g.by;_kc.set(b.pos.x-player.pos.x,b.pos.y+(b.dn?.6:1.15)-player.pos.y-EYE,b.pos.z-player.pos.z);const D=Math.max(.5,_kc.length());
