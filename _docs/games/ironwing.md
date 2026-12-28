@@ -390,6 +390,8 @@ Rock (`iwRock` in the ground's shader) is laid on from above where it is flat an
 only from the sides that show, with layers of uneven thickness that dip a little and moss on what faces up below a
 snow line. From above only, with evenly spaced layers, the mountains of The Narrows looked like sackcloth. It is
 looked up with `textureLod`: by gradients (`textureGrad`) the same picture took a third to a half longer to draw.
+Snow near by (under about 1,500 m) lies in the hollows of that rock (`low`) and ends in a clear edge; further off the
+edge is soft, as nothing that fine can be seen there.
 
 **Weather** (`js/weather.js`): rain streaks that live on the graphics card, as hard as the weather map says under
 the camera, and lightning that lights the cloud from inside, forks to the sea about half the time, is followed by
