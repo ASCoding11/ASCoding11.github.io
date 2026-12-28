@@ -85,5 +85,6 @@ CAST = {
     # the heads of Longspur's people that the other games borrow, built again with a face that moves (Longspur keeps its own files)
     'vest': {'src': 'Professions/Business_Male_04', 'only': 'head', 'sculpt': 0.6}, 'suit': {'src': 'Professions/Business_Male_05', 'only': 'head', 'sculpt': 0.6}, 'shirt': {'src': 'Professions/Business_Male_06', 'only': 'head', 'sculpt': 0.6},
     'wool': {'src': 'Adults/Male_Adult_07', 'only': 'head', 'sculpt': 0.6}, 'rolled': {'src': 'Adults/Male_Adult_08', 'only': 'head', 'sculpt': 0.6}, 'h_curly': {'src': 'Adults/Male_Adult_12', 'only': 'head', 'sculpt': 0.6}, 'h_dark': {'src': 'Professions/Medical_Male_01', 'only': 'head', 'sculpt': 0.6},
+    'bunf': {'src': 'Adults/Female_Adult_17', 'only': 'head', 'sculpt': 0, 'skip': ['opacity']},
     'coatf': {'src': 'Adults/Female_Adult_09', 'only': 'head', 'sculpt': 0}, 'knit': {'src': 'Adults/Female_Adult_02', 'only': 'head', 'sculpt': 0}, 'sheriff': {'src': 'Adults/Female_Adult_04', 'only': 'head', 'sculpt': 0}, 'leatherf': {'src': 'Adults/Female_Adult_07', 'only': 'head', 'sculpt': 0},
 }
