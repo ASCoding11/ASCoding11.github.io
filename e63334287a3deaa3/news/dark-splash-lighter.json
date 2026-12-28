@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Dark Splash: uses less memory",
+  "tags": [
+    "Dark Splash"
+  ],
+  "items": [
+    "The game only keeps the faces of swimmers who are in the water, not all eight."
+  ],
+  "es": {
+    "Dark Splash: uses less memory": "Dark Splash: usa menos memoria",
+    "Dark Splash": "Dark Splash",
+    "The game only keeps the faces of swimmers who are in the water, not all eight.": "El juego solo guarda las caras de los nadadores que están en el agua, no las ocho."
+  }
+}
