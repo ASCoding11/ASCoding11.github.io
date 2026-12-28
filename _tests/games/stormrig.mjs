@@ -340,6 +340,22 @@ export default {
       t.check(w.behind !== null && w.behind >= 41, 'the back leg is in the wall: ' + JSON.stringify(w));
     },
 
+    'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
+      // thrown in low and fast up a slope (10 degrees, then 20); in every picture of the slide, the lowest point of each sole over the rock as drawn
+      for (const [at, yaw, vx] of [[[255, 71, 908], 4.712, -28], [[555, 47, 873], 1.571, 24]]) {
+        await t.run(900);
+        await t.eval(([at, yaw, vx]) => { const P = SR.G.player, W = SR.W, A = P.actor, V = THREE.Vector3; P.place(at[0], at[1], at[2], yaw); P.mode = 'air'; SR.Cam.snap(yaw, 0); P.vel.set(vx, -24, 0); SR.In.fake = { crouch: 1, up: 1 }; const out = window.__sl = [];
+          if (window.__off) window.__off(); window.__off = SR.on('drawn', () => { const k = P.S.skidT; if (P.mode !== 'ground' || !(k > .12 && k < .5)) return; A.root.updateMatrixWorld(true);
+            out.push(['l', 'r'].map(s => { let lo = 9; for (const c of A.boots[s]) { const q = new V().copy(c.p).applyMatrix4(A.bones[c.bone].matrixWorld); let h = W.skin(q.x, q.z, q.y - 1.5, q.y + 1.5); if (h === null) h = W.ground(q.x, q.z, q.y + .6, .05).y; lo = Math.min(lo, q.y - h); } return Math.round(lo * 100); })); }); }, [at, yaw, vx]);
+        await t.until(() => SR.G.player.mode === 'ground' && !(SR.G.player.S.skidT > .1), 5000, 'no landing slide');
+        const r = await t.eval(() => { SR.In.fake = {}; return window.__sl; });
+        t.check(r.length >= 3, 'the slide was not seen: ' + JSON.stringify(r));
+        t.check(r.every(([l, q]) => Math.abs(l) <= 8 && Math.abs(q) <= 8), 'a boot is in the hill or over it (cm, left and right): ' + at + ' ' + JSON.stringify(r));
+      }
+    },
+
     'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
@@ -920,6 +936,8 @@ export default {
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a landing slide stands level on a hillside', file: 'js/bird.js', find: 'S.skidT > .1 ? 1 : act.land3.w', put: 'act.land3.w', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
+    { name: 'a landing slide is a few frames behind the rise of the hill', file: 'js/bird.js', find: 'grounded() && S.skidT > .1 ? null : P.up,', put: 'P.up,', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },

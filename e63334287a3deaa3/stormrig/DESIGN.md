@@ -406,6 +406,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
   The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
+* **The slide lies with the ground too.** While the landing slide has the legs it tilts with the hill and takes
+  the height of the drawn rock at once instead of easing to it (boots were up to 50 cm inside a slope). The sparks come off the ground under the boot. The player does not move.
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
   driven down behind the hips, and only then gathers a knee. From a run it takes a moment longer to lie flat.
   It leaves the ground on the same frame as before.
