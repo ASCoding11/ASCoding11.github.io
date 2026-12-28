@@ -186,6 +186,24 @@ room, and G (or the touch Open/Take/Swap button) opens chests and swaps the item
 (with nothing in reach it edits the build you are aiming at, see Building and editing). Knocked-out players drop
 everything.
 
+**Reaching** (drawing only): opening a chest or taking something with G, or walking over a gun or a heal, shows the
+free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure leans, tips its head down and turns it toward the thing (the head bone turns about its middle), and the gun drops
+out of the way; over a chest the hand then lifts the lid, otherwise it brings the thing in to the chest. The chest opens and
+the item is taken at once, as before. Ammo and scrap walked over show nothing. Others' reaches come from the `o` and `u`
+events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept
+where a shot counts it.
+
+**Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
+behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
+stays where a shot counts it) while the right hand works from it to the wound; a Fizz or Jug is drunk with the head back.
+Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
+seen: other players' heals aren't sent.
+
+**Shotgun reload** (drawing only): the Pump Shotgun is held out to the right, belly up, with the chest turned after it
+(`reloadTurn`) so it shows from behind; the free hand takes a shell (drawn a little large) to it five times and then works
+the pump, inside the weapon's own reload time. Cut off by switching, the chest comes back over a moment. Other players'
+reloads aren't sent, so you only see yours and your machine's bots'.
+
 **Storm** (`STORM`, `makeStorm`): the circle (180 m radius, `R0`) covers the island at first, then closes in six
 phases toward seeded centres, each pulled toward the middle if it would fall at sea (first close 70 s after the
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to
@@ -438,7 +456,9 @@ players' too, from their shot events), a reload motion for each kind (`RELOAD_ST
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
 and a swap when another item is taken out (`userData.sw`, 1 to 0 in 0.22 s, over before `switchT` lets you fire): for its
 first part (`SW_IN`) the old gun still shows (`gq`; `gd` is the one drawn) and goes over the right shoulder, a one-handed gun to the hip (`GSTOW`),
-the new one comes from its own place, and the left hand lets go and lands last. Healing items and the crowbar swing up from below. Reloads show for you and for bots only, since a
+the new one comes from its own place, and the left hand lets go and lands last. Swapping to or from a heal or the crowbar
+works the same in two halves (`animModel`): for the first `SW_IN` the figure is posed still holding the old thing, which is
+lowered, and only then takes the new one, which comes up. Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
@@ -475,6 +495,10 @@ arms are left alone during a crowbar swing. A new way of moving needs its own `u
 and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
 the leading leg) that comes down on the leading foot. The legs of a jump on foot follow how fast the body is rising or
 falling (`T`, `R` in `animModel`): the knees gather over the top and the legs reach down on the way to the ground. The
+legs splay out, never in under each other. While sidestepping the foot that was in front on the ground is the one that
+leads through the air, and at touchdown the lanes are open at once (nothing is planted yet), so the shoes stay apart from
+take-off to landing. Stopping from a sidestep, the foot that steps comes down at least `PL_APART` out to its own side of
+the other (`plantFeet`), so the two don't close up.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
@@ -487,7 +511,9 @@ is, `legTo` bends the leg to get there. While a foot is down it goes back exactl
 it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
 turn up to 46 degrees toward the way the body is moving, sideways too, and step sideways
 or backward for the rest (`u.lt_`). Sideways and at a slant each foot has its own lane, `LANE` apart across the way it
-goes, so the feet step past each other; straight forward and back have no lanes. Stepping sideways, the passing foot is
+goes, so the feet step past each other; straight forward and back have no lanes. When the other foot has to lead (strafing,
+then forward or back pressed too) the lanes swing round through a wider stance instead of crossing on one spot: they are
+eased as a width and a direction, never as two straight numbers. Stepping sideways, the passing foot is
 lifted less than going straight: with the lanes, a knee raised as high as running forward brought the thigh up in front
 of the belt. A wider lane did the same, so the boots can still brush. The hips come down as far as the legs need
 to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the
@@ -504,17 +530,28 @@ so its middle has to be nearly on the spot. On their feet `headKeep` turns the c
 (.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and
 in a run it also draws the whole figure back by what is over `HEAD_STAND` (.03 m, at most .17 m; scaled by the run, `u.rn`, which is full from half speed and follows in about .05 s,
 and eased out when going down). The lean stays as it was and a shot anywhere on a runner's head from the side counts, as it
-does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Slopes (December 2026):** on a ramp, map
+does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Recoil seen from outside (`bodyKick`, `BODY_KICK`, December 2026):** every shot throws the drawn figure, yours, a bot's or another player's, as a spring started by the shot itself (a new `e.shotAt`, which `muzzleFlash` sets from the `k:'s'` event, so nothing new is sent): the right shoulder turns back with the gun still in it, held in both hands (`armIK`), and the face stays on the target. Per gun in `BODY_KICK`: turn, lean, spring rate, build over a burst and how far the hips' weight goes back. The AR's is short and builds a little over a burst, the SMG's lighter and faster, the shotgun's and sniper's one heavy shove onto the back foot with a slower return. The feet stay planted (`u.rwx`, `u.rwz` are taken back out in `plantFeet`; no hip shift in a run). Not gliding, down, holding something to heal with or while a hit shows, and going down, gliding, taking a heal in hand, kneeling or dying drops what is left of a kick (`kickClear`), so it doesn't show later; a gun or item switch lets it run out with the gun that made it. Off with reduced motion. Shots, spread, fire rate, your camera and the hit boxes are untouched. **Slopes (December 2026):** on a ramp, map
 stairs or a hillside the feet are fitted to the ground (`slopeUnder`, `fitFeet`). The slope under the figure is looked up
 again only when it has moved a quarter metre, so it works for others' figures too and isn't a world query every frame.
-Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
-stretches out; downhill and across, the stride is the flat one. Each shoe is then placed so it is as far above the slope as
-it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole lies
-along it. Stepping sideways, a foot raised for the slope is also drawn back under the hips (at most .22), or its knee would bring the
-thigh up in front of the belt. A leg that can't reach stretches a little (hip down up to .09 units, 14% longer at most:
-drop it further and a leaning thigh shows its open end under the belt). The rule that stands a wide build on a built ramp
-holds the last two, so they don't depend on which colour or hill a test run draws. At a ramp's foot and
-top a shoe can still dip into the lip for a few frames. On flat ground nothing changes. Head and body stay where they
+Running uphill the body leans in a little and the feet are set further back. Each shoe is then placed so it is as far above
+the slope as it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole
+lies along it. Uphill the front knee drives up and the back leg trails long, about the same stride as on the flat. A raised
+thigh turns about a point set a little back in the hips (`THIGH_BACK`, .09 units at most), which keeps it behind the belt.
+No thigh is drawn further forward than `THIGH_MOST` from the hips: past that the foot goes back and the knee folds behind
+(`thighBack`). The cap is the same facing downhill (a lower one there pulled the foot back up the slope, where the higher
+ground folded the knee and asked for more, until the foot jumped forward in one frame); facing downhill the forward step is a
+little shorter instead (`STEP_DOWN`). A shoe can tip `ANK_MOST` rad against its shin: with less, the foot behind could not
+lie on the slope and the step shrank and grew back in jumps. The feet are a little closer on a slope
+(`STEP_IN`), except stepping sideways, where they are set a little further apart and the thigh cap is slightly looser: without
+this the two shoes nearly touched. A leg
+that can't reach stretches a little (hip down up to .09 units, 14% longer at most: drop it further and a leaning thigh shows its
+open end under the belt). **Beside a build ramp or the map's stairs** the ground is asked for under each point of a shoe
+(`footY`), not under the body, so a foot already on the ramp, or still behind on the flat, is fitted to what it is really over;
+a ramp's foot is a 15 cm lip, and its slope is carried on down to the land for this. Shoes stay within 5 cm of the surface going
+on and off (they went up to 28 cm in). The rules that stand a wide build on a built ramp and on the map's stairs hold this and
+the belt, so they don't depend on which colour or hill a test run draws. It costs more than before: with 12 figures all
+running on a ramp at once, about 0.4 ms more a frame on the test machine. A knee can still go from bent to straight in a frame
+or two running down a ramp, where the leg comes to the end of its reach. On flat ground nothing changes. Head and body stay where they
 were, so the head counts the same on a ramp. A crowbar swing and an emote
 are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
 are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a
@@ -551,6 +588,15 @@ shot can hit does too. In a match on one machine that area follows the kneeling 
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
 Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
+  **Being picked up (December 2026):** what is drawn depends on who is looking (`ownSide`). On your own side (you, or your team),
+whose figure nobody on this screen can shoot, the one on the ground lifts head and shoulders as the revive fills, plants a hand
+under the chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it
+takes back that share of `u.dk` in the drawing only), so standing has no jump. Anyone else (another team, and everyone if you have
+none, as a spectator from outside a team) keeps the head inside the low hit box until it is done: looks up, plants the hand,
+shifts the weight, then gets up in about 1.1 s. Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
+comes up with them. Drawn only where the progress is known: a revive by you or by a bot this machine runs. Nothing is sent for it,
+so other windows, including that of someone picked up by another player, see them lie until it is done and then get up (also about
+1.1 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.

@@ -117,6 +117,22 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.30', title: 'Boostball: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself']},
+    {date: '2026-12-28', version: '2.249.29', title: 'Stackfall: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.28', title: 'Melon Merge: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.27', title: 'Battle Royale: see every shot, heal and pickup', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Every gun now kicks the figure that fires it: you, bots and other players',
+      'Heals are held up where you can see them, and the Pump Shotgun swings out to the side while you load it',
+      'Your fighter reaches and looks toward the loot, and puts the old item away before the new one comes up',
+      'Pick a teammate up and watch them lift their head and push up as you work on them',
+      'Feet stay apart on turns, stops and sidestep jumps, and no longer sink into ramps and stairs']},
     {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Only one countdown shows while you board the Drifter.',

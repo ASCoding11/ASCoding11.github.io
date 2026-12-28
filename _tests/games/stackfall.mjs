@@ -7,6 +7,8 @@ const stand = t => t.eval(() => { const g = __sf.game(); return { score: g.score
 // a standing I dropped down the empty right-hand column, from row 2
 const wellDrop = async (t, rows) => { await t.eval(r => { const g = __sf.game(); g.setRows(r); g.place(1, 1, 7, 2); }, rows); await t.key(' ', 50); await t.run(500); };
 
+// a Mac shortcut, such as Cmd and a letter: the letter's own keyup never comes
+const cmd = (t, code, key) => t.eval(([code, key]) => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', code, key, true); say('keyup', 'MetaLeft', 'Meta', false); }, [code, key]);
 export default {
   ready: () => window.__sf && !document.querySelector('#menu').hidden,
   start: t => t.press('#playC'),
@@ -77,8 +79,12 @@ export default {
       const kept = () => t.eval(() => localStorage.getItem('stackfall:best:classic')); await go(t); await t.eval(() => { __sf.game().score = 120; localStorage.setItem('stackfall:best:classic', '500'); }); await t.run(200);
       await t.key('p'); await t.press('#modesP'); t.same([await kept(), await t.text('#bestC')], ['500', '500'], 'the saved best and the menu after leaving at 120 points, with 500 saved in another tab');
     },
+    'a Mac shortcut does not leave the piece sliding by itself': async t => {
+      await go(t); await t.run(300); await cmd(t, 'ArrowLeft', 'ArrowLeft'); const x = () => t.eval(() => __sf.game().x), a = await x(); await t.run(500); t.same(await x(), a, 'the column of the piece half a second after Cmd and the left arrow');
+    },
   },
   breaks: [
+    { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave the piece sliding by itself' },
     { name: 'a better best from another tab is lost', find: 'bestNow=Math.max(bestNow,readNum(bestKey));', put: '', test: 'a better best saved in another tab is not lost when you leave a game' },
     { name: 'Restart loses the best', find: 'if(!game)return;keepBest();', put: 'if(!game)return;', test: 'a best score is kept when you leave a game before it ends' },
     { name: 'Back to modes loses the best', find: 'function toModes(){\n  keepBest();', put: 'function toModes(){', test: 'a best score is kept when you leave a game before it ends' },

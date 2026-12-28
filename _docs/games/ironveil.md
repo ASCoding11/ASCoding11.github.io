@@ -152,7 +152,9 @@ Regular with it and without.
 to fill a ring while the gun stayed up. `js/work.js`, campaign only (index.html leaves it out for Warzone), now
 lowers the gun (`W.stowK`) and shows both gloved hands on the job, posed from how far along the hold is, so letting
 go or walking off stops them there and the gun comes back. A target says which job with `work`: `charge` (none
-given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's two wires). A new kind
+given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's firing
+wires: three thin ones that leave the left fist, arch over and end at the charge, `ARCH` in `js/work.js`, so you can see
+what you are cutting and the charge itself. Straight rods there read as one painted pole across the view). A new kind
 is a new builder in `work.js`; the kinds a map needs are built on deploy, and one that fails to build goes to
 `MO.errors` and leaves the gun up. The hold still takes 2.4 s (`HOLD` in `js/mission.js`). You can't fire while the
 hands are busy; a reload or a throw already under way finishes first. The paper is the `paper` line in `js/tex.js`
@@ -466,6 +468,13 @@ by the map and cleared again just before the mission completes, so it never carr
 wagons' running gear leaves out the wheel flange on Low, where it is hidden behind the wheel. The yard is the
 heaviest map: about 577k triangles on Low (196k of them the copy the shadow pass draws) and about 1.0M on High (248k
 of them that copy), most of it the 64 parked wagons and the six of the fuel train.
+
+**Seeing in the yard** (28 December 2026). The night light of `fire` in `js/sky.js` (only this mission uses it) went
+from 1.35 to 3.4, because the dark side of a wagon was one black shape and the lanes between two rows could not be
+read; the sky stays black. It is a look only: guards do not read light. The one rule about dark places is a mission's
+own `shade`, and only the château has one. The goods wagons' boards (`boards` and `wagon_red` in `js/tex.js`) are a
+duller red with soot, chalky patches and dirty water marks; they had bright pale dashes all over that looked like snow.
+Each of the three charges has a hand lamp on the ground beside it; only the first had one before.
 
 **Mission 4, The Clocktower** (`js/maps/clocktower.js`; December 2026): the evening after the rail yard, at dusk, a
 market town inland. Marcel, the driver who got you out of the yard, has the plans of the coast batteries in his coat

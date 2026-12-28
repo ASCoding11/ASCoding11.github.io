@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: a Mac shortcut no longer leaves a key held down": "Boostball: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y tu coche ya no sale andando solo",
+    "Controls": "Controles",
+    "Stackfall: a Mac shortcut no longer leaves a key held down": "Stackfall: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y la pieza que cae ya no se desliza sola",
+    "Controls": "Controles",
+    "Melon Merge: a Mac shortcut no longer leaves a key held down": "Melon Merge: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y la fruta que cuelga ya no se desliza sola",
+    "Controls": "Controles",
+    "Battle Royale: see every shot, heal and pickup": "Battle Royale: se ve cada disparo, cada cura y cada recogida",
+    "Battle Royale": "Battle Royale",
+    "Every gun now kicks the figure that fires it: you, bots and other players": "Cada arma ahora sacude al personaje que dispara: tú, los bots y los demás jugadores",
+    "Heals are held up where you can see them, and the Pump Shotgun swings out to the side while you load it": "Las curas se sostienen donde se ven, y la Escopeta de bombeo se aparta hacia un lado mientras la cargas",
+    "Your fighter reaches and looks toward the loot, and puts the old item away before the new one comes up": "Tu luchador mira y alarga la mano hacia el botín, y guarda lo anterior antes de sacar lo nuevo",
+    "Pick a teammate up and watch them lift their head and push up as you work on them": "Levanta a un compañero y verás cómo alza la cabeza y se incorpora mientras le ayudas",
+    "Feet stay apart on turns, stops and sidestep jumps, and no longer sink into ramps and stairs": "Los pies se mantienen separados al girar, al parar y en los saltos de lado, y ya no se hunden en las rampas y escaleras",
     "Battle Royale: a clearer match start": "Battle Royale: un comienzo de partida más claro",
     "Battle Royale": "Battle Royale",
     "Only one countdown shows while you board the Drifter.": "Solo aparece una cuenta atrás mientras subes al Drifter.",

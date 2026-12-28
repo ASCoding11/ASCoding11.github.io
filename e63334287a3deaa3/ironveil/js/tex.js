@@ -180,10 +180,14 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float pl = floor(uv.x * 12.0), fx = fract(uv.x * 12.0), id = hash(vec2(pl, 5.0));
       float g = fbm(vec2(uv.x, uv.y + id), vec2(96.0, 3.0), 4), n = fbm(uv, vec2(5.0, 9.0), 4);
       float gap = smoothstep(0.0, 0.06, min(fx, 1.0 - fx));
-      float wear = smoothstep(0.66, 0.74, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(60.0, 8.0), 4) + 0.2 * (1.0 - gap)), grime = smoothstep(0.35, 0.85, n) * 0.4;
-      vec3 wood = mix(vec3(0.075, 0.05, 0.032), vec3(0.17, 0.125, 0.08), g);
-      s.tint = 1.0 - wear; s.alb = mix(vec3(0.62) * (0.86 + 0.14 * id) * (0.92 + 0.12 * g) * (1.0 - grime), wood, wear) * (0.4 + 0.6 * gap);
-      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n, 0.88, wear); s.ao = 0.5 + 0.5 * gap;` },
+      // years of weather: whole patches of the paint gone chalky, soot lying in others, dirty water run down the boards
+      float chalk = smoothstep(0.48, 0.72, fbm(uv + vec2(0.31, 0.07), vec2(3.0, 2.0), 4)), soot = smoothstep(0.42, 0.74, fbm(uv + vec2(0.63, 0.41), vec2(4.0, 3.0), 4));
+      float run = smoothstep(0.5, 0.78, fbm(uv, vec2(36.0, 2.0), 3) + 0.12 * (n - 0.5)), grime = smoothstep(0.35, 0.85, n) * 0.35;
+      float wear = smoothstep(0.62, 0.82, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(48.0, 14.0), 4) + 0.16 * (1.0 - gap)) * smoothstep(0.4, 0.62, fbm(uv + vec2(0.17, 0.59), vec2(5.0, 4.0), 3));
+      vec3 wood = mix(vec3(0.030, 0.024, 0.018), vec3(0.082, 0.066, 0.050), g);
+      vec3 paint = vec3(0.64) * (0.74 + 0.34 * id) * (0.86 + 0.24 * g) * (1.0 - grime) * (1.0 - 0.55 * soot) * mix(vec3(1.0), vec3(0.62, 0.60, 0.58), run);
+      s.tint = (1.0 - wear) * (1.0 - 0.055 * chalk); s.alb = mix(paint, wood, wear) * (0.4 + 0.6 * gap);
+      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n + 0.08 * chalk, 0.9, wear); s.ao = 0.5 + 0.5 * gap;` },
     /* sooty black paint (a steam engine): grime and streaks, no chips */
     soot: { tile: 2, bump: 0.5, src: `
       float n = fbm(uv, vec2(5.0, 8.0), 5), f = fbm(uv + 0.37, vec2(64.0), 3), st = smoothstep(0.4, 0.95, fbm(uv, vec2(36.0, 2.0), 4));
@@ -637,7 +641,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     /* the enemy tank's armour: dark yellow under its sprayed bands, and matte, so its big flat plates don't mirror a bright dawn
        sky and read as pale cream (December 2026) */
     paint_armour: { f: 'armour', c: 0x7d7048, wet: 1, r: 1.2, env: 0.5 },
-    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
+    wagon_red: { f: 'boards', c: 0x633a2d, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 }, paper: { f: 'leather', c: 0xcfc3a2, wet: 0.2, r: 1.5, flat: 0.22 },

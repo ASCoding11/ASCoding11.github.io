@@ -165,7 +165,9 @@ why) before changing it.
   the blow leaves, and afterwards nobody stands like a statue. The pulling line is hauled in with one hand and then the other
   (`PO.haulR`, `PO.haulL`, for as long as `HAUL`), any other blow is drawn back to a guard, the body first and the arms after,
   and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
-  on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
+  on the street the feet stay put). The strike sets off from the last pose of the wind-up (`wound`), which goes past the drawn pose,
+  and a blow cut short by a hit keeps its last pose (`kept`) while it fades, or the hand jumps in one frame.
+  This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
   The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
   Staggering, throwing or flooring the one who drew the line cuts it, and with it the palm that would have followed (`f.levy` in `js/foe.js`). The line is drawn from the enemy's own `draw`, which runs before `FX.update`,
