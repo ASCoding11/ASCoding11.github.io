@@ -2,10 +2,10 @@
   "kind": "fix",
   "title": "Battle Royale: clearer view and better breaking",
   "items": [
-    "Battle Royale: your own body now stays out of the way when you look up or back onto a low wall, red arrows show where hits come from, and broken things fly apart as boards, stone, metal or straw."
+    "Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw."
   ],
   "es": {
     "Battle Royale: clearer view and better breaking": "Battle Royale: mejor vista y mejores roturas",
-    "Battle Royale: your own body now stays out of the way when you look up or back onto a low wall, red arrows show where hits come from, and broken things fly apart as boards, stone, metal or straw.": "Battle Royale: tu propio cuerpo ya no estorba al mirar arriba o al ponerte de espaldas a un muro bajo, unas flechas rojas muestran de dónde vienen los golpes y lo que se rompe salta en tablas, piedra, metal o paja."
+    "Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.": "Battle Royale: al mirar arriba tu cuerpo ya no llena la pantalla, un muro bajo detrás de ti ya no te tapa, unas flechas rojas grandes muestran de qué lado vino el golpe y lo que se rompe salta en tablas, piedra, metal o paja."
   }
 }
