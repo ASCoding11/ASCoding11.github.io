@@ -137,7 +137,8 @@ there were other rounds.
   across and wider than tall) `size()` in `game.js` gives `#hud` the class `side`: the photographer's bubble goes to the left and
   the hint to the bottom left, so everybody is about a third bigger. Since December 2026 every other round does the same when it makes people
   at least 12% bigger than the layout with the bubble on top (Hats On, which has the tallest photo, nearly always). Bad Photographer
-  keeps room below the stage for whoever holds the camera, so its people sit a little higher. The keys
+  keeps room below the stage for whoever holds the camera, so its people sit a little higher, and its status box (`#me`) sits under
+  the scores instead of at the bottom, where it covered the holder. The keys
   hint sits 12 px off the bottom there, not 34, so it stays clear of the corner of Bad Mirror's wide photo. The countdown is a big number at the right on every wide screen, whichever layout the round has, so it's on nobody's face.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even

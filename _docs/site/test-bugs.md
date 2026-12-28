@@ -27,3 +27,4 @@ progress is written or how online play scores.
 | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |
 | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |
 | Rumble Karts | No pause, even alone against bots: Escape and Leave end the match at once. | the Escape key and `leaveToMenu` in `rumble-karts/index.html` |
+| Stormrig (admin preview) | Only looks: a man who gets up on a steep hill pops up as much as 9 cm in one picture, his hands up to 27. And in about one fall in twenty a foot or a knee flicks round to the other side as he begins to get up. | `fromRagdoll` and `_ragBlend` in `stormrig/js/chars.js`: the body falls on what stops him, a little under the hill you see, and each joint turns the short way from one pose to the other |
