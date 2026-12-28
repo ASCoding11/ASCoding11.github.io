@@ -242,22 +242,22 @@ body:has(.hero) footer a:focus-visible{outline:2px solid var(--spark);outline-of
 }
 .hero .hm-btn:active,.br-door .hm-btn:active{transform:translateY(1px)}
 .hero .hm-btn svg{width:17px;height:17px;flex:none}
-/* The Play triangle on its orange disc (ink on the orange: 6.7:1; dark 7.4:1). The disc is 28px and the button's
-   left padding (.hero-app #playGames, below) is 12px on phones and 10px on computers, so the disc is concentric
+/* The arrow (and, in the Games band, the Play triangle) on its orange disc (ink on the orange: 6.7:1; dark 7.4:1). The disc is 28px and the button's
+   left padding (.hero-app #learnGo, below) is 12px on phones and 10px on computers, so the disc is concentric
    with the rounded end of the 52px or 48px pill. */
-.hero #playGames svg{width:28px;height:28px;padding:8px 7px 8px 9px;border-radius:50%;background:var(--spark);color:#0A0E17}
+.hero #learnGo svg,.br-door #playGames svg{width:28px;height:28px;flex:none;padding:8px;border-radius:50%;background:var(--spark);color:#0A0E17}
 /* text links: an ink underline that thickens under the mouse (nothing moves) */
-.panels .hm-link,.hm-give .hm-link{font:600 14.5px/1.3 var(--body);color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:6px}
-@media (hover:hover) and (pointer:fine){.panels .hm-link:hover,.hm-give .hm-link:hover{text-decoration-thickness:2px}}
+.panels .hm-link,.hm-give .hm-link,.hero-play .hm-link{font:600 14.5px/1.3 var(--body);color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (hover:hover) and (pointer:fine){.panels .hm-link:hover,.hm-give .hm-link:hover,.hero-play .hm-link:hover{text-decoration-thickness:2px}}
 /* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
 @media (pointer:coarse){
-  .panels .hm-link,.hm-give .hm-link,body:has(.hero) .wordmark{position:relative}
-  .panels .hm-link::after,.hm-give .hm-link::after,body:has(.hero) .wordmark::after{content:"";position:absolute;inset:-13px -6px}
+  .panels .hm-link,.hm-give .hm-link,.hero-play .hm-link,body:has(.hero) .wordmark{position:relative}
+  .panels .hm-link::after,.hm-give .hm-link::after,.hero-play .hm-link::after,body:has(.hero) .wordmark::after{content:"";position:absolute;inset:-13px -6px}
 }
 /* Focus rings: 2px of the orange, 2px off. On the ground and on white it is the darker orange (--focus: 4.6:1 and
    4.9:1, where 3:1 is needed); on the ink field the pure one (6.7:1; dark 7.1:1). The list rows' rings sit inside
    the row, because the rows reach almost to the screen's edges on a phone. */
-:is(.hero .hm-btn,.panels .hm-link,.hm-give .hm-link,.tabs button,.bento a,.aero-ctl button,.hp-row a,.hm-film a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:is(.hero .hm-btn,.panels .hm-link,.hm-give .hm-link,.hero-play .hm-link,.tabs button,.bento a,.aero-ctl button,.hp-row a,.hm-film a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 :is(.apps a,.sites-list a):focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
 /* ---------- hero: the cover ----------
@@ -318,12 +318,12 @@ header.hero > *{min-width:0}
 .hero-sub b{font-weight:inherit;color:var(--ink)}
 .hero-app{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;max-width:440px;margin-top:clamp(18px,3vh,28px);pointer-events:auto}
 /* 52px tall on phones, each as wide as its words (they do not stretch: the orange disc then stays in the pill's
-   rounded end). Side by side from 360px: Play games 12 + 28 + 10 + 82.2 + 18 + 2 = 152px, Install app
+   rounded end). Side by side from 360px: Study tools about 12 + 28 + 10 + 83 + 18 + 2 = 153px, Install app
    16 + 17 + 8 + 74.9 + 16 + 2 = 134px, with the 8px gap 294px of 328px. Under 360px the type is 14px and the
    padding 12px: 139 + 8 + 121 = 268px of 288px on a 320px screen. */
 .hero-app .hm-btn{flex:0 1 auto;min-width:0;min-height:52px;padding:0 16px}
-.hero-app #playGames{padding:0 18px 0 12px}
-@media (max-width:359px){.hero-app .hm-btn{padding:0 12px;font-size:14px}.hero-app #playGames{gap:8px;padding:0 12px}}
+.hero-app #learnGo{padding:0 18px 0 12px}
+@media (max-width:359px){.hero-app .hm-btn{padding:0 12px;font-size:14px}.hero-app #learnGo{gap:8px;padding:0 12px}}
 .hero-app p{flex:0 0 100%;margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2);max-width:34em}
 .hero-app p b{color:var(--ink);font-weight:600}
 .hero-app .in-app{display:none}
@@ -370,11 +370,11 @@ header.hero > *{min-width:0}
 
 /* The ring (the element is still .hero-seal: it used to be an orange seal). A see-through circle in the cover's top
    right corner, beside the logo: "Free games · Play in your browser ·" set on a circle in ink, and in its middle an
-   ink disc with the Play triangle in the ground colour (18:1). No ground, no border, no shadow. The lettering turns
+   ink disc with an arrow in the ground colour (18:1). No ground, no border, no shadow. The lettering turns
    all the time (one turn in 24s: the CSS animation on .seal-spin, further down with the other motion) and turns
    further with the scroll (--r, in degrees, written on .hero-seal by the rolling script; .seal-ring carries it, so
-   the two add up). The triangle stays upright. Decoration (aria-hidden, not focusable); a tap on it is passed to
-   the real Play games button by the rolling script. It takes no pointer; its round tap area (.seal-disc) does.
+   the two add up). The arrow stays upright. Decoration (aria-hidden, not focusable); a tap on it is passed to
+   the real Study tools button by the rolling script. It takes no pointer; its round tap area (.seal-disc) does.
    It sits wholly inside the screen: its right edge is the column's right edge (16px from the screen's), 8px under
    the header's top. Size (--seal): 24vw between 80 and 92px (80px on a 320px screen, 92px from 384px); 72px, 4px
    down, on short screens.
@@ -399,10 +399,11 @@ header.hero > *{min-width:0}
    letters reach radius 43.1 (capitals are .71em tall) in a drawing of radius 46, and their feet 12px from the
    middle disc (radius 22). */
 .seal-spin text{font:500 10px/1 var(--head);letter-spacing:.15em;fill:currentColor}
-.seal-play{position:absolute;left:50%;top:50%;width:calc(var(--seal) * .478);height:calc(var(--seal) * .478);margin:calc(var(--seal) * -.239) 0 0 calc(var(--seal) * -.239);padding:calc(var(--seal) * .152) calc(var(--seal) * .141) calc(var(--seal) * .152) calc(var(--seal) * .163);border-radius:50%;background:var(--ink);fill:var(--ground)}   /* the middle disc: 44px on a 92px ring, the triangle 16px in it */
+.seal-play{position:absolute;left:50%;top:50%;width:calc(var(--seal) * .478);height:calc(var(--seal) * .478);margin:calc(var(--seal) * -.239) 0 0 calc(var(--seal) * -.239);padding:calc(var(--seal) * .152);border-radius:50%;background:var(--ink);fill:var(--ground)}   /* the middle disc: 44px on a 92px ring, the arrow 16px in it */
 @media (max-height:700px){.hero-seal{--seal:72px;top:4px}}
 
-/* Games to try: six smooth cards. Each link is a picture with 16px corners and, under it, the game's name (Geist
+/* The cards (the learning row under the cover and, in the Games band, the six games): each link is a picture with
+   16px corners and, under it, its name (Geist
    600, 17px) with its type in secondary text at the right end of the same line. No border on the picture in light,
    and one soft, wide, low shadow under it (--lift); in the dark set a 1px hairline and no shadow. A pressed card's
    picture shrinks to 98%. On phones they are a row to swipe that bleeds to the screen's edges and snaps; a card is
@@ -431,6 +432,7 @@ header.hero > *{min-width:0}
 .hp-row a[aria-busy] picture{opacity:.55}
 .hp-row a[aria-busy] i{visibility:hidden}
 .hp-row a[aria-busy] span::after{content:"\2022\2022\2022";position:absolute;right:2px;top:12px;font:400 14px/21.25px var(--body);letter-spacing:2px;color:var(--ink-2);animation:hp-dots 1.1s steps(1,end) infinite}
+.hp-more{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0;padding:0 max(16px,calc(50vw - 590px)) 16px}   /* the two "all of them" links under the cards */
 @keyframes hp-dots{0%{clip-path:inset(0 67% 0 0)}33%{clip-path:inset(0 33% 0 0)}66%,100%{clip-path:inset(0)}}
 
 /* The reading-progress line: 2px of orange along the very top of the window, as long as the share of the page read
@@ -438,16 +440,16 @@ header.hero > *{min-width:0}
 .roll-prog{position:fixed;z-index:5;left:0;top:0;width:100%;height:2px;background:var(--spark);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
 
 /* Two rolling lines of names on the ink field (the first dark block down the page; in the dark set the raised
-   surface with a hairline above and below): the six games in solid letters, then the web apps and engineering
-   projects in outline, running opposite ways, with a small orange dot between names. One precise band: 40px of
+   surface with a hairline above and below): the study tools and 3D places in solid letters, then the engineering
+   projects and six games in outline, running opposite ways, with a small orange dot between names. One precise band: 40px of
    field above and below the lines on a phone.
    Each line's names are in the markup twice (.roll-set), so sliding .roll-loop by half its width loops without a
    seam. .roll-track carries the scroll's nudge (--x, up to 480px, from the rolling script) as its own translate, so
    it adds to the loop instead of fighting it; a set is never narrower than the window plus that nudge, so no gap can
    show. Without scripts, or with reduced motion, the lines sit still. Sizes are free here: the lines are cut off at
    the screen's edges by design. In a line 1.1 times the type's height Geist's baseline is .905em down and the
-   longest descender ends .17em under it, inside the line, so nothing is cut. The first line's names are 29.2em and
-   the second's 77.6em (2.66 times as long), which is why their loops take 38 and 100 seconds. */
+   longest descender ends .17em under it, inside the line, so nothing is cut. The first line's names are about 52em
+   and the second's about 56em, which is why their loops take 68 and 72 seconds. */
 .hero-roll{grid-column:1;grid-row:5;margin:clamp(20px,3vw,36px) calc(50% - 50vw) 0;padding:clamp(40px,4.6vw,56px) 0;overflow:hidden;border-top:1px solid var(--field-line);border-bottom:1px solid var(--field-line);background:var(--field);font:600 clamp(40px,10.5vw,88px)/1.1 var(--head);letter-spacing:-.04em;color:var(--field-ink);-webkit-user-select:none;user-select:none}
 .roll-line{overflow:hidden;padding:0 0 .04em}
 .roll-track,.roll-loop{display:flex;width:max-content}
@@ -468,8 +470,8 @@ header.hero > *{min-width:0}
 .roll-track{transform:translate3d(calc(var(--x,0) * -1px),0,0)}
 .rev .roll-track{transform:translate3d(calc(var(--x,0) * 1px - 480px),0,0)}   /* starts 480px to the left, so the nudge can push it right */
 .rev .roll-loop{transform:translateX(-50%)}                                   /* where its loop starts, so nothing jumps when the loop begins */
-.roll-js .roll-loop{animation:roll-left 38s linear infinite;will-change:transform}
-.roll-js .rev .roll-loop{animation:roll-right 100s linear infinite}   /* this line is 2.7 times as long, so the same pace takes longer */
+.roll-js .roll-loop{animation:roll-left 68s linear infinite;will-change:transform}
+.roll-js .rev .roll-loop{animation:roll-right 72s linear infinite}   /* this line is a little longer, so the same pace takes longer */
 .roll-js .hero-roll.off .roll-loop{animation-play-state:paused}       /* scrolled out of sight */
 @keyframes roll-left{to{transform:translateX(-50%)}}
 @keyframes roll-right{from{transform:translateX(-50%)}}
@@ -494,7 +496,7 @@ header.hero > *{min-width:0}
   .hero-logo{width:83px;height:64px;margin-bottom:14px}
   .hero-sub{font-weight:400;font-size:clamp(20px,1.9vw,26px)}   /* weight 400 here: the whole sentence is 21.6em and the line may take 19em, so two lines, the first 14.66em at most: 293px of 383px at 861px wide (20px type), 381px of 617px at 1440px (26px) */
   .hero-app .hm-btn{flex:0 1 auto;min-height:48px;padding:0 22px}
-  .hero-app #playGames{padding:0 22px 0 10px}
+  .hero-app #learnGo{padding:0 22px 0 10px}
   .aero{grid-column:2;grid-row:1;min-height:380px;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px),50vw - 590px)) 0 0;border-radius:16px 0 0 16px;background:var(--panel)}
   .aero::before{content:"";position:absolute;inset:0;border:1px solid var(--line);border-right:0;border-radius:16px 0 0 16px;pointer-events:none}
   .aero-bar{grid-column:2;grid-row:2}
@@ -514,6 +516,7 @@ header.hero > *{min-width:0}
   .hp-row i{display:block;margin-top:2px;font-size:13.5px}
   .hp-row a[aria-busy] i{visibility:visible}
   .hp-row a[aria-busy] span::after{top:auto;bottom:0;line-height:16.9px}   /* here the dots go at the right end of the type's line */
+  .hp-more{padding:26px 0 0}
   .hero-roll{grid-column:1 / -1;grid-row:4;margin-top:clamp(40px,6vh,64px)}
 }
 @media (min-width:861px) and (max-width:1099px) and (min-aspect-ratio:1/1){.hp-row b{font-size:15px}}
@@ -708,6 +711,17 @@ section#work{padding-top:clamp(56px,8vw,96px)}
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:16px}
 @media (max-width:560px){.br-door .hm-btn{width:100%}}
+.br-door .hm-btn[hidden]{display:none}
+.br-door #playGames svg{padding:8px 7px 8px 9px}   /* the triangle sits a pixel to the right, so it looks centred */
+/* The six games to try, under the band's words: the same cards as the row on the cover (.hp-row), in the band's own
+   colours. On phones the row bleeds to the screen's edges to be swiped; on computers it is six across. */
+.gm-play{flex:1 1 100%;min-width:0;margin:0 calc(50% - 50vw)}
+.gm-play .hp-row{padding-top:6px;padding-bottom:4px}
+.gm-play .hp-row a{color:var(--field-ink)}
+.gm-play .hp-row i,.gm-play .hp-row a[aria-busy] span::after{color:var(--field-ink-2)}
+.gm-play .hp-row picture{background:#1A2130;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+@media (min-width:861px) and (min-aspect-ratio:1/1){.gm-play{margin:0}}
+.br-door:has(.br-art) .gm-play{display:none}   /* #new shows its own three pictures instead */
 
 /* ---------- the trailer: a row on the ground under the Games band: a still from the film with 16px corners, a 56px
    ink disc with a ground-coloured triangle (18:1 in both sets) sitting half on the still's right edge inside a 4px
@@ -792,10 +806,11 @@ body:not(:has(.hero)) .hm-give{display:none}
 .js-in:has(.hero) .panels.rise.on .web .web-more{animation-delay:.5s}
 /* The Games band: the band itself is always there; "Games" rolls up letter by letter, then the sentence and the button */
 .js-in:has(.hero) .br-door.rise:not(.on) .ch{transform:translateY(110%)}
-.js-in:has(.hero) .br-door.rise:not(.on) :is(p,.hm-btn,.br-art){opacity:0;transform:translateY(14px)}
+.js-in:has(.hero) .br-door.rise:not(.on) :is(p,.hm-btn,.gm-play,.br-art){opacity:0;transform:translateY(14px)}
 .js-in:has(.hero) .br-door.rise.on .ch{animation:roll-ch .9s var(--ease) calc(var(--i,0) * 55ms) backwards}
 .js-in:has(.hero) .br-door.rise.on p{animation:roll-rise .7s var(--ease) .32s backwards}
 .js-in:has(.hero) .br-door.rise.on .hm-btn{animation:roll-rise .7s var(--ease) .42s backwards}
+.js-in:has(.hero) .br-door.rise.on .gm-play{animation:roll-rise .7s var(--ease) .5s backwards}
 .js-in:has(.hero) .br-door.rise.on .br-art{animation:roll-rise .7s var(--ease) .5s backwards}
 /* the counter: both columns start on 0 and roll to their digit */
 .js-in:has(.hero) .hm-give.rise:not(.on) .od-strip{transform:none}
@@ -803,10 +818,10 @@ body:not(:has(.hero)) .hm-give{display:none}
 
 @media (prefers-reduced-motion: reduce){
   /* the two scripts add neither class with this on; the first lines are for when it is switched on while the page is open */
-  .roll-js .roll-loop,.js-in:has(.hero) .rise > *,.js-in:has(.hero) .rise :is(h2,li,p,.ch,.hm-btn,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe,.od-strip),
+  .roll-js .roll-loop,.js-in:has(.hero) .rise > *,.js-in:has(.hero) .rise :is(h2,li,p,.ch,.hm-btn,.gm-play,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe,.od-strip),
   .apps a.on.tick::before,.hp-row a[aria-busy] span::after,.seal-spin,.seal-disc{animation:none !important}
   .seal-ring{transform:none}
-  .js-in:has(.hero) .rise:not(.on) > :not(.tabs-bubble),.js-in:has(.hero) .rise:not(.on) :is(h2,li,p,.ch,.hm-btn,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe){clip-path:none !important;transform:none !important;opacity:1 !important}
+  .js-in:has(.hero) .rise:not(.on) > :not(.tabs-bubble),.js-in:has(.hero) .rise:not(.on) :is(h2,li,p,.ch,.hm-btn,.gm-play,.br-art,.web-more,.eng-head,.bento > a,.web-stage,.sites-globe){clip-path:none !important;transform:none !important;opacity:1 !important}
   .js-in:has(.hero) .tabs.rise:not(.on) > .tabs-bubble{opacity:1 !important}
   .js-in:has(.hero) .hm-give.rise:not(.on) .od-strip{transform:translateY(calc(var(--k,0) * -1.3em)) !important}
   .roll-js .browser{transform:none;opacity:1}
@@ -834,7 +849,7 @@ body:not(:has(.hero)) .hm-give{display:none}
   html:root body{background:#FFFFFF !important; color:var(--ink)}
   .topbar,.aero canvas,.hero-seal,.hero-roll,.roll-prog,.toast,.skip{display:none !important}
   :root:has(.hero) .web-stage::before{display:none}
-  :root:has(.hero) :is(.hero-logo,.hero-title .ch,.hero-sub,.hero-app > *,.hero-play,.rise > :not(.tabs-bubble),.panel :is(h2,li,.web-more,.eng-head,.bento > a,.sites-text,.web-stage,.sites-globe),.br-door :is(p,.hm-btn,.br-art,.ch),.browser){animation:none !important;clip-path:none !important;transform:none !important;opacity:1 !important}
+  :root:has(.hero) :is(.hero-logo,.hero-title .ch,.hero-sub,.hero-app > *,.hero-play,.rise > :not(.tabs-bubble),.panel :is(h2,li,.web-more,.eng-head,.bento > a,.sites-text,.web-stage,.sites-globe),.br-door :is(p,.hm-btn,.gm-play,.br-art,.ch),.browser){animation:none !important;clip-path:none !important;transform:none !important;opacity:1 !important}
   :root:has(.hero) :is(.tabs-bubble,.od-strip){animation:none !important;opacity:1 !important}
   :root:has(.hero) .bento img{translate:none !important}
   :root:has(.hero) .hm-give .od-strip{transform:translateY(calc(var(--k,0) * -1.3em)) !important}
@@ -842,7 +857,7 @@ body:not(:has(.hero)) .hm-give{display:none}
   /* the filled marks: white with an ink edge, their words and drawings in ink */
   :root:has(.hero) :is(.hero .hm-btn.go,.br-door .hm-btn,.hm-film .pic i,.aero){background:#FFFFFF !important;box-shadow:none !important}
   :root:has(.hero) :is(.hero .hm-btn.go,.br-door .hm-btn,.hm-film .pic i){border:1px solid var(--ink);color:var(--ink) !important}
-  :root:has(.hero) .hero #playGames svg{background:#FFFFFF;border:1px solid var(--ink)}
+  :root:has(.hero) :is(.hero #learnGo,.br-door #playGames) svg{background:#FFFFFF;border:1px solid var(--ink)}
   :root:has(.hero) :is(.hp-row picture,.browser,.app-tip){box-shadow:0 0 0 1px var(--line) !important}
   h1,h2,h3,h4{break-after:avoid}
   img,svg,figure{break-inside:avoid}
@@ -868,12 +883,11 @@ body:not(:has(.hero)) .hm-give{display:none}
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title" aria-label="ASCoding"><span class="hero-logo" aria-hidden="true"></span><span class="roll-w" aria-hidden="true"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">S</span><span class="ch" style="--i:2">C</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">d</span><span class="ch" style="--i:5">i</span><span class="ch" style="--i:6">n</span><span class="ch" style="--i:7">g</span></span></h1>
-      <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
-      <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
+      <!-- What the site is for, in the order the page shows it: the learning side first, then engineering and the games. -->
+      <p class="hero-sub"><b>Study tools</b>, <b>3D places</b>, <b>engineering</b> &amp; <b>games</b>.</p>
       <div class="hero-app">
-        <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
-             pages, for search engines, new tabs and when the Back Room can't be fetched. -->
-        <a class="hm-btn go" id="playGames" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+        <!-- The cover leads with the study tools: this goes to Productivity. Play games is in the Games band further down. -->
+        <a class="hm-btn go" id="learnGo" href="productivity/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>Study tools</a>
         <button type="button" class="hm-btn" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
@@ -919,46 +933,45 @@ body:not(:has(.hero)) .hm-give{display:none}
         <button type="button" data-act="pause" aria-pressed="false" aria-label="Pause the wind" title="Pause the wind"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg></button>
       </div>
     </div>
-    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
-         then the two newest games that one person can play straight away. A click plays the game right here (the last
-         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts.
-         They come after the wind tunnel and its caption strip in the markup because that is where they are on the
-         page, on phones and on computers, so the Tab key goes down the page in order. -->
-    <nav class="hero-play" aria-label="Games to try">
+    <!-- Six places to start: three study tools and three of the 3D places, in turn. Plain links to their own pages. The
+         pictures are each page's own preview (WebP copies, the preview.jpg for old browsers). They come after the wind
+         tunnel and its caption strip in the markup because that is where they are on the page, so the Tab key goes down
+         the page in order. The six games to try are in the Games band further down. -->
+    <nav class="hero-play" aria-label="Tools and places to try">
       <!-- the row's heading, for the eye (the nav's own label says the same); "Swipe" shows only on touch screens -->
-      <p class="hp-head" aria-hidden="true">Games to try<span class="hp-hint">Swipe →</span></p>
+      <p class="hp-head" aria-hidden="true">Learn and explore<span class="hp-hint">Swipe →</span></p>
       <div class="hp-row">
-        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
-        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
-        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
-        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+        <a href="docket/"><picture><source type="image/webp" srcset="docket/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="docket/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Docket</b><i>Planner</i></span></a>
+        <a href="explore/colosseum/"><picture><source type="image/webp" srcset="explore/colosseum/preview-640.webp 640w, explore/colosseum/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="explore/colosseum/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Colosseum</b><i>3D place</i></span></a>
+        <a href="handwriting/"><picture><source type="image/webp" srcset="handwriting/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="handwriting/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Handwriting</b><i>Writing</i></span></a>
+        <a href="explore/giza/"><picture><source type="image/webp" srcset="explore/giza/preview-640.webp 640w, explore/giza/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="explore/giza/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Pyramids of Giza</b><i>3D place</i></span></a>
+        <a href="boxed/"><picture><source type="image/webp" srcset="boxed/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="boxed/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Boxed</b><i>Math</i></span></a>
+        <a href="explore/eiffel-tower/"><picture><source type="image/webp" srcset="explore/eiffel-tower/preview-640.webp 640w, explore/eiffel-tower/preview-1280.webp 1280w" sizes="(max-width:860px) 64vw, (max-aspect-ratio:1/1) 300px, 180px"><img src="explore/eiffel-tower/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Eiffel Tower</b><i>3D place</i></span></a>
       </div>
+      <p class="hp-more"><a class="hm-link" href="productivity/">All study tools <span aria-hidden="true">→</span></a><a class="hm-link" href="explore/">All 3D places <span aria-hidden="true">→</span></a></p>
     </nav>
     <!-- The ring (its classes still say "seal": it used to be an orange one): a see-through circle of lettering in
-         the cover's corner that turns (CSS) and turns further with the scroll (the rolling script), with the Play
+         the cover's corner that turns (CSS) and turns further with the scroll (the rolling script), with an arrow
          triangle on an ink disc in its middle. Decoration only: aria-hidden, not a link and not focusable, and it is
-         not a second Play games button. People will tap it all the same, so the rolling script passes a tap on
-         .seal-disc on to #playGames. It is outside .hero-copy on purpose (the wind tunnel's script dims the smoke under
+         not a second Study tools button. People will tap it all the same, so the rolling script passes a tap on
+         .seal-disc on to #learnGo. It is outside .hero-copy on purpose (the wind tunnel's script dims the smoke under
          each child of .hero-copy) and inside the header, so it leaves with it when the Back Room opens. The drawing is
          92 units across; the lettering's circle has radius 36 (see the sums beside .seal-spin text in the <style>). -->
-    <div class="hero-seal" aria-hidden="true"><span class="seal-disc"><span class="seal-ring"><svg class="seal-spin" viewBox="0 0 92 92" focusable="false"><path id="seal-arc" fill="none" d="M46 10a36 36 0 1 1 0 72a36 36 0 1 1 0-72"/><text><textPath href="#seal-arc" textLength="222" lengthAdjust="spacing">Free games · Play in your browser ·</textPath></text></svg></span><svg class="seal-play" viewBox="0 0 16 16" focusable="false"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg></span></div>
+    <div class="hero-seal" aria-hidden="true"><span class="seal-disc"><span class="seal-ring"><svg class="seal-spin" viewBox="0 0 92 92" focusable="false"><path id="seal-arc" fill="none" d="M46 10a36 36 0 1 1 0 72a36 36 0 1 1 0-72"/><text><textPath href="#seal-arc" textLength="222" lengthAdjust="spacing">Study tools · 3D places · All free ·</textPath></text></svg></span><svg class="seal-play" viewBox="0 0 16 16" focusable="false"><path fill="none" stroke="var(--ground)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></div>
     <!-- The reading-progress line along the top of the window (the rolling script sets how long it is). It is in
          the header so it leaves with it when the Back Room opens. -->
     <div class="roll-prog" aria-hidden="true"></div>
-    <!-- Two rolling lines of names: the six games above, then the web apps and engineering projects named further
-         down the page. Decoration only (aria-hidden): every name is a real link elsewhere on the page. Each line's
+    <!-- Two rolling lines of names: study tools and 3D places, then engineering projects and the six games to try. Decoration only (aria-hidden): every name is a real link elsewhere on the page. Each line's
          names are written twice, so the loop has no seam; when a game or project here changes, change both copies.
          It must stay the header's last child. -->
     <div class="hero-roll" aria-hidden="true">
       <div class="roll-line"><div class="roll-track"><div class="roll-loop">
-        <span class="roll-set"><b>Slipstream</b><i></i><b>Shell Crackers</b><i></i><b>Updraft</b><i></i><b>Chromaflage</b><i></i><b>Long Hunt</b><i></i><b>Blitzline</b><i></i></span>
-        <span class="roll-set"><b>Slipstream</b><i></i><b>Shell Crackers</b><i></i><b>Updraft</b><i></i><b>Chromaflage</b><i></i><b>Long Hunt</b><i></i><b>Blitzline</b><i></i></span>
+        <span class="roll-set"><b>Docket</b><i></i><b>Colosseum</b><i></i><b>Handwriting</b><i></i><b>Pyramids of Giza</b><i></i><b>Boxed</b><i></i><b>Eiffel Tower</b><i></i><b>Prompted</b><i></i><b>Taj Mahal</b><i></i><b>Canvas Wrapped</b><i></i><b>National Mall</b><i></i><b>Hype Cycle Exchange</b><i></i></span>
+        <span class="roll-set"><b>Docket</b><i></i><b>Colosseum</b><i></i><b>Handwriting</b><i></i><b>Pyramids of Giza</b><i></i><b>Boxed</b><i></i><b>Eiffel Tower</b><i></i><b>Prompted</b><i></i><b>Taj Mahal</b><i></i><b>Canvas Wrapped</b><i></i><b>National Mall</b><i></i><b>Hype Cycle Exchange</b><i></i></span>
       </div></div></div>
       <div class="roll-line rev"><div class="roll-track"><div class="roll-loop">
-        <span class="roll-set"><b>Hype Cycle Exchange</b><i></i><b>Boxed</b><i></i><b>Docket</b><i></i><b>Prompted</b><i></i><b>Canvas Wrapped</b><i></i><b>Handwriting Typewriter</b><i></i><b>Explore</b><i></i><b>Joukowsky Dynamics</b><i></i><b>Tideline</b><i></i><b>Harvest Steps</b><i></i><b>Project Daedalus</b><i></i><b>Applied Robotics</b><i></i></span>
-        <span class="roll-set"><b>Hype Cycle Exchange</b><i></i><b>Boxed</b><i></i><b>Docket</b><i></i><b>Prompted</b><i></i><b>Canvas Wrapped</b><i></i><b>Handwriting Typewriter</b><i></i><b>Explore</b><i></i><b>Joukowsky Dynamics</b><i></i><b>Tideline</b><i></i><b>Harvest Steps</b><i></i><b>Project Daedalus</b><i></i><b>Applied Robotics</b><i></i></span>
+        <span class="roll-set"><b>Joukowsky Dynamics</b><i></i><b>Tideline</b><i></i><b>Harvest Steps</b><i></i><b>Project Daedalus</b><i></i><b>Applied Robotics</b><i></i><b>Slipstream</b><i></i><b>Shell Crackers</b><i></i><b>Updraft</b><i></i><b>Chromaflage</b><i></i><b>Long Hunt</b><i></i><b>Blitzline</b><i></i></span>
+        <span class="roll-set"><b>Joukowsky Dynamics</b><i></i><b>Tideline</b><i></i><b>Harvest Steps</b><i></i><b>Project Daedalus</b><i></i><b>Applied Robotics</b><i></i><b>Slipstream</b><i></i><b>Shell Crackers</b><i></i><b>Updraft</b><i></i><b>Chromaflage</b><i></i><b>Long Hunt</b><i></i><b>Blitzline</b><i></i></span>
       </div></div></div>
     </div>
   </header>
@@ -1051,16 +1064,33 @@ body:not(:has(.hero)) .hm-give{display:none}
     </div>
   </section>
 
-  <!-- The games, at the bottom. The button opens the Back Room here without the code (the last script below), like the
-       code does; the code (triple-click the © in the footer) still works too. It is a button, not a link, on purpose:
-       the Back Room's address is never written in this page's markup. The "browse all games" link goes to the public
-       Games pages (play/), which link to each game's typed address, not the Back Room folder. -->
+  <!-- The games, below the learning side: the Play games button, six games to try and the "browse every game" link,
+       which goes to the public Games pages (play/). The code (triple-click the © in the footer) still works too. The
+       Back Room's address is never written in this page's markup. reveal() hides this band when the Back Room opens,
+       so keep everything about games inside it. -->
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
+      <p>Time for a break? Tap a game to play it right here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
-    <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
+         pages, for search engines, new tabs and when the Back Room can't be fetched. The second button is hidden: it is
+         the one the old #new address uses, which opens the whole Back Room (the last script shows it then). -->
+    <a class="hm-btn go" id="playGames" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+    <button type="button" class="hm-btn go" id="brOpen" hidden>Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
+         then the two newest games that one person can play straight away. A click plays the game right here (the last
+         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
+    <nav class="gm-play" aria-label="Games to try">
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+      </div>
+    </nav>
   </div>
 
   <!-- The trailer (the intro film), small on purpose. Pressing it plays the film right here (the script in the <head>
@@ -1939,16 +1969,16 @@ body:not(:has(.hero)) .hm-give{display:none}
 // page read), --x on .hero-roll (the rolling lines' nudge, in px), --r on .hero-seal (the scroll's share of the
 // seal's turn, in degrees), --p on .web-stage (the preview rolling upright) and --py on each Engineering tile (its
 // picture's drift). It only ever moves things with transform, opacity and clip-path. With "reduce motion" on it
-// does nothing but pass a tap on the seal to the Play games button, and the page shows finished. It stops for good
+// does nothing but pass a tap on the seal to the Study tools button, and the page shows finished. It stops for good
 // on `home:gone` (the Back Room has replaced the header and the section).
 (function(){
   'use strict';
   var d=document,w=window,root=d.documentElement,hero=d.querySelector('header.hero');
   // The seal in the cover's corner is decoration (aria-hidden, not focusable), but people tap it: a tap is passed on
-  // to the real Play games button, whose own listener (the last script) or link then does the work. Wired before the
+  // to the real Study tools button, whose link then does the work. Wired before the
   // line below, so it works with "reduce motion" on as well.
   var seal=hero&&hero.querySelector('.hero-seal'),disc=seal&&seal.querySelector('.seal-disc');
-  function sealTap(e){var b=d.getElementById('playGames');if(!b||e.defaultPrevented)return;e.preventDefault();b.click()}
+  function sealTap(e){var b=d.getElementById('learnGo');if(!b||e.defaultPrevented)return;e.preventDefault();b.click()}
   function sealOff(){disc.removeEventListener('click',sealTap)}
   if(disc){disc.addEventListener('click',sealTap);w.addEventListener('home:gone',sealOff)}
   if(!hero||!w.requestAnimationFrame||!w.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -2094,6 +2124,8 @@ body:not(:has(.hero)) .hm-give{display:none}
     var door=document.querySelector('.br-door');
     if(door){
       var BR='/e63334287a3deaa3/',dp=door.querySelector('p'),art=document.createElement('div');
+      var pg=document.getElementById('playGames'),bo=document.getElementById('brOpen');
+      if(pg)pg.hidden=true;if(bo)bo.hidden=false;
       if(dp)dp.textContent='Original browser games for a computer or a phone, most of them multiplayer. Make a party with friends, see who else is online, chat, send invites, and climb the leaderboards.';
       art.className='br-art';art.setAttribute('aria-hidden','true');art.style.cursor='pointer';
       art.innerHTML=['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy">'}).join('');
@@ -2150,7 +2182,7 @@ body:not(:has(.hero)) .hm-give{display:none}
     }).catch(function(){if(failed&&!shown)failed()});
   }
   if(play)openPlay(play);
-  // The game pictures in the hero play their game here, the same way. If that can't load, the link opens as usual.
+  // The game pictures in the Games band play their game here, the same way. If that can't load, the link opens as usual.
   document.querySelectorAll('.hp-row a[data-play]').forEach(function(a){
     a.addEventListener('click',function(e){
       if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -2160,7 +2192,7 @@ body:not(:has(.hero)) .hm-give{display:none}
       openPlay(a.getAttribute('data-play'),function(){location.href=a.href});
     });
   });
-  // The hero's "Play games" button opens the Back Room here too, right at the games: its search box and game types sit a
+  // The Games band's "Play games" button opens the Back Room here too, right at the games: its search box and game types sit a
   // few screens down, under What's new, Party and Online. If it can't be fetched, the link opens the Games pages as usual.
   var playBtn=document.getElementById('playGames');
   if(playBtn)playBtn.addEventListener('click',function(e){

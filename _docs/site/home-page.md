@@ -3,11 +3,12 @@
 `index.html` · [All notes](../../README.md)
 
 the home page. **Layout** (the "Editorial" look, December 2026; third pass 27 December, after Arjun said "Make it
-just look more sleek": the same layout and motion in black and white with one orange, see **Look**): the shared top
+just look more sleek": the same layout and motion in black and white with one orange, see **Look**; this version,
+28 December, puts the study tools and 3D places first, see **Learning first**): the shared top
 bar; a hero laid out like a cover (`header.hero`): the logo above the name in very large type (see `logo/`), the
-line "Engineering, games, productivity & experiments", a "Play games" button that opens the games and the "Install
+line "Study tools, 3D places, engineering & games", a "Study tools" button (`#learnGo`, to `productivity/`) and the "Install
 app" button with a line about offline use (see `install.js`), all in `.hero-copy`; the live wind tunnel (`#aero`)
-with its caption strip (`.aero-bar`); a row of six game pictures headed "Games to try" (`.hero-play`), as smooth
+with its caption strip (`.aero-bar`); a row of six pictures headed "Learn and explore" (`.hero-play`), as smooth
 cards; a ring of lettering that turns (`.hero-seal`); and two lines of names rolling sideways on a band of the ink
 field (`.hero-roll`).
 The header is a grid. **On a phone**, or any screen up to 860 px wide or taller than it is wide, it has one column:
@@ -23,8 +24,16 @@ panels (Web applications, Engineering, Experiments) on the ground colour; the Ga
 trailer row on the ground (a still from the film with a 56 px ink disc and a ground-coloured triangle sitting half
 over its right edge, and "Watch the trailer" beside it); the Outreach row (`.hm-give`, see `outreach/`) on the
 ground too; and the footer on the ink field, down to the bottom of the page.
-In the markup the games (`nav.hero-play`) come after the wind tunnel and its caption strip, which is their place on
+In the markup that row (`nav.hero-play`) comes after the wind tunnel and its caption strip, which is their place on
 the page on phones and computers alike, so the Tab key goes down the page in order.
+
+**Learning first:** the cover's row is three study tools and three 3D places in turn (Docket, Colosseum, Handwriting,
+Pyramids of Giza, Boxed, Eiffel Tower), each a plain link with its page's own preview picture, then "All study tools"
+and "All 3D places" (`.hp-more`). The rolling band names the tools and places in solid letters, then engineering and
+the games in outline. The games are still plainly on the page, further down: the Games band (`.br-door`) holds "Play
+games" (`#playGames`, which opens the Back Room at its games), the six games that play in one tap (`.gm-play`, the
+same cards in the band's colours) and the link to every game. `#brOpen` is in the markup but hidden; the old `#new`
+address shows it in place of Play games. `reveal()` hides `.br-door`, so keep everything about games inside it.
 
 **Look:** an inline `<style>` in the `<head>`. Black and white, one orange, one clean typeface, smooth surfaces;
 the airflow is the only picture on the cover. **Colours:** two neutrals and one accent. Light (which is also Auto):
@@ -98,7 +107,7 @@ properties: `--p` on `.roll-prog` (the 2 px orange reading-progress line fixed t
 the header so it leaves with it), `--r` on `.hero-seal` (the scroll's share of the ring's turn, a fifth of a degree
 for each px scrolled, until the header is out of sight), `--x` on `.hero-roll` (the rolling lines' extra slide, a quarter of the scroll, up
 to 480 px, which makes them visibly speed up as you scroll; `.roll-track` carries it, the endless loop is a CSS
-animation on `.roll-loop`, 38 seconds for the six games and 100 for the longer second line, and `.hero-roll.off`
+animation on `.roll-loop`, 68 seconds for the first line and 72 for the longer second line, and `.hero-roll.off`
 rests the loop once the lines are out of sight; each line's names are in the markup twice and a set is never
 narrower than the window plus 520 px, so no gap can show), `--p` on `.web-stage` (the browser preview starts tipped
 back 10 degrees and rolls upright as it comes from the bottom of the window to its middle) and `--py` on each
@@ -116,17 +125,17 @@ the page is at its end, and checks once more 2.5 seconds after loading, so conte
 for good on `home:gone` (listeners off, the ring's too, the frame cancelled, `.roll-js` removed). **The ring**
 (`.hero-seal`, in the header, before `.roll-prog`; its classes still say "seal" because until 27 December it was an
 orange seal, and the rolling script was left as it was): a see-through circle, 80 to 92 px across on a phone (72 px
-on a screen under 700 px tall) and 92 to 116 px on a computer, with "Free games · Play in your browser ·" in ink on
-a circle (an SVG `<textPath>`, Geist 500, 10 px on a 92 px ring) and, in its middle, an ink disc with the Play
-triangle in the ground colour. No ground, border or shadow. Its lettering turns once in 24 seconds, always (a
+on a screen under 700 px tall) and 92 to 116 px on a computer, with "Study tools · 3D places · All free ·" in ink on
+a circle (an SVG `<textPath>`, Geist 500, 10 px on a 92 px ring) and, in its middle, an ink disc with an
+arrow in the ground colour. No ground, border or shadow. Its lettering turns once in 24 seconds, always (a
 CSS animation on `.seal-spin`), and further with the scroll (`--r`, carried by `.seal-ring`, which wraps it, so the
-two add up); the triangle stays upright; with "reduce motion" on it is still. On a phone it is in the cover's top
+two add up); the arrow stays upright; with "reduce motion" on it is still. On a phone it is in the cover's top
 right corner, beside the logo, wholly inside the screen: its right edge is the column's right edge, 8 px under the
 header's top. Its size and place are worked out so that it clears the name's last letter (11 px on a 320 x 568
 screen, 22 px on a 390 x 844 one; the sums are in the comment above `.hero-seal`; redo them if the name, the logo or
 the top padding changes). On a computer it sits inside the plate's top right corner, 24 px in from the window's edge
 and 16 px under the plate's top. It is decoration: `aria-hidden`, not a link, not
-focusable, and not a second Play games button, but a tap on `.seal-disc` is passed to `#playGames` (`click()`), so
+focusable, and not a second Study tools button, but a tap on `.seal-disc` is passed to `#learnGo` (`click()`), so
 it does whatever that button does. It is outside `.hero-copy` on purpose (the wind tunnel dims its smoke under each
 child of `.hero-copy`), so the smoke runs behind its lettering at full strength, and the three shapes are drawn
 above it (`z-index:1`), so a shape dragged onto it can still be picked up. When changing any of this, check:
