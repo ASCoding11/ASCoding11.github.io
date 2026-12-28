@@ -64,7 +64,7 @@ seconds or until you fire. (The red arcs that say where a hit came from are hidd
 `visibility`, never `display`: a browser starts an animation again when something comes back from `display:none`, so up
 to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) As the last minute begins the game says so once
 and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
-"Time ran out." Test: `versus-bots.js`. Practice has neither. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
+"Time ran out." When a side has a tenth of the limit or less to go (2 or 3 kills, 18 points in Strongpoints) that is said once too, and its number in the score is underlined (`near` in `hud()`). Test for all of it: `versus-bots.js`. Practice has none of it. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
