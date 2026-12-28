@@ -149,8 +149,8 @@
       var g2 = Math.hypot(tx - c.pos.x, tz - c.pos.z); want = c.sees && !veh && d < 1.25 || g2 < 0.5 ? 0 : A.run + X.level * 0.08; if (want) walk(c, tx, tz, want, dt); else { c.speed = M.approach(c.speed, 0, 14, dt); turnTo(c, p.pos, dt); }
       if (c.sees && d < 40 && G.time > shoutT) { shoutT = G.time + rnd(6, 10); RP.Audio.bark && RP.Audio.bark(c.pos); RP.emit('sub', RP.t('Officer: ') + RP.t(pick(veh ? STOP : ON)), 2); }
     } else {                                                                   // looking round, each their own way
-      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { var w = X.where || c.pos, new1 = X.where && c.went !== X.where.t; if (new1) c.went = X.where.t; c.look = rnd(1, 3); c.pt = 0; var q = rnd(0, PI * 2), rr = new1 ? rnd(0, 6) : Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, (new1 ? h.side > 0 : Math.random() < 0.5) ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
-      c.pt += dt; if (dist(c.pos, c.goal) > 1.4) walk(c, c.goal.x, c.goal.z, 2.4, dt); else { c.look -= dt; c.speed = M.approach(c.speed, 0, 8, dt); c.yaw += Math.sin(c.t * 1.3) * dt * 1.4; }
+      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { var w = X.where || c.pos, new1 = X.where && c.went !== X.where.t; if (new1) c.went = X.where.t; c.look = rnd(1, 3); c.pt = 0; var q = rnd(0, PI * 2), rr = new1 ? rnd(0, 6) : Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = indoors(c, w, new1) ? null : R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, (new1 ? h.side > 0 : Math.random() < 0.5) ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
+      c.pt += dt; if (dist(c.pos, c.goal) > 1.4) walk(c, c.goal.x, c.goal.z, 2.4, dt, 0, c.gy); else { c.look -= dt; c.speed = M.approach(c.speed, 0, 8, dt); c.yaw += Math.sin(c.t * 1.3) * dt * 1.4; }
     }
   }
   var shoutT = 0, STOP = ['Out of the car!', 'Hands on the wheel!', 'Turn it off, step out!'], ON = ['City Patrol! Stop right there!', 'Hands where I can see them!', 'Stop running!', 'On the ground, now!'];
@@ -158,9 +158,16 @@
   function turnTo(c, o, dt) { c.yaw = M.dampAngle(c.yaw, Math.atan2(o.x - c.pos.x, o.z - c.pos.z), 9, dt); }
   function step(c, dx, dz) { var x = c.pos.x + dx, z = c.pos.z + dz, y = c.pos.y; if (blk(x, z, y) && !blk(c.pos.x, c.pos.z, y)) { if (!blk(x, c.pos.z, y)) z = c.pos.z; else if (!blk(c.pos.x, z, y)) x = c.pos.x; else { c.stuck += 1 / 60; return; } } c.pos.x = x; c.pos.z = z; c.pos.y = M.damp(y, W.ground(x, z, y + 0.6).y, 16, 1 / 60); }
   function blk(x, z, y) { return W.blocked(x, y + 0.45, z, 0.27, 1.1); }
-  function walk(c, tx, tz, sp, dt, face) {
+  // You were last seen in a room: go in and look there, and after that now and then at another place of it. Every third officer stays out on the pavement.
+  function indoors(c, w, first) {
+    c.gy = null; var r = w.y != null && RP.Rooms && RP.Rooms.of ? RP.Rooms.of(w.x, w.z, w.y + 0.5) : null, g = w, k; if (!r || (first ? c.id % 3 === 0 : Math.random() < 0.6)) return false;
+    if (!first) { k = Object.keys(r.points).map(function (n) { return r.points[n]; }).filter(function (q) { return Math.abs(q.y - w.y) < 1; }); if (!k.length) return false; g = pick(k); }
+    if (!W.path(c.pos.x, c.pos.z, g.x, g.z, 2500, c.pos.y, g.y)) return false;
+    c.goal.x = g.x; c.goal.z = g.z; c.gy = g.y; return true;
+  }
+  function walk(c, tx, tz, sp, dt, face, ty) {
     var d = Math.hypot(tx - c.pos.x, tz - c.pos.z), gx = tx, gz = tz; c.rp = (c.rp || 0) - dt;
-    if (d > 2 && W.path && W.nav) { if (c.rp < 0 && pathN < 1) { c.rp = 0.7 + Math.random() * 0.4; pathN++; var free = d < 14 && W.los(c.pos.x, c.pos.y + 0.5, c.pos.z, tx, c.pos.y + 0.5, tz); c.path = free ? null : W.path(c.pos.x, c.pos.z, tx, tz, 2500, c.pos.y); c.pi = 1; } if (c.path && c.pi < c.path.length) { gx = c.path[c.pi].x; gz = c.path[c.pi].z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) < 0.6) { c.pi++; } } }
+    if (d > 2 && W.path && W.nav) { if (c.rp < 0 && pathN < 1) { c.rp = 0.7 + Math.random() * 0.4; pathN++; var free = d < 14 && W.los(c.pos.x, c.pos.y + 0.5, c.pos.z, tx, c.pos.y + 0.5, tz); c.path = free ? null : W.path(c.pos.x, c.pos.z, tx, tz, 2500, c.pos.y, ty); c.pi = 1; } if (c.path && c.pi < c.path.length) { gx = c.path[c.pi].x; gz = c.path[c.pi].z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) < 0.6) { c.pi++; } } }
     var yaw = Math.atan2(gx - c.pos.x, gz - c.pos.z); if ((c.wt = (c.wt || 0) + dt) > 0.8) { if (c.wx != null && c.wt < 1 && Math.hypot(c.pos.x - c.wx, c.pos.z - c.wz) < sp * 0.2) { c.side2 = -(c.side2 || 1); c.dodge = 0.9; c.pins = (c.pins || 0) + 1; } else if (!(c.dodge > 0)) c.pins = 0; c.wt = 0; c.wx = c.pos.x; c.wz = c.pos.z; } if (c.dodge > 0) { c.dodge -= dt; yaw += c.side2 * (c.pins > 2 ? 2.2 : 1.4); }
     for (var i = 0; i < X.cops.length; i++) { var o = X.cops[i]; if (o === c) continue; var ox = c.pos.x - o.pos.x, oz = c.pos.z - o.pos.z, q = ox * ox + oz * oz; if (q < 1.4 && q > 0.001) { q = Math.sqrt(q); step(c, ox / q * (1.2 - q) * dt * 1.5, oz / q * (1.2 - q) * dt * 1.5); } }
     c.want = sp; c.speed = M.approach(c.speed, sp, 9, dt); c.my = yaw; if (face) turnTo(c, face, dt); else c.yaw = M.dampAngle(c.yaw, yaw, 9, dt); var h = face ? yaw : c.yaw; step(c, Math.sin(h) * c.speed * dt, Math.cos(h) * c.speed * dt); if (c.stuck > 1) { c.stuck = 0; c.rp = 0; c.path = null; step(c, rnd(-0.5, 0.5), rnd(-0.5, 0.5)); }

@@ -228,7 +228,7 @@
     for (var i = 0; i < E.length; i++) {
       var e = E[i]; if (e.team === 'player' && !e.mate || !e.alive || e.ko || e.down || Math.abs(e.pos.y - g.y) > 1.5) continue; var c = e.cover;
       if (c && c.door && e.atCover && !c.door.p.want) { c.door.p.open(1, e.pos); continue; }
-      var t = e.path && e.path[e.pathI]; if (!t || !(e.speed > 0.2 || e.stuckT > 0.1)) continue;
+      var t = e.path && e.path[e.pathI != null ? e.pathI : e.pi]; if (!t || !(e.speed > 0.2 || e.stuckT > 0.1)) continue;   // an officer counts the steps of the way in `pi`
       for (var k = 0; k < g.doors.length; k++) { var d = g.doors[k]; if (d.p.want || d.p.locked) continue; var ex = e.pos.x - d.x, ez = e.pos.z - d.z; if (ex * ex + ez * ez > 2.6) continue; var a = ex * d.nx + ez * d.nz, b = (t.x - d.x) * d.nx + (t.z - d.z) * d.nz; if (a * b < 0 || Math.abs(b) < 0.15) d.p.open(1, e.pos); }
     }
   }

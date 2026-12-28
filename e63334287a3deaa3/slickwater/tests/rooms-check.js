@@ -42,10 +42,10 @@ const { chromium } = require('playwright'), names = process.argv.slice(2);
       B('nobody falls out of the room (' + fell + hole + ')', !fell); B('nobody gets out through a wall (' + out_ + where + ')', !out_); out.area = +(seen.size * G * G).toFixed(1); const S = [...seen.values()];
       // the pavement in front, from 6 m out up to the wall: every place a player can walk to from a street door, round the plant pots and the awning's posts
       // (from the middle of every door and every shutter in any of the room's fronts: the pier has a boat door and, beside it, one for the staff)
-      const FR = r.fronts || [{ x: 0, w: 0 }], ways = r.partL.filter(d => (d.q.kind === 'door' || d.q.kind === 'roll') && Math.abs(d.q.at[2]) < .5).map(d => d.q.kind === 'door' ? d.q.at[0] - Math.cos(d.q.yaw) * d.q.side * d.q.w / 2 : d.q.at[0])
-        .filter(x => FR.some(f => Math.abs(x - f.x) < f.w / 2 + .1)), wide = Math.max(...FR.map(f => Math.abs(f.x) + f.w / 2));
+      const FR = r.fronts || [{ x: 0, w: 0 }], ways = r.partL.filter(d => (d.q.kind === 'door' || d.q.kind === 'roll') && (Math.abs(d.q.at[2]) < .5 || d.q.name === 'street' && d.q.at[2] < 0)).map(d => [d.q.kind === 'door' ? d.q.at[0] - Math.cos(d.q.yaw) * d.q.side * d.q.w / 2 : d.q.at[0], Math.min(-.6, d.q.at[2] - .6)])
+        .filter(([x]) => FR.some(f => Math.abs(x - f.x) < f.w / 2 + .1)), wide = Math.max(...FR.map(f => Math.abs(f.x) + f.w / 2));
       let pave = null; const pavement = () => { if (pave) return pave; const P = new Map(), T = [], put = (i, j) => { const k = i + ',' + j, w = r.at(i * G, 0, j * G); if (P.has(k) || j * G < -6 || j * G > .2 || Math.abs(i * G) > wide + 8 || W.blocked(w.x, W.ground(w.x, w.z, r.fl + 2, 0).y + .42, w.z, .27, 1.3)) return; P.set(k, [i * G, j * G]); T.push([i, j]); };
-        ways.forEach(x => put(Math.round(x / G), Math.round(-.6 / G))); while (T.length) { const [i, j] = T.pop(); put(i + 1, j); put(i - 1, j); put(i, j + 1); put(i, j - 1); } return (pave = [...P.values()]); };
+        ways.forEach(([x, z]) => put(Math.round(x / G), Math.round(z / G))); while (T.length) { const [i, j] = T.pop(); put(i + 1, j); put(i - 1, j); put(i, j + 1); put(i, j - 1); } return (pave = [...P.values()]); };
       // Two sorts of place nobody has to walk to. PEOPLE: where somebody else stands behind a counter or sits in a pew; the player only has to get within talking distance (the one use hung on such a
       // place, js/rooms/cellar.js, reaches 1.9 m; the rest have none, and what the player uses in those rooms is `counter`). HUNG: things high on a wall that only sound comes from (the organ's pipes, clocks).
       // `counter` is used from 1.5 m (js/rooms/rob.js), so a bar stool standing on the spot itself is no fault.
@@ -57,6 +57,10 @@ const { chromium } = require('playwright'), names = process.argv.slice(2);
          // (a place on the pavement: walked to, from in front of the nearest street door)
          if (!r.noWall && e.z < .2 && ways.length && q.kind !== 'roof') { for (const [x, z] of pavement()) near = Math.min(near, Math.hypot(x - e.x, z - e.z)); if (near > .3) out.bad.push('point ' + k + ' out on the street out of reach ' + near.toFixed(2)); continue; }
          for (const s of S) if (s[2] < q.y + .5 && s[2] > q.y - (q.kind === 'far' || q.kind === 'stand' ? .9 : 2)) near = Math.min(near, Math.hypot(s[0] * G - e.x, s[1] * G - e.z)); if (near > reach(k, q) && q.kind !== 'roof' && q.kind !== 'street') out.bad.push('point ' + k + ' out of reach ' + near.toFixed(2)); }
+      // every prompt inside (things to steal answer to 1.2 m only) has floor within its own reach, at a height it still answers to (js/sys.js: 2 m)
+      const asks = []; for (const k in RP.Use.all) { const u = RP.Use.all[k]; let at = null; try { at = typeof u.at === 'function' ? u.at() : u.at; } catch (e) { continue; } if (!at || !r.has(at.x, at.z, at.y == null ? r.fl : at.y)) continue; const e = r.loc(at.x, at.z); if (!r.noWall && e.z < .2) continue;
+        let near = 9; for (const s of S) if (at.y == null || Math.abs(at.y - s[2]) <= 2) near = Math.min(near, Math.hypot(s[0] * G - e.x, s[1] * G - e.z)); asks.push(k); if (near > u.r) out.bad.push('prompt ' + k + ' out of reach ' + near.toFixed(2) + ' of ' + u.r); }
+      out.asks = asks.length;
       // Whoever is after you must be able to get where you can: the way js/inside.js finds, from where the walk began to the spot next to every point the walk reached, and to the middle of every floor
       // of 6 m2 or more. (A room with an upper floor must list its stairs, `flights` or `stairs` in js/rooms/<id>.js, or there is no way up.) Locks don't count here: the walk had every door open too.
       const goals = [], floors = {}, steps = [], locked = []; for (const k in r.parts) if (r.parts[k] && r.parts[k].locked) { locked.push(r.parts[k]); r.parts[k].locked = false; } r.nav = null;
@@ -69,7 +73,7 @@ const { chromium } = require('playwright'), names = process.argv.slice(2);
       B('nobody can follow you from ' + [S[0][0] * G, S[0][2] - r.fl, S[0][1] * G].map(n => n.toFixed(1)).join(' ') + ' to: ' + lost.join(', '), !lost.length); out.goals = goals.length; locked.forEach(p => { p.locked = true; });
       out.boxes = r.boxes.length; const n0 = W.boxes.length, use0 = Object.keys(RP.Use.all).length; RP.G.focus.x += 400; for (let i = 0; i < 30; i++) RP.sys.get('rooms').frame(.016, .016, false); RP.sys.get('office').step(1 / 60); B('goes away', r.st === 'far'); B('its boxes go too', W.boxes.length <= n0 - r.head.solids.length); B('and its prompts ' + Object.keys(RP.Use.all), !Object.keys(RP.Use.all).length); out.sys = RP.sys.errors.slice(0, 3); return out;
     }, id);
-    if (r.st !== 'in' || r.bad.length || (r.sys || []).length) bad++; console.log(id, r.st !== 'in' ? r.st + ' ' + r.why : r.bad.length ? 'BAD ' + r.bad.join(' | ') : 'ok', 'floor ' + r.area + ' m2, ' + r.boxes + ' boxes', (r.sys || []).join(' '));
+    if (r.st !== 'in' || r.bad.length || (r.sys || []).length) bad++; console.log(id, r.st !== 'in' ? r.st + ' ' + r.why : r.bad.length ? 'BAD ' + r.bad.join(' | ') : 'ok', 'floor ' + r.area + ' m2, ' + r.boxes + ' boxes, ' + r.asks + ' prompts', (r.sys || []).join(' '));
   }
   if (errs.length) { bad++; console.log('ERRORS\n' + [...new Set(errs)].slice(0, 6).join('\n--\n')); } await b.close(); process.exit(bad ? 1 : 0);
 })();
