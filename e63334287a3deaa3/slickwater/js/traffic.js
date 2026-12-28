@@ -225,6 +225,8 @@
     }
     var E = G.ents; for (i = 0; i < E.length && obN < 250; i++) { v = E[i]; if (!v.pos || v.vehicle || v.inCar || v.alive === false && !v.down) continue; man(v, v.pos, v.yaw, v.speed || 0); }
     if (p && E.indexOf(p) < 0 && !p.vehicle) man(p, p.pos, p.yaw, p.speed || 0);
+    // a parcel trailer knocked off its bike: something to stop for and drive round
+    var P = RP.Parcels && RP.Parcels.list; if (P) for (i = 0; i < P.length && obN < 256; i++) if (!P[i].v) RP.Parcels.spot(P[i], o = OB[obN++]), o.ref = P[i], o.car = null, o.man = false, o.free = true;
     var C = RP.Peds && RP.Peds.road; if (C) for (i = 0; i < C.length && obN < 258; i++) man(C[i], C[i].pos, C[i].yaw, C[i].speed || 0);
   }
   function man(e, q, yaw, sp) { var o = OB[obN++]; o.x = q.x; o.z = q.z; o.y = q.y; o.s = Math.sin(yaw || 0); o.c = Math.cos(yaw || 0); o.vx = o.s * sp; o.vz = o.c * sp; o.hl = o.hw = 0.35; o.ref = e; o.car = null; o.man = true; o.free = true; }
