@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: watch yourself patch up",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Bandages and medkits are now held up at chest height, where you can see them from behind, and your fighter looks down while using them."
+  ],
+  "es": {
+    "Battle Royale: watch yourself patch up": "Battle Royale: ahora se ve cómo te curas",
+    "Battle Royale": "Battle Royale",
+    "Bandages and medkits are now held up at chest height, where you can see them from behind, and your fighter looks down while using them.": "Las vendas y los botiquines ahora se sostienen a la altura del pecho, donde se ven desde atrás, y tu luchador mira hacia abajo mientras los usa."
+  }
+}

@@ -643,6 +643,25 @@ export default {
         t.check(gap < 0.005, `the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open, running with ${keys.join(' ')}`); }
       await t.eval(() => { __dz.keys.clear(); });
     },
+    'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(40, 80); D.player.yaw = 0; D.player.pitch = -.15; D.player.vel.set(0, 0, 0); });
+      await t.eval(() => { const D = __dz, p = D.player; p.inv.fill(null); p.sel = -1; D.give('ar'); D.give('bd'); p.inv[1].n = 3; p.hp = 30; });
+      await t.key('2'); await t.run(600);
+      await t.eval(() => { const p = __dz.player; p.useT = 3; p.useSlot = p.sel; }); await t.run(900);
+      const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const d = new V(0, 0, -1).transformDirection(u.bones[7].matrixWorld), h = new V().setFromMatrixPosition(u.bones[7].matrixWorld);
+        return { down: -Math.asin(d.y) * 57.3, x: u.gun.position.x, y: u.gun.position.y, chest: u.bones[1].rotation.y, head: Math.hypot(h.x - p.pos.x, h.z - p.pos.z), heal: p.useT > 0 }; });
+      const a = await at();
+      t.check(a.heal && a.down > 30, `bandaging, the eyes are ${a.down.toFixed(0)} degrees down, not on the kit`);
+      t.check(a.y > 1.2 && a.x > .18, `the kit is at ${a.y.toFixed(2)} up and ${a.x.toFixed(2)} to the right: hidden behind the body`);
+      t.check(a.head < .2, `the head is ${a.head.toFixed(2)} off the spot a shot counts it`);
+      // put away part-way: the chest comes back round over several pictures
+      await t.page.keyboard.down('1'); let was = a.chest, most = 0;
+      for (let i = 0; i < 20; i++) { await t.run(1000 / 60); const b = await at(); most = Math.max(most, Math.abs(b.chest - was)); was = b.chest; }
+      await t.page.keyboard.up('1');
+      t.check(most < .21, `putting the bandage away, the chest jumped ${most.toFixed(2)} rad in one picture`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -718,6 +737,8 @@ export default {
     { name: 'uphill the stride is cut to a shuffle', find: 'THIGH_MOST=1.6,', put: 'THIGH_MOST=.55,', test: 'running up a ramp, the stride stays a stride: a high front knee, a long back leg' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
+    { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
+    { name: 'the chest snaps back when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

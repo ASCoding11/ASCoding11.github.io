@@ -193,6 +193,12 @@ the item is taken at once, as before. Ammo and scrap walked over show nothing. O
 events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept
 where a shot counts it.
 
+**Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
+behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
+stays where a shot counts it) while the right hand works from it to the wound; a Fizz or Jug is drunk with the head back.
+Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
+seen: other players' heals aren't sent.
+
 **Storm** (`STORM`, `makeStorm`): the circle (180 m radius, `R0`) covers the island at first, then closes in six
 phases toward seeded centres, each pulled toward the middle if it would fall at sea (first close 70 s after the
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to
