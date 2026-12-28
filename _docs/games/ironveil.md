@@ -1379,6 +1379,8 @@ and broken chimneys, and a burnt one shows burnt rooms behind its windows (with 
 (`shutter`: one material for every colour, the paint's colour in the vertex colour, `vtint` in `patchStd`); a
 shutter blown off lies in the street under its window, and fences sag. The smeared band across Battery's fields was
 the dust laid along the foot of walls, lying on the hedges' earth banks: grass takes little dust now.
+Broken walls show what they are made of: plaster and brick houses break open to `rubble` (nearly half of it red brick), stone
+houses to `rubble_stone` (the same pattern with no brick in it). `broken(mat)` in `props.js` picks it; pass it the wall's `mat`.
 
 **Snow** (The Radio Mast) was rebuilt: `MO.ground.snowField` works out, once the colliders are known, how the snow
 has drifted (in the lee of what stands up out of it, banked against its windward side), where it is trodden (the

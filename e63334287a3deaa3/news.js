@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.9', title: 'Putt Putt: missed holes, now in Spanish too', kind: 'fix',
+     tags: ['Spanish', 'Putt Putt'], items: [
+      'If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.8', title: 'Blitzline: a sharper face in the Locker', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'On computers, your player\'s face in the Locker now shows in full detail.']},
+    {date: '2026-12-28', version: '2.249.7', title: 'Fastbreak: games start with a much smaller download', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'On computers, a game now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the court.']},
+    {date: '2026-12-28', version: '2.249.6', title: 'Connecting to a game, now all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Online play'], items: [
+      '“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.',
+      'So does Lokop\'s “Finding a room…” when you press Quick match.']},
+    {date: '2026-12-28', version: '2.249.5', title: 'Pitchside: matches start with a much smaller download', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On computers, a match now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the pitch.']},
     {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
      tags: ['Showdown'], items: [
       'Screen readers now read each Showdown card by its name, in English or Spanish.',

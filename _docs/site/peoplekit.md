@@ -10,7 +10,11 @@ code", so a new avatar for a realistic game's people is fine, and nothing else i
 
 **Using it.** Needs three r152 or newer (it does nothing on r128), and `modelkit.js` for `human()`. `await RealPeople.load({ bodies, heads,
 small })` fetches the files, and the loader if the page lacks it; `small: true` for phones (half-size pictures), `'heads'`
-to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
+to halve only the heads. **A game with a team of people loads `'heads'` on computers, never the full-size ones for everybody**: at the size
+a player has in a match nobody can tell them apart, and ten to fifteen full-size heads cost 3 to 6 MB of download and over 100 MB of
+memory. For the one person looked at close up (a Locker, a Wardrobe) call `rig.sharpen()`: it fetches that head's full-size
+pictures, he wears the small ones until they come and keeps them if they can't be had. It does nothing on phones or where the full size
+is already loaded. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
 `MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
 picked by skin, hair and beard), `a` and `b` (dyes, for Longspur's bodies), `seed`, `fingers` (jointed fingers), `ownShoes`
 (the game brings its own in `extra`). `RealPeople.pick(skin, style, beard, seed, used)` chooses a face; pass one `used`
@@ -117,6 +121,7 @@ nobody in the other games, and because no older file changed, `VERSION` stays an
 **Weight.** A body is about 160 KB, a head 270 to 540 KB (130 to 210 with `small`): a sculpted head has more points and a full-size
 tilt picture, so heads are about twice what they were before December 27. Close up a person is about 13,000 to 16,000 triangles
 (some 3,500 of them the shells of short hair, which is why the scalp isn't given the finer mesh), at a middle distance about
-3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body: Pitchside (15 heads) 6.2 MB on computers and
-2.6 MB on phones; Fastbreak (12) 5.1 and 2.1; Blitzline (10) 4.3 and 1.8; WWII: Frontline (5) 2.6 and 1.0; Golf Tour (1) 0.6 and 0.3;
-Hunger Trials (10) about 5.0 and 2.3. Dark Splash loads one body and 8 heads.
+3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body and half-size heads, which is
+what these games load everywhere (computers since December 28; before that some of them took the full-size heads, more than twice as
+much): Pitchside (15 heads) 2.6 MB; Fastbreak (12) 2.1; Blitzline (10) 1.8; WWII: Frontline (5) 1.0; Golf Tour (1) 0.3; Hunger
+Trials (10) about 2.3. Each person seen close up in a Locker or Wardrobe adds one full-size head, 0.3 to 0.5 MB. Dark Splash loads one body and 8 heads.
