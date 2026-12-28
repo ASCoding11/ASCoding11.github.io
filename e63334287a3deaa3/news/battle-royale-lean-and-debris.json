@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: leans into a run, debris stays on slopes",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Characters lean into a start and rock back to a stop.",
+    "Pieces broken off walls and crates now land on the ground under them, even on slopes."
+  ],
+  "es": {
+    "Battle Royale: leans into a run, debris stays on slopes": "Battle Royale: inclinación al correr y escombros que se quedan en las cuestas",
+    "Battle Royale": "Battle Royale",
+    "Characters lean into a start and rock back to a stop.": "Los personajes se inclinan al arrancar y se echan hacia atrás al frenar.",
+    "Pieces broken off walls and crates now land on the ground under them, even on slopes.": "Los trozos de muros y cajas rotos ahora caen sobre el suelo que tienen debajo, incluso en cuestas."
+  }
+}

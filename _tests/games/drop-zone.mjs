@@ -179,6 +179,44 @@ export default {
         return { boards: D.bits.filter(b => b.box).length, dust: D.bits.filter(b => !b.box && !b.rock && b.g < 0 && b.size > .3 && b.life >= .6).length }; });
       t.check(g && g.boards >= 8 && g.dust >= 6, g ? `a broken crate threw ${g.boards} boards and ${g.dust} puffs of sawdust (8 and 6 wanted)` : 'no crate to break');
     },
+    'on a slope, what breaks off comes to rest on the ground under each piece': async t => {
+      await field(t);
+      const n = await t.eval(() => { const D = __dz, g = (x, z) => D.groundAt(x, z, 200), tilt = P => { const x = (P.min[0] + P.max[0]) / 2, z = (P.min[2] + P.max[2]) / 2; return Math.max(Math.abs(g(x + 3, z) - g(x - 3, z)), Math.abs(g(x, z + 3) - g(x, z - 3))); };
+        // (the three steepest places a fence, a rock or the like stands, on grass or sand)
+        const on = D.mpieces.filter(P => !P.broken && !P.bk && /wood|stone/.test(P.mt) && P.min[1] > 2 && P.min[1] - g((P.min[0] + P.max[0]) / 2, (P.min[2] + P.max[2]) / 2) < .6).sort((a, b) => tilt(b) - tilt(a)).slice(0, 3);
+        D.bits.length = 0; for (const P of on) D.mpBreak(P, true); window.__bx = D.bits.filter(b => b.box); return window.__bx.length; });
+      await t.run(1100);
+      const r = await t.eval(() => { const D = __dz, down = window.__bx.filter(b => b.w === 0), gap = down.map(b => b.p.y - b.off - D.groundAt(b.p.x, b.p.z, b.p.y + .3)); return { down: down.length, off: gap.filter(v => Math.abs(v) > .25).length, far: Math.max(0, ...gap.map(Math.abs)) }; });
+      t.check(n >= 12 && r.down >= 15 && r.off <= 2, `of ${n} pieces thrown down a slope ${r.down} had landed and ${r.off} of those hung over or sank into the ground (the worst by ${r.far.toFixed(2)} m)`);
+    },
+    'you lean into a start and rock back to a stop, and the chest comes to rest': async t => {
+      await field(t); await t.run(400);
+      await t.eval(() => { const D = __dz, p = D.player, V = p.pos.constructor; p.yaw = 0; D.keys.clear(); window.__lean = [];
+        // how far the head is ahead of the chest's joint, the way you face
+        window.__ls = setInterval(() => { const m = p.model, b = m.userData.bones; m.updateMatrixWorld(true); const a = new V().setFromMatrixPosition(b[1].matrixWorld), h = new V().setFromMatrixPosition(b[7].matrixWorld);
+          window.__lean.push([D.keys.has('KeyW'), -(Math.sin(p.yaw) * (h.x - a.x) + Math.cos(p.yaw) * (h.z - a.z))]); }, 16); });
+      await t.run(300); await t.eval(() => __dz.keys.add('KeyW')); await t.run(800); await t.eval(() => __dz.keys.delete('KeyW')); await t.run(1500);
+      const r = await t.eval(() => { clearInterval(window.__ls); const l = window.__lean, go = l.findIndex(v => v[0]), off = l.findIndex((v, i) => i > go && !v[0]), v = l.map(x => x[1]);
+        return { rest: v[go - 1], start: Math.max(...v.slice(go, go + 20)), run: v[off - 1], back: Math.min(...v.slice(off)), end: v[v.length - 1] }; });
+      const f = x => x.toFixed(3);
+      t.check(r.start > r.run + .025 && r.back < r.rest - .06 && Math.abs(r.end - r.rest) < .03, `head ahead of chest, metres: standing ${f(r.rest)}, setting off ${f(r.start)}, running ${f(r.run)}, stopping ${f(r.back)}, stood again ${f(r.end)}`);
+      // the knees give under a stop, and the boots stay where they stood (the lean is held at a stop's, standing still)
+      const boots = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrix();
+        return m.userData.legs.map(L => { L.updateMatrix(); let low = 1e9; for (const x of [-.12, .12]) for (const z of [-.27, .16]) {
+          // a corner of the sole: tipped at the ankle (-.775), bent at the knee (-.42), then where the leg and the figure are
+          const tip = (y, z, a) => [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+          const [ay, az] = tip(-.095, z + .035, L.ank || 0), [y, zz] = tip(ay - .355, az, -L.k);
+          low = Math.min(low, new V(x, y - .42, zz - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrix).y - p.pos.y); }
+          return { low, k: L.k }; }); });
+      for (const gun of [true, false]) {
+        await t.eval(gun => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; if (gun) { D.give('ar', 2); D.selectSlot(p, p.inv.findIndex(i => i && i.t === 'ar')); } else D.selectSlot(p, -1); }, gun);
+        await t.run(1500); const stood = await boots();
+        await t.eval(() => { window.__ls = setInterval(() => { const u = __dz.player.model.userData; u.ln = -.25; u.lnv = 0; }, 4); }); await t.run(300);
+        const dip = await boots(); await t.eval(() => clearInterval(window.__ls));
+        const off = Math.max(...dip.map((b, i) => Math.abs(b.low - stood[i].low))), bent = Math.min(...dip.map((b, i) => b.k - stood[i].k));
+        t.check(off < .012 && bent > .3, `${gun ? 'with a gun' : 'with the crowbar'}, at a stop a boot moved ${(off * 100).toFixed(1)} cm from where it stood (1.2 at most) and the knees bent ${bent.toFixed(2)} more`);
+      }
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -1024,6 +1062,9 @@ export default {
     { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
     { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
+    { name: 'broken pieces all land at the height they started over', find: 'g=groundAt(x,z,y0-b.off+.1);if', put: 'g=b.g0!=null?b.g0:(b.g0=groundAt(x,z,y0-b.off+.1));if', test: 'on a slope, what breaks off comes to rest on the ground under each piece' },
+    { name: 'the chest does not lean into a start or a stop', find: 'u.bones[1].rotation.x-=u.ln;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
+    { name: 'the hips drop at a stop and take the boots into the ground', find: 'L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

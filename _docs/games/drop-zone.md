@@ -181,6 +181,9 @@ changes only how they look breaking, not health or sound. Pieces share the `BIT_
 get about half.
 A crate is small and was hard to see breaking from a few metres off, so it throws more and bigger boards, a little
 higher and for longer, in a puff of pale sawdust (small cubes from the same pool that drift up; none with reduced motion).
+Boards, lumps and a broken build's planks come to rest on whatever is under each one where it has got to (`bitRest`:
+`groundAt` from just above where it was a frame ago, so the land, a floor or a ramp), flat ones tipped to the slope.
+One height for the whole break used to leave them hanging in the air downhill and buried uphill.
 
 **Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
 shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map
@@ -521,7 +524,10 @@ to the side as the feet leave and stays wide on the way down, the crowbar's hand
 rising and forward falling, turned with the leading leg. A two-handed weapon stays in both hands: only the chest moves.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
-take-off, landing or glider opening went from 50 to 80 degrees to about 25.
+take-off, landing or glider opening went from 50 to 80 degrees to about 25. Setting off and stopping (`u.ln`, a spring on how fast the speed changes,
+beyond 3 m/s a second): the chest tips into a start, rocks back to a stop with the knees giving a little (`kneeDip`: the hips drop and each leg folds to match, so the boots stay where they stood), and settles; the
+head partly stays level. Less while aiming, none with reduced motion, in the air, gliding or down. `headKeep` runs after
+it, so hit areas are as before.
 
 **Aiming up and down (December 2026):** with a gun out on foot the chest and head tip with the aim (`u.aim`, up to
 `AIM_MAX`) and the gun swings round the shoulders (`AIM_PIV`) so its muzzle points where you look, on your own body,

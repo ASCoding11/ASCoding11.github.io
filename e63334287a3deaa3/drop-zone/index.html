@@ -2894,7 +2894,7 @@ function planks(pc,skin){
     bit(p,RM?new V3():away.clone().multiplyScalar(.6+Math.random()*1.4).add(rv(1.6,2.2)),skin||[0xc7955a,0xb07c44,0xd6a86c][(r+c)%3],1,1.1+Math.random()*.4,13);
     const b=bits[bits.length-1];b.box=wall?new V3(w-.12,h-.12,.2):new V3(w-.12,.2,h-.12);b.q=q;b.a=0;b.flat=flat;
     b.w=RM?0:(2+Math.random()*4)*(Math.random()<.5?-1:1);b.ax=new V3(Math.random()-.5,(Math.random()-.5)*.4,Math.random()-.5).normalize();
-    b.floor=groundAt(p.x,p.z,p.y)+.1+Math.random()*.08}
+    b.off=.1+Math.random()*.08}
 }
 function pieceCentre(s){const b=pieceBox(s);return new V3((b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2)}
 function clearPieces(){closeEdit();for(const pc of [...pieces.values()])removePiece(pc,false);bdGone.clear();bdDirty=true}
@@ -4671,11 +4671,11 @@ const DEBRIS={wood:[[4,1.3,.1,.26,0],[6,.7,.05,.08,0xd9b07a]],crate:[[6,.95,.14,
 const shade=(hex,k)=>_col.setHex(hex).multiplyScalar(k).getHex();
 function debris(P){
   const lo=gfxPref==='fast'||touchUI,mn=P.min,mx=P.max,ex=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],big=Math.max(...ex),R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,rock=R===DEBRIS.stone;
-  const box=R===DEBRIS.crate,sz=box?1.3:clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:box?18:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
+  const box=R===DEBRIS.crate,sz=box?1.3:clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:box?18:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
   const throwIt=(p,box,hex,life,grav,isRock,lift)=>{const out=new V3(p.x-_mc.x,0,p.z-_mc.z).normalize().multiplyScalar(1+Math.random()*2.2);
     bit(p,RM?new V3():out.add(rv(2,0)).setY(Math.random()*lift),hex,1,life,grav);const b=bits[bits.length-1];b.rock=isRock;b.box=box;b.q=q();b.a=0;
     b.flat=isRock?q():new THREE.Quaternion().setFromAxisAngle(_cl.set(0,1,0),Math.random()*6.28);b.w=RM?0:(3+Math.random()*7)*(Math.random()<.5?-1:1);
-    b.ax=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();b.floor=floor+(isRock?box.y*.4:.04)+Math.random()*.05};
+    b.ax=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();b.off=(isRock?box.y*.4:.04)+Math.random()*.05};
   const at=i=>(mn[i]+mx[i])/2+(Math.random()-.5)*Math.min(ex[i],4.5)*.85;
   for(let i=0;i<n;i++){const r=R[i*7%10<R[0][0]?0:1],j=()=>sz*(.65+Math.random()*.7);
     throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),(box?1.7:1.2)+Math.random()*.6,rock?16:13,rock,rock?4:box?6.5:5)}
@@ -4691,6 +4691,17 @@ function puff(p,hex){const lo=gfxPref==='fast'||touchUI;koColumn(p,hex);flash(p,
   for(let i=0;i<(lo?6:10);i++){const a=i/(lo?6:10)*6.283;bit(p.clone(),new V3(Math.cos(a)*6,.6,Math.sin(a)*6),i%2?hex:0xffffff,.12,.45,3)}
   for(let i=0;i<6;i++)bit(p.clone().add(rv(.8)),rv(1.4,1.8),0xf2f2ee,.22+Math.random()*.1,.9,-1.5);
   if(!RM)for(let i=0;i<(lo?4:7);i++)bit(p.clone().add(rv(.6,0)),new V3((Math.random()-.5)*.4,1.2+Math.random()*1.4,(Math.random()-.5)*.4),0xffe27a,.07,1.1+Math.random()*.5,-.6)}
+// Where a tumbling board or lump comes to rest (b.off: how far its middle sits above what it lies on): on what is under
+// it where it has got to (the land, a floor, a ramp: nothing higher than it was a frame ago), not at one height for the
+// whole break, and lying along the slope there. Still on its way up, it only rides over the ground.
+const _bn=new V3(),_bup=new V3(0,1,0);
+function bitRest(b,y0){
+  const x=b.p.x,z=b.p.z,g=groundAt(x,z,y0-b.off+.1);if(b.p.y>=g+b.off)return;
+  b.p.y=g+b.off;if(b.v.y>0)return;
+  b.v.set(0,0,0);b.w=0;b.a=0;b.rest=true;b.q=b.flat;if(b.rock)return;
+  const S=.3,dx=groundAt(x+S,z,g+.35)-groundAt(x-S,z,g+.35),dz=groundAt(x,z+S,g+.35)-groundAt(x,z-S,g+.35);
+  if((dx||dz)&&Math.abs(dx)<.75&&Math.abs(dz)<.75)b.q=new THREE.Quaternion().setFromUnitVectors(_bup,_bn.set(-dx/(2*S),1,-dz/(2*S)).normalize()).multiply(b.flat);   // (more than that is an edge, not a slope)
+}
 function updateFx(dt){
   if(confFor||MS&&MS.ph==='end')confetti(dt);
   for(let i=trs.length-1;i>=0;i--){trs[i].life-=dt;if(trs[i].life<=0)trs.splice(i,1)}
@@ -4706,7 +4717,7 @@ function updateFx(dt){
       if(f.d){_p.copy(f.p).sub(f.d);_o.lookAt(_p);_o.rotateZ(f.roll)}else{_o.quaternion.copy(camera.quaternion);_o.rotateZ(f.roll)}
       {const fs=f.size*(.55+.45*k);_o.scale.set(fs,fs,fs*f.len)}_o.updateMatrix();flIM.setMatrixAt(i,_o.matrix);flIM.setColorAt(i,_col.setHex(f.hex).multiplyScalar(.35+.65*k))}
     _o.scale.set(1,1,1);flIM.count=flashes.length;flIM.visible=flashes.length>0;flIM.instanceMatrix.needsUpdate=true;flIM.instanceColor.needsUpdate=true}
-  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt);if(b.box){if(b.p.y<b.floor){b.p.y=b.floor;b.v.set(0,0,0);b.w=0;b.q=b.flat;b.a=0}b.a+=b.w*dt}}
+  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}if(b.rest)continue;const y0=b.p.y;b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt);if(b.box){b.a+=b.w*dt;bitRest(b,y0)}}
   if(!bits.length&&!bitMesh.count&&!chunkIM.count)return;
   let nb=0,nr=0;
   for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);if(b.box){_o.quaternion.copy(b.q);_o.rotateOnWorldAxis(b.ax,b.a);_o.scale.copy(b.box).multiplyScalar(Math.min(1,k*3.5))}else _o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();const im=b.rock?chunkIM:bitMesh,j=b.rock?nr++:nb++;im.setMatrixAt(j,_o.matrix);im.setColorAt(j,_col.setHex(b.hex))}
@@ -7937,7 +7948,7 @@ function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=g
 // into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
 // A thigh raised for the slope turns about a point set a little back in the hips (THIGH_BACK), so the knee can drive up
 // without the thigh standing in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
-const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
+const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),_kd=new V3(),_kt=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
 // the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
 // u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
 const slopeY=(e,u,x,z)=>clamp(u.slH+u.slx*(x-u.slAX)+u.slz*(z-u.slAZ),u.slLo,u.slHi)-e.pos.y;
@@ -8016,6 +8027,14 @@ function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   m.updateMatrix();
   for(const L of u.legs){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0);L.ank+=(clamp(-Math.atan2(t.y-y,Math.hypot(t.x-x,t.z-z)),-1.3,1.3)-L.ank)*w}   // (the shoe level: a bent knee must not dip its toe)
   return true}
+// The knees give: the hips come down by d (the figure's own units) and each leg, already placed, is folded so its ankle stays
+// where it was, the shoe at the angle it was. The ankle is .355 under a knee that is .42 under the hip and KNEE_Z off it.
+function kneeDip(u,m,d){m.position.y-=d*BS;const y=k=>-(.42+.355*Math.cos(k)),z=k=>KNEE_Z+.355*Math.sin(k);
+  for(const L of u.legs){const s=L.scale.y,w=L.scale.z,k=L.k;_sv.set(0,y(k)*s,z(k)*w).applyQuaternion(L.quaternion);_sv.y+=d;
+    const want=_sv.length();let lo=k,hi=k+2;for(let i=0;i<14;i++){const c=(lo+hi)/2;if(Math.hypot(y(c)*s,z(c)*w)>want)lo=c;else hi=c}
+    const th=L.ank-k;_kt.set(0,-Math.sin(th)*s,Math.cos(th)*w).applyQuaternion(L.quaternion);_kd.set(0,y(lo)*s,z(lo)*w).applyQuaternion(L.quaternion).normalize();
+    L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;
+    _kt.applyQuaternion(_lq.copy(L.quaternion).invert());L.ank=Math.atan2(-_kt.y/s,_kt.z/w)+lo}}
 // x to the right, f forward, h down from the hip (the figure's own units), in the leg's own frame, which is turned by `turn` (to the right) from the body's
 function legTo(L,x,f,h,pit,turn){
   let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
@@ -8309,6 +8328,11 @@ function poseModel(e,dt){
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
   // on the ground the body also leans into a speed-up and back out of a stop (u.acc, smoothed), and into turns while running
   u.acc=(u.acc||0)+(clamp(dt>0?(sp-(u.sp0||0))/dt:0,-40,40)-(u.acc||0))*(1-Math.exp(-dt*10));u.sp0=sp;
+  // and the chest is thrown after it (u.ln, forward when more than nothing; added below): it dips into a start, and at a stop
+  // goes back past upright and settles. A spring, so it overshoots a little; running backwards, the other way round.
+  if(sp>.5)u.fdir=fwd/sp;
+  const lnt=RM||air||e.glide||e.st!=='ground'||e.dn?0:clamp((u.acc-clamp(u.acc,-3,3))*.019,-.26,.26)*(u.fdir||0)*(1-.6*(e.aimK||0)),lnh=Math.min(dt,.05)/2;
+  for(let i=0;i<2;i++){u.lnv=(u.lnv||0)+(260*(lnt-(u.ln||0))-17*(u.lnv||0))*lnh;u.ln=(u.ln||0)+u.lnv*lnh}
   const ptg=air?-1.38-.62*u.dv+1.1*jumpK:e.glide?(GS?GS.pit:-.3):-.09*rk*Math.sign(fwd+.01)*Math.min(1,Math.abs(fwd)/(sp+.01)+.2)-(RM?0:clamp(u.acc*.006,-.07,.09));
   u.pit+=(ptg-u.pit)*(air?1-Math.exp(-dt*5):k8);
   u.roll+=((RM?0:e.glide?clamp(yr*.2-lat*.035,-.42,.42):air?clamp(yr*.22-lat*.02,-.35,.35):e.onGround?clamp(yr*rk*.05,-.1,.1):0)-u.roll)*k8;
@@ -8518,6 +8542,7 @@ function poseModel(e,dt){
   // where you stand), the head looks the way, and the arms and gun swing about the shoulders (below). Drawing only.
   u.aim=(u.aim||0)+((WEAP[u.gk]&&e.st==='ground'&&!lo&&!dn&&!(e.useT>0)?clamp(u.ep,-AIM_MAX,AIM_MAX):0)-(u.aim||0))*(1-Math.exp(-dt*14));
   if(u.aim&&u.bones){u.bones[1].rotation.x+=.2*u.aim;u.bones[7].rotation.x+=.45*u.aim}
+  if(u.ln&&u.bones){u.bones[1].rotation.x-=u.ln;u.bones[7].rotation.x+=.7*u.ln}   // (the start and stop lean; the eyes stay ahead)
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
@@ -8527,6 +8552,7 @@ function poseModel(e,dt){
   if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
   u.go=clamp(Math.hypot(e.vel.x,e.vel.z)/2,0,1);
   if((slope||u.rm&&u.go>.05)&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
+  if(u.ln<-.02&&e.onGround&&stood>=0&&!(u.lxEw>0))kneeDip(u,m,Math.min(1.6,-u.ln*7)*.04);   // (and the knees give under a stop)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
