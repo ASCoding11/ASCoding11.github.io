@@ -2266,7 +2266,7 @@ $('sMute').onchange=e=>{save.set.mute=e.target.checked?1:0;AU.setVol('mute',!!sa
 $('sFx').onchange=e=>{save.set.fx=e.target.checked?1:0;persist()};
 $('sGhost').onchange=e=>{save.set.ghost=e.target.checked?1:0;persist()};
 $('sKeys').onclick=()=>KB.open();
-$('sReset').onclick=()=>{if(confirm(TX('Erase all your coins, medals, unlocks and settings in Flip Rider on this device?'))){save=freshSave();persist();AU.setVol('mus',save.set.mus);toast(TX('Progress erased.'));openSettings()}};
+$('sReset').onclick=()=>{if(confirm(TX('Erase all your coins, medals, unlocks and settings in Flip Rider on this device?'))){save=freshSave();persist();for(const k of['mus','sfx','mute'])AU.setVol(k,save.set[k]);toast(TX('Progress erased.'));openSettings()}};
 // track editor (local only; the share code is the track text, compressed a little and base64'd)
 const ED_DEFAULT='flat:10 kick:1.1:26:16 hump:1.4:8 bigkick:2.2:36:4:14 pend:1:3.2:0 gap:5:0:0.7 dropin:7';
 const ED_PAL=['flat:20','roll:3:0.5:6','whoop:6:0.8:4.2','hill:4:26','valley:3:26','hump:1.4:8','kick:1.1:26:16','dkick:1:24:8','bigkick:2.2:36:4:14','tabletop:1.6:7','stepup:2:3','stepdown:3',
@@ -2316,7 +2316,7 @@ window.FlipLooks={LOOK,FL,P,G,THEMES,VEH,fx,glow,view:()=>({K,OX,OY,DPR,W,H}),dr
   onto(c,v,fn){const o=[cx,W,H,DPR,PPM,K,OX,OY,bgCache,layerCache];cx=c;W=v.w;H=v.h;DPR=1;PPM=v.ppm;K=v.ppm;OX=v.x;OY=v.y;bgCache=v.bg||null;layerCache=v.layers||null;c.save();
     try{fn();v.bg=bgCache;v.layers=layerCache}finally{c.restore();[cx,W,H,DPR,PPM,K,OX,OY,bgCache,layerCache]=o}}};
 // test hooks (only for automated browsers)
-if(TEST)window.__fl={FL,G,get save(){return save},set save(v){save=v},persist,loadSave,newRun,restart,toMenu,endRun,startReplay,THEMES,VEH,RID,CH,openGarage,openLevels,openChal,openSettings,openEditor,
+if(TEST)window.__fl={FL,G,AU,get save(){return save},set save(v){save=v},persist,loadSave,newRun,restart,toMenu,endRun,startReplay,THEMES,VEH,RID,CH,openGarage,openLevels,openChal,openSettings,openEditor,
   inputAt(t,h,l){G.held=!!h;G.inC=FL.inCode(h,l);if(h&&G.phase==='ready')beginRun(t);if(G.phase==='run')G.inQ.push({t,c:G.inC})},simulate,render:(n)=>render(n,1/60),setTheme(id){G.themeOverride=id;bgCache=null},popsClear(){G.pops.length=0},
   setHeld(h){G.held=h},
   // manual stepping for frame strips: n physics steps with the button held or not, then one drawn frame
