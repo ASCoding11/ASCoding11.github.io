@@ -77,7 +77,9 @@ there were other rounds.
   over there). One step over the line and you're on the wrong towel, for nothing. Touching the ball last pays nothing now, but it still has its own
   label, captions and solo job. With odd numbers the team that is one short gets the smaller towel, so it has less to
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
-  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Until December 2026 the 50 went to the
+  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Whoever stands in front of the ball doesn't hide it: once more than about a quarter of it
+  is covered it shows faintly through them with a ring round it (`globe`, `cover` and `through` in `draw.js`; not on the
+  finished photo). Until December 2026 the 50 went to the
   last touch, and with 6 to 8 players playing well hardly paid (1.06 to 1.13 times playing badly), because sharp and dull bots get the last touch about
   as often. Nearest the line pays 1.50, 1.26, 1.32, 1.42, 1.29, 1.26 and 1.27 times with 2 to 8 players. 100 for it paid more, but then somebody who only
   ever stood at the line made as much as an average player with 8; at 50 they make 0.83 to 0.95 of one with 6 to 8, and less with fewer.
@@ -92,7 +94,9 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. With three or more players the better bots also go to the edge to meet ducklings still
+  ones when time is short. A yellow ring on the edge of the lawn shows where each next duckling walks on and fills up
+  over its last 3.6 seconds (`doors` in `draw.js`, looks only, worked out from the duckling's own place and `SQ.WALK`),
+  because on a computer they used to come in unseen from the side. With three or more players the better bots also go to the edge to meet ducklings still
   walking on: `pro` in `core.js` rolls for it afresh for each photo, never at 0.55 and below, about one photo in five at 0.62, always from 0.9 (the same scale as the
   stick in Selfie Stick, and as the best bots' tricks in Who Was It?). It used to be every photo from 0.7 and never below, so at a table of four, against three of 0.5, a
   bot of 0.69 won 24% and one of 0.71 won 32%; now it is 33% and 33%. In Who Was It? at three players that was 35% and 54%, now 44% and 43% (240 to 400 games each). Bots in
@@ -127,7 +131,9 @@ there were other rounds.
   (`k` 10): its `x` is the tilt, -1 to 1, with the right end up above 0, not a place. The cat is the second (`k` 11): `down` is 0 for a nap, 1 for
   walking right, 2 for left. A player's `y` is how high they are above the plank, so jumping and standing on heads work as on any stage; `height` and `raised`
   give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. A jump just before the flash
-  pays even from only barely on the high side; standing still and hopping all the time both lose.
+  pays even from only barely on the high side; standing still and hopping all the time both lose. On a wide screen (900 or more
+  across and wider than tall) `size()` in `game.js` gives `#hud` the class `side`: the photographer's bubble goes to the left and
+  the hint to the bottom edge, so everybody is about a third bigger. Only See-Saw does this; every other round takes the class off again.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
@@ -167,7 +173,9 @@ there were other rounds.
   still has hats holds them on with both hands (`SQ.spared`; `p.clutch` and `p.cling` in `game.js`), so you can see who isn't worth
   jumping on yet. Looks only: each screen starts it from the hat it saw go, and nothing is sent. Somebody left with none doesn't do
   it, there is nothing to take, and with them in it half the room did it at once. Every hat slows you 5.5% and the
-  pile sways. At the flash each hat is 40 and the most of all gets 60 more. A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
+  pile sways. At the flash each hat is 30 and the most of all gets 40 more
+  (`HATS.per`, `HATS.top`). It was 40 and 60, and with eight that paid about twice what the other rounds do, so one tall pile could settle a whole
+  show: the gap from first to last was 566 points and is 414 now, and who wins is the same (400 games of bots a size). A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
   6 to 21 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 11 to 18% of people end a photo with none, and the

@@ -2,6 +2,7 @@
 // up to a metre: the hold that plants a foot waited for the running blend to fade, and the braking legs only came in as it did. The braking step starts with
 // the braking now, and a foot is planted as soon as the body has stopped. Then one step the other way straight out of a stop: the brake must let go of the legs.
 // The planted step must not be a snap either: no foot more than 28 cm in one frame against the body.
+// Last, turning straight back at a run: the body spun round on both feet and dragged them up to 1.8 m. One foot is planted and the other steps round now.
 // node tests/feet.js   PORT=8003 compares another copy
 const { chromium } = require('playwright');
 (async () => {
@@ -37,6 +38,31 @@ const { chromium } = require('playwright');
   }
   const r = await one(50, 6);
   ok(!r.held, `running again 6 frames into the stop: the brake still holds the legs in ${r.held} later frames, none allowed`);
+  /* turning straight back at a run: the feet from the frame the body turns (14) until he is well into the run the other way (30) */
+  const turn = steps => p.evaluate(steps => {
+    const G = GB.G, P = G.player, dt = 1 / 60, V = THREE.Vector3, tick = () => { GB.In.update(dt); GB.Main.tick(dt); }, X = window._tx = window._tx || P.pos.x, Z = window._tz = window._tz || P.pos.z, a = P.actor || P.body;
+    const w = () => ['foot_l', 'foot_r'].map(n => a.bones[n].getWorldPosition(new V()));
+    P.auto = {}; P.can.fly = P.can.leap = true; P.place(X, GB.W.floor(X, 50, Z).y, Z, 0); P.vel.set(0, 0, 0); for (let i = 0; i < 90; i++) tick();
+    const rest = w().map(q => q.y); P.can.fly = P.can.leap = false; P.auto = { y: 1 }; for (let i = 0; i < steps; i++) tick();
+    const dir = Math.sign(P.vel.z); let was = w(), slid = 0, air = 0, back = 0, jump = 0;
+    for (let i = 1; i <= 40; i++) {
+      P.auto = { y: -1 }; tick(); const now = w(); if (!back && P.vel.z * dir < -3) back = i;
+      if (i >= 14 && i <= 30) {
+        now.forEach((q, k) => { jump = Math.max(jump, q.distanceTo(was[k]) * 100); if (q.y < rest[k] + .03 && was[k].y < rest[k] + .03) slid += Math.hypot(q.x - was[k].x, q.z - was[k].z) * 100; });
+        if (now.every((q, k) => q.y > rest[k] + .04)) air++;
+      }
+      was = now;
+    }
+    P.auto = {}; P.can.fly = P.can.leap = true; for (let i = 0; i < 60; i++) tick();
+    return { slid, air, back, jump };
+  }, steps);
+  for (const steps of [36, 40, 44, 48, 52, 56, 60, 64]) {
+    const t = await turn(steps);
+    ok(t.back > 0 && t.back <= 24, `turning back after ${steps} frames: running the other way at 3 m/s after ${t.back} frames, at most 24`);
+    ok(t.slid < 30, `turning back after ${steps} frames: the feet drag ${t.slid.toFixed(0)} cm while he turns, under 30`);
+    ok(t.air <= 10, `turning back after ${steps} frames: both feet off the floor for ${t.air} of 17 frames, at most 10 (a straight run has 9)`);
+    ok(t.jump < 45, `turning back after ${steps} frames: no foot moves more than ${t.jump.toFixed(0)} cm in one frame, under 45`);
+  }
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); console.log(bad ? bad + ' wrong' : 'all ok'); process.exit(bad ? 1 : 0);
 })();

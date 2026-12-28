@@ -495,6 +495,15 @@ Floor loot is the same model, turning about its own middle (`GUN_MID`) and nearl
 glow in the rarity colour with a clearer ring; past 75 m a weapon is only its glow. The rarity band on a held weapon
 is a cut-edged sleeve to match the bodies (`RTAG`, drawn by `rarIM` as before).
 
+**A gun doesn't go into what you stand against (drawing only, December 2026):** each frame `poseModel` casts one ray from
+the held gun along the aim (only for a figure on the ground, holding a gun, within 70 m). If something is nearer than the
+barrel is long, the gun is first drawn back and then tipped up (`u.tb`, `u.tk`, eased), and on a two-handed gun the left
+hand lets go and hangs at the side. While it is tipped up (`gunUp`), a shot's flash comes out of the raised muzzle and points along the
+barrel (`barrelDir`). A shot that lands within 1.5 m of where it starts draws no tracer, only its spark at
+the hit; a longer one (aimed past the thing) has its tracer from the muzzle. Other players' shots are
+drawn the same way. The crowbar and items are drawn as before, and shots and what is sent are unchanged.
+Other players are drawn this way from their position and aim, which are already sent.
+
 **Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
 real model: the ten weapons, the crowbar, a first-aid box for Bandage and Medkit, a bottle for the two shields, and
 the three build pieces), with the rounds loaded or the count in the top right corner, the name underneath (a
@@ -510,6 +519,10 @@ build mode and the pieces go away again.
 **The pickaxe swing goes round the chest (December 2026):** `SWING`'s hand targets (`h`, `SWING_CHAIN`) stay wide of
 the chest and well ahead of it: over the shoulder in the wind-up, out in front of the right hip in the follow-through.
 The left hand only comes to the bar (`lw`) as the bar comes forward, or its arm has to reach through the chest.
+A swing at a wall, a tree or a rock stops at its face (`room`, from a short ray ahead of the chest): the hand stays
+short of it, the bar is tipped up and its head held out to the right, past your own body, and close in the swing goes one-handed out to the right,
+the left arm low by the side with its elbow bent (`CB_FREE`, eased in and out by `u.cbk`).
+Drawing only: what a swing hits, its damage and its timing are unchanged.
 
 **Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
 `animModel`), and `animModel` around it eases the legs (`EASE_LEG`, 0.13 s) and the arms (`EASE_ARM`, 0.16 s) from where
@@ -599,11 +612,12 @@ head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward 
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
 running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
 sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
-and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
+and no fall: a knocked-out body is at once lying where the fall would have left it, flat on the ground with nothing in its hand
+(December 2026; before, it rolled onto its side 15 cm into the ground, still holding what it had). Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more. On a slope (hills and ramps) the lying body is tipped to the ground under it (December 2026, `slopeQ` and
 `tiltAbout`, worked out from `groundAt` on each screen; nothing is sent): each way it takes the gentler of the two sides, so
-that a ledge or a crate beside the body does not tip it. Reduced motion's still pose is tipped the same way.
+that a ledge or a crate beside the body does not tip it.
 
 **Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
 Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`). Each piece placed takes both hands

@@ -16,6 +16,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #3f6f
 #say{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:6px 16px 7px;max-width:min(88%,430px);text-align:center;font-size:20px;line-height:1.15;position:relative}
 #say b{font:400 13px/1 var(--d);display:block;color:var(--ink2);margin-bottom:2px}#say b:empty{display:none}
 #say.pop{animation:pop .3s cubic-bezier(.2,1.7,.4,1)}
+#hud.side #say{position:absolute;left:12px;top:78px;max-width:230px}
 @keyframes pop{from{transform:scale(.7)}}
 #count{position:absolute;left:0;right:0;text-align:center;font:400 96px/1 var(--d);color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform-origin:50% 60%}
 #count.hit{animation:hit .5s cubic-bezier(.2,1.5,.4,1)}

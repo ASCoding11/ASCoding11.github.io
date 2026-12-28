@@ -7,6 +7,18 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: shots and swings look right up close": "Battle Royale: disparos y golpes se ven bien de cerca",
+    "Firing with your gun tipped up at a wall now flashes out of the muzzle.": "Al disparar con el arma levantada junto a una pared, el destello ahora sale de la boca del cañón.",
+    "A crowbar swing now stops at the face of a wall instead of sinking into it.": "Un golpe de palanca ahora se detiene en la superficie de la pared en vez de hundirse en ella.",
+    "Handwriting has practised on more real writing": "Handwriting ha practicado con más escritura real",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.": "El lector de fotos también ha practicado con 575 páginas manuscritas más y unas 3000 palabras sueltas.",
+    "It reads new photos slightly better, and fewer wrong letters get saved as your handwriting.": "Lee un poco mejor las fotos nuevas y guarda menos letras equivocadas como tu escritura.",
+    "Battle Royale: guns stay out of walls": "Battle Royale: las armas ya no atraviesan las paredes",
+    "Battle Royale": "Battle Royale",
+    "Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.": "Pégate a una pared y el arma se recoge y apunta hacia arriba, en vez de atravesarla.",
+    "With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.": "Con el movimiento reducido, un cuerpo eliminado ahora queda tendido sobre el suelo y suelta lo que llevaba.",
     "Battle Royale: better pickaxe swing, better falls on hills": "Battle Royale: mejor golpe de pico y mejores caídas en las cuestas",
     "Battle Royale": "Battle Royale",
     "Both arms now go round the body in a pickaxe swing instead of passing through the chest.": "Al golpear con el pico, los dos brazos ahora rodean el cuerpo en vez de atravesar el pecho.",

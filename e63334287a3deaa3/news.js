@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.13', title: 'Battle Royale: shots and swings look right up close', kind: 'fix',
+     items: [
+      'Firing with your gun tipped up at a wall now flashes out of the muzzle.',
+      'A crowbar swing now stops at the face of a wall instead of sinking into it.']},
+    {date: '2026-12-28', version: '2.250.12', title: 'Handwriting has practised on more real writing', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.',
+      'It reads new photos slightly better, and fewer wrong letters get saved as your handwriting.']},
+    {date: '2026-12-28', version: '2.250.11', title: 'Battle Royale: guns stay out of walls', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.',
+      'With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.']},
     {date: '2026-12-28', version: '2.250.10', title: 'Battle Royale: better pickaxe swing, better falls on hills', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Both arms now go round the body in a pickaxe swing instead of passing through the chest.',
