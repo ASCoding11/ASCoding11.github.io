@@ -192,6 +192,10 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
   be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
   the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
+- **How a boss winds up** (December 2026; `AP.windUp(name, secs)` in `js/chars.js`): his arms come up slowly over the warning and wait at
+  the top, then the blow goes at its own full speed and lands as the warning ends (`m.snap` is where it lets go). Slowing the whole
+  move to fit the warning flung the arms up in a few frames and then made every blow drift in. When he is put somewhere in one step
+  (Halogen in the dark), copy `m.pos` to `m.pp` too, or he slides there. `tests/boss.js` holds his hands under 20 cm a frame.
 - **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
   chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
   moment the ring **arrives** (`m.eta`, `X.due`), not for the machine letting it go: dodging on the cue used to be too early and got you hit.
