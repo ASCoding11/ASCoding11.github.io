@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: guns stay out of walls": "Battle Royale: las armas ya no atraviesan las paredes",
+    "Battle Royale": "Battle Royale",
+    "Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.": "Pégate a una pared y el arma se recoge y apunta hacia arriba, en vez de atravesarla.",
+    "With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.": "Con el movimiento reducido, un cuerpo eliminado ahora queda tendido sobre el suelo y suelta lo que llevaba.",
     "Battle Royale: better pickaxe swing, better falls on hills": "Battle Royale: mejor golpe de pico y mejores caídas en las cuestas",
     "Battle Royale": "Battle Royale",
     "Both arms now go round the body in a pickaxe swing instead of passing through the chest.": "Al golpear con el pico, los dos brazos ahora rodean el cuerpo en vez de atravesar el pecho.",

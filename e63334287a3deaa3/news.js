@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.11', title: 'Battle Royale: guns stay out of walls', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.',
+      'With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.']},
     {date: '2026-12-28', version: '2.250.10', title: 'Battle Royale: better pickaxe swing, better falls on hills', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Both arms now go round the body in a pickaxe swing instead of passing through the chest.',
