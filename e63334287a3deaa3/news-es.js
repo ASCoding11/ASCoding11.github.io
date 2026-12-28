@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: aiming and breaking things look better": "Battle Royale: apuntar y romper cosas se ve mejor",
+    "Battle Royale": "Battle Royale",
+    "Aim up or down and the whole upper body tips with it, so the gun points where you look.": "Apunta arriba o abajo y todo el torso se inclina, así el arma señala donde miras.",
+    "Rocks, trees, crates, walls and builds shake when your pickaxe hits them.": "Rocas, árboles, cajas, paredes y construcciones tiemblan cuando les das con el pico.",
+    "A broken build comes apart into boards that fall and land on the ground.": "Una construcción rota se deshace en tablas que caen al suelo.",
     "Battle Royale: moves you can see": "Battle Royale: movimientos que se ven",
     "Battle Royale": "Battle Royale",
     "Building now shows from behind: elbows out, and a hand flies up for each piece": "Construir ahora se ve desde atrás: codos abiertos y una mano sube con cada pieza",
