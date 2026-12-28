@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: fighters that look alive": "Battle Royale: luchadores con más vida",
+    "Livelier fighters": "Luchadores más vivos",
+    "Battle Royale": "Battle Royale",
+    "Jump and your fighter throws an arm out for balance": "Al saltar, tu luchador abre un brazo para mantener el equilibrio",
+    "A hit now rocks the whole upper body, so you can see it land": "Un impacto ahora sacude todo el torso, así que se ve cuándo acierta",
+    "Stand still and fighters breathe, shift their weight and look around": "Quietos, los luchadores respiran, cambian el peso de pierna y miran alrededor",
+    "A picked-up fighter now gets back on their feet much sooner on screen": "Un luchador reanimado ahora se pone en pie mucho antes en pantalla",
+    "Battle Royale: a Mac shortcut no longer leaves a key held down": "Battle Royale: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and you no longer walk off by yourself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y ya no sales caminando solo",
+    "Controls": "Controles",
+    "Boostball: a Mac shortcut no longer leaves a key held down": "Boostball: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y tu coche ya no sale andando solo",
+    "Controls": "Controles",
     "Stackfall: a Mac shortcut no longer leaves a key held down": "Stackfall: un atajo en un Mac ya no deja una tecla pulsada",
     "Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y la pieza que cae ya no se desliza sola",
     "Controls": "Controles",
