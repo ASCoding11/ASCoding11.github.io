@@ -123,6 +123,48 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'a hit shows a big mark and a red edge on the side it came from': async t => {
+      await field(t);
+      for (const [name, side, turn, at] of [['left', -1, -Math.PI / 2, '16% 50%'], ['right', 1, Math.PI / 2, '84% 50%']]) {
+        await t.eval(side => { const D = __dz, p = D.player; p.yaw = 0; p.pitch = 0; p.hp = 100; const from = p.pos.clone(); from.x += side * 12;
+          const b = [...D.bots.values()].find(b => b.alive); b.pos.copy(from); b.present = true; const q = p.pos.clone(); q.y += 1.1; D.damageEntity(p, 24, false, b.id, q, 'ar'); }, side);
+        await t.run(120);
+        const [a, wide, bg] = await t.eval(() => { const m = [...document.querySelectorAll('#from svg')].reduce((a, b) => +b.style.opacity > +(a.style.opacity || 0) ? b : a);
+          return [parseFloat(m.style.transform.slice(7)), m.clientWidth * m.querySelector('path').getBBox().width / 100, document.getElementById('hurt').style.background]; });
+        t.check(Math.abs(a - turn) < .2, `hit from the ${name}: the mark is turned ${a.toFixed(2)} (wanted ${turn.toFixed(2)})`);
+        t.check(wide > 90, `the mark is only ${wide.toFixed(0)} px wide (over 90 wanted)`);
+        t.check(bg.includes('at ' + at), `hit from the ${name}: the red edge is "${bg.slice(0, 50)}", not heavier at ${at}`);
+        await t.run(3000);
+      }
+    },
+    'broken pieces come apart as what they were made of': async t => {
+      await field(t);
+      const got = await t.eval(() => { const D = __dz, out = {};
+        for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === k); if (!P) continue; D.bits.length = 0; D.mpBreak(P, true);
+          const made = D.bits.filter(b => b.box || b.rock); out[k] = { n: made.length, rock: made.filter(b => b.rock).length, long: made.filter(b => b.box && Math.max(...b.box) > 4 * Math.min(...b.box)).length }; }
+        return out; });
+      for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const g = got[k]; t.check(g && g.n > 3, 'nothing to see from a broken ' + k + ' piece'); if (!g) continue;
+        if (k === 'stone') t.check(g.rock === g.n, 'stone broke into ' + g.rock + ' lumps out of ' + g.n);
+        else t.check(!g.rock && g.long >= g.n / 2, k + ': ' + g.long + ' of ' + g.n + ' pieces are long or flat, and ' + g.rock + ' are lumps of rock'); }
+    },
+    'a low wall at your back does not hide your body': async t => {
+      await land(t);
+      // on the motel roof, your back to the parapet
+      await t.eval(() => { __dz.teleport(24.9, 145.8, 12); const p = __dz.player; p.yaw = 4.712; p.pitch = .25; }); await t.run(1200);
+      const [high, seen] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera.position; return [c.y - p.pos.y, D.lineClear(c, p.pos.clone().setY(p.pos.y + .85))]; });
+      t.check(high > 1 && seen, `behind a low wall the camera is ${high.toFixed(2)} m above your feet (over 1 wanted) and ${seen ? 'sees' : 'does not see'} your hips`);
+    },
+    'looking steeply up, your body drops under the crosshair and the view still points where the shot goes': async t => {
+      await field(t);
+      for (const pitch of [1, 1.45]) {
+        await t.eval(pitch => { const p = __dz.player; p.yaw = 0; p.pitch = pitch; }, pitch); await t.run(900);
+        const [off, top] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera, V = p.pos.constructor; c.updateMatrixWorld(true);
+          const f = new V(-Math.sin(p.yaw) * Math.cos(p.pitch), Math.sin(p.pitch), -Math.cos(p.yaw) * Math.cos(p.pitch)), q = new V(p.pos.x, p.pos.y + 1.25, p.pos.z);
+          const seen = q.clone().applyMatrix4(c.matrixWorldInverse).z < 0; return [c.getWorldDirection(new V()).angleTo(f), seen ? q.project(c).y : -9]; });
+        t.check(off < .02, `looking up ${pitch}: the view points ${(off * 57.3).toFixed(1)} degrees off the shot line`);
+        t.check(top < -.45, `looking up ${pitch}: your chest is at ${top.toFixed(2)} of the way up the view (under -0.45 wanted)`);
+      }
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -880,6 +922,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'the red edge does not lean to the side of the hit', find: 'if(f===glowAt&&f.t>FROM_T-.9)', put: 'if(f===null)', test: 'a hit shows a big mark and a red edge on the side it came from' },
+    { name: 'everything breaks into stone', find: 'R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,', put: 'R=DEBRIS.stone,', test: 'broken pieces come apart as what they were made of' },
+    { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
+    { name: 'the view does not lift when you look up', find: 'const base=1.4*sm01((vp-.1)/.7)', put: 'const base=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
