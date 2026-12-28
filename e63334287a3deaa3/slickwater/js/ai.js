@@ -166,7 +166,7 @@
     if (melee && g.type === 'elite' && Math.random() < 0.3 && !g.stagger && RP.G.player.counterT <= 0) { g.dodgeT = 0.4; g.actor.move('dodge'); return; }
     g.hp -= amt; g.sup = Math.min(160, (g.sup || 0) + 100); g.hurtT = RP.G.time;
     if (mine && !g.out) { alertGuard(g, from.pos, true); share(g); }
-    if (dir) g.actor.flinch(-dir.x, -dir.z, Math.min(1.2, amt / 30));
+    if (dir) g.actor.flinch(-dir.x, -dir.z, Math.min(1.2, amt / 30), info.part || region, info.point);
     if (g.hp <= 0) { kill(g, info); return; }
     // what it does to him depends on where it lands and from which side
     var fwd = dir ? dir.x * Math.sin(g.yaw) + dir.z * Math.cos(g.yaw) : 0, near = info && info.weapon && info.weapon.pellets && from && from.pos.distanceTo(g.pos) < 5;
@@ -525,7 +525,7 @@
       if (g.reloadT <= 0) { g.reloadT = g.reloadT0 = (d.rtype === 'shell' ? 2.6 : d.reload) * 1.3; say(g, 'reload', g.ty.walk, 'coverme'); RP.Audio.mech('magOut', g.pos); }
       g.reloadT -= dt; g.actor.reloadU = g.reloadT > 0 ? 1 - g.reloadT / g.reloadT0 : -1; if (g.reloadT <= 0) { g.mag = d.mag; RP.Audio.mech('magIn', g.pos); }
     }
-    if (dP < 1.6 && g.meleeCd <= 0 && !(g.windup > 0)) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; }   // too close to shoot
+    if (dP < 1.6 && g.meleeCd <= 0 && !(g.windup > 0)) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; g.low = false; }   // too close to shoot
     if (strike(g, p, dt)) return;
     if (g.sup >= 40 && !g.ty.walk) { if (g.duckT <= 0 && g.atCover && Math.random() < 0.3) say(g, 'pinned'); g.duckT = Math.max(g.duckT, 1.6 + Math.random()); }
     // held down behind the same thing for five seconds: he makes a run for it (or whoever keeps firing at a wall wins nothing and loses nothing, for ever). The last of them comes round your side
@@ -589,7 +589,7 @@
   // a blow on its way: he is committed, and you have this long to see it coming
   function strike(g, p, dt) {
     if (!(g.windup > 0)) return false; g.windup -= dt; faceTo(g, p.pos, dt, 7); g.speed = M.approach(g.speed, 0, 8, dt);
-    if (g.windup <= 0 && g.pos.distanceTo(p.pos) < (g.def.melee && g.def.reach || 1.2) + 0.7) RP.Combat.melee(g, (g.def.melee && g.def.reach || 1.2) + 0.5, 90, g.blow * RP.diff().aggr, { knock: g.def.knock || 1.2 });
+    if (g.windup <= 0 && g.pos.distanceTo(p.pos) < (g.def.melee && g.def.reach || 1.2) + 0.7) RP.Combat.melee(g, (g.def.melee && g.def.reach || 1.2) + 0.5, 90, g.blow * RP.diff().aggr, { knock: g.def.knock || 1.2, part: g.low ? 'torso' : 'head' });
     return true;
   }
   // with fists or a bat: two come at you, the rest stand round and wait for their turn
@@ -604,7 +604,7 @@
     if (dP > stop + 0.15 || !g.sees) { var mv = goTo(g, kp.x, kp.z, dt); moveBody(g, mv.dx, mv.dz, (dP > 6 ? 5 : g.hot ? 2.8 : 1.4) * (g.limpT > 0 ? 0.55 : 1), dt, dP > 6); g.running = dP > 6; if (dP <= 6) faceTo(g, p.pos, dt, 9); }
     else {
       faceTo(g, p.pos, dt, 9);
-      if (g.hot && g.meleeCd <= 0 && !p.down) { var mvn = g.def.unarmed || !g.def.move ? ['jab', 'cross', 'hook', 'kick'][Math.floor(Math.random() * 4)] : g.def.move, def = RP.Chars.MOVES[mvn], hit = def && def.hit ? def.hit[0] : 0.25; g.windup = g.def.unarmed ? 0.42 : 0.6; g.blow = g.def.unarmed ? 10 : g.def.dmg * 0.45; g.meleeCd = 1.3 + Math.random() * 0.9; g.actor.move(mvn, { speed: hit / g.windup }); }
+      if (g.hot && g.meleeCd <= 0 && !p.down) { var mvn = g.def.unarmed || !g.def.move ? ['jab', 'cross', 'hook', 'kick'][Math.floor(Math.random() * 4)] : g.def.move, def = RP.Chars.MOVES[mvn], hit = def && def.hit ? def.hit[0] : 0.25; g.windup = g.def.unarmed ? 0.42 : 0.6; g.blow = g.def.unarmed ? 10 : g.def.dmg * 0.45; g.meleeCd = 1.3 + Math.random() * 0.9; g.low = mvn === 'hook' || mvn === 'kick'; g.actor.move(mvn, { speed: hit / g.windup }); }
       else { var s = (g.uid % 2 ? 1 : -1), sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, bk = dP < stop - 0.5 ? 0.9 : 0; moveBody(g, -sz * s - sx * bk, sx * s - sz * bk, g.hot ? 0.5 : 1, dt, false); }
     }
   }

@@ -127,7 +127,7 @@
   function hurt(c, n, o) {
     if (c.state === 'down') { if (c.actor.rag && o.dir) RP.Rag.push(c.actor, o.dir.clone().multiplyScalar(o.force || 1), o.point); return; } c.hp -= n * (o.region === 'torso' && o.bullet ? 0.7 : 1); var by = o.from, d = o.dir;
     if (by === P()) { RP.emit('crime', { kind: o.bullet || o.explosion ? 'shot' : 'assault', pos: c.pos, by: by, victim: c, loud: 20 }); c.sees = true; c.seeT = G.time; X.wild = G.time; if (o.bullet) X.shot = G.time; }
-    if (d) c.actor.flinch(-d.x, -d.z, Math.min(1.2, n / 30)); if (c.hp <= 0 || o.explosion || (o.force || 0) > 3 || c.lad && n > 8) fall(c, d ? d.x * (o.force || 2) : 0, d ? d.z * (o.force || 2) : 0, c.hp <= 0 ? 40 : 2.5); else if (n > 18) { c.hold = 0.5; c.actor.playFull(o.melee ? 'stagger' : 'hit', { fade: 0.05 }); }
+    if (d) c.actor.flinch(-d.x, -d.z, Math.min(1.2, n / 30), o.part || o.region, o.point); if (c.hp <= 0 || o.explosion || (o.force || 0) > 3 || c.lad && n > 8) fall(c, d ? d.x * (o.force || 2) : 0, d ? d.z * (o.force || 2) : 0, c.hp <= 0 ? 40 : 2.5); else if (n > 18) { c.hold = 0.5; c.actor.playFull(o.melee ? 'stagger' : 'hit', { fade: 0.05 }); }
   }
   function fall(c, vx, vz, lie) { if (c.state === 'down') return; if (c.fol) RP.Escape.let(c); if (!c.hp || c.hp < 0) { pts += 0.7; if (X.level) raise(levelOf(pts)); } c.state = 'down'; c.down = true; c.t = 0; c.lie = lie; c.speed = 0; c.actor._vel = new T.Vector3(); draw(c, false); var s = Math.hypot(vx, vz), k = Math.min(1, 7 / Math.max(0.1, s)); RP.Rag.start(c.actor, new T.Vector3(vx * k, 1.3, vz * k), c.actor.chest(new T.Vector3())); RP.Audio.thud(c.pos, 1); }
   function armed() { return X.level >= 3 && (K.weapon || G.time - (X.shot || -99) < 40 || X.level >= 4) || G.time - (X.shot || -99) < 8; }

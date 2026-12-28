@@ -1012,7 +1012,7 @@
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
-      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
+      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, part: m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? 'torso' : 'head', blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
       if (!e && !m.def.push && RP.Use.best && RP.Use.best.id === 'kerb' && RP.Parked) { var kc = RP.Parked.nearest(p.pos.x, p.pos.z, 3.4); if (kc && Math.abs(M.wrap(Math.atan2(kc.x - p.pos.x, kc.z - p.pos.z) - p.yaw)) < 1.3) { m.hit = true; RP.Parked.smash(p); RP.Cam.shake(0.12); } }   // (at the door of a locked car: the window goes. The only quick way in on a pad or a phone)
       if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
@@ -1054,7 +1054,7 @@
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
     RP.haptic(info && info.explosion ? 'boom' : 'hurt', 0.5 + amt / 40);
-    if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25));
+    if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25), info.part || info.region, info.point);
     if (RP.Cam) RP.Cam.shake(Math.min(0.5, amt / 60));
     if (p.hp <= 0) { p.hp = 0; die(p, info); return; }
     // big hits knock you over

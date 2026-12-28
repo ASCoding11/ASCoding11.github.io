@@ -274,7 +274,7 @@
     info = info || {}; if (m.state === 'down') { if (m.actor && m.actor.rag && info.dir) RP.Rag.push(m.actor, info.dir.clone().multiplyScalar(info.force || 1), info.point); return; } var by = info.from || null, d = info.dir, k = d ? Math.hypot(d.x, d.z) || 1 : 1; m.hits += info.melee ? 1 : 3;
     if (by === G.player) RP.emit('crime', { kind: info.bullet || info.explosion ? 'shot' : 'assault', pos: m.pos, by: by, victim: m, loud: info.bullet ? 60 : 9 });
     if (info.bullet || info.explosion || info.vehicle || (info.force || 0) >= 2.5 || m.hits >= 3) { var f = Math.min(6, 1.6 + (info.force || 1)); knock(m, d ? d.x / k * f : 0, d ? d.z / k * f : 0, info.bullet ? 5 : 2); }
-    else { if (m.actor && d) m.actor.flinch(-d.x, -d.z, 1); m.from = { x: by ? by.pos.x : m.pos.x, y: 0, z: by ? by.pos.z : m.pos.z }; m.fear = 3; if (m.bold > 0.9 && m.hits < 2) mad(m, 6, by); else { m.react = 0.12; m.why = 'fight'; } }
+    else { if (m.actor && d) m.actor.flinch(-d.x, -d.z, 1, info.part || info.region, info.point); m.from = { x: by ? by.pos.x : m.pos.x, y: 0, z: by ? by.pos.z : m.pos.z }; m.fear = 3; if (m.bold > 0.9 && m.hits < 2) mad(m, 6, by); else { m.react = 0.12; m.why = 'fight'; } }
   }
   // off their feet: the ragdoll, then up again
   function knock(m, vx, vz, lie) {

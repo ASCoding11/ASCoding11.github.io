@@ -26,7 +26,7 @@
  *   a.setAim(pitch, yaw)             aim offset over the spine, neck and head (rad; yaw +left)
  *   a.hold(weaponObject|null)        a weapon in the right hand (barrel +Z, up +Y, origin at the grip; userData.gripL
  *                                    is where the left hand holds a long gun)
- *   a.flinch(dirX, dirZ, k)          a quick hit reaction (world direction the hit came FROM)
+ *   a.flinch(dirX, dirZ, k, part, point)   a quick hit reaction: world direction the hit came FROM, 'head' 'torso' 'arm' 'leg', where it landed
  *   a.die({...})                     falls: the clip that suits the way he was hit and moving, bent to the room there is
  *   a.update(dt)                     advance (once per rendered frame, after drive)
  *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
@@ -687,7 +687,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._flinch = null; this._hit = null; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.visibleFlag = true; this.rag = null;
     this._faceway();
     this._snap = true; this.update(0); this._snap = false;
@@ -784,11 +784,33 @@
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
-  AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
-    var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+  // ---- a hit: the part it lands on is knocked along the shot and springs back. Every channel is a damped spring that a hit gives
+  // a speed, so a second hit adds to the first instead of starting over with a jump.
+  //   0 chest pitch, 1 chest roll, 2 chest twist, 3 head pitch, 4 head roll, 5 head turn (radians), 6 7 hips x z, 8 the knees give (metres), 9 10 upper arm l r
+  var _qh = new T.Quaternion(), HIT_W = [20, 20, 20, 16, 16, 16, 17, 17, 17, 18, 18], HIT_MAX = [0.4, 0.36, 0.5, 0.7, 0.55, 0.5, 0.09, 0.09, 0.1, 0.8, 0.8];
+  AP.flinch = function (fx, fz, k, part, point) {
+    if (this.dead || this.rag) return; var l = Math.hypot(fx, fz); if (!(l > 1e-5)) return;
+    var H = this._hit || (this._hit = { on: false, x: new Float32Array(11), v: new Float32Array(11) });
+    if (!H.on) { H.x.fill(0); H.v.fill(0); H.on = true; }
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), x = (fx * c - fz * s) / l, z = (fx * s + fz * c) / l, side = 0;   // (from the left +x, from the front +z)
+    if (point) { side = (point.x - this.root.position.x) * c - (point.z - this.root.position.z) * s; if (Math.abs(side) < 0.03) side = 0; }
+    side = Math.sign(side) || (Math.abs(x) > 0.3 ? Math.sign(x) : Math.random() < 0.5 ? 1 : -1);
+    k = 0.35 + 0.65 * Math.min(1.2, k);
+    function hit(ch, much) { var top = HIT_MAX[ch] * HIT_W[ch] * 1.83; H.v[ch] = M.clamp(H.v[ch] + much * k * HIT_W[ch] * 1.83, -top, top); }   // (1.83: the speed that takes this spring just that far)
+    if (part === 'head') { hit(3, -z * 0.5); hit(4, x * 0.4); hit(5, side * z * 0.3); hit(0, -z * 0.12); hit(1, x * 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else if (part === 'leg') { hit(8, 0.07); hit(1, -side * 0.16); hit(0, 0.15); hit(3, 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else if (part === 'arm') { hit(2, side * z * 0.35); hit(1, x * 0.15); hit(0, z * 0.06); hit(side > 0 ? 9 : 10, z * 0.5); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else { hit(0, z * 0.24); hit(1, x * 0.2); hit(2, side * z * 0.2); hit(3, z * 0.14); hit(4, -x * 0.12); hit(6, -x * 0.06); hit(7, -z * 0.06); hit(8, 0.02); }   // (folds over it, the hips go with it)
+  };
+  // where the springs are now. `free` is how much of the body is still its own
+  AP._hitStep = function (dt) {
+    var H = this._hit, n = Math.min(24, Math.ceil(dt * 120)), h = Math.min(dt, 0.2) / (n || 1), most = 0;
+    for (var i = 0; i < 11; i++) {
+      var w = HIT_W[i], x = H.x[i], v = H.v[i];
+      for (var j = 0; j < n; j++) { v += (-w * w * x - w * v) * h; x += v * h; }   // (half damped: a little past the middle on the way back, then still)
+      H.x[i] = x; H.v[i] = v; most = Math.max(most, Math.abs(x) / HIT_MAX[i], Math.abs(v) / (HIT_MAX[i] * w));
+    }
+    if (most < 0.01 || dt > 0.5) H.on = false;
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -867,7 +889,7 @@
       clip = best || 'deathBack'; at = FALLS[clip] ? FALLS[clip].at[o.cover ? 0 : 1] * (o.cover || run ? 1 : 0) : 0;
     }
     this.setUpper(null, 0.12);
-    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0; this._bolt = -1; this._lk = null;
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; if (this._hit) this._hit.on = false; this._bolt = -1; this._lk = null;
     this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
     var dur = 2.4, sp = 0.92 + Math.random() * 0.16;
     if (!o.clip) dur = this.playFull(clip, { fade: at ? 0.16 : 0.1, hold: true, speed: sp, start: at }) - at / sp;
@@ -1319,12 +1341,12 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
-    if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
+    // a hit
+    var hs = this._hit; if (hs && hs.on) {
+      this._hitStep(dt); var hx = hs.x;
+      _qh.setFromAxisAngle(AXL, hx[0] * 0.5).premultiply(_q.setFromAxisAngle(AXF, hx[1] * 0.5)).premultiply(_q.setFromAxisAngle(UP, hx[2] * 0.5)); rotWorld(b.spine_02, _qh); rotWorld(b.spine_03, _qh);
+      _qh.setFromAxisAngle(AXL, hx[3] * 0.5).premultiply(_q.setFromAxisAngle(AXF, hx[4] * 0.5)).premultiply(_q.setFromAxisAngle(UP, hx[5] * 0.5)); rotWorld(b.neck_01, _qh); rotWorld(b.Head, _qh);
+      if (Math.abs(hx[9]) > 0.004) rotWorld(b.upperarm_l, _q.setFromAxisAngle(AXL, hx[9])); if (Math.abs(hx[10]) > 0.004) rotWorld(b.upperarm_r, _q.setFromAxisAngle(AXL, hx[10]));
     }
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
@@ -1357,7 +1379,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 16 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
+    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 16 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = this._fp = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     this._phone();
@@ -1385,7 +1407,7 @@
   }
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!RP.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    if (!RP.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = this._lk = this._fp = null; return; }   // (a foot that was down is let go, or it would be pulled back to where it stood before the jump)
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
@@ -1469,6 +1491,7 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     var ms = this._mass; if (ms) { drop -= ms.dip; var fw = this._pitchLean * 0.3 * free * this.hs, si = -this._lean * 0.24 * free * this.hs; hx += AXF.x * fw + AXL.x * si; hz += AXF.z * fw + AXL.z * si; }   // (the weight goes ahead of the feet, or stays behind them)
+    var kh = this._hit; if (kh && kh.on) { hx += AXL.x * kh.x[6] + AXF.x * kh.x[7]; hz += AXL.z * kh.x[6] + AXF.z * kh.x[7]; drop -= Math.max(-0.01, kh.x[8]); }   // (knocked, and the feet stay)
     drop *= free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;

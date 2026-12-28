@@ -82,8 +82,9 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   rooms-seen for diner, bank, jewel, gallery, museum, subway, cathedral, oculus, library and deli.
 - `tests/screens/`: busy, choice, goals, say, sheets, walk, small, place, washing, gauge, work, patrol at 667 x 375 in Spanish; busy, choice, goals, say, sheets and walk also at 640 x 360 and 360 x 640.
 - doors, feel-check and carwash-check failed before because of the tests, not the game (they pressed a button while the player was still falling, or too early). The tests are mended.
-- `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check`: only "there are people near" failed, on Low on a busy machine.
-  `scars-check`: only its time on a busy machine. Run both again on a quiet one.
+- `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check` is all good.
+  `scars-check`: only its time on a busy machine. Run it again on a quiet one.
+- Hits and falls: `node tests/rag-check.js` (seconds, no browser: joints bend one way, bodies come to rest on flat ground, a roof, stairs and a hill) and `node tests/play.js tests/hurt-check.js` (a hit in every state, and which way head, body and leg give; `PICS=1` draws a fall in the street, on a stoop and off a roof edge).
 - Later the same day also: cars-bridges, harbor-escape, harbor-police, helis, helis-phone, highline-people,
   hung-check, idlers-check, inside-check, jobs-check, jump-check, kinds-check, landings-check, landmarks-drive,
   landmarks-hudson, landmarks-local, landmarks-plaza, landmarks-un, landmarks-walks, lanes-check, ledge-check,

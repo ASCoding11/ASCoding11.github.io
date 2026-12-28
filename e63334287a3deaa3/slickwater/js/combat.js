@@ -121,7 +121,7 @@
     if (best) {
       var dir = best.pos.clone().sub(attacker.pos).setY(0).normalize();
       var p = best.pos.clone(); p.y += 1.3;
-      best.takeDamage(dmg, { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon });
+      best.takeDamage(dmg, { from: attacker, dir: dir, point: p, region: 'torso', part: opts.part || 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon });
       RP.Audio.punch(p, opts.blade ? 0.7 : 1);
       RP.FX.dust(p.x, p.y, p.z, dir.x, 0.2, dir.z, '#d9d1c2', 3, 0.1, 1);
       C.noise(attacker.pos, opts.quiet ? 4 : 10, 'fight', attacker);
