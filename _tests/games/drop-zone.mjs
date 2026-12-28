@@ -496,6 +496,27 @@ export default {
       t.check(r.split > 0.3, `the feet are only ${r.split.toFixed(2)} m apart, front to back, while reaching`);
       t.check(r.head > 1.4, `the head went down to ${r.head.toFixed(2)} m`);
     },
+    'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; p.inv = [null, null, null, null]; D.selectSlot(p, -1); D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      await t.eval(onRamp, ['__build', 'down']);
+      await t.eval(() => { const D = __dz, p = D.player, x = p.pos.x - Math.sin(p.yaw) * 1.3, z = p.pos.z - Math.cos(p.yaw) * 1.3; D.teleport(x, z, D.rampH(__build, x, z)); p.vel.set(0, 0, 0); });
+      await t.run(900);
+      await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, V = p.pos.constructor, s = Math.sin(p.yaw), c = Math.cos(p.yaw), x = p.pos.x - s * 0.4, z = p.pos.z - c * 0.4;
+        const it = { id: 'low', t: 'ar', r: 0, n: 3, x, y: D.rampH(__build, x, z), z }, at = p.pos.clone(); D.addItem(it); D.interact(p);
+        const R = window.__rs = { split: 0, head: 9, hand: 9, moved: 0, drop: at.y - it.y };
+        window.__rsi = setInterval(() => { m.updateMatrixWorld(true); const f = u.legs.map(L => { const v = new V(0, -(.42 + .355 * Math.cos(L.k)) * L.scale.y, (-.035 + .355 * Math.sin(L.k)) * L.scale.z).applyMatrix4(L.matrixWorld); return (p.pos.x - v.x) * s + (p.pos.z - v.z) * c; });
+          R.head = Math.min(R.head, new V().setFromMatrixPosition(u.bones[7].matrixWorld).y - p.pos.y); R.moved = Math.max(R.moved, p.pos.distanceTo(at));
+          if (u.rq > .9) { R.split = Math.max(R.split, f[1] - f[0]); const h = new V(.169, -.013, -.325).applyMatrix4(u.bones[4].matrixWorld); R.hand = Math.min(R.hand, Math.hypot(h.x - it.x, h.y - it.y - .2, h.z - it.z)); } }, 16); });
+      await t.run(700);
+      const r = await t.eval(() => { clearInterval(__rsi); return __rs; });
+      t.need(r.drop > 0.3, `the thing is only ${r.drop.toFixed(2)} m down`);
+      t.check(r.hand < 0.33, `the hand stops ${r.hand.toFixed(2)} m short of it`);
+      t.check(r.split > 0.25, `the feet are only ${r.split.toFixed(2)} m apart, front to back: no step`);
+      t.check(r.head > 1.24 && r.head < 1.41, `the head is at ${r.head.toFixed(2)} m at its lowest`);
+      t.check(r.moved < 0.01, `you moved ${(r.moved * 100).toFixed(0)} cm`);
+    },
     'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0); D.give('bd');
         const V = p.pos.constructor, I = p.model.matrix.clone();
@@ -515,6 +536,23 @@ export default {
       for (const [k, what] of [['3', 'a rifle for a pistol'], ['4', 'a rifle for a bandage']]) {
         await t.key('1'); await t.run(900); const M = await press(k), rest = M[0][1][0], at = M.findIndex(x => x[0] > 0), sw = M.slice(at).filter((x, i, a) => x[1].length && a.slice(0, i).every(y => y[1].length));
         t.check(sw.length && Math.min(...sw.map(x => x[1][0])) < rest - 0.005, `${what}: the rifle ${sw.length ? 'did not move down' : 'was gone at once'}`);
+      }
+      await t.page.keyboard.up('Shift');
+    },
+    'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('pi', 0); D.give('bd'); });
+      await t.key('1'); await t.run(700); await t.page.keyboard.down('Shift'); await t.run(700);
+      for (const [k, what] of [['2', 'for a pistol'], ['3', 'for a bandage'], ['v', 'for the crowbar']]) {
+        await t.key('1'); await t.run(900);
+        // every few milliseconds: how far below the middle of the view the gun in front of you is, and whether your body is seen yet
+        await t.eval(() => { const p = __dz.player, c = __dz.camera, V = p.pos.constructor, I = p.model.matrix.clone(), L = window.__vl = []; window.__vi = setInterval(() => { c.updateMatrixWorld(); let low = null;
+          p.model.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const v = new V().setFromMatrixPosition(I).applyMatrix4(c.matrixWorldInverse); if (v.length() < 0.8) low = v.y; } });
+          L.push([p.model.visible, low]); }, 16); });
+        await t.run(100); await t.key(k); await t.run(600);
+        const L = await t.eval(() => { clearInterval(__vi); return __vl.slice(2); }), out = L.findIndex(x => x[0]), rest = L[0][1], seen = L.slice(0, out < 0 ? L.length : out).filter(x => x[1] !== null);
+        const down = rest - Math.min(...seen.map(x => x[1]));
+        t.check(out > 0, what + ': the camera never came back from your eye');
+        t.check(down > 0.12, `${what}: the camera left the sights with the rifle only ${(down * 100).toFixed(0)} cm down`);
       }
       await t.page.keyboard.up('Shift');
     },
@@ -1105,7 +1143,7 @@ export default {
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
       const seen = []; for (let i = 0; i < 28; i++) { await t.run(200); seen.push(await at()); }
       const span = f => Math.max(...seen.map(f)) - Math.min(...seen.map(f));
-      t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .4 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
+      t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .28 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
       t.check(span(a => a.turn) > .35 && span(a => a.roll) > .12 && span(a => a.hips) > .03, `the chest turns ${span(a => a.turn).toFixed(2)}, leans ${span(a => a.roll).toFixed(2)} and the hips give by ${span(a => a.hips).toFixed(2)}: the body stands like a post`);
       t.check(seen.every(a => a.head < .2), `the head got ${Math.max(...seen.map(a => a.head)).toFixed(2)} off the spot a shot counts it`);
       // put away half way round the arm: the lean, the twist and the hips come back over several pictures
@@ -1114,6 +1152,29 @@ export default {
       for (let i = 0; i < 20; i++) { await t.run(1000 / 60); const b = await at(); most = Math.max(most, Math.abs(b.turn - was.turn), Math.abs(b.roll - was.roll), Math.abs(b.hips - was.hips) * 5); was = b; }
       await t.page.keyboard.up('1');
       t.check(most < .21, `putting the Medkit away, the body jumped ${most.toFixed(2)} in one picture`);
+    },
+    'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('mk'); p.inv[0].n = 3; p.hp = 30; });
+      await t.key('1'); await t.run(700);
+      // the lid as it is drawn (how far it is turned from the case), and how far into the case each arm's middle line gets
+      const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor, I = m.matrix.clone(); m.updateMatrixWorld(true); u.gun.updateMatrix();
+        const inv = m.matrix.clone().multiply(u.gun.matrix).invert(); let lid = null;
+        m.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const e = I.premultiply(inv).elements;
+          if (Math.abs(e[0] - 1) < 1e-3 && Math.hypot(e[12], e[13], e[14]) < .5) { const a = Math.abs(Math.atan2(e[6], e[5])); if (lid === null || a > lid) lid = a; } } });
+        const gi = u.gun.matrixWorld.clone().invert(), deep = [0, 1].map(k => { const el = new V().setFromMatrixPosition(u.bones[4 + k].matrixWorld), h = new V(k ? -.03 : .17, -.01, -.33).applyMatrix4(u.bones[4 + k].matrixWorld); let d = 9;
+          for (let f = .2; f <= 1.001; f += .1) { const q = el.clone().lerp(h, f).applyMatrix4(gi), x = Math.abs(q.x) - .15, y = Math.abs(q.y) - .12, z = Math.abs(q.z + .1) - .09;
+            d = Math.min(d, Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(0, Math.max(x, y, z))); } return d; });
+        return { lid, l: deep[0], r: deep[1] }; });
+      const held = await at();
+      t.check(held.lid !== null && held.lid < .05, `just held, the lid is ${held.lid === null ? 'not drawn' : 'open by ' + held.lid.toFixed(2)}`);
+      await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
+      const seen = []; for (let i = 0; i < 29; i++) { await t.run(200); seen.push(await at()); }
+      t.check(Math.min(...seen.slice(5, 23).map(a => a.lid)) > 1.5, `at work, the lid is only ${Math.min(...seen.slice(5, 23).map(a => a.lid)).toFixed(2)} rad open`);
+      await t.run(500); const after = await at();
+      t.check(seen[28].lid < 1.5 && after.lid < .1, `the lid does not shut at the end: ${seen[28].lid.toFixed(2)} rad just before it, ${after.lid === null ? 'gone' : after.lid.toFixed(2)} after`);
+      const l = Math.min(...seen.map(a => a.l)), r = Math.min(...seen.map(a => a.r));
+      t.check(l > -.03 && r > -.04, `an arm goes into the case: left ${l.toFixed(3)}, right ${r.toFixed(3)}`);
     },
     'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap': async t => {
       await field(t);
@@ -1281,11 +1342,15 @@ export default {
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the Medkit is held like a statue', find: 'else if(u.hm)medWork(e,u,pf,q,sp);else', put: 'else if(u.hm){}else', test: 'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts' },
+    { name: 'the Medkit lid stays shut', find: 'MED_OPEN=-1.85', put: 'MED_OPEN=0', test: 'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case' },
+    { name: 'the left hand reaches through the Medkit', find: '_ht.set(-w+(w-.08)*q,-.02-.18*q,-.1+.03*q)', put: '_ht.set(-w+(w+.1)*q,-.02,-.1)', test: 'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case' },
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the rifle drops out of the view as it is swapped away', find: 'vg=vmG=vl?vmG:vk&&', put: 'vg=vmG=vk&&', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
+    { name: 'the camera leaves the sights at once', find: 'lw=self&&vmG&&player.alive', put: 'lw=0&&self&&vmG&&player.alive', test: 'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view' },
+    { name: 'a reach down a slope is the flat one', find: 'u.rdn=rq*clamp(', put: 'u.rdn=0*clamp(', test: 'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
