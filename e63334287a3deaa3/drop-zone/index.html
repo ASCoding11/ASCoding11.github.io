@@ -6377,7 +6377,8 @@ function botThink(b,t){
   if(c0.act==='fight'&&hasGun){setGoal(b,null);return}
   if(c0.act==='threat'||c0.act==='search'||c0.act==='heard'){botSeek(b,c0.spot);return}
   if(ai.goal&&(ai.goal.spot||ai.goal.cover))setGoal(b,null);
-  if(SQ){const g=sqBotGoal(b,S,late);if(!(g&&g.rev)&&ai.goal&&ai.goal.rev)setGoal(b,null);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>(g.rev?.6:4)||Math.abs((o.y||0)-(g.y||0))>1)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
+  if(SQ){if(ai.det>performance.now())return;   // (stuck on the way to a team-mate: the way round first)
+    const g=sqBotGoal(b,S,late);if(!(g&&g.rev)&&ai.goal&&ai.goal.rev)setGoal(b,null);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>(g.rev?.6:4)||Math.abs((o.y||0)-(g.y||0))>1)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
   // loot nearby (with no gun, a gun before anything else; not in Duos and Trios)
   const near=want=>nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&want(it),inOn());
@@ -6392,7 +6393,7 @@ function botThink(b,t){
     if(terrainH(g2.x,g2.z)>terrainH(g1.x,g1.z)&&Math.random()<.7)g1=g2;if(terrainH(g1.x,g1.z)<0)g1=g2;setGoal(b,g1);ai.wander=8+Math.random()*8}   // (of two places to go, usually the higher: bots like a hill)
 }
 // no getting there: leave that goal alone for a while and go somewhere else first
-function botElse(b){const ai=b.ai,k=goalKey(ai.goal);const sp=ai.goal&&ai.goal.spot&&ai.mem.get(ai.goal.spot);if(sp)sp.done=true;if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
+function botElse(b){const ai=b.ai,k=goalKey(ai.goal);if(ai.goal&&ai.goal.rev)ai.det=performance.now()+3000;const sp=ai.goal&&ai.goal.spot&&ai.mem.get(ai.goal.spot);if(sp)sp.done=true;if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
 function updateBot(b,dt,t){
   if(b.dummy){dummyTick(b,dt);return}   // Creative's practice targets just stand there
   if(b.prac&&!b.alive){pracTick(b,dt);return}   // (and its sparring bots come back)

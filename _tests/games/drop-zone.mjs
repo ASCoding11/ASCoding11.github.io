@@ -468,6 +468,12 @@ export default {
       await t.eval(() => { window.__hold = setInterval(() => { __mate.pos.set(__at.x, __at.y, __at.z - 0.2); __mate.vel.set(0, 0, 0); }, 16); });
       await t.run(5000); t.check(await t.eval(() => { clearInterval(__up); clearInterval(__hold); return !__dz.player.dn || !__mates[1].dn; }), 'with both of you in reach, neither was picked up');
     } },
+    'a bot stuck on the way to you walks its way round before it heads for you again': { spec: mode('du'), test: async t => {
+      await squad(t); await t.eval(() => { const at = __mate.pos.clone(); window.__hold = setInterval(() => { __mate.pos.copy(at); __mate.vel.set(0, 0, 0); }, 16); }); await down(t, 'me');
+      let g = ''; for (let i = 0; i < 80 && g !== 'other'; i++) { await t.run(100); g = await goal(t); } t.need(g === 'other', 'it never counted itself stuck, so this shows nothing');
+      await t.eval(() => clearInterval(__hold)); await t.run(1500); t.same(await goal(t), 'other', 'where it heads a second and a half after it gave up the straight way');
+      await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000); t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, once it is free to come');
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -1423,6 +1429,7 @@ export default {
     { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-3)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
     { name: 'a bot picks between two down by the distance along the ground alone', find: '+(anyY?2*Math.abs(m.pos.y-e.pos.y):0)', put: '', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
     { name: 'a bot only picks up the one it was heading for', find: 'if(m){b.vel.x*=.3;', put: 'if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
+    { name: 'a stuck bot turns straight back', find: 'if(ai.det>performance.now())return;', put: '', test: 'a bot stuck on the way to you walks its way round before it heads for you again' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
