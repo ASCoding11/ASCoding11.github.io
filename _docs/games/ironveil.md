@@ -71,7 +71,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 
 **Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
-officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
+officer has the only cap (his loadout `s[0]` in gear.js, `helm: 'peaked'`; pale on purpose, so it reads at 30 m at
+night), the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
 While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
 diamond, or waits if that would be under the mark. The compass still shows it.
@@ -96,6 +97,12 @@ come after some 20 s, so missions take no longer. A man who was watching needs 0
 poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
+
+**Nobody appears in front of your eyes (28 December 2026; test: `tests/arrive.js`).** Reinforcements come in by one of the map's gates (`L.gates`).
+The gate only had to be 38 m away, so on open ground men popped up in plain sight: 21 of 24 at one spot on Radio Mast, 12 of 24 on the bridge.
+`feed` in `enemy.js` now leaves out every gate you could see (a clear line to a man's head or chest, no farther than `1.5 / fog density`, about where
+the fog hides him) while another is left, and picks the nearest two of the rest. On a 6 m grid over all eight maps every spot has a hidden gate. A
+wave with gates of its own still always comes, even if you are looking at them all. Campaign only (`!MO.mp`).
 
 **Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
@@ -887,7 +894,7 @@ daylight grey, as if floodlit, so a few days later the lift took its place), `co
 picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
 under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
 everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
-pictures use 0.25), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+pictures use 0.25. At half strength or less it also fades out on near-black, below 0.03: the tint is added, so on black steel it is all there is to see, and by day the held gun looked navy in the open. Under a moon it stays whole), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
@@ -1124,8 +1131,10 @@ carrier with magazine pouches, a flap pouch and a cummerbund with rows of webbin
 plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hydration carrier, an assault pack or
 a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
 pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
-round full-cut one, the old flared shape in a cover, a patrol cap or a boonie, over a balaclava with goggles, a gas
-mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
+round full-cut one, the old flared shape in a cover, an officer's peaked cap or a boonie, over a balaclava with goggles, a gas
+mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. The officer's scarf is
+pulled up over his mouth; it keeps its close weave of points on Low (until 28 December 2026 his mouth and chin came
+through it there). Winter (December
 2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
 (`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
 overwhites with a smock that swings with the thighs, white and grey helmet covers, grey kit and boots, knit gaiters,
@@ -1277,6 +1286,13 @@ was not measured):
   half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
   autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
   sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
+- **One spoilt pixel must not reach the glow** (28 December 2026, both games). When a roof's or wall's corner lies exactly
+  level with your eye (in the plane the camera looks out from, seen in The Clock Tower), a graphics chip can hand the
+  shader a surface with no slope and painted colours thousands of times too strong. That gave pixels with no colour at
+  all, the bloom spread them into a white glow, and up to a third of the picture went black. So `wBump` (`tex.js`) adds
+  no bump where there is no slope, the painted colours are held between 0 and 4 (the real ones are 0.015 to 3), and
+  `render.js` leaves spoilt pixels out of the glow and draws them black. A new shader that works out its own slope needs
+  the same guard. Test: `tests/glow.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1301,7 +1317,9 @@ interior mapping, with the stone reveal, wallpaper, floor, ceiling, a curtain, t
 room its lamp), and marks on surfaces are one mesh per map (`MO.decalMat`, `MO.decalGeo`: soot over openings, scorch
 on the ground, runs under sills, stains; each mark's seed is its vertex colour); both carry their data in their UVs,
 so they are added with `keepUV`. Houses take shell holes, burnt roofs and soot (`damage()` in `props.js`); the huts
-were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). New props:
+were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). A hut stands on piers 45 cm
+high: the space under it is a dark block closed by rough boards between the piers, because the lit ground showing
+straight through made the huts look as if they hovered. New props:
 `wreckTruck`, `wreckCar`, `wreckTank` (now in `vehicles.js`), `crater`, `rubble` (low cover), `litter`, `kit`,
 `brokenWall`, `fallenTree`, `tinSheet`, `timber`, `snowBank`, and `PR.blaze`, a fire that burns on. Each map has a
 December 2026 section of wrecks, craters, rubble and cover inside `PR.apart(k, fn)`, which gives it a random stream
@@ -1493,6 +1511,10 @@ over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**The place and date on a computer (27 December 2026; test: `tests/lines.js`).** The line at the start of a mission (`#intro`; in Warzone it says the rules) was printed over the
+round map in a big window and through the first hint in a small one. It now stands just above the map, at the left, as big as the rest of the HUD (`--ui`), and on every window size it is
+clear of the map, the hint and the radio line. Its place is worked out from the map's own size (`--gb`, `--rs`), so a bigger map moves it too. Touch screens are as they were.
 
 **Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
 used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while

@@ -131,7 +131,9 @@ and the record and remembers a button pressed that early (`early`), which is pre
 script. Behind it `building()` makes the officials, 22 men and the grass in steps of about 10 ms (`run()`, `STAGE`),
 waits up to 1.5 s for the lettering, gets every shader ready one by one (`shaders()`) and draws each thing once onto
 a picture of 4 dots nobody sees (`drawOnce()`); only then does `arrive()` start the match behind the menu. Kick off
-before that, or with other clubs, waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()`
+before that, or with other clubs, waits behind the loading screen (`kickOff()`). While it waits, `loadSay()` says under the name what for:
+the people's files (a bar that only moves, as they all come in side by side), then the match itself (a bar filled by
+how much of `toMake()` is done, never guessed). Neither shows for a wait under 0.7 s. Tests don't wait: `startGame()`
 calls `finish()`, which makes the rest at once. Anything new that is drawn in a match should be in the scene when
 `drawOnce()` runs, or its first showing is a hitch. Both waits for the graphics chip end after about a
 second, so one that never answers can't keep a player out (and the tests' own clock can't run out first).

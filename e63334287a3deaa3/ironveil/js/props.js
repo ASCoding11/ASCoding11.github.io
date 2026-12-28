@@ -813,6 +813,14 @@
     w = w || 9; d = d || 5; const h = 2.7, y0 = 0.45, top = y0 + h, q = own(x, z, 0x7f4a7c15); b.at(x, 0, z, ry);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.box('concrete', 0.4, 0.45, 0.4, -w / 2 + 0.4 + i * (w - 0.8) / 3, 0.22, (j ? 1 : -1) * (d / 2 - 0.3), { ch: 0.03 });
     for (let i = 0; i < Math.floor(w / 0.32); i++) rnd();      // (the old battens' draws)
+    /* under the floor it is dark, and rough boards close it between the piers, one here and there gone or hanging: with the
+       lit grass showing straight through, the hut seemed to hover over the ground */
+    { const u = own(x, z, 0x51c3a7b9); b.box('void', w - 0.5, 0.75, d - 0.4, 0, 0.08, 0, { ch: 0 });
+      const run = (n, len, put) => { for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) { const r = u(), off = (u() - 0.5) * 0.03, tl = (u() - 0.5) * 0.02, c = 0.45 + u() * 0.3; if (r < 0.14) continue;
+        put(-(n - 1) * len / 2 + i * len, len + 0.06 - u() * 0.05, 0.13 + j * 0.2 + off, r > 0.9 ? tl * 9 : tl, c); } };
+      for (const s of [-1, 1]) {
+        run(3, (w - 0.8) / 3, (px, len, py, tl, c) => b.box('planks_dark', len, 0.17, 0.03, px, py, s * (d / 2 - 0.085), { ch: 0.006, rz: tl, col: c }));
+        run(1, d - 0.6, (pz, len, py, tl, c) => b.box('planks_dark', 0.03, 0.17, len, s * (w / 2 - 0.185), py, pz, { ch: 0.006, rx: tl, col: c })); } }
     const sid = q() < 0.6 ? 'siding' : 'siding_red', winX = [-0.3 * w, 0.3 * w];
     b.box(sid, w, h, d, 0, y0 + h / 2, 0, { ch: 0.015 });
     b.box('planks_dark', w + 0.1, 0.18, d + 0.1, 0, y0 + 0.09, 0, { ch: 0.02, col: 0.5 });      // the sill beam

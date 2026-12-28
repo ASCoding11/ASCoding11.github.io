@@ -43,8 +43,14 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:44px var(--f-d);letter-spacing:.04em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font:44px var(--f-d);letter-spacing:.04em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
 #loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
+/* under the name: what the wait is for (loadSay()); not there at all when the wait is short */
+#loadSay{margin:2px 16px 14px;font:500 18px/1.3 var(--f-b);letter-spacing:0;font-variant-numeric:tabular-nums}#loadBar{width:240px;height:6px;border-radius:3px;overflow:hidden}
+#loadBar i{display:block;height:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0)}#loadSay,#loadBar{visibility:hidden}
+#loading.say #loadSay,#loading.say #loadBar{color:var(--ink);background:none;animation:loadIn 0s .7s both}#loading.say #loadBar{background:var(--bg2)}
+#loadBar.wait i{width:35%;animation:loadGo 1.4s ease-in-out infinite}
+@keyframes loadIn{from{visibility:hidden}to{visibility:visible}}@keyframes loadGo{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
 #back,#pauseB{position:fixed;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--plate2);border:1px solid var(--line);color:var(--ink);text-decoration:none;z-index:30}
@@ -164,12 +170,12 @@ body.touch #toast{top:calc(84px + env(safe-area-inset-top))}
 }
 @media (max-width:372px){.tbtn{width:54px;height:54px;font-size:13px}.tbtn.big{width:68px;height:68px}#tb{gap:6px;right:8px}#stick{width:116px!important;height:116px!important;left:12px!important}#sb .ab{font-size:13px;padding:2px 5px}#sb .pts{font-size:19px;min-width:24px}}
 @media (max-height:500px){.tbtn{width:56px;height:56px}.tbtn.big{width:70px;height:70px}#stick{width:116px;height:116px}body.touch #hint{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 450px)}#banner b{font-size:34px}#banner{top:34%}body.touch #banner{top:max(34%,calc(112px + env(safe-area-inset-top)))}body.touch #banner.on~#who{visibility:hidden}} /* the turbo bar cut through the banner's title */
-@media (prefers-reduced-motion:reduce){#banner,.btn,#tag,#toast,#loading{transition:none}}
+@media (prefers-reduced-motion:reduce){#banner,.btn,#tag,#toast,#loading{transition:none}#loadBar.wait i{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Basketball court"></canvas>
-<div id="loading">FASTBREAK</div>
+<div id="loading">FASTBREAK<p id="loadSay" data-noi18n></p><div id="loadBar" aria-hidden="true"><i></i></div></div>
 <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <div id="hud" hidden>
   <button id="pauseB" class="pe" aria-label="Pause (Esc)" title="Pause (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -2397,8 +2403,8 @@ function frame(now) {
 // The menu is there at once. The court and the ten men behind it are made a few milliseconds at a time, their pictures sent to the graphics
 // chip one by one and every shader made ready, and only then does the picture behind the menu come up; the bench follows (bench). Someone who
 // presses Tip off before that, or picks other teams, waits behind the loading screen while the rest is made in bigger steps.
-// up: it all stands. busy: a game is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
-const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+// up: it all stands. busy: a game is getting ready. files: the people's files are still coming in. ms: how long to work before letting the page have a turn. rush: all at once (tests)
+const STAGE = { up: false, busy: false, files: false, ms: 10, rush: false, it: null, done: null };
 let curtain = true, resting = false, coverT = 0; // the loading screen is in front; nothing is being drawn
 function veil(on) { const l = $('loading'); clearTimeout(coverT); curtain = on; l.hidden = false; l.className = on ? 'say' : 'off'; if (!on) coverT = setTimeout(() => { l.hidden = true; }, 350); }
 function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
@@ -2409,7 +2415,8 @@ async function run(it) { // works through a list of small steps
 }
 function* building() {
   yield wait(0); // the page first
-  if (people && !STAGE.rush) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = !!people && !STAGE.rush; if (STAGE.files) yield Promise.race([people, wait(12000)]); // the people's files; on a line too slow for them, the drawn ones play
+  STAGE.files = false;
   if (!STAGE.rush) yield* askShaders((o) => o !== floor); // (the floor has no picture yet)
   while (performance.now() < waiting && !STAGE.rush) yield wait(16);
   yield* getReady();
@@ -2448,13 +2455,22 @@ function* drawOnce() {
 }
 function arrive() { if (STAGE.up) return; STAGE.up = true; if (SHOT) shotSetup(SHOT); else if (!STAGE.busy) titleScene(); }
 function allNow() { STAGE.rush = true; while (!STAGE.it.next().done); STAGE.up = true; }
+// Under the name while somebody waits: what for, and a bar. The files come in side by side, so there is nothing to count and the bar just moves;
+// after that it fills with what has really been made: those who start, and the court (which counts as four of them)
+function loadSay(teams) {
+  const say = WORDS(STAGE.files ? 'Loading the players' : 'Getting the game ready'), bar = $('loadBar'), all = (SAVE.size === 3 ? 6 : 10) + 4;
+  const left = teams[0] === G.teams[0] && teams[1] === G.teams[1] ? missing().length + (isLaid() ? 0 : 4) : all; // (other teams: nothing of theirs yet)
+  if ($('loadSay').textContent !== say) $('loadSay').textContent = say;
+  bar.className = STAGE.files ? 'wait' : ''; bar.firstChild.style.transform = 'scaleX(' + (STAGE.files ? 0 : 1 - Math.min(all, left) / all).toFixed(3) + ')';
+}
 // Tip off, and Play again: at once if the men and the court are there (they are, for the two teams behind the menu)
 async function kickOff() { // (the bench can wait: it is made during the tip-off)
   if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp], same = teams[0] === G.teams[0] && teams[1] === G.teams[1];
   if (STAGE.up && same && isLaid() && !missing().length) return play();
   audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); veil(true); rest(true);
+  loadSay(teams); const telling = setInterval(loadSay, 200, teams);
   try { await STAGE.done; making = null; if (!same) { G.teams = teams; newSquads(); } await run(getReady()); } catch (e) { console.error(e); } // (then the game makes the rest itself)
-  STAGE.busy = false; play();
+  clearInterval(telling); STAGE.busy = false; play();
 }
 function shotSetup(kind) {
   if (kind === 'title') return openTitle();

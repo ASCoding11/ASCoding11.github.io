@@ -3,6 +3,21 @@ const run = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#stick
 const jump = t => (t.touch ? t.press('#jump') : t.key(' ', 100));
 // just above a pad or the finish, to come down on it
 const over = (t, what) => t.eval(what => { const b = what === 'end' ? SH.END : SH.PADS[what]; Object.assign(SH.S, { x: b.x, y: b.y + 0.5, z: b.z, vx: 0, vy: 0, vz: 0, on: null }); }, what);
+// somebody who knows the way runs it with the keys, a frame at a time, block after block along SH.ROUTE; window.__lost says where it went wrong
+const runner = () => {
+  const { S, ROUTE, BLOCKS } = SH, down = {}, key = (code, on) => { if (!!down[code] !== on) { down[code] = on; dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code })); } };
+  // towards a spot, letting go in time to come to rest there (in the air that takes longer): true once there
+  const go = (x, z) => { const brake = S.on ? 70 : 26, l = [x - S.x - S.vx * Math.abs(S.vx) / 2 / brake, z - S.z - S.vz * Math.abs(S.vz) / 2 / brake]; key('KeyA', l[0] > 0.15); key('KeyD', l[0] < -0.15); key('KeyW', l[1] > 0.15); key('KeyS', l[1] < -0.15); return Math.hypot(x - S.x, z - S.z) < 0.4; };
+  const way = function* () {
+    for (let i = 0; i + 1 < ROUTE.length; i++) {
+      const a = ROUTE[i], b = ROUTE[i + 1], n = S.falls, want = b.kind === 'A' ? 0 : b.kind === 'B' ? 1 : -1, lane = () => a.x + (a.aim || 0), until = function* (f) { for (let k = 0; k < 700; k++) { if (f()) return true; if (S.falls > n) break; yield; } window.__lost = `block ${i + 1} of ${ROUTE.length - 1} (${b.kind}, ${S.falls} falls)`; };
+      if (want >= 0 && S.side === want) { go(S.x, S.z); key('Space', true); yield; if (!(yield* until(() => { go(lane(), a.z); if (S.vy < 0) key('Space', false); return S.on; }))) return; }   // (one hop on the spot first)
+      if (a.cross) { const k = BLOCKS.find(q => q.kind === 'kill' && q.mv); if (!(yield* until(() => go(a.x - 2.8, a.z - 2.6) && k.x > a.x + 1)) || !(yield* until(() => go(a.x - 2.8, a.z + 2.2)))) return; }
+      if (!(yield* until(() => { const at = { ...b }; if (b.mv) SH.place(at, S.t + 0.75); return go(a.cross ? a.x - 2.8 : lane(), a.z + a.d / 2 - 1.3) && (!b.mv || Math.abs(at.x - S.x) < 1); }))) return;
+      let up = false; if (!(yield* until(() => { if (!up && S.z > a.z + a.d / 2 - 0.25) { up = true; key('Space', true); } if (S.vy < 0) key('Space', false); go(up ? b.x + (b.aim || 0) : S.x, b.z - (b.cross ? 2.5 : 0)); return up && S.on === b; }))) return;
+    }
+  }(), next = () => { if (!way.next().done) requestAnimationFrame(next); else for (const c in down) key(c, false); }; requestAnimationFrame(next);
+};
 const finish = async (t, sec) => { if (sec) await t.eval(sec => { SH.S.going = true; SH.S.run = sec; }, sec); await over(t, 'end'); await t.needs(() => !document.querySelector('#won').hidden, 3000, 'no finish screen at the end of the course'); };
 
 export default {
@@ -55,6 +70,32 @@ export default {
       await finish(t, 70); t.check(/^7\d\.\d seconds, 2 falls\./.test(await t.text('#result')), `the finish screen says: ${await t.text('#result')}`); await t.press('#replay'); await t.run(100); t.same([await t.text('#falls'), await t.eval(() => SH.S.pad)], ['0', 0], 'falls and pad after Run it again');
       await over(t, 2); await t.run(400); await fall(1); await t.key('Escape'); await t.press('#again'); await t.run(100); const s = await t.eval(() => [SH.S.falls, SH.S.pad, SH.PADS.indexOf(SH.S.on), SH.S.run < 1]); t.same(s, [0, 0, 0, true], 'falls, pad, the pad you stand on and a clock at nought after Start over'); t.check((await t.text('#sName')).startsWith('1/6'), `the stage after Start over is ${await t.text('#sName')}`);
     },
+    'the whole course can be run with the keys, from the first pad to the finish': async t => {
+      await t.press('#play'); await t.eval(runner); const seen = []; for (let i = 0; i < 150 && !await t.eval(() => SH.S.won || window.__lost); i++) { const n = await t.text('#sName'); if (n && !seen.includes(n[0])) seen.push(n[0]); await t.run(1000); }
+      t.same([await t.eval(() => window.__lost || ''), seen], ['', ['1', '2', '3', '4', '5', '6']], 'where the run ended before the finish, and the stages named on the way'); await t.needs(() => !document.querySelector('#won').hidden, 3000, 'no finish screen after running the whole course'); const s = +await t.eval(() => localStorage['swaphop:best']); t.check(s > 30 && s < 140, `a clean run took ${s} seconds`); t.check((await t.text('#result')).includes('0 falls'), `the finish screen says: ${await t.text('#result')}`);
+    },
+    'a jump just after the edge or just before landing still counts, a good bit later or earlier it does not': async t => {
+      await t.press('#play'); const space = async () => { await t.page.keyboard.down(' '); await t.run(17); await t.page.keyboard.up(' '); }, did = () => t.eval(() => [SH.S.side, SH.S.vy > 0]), from = async () => { await t.eval(() => { SH.spawn(0); SH.S.z = SH.PADS[0].z + 2; }); await t.run(200); };
+      const off = async ms => { await from(); await t.page.keyboard.down('w'); await t.needs(() => !SH.S.on && SH.S.vy < 0, 1500, 'the runner never left the pad'); await t.run(ms); await space(); const r = await did(); await t.page.keyboard.up('w'); return r; };
+      t.same(await off(34), [1, true], 'the side and going up after a jump a moment past the edge'); t.same(await off(200), [0, false], 'the same a fifth of a second past the edge');
+      const again = async high => { await from(); await t.key(' ', 100); await t.needs(h => SH.S.vy < 0 && SH.S.y - SH.PADS[0].y < h, 2000, 'the runner never came down', high); t.same(await t.eval(() => !!SH.S.on), false, 'on the ground already'); await space(); await t.run(134); return (await did())[0]; };
+      t.same(await again(0.45), 0, 'the side after pressing jump a moment before landing (0: a second jump)'); t.same(await again(9), 1, 'the side after pressing it at the top of the jump (1: no second one)');
+    },
+    'the clock starts with your first step, stands in the menu and stops at the finish': async t => {
+      const run = () => t.eval(() => SH.S.run); await t.press('#play'); await t.run(3000); t.same([await run(), await t.text('#time')], [0, '0.0'], 'the clock after standing still for three seconds'); await t.key('w', 300); await t.run(1000); const a = await run(); t.check(a > 1.2 && a < 1.6, `the clock says ${a.toFixed(2)} after a step and a second of standing`);
+      await t.key('Escape'); const b = await run(); await t.run(8000); t.same(await run(), b, 'the clock after eight seconds in the menu'); await t.press('#play'); t.same(await t.eval(() => [SH.S.falls, SH.S.going]), [0, true], 'the falls, and the clock going on after Keep going'); await over(t, 'end'); await t.needs(() => SH.S.won, 2000, 'the runner did not land on the finish');
+      const c = await run(); await t.needs(() => !document.querySelector('#won').hidden, 3000, 'no finish screen'); await t.run(1000); t.same([await run(), await t.eval(() => +localStorage['swaphop:best']), (await t.text('#result')).split(' ')[0]], [c, +c.toFixed(2), c.toFixed(1)], 'the clock a while after the finish, the time saved, and the time on the screen');
+    },
+    'the keys go the way you look': async t => {
+      const step = async k => { await t.eval(() => { SH.spawn(0); SH.S.z = SH.PADS[0].z; }); await t.run(50); await t.key(k, 250); return t.eval(() => { const x = SH.S.x - SH.PADS[0].x, z = SH.S.z - SH.PADS[0].z, y = SHready.yaw; return [x * Math.sin(y) + z * Math.cos(y), z * Math.sin(y) - x * Math.cos(y)].map(v => (v > 0.8 ? 1 : v < -0.8 ? -1 : Math.abs(v) < 0.2 ? 0 : v)); }); };   // (how far ahead, how far to the right)
+      await t.press('#play'); const all = async when => { for (const [k, want] of [['w', [1, 0]], ['s', [-1, 0]], ['a', [0, -1]], ['d', [0, 1]], ['ArrowUp', [1, 0]], ['ArrowRight', [0, 1]]]) t.same(await step(k), want, `ahead and to the right after ${k}, ${when}`); }; await all('looking down the course');
+      await t.page.mouse.move(400, 400); await t.run(34); const was = await t.eval(() => SHready.yaw); await t.page.mouse.move(900, 400, { steps: 5 }); await t.run(34); const now = await t.eval(() => SHready.yaw); t.check(was - now > 0.8 && was - now < 1.6, `moving the mouse 500 to the right turned the view by ${(was - now).toFixed(2)}`); await all('looking to the right');
+    },
+    'with the sound off nothing plays, also after opening the game again': async t => {
+      const hops = async () => { await t.eval(() => { window.__beeps = 0; if (window.__ears) return; window.__ears = true; const make = BaseAudioContext.prototype.createOscillator; BaseAudioContext.prototype.createOscillator = function () { __beeps++; return make.call(this); }; }); await t.key(' ', 100); await t.run(900); return (await t.eval(() => __beeps)) > 0; };
+      await t.press('#play'); t.same(await hops(), true, 'a sound when jumping'); await t.key('m'); t.same(await hops(), false, 'a sound when jumping after M'); await t.key('Escape'); const off = await t.text('#mute'); await t.load(true); t.same(await t.text('#mute'), off, 'the sound button after opening the game again'); await t.press('#play'); t.same(await hops(), false, 'a sound when jumping after opening the game again');
+      await t.key('Escape'); await t.press('#mute'); t.check(await t.text('#mute') !== off, 'the sound button did not change'); await t.press('#play'); t.same(await hops(), true, 'a sound when jumping after switching it on again');
+    },
     'the stick and JUMP work together': { size: 'phone', test: async t => {
       await t.press('#play'); const [x, y] = await t.mid('#stick'), j = await t.mid('#jump'), z = await t.eval(() => SH.S.z); await t.finger('touchStart', [[x, y]]); await t.finger('touchMove', [[x, y - 50]]); await t.run(150); await t.finger('touchStart', [[x, y - 50], j]); await t.run(250);
       t.check(await t.eval(z => SH.S.side === 1 && !SH.S.on && SH.S.vz > 5 && SH.S.z > z + 1.5, z), 'it did not run and jump at once: ' + JSON.stringify(await t.eval(() => [SH.S.side, SH.S.vz, SH.S.z]))); await t.finger('touchEnd');
@@ -75,6 +116,17 @@ export default {
     { name: 'a new run keeps the old falls', file: 'core.js', find: 'run: 0, going: false, falls: 0, won: false });', put: 'run: 0, going: false, won: false });', test: 'falls are counted up to the finish, and a new run starts at none' },
     { name: 'Start over only goes on', file: 'game.js', find: "$('again').onclick = $('replay').onclick = () => start(true);", put: "$('replay').onclick = () => start(true); $('again').onclick = () => start(false);", test: 'falls are counted up to the finish, and a new run starts at none' },
     { name: 'the second finger is ignored', file: 'game.js', find: "finger($('jump'), () => { tJump = true; }", put: "finger($('jump'), e => { tJump = e.isPrimary; }", test: 'the stick and JUMP work together', size: 'phone' },
+    { name: 'one gap is too wide to jump', file: 'core.js', find: "next('B', 2.8, { dy: 0.6 });", put: "next('B', 7, { dy: 0.6 });", test: 'the whole course can be run with the keys, from the first pad to the finish' },
+    { name: 'jumps are a little too low', file: 'core.js', find: 'JUMP: 9.7', put: 'JUMP: 6.5', test: 'the whole course can be run with the keys, from the first pad to the finish' },
+    { name: 'too late over the edge is too late', file: 'core.js', find: 'S.coy = S.on ? P.COYOTE : S.coy - dt;', put: 'S.coy = S.on ? P.COYOTE : 0;', test: 'a jump just after the edge or just before landing still counts, a good bit later or earlier it does not' },
+    { name: 'a press before landing is lost', file: 'core.js', find: 'else S.buf -= dt;', put: 'else S.buf = 0;', test: 'a jump just after the edge or just before landing still counts, a good bit later or earlier it does not' },
+    { name: 'you can jump in the air', file: 'core.js', find: 'S.buf > 0 && S.coy > 0', put: 'S.buf > 0', test: 'a jump just after the edge or just before landing still counts, a good bit later or earlier it does not' },
+    { name: 'the clock runs before you move', file: 'core.js', find: 'if (!S.going && (inp.x || inp.z || inp.jump)) S.going = true;', put: 'S.going = true;', test: 'the clock starts with your first step, stands in the menu and stops at the finish' },
+    { name: 'the clock goes on after the finish', file: 'core.js', find: 'if (S.won) return;', put: 'if (S.won) { S.run += dt; return; }', test: 'the clock starts with your first step, stands in the menu and stops at the finish' },
+    { name: 'the keys do not turn with the view', file: 'game.js', find: 'inp.x = (f * s - r * c) / l; inp.z = (f * c + r * s) / l;', put: 'inp.x = -r / l; inp.z = f / l;', test: 'the keys go the way you look' },
+    { name: 'left and right are the wrong way round', file: 'game.js', find: 'let r = (key.KeyD || key.ArrowRight || 0) - (key.KeyA || key.ArrowLeft || 0)', put: 'let r = (key.KeyA || key.ArrowLeft || 0) - (key.KeyD || key.ArrowRight || 0)', test: 'the keys go the way you look' },
+    { name: 'the sound button silences nothing', file: 'game.js', find: 'if (!ac || mute) return;', put: 'if (!ac) return;', test: 'with the sound off nothing plays, also after opening the game again' },
+    { name: 'sound off is forgotten', file: 'game.js', find: "try { localStorage.setItem('swaphop:mute', v ? '1' : '0'); } catch (e) {}", put: '', test: 'with the sound off nothing plays, also after opening the game again' },
     { name: 'the menu does not stop the game', file: 'game.js', find: 'function pause() { if (!playing) return; playing = false;', put: 'function pause() { if (!playing) return;' },
     { name: 'the best time is not saved', file: 'game.js', find: 'if (rec) save.best = +t.toFixed(2);', put: '' },
   ],
