@@ -626,7 +626,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
-    brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
+    brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 }, paper: { f: 'leather', c: 0xcfc3a2, wet: 0.2, r: 1.5, flat: 0.22 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2, grime: 0, dust: 0.3 },
     wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
@@ -653,6 +653,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normal, aoMap: t.orm, roughnessMap: t.orm, metalnessMap: t.orm,
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
+    if (p.flat) m.normalScale.setScalar(p.flat);
     if (p.alpha) m.alphaTest = p.cut || 0.4;
     MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, shine: p.shine, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
     return (mats[name] = m);

@@ -107,7 +107,7 @@
         if (prev) for (const s of [-0.75, 0.75]) PR.wire(b, prev[0], 7.66, prev[1] + s, x, 7.66, pz + s, 0.9); prev = [x, pz]; }
 
       L.exit = { x: 30, z: roadZ(30) };      // never opened: the mission ends on the bridge when the last attack is beaten
-      const cut = { kind: 'charge', instant: true, verb: 'Hold to cut the wires', doneMsg: 'Wires cut', y0: PR.DECK, reach: 2.4 };
+      const cut = { kind: 'charge', instant: true, verb: 'Hold to cut the wires', work: 'cut', doneMsg: 'Wires cut', y0: PR.DECK, reach: 2.4 };
       L.targets = [Object.assign({ id: 'A', label: 'A', x: -1.2, z: -2.2, ry: 0, cp: { x: 4.5, z: 0.4, yaw: 1.5 } }, cut), Object.assign({ id: 'B', label: 'B', x: -10.6, z: 2.2, ry: Math.PI, cp: { x: -4, z: -0.4, yaw: 1.5 } }, cut)];
       L.spawn = { x: 52, z: 64, yaw: 0.72 };      // the far corner of the south field, two hedgerows from the road
       L.posts = [
