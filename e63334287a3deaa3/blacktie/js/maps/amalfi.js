@@ -998,7 +998,11 @@
     K.occMark(1458, -56, 18, 18, 0, 0);
     // the church square and the promenade
     B.box('paving', 1404, yS - 0.2, -30, 56, 0.2, 28, 0, { col: C('#e2dbcd'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor', deck: true });   // (deck: its edge hangs out over the lower ground by the steps, and nobody could be sent up them)
-    B.box('tiles', 1388, yS - 0.195, -30, 8, 0.2, 8, Math.PI / 4, { col: C('#ffffff'), uvs: 2, cls: 'shell', noSides: true });
+    // a floor of painted tiles, worn by feet, in a frame of dark and pale stone (white from edge to edge and without a
+    // frame it looked from across the square like a picture that had failed to load)
+    B.box('basalt', 1388, yS - 0.197, -30, 7.4, 0.2, 7.4, Math.PI / 4, { col: C('#8d8880'), uvs: 2, cls: 'shell', noSides: true });
+    B.box('paving', 1388, yS - 0.194, -30, 6.6, 0.2, 6.6, Math.PI / 4, { col: C('#cfc3ae'), uvs: 1.5, cls: 'shell', noSides: true });
+    B.box('tiles', 1388, yS - 0.191, -30, 5.8, 0.2, 5.8, Math.PI / 4, { col: C('#c6b79c'), uvs: 1.16, cls: 'shell', noSides: true });
     B.box('paving', 1421, yB - 0.2, -3, 118, 0.2, 12, 0, { col: C('#d6cfc2'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
     // retaining wall between the square and the promenade, the steps down, a balustrade on top
     K.wall(1376, -15.6, 1396.8, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
