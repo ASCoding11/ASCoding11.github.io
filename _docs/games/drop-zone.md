@@ -599,11 +599,12 @@ head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward 
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
 running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
 sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
-and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
+and no fall: a knocked-out body is at once lying where the fall would have left it, flat on the ground with nothing in its hand
+(December 2026; before, it rolled onto its side 15 cm into the ground, still holding what it had). Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more. On a slope (hills and ramps) the lying body is tipped to the ground under it (December 2026, `slopeQ` and
 `tiltAbout`, worked out from `groundAt` on each screen; nothing is sent): each way it takes the gentler of the two sides, so
-that a ledge or a crate beside the body does not tip it. Reduced motion's still pose is tipped the same way.
+that a ledge or a crate beside the body does not tip it.
 
 **Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
 Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`). Each piece placed takes both hands

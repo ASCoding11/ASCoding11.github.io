@@ -8297,11 +8297,11 @@ function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
-  // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
-  // stay until they go)
+  // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they are lying down at
+  // once and stay until they go)
   for(const l of u.legs){l.position.y=.86;l.position.z=0;l.scale.y=1;l.ank=0}u.tn=null;   // (fitFeet changes them on a slope)
   if(!e.alive){kickClear(u);e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
-    if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z);tiltAbout(m,e.pos.x,e.pos.y,e.pos.z,slopeQ(e.pos.x,e.pos.z,e.pos.y,u.nq||(u.nq=new THREE.Quaternion())),Math.sin(m.rotation.z)**2)}else fallPose(e,u,t,Math.max(.001,sc));
+    fallPose(e,u,RM?9:t,Math.max(.001,sc));   // (reduced motion: no fall to watch, they are simply lying where it would have left them)
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
   if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;kickClear(u);m.scale.setScalar(BS)}
