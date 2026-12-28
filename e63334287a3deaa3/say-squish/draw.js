@@ -786,6 +786,19 @@
     if (hat) { c.fillStyle = hat; c.beginPath(); c.moveTo(-u * 0.06, -u * 0.5); c.quadraticCurveTo(-u * 0.03, -u * 0.7, u * 0.09, -u * 0.7); c.quadraticCurveTo(u * 0.22, -u * 0.7, u * 0.26, -u * 0.52); c.closePath(); c.fill(); c.stroke(); c.lineWidth = u * 0.1; c.beginPath(); c.moveTo(-u * 0.05, -u * 0.51); c.quadraticCurveTo(u * 0.1, -u * 0.56, u * 0.25, -u * 0.53); c.stroke(); c.strokeStyle = C.paper; c.lineWidth = u * 0.045; c.stroke(); c.strokeStyle = C.ink; c.lineWidth = u * 0.03; c.fillStyle = C.paper; ell(c, u * 0.08, -u * 0.735, u * 0.06, u * 0.06); c.fill(); c.stroke(); }
     c.restore();
   }
+  // where the next duckling walks on: a ring on the edge of the lawn that fills up over its last 3.6 seconds, and fades once it is on
+  function doors(c, V, X, Y, U) {
+    (V.props || []).forEach(function (b) {
+      var w = (Math.abs(b.x) - V.half) / SQ.WALK, n = clamp(1 - w / 3.6, 0, 1), q, r;
+      if (b.k !== 9 || b.down || w <= -0.5 || !n) return;
+      q = SQ.project((b.x < 0 ? -1 : 1) * (V.half - 0.34), 0, b.z); r = U * q.s * 0.36;
+      c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.42); c.globalAlpha = Math.min(1, n * 5, 1 + w * 2);
+      c.fillStyle = 'rgba(38,28,66,.28)'; ell(c, 0, 0, r, r); c.fill();
+      c.fillStyle = C.star; ell(c, 0, 0, r * n, r * n); c.fill();
+      c.lineWidth = r * 0.26; c.strokeStyle = C.ink; ell(c, 0, 0, r, r); c.stroke();
+      c.lineWidth = r * 0.13; c.strokeStyle = C.star; ell(c, 0, 0, r, r); c.stroke(); c.restore();
+    });
+  }
   function beachball(c, x, y, r, turn, sq) {
     var P = [C.paper, '#45a29a', C.paper, C.star, C.paper, '#e07fae'], i, a; c.save(); c.translate(x, y - r * (1 - sq)); c.scale(1 + sq, 1 - sq); c.save(); ell(c, 0, 0, r, r); c.clip(); c.rotate(turn);
     for (i = 0; i < 6; i++) { a = i * TAU / 6; c.fillStyle = P[i]; c.beginPath(); c.moveTo(r * 0.22, -r * 0.16); c.quadraticCurveTo(Math.cos(a + 0.2) * r * 0.8, Math.sin(a + 0.2) * r * 0.8, Math.cos(a) * r * 1.5, Math.sin(a) * r * 1.5); c.lineTo(Math.cos(a + TAU / 6) * r * 1.5, Math.sin(a + TAU / 6) * r * 1.5); c.quadraticCurveTo(Math.cos(a + TAU / 6 + 0.2) * r * 0.8, Math.sin(a + TAU / 6 + 0.2) * r * 0.8, r * 0.22, -r * 0.16); c.fill(); }
@@ -976,6 +989,7 @@
       else if (me >= 0 && V.ps[me] && !V.ps[me].off) mine(c, V.ps[me].x, V.ps[me].z, X, Y, U);
     }
     var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat(props.map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 16 ? 97 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && b.k < 12 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
+    if (V.kind === 'ducks' && !V.photo) doors(c, V, X, Y, U);
     order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = props[e[1] - 100]; if (p.k === 10 || p.k === 11 || p.k === 14 || p.k === 16) return; if (p.k === 15) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.42 * q.s, U * 0.11 * q.s); c.fill(); return; } if (p.k >= 12) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.3 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     function one(e) {
