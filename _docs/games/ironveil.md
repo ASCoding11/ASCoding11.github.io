@@ -185,6 +185,8 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
   and stays down till it has gone off (as `nerve.js` does for the enemy).
 - **Under half health (`hurt`), or just hit:** he goes to a spot near his place that hides him, kneeling, from the men
   he has seen (where he saw them), and kneels there. He comes back when better, or when you have moved `reach` 6 m.
+  He walks to within 0.2 m of the spot (it was 0.4, but a spot is only 0.3 m in from the end of what hides him, so a
+  man at the end of a wall could kneel in plain sight), and a spot must have room to stand (`blocked`).
   Never if he is more than `far` 12 m from you, running in, or holding a post. A hidden man does not shoot.
 - **Whom he shoots:** not simply the nearest (`rank`): a man about to throw first, then a machine gunner, then one
   aiming at you or near you, and one your other man has not taken. He stays with a target for about a second
@@ -192,7 +194,10 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
 The enemy (`enemy.js`):
 - **A rifleman under half health falls back once** (`MO.TUNE.enemy.back`) to a spot further from you with something
   solid in the way. Not an officer, a man in the middle of a charge, one sent after you by the mission, or with you
-  within 5.5 m.
+  within 5.5 m. He looks only in the half that leads away from you (240 spots): looking all round with 120, he
+  missed the few good ones about once in 25 looks and then walked on towards you, out of reach of them.
+  Every place anyone picks for cover is also tested for room to stand (`blocked`, his own 0.3 m): the walking map is in
+  squares, so the skin of a wall can count as ground, and about 1 pick in 10 was in there. He then stood against your side of it.
 - **Cover is chosen, not first found:** near, at a fair range, and not where a mate is.
 - **Without sight of you** he picks cover, faces and moves by where he last saw or heard you, and a hit or a mate's
   death tells him only what he could have heard or felt (`heard`), never your true place through a wall.

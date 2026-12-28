@@ -72,6 +72,9 @@ why) before changing it.
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
+  Let go on the ground, the held haymaker goes from the pose he is in straight to the blow landing (`actor.loose(S.mv, act.hayWind)`
+  in `hero.js`, `m.from` in `chars.js`): the `lunge` clip starts with the fist at the hip, so without it the wound-up fist dropped
+  .6 m and came back up in two frames. `tests/moves.js` checks it after a short hold and a long one (`r.loose`).
   The haymaker let go on the ground must not freeze where it lands: `lunge` has `thru: 'hay'`, and `actor.thru` in `hero.js`
   carries the fist on across him, turns the chest after it and brings him back up to guard (`PO.hayThru`, `PO.hayUp`). It is
   only how he looks after the hit: when it lands, its reach, damage and length are the move's own. A move without `thru` is untouched.

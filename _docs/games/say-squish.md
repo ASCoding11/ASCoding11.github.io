@@ -125,25 +125,29 @@ there were other rounds.
 - **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
   in the air when they are. Roles swap every photo and pairs change (`cast`, from the seed and photo number only; with an odd number
-  one real one has two copying). You can't cross the glass; bumping people on your own side is allowed. **There is no countdown**:
+  one real one has two copying). You can't cross the glass. **On their feet people squeeze past each other** (`MIRROR.squeeze`:
+  seven tenths of the overlap is let through and nobody is knocked); only a hop is a barge. Without this the real one could not get
+  away in a crowd and won 38% of pairs at eight. **There is no countdown**:
   no 3-2-1, no music build-up and no late viewfinder, and only the instant of the flash counts (`likeness`). With a countdown the real
   one simply turned round at the last moment and a reflection with any delay lost. A photo is worth 160 between a pair: the
   reflection gets its share by how good the copy is and the real one the rest, so standing still as the real one pays nothing. The
   numbers are `MIRROR` in `core.js`. No twists (wind and sea would push the two sides differently) and no secret state is sent.
-  Measured with bots over 60 matches a size, 2 to 8 players: the reflection makes 91 to 101 a photo and the real one 59 to 69, and
-  with 0.2 s of extra delay the reflection still makes 57 to 64 (62 to 69% of that) and wins 35 to 39% of pairs. **Still weak**: the
-  real one wins only 37% of pairs at 6 and 8, circling or hopping does no better than ordinary play, and the reflection's job is harder
-  for a friend than for whoever runs the room. Not tried with people.
+  Measured with bots of skill 0.42 over 400 matches at 2, 4, 6 and 8: the real one wins 42 to 44% of pairs with no delay, 50 to 54%
+  when every reflection sees them 0.1 s late (`S.lag`) and 58 to 60% at 0.2 s. `rules.js pay` holds both ends between 38 and 62%.
+  **Don't tune this with no delay only**: making the real one's life easier (`far`, `up`, `squeeze`) lifts all three together, so
+  what looks even with bots is lopsided for friends on their own phones. **Still weak**: over the internet the reflection's job is
+  harder for a friend than for whoever runs the room. Eight players and their reflections are crowded to look at. Not tried with people.
 - **Who Was It?** (`who`, preview only like the rest): one player, or the dog, has a tummy ache and lets out three little
   green puffs a photo. Only the culprit's own screen says so. A puff comes up 0.6 to 2 s after it is let out (`late`, `later`)
-  and up to 1.65 away (`off`), so it is a clue and not a pointer. At the flash a big green cloud goes off round the culprit:
+  and up to 1.65 away (`off`), so it is a clue and not a pointer. With two or three there is nobody else to suspect, so theirs
+  comes up further off (`from`, `off`: 0.6 to 2.7 with two, 0.4 to 2.1 with three). At the flash a big green cloud goes off round the culprit:
   anybody within `cloud` (a dashed ring on the finished photo) is caught and scores little, anybody clear scores, and more for
   being beside somebody who isn't the culprit (`company`), which is why nobody can just sit in a corner. The culprit scores for
   each person caught, at a rate set by how many are playing (`head`), and should act normal and get close. It moves on every
   photo (`culprit`, from the seed and the photo's number, weighted to even out turns); the dog is likelier with few players
-  (`dog`). The numbers are `WHO` in `core.js`. Measured with bots over 100 rounds a size with 0.2 s of delay, 2 to 8 players:
-  the culprit makes 64 to 103 a photo and somebody innocent 60 to 96, within about a tenth of each other; a careful watcher
-  names the culprit by the flash 92% of the time with two, 84% with three and 74 to 79% with four to eight. What pays an innocent
+  (`dog`). The numbers are `WHO` in `core.js`. Measured with bots over 900 matches a size: somebody innocent's top suspect at the
+  flash is the culprit this often, at skill 0.42 and at 0.9: two players 75% and 78%, three 65% and 74%, four to eight 55 to 63%
+  and 75 to 79% (`rules.js pay` holds two and three between 58 and 83%). What pays an innocent
   is keeping beside somebody, watching right up to the end and stepping away from the suspect in the last two seconds.
   **Still weak**: with eight that is worth only about 1.15 times as much (even knowing the culprit for certain barely helps),
   watching is easy with two or three, and it has not been tried with people. Nothing on anybody
@@ -286,8 +290,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's, the hats', the mirror's and Who Was It?'s rules one by one. `fair` has
   Bad Photographer's: turns, pay, who can steer and snap, the length of a round, both jobs at 2 to 8 players, and that skill pays in each.
-  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan and Pie Fight, where 14 were mostly luck, and 40 of Who Was It?).
-  `pay` checks that playing well pays with eight in Ducks and Ah-Choo! (under a minute).
+  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan and Pie Fight, where 14 were mostly luck, 40 of Who Was It? and 400 of Bad Mirror).
+  `pay` checks that playing well pays with eight in Ducks and Ah-Choo!, and that Bad Mirror and Who Was It? stay fair at every table size.
   `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard, the camera in your hands and in somebody else's) and `tests/online.js play|kinds|hand|camera|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
