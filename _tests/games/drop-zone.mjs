@@ -560,6 +560,16 @@ export default {
         t.check(slid < .19 && up > .03 && off < .001, `turning ${side} on the spot, the planted shoe slid ${(slid * 100).toFixed(0)} cm in a quarter turn, a foot came up ${(up * 100).toFixed(0)} cm, and the figure was ${off.toFixed(3)} rad behind the view`);
       }
     },
+    'a fighter picked up is on their feet on screen within two thirds of a second': { spec: mode('du'), test: async t => {
+      await field(t);
+      const id = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]), id = [...D.bots.keys()].find(id => D.teamOf(id) !== tm), m = D.bots.get(id), P = __b.pos.clone(); P.x += 2; m.ai = null;
+        window.__pin2 = setInterval(() => { m.present = true; m.st = 'ground'; m.local = false; m.vel.set(0, 0, 0); m.pos.copy(P); }, 16);
+        window.__up = () => { m.model.updateMatrixWorld(true); return m.model.userData.bones[7].getWorldPosition(new m.pos.constructor()).y - m.pos.y; }; return id; });
+      const up = () => t.eval(() => __up()), set = (down) => t.eval(([id, down]) => { const m = __dz.bots.get(id); m.dn = down; m.hp = down ? 90 : 30; }, [id, down]);
+      await t.run(400); const stood = await up(); await set(true); await t.run(1200); const lay = await up(); await set(false); await t.run(660); const now = await up();
+      t.check(lay < stood - 0.5 && now > stood - 0.12, `their head stood at ${stood.toFixed(2)} m, lay at ${lay.toFixed(2)} m, and 0.66 s after they were picked up was at ${now.toFixed(2)} m`);
+      await t.eval(() => clearInterval(__pin2));
+    } },
     'a jump gathers the knees over the top and reaches down to land': async t => {
       await field(t); await t.run(600);
       // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
@@ -742,6 +752,7 @@ export default {
     { name: 'nobody can be picked up', find: 'if(e.revT>=REV_T){', put: 'if(e.revT>=99){', test: 'in Duos a knocked-down team-mate can be picked up, and you are out only when both are down' },
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
+    { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
     { name: 'a kneeling head cannot be hit', find: 'if(!online&&e.model&&e.model.userData.rk>0){', put: 'if(0){', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a bot stays on its knee', find: 'if(e.revT>0&&u.rvA>0)return e.revId;', put: 'if(e.revT>0)return e.revId;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'nobody drinks', find: 'to=sm01(e.useT/.3);', put: 'to=0;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },

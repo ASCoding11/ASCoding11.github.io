@@ -593,10 +593,10 @@ whose figure nobody on this screen can shoot, the one on the ground lifts head a
 under the chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it
 takes back that share of `u.dk` in the drawing only), so standing has no jump. Anyone else (another team, and everyone if you have
 none, as a spectator from outside a team) keeps the head inside the low hit box until it is done: looks up, plants the hand,
-shifts the weight, then gets up in about 1.1 s. Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
+shifts the weight, then gets up in about 0.55 s once picked up (it took 1.1 s, long after they could be hit standing). Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
 comes up with them. Drawn only where the progress is known: a revive by you or by a bot this machine runs. Nothing is sent for it,
 so other windows, including that of someone picked up by another player, see them lie until it is done and then get up (also about
-1.1 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
+0.55 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.

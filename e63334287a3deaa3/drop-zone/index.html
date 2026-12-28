@@ -8234,7 +8234,7 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
-  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?1.1:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?.55:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
   u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
   if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.own=!!u.rp&&ownSide(e);u.up=u.own?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
