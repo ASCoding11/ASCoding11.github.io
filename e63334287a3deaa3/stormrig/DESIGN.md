@@ -419,6 +419,12 @@ toe. A suit's boot is longer and thicker, so it swung up to 5.6 cm under flat gr
 Each suit now hands over the outermost points of its boots' undersides (about 25 a foot) and the ankle is raised by whatever the lowest
 of them needs. Within half a centimetre on flat ground now, for both suits. Drawing only, about 5 microseconds a frame.
 
+**Kit's own soles.** On foot Kit uses the same test, with points taken from the shoe's skin (`soles` in foot.js), and one thing
+more, since the walk and sprint clips are not flat: walking, both shoes were up to 2 cm over the floor as one foot took over, and
+sprinting one went 1.1 cm into it. A low foot is now set down as well as raised, and the hips go down with it; a foot more than
+3.5 cm up is beginning to be in the air, and more than 6 cm is left alone. Within 0.5 cm walking, creeping, jogging and sprinting
+on the flat, and the feet are where they were along the ground. Drawing only.
+
 **At a ledge.** Each foot used to go to whatever was under it, up to half a metre down or up, so beside a ledge one knee folded or a leg
 reached into the drop. Now a foot more than 30 cm from the level the body stands on, or more than 22 cm with a sharp break in the ground
 between, stays on that level (see the next paragraph for the boot itself). Kerbs, stairs and hills are

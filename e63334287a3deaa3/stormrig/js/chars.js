@@ -1300,25 +1300,36 @@
     kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (this._hipRoll) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, this._hipRoll)); changed = true; }
-    if (this._above()) changed = true;
+    if (this._above(true)) changed = true;
     if (changed) this._legsTo();
   };
   // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing, and getting up off the ground); true if a foot had to come up
-  AP._above = function () {
+  var _gap = [0, 0];
+  AP._above = function (plant) {
     for (var b = this.bones, fd = this._fd, pl = this.plane, o = this.root.position, i = 0, up = false; i < 2; i++) {
       var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
       ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var t = this._ft2 && this._ft2[s], kit = this.boots;
       if (kit) {   // (a suit: the lowest point of the boot as it will be drawn, against the ground the sole stands on)
-        bl.updateWorldMatrix(true, false); for (var j = 0, need = 0, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
+        bl.updateWorldMatrix(true, false); for (var j = 0, need = -9, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
           var c = kit[s][j]; _v.copy(c.p).applyMatrix4(b[c.bone].matrixWorld).sub(ank).applyQuaternion(_fdq);
           var x = _ft[s].x + _v.x, z = _ft[s].z + _v.z, gp = o.y - (this.sole || 0) + (fd ? fd[s] : 0) + (t ? t.x * _v.x + t.y * _v.z : 0) + (pl ? pl.x * (x - o.x) + pl.y * (z - o.z) : 0);
           need = Math.max(need, gp - _ft[s].y - _v.y);
         }
-        if (need > 0.002) { _ft[s].y += need; up = true; }
+        _gap[i] = -need; if (need > 0.002) { _ft[s].y += need; up = true; }
         continue;
       }
       var toe = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq), y = toe.y, n = (t ? t.x * toe.x + t.y * toe.z : 0) + o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
       if (n > 0.002) { _ft[s].y += n; up = true; }
+    }
+    // your own boots on your feet: a clip's walk has both a finger's width off the floor as one foot takes over from the other,
+    // so the lower one (and the other if it is nearly as low) is set down. Three to five centimetres and more is a stride's flight
+    if (plant && this.plant) {
+      var m = Math.min(_gap[0], _gap[1]), c = m * (1 - M.smooth((m - 0.035) / 0.025));
+      if (c > 0.001) {
+        for (i = 0; i < 2; i++) { var d = c * (1 - M.smooth((_gap[i] - m) / 0.03)); if (d > 0.001) _ft[FS[i]].y -= d; }
+        // (the hips come down with it, or a leg already straight would not reach)
+        b.pelvis.getWorldPosition(_v); _v.y -= c; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); up = true;
+      }
     }
     return up;
   };
