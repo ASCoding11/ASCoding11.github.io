@@ -47,6 +47,13 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Rules worth keeping:** going down is never the end, you always get back up near the fight; on foot, light is what
   gives you away; every blow of a boss shows itself first; whatever a scene sets must also hold when the player skips
   it, and what somebody has to know from it goes on its slide; every new effect has to be looked at on Low too, which draws without the HDR steps; Ctrl is never a control.
+- **Men and the ground:** a man stands on the collision ground, not on what is drawn. Where the two differ (the
+  heightfield under the Crown is about 25 cm below its turf) his `lift` option makes up the difference. The lift holds only
+  at his post: it fades out by 2.5 m from where he started, and is gone once he has fallen or been thrown. A new post needs
+  a look at both. Judge a difference from close by: the harbour's roofs are drawn 14 cm high only in the far model. Up a storm
+  mast the men shift only inside a patch of clear boards beside each post (`t.deck` in `js/levels/eye.js`, passed as `area`):
+  elsewhere the deck has rock heaps drawn that do not stop anybody, and an edge to walk off. A mast's post, deck or rock that
+  changes needs its patch looked at again. `_tests/games/stormrig.mjs` checks both.
 - **On a phone** a button is only there while its move is allowed (`P.can`, `js/touch.js`): whoever switches every move
   off and then asks for one has to allow that one, or there is nothing to press (`tests/thumbs.js`). What is drawn on
   the glass's left edge steps aside for a notch (`SR.Hud.notch`). On Low a blow and a hull nearly gone show as a red

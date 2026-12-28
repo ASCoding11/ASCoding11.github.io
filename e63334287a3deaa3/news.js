@@ -117,6 +117,25 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.6', title: 'Slither Snake: your longest snake is always kept', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.']},
+    {date: '2026-12-27', version: '2.248.5', title: 'Deepword: “a cat” counts as “cat”', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.']},
+    {date: '2026-12-27', version: '2.248.4', title: 'Trivium: your streak and bests are always kept', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Start the daily ten just before midnight and finish after it: your streak carries on.',
+      'Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.',
+      'The menu no longer shows a streak you have already lost.']},
+    {date: '2026-12-27', version: '2.248.3', title: 'Docket\'s pages now say it works with Moodle and Schoology', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Docket\'s page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.']},
+    {date: '2026-12-27', version: '2.248.2', title: 'Dark Splash with friends keeps up on slow computers', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.',
+      'In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.',
+      'If the player running the room has a slow computer, the monster and the clock no longer slow down for the whole room.']},
     {date: '2026-12-27', version: '2.248.1', title: 'Stackfall: your best score is always kept', kind: 'fix',
      tags: ['Stackfall'], items: [
       'Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.']},
