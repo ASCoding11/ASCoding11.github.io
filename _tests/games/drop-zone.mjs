@@ -483,6 +483,23 @@ export default {
       await t.key('1'); await t.run(700); const back = await press(['2', 17], ['1', 600]); t.same([...new Set(back.map(x => x[1]))], ['ar'], 'what shows when you change your mind before the rifle is away');
       for (const gaps of [[17, 17, 17], [100, 34, 51], [150, 120, 34]]) { const Q = await press(['2', gaps[0]], ['1', gaps[1]], ['2', gaps[2]], ['1', 600]), end = Q[Q.length - 1]; t.same([end[0], end[1], end[2], end[3]], ['ar', 'ar', 0, 1], `held, shown, swap left and guns drawn after swapping ${gaps.join(', ')} ms apart`); }
     },
+    'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0);
+        const V = p.pos.constructor, I = p.model.matrix.clone();
+        // the guns drawn right in front of the camera: how far below the middle of the view each one is
+        window.__va = () => { const L = window.__vl = [], c = D.camera; clearInterval(window.__vi); window.__vi = setInterval(() => { c.updateMatrixWorld(); const q = []; p.model.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const v = new V().setFromMatrixPosition(I).applyMatrix4(c.matrixWorldInverse); if (v.length() < 0.8) q.push(v.y); } }); L.push([p.model.userData.swp || 0, q]); }, 16); }; });
+      const press = async k => { await t.eval(() => __va()); await t.run(100); await t.key(k); await t.run(600); return t.eval(() => { clearInterval(__vi); return __vl.slice(2); }); };
+      await t.key('1'); await t.run(700); await t.page.keyboard.down('Shift'); await t.run(700);
+      for (const [k, what] of [['2', 'a rifle for a rifle'], ['1', 'and back']]) {
+        const L = await press(k), rest = L[L.length - 1][1][0], low = Math.min(...L.filter(x => x[1].length).map(x => x[1][0])), first = L.findIndex(x => x[0] > 0);
+        t.check(L.every(x => x[1].length < 2), what + ': two guns in the view at once');
+        t.check(L.some(x => !x[1].length && x[0] > 0.3 && x[0] < 0.6), what + ': the view was never empty between the two guns');
+        t.check(first > 0 && low < rest - 0.05, `${what}: the gun went only ${((rest - low) * 100).toFixed(0)} cm down`);
+      }
+      await t.key('3'); await t.run(900); const L = await press('1'), in_ = L.filter(x => x[1].length), rest = L[L.length - 1][1][0];
+      t.check(in_.length && in_[0][1][0] < rest - 0.05, `from a pistol, the rifle first showed ${((rest - in_[0][1][0]) * 100).toFixed(0)} cm below where it is held`);
+      await t.page.keyboard.up('Shift');
+    },
     'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, v = p.pos; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('sg'); p.ammo.M = 60; p.ammo.S = 10; p.inv[0].n = 1; p.inv[1].n = 1;
         // looks at the gun and the left hand all through a reload: how far it is along, whether the gun has its magazine, what the hand holds, and how far the hand is from where it holds the gun and how high it is
@@ -1226,6 +1243,7 @@ export default {
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
+    { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },

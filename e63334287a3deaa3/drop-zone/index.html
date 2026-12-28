@@ -4482,14 +4482,16 @@ function syncLimbs(){
   // (audit, November 2026) aiming an AR puts the camera at your eye and hides your body, which left nothing of the gun
   // on screen: it is drawn in front of the camera instead, low and to the right and turned in toward the middle of the
   // view, raised as you aim and shoved back by each shot (drawing only, nothing about the shot changes; not the snipers,
-  // whose scope covers the view)
-  const vw=player.alive&&state==='playing'&&isADS()?heldW(player):null,vgs=player.model.userData.gs,vim=vw&&vw.fam==='ar'&&!vw.ad?(vgs&&LX?LX.gunIM(vw.id,vgs):gunIM[vw.id]):null;   // (with your gun skin, if you wear one)
+  // whose scope covers the view). A swap (swapTo) shows here as on the body: a rifle drawn this way goes down out of the view,
+  // nothing is in front of you for a moment, and the new one comes up; anything else being put away was never in this view
+  const vw=player.alive&&state==='playing'&&isADS()?heldW(player):null,vu=player.model.userData,vsp=vu.swp||0,vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),
+    vg=vk&&atEye(vw)&&atEye(WEAP[vk])?vk:null,vgs=vu.gs,vim=vg?(vgs&&LX?LX.gunIM(vg,vgs):gunIM[vg]):null;   // (with your gun skin, if you wear one)
   if(vim&&vim.count<LIMB_N){const a=player.aimK||0,q=1-a*a*(3-2*a),kk=RM?0:player.kick||0;camera.updateMatrixWorld();
     const t=Math.tan(camera.fov*Math.PI/360)/.4245,V=VIEWM;   // (laid out for the AR's 46 degrees; a narrower view shrinks it to match)
     camera.getWorldDirection(_vd);const wr=raycast(arr(camera.position),arr(_vd),1.3,null,false),w=wr.hit?clamp((1.25-wr.t)/.7,0,1):0;   // up against a wall: the gun is pulled back and tipped down rather than poking through it
     vmW+=(w-vmW)*.25;const c=vmW;
-    _p.set(Math.min(V.x,.03+.16*camera.aspect)*t,(V.y-.12*q-.06*c)*t,V.z+.06*kk+.16*c);   // (nearer the middle on a tall screen, where the side is out of view)
-    _vq.setFromEuler(_ve.set(V.p+.08*kk-.55*c,V.yaw+.05*q+.25*c,V.r,'YXZ'));_vm.compose(_p,_vq,_s.setScalar(V.s*BS*t));
+    _p.set(Math.min(V.x,.03+.16*camera.aspect)*t,(V.y-.12*q-.06*c-.22*vd)*t,V.z+.06*kk+.16*c);   // (nearer the middle on a tall screen, where the side is out of view)
+    _vq.setFromEuler(_ve.set(V.p+.08*kk-.55*c-.6*vd,V.yaw+.05*q+.25*c,V.r,'YXZ'));_vm.compose(_p,_vq,_s.setScalar(V.s*BS*t));
     vim.setMatrixAt(vim.count++,_lm.multiplyMatrices(camera.matrixWorld,_vm));VMW.copy(_lm);vmAt=performance.now()}
   legIM.count=nl;legIM.visible=nl>0;if(nl){legIM.instanceMatrix.needsUpdate=true;legIM.geometry.attributes.legK.needsUpdate=legIM.geometry.attributes.legF.needsUpdate=true}
   fitLegIM.count=nf;fitLegIM.visible=nf>0;if(nf){fitLegIM.instanceMatrix.needsUpdate=true;fitLegIM.geometry.attributes.legK.needsUpdate=fitLegIM.geometry.attributes.legF.needsUpdate=true}
@@ -4585,6 +4587,9 @@ function setModelColor(model,hex,skinIx,fit,face){const u=model.userData;fit=fit
 // still putting away, the same thing keeps going (back to it, it comes straight back up); already coming up, what is coming
 // up goes down again from as low as it is (the two halves mirror each other).
 const SW_IN=.45,SW_HIDE=.08,SW_RATE=4;
+// how far down what is held has got at p of the way through a swap (0 none, 1 right down)
+const swDown=p=>!p?0:p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
+const atEye=w=>!!w&&w.fam==='ar'&&!w.ad;   // aimed with the camera at your eye and no scope: drawn in front of the view
 function swapTo(u,k){const p=u.sw>0?1-u.sw:1;
   if(p>=SW_IN){u.gq=u.gk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);
   u.gk=k;u.swNew=1}
@@ -8635,7 +8640,7 @@ function poseModel(e,dt){
   // All of it is worked out as if the arm were at rest and then carried along with the right arm (heldFollow).
   const g=u.gun,gk=u.gk,wp=!!WEAP[gk],K=KICK[gk];let rlp=-1;u.rlK=null;u.rlE=false;
   // how far through a swap (0 none), and how far down it has whatever is in the hand: away with the old, up with the new
-  const swd=!u.swp?0:u.swp<SW_IN?sm01(u.swp/SW_IN):1-sm01((u.swp-SW_IN)/(1-SW_IN));
+  const swd=swDown(u.swp);
   if(u.rt>0&&!(e.reloadT>0&&gk==='sg')){u.rt=Math.max(0,u.rt-dt*6);reloadTurn(u,u.rt)}   // a shotgun reload cut off: the chest comes back round over a moment
   if(gk==='cb'){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
