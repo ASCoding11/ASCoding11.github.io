@@ -30,6 +30,11 @@ const { chromium } = require('playwright');
     // dust between him and the camera is cut away: as much of his red is seen as with none there
     const g = GB.R.renderer.getContext(), red = () => { GB.R.draw = draw; tick(); const w = g.drawingBufferWidth, h = g.drawingBufferHeight, d = new Uint8Array(w * h * 4); g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, d); GB.R.draw = d2 => GB.emit('drawn', d2); let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 90 && d[i] > d[i + 1] * 2 && d[i] > d[i + 2] * 1.8) n++; return n; };
     at(X, HI, Z); clean(); run(120); const none = red(); for (let i = 0; i < 40; i++) { const u = .15 + .8 * i / 40; GB.FX.puff(Cam.pos.x + (P.cpos.x - Cam.pos.x) * u, Cam.pos.y + (P.cpos.y - Cam.pos.y) * u, Cam.pos.z + (P.cpos.z - Cam.pos.z) * u, 1, { s0: 1.4, s1: 1.8, speed: .1, area: .8, life: 3, a: .9, fade: 0, drag: 0, grav: 0, wind: 0, col: [.95, .93, .9] }); } run(3); out.red = none; out.seen = red() / none;
+    // down through a roof and standing in the hole: what is broken away is open ground, what still stands is a wall, and nobody is flung out through it
+    { const H = GB.City.list.filter(b => !b.cells && b.nx >= 4 && b.nz >= 4)[0]; H.open(); for (let j = 0; j < H.ny; j++) for (const k of [1, 2]) for (const i of [1, 2]) H.cells[(j * H.nz + k) * H.nx + i] = 0;
+      const hx = H.x + 6, hz = H.z + 6, walk = yaw => { at(hx, W.ground(hx, hz, H.y0 + 2).y, hz, yaw); P.setMode('ground'); let far = 0, was = P.pos.clone(); keys({ y: 1 }); run(90, () => { far = Math.max(far, Math.hypot(P.pos.x - was.x, P.pos.z - was.z)); was.copy(P.pos); return false; }); keys(); return far; };
+      out.hole = 0; out.holeIn = 1; for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { out.hole = Math.max(out.hole, walk(yaw)); const u = P.pos.x - H.x, v = P.pos.z - H.z; if (u < 4.3 || u > 11.7 || v < 4.3 || v > 11.7 || W.touch(P.cpos, .25, { x: 0, y: 0, z: 0, n: 0 }).n) out.holeIn = 0; }
+      H.cells[H.nx * 0 + 1] = 0; walk(Math.PI); out.holeOut = H.z - P.pos.z; }
     return out;
   });
   const ok = (k, lo, hi, s) => { const v = r[k], t = v >= lo && v <= hi; if (!t) bad++; console.log(`${t ? 'ok  ' : 'BAD '} ${s}: ${(+v).toFixed(2)} (${lo} to ${hi})`); };
@@ -37,5 +42,6 @@ const { chromium } = require('playwright');
   ok('thrown', 2, 99, 'thrown at a building, he goes into it (bits broken)'); ok('sides', 1, 1, 'left and right turn them opposite ways'); ok('over', 1, 1, 'looking down, the big one comes over the top and drives them down');
   ok('met', 1, 1, 'a punch as their blow comes: the fists meet'); ok('metHurt', 0, 0, 'and it does not hurt him'); ok('early', 0, 0, 'too early, they do not');
   ok('ends', 1, 7, 'a clerk is gone after so many blows'); ok('away', 0, 260, 'and that far from where it began (m)'); ok('inks', 1, 1, 'the ink drawing, tried sixty times in a second'); ok('inkOff', 0, 0, 'with flashes off'); ok('red', 60, 1e6, 'his red in the picture (dots)'); ok('seen', .8, 1.3, 'and behind forty puffs of dust (of that)');
+  ok('hole', .03, .4, 'standing in a hole broken through a building, the furthest he goes in one frame of walking (m)'); ok('holeIn', 1, 1, 'the walls round it stop him, all four'); ok('holeOut', .3, 99, 'and where one is broken away he walks out (m past it)');
   await b.close(); console.log(bad ? 'BAD: ' + bad : 'all ok'); process.exitCode = bad ? 1 : 0;
 })();
