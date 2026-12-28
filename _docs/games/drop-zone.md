@@ -507,6 +507,10 @@ it. The three build pieces are only in the hotbar while you are building (`#slot
 comes back out, and Q/Z, F/X and C/E still go straight to a piece as before; a slot key, the crowbar or Aim leaves
 build mode and the pieces go away again.
 
+**The pickaxe swing goes round the chest (December 2026):** `SWING`'s hand targets (`h`, `SWING_CHAIN`) stay wide of
+the chest and well ahead of it: over the shoulder in the wind-up, out in front of the right hip in the follow-through.
+The left hand only comes to the bar (`lw`) as the bar comes forward, or its arm has to reach through the chest.
+
 **Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
 `animModel`), and `animModel` around it eases the legs (`EASE_LEG`, 0.13 s) and the arms (`EASE_ARM`, 0.16 s) from where
 they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the ground, 2 skydive, 3 a jump on foot, 4 and

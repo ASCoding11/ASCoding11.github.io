@@ -4523,6 +4523,8 @@ const BUILD_ACT={wall:{a:[.56,1.2,.58],b:[.7,1.84,.34],la:-.3,lb:-.1},floor:{a:[
 // and out, 1 speeding up, 2 slowing down); null is the pose it starts from (whatever was showing, so swings chain without a
 // jump) and goes back to. The keys are joined by a smooth curve (Catmull-Rom through them), so the bar's head travels in
 // arcs rather than straight lines between keys. Read from the camera behind the right shoulder:
+//   (December 2026: the hands stay wide and well ahead of the chest, so that neither arm passes through it: the
+//   follow-through's are out in front of the right hip, and the left hand only comes to the bar as it comes forward)
 //   anticipation 0 to 0.08 s: both hands bring the bar up over the right shoulder and cock it back behind the head (chest
 //     turned right and leaning back), and it hangs there a moment (0.10 s), cocked a little further;
 //   strike 0.10 to 0.14 s, speeding up: straight up over the head (0.12 s) and down in front (contact at 0.14 s, SWING_HIT:
@@ -4533,12 +4535,12 @@ const BUILD_ACT={wall:{a:[.56,1.2,.58],b:[.7,1.84,.34],la:-.3,lb:-.1},floor:{a:[
 //     swing's wind-up has further to travel and the swings run into each other.
 // The damage itself still lands at the press, as before (nothing about the hit changed, only what you see and hear).
 const SWING=[[0,null],
-  [.08,pose({lean:.14,turn:-.55,roll:.08,L:[1.4,.4,-.2,1.2],h:[.36,1.84,.1],bp:3.7,by:.35,lw:.75,sl:-.04,sr:.05}),2],
-  [.10,pose({lean:.17,turn:-.62,roll:.09,L:[1.5,.4,-.2,1.2],h:[.34,1.88,.14],bp:3.92,by:.4,lw:1,sl:-.04,sr:.05}),0],
-  [.12,pose({lean:-.02,turn:-.2,roll:.03,L:[1.4,.5,0,.8],h:[.22,1.94,-.18],bp:1.75,by:.12,lw:1,sl:-.04,sr:.04}),1],
+  [.08,pose({lean:.14,turn:-.55,roll:.08,L:[1.4,.4,-.2,1.2],h:[.36,1.84,.1],bp:3.7,by:.35,lw:.25,sl:-.04,sr:.05}),2],
+  [.10,pose({lean:.17,turn:-.62,roll:.09,L:[1.5,.4,-.2,1.2],h:[.34,1.88,.14],bp:3.92,by:.4,lw:.3,sl:-.04,sr:.05}),0],
+  [.12,pose({lean:-.02,turn:-.2,roll:.03,L:[1.4,.5,0,.8],h:[.22,1.94,-.18],bp:1.75,by:.12,lw:.6,sl:-.04,sr:.04}),1],
   [.14,pose({lean:-.32,turn:.3,roll:-.05,L:[.2,.7,0,.3],h:[.08,1.34,-.58],bp:.12,by:.15,lw:1,sl:-.04,sr:.03}),1],
-  [.27,pose({lean:-.47,turn:.62,roll:-.08,L:[-.6,.9,0,.3],h:[-.1,1.02,-.38],bp:-1.15,by:.9,lw:1,sl:-.04,sr:.03}),2],
-  [.33,pose({lean:-.32,turn:.46,roll:-.05,L:[-.6,.8,0,.35],h:[0,1.12,-.42],bp:-.78,by:.7,lw:.6,sl:-.04,sr:.03}),0],
+  [.27,pose({lean:-.47,turn:.62,roll:-.08,L:[-.6,.9,0,.3],h:[.14,1.05,-.56],bp:-1.15,by:.9,lw:1,sl:-.04,sr:.03}),2],
+  [.33,pose({lean:-.32,turn:.46,roll:-.05,L:[-.6,.8,0,.35],h:[.2,1.16,-.52],bp:-.78,by:.7,lw:.6,sl:-.04,sr:.03}),0],
   [.39,pose({lean:-.1,turn:.1,L:[-1.2,.5,-.1,.4],h:[.42,1.27,-.3],bp:1.35,by:-.4,lw:0,sl:-.04,sr:.03}),0],
   [.45,null,0]];
 const SWING_CHAIN=pose({lean:.06,turn:-.3,roll:.04,L:[.9,.4,-.15,1],h:[.4,1.66,.02],bp:3.2,by:.25,lw:.4,sl:-.04,sr:.04});

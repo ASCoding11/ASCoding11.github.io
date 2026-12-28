@@ -507,6 +507,19 @@ export default {
       t.need(await t.eval(() => __dz.tryBuild(__dz.playerBuildSpec('wall'), __dz.player)), 'no wall went up'); await t.run(180); const up = await hands();
       t.check(up[1][0] > 0.4 && up[1][1] > 1.2 && up[1][1] > ready[1][1] + 0.25, `the right hand went ${up[1][0].toFixed(2)} out and ${up[1][1].toFixed(2)} up (from ${ready[1][1].toFixed(2)})`);
     },
+    'the pickaxe swing goes round the chest: neither arm passes through it': async t => {
+      await field(t);
+      await t.eval(() => { __dz.selectSlot(__dz.player, -1);
+        // how far each arm (the forearm and the outer half of the upper arm) is inside the chest, in the chest's own space
+        window.__deep = () => { const u = __dz.player.model.userData, b = u.bones, V = __dz.player.pos.constructor;
+          return [[-.36, -.1], [.35, .3]].map(([sx, hx], k) => { const half = new V(hx - sx, -.02, -.5).multiplyScalar(.65), S = b[2 + k].position.clone(); S.y += 1.04;
+            const E = half.clone().applyQuaternion(b[2 + k].quaternion).add(S), H = half.clone().applyQuaternion(b[4 + k].quaternion).applyQuaternion(b[2 + k].quaternion).add(E);
+            let deep = 0; for (const [A, B, from] of [[S, E, .5], [E, H, 0]]) for (let f = from; f <= 1.001; f += .1) { const q = A.clone().lerp(B, f); if (q.y > .95 && q.y < 1.55) deep = Math.max(deep, Math.min(.29 - Math.abs(q.x), q.z + .23)); }
+            return deep; }); }; });
+      await t.run(700);
+      await t.eval(() => __dz.fire()); const worst = [0, 0]; for (let i = 0; i < 30; i++) { await t.run(17); (await t.eval(() => __deep())).forEach((d, k) => worst[k] = Math.max(worst[k], d)); }
+      t.check(worst[0] < .07 && worst[1] < .04, `in the swing the left arm went ${(worst[0] * 100).toFixed(0)} cm into the chest and the right ${(worst[1] * 100).toFixed(0)} cm`);
+    },
     'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
       await field(t);
       // both hands' heights, and how far the head is in front of the feet
@@ -1077,6 +1090,8 @@ export default {
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
+    { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
+    { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
