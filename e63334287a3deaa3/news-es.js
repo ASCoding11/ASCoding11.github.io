@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake: your longest snake is always kept": "Slither Snake: tu serpiente más larga siempre se guarda",
+    "Slither Snake": "Slither Snake",
+    "Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.": "Sal, cambia de app o cierra la página en plena partida récord y tu nueva serpiente más larga cuenta igual.",
     "Deepword: “a cat” counts as “cat”": "Deepword: «a cat» cuenta como «cat»",
     "Deepword": "Deepword",
     "Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.": "Escribe «a cat», «an apple» o «some bread» y cuenta igual que la palabra sola.",
