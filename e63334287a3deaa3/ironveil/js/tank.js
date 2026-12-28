@@ -55,7 +55,7 @@
   const geoOf = (b, mat) => b.merged(mat, false);
 
   function model() {
-    const F = 'paint_armour', S = 'steel_dark', mud = [0.8, 0.76, 0.68];
+    const F = 'paint_armour', S = 'steel_dark', R = 'wreck', mud = [0.8, 0.76, 0.68];
     const g = new THREE.Group(), hull = new THREE.Group(), turret = new THREE.Group(), gun = new THREE.Group(), barrel = new THREE.Group(), lid = new THREE.Group();
     g.add(hull); hull.add(turret); turret.position.set(0, DECK, TZ); turret.add(gun); gun.position.set(0, 0.34, 1.0); gun.add(barrel); turret.add(lid); lid.position.set(0.42, 0.9, -0.77);
     const hb = new MO.Builder(), tb = new MO.Builder(), gb = new MO.Builder(), bb = new MO.Builder(), cb = new MO.Builder();
@@ -77,7 +77,7 @@
     // the glacis: the driver's visor (left), the hull machine gun in its ball mount (right), spare track links
     { let p = gl(0.76); hb.box(F, 0.46, 0.12, 0.2, 0.52, p[1] + 0.03, p[0], { rx: GA, ch: 0.02 }); hb.box(S, 0.3, 0.025, 0.04, 0.52, p[1] + 0.07, p[0] + 0.05, { rx: GA, ch: 0 });
       p = gl(0.55); hb.sph(F, 0.13, -0.55, p[1] + 0.02, p[0] + 0.02, { seg: 12, seg2: 8 }); hb.cyl(S, 0.022, 0.024, 0.5, -0.55, p[1] + 0.03, p[0] + 0.25, { rx: PI / 2 + 0.04, seg: 6 });
-      p = gl(0.2); for (let i = 0; i < 4; i++) hb.box(S, 0.42, 0.04, 0.13, -0.72 + i * 0.48, p[1] + 0.03, p[0], { rx: GA, ch: 0, col: 1.3 }); }
+      p = gl(0.2); for (let i = 0; i < 4; i++) hb.box(R, 0.42, 0.04, 0.13, -0.72 + i * 0.48, p[1] + 0.03, p[0], { rx: GA, ch: 0, col: 1.2 }); }
     // the engine deck: two grilles, two hatches, a rolled tarpaulin and a jerrycan; tools on the fenders; the aerial
     for (const s of [-1, 1]) { hb.box(S, 0.78, 0.04, 0.95, s * 0.47, DECK + 0.02, -1.72, { ch: 0.01 }); for (let i = 0; i < 8; i++) hb.box(F, 0.74, 0.04, 0.03, s * 0.47, DECK + 0.045, -2.13 + i * 0.118, { ch: 0, col: 0.9 });
       hb.box(F, 0.7, 0.05, 0.5, s * 0.47, DECK + 0.025, -0.92, { ch: 0.015, col: 1.05 }); hb.box(S, 0.2, 0.03, 0.03, s * 0.47, DECK + 0.07, -0.8, { ch: 0 }); }
@@ -87,6 +87,26 @@
     hb.box('planks', 0.06, 0.05, 0.9, -1.3, 1.16, -0.3, { ch: 0.008 }); hb.box(S, 0.36, 0.05, 0.06, -1.3, 1.16, 0.12, { ch: 0.01 });          // a pick on the right
     hb.cyl(S, 0.04, 0.05, 0.1, -0.98, DECK + 0.05, -2.2, { seg: 8 }); hb.cyl(S, 0.006, 0.009, 2.1, -0.98, DECK + 1.1, -2.2, { seg: 4 });       // the aerial
     hb.cyl(S, 0.98, 0.98, 0.05, 0, DECK + 0.02, TZ, { seg: 28 });                                                                              // the turret ring
+    // the sides, so they aren't bare plates (December 2026): the joint between the two side plates, bolts, ribs and a worn edge on the
+    // fenders, a driver's side port; spare links and a stowage bin on the left, the tow cable and the jack on the right
+    const RU = [1.3, 1.1, 0.95], side1 = 1.23, LK = [0.85, 0.98, 1.1];
+    // a spare track link hung on a plate: the web, its two cross bars, the guide horn and the pin's bright ends (o: which way is out)
+    const link = (b, x, y, z, rz, o) => { const at = (u, v) => [x + (u * Math.cos(rz) - v * Math.sin(rz)), y + (u * Math.sin(rz) + v * Math.cos(rz))], bx = (w, h, d, u, v, dz, col) => { const p = at(u * o, v); b.box(R, w, h, d, p[0], p[1], z + dz, { rz, ch: 0, col }); };
+      bx(0.025, 0.3, 0.085, 0, 0, 0, LK); for (const v of [-0.095, 0.095]) bx(0.022, 0.07, 0.115, 0.018, v, 0, [1.0, 1.12, 1.25]); bx(0.05, 0.05, 0.035, 0.03, 0, 0, [1.15, 1.28, 1.4]); for (const v of [-0.155, 0.155]) bx(0.022, 0.014, 0.022, 0.004, v, 0.03, [1.45, 1.6, 1.75]); };
+    for (const s of [-1, 1]) { const X = s * side1;
+      hb.box(F, 0.03, 0.035, 4.2, X, DECK - 0.03, -0.42, { ch: 0, col: 1.12 }); hb.box(S, 0.012, 0.6, 0.018, X, 1.42, -0.72, { ch: 0, col: 0.6 });
+      for (let i = 0; i < 15; i++) hb.box(S, 0.03, 0.028, 0.028, X, DECK - 0.085, 1.5 - i * 0.285, { ch: 0, col: RU });
+      for (let i = 0; i < 14; i++) hb.box(F, 0.24, 0.012, 0.03, s * 1.36, 1.117, 2.55 - i * 0.39, { ch: 0, col: 0.82 });
+      hb.box(S, 0.008, 0.032, 5.5, s * 1.482, 1.1, 0.07, { ch: 0, col: RU });
+      hb.box(F, 0.05, 0.15, 0.26, X, 1.53, 1.42, { ch: 0.012 }); hb.box(S, 0.012, 0.022, 0.17, s * (side1 + 0.026), 1.54, 1.42, { ch: 0, col: 0.4 }); }
+    hb.box(S, 0.02, 0.03, 0.94, side1 + 0.01, 1.36, 0.62, { ch: 0 });
+    for (let i = 0; i < 6; i++) link(hb, side1 + 0.03, 1.43, 0.25 + i * 0.15, 0, 1);
+    hb.box(F, 0.21, 0.27, 0.78, 1.355, 1.25, -1.32, { ch: 0.015, col: 1.04 }); hb.box(F, 0.225, 0.03, 0.8, 1.355, 1.395, -1.32, { ch: 0.008, col: 0.9 });
+    for (const z of [-1.55, -1.09]) hb.box('leather_dark', 0.235, 0.3, 0.035, 1.355, 1.265, z, { ch: 0 });
+    { const c = []; for (let i = 0; i <= 10; i++) { const u = i / 10; c.push([1.28 - u * 3.3, 1.5 - 0.13 * Math.abs(Math.sin(u * PI * 3))]); }      // the cable hangs between three hooks
+      for (let i = 0; i < 10; i++) { const p = c[i], q = c[i + 1], dz = q[0] - p[0], dy = q[1] - p[1]; hb.cyl(R, 0.021, 0.021, Math.hypot(dz, dy) + 0.012, -side1 - 0.02, (p[1] + q[1]) / 2, (p[0] + q[0]) / 2, { rx: Math.atan2(dz, dy), seg: 6, col: 1.1 }); }
+      for (let i = 0; i < 4; i++) hb.box(S, 0.06, 0.07, 0.03, -side1 - 0.02, 1.5, 1.28 - i * 1.1, { ch: 0 }); }
+    hb.box('planks', 0.2, 0.17, 0.26, -1.36, 1.2, -1.2, { ch: 0.01 }); hb.box(S, 0.12, 0.14, 0.5, -1.36, 1.18, -1.72, { ch: 0.015 }); hb.cyl(S, 0.055, 0.055, 0.3, -1.36, 1.3, -1.72, { rx: PI / 2, seg: 8, col: RU });
     hb.build(hull, { dynamic: true, ao: false });
     // ---- turret: sloped sides and a long bustle, the commander's cupola (left) with its vision blocks and lid, the loader's
     // hatch, a stowage bin on the back, and a white chevron on each side
@@ -98,6 +118,9 @@
     for (const s of [-1, 1]) { tb.box(F, 0.05, 0.13, 0.16, s * 0.86, 0.34, 0.25, { rz: s * 0.31, ch: 0.01 }); tb.box(S, 0.07, 0.07, 0.07, s * 0.8, 0.62, 0.55, { ch: 0 }); tb.box(S, 0.07, 0.07, 0.07, s * 0.8, 0.62, -0.95, { ch: 0 }); }
     cb.box('paint_tan', 0.012, 0.05, 0.2, 0, 0, -0.06, { rx: -0.86, ch: 0 }); cb.box('paint_tan', 0.012, 0.05, 0.2, 0, 0, 0.06, { rx: 0.86, ch: 0 });
     const chev = geoOf(cb, 'paint_tan'); for (const s of [-1, 1]) tb.add(chev, 'paint_tan', xf(s * 0.848, 0.37, -0.42, 0, 0, s * 0.31), [2.0, 2.15, 2.6]);
+    // spare links on the turret's cheeks, and a rail along its foot
+    for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) link(tb, s * 0.868, 0.33, 0.45 + i * 0.15, s * 0.31, s);
+      tb.cyl(S, 0.012, 0.012, 1.1, s * 0.955, 0.13, -0.5, { rx: PI / 2, seg: 5 }); for (const z of [-1.0, -0.5, 0]) tb.box(S, 0.06, 0.02, 0.02, s * 0.935, 0.13, z, { ch: 0 }); }
     tb.build(turret, { dynamic: true, ao: false });
     { const lb = new MO.Builder(); lb.cyl(F, 0.27, 0.27, 0.045, 0, 0, 0.27, { seg: 14 }); lb.box(S, 0.12, 0.03, 0.03, 0, 0.03, 0.4, { ch: 0 }); lb.build(lid, { dynamic: true, ao: false }); }
     // ---- the gun: a rounded mantlet, the recoil sleeve, the coaxial machine gun; the barrel and its muzzle brake slide back when it fires
