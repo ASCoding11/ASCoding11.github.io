@@ -35,7 +35,7 @@
 
     // ================================================================ out
     function* out() {
-      men = [['lampman', -.7, -3.5, 0], ['hand', -3.4, .5, PI / 2]].map(function (r) { return SR.Foes.man(r[0], SH.x + r[1], SR.W.terrainH(SH.x + r[1], SH.z + r[2]), SH.z + r[2], { yaw: r[3], hush: true, brain: SR.Foes.IDLE }); }); men[1].watch = function () { return men[0]; };
+      men = [['lampman', -.7, -3.5, 0, .23], ['hand', -3.4, .5, PI / 2, .26]].map(function (r) { return SR.Foes.man(r[0], SH.x + r[1], SR.W.terrainH(SH.x + r[1], SH.z + r[2]) + r[4], SH.z + r[2], { lift: r[4], yaw: r[3], hush: true, brain: SR.Foes.IDLE }); }); men[1].watch = function () { return men[0]; };
       SR.fade(0, 1.1); drift(vec(SH.x - 8.6, 67.0, SH.z - 8.8), vec(SH.x - 7.4, 66.9, SH.z - 7.5), vec(SH.x + .4, 69.9, SH.z), vec(SH.x + .1, 69.1, SH.z), 4.6, 46); yield 1.0; snd('whistle', { vol: .16, rate: .60 }); yield 1.1; say('c2_39'); yield .7; snd('whistle', { vol: .32, rate: .78 }); rattle = .25; yield .75;
       // it is coming from under the boards
       shot(vec(SH.x + .5, 67.62, SH.z - 1.2), head(men[0], -.10), 46); men[0].watch = SH; men[1].watch = SH; tween(1.5, function (k) { rattle = .25 + .75 * k; }); snd('whistle', { vol: .75, rate: 1.0 }); yield 1.05; men[1].go(SH.x - 9, SH.z - 3, 4.4, .5); yield .45;
