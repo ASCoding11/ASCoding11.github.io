@@ -171,12 +171,24 @@ length; Rematch starts again once both have pressed it.
 `mid`, and `g.sr` (`[best, host's games, guest's games, game number]`) tells the guest how the match stands. Older
 pages still work both ways: an older guest sees each game end and the next begin, an older host just plays one game.
 `g.bx` has four more numbers at its end (shots on goal, goals off a rail, own goals, average shot) and a goal event
-a seventh (1 off a rail, 2 an own goal). The pause button only opens the menu online (play goes on), and if the
-other player leaves, the match ends and you're back in the lobby. Online matches don't count for the stats or your
+a seventh (1 off a rail, 2 an own goal). The pause button and How to play only open their screens
+online (play goes on), and a hidden host tab keeps the match running on a timer. Online matches don't count for the stats or your
 bot record. gamechat.js is loaded, so a party's chat works over it. Tested with two Playwright pages in one room (a
 desktop page and a phone-sized touch page): start, scores, the guest's hits (taken by the host), a full match to the
 end, Rematch, and a player leaving; and again in December 2026 with a faked database for best of 3, new page against
 new, an older guest and an older host; not yet tried by two people on school Wi-Fi.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`ON.oppUid`, `ON.seat`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The point that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A goal the page was still holding back (`S.pend`) counts after the reload. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`.
 
 **Saved in this browser only**: `glidepuck:save` (`{ v: 1, lvl, to, table, games, ends, rec: { easy, normal, hard,
 expert: [wins, losses] }, run, help, lastMode }`, `run` being the current winning streak against any level; `games`

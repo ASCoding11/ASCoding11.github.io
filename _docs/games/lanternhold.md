@@ -40,10 +40,17 @@ NetSmooth), `h` (always 0), `ts` (server time), `j` (when they joined), and `ac`
 each with a rising number `i` and the game number `g`. The host is whoever has the highest `he` with a published
 state, else whoever joined first (`Net.elect`); it runs the game, takes each player's new actions (`takeActs`, at
 most once each, by `i`, and only for the current game), and publishes the whole state as JSON in its own node's `rs`
-about 5 times a second (`encodeRS`: phase, wave, lives, gold per player, towers, enemies, Thumper shells in the air
-and the last shots, so clients can draw them). Clients rebuild the game from it (`decodeRS`, which checks every
+about 5 times a second, or once a second between waves while nothing changes (`encodeRS`: phase, wave, lives, gold
+per player, towers, enemies, Thumper shells in the air and the last shots, so clients can draw them). The relay takes
+4 KB in one message, so `packRS` keeps `rs` under 3.4 KB: a big game puts every tower and the enemies nearest the
+lantern there (`x: 1`, and tower owners as places in the list `ow`) and the rest in a second field, `rx`, which
+belongs to the `rs` with the same `ts`. A page from before `rx` plays on without those last few enemies. Clients rebuild the game from it (`decodeRS`, which checks every
 value) and move the Gloom on between snapshots from its speed, easing towards the host's numbers. If the host
-leaves, the next player picks up the last snapshot and carries on (`he` goes up by one), and a tab in the background
+leaves, the next player picks up the last snapshot and carries on (`he` goes up by one), with its own actions the old
+host hadn't answered yet. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, never makes itself the
+host and comes back to the game the others are playing. A tab in the background
 keeps the host's game running once a second. The host picks the map and difficulty in the room's lobby and presses
 Start; anyone joining later gets a share of gold (the average, at most 250). Nodes are removed on leave and
 onDisconnect.

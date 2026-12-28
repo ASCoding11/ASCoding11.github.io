@@ -1,0 +1,33 @@
+{
+  "kind": "feature",
+  "title": "Online games hang on through bad signal",
+  "tags": [
+    "Online"
+  ],
+  "items": [
+    "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.",
+    "The game tells you when the connection is gone, and when it is back.",
+    "Typed the wrong room code? The game now tells you that nobody else is there.",
+    "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.",
+    "Play together and Join now take you straight into Tower Defense rooms.",
+    "Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.",
+    "Reload in the middle of a duel, a match in the shooters or a round of golf and you keep your score.",
+    "Your detailed paint in Chromaflage now reaches everybody, and so does a base of hundreds of builds in Battle Royale.",
+    "Two friends going for the last seat in a room? The first one gets it, and the other hears that the room is full.",
+    "Golf Tour invite links keep you on the Join screen."
+  ],
+  "es": {
+    "Online games hang on through bad signal": "Los juegos en línea aguantan la mala señal",
+    "Online": "En línea",
+    "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.": "Si pierdes la conexión en un juego en línea, ahora vuelves siendo tú: mismo nombre, mismo color, mismo lugar en la sala.",
+    "The game tells you when the connection is gone, and when it is back.": "El juego te avisa cuando se pierde la conexión y cuando vuelve.",
+    "Typed the wrong room code? The game now tells you that nobody else is there.": "¿Escribiste mal el código de la sala? Ahora el juego te avisa de que no hay nadie más.",
+    "A friend who closes the game leaves the room at once instead of standing there for 15 seconds.": "Un amigo que cierra el juego sale de la sala al momento, en vez de quedarse ahí parado 15 segundos.",
+    "Play together and Join now take you straight into Tower Defense rooms.": "Jugar juntos y Unirse ahora te llevan directo a las salas de Tower Defense.",
+    "Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.": "Glidepuck, Tank Duel, Sumo Duel, Sandspike y Rimshot esperan hasta 45 segundos a quien perdió la señal y siguen con el mismo marcador.",
+    "Reload in the middle of a duel, a match in the shooters or a round of golf and you keep your score.": "Si recargas la página en medio de un duelo, de una partida en los juegos de disparos o de una ronda de golf, conservas tu puntuación.",
+    "Your detailed paint in Chromaflage now reaches everybody, and so does a base of hundreds of builds in Battle Royale.": "Tu pintura detallada en Chromaflage ahora les llega a todos, y también una base de cientos de piezas en Battle Royale.",
+    "Two friends going for the last seat in a room? The first one gets it, and the other hears that the room is full.": "¿Dos amigos van a por el último sitio de una sala? Lo consigue el primero, y el otro se entera de que la sala está llena.",
+    "Golf Tour invite links keep you on the Join screen.": "Los enlaces de invitación de Golf Tour te dejan en la pantalla para entrar."
+  }
+}

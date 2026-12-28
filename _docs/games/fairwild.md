@@ -263,11 +263,16 @@ played, 0 in the lobby), `hi` (holes finished), `st`, `sc` (the card, "4,5,3"), 
 the mini-map) and from the host `m`, the match as JSON (`{ id, course, mode, diff, even, seed, t }`, checked by
 `cleanCfg`). The host is whoever has been in the room longest and picks the course, holes, difficulty and Stats: Own
 stats (everyone's upgrades count) or Even field (`round.even`: every level reads 0). Everyone plays the same holes
-with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. Nothing moves in
+with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. A match
+starts by itself only for players who were in the room when the host started it (its `t` is later than their `j`);
+anyone who comes in later, or back after a reload, gets Join the match or Carry on in the room. Nothing moves in
 real time (other balls only show where they stopped), so there is no `netsmooth.js`. A live leaderboard (`#lb`,
-under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the room has
+under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the match has
 finished, the winner gets `XP_WIN` (split evenly by a tie for first, which is nobody's win) and everyone gets
-`XP_BEAT` per player they beat. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
+`XP_BEAT` per player they beat. A player who finished stays in the standings after leaving, one whose connection is gone
+is waited for a minute (`MP.seen`, `GONE_MS`), and one who gave up or left on purpose is out at once. The tab keeps your card for the match
+(`fairwild:match` in sessionStorage), so after a reload Carry on in the room takes you back to your hole and shot. A host
+who was away takes on a newer match (`t`) started meanwhile. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
 and don't set a best score. Under WebDriver the 3D drawing starves the page's timers in a software renderer, so a
 test that signs in should stub `__fw.renderer.render` while it waits.
 
@@ -292,7 +297,9 @@ one on the screen. `layAhead` (first thing in every frame) does some millisecond
 next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
 nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
 behind the loading screen if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
-spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there. Rules for
+spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there.
+When the first hole is ready it only refreshes the title if the title is still up: someone who has opened another screen by
+then, or came by an invite link, stays where they are. Rules for
 new work in a hole: put a `yield` after every few milliseconds, take what it needs from the `H` it is given and never
 from the global `H`, and add what it makes to `H.group`, or `disposeGroup` can't free it.
 - The five tiling pictures (`paintDetail`, `paintGrass`, `paintGrain`, `paintLeaves`, `paintBark`) are painted in three
@@ -337,5 +344,6 @@ translated on the page by `lang.js`; text built in code, `confirm()` dialogs and
 `say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
 the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
 computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
-course names, upgrade tiers, awards and default player names stay in English. In an online lobby the line describing
-the match is still in English. A new line of text needs its entry in `es.js`.
+course names, upgrade tiers, awards and default player names stay in English. The online lobby's line describing
+the match is put on the page in pieces (`replaceChildren`), because `lang.js` only knows whole texts. A new line of
+text needs its entry in `es.js`.

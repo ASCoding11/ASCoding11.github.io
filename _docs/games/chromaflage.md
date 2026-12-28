@@ -18,10 +18,18 @@ player's own node at `rooms/cf-<code>/players/<uid>`, because the shared rules e
 refuse other paths (such as `events`) for new prefixes: position and pose (`y, po, fl, p`, and `wl`: 0, or 1 to 4
 for the way the wall a hider is stuck to faces, with `y` its height), body (`s` shape, `sz` size, `rf` glossiness),
 paint (`pv` version and `pd`, the 256 × 256 body texture as a WebP data URL, or JPEG where the browser can't make
-WebP; about 1 KB for a plain colour and 10–20 KB for a detailed pattern, re-sent at most every 1.2 s and only when
-it changed, so late joiners read it straight from the node), the last shot (`sh`), squeak (`ta`) and tag claim
+WebP, re-sent at most every 1.2 s and only when it changed, so late joiners read it straight from the node; the game
+relay takes 4 KB in one message and a detailed pattern is 10 to 20 KB, so `pd` is a smaller or rougher copy that fits
+(`Paint.encodeIn`, `PD_MAX`), and once the brush has rested for 2.5 s the whole picture follows in pieces, `f0`, `f1`…
+with their count in `fn`, each marked with the `pv` it belongs to: a page puts them together when all of one version
+are there, and a page from before the pieces keeps showing `pd`), the last shot (`sh`), squeak (`ta`) and tag claim
 (`tg`). The host (newest host number `he`, else whoever has been in the room longest) publishes the round as JSON in
-its own `rs` and checks tag claims loosely; if it leaves, the next player carries on from the last round it saw.
+its own `rs` and checks tag claims loosely; if it leaves, the next player carries on from the last round it saw. A
+page the server has stopped answering for 5 s, or that has just woken up, neither makes itself host nor runs the
+round until it has been answered again for 1.5 s (`Net.sure`), so somebody coming back never pulls the room into an
+old round. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. The running scores `sc` and `tn` keep at most 12 people, those in the room first (`keepFew`), so `rs`
+always fits in one message.
 Anything read from another player's node is untrusted (any player can make itself host with a high `he`):
 `sanitizeRS` rebuilds a received round state field by field (known phases, numbers clamped, player ids checked and
 lists capped, settings through `cleanSet`), `remoteTarget` keeps positions inside the map and angles finite, and
