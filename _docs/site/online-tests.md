@@ -43,6 +43,9 @@ at a time runs on a machine, whoever starts it; `SLOTS=3` allows three (about wh
 **Computers only:** `COMPUTER=1` in front of `run.mjs` or `test.mjs` gives every player a computer's screen and leaves out the locked phone. Such a test
 prints `later` and isn't counted as passed, so run without it before saying that phones work.
 
+**Relay switched off:** with `RELAY=off`, a test marked `relay: true` prints `relay` and isn't counted: it tests the relay itself, or a room the database
+rules refuse (Bed Battles).
+
 ## What it can't see
 
 Safari (it is Chromium at an iPhone's size), real phones going to sleep, real distances, and drawing: 3D is switched off, and frames come 30 a second. Try
