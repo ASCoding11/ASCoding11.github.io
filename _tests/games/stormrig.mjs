@@ -151,6 +151,20 @@ export default {
       t.check(trail < 6, 'in the turn his legs are flung ' + trail.toFixed(1) + ' degrees wide');
       t.check(Math.abs(end[0]) < 2.5 && Math.abs(end[1]) < 2.5, `after it he is still bent ${end[0].toFixed(1)} and ${end[1].toFixed(1)} degrees`);
     },
+    'the crew thrown off a sinking gunboat are drawn, in the air and in the sea, though the sea bed is far below them': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 14, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {};
+        const b = window.__b = SR.Foes.boat(600, 420, { yaw: 1.6, speed: 4 }), hit = (part, kind, dmg) => b.hurt(dmg, { kind, part: b.parts[part], at: b.parts[part].c, dir: new THREE.Vector3(0, 0, 1), from: P.cpos, force: 9 }); hit('turret', 'punch', 400); b.hp = 1; hit('hull', 'bolt', 9999); });
+      // a camera close on each man's hips, as when you fly past: which of his skinned meshes does the renderer take?
+      const look = () => t.eval(() => SR.G.foes.filter(m => m !== window.__b && m.a && m.a.rag).map(m => { const R = SR.R, c = R.camera, was = [c.position.clone(), c.quaternion.clone()], at = m.a.bones.pelvis.getWorldPosition(new THREE.Vector3()); let drawn = 0;
+        const skins = m.a.meshes.filter(o => o.isSkinnedMesh && o.visible); skins.forEach(o => { o.onBeforeRender = () => { drawn++; }; });
+        c.position.set(at.x + 3.5, at.y + 1, at.z + 4.5); c.lookAt(at); c.updateMatrixWorld(true); R.draw(1 / 600); skins.forEach(o => { o.onBeforeRender = () => {}; }); c.position.copy(was[0]); c.quaternion.copy(was[1]); c.updateMatrixWorld(true);
+        return { up: +(at.y - SR.Water.height(at.x, at.z)).toFixed(1), deep: +(at.y - m.a.root.position.y).toFixed(1), skins: skins.length, drawn: drawn > 0 }; }));
+      await t.run(800); const air = await look(); await t.run(2400); const sea = await look();
+      const all = ' in the air ' + JSON.stringify(air) + ', in the water ' + JSON.stringify(sea);
+      t.check(air.length === 2 && sea.length === 2 && air.every(m => m.up > 1.5 && m.deep > 6 && m.skins > 0) && sea.every(m => m.up < .5), 'there are not two men thrown over a deep sea:' + all);
+      t.check(air.concat(sea).every(m => m.drawn), 'a man of the crew is not drawn:' + all);
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -982,6 +996,7 @@ export default {
   },
 
   breaks: [
+    { name: 'the body is culled with the sea bed', file: 'js/rag.js', find: 'cullAt(a, p.pelvis);', put: '', test: 'the crew thrown off a sinking gunboat are drawn, in the air and in the sea, though the sea bed is far below them' },
     { name: 'the time before a restart is lost', file: 'js/menu.js', find: 'show(null); bank(); if (!cp', put: 'show(null); if (!cp', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'the clock of the title counts for the chapter', file: 'js/menu.js', find: 'G.time; N.on = false; }', put: 'G.time; }', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'a later save point counts as played from the start', file: 'js/menu.js', find: 'N.id !== id || N.cp !== cp)', put: 'N.id !== id)', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },

@@ -274,6 +274,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
+* **A thrown body is drawn wherever it is** (`cullAt` in rag.js). The ragdoll keeps the actor's root on the ground under
+  the hips, and each skinned mesh is culled by a sphere on that root. Over the sea the ground is the bed, 17 to 25 m down,
+  so the crew of a sinking gunboat were never seen, in the air or floating: only their guns. The spheres now ride on
+  the hips and go back to the root when he gets up. The root stays where it was.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A man's shot is seen** (`a.recoil` = 2.8 on the Wreckers, foes.js; `_kick` in chars.js). Their guns moved a few centimetres, and the gun
   dropped to the hip the moment a burst ended, so from across a square nothing happened but a flash. Now the muzzle jumps about 15 degrees and the
