@@ -66,6 +66,8 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   `breathe` and `breatheGun`, `tests/puff-check.js`). Not with a long gun, while sneaking or in a scene.
 - **Young people's walk** is now the capture `walkGame`, springy with soft knees (`tools/people/roles.txt`, `character: young`).
   The captured `diveRoll` was filmed beside the player's roll and left out: it ends sideways in a crouch, ours ends standing.
+- **Old people walk at 0.9 to 1.1 m/s** (`aged` in `js/peds.js`; 1.2 on a crossing), the pace their own walk was made for. At everyone
+  else's pace its short steps looked like hurrying. Whoever walks with one of them goes at their pace.
 - **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
 - **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
 - **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
