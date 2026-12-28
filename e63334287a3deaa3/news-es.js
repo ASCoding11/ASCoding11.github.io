@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Real fabric and softer skin in the realistic 3D games": "Telas reales y piel más suave en los juegos 3D realistas",
+    "Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.": "Las camisetas, los uniformes y los bañadores muestran ahora su tejido y sus pliegues de cerca, y ya no brillan como el plástico.",
+    "Light soaks into skin and glows through ears, and faces shine only where real faces do.": "La luz penetra en la piel y se ve a través de las orejas, y las caras brillan solo donde brillan las de verdad.",
+    "It's on in Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.": "Está en Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline y Warzone.",
     "Battle Royale: you can see a knocked-out player fall": "Battle Royale: ya se ve caer a un jugador eliminado",
     "Battle Royale": "Battle Royale",
     "A knocked-out player's things are drawn small until the body has gone, so they no longer hide the fall.": "Las cosas de un jugador eliminado se ven pequeñas hasta que desaparece el cuerpo, así que ya no tapan la caída.",
