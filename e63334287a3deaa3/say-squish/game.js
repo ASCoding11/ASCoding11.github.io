@@ -209,7 +209,7 @@
     if (e.k === 'fling') { p.vj -= 7; puff(p, 7, '#fff2cf'); Snd.play('fling', mine ? 1 : 0.6); word('WHEEE!', p, C.star); return; }
     if (e.k === 'boot') { V.air.kick = 1; Snd.play('boot', mine ? 1 : 0.5); puff(p, 5, '#fff2cf'); if (mine) word('BOOT!', p, SQ.team(S, e.p) ? '#ffb469' : '#8fc1ff'); return; }
     if (e.k === 'hop') { if (e.p === me && p.duck) V.dodged = performance.now() + 1400; p.vj -= 5; puff(p, 3); Snd.play('hop', v); } else if (e.k === 'land') { p.vj += 9; puff(p, 5); Snd.play('land', v); }
-    else if (e.k === 'flat') { word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
+    else if (e.k === 'flat') { if (mine || S.n < 6 || S.kind !== 'hats' && S.kind !== 'ball') word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
     else if (e.k === 'bonk') { p.vj += 7; if (mine || e.v > 0.85 && S.n < 6) word('BONK', p); if (mine) { shake = Math.max(shake, 0.6); Snd.shake(e.p === me ? 45 : 15); } Snd.play('bonk', v); if (e.by === 0) M.bonks = (M.bonks | 0) + 1; } else if (e.k === 'fell') Snd.play('fell', v);
     else if (e.k === 'bump') { p.vj += 2.5; if (S.ps[e.by]) S.ps[e.by].vj += 2.5; if (mine) Snd.play('bump', 0.7); } else if (e.k === 'off') { word('WAAAH', { x: p.x - (e.s || p.side) * 0.6, y: 0.4, z: p.z }); Snd.play('off', mine ? 0.9 : 0.45); if (mine) Snd.shake(80); }
     else if (e.k === 'slice') { Snd.play('slice', mine ? 1 : 0.4); p.vj += 4; if (mine) word('CAKE!', p, '#ffc5d8'); } else if (e.k === 'splat') { Snd.play('splat', mine ? 1 : 0.5); word('SPLAT', p, '#ffc5d8'); puff(p, 9, '#ff93b8'); }
@@ -442,7 +442,11 @@
         var aim = SQ.target(S, S.ps[me]).q; if (aim) { var ta = SQ.project(aim.x, aim.y + (aim.flat > 0 ? 0.35 : 0.8), aim.z), R = U * 0.52 * ta.s; c.save(); c.translate(m.X(ta.x), m.Y(ta.y)); if (!calm) c.rotate(now * 1.6); c.lineCap = 'round'; [[C.ink, 7], [C.star, 3.5]].forEach(function (z) { c.strokeStyle = z[0]; c.lineWidth = z[1]; for (var w = 0; w < 4; w++) { c.beginPath(); c.arc(0, 0, R, w * Math.PI / 2 + 0.3, w * Math.PI / 2 + 1.27); c.stroke(); } }); c.restore(); }
       }
       var of = S.kind === 'mirror' && me >= 0 ? SQ.cast(S) : null;
-      if (of) S.ps.forEach(function (p, i) { if (p.off || i !== of[me] && of[i] !== me) return; var a = SQ.project(p.x, p.y + 1.62, p.z); tag(m.X(a.x), m.Y(a.y), i === of[me] ? 'COPY ' + V.names[i] : V.names[i] + ' copies you', C.star); });
+      if (of) { // with an odd number two people can be copying you: side by side one name goes above the other
+        var tags = []; S.ps.forEach(function (p, i) { if (p.off || i !== of[me] && of[i] !== me) return; var a = SQ.project(p.x, p.y + 1.62, p.z); tags.push([m.X(a.x), m.Y(a.y), i === of[me] ? 'COPY ' + V.names[i] : V.names[i] + ' copies you']); });
+        if (tags.length > 1) { tags.sort(function (a, b) { return b[1] - a[1]; }); var near = clamp((190 - Math.abs(tags[0][0] - tags[1][0])) / 50, 0, 1); tags[1][1] -= near * Math.max(0, 24 - (tags[0][1] - tags[1][1])); }
+        tags.forEach(function (z) { tag(z[0], z[1], z[2], C.star); });
+      }
       if (mode === 'net' && !(S.tw === 'dark' && S.ph === 'go')) S.ps.forEach(function (p, i) { if (of && (i === of[me] || of[i] === me)) return; if (i === me || p.off || SQ.behind(S, i) || M.seats[i].bot) return; var a = SQ.project(p.x, p.y + (p.flat > 0 ? 0.78 : 1.62), p.z); tag(m.X(a.x), m.Y(a.y), V.names[i]); });
       if (me >= 0) { var p = S.ps[me], a = SQ.project(p.x, p.y + (p.flat > 0 ? 0.8 : 1.62), p.z), ax = m.X(a.x), ay = m.Y(a.y) + Math.sin(now * 7) * 3, L = 26, off = ax < L || ax > view.W - L; if (!p.off && !SQ.behind(S, me)) { ax = clamp(ax, L, view.W - L); c.save(); c.translate(ax, ay); if (off) c.rotate(ax < view.W / 2 ? Math.PI / 2 : -Math.PI / 2); c.beginPath(); c.moveTo(-11, -13); c.lineTo(11, -13); c.lineTo(0, 5); c.closePath(); c.fillStyle = '#fff'; c.strokeStyle = C.ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(); c.fill(); c.restore(); } }
     }

@@ -173,6 +173,14 @@ every path to the ground breaks too (a roof whose walls are gone), and chests an
 breaker gets twice the piece's crowbar scrap. Pieces are numbered in build order (1,185 of them), the same in every
 browser; a new match restores them (`resetMap`).
 
+**Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
+shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map
+piece's own vertices move (more at the top) and go back to the built ones (`B.p0`); a build's instance is nudged
+(`jx`, `jz`). Solids never move, so shots, movement and messages are as before; with reduced motion nothing shakes.
+A build that breaks comes apart into its own boards (`planks()`: 12, or 4 on Fast graphics and phones), which drop,
+land flat on the ground and shrink away. They are bits from the shared pool (`bitMesh`, `BIT_CAP`) with a box shape;
+with reduced motion they drop without spinning.
+
 **Loot** is decided by the match seed, so nobody has to send it: about 82% of the 40 chest spots have a chest each
 match (`spawnLoot`), and each floor spot has a 72% chance of an item (`FLOOR_R` odds); a chest gives a weapon
 (`CHEST_R` odds, better than the floor's) with its ammo, often a heal and sometimes scrap (`chestLoot`). Weapons
@@ -505,6 +513,10 @@ rising and forward falling, turned with the leading leg. A two-handed weapon sta
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
+
+**Aiming up and down (December 2026):** with a gun out on foot the chest and head tip with the aim (`u.aim`, up to
+`AIM_MAX`) and the gun swings round the shoulders (`AIM_PIV`) so its muzzle points where you look, on your own body,
+bots and other players. `headKeep` still runs after it, so the head stays where a shot at it counts.
 
 **Real steps, hits and falls (December 2026):** how the body moves on foot comes from motion capture, as small tables of
 numbers in `index.html` (no files to load) taken from the site's MotionKit; whose moves they are is in

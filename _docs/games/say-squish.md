@@ -155,7 +155,7 @@ there were other rounds.
   4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
   good half wins 60 to 76% of games. Eight players knock about three a second, so a crowd gets help to
   follow it. Past four players the room is wider (`HATS.room`, 0.14 a head each side), which at eight takes the share of people with somebody standing right in front
-  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it, words are smaller and start above the head, and hats in the
+  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it (and so is SQUISH, here and in the ball round, where eight players make it pop up about 2 and 8 times a photo), words are smaller and start above the head, and hats in the
   air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different.
 - **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
@@ -167,6 +167,10 @@ there were other rounds.
   one simply turned round at the last moment and a reflection with any delay lost. A photo is worth 160 between a pair: the
   reflection gets its share by how good the copy is and the real one the rest, so standing still as the real one pays nothing. The
   numbers are `MIRROR` in `core.js`. No twists (wind and sea would push the two sides differently) and no secret state is sent.
+  **While you play, everybody outside your pair is pale, behind your pair and has no ring** (`ours`, `sheet` and `lay` in `draw.js`): at
+  eight there are four people a side and your own partner got lost. The pale ones are drawn on a spare canvas and laid down in one go,
+  because parts of a person set their own see-throughness. In the photo, and for anyone only watching, everybody is drawn in full. When
+  two are copying you and stand together, one name goes above the other.
   Measured with bots of skill 0.42 over 400 matches at 2, 4, 6 and 8: the real one wins 42 to 44% of pairs with no delay, 50 to 54%
   when every reflection sees them 0.1 s late (`S.lag`) and 58 to 60% at 0.2 s. `rules.js pay` holds both ends between 38 and 62%.
   **Don't tune this with no delay only**: making the real one's life easier (`far`, `up`, `squeeze`) lifts all three together, so
