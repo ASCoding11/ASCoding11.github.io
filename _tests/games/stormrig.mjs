@@ -289,6 +289,22 @@ export default {
       t.check(moved > .05, `waiting, he stands like a statue: his hips move ${(moved * 100).toFixed(1)} cm`); t.check(slide < .012, `and his feet slide ${(slide * 100).toFixed(1)} cm under him`);
       t.check(reloads > 0, 'in four waits neither of them ever changes a magazine'); t.check(apart > .04, `the two of them move as one, never more than ${(apart * 100).toFixed(1)} cm out of step`);
     },
+    'a bolt in a lampman shows where it came from: from behind he folds forward on planted feet, and nothing snaps': async t => {
+      await from(t, 4, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.god = true; P.place(436, null, 735, 0); SR.G.foes.slice().forEach(f => f.dispose && f.dispose()); SR.G.foes.length = 0;
+        const V = THREE.Vector3, m = SR.Foes.man('lampman', 436, null, 720, { yaw: Math.PI / 2, brain: SR.Foes.IDLE, hp: 999, weapon: 'carbine' }), a = m.a, at = n => a.bones[n].getWorldPosition(new V()), turn = () => ['spine_02', 'upperarm_l', 'upperarm_r', 'thigh_l', 'thigh_r'].map(n => a.bones[n].getWorldQuaternion(new THREE.Quaternion()));
+        let was = null, d = null; window.__aim = null;
+        SR.on('drawn', () => { a.weaponPitch = window.__aim; a.root.updateMatrixWorld(true); const chest = at('neck_01').sub(at('pelvis')), feet = [at('foot_l'), at('foot_r')], q = turn(), o = window.__hit; if (o && was) { o.along = Math.max(o.along, chest.clone().sub(was.chest).dot(d)); o.slid = Math.max(o.slid, ...feet.map((f, i) => f.distanceTo(was.feet[i]))); o.snap = Math.max(o.snap, ...q.map((r, i) => r.angleTo(was.q[i]) * 180 / Math.PI)); was.q = q; } window.__now = { chest, feet, q }; });
+        window.__shoot = (x, z) => { d = new V(x, 0, z); was = window.__now; window.__hit = { along: 0, slid: 0, snap: 0 }; m.hurt(13, { kind: 'bolt', dir: d, at: at('spine_03') }); }; });
+      for (const aim of [null, 0]) {
+        await t.eval(a => { window.__aim = a; }, aim); const how = aim == null ? 'standing' : 'with his gun up';
+        for (const [from, x] of [['behind', 1], ['in front', -1], ['his left', 0], ['his right', 0]]) {
+          const z = from === 'his left' ? 1 : from === 'his right' ? -1 : 0; await t.run(1500); await t.eval(([x, z]) => __shoot(x, z), [x, z]); await t.run(700); const r = await t.eval(() => __hit), cm = n => (n * 100).toFixed(0);
+          t.check(r.along > (from === 'behind' ? .2 : .07), `${how}, a bolt from ${from} moves his chest only ${cm(r.along)} cm the way it was going`);
+          if (from === 'behind') { t.check(r.slid < .05, `${how}, hit from behind his foot jumps ${cm(r.slid)} cm`); t.check(r.snap < 13, `${how}, hit from behind a limb turns ${r.snap.toFixed(0)} degrees in one frame`); }
+        }
+      }
+    },
     'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.can.hop = true; P.god = true; P.steam = 1; P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0);
@@ -1091,6 +1107,8 @@ export default {
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a bolt in the back is only a shiver again', file: 'js/chars.js', find: "this.move('hitBack', { speed: 1.6, stack: true })", put: '0', test: 'a bolt in a lampman shows where it came from: from behind he folds forward on planted feet, and nothing snaps' },
+    { name: 'a bolt in the back throws him forward in a single snap', file: 'js/chars.js', find: 'in: 0.3, out: 0.3 },', put: 'in: 0.02, out: 0.3 },', test: 'a bolt in a lampman shows where it came from: from behind he folds forward on planted feet, and nothing snaps' },
     { name: 'a knee cap hangs off the folded knee', file: 'js/suit.js', find: 'fold(this.a.bones, by, e, .038,', put: 'fold(this.a.bones, by, e, 0,', test: 'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing' },
     { name: 'the heavy suit leaves its knee caps out in front', file: 'js/suit.js', find: "fold(this.a.bones, by, '_l', .06, .5, 1.5); fold(this.a.bones, by, '_r', .06, .5, 1.5);", put: '', test: 'the heavy suit keeps its knee caps on its legs: walking, leaping and coming down a folded knee has no more gap under the cap than a straight one' },
     { name: 'a landing slide stands level on a hillside', file: 'js/bird.js', find: 'S.skidT > .1 ? 1 : act.land3.w', put: 'act.land3.w', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },

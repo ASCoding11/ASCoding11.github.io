@@ -70,6 +70,8 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **The flying suit's arms have a top speed** (`easeArms` in `js/bird.js`, drawing only): into and out of fast flight
   shoulders and elbows build up to and brake from 8.5 degrees a frame. A new air pose that moves them goes through it.
 - **Both suits' knee caps are drawn in as the knee bends** (`fold` in `js/suit.js`, drawing only), or they hang off the leg.
+- **A man hit from behind folds forward** (`hitBack` in `js/chars.js`, drawing only): the direction of a hit is meant
+  to be readable from the reaction alone.
 - The hill sorting behind `W.skin` is spread over frames (`skin.work(ms, camera)`, called from `SR.Mat.lod`); it returns null until ready.
   Never sort a whole piece inside one call in play.
 - **Shade under a fallen man** (`F.lie` / `F.lying` in `js/fx.js`, asked for in `js/foes.js`): soft patches under nine bones, tilted to the drawn ground, fading in as he comes to rest and out as he gets up; only within 50 m; weaker when there are real shadows. A body at rest is looked at once and the patches are kept.

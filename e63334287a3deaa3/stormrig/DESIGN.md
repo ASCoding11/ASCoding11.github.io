@@ -261,6 +261,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Who stays on his feet shows where the blow came from** (`a.struck`, chars.js; `MP.hurt` in foes.js). `a.flinch(x, z, k)` takes the way he is **pushed**, not
   the way it came from: chest and hips swing with it on two springs, the head a moment later. On top of that a captured jolt, laid over whatever he is doing
   (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
+  A lighter one in the back (a bolt) folds him forward from the waist on planted feet (the `hitBack` move, the upper half of the stumble): with the springs alone his chest moved
+  11 degrees, against 32 from the front, now 28. From the sides it is the springs and the jolt, 10 to 16 degrees.
 * **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
