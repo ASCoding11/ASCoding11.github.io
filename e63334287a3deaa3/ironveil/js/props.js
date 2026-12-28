@@ -393,24 +393,26 @@
   const ragged = (q, n, r, k) => { const p = []; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, rr2 = r * (1 - k * 0.5 + k * q()); p.push([Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.85]); } return p; };
   /* a frame for a shape drawn flat on a wall: its x along (tx, tz), its y up, its z out along (nx, nz), at (px, py, pz) */
   const onWall = (tx, tz, nx, nz, px, py, pz) => new THREE.Matrix4().makeBasis(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx, 0, nz)).setPosition(px, py, pz);
+  /* what a wall of mat is made of where it has broken open: stone with no brick in a stone wall, the mix behind render */
+  const broken = (mat) => mat === 'stone' ? 'rubble_stone' : 'rubble';
   /* a shell hole through a wall: you see into it (the window material draws the opening: the depth of the wall round
      it, a burnt room behind, the sky in it too where the roof over it has gone, sky true); a ring of broken brick and
      stone round it, chunks of the face standing proud, joists broken off in it upstairs, soot above. (lx, ly) on the
      face at lz facing +Z after ry; r its radius */
-  function shellHole(b, q, lx, ly, lz, ry, r, sky) {
+  function shellHole(b, q, lx, ly, lz, ry, r, sky, mat) {
     const m = xf(lx, ly, lz, 0, ry, 0), at = (g, mt, x, y, z, col, rx, rry, rz) => b.add(g, mt, m.clone().multiply(xf(x, y, z, rx || 0, rry || 0, rz || 0)), col, ku(mt));
     const np = LOW ? 8 : 15, hole = ragged(q, np, r, 0.55); at(MO.holeGeo(hole, sky ? 2 : 1), 'window', 0, 0, 0.012);
-    const ring = ragged(q, np, r * 1.55, 0.5); at(MO.extrude(ring, 0.04, [hole.slice().reverse()]), 'rubble', 0, 0, 0.022, 0.85);      // the broken edge: brick and stone where the face came away
+    const ring = ragged(q, np, r * 1.55, 0.5); at(MO.extrude(ring, 0.04, [hole.slice().reverse()]), broken(mat), 0, 0, 0.022, 0.85);      // the broken edge: brick and stone where the face came away
     for (let i = 0, n = LOW ? 4 : 11; i < n; i++) { const a = q() * PI * 2, dd = r * (0.95 + q() * 0.7), s = 0.08 + q() * 0.16;
-      at(new THREE.BoxGeometry(s * 1.4, s, s * 0.8), q() < 0.5 ? 'stone' : 'rubble', Math.cos(a) * dd, Math.sin(a) * dd * 0.85, 0.04 + q() * 0.05, 0.8 + q() * 0.4, (q() - 0.5) * 0.6, q() * 3, (q() - 0.5) * 0.6); }      // (plain boxes: a bevel on a chunk this small is not seen, and on High it is 108 triangles)
+      at(new THREE.BoxGeometry(s * 1.4, s, s * 0.8), q() < 0.5 ? 'stone' : broken(mat), Math.cos(a) * dd, Math.sin(a) * dd * 0.85, 0.04 + q() * 0.05, 0.8 + q() * 0.4, (q() - 0.5) * 0.6, q() * 3, (q() - 0.5) * 0.6); }      // (plain boxes: a bevel on a chunk this small is not seen, and on High it is 108 triangles)
     if (ly > 2.6) for (let i = 0, n = 2 + Math.floor(q() * 2); i < n; i++) at(new THREE.BoxGeometry(0.07, 0.09, 0.45 + q() * 0.4), q() < 0.6 ? 'charcoal' : 'planks_dark', (q() - 0.5) * r * 1.1, -r * (0.15 + q() * 0.45), 0.06, 0.6, (q() - 0.5) * 0.5, (q() - 0.5) * 0.5, 0);      // joists broken off in it
     at(MO.decalGeo(0, r * 3.4, r * 4.6), 'decal', 0, r * 1.25, 0.03, dsd(b, m, r));      // scorched round it, more above
   }
   /* rubble fallen at the foot of a wall (no collider: it lies low enough to walk over) at (lx, lz) in this frame */
   function footRubble(b, q, lx, lz, r, mat) {
-    b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf(lx, -r * 0.08, lz, 0, q() * 6.28, 0, r, r * 0.3, r * 0.75), 0.85);
+    b.add(MO.blob(Math.floor(q() * 6)), broken(mat), xf(lx, -r * 0.08, lz, 0, q() * 6.28, 0, r, r * 0.3, r * 0.75), 0.85);
     for (let i = 0, n = LOW ? 3 : 10; i < n; i++) { const a = q() * PI * 2, dd = r * (0.3 + q() * 1.2), s = 0.08 + q() * 0.18;
-      b.box(q() < 0.5 ? mat : 'rubble', s * 1.4, s * 0.55, s, lx + Math.cos(a) * dd, s * 0.25 + Math.max(0, r * 0.22 - dd * 0.2), lz + Math.sin(a) * dd * 0.6, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.5, col: 0.75 + q() * 0.4 }); }
+      b.box(q() < 0.5 ? mat : broken(mat), s * 1.4, s * 0.55, s, lx + Math.cos(a) * dd, s * 0.25 + Math.max(0, r * 0.22 - dd * 0.2), lz + Math.sin(a) * dd * 0.6, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.5, col: 0.75 + q() * 0.4 }); }
     if (q() < 0.5) b.box(q() < 0.6 ? 'charcoal' : 'planks_dark', 0.13, 0.12, 1.4 + q() * 1.2, lx + (q() - 0.5) * r, 0.12, lz + (q() - 0.5) * 0.4, { ch: 0.02, ry: q() * 3, rx: (q() - 0.5) * 0.4, col: 0.7 });      // a beam in it
   }
   /* a hole in a pitched roof (the slab of roof() on side sd, +1 the front): slates gone, charred rafters across it, slates
@@ -447,22 +449,22 @@
     const gable = [[-d / 2, 0], [d / 2, 0], [d * 0.18, rh * (0.55 + q() * 0.2)], [d * 0.04, rh * (0.75 + q() * 0.2)], [-d * 0.12, rh * (0.6 + q() * 0.3)], [-d * 0.3, rh * (0.35 + q() * 0.2)]];
     for (const s of [-1, 1]) b.add(MO.extrude(gable, 0.45), mat, xf(s * (w / 2 - 0.225), h - 0.01, 0, 0, PI / 2, 0));
     b.box('charcoal', w - 0.9, 0.06, d - 0.9, 0, h + 0.02, 0, { ch: 0 });      // what is left inside, charred
-    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf((q() - 0.5) * (w - 2), h + 0.05, (q() - 0.5) * (d - 2), 0, q() * 6, 0, 0.7 + q() * 0.8, 0.3, 0.6 + q() * 0.6), 0.6);
+    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) b.add(MO.blob(Math.floor(q() * 6)), broken(mat), xf((q() - 0.5) * (w - 2), h + 0.05, (q() - 0.5) * (d - 2), 0, q() * 6, 0, 0.7 + q() * 0.8, 0.3, 0.6 + q() * 0.6), 0.6);
     if (q() < 0.65) b.box('charcoal', w - 0.6, 0.2, 0.2, 0, h + rh * 0.62, 0, { ch: 0.02 });      // the ridge beam, if it held
     for (let x = -w / 2 + 1.0; x < w / 2 - 0.8; x += 1.1 + q() * 0.8) { const k = q(); if (k < 0.35) continue;
       for (const s of [-1, 1]) { if (k < 0.6 && s > 0) continue; const len = hyp(d / 2, rh * 0.62) * (k < 0.75 ? 0.5 + q() * 0.3 : 1);
         b.box('charcoal', 0.1, 0.14, len, x + (q() - 0.5) * 0.2, h + rh * 0.31 - (k < 0.75 ? 0.15 : 0), s * d / 4, { ch: 0.01, rx: s * Math.atan2(rh * 0.62, d / 2) * (k < 0.75 ? 0.5 : 1), rz: (q() - 0.5) * 0.15, col: 0.8 }); } }
     for (let i = 0, n = LOW ? 8 : 16; i < n; i++) { const e = q() < 0.5, s = q() < 0.5 ? -1 : 1, a = (q() - 0.5) * (e ? d : w) * 0.9, sz = 0.15 + q() * 0.2;      // loose along the wall tops
-      b.box(q() < 0.6 ? mat : 'rubble', sz * 1.4, sz * 0.7, sz, e ? s * (w / 2 - 0.2) : a, h + sz * 0.3, e ? a : s * (d / 2 - 0.2), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+      b.box(q() < 0.6 ? mat : broken(mat), sz * 1.4, sz * 0.7, sz, e ? s * (w / 2 - 0.2) : a, h + sz * 0.3, e ? a : s * (d / 2 - 0.2), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
   }
   /* a corner shot away: the face broken off round it on both walls (the stone under it showing), bits at its foot.
      (sx, sz) which corner of a w by d house, y how high, r how far along each wall */
-  function chipCorner(b, q, w, d, sx, sz, y, r) {
+  function chipCorner(b, q, w, d, sx, sz, y, r, mat) {
     const sh = ragged(q, LOW ? 6 : 11, r, 0.65).map((p) => [Math.abs(p[0]), p[1] * 1.3]);
-    b.add(MO.extrude(sh, 0.035), 'rubble', onWall(-sx, 0, 0, sz, sx * w / 2, y, sz * (d / 2 + 0.014)), 0.8);
-    b.add(MO.extrude(sh.map((p) => [p[0] * (0.7 + q() * 0.5), p[1]]), 0.035), 'rubble', onWall(0, -sz, sx, 0, sx * (w / 2 + 0.014), y, sz * d / 2), 0.8);
+    b.add(MO.extrude(sh, 0.035), broken(mat), onWall(-sx, 0, 0, sz, sx * w / 2, y, sz * (d / 2 + 0.014)), 0.8);
+    b.add(MO.extrude(sh.map((p) => [p[0] * (0.7 + q() * 0.5), p[1]]), 0.035), broken(mat), onWall(0, -sz, sx, 0, sx * (w / 2 + 0.014), y, sz * d / 2), 0.8);
     for (let i = 0, n = LOW ? 1 : 4; i < n; i++) { const s = 0.1 + q() * 0.16;
-      b.box(q() < 0.5 ? 'stone' : 'rubble', s * 1.4, s * 0.6, s, sx * (w / 2 + 0.3 + q() * 0.8), s * 0.25, sz * (d / 2 + 0.3 + q() * 0.8), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+      b.box(q() < 0.5 ? 'stone' : broken(mat), s * 1.4, s * 0.6, s, sx * (w / 2 + 0.3 + q() * 0.8), s * 0.25, sz * (d / 2 + 0.3 + q() * 0.8), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
   }
   /* a chimney stack at cx on a roof of height rh; broken: a shell took its top off (shorter, ragged, its pots gone, a
      few bricks left on it and slid down the roof) */
@@ -480,12 +482,12 @@
     const wear = o.wear, n = (q() < 0.45 + 0.3 * wear ? 1 : 0) + (wear > 0.6 && q() < 0.5 ? 1 : 0);
     for (let k = 0; k < n; k++) { const sd = q() < 0.5 ? 1 : -1; let hx = (q() - 0.5) * (w - 2.6); const r = 0.3 + q() * 0.13, hy = 3.0 + q() * 0.14;
       if (sd > 0 && door !== undefined && Math.abs(hx - door) < 1.5) hx = MO.clamp(door + (hx < door ? -1.6 : 1.6), -w / 2 + 1.2, w / 2 - 1.2);      // (the rubble not in front of the door)
-      shellHole(b, q, hx, hy, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, r, false); footRubble(b, q, hx + (q() - 0.5), sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); }
+      shellHole(b, q, hx, hy, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, r, false, mat); footRubble(b, q, hx + (q() - 0.5), sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); }
     for (const e of ['r', 'l']) if ((o.ends || '').indexOf(e) >= 0 && q() < 0.25 + 0.45 * wear) { const s = e === 'r' ? 1 : -1, r = 0.45 + q() * 0.3, hz = (q() < 0.5 ? -1 : 1) * (1.12 + r + q() * Math.max(0, d / 2 - 1.4 - 2 * r)), hy = 1.9 + q() * 2.6;      // (clear of the end's windows, in its middle)
-      shellHole(b, q, s * (w / 2 + 0.002), hy, hz, s * PI / 2, r, o.sky && hy > 3); footRubble(b, q, s * (w / 2 + 0.7), hz + (q() - 0.5), 0.9 + q() * 0.6, mat); }
+      shellHole(b, q, s * (w / 2 + 0.002), hy, hz, s * PI / 2, r, o.sky && hy > 3, mat); footRubble(b, q, s * (w / 2 + 0.7), hz + (q() - 0.5), 0.9 + q() * 0.6, mat); }
     if (q() < 0.3 || o.burnt > 0.3) { const sd = q() < 0.5 ? 1 : -1, hx = door !== undefined && sd > 0 ? door : (q() - 0.5) * (w - 2);      // the ground floor burnt: soot up the face from a doorway or a window
       b.add(MO.decalGeo(0, 2.4, 4.0), 'decal', xf(hx, 2.1, sd * (d / 2 + 0.03), 0, sd > 0 ? 0 : PI, 0), dsd(b, null, hx, sd), KEEP); }
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.2 + 0.55 * wear) chipCorner(b, q, w, d, sx, sz, 0.8 + q() * (h - 1.8), 0.35 + q() * 0.55);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.2 + 0.55 * wear) chipCorner(b, q, w, d, sx, sz, 0.8 + q() * (h - 1.8), 0.35 + q() * 0.55, mat);
   }
   /* a two-storey stone or plaster house; ry in quarter turns keeps its collider exact. How it has worn (December 2026,
      second pass) comes from a stream of its own unless o says: o.wear and o.burnt (0 to 1; one house in seven burns),
@@ -560,8 +562,8 @@
     for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2; windowAt(b, wx, 4.25, d / 2, 0, lit.indexOf(k) >= 0, sh, { burnt: ub(1, wx) }); k++; windowAt(b, wx, 4.25, -d / 2, PI, lit.indexOf(k) >= 0, sh, { burnt: ub(-1, wx) }); k++; }
     windowAt(b, w / 2, 4.25, 0, PI / 2, false, sh, { burnt: burnt ? 1 : 0 }); windowAt(b, -w / 2, 4.25, 0, -PI / 2, false, sh, { burnt: burnt ? 1 : 0 });
     for (let c = 0; c < (o.chimneys || 1); c++) chimney(b, qw, (c ? -1 : 1) * (w / 2 - 0.7), h, rh, qw() < 0.15 + 0.35 * wear);
-    { const q = own(x, z, 0x5be0cd19); for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.25 + 0.5 * wear) chipCorner(b, q, w, d, sx, sz, 0.7 + q() * (h - 1.6), 0.35 + q() * 0.5);      // corners shot away
-      if (q() < 0.5 + 0.4 * wear) { const sd = q() < 0.5 ? 1 : -1, hx = (q() - 0.5) * (w - 3); shellHole(b, q, hx, 2.98 + q() * 0.12, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, 0.3 + q() * 0.14, false); footRubble(b, q, hx, sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); } }      // a shell hole upstairs
+    { const q = own(x, z, 0x5be0cd19); for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.25 + 0.5 * wear) chipCorner(b, q, w, d, sx, sz, 0.7 + q() * (h - 1.6), 0.35 + q() * 0.5, mat);      // corners shot away
+      if (q() < 0.5 + 0.4 * wear) { const sd = q() < 0.5 ? 1 : -1, hx = (q() - 0.5) * (w - 3); shellHole(b, q, hx, 2.98 + q() * 0.12, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, 0.3 + q() * 0.14, false, mat); footRubble(b, q, hx, sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); } }      // a shell hole upstairs
     for (const q of o.lamps || []) { b.cyl('steel_dark', 0.006, 0.006, H1 - 2.25, q[0], (H1 + 2.25) / 2, q[1], { seg: 4 }); b.cyl('paint_dark', 0.16, 0.04, 0.1, q[0], 2.25, q[1], { seg: 10 }); b.sph('glow_warm', 0.05, q[0], 2.17, q[1], { seg: 6, seg2: 4 });
       const p = new THREE.Vector3(q[0], 2.0, q[1]).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.2], i: 1.9, d: 9 }); }
     const c0 = new THREE.Vector3(-w / 2, 0, -d / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(w / 2, 0, d / 2).applyMatrix4(b.base);
