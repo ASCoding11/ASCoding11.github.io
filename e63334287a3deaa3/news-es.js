@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Forkful: your hint stays on the board": "Forkful: tu pista se queda en el tablero",
+    "Forkful": "Forkful",
+    "The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn't get them back.": "Las casillas que marca una pista siguen marcadas después de una jugada equivocada, hasta que haces la correcta. Antes desaparecían y no podías volver a verlas.",
     "Battle Royale: clearer view and better breaking": "Battle Royale: mejor vista y mejores roturas",
     "Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.": "Battle Royale: al mirar arriba tu cuerpo ya no llena la pantalla, un muro bajo detrás de ti ya no te tapa, unas flechas rojas grandes muestran de qué lado vino el golpe y lo que se rompe salta en tablas, piedra, metal o paja.",
     "Battle Royale: aiming and breaking things look better": "Battle Royale: apuntar y romper cosas se ve mejor",

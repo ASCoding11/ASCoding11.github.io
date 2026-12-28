@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.4', title: 'Forkful: your hint stays on the board', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn\'t get them back.']},
     {date: '2026-12-28', version: '2.250.3', title: 'Battle Royale: clearer view and better breaking', kind: 'fix',
      items: [
       'Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.']},
