@@ -1,4 +1,6 @@
 // Turbo Trail
+import { onlineTest } from '../lib/online.mjs';
+
 const run = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y - 45, ms); } else await t.key('w', ms); };
 // stand right in front of the portal at the end of the level, with this much on its clock, and run in
 const portal = async (t, sec) => {
@@ -6,6 +8,20 @@ const portal = async (t, sec) => {
   await run(t, 450);
 };
 const prog = t => t.eval(() => JSON.parse(localStorage['turbotrail:prog']));
+
+const ROOM = {
+  join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __sr.G.mode === 'online' && __sr.Net.refs && __sr.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
+  players: () => 1 + [...__sr.Net.others.keys()].filter(k => __sr.Net.live(k)).length,
+};
+// both windows are in the same race, and it has begun
+const racing = (a, b, both, ms, words) => { const on = () => __sr.G.rs && __sr.G.rs.ph === 'race' && __sr.G.t > 1 && __sr.Net.now() > __sr.G.rs.t0 && __sr.G.rs.id; return both(ms, async () => { const [p, q] = [await a.eval(on), await b.eval(on)]; return !!p && p === q; }).then(ok => a.need(ok, words)); };
+// the last portal of the race, as soon as a time like that counts (one in under half the gold times doesn't)
+const finish = async (t, both) => {
+  await t.eval(() => { const G = __sr.G; G.ci = G.rs.cs.length - 1; __sr.enterLevel(G.rs.cs[G.ci]); });
+  const least = 1 + await t.eval(() => __sr.G.rs.cs.reduce((t, c) => t + __sr.MEDALS[c][0] / 2, 0)); await both(90000, () => t.eval(s => __sr.G.t > s, least));
+  await t.eval(() => { const { G, me } = __sr, p = G.W.portal; Object.assign(me, { x: p.x, y: p.y - 2.2, z: p.z, vx: 0, vy: 0, vz: 0 }); }); await both(1500);
+};
+const OVER = 'online, the race is over half a minute after the first one home, and somebody else is the host when the host leaves';
 
 export default {
   ready: () => window.__sr && __sr.G.W,
@@ -70,10 +86,52 @@ export default {
       await t.press('#runBtn'); await portal(t); await t.needs(() => __sr.G.li === 1, 1500, 'the portal did nothing'); await run(t, 400); const a = await at(); t.check(a.far > 2, `running got ${a.far.toFixed(1)} far`); await t.key('r'); const b = await at(); t.same([b.li, b.far < 1], [1, true], `the level, and back at its start after R (${b.far.toFixed(1)} away)`); t.check(b.clock > a.clock, `R set the clock of the full run from ${a.clock.toFixed(2)} to ${b.clock.toFixed(2)}`);
       await run(t, 400); await t.key('t'); const c = await at(); t.same([c.li, c.far < 1, c.clock, await t.text('#timer'), await t.eval(() => __sr.G.runSplits.length)], [0, true, 0, '0.00', 0], 'the level, back at the start, both clocks and the splits after T');
     },
+    'a full run shows how far ahead of your best run you are, at every portal and at the end': async t => {
+      // the best run so far: ten seconds a level
+      const n = await t.eval(() => { const sp = __sr.LEVELS.map((_, i) => (i + 1) * 10); __sr.prog.run = { t: sp[sp.length - 1], sp }; return sp.length; }), num = s => +s.replace('−', '-'), near = (a, b) => Math.abs(a - b) < 0.02;
+      const at = async (i, sec, level) => { await run(t, 60); await t.eval(s => { __sr.G.runT0 = __sr.G.t - s; }, sec); await portal(t, level); await t.needs(i => __sr.G.li === i + 1, 1500, `the portal of level ${i + 1} did nothing`, i); const [text, how, sp] = await t.eval(i => { const e = document.querySelector('#split'); return [e.style.opacity === '1' ? e.textContent : '', e.className, __sr.G.runSplits[i]]; }, i); return { text, how, d: sp - (i + 1) * 10 }; };
+      await t.press('#runBtn'); const a = await at(0, 6, 6); t.check(a.d < -2 && near(num(a.text), a.d) && a.how === 'ahead', `${a.d.toFixed(2)} s against the best run after the first level, and it shows “${a.text}”, ${a.how}`); const b = await at(1, 23, 17); t.check(b.d > 2 && near(num(b.text), b.d) && b.how === 'behind', `${b.d.toFixed(2)} s against the best run after the second level, and it shows “${b.text}”, ${b.how}`);
+      const p = await prog(t); t.check(p.reached === 2 && p.best[0] > 6 && p.best[0] < 7 && p.best[1] > 17 && p.best[1] < 18, `after levels of a little over 6 and 17 s in a full run, level ${p.reached + 1} is open and the bests are ${p.best.slice(0, 2)}`);
+      // the last level: a second behind up to level 10, two seconds ahead after it, and home a little under five seconds ahead
+      await t.eval(n => { __sr.enterLevel(n - 1); __sr.G.runSplits = Array.from({ length: n - 1 }, (_, i) => (i + 1) * 10 + (i < 10 ? 1 : -2)); }, n); await run(t, 60); await t.eval(s => { __sr.G.runT0 = __sr.G.t - s; }, n * 10 - 5); await portal(t); await t.needs(() => !document.querySelector('#results').hidden, 1500, 'no results after the last portal');
+      const r = await t.eval(() => ({ big: document.querySelector('#resTime').textContent, sub: document.querySelector('#resSub').textContent, tm: [...document.querySelectorAll('#resList .tm')].map(e => e.textContent), dt: [...document.querySelectorAll('#resList .dt')].map(e => e.textContent + (e.classList.contains('a') ? ' ahead' : ' behind')) })), secs = s => s.split(':').reduce((m, v) => m * 60 + +v, 0), total = secs(r.big);
+      t.check(total > n * 10 - 5 && total < n * 10 - 4, `a run of a little over ${n * 10 - 5} s shows ${r.big}`); t.same(r.dt.slice(0, n - 1), Array.from({ length: n - 1 }, (_, i) => (i < 10 ? '+1.00 behind' : '−2.00 ahead')), 'against the old best run, level by level'); t.check(near(num(r.dt[n - 1].split(' ')[0]), total - n * 10), `at the last portal: ${r.dt[n - 1]}`);
+      t.check(r.tm.length === n && Math.abs(r.tm.reduce((m, s) => m + secs(s), 0) - total) < 0.2, `the times of the ${r.tm.length} levels make ${r.tm.reduce((m, s) => m + secs(s), 0).toFixed(2)} s, the run took ${r.big}`); t.check(near(+/[\d.]+/.exec(r.sub)[0], n * 10 - total), `faster than the old best by: ${r.sub}`); const kept = (await prog(t)).run; t.check(near(kept.t, total) && kept.sp.length === n && kept.sp[0] === 11, `kept as the best run: ${kept.t} s, ${kept.sp.length} portals, the first at ${kept.sp[0]}`);
+    },
+    'the ghost of your best run on a level runs along, unless you switch it off': async t => {
+      const data = () => t.eval(() => localStorage['turbotrail:ghost:0'] || ''), open = async () => { await t.press('#lvlBtn'); await t.press('#worlds .world:first-child .lvls button:first-child'); }, menu = async () => { await t.key('Escape'); await t.press('#leave'); };
+      // where the runner and the ghost are in the next moments, by the clock of the level
+      const track = ms => t.eval(async ms => { const l = []; await __clk.run(ms, () => { const { G, me } = __sr, g = G.ghostAv; if (G.lvT0 != null) l.push([G.t - G.lvT0, me.x, me.z, g && g.root.visible ? [g.root.position.x, g.root.position.z] : null]); return false; }); return l; }, ms), level = () => t.eval(() => __sr.startLevels(0)), next = () => t.needs(() => __sr.G.li === 1, 1500, 'the portal did nothing');
+      await level(); await t.page.keyboard.down('w'); const mine = await track(1000); await t.page.keyboard.up('w'); t.same(mine.some(p => p[3]), false, 'a ghost on a level never run before'); await portal(t, 9); await next(); const first = await data();
+      const seen = async () => { await t.key(' '); return (await track(800)).filter(p => p[3] && p[0] > 0.1); }; await level(); const g = await seen(); t.check(g.length > 20, `the ghost was there in ${g.length} of 48 frames`);
+      const off = Math.max(...g.map(([s, , , [x, z]]) => { const m = mine.reduce((a, b) => (Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a)); return Math.hypot(m[1] - x, m[2] - z); })), far = g.length ? Math.hypot(g[g.length - 1][3][0] - mine[0][1], g[g.length - 1][3][1] - mine[0][2]) : 0; t.check(off < 2.6 && far > 4, `the ghost is up to ${off.toFixed(1)} away from where the best run was, and gets ${far.toFixed(1)} far`);
+      // (two metres of room: the ghost runs a little too fast)
+      await portal(t, 12); await next(); t.check(await data() === first, 'a slower run is the ghost now'); await level(); await portal(t, 5); await next(); const fast = await data(); t.check(fast && fast !== first, 'a faster run did not become the ghost');
+      await menu(); await t.press('#ghostSeg [data-v="0"]'); await t.load(true); await open(); t.same((await seen()).length, 0, 'frames with a ghost once it is switched off and the game opened again'); await menu(); await t.press('#ghostSeg [data-v="1"]'); await open(); await t.key(' '); t.check((await track(400)).some(p => p[3]), 'no ghost once it is switched on again');
+    },
+    'lasers, crumbling and blinking blocks, ice and low gravity do their work': async t => {
+      const go = i => t.eval(i => { __sr.prog.reached = __sr.LEVELS.length - 1; __sr.startLevels(i); }, i);
+      // a runner standing on a part (or at a place on it), and whether it is still up there after a moment
+      const put = (kind, o = {}) => t.eval(([kind, o]) => { const p = kind === 'start' ? null : __sr.G.W.parts.find(p => p[kind]), s = __sr.G.W.spawn, y = p ? p.y + p.hy : s.y; Object.assign(__sr.me, { x: p ? p.x : s.x, y, z: p ? p.z : s.z, vx: 0, vy: 0, vz: 0, gr: true, gp: p, coy: 0, buf: 0 }, o); return y; }, [kind, o]), up = async y => await t.eval(() => __sr.me.y) > y - 0.1 && !await t.eval(() => __sr.G.respawnAt);
+      // waits for the moment a timed part goes on or off
+      const turns = (kind, on) => t.needs(([kind, on]) => { const { G } = __sr, p = G.W.parts.find(p => p.timed && !!p.kill === (kind === 'laser')), f = (G.t / p.timed.per + p.timed.ph) % 1, k = on ? f : f - p.timed.on; return k >= 0 && k * p.timed.per < 0.04; }, 5000, `no ${kind} that turns ${on ? 'on' : 'off'}`, [kind, on]);
+      await go(6); await turns('laser', false); const floor = await t.eval(() => { const { G, me } = __sr, p = G.W.parts.find(p => p.kill && p.timed); Object.assign(me, { x: p.x, y: p.y - p.hy, z: p.z, vx: 0, vy: 0, vz: 0 }); return [me.y, p.timed.per * (1 - p.timed.on) * 1000]; }); await t.run(floor[1] - 150); t.same(await up(floor[0]), true, 'standing in a laser that is off'); await t.run(300); t.same(await t.eval(() => !!__sr.G.respawnAt), true, 'dead once it is on');
+      await go(13); let y = await put('crumble'); await t.run(300); const c = [await up(y)]; await t.run(400); c.push(await up(y)); await put('start'); await t.run(1000); await put('crumble'); await t.run(250); c.push(await up(y)); await put('start'); await t.run(2000); await put('crumble'); await t.run(250); c.push(await up(y)); t.same(c, [true, false, false, true], 'a crumbling block holds: after 0.3 s, 0.7 s, two seconds and four seconds');
+      await go(18); await turns('block', true); y = await put('timed'); await t.run(1000); const b = [await up(y)]; await turns('block', false); await t.run(300); b.push(await up(y)); t.same(b, [true, false], 'a blinking block holds: while it is there, and once it is gone');
+      await go(15); const slide = async kind => { await t.run(50); await put(kind, { vz: -10 }); const z = await t.eval(() => __sr.me.z); await t.run(400); return z - await t.eval(() => __sr.me.z); }, [ice, dry] = [await slide('ice'), await slide('start')]; t.check(ice > 2.5 && ice > dry * 3, `a runner that lets go slides ${ice.toFixed(1)} on ice, ${dry.toFixed(1)} on dry ground`);
+      await go(20); const jump = async () => { await t.run(100); const y0 = await t.eval(() => __sr.me.y); await t.page.keyboard.press(' '); return await t.eval(async () => { let y = -1e9; await __clk.run(1500, () => { y = Math.max(y, __sr.me.y); return false; }); return y; }) - y0; }, low = await jump(); await t.eval(() => { const { G, me } = __sr, p = G.W.parts.find(p => p.zone === 'lowg'); Object.assign(me, { x: p.x, y: 0, z: p.z + p.hz - 1.5, vx: 0, vy: 0, vz: 0 }); }); const high = await jump(); t.check(low > 2 && high > low * 1.8, `a jump goes ${high.toFixed(1)} up in low gravity, ${low.toFixed(1)} without`);
+    },
+    [OVER]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      const race = t => t.eval(() => { const { G } = __sr; return [G.rs.id, G.rs.cs, G.rs.ph]; }), shown = t => t.eval(() => (document.querySelector('#results').hidden ? null : [...document.querySelectorAll('#resList .nm')].map(e => e.textContent.split(' ')[0])));
+      await racing(a, b, both, 14000, 'the race did not start in both windows'); const n = (await race(a))[0]; await a.key('Escape'); await a.press('#setCourse [data-v="mix"]'); await a.press('#newRace'); await both(300); a.same([(await race(a))[0], (await race(b)).slice(0, 2)], [n + 1, (await race(a)).slice(0, 2)], 'the new race, in both windows');
+      const worlds = await a.eval(() => __sr.G.rs.cs.map(i => __sr.LEVELS[i][1])); a.same([worlds.length, new Set(worlds).size], [5, 5], `levels in a mixed race, and how many worlds they are from (${worlds})`); await racing(a, b, both, 9000, 'the mixed race did not start in both windows');
+      // the guest is home first, and the host never gets there
+      await finish(b, both); for (const t of [a, b]) a.same(await t.eval(() => __sr.G.rs.fin.map(f => f[2])), ['Tester1'], `who has finished, in the ${t === a ? 'first' : 'second'} window`); await both(25000); a.same([(await race(a))[2], await shown(b)], ['race', null], 'the race and the results 27 seconds after the first one home'); await both(5000, async () => await shown(a) && await shown(b));
+      a.same([await shown(a), await shown(b)], [['Tester1'], ['Tester1']], 'the results in both windows, half a minute after the first one home'); await a.press('#resMenu'); a.need(await both(20000, () => b.eval(n => __sr.G.host && __sr.G.rs.id === n && __sr.G.rs.ph === 'race' && __sr.G.t > 0.5 && __sr.Net.now() > __sr.G.rs.t0, n + 2)), 'the host left, and there was no next race for the one who stayed'); a.same([await b.eval(() => __sr.G.mode), await b.seen('#results')], ['online', false], 'the one who stayed is in the race, and the old results are gone');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __sr.G.mode === 'online' && __sr.Net.refs && __sr.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
-    players: () => 1 + [...__sr.Net.others.keys()].filter(k => __sr.Net.live(k)).length,
+    ...ROOM,
     // the same race for both, and the first to the last portal wins it in both windows
     then: async (a, b, both) => {
       a.need(await both(14000, async () => await a.eval(() => __sr.G.rs && __sr.G.t > 2.5 && __sr.G.t < 60) && await b.eval(() => __sr.G.rs && __sr.G.t > 2.5)), 'the race did not start in both windows'); const r = t => t.eval(() => [__sr.G.rs.id, __sr.G.rs.cs, __sr.G.li]); a.same(await r(b), await r(a), 'the race in the second window');
@@ -106,6 +164,20 @@ export default {
     { name: 'nobody can jump off a wall', find: 'else if(pl.wallT>0){', put: 'else if(false){', test: 'jump pads, speed pads and striped walls do their work' },
     { name: 'R does nothing', find: 'respawnMe();flash(.25);', put: 'flash(.25);', test: 'R starts the level over, T the whole run' },
     { name: 'T only starts the level over', find: "if(G.mode==='run'){startRun();flash(.3)}", put: "if(G.mode==='run'){respawnMe();flash(.3)}", test: 'R starts the level over, T the whole run' },
+    { name: 'ahead and behind are the wrong way round', find: 'if(best)showSplit(split-best);', put: 'if(best)showSplit(best-split);', test: 'a full run shows how far ahead of your best run you are, at every portal and at the end' },
+    { name: 'the results compare the run with itself', find: 'const d=prev?s-prev.sp[i]:null;', put: 'const d=prev?s-prog.run.sp[i]:null;', test: 'a full run shows how far ahead of your best run you are, at every portal and at the end' },
+    { name: 'levels in a full run do not count', find: 'if(lt>0&&(!prev||lt<prev)){', put: "if(lt>0&&G.mode==='levels'&&(!prev||lt<prev)){", test: 'a full run shows how far ahead of your best run you are, at every portal and at the end' },
+    { name: 'every run becomes the ghost', find: "if(G.mode==='levels'||!loadGhostData(i))saveGhost(i)}", put: '}saveGhost(i);', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
+    { name: 'the ghost cannot be switched off', find: 'G.ghost=ghostOn&&', put: 'G.ghost=', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
+    { name: 'the ghost is too slow', find: 'const t=(G.t-G.lvT0)*GHOST_HZ,', put: 'const t=(G.t-G.lvT0)*GHOST_HZ*.4,', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
+    { name: 'lasers never go off', find: 'return p.kill&&(!p.timed||phaseOn(p.timed,t))', put: 'return p.kill', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
+    { name: 'crumbling blocks stay away', find: 'if(e>=PHYS.CRUMBLE&&e<PHYS.CRUMBLE+PHYS.CRUMBLE_BACK)return false;', put: 'if(e>=PHYS.CRUMBLE)return false;', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
+    { name: 'blinking blocks are always there', find: 'if(p.timed&&!phaseOn(p.timed,t))return false;', put: '', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
+    { name: 'ice stops you like dry ground', find: '(ice?P.ICE_DEC:P.DEC)', put: 'P.DEC', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
+    { name: 'low gravity pulls like everywhere', find: 'pl.vy-=P.G*(pl.lowg?P.LOWG:1)*dt;', put: 'pl.vy-=P.G*dt;', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
+    { name: 'the race waits for everybody', find: '(rs.ff&&now-rs.ff>30000)||', put: '', test: OVER },
+    { name: 'the course the host picks is not used', find: 'const c=newCourse(G.hostSet.c);', put: "const c=newCourse('r');", test: OVER },
+    { name: 'nobody takes over from the host', find: 'if(h===Net.uid)becomeHost();', put: 'if(h===Net.uid&&!G.lastRS)becomeHost();', test: OVER },
     { name: 'no race after the first', find: 'setRS(newRace(rs));', put: '0;', test: 'online' },
     { name: 'finish claims are not read', find: 'claims.push([Net.uid,G.myFinMs])', put: '0', test: 'online' },
   ],

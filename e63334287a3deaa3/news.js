@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251', title: 'Real fabric and softer skin in the realistic 3D games', kind: 'feature',
+     items: [
+      'Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.',
+      'Light soaks into skin and glows through ears, and faces shine only where real faces do.',
+      'It\'s on in Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
     {date: '2026-12-28', version: '2.250.14', title: 'Battle Royale: you can see a knocked-out player fall', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'A knocked-out player\'s things are drawn small until the body has gone, so they no longer hide the fall.']},

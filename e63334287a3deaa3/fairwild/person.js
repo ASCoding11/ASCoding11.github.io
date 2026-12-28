@@ -65,7 +65,7 @@ vec4 gpTex(vec2 uv, float layer) { vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= fl
     if (gpOn.x > 0.5 && gpOn.x < 2.5 && sleeve && ft > 0.82) cloth = gpTrim;
     if (gpOn.x > 1.5 && gpOn.x < 2.5 && !sleeve && cy > 0.46) cloth = gpTrim;
    }
-   diffuseColor.rgb = cloth * (longArm > 0.5 && shirt < 0.5 ? mix(1.0, lit, 0.25) : lit); if (shirt < 0.5) { rpSkin = 0.0; rpRough = 0.8; rpN.xy = vec2(0.5); }
+   diffuseColor.rgb = cloth * (longArm > 0.5 && shirt < 0.5 ? mix(1.0, lit, 0.25) : lit); if (shirt < 0.5) { rpSkin = 0.0; rpRough = 0.9; rpCloth = 1.0; vec4 wv = rpWeave(vMapUv, 1.0, 44.0, 0.4); rpN.xy = vec2(0.5) + wv.xy * 0.36; diffuseColor.rgb *= 1.0 - 0.36 * wv.z; }
   }
   if (legs > 0.5) {
    float ky = p.y - gpY.y;      // height from the knee
