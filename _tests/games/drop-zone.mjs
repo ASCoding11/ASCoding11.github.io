@@ -548,10 +548,27 @@ export default {
         await t.eval(w => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; D.give(w, 2); D.selectSlot(p, 0); }, w); await t.run(700);
         await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(500);
         const at = await past(0, w); t.need(at !== null, w + ': no gun or no wall'); t.check(at < .03, `${w}: the gun is ${(at * 100).toFixed(0)} cm past the wall`);
-        await t.eval(() => { const p = __dz.player; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos).x += Math.cos(p.yaw) * 1.1; __b.pos.z -= Math.sin(p.yaw) * 1.1; __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; }); await t.run(700);
+        await t.eval(() => { const p = __dz.player; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos).x += Math.cos(p.yaw) * 1.1; __b.pos.z -= Math.sin(p.yaw) * 1.1; __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; __b.local = true; for (let i = 0; i < 40; i++) __dz.animModel(__b, .033); __b.local = false; }); await t.run(50);   // (a figure that isn't local is only posed when asked, offline)
         const other = await past(1, w); t.need(other !== null, w + ': no gun on the other player'); t.check(other < .03, `${w}: another player's gun is ${(other * 100).toFixed(0)} cm past the wall`);
         await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(700);
         const tip = await t.eval(() => __dz.player.model.userData.gun.rotation.x); t.check(Math.abs(tip) < .12, `${w}: stepped back, the gun is still tipped ${tip.toFixed(2)}`);
+      }
+    },
+    'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); const D = __dz, p = D.player; p.mats = 999; p.pitch = 0; p.yaw = 0; D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec('wall'), p); D.mode = 'combat'; });
+      for (const w of ['ar', 'pi']) {
+        await t.eval(w => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; D.give(w, 2); D.selectSlot(p, 0); }, w); await t.run(700);
+        await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(600);
+        await t.eval(() => { const p = __dz.player; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos).x += Math.cos(p.yaw) * 1.1; __b.pos.z -= Math.sin(p.yaw) * 1.1; __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; __b.local = true; for (let i = 0; i < 40; i++) __dz.animModel(__b, .033); __b.local = false; }); await t.run(50);
+        // one shot of yours and one heard from the other player: how far the flash is from the raised muzzle, which way it points, the streaks
+        const shots = await t.eval(w => { const D = __dz, p = D.player;
+          const look = (e, shoot) => { const tip = D.gunTip(e, w).clone(), n = D.trs.length; D.flashes.length = 0; shoot(); const f = D.flashes.filter(f => f.d).sort((a, b) => a.p.distanceTo(tip) - b.p.distanceTo(tip))[0]; return f && [f.p.distanceTo(tip), f.d.y, D.trs.length - n]; };
+          const fx = -Math.sin(__b.yaw), fz = -Math.cos(__b.yaw), o = [__b.pos.x + fx * .5, __b.pos.y + 1.4, __b.pos.z + fz * .5];
+          return [look(p, () => D.fire()), look(__b, () => D.handleEvent(__b.id || D.bots.keys().next().value, { k: 's', m: D.curMatch, w, r: 0, o, e: [[o[0] + fx * .5, o[1], o[2] + fz * .5]] }))]; }, w);
+        shots.forEach((q, i) => { const who = w + (i ? ', another player' : ''); t.need(q, who + ': no flash');
+          t.check(q[0] < .1, `${who}: the flash is ${(q[0] * 100).toFixed(0)} cm from the muzzle`); t.check(q[1] > .5, `${who}: the flash points ${q[1].toFixed(2)} upward`); t.check(q[2] === 0, `${who}: ${q[2]} streak(s) into the wall`); });
+        await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(300);
       }
     },
     'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
@@ -1128,6 +1145,7 @@ export default {
     { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'a body on a slope stays level', find: 'F.nq,Math.sin(pit)**2*', put: 'F.nq,0*', test: 'knocked out on a slope, the body lies along the ground instead of half inside the hill' },
     { name: 'reduced motion tips the body on its side into the ground', find: 'fallPose(e,u,RM?9:t,Math.max(.001,sc));', put: 'if(RM){m.rotation.set(0,e.yaw,1.5);m.position.set(e.pos.x,e.pos.y+.25,e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));', test: 'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held' },
+    { name: 'the flash of a tipped gun stays at the wall', find: 'if(tip&&gunUp(e))dir=barrelDir(e).clone();', put: 'if(tip&&gunUp(e))q=p;', test: 'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there' },
     { name: 'a gun sticks through the wall it is pressed to', find: 'if(out>room){', put: 'if(0){', test: 'pressed to a wall, a gun is drawn back and tipped up, not through it, and comes down again on stepping away' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },

@@ -498,8 +498,10 @@ is a cut-edged sleeve to match the bodies (`RTAG`, drawn by `rarIM` as before).
 **A gun doesn't go into what you stand against (drawing only, December 2026):** each frame `poseModel` casts one ray from
 the held gun along the aim (only for a figure on the ground, holding a gun, within 70 m). If something is nearer than the
 barrel is long, the gun is first drawn back and then tipped up (`u.tb`, `u.tk`, eased), and on a two-handed gun the left
-hand lets go and hangs at the side. While it is tipped up, flashes and tracers start where the shot itself does (`gunUp`),
-not at the raised muzzle. The pickaxe and items are drawn as before, and shots and what is sent are unchanged.
+hand lets go and hangs at the side. While it is tipped up (`gunUp`), a shot's flash comes out of the raised muzzle and points along the
+barrel (`barrelDir`). A shot that lands within 1.5 m of where it starts draws no tracer, only its spark at
+the hit; a longer one (aimed past the thing) has its tracer from the muzzle. Other players' shots are
+drawn the same way. The pickaxe and items are drawn as before, and shots and what is sent are unchanged.
 Other players are drawn this way from their position and aim, which are already sent.
 
 **Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
