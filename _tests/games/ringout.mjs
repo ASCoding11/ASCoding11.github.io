@@ -125,6 +125,6 @@ export default {
     { name: 'techniques of two players count', find: "if (human(e.w) && G.cfg.mode !== '2p') { fresh", put: 'if (human(e.w)) { fresh', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
     { name: 'a technique counts only once', find: 'car.t[T.id] = (car.t[T.id] | 0) + 1; G.ends', put: 'car.t[T.id] = 1; G.ends', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
     { name: 'techniques are not saved', find: '.fresh = fresh; storeC(); }', put: '.fresh = fresh; }', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
-    { name: 'the pause does not stop the bout', find: "(onl && G.mode === 'pause'));", put: "G.mode === 'pause');" },
+    { name: 'the pause does not stop the bout', find: "(onl && (G.mode === 'pause' || G.mode === 'help')));", put: "G.mode === 'pause');" },
   ],
 };
