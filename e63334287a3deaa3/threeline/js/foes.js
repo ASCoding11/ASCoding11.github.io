@@ -64,7 +64,7 @@
   };
   P.step = function (dt) {
     this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; if (this.bound > 0) { this.bound -= dt; if (this.bound <= 0) this.unbind(); }
-    if (this.rag) return this.stepRag(dt); if (!this.alive) return; if (this.lp) return this.stepLeap(dt); if (this.upT > 0) { this.upT -= dt; this.vel.set(0, 0, 0); this.speed = 0; } else { if (this.friend) { if (this.script) this.script(this, dt); else if (this.watch) { var w = this.watch === true ? G.player.pos : this.watch; this.turnTo(w.x, w.z); } } else this.brain(dt); if (this.rag || !this.alive) return; this.steer(dt); if (this.low()) { this.fell(); return; } }
+    if (this.rag) return this.stepRag(dt); if (!this.alive) return; if (this.lp) return this.stepLeap(dt); if (this.upT > 0) { this.upT -= dt; this.wait = Math.max(this.wait, .25); /* on his feet, guard up, and only then the next blow */ this.vel.set(0, 0, 0); this.speed = 0; } else { if (this.friend) { if (this.script) this.script(this, dt); else if (this.watch) { var w = this.watch === true ? G.player.pos : this.watch; this.turnTo(w.x, w.z); } } else this.brain(dt); if (this.rag || !this.alive) return; this.steer(dt); if (this.low()) { this.fell(); return; } }
     this.c.set(this.pos.x, this.pos.y + .95, this.pos.z); this.aim.set(this.pos.x, this.pos.y + 1.3, this.pos.z);
   };
 
