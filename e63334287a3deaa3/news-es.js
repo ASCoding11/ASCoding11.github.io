@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: “a cat” counts as “cat”": "Deepword: «a cat» cuenta como «cat»",
+    "Deepword": "Deepword",
+    "Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.": "Escribe «a cat», «an apple» o «some bread» y cuenta igual que la palabra sola.",
     "Trivium: your streak and bests are always kept": "Trivium: tu racha y tus récords siempre se guardan",
     "Trivium": "Trivium",
     "Start the daily ten just before midnight and finish after it: your streak carries on.": "Empieza las diez del día justo antes de la medianoche y termínalas después: tu racha sigue.",

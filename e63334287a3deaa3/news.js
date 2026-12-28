@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.5', title: 'Deepword: “a cat” counts as “cat”', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.']},
     {date: '2026-12-27', version: '2.248.4', title: 'Trivium: your streak and bests are always kept', kind: 'fix',
      tags: ['Trivium'], items: [
       'Start the daily ten just before midnight and finish after it: your streak carries on.',
