@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: aiming and breaking things look better",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Aim up or down and the whole upper body tips with it, so the gun points where you look.",
+    "Rocks, trees, crates, walls and builds shake when your pickaxe hits them.",
+    "A broken build comes apart into boards that fall and land on the ground."
+  ],
+  "es": {
+    "Battle Royale: aiming and breaking things look better": "Battle Royale: apuntar y romper cosas se ve mejor",
+    "Battle Royale": "Battle Royale",
+    "Aim up or down and the whole upper body tips with it, so the gun points where you look.": "Apunta arriba o abajo y todo el torso se inclina, así el arma señala donde miras.",
+    "Rocks, trees, crates, walls and builds shake when your pickaxe hits them.": "Rocas, árboles, cajas, paredes y construcciones tiemblan cuando les das con el pico.",
+    "A broken build comes apart into boards that fall and land on the ground.": "Una construcción rota se deshace en tablas que caen al suelo."
+  }
+}
