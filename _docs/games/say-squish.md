@@ -156,7 +156,10 @@ there were other rounds.
   somebody at speed (`HATS.bump`) and their top hat flies off, but only the one who came in slower loses it; a hop onto a head takes two, and falling off the
   stage takes them all. After losing one you can't pick up for 1.3 s (`lock`), so a theft can't be undone on the spot. From four players
   there is one more second (`safe`) in which you can pick up but nobody can take another off you, because in a crowd the next person was on you before you had one back
-  on; and past five, more hats lie about and they drop faster (`supply`, `drop`). Every hat slows you 5.5% and the
+  on; and past five, more hats lie about and they drop faster (`supply`, `drop`). For as long as nobody can take another, somebody who
+  still has hats holds them on with both hands (`SQ.spared`; `p.clutch` and `p.cling` in `game.js`), so you can see who isn't worth
+  jumping on yet. Looks only: each screen starts it from the hat it saw go, and nothing is sent. Somebody left with none doesn't do
+  it, there is nothing to take, and with them in it half the room did it at once. Every hat slows you 5.5% and the
   pile sways. At the flash each hat is 40 and the most of all gets 60 more. A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
@@ -284,7 +287,7 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
   springs, feet stand still until the body has moved on and then step (on ice they slide), a hat hangs in the air when the
   head drops away. `tick()` is for a live picture. `still()` works the same out for a photo from the photo's numbers
-  alone (which pose, who gets rabbit ears), so every phone develops the same one: use nothing in it that isn't in `packPic`.
+  alone (which pose, who gets rabbit ears; never the hands on the hats, which is only for live play), so every phone develops the same one: use nothing in it that isn't in `packPic`.
   Beans were animated here and not with `motionkit/`: that moves people with elbows and knees.
 - While you play, bodies stretch and squash up to 12% (`V.give` in `game.js`), but not in the last tenth of a second
   before a photo, nor in the photo: there the outline is exactly the one the rules use.
