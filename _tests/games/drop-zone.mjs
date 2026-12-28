@@ -351,6 +351,18 @@ export default {
       t.need(await t.eval(() => __dz.tryBuild(__dz.playerBuildSpec('wall'), __dz.player)), 'no wall went up'); await t.run(180); const up = await hands();
       t.check(up[1][0] > 0.4 && up[1][1] > 1.2 && up[1][1] > ready[1][1] + 0.25, `the right hand went ${up[1][0].toFixed(2)} out and ${up[1][1].toFixed(2)} up (from ${ready[1][1].toFixed(2)})`);
     },
+    'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up': async t => {
+      await field(t); await t.run(600);
+      // the head's height above the feet, and how far off the middle it is
+      const head = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true); const h = m.userData.bones[7].getWorldPosition(new V()).sub(p.pos); return [h.y, Math.hypot(h.x, h.z), p.onGround]; });
+      const stand = (await head())[0];
+      // the lowest the head gets once back on the ground, leaving it with `up` metres of fall below
+      const land = async up => { await t.eval(up => { const p = __dz.player; p.pos.y += up; p.vel.set(0, 0, 0); p.onGround = false; }, up);
+        let low = 9, off = 0; for (let i = 0; i < 40; i++) { await t.run(50); const h = await head(); if (h[2]) { low = Math.min(low, h[0]); off = Math.max(off, h[1]); } } return [stand - low, off]; };
+      const small = await land(.8), big = await land(7), back = stand - (await head())[0];
+      t.check(big[0] > small[0] + 0.12 && big[0] > 0.25, `after 7 m the head came down ${big[0].toFixed(2)}, after a hop ${small[0].toFixed(2)}`);
+      t.check(big[1] < 0.3 && Math.abs(back) < 0.05, `the head got ${big[1].toFixed(2)} off the middle and finished ${back.toFixed(2)} low`);
+    },
     'stepping sideways, the two feet keep their own lanes': async t => {
       await field(t); await t.run(600);
       const gap = feetGap(t);
@@ -870,6 +882,7 @@ export default {
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
+    { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
