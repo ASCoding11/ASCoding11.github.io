@@ -60,7 +60,11 @@ Someone who touches nothing for 90 seconds is taken out of a match with others.
 themselves with two in and keep going; its button is hidden until `QUICK_MATCH` in `js/mp.js` is true, which the
 owners decide at the opening, since a changed page there could still aim for its player, see through walls or refuse
 to fall. You come back 2.5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
-seconds or until you fire. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
+seconds or until you fire. (The red arcs that say where a hit came from are hidden while you are down with
+`visibility`, never `display`: a browser starts an animation again when something comes back from `display:none`, so up
+to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) As the last minute begins the game says so once
+and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
+"Time ran out." Test: `versus-bots.js`. Practice has neither. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
@@ -122,7 +126,10 @@ not either. In the same place, for the day map only: `dayGround()` makes the gra
 patches, with straw, bare spots and the light and dark of the blades near you (it was one flat bright green), and
 `dayGun()` makes the steel of the guns a warm near-black (it was painted cold for moonlight, and under a blue sky it
 looked navy). Each finds a line in another file's shader and changes it, so `versus-map.js` checks that all three still
-take. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
+take: **run it after any change to `patchStd` in `js/tex.js`**. On 28 December 2026 the white glow fix (#2099) took out
+the line the leaves were waiting for, that test wasn't run, and the crowns were black balls again until the next fix.
+The leaves now wait for `/* painted */`, a marker `tex.js` leaves right after the painted colour, and a line that has
+gone missing writes an error in the console (`swap()` in `js/mp.js`) instead of the look going without a word. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
 
 **Start places:** `findSpawns()` in `js/mp.js` works them out from the map once, then drops places until no start of
 one side can see a start of the other (it was about one small match in eleven). Coming back, a place no living enemy

@@ -200,6 +200,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
   short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
+- **Keeping the hero in the picture** (December 2026; `js/cam.js`): when a crate or a wall hides him (`hid`), the camera goes up over it
+  (`lift`), and if up does not help it goes round (`slip`, `quick`). `round` keeps it going the same way for a moment and holds the framing of a
+  fight off meanwhile: without it the framing turns back as fast as the camera goes round, and he stays hidden. The offset to the side and
+  up shrinks when there is no room behind him, and `keep` turns the view when he is about to leave it, as in the fight with the giant.
+  `tests/camera.js` plays by a fixed seed, so a fault comes back the same: `SEEDS=1-20 node tests/camera.js 4 bot` plays twenty, and
+  `MORE` holds the plays that once failed. A new failing seed goes in there; the limits stay as they are.
 - **Shots in scenes** (December 2026; `tests/camera.js 1,2,3,4,5 scenes` plays every scene to its end): no shot stands inside a wall, and
   whoever speaks is in their own shot, facing it. `K.lead` works in the middle of a scene, where `Team.swap` alone is refused: the
   last scenes of the story used to sit the wrong hero down with each family. `K.meet` finds level ground for the second person.
