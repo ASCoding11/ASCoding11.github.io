@@ -97,6 +97,57 @@ export default {
       await hover(); let n = 0, low = false; for (let i = 0; i < 10; i++) for (let j = 0; j < 12; j++) { if (!j) await k.down('Space'); if (j === 3) await k.up('Space'); await t.run(17); const l = (await legs())[0]; if (l < rest[0] - .06 && !low) { n++; low = true; } else if (l > rest[0] - .04) low = false; }
       t.check(n && n <= 5, 'tapped ten times in two seconds, and it draws in ' + n + ' times');
     },
+    'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 40, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1300);
+      // the hands from the shoulders (how high, how far ahead) and how far apart they are, and hip to ankle
+      const read = () => t.eval(() => { const a = SR.G.player.actor; a.root.updateMatrixWorld(true); const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()), y = a.root.rotation.y, h = s => at('hand_' + s).sub(at('upperarm_' + s)), l = h('l'), r = h('r');
+        return { high: (l.y + r.y) / 2, ahead: (l.x + r.x) / 2 * Math.sin(y) + (l.z + r.z) / 2 * Math.cos(y), wide: at('hand_l').distanceTo(at('hand_r')), leg: (at('thigh_l').distanceTo(at('foot_l')) + at('thigh_r').distanceTo(at('foot_r'))) / 2 }; });
+      const n = o => JSON.stringify(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(2)])));
+      const hang = await read(); await t.eval(() => { SR.In.fake = { jump: 1 }; }); await t.run(750); const up = await read(); await t.eval(() => { SR.In.fake = { crouch: 1 }; }); await t.run(850); const down = await read(); await t.eval(() => { SR.In.fake = null; });
+      const all = ' climbing ' + n(up) + ', hanging ' + n(hang) + ', sinking ' + n(down);
+      t.check(up.ahead < -.1 && up.leg > hang.leg + .02, 'the climb is no long push with the arms behind:' + all);
+      t.check(down.high > hang.high + .45 && down.wide > hang.wide + .2, 'sinking, the arms are not spread high and wide:' + all);
+    },
+    'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1000);
+      await t.eval(() => { const P = SR.G.player, b = P.actor.bones.pelvis, q = window.__r = []; let was = null; P.dashCool = 0; window.__off = SR.on('drawn', () => { P.actor.root.updateMatrixWorld(true); const now = b.getWorldQuaternion(new THREE.Quaternion()); if (was) q.push(was.angleTo(now) * 57.3); was = now; }); SR.In.fake = { right: 1 }; });
+      await t.run(60); await t.eval(() => { SR.In.fake = { right: 1, sprint: 1 }; }); await t.run(100); await t.eval(() => { SR.In.fake = {}; }); await t.run(700);
+      const v = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
+      const turned = v.reduce((a, b) => a + b, 0), jump = Math.max(...v.map((x, i) => i ? Math.abs(x - v[i - 1]) : 0));
+      t.check(turned > 300, 'there was no roll: the hips turned ' + Math.round(turned) + ' degrees');
+      t.check(jump < 9, 'from one frame to the next the turn of the hips changes by ' + jump.toFixed(1) + ' degrees');
+    },
+    'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(400);
+      await t.eval(() => { SR.In.fake = { up: 1, sprint: 1 }; }); await t.run(1600);
+      // each drawn frame: how far an upper arm turned, how far the body leans from upright, and how far apart the hands are
+      await t.eval(() => { const P = SR.G.player, a = P.actor, q = window.__r = []; let was = null; const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()); window.__off = SR.on('drawn', () => { a.root.updateMatrixWorld(true); const u = at('neck_01').sub(at('pelvis')), now = at('lowerarm_l').sub(at('upperarm_l')).normalize(); q.push([P.mode, was ? was.angleTo(now) * 57.3 : 0, Math.atan2(Math.hypot(u.x, u.z), u.y) * 57.3, at('hand_l').distanceTo(at('hand_r'))]); was = now; }); });
+      await t.run(100); await t.eval(() => { SR.In.fake = {}; });
+      for (let i = 0; i < 30; i++) await t.run(1000 / 60);
+      const S = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
+      const out = S.findIndex(v => v[0] === 'air'); t.check(out > 0, 'he was not flying, or never came out of the flight');
+      const first = Math.max(...S.slice(out, out + 2).map(v => v[1])), half = S.slice(out).filter(v => v[2] > 25 && v[2] < 50), wide = half.length ? Math.min(...half.map(v => v[3])) : 0;
+      t.check(first < 13, 'in the first frame out of the flight an arm turns ' + first.toFixed(1) + ' degrees');
+      t.check(half.length > 0 && wide > 1.05, 'half way upright his hands are ' + wide.toFixed(2) + ' m apart');
+    },
+    'a turn in fast flight is led by the chest: it curves into the turn, the legs only trail a touch, and he straightens after': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 60, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(400);
+      await t.eval(() => { SR.In.fake = { up: 1, sprint: 1 }; }); await t.run(1800);
+      // each drawn frame: how far the chest and the feet lie to his left of the line of his hips, in degrees
+      await t.eval(() => { const a = SR.G.player.actor, q = window.__r = []; const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()); window.__off = SR.on('drawn', () => { a.root.updateMatrixWorld(true); const p = at('pelvis'), L = at('thigh_l').sub(at('thigh_r')).normalize(), side = v => Math.asin(v.sub(p).normalize().dot(L)) * 57.3; q.push([side(at('neck_01')), side(at('foot_l').add(at('foot_r')).multiplyScalar(.5))]); }); });
+      await t.run(100); for (let i = 0; i < 36; i++) { await t.eval(() => { SR.Cam.yaw += 1.4 / 60; }); await t.run(1000 / 60); }
+      for (let i = 0; i < 90; i++) await t.run(1000 / 60);
+      const S = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
+      // the yaw starts on frame 6 and lasts 36
+      const d = S.map(v => [v[0] - S[0][0], v[1] - S[0][1]]), turn = d.slice(6, 42), into = turn.slice(10, 30).reduce((n, v) => n + v[0], 0) / 20, trail = Math.max(...turn.map(v => -v[1])), end = d[d.length - 1];
+      t.check(into > 1.5, 'in the turn his chest curves ' + into.toFixed(1) + ' degrees into it');
+      t.check(trail < 6, 'in the turn his legs are flung ' + trail.toFixed(1) + ' degrees wide');
+      t.check(Math.abs(end[0]) < 2.5 && Math.abs(end[1]) < 2.5, `after it he is still bent ${end[0].toFixed(1)} and ${end[1].toFixed(1)} degrees`);
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -946,6 +997,12 @@ export default {
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
+    { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
+    { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
+    { name: 'the side dash rolls at one even speed', file: 'js/bird.js', find: 'S.dashS * rolled(1 - S.dashT / TF.dashT)', put: 'S.dashS * (1 - S.dashT / TF.dashT)', test: 'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next' },
+    { name: 'an arm starts at full speed out of a flight', file: 'js/bird.js', find: 'brA = M.damp(brA, brakeK, 18, dt);', put: 'brA = brakeK;', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
+    { name: 'out of a flight the arms hang', file: 'js/bird.js', find: 'if (openK > .01) AN.mix(T1, PO.flare, openK);', put: '', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
+    { name: 'a turn is one rigid roll', file: 'js/bird.js', find: 'ld = swing(\'tn\', T1n, d), tf = swing(\'tf\', T1n, d);', put: 'ld = 0, tf = 0;', test: 'a turn in fast flight is led by the chest: it curves into the turn, the legs only trail a touch, and he straightens after' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
