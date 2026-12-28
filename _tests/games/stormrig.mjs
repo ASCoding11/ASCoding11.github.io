@@ -739,6 +739,19 @@ export default {
       await t.needs(() => __b.hit1, 8000, 'its slam never lands');
       t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
     },
+    'the camera draws in for the big shot and still has the whole suit in the picture, boots and all': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; G.level.step = () => {}; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 734, -1.57); SR.Cam.snap(-1.57, -.05); });
+      await t.run(1500);
+      const see = () => t.eval(() => { const A = SR.G.player.actor, c = SR.R.camera, v = new THREE.Vector3(); c.updateMatrixWorld(true); A.root.updateMatrixWorld(true);
+        const y = ['Head', 'ball_l', 'ball_r'].map(n => { A.bones[n].getWorldPosition(v); if (n === 'Head') v.y += .22; return v.project(c).y; });
+        return { tall: (y[0] - Math.min(y[1], y[2])) / 2, low: Math.min(y[1], y[2]), fov: c.fov, charge: SR.G.player.S.coil }; });
+      await t.page.mouse.down({ button: 'right' }); await t.run(900);
+      const r = await see(); await t.page.mouse.up({ button: 'right' });
+      t.check(r.charge > .5 && r.fov < 58, 'the camera has not drawn in: ' + JSON.stringify(r));
+      t.check(r.low > -.97, 'the boots are off the bottom of the picture: ' + JSON.stringify(r));
+      t.check(r.tall < .55, 'the suit fills the picture: ' + JSON.stringify(r));
+    },
   'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
     await from(t, 3, 1);
     await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
@@ -850,5 +863,6 @@ export default {
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'the camera stays where the gantry arms sweep', file: 'js/levels/coast.js', find: 'dr([.7, .25, -3.4], [.2, .55, -2.4], [0, 1.6, 3]', put: 'dr([.7, .8, -2.2], [0, 1.4, -1.0], [0, 1.45, 3]', test: 'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way' },
     { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
+    { name: 'the camera for the big shot is nose to back again', file: 'js/cam.js', find: 'aim: { side: 1.05, up: .48, back: 4.1, fov: 53, h: 1.36 },', put: 'aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },', test: 'the camera draws in for the big shot and still has the whole suit in the picture, boots and all' },
   ],
 };

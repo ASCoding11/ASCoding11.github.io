@@ -262,6 +262,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
+* **The big shot's camera stops short of the suit** (`aim` in cam.js). It still draws in while the charge builds, but from 4.1 m at 53°, so the whole
+  suit stays in the picture, boots and all, at under half its height. It was 3.0 m at 47°, and the suit's back covered most of the view.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
   in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.
