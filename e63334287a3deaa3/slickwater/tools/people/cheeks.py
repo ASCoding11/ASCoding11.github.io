@@ -65,6 +65,26 @@ def mend(h, nrm):
     return np.clip(out + .5, 0, 255).astype('uint8'), np.clip(N + (M - N) * mm + .5, 0, 255).astype('uint8')
 
 
+def temple(h, nrm):
+    """The dark patch the photograph left past the end of a brow. Where the other temple is lighter that spot
+    comes from there, turned over; what is dark on both sides is lifted to the skin above and below it."""
+    n = h.shape[0]; h = h.astype('float32'); y, x = np.mgrid[:n, :n]; x = (x + .5) / n; y = (y + .5) / n
+    N = nrm.astype('float32'); flat = lambda a: np.concatenate([255 - a[:, ::-1, :1], a[:, ::-1, 1:]], 2)
+    mid = lambda a, y0, y1: np.median(a[int(y0 * n):int(y1 * n), int(.63 * n):int(.69 * n)], (0, 1))
+    spot = sm(.622, .642, x) * (1 - sm(.71, .76, x)) * sm(.255, .29, y) * (1 - sm(.385, .43, y)); up = sm(.26, .42, y)[..., None]
+    at = ((np.arange(N.shape[0]) + .5) * n / N.shape[0]).astype(int); sides = []
+    for h, N in ((h, N), (h[:, ::-1], flat(N))):
+        L, M = h[:, ::-1], flat(N); a, b = ((mid(h, *r) - mid(L, *r)).clip(-26, 26) for r in ((.21, .26), (.42, .47)))
+        L = L + a + (b - a) * up          # the light on this temple against the other, above and below the patch
+        m = spot * blur(sm(4, 12, blur(L - h, n / 128).mean(2)), n / 128); o = h + (L - h) * m[..., None]
+        low = blur(o, n / 100); a, b = (low[int(v * n)][None] for v in (.25, .43)); skin = a + (b - a) * up
+        d = blur(sm(8, 22, (skin - low).mean(2)), n / 128) * spot
+        sides.append((o * (1 + (np.clip(skin / np.maximum(low, 1), 1, 3) - 1) * (.85 * d)[..., None]), N + (M - N) * m[at][:, at][..., None]))
+    (h, N), (g, G) = sides; k = (x > .5)[..., None]
+    h = np.where(k, h, g[:, ::-1]); N = np.where(k[at][:, at], N, flat(G))
+    return np.clip(h + .5, 0, 255).astype('uint8'), np.clip(N + .5, 0, 255).astype('uint8')
+
+
 def glint(h):
     """Pull a pink or green shine on the skin back to the skin's own colour; how light it is stays."""
     h = h.astype(np.float32); n = h.shape[0]; y, x = np.mgrid[:n, :n].astype(np.float32) / n
@@ -123,6 +143,7 @@ def one(name, out):
     c, n = mend(c, n)
     if flip: c, n = turn(c, 0), turn(n, 1)
     if name.split('_')[0] in GLINT: c = glint(c)
+    c, n = temple(c, n)
     C[:w, 1024:] = c; N[:q, N.shape[1] - q:] = n
     was = sum(len(get(k)[1]) for k in ('color', 'normal'))
     get('color')[1] = webp(C, 84); get('normal')[1] = webp(N, 80); ex['cheeks'] = 1
