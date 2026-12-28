@@ -138,12 +138,12 @@
     var key = M.id + ':' + M.at + ':' + M.ph; if (key === seen || M.ph === 'play' && !M.S) return; var was = seen; seen = key; $('card').hidden = true; put($('count'), '');
     if (M.ph === 'intro') card(); else if (M.ph === 'play') round(); else if (M.ph === 'marks') { shelf(); $('mkT').textContent = M.at + 2 === M.plan.length ? 'One round to go' : 'So far'; $('mkL').replaceChildren.apply($('mkL'), Al.board(M, me, true)); dareList('mkDares'); $('mkN').textContent = M.plan[M.at + 1] ? 'Next: ' + Sh.title(M.plan[M.at + 1]) : ''; go('marks'); Snd.play('cheer'); Snd.music(''); } else finish(was);
   }
-  function shelf() { crowd(Sh.ranks(M).slice(0, 5).map(function (r) { return { look: M.seats[r.i].look }; })); V.set = SQ.place(M.plan[M.at]); }
+  function shelf() { crowd(Sh.ranks(M).slice(0, 5).map(function (r) { return { look: M.seats[r.i].look }; })); V.set = D.place(M.plan[M.at]); }
   function card() {
     var p = M.plan[M.at], a = Sh.ABOUT[p.kind], l = M.plan.length, own = job != null ? Sh.JOBS[job] : null, mine = me >= 0 ? M.seats[me].look : look; $('inK').textContent = own ? 'Job ' + (job + 1) + ': ' + own.n + '. ' + own.by + '.' : l > 1 ? 'Round ' + (M.at + 1) + ' of ' + l + (p.dbl ? '. Double points!' : '') : 'One round';
     $('inRow').hidden = l < 2; if (l > 1) $('inRow').replaceChildren.apply($('inRow'), M.plan.map(function (q, i) { var li = el('li', i < M.at ? 'was' : i === M.at ? 'now' : ''); li.append(thumb(q.kind, q.tw)); li.title = Sh.title(q); return li; }));
     $('inT').textContent = Sh.title(p); $('inGo').textContent = a.go; $('inTip').textContent = p.tw ? Sh.TW[p.tw].tip : a.tip; $('inTip').hidden = !!own && !p.tw; [['exY', 1], ['exN', 0]].forEach(function (q) { $(q[0]).replaceChildren(D.example(p.kind, p.tw, q[1], mine, 320)); }); $('inAims').hidden = !own; if (own) $('inAims').replaceChildren.apply($('inAims'), ticksList(aims(own), [], saved()[job] | 0)); dareCard();
-    crowd(M.seats.slice(0, 5).map(function (s) { return { look: s.look }; })); V.set = SQ.place(p); tapped = false; $('ready').disabled = false; put($('ready'), 'Ready'); go('intro'); Snd.play('card'); Snd.music('');
+    crowd(M.seats.slice(0, 5).map(function (s) { return { look: s.look }; })); V.set = D.place(p); tapped = false; $('ready').disabled = false; put($('ready'), 'Ready'); go('intro'); Snd.play('card'); Snd.music('');
   }
   // Secret dares (Sh.dare): on the card, a little sign in the round, and who did theirs afterwards. Only ever your own until the round is over
   function seat() { return mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); }
@@ -164,7 +164,7 @@
   function swap() { if (V && V.S && M && M.S) { var old = V.ps; V.ps = M.S.ps; V.S = M.S; V.ps.forEach(function (p, i) { p.jig = p.vj = 0; p.m = old[i] && old[i].m; }); } }
   function seated() { $('me').hidden = $('hop').hidden = me < 0; chips(); }
   function round() {
-    var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: SQ.place(S), tw: S.tw, air: {}, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.jig = p.vj = 0; });
+    var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: D.place(S), tw: S.tw, air: {}, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.jig = p.vj = 0; });
     mark(S.kind); fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; hint(me >= 0 && !store.get('moved')); Snd.quiet = mode === 'net' && !Net.host; Snd.music(SQ.place(S));
   }
   function hint(on) { $('hint').hidden = !on; if (!on) return; var k = !matchMedia('(any-pointer:coarse)').matches; $('hint').classList.toggle('keys', k); $('hintTxt').textContent = k ? 'Arrow keys to move, Space to hop' + (V && V.kind === 'pie' ? ' or throw' : V && V.kind === 'ball' ? ' into the ball' : V && V.kind === 'scarf' ? ' over scarves' : V && V.kind === 'camera' ? ' or snap' : '') : 'Drag to move'; moved = 0; }
