@@ -173,6 +173,18 @@ every path to the ground breaks too (a roof whose walls are gone), and chests an
 breaker gets twice the piece's crowbar scrap. Pieces are numbered in build order (1,185 of them), the same in every
 browser; a new match restores them (`resetMap`).
 
+**What a broken map piece flies apart into (December 2026):** `debris(P)`, by the piece's material (`P.bk` when set,
+else `P.mt`): wood and crates into boards and splinters, stone into uneven lumps (`chunkIM`, the one other instanced
+mesh), metal into thin plates and dark rods, hay into straws; a tree also sheds leaf flakes (`P.leaf`). `bk` is for
+pieces built with no material that would otherwise count as stone (the tractor, the log pile, the timber posts); it
+changes only how they look breaking, not health or sound. Pieces share the `BIT_CAP` pool; Fast graphics and phones
+get about half.
+A crate is small and was hard to see breaking from a few metres off, so it throws more and bigger boards, a little
+higher and for longer, in a puff of pale sawdust (small cubes from the same pool that drift up; none with reduced motion).
+Boards, lumps and a broken build's planks come to rest on whatever is under each one where it has got to (`bitRest`:
+`groundAt` from just above where it was a frame ago, so the land, a floor or a ramp), flat ones tipped to the slope.
+One height for the whole break used to leave them hanging in the air downhill and buried uphill.
+
 **Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
 shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map
 piece's own vertices move (more at the top) and go back to the built ones (`B.p0`); a build's instance is nudged
@@ -512,7 +524,10 @@ to the side as the feet leave and stays wide on the way down, the crowbar's hand
 rising and forward falling, turned with the leading leg. A two-handed weapon stays in both hands: only the chest moves.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
-take-off, landing or glider opening went from 50 to 80 degrees to about 25.
+take-off, landing or glider opening went from 50 to 80 degrees to about 25. Setting off and stopping (`u.ln`, a spring on how fast the speed changes,
+beyond 3 m/s a second): the chest tips into a start, rocks back to a stop with the knees giving a little (`kneeDip`: the hips drop and each leg folds to match, so the boots stay where they stood), and settles; the
+head partly stays level. Less while aiming, none with reduced motion, in the air, gliding or down. `headKeep` runs after
+it, so hit areas are as before.
 
 **Aiming up and down (December 2026):** with a gun out on foot the chest and head tip with the aim (`u.aim`, up to
 `AIM_MAX`) and the gun swings round the shoulders (`AIM_PIV`) so its muzzle points where you look, on your own body,
@@ -651,15 +666,28 @@ modes with rounds have no such end screen, so they say the weapon and the distan
 Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
 result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
 
-**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
-round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
-shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
-shows none. It is worked out on your own screen from the hit you already receive; nothing is sent.
+**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red arrowhead on a
+wide ring round the crosshair, clear of your body (up is ahead, down is behind you), wider for a harder hit, gone after
+1.5 s. The red edge of the view (`#hurt`) is heavier on the side of the latest hit for its first 0.9 s. It points at the
+spot the shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track
+somebody. The storm shows none (its red edge stays even). It is worked out on your own screen from the hit you already
+receive; nothing is sent.
 
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
 is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
 picture. Shots still go from the camera through the crosshair, so they land where you see it.
+
+**Looking steeply up (`liftFor`, `camLift`, December 2026):** the camera and its shoulder pivot move up the view's own
+screen-up (nothing turns), from a pitch of about 0.1 to 1.4 m at 0.8 and over, so your body drops under the crosshair
+instead of filling the view. A ray up from the pivot keeps it under ceilings. The view direction is always the yaw and
+pitch (`lookAt` from the camera, not from the pivot), so the shot line is the crosshair's, also when the ground has
+pushed the camera up.
+Aiming a gun held over the shoulder brings the camera from 4 m to about 3 m and narrows the view, so the look-up lift is
+scaled by both (`liftFor`'s `size`, about 0.6): your body stays at the height on screen it has from the hip, where the
+full lift had pushed it off the bottom of the picture.
+When a low wall or rock behind you would hide your body (no line from the camera to your hips, then your chest), it
+lifts further, up to 2.4 m, to the first height that sees you; a whole wall can't be cleared, so it comes in closer as before.
 
 **Jump (`wantsJump`):** a press up to 0.13 s before the feet touch down jumps as they do, and one up to 0.1 s after walking
 off an edge still jumps. Not while sliding down a cliff, and never a second jump in the air.

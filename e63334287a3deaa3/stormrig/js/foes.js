@@ -137,7 +137,23 @@
   MP.out = function (h, quiet) { if (!this.alive) return; this.alive = false; this.hp = 0; drop(tokens, this); if (this.hatch) this.hatch.lose(v2.copy(h && h.dir || v2.set(0, 1, 0)).multiplyScalar(5).setY(3)); if (this.cone) { F.drop(this.cone); F.drop(this.halo); this.cone = null; } if (this.gun) { this.gun.getWorldPosition(v2); this.gun.getWorldQuaternion(q0); this.a.hold(null); SR.R.scene.add(this.gun); this.gun.position.copy(v2); this.gun.quaternion.copy(q0); E.toss(this.gun, v1.copy(h && h.dir || v1.set(0, 1, 0)).multiplyScalar(5).setY(4).add(this.vel), 14); this.gun = null; } if (this.a.rag) this.a.rag.alive = false; if (!quiet) snd('grunt', this.pos); SR.emit('ko', this, h); this.goneT = 26; bodies.push(this); if (bodies.length > (SR.R.q.small ? 8 : 14)) { var b = bodies.shift(); b.goneT = 0; } };
   var bodies = [];
 
-  var _fl = {};
+  var _fl = {}, fidgeters = 0;
+  // Between bursts a gunman who stays put is not a statue: he moves his weight from one leg to the other, looks to either side, and now and
+  // then changes the magazine. Looks only, and on numbers of his own, so the fight's dice fall as they did: each man has his own times.
+  function fidget(m, dt, on) {
+    var a = m.a, f = m.fid; if (!f) { if (!on) return; f = m.fid = { n: ++fidgeters * 7.31, t: 0, sway: 0, glance: 0, ru: -1, fresh: true }; }
+    var rnd = function () { var v = Math.sin(f.n += 1.618) * 43758.5453; return v - Math.floor(v); };
+    if (!on) { f.sway = f.glance = 0; f.ru = -1; f.fresh = true; f.t = 0; }
+    else {
+      f.t -= dt; if (f.t <= 0) { f.t = .55 + rnd() * .9; f.side = f.side > 0 ? -1 : 1; f.sway = f.side * (.035 + rnd() * .045); f.glance = m.cone || rnd() < .3 ? 0 : (rnd() < .5 ? -1 : 1) * (.09 + rnd() * .09); }
+      // (one reload at most in a wait, and only one that he has time to finish before he shoots again)
+      if (f.fresh && f.ru < 0 && f.t < .5) { f.fresh = false; if (m.wn === 'carbine' && m.fireT > 1.7 && rnd() < .6) f.ru = 0; }
+      if (f.ru >= 0) { f.ru += dt / 1.45; f.glance = 0; if (f.ru >= 1) f.ru = -1; }
+    }
+    a.reloadU = f.ru < 0 ? null : f.ru;
+    // (gone quickly when he aims again: the gun has to be where it always was when it fires)
+    a.sway = M.damp(a.sway || 0, f.sway, on ? 3.5 : 14, dt); a.glance = M.damp(a.glance || 0, f.glance, on ? 5 : 14, dt);
+  }
   // ------------------------------------------------------------------ drawn
   MP.draw = function (al, dt) {
     var a = this.a, P = G.player; if (this.goneT != null) { this.goneT -= dt; if (this.goneT < -5 || this.goneT < 0 && (!inView(this.c) || this.c.distanceTo(SR.R.camera.position) > 90)) { this.dispose(); return; } }
@@ -157,6 +173,7 @@
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level || this.fired && a._kickT < .45 ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
+    if (this.ranged) fidget(this, dt, !this.rag && this.alive && this.ease > .6 && !(this.aimT > 0 || this.burst > 0) && !G.cine && !(this.stag > 0) && !(this.speed > .25));
     a.update(dt); if (this.gone) return;
     // the patch of shade under him; lying, one that comes as he comes to rest and goes as he gets up
     var rag = this.a.rag, near = SR.R.camera.position.distanceToSquared(this.c) < 2500;

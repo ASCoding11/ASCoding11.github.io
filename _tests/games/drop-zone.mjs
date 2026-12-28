@@ -123,6 +123,100 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'a hit shows a big mark and a red edge on the side it came from': async t => {
+      await field(t);
+      for (const [name, side, turn, at] of [['left', -1, -Math.PI / 2, '16% 50%'], ['right', 1, Math.PI / 2, '84% 50%']]) {
+        await t.eval(side => { const D = __dz, p = D.player; p.yaw = 0; p.pitch = 0; p.hp = 100; const from = p.pos.clone(); from.x += side * 12;
+          const b = [...D.bots.values()].find(b => b.alive); b.pos.copy(from); b.present = true; const q = p.pos.clone(); q.y += 1.1; D.damageEntity(p, 24, false, b.id, q, 'ar'); }, side);
+        await t.run(120);
+        const [a, wide, bg] = await t.eval(() => { const m = [...document.querySelectorAll('#from svg')].reduce((a, b) => +b.style.opacity > +(a.style.opacity || 0) ? b : a);
+          return [parseFloat(m.style.transform.slice(7)), m.clientWidth * m.querySelector('path').getBBox().width / 100, document.getElementById('hurt').style.background]; });
+        t.check(Math.abs(a - turn) < .2, `hit from the ${name}: the mark is turned ${a.toFixed(2)} (wanted ${turn.toFixed(2)})`);
+        t.check(wide > 90, `the mark is only ${wide.toFixed(0)} px wide (over 90 wanted)`);
+        t.check(bg.includes('at ' + at), `hit from the ${name}: the red edge is "${bg.slice(0, 50)}", not heavier at ${at}`);
+        await t.run(3000);
+      }
+    },
+    'broken pieces come apart as what they were made of': async t => {
+      await field(t);
+      const got = await t.eval(() => { const D = __dz, out = {};
+        for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === k); if (!P) continue; D.bits.length = 0; D.mpBreak(P, true);
+          const made = D.bits.filter(b => b.box || b.rock); out[k] = { n: made.length, rock: made.filter(b => b.rock).length, long: made.filter(b => b.box && Math.max(...b.box) > 4 * Math.min(...b.box)).length }; }
+        return out; });
+      for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const g = got[k]; t.check(g && g.n > 3, 'nothing to see from a broken ' + k + ' piece'); if (!g) continue;
+        if (k === 'stone') t.check(g.rock === g.n, 'stone broke into ' + g.rock + ' lumps out of ' + g.n);
+        else t.check(!g.rock && g.long >= g.n / 2, k + ': ' + g.long + ' of ' + g.n + ' pieces are long or flat, and ' + g.rock + ' are lumps of rock'); }
+    },
+    'a low wall at your back does not hide your body': async t => {
+      await land(t);
+      // on the motel roof, your back to the parapet
+      await t.eval(() => { __dz.teleport(24.9, 145.8, 12); const p = __dz.player; p.yaw = 4.712; p.pitch = .25; }); await t.run(1200);
+      const [high, seen] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera.position; return [c.y - p.pos.y, D.lineClear(c, p.pos.clone().setY(p.pos.y + .85))]; });
+      t.check(high > 1 && seen, `behind a low wall the camera is ${high.toFixed(2)} m above your feet (over 1 wanted) and ${seen ? 'sees' : 'does not see'} your hips`);
+    },
+    'looking steeply up, your body drops under the crosshair and the view still points where the shot goes': async t => {
+      await field(t);
+      for (const pitch of [1, 1.45]) {
+        await t.eval(pitch => { const p = __dz.player; p.yaw = 0; p.pitch = pitch; }, pitch); await t.run(900);
+        const [off, top] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera, V = p.pos.constructor; c.updateMatrixWorld(true);
+          const f = new V(-Math.sin(p.yaw) * Math.cos(p.pitch), Math.sin(p.pitch), -Math.cos(p.yaw) * Math.cos(p.pitch)), q = new V(p.pos.x, p.pos.y + 1.25, p.pos.z);
+          const seen = q.clone().applyMatrix4(c.matrixWorldInverse).z < 0; return [c.getWorldDirection(new V()).angleTo(f), seen ? q.project(c).y : -9]; });
+        t.check(off < .02, `looking up ${pitch}: the view points ${(off * 57.3).toFixed(1)} degrees off the shot line`);
+        t.check(top < -.45, `looking up ${pitch}: your chest is at ${top.toFixed(2)} of the way up the view (under -0.45 wanted)`);
+      }
+    },
+    'aiming upward over the shoulder, your body stays in the picture': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz; D.give('pi'); D.selectSlot(D.player, D.player.inv.findIndex(i => i && i.t === 'pi')); });
+      const chest = async aim => { await t.eval(aim => { const D = __dz, p = D.player; D.keys.clear(); if (aim) D.keys.add('Mouse2'); p.yaw = 0; p.pitch = .8; }, aim); await t.run(1200);
+        return t.eval(() => { const D = __dz, p = D.player, c = D.camera; c.updateMatrixWorld(true); return [D.isADS(), new p.pos.constructor(p.pos.x, p.pos.y + 1.25, p.pos.z).project(c).y]; }); };
+      const [, hip] = await chest(false), [on, aimed] = await chest(true);
+      t.check(on && aimed > hip - .12, `looking up, your chest is at ${hip.toFixed(2)} of the way up the view from the hip and ${aimed.toFixed(2)} aiming (no more than 0.12 lower wanted)${on ? '' : ', and you are not aiming'}`);
+    },
+    'a breaking crate goes up in a cloud of sawdust you can see from across a yard': async t => {
+      await field(t);
+      const g = await t.eval(() => { const D = __dz, P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === 'crate'); if (!P) return null; D.bits.length = 0; D.mpBreak(P, true);
+        return { boards: D.bits.filter(b => b.box).length, dust: D.bits.filter(b => !b.box && !b.rock && b.g < 0 && b.size > .3 && b.life >= .6).length }; });
+      t.check(g && g.boards >= 8 && g.dust >= 6, g ? `a broken crate threw ${g.boards} boards and ${g.dust} puffs of sawdust (8 and 6 wanted)` : 'no crate to break');
+    },
+    'on a slope, what breaks off comes to rest on the ground under each piece': async t => {
+      await field(t);
+      const n = await t.eval(() => { const D = __dz, g = (x, z) => D.groundAt(x, z, 200), tilt = P => { const x = (P.min[0] + P.max[0]) / 2, z = (P.min[2] + P.max[2]) / 2; return Math.max(Math.abs(g(x + 3, z) - g(x - 3, z)), Math.abs(g(x, z + 3) - g(x, z - 3))); };
+        // (the three steepest places a fence, a rock or the like stands, on grass or sand)
+        const on = D.mpieces.filter(P => !P.broken && !P.bk && /wood|stone/.test(P.mt) && P.min[1] > 2 && P.min[1] - g((P.min[0] + P.max[0]) / 2, (P.min[2] + P.max[2]) / 2) < .6).sort((a, b) => tilt(b) - tilt(a)).slice(0, 3);
+        D.bits.length = 0; for (const P of on) D.mpBreak(P, true); window.__bx = D.bits.filter(b => b.box); return window.__bx.length; });
+      await t.run(1100);
+      const r = await t.eval(() => { const D = __dz, down = window.__bx.filter(b => b.w === 0), gap = down.map(b => b.p.y - b.off - D.groundAt(b.p.x, b.p.z, b.p.y + .3)); return { down: down.length, off: gap.filter(v => Math.abs(v) > .25).length, far: Math.max(0, ...gap.map(Math.abs)) }; });
+      t.check(n >= 12 && r.down >= 15 && r.off <= 2, `of ${n} pieces thrown down a slope ${r.down} had landed and ${r.off} of those hung over or sank into the ground (the worst by ${r.far.toFixed(2)} m)`);
+    },
+    'you lean into a start and rock back to a stop, and the chest comes to rest': async t => {
+      await field(t); await t.run(400);
+      await t.eval(() => { const D = __dz, p = D.player, V = p.pos.constructor; p.yaw = 0; D.keys.clear(); window.__lean = [];
+        // how far the head is ahead of the chest's joint, the way you face
+        window.__ls = setInterval(() => { const m = p.model, b = m.userData.bones; m.updateMatrixWorld(true); const a = new V().setFromMatrixPosition(b[1].matrixWorld), h = new V().setFromMatrixPosition(b[7].matrixWorld);
+          window.__lean.push([D.keys.has('KeyW'), -(Math.sin(p.yaw) * (h.x - a.x) + Math.cos(p.yaw) * (h.z - a.z))]); }, 16); });
+      await t.run(300); await t.eval(() => __dz.keys.add('KeyW')); await t.run(800); await t.eval(() => __dz.keys.delete('KeyW')); await t.run(1500);
+      const r = await t.eval(() => { clearInterval(window.__ls); const l = window.__lean, go = l.findIndex(v => v[0]), off = l.findIndex((v, i) => i > go && !v[0]), v = l.map(x => x[1]);
+        return { rest: v[go - 1], start: Math.max(...v.slice(go, go + 20)), run: v[off - 1], back: Math.min(...v.slice(off)), end: v[v.length - 1] }; });
+      const f = x => x.toFixed(3);
+      t.check(r.start > r.run + .025 && r.back < r.rest - .06 && Math.abs(r.end - r.rest) < .03, `head ahead of chest, metres: standing ${f(r.rest)}, setting off ${f(r.start)}, running ${f(r.run)}, stopping ${f(r.back)}, stood again ${f(r.end)}`);
+      // the knees give under a stop, and the boots stay where they stood (the lean is held at a stop's, standing still)
+      const boots = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrix();
+        return m.userData.legs.map(L => { L.updateMatrix(); let low = 1e9; for (const x of [-.12, .12]) for (const z of [-.27, .16]) {
+          // a corner of the sole: tipped at the ankle (-.775), bent at the knee (-.42), then where the leg and the figure are
+          const tip = (y, z, a) => [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+          const [ay, az] = tip(-.095, z + .035, L.ank || 0), [y, zz] = tip(ay - .355, az, -L.k);
+          low = Math.min(low, new V(x, y - .42, zz - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrix).y - p.pos.y); }
+          return { low, k: L.k }; }); });
+      for (const gun of [true, false]) {
+        await t.eval(gun => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; if (gun) { D.give('ar', 2); D.selectSlot(p, p.inv.findIndex(i => i && i.t === 'ar')); } else D.selectSlot(p, -1); }, gun);
+        await t.run(1500); const stood = await boots();
+        await t.eval(() => { window.__ls = setInterval(() => { const u = __dz.player.model.userData; u.ln = -.25; u.lnv = 0; }, 4); }); await t.run(300);
+        const dip = await boots(); await t.eval(() => clearInterval(window.__ls));
+        const off = Math.max(...dip.map((b, i) => Math.abs(b.low - stood[i].low))), bent = Math.min(...dip.map((b, i) => b.k - stood[i].k));
+        t.check(off < .012 && bent > .3, `${gun ? 'with a gun' : 'with the crowbar'}, at a stop a boot moved ${(off * 100).toFixed(1)} cm from where it stood (1.2 at most) and the knees bent ${bent.toFixed(2)} more`);
+      }
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -880,6 +974,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'the red edge does not lean to the side of the hit', find: 'if(f===glowAt&&f.t>FROM_T-.9)', put: 'if(f===null)', test: 'a hit shows a big mark and a red edge on the side it came from' },
+    { name: 'everything breaks into stone', find: 'R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,', put: 'R=DEBRIS.stone,', test: 'broken pieces come apart as what they were made of' },
+    { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*size*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
+    { name: 'the view does not lift when you look up', find: 'const base=1.4*size*sm01((vp-.1)/.7)', put: 'const base=0*size*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
@@ -916,6 +1014,8 @@ export default {
     { name: 'in Duos the panel covers the dance', find: '&&sqGone>1.8', put: '', test: 'in Duos the last fight ends with the winners\' dance, also when you were out long before' },
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
+    { name: 'aiming lifts the camera as much as the hip', find: 'liftFor(tgt,pivot,U,back,near,vp,ads&&w?', put: 'liftFor(tgt,pivot,U,back,near,vp,0?', test: 'aiming upward over the shoulder, your body stays in the picture' },
+    { name: 'a crate leaves no sawdust', find: 'const box=R===DEBRIS.crate,', put: 'const box=false,', test: 'a breaking crate goes up in a cloud of sawdust you can see from across a yard' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(owner&&owner.pos)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
@@ -962,6 +1062,9 @@ export default {
     { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
     { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
+    { name: 'broken pieces all land at the height they started over', find: 'g=groundAt(x,z,y0-b.off+.1);if', put: 'g=b.g0!=null?b.g0:(b.g0=groundAt(x,z,y0-b.off+.1));if', test: 'on a slope, what breaks off comes to rest on the ground under each piece' },
+    { name: 'the chest does not lean into a start or a stop', find: 'u.bones[1].rotation.x-=u.ln;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
+    { name: 'the hips drop at a stop and take the boots into the ground', find: 'L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

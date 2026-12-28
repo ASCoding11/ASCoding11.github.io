@@ -105,6 +105,12 @@ if (want('kinds')) {
     const set = () => { const S = SQ.newRound({ kind: 'hats', n: 3, seed: 5, bots: [] }); while (S.ph !== 'go') SQ.step(S, []); S.props = []; S.drop = 99; S.ps.forEach((p, i) => { p.x = [-1.4, 0, 1.4][i]; p.z = 2; p.vx = p.vz = 0; }); return S; }, go = (S, k, mx, hop) => { const ev = []; for (let t = 0; t < k; t++) { SQ.step(S, [{ mx: mx || 0, mz: 0, hop: !!hop && t === 0 }, null, null]); S.ev.forEach(e => ev.push(e.k + (e.p === undefined ? '' : e.p))); } return ev; };
     let S = set(); S.props.push({ x: -1.4, z: 2, k: 12, down: 3 }); let ev = go(S, 2); ok(ev.includes('hat0') && SQ.slot(S, 0) === 1 && !S.props.length, 'hats: walking over one puts it on', ev);
     S = set(); S.hold = 3 << 3; ev = go(S, 90, 1); ok(ev.includes('knock1') && SQ.slot(S, 1) === 2 && S.props.length >= 1, 'hats: running into somebody knocks their top one off', [ev, SQ.slot(S, 1)]);
+    { // with four or more, a second of peace once you can pick up again; with fewer, none
+      const room = (n, mine) => { const S = SQ.newRound({ kind: 'hats', n, seed: 5, bots: [] }); while (S.ph !== 'go') SQ.step(S, []); S.props = []; S.drop = 99; S.ps.forEach((p, i) => { p.x = i < 2 ? i * 1.4 - 1.4 : 0.6 + i * 0.5; p.z = i < 2 ? 2 : 0.2; p.vx = p.vz = 0; }); S.hold = 3 << 3; S.ps[1].mine = mine; return S; };
+      const hit = (n, mine) => { const S = room(n, mine); return go(S, 60, 1).includes('knock1') ? S.ps[1].mine : 0; }, take = (n, mine) => { const S = room(n, mine); S.props.push({ x: S.ps[1].x, z: 2, k: 12, down: 3 }); return go(S, 3).includes('hat1'); };
+      ok(take(5, 0.9) && !take(5, 1.2) && !take(3, 0.9) && take(3, 0), 'hats: after losing one you can pick up again a second before you can be robbed, from four players', [take(5, 0.9), take(5, 1.2), take(3, 0.9), take(3, 0)]);
+      ok(!hit(5, 2) && hit(5, 0) > SQ.HATS.lock && hit(3, 0) > 0 && hit(3, 0) <= SQ.HATS.lock, 'hats: and nobody can take another one until then', [hit(5, 2), hit(5, 0), hit(3, 0)]);
+    }
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.62; ev = go(S, 8, 0.2); ok(!ev.includes('knock1') && SQ.slot(S, 1) === 3, 'hats: a gentle lean does not', ev);
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.75; ev = go(S, 90, 1, true); ok(SQ.slot(S, 1) <= 1, 'hats: a hop onto them knocks two off', [ev, SQ.slot(S, 1)]);
     S = set(); S.hold = 2; S.ps[0].mine = 1; S.props.push({ x: -1.4, z: 2, k: 12, down: 3 }); go(S, 30); ok(SQ.slot(S, 0) === 2, 'hats: nothing goes back on straight after losing one', SQ.slot(S, 0));
@@ -393,6 +399,10 @@ if (want('moves')) {
   // the phone that runs the show has the photo's exact numbers, everybody else has them rounded: they must look alike
   let all = 0, off = 0, ears = 0; for (let r = 0; r < 6; r++) play({ seed: 300 + r, seats: seats(5 + r % 4), rounds: 5 }, null).pics.forEach(a => { const b = Sh.unpackPic(Sh.packPic(a)), A = a.at.map((p, i) => ({ ...p, i })), B = b.at.map((p, i) => ({ ...p, i })); A.forEach((p, i) => { if (p.off) return; const x = Mv.still(p, A, a.s), y = Mv.still(B[i], B, b.s); all++; if (x.hands.some(q => q.v)) ears++; if (x.hands.concat(x.feet).some((q, k) => { const z = y.hands.concat(y.feet)[k]; return Math.hypot(q.x - z.x, q.y - z.y) > 0.08; }) || Math.abs(x.hat.lift - y.hat.lift) > 0.08) off++; }); });
   ok(off <= all * 0.004, 'a photo looks the same on every phone (' + off + ' of ' + all + ' people differ)'); ok(ears > all * 0.01 && ears < all * 0.12, 'rabbit ears turn up now and then (' + ears + ' of ' + all + ')');
+}
+if (want('shows')) {  // Selfie Stick bots get harder step by step: no strength where they turn from beatable into unbeatable
+  const R = 200, wins = [.5, .65, .7, .9].map(s => { let w = 0; for (let r = 0; r < R; r++) { const i = r % 4, bots = [.5, .5, .5, .5]; bots[i] = s; const S = SQ.newRound({ kind: 'selfie', n: 4, seed: 7000 + (r >> 2) * 89, bots }); let k = 0; while (S.ph !== 'over' && k++ < 9000) SQ.step(S, []); const top = Math.max(...S.ps.map(q => q.sum)); if (S.ps[i].sum === top) w++; } return Math.round(w / R * 100); });
+  ok(wins[1] > wins[0] + 5 && wins[2] - wins[1] < 18 && wins[3] > wins[2] + 10, 'Selfie Stick bots get harder step by step (a bot of 0.5, 0.65, 0.7 and 0.9 wins ' + wins.join(', ') + '% against three of 0.5)', wins);
 }
 if (want('shows')) {  // one bot in a show is sharp, the first to sit down; a friend who leaves is played at the plain skill and moves nobody else; solo jobs keep the narrow spread
   const near = (a, b) => a.length === b.length && a.every((v, i) => v === b[i] || Math.abs(v - b[i]) < 1e-9), mk = o => Sh.make({ seed: 9, rounds: 5, ...o });

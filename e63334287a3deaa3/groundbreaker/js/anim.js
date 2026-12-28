@@ -140,6 +140,26 @@
     if (up > 0) { d.p[0] += (s.p[0] - d.p[0]) * up; d.p[1] += (s.p[1] - d.p[1]) * up; d.p[2] += (s.p[2] - d.p[2]) * up; }
     return d;
   };
+  // the same for a joint with a long way to turn: at an even speed, and round the side it set off on. Near half a turn the
+  // short way changes sides while the pose underneath moves, and the hand jumped half a metre. way remembers the side
+  // while the mix is part done; at either end the short way is picked afresh
+  A.turn = function (d, s, w, mask, way) {
+    var q = d.q, r = s.q, j, k, m, c, a, u, v, n, A0 = way.a || (way.a = new Float32Array(NB * 4)), B0 = way.b || (way.b = new Float32Array(NB * 4)), keep = way.on && w > .02 && w < .98;
+    for (j = 0, k = 0; j < NB; j++, k += 4) {
+      m = mask ? mask[j] * w : w; if (m <= 0) continue; if (m > 1) m = 1;
+      var ax = q[k], ay = q[k + 1], az = q[k + 2], aw = q[k + 3], bx = r[k], by = r[k + 1], bz = r[k + 2], bw = r[k + 3];
+      if (keep && ax * A0[k] + ay * A0[k + 1] + az * A0[k + 2] + aw * A0[k + 3] < 0) { ax = -ax; ay = -ay; az = -az; aw = -aw; }
+      if (keep ? bx * B0[k] + by * B0[k + 1] + bz * B0[k + 2] + bw * B0[k + 3] < 0 : ax * bx + ay * by + az * bz + aw * bw < 0) { bx = -bx; by = -by; bz = -bz; bw = -bw; }
+      A0[k] = ax; A0[k + 1] = ay; A0[k + 2] = az; A0[k + 3] = aw; B0[k] = bx; B0[k + 1] = by; B0[k + 2] = bz; B0[k + 3] = bw;
+      c = ax * bx + ay * by + az * bz + aw * bw; u = 1 - m; v = m;
+      if (c < .64 && c > -.98) { a = Math.acos(c); n = 1 / Math.sin(a); u = Math.sin((1 - m) * a) * n; v = Math.sin(m * a) * n; }
+      ax = ax * u + bx * v; ay = ay * u + by * v; az = az * u + bz * v; aw = aw * u + bw * v; n = 1 / (Math.sqrt(ax * ax + ay * ay + az * az + aw * aw) || 1);
+      q[k] = ax * n; q[k + 1] = ay * n; q[k + 2] = az * n; q[k + 3] = aw * n;
+    }
+    way.on = true; m = mask ? mask[A.idx.pelvis] * w : w; if (m > 1) m = 1;
+    if (m > 0) for (j = 0; j < 3; j++) d.p[j] += (s.p[j] - d.p[j]) * m;
+    return d;
+  };
   // out = from a to b by k, which may go past 1 (a body carries on after a blow): over the joints of mask when given
   A.past = function (out, a, b, k, mask) {
     var o = out.q, p = a.q, r = b.q, i, j;

@@ -117,6 +117,26 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.8', title: 'Battle Royale: leans into a run, debris stays on slopes', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Characters lean into a start and rock back to a stop.',
+      'Pieces broken off walls and crates now land on the ground under them, even on slopes.']},
+    {date: '2026-12-28', version: '2.250.7', title: 'Flip Rider: sound comes back after erasing your progress', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.']},
+    {date: '2026-12-28', version: '2.250.6', title: 'Battle Royale: better view aiming up, clearer crate breaks', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aiming upward with a gun held over the shoulder now shows more of your character.',
+      'Breaking a crate now throws bigger boards and a puff of sawdust you can see from further away.']},
+    {date: '2026-12-28', version: '2.250.5', title: 'Flip Rider: lit ramps pay in full', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.']},
+    {date: '2026-12-28', version: '2.250.4', title: 'Forkful: your hint stays on the board', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn\'t get them back.']},
+    {date: '2026-12-28', version: '2.250.3', title: 'Battle Royale: clearer view and better breaking', kind: 'fix',
+     items: [
+      'Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.']},
     {date: '2026-12-28', version: '2.250.2', title: 'Battle Royale: aiming and breaking things look better', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Aim up or down and the whole upper body tips with it, so the gun points where you look.',

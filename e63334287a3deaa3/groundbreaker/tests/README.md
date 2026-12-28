@@ -22,6 +22,11 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/land.js [hop,jump,drop]`: coming down from a hop, a jump and a four-metre drop, the hero's hands don't jump in one frame and no foot is left hanging over the floor
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/takeoff.js`: jumping from a stand and from a run, at six points in the stride, no hand or foot moves more than 30 cm in one
+- `node tests/chase.js`: chasing a foe who was knocked away, from 8 m and 40 m, level, up and down: he lands in time, the arm
+  he draws back is the arm that hits, the fist is within 1.4 m of the foe at the hit, no hand jumps more than 30 cm in a frame
+  on the way, and the arm comes down when there is nobody left to hit. About a minute.
+- `node tests/dizzy.js`: each kind of Tally thrown while still dizzy, from the front and the side, at eight moments of the
+  stagger: no hand or foot moves more than half a metre against the body in one frame. Nothing in it is by chance.
 - `node tests/feet.js`: letting go of the stick at a run, eight different moments of the stride: he stops at once, his feet stay where they are once he has, no foot jumps on the way, and setting off again straight after lets the stop go. Takes `PORT=`.
   frame against the body, and the hero is off the ground within three frames of the press.
 - `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from

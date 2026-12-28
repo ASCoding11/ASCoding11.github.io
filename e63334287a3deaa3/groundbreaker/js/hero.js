@@ -26,7 +26,7 @@
     var P = { kind: 'rafa', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), c: null, v: new V3(), dir: new V3(0, 0, 1), spd: 0, mode: 'ground', yaw: 0, hp: H.hp, hpMax: H.hp, hitR: .55, radius: H.radius, bank: 0, fast: 0, height: 0, dead: false, frozen: false, safe: 0, lagK: .022, mid: HIP,
       can: Object.assign({}, o.can || ALL), skill: o.skill == null ? 1 : o.skill, str: 1, tear: o.tear || 0, hurtMark: 0, rises: 0, risesLeft: 4, held: null, riseK: 0, clapT: 0, dodgeT: 0, hurtT: 9, combo: 0, broken: 0 }; P.c = P.cpos;
     var CATCH = .75, gust = GB.Poses.gust, S = P.S = { dropT: 0, dropG: 9, knockT: 0, catchT: 0, coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, buf: 0, jumpB: 0, dodgeB: 0, wob: Math.random() * 9, wind: Math.random() * 9, nose: 0, throwT: 9, upT: 9, air: 0, push: 0, ran: 0, jv: 0, hop: false };
-    var acc = new V3(), pv = new V3(), sx = { x: 0, v: 0 }, sz = { x: 0, v: 0 }, sb = { x: 0, v: 0 }, sl = { x: 0, v: 0 }, sn = { x: 0, v: 0 }, flyK = 0, boostK = 0, brakeK = 0, haltK = 0, digK = 0, riseK = 0, overK = 0, bodyYaw = 0, rollA = 0, knockA = 0, tilt = new Q4(), PO = GB.Poses.P, AN = GB.Anim;
+    var acc = new V3(), pv = new V3(), sx = { x: 0, v: 0 }, sz = { x: 0, v: 0 }, sb = { x: 0, v: 0 }, sl = { x: 0, v: 0 }, sn = { x: 0, v: 0 }, flyK = 0, boostK = 0, brakeK = 0, haltK = 0, digK = 0, riseK = 0, overK = 0, rearK = 0, bodyYaw = 0, rollA = 0, knockA = 0, tilt = new Q4(), PO = GB.Poses.P, AN = GB.Anim;
     var hands = actor.handAt = { l: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() }, r: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() } };
 
     var ARM = /arm|hand|clav|thumb|index|middle|ring|pinky/, ARMS = AN.mask(function (n) { return ARM.test(n) ? 1 : 0; }), REST = AN.mask(function (n) { return ARM.test(n) ? 0 : 1; }), LEG = /pelvis|thigh|calf|foot|ball/, LEGS = AN.mask(function (n) { return LEG.test(n) ? 1 : 0; }), TOP = AN.mask(function (n) { return LEG.test(n) ? 0 : 1; });
@@ -84,11 +84,11 @@
     // a blow in the air: wind-up (slowing as it goes back), then the hips and back turn in first and the arm comes after them, the
     // whole of it carries on past the mark, and he comes back to a guard. On his feet it is a captured one (swing)
     var TB = AN.pose(), stand = function (T1) { AN.sample(AN.clips.lunge, .02, TB); AN.mix(T1, TB, 1, LEGS); };   // the captured stance under a pose made for the air
-    var hitL = actor.layer('hit', { rate: 16, pose: function (T1) {
+    var hitL = actor.layer('hit', { rate: 16, way: {}, pose: function (T1) {
       var a = S.show; if (!a) return; var w = PO[a.a], h = PO[a.b], x = a.t - a.tw; if (x < 0) { AN.copy(T1, w); if (a.legs) stand(T1); return; }
       GB.Poses.strike(T1, w, h, x / a.ts, x - a.ts, a.past);
       if (a.legs) stand(T1); if (a.t > a.end - .06 && !a.legs) AN.mix(T1, PO.airGuard, .85 * M.smooth((a.t - a.end + .06) / .22)); } });
-    function blow(a, b, tw, ts, hold) { actor.cut(hitL, Math.max(.07, Math.min(.16, tw + (ts || .07)))); S.show = { a: a, b: b, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), past: /hay|end|up/i.test(b) ? .22 : .14, on: true }; hitL.to = 1; hitL.rate = tw > .1 ? 12 : 22; }
+    function blow(a, b, tw, ts, hold) { actor.cut(hitL, tw > 5 ? .26 /* held up for a chase: there is time to raise it */ : Math.max(.07, Math.min(.16, tw + (ts || .07)))); S.show = { a: a, b: b, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), past: /hay|end|up/i.test(b) ? .22 : .14, on: true }; hitL.to = 1; hitL.rate = tw > 5 ? 5.5 : tw > .1 ? 12 : 22; }
     // a blow with his feet on the ground. It waits, wound up, while he crosses to whoever it is for
     function swing(n) { if (S.show) S.show.on = false; hitL.to = 0; hitL.rate = 14; S.mv = actor.move(n); if (S.mv) S.mv.at = S.mv.def.hit[0] + .02; }
     function show(n, w, rate) { var l = act[n]; l.to = w; if (rate) l.rate = rate; }
@@ -123,7 +123,7 @@
     P.step = function (dt) {
       var In = GB.In, ctl = !P.frozen && !P.dead && S.stun <= 0 && P.mode !== 'down', mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }, AU = P.auto; if (AU) { mx = AU.x || 0; my = AU.y || 0; on = function (a) { return !!AU[a]; }; hit = function (a) { var k = AU['_' + a]; AU['_' + a] = false; return !!k; }; }
       P.pp.copy(P.pos); var cy = Cam.yaw, sn = Math.sin(cy), cs = Math.cos(cy), wl; wish.set(sn * my - cs * mx, 0, cs * my + sn * mx); S.wl = wl = wish.length();
-      P.clapT -= dt; P.dodgeT -= dt; P.hurtT += dt; P.safe -= dt; S.soft += dt; S.bob += dt; S.wob += dt; S.lift -= dt; S.lastT += dt; S.combT += dt; S.throwT += dt; S.upT += dt; S.air += dt; S.push -= dt; if (S.hard > 0) S.hard -= dt; if (S.stun > 0) S.stun -= dt; if (S.combT > .9) P.combo = 0; if (S.show) { S.show.t += dt; if (S.show.on && S.show.t > S.show.end) { S.show.on = false; hitL.to = 0; hitL.rate = 4.5; } }
+      P.clapT -= dt; P.dodgeT -= dt; P.hurtT += dt; P.safe -= dt; S.soft += dt; S.bob += dt; S.wob += dt; S.lift -= dt; S.lastT += dt; S.combT += dt; S.throwT += dt; S.upT += dt; S.air += dt; S.push -= dt; if (S.hard > 0) S.hard -= dt; if (S.stun > 0) S.stun -= dt; if (S.combT > .9) P.combo = 0; if (S.show) { S.show.t += dt; if (S.show.on && (S.show.t > S.show.end || S.show.tw > 5 && !S.chase /* a fist held up for a chase that is over comes down */)) { S.show.on = false; hitL.to = 0; hitL.rate = 4.5; } }
       if (P.hurtT > H.regenDelay && P.mode !== 'down') P.hp = Math.min(P.hpMax, P.hp + H.regen * dt);
       if (P.mode === 'down') { stepDown(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
       if (S.stun > 0) { stepStun(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
@@ -241,11 +241,36 @@
       for (i = 0; i < B.cars.length; i++) { var c = B.cars[i]; v2.subVectors(c.p, P.cpos); var d = v2.length(); if (d < 18 && c.state !== 'held' && v2.angleTo(v0) < .7) B.toss(c, v2.normalize().multiplyScalar(10 + 22 * (1 - d / 18)).setY(5 + 8 * (1 - d / 18)), 4); } glassAll(P.cpos, 20); GB.hitstop(.06); Cam.shake(.6); Cam.punch(11); A().play('clap'); GB.haptic('boom'); if (!P.grounded()) P.vel.addScaledVector(v0, -12); GB.emit('clap', P.cpos, v0);
     }
     // after them. He is faster than what he has thrown; when he gets there, the next blow goes where you look
-    function chase(f) { S.chase = f; S.chaseT = 0; S.chain++; S.hay = -1; S.armed = false; if (P.grounded()) { P.pos.y += .1; crack(.3); } setMode('air'); P.safe = Math.max(P.safe, .8); P.spd = Math.max(60, P.vel.length()); A().play('push'); Cam.punch(8); GB.emit('chase', f, S.chain); }
+    /* The blow a chase will land: the left, then the right, then a big one, or whichever big one he is aiming. It is
+       picked before he gets there, so the arm he flies with is the arm he hits with. */
+    var CHASE = { left: { a: 'airWindL', b: 'airHitL', tw: .02, ts: .06, how: 'left' }, right: { a: 'airWindR', b: 'airHitR', tw: .02, ts: .06, how: 'right' } };
+    [UPB, DOWN, FWD].forEach(function (m) { CHASE[m.how] = { a: m.a, b: m.b, tw: .04, ts: .09, how: m.how }; });
+    Object.keys(CHASE).forEach(function (k) { var c = CHASE[k]; c.at = c.tw + c.ts; c.near = 1.9; c.rear = .62; }); CHASE.uppercut.near = 1.35; CHASE.over.rear = .25; CHASE.over.at = .08; /* overhead, the fists meet him halfway down the swing, not at the end of it */
+    function chaseBlow(f) {
+      v2.copy(Cam.fwd); if (v2.y < -.2 && f.c.y - W.floor(f.c.x, f.c.y, f.c.z, fl).y < 4) v2.y = -.2; v2.normalize();
+      var m = big(v2.y); return m === FWD && S.chain < 3 ? S.chain % 2 ? CHASE.left : CHASE.right : CHASE[m.how];
+    }
+    function chase(f) { S.chase = f; S.chaseB = null; S.chaseOn = false; S.chaseT = 0; S.chain++; S.hay = -1; S.armed = false; if (P.grounded()) { P.pos.y += .1; crack(.3); } setMode('air'); P.safe = Math.max(P.safe, .8); P.spd = Math.max(60, P.vel.length()); A().play('push'); Cam.punch(8); GB.emit('chase', f, S.chain); }
     function stepChase(dt) {
       var f = S.chase; S.chaseT += dt; P.cpos.copy(P.pos).setY(P.pos.y + HIP); v0.subVectors(f.c, P.cpos); var d = v0.length(); v0.divideScalar(d || 1); if (!f.alive || S.chaseT > 1.6) { S.chase = null; P.vel.multiplyScalar(.4); return; }
-      P.spd = Math.min(210, P.spd + 260 * dt); var lead = f.vel ? f.vel.length() : 0; if (d < 1.9 + (P.spd - lead) * dt) { S.chase = null; P.vel.copy(f.vel || v0).multiplyScalar(.12); v2.copy(Cam.fwd); if (v2.y < -.2 && f.c.y - W.floor(f.c.x, f.c.y, f.c.z, fl).y < 4) v2.y = -.2; v2.normalize(); var last = S.chain >= 3; var bg = big(v2.y), sd = bg === FWD && !last; if (sd) blow(S.chain % 2 ? 'airWindL' : 'airWindR', S.chain % 2 ? 'airHitL' : 'airHitR', .02, .06, .3); else blow(bg.a, bg.b, .04, .09, .3); C.hit(f, (H.chase + S.chain * 7) * P.str, { kind: 'chase', from: P.cpos.clone(), dir: v2.clone(), at: f.c.clone(), force: H.launchChase + S.chain * 6, chain: S.chain, how: sd ? S.chain % 2 ? 'left' : 'right' : bg.how }); if (!f.slips) { C.smack(f.c, v2, .55 + S.chain * .15); glassAll(f.c, 9); mark(f); } S.lift = .2; if (last) GB.slow(.3, .5); P.dir.copy(v2); return; }
-      if (S.show && !S.show.on) blow('airWindR', 'airHitR', 9, .06, 0); P.dir.copy(v0); P.vel.copy(v0).multiplyScalar(P.spd); go(dt, 1.5); S.ringT = (S.ringT || 0) - dt; if (S.ringT <= 0) { S.ringT = .09; F.ring(P.cpos.x, P.cpos.y, P.cpos.z, 1, 3.4, .22, [1, .98, .95], { n: v0, a: .4 }); }
+      P.spd = Math.min(210, P.spd + 260 * dt); var lead = f.vel ? f.vel.length() : 0, B = S.chaseB, gap = Math.max(0, d - (B ? B.near : 1.9)), len = B ? B.at : 0;
+      if (S.chaseOn && S.show.t > len - dt / 2) {
+        if (gap < 1.6) {
+          S.chase = null; P.vel.copy(f.vel || v0).multiplyScalar(.12); chaseBlow(f); var last = S.chain >= 3;
+          C.hit(f, (H.chase + S.chain * 7) * P.str, { kind: 'chase', from: P.cpos.clone(), dir: v2.clone(), at: f.c.clone(), force: H.launchChase + S.chain * 6, chain: S.chain, how: B.how }); if (!f.slips) { C.smack(f.c, v2, .55 + S.chain * .15); glassAll(f.c, 9); mark(f); } S.lift = .2; if (last) GB.slow(.3, .5); P.dir.copy(v2); return;
+        }
+        S.chaseOn = false; S.chaseB = null; /* something held him up on the way: he draws the arm back and goes on */
+      }
+      if (!S.chaseOn) {
+        var N = chaseBlow(f), shut = Math.max(1, P.spd - lead);
+        if (gap <= shut * (N.at + .16)) { S.rear = .35; S.rearA = N.rear; } if (gap <= shut * N.at) { blow(N.a, N.b, N.tw, N.ts, .3); S.chaseOn = true; } else if (N !== S.chaseB) blow(N.a, N.b, 9, N.ts, 0);
+        S.chaseB = N;
+      }
+      P.dir.copy(v0);
+      if (S.chaseOn) { /* the last few metres take just as long as the blow does, so the fist is out when he gets there */
+        P.vel.copy(v0).multiplyScalar(Math.min(P.spd, gap / Math.max(dt, S.chaseB.at - S.show.t))); if (f.vel) P.vel.add(f.vel);
+      } else P.vel.copy(v0).multiplyScalar(P.spd);
+      go(dt, 1.5); S.ringT = (S.ringT || 0) - dt; if (S.ringT <= 0) { S.ringT = .09; F.ring(P.cpos.x, P.cpos.y, P.cpos.z, 1, 3.4, .22, [1, .98, .95], { n: v0, a: .4 }); }
     }
 
     // ---- lifting. A car goes over his head; somebody staggered is held by the collar
@@ -300,7 +325,7 @@
       // the lean
       flyK = M.damp(flyK, fly || P.mode === 'drop' ? 1 : 0, fly ? (S.push > 0 ? 11 : 7) : 5, dt); var pull = P.mode === 'fly' ? brakeW * M.sat(sp / 30) : !gnd && !knock ? M.sat(-az / 34) * M.sat((sp - 8) / 26) * (1 - M.sat((P.v.y - 6) / 10)) : 0; brakeK = M.damp(brakeK, pull, pull > brakeK ? 12 : 5, dt); haltK = gnd || knock || fly ? M.damp(haltK, 0, 9, dt) : az > 6 ? M.damp(haltK, 0, 5, dt) : Math.max(brakeK, haltK - dt * .55); digK = M.damp(digK, gnd || knock || fly || S.atk ? 0 : M.sat((-vz - 5) / 14) * M.sat(az / 14), 11, dt);   // sent backwards, and stopping himself: he leans into it
       boostK = M.damp(boostK, P.mode === 'fly' ? M.smooth(M.inv(H.cruise * 1.1, H.boost * .75, P.spd)) : S.chase ? 1 : 0, 4, dt); riseK = M.damp(riseK, gnd ? 0 : (P.can.fly ? M.sat((P.v.y - 1.5) / 7) : M.sat((P.v.y - 5) / 12)) * (1 - flyK), S.push > 0 ? 18 : 5, dt);
-      overK = 1 - M.sat((sp - 24) / 34); var hp = M.clamp(sz.x * .36, -.5, .5) * (1 - .6 * overK * brakeK) - brakeK * .5 * (1 - flyK) * (1 - M.smooth(overK)) + digK * .62, hr = M.clamp(sx.x * .34, -.5, .5); if (riseK > .02) { var wy = Math.max(6, P.v.y); hp = M.lerp(hp, M.clamp(Math.atan2(vz, wy) * .85, -.5, .9), riseK); hr = M.lerp(hr, M.clamp(Math.atan2(vx, wy) * .85, -.7, .7), riseK); } fwdN.copy(S.chase ? P.dir : sp > 6 ? v0.copy(P.v).normalize() : P.dir); if (P.mode === 'drop') fwdN.set(0, -1, 0); var pf = Math.PI / 2 - Math.asin(M.clamp(fwdN.y, -1, 1)) - .12 * (1 - boostK) - brakeK * 1.0;
+      overK = 1 - M.sat((sp - 24) / 34); var hp = M.clamp(sz.x * .36, -.5, .5) * (1 - .6 * overK * brakeK) - brakeK * .5 * (1 - flyK) * (1 - M.smooth(overK)) + digK * .62, hr = M.clamp(sx.x * .34, -.5, .5); if (riseK > .02) { var wy = Math.max(6, P.v.y); hp = M.lerp(hp, M.clamp(Math.atan2(vz, wy) * .85, -.5, .9), riseK); hr = M.lerp(hr, M.clamp(Math.atan2(vx, wy) * .85, -.7, .7), riseK); } fwdN.copy(S.chase ? P.dir : sp > 6 ? v0.copy(P.v).normalize() : P.dir); if (P.mode === 'drop') fwdN.set(0, -1, 0); var pf = Math.PI / 2 - Math.asin(M.clamp(fwdN.y, -1, 1)) - .12 * (1 - boostK) - brakeK * 1.0; if (S.rear > 0) S.rear -= dt; rearK = M.damp(rearK, S.rear > 0 ? 1 : 0, S.rear > 0 ? 16 : 5, dt); pf *= 1 - (S.rearA || 0) * rearK; /* he flies lying flat, and a punch goes the way the chest faces: he rears up to throw it, or it would go into the ground */
       M.spring(sb, P.mode === 'fly' ? M.clamp(S.turn * (.55 + .55 * fast), -1.25, 1.25) : 0, 6, .7, dt); M.spring(sl, sb.x, 5, .5, dt); M.spring(sn, P.mode === 'fly' ? M.clamp(S.nose * .6, -1, 1) : 0, 6, .7, dt); S.wind += dt * (1 + .9 * fast); P.bank = sb.x * flyK; rollA = S.dash > 0 && !gnd && S.dashS ? S.dashS * (1 - S.dash / H.dodgeT) * Math.PI * 2 : 0;
       q0.setFromAxisAngle(AX, hp * (gnd ? .12 : 1)); q1.setFromAxisAngle(AZ, hr * (gnd ? .1 : 1) + rollA); q0.multiply(q1); if (P.mode === 'drop') { q1.setFromAxisAngle(AX, (.62 * M.smooth(-P.vel.y / 95) - .22 * M.smooth(S.dropT / .2)) * M.smooth(S.dropG / .16)); } else { q1.setFromAxisAngle(AX, pf); q2.setFromAxisAngle(UP, -sb.x + (fly ? rollA : 0) + (1 - P.skill) * Math.sin(S.wob * 1.9) * .9); q1.multiply(q2); } tilt.copy(q0).slerp(q1, M.smooth(flyK));
       if (P.mode === 'drop') { S.dropT += dt; S.dropG = (P.pos.y - W.floor(P.pos.x, P.pos.y + .6, P.pos.z, fl).y) / Math.max(1, -P.vel.y); } else if (!act.slamFall.w) { S.dropT = 0; S.dropG = 9; } S.knockT = knock ? S.knockT + dt : 0; if (gnd || down || knock || fly || S.atk || P.mode === 'drop') S.catchT = 0; else S.catchT = Math.max(0, S.catchT - dt); catchL.to = S.catchT > .08 ? 1 : 0; catchL.rate = S.catchT > .08 ? 14 : 5;

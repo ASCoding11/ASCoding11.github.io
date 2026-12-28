@@ -303,8 +303,10 @@
   function gap(p, b) { return Math.hypot(p.x - b.x, p.z - b.z); }
   // ---- Too Many Hats: walk over a hat and it goes on top of the ones you wear. Run into somebody and their top one flies off (two for a hop into them), for anybody to grab. Every hat on your
   // head is slower going, and every one in the photo is points. `hold` is how many each has on. A hat on the floor is a prop: k 12, or 13 while it is in the air; `down` is which design
-  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 40, top: 60, lock: 1.3, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12, room: 0.14 };
-  function supply(S) { return Math.min(18, S.n * 2 + 2); }      // hats in the room altogether, on heads and off
+  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 40, top: 60, lock: 1.3, safe: 1, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12, room: 0.14 };
+  // in a crowd somebody who has just lost a hat can put one on for this long before anyone can take it: with eight there is always somebody else about to walk into them
+  function guard(S) { return S.n > 3 ? HATS.safe : 0; }
+  function supply(S) { return S.n * 2 + 2 + Math.max(0, S.n - 5) * 2; }      // hats in the room altogether, on heads and off
   function worn(S) { for (var i = 0, n = 0; i < S.n; i++) n += slot(S, i); return n; }
   function toss2(S, x, z, style, vx, vz) { if (S.props.length < HATS.loose) S.props.push({ x: x, z: z, k: 13, down: style, vx: vx, vz: vz, age: 0 }); }
   function dropHat(S) {        // out of the sky, somewhere nobody is standing
@@ -312,14 +314,14 @@
     for (i = 0; i < 6; i++) { x = (S.rand() * 2 - 1) * (S.half - 0.45); z = 0.25 + S.rand() * (DEEP - 0.5); v = 9; S.ps.forEach(function (p) { if (!p.off) v = Math.min(v, Math.hypot(p.x - x, p.z - z)); }); S.props.forEach(function (b) { v = Math.min(v, Math.hypot(b.x - x, b.z - z) * 2); }); if (v > best) { best = v; bx = x; bz = z; } if (v > 1.3) break; }
     toss2(S, bx, bz, Math.floor(S.rand() * HATS.styles), 0, 0);
   }
-  function milliner(S) { var i, n = Math.min(HATS.loose, S.n + 1); S.props = []; S.drop = 1.4; for (i = 0; i < n; i++) { dropHat(S); S.props[S.props.length - 1].k = 12; } }
+  function milliner(S) { var i, n = Math.min(HATS.loose, S.n + (S.n > 5 ? 3 : 1)); S.props = []; S.drop = 1.4; for (i = 0; i < n; i++) { dropHat(S); S.props[S.props.length - 1].k = 12; } }
   function lose(S, p, m, by) {
     var v = slot(S, p.i), k = Math.min(v, m), i, a, x, z, style; if (!k) return;
     for (i = 0; i < k; i++) {
       v--; style = hatOn(p.i, v); a = by ? Math.atan2(p.z - by.z, p.x - by.x) + (S.rand() < 0.5 ? -1 : 1) * (0.7 + S.rand() * 0.9) : S.rand() * TAU;
       toss2(S, clamp(p.x, -S.half + 0.3, S.half - 0.3), p.z, style, Math.cos(a) * HATS.throw * (0.7 + S.rand() * 0.6), Math.sin(a) * HATS.throw * (0.7 + S.rand() * 0.6));
     }
-    put(S, p.i, v); p.mine = Math.max(p.mine, HATS.lock); S.ev.push({ k: 'knock', p: p.i, by: by ? by.i : -1, n: k });
+    put(S, p.i, v); p.mine = Math.max(p.mine, HATS.lock + guard(S)); S.ev.push({ k: 'knock', p: p.i, by: by ? by.i : -1, n: k });
   }
   function hatOn(i, level) { return (i * 5 + level * 7) % HATS.styles; }        // which design is i's hat number `level`: all different on one head, and next to each other too
   function hatStep(S) {
@@ -332,10 +334,10 @@
     if (S.ph !== 'go') return;
     for (i = 0; i < S.props.length; i++) {
       b = S.props[i]; if (b.k !== 12) continue; best = null; near = HATS.get;
-      S.ps.forEach(function (q) { if (q.off || q.down > 0 || q.flat > 0 || q.mine > 0 || q.y > 0.5 || slot(S, q.i) >= HATS.max) return; d = gap(q, b); if (d < near) { near = d; best = q; } });
+      S.ps.forEach(function (q) { if (q.off || q.down > 0 || q.flat > 0 || q.mine > guard(S) || q.y > 0.5 || slot(S, q.i) >= HATS.max) return; d = gap(q, b); if (d < near) { near = d; best = q; } });
       if (best) { put(S, best.i, slot(S, best.i) + 1); S.props.splice(i--, 1); S.ev.push({ k: 'hat', p: best.i }); }
     }
-    S.drop -= DT; if (S.drop <= 0 && S.t > HATS.last) { S.drop = HATS.drop * (S.n < 4 ? 1.3 : 1); if (worn(S) + S.props.length < supply(S)) { dropHat(S); S.ev.push({ k: 'drop', x: S.props[S.props.length - 1].x, z: S.props[S.props.length - 1].z }); } }
+    S.drop -= DT; if (S.drop <= 0 && S.t > HATS.last) { S.drop = HATS.drop * (S.n < 4 ? 1.3 : S.n > 5 ? 5 / S.n : 1); if (worn(S) + S.props.length < supply(S)) { dropHat(S); S.ev.push({ k: 'drop', x: S.props[S.props.length - 1].x, z: S.props[S.props.length - 1].z }); } }
   }
   // ---- Bad Mirror: a sheet of glass down the middle. Left of it are the real ones, right of it their reflections, who are paid for copying: the same distance from the glass, the same
   // depth, in the air when they are. A real one is paid for every bit of the copy that is wrong. Who is which, and whose, comes from the seed and the photo's number alone, so nothing is
@@ -1109,14 +1111,15 @@
     if ((act === 'grin' && left > 1.3 + 0.9 * A.r) || (act === 'freeze' && left > A.at + 0.3)) return { mx: Math.sin(S.tick * 0.09 + p.i * 2) * 0.7, mz: Math.cos(S.tick * 0.07 + p.i) * 0.5, hop: false };    // too early and the smile goes stale
     return STAY;
   }
-  var SNATCH = { pro: 0.7, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
+  var SNATCH = { from: 0.55, all: 0.9, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
   function selfie(S, p, skill, A, left) {
     var h = S.hold >= 0 ? S.ps[S.hold] : null, i, q, d, e, bx, bz; if (!h) return S.phone ? go(p, S.phone.x, S.phone.z) : STAY;
     if (h === p) {                            // run from whoever is closest, then stop in time to smile
       if (left < 0.75 + 0.3 * (1 - skill)) return STAY; if (A.t <= 0) { A.t = 0.3 + S.rand() * 0.2; var top = -9; for (i = 0; i < 10; i++) { bx = (S.rand() * 2 - 1) * (S.half - 0.5); bz = 0.2 + S.rand() * (DEEP - 0.4); e = 9; for (var k = 0; k < S.n; k++) { q = S.ps[k]; if (q !== p && !q.off) e = Math.min(e, Math.hypot(q.x - bx, q.z - bz)); } e -= Math.hypot(bx - p.x, bz - p.z) * 0.25 + S.rand() * (1 - skill); if (e > top) { top = e; A.x = bx; A.z = bz; } } } return go(p, A.x, A.z);
     }
     d = Math.hypot(h.x - p.x, h.z - p.z);
-    if (skill >= SNATCH.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
+    if (A.snap !== S.shot) { A.snap = S.shot; A.pro = S.rand() < (skill - SNATCH.from) / (SNATCH.all - SNATCH.from); }   // decided afresh for every photo: the better they are, the more often they do it
+    if (A.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
       if (left < SNATCH.go && d < SNATCH.near && !p.cd) return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); return d > SNATCH.by + 0.15 ? go(p, h.x, h.z) : d < SNATCH.by - 0.15 ? go(p, p.x * 2 - h.x, p.z * 2 - h.z) : STAY;
     }
     if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
