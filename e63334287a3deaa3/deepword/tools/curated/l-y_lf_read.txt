@@ -128,3 +128,13 @@ carabayo language
 korubo language
 weyto language
 nasarian
+
+[add]
+Stories|story
+Leaflet|leaflets
+Report|reports
+Adverts|advert
+Meter|gas meter|meters
+WhatsApp
+Texts|messages
+Greeting card|cards

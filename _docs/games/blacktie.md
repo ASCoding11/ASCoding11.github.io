@@ -46,7 +46,9 @@ and `?test` go without. **Skip** (owner's wish, December 2026: less story, and o
 of Space, Enter, Esc or the pad's A, but not in the first half second. A skipped opening goes to one dark slide with the
 mission's name and two lines that say what matters (`recap` in `js/story.js`); the same press, or a few seconds, begins play.
 A skipped last shot goes to the results. Openings are about 20 seconds; a new one needs a `recap` and its Spanish. Which
-openings have been watched is a note of its own in the browser (`blacktie:films`); the saved game is not touched. `tests/film-check.js` (`open`,
+openings have been watched is a note of its own in the browser (`blacktie:films`); the saved game is not touched. Every
+shot is drawn once before the film begins (`prime` in `js/cine.js`), when no shot's `on` has run: what `sharp`, `cam` or
+`look` ask for must not count on something `on` makes. A film's `mood` is 0, 1 or 2; the music knows no other. `tests/film-check.js` (`open`,
 `close`, `skip`, `menu`, `fit`) checks all that, that the camera is never inside anything, and that no words overlap.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through

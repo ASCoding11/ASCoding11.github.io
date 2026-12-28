@@ -84,3 +84,18 @@ ernst nolte
 ryo kawasaki
 safiur rahman mubarakpuri
 alvaro dors
+
+[add]
+Robert Winston
+Jim Al-Khalili
+Maggie Aderin-Pocock
+David Suzuki
+Françoise Barré-Sinoussi
+Francis Collins
+Steven Pinker
+Susan Greenfield
+Chris Lintott
+Venki Ramakrishnan|venkatraman ramakrishnan
+Paul Nurse
+Sarah Gilbert
+Chris Whitty

@@ -59,6 +59,24 @@ buttons, and the gun slots at the top are tap targets; the health, gun and clock
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
 
+**Bots:** `updateBot` keeps one mind per bot, `ai.mind`: `fight` (target in sight), `look` (goes where it last saw or felt
+someone, then looks round), `hide` (hurt or caught reloading, breaks line of sight for a few seconds), `core` (goes for a
+ready storm core), `flag` (the capture-the-flag job) and `roam`. A bot being hit turns on the attacker (`botAlert`) but
+only learns roughly where an unseen one is. `foe`, `flee` and `core` and their numbers per level (`BB.T`, indexed Medium,
+Hard, Extreme) are a pure block between `// [BOT CHOICES` and `// BOT CHOICES]`, checked by
+`node e63334287a3deaa3/blockstorm/tests/bots-check.js`; `DIFF` (aim, reaction, turn speed) is separate. Each bot also has
+a little nerve and preferred range of its own. Bots avoid backing off a roof and shove more often when it would send
+someone off it. `followPath` walks the last step from the nearest path node to the point itself (`direct`), which is what
+lets a bot touch a flag. All of this runs only in solo play and on the online host; nothing new is sent or saved.
+The path map (`buildNav`) only links two
+roof nodes if `segClear` finds no wall between them; keep that, or bots stick on the flag forts and capture the flag
+stalls. An attacker fights and roams for a while
+after each start (`BB.T.RAID`, seconds, shorter on harder levels) before it goes for a flag, so games aren't one long
+flag run; `raidTime` sets it at a spawn, when it stops carrying, and when a new online host takes the bots over. Which
+flag job to do is looked at every 1.2 seconds on its own clock (`ai.jobT`), and a bot carrying a flag keeps heading home
+while it fights. A bot whose way to a target is over a roof edge takes the path round for a while (`ai.detourT`), or
+steps along the edge if there is none, rather than standing there. Defenders standing on their flag post is meant. `__bs` also exposes `BB` and `DIFF`.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 

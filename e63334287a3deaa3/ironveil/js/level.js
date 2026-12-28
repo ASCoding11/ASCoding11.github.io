@@ -33,7 +33,7 @@
     // per pixel stays the same however many lamps the map has (fewer on low quality)
     L.lights = []; L.lightN = R.Q.name === 'low' ? 4 : R.Q.name === 'medium' ? 6 : 8; L.lightT = -9;
     for (let i = 0; i < L.lightN; i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { src: null, ph: Math.random() * 9 }; S.add(l); L.lights.push(l); }
-    grass(S, def.reeds);
+    grass(S, def.reeds, b.banks);
     // what the weathering layer needs (tex.js): the roofed boxes, where no rain or snow falls, shrunk a little so a wall's
     // outer face stays out in the weather, up to their ceiling (y); and the burnt places that blacken what is round them
     const sh = MO.shared, dry = PR.dry, sc = PR.scorch; sh.uDryN.value = Math.min(16, dry.length); sh.uScN.value = Math.min(8, sc.length);
@@ -50,9 +50,10 @@
 
   /* grass: thin blades in tufts wherever the mask says grass, as one mesh, each a clump leaning outward, dark at the root and paler to the tip. They
      lean in gusts (vertex shader). A mission with water can give reeds(x, z) (0 to 1): beds of tall straw-coloured reeds in
-     the same mesh, along the banks, with a few bulrushes standing over them. Its numbers are its own, so how many blades a
+     the same mesh, along the banks, with a few bulrushes standing over them. A hedge's earth bank (PR.hedge in props.js) is
+     overgrown with long grass on each side somebody can stand on. Its numbers are its own, so how many blades a
      tuft has can differ by quality. */
-  function grass(S, reeds) {
+  function grass(S, reeds, banks) {
     const rnd = MO.rng(99), low = MO.R.Q.name === 'low', ng = low ? 14000 : 34000, nr = reeds ? (low ? 1000 : 2100) : 0, B = low ? 3 : MO.R.Q.name === 'high' ? 6 : 5, T9 = B * 9, T6 = B * 6;
     const P = new Float32Array(ng * T9), N = new Float32Array(ng * T9), U = new Float32Array(ng * T6), C = new Float32Array(ng * T9); let k = 0;
     const tuft = (x, z, tall, w0, lean, spread, cr, cg, cb) => {
@@ -80,6 +81,12 @@
         for (const e of [0, 1.57]) { strip(q, bx, bz, a, h, 0.005, 0.02, e, [1.2 * c, 1.1 * c, 0.6 * c]); const cx = Math.cos(a + e) * 0.012, cz = Math.sin(a + e) * 0.012, y0 = h * 0.86 - hd, y1 = h * 0.86, dx = Math.cos(a) * 0.015 * h, dz = Math.sin(a) * 0.015 * h, uu = 0.74;
           for (const v of [[-1, y0], [1, y0], [1, y1], [-1, y0], [1, y1], [-1, y1]]) { q.p.push(bx + dx + cx * v[0], v[1], bz + dz + cz * v[0]); q.n.push(0, 1, 0); q.u.push(0, uu); q.c.push(0.75, 0.42, 0.24); } } }
     }
+    (banks || []).forEach((h, i) => { const r2 = MO.rng(4100 + i * 37), nb = Math.ceil(h.len * (low ? 4 : 5) * (winter ? 0.45 : 1));
+      for (let j = 0; j < nb * 2; j++) { const side = j & 1 ? 1 : -1, al = (r2() - 0.5) * (h.len + 0.4), u = r2(), th = u * u * 1.1 - 0.4, out = 1 + r2() * r2() * 0.35, tall = (0.35 + r2() * 0.45) * (winter ? 0.8 : 1), c = 0.8 + r2() * 0.8, dry = r2();
+        const o = h.at(al, side * 1.75 / h.w, 0.1, 1); if (!MO.phys.walkable(o[0], o[2])) continue;
+        const v = h.at(al, side * Math.cos(th), Math.sin(th), th < 0 ? out : 1); if (th < 0 && MO.ground.at(v[0], v[2]).grass < 0.4) continue;
+        for (let e = low ? 2 : B - 2; e--;) { const f = h.a + (side < 0 ? 3.1416 : 0) + (r2() - 0.5) * 3.6, rr = r2() * 0.09;      // a tuft: a few blades falling away from the hedge
+          strip(at(v[0], v[2]), v[0] + Math.cos(f) * rr, v[2] + Math.sin(f) * rr, f, tall * (0.6 + r2() * 0.55), (low ? 0.024 : 0.021) * (0.7 + r2() * 0.6), 0.25 + r2() * 0.8, 1.57 + (r2() - 0.5), winter ? [1.1 * c, 0.92 * c, 0.55 * c] : [(0.6 + 0.4 * dry) * c, 0.85 * c, 0.32 * c], v[1] - 0.04); } } });
     const m = new THREE.MeshStandardMaterial({ color: winter ? new THREE.Color(0.17, 0.135, 0.075) : new THREE.Color(0.05, 0.065, 0.03), roughness: 0.8, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
     MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', snow: 0, grime: 0, dust: 0.35, uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;', fend: 'reflectedLight.indirectSpecular *= 0.35;',
       vbegin: 'float gw = sin(uTime * 1.3 + position.x * 0.21 + position.z * 0.17) * 0.6 + sin(uTime * 3.1 + position.x * 1.3) * 0.4; transformed.x += uv.y * (0.05 + 0.09 * gw); transformed.z += uv.y * 0.05 * gw;' });

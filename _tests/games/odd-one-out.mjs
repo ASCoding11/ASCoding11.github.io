@@ -47,6 +47,23 @@ export default {
       for (const id of ids) { for (let i = 0; i < 14 && !(await t.eval(id => id in __ph.G.rs.el, id)); i++) { await front(t, id); await fire(t, 600); if (await t.eval(() => __ph.G.reloadT > 0)) await t.run(1800); } t.need(await t.eval(id => id in __ph.G.rs.el, id), `${id} stood in front of the rifle and was never found`); }
       await t.needs(ended, 1500, 'every prop was found but the round went on'); t.same(await t.text('#endTitle'), 'HUNTERS WIN!', 'the title'); t.same(await t.eval(() => __ph.G.rs.res.pts.me), 50 + 100 * ids.length, 'your points');
     },
+    // a hidden prop is hit from 3 to 7 m off by a hunter in plain view, 150 times it runs, each from a new hiding place: how often does its way lead within 2 m of that hunter?
+    'a prop that is hit runs away from the hunter, not past': async t => {
+      await t.press('#pracDiff [data-v="2"]'); await hunt(t);
+      const [ran, past] = await t.eval(() => {
+        const g = __ph, m = g.me, V = m.pos.constructor, all = [...g.ents.values()].filter(e => e.bot && e.alive); let ran = 0, past = 0; g.G.noRender = true;
+        for (const e of all) { e.bot.state = 'hide'; e.bot.path = null; e.vel.set(0, 0, 0); }
+        for (let i = 0; i < 3000 && ran < 150; i++) {
+          const e = all[i % all.length], b = e.bot, was = [e.pos.clone(), e.form, e.yaw, b.goal], a = i * 2.4, d = 3 + i * 0.618 % 1 * 4, x = e.pos.x + Math.sin(a) * d, z = e.pos.z + Math.cos(a) * d, c = g.navCell(x, z);
+          if (c < 0 || !g.MAP.nav.g[c] || !g.lineClear(new V(x, 1.55, z), new V(e.pos.x, e.pos.y + e.form.h / 2, e.pos.z), m)) continue;
+          m.pos.set(x, 0, z); m.vel.set(0, 0, 0); b.hfSeen = -1; g.step(1 / 60);
+          if (b.state === 'go') { ran++; let q = [was[0].x, was[0].z], near = 9; for (const w of b.path || []) { for (let k = 0; k <= 20; k++) near = Math.min(near, Math.hypot(q[0] + (w[0] - q[0]) * k / 20 - x, q[1] + (w[1] - q[1]) * k / 20 - z)); q = w; } if (near < 2) past++; }
+          const n = b.path && g.planHide(e); if (n) { g.setForm(e, n.t); e.pos.set(n.x, n.y, n.z); e.yaw = n.yaw; } else { if (e.form !== was[1]) g.setForm(e, was[1]); e.pos.copy(was[0]); e.yaw = was[2]; } b.goal = n || was[3]; b.state = 'hide'; b.path = null; e.vel.set(0, 0, 0);
+        }
+        g.G.noRender = false; return [ran, past];
+      });
+      t.same(ran, 150, 'times a prop ran'); t.check(past <= 25, `${past} of 150 runs led right past the hunter who shot`);
+    },
     'a wrong shot is free, unless the penalty is on': async t => {
       await hunt(t); const wrong = async () => { await t.eval(() => { const g = __ph, m = g.me, p = g.MAP.props.filter(p => p.t.vol > 0.2 && p.y < 0.1).map(p => [Math.hypot(p.x - m.pos.x, p.z - m.pos.z), p]).sort((a, b) => a[0] - b[0])[0][1]; m.pos.set(p.x + Math.sin(p.yaw) * 2.4, p.y, p.z + Math.cos(p.yaw) * 2.4); g.aimAt(p.x, p.y + p.t.h / 2, p.z); }); await fire(t, 34); return t.eval(() => [__ph.G.wrong, __ph.hpOf('me')]); };
       t.same(await wrong(), [1, 100], 'wrong shots and your health'); await t.eval(() => { __ph.G.rs.set.pen = 5; }); t.same(await wrong(), [2, 95], 'after another, with a penalty of 5');
@@ -111,6 +128,7 @@ export default {
   breaks: [
     { name: 'time goes by during a pause', find: 'const d=now()-pausedAt;G.rs.t0+=d;G.pingTimes', put: 'const d=0;G.rs.t0+=d;G.pingTimes', test: 'a pause costs no time' },
     { name: 'hits do no damage', find: 'hf[u]=Math.min(1,(hf[u]||0)+d*DMG/maxHpOf(u,rs));', put: '', test: 'shots find a prop by its health, and finding all of them wins' },
+    { name: 'props run any way at all', find: 'const g=fleeSpot(e);', put: 'const g=planHide(e,e.pos,22);', test: 'a prop that is hit runs away from the hunter, not past' },
     { name: 'the penalty is always on', find: 'if(rs.set.pen>0){hf[by]=Math.min(1,(hf[by]||0)+dw*rs.set.pen/100)', put: 'if(true){hf[by]=Math.min(1,(hf[by]||0)+dw*3/100)', test: 'a wrong shot is free, unless the penalty is on' },
     { name: 'the rifle never runs dry', find: 'G.ammo--;', put: '', test: 'twenty-five shots, then a reload' },
     { name: 'the hunt never ends', find: "else if(t>=rs.t0+rs.dur)endRound(rs,'props');", put: '', test: 'props that last the time win' },

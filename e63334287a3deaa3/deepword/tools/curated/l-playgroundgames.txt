@@ -389,7 +389,7 @@ relays
 shuttle runs
 races to the fence
 races to the wall
-tiggy off ground
+tiggy off ground|tig off ground
 tips
 tick tock
 blind man
@@ -1581,6 +1581,7 @@ Mushroom parachute
 Cat and mouse parachute
 Popcorn parachute
 Shark attack parachute
+Mother, may I?|may i
 
 [drop]
 # "catch" was a spelling of tag; in the US it means throwing a ball back and forth, so it is its own answer above.

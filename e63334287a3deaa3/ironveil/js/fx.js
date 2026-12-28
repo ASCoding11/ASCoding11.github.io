@@ -218,7 +218,7 @@
      to see as it ever was: it is how you tell where he is. (Until 25 December 2026 a round yellow ball, in front of his chest and not at his gun.) */
   F.flash = (x, y, z, dx, dy, dz, k, n) => { const c = MO.R.camera.position, far = Math.hypot(x - c.x, y - c.y, z - c.z), a = (MO.flashK || 1) < 1 ? 0.45 : 1, s = Math.max(k * (0.5 + R01() * 0.16), k * Math.min(0.9, far * 0.042), far * 0.014), o = { x: x, y: y, z: z, vx: dx, vy: dy, vz: dz, life: 0.05, size: s, r: 1, g: 1, b: 1, a: a, kind: 5 };
     add.add(o); o.kind = 6; o.size = k * (0.42 + R01() * 0.3); add.add(o);
-    if (far < 45) for (let i = 0; i < n; i++) { const v = 0.6 + 2.2 * (i + R01()) / n; smoke.add({ x: x + dx * 0.1, y: y + dy * 0.1, z: z + dz * 0.1, vx: dx * v + rr(0.3), vy: dy * v + 0.15 + rr(0.2), vz: dz * v + rr(0.3), life: 0.7 + R01() * 0.7, size: 0.1 + R01() * 0.08, grow: 0.55, r: 0.3, g: 0.3, b: 0.31, a: 0.16, drag: 3.5, grav: -0.12, spin: rr(1.5) }); } };
+    if (far < 45) for (let i = 0; i < n; i++) { const v = 0.6 + 2.2 * (i + R01()) / n; smoke.add({ x: x + dx * 0.1, y: y + dy * 0.1, z: z + dz * 0.1, vx: dx * v + rr(0.3), vy: dy * v + 0.15 + rr(0.2), vz: dz * v + rr(0.3), life: 0.7 + R01() * 0.7, size: 0.1 + R01() * 0.08, grow: 0.55, r: 0.3 * F.dusk, g: 0.3 * F.dusk, b: 0.31 * F.dusk, a: 0.16, drag: 3.5, grav: -0.12, spin: rr(1.5) }); } };
   /* a tracer from x0.. to x1.. (hot: yours, brighter). Only some rounds are tracers (one in three of yours, one in two of
      theirs), as in a belt or a magazine loaded for it: since streaks first drew (December 2026) every round was one, which
      read as a laser show. lk: the look of your own, from the Locker (looks.js: r, g, b and size); the same rounds in three show */
@@ -290,10 +290,12 @@
     }
     if (tag !== 'grass' && near < 90) F.decal(x, y, z, nx, ny, nz, tag === 'plaster' ? 0.09 + R01() * 0.025 : tag === 'dirt' || tag === 'mud' || tag === 'sand' ? 0.1 + R01() * 0.045 : tag === 'metal' ? 0.05 + R01() * 0.015 : 0.068 + R01() * 0.026, tag, tag === 'dirt' || tag === 'mud' ? 0.7 : 1);
   };
-  F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3, g: 0.3, b: 0.32, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
+  F.dusk = 1;
+  F.barrelSmoke = (x, y, z, k) => { gsm.add({ x: x + rr(0.006), y: y, z: z + rr(0.006), vx: rr(0.1), vy: 0.08 + R01() * 0.08, vz: rr(0.1), life: 1 + R01() * 0.8, size: 0.016 + R01() * 0.01, grow: 0.042, r: 0.3 * F.dusk, g: 0.3 * F.dusk, b: 0.32 * F.dusk, a: 0.1 + 0.32 * k, drag: 1.5, grav: -0.15, spin: rr(1.2), fade: 1 }); };      // k: how hot (0-1)
   /* what a shot pushes out of the muzzle, as you see it (the gun's camera): a few grey puffs thrown forward that slow at once, spread and lift away. n: how many */
-  F.shotSmoke = (x, y, z, dx, dy, dz, n) => { for (let i = 0; i < n; i++) { const v = 0.5 + 2.4 * (i + R01()) / n; gsm.add({ x: x + dx * 0.02 * i, y: y + dy * 0.02 * i, z: z + dz * 0.02 * i, vx: dx * v + rr(0.35), vy: dy * v + 0.12 + rr(0.25), vz: dz * v + rr(0.35), life: 0.35 + R01() * 0.45, size: 0.035 + R01() * 0.03, grow: 0.34, r: 0.34, g: 0.34, b: 0.35, a: 0.2, drag: 7, grav: -0.35, spin: rr(2) }); } };
-  F.muzzleSmoke = (x, y, z, dx, dy, dz) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3, g: 0.3, b: 0.32, a: 0.16, drag: 3, grav: -0.3 }); };
+  // gun smoke is as bright as the place it hangs in (F.dusk: 1 by day, about a third at night; until 26 December 2026 it was one light grey, a white ball over the front sight in the dark). thin: how much of it, less when aimed
+  F.shotSmoke = (x, y, z, dx, dy, dz, n, thin) => { for (let i = 0; i < n; i++) { const v = 0.5 + 2.4 * (i + R01()) / n; gsm.add({ x: x + dx * 0.02 * i, y: y + dy * 0.02 * i, z: z + dz * 0.02 * i, vx: dx * v + rr(0.35), vy: dy * v + 0.12 + rr(0.25), vz: dz * v + rr(0.35), life: 0.35 + R01() * 0.45, size: 0.035 + R01() * 0.03, grow: 0.34, r: 0.34 * F.dusk, g: 0.34 * F.dusk, b: 0.35 * F.dusk, a: 0.2 * (thin || 1), drag: 7, grav: -0.35, spin: rr(2) }); } };
+  F.muzzleSmoke = (x, y, z, dx, dy, dz, thin) => { smoke.add({ x: x, y: y, z: z, vx: dx * 2.5 + rr(0.4), vy: dy * 2.5 + 0.4, vz: dz * 2.5 + rr(0.4), life: 0.6 + R01() * 0.5, size: 0.08, grow: 0.7, r: 0.3 * F.dusk, g: 0.3 * F.dusk, b: 0.32 * F.dusk, a: 0.16 * (thin || 1), drag: 3, grav: -0.3 }); };
   /* camera shake: F.shake is a 0..1 "trauma" that decays; the frame loop (main.js) turns its square into a smooth wobble, so a
      light knock barely moves the view and a heavy one punches. A blast sets it by distance; a hit on you adds to it; so does
      each of your own shots, up to a limit (joltCap). */
@@ -332,7 +334,7 @@
     add.update(dt); smoke.update(dt); gsm.update(dt);
     F.shake = Math.max(0, Math.min(1, F.shake) - dt * 1.1);
     const K = MO.sky; if (K && K.hemi && K.light) { const h = K.hemi.color, l = K.light.color;      // the scene's light level: what the lit bits of an impact and the fresh stone in a hole take
-      F.amb = (0.2126 * h.r + 0.7152 * h.g + 0.0722 * h.b) * K.hemi.intensity; F.lit = F.amb + (0.2126 * l.r + 0.7152 * l.g + 0.0722 * l.b) * K.light.intensity * 0.5; decals.material.uniforms.uAmb.value = F.amb; }
+      F.amb = (0.2126 * h.r + 0.7152 * h.g + 0.0722 * h.b) * K.hemi.intensity; F.lit = F.amb + (0.2126 * l.r + 0.7152 * l.g + 0.0722 * l.b) * K.light.intensity * 0.5; F.dusk = Math.min(1, Math.pow(F.lit / 0.8, 2.2)); decals.material.uniforms.uAmb.value = F.amb; }
     for (const l of lights) { const u = l.userData; if (u.t > 0) { u.t -= dt; l.intensity = u.t > 0 ? u.i * (u.t / u.d) * (u.t / u.d) : 0; } }
     // the picture's own shake (above): judders at unrelated quick rates, so it reads as a shock and not a hum
     fsh *= Math.exp(-dt * 15); blast *= Math.exp(-dt * 2.6);

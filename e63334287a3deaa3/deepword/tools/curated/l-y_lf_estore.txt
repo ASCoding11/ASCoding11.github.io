@@ -50,3 +50,17 @@ Dash cam
 Ring light
 Record player
 Walkie-talkies
+
+[add]
+Coffee machine
+Light bulbs|light bulb
+Plug|plugs
+CD player
+Phone|mobile
+Headphones|earphones
+Video game console|games console
+Vacuum|hoover
+Electric razor|Shaver|razor
+GPS|Sat nav|satnav
+Extension cord|Extension lead
+Electric kettle|Kettle

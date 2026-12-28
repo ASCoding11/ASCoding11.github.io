@@ -447,7 +447,16 @@ german
 chief
 stranger
 elf
+small white|large white
+small white|large white pig
+small white|large cabbage white
 [add]
+Duckling|baby duck
+Gosling|baby goose
+Ewe|female sheep
+Ram|male sheep
+Goatfish|red mullet
+european robin|redbreast|robin red breast
 # The names the drops above took off the wrong animal, given to the right one.
 Kelpie|australian kelpie
 needlefish|northern needlefish
@@ -567,8 +576,8 @@ pekingese|peke
 Fell pony|fell
 arabian horse|Arab horse|arab|arabian
 barb|Barb horse
-dachshund|doxie|doxy
-doberman|dobie
+dachshund|doxie|doxy|wiener dog
+doberman|dobie|dobermann
 dog|pooch
 Burro
 Whelp
@@ -591,7 +600,7 @@ Andalusian horse|andalusian
 Lusitano
 Standardbred
 Trakehner
-Hanoverian
+Hanoverian|Hanoverian horse
 Holsteiner
 Oldenburg horse
 Paso Fino
@@ -809,7 +818,7 @@ Moggy|moggie
 Lop rabbit|holland lop|mini lop
 Lionhead rabbit
 Dutch rabbit
-Netherland Dwarf
+Netherland Dwarf|Netherland Dwarf rabbit
 Californian rabbit
 New Zealand rabbit
 Himalayan rabbit
@@ -1084,7 +1093,7 @@ frog|froggy
 horse|horsey|steed|charger
 bird|birdie
 duck|ducky
-mare|broodmare
+mare|broodmare|female horse
 destrier
 palfrey
 rouncey
@@ -3022,7 +3031,7 @@ Saint Helena mountain kingsnake
 Outer Banks kingsnake
 Brooks' kingsnake
 Cuy
-Sow
+Sow|mother pig|female pig
 Cub
 Pup
 Bun
@@ -3035,7 +3044,7 @@ Bantam
 Pullet
 Squab
 Cygnet
-Gander
+Gander|male goose
 Botia
 Fugu
 Ameiva
@@ -3064,8 +3073,8 @@ Jersey
 Ankole
 Wagyu
 Nelore
-Heifer
-Merino
+Heifer|young cow
+Merino|Merino sheep
 Wether
 Nubian
 Saanen
@@ -3075,7 +3084,7 @@ Barrow
 Shoat
 Porker
 Swine
-Silkie
+Silkie|Silkie chicken
 Ancona
 Marans
 Ruru
@@ -3193,3 +3202,13 @@ Cheese mite
 Onion fly
 Apple moth
 Chestnut horse
+Dog-faced bat
+red cat bear|cat bear
+Great ape
+Dwarf rabbit
+Large white butterfly|large cabbage white
+miniature horse|miniature pony
+Flemish Giant|Giant rabbit|Flemish giant rabbit
+Lacewing fly
+lytta spanishfly|spanish fly
+Desert rat

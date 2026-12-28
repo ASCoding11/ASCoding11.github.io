@@ -35,6 +35,7 @@ electricity
 evolution
 mitochondria
 --- 30
+Weight
 
 [gem]
 osmosis
@@ -1289,7 +1290,7 @@ tarsal
 taxon
 tellurium
 temperate
-tensile strength
+tensile strength|tensile
 terbium
 terrestrial
 tertiary consumer
@@ -1337,3 +1338,40 @@ Bit
 Beta
 Bloodstream
 Brass
+goggles|safety goggles
+scientific method|method
+observation|observe
+Synthesis
+Spatula
+Sieve
+Saturated|saturated fat
+Arsenic
+Angle
+Apparatus
+Appendix
+Absorb
+Allergy
+Alpha
+Average
+Avalanche
+Anaemia|anemia
+ampere|amp
+asexual reproduction|asexual
+Tonne
+Transfer
+Trial
+Tweezers
+Trajectory
+Molten
+Measure
+Meniscus
+Moisture
+Medulla
+mold|mould
+mollusk|mollusc
+Corrosion
+Chromatography
+Control
+Crustacean
+Camouflage
+Crucible

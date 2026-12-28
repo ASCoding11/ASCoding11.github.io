@@ -1267,6 +1267,7 @@ pine|pine nut
 banana tree|banana
 plane tree|plane
 Cider apple
+Leyland cypress|leylandii|leylandi
 
 [drop]
 # The same tree twice (the plain name now has the "tree" spelling), a keyboard smash, and two entries whose first

@@ -22,7 +22,8 @@ Nothing is for sale.
   on by the time the game stood still (paused, or the app away); online the clock belongs to the room and isn't
   touched. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
   (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
-  earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
+  earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people,
+  `heads.js` puts photo-real heads on five of them), `rider.js` (how a skater
   moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are
   worked out as the rings and bursts the real thing makes, rolling and grinding are noise read faster as you go faster,
   through filters for what is under the wheels (`SURF`; triangles and ledges carry their material as `m`), and `CA.place`
@@ -111,6 +112,23 @@ Nothing is for sale.
   (`INSIDE` in `crew.js`), so an open armhole shows shirt and not sky; linings turned in at a hem are left out. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
   outfits, the cloth, skin and hair shader, the board, and people to stand around: `CG.bystander(seed, pose, low)`
   with `CG.personMat(low)`. Ids, order and stats of crew, decks and outfits are saved and sent online: never change them.
+- **Heads** (`heads.js`, window.CurbHeads, December 2026). Dex, Mori, Tula, Bo and Sol wear photo-real heads from
+  `../peoplekit/` (the `WEARS` table says which head and how it is worn). Only the head and neck are the kit's: the body,
+  clothes, hats, glasses, helmet, and the hair where `WEARS` says `own`, are still `body.js`. It is looks only: nothing about it
+  is saved or sent. `CG.person` asks `CurbHeads.for(id)`; if the head is there, `sculpt` is told `noHead` and ends the neck
+  lower, and `CurbHeads.add` skins the kit's head to the skater's own `head`, `neck` and `chest` as a second mesh, `r.head`.
+  The head takes the body's skin colour and the photo gives the detail only, so the two match in sun and shade. Numbers that
+  differ from skater to skater are uniforms. `own`, `paint`, `crop` and `eyes` change the shader's text, so each of them is
+  in the program key (`ways` in `H.add`): a new one that isn't there gives one skater another's eyes or hair.
+  Shaping a head to a neck is slow, so `shaped` keeps the last ten. Its key (`known`) is everything `shape` reads from the
+  body (neck, collar, brim, height, tank top), so a skater's outfits share one head. If `shape` reads something new, add it there.
+  **Loading:** a run never waits. `wantHeads` in `main.js` asks when a skater is about to be seen, `setLook` in `rider.js`
+  builds them again once the head is there, and a head that fails or comes late just means the sculpted one. Low asks for
+  none. A head is 300 to 580 KB to download, up to 0.25 s of work the first time a skater is
+  seen (not again for another outfit) and one more draw call.
+  **Who stays sculpted:** Nia (the kit's afro left a gap), Fern (no head looked like her), Pip (none reads as a child),
+  the robot, the pumpkin and the people standing around. After a change look at all five from the front, the side and behind, bent
+  forward and back, in a tank top and a hoodie: the join at the neck is what goes wrong.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
   skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
   `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is

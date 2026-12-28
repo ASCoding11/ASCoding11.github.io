@@ -610,6 +610,7 @@ Mag Mud|Mag Mud queso
 Snow cone|Sno cone
 Hot Cheetos|Flamin Hot Cheetos
 Tortilla|tortillas
+Chicken wings|wings
 
 [drop]
 bannock

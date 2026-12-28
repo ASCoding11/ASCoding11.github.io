@@ -6,6 +6,9 @@ const begin = async t => { await (t.touch ? t.press('#c') : t.key('Enter')); awa
 const quiet = t => G(t, () => { __fw.g.ch.forEach(e => { e.mode = 'pen'; e.home = false; e.wait = 0; e.daz = false; }); }), put = (t, c, dir, row = 21) => G(t, ([c, dir, r]) => { Object.assign(__fw.g.p, { c, r, dir, off: 0, lx: 0, ly: 0, want: -1 }); }, [c, dir, row]);
 const only = (t, spots) => G(t, spots => { const g = __fw.g; g.pol.fill(0); spots.forEach(([c, v]) => { g.pol[21 * __fw.COLS + c] = v; }); g.pol[1] = 1; g.left = spots.length + 1; }, spots), touch = (t, ...who) => G(t, who => { const g = __fw.g, p = g.p; who.forEach(k => Object.assign(g.ch[k], { mode: 'out', c: p.c, r: p.r, dir: p.dir, off: p.off })); }, who);
 const die = async t => { await quiet(t); await G(t, () => { __fw.g.lives = 1; }); await touch(t, 0); await t.needs(() => __fw.g.state === 'over', 4000, 'the game never ended'); await t.run(1100); };
+// all four out of the stump, each in a place of its own: [column, row, way]
+const out = (t, places) => G(t, l => { l.forEach(([c, r, dir], k) => Object.assign(__fw.g.ch[k], { mode: 'out', c, r, dir, off: 0, daz: false, home: false, wait: 0 })); }, places), mood = (t, mode, waveT) => G(t, ([mode, waveT]) => { Object.assign(__fw.g, { mode, waveT, dazT: 0 }); }, [mode, waveT]);
+const FOUR = 'four critters on one moonbloom pay 100, 250, 500 and 1,000, and the next moonbloom begins at 100 again', EARLY = 'a turn pressed early is taken at the next gap, with the arrows and with WASD', MOODS = 'the critters all turn round when they stop hunting, go to a corner each, and then come for you again', WORSE = 'a worse game leaves your best score and furthest glade as they were', LEAVE = 'a new best is kept when you leave in the pause';
 
 export default {
   ready: () => window.__fw && __fw.g.state === 'title',
@@ -59,8 +62,39 @@ export default {
       await begin(t); await quiet(t); await only(t, []); await put(t, 1, 2, 11); await t.run(700); t.same(await G(t, () => [__fw.g.p.r, __fw.g.p.c > 15, __fw.g.lives]), [11, true, 3], 'your row, whether you came out on the right, and your lives, after going out on the left'); await turn(t, 'right'); await t.run(800); t.check(await G(t, () => __fw.g.p.c < 5), 'turning round in the tunnel did not take you back to the left');
       await put(t, 1, 2); const inn = await crawl(20, 0, 11), out = await crawl(8, 0, 21); t.check(inn > 3 && inn < out * 0.7, `a critter went ${inn.toFixed(1)} pixels in the tunnel, and ${out.toFixed(1)} on a path`);
     },
+    [FOUR]: async t => {
+      const bloom = async far => { await only(t, [[10, 2]]); await out(t, far.map(c => [c, 21, 0])); await G(t, () => { __fw.g.dazT = 0; }); await put(t, 12, 2); await t.needs(() => __fw.g.dazT > 0, 2000, 'the moonbloom did nothing'); await put(t, 19, 0); }, pays = async k => { const was = await G(t, () => __fw.g.score); await touch(t, k); await t.run(400); t.same(await G(t, k => __fw.g.ch[k].mode, k), 'wisp', 'the critter you touched'); return await G(t, () => __fw.g.score) - was; };
+      await begin(t); await quiet(t); await bloom([2, 3, 4, 5]); const l = []; for (const k of [2, 0, 3, 1]) l.push(await pays(k)); t.same(l, [100, 250, 500, 1000], 'points for the four on one moonbloom'); await bloom([2]); t.same([await pays(0), await G(t, () => __fw.g.lives)], [100, 3], 'points for the first on the next moonbloom, and your lives');
+    },
+    [EARLY]: async t => {
+      // (over the bottom path the hedge is open at columns 13 and 17 only, on this side)
+      await begin(t); await quiet(t); for (const k of ['ArrowUp', 'w']) { await put(t, 16, 2); await t.run(50); await t.key(k, 30); await t.run(200); t.same(await G(t, () => [__fw.g.p.r, __fw.g.p.dir]), [21, 2], `your row and way with ${k} pressed and hedge above you`); await t.needs(() => __fw.g.p.r < 20, 1500, `${k} pressed three tiles before the gap was forgotten`); t.same(await G(t, () => __fw.g.p.c), 13, `the column you went up in with ${k}`); }
+    },
+    [MOODS]: async t => {
+      const ways = () => G(t, () => __fw.g.ch.map(e => e.dir)), near = () => G(t, () => __fw.g.ch.map(e => { const d = __fw.CORNER.map(([c, r]) => Math.hypot(e.c - c, e.r - r)); return d.indexOf(Math.min(...d)); }));
+      await begin(t); await quiet(t); await only(t, []); await put(t, 10, 1, 17); await out(t, [[16, 21, 0], [6, 21, 2], [12, 21, 0], [9, 21, 2]]); await mood(t, 'hunt', 0.05); await t.run(100); t.same([await G(t, () => __fw.g.mode), await ways()], ['roost', [2, 0, 2, 0]], 'their mood, and the ways they go just after it changed (two were going right and two left)');
+      await mood(t, 'roost', 99); await t.run(9000); for (let i = 0; i < 3; i++) { await t.run(1000); t.same(await near(), [0, 1, 2, 3], `the corner each of them is nearest to after ${10 + i} seconds`); } t.same(await G(t, () => [__fw.g.state, __fw.g.lives]), ['play', 3], 'whether they left you alone meanwhile');
+      await mood(t, 'roost', 0.05); await t.needs(() => __fw.g.state === 'dying', 15000, 'you stood still, and none of them came');
+    },
+    [WORSE]: { spec: { flags: { 'flickerwood-best': '2000', 'flickerwood-glade': '4' } }, test: async t => {
+      const best = () => G(t, () => [__fw.best, __fw.bestGlade]), game = async (score, level) => { await begin(t); await G(t, ([s, l]) => { Object.assign(__fw.g, { score: s, level: l }); }, [score, level]); await die(t); };
+      await game(500, 2); t.same(await best(), [2000, 4], 'the best score and glade after a worse game'); await t.load(true); t.same(await best(), [2000, 4], 'the best after that, the game opened again'); await game(900, 5); t.same(await best(), [2000, 5], 'the best after fewer points in a further glade'); await game(2600, 1); t.same(await best(), [2600, 5], 'the best after more points in the first glade'); await t.load(true); t.same(await best(), [2600, 5], 'the best of both, the game opened again');
+    } },
+    [LEAVE]: { spec: { flags: { 'flickerwood-best': '20' } }, test: async t => {
+      await begin(t); await quiet(t); await put(t, 18, 2); await t.needs(() => __fw.g.eaten === 8, 3000, 'eight specks were not eaten'); await t.key('p'); const n = await G(t, () => (__fw.paused ? __fw.g.score : 0)); t.need(n > 20, 'it did not pause with more points than the best'); await t.load(true); const b = await G(t, () => __fw.best); t.check(b === n, `left in the pause with ${n} points, and the best is ${b}`);
+    } },
   },
+  known: [{ test: LEAVE, has: 'left in the pause with', bug: 'pass your best in the middle of a glade, then go back to the Back Room or close the page: the new best is not kept' }],
   breaks: [
+    { name: 'the next moonbloom goes on where the last one stopped', find: 'g.dazT=g.T.daz;g.catchN=0;', put: 'g.dazT=g.T.daz;', test: FOUR },
+    { name: 'the third and fourth pay no more than the second', find: 'CATCH=[100,250,500,1000]', put: 'CATCH=[100,250,250,250]', test: FOUR },
+    { name: 'a turn is only taken at a gap', find: "if(g.state==='ready'||g.state==='play')g.p.want=d;", put: "if((g.state==='ready'||g.state==='play')&&open(g.M,g.p.c,g.p.r,d))g.p.want=d;", test: EARLY },
+    { name: 'W, A, S and D do nothing', find: "keys:['ArrowUp','KeyW']", put: "keys:['ArrowUp']", test: EARLY },
+    { name: 'nobody turns round', find: "for(const e of g.ch)if(e.mode==='out'&&!e.daz)flip(e);", put: '', test: MOODS },
+    { name: 'the hunt never stops', find: "if(g.mode==='roost'&&!(e.k===0&&bold(g)>1))return CORNER[e.k];", put: '', test: MOODS },
+    { name: 'they stay in their corners', find: "if(g.mode==='roost'){g.mode='hunt';", put: "if(g.mode==='roost'){", test: MOODS },
+    { name: 'the last score is the best', find: 'if(G.score>best){', put: 'if(true){', test: WORSE },
+    { name: 'the last glade is the furthest', find: 'if(G.level>bestGlade){', put: 'if(true){', test: WORSE },
     { name: 'finds pay nothing', find: 'addScore(g,T.find);g.finds++;', put: 'g.finds++;', test: 'a find lies under the stump at 35% and at 70% of the glade, pays, and is gone after nine seconds' },
     { name: 'a find stays for ever', find: 'g.find.t-=dt;', put: '', test: 'a find lies under the stump at 35% and at 70% of the glade, pays, and is gone after nine seconds' },
     { name: 'the critters all leave at once', find: 'relT:[0,3,12,28]', put: 'relT:[0,3,3,3]', test: 'the critters leave the stump one by one, sooner when you eat, and a caught one comes back' },

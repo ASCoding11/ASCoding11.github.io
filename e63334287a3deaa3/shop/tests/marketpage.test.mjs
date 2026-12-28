@@ -27,7 +27,10 @@ async function call(action, as, body) {
   const r = await handle(new Request('https://ascoding11.com/api/market/' + name + (q ? '?' + q : ''), { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined }), env, name);
   const data = await r.json(); assert.equal(r.status, 200, JSON.stringify(data)); return data;
 }
-const lamp = () => call('create', SELLER, { title: 'Desk lamp', desc: 'Works fine', price: 2000, cat: 'home', cond: 'good', area: 'Princeton', contact: 'text 555', photos: [] });
+const PIC = '/9j/' + 'A'.repeat(40);
+const lamp = () => call('create', SELLER, { title: 'Desk lamp', desc: 'Works fine', price: 2000, cat: 'home', cond: 'good', area: 'Princeton', contact: 'text 555', photos: [PIC] });
+// A real picture file to pick in the sell form.
+const PNG = { name: 'lamp.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') };
 async function hook(type, object) {
   const raw = JSON.stringify({ id: 'evt', type, created: Math.floor(Date.now() / 1000), livemode: true, data: { object } });
   const r = await webhook.onRequestPost({ env, request: new Request('https://ascoding11.com/api/stripe-webhook', { method: 'POST', body: raw, headers: { 'Stripe-Signature': await stripeSig(raw, WH) } }) });
@@ -138,6 +141,24 @@ const tests = [
     await page.goto(PAGE + '#item/' + id); await page.reload(); await sees(page, 'text 555'); await page.waitForTimeout(1200);
     assert.equal(slow, 1, 'the page asked once before the sign-in'); assert.match(await words(page), /text 555/);
   }],
+  ['a new listing needs a photo: without one nothing is posted, and with one it goes up', async () => {
+    const page = await computer(SELLER, '#sell'); await page.waitForSelector('[name=title]'); let posts = 0;
+    page.on('request', r => { if (/market\/(create|edit)$/.test(r.url())) posts++; });
+    for (const [n, v] of [['title', 'Desk lamp'], ['price', '20'], ['area', 'Princeton'], ['contact', 'text 555']]) await page.fill('[name=' + n + ']', v);
+    await sees(page, 'Add at least one. The first one is the cover.');
+    await page.click('[type=submit]'); await sees(page, 'Add at least one photo.'); await page.waitForTimeout(300); assert.equal(posts, 0);
+    await page.setInputFiles('[name=photos]', { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') }); await sees(page, 'That photo didn’t work');
+    await page.click('[type=submit]'); await sees(page, 'Add at least one photo.'); assert.equal(posts, 0);
+    await page.setInputFiles('[name=photos]', PNG); await page.click('[type=submit]');   // pressed straight away, while the photo is still being made smaller
+    await page.waitForURL(/#item/); assert.equal(posts, 1); assert.equal(row('marketListings/' + page.url().split('/').pop()).photos, 1);
+  }],
+  ['changing a listing: leaving the photos alone, or closing the file window, keeps them', async () => {
+    const { id } = await lamp(), page = await computer(SELLER, '#edit/' + id), kept = () => row('marketListings/' + id);
+    await page.waitForSelector('#picks img'); await page.setInputFiles('[name=photos]', PNG); await page.waitForSelector('#picks img[src^="data:"]');
+    await page.setInputFiles('[name=photos]', []); await page.waitForSelector('#picks img[src*="photo?id="]');   // what the browser sends when the window is closed
+    await page.fill('[name=price]', '15'); await page.click('[type=submit]'); await page.waitForURL(/#item/);
+    assert.equal(kept().price, 1500); assert.equal(kept().photos, 1); assert.equal(row('marketPhotos/' + id + '_0').data.bytesValue, PIC);
+  }],
   ['in Spanish, buying: the list, haggling, Stripe’s page, the seller’s details and My deals', async () => {
     const { id } = await lamp(), out = await computer('', '', 'es'); await sees(out, 'Princeton'); await spanish(out, 'list signed out');
     await out.click('.mk-card'); await sees(out, 'Works fine'); await spanish(out, 'item signed out'); await out.context().browser().close();
@@ -157,7 +178,8 @@ const tests = [
     const page = await computer(SELLER, '#sell', 'es'); await page.waitForSelector('[name=title]'); await spanish(page, 'sell form');
     const put = (n, v) => page.fill('[name=' + n + ']', v);
     await put('title', 'Desk lamp'); await put('area', 'Princeton'); await put('desc', 'Works fine'); await put('contact', 'text 555'); await put('price', '9999'); await page.click('[type=submit]'); await page.waitForTimeout(300); await spanish(page, 'price too high');
-    await put('price', '20'); await spanish(page, 'what you get'); await page.click('[type=submit]'); await page.waitForURL(/#item/); await sees(page, 'Works fine'); await spanish(page, 'just posted');
+    await put('price', '20'); await spanish(page, 'what you get'); await page.click('[type=submit]'); await sees(page, 'Agrega al menos una foto'); await spanish(page, 'no photo yet');
+    await page.setInputFiles('[name=photos]', PNG); await page.click('[type=submit]'); await page.waitForURL(/#item/); await sees(page, 'Works fine'); await spanish(page, 'just posted');
     const id = page.url().split('/').pop(), o = await call('offer', BUYER, { listing: id, amount: 1500, note: 'Is it bright?' });
     await page.reload(); await page.waitForSelector('[data-act="accept"]'); await spanish(page, 'an offer');
     await press(page, 'accept'); await page.waitForSelector('[data-act="cancel"]'); await spanish(page, 'accepted');

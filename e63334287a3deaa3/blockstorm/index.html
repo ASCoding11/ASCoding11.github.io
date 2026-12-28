@@ -1309,7 +1309,7 @@ function* buildNav() {
       for (const [dx, dz] of [[2, 0], [0, 2], [2, 2], [2, -2]]) {
         const m = grid[(ix + dx) + ',' + (iz + dz)]; if (!m) continue;
         if (dx && dz && (!grid[(ix + dx) + ',' + iz] || !grid[ix + ',' + (iz + dz)])) continue;
-        link(n, m);
+        if (segClear(n.x, n.z, m.x, m.z, 0.3)) link(n, m);   // not through a wall
       }
     }
     towerGrids.push(Object.values(grid)); yield;
@@ -1891,7 +1891,7 @@ function takeOverMatch() {
   for (const c of G.chars) {
     if (c.isPlayer || !c.isBot) continue;
     c.puppet = false; c.snaps = null; c.lag = null; c.netPos = null;
-    c.ai = newBotAi();
+    c.ai = newBotAi(); c.ai.raidAt = raidTime();
     if (!c.alive) c.respawnT = 2;
   }
   for (const c of G.chars) if (!c.alive && !c.isPlayer && !(c.respawnT > 0)) c.respawnT = 2;
@@ -2544,7 +2544,7 @@ function spawnChar(ch, at) {
   for (const w of ch.weapons) if (w) { w.ammo = w.st.mag; w.reloadT = 0; w.cd = 0; w.spin = 0; }
   ch.cur = ch.weapons.findIndex(w => w); ch.setGunModel();
   ch.model.root.visible = !ch.isPlayer && ch.model.built; ch.tag.draw(100, 100);
-  if (ch.ai) { ch.ai.path = null; ch.ai.target = null; ch.ai.goal = null; }
+  if (ch.ai) Object.assign(ch.ai, { path: null, target: null, goal: null, mind: 'roam', visible: false, hurtBy: null, hideAgain: 0, lookT: 0, job: null, wantCore: false, newLead: false, leadT: 0, detourT: 0, jobT: 0, raidAt: raidTime() });
   if (ch.isPlayer) { hudVitals(); hudWeapon(); $('#death').style.display = 'none'; }
 }
 
@@ -2588,9 +2588,58 @@ function makeBotLoadout(r) {
   }
   return guns;
 }
+// The bots' choices, kept apart from the page so tests/bots-check.js can run them in node. lv: 0 Medium, 1 Hard, 2 Extreme.
+// eff: health + shield, which every player can read on the name tag.
+// [BOT CHOICES
+const BB = (() => {
+  const T = {
+    CUR: 10, HUMAN: 2, SHOTME: 6, CROWD: 4, WEAK: [0, 4, 6],   // who to shoot: metres nearer (CROWD: further, per bot already on them)
+    HURT: [0.5, 0.7, 0.8], REL: [0, 0.3, 0.4], STAY: 0.35, HIDE: [5, 6, 7], AGAIN: 12,   // backing off: weights, then seconds
+    MEM: [4, 5, 6], LOOK: [1, 1.6], TURNTO: 1,   // seconds: following someone lost, looking round there, turning to whoever hit
+    CORE: [0.42, 0.7, 0.8], CTFCORE: 12,
+    RAID: [[50, 130], [20, 60], [5, 30]],   // seconds an attacker fights and roams after each start before it goes for a flag
+    EDGE: [2.5, 5, 8], SHOVE: [1.5, 1.5, 1.5],   // shove tries a second: no floor behind them / floor
+  };
+  // lowest wins
+  const foe = (lv, d, cur, human, eff, shotMe, crowd) => d - (cur ? T.CUR : 0) - (human ? T.HUMAN : 0) - (shotMe ? T.SHOTME : 0) - (eff <= 60 ? T.WEAK[lv] : 0) + crowd * T.CROWD;
+  // reload: seconds of reloading left
+  const flee = (lv, eff, reload, d, foeEff, nerve) => T.HURT[lv] * Math.max(0, Math.min(1, (70 - eff) / 50)) + (reload > 0.8 && d < 20 && eff < 120 ? T.REL[lv] : 0) > T.STAY + nerve + (foeEff <= 50 ? 0.2 : 0) + (d < 4 ? 0.2 : 0);
+  // takers: other bots already going for it
+  const core = (lv, d, eff, takers, nerve) => T.CORE[lv] + (eff < 120 ? 0.2 : 0) - d / 100 - takers * 0.8 > 0.35 + nerve;
+  return { T, foe, flee, core };
+})();
+// BOT CHOICES]
+const botLv = () => Math.max(1, botLevel()) - 1;
+const raidTime = () => G.time + rand(...BB.T.RAID[botLv()]);   // when an attacker next goes for a flag
+// getting hit: who did it, and, when nobody is in view, roughly where from
 function botAlert(b, attacker) {
   const ai = b.ai; if (!attacker.alive) return;
-  if (!ai.target || ai.target === attacker || Math.random() < 0.5) { if (ai.target !== attacker) ai.reactT = botDiff().react * 0.6; ai.target = attacker; ai.seeT = G.time; ai.lastSeen = attacker.pos.clone(); }
+  ai.hurtBy = attacker; ai.hurtT = G.time;
+  if (ai.target && ai.visible) return;   // the next look round weighs it (BB.foe)
+  if (ai.target !== attacker) ai.reactT = botDiff().react * 0.6;
+  ai.target = attacker; ai.seeT = G.time; ai.visible = false; ai.newLead = true;
+  const blur = Math.hypot(attacker.pos.x - b.pos.x, attacker.pos.z - b.pos.z) * 0.15;
+  ai.lastSeen.copy(attacker.pos); ai.lastSeen.x += rand(-blur, blur); ai.lastSeen.z += rand(-blur, blur);
+}
+// a new thing to do starts with no path from the last one
+function setMind(ai, mind) { if (ai.mind !== mind) { ai.mind = mind; ai.path = null; ai.goal = null; ai.repathT = 0; ai.lookT = 0; } }
+// one search to a node; followPath(b, null, dt) walks it while ai.path lasts
+function pathTo(b, node) { const ai = b.ai; ai.goal = node; ai.path = findPath(nearestNode(b.pos.x, b.pos.z), node); ai.pi = 0; return !!ai.path; }
+// a spot near by, no nearer the foe, that the foe can't see (five sight lines at most)
+const _ce = new THREE.Vector3(), _cn = new THREE.Vector3();
+function findCover(b, foe) {
+  const ai = b.ai, far = Math.hypot(foe.pos.x - b.pos.x, foe.pos.z - b.pos.z), start = Math.floor(Math.random() * NODES.length);
+  ai.hideAgain = G.time + BB.T.AGAIN;
+  foe.eye(_ce);
+  for (let i = 0, rays = 0; i < NODES.length && rays < 5; i++) {
+    const n = NODES[(start + i) % NODES.length], d = Math.hypot(n.x - b.pos.x, n.z - b.pos.z);
+    if (d < 3 || d > 14 || Math.hypot(n.x - foe.pos.x, n.z - foe.pos.z) < far) continue;
+    rays++;
+    if (losClear(_ce, _cn.set(n.x, 1.5, n.z))) continue;
+    setMind(ai, 'hide'); ai.hideEnd = G.time + BB.T.HIDE[botLv()];
+    return pathTo(b, n);
+  }
+  return false;
 }
 function goalNode(b) {
   const ai = b.ai;
@@ -2604,7 +2653,7 @@ function goalNode(b) {
 }
 const _tv = new THREE.Vector3(), _ev = new THREE.Vector3();
 function updateBot(b, dt) {
-  const ai = b.ai, D = botDiff();
+  const ai = b.ai, D = botDiff(), lv = botLv(), mine = isCTF() ? carrying(b) : null;
   ai.scanT -= dt; ai.reactT -= dt; ai.errT -= dt; ai.strafeT -= dt; ai.switchCD -= dt;
   const eye = b.eye(_ev);
   // perception
@@ -2617,21 +2666,52 @@ function updateBot(b, dt) {
       if (d > D.seeRange) continue;
       const facing = (dx * fwd.x + dz * fwd.z) / (d || 1);
       if (facing < -0.1 && d > 7 && !(G.time - o.lastShotT < 0.6 && d < 30)) continue;
+      let crowd = 0;
+      for (const c of G.chars) if (c !== b && c !== o && c.ai && c.alive && c.ai.target === o && c.ai.visible && !sameTeam(c, o)) crowd++;
+      const score = BB.foe(lv, d, o === ai.target, !o.isBot, o.hp + o.sh, o === ai.hurtBy && G.time - ai.hurtT < 2.5, crowd);
+      if (score >= bd) continue;   // can't win, so no sight line
       _tv.set(o.pos.x, o.pos.y + 1.5, o.pos.z);
       if (!losClear(eye, _tv)) continue;
-      const score = d - (o === ai.target ? 10 : 0) - (o.isPlayer ? 2 : 0);
-      if (score < bd) { bd = score; best = o; }
+      bd = score; best = o;
     }
-    ai.visible = !!best && best === ai.target || (!!best && !ai.target);
     if (best) {
       if (best !== ai.target) { ai.reactT = D.react * (0.7 + Math.random() * 0.6); ai.target = best; }
-      ai.visible = true; ai.seeT = G.time; ai.lastSeen = best.pos.clone();
+      ai.visible = true; ai.seeT = G.time; ai.lastSeen.copy(best.pos);
+      // hurt, or caught reloading: get out of sight for a while
+      if (ai.mind !== 'hide' && !mine && G.time >= ai.hideAgain && BB.flee(lv, b.hp + b.sh, b.w ? b.w.reloadT : 0, Math.hypot(best.pos.x - b.pos.x, best.pos.z - b.pos.z), best.hp + best.sh, ai.nerve)) findCover(b, best);
     } else ai.visible = false;
   }
-  if (ai.target && (!ai.target.alive || G.time - ai.seeT > 4)) { ai.target = null; ai.visible = false; }
+  if (ai.target && (!ai.target.alive || G.time - ai.seeT > BB.T.MEM[lv])) { ai.target = null; ai.visible = false; }
   let wx = 0, wz = 0, jump = false, sprint = false, held = false, pressed = false;
-  const tgt = ai.target;
-  if (tgt && ai.visible) {
+  const tgt = ai.target, seen = !!tgt && ai.visible;
+  // the flag job is chosen again about once a second, on its own clock: a fight must not use up the path searches
+  if (isCTF()) {
+    if (ai.had !== !!mine) { ai.had = !!mine; ai.jobT = 0; ai.repathT = 0; if (!mine) ai.raidAt = raidTime(); }
+    ai.jobT -= dt;
+    if (ai.jobT <= 0) { ai.jobT = 1.2; ai.job = ctfGoal(b); }
+  }
+  ai.coreT -= dt;
+  if (!CORE_STATE.ready) ai.wantCore = false;
+  else if (ai.coreT <= 0) {
+    ai.coreT = 2;
+    const d = Math.hypot(CORE.x - b.pos.x, CORE.z - b.pos.z);
+    if (!ai.wantCore && !seen && !mine && (!isCTF() || d <= BB.T.CTFCORE)) {
+      let takers = 0;
+      for (const c of G.chars) if (c !== b && c.ai && c.alive && c.ai.mind === 'core') takers++;
+      ai.wantCore = BB.core(lv, d, b.hp + b.sh, takers, ai.nerve);
+    }
+  }
+  if (ai.mind === 'hide') {
+    const loaded = b.w && b.w.ammo > 0 && b.w.reloadT <= 0;
+    if (mine || G.time > ai.hideEnd || (b.sh >= 50 && loaded) || (seen && (!ai.path || Math.hypot(tgt.pos.x - b.pos.x, tgt.pos.z - b.pos.z) < 5))) setMind(ai, 'roam');
+  }
+  if (ai.mind !== 'hide') {
+    if (seen) setMind(ai, 'fight');
+    else if (ai.wantCore && !mine) { if (ai.mind !== 'core') { setMind(ai, 'core'); pathTo(b, nearestNode(CORE.x, CORE.z)); } }
+    else if (tgt && !mine) { if (ai.mind !== 'look' || (ai.newLead && G.time >= ai.leadT)) { setMind(ai, 'look'); ai.lookT = 0; ai.newLead = false; ai.leadT = G.time + 1; pathTo(b, nearestNode(ai.lastSeen.x, ai.lastSeen.z)); } }
+    else setMind(ai, isCTF() && ai.job ? 'flag' : 'roam');
+  }
+  if (ai.mind === 'fight') {
     const d = Math.hypot(tgt.pos.x - b.pos.x, tgt.pos.z - b.pos.z);
     // weapon choice by range
     if (ai.switchCD <= 0) {
@@ -2664,31 +2744,62 @@ function updateBot(b, dt) {
     // movement: strafe + keep preferred range
     if (ai.strafeT <= 0) { ai.strafeT = 0.5 + Math.random() * 1.2; ai.strafe = Math.random() < 0.5 ? -1 : 1; if (Math.random() < 0.15) ai.strafe = 0; }
     const st = b.w ? b.w.st : null;
-    const pref = !st ? 15 : st.type === 'shotgun' ? 5 : st.type === 'smg' ? 10 : st.scope ? 30 : st.type === 'launcher' ? 18 : 15;
+    const pref = (!st ? 15 : st.type === 'shotgun' ? 5 : st.type === 'smg' ? 10 : st.scope ? 30 : st.type === 'launcher' ? 18 : 15) * ai.prefK;
     const fx = (tgt.pos.x - b.pos.x) / (d || 1), fz = (tgt.pos.z - b.pos.z) / (d || 1);
     let adv = d > pref + 4 ? 1 : d < pref - 3 ? -0.7 : 0;
+    // back to the edge of a roof: hold the ground and work towards the middle
+    const tw = d < 6 && !inBridge(b.pos.x, b.pos.z) && !onFloor(b.pos.x - fx * 3.5, b.pos.z - fz * 3.5) ? towerAt(b.pos.x, b.pos.z) : null;
+    if (tw && adv < 0) adv = 0;
     wx = fx * adv + (-fz) * ai.strafe; wz = fz * adv + fx * ai.strafe;
-    if (d < 2.3 && b.shoveCD <= 0 && Math.random() < dt * 2.5) tryShove(b);
+    if (tw) { const cx = tw.x - b.pos.x, cz = tw.z - b.pos.z, cl = Math.hypot(cx, cz) || 1; wx += cx / cl * 0.8; wz += cz / cl * 0.8; }
+    if (d < 2.3 && b.shoveCD <= 0) {
+      // much keener when the shove would carry them off (about 8 m)
+      const off = !onFloor(tgt.pos.x + fx * 6, tgt.pos.z + fz * 6) && !onFloor(tgt.pos.x + fx * 8, tgt.pos.z + fz * 8);
+      if (Math.random() < dt * (off ? BB.T.EDGE : BB.T.SHOVE)[lv]) tryShove(b);
+    }
     if (b.onGround && Math.random() < dt * 0.4 && !inBridge(b.pos.x, b.pos.z)) jump = true;
     // if the direct move would walk off the edge, follow the nav path instead
     const L = Math.hypot(wx, wz) || 1; wx /= L; wz /= L;
-    if (!safeStep(b, wx, wz)) { ai.strafe = -ai.strafe; wx = 0; wz = 0; if (d > pref) { const mv = followPath(b, tgt.pos, dt); wx = mv[0]; wz = mv[1]; } }
-    // a flag carrier keeps running home while it fights
-    if (isCTF() && carrying(b)) { const g = ctfGoal(b); if (g) { const mv = followPath(b, g, dt); wx = mv[0]; wz = mv[1]; } }
+    if (!safeStep(b, wx, wz)) { ai.strafe = -ai.strafe; ai.detourT = G.time + 2; wx = 0; wz = 0; }
+    // a gap between them: go round, starting well before the edge and for a moment after, or it steps to the edge and back for as long as they can see each other
+    else if (adv > 0 && !onFloor(b.pos.x + fx * 6, b.pos.z + fz * 6)) ai.detourT = G.time + 2;
+    // a flag carrier keeps running home while it fights. Only one of these may run: they share the path
+    if (mine && ai.job) { const mv = followPath(b, ai.job, dt); wx = mv[0]; wz = mv[1]; }
+    else if (d > pref && G.time < ai.detourT) {
+      const mv = followPath(b, tgt.pos, dt); wx = mv[0]; wz = mv[1];
+      // nowhere to go yet: keep moving along the edge rather than stand there as a target
+      if (!wx && !wz && ai.strafe) { if (safeStep(b, -fz * ai.strafe, fx * ai.strafe)) { wx = -fz * ai.strafe; wz = fx * ai.strafe; } else ai.strafe = -ai.strafe; }
+    }
   } else {
-    // roam / hunt
+    // hiding, going for the core, looking for someone, running a flag or roaming
     b.pitch *= 1 - Math.min(1, dt * 3);
-    let goal = null;
-    if (tgt && ai.lastSeen) goal = ai.lastSeen;
-    else if (isCTF()) goal = ctfGoal(b);
-    const mv = followPath(b, goal, dt);
-    wx = mv[0]; wz = mv[1]; sprint = !!mv[2];
-    if (wx || wz) { const wy = Math.atan2(-wx, -wz); b.yaw += clamp(angDiff(b.yaw, wy), -D.turn * dt * 0.7, D.turn * dt * 0.7); }
-    if (b.w && b.w.ammo < b.w.st.mag * 0.5 && b.w.reloadT <= 0) startReload(b);
+    let face = null;
+    if (ai.mind === 'flag' || ai.mind === 'roam') {
+      const mv = followPath(b, ai.mind === 'flag' ? ai.job : null, dt);
+      wx = mv[0]; wz = mv[1]; sprint = !!mv[2];
+    } else if (ai.path) {
+      const mv = followPath(b, null, dt);
+      wx = mv[0]; wz = mv[1]; sprint = !!mv[2];
+      if (ai.mind === 'look' && G.time - ai.hurtT < BB.T.TURNTO) face = Math.atan2(-(ai.lastSeen.x - b.pos.x), -(ai.lastSeen.z - b.pos.z));
+    } else if (ai.mind === 'hide') face = Math.atan2(-(ai.lastSeen.x - b.pos.x), -(ai.lastSeen.z - b.pos.z));
+    else if (ai.mind === 'core') {
+      // the last step on to it
+      const cx = CORE.x - b.pos.x, cz = CORE.z - b.pos.z, cl = Math.hypot(cx, cz) || 1;
+      if (cl > 1 && safeStep(b, cx / cl, cz / cl)) { wx = cx / cl; wz = cz / cl; } else ai.wantCore = false;
+    } else {
+      // got there: a look round, then let it go
+      if (!ai.lookT) { ai.lookT = rand(BB.T.LOOK[0], BB.T.LOOK[1]); ai.lookLen = ai.lookT; ai.lookYaw = b.yaw; }
+      ai.lookT -= dt;
+      face = ai.lookYaw + Math.sin((1 - ai.lookT / ai.lookLen) * Math.PI * 2) * 1.2;
+      if (ai.lookT <= 0) { ai.lookT = 0; ai.target = null; }
+    }
+    if (face === null && (wx || wz)) face = Math.atan2(-wx, -wz);
+    if (face !== null) b.yaw += clamp(angDiff(b.yaw, face), -D.turn * dt * 0.7, D.turn * dt * 0.7);
+    if (b.w && b.w.ammo < b.w.st.mag * (ai.mind === 'hide' ? 1 : 0.5) && b.w.reloadT <= 0) startReload(b);
   }
   // stuck detection
   ai.stuckT -= dt;
-  if (ai.stuckT <= 0) { ai.stuckT = 1.4; if (ai.lastPos && ai.lastPos.distanceTo(b.pos) < 0.5 && (wx || wz)) { ai.path = null; ai.goal = null; jump = b.onGround; } ai.lastPos = b.pos.clone(); }
+  if (ai.stuckT <= 0) { ai.stuckT = 1.4; if (ai.lastPos && ai.lastPos.distanceTo(b.pos) < 0.5 && (wx || wz)) { if (ai.path && ai.goal && (ai.mind === 'hide' || ai.mind === 'core' || ai.mind === 'look')) pathTo(b, ai.goal); else { ai.path = null; ai.goal = null; ai.repathT = 0; } jump = b.onGround; } ai.lastPos = b.pos.clone(); }
   moveChar(b, wx, wz, sprint, jump, dt);
   const aim = dirFrom(b.yaw, b.pitch, _aim);
   updateWeapon(b, held, pressed, aim, eye, dt, D.spread);
@@ -2701,19 +2812,30 @@ function safeStep(b, wx, wz) {
   if (t && !inBridge(b.pos.x + wx, b.pos.z + wz, 0.5) && (Math.abs(b.pos.x + wx * 1.2 - t.x) > t.h - 0.9 || Math.abs(b.pos.z + wz * 1.2 - t.z) > t.h - 0.9)) return false;
   return true;
 }
+// straight at a point (the last step on to a flag, or no way round), but never off the map
+function direct(b, p) {
+  const x = p.x - b.pos.x, z = p.z - b.pos.z, l = Math.hypot(x, z) || 1;
+  return l > 0.75 && safeStep(b, x / l, z / l) ? [x / l, z / l] : [0, 0];
+}
 function followPath(b, goalPos, dt) {
   const ai = b.ai;
   ai.repathT -= dt;
-  if (goalPos && ai.repathT <= 0) { ai.goal = nearestNode(goalPos.x, goalPos.z); ai.path = null; ai.repathT = 1.2; }
+  const due = !!goalPos && ai.repathT <= 0;
+  if (due) { ai.goal = nearestNode(goalPos.x, goalPos.z); ai.path = null; ai.repathT = 1.2; }
   if (!ai.path || ai.pi >= ai.path.length) {
+    if (goalPos && !due) return direct(b, goalPos);   // got there: the next search waits its turn
     if (!ai.goal || ai.pi >= (ai.path ? ai.path.length : 0)) ai.goal = goalPos ? nearestNode(goalPos.x, goalPos.z) : goalNode(b);
     ai.path = findPath(nearestNode(b.pos.x, b.pos.z), ai.goal); ai.pi = 0;
-    if (!ai.path) { ai.goal = null; return [0, 0]; }
+    if (!ai.path) {
+      ai.goal = null;
+      // no way round (off a ledge, say)
+      return goalPos ? direct(b, goalPos) : [0, 0];
+    }
     if (ai.path.length <= 1 && !goalPos) { ai.goal = null; ai.path = null; return [0, 0]; }
   }
   let n = ai.path[ai.pi];
   let dx = n.x - b.pos.x, dz = n.z - b.pos.z, d = Math.hypot(dx, dz);
-  if (d < 0.75) { ai.pi++; if (ai.pi >= ai.path.length) { ai.path = null; if (!goalPos) ai.goal = null; return [0, 0]; } n = ai.path[ai.pi]; dx = n.x - b.pos.x; dz = n.z - b.pos.z; d = Math.hypot(dx, dz); }
+  if (d < 0.75) { ai.pi++; if (ai.pi >= ai.path.length) { ai.path = null; if (goalPos) return direct(b, goalPos); ai.goal = null; return [0, 0]; } n = ai.path[ai.pi]; dx = n.x - b.pos.x; dz = n.z - b.pos.z; d = Math.hypot(dx, dz); }
   return [dx / (d || 1), dz / (d || 1), ai.path.length - ai.pi > 6];
 }
 
@@ -2852,7 +2974,9 @@ function myLoadoutGuns() {
   if (!guns.some(g => g)) guns = [{ def: gunDef('block_ar'), level: 1 }, { def: gunDef('pocket_pop'), level: 1 }, { def: gunDef('long_plank'), level: 1 }, null];
   return guns;
 }
-function newBotAi() { return { scanT: Math.random() * 0.3, reactT: 0, errT: 0, strafeT: 0, switchCD: 0, stuckT: 1.4, repathT: 0, path: null, pi: 0, goal: null, target: null, ey: 0, ep: 0, strafe: 1, role: Math.random() < 0.3 ? 'def' : 'att', post: Math.floor(Math.random() * 2) }; }
+function newBotAi() { return { scanT: Math.random() * 0.3, reactT: 0, errT: 0, strafeT: 0, switchCD: 0, stuckT: 1.4, repathT: 0, path: null, pi: 0, goal: null, target: null, ey: 0, ep: 0, strafe: 1, role: Math.random() < 0.3 ? 'def' : 'att', post: Math.floor(Math.random() * 2),
+  mind: 'roam', visible: false, lastSeen: new THREE.Vector3(), newLead: false, hurtBy: null, hurtT: -99, hideEnd: 0, hideAgain: 0, lookT: 0, lookLen: 1, lookYaw: 0, coreT: 0, wantCore: false, job: null, had: false, raidAt: 0, detourT: 0, jobT: 0, leadT: 0,
+  nerve: rand(-0.1, 0.1), prefK: rand(0.85, 1.15) }; }
 function makeBot(name) {
   const r = Math.random;
   const b = new Char(name, Math.floor(r() * 1e9), false, tierGuns(0), 'b' + Math.random().toString(36).slice(2, 8));
@@ -3473,6 +3597,7 @@ function ctfGoal(b) {
   const stolen = own.find(f => f.state === 'carried' && f.carrier && f.carrier.alive); if (stolen && Math.random() < 0.6) return { x: stolen.x, z: stolen.z };
   const loose = own.find(f => f.state === 'dropped'); if (loose) return { x: loose.x, z: loose.z };
   if (b.ai.role === 'def') { const f = own[b.ai.post % own.length]; return { x: f.spot.x + rand(-3, 3), z: f.spot.z + rand(-3, 3) }; }
+  if (G.time < b.ai.raidAt) return null;
   const targ = near(enemy.filter(f => f.state !== 'carried'), dist); if (targ) return { x: targ.x, z: targ.z };
   return null;
 }
@@ -3838,7 +3963,7 @@ async function raise(fonts, menu) {
   clock.getDelta(); frame();
   kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
   thumbRun();
-  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, get profile() { return profile; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, buildNext, LOOP, ARENA, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
+  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, get profile() { return profile; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, buildNext, LOOP, ARENA, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam], BB, DIFF };
 }
 async function boot() {
   if (window.AutoRes && AutoRes.hold) AutoRes.hold(true);   // (until the arena stands: see holdRes)

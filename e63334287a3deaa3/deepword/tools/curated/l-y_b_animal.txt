@@ -156,7 +156,7 @@ What the Ladybird Heard
 The Fish Who Cried Wolf
 The Squirrels Who Squabbled
 The Koala Who Could
-A Bear Called Paddington
+A Bear Called Paddington|paddington
 Paddington Bear
 The Tale of Mrs. Tittlemouse|tale of mrs tittlemouse
 The Tale of Pigling Bland
@@ -373,3 +373,6 @@ The Beekeeper of Aleppo
 Bee Season
 Little Bee
 Bird Box
+Animal Farm
+The Yearling|yearling
+Elmer the Patchwork Elephant|elmer

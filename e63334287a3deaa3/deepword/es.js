@@ -85,7 +85,7 @@
     "Send a valid answer before the clock runs out. If someone in the room sent the same answer first, yours doesn't count.": 'Manda una respuesta válida antes de que se acabe el tiempo. Si alguien de la sala mandó la misma antes, la tuya no cuenta.',
     'Blank, invalid or duplicate: you puff up. Three puffs and you pop, and watch the rest.': 'En blanco, inválida o repetida: te inflas. Tres infladas y explotas, y miras al resto.',
     'Rounds start at 10 seconds and shrink to 6. The last blowfish swimming wins.': 'Las rondas empiezan con 10 segundos y bajan a 6. Gana el último pez globo que sigue nadando.',
-    'Round {n}': 'Ronda {n}', '{n} swimming': '{n} nadando', 'Get ready': 'Prepárate', 'The first prompt is coming…': 'Ya viene la primera consigna…', 'Send': 'Enviar',
+    'Round {n}': 'Ronda {n}', '{n} swimming': '{n} nadando', 'Get ready': 'Prepárate', 'The first prompt is coming…': 'Ya viene la primera consigna…', 'Round {n} is coming…': 'Ya viene la ronda {n}…', 'Next round': 'Siguiente ronda', 'Send': 'Enviar',
     'Round {n} results': 'Resultados de la ronda {n}', '✓ safe': '✓ a salvo', 'already said · puff': 'ya dicha · se infla', 'not valid · puff': 'no vale · se infla', 'popped': 'explotó', 'puff': 'se infla', 'POP!': '¡PUM!',
     'left the room': 'se fue de la sala', 'no answer': 'sin respuesta', 'left': 'se fue', 'Everyone missed, so nobody pops this round.': 'Todos fallaron, así que nadie explota en esta ronda.',
     'You popped!': '¡Explotaste!', 'Puff! {n} left': '¡Te inflaste! Te quedan {n}', "You're the host now": 'Ahora eres el anfitrión', "You'll join the next match. Watching…": 'Entras en la próxima partida. Mirando…',

@@ -25,6 +25,10 @@
     'Look, or pick a camera': 'Mirar o elegir cámara', 'Left light (hold)': 'Luz izquierda (mantener)', 'Right light (hold)': 'Luz derecha (mantener)', 'Crank (hold)': 'Manivela (mantener)', 'Lights up (CAM 8)': 'Luces (CAM 8)',
     'Left shutter': 'Persiana izquierda', 'Right shutter': 'Persiana derecha', 'Vent cover': 'Tapa de la rejilla', 'Crank the generator (hold)': 'Gira la manivela del generador (mantener)',
     'Camera map': 'Mapa de cámaras', 'NO SIGNAL': 'SIN SEÑAL', 'Lights up': 'Luces', '(L)': '(L)',
+    'YOU': 'TÚ',   // your spot on the camera map
+    // the camera buttons' names for screen readers
+    'CAM 1 Stage': 'CAM 1 Escenario', 'CAM 2 Stalls': 'CAM 2 Platea', 'CAM 3 West Hall': 'CAM 3 Pasillo oeste', 'CAM 4 East Hall': 'CAM 4 Pasillo este',
+    'CAM 5 Dressing Room': 'CAM 5 Camerino', 'CAM 6 Wings': 'CAM 6 Bastidores', 'CAM 7 Fly Loft': 'CAM 7 Peine', 'CAM 8 Prompt Box': 'CAM 8 Concha del apuntador',
     '12 AM': '12 AM', 'Stage': 'Escenario', 'Stalls': 'Platea', 'West Hall': 'Pasillo oeste', 'East Hall': 'Pasillo este', 'Dressing Room': 'Camerino',
     'Wings': 'Bastidores', 'Fly Loft': 'Peine', 'Prompt Box': 'Concha del apuntador',
     'Hold Light to check each doorway.': 'Mantén Luz para revisar cada puerta.',

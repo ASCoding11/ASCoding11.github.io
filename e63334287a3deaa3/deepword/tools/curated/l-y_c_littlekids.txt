@@ -32,6 +32,7 @@ JJ
 Ryder
 Bandit
 Abby Cadabby
+SpongeBob SquarePants
 
 [gem]
 Lambie
@@ -595,3 +596,15 @@ Smurfette
 Brainy Smurf
 Gargamel
 Grandpa Nat
+SpongeBob SquarePants|spongebob
+Patrick Star|patrick
+Andy Pandy
+Bagpuss
+Holly
+Sarah
+Numberblocks
+The Zingzillas|zingzillas
+Topsy
+Tim
+Teletubbies|teletubby
+Gekko|gecko

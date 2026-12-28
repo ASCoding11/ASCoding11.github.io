@@ -243,7 +243,7 @@ Mako
 Nomad (Mass Effect)
 Tempest
 Outrider
-Slave I
+Slave I|slave 1
 Home One
 Twilight
 Hound's Tooth
@@ -413,8 +413,10 @@ Italian Job Minis
 Jurassic Park jeep
 Gyrosphere
 Columbo's Peugeot
-Trotters Independent Traders van|Del Boy's Reliant Robin
+Trotters Independent Traders van|Del Boy's Reliant Robin|reliant robin|del boy's van|reliant regal
 Krystal Ship|Breaking Bad RV
 Walter White's Aztek
 Impala|Baby (Supernatural)|Metallicar
 Ecto-1A
+Starship Enterprise|the enterprise
+James's giant peach|the peach

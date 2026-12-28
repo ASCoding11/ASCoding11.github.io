@@ -415,3 +415,10 @@ Bobsleigh two-woman|two-woman bobsleigh
 Skeleton racing
 Ski archery
 Swimming marathon
+Canoe sprint|canoeing|canoe racing
+bmx racing|bmx
+speed climbing|climbing
+swimming|swimming race
+rowing|boat race
+downhill mountain biking|mountain biking
+race walking|walking race

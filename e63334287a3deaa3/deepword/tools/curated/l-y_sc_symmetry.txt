@@ -45,3 +45,11 @@ kaleidoscope
 Rorschach inkblot
 hourglass
 letter H
+
+[add]
+Shoes
+Bat
+Jellyfish
+ladybug|ladybird
+airplane|plane|aeroplane
+pants|trousers

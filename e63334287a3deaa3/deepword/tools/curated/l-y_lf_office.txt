@@ -211,7 +211,7 @@ Figurine
 Snow globe
 Mug of pens
 Tea kettle
-Electric kettle
+Electric kettle|Kettle
 Espresso machine
 Keurig
 French press
@@ -589,3 +589,10 @@ Draft
 Sunlight
 Window view
 City view
+Mouse mat
+Biscuits|biscuit
+Tape|sellotape
+Marker|Marker pens|marker pen
+Eraser|Rubber
+Push pin|Drawing pins|drawing pin
+Correction fluid|Tippex|tipp ex

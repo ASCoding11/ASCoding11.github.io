@@ -31,6 +31,22 @@ const fall = async t => { await t.eval(() => { const p = RP.G.player; p.godT = 0
 // a pickup at the agent's feet, and a moment to take it
 const drop = async (t, kind) => { await t.eval(k => { const p = RP.G.player.pos; window.__it = RP.Run.pickup(k, p.x, p.z, p.y); }, kind); await t.run(300); };
 const taken = t => t.eval(() => !RP.Items.list.includes(__it));
+// beside the nearest car (or launch) nobody drives, and in
+const into = async (t, water = false) => { await t.eval(water => { const p = RP.G.player, v = RP.Vehicles.list.filter(v => !v.dead && !v.driver && !v.ai && !v.crew && !v.ty.water === !water).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0], x = v.pos.x + Math.cos(v.yaw) * 2.2, z = v.pos.z - Math.sin(v.yaw) * 2.2; p.pos.set(x, RP.W.ground(x, z, v.pos.y + 2).y, z); }, water); await t.run(400); await t.key('e'); await t.needs(() => !!RP.G.player.vehicle, 4000, 'E by the door did not get you in'); await t.run(300); };
+const out = async t => { await t.key('e'); await t.needs(() => !RP.G.player.vehicle, 4000, 'E in the car did not get you out'); await t.run(600); };
+
+const DAY = 'the assignment of the day counts once it is done the way it asks, once a day, and the days in a row go on';
+const COAST = 'Coast Road: from car to car along the road, down to the launch, and only out at sea is it won';
+const ALARM = 'a guard who sees you needs a moment to call it in; then men come, and out of their sight it dies down again';
+const TAIL = 'Forty Paces: only the right man is followed, a lost trail can be picked up again, and noticed three times is the end';
+const FILMS = 'an opening film is shown to its slide and past it with Space, only the first time, and the mission is drawn after it';
+const FILMS2 = 'the same for the films of Coast Road and The Blue Door';
+// a mission's film with Space, as at the first visit; were there pictures all along, and is the loading screen gone?
+const watch = async (t, id) => {
+  const seen = async what => { const a = await t.eval(() => RP.R.frame); await t.run(1000); const n = await t.eval(a => RP.R.frame - a, a); t.check(n > 20, `${id}: ${n} pictures in a second of ${what}`); };
+  await menu(t); await t.press('#btnPlay'); await t.press(`#missionList [data-m=${id}]`); await t.needs(() => RP.Cine.on, 8000, `${id}: no film before the mission`); await t.run(500); await seen('the film'); t.check(await t.eval(() => !document.querySelector('#ls')), `${id}: the loading screen stays`);
+  await t.key(' '); await t.run(1000); await t.key(' '); await t.needs(() => !RP.Cine.on, 3000, `${id}: Space did not go past the film`); const x = await t.eval(() => RP.G.player.pos.x + RP.G.player.pos.z); await t.key('w', 1000); t.check(await t.eval(x => Math.abs(RP.G.player.pos.x + RP.G.player.pos.z - x) > 0.5, x), `${id}: W does nothing after the film`); await seen('the mission');
+};
 
 export default {
   limit: 600, // (without a graphics card its first picture takes half a minute, more on a busy machine)
@@ -122,6 +138,43 @@ export default {
       t.same([...await now(), await quiet()], [2, '011', true], 'the step, the cases and the suppressor after the fall'); const b = await clock(); t.check(b >= a, `the clock says ${b.toFixed(1)} s after the fall, before it ${a.toFixed(1)}`); await safe(t); await at(0); t.same(await now(), [3, '111'], 'the step and the cases after the first one');
       await t.eval(() => { const v = RP.Vehicles.list.find(v => v.ty.water && !v.dead), x = v.pos.x + 2.2, z = v.pos.z; RP.G.player.pos.set(x, RP.W.ground(x, z, 3).y, z); }); await t.run(400); await t.key('e'); await ends(t); t.same(await t.eval(title), 'Job done', 'the title after leaving on the launch'); const best = await t.eval(() => RP.save.done['job-cases'].best); t.check(best >= a, `the time of the job is ${best} s, and ${a.toFixed(1)} had gone at the fall`);
     },
+    // (a day whose assignment is the first road run, for a silver medal or better: js/day.js)
+    [DAY]: { spec: { date: '2026-12-24T15:00:00-05:00', flags: { 'blacktie:preview': '1', 'blacktie:settings': '{"quality":"low"}', 'blacktie:save': JSON.stringify({ v: 1, done: {}, day: { last: '2026-12-23', row: 2, n: 5 } }) } }, test: async t => {
+      const card = async () => { await menu(t); await t.press('#btnPlay'); return t.eval(() => { const c = document.querySelector('#missionList .mcard'), l = c.querySelector('.mdone, .mgoal'); return [c.dataset.m, l.className, (l.textContent.match(/\d+/) || ['0'])[0]]; }); }, kept = () => t.eval(() => { const d = JSON.parse(localStorage['blacktie:save']).day; return [d.last, d.row, d.n]; });
+      // the run itself, so many seconds slower than it was
+      const run = async late => { await t.key('e'); await t.needs(() => RP.G.mission.step === 1, 4000, 'E by the door did not get you in'); await t.eval(late => { RP.G.mission.t0 -= late; }, late); const n = await t.eval(() => RP.G.mission.gates.length); for (let i = 0; i < n; i++) { await t.eval(i => { const g = RP.G.mission.gates[i]; RP.G.player.vehicle.pos.set(g.x, g.y, g.z); }, i); await t.run(100); } await ends(t); return t.eval(() => document.querySelector('#resDay .goal').classList.contains('on')); };
+      const first = await card(); t.need(first[0] === 'job-sprint', 'the assignment of this day is another one now: ' + first[0]); t.same(first.slice(1), ['mgoal', '2'], 'the card of the day before it is done: how it stands, and days in a row'); await t.press('#missionList .mcard'); await t.needs(() => RP.G.running && RP.G.mission.id === 'job-sprint', 8000, 'the card did not open the run'); await film(t); await t.run(300);
+      const slow = await t.eval(() => (RP.G.mission.def.medals[1] + RP.G.mission.def.medals[2]) / 2); t.same(await run(slow), false, 'the assignment done with a bronze medal'); t.same(await kept(), ['2026-12-23', 2, 5], 'what is kept after it: the last day, days in a row and in all'); await again(t); t.same(await run(0), true, 'the assignment done with a gold medal'); t.same(await kept(), ['2026-12-24', 3, 6], 'what is kept after it');
+      await again(t); await run(0); t.same(await kept(), ['2026-12-24', 3, 6], 'what is kept after doing it twice'); await t.load(true); t.same(await card(), ['job-sprint', 'mdone', '3'], 'the card of the day after opening the game again');
+      await t.eval(() => { const s = JSON.parse(localStorage['blacktie:save']); s.day.last = '2026-12-22'; localStorage['blacktie:save'] = JSON.stringify(s); }); await t.load(true); t.same(await card(), ['job-sprint', 'mgoal', '0'], 'the card of the day after a day was missed'); await t.press('#missionList .mcard'); await t.needs(() => RP.G.running, 8000, 'the card did not open the run'); await film(t); await t.run(300); await run(0); t.same(await kept(), ['2026-12-24', 1, 7], 'what is kept after a day was missed');
+    } },
+    [COAST]: async t => {
+      const step = () => t.eval(() => [RP.G.mission.step, RP.G.over]), road = async x => { await t.eval(x => { const L = RP.map.driveLine, i = L.findIndex((p, i) => i && L[i - 1][0] <= x && p[0] > x), a = L[i - 1], b = L[i], k = (x - a[0]) / (b[0] - a[0]); RP.G.player.vehicle.pos.set(x, a[2] + (b[2] - a[2]) * k, a[1] + (b[1] - a[1]) * k); }, x); await t.run(300); };
+      await open(t, 'chase'); await safe(t); await into(t); t.same(await step(), [1, false], 'the step in the car, and whether it is over'); await road(445); t.same(await step(), [2, false], 'the same past the belvedere');
+      await road(620); t.same(await t.eval(() => RP.Vehicles.list.filter(v => !v.ty.water && !v.traffic && !v.ai && v !== RP.G.player.vehicle && v.pos.distanceTo(RP.G.player.pos) < 45).length), 0, 'cars parked near this place on the road'); await t.eval(() => RP.Vehicles.harm(RP.G.player.vehicle, 9999)); await t.run(1500); await out(t); await t.needs(() => !!RP.G.mission.spare, 60000, 'the car is a wreck, and no other is left on the road'); const far = await t.eval(() => RP.G.mission.spare.pos.distanceTo(RP.G.player.pos)); t.check(far < 95, `the other car stands ${Math.round(far)} m away`); await into(t);
+      await road(875); t.same(await step(), [3, false], 'the step past the viaduct, and whether it is over'); await t.eval(() => RP.G.player.vehicle.pos.set(1458, 20, -56)); await t.run(300); t.same(await step(), [4, false], 'the same in the far town'); await out(t);
+      await t.eval(() => { const a = RP.G.mission.def.steps[4].at; RP.G.player.pos.set(a.x, a.y, a.z); }); await into(t, true); await t.run(300); t.same(await step(), [5, false], 'the same aboard the launch'); await t.eval(() => { RP.G.player.vehicle.pos.z = 195; }); await ends(t); t.same(await t.eval(title), 'Mission complete', 'the title out at sea');
+      t.same(await t.eval(() => { const s = JSON.parse(localStorage['blacktie:save']); return [s.done.chase.done, (s.goals || {}).chase]; }), [true, ['hush']], 'the mission done, and the extra goals of a run without a shot, in a car of our own');
+    },
+    [ALARM]: async t => {
+      // two metres in front of him, wherever he walks, until this comes true
+      const front = (f, ms, words) => t.needs(`() => { if ((${f})()) return true; const g = __g, p = RP.G.player; p.pos.set(g.pos.x + Math.sin(g.yaw) * 2, g.pos.y, g.pos.z + Math.cos(g.yaw) * 2); }`, ms, words), level = () => t.eval(() => RP.Alert.level);
+      await open(t, 'villa'); await safe(t); await t.eval(() => { window.__g = RP.G.guards.filter(g => g.alive).sort((a, b) => b.pos.y - a.pos.y)[0]; }); await front(() => __g.callT > 0 || RP.Alert.level > 0, 6000, 'two metres in front of a guard, and he sees nobody'); t.same(await level(), 0, 'the alert as he sees you'); await t.eval(() => __g.takeDamage(9999, { from: RP.G.player, dir: new THREE.Vector3(0, 0, 1), point: __g.pos.clone(), bullet: true, weapon: RP.Weapons.DEFS.corsa })); await t.run(4000); t.same(await level(), 0, 'the alert after he was stopped in time');
+      await t.eval(() => { window.__g = RP.G.guards.filter(g => g.alive && g.patrol).sort((a, b) => b.pos.distanceTo(RP.G.player.pos) - a.pos.distanceTo(RP.G.player.pos))[0]; }); const men = await t.eval(() => RP.G.guards.length); await front(() => RP.Alert.level > 0, 9000, 'a guard who saw you never calls it in'); t.same(await shoot(t, 5), 5, 'guards down'); await t.needs(n => RP.G.guards.length > n, 60000, 'the alarm is raised, few are left, and nobody comes', men);
+      await t.eval(() => RP.G.player.pos.set(23, RP.W.ground(23, 18.4, 4).y, 18.4)); await t.needs(() => RP.Alert.level === 0, 180000, 'out of their sight for three minutes, and the alert goes on'); await shoot(t); await inside(t); await ledger(t); t.same(await t.eval(() => (JSON.parse(localStorage['blacktie:save']).goals || {}).villa), ['lose'], 'the extra goals of a run with an alarm and guards down');
+    },
+    [FILMS]: async t => {
+      for (const id of ['piazza', 'tail']) { await watch(t, id); await t.load(true); } await menu(t); await t.press('#btnPlay'); await t.press('#missionList [data-m=piazza]'); await t.needs(() => RP.G.running && !RP.G.paused, 8000, 'the mission did not open again'); t.check(!await t.until(() => RP.Cine.on, 1500), 'the film is shown a second time');
+    },
+    [FILMS2]: async t => { await watch(t, 'chase'); await t.load(true); await watch(t, 'door'); },
+    [TAIL]: async t => {
+      const now = () => t.eval(() => [RP.G.mission.step, RP.G.mission.tl.wrong, RP.G.mission.tl.n]), face = (him, d) => t.eval(([him, d]) => { const p = RP.G.player, c = him ? RP.G.mission.tl.him : RP.G.civilians.find(c => c.no); p.pos.set(c.pos.x + Math.sin(c.yaw) * d, c.pos.y, c.pos.z + Math.cos(c.yaw) * d); RP.Cam.yaw = p.yaw = c.yaw + Math.PI; }, [him, d]);
+      await open(t, 'tail'); await face(false, 2); await t.run(200); await t.key('e'); await t.run(300); t.same(await now(), [0, 1, 0], 'the step, wrong men and times noticed after another man in a hat'); await t.run(1500); await face(true, 2); await t.run(200); await t.key('e'); await t.run(300); t.same(await now(), [1, 1, 0], 'the same after the right one');
+      // far away until the trail is cold; then somebody saw him, and he is where they say
+      await t.eval(() => { const a = RP.G.mission.def.steps[4].at; RP.G.player.pos.set(a.x, a.y, a.z); }); await t.needs(() => !!RP.G.mission.tl.cold, 40000, 'he is out of sight, and the trail never goes cold'); t.need(await t.eval(() => !!RP.G.mission.tl.cold.w), 'nobody saw where he went'); await t.eval(() => { const w = RP.G.mission.tl.cold.w.pos; RP.G.player.pos.set(w.x + 1, w.y, w.z + 1); }); await t.run(300); await t.key('e'); await t.needs(() => !RP.G.mission.tl.cold || RP.G.mission.tl.cold.asked, 1000, 'E beside the one who saw him asks nothing'); await face(true, -3); await t.needs(() => !RP.G.mission.tl.cold, 4000, 'right behind him again, and the trail is still cold'); t.same(await t.eval(() => [RP.G.mission.step, RP.G.over]), [1, false], 'the step, and whether it is over, after that');
+      const seen = async n => { await t.eval(() => RP.Player.equip(RP.G.player, 'corsa')); t.need(await t.until(n => { const p = RP.G.player, c = RP.G.mission.tl.him; if (RP.G.mission.tl.n < n) { p.pos.set(c.pos.x + Math.sin(c.yaw) * 4, c.pos.y, c.pos.z + Math.cos(c.yaw) * 4); } return RP.G.mission.tl.n >= n; }, 40000, n), `with a gun right in front of him, and not noticed for the ${n}. time`); };
+      await seen(1); await seen(2); await t.run(1000); t.same(await t.eval(() => [RP.G.over, !!RP.G.mission.losing]), [false, false], 'the mission over after being noticed twice'); await seen(3); await t.needs(title, 9000, 'noticed three times, and the mission goes on'); t.same(await t.eval(() => [document.querySelector('#resNext').hidden, !!RP.save.done.tail]), [true, false], 'a next mission offered, and this one done'); await again(t); t.same(await t.eval(() => RP.G.mission.step), 1, 'the step after Retry');
+    },
   },
   breaks: [
     { name: 'a won mission is not kept', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(RP.save));', put: '', test: 'out with the ledger: the mission is won, and stays won' },
@@ -154,6 +207,24 @@ export default {
     { name: 'a fall gives the time back', file: 'js/main.js', find: 'Run.cpS.time = G.time; keep();', put: '', test: CASES },
     { name: 'a fall loses the suppressor', file: 'js/main.js', find: 'Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);', put: '{}', test: CASES },
     { name: 'two cases are enough', file: 'js/jobs.js', find: 'return m.got >= n;', put: 'return m.got >= Math.min(n, 2);', test: CASES },
+    { name: 'any medal does for the assignment of the day', file: 'js/day.js', find: "(md === 'Silver' || md === 'Gold')", put: '!!md', test: DAY },
+    { name: 'the assignment counts again and again', file: 'js/day.js', find: 'if (ok && !D.done(a)) {', put: 'if (ok) {', test: DAY },
+    { name: 'a missed day keeps the days in a row', file: 'js/day.js', find: 'row: s.last === a.before ? s.row + 1 : 1,', put: 'row: s.row + 1,', test: DAY },
+    { name: 'no other car is left on the road', file: 'js/missions.js', find: 'if (m.foot > 8) {', put: 'if (0) {', test: COAST },
+    { name: 'the mission is won aboard the launch', file: 'js/missions.js', find: 'return RP.G.player.pos.z > 190;', put: 'return true;', test: COAST },
+    { name: 'what was not done earns nothing', file: 'js/goals.js', find: 'if (g.end && !lost(g.id)) put(m.id, g.id);', put: '', test: COAST },
+    { name: 'the first guard calls it in at once', file: 'js/guards.js', find: 'alarm(g, TN.call * RP.diff().react);', put: 'RP.Alert.spotted(g);', test: ALARM },
+    { name: 'an alarm brings nobody', file: 'js/ai.js', find: 'if (here.length < cap && men.length < 22) reinforce(AL.level);', put: '', test: ALARM },
+    { name: 'the alert never dies down', file: 'js/ai.js', find: 'if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) {', put: 'if (0) {', test: ALARM },
+    { name: 'losing them earns nothing', file: 'js/goals.js', find: "put(m.id, 'lose');", put: '{}', test: ALARM },
+    { name: 'a film is not drawn', file: 'js/main.js', find: 'if (!RP._noDraw) R.draw(dt);', put: 'if (!RP._noDraw && !film) R.draw(dt);', test: FILMS },
+    { name: 'Space does not go past a film', file: 'js/cine.js', find: 'if (F.done) results(); return; } F.out = 0.001; };', put: 'if (F.done) results(); return; } };', test: FILMS },
+    { name: 'every film is shown every time', file: 'js/cine.js', find: '(asked || !seen(id))', put: 'true', test: FILMS },
+    { name: 'a film asks for a mood the music does not know', file: 'js/story.js', find: 'mid: [-14, 4, 24], mood: 1,', put: 'mid: [-14, 4, 24], mood: 1.4,', test: FILMS2 },
+    { name: 'a film looks at men who are not there yet', file: 'js/story.js', find: 'return v.men ? on(v.men[0])() : 12;', put: 'return on(v.men[0])();', test: FILMS2 },
+    { name: 'any man will do for the courier', file: 'js/tail.js', find: 'if (c === tl.him) { if (!tl.wrong', put: 'if (c) { if (!tl.wrong', test: TAIL },
+    { name: 'a cold trail stays cold', file: 'js/tail.js', find: 'if (tl.out < 1) { tl.cold = null;', put: 'if (0) { tl.cold = null;', test: TAIL },
+    { name: 'he may notice you as often as he likes', file: 'js/tail.js', find: 'if (tl.n >= FULL) {', put: 'if (0) {', test: TAIL },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'G.paused = on; sound();', put: 'G.paused = false; sound();' },
     { name: 'settings are not kept', file: 'js/core.js', find: 'try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {}', put: '' },
   ],

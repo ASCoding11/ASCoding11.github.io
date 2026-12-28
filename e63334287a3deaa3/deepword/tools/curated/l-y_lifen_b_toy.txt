@@ -35,6 +35,7 @@ Crayola
 Tonka
 Power Wheels
 --- 30
+Monopoly
 
 [lure]
 Toys R Us
@@ -272,3 +273,13 @@ Tazos
 Crazy Bones
 Gogo's Crazy Bones|gogos crazy bones
 Weebles
+Subbuteo
+Waddingtons
+John Adams
+Galt
+Orchard Toys
+Action Man
+Early Learning Centre|elc
+Flair
+Smyths Toys|smyths
+MGA Entertainment|mga

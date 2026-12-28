@@ -32,6 +32,7 @@ tower
 well
 basement
 path
+Pavement
 
 [gem]
 Easter Island head
@@ -42,3 +43,23 @@ Machu Picchu
 gargoyle
 pizza oven
 obelisk
+
+[add]
+Pavement
+Cottage
+Barn
+Bunker
+Viaduct
+Brick barbecue|barbecue|bbq
+Mosque
+Buckingham Palace
+Ruins|ruin
+Grindstone
+well|wishing well
+curb|kerb
+wall|castle wall
+cobblestone|cobbles
+countertop|worktop
+pizza oven|oven
+Westminster Abbey|abbey
+mortar and pestle|pestle and mortar

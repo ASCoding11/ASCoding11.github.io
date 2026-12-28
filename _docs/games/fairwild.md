@@ -118,6 +118,20 @@ address and impact, negative in the back-swing, positive in the follow-through; 
 surface for the four fingers (a ridge per finger, the index reaching furthest round the grip) with the thumb along
 the top, not four separate tubes.
 
+**The golfer on screen** is one of the site's photo-real people (`person.js`, body `golf` and head `stubble` from
+`../peoplekit/`, `../../site/peoplekit.md`); the jointed figure above is still built and posed, and is what shows if the files
+can't be had. `person.js` wraps `golfer.userData.pose`: after each pose it puts the person's hips, chest, head, knees and feet
+where the pieces are, closes both hands round the plain club's grip (finger shapes worked out once) and reaches the arms to
+them, then moves the replaced pieces to layer 1, which no camera draws. Hats, clubs and most Locker add-ons are still the
+figure's own pieces (the head ones ride on the person's head, a little bigger). Wardrobe's tops, the glove and the Locker's
+painted outfits are drawn by a shader on the person, found by where a point is on the resting figure; `golfer.userData.suit`
+(set in `locker.js`) hands it the outfit's pictures, sleeve length and bare legs. On an outfit with long
+trousers the cloth goes on down to the shoe (the pictures stop at a sock); on shorts and knickerbockers (`gpLeg`: 6, 11 and 12)
+the trouser legs below the knee are drawn in to a calf. The palette entries are used as they are, so
+course kits, Wardrobe and local-match colours need nothing extra. Hair under a hat is drawn in (not under a visor). Its ground
+shadow is a skinned copy in `gShadow`. While he stands over the ball he breathes slightly. There is one man golfer and no
+walking animation: he is placed at the ball.
+
 **Wardrobe** (title screen): `golferWear(hat, top, topColour)` swaps what is worn. Hats are `cap`, `visor`,
 `bucket`, `flat` or `none` (no hat and the visor show `hairTop`, hair over the crown); tops are `polo`, `qzip`
 (quarter-zip), `wind` (windbreaker), `vest` (sweater vest) or `jacket` (a blazer, the champion's green jacket look:
@@ -236,8 +250,8 @@ upgraded power still finds a ball speed; with every level at 0 the game plays ex
 `fairwild:career` (`{ v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }`, localStorage
 only, so a player could edit it).
 
-**Buying XP is not switched on:** `XP_PACKS.enabled` is false, the Get more XP packs say Coming soon and `buyXp`
-does nothing. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
+**Buying XP is not switched on:** `XP_PACKS.enabled` is false and `buyXp` does nothing. Until it is true only the
+owners see the Get more XP packs (`#packBox`, saying Coming soon); everyone else sees nothing for sale. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
 adding the XP, and the career would then need to live on the server too; nothing for that is built yet, and prices
 are the owners' call.
 

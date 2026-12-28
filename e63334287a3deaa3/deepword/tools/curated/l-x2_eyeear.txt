@@ -1092,3 +1092,5 @@ Jaw socket
 Throat arch|palatal arch
 Tonsil pillar
 Dangly thing|dangly bit
+Roof of the mouth|roof of mouth
+Earwax|wax

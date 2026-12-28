@@ -526,3 +526,6 @@ willow tit
 marsh tit
 coal tit
 crested tit
+Beluga whale|beluga
+European bison|bison
+Siberian chipmunk|chipmunk

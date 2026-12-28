@@ -6,16 +6,30 @@ Dark Splash (formerly Blackwade; Back Room, Horror section; first released as Hu
 prefix `hp`, the `hushpools:` storage keys and the stats, Elo and leaderboard id `hush-pools` all keep that name on
 purpose, so invite links, saved progress, coins, upgrades and ratings carry over), an original co-op horror obby for
 1 to 4 players in flooded pool halls that were shut and left dark for decades (`index.html` for the game and
-`figures.js` for the models, three.js r128 with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
+`figures.js` for the models, `real.js` for the photo-real swimmers, the site's three.js r187 (`/lib/three/r187/`, which
+lights and colours as r128 did) with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
 Web Audio, Firebase Realtime Database rooms under `rooms/hp-<code>`, same project and rules as Rumble Karts; invite
 links go through the home page as `#hp-<code>`; Quick match uses `hp-pub-1` to `hp-pub-6`; rooms hold up to 4). The
-name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code;
-no image or sound files).
+name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code,
+with no image or sound files, except the swimmers' bodies and faces, which come from `../peoplekit`).
 
 **Models** (`figures.js`, `DarkFigures(THREE, …)`): shapes only; every position, pose value and rule stays in
-`index.html`. Swimmers are `MK.human` people in wetsuits, swim caps and goggles; the suit is painted pink and
-`teamMask` turns that into "the player's own colour" (`S.cm.color`), and skin tone and eyes come from the colour, so
-they match in every browser. `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
+`index.html`. Swimmers are the site's photo-real people (`real.js`, below) in wetsuits, swim caps and goggles. Until
+their files have come, and for good if they are blocked or take over 12 s, they are the built ones: `MK.human` people
+whose suit is painted pink, which `teamMask` turns into "the player's own colour" (`S.cm.color`), with skin tone and
+eyes picked from the colour.
+
+**Photo-real swimmers** (`real.js`, `DarkReal(THREE, MK)`; `_docs/site/peoplekit.md`): one bare body (`swim`) and eight heads, one for each player colour (`FACES`), so faces match in every browser.
+The wetsuit, and an outfit's shirt, shorts, hem, sleeves, gloves, socks and the cap, are painted on him by where a point
+is on the figure as modelled, keeping the body's creases; the pale strips and belt of the plain suit are paint too. The
+material is the game's own `wet`, so lamps, rim, team colour and the Locker's glow are unchanged. Goggles, hats, shoes
+and loose cloth are still made by the old code round the old figure, then moved onto this body joint by joint
+(`retarget`; `BACKOUT` and `FRONTOUT` keep them clear of the chest and back, and `puff` is how loose a shirt and trousers hang). Under a hat that covers the whole crown
+(`hair: 'bald'`) the cap is painted too, so no hair comes through. Plain swimmers are barefoot. Phones and Low load the
+half-size files. The files are asked for when the page opens (`FIG.real.load`); the menu's warm-up waits for them unless
+somebody presses Play, and if they land after that, `upgrade()` builds and compiles the new swimmers a step a frame and
+swaps them in. Rules, hit boxes, poses and what is sent to the room don't change.
+ `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
 floating (down) and being held. The monster is one skinned mesh of about 40,000 triangles whose bones are the same
 pivots `poseMonster` has always turned (hip, knee, ankle, torso, neck, head, jaw, arms, fingers, hair), so the way
 it moves is unchanged; keep `headP`'s face where it is, because the scare camera aims at (0, 0.13, 0.19) in it.
@@ -38,10 +52,20 @@ pose (`newPose`) for every new world, and the last level's materials are let go 
 (`oldMats`), so their shaders aren't made again.
 `__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
 
-**A slow screen (December 2026):** alone, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at most 0.05 s
-(`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a room it is
-still one step of at most 0.05 s a frame, so below 20 frames a second an online game runs slow, as before: changing that
-changes what the host is sent and judges, which is an owner's decision.
+**A slow screen (December 2026):** alone and in a room, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at
+most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a
+room the host works out speed from the stamps on the reports, and three steps stamped at once would look like a sprint or a
+cheat, so a report carries the moment its own step ends. `Net.played` is that moment: `playFrame` sets it before every step,
+counting back from when the picture began (not from when it ran, which varies on a slow computer). `Net.at()` gives it to
+whatever stamps something, so nothing is stamped later than a step still to come; it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
+step passes how much of the step was left (`late`). Stamps always rise (`Net.sent`), since the host skips a report no newer
+than the last; when the room's clock is put back a little they go on at nine tenths of their real spacing until it has caught
+up, because the host would hear reports squeezed together as running. A message without a place (chat, a marked spot, an item)
+keeps the last report's stamp (`Net.same`), or the host would take it for a report that you stood still and hear you as
+quieter than you are. The host judges its own player every step too, but sends the run once a frame, after the last step
+(`pubDue`), so its place, clock and stamp agree. A guest works out the run's clock from the host's stamp, so moving tiles are
+where the host has them. A slow computer now sends as often as a fast one; the fields sent, and what the host does with
+them, haven't changed.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
@@ -155,7 +179,10 @@ sideways), Memory Bridge (six rows of three tiles: the safe one in each row ligh
 you), Crushing Walls (one lane in three is safe, shown by a green light) and the Maintenance Lock: two red valves
 (hold E, loud) raise the water and a stair, four number pillars give the keypad code, and the door out opens.
 Everything that moves is worked out from the run's clock and seed (`updateDyn`, `plankAngle`, `moverPos`,
-`crushOut`, `memLit`), so every browser agrees without sending it.
+`crushOut`, `memLit`), so every browser agrees without sending it. A moving tile or a turning plank carries you by how far
+it has gone since your own last step (`p.gx`, `gy`, `gz` in `stepPlayer`), never by its own last move (`b.dx`): tiles and
+players don't take the same number of steps in a picture, and adding the tile's move on each of yours slid you off in one to
+two seconds. A jump of more than a metre (or a radian) is a jump in time, and carries nobody.
 
 **Items** (1–5): pebbles (6 to start, 3 more from each grey stone pile every 20 s; they skip on the water), bottles
 (loud, with an echo), wind-up toys (rattle for 8 s), flares (stun the monster for 5 s if it's within 6 m, and free
@@ -205,7 +232,7 @@ Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for 
 **Looks:** `locker.js` (`window.SplashLooks`) draws every item in `../shop/catalog/hush-pools.js` (15 outfits, 12
 heads, 10 lights and 10 charms) and opens the game's Locker (the Locker button beside Settings on the menu, from
 `../lockerkit.js`; captains only while payments are off). `DarkFigures.swimmer(colour, me, look)` builds the suit as
-usual and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
+usual (painted on the photo-real body when there is one) and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
 with no look it builds exactly the plain swimmer. Cloth (capes, coats, the gown) is made of flat squares hung on the
 same bones as the body, and `SplashLooks.carry` hangs the light and the charm from the hips, where they swing as you
 move. An outfit always keeps the player's own colour as its main colour (paint it with `own` or `TM(f)`, never mixed

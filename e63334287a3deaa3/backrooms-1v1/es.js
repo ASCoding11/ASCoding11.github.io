@@ -39,6 +39,7 @@
     'You were invited to room br-{c}. Press Play in room to join.': 'Te invitaron a la sala br-{c}. Toca Jugar en sala para entrar.',
     'That room is full ({n} players). Pick another code.': 'Esa sala está llena ({n} jugadores). Elige otro código.',
     'Could not reach the game server. Check your connection, or play Practice.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión, o juega Práctica.',
+    'Couldn\'t reach the game server. A school or work network may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Quizás la red de la escuela o del trabajo lo bloquea; prueba con otra red o juega contra el bot.',
     'Sign-in failed: {e}': 'Falló el inicio de sesión: {e}',
     'The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.': 'Las reglas de la base de datos bloquearon el juego. Tienen que permitir rooms/br-… igual que las salas de Rumble Karts.',
     'The database rules blocked the queue.': 'Las reglas de la base de datos bloquearon la fila.',

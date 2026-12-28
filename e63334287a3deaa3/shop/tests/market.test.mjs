@@ -30,7 +30,8 @@ async function call(action, as, body, opts) {
   const r = await handle(new Request('https://ascoding11.com/api/market/' + name + (q ? '?' + q : ''), { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined }), opts.env || env, name);
   return { status: r.status, data: await r.json().catch(() => null) };
 }
-const ITEM = { title: 'Desk lamp', desc: 'Works fine', price: 2000, cat: 'home', cond: 'good', area: 'Princeton', contact: 'text 555', photos: [] };
+const PIC = '/9j/' + 'A'.repeat(40);
+const ITEM = { title: 'Desk lamp', desc: 'Works fine', price: 2000, cat: 'home', cond: 'good', area: 'Princeton', contact: 'text 555', photos: [PIC] };
 async function ok(p) { const r = await p; assert.equal(r.status, 200, JSON.stringify(r)); return r.data; }
 // A listing the buyer has agreed to buy at the asking price.
 async function deal(price) {
@@ -374,6 +375,34 @@ async function limits() {
   assert.equal(r.status, 429); assert.match(r.data.error, /tomorrow/);
   assert.equal((await call('create', OTHER, Object.assign({}, ITEM, { photos: ['/9j/' + 'A'.repeat(2500000)] }))).status, 400);
 }
+
+test('a new listing needs a photo, and a listing with photos can’t lose them all', async () => {
+  const none = Object.assign({}, ITEM); delete none.photos;
+  for (const photos of [undefined, null, [], '', {}, 'none', [''], ['not a photo']]) {
+    const r = await call('create', SELLER, Object.assign({}, none, photos === undefined ? {} : { photos }));
+    assert.equal(r.status, 400, JSON.stringify(photos)); assert.match(r.data.error, /photo/);
+  }
+  assert.equal((await call('create', SELLER, none)).data.error, 'Add at least one photo.');
+  assert.equal((await ok(call('listings'))).listings.length, 0); assert.ok(![...fs.docs.keys()].some(k => /^marketPhotos/.test(k)), 'nothing was saved');
+  const { id } = await ok(call('create', SELLER, Object.assign({}, ITEM, { photos: [PIC, PIC] })));
+  assert.equal((await call('edit', SELLER, Object.assign({}, ITEM, { id, photos: [] }))).status, 400);
+  assert.equal(row('marketListings/' + id).photos, 2); assert.ok(fs.docs.has('marketPhotos/' + id + '_1'));
+  await ok(call('edit', SELLER, Object.assign({}, none, { id, price: 2500 })));                  // photos left alone
+  assert.equal(row('marketListings/' + id).photos, 2);
+  await ok(call('edit', SELLER, Object.assign({}, ITEM, { id })));                               // two swapped for one
+  assert.equal(row('marketListings/' + id).photos, 1); assert.ok(!fs.docs.has('marketPhotos/' + id + '_1'));
+});
+
+test('a listing from before photos were needed stays up, and can still be changed and bought', async () => {
+  const { id } = await ok(call('create', SELLER, ITEM));
+  fs.docs.get('marketListings/' + id).fields.photos = { integerValue: '0' }; fs.docs.delete('marketPhotos/' + id + '_0'); resetBoard();
+  const shown = (await ok(call('listings'))).listings; assert.equal(shown.length, 1); assert.equal(shown[0].photos, 0);
+  await ok(call('edit', SELLER, Object.assign({}, ITEM, { id, price: 1500, photos: [] })));
+  const o = await ok(call('offer', BUYER, { listing: id, amount: 1500 })); assert.equal(o.status, 'accepted');
+  await ok(call('pay', BUYER, { offer: o.id, back: BACK }));
+  assert.equal((await hook('checkout.session.completed', finish(st.sessions[0], 1))).status, 200);
+  assert.equal(row('marketOffers/' + o.id).status, 'paid');
+});
 
 test('a deal that was called off and agreed again never reuses the old payment page', async () => {
   const { id, offer } = await deal();

@@ -24,6 +24,9 @@ body or its head, then bump `VERSION` in `../../js/people.js`. The working files
 `/tmp/longspur-people`), one folder a kind; `zones.jpg` there shows what each dye will colour (red the first, blue the
 second), which is the thing to look at after changing a rule.
 
+`../../../peoplekit/tools/` uses these scripts too, with its own cast (`CAST_DIR`), for the people in other games. Two rules
+in a cast are only for it: `bw` (how strongly the second dye takes, point by point) and `zone` (which garment a point is on).
+
 ## Files
 
 - `cast.py`: who is in the cast. Per kind: the avatar (`src`), which half to make (`only`), the two dye rules (`a`, `b`:
@@ -35,7 +38,14 @@ second), which is the thing to look at after changing a rule.
   bandanas are fitted to (`eyes`, `skull`) and the skin colours the game matches hands and collars to (`tone`, `throat`).
 - `pack.mjs`: writes the `.glb` files: the main mesh, two lower-detail copies that share its vertices (`LOD1`, `LOD2`:
   42% and 15% of the triangles), the `Collar` or the `Hair`, in small vertex formats with meshopt compression.
-- `fbx.py`: reads the avatars' binary FBX files (unchanged from Agent 00X's).
+- `fbx.py`: reads the avatars' binary FBX files (Agent 00X's, and `shapes()`, which reads the face shapes in `<name>_facial.fbx`).
+
+A head built since 26 December 2026 also has a face that moves: `people.py` (`SHAPES`, `moves()`) adds up some of the avatar's
+face shapes into a blink, an open jaw, a smile, a raised brow and effort, and `pack.mjs` writes them as `_MOVE0` to `_MOVE3`.
+The manifest gains `moves` (metres for a full one of each), `ball` (the middle of each eye) and `iris` (its colour). The
+head's picture is 1024 across (512 in `_s`), some of the light baked into the photograph is evened out, and the inside of the
+mouth is kept (`'shut': 1` in a cast leaves it out). Longspur's own heads in `../../assets/people/` were built before that and
+have none of it (nor of `../../../peoplekit/tools/sculpt.py`, which a cast entry's `sculpt` turns on: features with real height, the light taken out of the skin): its game would need `../../../peoplekit/people.js`'s `RP.face` first, so don't rebuild them on their own.
 
 ## Adding a person
 

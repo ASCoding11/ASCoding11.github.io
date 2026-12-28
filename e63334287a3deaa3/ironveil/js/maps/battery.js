@@ -96,12 +96,13 @@
   }
   /* an unseen wall along a line: it stops walking, not bullets or eyes, and the map leaves it out */
   function edge(b, x1, z1, x2, z2, h) { const k = b.colliders.length; b.colSeg(x1, z1, x2, z2, 0.5, 0, h || 3.4, 'dirt'); for (let i = k; i < b.colliders.length; i++) { b.colliders[i].thin = true; b.colliders[i].hide = true; } }
-  /* a caged lamp on a ceiling at height y; adds it to the lamps the light pool follows */
+  /* a caged lamp on a ceiling at height y; adds it to the lamps the light pool follows. The light hangs over half a metre under
+     the bulb: level with the lintels and the duct, it left their undersides to the blue of the night */
   function lamp(b, x, y, z, warm) {
     b.cyl('steel_dark', 0.012, 0.012, 0.25, x, y - 0.12, z, { seg: 4 }); b.sph('glow_warm', 0.07, x, y - 0.34, z, { seg: 8, seg2: 6, col: warm || 1 });
     for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4; b.box('steel_dark', 0.012, 0.2, 0.012, x + Math.cos(a) * 0.09, y - 0.34, z + Math.sin(a) * 0.09, { ch: 0 }); }
     b.cyl('steel_dark', 0.1, 0.1, 0.012, x, y - 0.44, z, { seg: 8 });
-    PR.lights.push({ x: x, y: y - 0.5, z: z, c: [1, 0.72, 0.42], i: 2.2, d: 11, gal: 1 });      // (gal: a gun firing makes it jump)
+    PR.lights.push({ x: x, y: y - 1, z: z, c: [1, 0.72, 0.42], i: 2.2, d: 11, gal: 1 });      // (gal: a gun firing makes it jump)
   }
   /* a shaded lantern hung on a trench wall's face; nz: the side the trench is on (+1 south, -1 north) */
   function lantern(b, x, z, nz) {
@@ -144,9 +145,9 @@
     for (let x = GX0 + 4; x < GX1; x += 8) lamp(b, x, GH, 18.5);
     PR.sandbags(b, MGP.x - 0.9, G0 + 0.9, MGP.x - 0.9, G1 - 0.7, 4); b.box('paint_olive', 0.5, 0.3, 0.3, MGP.x + 0.2, 0.15, G1 - 0.35, { ch: 0.02 });      // the gun's sandbag rest across most of the gallery, its ammunition box
     // pipes and a cable run along the north wall, a duct along the ceiling, numbers stencilled by the branches
-    for (const [y, r, m] of [[2.35, 0.07, 'steel_dark'], [2.55, 0.045, 'paint_grey'], [2.18, 0.03, 'rubber']]) b.cyl(m, r, r, GX1 - GX0, (GX0 + GX1) / 2, y, G0 + 0.16, { rz: PI / 2, seg: 8 });
+    for (const [y, r, m] of [[2.35, 0.07, 'steel_dark'], [2.55, 0.045, 'paint_tan'], [2.18, 0.03, 'rubber']]) b.cyl(m, r, r, GX1 - GX0, (GX0 + GX1) / 2, y, G0 + 0.16, { rz: PI / 2, seg: 8 });
     for (let x = GX0 + 2; x < GX1; x += 4) b.box('steel_dark', 0.05, 0.5, 0.12, x, 2.4, G0 + 0.06, { ch: 0 });
-    b.box('paint_grey', GX1 - GX0, 0.32, 0.42, (GX0 + GX1) / 2, GH - 0.18, G1 - 0.4, { ch: 0.02, col: 0.7 });
+    b.box('paint_tan', GX1 - GX0, 0.32, 0.42, (GX0 + GX1) / 2, GH - 0.18, G1 - 0.4, { ch: 0.02 });
     CX.forEach((c, i) => { b.box('paint_dark', 0.7, 0.5, 0.04, c - 2.6, 1.9, G1 - 0.02, { ch: 0, col: 0.6 }); for (let k = 0; k <= i; k++) b.box('paint_tan', 0.06, 0.34, 0.03, c - 2.78 + k * 0.12, 1.9, G1 - 0.05, { ch: 0, col: 1.6 }); });      // the gun's number in bars by its branch
     // shell trolleys and stacked crates along the walls: something to get behind in a corridor 120 m long
     for (const [x, side] of [[-40, -1], [-24, 1], [-8, -1], [8, 1], [24, 1], [40, -1]]) {
@@ -310,7 +311,7 @@
     const i = L.posts.findIndex((p) => p.k === s.kind && Math.abs(p.x - s.post.x) < 0.01 && Math.abs(p.z - s.post.z) < 0.01); if (i >= 0 && !isDead(st, i)) st.dead = (st.dead ? st.dead + ',' : '') + i; });
 
   /* ---- the script ---- */
-  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false;      // not part of the saved state
+  let shells = [], fireT = 0, gunI = 0, dipT = 0, dustT = 0, salvoT = 0, flare = null, hemi = null, hemiC = null, hemiG = null, RED = null, godByMe = false, burn = 0;      // not part of the saved state
   /* the flare's red light over everything: the sky's fill light is tinted towards red (k from 0 to 1) */
   function tint(k) { const H = MO.sky.hemi; if (!H) return; if (!RED) RED = [new THREE.Color(0.85, 0.22, 0.17), new THREE.Color(0.45, 0.1, 0.08)];
     if (H !== hemi) { hemi = H; hemiC = H.color.clone(); hemiG = H.groundColor.clone(); } H.color.copy(hemiC).lerp(RED[0], k); H.groundColor.copy(hemiG).lerp(RED[1], k); }
@@ -359,6 +360,7 @@
     if (!q) return; const way = MO.phys.path(q.x, q.z, STAIR[0][0], STAIR[0][1]); if (!way) { st.upT = 1; return; }
     q.climb = true; q.perch = OP.top; q.nade = 0; q.cover = null; q.path = way.concat(STAIR.map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0; }
   /* the flare is up: hold the roof while the ships find the range */
+  const next = (n) => MO.enemies.wave(n + 1, n > 1 ? 2 : 1, [G_GW, G_GE]);      // the men who come down the gallery for the nth gun
   function hold(M, st) {
     st.phase = 'hold'; st.holdT = 0; st.ca = 0; salvoT = 8;
     M.say(WHO, 'Flare is up! Now hold that roof. The ships need a minute to find the range.', 4.5);
@@ -451,7 +453,7 @@
       for (const s of SUP) for (let k = 0; k < 2; k++) b.box('paint_olive', 0.5, 0.26, 0.3, s.x + k * 0.06, s.y + 0.13 + k * 0.26, s.z, { ch: 0.02, ry: k * 0.2 });
       L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', later: (M) => phase(M.state_()) < 2, x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
       // the flare pistol on the post's roof: there to be fired once the four guns are done (counted with them, see objective)
-      L.targets.push({ id: 'F', label: 'Flare', kind: 'flareBox', x: 71.2, z: 23.0, y0: OP.top, my: OP.top + 1.3, ry: PI, instant: true, reach: 2.2, verb: 'Hold to fire the flare', foot: { x: 75.5, z: 21.5 },      // (foot: where its stair starts)
+      L.targets.push({ id: 'F', label: 'Flare', kind: 'flareBox', x: 71.2, z: 23.0, y0: OP.top, my: OP.top + 1.3, ry: PI, instant: true, reach: 2.2, verb: 'Hold to fire the flare', work: 'flare', foot: { x: 75.5, z: 21.5 },      // (foot: where its stair starts)
        
         cp: { x: 69.4, y: OP.top, z: 25.4, yaw: 0 }, locked: (M) => M.done < 4, hidden: (M) => M.done < 4 });
       // --- the soldiers, by part of the battery (see PART)
@@ -522,7 +524,7 @@
       for (const q of MO.props.lights) if (q.i0) q.i = q.i0;
       for (const t of L.targets) if (t.kick) { t.kick = 0; if (!t.destroyed) t.k.barrel.position.z = PIV; }
       if (godByMe) { P.god = false; godByMe = false; }
-      st.phase = PH[i]; st.go = 0; st.guard = 0;
+      st.phase = PH[i]; st.go = 0; st.guard = 0; st.sent = 0; burn = 0;
       for (const n of L.mg) n.s = null; gunners();
       // Hale and Marsh are with you the whole way (on the post's roof, they wait at the foot of its stair)
       const spot = (k) => { if (P.pos.y > 2) return [72.4 - k * 1.4, 18.9];
@@ -537,7 +539,7 @@
       if (t.id === 'F') { flare = { x: t.x, y: OP.top + 1.2, z: t.z, vy: 34, t: 0, sm: 0 }; MO.audio.play('shot', { x: t.x, y: OP.top + 1.2, z: t.z, vol: 0.7, pitch: 0.55 }); hold(M, st); return; }
       EN.shout(t.x, t.z, 60, P.pos.x, P.pos.z);
       if (!st.alarm) { st.alarm = true; M.alarm(t); } else MO.audio.play('objective', { vol: 0.7, delay: 1.2 });
-      if (M.done < 4) { st.phase = 'guns'; EN.wave(M.done + 1, M.done > 1 ? 2 : 1, [G_GW, G_GE]);
+      if (M.done < 4) { st.phase = 'guns'; if (st.sent !== M.done) next(M.done);
         M.say(WHO, ['One. They will come down the gallery at us from both ends now.', 'Two. Keep going east.', 'Three down, one to go.'][M.done - 1], 3.5); }
       else { st.phase = 'point'; EN.queue.length = 0; standDown(['out', 'tw', 'cp', 'gal', 'cas'], 45, false); spawnPart(st, 'te'); spawnPart(st, 'pt'); EN.shout(t.x, t.z, 200, P.pos.x, P.pos.z); EN.wave(2, 1, [G_ROAD, G_ROAD2]); MO.hud.wave(MO.T('Reinforcements'));
         M.say(WHO, 'That is all four! Out of the east end, up onto the post on the point, and fire the flare from its roof.', 5.5); }
@@ -554,6 +556,12 @@
       //     nobody was left by then: 27 s from the last man of the wave before to the bang, on the way to the gun that matters most)
       if (ph === 3 && M.done === 3 && !st.guard && inside(p.x, p.z)) { const t = L.targets.find((q) => q.kind === 'coastGun' && !q.destroyed);
         if (t && !t.planted && Math.abs(p.x - t.x) < 24) { st.guard = 1; EN.wave(2, 1, [t.x < 0 ? G_GW : G_GE]); M.say(WHO, 'They have men on the last gun. Straight through them!', 3.5); } }
+      // --- once they are awake they do not wait for the bang: with nobody on you, the men a gun would bring set off while its charge burns, and two more come for
+      //     the last one. (Until 26 December 2026 every charge was fourteen seconds of nothing, and their way down the gallery came after it: 28 to 36 s a gun)
+      const lit = ph === 3 && M.done && st.sent !== M.done + 1 && L.targets.find((q) => q.kind === 'coastGun' && q.planted && !q.destroyed);
+      burn = !lit ? 0 : EN.onYou || EN.queue.length ? burn : burn + dt;
+      if (burn > 2) { burn = 0; st.sent = M.done + 1; if (M.done < 3) next(st.sent); else EN.wave(1, 1, [lit.x < 0 ? G_GW : G_GE]);
+        if (!st.eager) { st.eager = 1; M.say(WHO, 'They are not waiting for the bang this time. Here they come!', 3.5); } }
       // --- seen before the guns go: the alarm, and everyone near comes
       if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); EN.shout(p.x, p.z, 70, p.x, p.z);
         { const g = ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]; EN.fetch(g, () => EN.wave(2, 1, g)); } M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }

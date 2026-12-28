@@ -444,7 +444,7 @@ Thai coconut jelly
 Thai pandan cake
 Thai pandan waffles
 Thai banana fritters
-Thai banana pancake
+Thai banana pancake|banana pancake
 Thai doughnuts|patongko
 Thai milk toast
 Thai toast with condensed milk
@@ -622,3 +622,7 @@ Khao tom gui
 Khao tom gai
 Khao tom goong
 Khao chae phetchaburi
+Sweet chilli sauce|sweet chilli
+fried rice|egg fried rice
+larb|larp
+tom yum goong|tom yam goong

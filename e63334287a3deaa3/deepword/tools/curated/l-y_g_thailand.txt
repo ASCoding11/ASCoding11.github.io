@@ -33,3 +33,8 @@ Nakhon Si Thammarat
 Trang
 Nan
 Mukdahan
+
+[add]
+Ao Nang
+Karon
+Koh Samui|samui

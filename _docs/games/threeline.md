@@ -104,6 +104,16 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
   A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that. He looks about him
   only when nobody is near: in the guard his eyes stay on the enemy (within 15 degrees, measured there too).
+- **No hand or foot jumps in one frame** (December 2026; `js/chars.js`, `js/anim.js`, `tests/moves.js`): bones are blended the shortest way
+  round, and past half a turn the shortest way changes sides, so a spin or a roll cut into another move used to whip the body round in
+  one frame. A move that turns the hips (`turns`) is blended by its own turn (`A.turned`, `yawPel`), and any other full-body move starts
+  from the way the hips face when it begins (`holdPel`). The striking limb is pulled onto the victim by `m.reach`, which keeps the spot and
+  lets go of it over the end of the blow: `strikeAt` goes away on the frame somebody goes down. Landing, a foot far behind takes a quick step,
+  and `absorb` needs its .08 s fade in. `tests/moves.js` cuts moves into each other, takes the target away and drops each hero from five
+  heights, and measures how much further a hand or foot goes in one frame than in the frames either side (at most .3 m).
+  A man getting up out of a fall had the same fault: his limbs are blended from how he landed into the get-up move, both ends move, and
+  a leg could swap to the other way round halfway (up to 1.03 m in one frame). `A.toward` remembers which way round it started and keeps
+  to it (`_blendWas` in `_ragBlend`). The test throws 24 men every way round and lets each get up (at most .15 m).
 - **Enemies square up too** (December 2026; `WAY` in `js/foes.js`, `tests/foes.js`, strips `foeRound`, `foeRoundThrower`, `foeRoundHeavy`): once
   one has seen you he has a guard of his own kind, on the same `actor.stand` as the heroes: the cutter low behind his tool (`guardHand`), the
   thrower side-on with the next one ready (`guardThrower`), the big man with his hammer across him (`guardHeavy`). It stays up as he walks
@@ -120,8 +130,19 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   While he waits to throw he takes a few steps round you at walking pace and stops for a moment (`P.sidle`, December 2026): before, he stood
   dead still for up to three seconds between throws. He only goes where he can still see you, on the same floor and inside his area (`P.spot`),
   and he plants his feet to throw. `tests/moves.js` has him wait ten seconds at 6 and 11 m.
+  On those steps he keeps his guard whole: arms up (`walk` 0) and chest side-on (`blade`), because his head looks back over that shoulder. The
+  walk and the run stepped sideways hold the hips about 20 degrees apart, so his pace between them eases (`_gs` in `chars.js`); let it jump and
+  his whole body twitches as he stops. `tests/foes.js` holds both, and only that file: the short run doesn't.
 - **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
   only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
+- **One blow into the next** (December 2026; `tests/moves.js`, "blow after blow"): the old blow stays whole (`m.keep` in `AP.move`) until the new
+  one is all there, then goes. Fading both at once let the arms drop to the guard and shoot out again in one frame. Moves that spin (`turns`)
+  don't get this: held whole they throw the hips about. The jab, cross and kick come in over .09 s, not less, or the hand jumps on frame one.
+  The two kicks that spin (`whirl`, `hopKick`) bring their turn in on its own (`turnIn`, `spinOf` in `js/chars.js`), not with the pose: at an
+  even speed from the press until the blow lands. Their clips start facing up to half a turn away, and with the pose all of that went by in
+  five frames. Once round and facing the front they stop, or one of them goes round again on the way out ("a kick that spins" in the test).
+  Their clips also step a metre to one side. `onSpot` keeps the hips within about 0.2 m of the hero's own spot, or the foot lands beside the man
+  it was meant for and the body slides home along the floor afterwards.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
@@ -131,6 +152,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
   that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
   arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
+  Hit or tied inside that .22 s he throws nothing and his arm drops (December 2026; before, about one throw in fourteen came from a man who
+  was already reeling). `me.due = 0` there matters: it gives back the moment he had booked for his blow, or the others would wait for it.
 - **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
   a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
   leave chapters 4 and 5 without an end.
@@ -153,6 +176,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
   ground, and the three run into each other. One shape held all the way round looked like a statue being spun. The test does each turn
   off a running jump: no shape may be held for more than 0.2 s (it was up to 0.63 s), and no limb may jerk.
+- **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
+  between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
+  mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 45 cm to 4 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 53 cm.
 - **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
   line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
   the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.
@@ -179,6 +208,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
   short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
+- **Keeping the hero in the picture** (December 2026; `js/cam.js`): when a crate or a wall hides him (`hid`), the camera goes up over it
+  (`lift`), and if up does not help it goes round (`slip`, `quick`). `round` keeps it going the same way for a moment and holds the framing of a
+  fight off meanwhile: without it the framing turns back as fast as the camera goes round, and he stays hidden. The offset to the side and
+  up shrinks when there is no room behind him, and `keep` turns the view when he is about to leave it, as in the fight with the giant.
+  `tests/camera.js` plays by a fixed seed, so a fault comes back the same: `SEEDS=1-20 node tests/camera.js 4 bot` plays twenty, and
+  `MORE` holds the plays that once failed. A new failing seed goes in there; the limits stay as they are.
 - **Shots in scenes** (December 2026; `tests/camera.js 1,2,3,4,5 scenes` plays every scene to its end): no shot stands inside a wall, and
   whoever speaks is in their own shot, facing it. `K.lead` works in the middle of a scene, where `Team.swap` alone is refused: the
   last scenes of the story used to sit the wrong hero down with each family. `K.meet` finds level ground for the second person.

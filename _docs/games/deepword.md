@@ -360,9 +360,10 @@ switch), sold by `/api/checkout` and given by the webhook as an ordinary item
 (`entitlements/{uid}.items.deepword_unlimited`, a full refund or chargeback takes it back). The price goes to Stripe
 with each Checkout, so nothing is made in the Stripe dashboard.
 
-**To try it before it is on:** a captain opens `/e63334287a3deaa3/deepword/?unlimited=preview`, which shows the
-limit in that tab and can buy (with a Stripe test key in Cloudflare: a test card); `?unlimited=off` ends the
-preview. For anyone else the preview only locks their own tab and buying is refused.
+**To try it before it is on:** a captain, signed in on the site first, opens
+`/e63334287a3deaa3/deepword/?unlimited=preview`, which shows the limit in that tab and can buy (with a Stripe test
+key in Cloudflare: a test card); `?unlimited=off` ends the preview. For anyone else, signed out included, that
+address does nothing: no price, no screen, Practice stays open (`on()` in `pass.js`).
 
 **To turn it on,** after a real payment has worked with the live key: in one commit set `OPEN = true` in
 `deepword/pass.js` and `open: true` in `functions/_passes.js`, raise the `?v=` on pass.js's tag, add a What's new

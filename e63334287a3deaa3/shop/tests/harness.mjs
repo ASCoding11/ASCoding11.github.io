@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os'; import path from 'node:path';
-import { makeKeys, fakeFirestore, fakeStripe, fakeFetch, stripeSig } from './fakes.mjs';
+import { makeKeys, fakeFirestore, fakeStripe, fakeFetch, stripeSig, shopSwitch } from './fakes.mjs';
 import { CATALOG, encFields } from '../../../functions/_wallet.js';
 import { OWNERS } from '../../../functions/_captains.js';
 import * as checkout from '../../../functions/api/checkout.js';
@@ -65,11 +65,8 @@ async function open(viewport, o) {
   if (o.lang) await ctx.addInitScript(l => { try { localStorage.setItem('lang:v1', l); } catch (e) {} }, o.lang);
   await ctx.route('**/account/account.js', r => r.fulfill({ contentType: 'text/javascript', body: '/* the test stand-in for account.js is in the init script */' }));
   await ctx.route('https://checkout.stripe.com/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stripe Checkout (test stand-in)</title><h1>Stripe Checkout (test stand-in)</h1>' }));
-  // Payments on: the one switch (wallet.js) and its copy in gameshop.js, as server-data.js would write it.
-  if (o.paymentsOn) {
-    await ctx.route('**/e63334287a3deaa3/wallet.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('enabled: false,', 'enabled: true,') }); });
-    await ctx.route('**/e63334287a3deaa3/gameshop.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('var OPEN = false,', 'var OPEN = true,') }); });
-  }
+  // Payments on or off for this test, whichever way the repo's own switch is.
+  await shopSwitch(ctx, o.paymentsOn);
   // The API: the real Pages Functions over the fake Firestore and Stripe.
   await ctx.route('https://ascoding11.com/api/**', async r => {
     const req = r.request(), url = new URL(req.url()), p = url.pathname.replace(/^\/api\//, '');

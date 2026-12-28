@@ -45,3 +45,16 @@ penicillin
 nuclear power
 credit card
 Tupperware
+
+[add]
+QR code|qr codes
+VHS|video tape|vhs tape|video recorder
+Cling film|clingfilm
+Non-stick pan|non stick frying pan
+Atomic bomb|atom bomb|nuclear bomb
+Heart transplant
+Social media
+USB drive|usb|usb stick|memory stick
+video game console|console|games console
+ballpoint pen|biro
+jet|jet engine

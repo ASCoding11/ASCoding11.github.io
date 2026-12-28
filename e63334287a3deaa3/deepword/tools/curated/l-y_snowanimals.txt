@@ -366,7 +366,7 @@ Kurilian bobtail
 Japanese macaque
 Black snub nosed monkey
 Tibetan macaque
-Giant panda
+Giant panda|panda
 Abominable snowman
 Arctic wolf spider
 Arctic bumblebee
@@ -576,3 +576,4 @@ Puna rhea|Darwin's rhea
 Andean goose
 Snowy sheathbill
 Tibetan snowcock
+Saint Bernard|St Bernard

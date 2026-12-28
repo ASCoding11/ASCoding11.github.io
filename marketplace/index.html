@@ -161,7 +161,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   var CONDS = { 'new': 'New', likenew: 'Like new', good: 'Good', fair: 'Well used' };
   var cfg = { feePct: 0, cardPct: 2.9, cardFixed: 30, min: 100, max: 500000, maxPhotos: 3 };
   var view = document.getElementById('view'), toastEl = document.getElementById('toast');
-  var me = null, mineData = null, item = null, list = null, picked = null, filters = { q: '', cat: '', sort: 'new' }, toastTimer = 0, drawn = '';
+  var me = null, mineData = null, item = null, list = null, picked = null, shrinking = null, oldPics = '', filters = { q: '', cat: '', sort: 'new' }, toastTimer = 0, drawn = '';
 
   // ---------- helpers ----------
   // The observer in lang.js translates what lands on the page; only pop-ups and dates need asking.
@@ -311,7 +311,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function payoutBox(s) {
     if (!s || s.ready) return '';
-    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a bank account or debit card). It takes a few minutes, and this site never sees those details.</p>' +
+    return '<div class="box hi"><h3>' + (s.started ? 'Finish setting up payouts' : 'Set up payouts') + '</h3><p>Before you can agree a price, tell Stripe where to send your money (a US bank account or debit card, since sellers have to be in the United States). It takes a few minutes, and this site never sees those details.</p>' +
       '<div class="row"><button class="btn primary" type="button" data-act="payouts">' + (s.started ? 'Continue with Stripe' : 'Set up payouts') + '</button></div></div>';
   }
   function drawItem() {
@@ -402,7 +402,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   // ---------- sell / edit ----------
   function showSell(id) {
     if (!me) { view.innerHTML = signInBox('Sign in to sell something. Buyers won’t see your name until they’ve paid.'); return; }
-    picked = null;
+    picked = shrinking = null;
     if (!id) return drawSell(null);
     view.innerHTML = '<p class="note">Loading…</p>';
     call('listing?id=' + id).then(function (d) {
@@ -415,6 +415,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     var v = l || { title: '', desc: '', price: 0, cat: 'electronics', cond: 'good', area: '', contact: '' };
     var opts = function (map, cur) { return Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(map[k]) + '</option>'; }).join(''); };
     var old = ''; if (l) for (var i = 0; i < l.photos; i++) old += '<img src="' + pic(l.id, i, l.updated) + '" alt="">';
+    oldPics = old;
     view.innerHTML = '<a class="back" href="#' + (l ? 'item/' + l.id : '') + '">← ' + (l ? 'Back to the listing' : 'All listings') + '</a><h2>' + (l ? 'Edit your listing' : 'Sell something') + '</h2>' +
       '<form class="mk-form" data-form="sell" data-id="' + (l ? l.id : '') + '">' +
       '<label class="wide">What is it?<input class="mk-in" name="title" maxlength="80" required minlength="3" value="' + esc(v.title) + '" placeholder="e.g. TI-84 Plus graphing calculator"></label>' +
@@ -423,7 +424,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       '<label>Category<select class="mk-in" name="cat">' + opts(CATS, v.cat) + '</select></label>' +
       '<label>Condition<select class="mk-in" name="cond">' + opts(CONDS, v.cond) + '</select></label>' +
       '<label class="wide">Description<textarea class="mk-in" name="desc" maxlength="1500" placeholder="What’s included, any marks or faults, why you’re selling.">' + esc(v.desc) + '</textarea><small>Leave out phone numbers, emails, links and usernames. Nothing explicit.</small></label>' +
-      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (l && l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover. No explicit photos.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
+      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (!l ? 'Add at least one. The first one is the cover. No explicit photos.' : l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover. No explicit photos.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
       '<label class="wide">How the buyer reaches you<input class="mk-in" name="contact" maxlength="200" required minlength="3" value="' + esc(v.contact) + '" placeholder="e.g. Text 555-0100, or an email"><small>Private. Only shown to the buyer after they’ve paid, along with your name.</small></label>' +
       '<div class="wide row"><button class="btn primary" type="submit">' + (l ? 'Save changes' : 'Post it') + '</button><span class="meta">By posting you agree to the rules at the bottom of this page.</span></div></form>';
     netLine();
@@ -515,8 +516,11 @@ textarea.mk-in{min-height:120px;resize:vertical}
     sell: function (f, btn) {
       var c = toCents(f.price.value); if (!(c >= cfg.min && c <= cfg.max)) return toast('Prices go from ' + usd(cfg.min) + ' to ' + usd(cfg.max) + '.');
       var id = f.dataset.id, body = { title: f.title.value, desc: f.desc.value, price: c, cat: f.cat.value, cond: f.cond.value, area: f.area.value, contact: f.contact.value };
+      // The photos may still be shrinking: wait for them, then post.
+      if (shrinking) { busy(btn, true); shrinking.then(function (ok) { busy(btn, false); if (ok && document.contains(f)) forms.sell(f, btn); }); return; }
+      if (!id && !picked) return toast('Add at least one photo.');
       if (id) body.id = id;
-      if (picked || !id) body.photos = picked || [];
+      if (picked) body.photos = picked;
       busy(btn, true);
       call(id ? 'edit' : 'create', body).then(function (d) { list = null; picked = null; toast(id ? 'Saved.' : 'It’s up for sale.'); location.hash = '#item/' + d.id; loadMine().catch(function () {}); },
         function (e) { busy(btn, false); toast(e.message); });
@@ -544,10 +548,17 @@ textarea.mk-in{min-height:120px;resize:vertical}
     else if (t.name === 'photos' && t.type === 'file') {
       var files = [].slice.call(t.files, 0, cfg.maxPhotos), box = document.getElementById('picks');
       if (t.files.length > cfg.maxPhotos) toast('Only the first ' + cfg.maxPhotos + ' photos are used.');
-      Promise.all(files.map(shrink)).then(function (out) {
-        picked = out;
+      picked = shrinking = null;
+      if (!files.length) { box.innerHTML = oldPics; return; }   // the file window was cancelled: the listing keeps what it has
+      var run = shrinking = Promise.all(files.map(shrink)).then(function (out) {
+        if (shrinking !== run) return false;
+        picked = out; shrinking = null;
         box.innerHTML = out.map(function (b) { return '<img src="data:image/jpeg;base64,' + b + '" alt="">'; }).join('');
-      }, function (err) { picked = null; t.value = ''; toast(err.message); });
+        return true;
+      }, function (err) {
+        if (shrinking === run) { shrinking = null; t.value = ''; box.innerHTML = oldPics; toast(err.message); }
+        return false;
+      });
     }
   });
 

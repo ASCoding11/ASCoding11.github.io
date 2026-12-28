@@ -48,10 +48,12 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Tumble Trials](_docs/games/tumble-trials.md) `e63334287a3deaa3/tumble-trials/`: a knockout party show for up to 16 players
 - [Deepword](_docs/games/deepword.md) `e63334287a3deaa3/deepword/`: a daily "rarest answer" word game with a multiplayer mode, Blowfish Brawl *(long: search it)*
 - [Puffer Party](_docs/games/puffer-party.md) `e63334287a3deaa3/puffer-party/`: a hot-potato category word game for 2 to 12
+- [Keyed Up](_docs/games/keyed-up.md) `e63334287a3deaa3/keyed-up/`: a typing race for 2 to 8, with a typing test that gives a handicap
 - [Putt Putt](_docs/games/putterby.md) `e63334287a3deaa3/putterby/`: online mini golf for 1 to 8 players in a toy-town garden
 - [Mainstream](_docs/games/mainstream.md) `e63334287a3deaa3/mainstream/`: a daily puzzle: Deepword turned upside down, the most common answer wins
 - [Lokop](_docs/games/lunge-line.md) `e63334287a3deaa3/lunge-line/`: an 8-bit side-on sword tug-of-war for two
 - [Slipstream](_docs/games/slipstream.md) `e63334287a3deaa3/slipstream/`: a 3D open-wheel racer with a 22-car grid
+- [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drift racing game: five rivals on six circuits, plus score runs and online battles
 - [Updraft](_docs/games/updraft.md) `e63334287a3deaa3/updraft/`: a third-person climbing game
 - [Asteroid Run](_docs/games/asteroid-run.md) `e63334287a3deaa3/asteroid-run/`: a fast single-player runner through tunnels of tiles floating in space
 - [Sloped](_docs/games/rollaway.md) `e63334287a3deaa3/rollaway/`: an endless single-player downhill runner
@@ -112,7 +114,6 @@ Open only from the admin page.
 - [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
-- [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drift racing game: five rivals on six circuits, plus score runs and online battles
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
 - [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game
 - [Idle Mine Tycoon](_docs/games/motherlode.md) `e63334287a3deaa3/motherlode/`: a single-player idle mining tycoon drawn in 2D as a bright cartoon cross-section of a mine
@@ -201,6 +202,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/replay.js` [notes](_docs/site/replay.md): replay clips
 - `e63334287a3deaa3/flex.js` [notes](_docs/site/flex.md): the rank-up share card
 - `e63334287a3deaa3/netrelay.js` [notes](_docs/site/netrelay.md): the game relay for online games (with `colyseus.js` and `netrelay-config.js`)
+- `e63334287a3deaa3/ping.js` [notes](_docs/site/ping.md): Check your ping, and the ping label in online games
 - `e63334287a3deaa3/netsmooth.js` [notes](_docs/site/netsmooth.md): smooth movement for other players in the online games
 - `e63334287a3deaa3/soundback.js` [notes](_docs/site/soundback.md): game sound that comes back after a player leaves the app and returns
 - `e63334287a3deaa3/earlytap.js` [notes](_docs/site/earlytap.md): taps on a game's menu count while the game is still loading
@@ -211,6 +213,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/pagelooks.js` [notes](_docs/site/pagelooks.md): a Locker for the puzzle and word games, whose pages are ordinary HTML rather than a canvas
 - `e63334287a3deaa3/sportlooks.js` [notes](_docs/site/sportlooks.md): more parts for the looks of 3D sports games, on top of `lookfx.js`, used by Fastbreak, Blitzline and Pitchside
 - `e63334287a3deaa3/modelkit.js` [notes](_docs/site/modelkit.md): the shared 3D model maker (`window.MK`)
+- `e63334287a3deaa3/peoplekit/` [notes](_docs/site/peoplekit.md): the photo-real people for the realistic 3D games (`window.RealPeople`), used in place of `MK.human`
 - `e63334287a3deaa3/carkit.js` [notes](_docs/site/carkit.md): cars for the 3D games, loaded straight after `modelkit.js`
 - `e63334287a3deaa3/tycoon-gate.js` [notes](_docs/site/tycoon-gate.md): the preview gate for the tycoon games
 - `e63334287a3deaa3/tycoon.js` [notes](_docs/site/tycoon.md): the shared numbers for the tycoon games, as `window.Tycoon`

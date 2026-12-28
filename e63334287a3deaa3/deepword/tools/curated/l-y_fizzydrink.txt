@@ -35,6 +35,8 @@ a&w
 crush
 olipop
 --- 30
+lemonade
+Tango
 
 [gem]
 moxie
@@ -536,3 +538,7 @@ Bubble Gum soda
 Pickle soda
 Ranch soda
 Buffalo wing soda
+Rio
+Cherryade
+Limeade
+Quatro

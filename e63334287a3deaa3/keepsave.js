@@ -20,7 +20,7 @@
     "Your progress isn't being saved: this browser is blocking storage.": 'Tu progreso no se está guardando: este navegador bloquea el almacenamiento.'
   }, SAYS = Object.keys(T), EXTRA = /ghost|cache|replay|preview|:(bak|old|unread|seen|tab)(:|$)/i;   // EXTRA: no progress in it, and a game does without when there's no room
   // SITE: what the site's own scripts keep (names, pictures, chat, lists they looked up), which a game's page writes too. Only a game's own save counts.
-  var SITE = /^(ais|aisle|ascoding11-\w+|autores|avatar|backroom|badges|br|bra|br-perks|brtabs|cosmetics|crown|elo|event|fbk|firebase|flex|gameshop|keybinds|lang|layout|lb|lbs|look|m|nametile|ol|party|ranked|replay|sb|school|season|sv|theme|tycoon|tycoonads|tycoonlooks|tycoons|tycoonshop|wallet)(:|$)/;
+  var SITE = /^(ais|aisle|ascoding11-\w+|autores|avatar|backroom|badges|br|bra|br-perks|brtabs|cosmetics|crown|elo|event|fbk|firebase|flex|gameshop|keybinds|lang|layout|lb|lbs|look|m|nametile|ol|party|ping|ranked|replay|sb|school|season|sv|theme|tycoon|tycoonads|tycoonlooks|tycoons|tycoonshop|wallet)(:|$)/;
   var me = window.BackRoomSaveNote = { said: '' }, L = null, P, get, set, lost = {};              // lost: what didn't go in, by key, until something does
   function say(s) {                                           // once for each page, over the game, and it never takes a tap
     if (me.said) return; me.said = s;
@@ -49,7 +49,7 @@
   var OWN = {
     '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', drift: 'drift:', ebbwork: 'ebbwork:',
     escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', halfsky: 'halfsky:',
-    'hush-pools': 'hushpools:', ironveil: 'ironveil:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
+    'hush-pools': 'hushpools:', ironveil: 'ironveil:', 'keyed-up': 'keyedup:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
     rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:',
     spire: 'spire:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', windrow: 'windrow:',
     ninefold: ['ninefold:', 'daily:ninefold']

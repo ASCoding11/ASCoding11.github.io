@@ -35,3 +35,18 @@ Konigssee
 Lake Annecy
 Lake Skadar
 Loch Awe
+
+[add]
+Plitvice Lakes|plitvice
+Lac du Bourget|bourget
+Buttermere
+Rutland Water|rutland
+Lakes of Killarney|killarney
+IJsselmeer
+Lake Geneva|geneva
+Coniston Water|coniston
+Llyn Tegid|bala
+Lake Constance|constance
+Lake Annecy|annecy
+Hallstätter See|hallstatt
+Mjøsa|mjosa

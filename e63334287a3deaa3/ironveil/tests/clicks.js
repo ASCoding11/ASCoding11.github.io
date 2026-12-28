@@ -29,6 +29,11 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     out.oneframe = run(1, 1, [[0, () => { down(); up(); }]], 15); out.enter = run(1, 1, [[0, () => { key('Enter', true); }], [0.05, () => { key('Enter', false); }], [0.13, () => { key('Enter', true); }], [0.18, () => { key('Enter', false); }]]);
     const free = run(2, 4, click(0).concat(...Array.from({ length: 30 }, (_, i) => click(0.5 + i * 0.1)))); out.bolt = +(free[1] - free[0]).toFixed(2);
     out.late = run(2, 2.5, click(0).concat(click(out.bolt - 0.2))); out.early = run(2, 2.5, click(0).concat(click(out.bolt - 0.6))); out.tap = run(0, 1, click(0)); out.auto = run(0, 1.5, click(0, 1)).length;
+    /* a button still down when no round can come: the Thompson runs dry and is reloaded, the M1 has fired its one round. You run on.
+       A click on an empty gun (reloading left to you) does stop the run, and reloads */
+    const at2 = (g, t) => { let k = 0, b = ''; run(g, t + 0.1, sprint.concat(click(0, t + 0.05), [[0, () => { MO.settings.autoReload = true; }], [t, () => { k = P.sprintK; b = W.reloading ? 'reloading' : ''; }]])); return [+k.toFixed(2), b]; };
+    out.dry = at2(0, 3.4); out.heldM1 = at2(1, 1.4);
+    out.empty = (() => { let b = 0, r = 0; run(0, 0.7, sprint.concat(click(0), [[-0.95, () => { MO.settings.autoReload = false; W.ammo = 0; }], [-0.03, () => { b = P.sprintK > 0.9 && !W.reloading; }], [0.6, () => { r = W.reloading; }]])); MO.settings.autoReload = true; return [b, r]; })();
     // the mission is over: a click then is not a shot; nor is one on the way out of the pause
     run(1, 0.5, []); s0 = P.shots; MO.mission.state = 'done'; I.locked = true; down(); up(); __mo.step(1); out.done = P.shots - s0; MO.mission.state = 'play';
     return out; });
@@ -37,6 +42,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   check(o.two.length === 2, 'M1: two clicks 0.13 s apart, two rounds', o.two); check(o.fast.length >= 7, 'M1: eight clicks, six a second: as fast as it fires, not half as fast', o.fast); check(o.slow.length === 6, 'M1: six slower clicks, six rounds', o.slow);
   check(Math.min(...gaps(o.fast), ...gaps(o.two), ...gaps(o.slow)) > 0.18, 'never faster than its five rounds a second'); check(o.held.length === 1, 'M1: held, one round', o.held);
   check(o.runs > 0.9 && o.run.length === 1 && o.run[0] < 0.2, 'a click while you run stops the run and fires', o.run); check(o.again > 0.9, 'and you run on by yourself', o.again); check(o.runT.length >= 4 && o.runT[0] < 0.2, 'the Thompson too', o.runT);
+  check(o.dry[0] > 0.9 && o.dry[1] === 'reloading', 'the button still down in a reload: you run', o.dry); check(o.heldM1[0] > 0.9, 'and with the M1, its one round gone', o.heldM1); check(o.empty[0] && o.empty[1], 'a click on an empty gun while you run reloads it', o.empty);
   check(o.scoot > 0.5, 'Shift after a shot: you run within half a second', o.scoot);
   check(o.oneframe.length === 1, 'down and up within one slow frame, a round', o.oneframe); check(o.enter.length === 2, 'Enter is the same', o.enter);
   check(o.late.length === 2 && o.early.length === 1, 'bolt rifle: a click 0.2 s before it is ready is kept, one 0.6 s before is not', [o.bolt, o.late, o.early]);

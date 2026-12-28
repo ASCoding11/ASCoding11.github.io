@@ -188,6 +188,9 @@
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
     MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.trunk = A.mask(function (n) { return MASK.upper[A.idx[n]] && !ARMRE.test(n) ? 1 : 0; });
+    MASK.armL = A.mask(function (n) { return ARMRE.test(n) && /_l$/.test(n) ? 1 : 0; });
+    MASK.armR = A.mask(function (n) { return ARMRE.test(n) && /_r$/.test(n) ? 1 : 0; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
@@ -241,14 +244,23 @@
   // The clips (and weights) that make a speed in one direction. A person walks faster and faster and then breaks into a
   // run; nobody moves half a walk and half a run. So a gait is kept to 1.3 times its own speed, the next one takes over
   // by 0.8 of its own, and the two are mixed only in between.
-  function speedBlend(names, s, out) {
+  // how far up its list of clips (0 the slowest, 1 the next) a gait stands at this speed
+  function gaitAt(names, s) {
     for (var i = names.length - 1; i > 0; i--) {
       var a = A.clips[names[i - 1]], b = A.clips[names[i]], lo = a.speed * 1.3, hi = b.speed * 0.8;
       if (hi < lo + 0.25) { var mid = (lo + hi) / 2; lo = mid - 0.12; hi = mid + 0.12; }
-      if (s >= hi) { out.push(b, 1); return; }
-      if (s > lo) { var u = M.smooth((s - lo) / (hi - lo)); out.push(a, 1 - u, b, u); return; }
+      if (s >= hi) return i;
+      if (s > lo) return i - 1 + M.smooth((s - lo) / (hi - lo));
     }
-    out.push(A.clips[names[0]], 1);
+    return 0;
+  }
+  // the two clips there. The band of speed between a walk and a run is narrow, and anyone braking crosses it in one
+  // frame: so the change takes a little time as well (at most MIX of a change a second), or the arms jump from one to the other
+  var MIX = 7;
+  function speedBlend(names, s, out, was, k, dt) {
+    var at = gaitAt(names, s); if (dt && was[k] >= 0) at = M.approach(was[k], at, MIX, dt); was[k] = at;
+    var i = Math.min(names.length - 1, Math.floor(at)), u = at - i;
+    out.push(A.clips[names[i]], 1 - u); if (u > 0) out.push(A.clips[names[i + 1]], u);
   }
   // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
@@ -307,7 +319,7 @@
     right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
     left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
     haymaker: { dur: 0.86, hit: [0.17, 0.26], go: 0.115, step: true, clip: 'haymaker', c0: 0.08, c1: 1.1, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.12, out: 0.3, soft: 0.34 },
-    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.03, out: 0.34, soft: 0.36, thru: 'hay' },
+    lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.001, out: 0.34, soft: 0.36, thru: 'hay' },
     hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
@@ -417,6 +429,11 @@
     var l = this.layers[name]; if (!l) { l = this.layers[name] = { name: name, pose: null, w: 0, to: 0, rate: 6, mask: null, space: null, t: 0 }; this._ll.push(l); }
     if (o) for (var k in o) l[k] = o[k]; return l;
   };
+  // What a layer is showing is about to change (a new blow, a new state): ease there from the pose it last showed, over
+  // `secs`, instead of being in the new one a frame later. A layer that isn't showing has nothing to ease from.
+  AP.cut = function (l, secs) { if (!l || !l.last || l.w < .01) return; var A = GB.Anim; A.copy(l.from || (l.from = A.pose()), l.last); l.ct = 0; l.cd = secs; };
+  // A wound-up blow let go: from the pose he is in, wound up as far as he had got, straight to the blow landing, leaving out the clip's own wind-up.
+  AP.loose = function (m, l) { if (!m || !l || !l.last || l.w < .01) return; var A = GB.Anim; A.copy(m.from = this._loose || (this._loose = A.pose()), this.P); A.mix(m.from, l.last, l.w); };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
   // How this person stands while nothing else moves them: a clip by name ('hide' behind low cover, 'cower', or 'chat'
   // for something to say, hear or read), or null for their own idle. Walking off simply walks.
@@ -454,21 +471,28 @@
     over: { back: -.80, head: -.70, turn: 0, look: 0, tip: 0, give: .22, hips: .04 }, burst: { back: .45, head: .75, turn: 0, look: 0, tip: 0, give: .05, hips: .22 }
   };
   C.HITS = HITS;
-  var HW = [12, 12, 13, 15, 15, 16, 10, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees and hips)
+  var HW = [12, 12, 13, 15, 15, 16, 10, 11, 11], HARM = 15, HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees, and the hips to the side and forward)
   AP.flinch = function (fx, fz, k, how) {
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(8), v: new Float64Array(8), d: [0, 0] }), r = .88 + Math.random() * .24, f = lz / l, i, to;
-    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, h.hips]; b.d = [-lx, -lz];
-    for (i = 0; i < 8; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(9), v: new Float64Array(9), a: new Float64Array(3), av: new Float64Array(3) }), r = .88 + Math.random() * .24, f = lz / l, i, to;
+    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, -lx * h.hips, -lz * h.hips];   // (the hips' way is in the springs: a second blow from the other side turns it, never flips it)
+    for (i = 0; i < 9; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
   };
   AP._takeBlow = function (dt) {
-    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 8; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
+    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 9; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; }
+    for (i = 0; i < 3; i++) { for (j = 0; j < n; j++) { h.av[i] += ((h.x[i] - h.a[i]) * HARM * HARM - 1.3 * HARM * h.av[i]) * d; h.a[i] += h.av[i] * d; } e += Math.abs(h.a[i]) + Math.abs(h.av[i]) * .05; } if (e < .01) { this._hb = null; return; }
     var x = h.x, sp = [['spine_01', .40], ['spine_02', .32], ['spine_03', .28]], hd = [['neck_01', .42], ['Head', .58]];
     for (i = 0; i < 3; i++) { j = b[sp[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[0] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[1] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[2] * sp[i][1])); }
     for (i = 0; i < 2; i++) { j = b[hd[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[3] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[4] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[5] * hd[i][1])); }
-    // the arms are left behind by the chest
-    ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
+    // the arms are left behind by the chest: on the frame of the blow the hands stay where they were in the air and the shoulders go, then the arms
+    // swing after it (h.a is the chest's bend as the arms have felt it so far; h.a - x takes back what the chest has carried them)
+    var ar = h.a;
+    ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(UP, ar[2] - x[2])); rotWorld(u, _q.setFromAxisAngle(AXL, ar[0] - x[0] + M.clamp(-ar[0] * 1.5 - (q ? 1 : -1) * ar[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, ar[1] - x[1] + (q ? -1 : 1) * Math.min(.5, Math.abs(ar[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(ar[0]) * 1.1))); });
     // off the ground nothing holds the legs either: they swing on under him
-    if (this.loose || this.airborne) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(x[0] * (q ? 1.1 : .7), -.9, .9))); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(x[0]) * (q ? .7 : 1.2)))); });
+    // (a flier who is standing on the street has his feet on it: the swing goes as he comes down to it). They hear of the blow when the arms do, and
+    // one who is knocked off the street gets the swing over a tenth of a second, not all of it on the frame his feet leave it
+    var R = this.root.position, lg = this.airborne ? 1 : this.loose ? (GB.W ? M.sat((R.y - GB.W.ground(R.x, R.z, R.y + .55, .05, _fg).y - .1) / .5) : 1) : 0;
+    h.lg = h.lg === undefined ? lg : h.lg + (lg - h.lg) * Math.min(1, dt * 14); lg = h.lg;
+    if (lg > .001) ['l', 'r'].forEach(function (s, q) { var t = b['thigh_' + s], c = b['calf_' + s]; if (t) rotWorld(t, _q.setFromAxisAngle(AXL, M.clamp(ar[0] * (q ? 1.1 : .7), -.9, .9) * lg)); if (c) rotWorld(c, _q.setFromAxisAngle(AXL, Math.min(.8, Math.abs(ar[0]) * (q ? .7 : 1.2)) * lg)); });
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -695,7 +719,7 @@
     var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
-      m.t += dt * m.speed;
+      if (m.quick) { m.t = Math.min(m.to, m.t + dt * m.speed * m.quick); if (m.t >= m.to) m.quick = 0; } else m.t += dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
@@ -716,7 +740,7 @@
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
     this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
-    for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
+    for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; if (ly.cd && (ly.ct += dt) >= ly.cd) ly.cd = 0; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
     this._pistol = pistol;
@@ -767,12 +791,13 @@
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
+    var at = this._mix || (this._mix = []), still = snap || this._mW < 0.02;   // standing: nothing to change from
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2, at, g * 4 + i, still ? 0 : dt);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
@@ -806,7 +831,7 @@
   AP._idles = function (dt, s, snap) {
     var L = this._ovs, i, o, n = 0;
     for (i = 0; i < L.length; i++) {
-      o = L[i]; o.t += dt; if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
+      o = L[i]; o.t += dt * (o.speed || 1); if (o.once && o.t > o.c.dur - 0.3) o.to = 0;
       o.w = snap ? o.to : M.approach(o.w, o.to, o.to ? o.rate : 3.5, dt); if (o.w > 0 || o.to > 0) L[n++] = o;
     }
     L.length = n;
@@ -822,7 +847,8 @@
     var W = this.stand && !this.held && this.stand.way.wait;
     this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W ? W[0] * (1 + Math.random()) : 8 + Math.random() * 8)) || n) return;
     this._still = 0; this._habitAt = W ? W[1] * (1 + Math.random() * 1.5) : 9 + Math.random() * 14;
-    o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
+    var ask = this.next; this.next = null;   // (the hero can ask for one by name: { clip, t, speed })
+    o = A.clips[ask ? ask.clip : list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: ask ? ask.t : 0, speed: ask ? ask.speed : 1, w: 0, to: 1, rate: 4, once: true });
   };
 
   // ---- 2: the pose, in the library's arrays
@@ -848,7 +874,7 @@
     // the poses of the air and the suits
     for (i = 0; i < this._ll.length; i++) {
       var ly = this._ll[i]; if (ly.w < 0.001 || !ly.pose) continue;
-      var src = ly.pose; if (typeof src === 'function') { src(T1, ly, this); src = T1; } else if (src.n) src = A.sample(src, ly.t, T1);
+      var src = ly.pose; if (typeof src === 'function') { src(T1, ly, this); src = T1; if (ly.cd) A.mix(T1, ly.from, 1 - M.smooth(ly.ct / ly.cd)); A.copy(ly.last || (ly.last = A.pose()), T1); } else if (src.n) src = A.sample(src, ly.t, T1);
       var lw2 = ly.smooth === false ? ly.w : M.smooth(ly.w);
       if (ly.space === 'chest') mixUpper(P, src, lw2, T2); else A.mix(P, src, lw2, ly.mask);
     }
@@ -864,7 +890,7 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m); A.sample(m.c, ct, T1); if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
+        var ct = clipTime(m), cT = m.from ? contactT(d) : 0; A.sample(m.c, ct, T1); if (m.t < cT) { A.copy(T1, m.from); A.sample(m.c, m.c.hit, T2); A.mix(T1, T2, m.t / cT); } if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
         if (d.mask === 'full') A.mix(P, T1, w);
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
@@ -1031,7 +1057,9 @@
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
-    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
+    // (nor has anyone who is thrown on his back or lying there: his feet go where his body goes. Held to the street they were dragged behind it, then let go in one frame)
+    var lie = 0; for (i = 0; i < this._ll.length; i++) if (this._ll[i].down) lie = Math.max(lie, this._ll[i].w);
+    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW) * (1 - lie);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
@@ -1076,7 +1104,7 @@
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     drop *= free;
     // a blow: the hips go with it and the knees give, over feet that stay
-    if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
+    if (this._hb) { var hb = this._hb; drop -= Math.max(-.06, hb.x[6]); hx += AXL.x * hb.x[7] + AXF.x * hb.x[8]; hz += AXL.z * hb.x[7] + AXF.z * hb.x[8]; }
     var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
     if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (sd && sd.w > .002) sd.hips(this._turn);
