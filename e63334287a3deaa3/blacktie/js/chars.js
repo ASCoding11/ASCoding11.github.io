@@ -1089,10 +1089,14 @@
     AXL.set(1, 0, 0).applyQuaternion(rq); AXF.set(0, 0, 1).applyQuaternion(rq);
     var free = (1 - Fb) * (1 - MF), aimNow = Math.min(1, we.shoulder + we.pAim), gd = this._guardW * (1 - this._stand);
     // in the water the head stays just clear of the surface while the body lies down into a stroke (the legs trailing lower
-    // than the shoulders) or hangs upright under it
+    // than the shoulders) or hangs upright under it. As in a real breaststroke it comes up, chin clear, while the arms sweep
+    // in under the chest, and sinks to about the eyes as they reach forward. (It was held 19 cm under: the top of his hair was
+    // level with the sea, and whoever swam forward could not be seen at all.)
     if (this._swimW > 0.01 && this.waterY != null && b.Head) {
       if (this._swimP > 0.01) rotWorld(b.pelvis, _q.setFromAxisAngle(AXL, -0.24 * this._swimP * this._swimW));
-      b.Head.getWorldPosition(_hv); var up = this.waterY + (0.05 - 0.24 * this._swimP) * this.hs - _hv.y;
+      var ahead = 0; b.Head.getWorldPosition(_hv);
+      if (this._swimP > 0.01) { b.hand_l.getWorldPosition(_wv); ahead = _wv.sub(_hv).dot(AXF); b.hand_r.getWorldPosition(_wv); ahead = M.smooth(M.clamp(((ahead + _wv.sub(_hv).dot(AXF)) / 2 / this.hs - 0.1) / 0.4, 0, 1)); }
+      var up = this.waterY + (0.05 + (0.02 - 0.11 * ahead) * this._swimP) * this.hs - _hv.y;
       this._swimUp = this._swimUp == null || this._snap ? up : M.damp(this._swimUp, up, 9, dt);
       b.pelvis.getWorldPosition(_hv); _hv.y += this._swimUp * this._swimW; b.pelvis.parent.worldToLocal(_hv); b.pelvis.position.copy(_hv); b.pelvis.updateMatrixWorld(true);
     } else this._swimUp = null;

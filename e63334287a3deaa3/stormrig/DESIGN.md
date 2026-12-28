@@ -248,6 +248,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
   (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+* **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
+  measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
+  ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
@@ -261,7 +264,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   alpha below 0 brightens what is there, which is how broken edges catch light; Low clamps it and shows the dark half.
 * **Smoke behind a rocket** (`F.trail`, `look: 2`) curls, frays, widens and thins out with age. One that comes at the hero has `near`, or it lies across them.
 * **Whoever stands on the ground has a shadow under them on every quality** (`F.blob`, one sheet for all): soft, on the side away from the light that is baked into that place.
-  `F.lying(bones, y)` for somebody on the floor.
+  `F.lie(bones, y)` and `F.lying(patches, k)` for somebody on the floor.
 * **The coast's stone takes its colour from the weather**: `rock` in `R.ATMOS` is how much of its own warm colour it keeps, and how light it stays.
 * **Faces that point inward** are not drawn, and a hull closed by a script can have some: `heal` (mat.js) turns them by their normals.
 * **Things carried in both arms** are given by `P.carry({ mesh, hold })`: `at` from the breastbone, how it is turned, and for each hand where it is, where its fingers point and where its palm
@@ -405,6 +408,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A mark behind something solid is faint** (`hid`, `veil` in hud.js): a place to go that is more than sixty metres off, with a rock well in front of it, drops to a good third. A tip over a
   foe turns to a thin veil until the foe is out from behind it.
 * **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
+
+**Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
+
+**Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
+a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
+drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
+real shadows it is drawn at under half strength, so the two do not add up to a black hole.
+
+**A blow on the door.** A heavy hit on the hatch man's door used to slide him 28 cm with hardly a change of posture. Now `HP.dent`
+starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0.32 s to 0.77 s): in chars.js his hips drop 17 cm and go
+13 cm back, the right foot steps 24 cm back, the back folds and the head is kept up, and the door is driven about 8 cm more in toward him.
+Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
+for a man past the near distance on Low, or the knees would not give there.
 
 ## Rules the game plays by
 

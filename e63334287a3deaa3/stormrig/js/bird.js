@@ -56,7 +56,8 @@
       lieK = M.damp(lieK, w, 30, dt);
       if (lieK < .002) { actor.lie = actor.plane = null; return; }
       var x = P.pos.x, z = P.pos.z, y = W.floor(x, P.pos.y + .6, z).y;
-      function side(dx, dz) { var a = (W.floor(x + dx, y + .6, z + dz).y - y) / LIE, b = (y - W.floor(x - dx, y + .6, z - dz).y) / LIE; return a * b > 0 ? Math.abs(a) < Math.abs(b) ? a : b : 0; }
+      function top(px, pz) { var f = W.floor(px, y + .6, pz).y; return f + W.rise(px, f, pz); }   // (the slope as it is drawn)
+      var t0 = top(x, z); function side(dx, dz) { var a = (top(x + dx, z + dz) - t0) / LIE, b = (t0 - top(x - dx, z - dz)) / LIE; return a * b > 0 ? Math.abs(a) < Math.abs(b) ? a : b : 0; }
       // and his arms are thrown out, and one leg back, most of a metre: with a wall there the drawing moves off it (between two walls the side pushes cancel)
       var s = Math.sin(actor.root.rotation.y), c = Math.cos(actor.root.rotation.y);
       function push(dx, dz) { var h = W.ray(x, y + .2, z, dx, 0, dz, 1.2); return h && h.box ? M.clamp(.78 - h.t, 0, .28) : 0; }
@@ -123,12 +124,13 @@
     function takeoff(k) { var p = P.pos; F.ring(p.x, p.y + .1, p.z, .5, 4.5 * k, .45, [.6, .57, .52], { look: 1, a: .5 }); F.puff(p.x, p.y + .1, p.z, 7 * k, { s0: .4, s1: 2.6, speed: 4 * k, col: [.42, .4, .37], area: .4 }); F.glow(p.x, p.y + (SR.R.post ? .1 : .9), p.z, (SR.R.post ? 3.4 : 2.2) * k, [1, 2, 4.4], .16);   // (with no bloom to soften it, the ground cuts a low flash off along a ruled line)
       A().play('jetKick', { vol: .7 * k }); Cam.kick(-.03 * k); SR.haptic('fire', 1.4); }
     // which way the ground he came down on faces, one axis at a time, so the broken stone lies along a slope (at a step or an edge it stays flat)
-    function lieX(p, dx, dz) { var e = .8, a = W.floor(p.x + dx * e, p.y + 1.2, p.z + dz * e).y - p.y, b = p.y - W.floor(p.x - dx * e, p.y + 1.2, p.z - dz * e).y; return Math.abs(a - b) > .15 || Math.abs(a + b) > 1.6 * e ? 0 : -(a + b) / (2 * e); }
+    function drawnAt(x, y, z) { var f = W.floor(x, y, z).y; return f + W.rise(x, f, z); }   // (the ground as it is seen)
+    function lieX(p, dx, dz) { var e = .8, y0 = drawnAt(p.x, p.y + 1.2, p.z), a = drawnAt(p.x + dx * e, p.y + 1.2, p.z + dz * e) - y0, b = y0 - drawnAt(p.x - dx * e, p.y + 1.2, p.z - dz * e); return Math.abs(a - b) > .15 || Math.abs(a + b) > 1.6 * e ? 0 : -(a + b) / (2 * e); }
     function touchdown(into, dive) {
       var p = P.pos, g = W.floor(p.x, p.y + .6, p.z, fl); setMode('ground'); p.y = g.water ? p.y : g.y; var hard = into > 15 || dive, hs = Math.hypot(P.vel.x, P.vel.z), keen = wish.lengthSq() > .1, slip = !hard && hs > (keen ? 12.5 : 8.5), kv = dive ? .15 : hard ? Math.min(.4, 9 / hs) : slip || keen ? Math.min(.92, 20 / hs) : .6; P.vel.x *= kv; P.vel.z *= kv; P.vel.y = 0; S.softT = 0; S.slid = hs * kv > 5; if (slip) {   // (fast enough it slides; at a run it runs on)
         S.skidT = M.clamp(hs * .034, .34, .7); S.skidS = -S.skidS || 1; A().play('scrape', { vol: .8 }); Cam.kick(-.03); SR.haptic('land', .6); }
       if (!hard) { F.puff(p.x, p.y + .05, p.z, 4, { s0: .3, s1: 1.4, speed: 1.6, area: .3 }); A().play('landS'); Cam.kick(-.02); return; }
-      S.hardT = dive ? .72 : .6; var r = dive ? TF.slamR : 5; F.ring(p.x, p.y + .12, p.z, .6, r * 1.15, .5, [.62, .58, .5], { look: 1, a: .65 }); if (dive) F.ring(p.x, p.y + .2, p.z, .4, r * .9, .28, [1.6, 3, 6], { a: .5 }); F.chips(p.x, p.y + .1, p.z, 0, 1, 0, dive ? 26 : 12, [.17, .155, .14], { speed: 9, size: 1.4 }); F.puff(p.x, p.y + .1, p.z, dive ? 16 : 9, { s0: .6, s1: 3.6, speed: 5, col: [.42, .39, .35], area: .6 }); if (!g.water) F.mark(p.x, p.y + W.rise(p.x, p.y, p.z), p.z, lieX(p, 1, 0), 1, lieX(p, 0, 1), dive ? 6 : 3, dive ? -.6 : -.4, 40, g.mat); Cam.kick(-.10, 0, .02); Cam.shake(dive ? .75 : .45); Cam.punch(dive ? 10 : 5); SR.haptic('land'); A().play(dive ? 'slam' : 'landH'); SR.hitstop(dive ? .07 : .03);
+      S.hardT = dive ? .72 : .6; var r = dive ? TF.slamR : 5; F.ring(p.x, p.y + .12, p.z, .6, r * 1.15, .5, [.62, .58, .5], { look: 1, a: .65 }); if (dive) F.ring(p.x, p.y + .2, p.z, .4, r * .9, .28, [1.6, 3, 6], { a: .5 }); F.chips(p.x, p.y + .1, p.z, 0, 1, 0, dive ? 26 : 12, [.17, .155, .14], { speed: 9, size: 1.4 }); F.puff(p.x, p.y + .1, p.z, dive ? 16 : 9, { s0: .6, s1: 3.6, speed: 5, col: [.42, .39, .35], area: .6 }); if (!g.water) F.mark(p.x, drawnAt(p.x, p.y + 1.2, p.z), p.z, lieX(p, 1, 0), 1, lieX(p, 0, 1), dive ? 6 : 3, dive ? -.6 : -.4, 40, g.mat); Cam.kick(-.10, 0, .02); Cam.shake(dive ? .75 : .45); Cam.punch(dive ? 10 : 5); SR.haptic('land'); A().play(dive ? 'slam' : 'landH'); SR.hitstop(dive ? .07 : .03);
       if (dive) { Cam.level(-.20, .62); F.arcs(p.x, p.y + .5, p.z, 3, 6); F.light(P.cpos, 40, .4, [.5, .75, 1], 26); C.blast(v0.copy(p).setY(p.y + .4), TF.slamR, TF.slam, { kind: 'dive', force: 15, los: false }); P.charge = Math.min(P.chargeMax, P.charge + .12); } else C.blast(v0.copy(p).setY(p.y + .4), 4, 24, { kind: 'slam', force: 8 }); SR.emit('landed', into, dive);
     }
 
@@ -379,7 +381,7 @@
     // ================================================================ how it looks, every frame
     var fwdN = new V3(), trail = {}, streakT = 0, jetCol = [1.2, 2.5, 6], wind = null, jets = null, coilS = null, beamS = null, seaS = null, wake = null;
     P.draw = function (al, dt, real) {
-      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); var up = actor.up = P.up = W.rise(pos.x, pos.y, pos.z); pos.y += grounded() ? suit.lift : 0; P.cpos.set(pos.x, pos.y + HIP, pos.z); pos.y += up;   // (drawn up onto the paving: the camera and everything that is worked out from him stay where they were)
+      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); var up = actor.up = P.up = W.riseTo(P.up, pos.x, pos.y, pos.z, dt); pos.y += grounded() ? suit.lift : 0; P.cpos.set(pos.x, pos.y + HIP, pos.z); pos.y += up;   // (drawn up onto the paving: the camera and everything that is worked out from him stay where they were)
       var gnd = grounded(), fly = P.mode === 'fly', fast = M.sat((P.v.length() - 24) / (TF.boost - 24)); P.fast = M.damp(P.fast, fly ? fast : fast * .4, 5, dt); P.lagK = fly ? .016 : .024;
       // acceleration, felt in the body's own frame
       if (dt > 0) { v0.subVectors(P.v, pv).divideScalar(Math.max(dt, 1 / 120)); pv.copy(P.v); if (v0.lengthSq() < 4e4) acc.lerp(v0, 1 - Math.exp(-dt * 14)); }

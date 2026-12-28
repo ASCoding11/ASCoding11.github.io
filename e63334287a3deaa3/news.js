@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.2', title: 'Dark Splash explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Dark Splash', 'Spanish'], items: [
+      'When Dark Splash can\'t reach the game server, or a room is full, the message now shows in Spanish too, with what to try next.']},
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
+    {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
+     tags: ['Online'], items: [
+      'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',
+      'The game tells you when the connection is gone, and when it is back.',
+      'Typed the wrong room code? The game now tells you that nobody else is there.',
+      'A friend who closes the game leaves the room at once instead of standing there for 15 seconds.',
+      'Play together and Join now take you straight into Tower Defense rooms.',
+      'Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.',
+      'Reload in the middle of a duel, a match in the shooters or a round of golf and you keep your score.',
+      'Your detailed paint in Chromaflage now reaches everybody, and so does a base of hundreds of builds in Battle Royale.',
+      'Two friends going for the last seat in a room? The first one gets it, and the other hears that the room is full.',
+      'Golf Tour invite links keep you on the Join screen.']},
     {date: '2026-12-27', version: '2.248.12', title: 'Prompted finds schools by their nicknames', kind: 'fix',
      tags: ['Prompted'], items: [
       'Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.',

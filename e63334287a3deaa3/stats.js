@@ -506,7 +506,19 @@
       };
       fr.srcdoc = '<!doctype html><html><head><title>stats</title></head><body></body></html>';
       (document.body || document.documentElement).appendChild(fr);
-    }).then(function (w) { return fromApp(ours(w.firebase) || w.firebase.initializeApp(CFG), w.JSON, false); });
+    }).then(function (w) { return fromApp(ours(w.firebase) || w.firebase.initializeApp(CFG), w.JSON, false); })
+      .then(function (c) { c.own = true; return c; });
+  }
+  // Our own frame's connection is open only while it has something to do. The database allows a set number of open
+  // connections for the whole site, and one held for every minute somebody plays, to save once a minute, uses them up.
+  // It closes REST_MS after a save and opens again for the next. A connection the game or the hub page made is theirs.
+  // lentTill: conn() gave it to the in-game leaderboard or a record board, which read from it straight away.
+  var REST_MS = 5000, LEND_MS = 45000, restT = 0, lentTill = 0;
+  function wake(c) { clearTimeout(restT); if (c.own) c.db.goOnline(); return c; }
+  function rest() {
+    clearTimeout(restT);
+    if (!conn || !conn.own) return;
+    restT = setTimeout(function () { if (!busy) conn.db.goOffline(); }, Math.max(REST_MS, lentTill - Date.now()));
   }
   // A hub page's party.js (window.Party, here or in the page around this frame) as a connection: its account, live.
   function fromParty(P, PW) {
@@ -523,7 +535,7 @@
     });
   }
   function getConn() {
-    if (conn) return Promise.resolve(conn);
+    if (conn) return Promise.resolve(wake(conn));
     if (connecting) return connecting;
     var p, P = null, PW = null, app = ours(window.firebase);
     if (LIB && window.Party && window.Party.boot) { P = window.Party; PW = window; }
@@ -535,7 +547,7 @@
     // 3. Otherwise a frame of our own (never on a hub page, which always has party.js).
     else if (!LIB) p = sidecar();
     else p = Promise.reject(new Error('no party'));
-    connecting = p.then(function (c) { conn = c; connecting = null; return c; }, function (e) { connecting = null; throw e; });
+    connecting = p.then(function (c) { conn = c; connecting = null; rest(); return c; }, function (e) { connecting = null; throw e; });
     return connecting;
   }
 
@@ -839,7 +851,7 @@
     busy = true;
     return getConn().then(function (c) { return run(c, force || !merged); })
       .catch(function () { lastSent = ''; return false; })
-      .then(function (r) { busy = false; return r; });
+      .then(function (r) { busy = false; rest(); return r; });
   }
 
   // ---------------- Linking an anonymous account to the Google account that just signed in (hub pages) ----------------
@@ -1184,7 +1196,7 @@
       max: function (k, v) { bump(k, v, 'max'); },
       ranked: function () { return rankedOn(); },
       // The same signed-in connection this file publishes with ({ db, uid(), now() }), for the in-game leaderboard.
-      conn: function () { return getConn(); }
+      conn: function () { lentTill = Date.now() + LEND_MS; return getConn().then(function (c) { lentTill = Date.now() + LEND_MS; rest(); return c; }); }
     };
     window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked, pref: rankedPref, match: setMatch, settle: settle };
     boardButton();
@@ -1195,7 +1207,7 @@
     get uid() { return conn && conn.uid(); }, get dev() { return DEV; },
     load: load, flush: flush, publish: function () { testPub = true; return publish(false); }, engaged: function () { return engaged(Date.now()); },
     local: function (gk) { flush(); var t = load().tc; return gk ? t[gk] || 0 : t; }, apply: apply, cleanDays: cleanDays,
-    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { testPub = true; PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
+    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { testPub = true; PUB_MS = ms; }, setLend: function (ms) { LEND_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
     link: link, anyTarget: function () { anyTarget = true; }, localAv: localAv, localNt: localNt, localBp: localBp, seasonKey: seasonKey, retired: retired, PATH: PATH, sealGe: sealGe, okGe: okGe, cleanSx: cleanSx
   };
 })();
