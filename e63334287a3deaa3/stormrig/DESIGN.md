@@ -414,6 +414,20 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 
 **Boots on a side slope.** Each boot is put on the rock under it and turned to lie along it: the uphill knee bends, the hips go down for the lower leg, and a boot lifted to step or kick is left to the animation. It holds through the full-body blows too, which used to take the legs off the ground altogether (8 to 25 cm out on a 25 degree side slope, now as on the flat).
 
+**The suits' own boots.** The legs kept toes and heels off the floor as if every foot were bare: an ankle 10 cm up and one point at the
+toe. A suit's boot is longer and thicker, so it swung up to 5.6 cm under flat ground walking (the Kettle) and 5 cm in a punch or a sprint.
+Each suit now hands over the outermost points of its boots' undersides (about 25 a foot) and the ankle is raised by whatever the lowest
+of them needs. Within half a centimetre on flat ground now, for both suits. Drawing only, about 5 microseconds a frame.
+
+**At a ledge.** Each foot used to go to whatever was under it, up to half a metre down or up, so beside a ledge one knee folded or a leg
+reached into the drop. Now a foot more than 30 cm from the level the body stands on, or more than 22 cm with a sharp break in the ground
+between, stays on that level (it may then hang in the air over the drop, or sit in the face of the step up). Kerbs, stairs and hills are
+followed as before. Walking over eight ledges and nine hills, a foot is moved 30 cm at most (was 50, on up to a third of the frames).
+
+**Out of a dash.** A dash moves him at 34 m/s for under half a second. The legs were told that speed, and when it ended they took
+the loss as the hardest of stops: the hips fell from 90 cm to 40 and the back folded over, on every dash along the ground. The
+legs are now told no more than a sprint (`TF.sprint`); the body still travels as before.
+
 **Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
 frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
 first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a
