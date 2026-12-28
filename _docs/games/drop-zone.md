@@ -512,9 +512,12 @@ again only when it has moved a quarter metre, so it works for others' figures to
 Running uphill the body leans in a little and the feet are set further back. Each shoe is then placed so it is as far above
 the slope as it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole
 lies along it. Uphill the front knee drives up and the back leg trails long, about the same stride as on the flat. A raised
-thigh turns about a point set a little back in the hips (`THIGH_BACK`, .09 units at most, not facing downhill), which keeps it
-behind the belt. No thigh is drawn further forward than `THIGH_UP` (`THIGH_DOWN`, .65 rad from the hips, facing downhill):
-past that the foot goes back instead and the knee folds behind (`thighBack`). The feet are a little closer on a slope
+thigh turns about a point set a little back in the hips (`THIGH_BACK`, .09 units at most), which keeps it behind the belt.
+No thigh is drawn further forward than `THIGH_MOST` from the hips: past that the foot goes back and the knee folds behind
+(`thighBack`). The cap is the same facing downhill (a lower one there pulled the foot back up the slope, where the higher
+ground folded the knee and asked for more, until the foot jumped forward in one frame); facing downhill the forward step is a
+little shorter instead (`STEP_DOWN`). A shoe can tip `ANK_MOST` rad against its shin: with less, the foot behind could not
+lie on the slope and the step shrank and grew back in jumps. The feet are a little closer on a slope
 (`STEP_IN`), except stepping sideways, where they are set a little further apart and the thigh cap is slightly looser: without
 this the two shoes nearly touched. A leg
 that can't reach stretches a little (hip down up to .09 units, 14% longer at most: drop it further and a leaning thigh shows its
@@ -523,8 +526,8 @@ open end under the belt). **Beside a build ramp or the map's stairs** the ground
 a ramp's foot is a 15 cm lip, and its slope is carried on down to the land for this. Shoes stay within 5 cm of the surface going
 on and off (they went up to 28 cm in). The rules that stand a wide build on a built ramp and on the map's stairs hold this and
 the belt, so they don't depend on which colour or hill a test run draws. It costs more than before: with 12 figures all
-running on a ramp at once, about 0.4 ms more a frame on the test machine. A knee can still go from folded to straight in one
-frame running down a ramp. On flat ground nothing changes. Head and body stay where they
+running on a ramp at once, about 0.4 ms more a frame on the test machine. A knee can still go from bent to straight in a frame
+or two running down a ramp, where the leg comes to the end of its reach. On flat ground nothing changes. Head and body stay where they
 were, so the head counts the same on a ramp. A crowbar swing and an emote
 are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
 are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a

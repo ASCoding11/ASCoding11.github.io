@@ -7891,12 +7891,14 @@ function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
   for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?footY(e,u,v.x,v.z):0))}return low}
 // how far to tip a shoe so its sole lies along the slope under it (the rise over .4 m of the way the shoe points)
 function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
-  return clamp(Math.atan((footY(e,u,x+fx,z+fz)-footY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
+  return clamp(Math.atan((footY(e,u,x+fx,z+fz)-footY(e,u,x-fx,z-fz))/.4)-now,-ANK_MOST,ANK_MOST)}
 // How far forward a thigh is drawn (as legTo sets it), and how far back its foot must be for it to come no further than
-// that: THIGH_UP going up, THIGH_DOWN facing down the slope, where a high knee is not wanted. THIGH_BACK: going up, how
-// far back (per radian past .55, .09 at most) the thigh's top is set into the hips, which keeps it behind the belt while
-// the front knee comes high and the whole step is kept. STEP_IN of a step's width is given up on a slope.
-const THIGH_UP=1.6,THIGH_DOWN=.65,STEP_IN=.3,THIGH_BACK=.18;
+// that (THIGH_MOST; a low cap facing downhill pulled the foot back uphill, where the higher ground folded the knee and asked
+// for more pull, until the foot jumped forward again). THIGH_BACK: how far back (per radian past .55, .09 at most) the
+// thigh's top is set into the hips, which keeps it behind the belt while the front knee comes high and the whole step is
+// kept. STEP_IN of a step's width is given up on a slope, STEP_DOWN of the forward step facing down it.
+// ANK_MOST: how far a shoe can tip against its shin (less, and the foot behind cannot lie on the slope: the step shrinks).
+const THIGH_MOST=1.6,STEP_IN=.3,STEP_DOWN=.12,THIGH_BACK=.18,ANK_MOST=1.7;
 function thighUp(x,f,h,pit){let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
   const K=Math.max(KNEE_0,Math.acos(clamp((D*D-THIGH*THIGH-SHIN*SHIN)/(2*THIGH*SHIN),-1,1))),r=THIGH+SHIN*Math.cos(K);
   return Math.atan2(f,h)+Math.atan2(SHIN*Math.sin(K),r*Math.cos(Math.asin(clamp(x/r,-1,1))))-THIGH_0-pit}
@@ -7905,18 +7907,18 @@ function fitFeet(e,u,m,pit,more){m.updateMatrix();
   for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_;let x=FEET[3*j],f=FEET[3*j+1];const was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false));let h=FEET[3*j+2]-more;
     L.ank=ankleFor(e,u,m,L);
     // (q: how far from flat the ground under this shoe is, in a run (standing, a foot stays where it was put). No thigh
-    // comes further forward than the cap. dn: facing downhill, where the cap is the low one)
+    // comes further forward than the cap. dn: facing downhill)
     const q=u.go*Math.max(Math.min(1,Math.hypot(u.slx||0,u.slz||0)/.6),clamp(Math.abs(soleLow(e,u,m,L,false)-soleLow(e,u,m,L,true))/.12,0,1)),
       dn=clamp(((u.slx||0)*Math.sin(m.rotation.y)+(u.slz||0)*Math.cos(m.rotation.y))/.6,0,1);
     const side=Math.min(1,Math.hypot(u.lx||0,u.lf||0)/(LANE/2));   // stepping sideways, the feet keep their lanes: a little further apart, the cap a little looser
-    let lim=2.2+(THIGH_UP+(THIGH_DOWN-THIGH_UP)*dn-2.2)*q,g=1;x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;
+    let lim=2.2+(THIGH_MOST-2.2)*q,g=1;if(f>0)f*=1-STEP_DOWN*q*dn;x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;
     const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));
     // (asked again with what came of it: the knee and ankle move the sole too. Where the sole is still under the ground,
     // the cap gives a little and the step gets shorter still)
     for(let i=0;i<12;i++){const short=was-soleLow(e,u,m,L,true);if(i>2&&Math.abs(short)<.01)break;const last=h;h=clamp(h-short/BS*.75,.1,1.15);if(i>2&&short<.03&&Math.abs(h-last)<.001)break;
       if(i>0){const under=Math.max(0,short-.03);lim+=under*.3;g=Math.max(0,g-under*(4-3*dn)*u.go)}
       const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14),hh=(h-down)/long;L.position.y=LEG_U-down;L.scale.y=long;
-      const fb=thighBack(x*g,f*g,hh,pit,lim);L.position.z=clamp((thighUp(x*g,fb,hh,pit)-.55)*THIGH_BACK,0,.09)*q*(1-dn);legTo(L,x*g,fb,hh,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
+      const fb=thighBack(x*g,f*g,hh,pit,lim);L.position.z=clamp((thighUp(x*g,fb,hh,pit)-.55)*THIGH_BACK,0,.09)*q;legTo(L,x*g,fb,hh,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
 // Standing, turning on the spot and coming to a stop: each foot holds its own spot on the ground and the way it points, the
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
