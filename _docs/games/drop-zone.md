@@ -676,6 +676,10 @@ so other windows, including that of someone picked up by another player, see the
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
+**The bottle meets the mouth (br36):** while drinking, the held bottle is moved the last few centimetres so the top of its cap
+(`CAP_TOP`) is on the drawn face at the mouth's height (`MOUTH_Y`), found once for each look (`mouthZ`: a mask, a beard or a
+costume head stands further forward than a bare face), and the hands go with it. During the Jug's breath halfway it comes
+away as before. Drawing only.
 
 **Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
 and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and

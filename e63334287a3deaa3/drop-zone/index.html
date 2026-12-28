@@ -8722,6 +8722,10 @@ function poseModel(e,dt){
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand
   // reaches for its place on it: the right for the grip, the left for the front (to the magazine during a reload)
   const b=u.bones;b[0].updateMatrix();g.updateMatrix();_hm.multiplyMatrices(b[0].matrix,g.matrix).decompose(g.position,g.quaternion,g.scale);g.updateMatrix();
+  // drinking (br36): the bottle is moved the last few centimetres so the top of its cap is on the drawn mouth, wherever the
+  // chest and head have got to; the hands, reached for below, go with it
+  if(hh&&u.hd&&u.hk>0){b[1].updateMatrix();b[7].updateMatrix();_ht.set(0,MOUTH_Y-HEAD_MID,mouthZ(u)+.006).applyMatrix4(b[7].matrix).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
+    g.position.addScaledVector(_ht.sub(_healD.set(0,CAP_TOP[0],CAP_TOP[1]).applyMatrix4(g.matrix)),sm01(u.hk));g.updateMatrix()}
   if(hh){const w=hh.w[gk],q=u.hk;_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);
     if(!u.hd&&q>.01){   // the right hand: into the box, to the wound, two presses, and back
       _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);b[1].updateMatrix();_healW.set(HL.s>0?-.22:.13,(HL.s>0?1.42:1.13)-SPINE_Y,-.29+.035*HL.b).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
@@ -8747,6 +8751,13 @@ const GH_POLE=[new V3(-.5,-1,.15),new V3(.7,-1,.25)];
 // or medkit the right hand goes from the box to the chest and the belly by turns and presses there. healAt works out where it has got
 // to, u.hk is how far into it they are (eased, so stopping half-way is smooth too) and u.hd what it is: 1 Fizz, 2 Jug, 0 the box.
 // HL: p how much of it is gone, b a swallow or a press, g the hand on its way from the box (0) to the wound (1), s which wound.
+// the front of the head at the mouth (model units; the smile comes out at 1.762), found once for each look: a mask, a beard or a
+// boxy costume head stands further forward than a bare face. CAP_TOP: the top of the bottle's cap (GUN_GEO.sh)
+const MOUTH_Y=1.762,CAP_TOP=[.25,-.1],MOUTH_Z=new WeakMap();
+function mouthZ(u){const geo=u.body.geometry;
+  let z=MOUTH_Z.get(geo);
+  if(z===undefined){const hit=new THREE.Raycaster(new V3(.001,MOUTH_Y,-2),new V3(0,0,1)).intersectObject(new THREE.Mesh(geo,BMAT))[0];z=hit?hit.point.z:-.24;MOUTH_Z.set(geo,z)}
+  return z}
 const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1},_healC=new V3(),_healD=new V3(),_healW=new V3();
 function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t];let to=0;HL.p=HL.b=0;
   if(H){const T=H.use,t=T-e.useT;u.hd=it.t==='sf'?1:it.t==='sj'?2:0;to=sm01(e.useT/.3);HL.p=t/T;

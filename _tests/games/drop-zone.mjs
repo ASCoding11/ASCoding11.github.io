@@ -548,6 +548,19 @@ export default {
         return m.visible && !b.alive ? bad / n : 1; }); });
       off.forEach((o, i) => t.check(o < .04, `knocked out ${cases[i][0]} m up the ramp facing ${cases[i][1] ? 'up' : 'down'} it, ${(o * 100).toFixed(0)}% of the body is sunk in or hanging in the air`));
     },
+    'drinking a Shield Fizz or a Shield Jug, the top of the bottle is on the mouth, with a bare face and behind a mask': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); });
+      // how far the middle of the bottle's cap is from the front of the face at the mouth, three quarters of the way through
+      for (const [kind, use, fit] of [['sf', 2, 3], ['sj', 4.5, 3], ['sf', 2, 32]]) {
+        await t.eval(([kind, fit]) => { const D = __dz, p = D.player; p.sh = 0; p.useT = 0; p.inv = [{ t: kind, n: 2 }, null, null, null]; D.selectSlot(p, 0); D.setModelColor(p.model, p.hex, 0, fit); }, [kind, fit]);
+        await t.run(600); await t.eval(use => { const p = __dz.player; p.useT = use; p.useSlot = p.sel; }, use); await t.run(use * 800);
+        const gap = await t.eval(() => { const D = __dz, m = D.player.model, u = m.userData, V = D.player.pos.constructor, C = D.GUN_GEO.sh.attributes.position; m.updateMatrixWorld(true);
+          const hit = new THREE.Raycaster(new V(.001, 1.762, -2), new V(0, 0, 1)).intersectObject(new THREE.Mesh(u.body.geometry, D.MAT))[0], mouth = new V(0, 1.762 - 1.874, hit.point.z).applyMatrix4(u.bones[7].matrixWorld);
+          return new V(0, .25, -.1).applyMatrix4(u.gun.matrixWorld).distanceTo(mouth); });
+        t.check(gap < .025, `${kind}, look ${fit}: the bottle is ${(gap * 100).toFixed(0)} cm from the mouth`);
+      }
+    },
     'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held': async t => {
       await t.page.emulateMedia({ reducedMotion: 'reduce' }); await t.load(true); await field(t);
       await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); });
@@ -1199,6 +1212,7 @@ export default {
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'a body stays across the end of a ramp', find: 'if(!F.lie)rampSettle(e,F);', put: '', test: 'knocked out at the foot of a ramp or on its top lip, the body comes to rest on one side of the bend' },
+    { name: 'the bottle stops short of the mouth', find: 'sm01(u.hk));g.updateMatrix()}', put: '0);g.updateMatrix()}', test: 'drinking a Shield Fizz or a Shield Jug, the top of the bottle is on the mouth, with a bare face and behind a mask' },
     { name: 'a body on a slope stays level', find: 'F.nq,Math.sin(pit)**2*', put: 'F.nq,0*', test: 'knocked out on a slope, the body lies along the ground instead of half inside the hill' },
     { name: 'reduced motion tips the body on its side into the ground', find: 'fallPose(e,u,RM?9:t,Math.max(.001,sc));', put: 'if(RM){m.rotation.set(0,e.yaw,1.5);m.position.set(e.pos.x,e.pos.y+.25,e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));', test: 'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held' },
     { name: 'the flash of a tipped gun stays at the wall', find: 'if(tip&&gunUp(e))dir=barrelDir(e).clone();', put: 'if(tip&&gunUp(e))q=p;', test: 'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there' },
