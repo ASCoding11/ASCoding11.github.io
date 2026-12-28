@@ -46,7 +46,7 @@
     if (actor.rag) { Rg.push(actor, impulse, at); return actor.rag; }
     actor.root.updateMatrixWorld(true);
     // p: joints now, o: joints a step ago as the Verlet step keeps them, pp / r: last step's joints and the in-between ones that are drawn
-    var b = actor.bones, rag = { actor: actor, p: {}, o: {}, pp: {}, r: {}, q0: {}, d0: {}, t: 0, still: 0, slow: 0, alive: !(opts && opts.dead), frozen: false, posed: false };
+    var b = actor.bones, rag = { actor: actor, p: {}, o: {}, pp: {}, r: {}, q0: {}, d0: {}, rails: [], t: 0, still: 0, slow: 0, alive: !(opts && opts.dead), frozen: false, posed: false };
     J.forEach(function (j) {
       var bn = b[SRC[j]], p = bn.getWorldPosition(new T.Vector3());
       if (j === 'head') p.addScaledVector(new T.Vector3(0, 1, 0).applyQuaternion(actor.root.quaternion), 0.1);
@@ -77,29 +77,59 @@
     });
   };
   var _nb = [];
+  // What each part weighs, of the whole body. With more than two fifths of it hanging over an edge the rest has no hold up there: it is drawn over after it.
+  var WT = { pelvis: 0.15, chest: 0.35, head: 0.08, shL: 0.03, shR: 0.03, elL: 0.02, elR: 0.02, haL: 0.01, haR: 0.01, hiL: 0.05, hiR: 0.05, knL: 0.06, knR: 0.06, ftL: 0.03, ftR: 0.03, toL: 0.01, toR: 0.01 }, _slip = false, _deep = 0;
   // a joint that touches the ground, or the top of something
   function grip(p, o, floor) {
     var dx = p.x - o.x, dz = p.z - o.z;
     // on the ground: a joint that has moved less than 3 mm this step stays where it was (static friction; without
     // it the solver walks a body that rests on a few joints slowly across the floor and it never comes to rest),
     // and one that is sliding loses most of its motion along the ground
-    if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
+    if (_slip) { if (p.y < floor) { o.x = p.x - dx * 0.96; o.z = p.z - dz * 0.96; } }
+    else if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
     else if (p.y < floor) { o.x = p.x - dx * 0.55; o.z = p.z - dz * 0.55; }
     if (p.y < floor) { p.y = floor; if (o.y < p.y) o.y = p.y + (p.y - o.y) * 0.2; }
   }
+  // A railing, a fence or a pane is too thin to lie on. All of a body ends up on one side of it: the side its hips are
+  // on, or, while the hips are still up at the top of it, the side most of the body is on. So it slumps down against a
+  // railing or goes over it, and never hangs there half and half.
+  function thin(b) { return Math.min(b.hx, b.hz) < 0.12 && b.y1 - b.y0 > 0.4; }
+  function rails(rag) {
+    var l = W.near(rag.p.pelvis.x, rag.p.pelvis.z, 1.4, _nb), out = rag.rails; out.length = 0;
+    for (var i = 0; i < l.length; i++) if (!l[i].nocol && thin(l[i])) out.push(l[i]);
+  }
+  function rail(rag, b) {
+    var ax = b.hx < b.hz, h = (ax ? b.hx : b.hz) + 0.08, len = ax ? b.hz : b.hx, O = rag.o.pelvis, C = rag.p.chest, l = _loc, w = _w;
+    W.toLocal(b, O.x, O.z, l); var top = W.topAt(b, l.z), along = Math.abs(ax ? l.z : l.x) < len;
+    if (O.y > top - 0.25) W.toLocal(b, (O.x + C.x) / 2, (O.z + C.z) / 2, l);
+    var side = (ax ? l.x : l.z) < 0 ? -1 : 1;
+    for (var i = 0; i < J.length; i++) {
+      var p = rag.p[J[i]], o = rag.o[J[i]]; if (p.y < b.y0) continue;
+      W.toLocal(b, p.x, p.z, l); var u = ax ? l.x : l.z, v = ax ? l.z : l.x, end = len + 0.08 - Math.abs(v), s = side, d;
+      if (end <= 0 || p.y > W.topAt(b, l.z) + RAD[J[i]]) continue;
+      if (!along) { s = u < 0 ? -1 : 1; if (Math.abs(u) < h && end < h - Math.abs(u)) { d = v < 0 ? -end : end; W.toWorldDir(b, ax ? 0 : d, ax ? d : 0, w); p.x += w.x; p.z += w.z; continue; } }   // round the end of it
+      d = h - u * s; if (d <= 0 || d > h + 1) continue;
+      var wrong = u * s < 0; if (wrong) d = Math.min(d, 0.015);   // drawn back over it, not thrown
+      W.toWorldDir(b, ax ? d * s : 0, ax ? 0 : d * s, w); p.x += w.x; p.z += w.z; if (wrong) { o.x += w.x; o.z += w.z; }
+    }
+  }
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6);
-    var floor = g.y + rad;
+    if (g.box && thin(g.box)) {   // (what lies beside the railing, not its top)
+      W.toLocal(g.box, p.x, p.z, _loc); var tx = g.box.hx < g.box.hz, sx = tx ? (_loc.x < 0 ? -1 : 1) * (g.box.hx + 0.02) - _loc.x : 0, sz = tx ? 0 : (_loc.z < 0 ? -1 : 1) * (g.box.hz + 0.02) - _loc.z;
+      W.toWorldDir(g.box, sx, sz, _w); g = W.ground(p.x + _w.x, p.z + _w.z, p.y + 0.3, 0.6);
+    }
+    var floor = g.y + rad; _deep = p.y - g.y;
     if (p.y < floor + 0.005) {
       grip(p, o, floor);
     }
     var l = W.near(p.x, p.z, 0.4, _nb), loc = _loc;
     for (var i = 0; i < l.length; i++) {
-      var b = l[i]; if (b.nocol || p.y < b.y0) continue;
+      var b = l[i]; if (b.nocol || p.y < b.y0 || thin(b)) continue;
       W.toLocal(b, p.x, p.z, loc);
       var r = 0.08, ex = b.hx + r - Math.abs(loc.x), ez = b.hz + r - Math.abs(loc.z);
       if (ex <= 0 || ez <= 0) continue;
-      var top = W.topAt(b, loc.z), ey = top + rad - p.y;
+      var top = W.topAt(b, loc.z), ey = top + rad - p.y; if (p.y > top - 0.1) _deep = Math.min(_deep, p.y - top);
       if (ey <= 0) continue;   // above the top at this spot (a staircase is one sloping box, so not its top at the middle)
       if (ey < ex && ey < ez) { grip(p, o, top + rad); continue; }   // out by the nearest way: up through the top...
       var w = _w;
@@ -129,6 +159,7 @@
     }
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
+    rails(rag); _slip = rag.over > 0.4; rag.over = 0;
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
         var a = rag.p[LINKS[i][0]], b = rag.p[LINKS[i][1]], L0 = rag.len[i];
@@ -142,7 +173,8 @@
         if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
       for (i = 0; i < HINGE.length; i++) if (hinge(P, HINGE[i]) && it === 2) for (k = 0; k < 3; k++) rag.o[HINGE[i][k]].lerp(P[HINGE[i][k]], 0.1);
-      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); if (it === 5 && _deep > 0.7) rag.over += WT[k]; }
+      for (i = 0; i < rag.rails.length; i++) rail(rag, rag.rails[i]);
     }
     rag.slow = moving < 2e-4 * J.length ? rag.slow + dt : 0;
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;

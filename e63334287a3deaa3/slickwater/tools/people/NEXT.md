@@ -22,8 +22,8 @@ Weakest first:
 **Hits and falls.** A hit that doesn't put somebody down is `a.flinch(dirX, dirZ, k, part, point)` in `js/chars.js`: springs on chest, head, hips, knees and upper arms, by where it lands (`part`:
 head, torso, arm, leg; `point` gives the side) and where it comes FROM. Knees give without the feet leaving the ground. The state is `a._hit`; `a._flinch` is the startle of `js/motion.js`
 (the two shared a name once, and hitting somebody who was startled threw an error). `part` changes the look only, damage goes by `region`. Falls are `js/ragdoll.js`: knees, elbows and ankles bend one way only (`HINGE`), a body
-that lies nearly still is braked until it stops, and the top of a box (stairs, a roof, a deck, a car) holds it like the ground does. Check: `node tests/rag-check.js [falls]`
-(no browser, seconds: flat ground, roof, stairs, hill). `Q=low node tests/play.js tests/hurt-check.js`
+that lies nearly still is braked until it stops, and the top of a box (stairs, a roof, a deck, a car) holds it like the ground does. Boxes under 0.24 m wide and over 0.4 m high (handrails, fences) don't hold a body, it goes to the ground beside them (`thin`, `rails`), and with more than two fifths of
+its weight over an edge it goes over (`rag.over`). Check: `node tests/rag-check.js [falls]` (no browser, seconds: flat ground, roof, stairs, hill, handrail, edge). `Q=low node tests/play.js tests/hurt-check.js`
 checks which way each hit moves the body (`PICS=1` draws the falls). Heavy hits on guards also play a captured stumble or stagger (`g.stagger` in `js/ai.js`).
 
 Missing: putting a mask on, handing
