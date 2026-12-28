@@ -165,6 +165,20 @@ export default {
         t.check(top < -.45, `looking up ${pitch}: your chest is at ${top.toFixed(2)} of the way up the view (under -0.45 wanted)`);
       }
     },
+    'aiming upward over the shoulder, your body stays in the picture': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz; D.give('pi'); D.selectSlot(D.player, D.player.inv.findIndex(i => i && i.t === 'pi')); });
+      const chest = async aim => { await t.eval(aim => { const D = __dz, p = D.player; D.keys.clear(); if (aim) D.keys.add('Mouse2'); p.yaw = 0; p.pitch = .8; }, aim); await t.run(1200);
+        return t.eval(() => { const D = __dz, p = D.player, c = D.camera; c.updateMatrixWorld(true); return [D.isADS(), new p.pos.constructor(p.pos.x, p.pos.y + 1.25, p.pos.z).project(c).y]; }); };
+      const [, hip] = await chest(false), [on, aimed] = await chest(true);
+      t.check(on && aimed > hip - .12, `looking up, your chest is at ${hip.toFixed(2)} of the way up the view from the hip and ${aimed.toFixed(2)} aiming (no more than 0.12 lower wanted)${on ? '' : ', and you are not aiming'}`);
+    },
+    'a breaking crate goes up in a cloud of sawdust you can see from across a yard': async t => {
+      await field(t);
+      const g = await t.eval(() => { const D = __dz, P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === 'crate'); if (!P) return null; D.bits.length = 0; D.mpBreak(P, true);
+        return { boards: D.bits.filter(b => b.box).length, dust: D.bits.filter(b => !b.box && !b.rock && b.g < 0 && b.size > .3 && b.life >= .6).length }; });
+      t.check(g && g.boards >= 8 && g.dust >= 6, g ? `a broken crate threw ${g.boards} boards and ${g.dust} puffs of sawdust (8 and 6 wanted)` : 'no crate to break');
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -924,8 +938,8 @@ export default {
   breaks: [
     { name: 'the red edge does not lean to the side of the hit', find: 'if(f===glowAt&&f.t>FROM_T-.9)', put: 'if(f===null)', test: 'a hit shows a big mark and a red edge on the side it came from' },
     { name: 'everything breaks into stone', find: 'R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,', put: 'R=DEBRIS.stone,', test: 'broken pieces come apart as what they were made of' },
-    { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
-    { name: 'the view does not lift when you look up', find: 'const base=1.4*sm01((vp-.1)/.7)', put: 'const base=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
+    { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*size*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
+    { name: 'the view does not lift when you look up', find: 'const base=1.4*size*sm01((vp-.1)/.7)', put: 'const base=0*size*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
@@ -962,6 +976,8 @@ export default {
     { name: 'in Duos the panel covers the dance', find: '&&sqGone>1.8', put: '', test: 'in Duos the last fight ends with the winners\' dance, also when you were out long before' },
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
+    { name: 'aiming lifts the camera as much as the hip', find: 'liftFor(tgt,pivot,U,back,near,vp,ads&&w?', put: 'liftFor(tgt,pivot,U,back,near,vp,0?', test: 'aiming upward over the shoulder, your body stays in the picture' },
+    { name: 'a crate leaves no sawdust', find: 'const box=R===DEBRIS.crate,', put: 'const box=false,', test: 'a breaking crate goes up in a cloud of sawdust you can see from across a yard' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(owner&&owner.pos)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
