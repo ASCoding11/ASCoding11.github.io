@@ -459,7 +459,9 @@ they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the g
 5 under a glider, 6 down) and `u.gk` for the item in the hands, which goes along with the right hand meanwhile. The
 arms are left alone during a crowbar swing. A new way of moving needs its own `u.lk`, or it snaps in. The stride's length
 and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
-the leading leg) that comes down on the leading foot. It is drawing only, the same for you, bots and other players;
+the leading leg) that comes down on the leading foot. The legs of a jump on foot follow how fast the body is rising or
+falling (`T`, `R` in `animModel`): the knees gather over the top and the legs reach down on the way to the ground. The
+thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
 
@@ -469,10 +471,36 @@ numbers in `index.html` (no files to load) taken from the site's MotionKit; whos
 are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
 is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
 it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step). The legs
-turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
+turn up to 46 degrees toward the way the body is moving, sideways too, and step sideways
+or backward for the rest (`u.lt_`). Sideways and at a slant each foot has its own lane, `LANE` apart across the way it
+goes, so the feet step past each other; straight forward and back have no lanes. Stepping sideways, the passing foot is
+lifted less than going straight: with the lanes, a knee raised as high as running forward brought the thigh up in front
+of the belt. A wider lane did the same, so the boots can still brush. The hips come down as far as the legs need
+to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the
+joint it turns on: with an open end, a leg swung or stepped aside showed a hole under the belt. A quick change of
+direction can still brush the boots for a moment. `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
-legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
+legs, which takes them from under it. Whoever fired looks along the push, where that tip can't be seen, so it also shows in
+ways that leave the head where it is (`hitboxes` doesn't move, so a shot at the drawn head must still count): the
+struck shoulder twists back and that arm is flung (with a weapon in both hands, the left lets go or the gun is
+kicked back), the head and hat tilt about their own middle (an eighth bone) and the knees give; somebody already
+down only tips. The head box is .225 m either way of where they stand, and the drawn head is about that deep,
+so its middle has to be nearly on the spot. On their feet `headKeep` turns the chest back under the head to within `HEAD_RUN`
+(.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and
+in a run it also draws the whole figure back by what is over `HEAD_STAND` (.03 m, at most .17 m; scaled by the run, `u.rn`, which is full from half speed and follows in about .05 s,
+and eased out when going down). The lean stays as it was and a shot anywhere on a runner's head from the side counts, as it
+does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Slopes (December 2026):** on a ramp, map
+stairs or a hillside the feet are fitted to the ground (`slopeUnder`, `fitFeet`). The slope under the figure is looked up
+again only when it has moved a quarter metre, so it works for others' figures too and isn't a world query every frame.
+Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
+stretches out; downhill and across, the stride is the flat one. Each shoe is then placed so it is as far above the slope as
+it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole lies
+along it. A leg that can't reach stretches a little (hip down up to .12 units, 14% longer at most). At a ramp's foot and
+top a shoe can still dip into the lip for a few frames. On flat ground nothing changes. Head and body stay where they
+were, so the head counts the same on a ramp. A crowbar swing and an emote
+are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
+are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a
 head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
 no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
 running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down
@@ -480,6 +508,20 @@ sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
+
+**Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
+Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`); each piece placed throws the right
+hand up and out with a turn of the chest and, standing, a dip at the knees (`BUILD_JAB`), eased so turbo building holds it up.
+Everyone gets it from `tryBuild` noting `owner.builtAt`: you, bots, and other players from their build events, who show it for
+`BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build mode itself is not sent). It is
+drawing only. Reduced motion keeps the pose without the throw.
+
+**Feet on the spot (December 2026):** standing, turning and coming to a stop, each foot holds its own spot on the ground and
+the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view at once; the hips twist over the feet up to
+`PL_TWIST` (50 degrees), then the feet step round one after the other. A whip round swings the foot left furthest behind along
+(`PL_MOST`). Planting starts while still braking and fades into the run in `PL_OUT` seconds, so nothing waits for it. It only
+moves legs: hit boxes, the head, speeds and what is sent are as before. Off with reduced motion, past 70 m, down, crawling,
+kneeling and in the air. `u.tn` is each leg's own twist, which `fitFeet` uses on a slope.
 
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
