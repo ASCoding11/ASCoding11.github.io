@@ -22,6 +22,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const shots = (diff, keep, n) => p.evaluate(([diff, keep, n]) => {
     MO.settings.diff = diff; MO.applyDiff(); MO.enemies.clear(); MO.enemies.queue.length = 0; MO.player.god = true;
     const tk = MO.tanks.list[0], P = MO.player, out = []; let spots = 0; tk.place();
+    window.cost = []; const hurt = window.hurt0 = window.hurt0 || P.damage; P.damage = (n, x, z, how) => { if (how === 'tank' && Math.hypot(tk.kx - P.pos.x, tk.kz - P.pos.z) < 0.3) cost.push(Math.round(n * MO.hurtK)); return hurt(n, x, z, how); };      // what each burst takes (not one still aimed at the last place you were put)
     for (let ring = 12; ring <= 40 && spots < 14; ring += 7) for (let k = 0; k < 24 && spots < 14; k++) {
       const a = k / 24 * Math.PI * 2, x = tk.x + Math.sin(a) * ring, z = tk.z + Math.cos(a) * ring, y = MO.phys.floor(x, 1.5, z, 0.3);
       if (y > 1 || MO.phys.blocked && MO.phys.blocked(x, z) || !open(tk, x, y, z)) continue;
@@ -31,10 +32,13 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
       delete tk.shells.push; if (at.length < n) continue; spots++; out.push(at); }
     return out; }, [diff, keep, n]);
   const mid = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
-  for (const diff of ['regular', 'veteran', 'recruit']) { const s = await shots(diff, false, 25), all = s.flat();
+  const first = {};
+  for (const diff of ['regular', 'veteran', 'recruit']) { const s = await shots(diff, false, 25), all = s.flat(), c = first[diff] = await p.evaluate(() => cost);
+    console.log(diff + ': a first shell takes ' + mid(c) + ' of 100 health as a rule, ' + Math.max(...c) + ' at worst, ' + c.filter((n) => n > 60).length + ' of ' + c.length + ' over 60');
     check(s.length >= 5, diff + ': the tank fires at you at enough places', [s.length, all.length]);
     check(all.length && Math.min(...all) >= 2.55, diff + ': no first shell bursts on you (nearest, m)', all.length && Math.min(...all));
     check(all.length && mid(all) < 5.6 / (diff === 'recruit' ? 0.6 : 1), diff + ': but it still comes close (the middle shot, m; one that just misses can fly on past you)', all.length && mid(all)); }
+  check(Math.max(...first.veteran) <= 66 && mid(first.veteran) <= mid(first.regular) + 6, 'on Veteran the warning is a warning too: it takes no more than on Regular (worst, middle, Regular\'s middle)', [Math.max(...first.veteran), mid(first.veteran), mid(first.regular)]);
   const st = await shots('regular', true, 5), late = st.flatMap((a) => [a[3], a[4]]);
   check(st.length >= 5 && mid(late) <= 1.1, 'stay where you are and the fourth and fifth land on you (the middle shot, m)', late.length && mid(late));
   check(!errs.length, 'no page errors', errs.slice(0, 3));

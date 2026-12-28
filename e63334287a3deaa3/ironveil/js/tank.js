@@ -199,7 +199,9 @@
     m.group.updateMatrixWorld(true); MZ.set(0, 0, 3.78).applyMatrix4(m.barrel.matrixWorld); DIR.set(0, 0, 1).transformDirection(m.barrel.matrixWorld);
     if (Math.hypot(tk.kx - tk.lx, tk.kz - tk.lz) > TK.moved) tk.n = 0;
     tk.lx = tk.kx; tk.lz = tk.kz;
-    const e = TK.spread[Math.min(tk.n, TK.spread.length - 1)] / (MO.diffK || 1), near = tk.n ? 0 : TK.warn; tk.n++;
+    // Veteran's gunner is better from his second shell on, but his warning is no nearer than on Regular, and as every hit hurts more there it keeps the extra distance that makes it cost you the same
+    const w = !tk.n, e = TK.spread[Math.min(tk.n, TK.spread.length - 1)] / (w ? Math.min(1, MO.diffK || 1) : MO.diffK || 1), R = TK.blast[0];
+    const near = w ? R - (R - TK.warn) / Math.sqrt(Math.max(1, MO.hurtK || 1)) : 0; tk.n++;
     // where it comes down. The first one is only a warning: when it would burst too near (on the wall at your back, say) it looks for another spot, and takes the farthest it found
     let l = 0, ix = 0, iy = 0, iz = 0, far = -1;
     for (let i = 0; i < 10 && far < near; i++) {
