@@ -92,7 +92,9 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. With three or more players the better bots also go to the edge to meet ducklings still
+  ones when time is short. A yellow ring on the edge of the lawn shows where each next duckling walks on and fills up
+  over its last 3.6 seconds (`doors` in `draw.js`, looks only, worked out from the duckling's own place and `SQ.WALK`),
+  because on a computer they used to come in unseen from the side. With three or more players the better bots also go to the edge to meet ducklings still
   walking on: `pro` in `core.js` rolls for it afresh for each photo, never at 0.55 and below, about one photo in five at 0.62, always from 0.9 (the same scale as the
   stick in Selfie Stick, and as the best bots' tricks in Who Was It?). It used to be every photo from 0.7 and never below, so at a table of four, against three of 0.5, a
   bot of 0.69 won 24% and one of 0.71 won 32%; now it is 33% and 33%. In Who Was It? at three players that was 35% and 54%, now 44% and 43% (240 to 400 games each). Bots in
