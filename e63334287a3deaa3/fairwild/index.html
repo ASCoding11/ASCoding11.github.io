@@ -4555,7 +4555,7 @@ function openWard() {
   const t = H.pointAt(0); golfer.position.set(t.x, H.h(t.x, t.z), t.z); golfer.rotation.y = Math.atan2(-H.teeDir.x, -H.teeDir.z);
   GS.follow = 0; golferPose(0, 'iron'); golfer.visible = true;
   GS.mode = 'ward'; GS.titleT = Math.atan2(H.teeDir.z, H.teeDir.x) + 0.9; snapCam = true;
-  wardUI(); dressGolfer(); showScreen('ward', 'title');
+  wardUI(); dressGolfer(); showScreen('ward', 'title'); if (golfer.userData.close) golfer.userData.close();
 }
 function closeWard() {
   if (!TEST || QS.get('save')) store.set('wardrobe', WARD);

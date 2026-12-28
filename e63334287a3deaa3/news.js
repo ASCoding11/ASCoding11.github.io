@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.10', title: 'Golf Tour: a smaller download before the first hole', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Your golfer\'s full-size face now waits until you open the Wardrobe, so the first hole needs less.']},
     {date: '2026-12-28', version: '2.249.9', title: 'Putt Putt: missed holes, now in Spanish too', kind: 'fix',
      tags: ['Spanish', 'Putt Putt'], items: [
       'If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.']},
