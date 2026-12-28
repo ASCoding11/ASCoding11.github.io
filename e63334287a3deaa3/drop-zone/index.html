@@ -155,9 +155,10 @@ body:not(.touch) .bar .num{width:66px}   /* (100 is wider than 58 and ran into t
   background:radial-gradient(circle at center,var(--tint) 0 calc(var(--r)*.72),rgba(0,6,12,.34) calc(var(--r) - 7px),var(--rim) calc(var(--r) - 5px) var(--r),rgba(2,5,8,.985) calc(var(--r) + 2px))}
 #scopeR{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);overflow:visible}
 #hurt{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,30,20,.7) 100%);opacity:0}
-/* where a shot came from: a curved mark round the crosshair, on the side it came from (hitFrom) */
+/* where a shot came from: a red arrowhead on a ring round the crosshair, on the side it came from, and the red edge of the
+   view heavier on that side (hitFrom) */
 #from{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
-#from svg{position:absolute;--s:clamp(210px,38vmin,330px);left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity}
+#from svg{position:absolute;--s:clamp(280px,62vmin,520px);left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity}
 /* out in the storm: the edges of the view go a cold violet that breathes (updateWorldFx) */
 #stormv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(96,70,190,.55) 100%);opacity:0}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1743,7 +1744,7 @@ function ghost(geo,x,y,z,sx,sy,sz,ry){const P=curMP;if(!P||DECO)return;const p=g
   for(let i=0;i<p.count;i++){const v=_bv.fromBufferAttribute(p,i).applyMatrix4(_m4);mpGrow(P,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ)}}
 // a tree is one shape in two surfaces: the first `wood` corners are bark, the rest leaves
 function grown(geo,x,y,z,sx,sy,sz,hex,v,wood,B){const l0=LAY,d0=DECO,parts=geo.userData.two||(geo.userData.two=splitAt(geo,geo.userData.wood));DECO=1;
-  LAY=TX.BK;if(parts[0]&&curMP)curMP.hexv=wood;if(parts[0])shape(parts[0],x,y,z,sx,sy,sz,wood,v,1,B);LAY=TX.LV;shape(parts[1],x,y,z,sx,sy,sz,hex,v,1,B);LAY=l0;DECO=d0}
+  LAY=TX.BK;if(parts[0]&&curMP){curMP.hexv=wood;curMP.leaf=hex}if(parts[0])shape(parts[0],x,y,z,sx,sy,sz,wood,v,1,B);LAY=TX.LV;shape(parts[1],x,y,z,sx,sy,sz,hex,v,1,B);LAY=l0;DECO=d0}
 function splitAt(g,n){if(!n)return[null,g];const cut=(a,b)=>{const q=new THREE.BufferGeometry();for(const k of ['position','normal'])q.setAttribute(k,new THREE.Float32BufferAttribute(g.attributes[k].array.slice(a*3,b*3),3));q.userData.k=g.userData.k.slice(a*3,b*3);return q};return[cut(0,n),cut(n,g.attributes.position.count)]}
 // (its turn comes from where it stands, not Math.random, so every browser has the same rock and the same solid; navBlk keeps the
 // bots' map closing the cells round a big one, as the one box did)
@@ -1794,7 +1795,7 @@ function buildWorld(){
   chestSpots.push({x:32,y:0,z:91,yaw:0});
   for(const [x,z,r] of [[48,42,0],[52,42,0],[50,40.8,0],[66,46,1],[70,46,1],[78,58,0],[30,62,1],[26,66,0],[86,70,1]])bale(x,z,r);
   fence(40,28,40,46);fence(40,50,40,54);fence(25,54,34,54);
-  brk(220,4,()=>{if(curMP)curMP.hexv=0x3b8a3f;NOVIS=1;sbox(66,0,62,70,1.6,64,0x3b7d3a,4);sbox(66.5,1.6,62.3,68,2.6,63.7,0x2d3a46,4);sbox(64.5,0,61.6,65.6,1.3,64.4,0x1c1d20,4);NOVIS=0;
+  brk(220,4,()=>{if(curMP){curMP.hexv=0x3b8a3f;curMP.bk='metal'}NOVIS=1;sbox(66,0,62,70,1.6,64,0x3b7d3a,4);sbox(66.5,1.6,62.3,68,2.6,63.7,0x2d3a46,4);sbox(64.5,0,61.6,65.6,1.3,64.4,0x1c1d20,4);NOVIS=0;
     // the tractor: a green body and bonnet, a glass cab under a roof, big rear wheels, small front ones, an exhaust
     const T=SHP.tractor(),W=SHP.wheel(1),put=(g,c)=>deco(g,67,0,63,1,1,1,c);put(T.paint,0x3b8a3f);put(T.dark,0x2a2d31);put(T.glass,0x2b3945);put(T.lamp,0xfff2bd);
     for(const s of [-1,1])for(const [x,r,w] of [[68.6,.85,.52],[65.05,.55,.34]]){deco(W.tyre,x,r,63+s*1.03,r,w,r,0x1b1d22,0,Math.PI/2);deco(W.rim,x,r,63+s*1.03,r,w,r,0xe8c33a,0,Math.PI/2)}});
@@ -1950,13 +1951,13 @@ function buildWorld(){
       // a stone chimney breast up the wall opposite the door, where that cell has no window
       x(side,i,lv,W,a,b,y,cs){if(side===(dr==='e'?'w':'e')&&i===0&&!cs.length){wk(W,a+1.1,y,0,a+2.3,y+5.3,.26,0x9a958a,TX.SN,63^M_I^M_B);wk(W,a+1,y+5.3,-.04,a+2.4,y+5.45,.3,0x7f7a70,0,63^M_B)}}});c.chest(dr==='e'?0:1,0,0,0);c.floor(1,1,0)}
     // the sawmill: timber posts on stone pads, a tin roof on rafters
-    for(const [x,z] of [[150,282],[158,282],[166,282],[150,294],[158,294],[166,294]])brk(100,10,()=>{LAY=TX.PV;sbox(x-.3,0,z-.3,x+.3,5,z+.3,0x7a5232,10);LAY=0;kb(x-.45,0,z-.45,x+.45,.3,z+.45,0x9a958a,TX.SN,55);kb(x-.4,4.7,z-.4,x+.4,5,z+.4,0x5a3a20,0,59)});
+    for(const [x,z] of [[150,282],[158,282],[166,282],[150,294],[158,294],[166,294]])brk(100,10,()=>{if(curMP)curMP.bk='wood';LAY=TX.PV;sbox(x-.3,0,z-.3,x+.3,5,z+.3,0x7a5232,10);LAY=0;kb(x-.45,0,z-.45,x+.45,.3,z+.45,0x9a958a,TX.SN,55);kb(x-.4,4.7,z-.4,x+.4,5,z+.4,0x5a3a20,0,59)});
     {const E=[0x6b4a2a,0];SHADE=1;runs(()=>{for(let x=148;x<168;x+=4)for(let z=280;z<296;z+=4){SEAMM=[x<164,x>148,z<292,z>280];brk(100,10,()=>{if(curMP)curMP.hexv=0x8f9aa0;FK=[E,E,[0x9aa5ab,TX.CO],[0x8a6a44,TX.PH],E,E];sbox(x,5,z,x+4,5.3,z+4,0x6b4a2a,10);FK=null;
       kb(x+1.88,4.8,z,x+2.12,5,z+4,0x6b4a2a,TX.PV,8|1|2)});SEAMM=null}});SHADE=0}
     for(const [x,z] of [[153,286],[163,290]]){kb(x-1.2,0,z-.6,x+1.2,.28,z+.6,0xd9b98a,TX.PH,55);kb(x-1.1,.28,z-.45,x+1.1,.4,z+.5,0xcfae7c,TX.PH,55)}   // stacks of sawn planks (low, drawn only)
     for(const [x,z,r] of [[144,284,.45],[172,288,.5],[160,300,.4],[147,300,.5]])onLand(x,z,.05,()=>{deco(SHP.stump(),x,-.02,z,r,.45,r,0x6b4a2f,TX.BK);deco(SHP.log().end,x,.42-.01,z,r,.03,r,0xd9b98a)});   // stumps
     chestSpots.push({x:158,y:0,z:288,yaw:0});
-    brk(120,12,()=>{if(curMP)curMP.hexv=0x7a5232;for(let i=0;i<3;i++){const z=262+i*1.1;_e.set(0,0,Math.PI/2);_q.setFromEuler(_e);_m4.compose(_p.set(158,.55,z),_q,_s.set(.55,7,.55));if(curMP){const p=CYL.attributes.position;for(let k=0;k<p.count;k++){const v=_bv.fromBufferAttribute(p,k).applyMatrix4(_m4);mpGrow(curMP,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ)}}
+    brk(120,12,()=>{if(curMP){curMP.hexv=0x7a5232;curMP.bk='wood'}for(let i=0;i<3;i++){const z=262+i*1.1;_e.set(0,0,Math.PI/2);_q.setFromEuler(_e);_m4.compose(_p.set(158,.55,z),_q,_s.set(.55,7,.55));if(curMP){const p=CYL.attributes.position;for(let k=0;k<p.count;k++){const v=_bv.fromBufferAttribute(p,k).applyMatrix4(_m4);mpGrow(curMP,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ)}}
       deco(SHP.log().bark,158,.55,z,.55,7,.55,0x7a5232,0,i*1.3,0,Math.PI/2);deco(SHP.log().end,158,.55,z,.54,7,.54,0xd9b98a,0,i*1.3,0,Math.PI/2)}
     solid(154.5,0,261.4,161.5,1.1,264.8,12)});
     floorSpots.push({x:158,y:0,z:272},{x:146,y:0,z:276},{x:170,y:0,z:276},{x:158,y:5.3,z:288});}
@@ -2495,7 +2496,7 @@ function mpBreak(P,fx,by,whole){
   if(P.runs)for(const g of P.runs){g.dirty=true;runBuild(g)}
   shardsOff(P);if(!whole)shardsFor(P);
   _mc.set((P.min[0]+P.max[0])/2,(P.min[1]+P.max[1])/2,(P.min[2]+P.max[2])/2);
-  if(fx){const big=Math.max(P.max[0]-P.min[0],P.max[1]-P.min[1],P.max[2]-P.min[2])>2.5;debris(_mc,P.hex,big?12:6);sndAt(_mc);sfxBreak(1/(1+camera.position.distanceTo(_mc)*.07));sndAt()}
+  if(fx){debris(P);sndAt(_mc);sfxBreak(1/(1+camera.position.distanceTo(_mc)*.07));sndAt()}
   if(by&&by.alive&&P.hv){by.mats=Math.min(MAX_MATS,by.mats+P.hv*2);if(by===player)hint2(T('+{n} scrap',{n:P.hv*2}),'#f2d29b')}
   // whatever stood on it settles: chests and loot drop to what's under them now
   for(const c of chests)if(c.y>terrainH(c.x,c.z)+.05&&c.x>P.min[0]-1&&c.x<P.max[0]+1&&c.z>P.min[2]-1&&c.z<P.max[2]+1&&c.y>=P.min[1]-.2&&c.y<=P.max[1]+.6){c.y=groundAt(c.x,c.z,c.y-.01);drawChest(c)}
@@ -4633,6 +4634,9 @@ function gunAct(e,kind){const d=e===player?0:camera.position.distanceTo(e.pos);i
   sndAt()}
 const BIT_CAP=220;
 const bitMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0xffffff}),BIT_CAP);bitMesh.frustumCulled=false;bitMesh.setColorAt(0,new THREE.Color(1,1,1));bitMesh.count=0;scene.add(bitMesh);
+// broken stone flies as its own uneven lumps (one shape, stretched and turned differently each time)
+const chunkGeo=new THREE.IcosahedronGeometry(.62,0);{const a=chunkGeo.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),k=.7+((Math.abs(Math.sin(x*41.3+y*17.9+z*29.7))*977)%1)*.6;a.setXYZ(i,x*k,y*k,z*k)}chunkGeo.computeVertexNormals()}
+const chunkIM=new THREE.InstancedMesh(chunkGeo,new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),BIT_CAP);chunkIM.frustumCulled=false;chunkIM.setColorAt(0,new THREE.Color(1,1,1));chunkIM.count=0;scene.add(chunkIM);
 const bits=[];
 function bit(p,v,hex,size,life,grav){if(bits.length>=BIT_CAP)bits.shift();bits.push({p:p.clone(),v,hex,size,life,max:life,g:grav})}
 const rv=(a,up)=>new V3((Math.random()-.5)*a,up==null?(Math.random()-.5)*a:Math.random()*up,(Math.random()-.5)*a);
@@ -4658,7 +4662,25 @@ function cbImpact(p,mt,d,v){const F=CB_FX[mt]||CB_FX.stone,near=p.distanceToSqua
   if(F.du&&!RM)for(let i=0;i<2;i++)bit(p.clone().addScaledVector(d,-.1),rv(1.2,1.1),F.du,.2+Math.random()*.1,.5,-1)}
 // a shot landing on a player: a bigger star and a pop of confetti (blue off a shield, the player's own colour otherwise)
 function hitPop(p,hex,head){flash(p,null,head?0xffe36a:0xffffff,head?1.15:.85,.11);for(let i=0;i<(head?8:5);i++)bit(p,rv(6,5),i%2?hex:0xffffff,.1,.38,13);hitSpark(p,hex,head)}
-function debris(p,hex,n){for(let i=0;i<(n||8);i++)bit(p.clone().add(new V3((Math.random()-.5)*2.4,(Math.random()-.5)*2,(Math.random()-.5)*2.4)),new V3((Math.random()-.5)*5,Math.random()*5,(Math.random()-.5)*5),hex||0xc7955a,.35,.9,14)}
+// A broken map piece comes apart into what it was made of: wood and crates into boards and splinters, stone into uneven
+// lumps and grit, metal into bent sheets and rods, hay into straws; a tree sheds leaves too. The bits start inside the
+// space the piece filled, tumble, land flat and shrink away. Fewer on Fast and on phones; with reduced motion they drop.
+// Each row: [how many in ten, long, thick, wide, colour (0 = the piece's own)]
+const DEBRIS={wood:[[4,1.3,.1,.26,0],[6,.7,.05,.08,0xd9b07a]],crate:[[6,.95,.14,.34,0],[4,.65,.08,.1,0xd9b07a]],
+  stone:[[6,.55,.4,.48,0],[4,.18,.15,.17,0]],metal:[[6,.65,.035,.42,0],[4,.95,.06,.06,0x4a4f57]],hay:[[8,.75,.07,.08,0],[2,.55,.06,.07,0xfbe59a]]};
+const shade=(hex,k)=>_col.setHex(hex).multiplyScalar(k).getHex();
+function debris(P){
+  const lo=gfxPref==='fast'||touchUI,mn=P.min,mx=P.max,ex=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],big=Math.max(...ex),R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,rock=R===DEBRIS.stone;
+  const sz=clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
+  const throwIt=(p,box,hex,life,grav,isRock,lift)=>{const out=new V3(p.x-_mc.x,0,p.z-_mc.z).normalize().multiplyScalar(1+Math.random()*2.2);
+    bit(p,RM?new V3():out.add(rv(2,0)).setY(Math.random()*lift),hex,1,life,grav);const b=bits[bits.length-1];b.rock=isRock;b.box=box;b.q=q();b.a=0;
+    b.flat=isRock?q():new THREE.Quaternion().setFromAxisAngle(_cl.set(0,1,0),Math.random()*6.28);b.w=RM?0:(3+Math.random()*7)*(Math.random()<.5?-1:1);
+    b.ax=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();b.floor=floor+(isRock?box.y*.4:.04)+Math.random()*.05};
+  const at=i=>(mn[i]+mx[i])/2+(Math.random()-.5)*Math.min(ex[i],4.5)*.85;
+  for(let i=0;i<n;i++){const r=R[i*7%10<R[0][0]?0:1],j=()=>sz*(.65+Math.random()*.7);
+    throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),1.2+Math.random()*.6,rock?16:13,rock,rock?4:5)}
+  if(P.leaf!=null)for(let i=0;i<(lo?8:16);i++)throwIt(new V3(at(0),mx[1]-Math.random()*Math.min(ex[1]*.45,2.5),at(2)),new V3(.26,.025,.17),shade(P.leaf,.85+Math.random()*.4),1.5+Math.random()*.8,3.5,false,2);
+}
 // a knockout: a burst of stars, confetti in the player's colour and a few pale puffs that drift up (no mess)
 // (November 2026: a bigger pop: a white star inside a wider flash of the player's colour, confetti thrown up and a ring of
 // it out flat, pale puffs, and a slow column of gold sparkles rising where they were; fewer bits on Fast and on phones)
@@ -4683,9 +4705,10 @@ function updateFx(dt){
       {const fs=f.size*(.55+.45*k);_o.scale.set(fs,fs,fs*f.len)}_o.updateMatrix();flIM.setMatrixAt(i,_o.matrix);flIM.setColorAt(i,_col.setHex(f.hex).multiplyScalar(.35+.65*k))}
     _o.scale.set(1,1,1);flIM.count=flashes.length;flIM.visible=flashes.length>0;flIM.instanceMatrix.needsUpdate=true;flIM.instanceColor.needsUpdate=true}
   for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt);if(b.box){if(b.p.y<b.floor){b.p.y=b.floor;b.v.set(0,0,0);b.w=0;b.q=b.flat;b.a=0}b.a+=b.w*dt}}
-  if(!bits.length&&!bitMesh.count)return;
-  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);if(b.box){_o.quaternion.copy(b.q);_o.rotateOnWorldAxis(b.ax,b.a);_o.scale.copy(b.box).multiplyScalar(Math.min(1,k*3.5))}else _o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();bitMesh.setMatrixAt(i,_o.matrix);bitMesh.setColorAt(i,_col.setHex(b.hex))}
-  bitMesh.count=bits.length;bitMesh.instanceMatrix.needsUpdate=true;if(bitMesh.instanceColor)bitMesh.instanceColor.needsUpdate=true;
+  if(!bits.length&&!bitMesh.count&&!chunkIM.count)return;
+  let nb=0,nr=0;
+  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);if(b.box){_o.quaternion.copy(b.q);_o.rotateOnWorldAxis(b.ax,b.a);_o.scale.copy(b.box).multiplyScalar(Math.min(1,k*3.5))}else _o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();const im=b.rock?chunkIM:bitMesh,j=b.rock?nr++:nb++;im.setMatrixAt(j,_o.matrix);im.setColorAt(j,_col.setHex(b.hex))}
+  bitMesh.count=nb;chunkIM.count=nr;for(const im of [bitMesh,chunkIM]){im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}
 }
 // ---- Pretty-only effects (November 2026). Only how things look: they draw their random numbers from their own
 // generator (fxR), never Math.random, so nothing the game rolls (loot, bots, spawns) moves because of them.
@@ -7574,13 +7597,19 @@ hudStatic();
 // turns as you turn, and fades over FROM_T; another hit from the same one lights it again, wider for a harder hit.
 const FROM_T=1.5,froms=[];
 function hitFrom(id,pos,amt){
-  if(!froms.length)for(let i=0;i<4;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('viewBox','-50 -50 100 100');d.innerHTML='<path fill="none" stroke="rgba(20,4,2,.55)" stroke-width="5.4" stroke-linecap="round"/><path fill="none" stroke="#ff5a45" stroke-width="3.2" stroke-linecap="round"/>';$('from').appendChild(d);froms.push({d,t:0,id:'',x:0,z:0})}
-  const f=froms.find(f=>f.t>0&&f.id===id)||froms.reduce((a,b)=>b.t<a.t?b:a),w=clamp(.2+amt/220,.24,.55),x=(46*Math.sin(w)).toFixed(1),y=(-46*Math.cos(w)).toFixed(1);
-  f.t=FROM_T;f.id=id;f.x=pos.x;f.z=pos.z;for(const q of f.d.children)q.setAttribute('d','M-'+x+' '+y+'A46 46 0 0 1 '+x+' '+y)}
+  if(!froms.length)for(let i=0;i<4;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('viewBox','-50 -50 100 100');d.innerHTML='<path fill="none" stroke="rgba(20,4,2,.8)" stroke-width="3" stroke-linejoin="round"/><path fill="#ff3b28" stroke="#ffe3dc" stroke-width=".8" stroke-linejoin="round"/>';$('from').appendChild(d);froms.push({d,t:0,id:'',x:0,z:0})}
+  const f=froms.find(f=>f.t>0&&f.id===id)||froms.reduce((a,b)=>b.t<a.t?b:a),w=clamp(.3+amt/200,.34,.62),P=(r,a)=>(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1);
+  const path='M'+P(40,-w)+'L'+P(45.5,-w)+'A45.5 45.5 0 0 1 '+P(45.5,-.13)+'L'+P(50,0)+'L'+P(45.5,.13)+'A45.5 45.5 0 0 1 '+P(45.5,w)+'L'+P(40,w)+'A40 40 0 0 0 '+P(40,-w)+'Z';
+  f.t=FROM_T;f.id=id;f.x=pos.x;f.z=pos.z;for(const q of f.d.children)q.setAttribute('d',path);glowAt=f}
+// the red edge of the view leans to the side of the latest shot for as long as its mark is fresh (the storm's stays even)
+let glowAt=null,glowBg='';
 function drawFrom(dt){
+  let bg='';
   for(const f of froms){if(f.t<=0)continue;f.t=player.alive&&inMatch?Math.max(0,f.t-dt):0;
-    const x=f.x-player.pos.x,z=f.z-player.pos.z,sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
-    f.d.style.opacity=Math.min(1,f.t/.7).toFixed(2);if(f.t>0)f.d.style.transform='rotate('+Math.atan2(x*cy-z*sy,-x*sy-z*cy).toFixed(3)+'rad)'}}
+    const x=f.x-player.pos.x,z=f.z-player.pos.z,sy=Math.sin(player.yaw),cy=Math.cos(player.yaw),a=Math.atan2(x*cy-z*sy,-x*sy-z*cy),pop=RM?1:1+.14*Math.max(0,f.t-FROM_T+.16)/.16;
+    f.d.style.opacity=Math.min(1,f.t/.7).toFixed(2);if(f.t>0)f.d.style.transform='rotate('+a.toFixed(3)+'rad) scale('+pop.toFixed(3)+')';
+    if(f===glowAt&&f.t>FROM_T-.9)bg='radial-gradient(ellipse at '+Math.round(50+34*Math.sin(a))+'% '+Math.round(50-34*Math.cos(a))+'%,transparent 42%,rgba(215,28,16,.9) 100%)'}
+  if(bg!==glowBg)hud.hurt.style.background=glowBg=bg}
 let hurtA=0,hitT=0,lastHud='',bannerTimer=0,placeT=0,stormSeen='';
 // The hit marker pops in a little large and settles (bigger and gold for a headshot); a knockout of yours gets a big red
 // one that holds a moment, with its own sound. Web Animations, so restarting it costs no layout; reduced motion: no pop.
@@ -8722,7 +8751,19 @@ function looseOf(k){let im=looseIM[k];if(!im){let geo;if(GUN_MAG[k])geo=rlCut(GU
 function emptyOf(src,k){let im=emptyIM.get(src);if(!im)emptyIM.set(src,im=rlMesh(rlCut(src.geometry,k,false),src.material));return im}
 const RELOAD_ST={mag:[[.2,'out'],[.58,'in'],[.85,'rack']],hc:[[.12,'open'],[.3,'shell'],[.42,'shell'],[.54,'shell'],[.82,'shut']],
   sg:[[.14,'shell'],[.28,'shell'],[.42,'shell'],[.56,'shell'],[.7,'shell'],[.88,'rack']],sr:[[.14,'open'],[.5,'in'],[.86,'shut']]};
-const _kc=new V3();let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
+// The camera's lift (December 2026): the whole view moves up its own screen-up, never turning, so the crosshair line is still the
+// shot line. It lifts as you look steeply up (your body drops under the crosshair instead of filling the view), and by as much
+// again as it takes to see your chest when a low wall or rock behind you would hide it.
+const _kc=new V3(),_cu=new V3(),_cv=new V3(),_cz=new V3();let camLift=0;
+function liftFor(tgt,pivot,U,back,near,vp){
+  const base=1.4*sm01((vp-.1)/.7),top=2.4,feet=tgt.pos.y+(tgt.sy||0),head=(h)=>{if(h<.01)return 0;const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h};
+  for(const at of tgt.dn?[.45]:[.85,1.35])for(let i=0;i<6;i++){const h=head(base+(top-base)*i/5),q=_cv.copy(pivot).addScaledVector(U,h),t=raycast(arr(q),arr(back),near,null,false);
+    q.addScaledVector(back,t.hit?Math.min(near,Math.max(.3,t.t-.25)):near);q.y=Math.max(q.y,terrainH(q.x,q.z)+.25);
+    const to=_cz.set(tgt.pos.x,feet+at,tgt.pos.z).sub(q),L=to.length();
+    if(L<.6||!raycast(arr(q),arr(to.divideScalar(L)),L-.45,null,false).hit)return h}
+  return head(base);   // nothing this high clears it (a whole wall): only the lift for looking up
+}
+let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
 function updateCamera(dt){
   const tgt=camTarget();
   if(!tgt){
@@ -8762,13 +8803,15 @@ function updateCamera(dt){
   const so=(1-camAir)*(side&&side.hit?Math.max(0,side.t-.25):camSide);
   const pivot=_cp.copy(head).addScaledVector(r,so);
   const near=ads&&w?w.ad:4,want=near+(7-near)*camAir,back=_cb.copy(f).negate();
+  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(tgt,pivot,U,back,near,vp);
+    camLift=airy?0:camLift+(to-camLift)*(1-Math.exp(-dt*(to>camLift?12:5)));pivot.addScaledVector(U,camLift)}
   const res=raycast(arr(pivot),arr(back),want,null,false);
   const d=res.hit?Math.min(want,Math.max(.3,res.t-.25)):want;
   camDist=d<camDist?d:camDist+(d-camDist)*Math.min(1,dt*8);
   setNear(airy?.5:camDist<1.2?.08:.15);   // pulled in against a wall: a nearer plane so the wall isn't cut open
   camera.position.copy(pivot).addScaledVector(back,camDist);
   {const gy=terrainH(camera.position.x,camera.position.z)+.25;if(camera.position.y<gy)camera.position.y=gy}   // never under the land
-  camera.lookAt(_cl.copy(pivot).addScaledVector(f,20));
+  camera.lookAt(_cl.copy(camera.position).addScaledVector(f,20));   // the view's own direction: the shot line is the crosshair's
   // a crowbar hit of yours: a small shake for about a sixth of a second (not with reduced motion)
   // a crowbar hit of yours: the view is nudged the way the blow went (in and down, with a slight roll) in 30 ms and settles
   // over about a fifth of a second, with a little jolt (not with reduced motion; the aim itself doesn't move)
@@ -9391,7 +9434,7 @@ if(navigator.webdriver)window.__dz={rampMeets,cheerTarget,cheerT,cheerC,get gotM
   fire(){const w=heldW(player),s=heldItem(player);updateCamera(0);playerShoot();if(s&&w)s.n=w.mag;player.cd=0},
   draws(){return renderer.info.render.calls},
   setNoRender(v){window.__noRender=!!v},onNode,updateRemotes,renderOnce(){piecesTick(0);mpFlush();syncLimbs();drawScene()},get fxTier(){return fxTier},set fxTier(v){fxTier=v},get lookKey(){return lookKey},mpieces,mpBreak,mpSetHp,resetMap,mpAt,allRuns,brokenBits,applyBits,sendEv,get brokenN(){return brokenN},hash,setMapV(v){mapV=v},get mapV(){return mapV},mapSize:MAP,ICONS,paintControl,get mapBg(){if(!mapBg)buildMapBg();return mapBg},removePiece,wallSpec,pushOut,SPEED,AIR,BODY:{R,H},buildings,rampIn,updateBots,updatePlayer,
-  GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,sfxBuild,initAudio,sndAt,setVol,stormHum,isADS,KICK,
+  GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,chunkIM,bitMesh,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,sfxBuild,initAudio,sndAt,setVol,stormHum,isADS,KICK,
   STUCK_LOG,inPath,inN,bldAt,setGoal,walkH,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
   landOk,landFit,landUnder,skirtOf,skirtList,pieceBox,buildList,applyBuilds,handleEvent,get bdDirty(){return bdDirty},bdGone,ED_N,edRects,edOk,pieceShape,partsOf,partList,partIM,pieceInst,editPiece,wouldTrap,openEdit,closeEdit,confirmEdit,editKey,editKeyUp,editTarget,editTile,edTileAt,edPoint,edName,screenRay,setEditRelease,get editRelease(){return editRelease},get editHold(){return editHold},get editLatch(){return editLatch},get editHelp(){return editHelp},set editHelp(v){editHelp=!!v},updateEdit,canEdit,pieceMatrix,pieceCentre,EDIT_TAP,EDIT_RANGE,pressCode,get edit(){return edit},get editAim(){return editAim},get buildCd(){return buildCd},rampH,rampAt,rampBlocked,solidAt,rayRamp,rhash,COST,JUMP,GRAV:G,STEP,RT,MAXL,terrainH,walkH,terrainSlope,rayTerrain,TH,TN,TS,TM,LVL,LAKE,PADS,SHED_Y,chestSpots,floorSpots,buildings,footprints,get groundMesh(){return groundMesh},
   Face,FACE_STARTS,FACE0,faceOf,faceBits,faceStr,faceRows,faceSpot,faceZ,bagFace,setShowFaces,NOOB,get myFace(){return myFace},get showFaces(){return showFaces},
