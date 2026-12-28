@@ -199,6 +199,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 
 **A blend keeps to one side** (December 2026; `A.mix(P, T, w, mask, was)` in `js/anim.js`): two poses are mixed the shortest way round, and picked afresh every frame that way swaps when they come half a turn apart, so the arm jumped right round in one frame. Every move now carries a memory of the side each joint went (`m.was`, and `m.was2` when a move is mixed in twice). Pass one for any blend whose two poses both move a lot. `tests/falls.js` checks it.
 
+**Halogen's blink** (`dash` in `js/machines.js`): he lands only on a clear spot on the roof, at least 2.2 m from the hero in the dark and 3.6 m in the light. A spot over the edge or inside a vent gets him pushed out in the same step, with his feet still on the old spot, and his hips and hands jump half a metre. Anything that moves an actor in one step also sets `pp` to `pos` and `_lk` to null.
+
 **How a beaten man comes to rest** (December 2026; `js/rag.js`): a joint only counts what is under its own feet as floor, so one that touches the side of a box is pushed out and not lifted onto it, and while his hips hang over a drop nothing holds his head or arms to the edge (`hang`), so he slides off. Before, 8 of 72 men thrown at a roof vent stayed hanging from it upright. `tests/falls.js` checks it.
 - **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
   chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
