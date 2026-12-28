@@ -383,7 +383,7 @@
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
     dodge: { dur: 0.42, clip: 'dodge', clipL: 'dodgeL', c0: 0.1, c1: 1.1, mask: 'full', keepWeapon: true, fit: true, in: 0.06, out: 0.12 },
-    roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
+    roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.1, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
     jumpUp: { dur: 0.5, hold: true, proc: 'jump', clip: 'hop', keepWeapon: true, in: 0.06 },
     land: { dur: 0.45, proc: 'land', keepWeapon: true, in: 0 },
@@ -1721,13 +1721,13 @@
         ikPole(up, lo, hd, tg, _rp, 1); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
     }
-    /* an arm that lets go (its w falls) turns no faster than any other joint, until it has caught up with the pose: from a line overhead to a
-       roll's hand by the floor is half a turn, and half-way there it went over in a single frame */
+    /* an arm on its way to a line or off one (its w changes) turns no faster than any other joint, until it has caught up: from a line overhead
+       to a roll's hand by the floor is half a turn, and half-way there it went over in a single frame */
     for (i = 0; i < 2; i++) {
       s = i ? 'r' : 'l'; h = this.handAt[s]; if (!h) continue; up = this.bones['upperarm_' + s]; lo = this.bones['lowerarm_' + s];
       var c = h.was || (h.was = { u: up.quaternion.clone(), f: lo.quaternion.clone(), w: 0, on: false }), far = false;
-      c.on = !this._snap && (h.w < c.w - 1e-4 || c.on && h.w < c.w + 1e-4); c.w = h.w;
-      if (c.on) { far = c.u.angleTo(up.quaternion) > TURN * dt || c.f.angleTo(lo.quaternion) > TURN * dt; if (far) { up.quaternion.copy(c.u.rotateTowards(up.quaternion, TURN * dt)); lo.quaternion.copy(c.f.rotateTowards(lo.quaternion, TURN * dt)); up.updateMatrixWorld(true); } else if (h.w < .003) c.on = false; }
+      c.on = !this._snap && (c.on || Math.abs(h.w - c.w) > 1e-4); c.w = h.w;
+      if (c.on) { far = c.u.angleTo(up.quaternion) > TURN * dt || c.f.angleTo(lo.quaternion) > TURN * dt; if (far) { up.quaternion.copy(c.u.rotateTowards(up.quaternion, TURN * dt)); lo.quaternion.copy(c.f.rotateTowards(lo.quaternion, TURN * dt)); up.updateMatrixWorld(true); } else if (h.w < .003 || h.w > .995) c.on = false; }
       c.u.copy(up.quaternion); c.f.copy(lo.quaternion);
     }
   };
