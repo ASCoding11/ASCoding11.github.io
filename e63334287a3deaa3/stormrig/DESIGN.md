@@ -706,3 +706,5 @@ One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on t
 | **The Storm Engine** | reef round (150,-1150), radius 230, flat at y -6 | three masts (62 m) on rock bases at radius 125; the middle 70 m clear for the Breakwater |
 
 Skerries and small stacks between, so there is always something to fly past.
+
+**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`SP.bird` in suit.js). Drawing only.
