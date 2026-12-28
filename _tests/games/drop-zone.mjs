@@ -581,6 +581,15 @@ export default {
       const air = rows.filter(r => !r[0]), top = Math.max(0, ...air.filter(r => Math.abs(r[1]) < 2).map(r => r[2])), low = Math.min(9, ...air.filter(r => r[1] < -6).map(r => r[2]));
       t.check(top > 0.15 && low < 0.1, `over the top of a jump the lower foot was drawn up ${(top * 100).toFixed(0)} cm, and coming down it reached to ${(low * 100).toFixed(0)} cm`);
     },
+    'a jump throws the free arm out, and it comes back after landing': async t => {
+      await field(t); await t.run(600);
+      // how far out to the left of your spot the left elbow is, and how high the hips have you
+      const out = () => t.eval(() => { const p = __dz.player, m = p.model; m.updateMatrixWorld(true); const q = m.userData.bones[4].getWorldPosition(new p.pos.constructor()); return -((q.x - p.pos.x) * Math.cos(p.yaw) - (q.z - p.pos.z) * Math.sin(p.yaw)); });
+      const stood = await out(); await t.eval(() => { __dz.keys.clear(); __dz.keys.add('Space'); }); await t.run(34); await t.eval(() => { __dz.keys.clear(); });
+      let wide = 0; for (let i = 0; i < 16; i++) { await t.run(34); wide = Math.max(wide, await out()); }
+      await t.run(900); const after = await out();
+      t.check(wide > stood + 0.14 && Math.abs(after - stood) < 0.04, `the left elbow is ${(stood * 100).toFixed(0)} cm out standing, ${(wide * 100).toFixed(0)} cm in a jump and ${(after * 100).toFixed(0)} cm after it`);
+    },
     'jumping while sidestepping, the feet stay apart off the ground and back onto it': async t => {
       await field(t); await t.run(600);
       const set = keys => t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys);
@@ -753,6 +762,7 @@ export default {
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
+    { name: 'the arms stay put through a jump', find: 'jw=u.jw=(u.jw||0)+((hop&&', put: 'jw=u.jw=(u.jw||0)+((0&&', test: 'a jump throws the free arm out, and it comes back after landing' },
     { name: 'a kneeling head cannot be hit', find: 'if(!online&&e.model&&e.model.userData.rk>0){', put: 'if(0){', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a bot stays on its knee', find: 'if(e.revT>0&&u.rvA>0)return e.revId;', put: 'if(e.revT>0)return e.revId;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'nobody drinks', find: 'to=sm01(e.useT/.3);', put: 'to=0;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },

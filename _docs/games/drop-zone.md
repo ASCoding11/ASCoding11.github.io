@@ -498,7 +498,10 @@ falling (`T`, `R` in `animModel`): the knees gather over the top and the legs re
 legs splay out, never in under each other. While sidestepping the foot that was in front on the ground is the one that
 leads through the air, and at touchdown the lanes are open at once (nothing is planted yet), so the shoes stay apart from
 take-off to landing. Stopping from a sidestep, the foot that steps comes down at least `PL_APART` out to its own side of
-the other (`plantFeet`), so the two don't close up.
+the other (`plantFeet`), so the two don't close up. Above the legs
+(`u.jw` in `poseModel`, December 2026) the free arm (the crowbar's left, or a pistol held one-handed) is flung up and out
+to the side as the feet leave and stays wide on the way down, the crowbar's hand lifts with it, and the chest rocks back
+rising and forward falling, turned with the leading leg. A two-handed weapon stays in both hands: only the chest moves.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.

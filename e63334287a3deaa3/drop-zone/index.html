@@ -8363,6 +8363,14 @@ function poseModel(e,dt){
     if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
   else if(u.rk>0&&!(u.dk>0)){const a=u.rv?entById(u.rv):null,au=a&&a.model&&a.model.userData.up||0;u.pr=RM?0:pressAt(now)*(1-au*1.25);pf[0]-=sm01(u.rk)*(.4*(1-.6*au)+.08*u.pr)}   // (picking up: bent over them, pressing down, then coming up with them)
   else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
+  // a jump on foot, above the legs: the free arm is flung up and out as the feet leave and stays wide coming down (the bar's
+  // hand lifts with it), the chest rocks back on the way up and over the knees on the way down, turned with the leading leg.
+  // p as the legs have it (0 leaving, 1 coming down), kept for the moment it takes to ease out after landing
+  const jw=u.jw=(u.jw||0)+((hop&&u.hopT>.06&&!lo&&!bld&&!hh&&!RM?1:0)-(u.jw||0))*(1-Math.exp(-dt*(hop?16:11)));
+  if(jw>.005){if(hop)u.jp=clamp((8-e.vel.y)/16,0,1);const fall=sm01((u.jp-.35)/.5),a=jw*u.cbw*(1-(e.aimK||0));
+    pf[0]+=jw*(.12-.34*fall);pf[1]+=jw*(u.hj?.2:-.2)*(1-.5*fall);
+    pf[2]+=(-1.25-.2*fall-pf[2])*a;pf[4]+=(-1.75+.3*fall-pf[4])*a;pf[12]+=(.6-.25*fall-pf[12])*a;
+    if(cb){pf[16]+=.1*jw;pf[17]+=(.16-.1*fall)*jw}}
   if(u.fp){   // just been hit (hurtFx)
     u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
     for(let i=0;i<7;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
