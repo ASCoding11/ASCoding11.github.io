@@ -110,13 +110,14 @@
     var fwd = new T.Vector3(Math.sin(attacker.yaw), 0, Math.cos(attacker.yaw)), best = null, bs = -1;
     RP.G.ents.forEach(function (e) {
       if (e === attacker || !e.alive || e.team === attacker.team && !opts.any) return;
-      if (e.team === 'civ') return;
+      // people in the street: only the player's own blows, never the staff and the people a job put there (keep), never one on the ground
+      var civ = e.team === 'civ'; if (civ && !(opts.street && e.ped && !e.keep && e.state !== 'down')) return;
       var to = e.pos.clone().sub(attacker.pos); var dy = to.y; to.y = 0;
       var d = to.length(); if (d > reach + e.radius || Math.abs(dy) > 1.2) return;
       var ang = Math.acos(M.clamp(to.normalize().dot(fwd), -1, 1)) / D2R;
       if (ang > coneDeg / 2 && d > 0.6) return;
-      var sc = 1 - ang / 180 - d * 0.2;
-      if (sc > bs) { bs = sc; best = e; }
+      var sc = 1 - ang / 180 - d * 0.2 - (civ ? 10 : 0);   // an enemy in reach always comes first
+      if (sc > bs || !best) { bs = sc; best = e; }
     });
     if (best) {
       var dir = best.pos.clone().sub(attacker.pos).setY(0).normalize();

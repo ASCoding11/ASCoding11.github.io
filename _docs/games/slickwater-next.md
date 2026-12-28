@@ -68,6 +68,11 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   The captured `diveRoll` was filmed beside the player's roll and left out: it ends sideways in a crouch, ours ends standing.
 - **Old people walk at 0.9 to 1.1 m/s** (`aged` in `js/peds.js`; 1.2 on a crossing), the pace their own walk was made for. At everyone
   else's pace its short steps looked like hurrying. Whoever walks with one of them goes at their pace.
+- **Fists and feet hit people in the street.** `RP.Combat.melee` left out everybody of the team `civ`, so a punch went through every
+  passer-by, although cars and bullets hit them. Now a blow without a blade (`opts.street`, set in `startMelee`) reaches them too: the first two
+  make them flinch and run, the third puts them down (`hurt` in `js/peds.js`, which also reports the crime, so `stepMelee` doesn't). An enemy
+  in reach always comes first, people a job or a shop put there (`keep`) and people already down are left alone, a knife never touches a
+  passer-by, and beside a locked parked car the blow is for its window unless somebody is more straight ahead. Test: `tests/punch.js`.
 - **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
 - **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
 - **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).

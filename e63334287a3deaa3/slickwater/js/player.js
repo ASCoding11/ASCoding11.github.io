@@ -994,12 +994,29 @@
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     // soft lock: turn to the nearest enemy in front
     var tgt = move === 'stomp' ? down : nearestEnemy(p, 3.2, 120);
+    // nobody to fight here: whoever stands in front. A blade never touches the people in the street, and at a parked car the blow is for its window unless he is the one faced
+    p.melee.street = !p.melee.blade;
+    if (!tgt && p.melee.street) {
+      tgt = nearestPerson(p, 1.9, 110);
+      var kc = RP.Use.best && RP.Use.best.id === 'kerb' && RP.Parked ? RP.Parked.nearest(p.pos.x, p.pos.z, 3.4) : null;
+      if (kc && (!tgt || Math.abs(M.wrap(Math.atan2(kc.x - p.pos.x, kc.z - p.pos.z) - p.yaw)) < Math.abs(M.wrap(Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - p.yaw)))) { tgt = null; p.melee.street = false; }
+    }
     if (tgt) p.yaw = Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z);
     p.melee.tgt = tgt && tgt.pos.distanceTo(p.pos) < 2 ? tgt : null;
     // step in so the blow lands: close most of the gap beyond arm's length
     if (tgt && move !== 'runPunch') { var gap = tgt.pos.distanceTo(p.pos) - 0.78; if (gap > 0.05 && gap < 1.6) p.lunge = Math.max(p.lunge || 0, Math.min(1, gap * 0.9)); }
     if (move === 'runPunch') p.lunge = 1.6;
     RP.Audio.mech('swing', p.pos);
+  }
+  // somebody in the street, close and in front: no enemy near, so the blow is meant for him
+  function nearestPerson(p, r, cone) {
+    var best = null, bd = r, f = fwdOf(p.yaw), E = RP.G.ents, i, e, dx, dz, d;
+    for (i = 0; i < E.length; i++) {
+      e = E[i]; if (!e.ped || !e.alive || e.keep || e.state === 'down' || Math.abs(e.pos.y - p.pos.y) > 1.2) continue;
+      dx = e.pos.x - p.pos.x; dz = e.pos.z - p.pos.z; d = Math.hypot(dx, dz); if (d > bd || d > 0.3 && (dx * f.x + dz * f.z) / d < Math.cos(cone * D2R / 2)) continue;
+      bd = d; best = e;
+    }
+    return best;
   }
   function nearestEnemy(p, r, cone) {
     var best = null, bd = r, f = fwdOf(p.yaw);
@@ -1020,9 +1037,9 @@
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
-      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, part: m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? 'torso' : 'head', blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
+      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, part: m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? 'torso' : 'head', blade: m.blade, street: m.street, quiet: m.weapon.quiet, weapon: m.weapon });
       if (!e && !m.def.push && RP.Use.best && RP.Use.best.id === 'kerb' && RP.Parked) { var kc = RP.Parked.nearest(p.pos.x, p.pos.z, 3.4); if (kc && Math.abs(M.wrap(Math.atan2(kc.x - p.pos.x, kc.z - p.pos.z) - p.yaw)) < 1.3) { m.hit = true; RP.Parked.smash(p); RP.Cam.shake(0.12); } }   // (at the door of a locked car: the window goes. The only quick way in on a pad or a phone)
-      if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
+      if (e) { m.hit = true; if (!e.civ) crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down && !e.civ) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
     if (m.t >= m.def.dur) {
       var q = m.queued; p.melee = null; p.actor.strikeAt = null;
