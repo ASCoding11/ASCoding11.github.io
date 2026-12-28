@@ -40,6 +40,15 @@ and seed), and nothing about it is sent or saved. If the files don't arrive with
 testing) everyone is the body made in code, as before. Phones and Fast load the half-size pictures. The Locker cuts its
 gear coarser over these bodies (`cutFor` in `locker.js`).
 
+**Where an avatar's own clothes and hair must not show (December 2026, all in `js/real.js`).** The sleeve's colour starts
+at `armhole`, a line cut through the triangles, not at whichever of them the arm's bone moves (saw teeth at every
+shoulder). A corner's colour kind (`flag`) goes by its whole triangle, or skin next to cloth turns white (palms,
+fingertips). The shirt cuff left at the wrist is the end of the bracer or wraps, drawn in to the wrist. The hips and
+the jacket's hem are kept inside the skirt and the belt (`SKIRT`), and the hem is plain cloth (a body's `aR.y` up to
+0.45), because the picture has a dark gap there. A woman's own tied hair is brought in to the neck (`NAPE`). Light hair
+shows its strands less than dark hair, or it looks spotted. In `js/body.js` the light on a pixel that already turns
+away from the camera is faded (`ek`): it was a row of bright dots along every cheek, ear and finger against the sun.
+
 **The rest of the look** is made in code when the page loads, no pictures or models fetched: `js/flora.js` draws one leaf
 picture and builds the tree crowns, pine boughs, bushes, grass and ferns from sprays cut out of it (a spray fades
 out when it comes between you and the camera: `W.watch`), `js/stones.js` the boulders, the stone ring, the Old Arch
