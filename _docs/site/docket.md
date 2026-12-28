@@ -18,6 +18,18 @@ import can also arrive as a `hashchange`. Its `preview.jpg` has two WebP copies 
 `preview-1920.webp`, which the home page shows (see `index.html`): make them again if the picture is retaken. No ads
 on this page.
 
+**Moodle and Schoology calendar files.** Both write a due date as a plain event, so `finishEvent` checks each one-off
+event with `moodleTask` and `schoologyTask` before keeping it as an event. Moodle: a numbered uid (`123@site`), a category
+(the course), no length, and a title ending "is due" (assignment) or "closes" (quiz). "opens", "is due to be graded" and
+events with no category stay events. Schoology: the event's link goes to `schoology.com/assignment/<number>`; the class isn't
+in the file, so it's left blank. They are saved like any other calendar assignment (`src:'ics'`, id `ics-<uid>`), and
+`fromCanvas` decides whether the page may say "Canvas" on one. The Moodle rule follows Moodle's own export code. The
+Schoology rule follows one real event a user posted online, so check it against a real file when one turns up. Blackboard
+and Brightspace files aren't recognised yet; their due dates stay events.
+
+**Several files at once.** `handleFiles` copies the file list before it reads anything. The change handler clears the
+file box straight away, which empties the live list, so without the copy only the first file is imported.
+
 **On a phone or tablet** (`(hover:none) and (pointer:coarse)`) the Canvas tab puts the calendar feed first and shows the
 bookmark as copy-the-code only: no drag button or keyboard shortcuts, since there is no bookmarks bar. `.on-pc` and
 `.on-touch` hold the words that differ. Under 520 px the add tabs drop their "a" (`.lg`) so all four fit.
