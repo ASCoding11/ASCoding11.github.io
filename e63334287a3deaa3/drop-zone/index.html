@@ -2929,10 +2929,9 @@ function tryBuild(s,owner,quiet,oid){
   if(owner&&owner.local){const sh=pieceShape(s,0);if(wouldTrap(sh.boxes,sh.rps))return false}
   const pc=makePiece(s,oid||(owner?(owner===player?myId():owner.id):null));if(!pc)return false;
   clearBodies(pc);
-  if(!quiet&&owner)owner.builtAt=performance.now();   // (drawing only: poseModel's building arms)
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
   if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
-  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building)
+  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building, and poseModel's building arms go by it)
   return true;
 }
 // Change a piece's shape to ed (0: whole again). Refused if no tile would be left. Tiles that come back can land on a
@@ -4435,10 +4434,10 @@ function syncLimbs(){
     const u=g.userData;g.updateMatrix();
     if(u.leg){if(u.legs[0].visible&&nf+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();fitLegIM.setMatrixAt(nf,_lm.multiplyMatrices(g.matrix,l.matrix));fk[nf]=l.k;fa[nf]=l.ank||0;legPut(fitLegIM.geometry,nf++,u.leg)}}
     else if(u.legs[0].visible&&nl+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();lk[nl]=l.k;la[nl]=l.ank||0;legIM.setMatrixAt(nl++,_lm.multiplyMatrices(g.matrix,l.matrix))}
-    const old=u.swp>0&&u.swp<SW_IN&&!!WEAP[u.gk]&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
+    const old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
     let im=(u.gs||u.lxO)&&LX?LX.gunIM(dk,u.gs,u.lxO):gunIM[dk];
     if(u.rlE&&im&&GUN_MAG[u.gk]&&u.gun.visible){const o=emptyOf(im,u.gk);if(o.count<RL_N){const a=o.geometry.attributes.gsk;if(a){a.array[o.count]=u.gs;a.needsUpdate=true}im=o}}   // its magazine is in the hand
-    if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,_rlS).premultiply(g.matrix))}
+    if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,u.rlK==='shell'?_rlBig:_rlS).premultiply(g.matrix))}
     if(u.gun.visible&&im&&im.count<LIMB_N){u.gun.updateMatrix();im.setMatrixAt(im.count++,_lm.multiplyMatrices(g.matrix,u.gun.matrix));
       const T=old?null:RTAG[u.gk];if(T&&u.gr>=0&&nr<LIMB_N){rarIM.setMatrixAt(nr,_lm.multiply(_tm.compose(_p.set(0,T[0],T[1]),_iq,_s.set(T[2],T[3],T[4]))));rarIM.setColorAt(nr++,_col.setHex(RARC[u.gr]))}}
   }
@@ -5376,19 +5375,23 @@ function selectSlot(e,i){
 const byStairs=o=>o.y<walkH(o.x,o.z)+.7||!!inBld(o.x,o.y,o.z);
 function nearestChest(e,maxD,filter,stairs){let best=null,bd=maxD;for(const c of chests){const h=Math.abs(c.y-e.pos.y);if(!c.present||c.open||(h>2.2&&!(stairs&&byStairs(c)))||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z)+(stairs?h*2:0);if(d<bd){bd=d;best=c}}return best}
 function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of itemList){const h=Math.abs(it.y-e.pos.y);if(h>1.8&&!(stairs&&byStairs(it)))continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z)+(stairs?h*2:0);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
-function doOpen(e,c){if(openChest(c)){if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
+function doOpen(e,c){if(openChest(c)){reach(e,c.x,c.y+.55,c.z,1);if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
+// Opening a chest or taking something with G (December 2026) is seen: the free hand goes to it (reachPose). Drawing only:
+// the thing is opened or taken at once, as before. lid: a chest, whose lid the hand then lifts.
+function reach(e,x,y,z,lid){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid}}   // (one at a time: a second never restarts it half way)
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
   if(!e.alive||e.st!=='ground')return;
   const c=nearestChest(e,2.8);if(c){doOpen(e,c);return}
   const it=nearestItem(e,2.4);if(!it)return;
-  if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
+  reach(e,it.x,it.y+.2,it.z);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
 }
 let autoT=0;
 function autoPickup(e,dt){
   e.autoT=(e.autoT||0)-dt;if(e.autoT>0)return;e.autoT=.15;
   const it=nearestItem(e,1.5,it=>(it.t==='mt'||isAmmo(it.t)||HEALS[it.t]||WEAP[it.t])&&canTake(e,it));
-  if(it)pickUp(e,it);
+  if(!it)return;
+  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z);pickUp(e,it);
 }
 // what's in reach, for the prompt
 function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestChest(e,2.8);if(c)return{c};const it=nearestItem(e,2.4);return it?{it}:null}
@@ -6322,7 +6325,7 @@ function updateBot(b,dt,t){
       if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
       else if(ai.goal.spot&&L<2.5){mx=mz=0;b.yaw=wrapAng(b.yaw+dt*3.4);if((ai.lookT+=dt)>1.8){const m=ai.mem.get(ai.goal.spot);if(m)m.done=true;setGoal(b,null)}}   // (where it last knew of them: a look all round, then on)
       else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -6506,8 +6509,8 @@ function handleEvent(from,e){
       if(!pc&&edOk(s.kind,e.ed)&&!(performance.now()-(bdGone.get(k)||-1e9)<BD_GRACE)&&tryBuild(s,actor,true,actorId))pc=pieces.get(k);
       if(pc&&mayEditPc(actorId,pc)&&e.n>pc.en)editPiece(pc,e.ed,false,e.n);
     }}}
-  else if(e.k==='o'){const c=chests[e.c|0];if(c)openChest(c)}
-  else if(e.k==='u'){removeItem(String(e.id))}
+  else if(e.k==='o'){const c=chests[e.c|0];if(c&&openChest(c)&&actor)reach(actor,c.x,c.y+.55,c.z,1)}
+  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z);removeItem(String(e.id))}
   else if(e.k==='dr'){const it=cleanItem(e.it);if(it)addItem(it)}
   else if(e.k==='x'){
     const v=actor;if(Array.isArray(e.it))for(const d of e.it.slice(0,12)){const it=cleanItem(d);if(it)addItem(it)}
@@ -7870,45 +7873,77 @@ function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=g
 // or lowered until the sole is as far over the slope as it was over the flat. SOLE: the corners of a shoe's underside in the
 // leg's own space (below the knee, which bends by L.k). Where a leg cannot reach down that far, its top comes down a little
 // into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
-// Stepping sideways (side), a foot raised for the slope is also drawn back under the hips, or its knee would bring the thigh
-// up in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
+// A thigh raised for the slope turns about a point set a little back in the hips (THIGH_BACK), so the knee can drive up
+// without the thigh standing in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
 const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
 // the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
 // u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
 const slopeY=(e,u,x,z)=>clamp(u.slH+u.slx*(x-u.slAX)+u.slz*(z-u.slAZ),u.slLo,u.slHi)-e.pos.y;
+// Beside a built ramp or the map's stairs (u.rm: the ones near are in u.slR) the surface is asked for under each point of a
+// shoe instead, so a foot already on the ramp, or still behind on the flat, is fitted to what is really under it while the
+// body is not there yet. A ramp's foot is a 15 cm lip over the land: its slope is carried on down to the land, so a foot
+// comes up onto it over that much ground and not in one frame. u.rmOn: the ramp the body itself stands on.
+function footY(e,u,x,z){if(!u.rm)return slopeY(e,u,x,z);const y=e.pos.y;let s=u.rmOn?Math.max(walkH(x,z),y-.5):y;
+  for(const r of u.slR){const t=rampT(r,x,z),out=r===u.rmOn?0:Math.max(0,Math.abs(r.dir&1?x-r.x0-2:z-r.z0-2)-2),h=r.base+.15+4*Math.min(t,r.t1)-out;if(t<r.t1+.25&&h<y+.9&&h>s)s=h}
+  return s-y}
 // a point of the shoe (in the leg's own units) as the leg is drawn: tipped at the ankle, bent at the knee, then placed
 function shoeAt(m,L,q,ank){let y=q[1]-ANK_Y,z=q[2]-KNEE_Z,c=Math.cos(ank),s=Math.sin(ank);const ay=c*y-s*z+ANK_Y-KNEE_Y,az=s*y+c*z;c=Math.cos(-L.k);s=Math.sin(-L.k);
   return _sv.set(q[0],c*ay-s*az+KNEE_Y,s*ay+c*az+KNEE_Z).applyMatrix4(L.matrix).applyMatrix4(m.matrix)}
 // the lowest of one shoe's corners over flat ground at e.pos, or (on) over the slope the figure is on
 function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
-  for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?slopeY(e,u,v.x,v.z):0))}return low}
+  for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?footY(e,u,v.x,v.z):0))}return low}
 // how far to tip a shoe so its sole lies along the slope under it (the rise over .4 m of the way the shoe points)
 function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
-  return clamp(Math.atan((slopeY(e,u,x+fx,z+fz)-slopeY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
-function fitFeet(e,u,m,pit,more){m.updateMatrix();const side=Math.min(1,Math.hypot(u.lx||0,u.lf||0)/(LANE/2));
-  for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_,x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
+  return clamp(Math.atan((footY(e,u,x+fx,z+fz)-footY(e,u,x-fx,z-fz))/.4)-now,-ANK_MOST,ANK_MOST)}
+// How far forward a thigh is drawn (as legTo sets it), and how far back its foot must be for it to come no further than
+// that (THIGH_MOST; a low cap facing downhill pulled the foot back uphill, where the higher ground folded the knee and asked
+// for more pull, until the foot jumped forward again). THIGH_BACK: how far back (per radian past .55, .09 at most) the
+// thigh's top is set into the hips, which keeps it behind the belt while the front knee comes high and the whole step is
+// kept. STEP_IN of a step's width is given up on a slope, STEP_DOWN of the forward step facing down it.
+// ANK_MOST: how far a shoe can tip against its shin (less, and the foot behind cannot lie on the slope: the step shrinks).
+const THIGH_MOST=1.6,STEP_IN=.3,STEP_DOWN=.12,THIGH_BACK=.18,ANK_MOST=1.7;
+function thighUp(x,f,h,pit){let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
+  const K=Math.max(KNEE_0,Math.acos(clamp((D*D-THIGH*THIGH-SHIN*SHIN)/(2*THIGH*SHIN),-1,1))),r=THIGH+SHIN*Math.cos(K);
+  return Math.atan2(f,h)+Math.atan2(SHIN*Math.sin(K),r*Math.cos(Math.asin(clamp(x/r,-1,1))))-THIGH_0-pit}
+function thighBack(x,f,h,pit,max){if(thighUp(x,f,h,pit)<=max)return f;let lo=f-.7,hi=f;for(let i=0;i<9;i++){const c=(lo+hi)/2;if(thighUp(x,c,h,pit)>max)hi=c;else lo=c}return lo}
+function fitFeet(e,u,m,pit,more){m.updateMatrix();
+  for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_;let x=FEET[3*j],f=FEET[3*j+1];const was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false));let h=FEET[3*j+2]-more;
     L.ank=ankleFor(e,u,m,L);
-    for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.1,1.15);
-      const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f-Math.min(side*2.5*Math.max(0,FEET[3*j+2]-more-h),.22),(h-down)/long,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
+    // (q: how far from flat the ground under this shoe is, in a run (standing, a foot stays where it was put). No thigh
+    // comes further forward than the cap. dn: facing downhill)
+    const q=u.go*Math.max(Math.min(1,Math.hypot(u.slx||0,u.slz||0)/.6),clamp(Math.abs(soleLow(e,u,m,L,false)-soleLow(e,u,m,L,true))/.12,0,1)),
+      dn=clamp(((u.slx||0)*Math.sin(m.rotation.y)+(u.slz||0)*Math.cos(m.rotation.y))/.6,0,1);
+    const side=Math.min(1,Math.hypot(u.lx||0,u.lf||0)/(LANE/2));   // stepping sideways, the feet keep their lanes: a little further apart, the cap a little looser
+    let lim=2.2+(THIGH_MOST-2.2)*q,g=1;if(f>0)f*=1-STEP_DOWN*q*dn;x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;
+    const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));
+    // (asked again with what came of it: the knee and ankle move the sole too. Where the sole is still under the ground,
+    // the cap gives a little and the step gets shorter still)
+    for(let i=0;i<12;i++){const short=was-soleLow(e,u,m,L,true);if(i>2&&Math.abs(short)<.01)break;const last=h;h=clamp(h-short/BS*.75,.1,1.15);if(i>2&&short<.03&&Math.abs(h-last)<.001)break;
+      if(i>0){const under=Math.max(0,short-.03);lim+=under*.3;g=Math.max(0,g-under*(4-3*dn)*u.go)}
+      const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14),hh=(h-down)/long;L.position.y=LEG_U-down;L.scale.y=long;
+      const fb=thighBack(x*g,f*g,hh,pit,lim);L.position.z=clamp((thighUp(x*g,fb,hh,pit)-.55)*THIGH_BACK,0,.09)*q;legTo(L,x*g,fb,hh,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
 // Standing, turning on the spot and coming to a stop: each foot holds its own spot on the ground and the way it points, the
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
 // It runs after headKeep and only moves legs (and lowers the hips as far as they must), from the gait's FEET.
-const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
+const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_APART=.25,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
 function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   let P=u.pl;if(!on){if(!P||!(P.w>0))return false;if(!e.onGround||e.st!=='ground'){P.w=0;return false}P.w-=dt/PL_OUT;P.s=-1;if(P.w<=0)return false}
   m.updateMatrix();for(let j=0;j<2;j++){_sv.set(u.legs[j].position.x,LEG_U,0).applyMatrix4(m.matrix);_plx[j]=_sv.x;_plz[j]=_sv.z}
+  const rwx=u.rwx||0,rwz=u.rwz||0;   // (a shot's weight, back over the feet: it moves neither where they stand nor where they would step)
   if(on){
     if(!P||!(P.w>0)||Math.hypot(P.a[0].x-_plx[0],P.a[0].z-_plz[0])>1){   // (starting: each foot where it is now; one that is in the air is put down)
-      const fy=ey-u.lt_,c=Math.cos(fy),n=Math.sin(fy);P=u.pl={w:1,s:-1,t:0,T:.12,a:[0,1].map(j=>{const x=FEET[3*j]*BS,f=FEET[3*j+1]*BS;return{x:_plx[j]+x*c-f*n,z:_plz[j]-x*n-f*c,yaw:fy,up:0}}),from:{x:0,z:0,yaw:0,up:0}};
+      const fy=ey-u.lt_,c=Math.cos(fy),n=Math.sin(fy);P=u.pl={w:1,s:-1,t:0,T:.12,a:[0,1].map(j=>{const x=FEET[3*j]*BS,f=FEET[3*j+1]*BS;return{x:_plx[j]-rwx+x*c-f*n,z:_plz[j]-rwz-x*n-f*c,yaw:fy,up:0}}),from:{x:0,z:0,yaw:0,up:0}};
       for(let j=0;j<2;j++){const up=LEG_U-(FEET[3*j+2]-stood);if(up>.04&&(P.s<0||up>P.from.up)){P.s=j;Object.assign(P.from,P.a[j],{up})}}}
     P.w=Math.min(1,P.w+dt/PL_OUT);
-    const off=j=>Math.abs(wrapAng(ey-P.a[j].yaw)),gap=j=>Math.hypot(P.a[j].x-_plx[j],P.a[j].z-_plz[j]),still=Math.abs(yr)<.4&&sp<.1;
+    const off=j=>Math.abs(wrapAng(ey-P.a[j].yaw)),gap=j=>Math.hypot(P.a[j].x-_plx[j]+rwx,P.a[j].z-_plz[j]+rwz),still=Math.abs(yr)<.4&&sp<.1;
     if(P.s<0){   // (which foot next: the one most left behind; turning on the spot, the one on the side you turn to goes first)
       let best=-1,most=1;for(const j of yr>0?[0,1]:[1,0]){const r=Math.max(off(j)/(still?.12:PL_TWIST),gap(j)/(still?.05:.17));if(r>most*1.02){most=r;best=j}}
       if(best>=0){P.s=best;P.t=0;P.T=clamp(.45/Math.max(Math.abs(yr),.1),.075,sp>.1?.1:.16);Object.assign(P.from,P.a[best],{up:0})}}
     if(P.s>=0){const j=P.s,a=P.a[j],F=P.from;P.t=Math.min(1,P.t+dt/P.T);const q=sm01((P.t-.15)/.7),to=ey+clamp(yr*P.T*.7,-.5,.5),lead=(1-q)*P.T;
-      a.x=F.x+(_plx[j]+e.vel.x*lead-F.x)*q;a.z=F.z+(_plz[j]+e.vel.z*lead-F.z)*q;a.yaw=F.yaw+wrapAng(to-F.yaw)*q;a.up=Math.max(F.up*(1-q),Math.sqrt(Math.max(0,Math.sin(Math.PI*P.t)))*PL_UP);if(P.t>=1){a.up=0;P.s=-1}}
+      a.x=F.x+(_plx[j]-rwx+e.vel.x*lead-F.x)*q;a.z=F.z+(_plz[j]-rwz+e.vel.z*lead-F.z)*q;a.yaw=F.yaw+wrapAng(to-F.yaw)*q;a.up=Math.max(F.up*(1-q),Math.sqrt(Math.max(0,Math.sin(Math.PI*P.t)))*PL_UP);
+      // (and never in beside the other foot: stopping from a sidestep, the one that steps keeps PL_APART out to its own side)
+      const o=P.a[1-j],rx=Math.cos(ey),rz=-Math.sin(ey),n_=j?1:-1,in_=PL_APART-((a.x-o.x)*rx+(a.z-o.z)*rz)*n_;if(in_>0){const k=in_*Math.min(1,P.t*3)*n_;a.x+=rx*k;a.z+=rz*k}if(P.t>=1){a.up=0;P.s=-1}}
     for(let j=0;j<2;j++)if(j!==P.s){const a=P.a[j],d=wrapAng(ey-a.yaw);if(Math.abs(d)>PL_MOST){const by=d-Math.sign(d)*PL_MOST,c=Math.cos(by),n=Math.sin(by),x=a.x-e.pos.x,z=a.z-e.pos.z;a.x=e.pos.x+x*c+z*n;a.z=e.pos.z-x*n+z*c;a.yaw+=by}}}   // (a whip round: the foot left furthest behind is swung along)
   const w=sm01(P.w),gy=ey-u.lt_,tn=u.tn||(u.tn=[0,0]);
   for(let j=0;j<2;j++){const a=P.a[j],L=u.legs[j],yaw=gy+wrapAng(a.yaw-gy)*w,c=Math.cos(yaw),n=Math.sin(yaw),dx=(a.x-_plx[j])/BS,dz=(a.z-_plz[j])/BS,hg=FEET[3*j+2]-stood;
@@ -7929,13 +7964,22 @@ function legTo(L,x,f,h,pit,turn){
 // crawl on hands and knees, left hand with right knee: each stays where it came down while the body goes over it and swings
 // forward low over the ground, for the way that hand or knee really goes, so turning on the spot moves the hands sideways and nothing
 // slides. Whoever picks somebody up is on one knee with both hands on them (u.rk). In the figure's own units, on flat ground:
+// Being revived, the downed one lifts his head, gets an arm under him and comes up as the revive fills (u.rp follows its progress,
+// u.up = liftAt of it is how much of u.dk is taken back in the drawing), and sinks again if it is broken off. Only where the
+// progress is known: the picking up runs on this machine (you, and the host's bots). PRESS is the helper working on him.
 // lowBody puts the hips at H and leans the body by L.pit, L.o is how far the figure is lifted for that; L.tilt lays it along a slope.
 // CRAWL_L: the way of one round of all four, .8 m. crawlAt: where a hand or knee is (_cw: along the way, and how far lifted) at p of
 // its round, on the ground for the first d of it; it leaves and comes down at the speed of the ground, so neither end of it skids.
+const liftAt=p=>.06*sm01((p-.1)/.5)+.94*sm01((p-.68)/.32),pressAt=t=>{const x=t%600/600;return x<.18?sm01(x/.18):x<.34?1:1-sm01((x-.34)/.66)};
+function revOf(e){const id=sqId(e);let q=0;const f=r=>{if(r.revT>0&&r.revId===id&&r.model&&r.model.userData.rvA>0)q=Math.max(q,r.revT/REV_T)};f(player);for(const b of bots.values())if(b.local)f(b);return q}
+// only your own side, which nobody on this screen can shoot, is drawn rising out of the low hit box. Anyone else (another
+// team, and anyone at all if you have none) keeps his head in it until it is done: he looks up, gets his arm under him and
+// shifts his weight, and then takes longer getting up
+const ownSide=e=>e===player||teamOf(myId())!=null&&teamOf(sqId(e))===teamOf(myId());
 const CRAWL_L=1,LOW_H=.5,LOW_B=.45,LOW_P=[new V3(-.7,-.5,.2),new V3(.7,-.5,.2)],_lq2=new THREE.Quaternion(),_cw=[0,0],sm01=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};
 function crawlAt(p,d){p-=Math.floor(p);const s=CRAWL_L*d;if(p<d){_cw[0]=s*(.5-p/d);_cw[1]=0}else{const q=(p-d)/(1-d),h=q*q*(3-2*q);_cw[0]=s*(h-.5)+CRAWL_L*(1-d)*(h-q);_cw[1]=Math.sin(Math.PI*q)}return _cw}
 function lowBody(e,u,dt,ey,yr,fwd,lat,flat){
-  const m=e.model,L=u.lo||(u.lo={pit:0,o:0,tilt:0,am:0,ys:0,hf:0,hx:0,hw:0,kf:0,kx:0,b:0,hb:0,kn:[0,0,0,0],kl:[0,0]}),rk=u.dk>0?0:sm01(u.rk),k=sm01(Math.max(u.dk/.5,u.rk||0)),b=L.b=sm01((u.dk-.35)/.65),g=e.onGround?1:0;
+  const m=e.model,L=u.lo||(u.lo={pit:0,o:0,tilt:0,am:0,ys:0,hf:0,hx:0,hw:0,kf:0,kx:0,b:0,hb:0,kn:[0,0,0,0],kl:[0,0]}),rk=u.dk>0?0:sm01(u.rk),D=u.dk*(1-(u.up||0)),k=sm01(Math.max(D/.5,u.rk||0)),b=L.b=sm01((D-.35)/.65),g=e.onGround?1:0;
   // how fast the hands (1.1 m ahead of where they stand) and the knees go over the ground, a turn included
   L.ys+=(clamp(yr,-4,4)*g-L.ys)*(1-Math.exp(-dt*12));const hx=lat*g-L.ys*1.13,kx=lat*g-L.ys*.66,f=fwd*g,S=Math.hypot(f,Math.abs(hx)>Math.abs(kx)?hx:kx),q=1-Math.exp(-dt*12);
   L.am+=((S>.08&&!flat?Math.min(1,Math.sqrt(S/1.4))*(1-.25*Math.min(1,Math.abs(kx)/S)):0)-L.am)*q;   // (shorter steps sideways: a knee can only go so far out)
@@ -7966,11 +8010,11 @@ function kneelBy(e,sp,dt){const u=e.model.userData,was=u.kw||0;u.kw=Math.min(0,w
   u.kw=was+dt;return was>.5?sqId(m):null}
 // the hands: on the ground under the shoulders, or on whoever is being picked up (their back)
 function lowArms(e,u,flat){
-  const L=u.lo,c=Math.cos(L.pit),s=Math.sin(L.pit),ph=e.walk/(2*Math.PI),sf=-1.38*s,rv=!(u.dk>0),w=rv?sm01(u.lh?u.rk:(u.rk-.5)*2):sm01(u.lh?(u.dk-.2)/.55:(u.dk-.45)/.4);
-  let mf=sf+.42,mx=0,my=.5;if(rv){const a=u.rv?entById(u.rv):null;if(a){const y=e.yaw,dx=a.pos.x-Math.sin(a.yaw)*.85-e.pos.x,dz=a.pos.z-Math.cos(a.yaw)*.85-e.pos.z,f=(-dx*Math.sin(y)-dz*Math.cos(y))/BS,r=(dx*Math.cos(y)-dz*Math.sin(y))/BS;if(f>.3){const q=Math.min(1,(sf+.62)/f);mf=f*q;mx=r*q;my=(a.pos.y-e.pos.y)/BS+.62}}}
+  const L=u.lo,c=Math.cos(L.pit),s=Math.sin(L.pit),ph=e.walk/(2*Math.PI),sf=-1.38*s,rv=!(u.dk>0),D=u.dk*(1-(u.up||0)),w=rv?sm01(u.lh?u.rk:(u.rk-.5)*2):sm01(u.lh?(D-.2)/.55:(D-.45)/.4),under=sm01(((u.rp||0)-.15)/.3);
+  let mf=sf+.42,mx=0,my=.5;if(rv){const a=u.rv?entById(u.rv):null;if(a){const au=a.model&&a.model.userData.up||0,y=e.yaw,dx=a.pos.x-Math.sin(a.yaw)*(.85-.55*au)-e.pos.x,dz=a.pos.z-Math.cos(a.yaw)*(.85-.55*au)-e.pos.z,f=(-dx*Math.sin(y)-dz*Math.cos(y))/BS,r=(dx*Math.cos(y)-dz*Math.sin(y))/BS;if(f>.3){const q=Math.min(1,(sf+.62)/f);mf=f*q;mx=r*q;my=(a.pos.y-e.pos.y)/BS+.62+.5*au-.07*(u.pr||0)}}}
   for(let k=0;k<2;k++){let F,X,Y;
     if(rv){F=mf+(k?.06:-.06);X=mx+(k?.13:-.13);Y=my}
-    else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31:-.31)+q*L.hx+(k?.14:-.14)*flat;Y=.07+_cw[1]*.15*L.am}
+    else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31-.28*under:-.31)+q*L.hx+(k?.14:-.14)*flat;F-=k?.2*under:0;Y=.07+_cw[1]*.15*L.am}
     Y-=L.o;_ht.set(X,Y*c-F*s,-Y*s-F*c);armIK(u,k,_ht,LOW_P[k],w)}}
 // Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
 // fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
@@ -7994,7 +8038,7 @@ function fallPose(e,u,t,sc){
   const m=e.model;let F=u.fall;
   if(!F||t<F.t){
     const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),hard=on&&(H.sum>=40||H.head),vx=e.vel.x,vz=e.vel.z,v=Math.hypot(vx,vz),run=!hard&&v>2.5,x=run?vx/v:on?H.x:sy,z=run?vz/v:on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy;
-    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,dk:u.dk,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:m.rotation.x};
+    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,dk:u.dk*(1-(u.up||0)),way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:m.rotation.x};
     _fv.set(0,LEG_U*BS,0).applyEuler(m.rotation).add(m.position).sub(e.pos);F.hx=_fv.x;F.hy=_fv.y;F.hz=_fv.z;   // (where the hips are as it begins: ahead of the feet when they were kneeling, and low, so the fall is taken up from there)
     F.sk=0;if(u.rk>0){const h=F.A.h;let i=0;while(i<h.length-1&&h[i]>F.hy/(BS*LEG_U)+.05)i++;F.sk=i*F.A.dt*.6}
     F.turn=F.way>0?Math.atan2(-s,-f):Math.atan2(s,f);F.turn=clamp(F.turn,-1.2,1.2)*-1;   // (the front, or the back, toward where it came from)
@@ -8003,7 +8047,7 @@ function fallPose(e,u,t,sc){
     F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
-  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
+  u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.up=u.rp=0;kickClear(u);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
   const A=F.A,q=Math.min((t+F.sk)/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/(F.sk>0?.24:.12),0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
   const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+F.hy/L*b;
   m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
@@ -8113,7 +8157,16 @@ const _cQ=new THREE.Quaternion();
 // Knocked out: half a second on your own fall, then the view turns to whoever got you and closes in on them, as far as they are
 // from you (behind a wall it only turns, and their name shows where they are). Until the end panel or your team-mate's view.
 function killCam(){const g=gotMe;if(!g||!g.on||player.alive)return 0;const s=clamp((outT()-.5)/(RM?.01:.7),0,1);return s*s*(3-2*s)}
-function animModel(e,dt){
+// the shotgun is loaded out to the right with the chest turned after it, so it shows from behind; the head stays on the
+// chest's own axis (where a shot counts it), looking down at the gun
+function reloadTurn(u,q){if(!u.bones)return;u.bones[1].rotateY(-.6*q);u.bones[7].rotation.y+=.35*q;u.bones[7].rotation.x-=.4*q}
+// A swap to or from the crowbar or a heal: for the first part the figure is posed still holding the old thing, which goes
+// down, and only then takes the new one (from one weapon to another the gun goes over the shoulder instead: GSTOW)
+function animModel(e,dt){if(e.local)setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);
+  const u=e.model.userData,k=u.gk;
+  if(u.sw>0&&!RM&&1-Math.max(0,u.sw-dt*4.5)<SW_IN&&gunIM[u.gq]&&!(WEAP[k]&&WEAP[u.gq])){u.gk=u.gq;u.held=true}
+  posedModel(e,dt);u.gk=k;u.held=false}
+function posedModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
   poseModel(e,dt);
@@ -8130,18 +8183,28 @@ function animModel(e,dt){
   }
   z.lk=u.lk;z.gk=u.gk;z.bld=u.bld;z.d=m.position.y-e.pos.y-(e.sy||0);
   for(let i=0;i<2;i++){z.l[i].copy(u.legs[i].quaternion);z.k[i]=u.legs[i].k}for(let i=0;i<4;i++)z.a[i].copy(b[i+2].quaternion);
+  if(u.rq&&e.rch&&e.alive)reachArm(e,u,u.rq);
 }
+// The left hand (the free one) goes to what is being opened or taken; after it gets there it lifts the lid, or brings the
+// thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
+const REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
+const _rchq=new THREE.Quaternion(),_rchy=new THREE.Vector3(0,1,0);   // (the head round to a thing: turned about the chest's upright, so the tip down stays as it is)
+function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
+  const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
+  _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,Math.min(z,-.55));
+  if(R.lid){_rcT.y+=.55*f;_rcT.z+=.12*f}else _rcT.lerp(_ht.set(-.14,1.12,-.3),f);
+  armIK(u,0,_rcT,REACH_POLE,q)}
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
-  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;return}
+  if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
   // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
   // stay until they go)
-  for(const l of u.legs){l.position.y=.86;l.scale.y=1;l.ank=0}u.tn=null;   // (fitFeet changes them on a slope)
-  if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
+  for(const l of u.legs){l.position.y=.86;l.position.z=0;l.scale.y=1;l.ank=0}u.tn=null;   // (fitFeet changes them on a slope)
+  if(!e.alive){kickClear(u);e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
     if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
     if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
-  if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;m.scale.setScalar(BS)}
+  if(u.poof||m.scale.x!==BS){u.poof=0;u.dk=u.rk=0;kickClear(u);m.scale.setScalar(BS)}
   u.fall=null;
   if(e!==player)m.visible=true;
   if(e.sy)e.sy=Math.abs(e.sy)<.003?0:e.sy*Math.exp(-dt*13);
@@ -8159,7 +8222,8 @@ function poseModel(e,dt){
   // on foot: off the ground (a jump or a drop) and back down: the knees take it, more the harder the landing (u.vyA, the
   // fastest fall since leaving the ground)
   // (others' height is smoothed, so for them only a real jump counts)
-  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=x(1)>x(0)?1:0}u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
+  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=Math.abs(u.lf||0)>.08?+(u.lf>0):+(x(1)>x(0))}   // (sidestepping, the foot in front stays in front, or the two pass through each other leaving the ground and coming back)
+    u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
   else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.01-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
   if(e.glide&&u.lst==='fall'&&!u.gO)gliderOut(e);                                                        // the glider snaps open with a whoosh
   u.lst=e.st;u.fT=(u.fT||0)+dt;
@@ -8170,8 +8234,9 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
-  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/.45),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
-  u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?1.1:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
+  if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.own=!!u.rp&&ownSide(e);u.up=u.own?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
   // slow fall (dv, from the pitch everyone already sends; the fall itself is the same speed either way)
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
@@ -8187,9 +8252,12 @@ function poseModel(e,dt){
     let qx=e.pos.x,qz=e.pos.z;
     if(!_sl[0]&&!_sl[1]&&sp>2){const ax=e.vel.x/sp,az=e.vel.z/sp;qx+=ax*.4;qz+=az*.4;slopeUnder(qx,e.pos.y+.15,qz);if(!(_sl[0]*ax+_sl[1]*az>.2))_sl[0]=_sl[1]=0}
     u.slPX=e.pos.x;u.slPY=e.pos.y;u.slPZ=e.pos.z;u.slTX=_sl[0];u.slTZ=_sl[1];
+    (u.slR||(u.slR=[])).length=0;near(rhash,e.pos.x-1.6,e.pos.z-1.6,e.pos.x+1.6,e.pos.z+1.6,NBS);
+    for(const r of NBS)if(e.pos.y>r.base+4*r.t0-.8&&e.pos.y<r.base+4*r.t1+1)u.slR.push(r);
     if(_sl[0]||_sl[1]){u.slAX=qx;u.slAZ=qz;u.slH=_sl[2];u.slLo=_sl[3];u.slHi=_sl[4]}}
   {const q=1-Math.exp(-dt*25);u.slx=(u.slx||0)+((feet?u.slTX:0)-(u.slx||0))*q;u.slz=(u.slz||0)+((feet?u.slTZ:0)-(u.slz||0))*q}
   const steep=Math.hypot(u.slx,u.slz),slope=feet&&steep>.03,pit=u.pit-(slope?.1*clamp(-u.slx*sy-u.slz*cy,-1,1)*rk:0);
+  u.rm=feet&&!!u.slR&&u.slR.length>0;u.rmOn=null;if(u.rm)for(const r of u.slR){const h=rampH(r,e.pos.x,e.pos.z),t=rampT(r,e.pos.x,e.pos.z);if(h>=0&&Math.abs(h-e.pos.y)<.3&&t>=r.t0&&t<=r.t1){u.rmOn=r;break}}
   m.rotation.set(pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);
   // the glider unfolds over about a fifth of a second when it opens and folds away as you land
   // (a spring, a little under-damped on the way out so it snaps open past its size and settles; folding is quicker and
@@ -8229,9 +8297,17 @@ function poseModel(e,dt){
     // (lx, lf: how far the right foot's lane is moved out and forward, the left one's the other way. u.stag: which of the
     // two is in front; only going at a slant picks it, so going left and right again never swaps them over. It all stays
     // put under a planted foot and eases when the direction changes)
-    const xl=cf/gn,sl=cl/gn;if(Math.abs(xl)>.3&&Math.abs(sl)>.3)u.stag=-Math.sign(xl*sl);
-    const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=1-Math.exp(-dt*14);
-    u.lx=(u.lx||0)+(o*Math.abs(xl)-(u.lx||0))*eo;u.lf=(u.lf||0)+(o*Math.abs(sl)*(u.stag||-1)-(u.lf||0))*eo;
+    const xl=cf/gn,sl=cl/gn;// coming down from a jump nothing is planted yet: the lanes are where they belong at once, and if they weren't open before,
+    // the foot that was in front in the air stays in front
+    const down=u.hopped;u.hopped=0;if(down&&(u.lr||0)<.08)u.stag=u.hj?1:-1;
+    if(Math.abs(xl)>.3&&Math.abs(sl)>.3)u.stag=-Math.sign(xl*sl);
+    const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=down?1:1-Math.exp(-dt*14);
+    // eased as how far apart (lr) and which way (la), never straight across: when the other foot has to lead, the lanes
+    // swing round through a wider stance (wr), or half way the two feet would be on one spot
+    const tx=o*Math.abs(xl),tf=o*Math.abs(sl)*(u.stag||-1),tr=Math.hypot(tx,tf),ta=tr>.001?Math.atan2(tf,tx):u.la||0;
+    u.la=(u.lr||0)<.01?ta:u.la+(ta-u.la)*eo;u.lr=(u.lr||0)+(tr-(u.lr||0))*eo;
+    const wr=u.lr+.12*Math.max(0,1-Math.abs(u.la)/1.3)*Math.min(1,Math.abs(ta-u.la)*2)*Math.min(1,u.lr/.08);
+    u.lx=wr*Math.cos(u.la);u.lf=u.lr*Math.sin(u.la);
     const ox=u.lx*lc-u.lf*ls,of=u.lf*lc+u.lx*ls,side=Math.min(1,Math.hypot(u.lx,u.lf)/(LANE/2));let more=0;
     // on a slope the steps are shorter and further forward, under where the player is: the figure is drawn back from there
     const st=slope?Math.min(1,steep):0,fy=ey-u.lt_,along=-Math.sin(fy),acr=-Math.cos(fy),up_=u.slx*along+u.slz*acr,cu=clamp(up_,0,1),shift=st*Math.max(0,(u.sx||0)*along+(u.sz||0)*acr)/BS*(.6*(1-cu)-.45*cu);
@@ -8244,7 +8320,7 @@ function poseModel(e,dt){
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
     L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g}
-  else if(hop){   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
+  else if(hop){u.hopped=1;   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
     // the other knee driving up, both knees gathered over the top, then the legs reaching down for the ground.
     // Running, it is a stride through the air: the leading leg reaches ahead, the other trails with its knee bent, and they
     // close as the ground comes up (hs: how fast, as a part of a run; f, s: forward and sideways parts of it)
@@ -8252,14 +8328,14 @@ function poseModel(e,dt){
     u.hf=(u.hf||0)+((v>.2?fwd/v*hs:0)-(u.hf||0))*kh;u.hs=(u.hs||0)+((v>.2?lat/v*hs:0)-(u.hs||0))*kh;const f=u.hf,s=u.hs;
     // (p: 0 leaving the ground, .5 at the top, 1 coming down; T: how far the knees are gathered; R: reaching for the ground)
     const p=clamp((8-e.vel.y)/16,0,1),T=Math.sin(Math.PI*clamp(p/.85,0,1)),r0=clamp((p-.55)/.4,0,1),R=r0*r0*(3-2*r0),o=.07*R;
-    a.rotation.set(.12+.5*T+.2*R+.32*f-u.pit,0,.22*s,'XYZ');b.rotation.set(-.18+.25*T-.08*R-.5*f*(1-.5*R)-u.pit,0,-.22*s,'XYZ');L0.rotation.z-=o;L1.rotation.z+=o;
+    a.rotation.set(.12+.5*T+.2*R+.32*f-u.pit,0,.22*s,'XYZ');b.rotation.set(-.18+.25*T-.08*R-.5*f*(1-.5*R)-u.pit,0,-.22*s,'XYZ');L0.rotation.z=Math.min(0,L0.rotation.z)-o;L1.rotation.z=Math.max(0,L1.rotation.z)+o;   // (a leg splays out, never in under the other)
     a.k=.3+1.1*T+.15*R;b.k=.2+1.05*T+.45*R+.55*Math.abs(f)*(1-.4*R)}
   else if(GS&&u.glk>.01)GS.legs(L0,L1,u,now,fl,e.glide);
   else{const gw=e.glide?Math.sin(now*.005)*.06*fl:0,h=Math.min(dt,.033);
     // gliding, the legs hang and trail; they swing like a pendulum out of a turn (u.ls), lagging the bank, and kick slowly
     u.lsV=(u.lsV||0)+((-u.roll*1.3-(u.ls||0))*26-(u.lsV||0)*3.6)*h;u.ls=(u.ls||0)+u.lsV*h;const sw=e.glide?u.ls*fl:0,kc=e.glide?Math.sin(now*.0037)*.09*fl:0;
     L0.rotation.set(-.28+gw+kc,0,-u.roll*.25+sw*.55,'XYZ');L1.rotation.set(-.36-gw-kc,0,-u.roll*.25+sw*.55,'XYZ');L0.k=.35+gw+Math.max(0,kc);L1.k=.45-gw+Math.max(0,-kc)}
-  if(e.local)setHeldModel(m,heldKey(e),heldItem(e)?heldItem(e).r:-1);
+  if(e.local&&!u.held)setHeldModel(m,heldKey(e),heldItem(e)?heldItem(e).r:-1);   // (not while the old thing is still posed: animModel)
   const since=now-(e.builtAt||-1e9),bld=!air&&!lh&&!e.glide&&!e.dn&&e.st==='ground'&&(e===player?mode==='build':since<BUILD_HOLD&&!(e.shotAt>e.builtAt)&&!(e.swAt>e.builtAt));
   u.bld=bld;if(bld)u.gun.visible=false;
   u.bj=bld&&!RM?(u.bj||0)+((since<160?1:0)-(u.bj||0))*(1-Math.exp(-dt*(since<160?20:9))):0;   // (eased both ways, so turbo building holds the hand up rather than twitching it)
@@ -8285,7 +8361,7 @@ function poseModel(e,dt){
     const p=((ph/(2*Math.PI))%1+1)%1,v=Math.min(1,am/.8),f=v*cf,a=u.cbw*v,mid=GX.g.am+(GX.n.am-GX.g.am)*GX.k,hy=gaitTab('hy',p,1);
     u.hipT=hy*f;pf[1]+=(gaitTab('cy',p,1)*(.35+.45*u.cbw)-hy)*f;pf[14]+=gaitTab('cr',p,1)*(.3+.4*u.cbw)*f;pf[0]-=(.05+.13*u.cbw)*rk*cf;
     if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
-  else if(u.rk>0&&!(u.dk>0))pf[0]-=.4*sm01(u.rk)+(RM?0:.05*Math.sin(now*.0055)*sm01(u.rk));   // (picking up: bent over them, pressing down)
+  else if(u.rk>0&&!(u.dk>0)){const a=u.rv?entById(u.rv):null,au=a&&a.model&&a.model.userData.up||0;u.pr=RM?0:pressAt(now)*(1-au*1.25);pf[0]-=sm01(u.rk)*(.4*(1-.6*au)+.08*u.pr)}   // (picking up: bent over them, pressing down, then coming up with them)
   else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
   if(u.fp){   // just been hit (hurtFx)
     u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
@@ -8310,30 +8386,57 @@ function poseModel(e,dt){
   else if(u.swOn){u.swOn=false;u.relT=0;u.sr.set(u.po)}
   if(u.relT<SWING_REL&&!RM){u.relT+=dt;const r=clamp(u.relT/SWING_REL,0,1),k=r*r*(3-2*r);for(let j=0;j<POSE_N;j++)pf[j]=u.sr[j]+(pf[j]-u.sr[j])*k}
   if(u.fp)dip=Math.max(dip,u.fv[3]);   // (hit: the knees give)
+  // reaching for a chest or a thing on the floor (reach): leaning over it and turned to it, the knees giving; the hips go back
+  // under the lean (u.rn below) so the head stays over the spot a shot counts it. The arm and the eyes follow further down.
+  let rq=0,ra=0;const rc_=e.rch;
+  if(rc_){const t=(now-rc_.at)/1000;
+    if(t>=REACH_END||RM||e.shotAt>=rc_.at||e.swAt>=rc_.at||e.reloadT>0||e.useT>0)e.rch=null;
+    else if(e.st==='ground'&&e.onGround&&!lo&&!bld){rq=sm01(t/.16)*(1-sm01((t-.34)/(REACH_END-.34)))*(1-(e.aimK||0));
+      const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);ra=a;pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq)}}
+  u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
   if(u.bj>.001){for(const [i,v] of BUILD_JAB)pf[i]+=v*u.bj;
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
-  if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else u.hk=0;   // a heal: the head back to drink, or bent over a wound (healAt)
+  // a heal: turned so it shows past the body from behind; the head back to drink, or bent over a wound (healAt). Put away
+  // part-way (another item taken out) the chest comes back round over a moment
+  if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else if(u.hk>0)u.hk=u.hk<.01?0:u.hk*(1-k8);
+  if(u.hk>0)pf[1]-=(u.hd?.3:.5)*u.hk;
+  if(u.rp){if(u.own)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);else pf[14]-=.1*sm01((u.rp-.55)/.3)*(dn?1:u.dk)}   // (being revived: your side's head and shoulders come up off the ground first; anyone else only shifts his weight)
   posePut(u,pf);if(lh)lowArms(e,u,0);
   if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
+  // a shot: the right shoulder goes back and the chest rocks with it; the gun goes exactly as far as the shoulder does
+  // (rc, added to it below), so it stays in the hands and on its line; the head keeps facing where it was
+  if(u.rp)u.bones[7].rotation.x+=(.5-.1*u.up)*sm01(u.rp/.2)*(1-u.up);   // (being revived: the head comes up first, to whoever it is)
+  const still=lo||e.glide||hh;if(still)kickClear(u);const rc=still?0:bodyKick(e,u,u.gk,dt),R=rc?u.rcg:null;u.rwx=u.rwz=0;
+  if(R){const b1=u.bones[1];b1.updateMatrix();_rca.set(...ARM_P[1]);_rca.y-=SPINE_Y;_rcb.copy(_rca).applyMatrix4(b1.matrix);
+    b1.rotation.y-=rc*R[0];b1.rotation.x+=rc*R[1];b1.updateMatrix();_rca.applyMatrix4(b1.matrix).sub(_rcb);u.bones[7].rotation.y+=rc*R[0]}
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
+  if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq;u.bones[7].quaternion.premultiply(_rchq.setFromAxisAngle(_rchy,.65*ra*rq))}   // (the eyes down on it, and round to it)
+  if(u.hk>0&&!u.hd)u.bones[7].rotation.x-=.7*u.hk;   // the eyes down on the kit (the head bone turns about its middle, so it stays where a shot counts it)
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
   const pl=stood>=0&&!(u.lxEw>0)&&!RM&&!far,on=pl&&e.onGround&&e.st==='ground'&&(sp<.6||sp<3&&u.acc<-6||sp<1.2&&!!u.pl&&u.pl.w>=1);
+  // a heavy gun puts the weight onto the back foot: the hips go back over the planted feet, which stay where they are
+  if(R&&R[4]&&pl&&on){const q=rc*R[4]*clamp(1-sp*2,0,1);u.rwx=Math.sin(e.yaw)*q;u.rwz=Math.cos(e.yaw)*q;m.position.x+=u.rwx;m.position.z+=u.rwz}
   if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
-  if(slope&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
+  u.go=clamp(Math.hypot(e.vel.x,e.vel.z)/2,0,1);
+  if((slope||u.rm&&u.go>.05)&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
   // All of it is worked out as if the arm were at rest and then carried along with the right arm (heldFollow).
   const g=u.gun,gk=u.gk,wp=!!WEAP[gk],K=KICK[gk];let rlp=-1;u.rlK=null;u.rlE=false;
+  // how far through a swap (0 none), and how far down it has whatever is in the hand: away with the old, up with the new
+  u.swp=u.sw>0&&!RM?1-Math.max(0,u.sw-dt*4.5):0;
+  const swd=!u.swp?0:u.swp<SW_IN?sm01(u.swp/SW_IN):1-sm01((u.swp-SW_IN)/(1-SW_IN));
+  if(u.rt>0&&!(e.reloadT>0&&gk==='sg')){u.rt=Math.max(0,u.rt-dt*6);reloadTurn(u,u.rt)}   // a shotgun reload cut off: the chest comes back round over a moment
   if(gk==='cb'){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
     const b=u.bones;b[0].updateMatrix();b[1].updateMatrix();_cM.multiplyMatrices(b[0].matrix,b[1].matrix);_cq.multiplyQuaternions(b[0].quaternion,b[1].quaternion);
-    let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){const q=u.sw*u.sw;hy-=q*.2;bp-=q*.9}}   // just taken out: it swings up from below
+    let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){hy-=swd*.4;bp-=swd*1.2}}   // swapped to: what was in the hand goes down, then this comes up
     if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
     b[3].updateMatrix();b[5].updateMatrix();_cN.multiplyMatrices(_cM,b[3].matrix).multiply(b[5].matrix);_ht.set(ARM_H[1][0]-ARM_E[1][0],ARM_H[1][1]-ARM_E[1][1],ARM_H[1][2]-ARM_E[1][2]).applyMatrix4(_cN);   // the hand
     _pe.set(bp,pf[11],0,'YXZ');g.quaternion.setFromEuler(_pe).premultiply(_cq);g.scale.set(1,1,1);
@@ -8358,7 +8461,8 @@ function poseModel(e,dt){
   if(wp&&e.st==='ground')rx+=clamp(u.ep,-.6,.6)*.55;
   // a shot: shoved back, muzzle up, settling at that weapon's own speed (the crowbar: its swing)
   const kk=e.kick>0?(e.kick=e.kick<.012?0:e.kick*Math.exp(-dt*(K?K[2]:12))):0;
-  if(kk&&K&&!RM){z+=kk*K[0];rx+=kk*K[1];rz+=kk*(e.kj||0)}
+  if(kk&&K&&!RM){z+=kk*K[0]*(BODY_KICK[gk]?.3:1);   // (most of the shove is the body's, behind it)
+    rx+=kk*K[1];rz+=kk*(e.kj||0)}
   // the pump or the bolt worked between shots (on the real clock, like the rate of fire, so a slow frame rate doesn't leave it behind)
   const sa=e.shotW===gk&&(gk==='sg'||gk==='sr')?(performance.now()-e.shotAt)/1000:9;
   if(sa<1.3){
@@ -8373,32 +8477,34 @@ function poseModel(e,dt){
     const bump=(c,wd)=>Math.max(0,1-Math.abs(p-c)/wd),st=RELOAD_ST[gk]||RELOAD_ST.mag;
     if(RM)y-=.1*sm;
     else{rlp=p;                              // the gun comes up in front of the chest, its loading side turned to the left hand (rlHand does the rest)
-      if(gk==='sg'){const q=clamp((p-.12)/.6,0,1);y+=.02*sm+(q<1?.022*Math.abs(Math.sin(Math.PI*w.mag*q)):0);z+=.06*sm;rx+=.3*sm;ry+=.25*sm;rz-=.75*sm;z+=.07*bump(.87,.06)}   // rolled belly to the left, a shell at a time, then pumped
+      if(gk==='sg'){const q=clamp((p-.12)/.6,0,1);x+=.13*sm;y+=-.1*sm+(q<1?.035*Math.abs(Math.sin(Math.PI*w.mag*q)):0);z+=.02*sm;rx+=.6*sm;ry+=.1*sm;rz-=.95*sm;z+=.13*bump(.855,.06)}   // down and out to the right, belly up: a shell at a time, then pumped
       else if(gk==='hc'){y+=.02*sm;z+=.1*sm;rx+=.75*sm;ry+=.3*sm;rz+=.3*sm;y-=.025*(bump(.3,.05)+bump(.42,.05)+bump(.54,.05));rz-=.5*bump(.84,.08)}
       else if(gk==='pi'){y+=.02*sm;z+=.1*sm;rx+=.5*sm;ry+=.35*sm;rz-=.3*sm;y+=.05*bump(.6,.07);z+=.05*bump(.86,.06)}
       else if(gk==='sr'){y-=.02*sm;z+=.05*sm;rx+=.24*sm;ry+=.2*sm;rz-=.3*sm;y+=.04*bump(.52,.07);z+=.05*bump(.8,.06)}
       else{y-=.01*sm;z+=.07*sm;rx+=.46*sm;ry+=.3*sm;rz-=.42*sm;y-=.05*bump(.22,.07);rx-=.12*bump(.24,.08);y+=.05*bump(.6,.07);rx+=.1*bump(.6,.08);z+=.06*bump(.86,.06)}
-      if(u.bones)u.bones[1].rotateX(-.13*sm)}                                    // and looks down at it
+      if(u.bones){u.bones[1].rotateX(-.13*sm);if(gk==='sg')reloadTurn(u,u.rt=sm)}}   // and looks down at it
     while((e.rlS|0)<st.length&&p>=st[e.rlS|0][0]){const d=e===player?0:camera.position.distanceTo(e.pos);if(d<40){sndAt(d?e.pos:null);sfxReload(st[e.rlS|0][1],1/(1+d*.1));sndAt()}e.rlS=(e.rlS|0)+1}
   }else if(e.useT>0&&!hh)y-=.14;
   // just taken out: it swings up from below
   // a swap between weapons: the old one goes back over the right shoulder (a pistol down to the hip), the new one comes from its own
   // place, and the left hand lets go and arrives last; over before the first shot can be fired (switchT)
-  u.swp=0;let swq=0;
+  let swq=0;
   if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){
-    if(H&&!hh){const p=u.swp=1-u.sw;swq=p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
+    if(H&&!hh){const p=1-u.sw;swq=swd;
       const a=GSTOW[WEAP[u.gq]&&famOf(u.gq)!=='pi'?0:1],b=GSTOW[H.one?1:0],k=sm01((p-SW_IN+.12)/.24),q=swq;
       x+=(a[0]+(b[0]-a[0])*k-x)*q;y+=(a[1]+(b[1]-a[1])*k-y)*q;z+=(a[2]+(b[2]-a[2])*k-z)*q;rx+=(a[3]+(b[3]-a[3])*k)*q}
-    else{const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}}
+    else{y-=swd*.4;rx-=swd*1.2}}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
+  if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
-  if(hh){const q=u.hk,b1=u.bones[1],up=u.sw>0&&!RM?u.sw*u.sw*.3:0;
+  if(R)g.position.add(_rca);
+  if(hh){const q=u.hk,b1=u.bones[1],up=swd*.4;
     // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
     // lower down, in the left hand
     let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);
     if(u.hd){th=(.95+.7*HL.p+.06*HL.b)*q;b1.updateMatrix();_ht.set(0,1.7-SPINE_Y,-.25).applyMatrix4(b1.matrix);_ht.y-=.26*Math.cos(th);_ht.z-=.26*Math.sin(th);_healC.lerp(_ht,q)}
-    else{th=.3*q;_healC.lerp(_ht.set(-.1,1.05,-.46),q)}
-    g.rotation.set(th,0,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
+    else{th=.3*q;b1.updateMatrix();_ht.set(.08,1.36-SPINE_Y,-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
+    g.rotation.set(th,-(u.hd?.3:.5)*q,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
   if((!H&&!hh)||!g.visible){heldFollow(u);return}
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand
   // reaches for its place on it: the right for the grip, the left for the front (to the magazine during a reload)
@@ -8448,6 +8554,22 @@ function headKeep(e,u,m,lim){const b0=u.bones[0],b1=u.bones[1];m.updateMatrix();
   const w=to/d,tx=e.pos.x+x*w-_hkc.x,tz=e.pos.z+z*w-_hkc.z;_hkh.sub(_hkc);const r=_hkh.length();
   _hkt.set(tx,Math.sqrt(Math.max(0,r*r-tx*tx-tz*tz)),tz).normalize();_hkq.setFromUnitVectors(_hkh.normalize(),_hkt);
   _hkp.multiplyQuaternions(m.quaternion,b0.quaternion);_hki.copy(_hkp).invert();b1.quaternion.premultiply(_hki.multiply(_hkq).multiply(_hkp))}
+// A shot seen from outside (December 2026). KICK moves the gun in the hands; this moves the body behind it, on every figure:
+// [the right shoulder driven back (chest turn, rad: the head stays put), the chest rocked back (rad; less than nothing: tipped
+// into the gun as the hips go back, so the head stays over them), how quick (higher: sharper, over sooner),
+// how much a burst builds on itself, the hips' weight onto the back foot (m, standing only)]
+const BODY_KICK={pi:[.15,.01,22,.15,0],hc:[.3,-.015,12,.2,.045],sm:[.14,.012,30,.2,0],ds:[.15,.012,27,.18,0],sg:[.36,-.025,10,0,.055],as:[.27,.012,15,.2,.02],ar:[.25,.015,21,.25,0],hr:[.26,.01,16,.2,.015],sr:[.38,-.03,8,0,.06],ss:[.28,-.01,12,.1,.035]};
+const _rca=new V3(),_rcb=new V3();
+// how much of a kick this frame (1: one shot's worth): each new e.shotAt (your own shot, a bot's, or one another window
+// sent) knocks a critically damped spring, and adds to a slower one that carries a burst
+// (the spring runs on with the gun that knocked it, so changing guns or items doesn't drop it in one frame)
+function kickClear(u){u.rcx=u.rcv=u.rcb=u.rcs=0}
+function bodyKick(e,u,gk,dt){const K=!RM&&e.shotW===gk&&BODY_KICK[gk];
+  if(e.shotAt!==u.rcT){if(K&&performance.now()-e.shotAt<250){u.rcg=K;u.rcv=(u.rcv||0)+K[2]*Math.E;u.rcb=Math.min(1,(u.rcb||0)+K[3])}u.rcT=e.shotAt}
+  const R=u.rcg;if(!R)return 0;
+  const w=R[2],x=u.rcx||0,v=u.rcv||0,j=v+w*x,d=Math.exp(-w*dt);u.rcx=(x+j*dt)*d;u.rcv=(v-w*j*dt)*d;
+  u.rcb=(u.rcb||0)*Math.exp(-dt*4.5);u.rcs=(u.rcs||0)+(u.rcb-(u.rcs||0))*(1-Math.exp(-dt*14));
+  const k=u.rcx+u.rcs*.6;return k<.004?0:Math.min(1.5,k)}
 function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;if(b[7])b[7].rotation.set(0,0,0);b[1].rotation.set(P[0],P[1],P[14]);
   for(let k=0;k<2;k++){_pe.set(P[2+3*k],P[3+3*k],P[4+3*k],'ZXY');b[2+k].quaternion.setFromEuler(_pe);b[2+k].position.x=ARM_P[k][0]+P[9+k];b[4+k].quaternion.setFromAxisAngle(ARM_AX[k],P[12+k])}}
 // carries the held item along with the right hand (hips x chest x upper arm x forearm, the elbow's rest place undone); at
@@ -8494,10 +8616,10 @@ const RLH={sm:rlMag([0,-.17,-.14],[-.1,.175,-.16]),ds:rlMag([-.07,-.11,-.165],[-
   pi:{k:'pi',m:[0,-.12,.14],held:[[.3,.59]],L:[[0,'g',-.1,-.12,.1],[.12,'g',-.1,-.14,.12],[.28,...RL_HIP],[.36,...RL_HIP],[.52,'g',-.02,-.28,.19],[.58,'g',0,-.12,.14],[.67,'g',0,-.12,.14],[.76,'g',-.03,.19,0],[.8,'g',-.03,.19,0],[.86,'g',-.03,.19,.13],[1,'g',-.12,.1,.12]]},
   sg:{k:'shell',m:[0,-.085,.02],held:[],L:[[0,'f']]},hc:{k:'shell',m:[-.09,-.03,.02],held:[],L:[[0,'g',-.12,.1,-.05],[.09,'g',-.12,.15,-.07],[.14,'g',-.1,.13,-.05]]}};
 for(let i=0;i<5;i++){const t=.14*(i+1);RLH.sg.L.push([t-.075,...RL_VEST],[t-.06,...RL_VEST],[t-.012,'g',0,-.075,-.1],[t+.012,'g',0,-.035,-.1]);RLH.sg.held.push([t-.07,t])}
-RLH.sg.L.push([.79,'f'],[.82,'f',0,0,.1],[.86,'f',0,0,.1],[.9,'f'],[1,'f']);
+RLH.sg.L.push([.79,'f'],[.82,'f',0,0,.13],[.86,'f',0,0,.13],[.9,'f'],[1,'f']);
 for(const t of [.3,.42,.54]){RLH.hc.L.push([t-.075,...RL_VEST],[t-.055,...RL_VEST],[t-.01,'g',-.1,.17,-.02],[t+.015,'g',-.08,.15,-.05]);RLH.hc.held.push([t-.065,t])}
 RLH.hc.L.push([.64,'g',-.2,.08,0],[.76,'g',-.2,.1,-.04],[.82,'g',-.07,.15,-.07],[.87,'g',-.07,.15,-.07],[1,'g',-.14,.08,0]);
-const _rlA=new V3(),_rlB=new V3(),_rlQ=new THREE.Quaternion(),_rlS=new V3(1,1,1);
+const _rlA=new V3(),_rlB=new V3(),_rlQ=new THREE.Quaternion(),_rlS=new V3(1,1,1),_rlBig=new V3(1.7,1.7,1.5);   // (a shell drawn big enough to see in the hand)
 const rlPt=(o,k,b,g,hf)=>k[1]==='b'?o.set(k[2],k[3]-SPINE_Y,k[4]).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix):k[1]==='f'?o.set(0,-.04,.12-hf+(k[4]||0)).applyMatrix4(g.matrix):o.set(k[2],k[3],k[4]).applyMatrix4(g.matrix);
 function rlWhere(o,L,p,b,g,hf){let i=0;while(i<L.length-2&&p>=L[i+1][0])i++;const A=L[i],Z=L[i+1],q=sm01(clamp((p-A[0])/(Z[0]-A[0]),0,1));return rlPt(o,A,b,g,hf).lerp(rlPt(_rlB,Z,b,g,hf),q)}
 function rlHands(u,g,gk,p,H){const D=RLH[gk],b=u.bones;if(!D)return;b[1].updateMatrix();

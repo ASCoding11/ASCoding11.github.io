@@ -135,8 +135,21 @@
           });
           g.position.y = PIV; S.half.push(g);
         }
-        S.held = part(S.l, (b) => { for (let i = 0; i < 3; i++) { const x = (i - 1) * 0.0046; b.cyl(['paint_red', 'rubber', 'paint_blue'][i], 0.0021, 0.0021, 0.4, x, -0.11, 0.002 * (i % 2), { seg: 7, col: [1.3, 1.6, 1.8][i] }); b.cyl('brass', 0.0009, 0.0009, 0.004, x, 0.091, 0.002 * (i % 2), { seg: 5 }); } });
-        S.top = [0, 1, 2].map((i) => { const g = part(S.l, (b) => { b.cyl(['paint_red', 'rubber', 'paint_blue'][i], 0.0021, 0.0021, 0.42, 0, 0.21, 0, { seg: 7, col: [1.3, 1.6, 1.8][i] }); }); g.position.set((i - 1) * 0.0046, 0.0905, 0.002 * (i % 2)); return g; });
+        // wire bends: out of the hand it arches over and falls away to the charge, and the cut ends hang below the fist, each a little differently
+        const SKIN = ['paint_red', 'rubber', 'paint_blue'], TINT = [1.3, 1.6, 1.8], ARCH = [
+          [[0, 0, 0], [0, 0.016, -0.002], [0.001, 0.034, -0.031], [0.011, 0.038, -0.09], [0.033, 0.017, -0.167], [0.068, -0.017, -0.242], [0.102, -0.048, -0.296]],
+          [[0, 0, 0], [0, 0.016, -0.002], [0.002, 0.04, -0.031], [0.018, 0.051, -0.089], [0.045, 0.032, -0.165], [0.077, -0.003, -0.24], [0.109, -0.045, -0.295]],
+          [[0, 0, 0], [0, 0.016, -0.002], [0.01, 0.034, -0.029], [0.034, 0.044, -0.086], [0.067, 0.028, -0.161], [0.097, -0.008, -0.236], [0.116, -0.041, -0.293]]
+        ];
+        S.held = part(S.l, (b) => { for (let i = 0; i < 3; i++) {
+          const x = (i - 1) * 0.0046, z = 0.002 * (i % 2), o = i - 1;
+          b.add(MO.tube([[x, 0.09, z], [x, 0.03, z], [x, -0.04, z], [x + 0.012 + 0.006 * o, -0.1, z + 0.006], [x + 0.055 + 0.018 * o, -0.19, 0.02 - 0.008 * o], [x + 0.13 + 0.03 * o, -0.3, 0.03]], 0.0018, 7), SKIN[i], null, TINT[i]);
+          b.cyl('brass', 0.0008, 0.0008, 0.004, x, 0.0915, z, { seg: 5 });
+        } });
+        S.top = [0, 1, 2].map((i) => {
+          const g = part(S.l, (b) => { b.add(MO.tube(ARCH[i], 0.0018, 7), SKIN[i], null, TINT[i]); });
+          g.position.set((i - 1) * 0.0046, 0.0905, 0.002 * (i % 2)); return g;
+        });
       },
       R: [K(0, 0.24, -0.26, -0.33, 0.1, -0.2, 0.9), K(0.16, 0.13, -0.085, -0.37, 0.05, -0.2, 1.15), K(1, 0.13, -0.085, -0.37, 0.05, -0.2, 1.15)],
       L: [K(0, -0.16, -0.32, -0.36, 0.1, 0.2, -0.3), K(0.14, -0.07, -0.13, -0.39, 0.1, 0.15, -0.5), K(0.93, -0.066, -0.125, -0.39, 0.1, 0.15, -0.46), K(1, -0.09, -0.16, -0.38, 0.15, 0.15, -0.4)],
@@ -145,7 +158,7 @@
         this.AT.forEach((t, i) => {
           near = Math.max(near, seg(k, t - 0.12, t - 0.04) * (1 - seg(k, t + 0.015, t + 0.07))); shut = Math.max(shut, seg(k, t - 0.03, t) * (1 - seg(k, t + 0.02, t + 0.07)));
           // cut: the far end jumps back the way it was pulled from, and is gone
-          const f = sat((k - t) / 0.07), g = S.top[i]; g.visible = f < 1; g.rotation.set(-0.5 * f * f, 0, (-0.35 - 0.3 * i) * Math.sqrt(f)); g.position.y = 0.0905 + 0.32 * f * f;
+          const f = sat((k - t) / 0.07), g = S.top[i]; g.visible = f < 1; g.rotation.set(-0.35 * Math.sqrt(f), 0, (-0.1 - 0.12 * i) * Math.sqrt(f)); g.position.set((i - 1) * 0.0046 + 0.05 * f * f, 0.0905 - 0.03 * f * f, 0.002 * (i % 2) - 0.19 * f * f);
         });
         p1.set(0, 0.0905, 0).applyQuaternion(S.l.quaternion).add(S.l.position); q3.set(0, 0.104, 0).applyQuaternion(S.r.quaternion); p1.sub(q3);      // where the hand is when the jaws are on the wires
         S.r.position.lerp(p1, near * 0.999); S.half[0].rotation.z = -0.17 * (1 - shut); S.half[1].rotation.z = 0.17 * (1 - shut);
