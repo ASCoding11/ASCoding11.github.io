@@ -45,7 +45,7 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 3);
+    var v = 'v=' + (C.version || 4);
     var got = {}; function file(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
     return fetch(DIR + 'fleet.json?' + v + '.5').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats; C.mats.push(['blind', '#262c2f', 0.06, 0, 1, 20]);   // (dark film with a little dust on it: the back windows of a van with a load in it, nothing to see through)

@@ -29,13 +29,13 @@ KINDS.duchess = Object.assign({
     patch(b, 'side', [[2.20, 0.470], [2.20, 0.488], [-2.60, 0.488], [-2.60, 0.470]], 'chrome', 0.007, null, 0.004); patch(b, 'side', [[1.02, 0.262], [1.02, 0.300], [-1.02, 0.300], [-1.02, 0.262]], 'chrome', 0.004, null, 0.004);
   },
   lamps: { head: { round: [[0.645, 0.722, 0.080], [0.845, 0.722, 0.080]] }, tail: { w: 0.052, bar: [[0.555, 0.750], [0.655, 0.750]], bar2: [[0.700, 0.750], [0.800, 0.750]], bar3: [[0.845, 0.750], [0.945, 0.750]] } },
-  plates: { front: 0.500, rear: 0.575 }, handles: [[-0.38, 0.845, 'chrome']], mirror: [0.62, 1.000, 0.72, 'chrome'], wheel: { rim: 0.205, kind: 'steel', m: 'chrome' }, seat: [0.40, 0.50, -0.12], dash: 0.60, dashY: 0.965, bench: -1.08, belt: 1.0, floor: 0.26, trimM: 'tan', wipers: true, wipeY: 1.015, exhaust: [[0.62, 0.285, 0.028]],
+  plates: { front: 0.500, rear: 0.575, off: 0.005 }, handles: [[-0.38, 0.845, 'chrome']], mirror: [0.62, 1.000, 0.72, 'chrome'], wheel: { rim: 0.205, kind: 'steel', m: 'chrome' }, seat: [0.40, 0.50, -0.12], dash: 0.60, dashY: 0.965, bench: -1.08, belt: 1.0, floor: 0.26, trimM: 'tan', wipers: true, wipeY: 1.015, exhaust: [[0.62, 0.285, 0.028]],
   more(b, H, B, near, { strip }) {
     // bumpers: two bright rails each, over the corners
     strip(b.uf.at, [[0, 0.445], [0.95, 0.445], [1.16, 0.445]], 'chrome', 0.052, 0, 0.060, 1); strip(b.ur.at, [[0, 0.445], [0.95, 0.445], [1.20, 0.445]], 'chrome', 0.055, 0, 0.060, 2); for (const [at, w] of [[b.uf.at(0.36, 0.45), 1], [b.ur.at(0.36, 0.45), 2]]) { H.w = w; A(H, 0.045, 0.19, 0.05, 0.02, 'chrome', at.p[0], 0.465, at.p[2] + (w === 1 ? 0.055 : -0.055), near); } H.w = 0;
     // a small winged clock on the bonnet: ten past four
     const y = b.atTop(2.24, 0).p[1]; if (near) { B.turn([[0, 0.010], [0.026, 0.010], [0.032, 0]], 18, ['cream', 'chrome'], place(0, y + 0.040, 2.24, -PI / 2)); B.turn([[0.032, 0], [0, -0.012]], 18, 'chrome', place(0, y + 0.040, 2.24, -PI / 2)); H.slab([[0.028, 0.030], [0.10, 0.062], [0.085, 0.045], [0.028, 0.012]].map(p => [p[0], p[1]]), 0.006, 'chrome', p => [p[0], y + 0.012 + p[1], 2.24 + p[2]]); A(B, 0.016, 0.02, 0.03, 0.006, 'chrome', 0, y + 0.006, 2.24, 0); }
-    if (near) { H.w = 0; B.text('DUCHESS', p => { const q = b.ur.at(Math.abs(p[0]), 0.905 + p[1]); return [-p[0], q.p[1], q.p[2] - 0.003]; }, 0.052, 0.035, 0.008, 'chrome'); }
+    if (near) { H.w = 0; B.text('DUCHESS', p => { const q = b.ur.at(Math.abs(p[0]), 0.750 + p[1]); return [-p[0], q.p[1], q.p[2] + 0.004]; }, 0.112, 0.078, 0.015, 'chrome'); }   // (her name across the black panel, so that it can be read from the car behind)
   }
 });
 
