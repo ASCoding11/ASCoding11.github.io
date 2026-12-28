@@ -21,7 +21,7 @@ const write = async (t, n) => { await t.press('#pick input'); await t.run(400); 
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const UNSURE = 'a player who may have been there, for all we know, costs no life', FULL = 'the ninth square ends it: a perfect grid', ANSWERS = 'when it is over every square tells who would have fitted', FREE = 'five squares are no win; Unlimited keeps its best run and a grid half done';
 const TAP = 'a name goes into the square you tap, or else into the next empty one', WRITE = 'a name without its accents or a pick with the arrow keys will do, and a name nobody knows costs nothing', STATS = 'a day missed starts the streak again, and the stats and the leaderboards get what you did', DAILY = 'everyone has the same grid on the same day, and another one the next';
-const LIST = 'every grid in the list can be filled with nine different players, and all it asks for has a name', FIRST = 'How to play opens on the first visit, and after that only when you ask for it', SHUT = 'the grid of the day is over for good, and what you share is that one, also with an unlimited grid open', MOUSE = 'a name can be picked with the mouse, and one already used is marked in the list and costs nothing';
+const LIST = 'every grid in the list can be filled with nine different players, and all it asks for has a name', FIRST = 'How to play opens on the first visit, and after that only when you ask for it', SHUT = 'the grid of the day is over for good, and what you share is that one, also with an unlimited grid open', MOUSE = 'a name can be picked with the mouse, and one already used is marked in the list and costs nothing', GREY = 'a name already used is greyed in the list, also at the top of it';
 // a player who lost one of his six days, won the rest and has a day missing since
 const gap = { flags: { ...seen('crossbar'), 'daily:crossbar': JSON.stringify({ v: 1, days: { 20261218: { done: true, win: true, score: 8, tries: 1, dist: '8' } }, played: 6, wins: 5, streak: 4, maxStreak: 4, last: '20261218', dist: { 4: 1, 6: 3, 8: 2 } }) } };
 const hearts = t => t.eval(() => [...document.querySelector('#lives').textContent].filter(c => c === '❤').length);
@@ -130,6 +130,9 @@ export default {
       await t.press(cell(1)); await write(t, l[0]); const b = await at(l[0]); t.need(b, `${l[0]} is not in the list any more`); t.same(b[1], true, 'marked as used'); await t.press(`#pick .sugg li:nth-child(${b[0]})`); await t.run(300); t.same(await now(), [[l[0]], 3], 'the squares and lives after a click on somebody already used'); t.check(await t.text('#pick .pmsg'), 'nobody says that the name was used already');
       await write(t, l[1]); await t.press('#pick form button'); await t.run(300); t.same(await now(), [[l[0], l[1]], 3], 'the squares and lives after a name and the button beside the box');
     },
+    [GREY]: async t => {
+      const n = await fill(t, 0); await t.press(cell(1)); await write(t, n); const o = await t.eval(n => { const e = document.querySelector('#pick .sugg li'); return e.firstChild.textContent === n ? [+getComputedStyle(e).opacity, getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'] : null; }, n); t.need(o, `${n} is not at the top of the list`); t.check(o[0] < 0.9, `${n} is used already and not greyed at the top of the list (opacity ${o[0]})`); t.check(o[1], 'the name Enter would take is not marked as the one chosen');
+    },
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await fill(t, 0); await t.press('#giveUp'); }),
   },
   breaks: [
@@ -165,6 +168,8 @@ export default {
     { name: 'the grid that is open is the one shared', find: 'const st=K.store.get(dayKeyS(),null)||S;', put: 'const st=S;', test: SHUT },
     { name: 'a grid that is over begins again', find: 'S=sv&&sv.i===i?sv:newState(i)', put: 'S=sv&&!sv.done&&sv.i===i?sv:newState(i)', test: SHUT },
     { name: 'a click in the list does nothing', file: KIT, find: "if (li) choose(list[+li.getAttribute('data-i')]);", put: '', test: MOUSE },
+    { name: 'a used name is only greyed further down', file: KIT, find: "(used ? 'used' : '')", put: "(used && i !== hi ? 'used' : '')", test: GREY },
+    { name: 'the chosen name is not marked', file: KIT, find: "(i === hi ? 'on ' : '')", put: "''", test: GREY },
     { name: 'the list does not say who is used', file: KIT, find: 'var used = opts.used && opts.used(it);', put: 'var used = false;', test: MOUSE },
     { name: 'the grid of the day is not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },
