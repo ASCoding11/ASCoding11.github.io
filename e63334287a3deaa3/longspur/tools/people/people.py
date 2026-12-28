@@ -214,6 +214,10 @@ def isles(used, pl):
     kind = np.array(['arm', 'hand', 'leg', 'foot', 'trunk'])[cnt.argmax(1)]; kind[0] = 'none'
     return lab, kind
 
+def helper():
+    """(peoplekit) ../../../peoplekit/tools/sculpt.py"""
+    import importlib.util; at = importlib.util.spec_from_file_location('sculpt', os.path.join(os.environ.get('CAST_DIR', HERE), 'sculpt.py')); m = importlib.util.module_from_spec(at); at.loader.exec_module(m); return m
+
 def build(kind, root, outdir, over=None):
     spec = dict(CAST[kind]); spec.update(over or {}); folder = os.path.join(root, spec['src']); out = os.path.join(outdir, kind); os.makedirs(out, exist_ok=True)
     name, me, V, N, pos, rot = load(folder); jid, wgt = weights(me, len(V)); dom = jid[np.arange(len(jid)), wgt.argmax(1)]
@@ -258,10 +262,10 @@ def build(kind, root, outdir, over=None):
         pl['normal'] = lambda m=m: np.asarray(Image.open(find(m, 'normal')).convert('RGB').resize((A, A))).astype(np.float32) / 127.5 - 1      # the surface's tilt, for a rule that wants its folds
         for op in spec.get('ops', {}).get(which, []) + ([even] if which == 'head' else []): a = op(a, pl)
         wa = wb = np.zeros((A, A), np.float32); sc = None
-        if which == 'head' and spec.get('sculpt') is not None:         # (peoplekit) the features are given real height and the skin is painted in code: ../../../peoplekit/tools/sculpt.py
-            import importlib.util; sp_ = importlib.util.spec_from_file_location('sculpt', os.path.join(os.environ.get('CAST_DIR', HERE), 'sculpt.py')); sc = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(sc)
+        if which == 'head' and spec.get('sculpt') is not None:         # (peoplekit) the features are given real height and the light is taken out of the skin: ../../../peoplekit/tools/sculpt.py
+            sc = helper()
             pn = place(uv, t, N, dom[me['vert']], A); H = sc.Head(np.stack([pl[k] for k in 'xyz'], -1), np.stack([pn[k] for k in 'xyz'], -1), used, EC, sum(map(ord, kind)), 'Female' in name, cover(a.shape, uv[~flesh(t) & (eye[vt].max(1) < 0.5) & is_skin(t)]) & ~cover(a.shape, uv[flesh(t)]))
-            tilt = np.asarray(Image.open(find(m, 'normal')).convert('RGB')).astype(np.float32); hgt = sc.relief(H, tilt); sky = sc.ao(H, hgt); a, Zs = sc.paint(H, hgt, sky, a, face, spec['sculpt'])
+            tilt = np.asarray(Image.open(find(m, 'normal')).convert('RGB')).astype(np.float32); hgt = sc.relief(H, tilt); sky = sc.ao(H, hgt); Zs = sc.zones(H, sc.fit(a), np.asarray(face, np.float32)); a = sc.delight(H, hgt, sky, a, face, Zs, spec['sculpt'])
             wa = np.asarray(Image.fromarray(sky).resize((A, A), Image.BILINEAR))      # (a head has no cloth to dye: its picture's alpha says how much sky each point sees)
         if which == 'body':
             pl['rgb'] = a.copy(); za = spec.get('a'); zb = spec.get('b')
@@ -274,15 +278,16 @@ def build(kind, root, outdir, over=None):
                 d = np.clip(a, 0, 255).copy(); d[~used] *= 0.25; d[..., 0] = d[..., 0] * (1 - 0.55 * wb); d[..., 1] = d[..., 1] * (1 - 0.5 * wa) * (1 - 0.3 * wb); d[..., 2] = d[..., 2] * (1 - 0.6 * wa)
                 Image.fromarray(d.astype(np.uint8)).resize((768, 768), Image.BILINEAR).save(os.path.join(out, 'zones.jpg'), quality=85)
         col = pad(np.clip(a, 0, 255), used)
-        im = Image.fromarray(col.astype(np.uint8)).resize((S, S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 40 if which == 'body' else 20, 0))
-        mk = Image.fromarray((pad(wa, used) * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS)
-        mk2 = Image.fromarray((pad(wb, used) * 255).astype(np.uint8)).resize((S // 2, S // 2), Image.LANCZOS)
+        shrink = (lambda q, n: Image.fromarray(np.clip(sc.stretch(np.asarray(q), n) + 0.5, 0, 255).astype(np.uint8))) if sc else (lambda q, n: Image.fromarray(np.asarray(q).astype(np.uint8)).resize((n, n), Image.LANCZOS))
+        im = shrink(col, S).filter(ImageFilter.UnsharpMask(0.8, 40 if which == 'body' else 20, 0))
+        mk = shrink(pad(wa, used) * 255, S)
+        mk2 = shrink(pad(wb, used) * 255, S // 2)
         f = find(m, 'normal'); nm = np.asarray(Image.open(f).convert('RGB')).astype(np.float32) if f else np.full((A, A, 3), (128, 128, 255), np.float32)
         f = find(m, 'specular'); sp = lum(np.asarray(Image.open(f).convert('RGB').resize((A, A), Image.BOX)).astype(np.float32)) if f else np.zeros((A, A), np.float32)
         for op in spec.get('gloss', {}).get(which, []): sp = op(sp, pl)
         nm = np.dstack([nm[..., 0], nm[..., 1], np.clip(sp * 1.6, 0, 255)]); Sn = S if sc else S // 2
         if sc: nm = sc.surface(H, nm, Zs, sky)
-        nim = Image.fromarray(pad(nm, used).astype(np.uint8)).resize((Sn, Sn), Image.LANCZOS)
+        nim = shrink(pad(nm, used), Sn)
         hair = by.get('opacity') if which == 'head' and 'opacity' not in spec.get('skip', []) else None
         if hair:
             So = size['opacity']; ho = Image.open(find(hair[1], 'color')).convert('RGBA'); oa = np.asarray(ho).astype(np.float32)
@@ -325,7 +330,7 @@ def build(kind, root, outdir, over=None):
             for tt, ox, oy, sz in parts:
                 if not len(tt): continue
                 c = tt.reshape(-1); vv = me['vert'][c]; u2 = me['UV'][c].copy(); u2[:, 1] = 1 - u2[:, 1]
-                au = np.c_[(ox + np.clip(u2[:, 0], 0.5 / sz, 1 - 0.5 / sz) * sz) / AW, (oy + np.clip(u2[:, 1], 0.5 / sz, 1 - 0.5 / sz) * sz) / AH] if gname != 'Collar' else np.clip(u2, 0.002, 0.998)
+                au = np.c_[(ox + np.clip(u2[:, 0], 0.5 / sz, 1 - 0.5 / sz) * sz) / AW, (oy + np.clip(u2[:, 1], 0.5 / sz, 1 - 0.5 / sz) * sz) / AH] if gname != 'Collar' else np.clip(helper().warp(u2) if spec.get('warp') else u2, 0.002, 0.998)
                 mt = np.zeros((len(vv), 4), np.float32)
                 if gname == 'Collar': mt[:, 0] = 1; mt[:, 1] = np.clip((P[IDX['neck']][2] - 0.005 - V[vv][:, 2]) / 0.03, 0, 1)
                 elif gname in ('Body', 'Head'):
@@ -347,7 +352,7 @@ def build(kind, root, outdir, over=None):
             key = np.c_[vv, np.round(u3 * 32768).astype(np.int64), np.round(nn * 128).astype(np.int64)]
             _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
             made_ = {'name': gname, 'pos': V[vv[first]], 'nrm': nn[first], 'uv': u3[first], 'mat': mt[first], 'jnt': jid[vv[first]], 'wgt': wgt[vv[first]], 'idx': inv.reshape(-1), 'mv': {k_: d_[vv[first]] for k_, d_ in mv.items()} if mv and gname == 'Head' else None}
-            if sc and gname == 'Head': made_['uv'] = made_['uv'] * [AW / S, AH / S]; made_ = sc.shape(H, hgt, made_, EC, float(neck_y), scalp=Zs["scalp"]); made_['uv'] = made_['uv'] * [S / AW, S / AH]
+            if sc and gname == 'Head': made_['uv'] = made_['uv'] * [AW / S, AH / S]; made_ = sc.shape(H, hgt, made_, EC, float(neck_y), scalp=Zs["scalp"]); made_['uv'] = sc.warp(made_['uv']) * [S / AW, S / AH]
             meshes.append(made_)
         # ---- joints
         J = []

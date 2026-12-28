@@ -8,7 +8,7 @@
  *
  *   RP.Cine.film(id, { open: function (S) -> film, close: function (S) -> film })
  *   film: { shots: [...], mid: [x, y, z] the middle of all the places shown (the kept shadow map stays round it, so a cut has
- *           nothing to draw anew), mood: 0 to 2, the music's (js/music.js), results: s, closing films: when the results come up }
+ *           nothing to draw anew), mood: 0, 1 or 2, the music's (js/music.js), results: s, closing films: when the results come up }
  *   def.recap: [line, line]    what an opening comes down to, for whoever skips it
  *   shot: { t: seconds,
  *     cam: [[x, y, z], ...]      the camera's way, through those points at an even pace (one point: it stands); or function (S, k, out)

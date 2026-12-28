@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248', title: 'Docket now reads Moodle and Schoology', kind: 'feature',
+     items: [
+      'Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.',
+      'Choose several calendar files at once and Docket now adds all of them, not just the first.']},
+    {date: '2026-12-27', version: '2.247', title: 'Real skin on every face in the realistic 3D games', kind: 'feature',
+     items: [
+      'Footballers, golfers, soldiers, swimmers and skaters now have real skin, with pores, freckles and stubble, lit by each game\'s own sun and lamps.',
+      'Faces are much sharper up close, with calmer eyes and a clean join at the neck.']},
     {date: '2026-12-27', version: '2.246.4', title: 'Geometry Run: your best percent is always kept', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.']},
