@@ -7,6 +7,8 @@ const heap = (t, keep) => t.eval(keep => { const S = __mm.G.sim; if (!keep) S.re
 const end = async t => { await t.needs(() => !document.querySelector('#ovOver').hidden, 8000, 'the fruit is over the red line, but the game goes on'); await t.eval(() => { __mm.G.sim.noMerge = false; }); };
 const score = (t, n) => t.eval(n => { __mm.G.sim.score = n; }, n);
 
+// a Mac shortcut, such as Cmd and a letter: the letter's own keyup never comes
+const cmd = (t, code, key) => t.eval(([code, key]) => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', code, key, true); say('keyup', 'MetaLeft', 'Meta', false); }, [code, key]);
 export default {
   ready: () => window.__mm && !document.querySelector('#ovStart').hidden,
   start: t => t.press('#play'),
@@ -89,8 +91,12 @@ export default {
       await t.press('#play'); await drop(t, 200, 2); await t.press('#bHelp'); t.same(await now(), ['paused', false, false, true], 'the same, opened with a fruit in the air'); const a = await y(); await t.run(800); t.same(await y(), a, 'how high that fruit is while you read'); await t.press('#helpClose'); await t.run(200); t.same([await now(), await y() > a], [['active', false, false, false], true], 'the same after closing it, and whether the fruit falls on');
       await t.key('Escape'); await t.press('#helpP'); t.same(await now(), ['paused', false, false, true], 'the same, opened from the pause'); await t.press('#helpClose'); t.same(await now(), ['paused', false, true, false], 'the same after closing it: back in the pause');
     },
+    'a Mac shortcut does not leave the fruit sliding by itself': async t => {
+      await t.press('#play'); await t.run(300); const x = () => t.eval(() => __mm.G.aimX); await t.eval(() => { __mm.G.aimX = 100; }); await cmd(t, 'KeyD', 'd'); const a = await x(); await t.run(400); t.same(await x(), a, 'where the fruit hangs 0.4 seconds after Cmd and D');
+    },
   },
   breaks: [
+    { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave the fruit sliding by itself' },
     { name: 'the hint is held to one line', find: 'text-align:center;text-wrap:balance;pointer-events:none;', put: 'white-space:nowrap;overflow:hidden;pointer-events:none;', test: 'the line that says how to drop shows whole, in English and Spanish', size: 'phone' },
     { name: 'joining gives nothing', find: 'S.score+=SCORES[k+1];', put: '', test: 'two alike join into the next one, and score' },
     { name: 'any two fruit join', find: 'if(S.noMerge||A.stage!==B.stage)continue;', put: '', test: 'two alike join into the next one, and score' },

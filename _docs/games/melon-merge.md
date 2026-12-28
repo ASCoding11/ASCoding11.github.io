@@ -46,3 +46,6 @@ game's own); physics, sizes, scores and the saved best are untouched. The words 
 floating Ranked switch from `stats.js`.
 
 **Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the box doesn't shake and the full-screen flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`held` and `keyAim()` in `index.html`), the same as leaving the window does.
