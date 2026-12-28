@@ -166,6 +166,24 @@ export default {
       }
       t.check(!bad.length, bad.join('; ') || 'every gun kicks');
     },
+    'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts': async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz, b = window.__b, at = b.pos.clone(); D.keys.clear(); window.__pitch = 0;
+        window.__pin = setInterval(() => { b.local = !window.__far; b.present = b.hittable = true; b.st = 'ground'; b.onGround = true; b.pos.copy(at); b.vel.set(0, 0, 0); b.ai = null; b.pitch = window.__pitch; D.player.pitch = window.__pitch; }, 16); });
+      const bad = [];
+      for (const gun of ['ar', 'pi', 'sr']) {
+        await t.eval(gun => { for (const e of [__dz.player, window.__b]) { e.inv = [{ t: gun, r: 0, n: 30 }, null, null, null]; e.sel = 0; e.reloadT = 0; e.switchT = 0; } window.__far = false; window.__pitch = 0; }, gun);
+        await t.run(1200); await t.eval(() => { window.__far = true; });   // (from here the bot is another window's player)
+        for (const pitch of [-1, 0, 1]) {
+          await t.eval(v => { window.__pitch = v; }, pitch); await t.run(900);
+          const o = await t.eval(() => [__dz.player, window.__b].map(e => { const m = e.model, u = m.userData, V = e.pos.constructor; m.updateMatrixWorld(true);
+            const d = new V(0, 0, -1).transformDirection(u.gun.matrixWorld), h = new V().setFromMatrixPosition(u.bones[7].matrixWorld);
+            return { up: Math.asin(d.y), head: Math.hypot(h.x - e.pos.x, h.z - e.pos.z) }; }));
+          o.forEach((r, i) => { if (!(Math.abs(r.up - pitch) < .2 && r.head < .2)) bad.push(`${gun} on ${i ? 'the other player' : 'you'}, looking ${pitch} rad: the gun points ${r.up.toFixed(2)}, the head is ${r.head.toFixed(2)} off`); });
+        }
+      }
+      t.check(!bad.length, bad.join('; ') || 'every gun points where you look');
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -897,6 +915,7 @@ export default {
     { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
     { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the arms do not paddle in the air', find: 'pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;', put: '', test: 'skydiving, the legs kick one after the other and the arms paddle' },
+    { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

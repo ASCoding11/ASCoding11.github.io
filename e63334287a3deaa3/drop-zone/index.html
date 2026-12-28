@@ -8452,6 +8452,10 @@ function poseModel(e,dt){
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
   if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq;u.bones[7].quaternion.premultiply(_rchq.setFromAxisAngle(_rchy,.65*ra*rq))}   // (the eyes down on it, and round to it)
   if(u.hk>0&&!u.hd)u.bones[7].rotation.x-=.7*u.hk;   // the eyes down on the kit (the head bone turns about its middle, so it stays where a shot counts it)
+  // aiming up or down shows on the whole upper body: the chest leans a little (headKeep, next, still holds the drawn head over
+  // where you stand), the head looks the way, and the arms and gun swing about the shoulders (below). Drawing only.
+  u.aim=(u.aim||0)+((WEAP[u.gk]&&e.st==='ground'&&!lo&&!dn&&!(e.useT>0)?clamp(u.ep,-AIM_MAX,AIM_MAX):0)-(u.aim||0))*(1-Math.exp(-dt*14));
+  if(u.aim&&u.bones){u.bones[1].rotation.x+=.2*u.aim;u.bones[7].rotation.x+=.45*u.aim}
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
@@ -8495,7 +8499,8 @@ function poseModel(e,dt){
   // you, aiming: raised to the eye line (with the hands on it, a lift and a pull toward the middle; otherwise that weapon's own aiming pose)
   const aw=e===player&&isADS()?heldW(e):null;e.aimK=clamp((e.aimK||0)+(aw?dt*9:-dt*9),0,1);const ps=aw?(e.pose=aw.pose):e.pose,ak=ps&&wp?e.aimK*e.aimK*(3-2*e.aimK):0;
   if(ak&&H){y+=.07*ak;x-=.05*ak;z-=(H.one?.06:.03)*ak}else if(ak){x+=(ps[0]-x)*ak;y+=(ps[1]-y)*ak;z+=(ps[2]-z)*ak;ry*=1-ak}
-  if(wp&&e.st==='ground')rx+=clamp(u.ep,-.6,.6)*.55;
+  if(u.aim&&wp){   // the gun orbits the shoulders with the aim and its muzzle points where you look
+    const oy=y-AIM_PIV,oz=z+.12,c=Math.cos(u.aim*.7),s=Math.sin(u.aim*.7);y=AIM_PIV+oy*c-oz*s;z=oy*s+oz*c-.12-(u.aim>0?.16:-.1)*u.aim;rx+=u.aim}
   // a shot: shoved back, muzzle up, settling at that weapon's own speed (the crowbar: its swing)
   const kk=e.kick>0?(e.kick=e.kick<.012?0:e.kick*Math.exp(-dt*(K?K[2]:12))):0;
   if(kk&&K&&!RM){z+=kk*K[0]*(BODY_KICK[gk]?.3:1);   // (most of the shove is the body's, behind it)
@@ -8638,6 +8643,8 @@ function armIK(u,k,T,pole,w){
   _iQ.setFromRotationMatrix(_iN);b[2+k].quaternion.slerp(_iQ,w);_iQ.setFromAxisAngle(h0,bend);b[4+k].quaternion.slerp(_iQ,w)}
 // Where a weapon's own origin is held (the hand is 0.12 behind it): a little outside and above the hand's centre, so the
 // top of it shows over your shoulder from behind. RELOAD_ST: when in a reload (0 to 1) each sound comes.
+// AIM_MAX: how far up or down (radians) a held gun is drawn pointing; AIM_Y: the shoulder height it swings about
+const AIM_MAX=1.15,AIM_PIV=1.62;
 const HOLD=[.37,1.44,-.07],_gh=new V3(),_sw1=new V3(),_sw2=new V3(),_sw3=new V3(),_sw4=new V3(),_sw5=new V3();
 // ---- both hands in a reload, in time with RELOAD_ST below. Each hand has a list of [when, where, x,y,z]: 'g' is a place on
 // the gun (the gun's own space: -z ahead, y up, the grip at 0,0,.12), 'b' a place on the body (it turns with the chest),
