@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: moves you can see": "Battle Royale: movimientos que se ven",
+    "Battle Royale": "Battle Royale",
+    "Building now shows from behind: elbows out, and a hand flies up for each piece": "Construir ahora se ve desde atrás: codos abiertos y una mano sube con cada pieza",
+    "Drop from high up or touch down off the glider and your fighter lands in a deep squat": "Cae desde muy alto o aterriza con el planeador y tu luchador amortigua con una sentadilla profunda",
+    "Skydivers kick and paddle in the wind instead of hanging stiff": "En caída libre, los luchadores mueven brazos y piernas con el viento en vez de ir rígidos",
     "Battle Royale: fighters that look alive": "Battle Royale: luchadores con más vida",
     "Livelier fighters": "Luchadores más vivos",
     "Battle Royale": "Battle Royale",

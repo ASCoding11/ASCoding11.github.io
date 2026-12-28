@@ -578,6 +578,16 @@ hand up and out with a turn of the chest and, standing, a dip at the knees (`BUI
 Everyone gets it from `tryBuild` noting `owner.builtAt`: you, bots, and other players from their build events, who show it for
 `BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build mode itself is not sent). It is
 drawing only. Reduced motion keeps the pose without the throw.
+The hands are held wide of the body with the elbows out, and the throw goes up beside the head, because anything in front of
+the chest is hidden from the camera behind (December 2026).
+
+**Landing hard (December 2026):** off the glider, or coming down faster than a jump does (from 9 m/s, fully at 14), a
+fighter drops into a squat quickly and rises more slowly over `LAND_HARD` (0.55 s): hips down, chest over the knees, the free
+arm out to the side (`u.hdA`, less deep when running through it), with a little dust after a drop on foot (`landDust`). A jump
+on the flat lands as before. Drawing only: nothing about falling or speed changed, and reduced motion leaves it out.
+
+**Riding the air (December 2026):** in the skydive the shins kick one after the other and the arms paddle with the chest
+rocking (`u.aph` gives each fighter its own beat), much less in a head-first dive. Reduced motion holds still.
 
 **Feet on the spot (December 2026):** standing, turning and coming to a stop, each foot holds its own spot on the ground and
 the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view at once; the hips twist over the feet up to
