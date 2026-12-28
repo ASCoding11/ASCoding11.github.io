@@ -284,6 +284,7 @@ Tylosaurus
 Sarcosuchus|supercroc
 Deinosuchus
 Tree snake
+green tree python|tree python
 
 [drop]
 # Group names and scientific classes, not reptiles, and one stray phrase.

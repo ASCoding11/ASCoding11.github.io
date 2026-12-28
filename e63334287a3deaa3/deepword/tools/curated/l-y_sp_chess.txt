@@ -45,3 +45,7 @@ Phiona Mutesi
 Aron Nimzowitsch
 Nona Gaprindashvili
 Tigran Petrosian
+
+[add]
+Mikhail Tal|tal
+Nodirbek Abdusattorov|nodirbek

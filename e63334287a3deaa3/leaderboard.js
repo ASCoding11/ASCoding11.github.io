@@ -101,7 +101,7 @@
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
       '{game} leaderboard': 'Tabla de posiciones de {game}', // the panel's title inside a game; the name stays as it is
-      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
+      'Daily Puzzles': 'Puzles diarios', 'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
       'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
       'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',
       'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.': 'Sin ranking: puntajes de partidas con el interruptor del juego en Sin ranking, contados desde diciembre de 2026. El Elo nunca es sin ranking.',
@@ -147,6 +147,7 @@
       'Longest Endless run': 'Carrera infinita más larga', 'Best Endless score': 'Mejor puntaje en Infinito', 'Medals (of 72)': 'Medallas (de 72)', 'Power crystals collected': 'Cristales de poder juntados', 'Runs (all time)': 'Carreras (histórico)',
       'Most props found in a round': 'Más objetos encontrados en una ronda', 'Longest survival as a prop': 'Más tiempo sobreviviendo como objeto', 'Props found (all time)': 'Objetos encontrados (histórico)',
       'Most crowns in a row': 'Más coronas seguidas', 'Shows played': 'Shows jugados', 'Answers given (all time)': 'Respuestas dadas (histórico)', 'Longest answer streak': 'Racha de respuestas más larga',
+      'Fastest typing (words per minute)': 'Escritura más rápida (palabras por minuto)', 'Races finished': 'Carreras terminadas',
       'Lines cleared (all time)': 'Líneas borradas (histórico)', 'Biggest tile': 'Ficha más grande', 'Most lines': 'Más líneas', 'Watermelons grown (all time)': 'Sandías logradas (histórico)',
       'Most waves held': 'Más oleadas aguantadas', 'Wins against bots': 'Victorias contra bots', 'Bot wins': 'Victorias vs. bots',
       'Dunks against bots (all time)': 'Volcadas contra bots (histórico)', 'Dunks': 'Volcadas', 'Most shots in a row (practice)': 'Más tiros seguidos (práctica)',
@@ -192,6 +193,8 @@
       'Best score (Dessert)': 'Mejor puntaje (Postres)', 'Best score (Sand)': 'Mejor puntaje (Arena)', 'Biggest tile (Classic)': 'Ficha más grande (Clásico)',
       'Most lines in a game (Classic)': 'Más líneas en una partida (Clásico)', 'Fastest escape (Normal or Hard)': 'Escape más rápido (Normal o Difícil)',
       'Escapes (all time)': 'Escapes (histórico)', 'Teammates pulled out (all time)': 'Compañeros rescatados (histórico)',
+      'Best chain': 'Mejor cadena', 'Places with gold (of 6)': 'Lugares con oro (de 6)', 'Online battles won (all time)': 'Batallas en línea ganadas (histórico)',
+      'Battles won': 'Batallas ganadas', 'Runs finished (all time)': 'Carreras terminadas (histórico)',
       'Matches won (all time)': 'Partidas ganadas (histórico)', 'Beds broken (all time)': 'Camas rotas (histórico)',
       'Final knockouts (all time)': 'Eliminaciones finales (histórico)', 'Gloomwardens beaten (all time)': 'Gloomwardens vencidos (histórico)',
       'Wins against the computer': 'Victorias contra la computadora', 'Touchdowns (all time)': 'Touchdowns (histórico)',
@@ -426,6 +429,10 @@
       { k: 'wins', l: 'Online wins', f: 'n', u: 'win', rate: 1 / 45 },
       { k: 'answers', l: 'Answers given (all time)', chip: 'Answers', f: 'n', u: 'answer', rate: 1 / 2 },
       { k: 'streak', l: 'Longest answer streak', chip: 'Best streak', f: 'n', u: 'answer', hi: 1000, le: 'answers' }] },
+    { d: 'keyed-up', n: 'Keyed Up', st: [{ k: 'wpm', l: 'Fastest typing (words per minute)', chip: 'Fastest', f: 'n', lo: 1, hi: 260 },
+      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+      { k: 'wins', l: 'Online wins', f: 'n', u: 'win', rate: 1 / 15 },
+      { k: 'races', l: 'Races finished', f: 'n', u: 'race', rate: 1 / 8 }] },
     { d: 'gridpop', n: 'Gridpop', st: [{ k: 'score', l: 'Best score', f: 'n', u: 'pt', hi: 1e8 }, { k: 'lines', l: 'Lines cleared (all time)', f: 'n', u: 'line', rate: 2 }] },
     { d: '2048', n: '2048', st: [{ k: 'best', l: 'Best score (Classic)', chip: 'Classic', f: 'n', u: 'pt', hi: 4000000 }, { k: 'tile', l: 'Biggest tile (Classic)', chip: 'Biggest tile', f: 'n', hi: 131072 },
       { k: 'best-mega', l: 'Best score (Mega 6 × 6)', chip: 'Mega', f: 'n', u: 'pt', hi: 1e10 }, { k: 'best-college', l: 'Best score (College)', chip: 'College', f: 'n', u: 'pt', hi: 4000000 },
@@ -443,6 +450,13 @@
       { k: 'wins', l: 'Matches won (all time)', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 120 },
       { k: 'beds', l: 'Beds broken (all time)', chip: 'Beds broken', f: 'n', u: 'bed', rate: 1 / 20 },
       { k: 'finals', l: 'Final knockouts (all time)', chip: 'Final KOs', f: 'n', u: 'final knockout', rate: 1 / 10 }] },
+    // Slide Squad: a run is two minutes and a battle three; an online battle needs a real opponent to move the Elo.
+    { d: 'drift', n: 'Slide Squad', st: [
+      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+      { k: 'chain', l: 'Best chain', chip: 'Best chain', f: 'n', hi: 2000000 },
+      { k: 'golds', l: 'Places with gold (of 6)', chip: 'Golds', f: 'n', hi: 6 },
+      { k: 'wins', l: 'Online battles won (all time)', chip: 'Battles won', f: 'n', u: 'win', rate: 1 / 150 },
+      { k: 'runs', l: 'Runs finished (all time)', chip: 'Runs', f: 'n', u: 'run', rate: 1 / 100 }] },
     { d: 'lanternhold', n: 'Tower Defense', st: [{ k: 'wave', l: 'Most waves held', f: 'n', u: 'wave', hi: 1000 },
       { k: 'bosses', l: 'Gloomwardens beaten (all time)', chip: 'Gloomwardens', f: 'n', u: 'Gloomwarden', rate: 1 / 60 }] },
     // Rimshot counts only games against the bot: in a 2-player game two people share one browser, so a result isn't one account's.
@@ -699,7 +713,7 @@
   var UNIT_ES = {
     win: ['victoria', 'victorias'], pt: ['pt', 'pts'], kill: ['baja', 'bajas'], guess: ['intento', 'intentos'], level: ['nivel', 'niveles'],
     knockout: ['eliminación', 'eliminaciones'], 'final knockout': ['eliminación final', 'eliminaciones finales'], goal: ['gol', 'goles'],
-    death: ['muerte', 'muertes'], wreck: ['choque', 'choques'], star: ['estrella', 'estrellas'], run: ['carrera', 'carreras'],
+    death: ['muerte', 'muertes'], wreck: ['choque', 'choques'], star: ['estrella', 'estrellas'], run: ['carrera', 'carreras'], race: ['carrera', 'carreras'],
     round: ['ronda', 'rondas'], puzzle: ['puzle', 'puzles'], day: ['día', 'días'], touch: ['toque', 'toques'], prop: ['objeto', 'objetos'],
     night: ['noche', 'noches'], medal: ['medalla', 'medallas'], line: ['línea', 'líneas'], hider: ['escondido', 'escondidos'],
     escape: ['escape', 'escapes'], dunk: ['volcada', 'volcadas'], crown: ['corona', 'coronas'], clue: ['pista', 'pistas'],
@@ -1854,7 +1868,7 @@
     var end = spans ? (wk ? ' · this week' : ' · all time') : md === 'u' ? ' · unranked' : md === 't' ? ' · ranked + unranked' : '';
     if (miles) $h.textContent = 'Miles · all games' + end;
     else {   // Each part is its own piece of text, so lang.js can translate the board's name and the ending and leave the game's name alone.
-      var gn = el('span', '', BY[view.g].n); gn.setAttribute('data-noi18n', '');
+      var gn = el('span', '', BY[view.g].n); if (view.g !== 'daily') gn.setAttribute('data-noi18n', ''); // Daily Puzzles is a plain name with its own Spanish
       $h.replaceChildren(gn, document.createTextNode(' · '), document.createTextNode(st.l), document.createTextNode(end));
     }
     $list.textContent = '';

@@ -3,6 +3,7 @@
      LAWNS   mown grass with a stone kerb, wherever no car has to drive; the paving that is left between them is the way to walk
      GREEN   trees, hedges, flower beds, benches, picnic tables; and by the old garage what a garage throws out: tires, drums, pallets
      PLOTS   where a building will stand: bare earth with four stakes, a rope and a board with its name. It goes when the building comes.
+     CREST   the company's badge painted on the forecourt: it grows with every company you found
    Nothing here is saved and nothing pays. Everything stands clear of pads, gift boxes, cars and the ways helpers walk (test.js checks it).
      var lot = GH.Lot(W, kit);   kit: what world.js hands over (scen, root, boxes, circles, canvasTex, grass, potted, lo)
      lot.sync(core)              puts up and takes away plots, called by W.sync */
@@ -31,7 +32,16 @@
   var BENCHES = [[17.6, -31.6, 0], [-23.4, 16.2, 0], [-44.4, 2.6, Math.PI], [55, 31.6, Math.PI]], TABLES = [[-20.4, 20.6], [-26.4, 28.8], [44, 32]];
   // by the garage's west wall, and on the grass beside it: tires, drums, pallets, a crate
   var JUNK = { tires: [[-34.3, -31.4, 4], [-35.2, -32.2, 3], [-34.2, -40.6, 5]], drums: [[-34.1, -34.2, 0x2f6bff], [-35, -34.5, 0xff3d5e], [-34.5, -35.3, 0xffd21f]], pallets: [[-34.8, -38, 4]], crates: [[-36.4, -38.4, 0.9]] };
-  GH.LotPlan = { LAWNS: LAWNS, PLOTS: PLOTS, FLOORS: FLOORS, TREES: TREES, BEDS: BEDS, HEDGES: HEDGES, BENCHES: BENCHES, TABLES: TABLES, JUNK: JUNK };
+  // the company's badge, painted on the forecourt where you start: a gear with the company's number between two wings. The first company
+  // has none; the second has wings of three short feathers, and each one after it adds a pair and makes the wings longer. At ten pairs the white ones turn gold,
+  // one pair at a time, and after that ice blue.
+  var CREST = [-34.1, -17.9, -22.3, -14], RANKS = ['#f4f1fb', '#ffc63a', '#86e4ff'], PAIRS = 10, FIRST = 3;
+  function crest(cycle) {   // what is painted: the number, and the colour (0 white, 1 gold, 2 blue) of each pair of feathers, longest first
+    var c = Math.max(0, Math.floor(cycle) || 0), s = c + FIRST - 1, full = Math.min(RANKS.length - 1, Math.floor((s - 1) / PAIRS)), top = Math.min(PAIRS, s - full * PAIRS), pairs = [];
+    if (c) for (var i = 0; i < (full ? PAIRS : top); i++) pairs.push(i < top ? full : full - 1);
+    return { n: c ? c + 1 : 0, pairs: pairs };
+  }
+  GH.LotPlan = { LAWNS: LAWNS, PLOTS: PLOTS, FLOORS: FLOORS, TREES: TREES, BEDS: BEDS, HEDGES: HEDGES, BENCHES: BENCHES, TABLES: TABLES, JUNK: JUNK, CREST: CREST, crest: crest };
 
   GH.Lot = function (W, kit) {
     var scen = kit.scen, root = kit.root, boxes = kit.boxes, circles = kit.circles, lo = kit.lo, mesh = M.mesh, box = M.box, cyl = M.cyl, std = M.std;
@@ -129,10 +139,37 @@
       if (floors) { root.remove(floors); floors.geometry.dispose(); floors = null; }
       if (list.length) root.add(floors = sheets(list.map(function (id) { return FLOORS[id]; }), 0.05, floorM, 0.034, -0.9));
     }
+    // ---------- the company's badge
+    var badge = null, badgeN = 0;
+    function paintCrest(c) {
+      var m = c.pairs.length, long = 2.3 + (m - FIRST) * 2.2 / (PAIRS - FIRST), W_ = CREST[2] - CREST[0], H_ = CREST[3] - CREST[1], w = lo ? 768 : 1536, gear = RANKS[c.pairs[PAIRS - 1] || 0];
+      return kit.canvasTex(w, Math.round(w * H_ / W_), function (x, w, h) {
+        var k = w / W_; x.translate(w / 2, h / 2); x.scale(k, k); x.lineJoin = 'round';   // from here on in metres
+        c.pairs.forEach(function (rank, i) { [1, -1].forEach(function (side) {   // the first pair is the longest and lies on top, each one after it is shorter and lower
+          var len = long * (1 - i * 0.075); x.save(); x.scale(side, 1); x.translate(1.05, -0.5 + i * 0.11); x.rotate((-13 + i * 6.8) * Math.PI / 180);
+          x.beginPath(); x.moveTo(0, -0.13); x.quadraticCurveTo(len * 0.55, -0.42, len, -0.34); x.quadraticCurveTo(len * 0.98, 0.1, len * 0.8, 0.13); x.quadraticCurveTo(len * 0.4, 0.17, 0, 0.13); x.closePath();
+          x.fillStyle = RANKS[rank]; x.fill(); x.restore();
+        }); });
+        x.beginPath(); for (var t = 0; t < 40; t++) { var a = (t - 0.5) / 40 * Math.PI * 2, r = t % 4 < 2 ? 1.72 : 1.4; x.lineTo(Math.sin(a) * r, -Math.cos(a) * r); } x.closePath();
+        x.globalCompositeOperation = 'destination-out'; x.lineWidth = 0.3; x.stroke(); x.fill(); x.globalCompositeOperation = 'source-over'; x.fillStyle = gear; x.fill();
+        x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(0, 0, 1.12, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over';
+        var s = String(c.n); x.fillStyle = gear; x.textAlign = 'center'; x.textBaseline = 'middle'; x.scale(0.01, 0.01); x.font = '900 ' + [0, 170, 140, 100][Math.min(3, s.length)] + 'px Nunito, system-ui, sans-serif'; x.fillText(s, 0, 8, 190); x.scale(100, 100);
+        x.globalCompositeOperation = 'destination-out'; var q = 5; function rn() { q = q * 16807 % 2147483647; return q / 2147483647; }   // worn by tires
+        for (var i = 0; i < 420; i++) { x.globalAlpha = 0.25 + rn() * 0.5; var d = 0.03 + rn() * 0.05; x.fillRect((rn() - 0.5) * W_, (rn() - 0.5) * H_, d * 1.6, d); }
+      });
+    }
+    function showCrest(n) {
+      badgeN = n; if (badge) { root.remove(badge); badge.geometry.dispose(); badge.material.map.dispose(); badge.material.dispose(); badge = null; }
+      var c = crest(n); if (!c.n) return;
+      badge = new THREE.Mesh(new THREE.PlaneGeometry(CREST[2] - CREST[0], CREST[3] - CREST[1]), near(M.toon({ map: paintCrest(c), transparent: true, depthWrite: false }), 2));
+      badge.rotation.x = -Math.PI / 2; badge.position.set((CREST[0] + CREST[2]) / 2, 0.034, (CREST[1] + CREST[3]) / 2); badge.receiveShadow = true; badge.renderOrder = 1.2; root.add(badge);
+    }
     return {
       floors: function () { return laid ? laid.split(' ') : []; },
       plots: function () { return shown ? shown.split(' ') : []; },
+      badge: function () { return badge; },
       sync: function (core) {
+        if (core.S.cycleN !== badgeN) showCrest(core.S.cycleN);
         var list = PLOTS.filter(function (p) { return !core.has(p[0]) && (!p[6] || core.has(p[6])) && !(p[0] === 'show' && core.has('glass')); }), key = list.map(function (p) { return p[0]; }).join(' ');
         var in_ = Object.keys(FLOORS).filter(function (id) { return core.has(id) && !(id === 'show' && core.has('glass')); }), fk = in_.join(' '); if (fk !== laid) { laid = fk; lay(in_); }
         if (key !== shown || (!up && key)) { shown = key; raise(list); }

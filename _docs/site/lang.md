@@ -16,7 +16,7 @@ re-translates the page in place.
 
 **Adding Spanish:** a page or game calls `BackRoomLang.add({ English: Spanish })` with its own words, written in our
 own words in Latin American Spanish; `{name}` parts (`'Storm moves in {t}'`) are copied across. Every text node, and
-`placeholder`, `title`, `aria-label` and `alt`, whose whole trimmed text matches is shown in Spanish, including text
+`placeholder`, `title`, `aria-label`, `alt` and `label` (a menu's group headings), whose whole trimmed text matches is shown in Spanish, including text
 added later (a MutationObserver), and the English is remembered so switching back restores it exactly. `data-noi18n`
 keeps an element and everything in it as it is (player names, chat, word-game answers, HUD text updated every
 frame). Text drawn on a canvas or built in code uses `BackRoomLang.t(en, vars)`; `num()` and `date()` format the
@@ -37,6 +37,12 @@ order follows the language, and what people type is never translated. Game names
 Business Class, First Class, Private Jet, Captain), award names and track names stay in English; the word puzzles
 and Puffer Party get an "En inglés" tag on the Back Room page, the phone page and the Daily Puzzles hub.
 cosmetics.js (switched off for now) and its catalogue aren't translated yet.
+
+**Public pages:** `terms/`, `contact/` and `marketplace/` have Spanish too. Each loads lang.js, then `/pages-es.js` (the top menu, the
+light and dark button and the footer, the same on every public page) and its own `es.js`. To give another public page
+Spanish, add the same three lines to its `<head>`, an empty `<span data-lang-toggle></span>` under the intro, its own
+`es.js`, and its folder to the list in `shop/tests/pageses.test.mjs`, which fails on any line left in English.
+Most of the Marketplace's lines only show once people are dealing, so `marketpage.test.mjs` walks through a sale in Spanish too.
 
 **Readable everywhere:** the switch takes its colours from the page (`--ink` on `--panel`). Where those two are too close (dark on
 dark in Asteroid Run and Sloped, white on white in Updraft) `readable()` in `lang.js` gives the switch a light or dark ink of its own.

@@ -148,7 +148,7 @@
     const r = { env: E, place: E.def.id, laps: E.laps, level: lv.id, phase: 'grid', t: 0, te: 0, lit: 0, cars: [], order: [], ev: [], me: null };
     const add = (i, me, n, id, up, tune, paint, slot, ai) => {
       const q = E.grid[slot], c = DR.newCar(DR.spec(id, up, tune)); DR.place(c, q.x, q.z, q.h, E); c.px = c.x; c.pz = c.z; c.ph = c.h; c.py = c.y;
-      const e = { i, me, n, id, k: i - 1, paint, slot, c, ai, in: { steer: 0, thr: 0, brk: 0, hb: 0, key: false, help: 0.8, nitro: false }, pos: slot + 1, lap: 1, done: false, time: null, nitro: 0, on: false, fill: 0, draft: 0, last: null, best: null, lapT: 0,
+      const e = { i, me, n, id, k: i - 1, paint, slot, c, ai, in: { steer: 0, thr: 0, brk: 0, hb: 0, key: false, help: 0.8, nitro: false }, pos: slot + 1, q: 0, look: i - 1, lap: 1, done: false, time: null, nitro: 0, on: false, fill: 0, draft: 0, last: null, best: null, lapT: 0,
         ahead: null, behind: null, gap: 0, wrong: false, stuck: false, ghost: 0, s: 0, l: 0, run: 0, n0: 0, t0: 0, g: 0, laps: [], gt: [null, null, null], gb: [null, null, null], wT: 0, sT: 0, kick: 0, slid: 0, passes: 0, knocks: 0, resets: 0 };
       e.s = locate(e); e.l0 = e.l; e.run = e.s - E.s0; e.run -= Math.round(e.run / E.len) * E.len; r.cars.push(e); return e;
     };
@@ -159,7 +159,9 @@
     me.ai = brain(E, me.c.sp, o.auto || 'rookie', 1, seed + 77, true); const names = DR.NAMES.slice(), paints = PAINT.slice(), pick = (a) => a.splice(Math.floor(rnd() * a.length), 1)[0];
     const lo = clamp(own - 2, 0, DR.CARS.length - 5), ids = [0, 1, 2, 3, 4].map((k) => DR.CARS[lo + k].id), part = { rookie: 0, pro: 0.5, ace: 1 }[lv.id];
     const rank = [0, 1, 2, 3, 4].map((k) => [k + 6 * rnd(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);   // rank[k]: 0 is the quickest of the five
-    for (let k = 0; k < 5; k++) { const u = {}; for (const p of DR.PARTS) u[p.id] = Math.floor((up[p.id] | 0) * part); const id = pick(ids), e = add(k + 1, false, pick(names), id, u, null, pick(paints), k, null); e.ai = brain(E, e.c.sp, lv.id, clamp(1 - rank[k] / 4 + (rnd() - 0.5) * 0.3, 0, 1), seed + 131 * (k + 1)); }
+    // in a cup the same five come back, and the quicker ones have off days: with the same one in front every time it would be over after two races
+    const day = o.crew && o.crew.map((x) => [x.q + 3.5 * rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    for (let k = 0; k < 5; k++) { const u = {}; for (const p of DR.PARTS) u[p.id] = Math.floor((up[p.id] | 0) * part); const w = day && day[rank[k]], id = w ? w.id : pick(ids), e = add(k + 1, false, w ? w.n : pick(names), id, u, null, w ? w.paint : pick(paints), k, null); e.q = w ? w.q : rank[k]; if (w) e.look = w.look; e.ai = brain(E, e.c.sp, lv.id, clamp(1 - rank[k] / 4 + (rnd() - 0.5) * 0.3, 0, 1), seed + 131 * (k + 1)); }
     r.order = r.cars.slice().sort((a, b) => a.pos - b.pos); const say = (k, x) => { if (r.ev.length < 60) r.ev.push(Object.assign({ k }, x)); }; let clock = 0, wait = 0.5 + 0.8 * rnd(), tick = 0, upT = 0, seen = me.pos, seenT = 0, wallT = 0, firstHome = null; const touch = new Map();
 
     // two cars: each is two circles, as on the walls. The one doing the ramming loses most, and nobody is turned round by it
@@ -239,9 +241,10 @@
       const n = locate(e); let d = n - e.s; d -= Math.round(d / E.len) * E.len; e.s = n; e.run += d;
     }
     r.reset = () => { if (r.phase === 'go') { me.resets++; back(me, r.t < 6); } };
+    // who: 0 is you, 1 to 5 the rivals from the quickest down. In a cup it is the same rival every race
     // part: save.race, to know whether this is the first win here
     r.result = (part) => {
-      const rows = r.order.map((e) => ({ n: e.n, id: e.id, me: e.me, pos: e.pos, time: e.time, best: e.best, est: false })); let last = 0;
+      const rows = r.order.map((e) => ({ who: e.me ? 0 : e.q + 1, n: e.n, id: e.id, paint: e.paint, look: e.look, me: e.me, pos: e.pos, time: e.time, best: e.best, est: false })); let last = 0;
       rows.forEach((q, i) => { const e = r.order[i]; if (q.time == null && !(e.me)) { const avg = Math.max(9, (e.run + 20) / Math.max(1, r.t)); q.time = r.t + Math.max(0.1, (r.laps * E.len - e.run) / avg); q.est = true; } if (q.time != null) { if (q.time <= last) q.time = last + 0.1; last = q.time; } });
       const bits = [], k = lv.k, w = part && part.by && part.by[r.place] && part.by[r.place].w, clean = me.done && !me.knocks && !me.resets, pay = (n, c) => { c = Math.round(c / 10) * 10; if (c > 0) bits.push([n, c]); };
       pay(me.done ? 'Finish' : 'Taking part', me.done ? RACE.pay[me.pos - 1] * k : 60); pay('Slides', Math.min(400, me.slid * 9)); pay('Clean passes', Math.min(300, me.passes * 40)); if (clean) pay('Clean race', 200 * k); if (me.done && me.pos === 1 && !(w && w[lv.id])) pay('First win here', RACE.first * k);
@@ -261,6 +264,24 @@
     if (!b.time || res.time < b.time) { b.time = res.time; out.time = true; } if (res.best && (!b.best || res.best < b.best)) { b.best = res.best; out.best = true; } if (!b.pos || res.pos < b.pos) b.pos = res.pos;
     if (res.pos === 1) { part.wins++; if (!b.w[res.level]) { b.w[res.level] = 1; out.first = true; } } return out;
   }
-  Object.assign(DR, { RACE, newRace, raceClean, raceSave, raceLine: lineOf });
+  /* ---------- a cup ---------- a few races against the same five, for points. Kept nowhere: leaving ends it */
+  const CUPS = [
+    { id: 'street', n: 'Street Cup', d: 'Three short races round town', at: ['lot', 'dock', 'city'], pay: [1500, 800, 400] },
+    { id: 'mountain', n: 'Mountain Cup', d: 'Long bends, ice, then the pass at night', at: ['ring', 'lake', 'pass'], pay: [1500, 800, 400] },
+    { id: 'squad', n: 'Squad Cup', d: 'All six places. One bad race won’t end it', at: ['lot', 'dock', 'ring', 'lake', 'city', 'pass'], pay: [3500, 1800, 900] },
+  ], CUP = { pts: [10, 7, 5, 3, 2, 1] };
+  const cupOf = (id) => CUPS.find((c) => c.id === id) || CUPS[0], cupPay = (id, lv, pos) => Math.round((cupOf(id).pay[pos - 1] || 0) * levelOf(lv).k / 10) * 10;
+  // i: races done. crew: the five rivals, from the first race. table: the standings, best first
+  const cupNew = (id, lv) => ({ id: cupOf(id).id, lv: levelOf(lv).id, i: 0, crew: null, table: [], over: false, pos: 0, prize: 0 });
+  // the cup after one more race. The cup handed in is left as it was, so the same race can't count twice.
+  // Level on points: most wins, then whoever did better in this race. Not finishing scores nothing
+  function cupAdd(cup, res) {
+    const at = cupOf(cup.id).at; if (cup.over || cup.i >= at.length) return cup; const i = cup.i + 1, over = i === at.length;
+    const table = res.order.map((q) => { const was = cup.table.find((x) => x.who === q.who) || { pts: 0, wins: 0, run: [] }, add = q.time == null ? 0 : CUP.pts[q.pos - 1] || 0;
+      return { who: q.who, me: q.me, n: q.n, add, pts: was.pts + add, wins: was.wins + (add && q.pos === 1 ? 1 : 0), last: q.pos, run: [...was.run, q.time == null ? 0 : q.pos] }; }).sort((a, b) => b.pts - a.pts || b.wins - a.wins || a.last - b.last);
+    const pos = 1 + table.findIndex((q) => q.me), crew = cup.crew || res.order.filter((q) => !q.me).map((q) => ({ q: q.who - 1, n: q.n, id: q.id, paint: q.paint, look: q.look }));
+    return { id: cup.id, lv: cup.lv, i, crew, table, over, pos, prize: over ? cupPay(cup.id, cup.lv, pos) : 0 };
+  }
+  Object.assign(DR, { RACE, newRace, raceClean, raceSave, raceLine: lineOf, CUPS, CUP, cupOf, cupPay, cupNew, cupAdd });
   if (typeof module !== 'undefined') module.exports = { newRace };
 })();

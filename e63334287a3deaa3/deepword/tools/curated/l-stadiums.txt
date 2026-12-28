@@ -306,9 +306,6 @@ Estadio Centenario
 the crucible
 Rungrado 1st of May Stadium
 
-[deep]
-# (every hand-written answer of weight 3 to 5 is on the said list)
-
 [add]
 # More names for answers the list has: short forms, old names, sponsor names and common ways of writing them.
 madison square garden|madison sq garden
@@ -1539,6 +1536,7 @@ estadio azteca|Estadio Azteca Mexico City|Estadio Banorte
 Estadio Corona|Estadio TSM Corona
 estadio cuauhtemoc|Estadio Cuauhtemoc Puebla
 Estadio Leon|Estadio Nou Camp Leon
+tottenham hotspur stadium|spurs ground
 
 [drop]
 # Data answers that are not a famous stadium, arena or sports ground: a generic word or temporary venue name, a

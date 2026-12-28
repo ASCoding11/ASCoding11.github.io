@@ -22,6 +22,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Offside, holding, pass interference and more': 'Fuera de lugar, sujeción, interferencia de pase y más',
   'Back': 'Volver',
   'Kick off': 'Empezar',
+  'Loading the players': 'Cargando a los jugadores', 'Getting the game ready': 'Preparando el partido',
   'Rookie': 'Novato',
   'Learning the ropes': 'Para aprender',
   'Pro': 'Profesional',

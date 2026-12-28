@@ -100,6 +100,44 @@ test('the viewer puts every file on the board, at a phone\'s width and a compute
   for (const n of [0, 7, 157]) { const room = Math.floor((V.CARD_W - 20 - (n ? 8 + 7 * String(n).length : 0)) / 7.3); assert.ok(V.fit('x'.repeat(60), n).length <= room && V.fit('abc.js', n) === 'abc.js', 'a long name is cut to fit beside ' + n); }
 });
 
+test('the graph puts a file above the files it needs, keeps every card inside its group, and counts the lines between groups', async () => {
+  const m = await map(), groupOf = Object.fromEntries(m.files.map(f => [f.id, f.group]));
+  for (const shape of [1.6, 0.7]) {
+    const L = V.flow(m, shape), cards = Object.entries(L.cards), block = Object.fromEntries(L.blocks.map(b => [b.id, b]));
+    assert.equal(L.kind, 'flow'); assert.equal(cards.length, m.files.length);
+    for (const [id, c] of cards) {
+      const b = block[groupOf[id]];
+      assert.ok(c.x >= b.x && c.y >= b.y && c.x + c.w <= b.x + b.w && c.y + c.h <= b.y + b.h, id + ' is outside its group');
+    }
+    for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) {
+      const a = cards[i][1], b = cards[j][1];
+      assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y, cards[i][0] + ' and ' + cards[j][0] + ' overlap');
+    }
+    for (let i = 0; i < L.blocks.length; i++) for (let j = i + 1; j < L.blocks.length; j++) {
+      const a = L.blocks[i], b = L.blocks[j];
+      assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y, a.id + ' and ' + b.id + ' overlap');
+    }
+    assert.ok(L.blocks.every(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= L.w + 0.5 && b.y + b.h <= L.h + 0.5), 'a group is off the map');
+    // every line is drawn once: inside its group as a line of its own, or counted on the arrow between two groups
+    const inside = m.links.filter(l => groupOf[l.from] === groupOf[l.to]).length, across = L.bundles.reduce((n, b) => n + b.n, 0);
+    assert.equal(L.edges.length, inside); assert.equal(inside + across, m.links.length);
+    assert.ok(L.bundles.every(b => b.from !== b.to && block[b.from] && block[b.to]));
+    const down = L.edges.filter(e => L.cards[e.to].y > L.cards[e.from].y).length;
+    assert.ok(down >= L.edges.length * 0.75, 'only ' + down + ' of ' + L.edges.length + ' lines run downward');
+  }
+  assert.ok(V.flow(m, 0.7).w < V.flow(m, 1.6).w, 'an upright phone gets a narrower graph');
+  // made-up cases: a chain, and two files that need each other
+  assert.deepEqual(V.ranksOf(['a', 'b', 'c', 'd'], [['a', 'b'], ['b', 'c'], ['a', 'c']]), { a: 0, b: 1, c: 2, d: 0 });
+  const loop = V.ranksOf(['x', 'y', 'z'], [['x', 'y'], ['y', 'x'], ['y', 'z']]);
+  assert.equal(loop.x, 0); assert.equal(loop.y, 1); assert.equal(loop.z, 2);
+  const S = V.flow(V.sample()), sc = S.cards;
+  assert.ok(sc['kit/signin.js'].y > sc['kit/scores.js'].y, 'in the sample, scores.js sits above signin.js, which it needs');
+  // an arrow between two groups runs from the edge of one to the edge of the other, and the arrow back is not on top of it
+  const A = { id: 'a', x: 0, y: 0, w: 100, h: 50 }, B = { id: 'b', x: 0, y: 200, w: 100, h: 50 }, ab = V.bundle(A, B), ba = V.bundle(B, A);
+  assert.match(ab.d, /^M[\d.-]+ 50 Q/); assert.match(ab.d, / 200$/); assert.notEqual(ab.x, ba.x);
+  assert.match(V.link({ x: 0, y: 0, w: 10, h: 10 }, { x: 0, y: 50, w: 10, h: 10 }), /^M5 10 C.* 5 50$/);
+});
+
 test('the viewer finds a file by its name or its notes, and a game by its name', async () => {
   const m = await map();
   assert.equal(V.find(m, 'wallet').files[0], 'e63334287a3deaa3/wallet.js');
@@ -130,5 +168,7 @@ test('the map\'s page runs only its own two files, and the viewer never fetches 
   assert.doesNotMatch(page, /\son\w+=|style="/); assert.match(page, /<span id="done" class="done" hidden><\/span>/);
   assert.match(fs.readFileSync(path.join(DIR, 'viewer.css'), 'utf8'), /--accent:#86efac/, 'the map is green: the colour of a finished thing');                                 // the policy would stop them anyway: nothing inline
   assert.doesNotMatch(js, /\bfetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|\bimport\s*\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function/);
+  for (const id of ['zin', 'zout', 'zfit', 'arr']) assert.match(page, new RegExp('<button[^>]* id="' + id + '"'), 'the map has no ' + id + ' button');   // zoom, fit, and back to columns
+  assert.doesNotMatch(js, /setAttribute\('style'/, 'a style attribute is refused by the page\'s policy: use .style');
   assert.deepEqual(fs.readdirSync(DIR).sort(), ['index.html', 'map.txt', 'stamp.json', 'viewer.css', 'viewer.js']);
 });

@@ -15,7 +15,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), JS = path.join(__dirname, '..', 'js');
 const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; }, has = (k) => process.argv.includes('--' + k);
-const PARTS = arg('part', 'A,R,S').toUpperCase().split(','), FULL = has('full'), QUIET = has('quiet'), ONLY = arg('place', '');
+const PARTS = arg('part', 'A,R,S,C').toUpperCase().split(','), FULL = has('full'), QUIET = has('quiet'), ONLY = arg('place', '');
 const DR = require(path.join(JS, 'core.js')); require(path.join(JS, 'places.js'));
 const haveRace = fs.existsSync(path.join(JS, 'race.js')); if (haveRace) require(path.join(JS, 'race.js'));
 const { DT, RAD } = DR, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), wrap = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -398,11 +398,43 @@ function partS() {
   }
 }
 
+/* ---------- C. the cup ---------- a few races against the same five, for points */
+function partC() {
+  const P = DR.CUP.pts, row = (who, pos, out) => ({ who, me: who === 0, n: who ? 'R' + who : 'You', id: 'sprig', paint: who, look: null, pos, time: out ? null : 60 + pos });
+  // a finishing order, first to last. out: who did not finish
+  const res = (list, out = []) => ({ order: list.map((w, i) => row(w, i + 1, out.includes(w))) });
+  const tab = (c) => c.table.map((q) => q.who + ':' + q.pts).join(' '), play = (id, lv, ...all) => all.reduce((c, x) => DR.cupAdd(c, x), DR.cupNew(id, lv));
+  check('C1 three cups, at places the game has, none twice in a cup', DR.CUPS.length === 3 && DR.CUPS.every((c) => c.at.length >= 3 && new Set(c.at).size === c.at.length && c.at.every((p) => DR.PLACES.some((q) => q.id === p))), JSON.stringify(DR.CUPS.map((c) => c.at)));
+  check('C1 every place is in the longest cup', DR.PLACES.every((p) => DR.cupOf('squad').at.includes(p.id)), '');
+  check('C2 points for all six places, fewer each place down', P.length === 6 && P.every((n, i) => n > 0 && (!i || n < P[i - 1])), P.join());
+  for (const c of DR.CUPS) for (const l of DR.RACE.levels) { const pay = [1, 2, 3, 4, 5, 6].map((p) => DR.cupPay(c.id, l.id, p)); check(`C2 ${c.id} ${l.id}: the top three are paid, first most`, pay[0] > pay[1] && pay[1] > pay[2] && pay[2] > 0 && !pay[3] && !pay[4] && !pay[5] && pay.every((n) => Number.isInteger(n)), pay.join()); }
+  for (const c of DR.CUPS) { const [a, b, d] = DR.RACE.levels.map((l) => DR.cupPay(c.id, l.id, 1)); check(`C2 ${c.id}: a harder level pays more`, a < b && b < d, [a, b, d].join()); }
+  const one = DR.cupNew('street', 'pro'), was = JSON.stringify(one), two = DR.cupAdd(one, res([1, 0, 2, 3, 4, 5]));
+  check('C3 one race: 10, 7, 5, 3, 2, 1', tab(two) === '1:10 0:7 2:5 3:3 4:2 5:1' && two.pos === 2 && two.i === 1 && !two.over && !two.prize, tab(two));
+  check('C3 the cup handed in is left as it was, so a race can not count twice', JSON.stringify(one) === was && tab(DR.cupAdd(one, res([1, 0, 2, 3, 4, 5]))) === tab(two), '');
+  const won = play('street', 'pro', res([0, 1, 2, 3, 4, 5]), res([1, 0, 2, 3, 4, 5]), res([0, 2, 1, 3, 4, 5]));
+  check('C4 the last race ends it and pays the winner', won.over && won.pos === 1 && won.table[0].pts === 27 && won.prize === DR.cupPay('street', 'pro', 1), JSON.stringify([won.over, won.pos, won.prize]));
+  check('C4 a finished cup takes no more races', DR.cupAdd(won, res([0, 1, 2, 3, 4, 5])) === won, '');
+  const none = play('street', 'ace', res([1, 2, 3, 0, 4, 5], [0]), res([1, 2, 3, 4, 5, 0], [0]), res([1, 2, 3, 4, 5, 0]));
+  check('C5 not finishing scores nothing, coming last scores one', none.table.find((q) => q.me).pts === 1 && none.pos === 6 && !none.prize, tab(none));
+  // you: 10 + 5 + 5 = 20 with one win; rival 1: 7 + 7 + 7 = 21. Then level on points: 10 + 1 + 5 against 5 + 10 + 1
+  const lost = play('street', 'pro', res([0, 1, 2, 3, 4, 5]), res([2, 1, 0, 3, 4, 5]), res([3, 1, 0, 2, 4, 5])); check('C6 most points win it, not most races', lost.pos === 2 && lost.table[0].who === 1, tab(lost));
+  const lvl = play('street', 'pro', res([1, 0, 2, 3, 4, 5]), res([0, 2, 1, 3, 4, 5]), res([2, 1, 3, 0, 4, 5])), eq = lvl.table.filter((q) => q.pts === lvl.table[0].pts);
+  check('C6 level on points: more wins, then the better last race', lvl.table.every((q, i, a) => !i || a[i - 1].pts > q.pts || (a[i - 1].pts === q.pts && (a[i - 1].wins > q.wins || (a[i - 1].wins === q.wins && a[i - 1].last < q.last)))) && eq.length > 1, tab(lvl));
+  // real races: the same five people in the same cars, whoever is quick that day
+  const people = (r) => r.cars.filter((e) => !e.me).map((e) => [e.n, e.c.car && e.c.car.id || e.c.sp.id || e.id, e.paint, JSON.stringify(e.look)].join('/')).sort().join(' '), who = (r) => r.result().order.filter((q) => !q.me).map((q) => q.who).sort().join('');
+  const first = DR.newRace({ place: 'lot', car: 'sprig', up: {}, tune: {}, name: 'You', level: 'pro', seed: 11 }), c1 = DR.cupAdd(DR.cupNew('street', 'pro'), first.result()), quick = new Set();
+  let same = true; for (let k = 0; k < 12; k++) { const r = DR.newRace({ place: DR.cupOf('street').at[1 + k % 2], car: 'sprig', up: {}, tune: {}, name: 'You', level: 'pro', seed: 100 + k * 17, crew: c1.crew }); if (people(r) !== people(first) || who(r) !== '12345') same = false; quick.add(r.cars.filter((e) => !e.me).sort((a, b) => b.ai.skill - a.ai.skill)[0].q); }
+  check('C7 the same five, in the same cars and paint, in every race of the cup', same, people(first));
+  check('C7 and not the same one quickest every day', quick.size >= 2, [...quick].join());
+}
+
 /* ---------- run ---------- */
 if (require.main !== module) { module.exports = { DR, race, novice, turnTo, rivalLaps, rivalFar, along, NONE }; return; }
 const T0 = Date.now();
 if (PARTS.includes('A')) partA();
 if (PARTS.includes('R')) partR();
 if (PARTS.includes('S')) partS();
+if (PARTS.includes('C')) partC();
 console.log('\n' + (fails.length ? fails.length + ' FAILED of ' + (oks + fails.length) + ':\n  ' + fails.join('\n  ') : 'all good (' + oks + ' checks)') + '   ' + ((Date.now() - T0) / 1000).toFixed(0) + ' s');
 process.exit(fails.length ? 1 : 0);

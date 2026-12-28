@@ -181,7 +181,7 @@ Boiled bacon
 Limerick ham
 Beef and Guinness pie
 Steak and Guinness pie
-Guinness stew
+Guinness stew|beef and guinness stew
 Connemara lamb
 Wicklow lamb
 Kerry lamb

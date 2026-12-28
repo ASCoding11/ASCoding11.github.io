@@ -3,8 +3,8 @@
 `e63334287a3deaa3/d06440218d1813a3/codemap/` · `.claude/scripts/gen_code_map.mjs` · [All notes](../../README.md)
 
 The admin page's **Code map** tab: how the files that the pages and games share fit together, for the owners. Every
-shared file is a card in one of seven groups. Choosing a card draws its lines, what it needs and what needs it, and
-shows a note on it. There is a search and a nine-step tour. The games aren't drawn, but the map knows which shared
+shared file is a card in one of seven groups, drawn as a graph that reads downward: a file sits above the files it
+needs. Choosing a card draws its lines, what it needs and what needs it, and shows a note on it. There is a search and a nine-step tour. The games aren't drawn, but the map knows which shared
 files each one loads: search for a game by name, or open "games and pages load it" on a file.
 
 **All of it is the site's own** (Arjun, December 2026). The first map came from an outside tool, the Understand-Anything
@@ -72,8 +72,17 @@ has gone is left out, and the tab's opening panel says so under "To tidy". `{her
   admin page's fonts and nothing else: no inline code, and no connection to any site, this one included.
 - `viewer.js` draws the map as one SVG and never fetches anything or writes HTML: every word from the map goes in as
   text. Its first part (`CodeMap`: where the cards go, the lines, the search) has no page in it, so the tests run it
-  in plain Node. The board is laid out again when the frame changes width; at a phone's width each group is one
-  column and the notes panel sits under the board.
+  in plain Node.
+- **How the files are arranged.** The map opens as a graph that reads downward, the way the plugin's map did: each
+  group is a box, and inside it a file sits above the files it needs (`ranksOf` works out how far down; two files that
+  need each other still get an order). A thin line is a link inside a group. The links between two groups are one
+  arrow with their count on it, so the 180 or so of them don't cover the map. The groups go in reading order, a group
+  before the ones it mostly needs, in rows that suit the frame (wider for a computer, narrower for an upright phone).
+  The graph is dragged, and zoomed with the wheel, a pinch or the + and − buttons; Fit shows all of it again. Zoomed
+  out, the group names and the counts stay big enough to read. Choosing a file still draws its own lines over the top.
+- **As columns** (the button beside Fit) is the plain board instead: groups as blocks of cards with no standing lines,
+  laid out again when the frame changes width; at a phone's width each group is one column. The notes panel sits
+  under the map on a phone either way.
 - `viewer.css` is its look: the admin page's type and dark ground, in green. **The colours say the map is completed**
   (Arjun, December 2026): a green "✓ Complete" mark sits beside the title and the admin page's line above the frame is
   green and ticked, as long as the script left nothing to tidy. With something to tidy (a tour step whose file has
@@ -86,5 +95,5 @@ The map's format is `ascoding-code-map/1`. If it changes, change the name in the
 the admin page together: the admin page says "an older kind" and the viewer says it can't read the map, instead of drawing one wrong.
 
 `node --test _tests/code-map.test.js` checks that the three parts still fit: the map can be made from the repo, what
-the script seals the admin page's `openBox` opens (with a throwaway key), no two cards overlap at phone and computer
-widths, and the frame page runs only its own files. It doesn't fail when the saved map is merely behind.
+the script seals the admin page's `openBox` opens (with a throwaway key), no two cards overlap in either arrangement at phone and computer
+widths, every line is drawn once in the graph, and the frame page runs only its own files. It doesn't fail when the saved map is merely behind.

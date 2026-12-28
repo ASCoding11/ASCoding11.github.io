@@ -108,6 +108,8 @@
       mk('kit_nylon_w', 'cordura', { wet: 0.45, macro: 0.15, fr: 0.6 }); mk('kit_hard_w', 'hide', { r: 1.12, wet: 0.5, macro: 0.1, fr: 0.25 }); }
     else { mk('kit_camo_e', 'camo_e', { wet: 0.4, macro: 0.2 }); mk('kit_camo_f', 'camo_f', { wet: 0.4, macro: 0.2 });
       mk('kit_nylon', 'cordura', { wet: 0.45, macro: 0.15 }); mk('kit_hard', 'hide', { r: 1.12, wet: 0.5, macro: 0.1 }); }
+    // the photo-real bodies' cloth in the same camouflage (real.js)
+    if (MO.real) MO.real.mats(W ? [{ name: 'real_kit_snow_e', fam: 'snow_e', frost: FROST(1.2) }, { name: 'real_kit_olive_w', fam: 'olive_w', frost: FROST(1.2) }] : [{ name: 'real_kit_camo_e', fam: 'camo_e' }, { name: 'real_kit_camo_f', fam: 'camo_f' }]);
     if (made.lens) return; made.lens = true;
     const L = new THREE.MeshStandardMaterial({ color: new THREE.Color(1, 1, 1), roughness: 0.08, metalness: 0.75, vertexColors: true, envMapIntensity: 2.0 });
     MO.patchStd(L, { wet: 0, macro: 0, key: 'lens' }); MO.addMat('kit_lens', L, {});
@@ -126,7 +128,7 @@
   G.col = col;
 
   /* ---- loadouts. side: 'e' the enemy, 'f' ours. helm: hc (high cut, ears free, rails), fc (full cut, round, over the
-     ears), flare (the old flared shape in a cover), cap (soft patrol cap), boonie (wide soft brim). nvg: 4 or 2 tubes,
+     ears), flare (the old flared shape in a cover), peaked (an officer's peaked cap, crown: its pale top), boonie (wide soft brim). nvg: 4 or 2 tubes,
      flipped up; mount: the mount alone. face: bala (balaclava), gas (full gas mask), resp (half-mask respirator), mask
      (plain hard face mask), scarf (pulled over nose and mouth, the eyes and brow bare; paint: in camouflage paint). eyes:
      goggles or glasses; up: goggles pushed up on the helmet as well. vest: plate (plate carrier), heavy (plate carrier with shoulder plates, collar and
@@ -145,8 +147,8 @@
         gear: 0x4b4e46, hard: 0x2a2b29, cover: 0x4e5348, bala: 0x262826, lens: 0xa0602a, boot: 0x202020 }
     ],
     s: [
-      { side: 'e', helm: 'cap', face: 'scarf', eyes: 'glasses', vest: 'rig', back: 'radio', belt: 'battle', holster: 1, mic: 1,
-        gear: 0x3c3e38, hard: 0x262725, cover: 0x3a3d35, bala: 0x2e302c, lens: 0x4a5a6c, boot: 0x1e1e1e, paint: 1 },
+      { side: 'e', helm: 'peaked', face: 'scarf', eyes: 'glasses', vest: 'rig', back: 'radio', belt: 'battle', holster: 1,
+        gear: 0x3c3e38, hard: 0x262725, cover: 0x3a3d35, crown: 0x8b8e7c, bala: 0x2e302c, lens: 0x4a5a6c, boot: 0x1e1e1e, paint: 1 },
       { side: 'e', helm: 'hc', nvg: 2, face: 'bala', eyes: 'goggles', vest: 'heavy', back: 'radio', belt: 'battle', knee: 1, elbow: 1, mic: 1,
         gear: 0x32342f, hard: 0x252628, cover: 0x393c34, bala: 0x1c1d1b, lens: 0x56687e, boot: 0x1c1c1c }
     ],
@@ -188,7 +190,7 @@
       { cover: 0xa7a8a2, cover2: 0x868984, gear: 0x777a74, hard: 0x2e2f2e, pad: 0x8f918b, bala: 0x4a4c49, boot: 0x83837e, glove: 0xa3a49e, mitt: 1, gaiter: 0x9b9d97, smock: 0.76, hood: 1 }
     ],
     s: [
-      { helm: 'pile', cover: 0x9a9b95, cover2: 0x5f5a52, gear: 0x666962, bala: 0xa19f97, paint: 0, mic: 0, holster: 0, boot: 0x75756f, glove: 0x8c8e88, mitt: 1, smock: 0.74, hood: 1 },
+      { cover2: 0x5f5a52, gear: 0x666962, bala: 0xa19f97, paint: 0, mic: 0, holster: 0, boot: 0x75756f, glove: 0x8c8e88, mitt: 1, smock: 0.74, hood: 1 },
       { coat: 0.5, tone: 0.74, collar: 0x6a655d, vest: 'rig', cover: 0xa4a5a0, cover2: 0x7f827d, gear: 0x62655f, bala: 0x30312f, boot: 0x45433f, glove: 0x9d9e98, mitt: 1, knee: 0, elbow: 0 }
     ],
     f: [
@@ -368,7 +370,7 @@
         knob(x, E[1] + 0.004, -0.058, 0.05, 0.066, 0.03, -1, K.pad ? col(HD, K.pad) : hc);
         if (hi) for (const [y, bn, r] of [[E[1] + 0.056, 'Up', 0.068], [E[1] - 0.052, 'Fo', 0.064]]) { on(n + bn); pad(NY, { a0: -PI, a1: PI, y0: y, y1: y + 0.018, cx: x, cz: -0.002, rx: r, rz: r * 1.1, t: 0.004, e: 0.003, n: 14, m: 3 }, gd, NS); } }      // (the strap above the elbow rides on the upper arm)
       on(n + 'Th'); const tx = J[n + 'Th'][0], L = B.legAt(0.65);
-      soft(U, 0.15, 0.17, 0.026, tx + s * (L[0] + 0.008), 0.64, 0.01, [0.92, 0.92, 0.92], { r: 0.01, puff: 0.012, sag: 0.6, ry: sy, rx: 0.05 }); soft(U, 0.156, 0.05, 0.014, tx + s * (L[0] + 0.024), 0.708, 0.01, [0.78, 0.78, 0.78], { r: 0.005, puff: 0.006, sag: 0.5, ry: sy, rx: 0.06, fl: NS }); if (hi) for (const z of [-0.045, 0.065]) ball(HD, 0.005, tx + s * (L[0] + 0.034), 0.695, z, 0.6, 1, 1, hd, 6, 4, NS);
+      if (!c.real) soft(U, 0.15, 0.17, 0.026, tx + s * (L[0] + 0.008), 0.64, 0.01, [0.92, 0.92, 0.92], { r: 0.01, puff: 0.012, sag: 0.6, ry: sy, rx: 0.05 }), soft(U, 0.156, 0.05, 0.014, tx + s * (L[0] + 0.024), 0.708, 0.01, [0.78, 0.78, 0.78], { r: 0.005, puff: 0.006, sag: 0.5, ry: sy, rx: 0.06, fl: NS }); if (hi && !c.real) for (const z of [-0.045, 0.065]) ball(HD, 0.005, tx + s * (L[0] + 0.034), 0.695, z, 0.6, 1, 1, hd, 6, 4, NS);
       if (K.knee) { on(n + 'Sh'); const Kn = J[n + 'Sh'];      // knee pad: a hard cap on a soft pad on the knee, straps above and below it
         knob(tx, Kn[1] + 0.006, 0.098, 0.058, 0.08, 0.034, 1, K.pad ? col(HD, K.pad) : hc);
         for (const [y, bn] of K.legging ? [[Kn[1] + 0.052, 'Th']] : [[Kn[1] + 0.052, 'Th'], [Kn[1] - 0.078, 'Sh']]) {      // (the strap under the knee is under a legging)
@@ -388,7 +390,8 @@
 
     // ===== the head. The head is at 1.53 (its bone); the skull's top at 1.78, eyes at 1.672. What is worn on the face lies on B.skull.
     on('head');
-    const face = K.face, masked = face !== 'scarf', EY = 1.672, HY = 1.672;
+    // (ours, with a photo-real face: the scarf is pulled down round the neck and the goggles are up on the helmet, so you can see who he is)
+    const face = K.face, masked = face !== 'scarf', bare = c.face && F, eyes = bare && K.eyes === 'goggles' ? null : K.eyes, EY = 1.672, HY = 1.672;
     const onHead = (a, y, off) => { const p = B.skull(a, y, 1), l = Math.hypot(p[0], p[2]) || 1; return [p[0] + p[0] / l * off, y, p[2] + p[2] / l * off]; };
     const overH = (a0, a1, y0, y1, o) => Object.assign({ a0: a0, a1: a1, y0: y0, y1: y1, rx: 1, rz: 1, r: 0.095, on: (a, y, off) => onHead(a, y, (o.off || 0) + off) }, o);
     const disc = (mat, pts, x, y, z, tx, ty, cl, n, fl) => put(MO.lathe(pts, N(n || 14)), mat, new THREE.Matrix4().makeRotationY(ty).multiply(new THREE.Matrix4().makeRotationX(PI / 2 + tx)).setPosition(x, y, z), cl, fl);      // a turned part whose axis points out of the face (tx: tipped down, ty: turned to his left)
@@ -402,7 +405,7 @@
     else {      // a scarf over the nose and mouth, wound round the neck, its knot behind; the face above is the figure's own (rig())
       const sc = bc, sd = col(NY, K.bala, 0.75), fold = (q, k) => { for (let i = 0; i < q.C.length; i += 3) { const a = Math.atan2(q.P[i], q.P[i + 2]), v = Math.abs(Math.sin(q.P[i + 1] * 150 + Math.sin(a * 2 + 0.7) * 2.2 + 0.6)); for (let h = 0; h < 3; h++) q.C[i + h] *= 0.72 + 0.28 * Math.pow(v, 0.6); } return q; };
       const wave = (a, y) => 0.0042 * (Math.pow(Math.abs(Math.sin(y * 150 + Math.sin(a * 2 + 0.7) * 2.2 + 0.6)), 0.7) - 0.6);      // (the scarf's folds run round the head, dipping and rising)
-      fold(put(B.pad({ a0: -PI, a1: PI, y0: (a) => 1.556, y1: (a) => 1.6565 - 0.03 * sm(0.5, 1.7, Math.abs(a)) + 0.006 * Math.exp(-a * a * 14), rx: 1, rz: 1, r: 0.09, n: N(28), m: hi ? 11 : 4, t: 0.011, e: 0.008, on: (a, y, off) => onHead(a, y, off + (hi ? wave(a, y) * sm(0, 0.006, off) : 0)) }), NY, null, sc, { bl: ['chest', 1.53, 1.58] }));
+      if (!bare) fold(put(B.pad({ a0: -PI, a1: PI, y0: (a) => 1.556, y1: (a) => 1.6565 - 0.03 * sm(0.5, 1.7, Math.abs(a)) + 0.006 * Math.exp(-a * a * 14), rx: 1, rz: 1, r: 0.09, n: hi ? N(28) : 28, m: hi ? 11 : 7, t: 0.011, e: 0.008, on: (a, y, off) => onHead(a, y, off + (hi ? wave(a, y) * sm(0, 0.006, off) : sm(0, 0.006, off) * 0.003)) }), NY, null, sc, { bl: ['chest', 1.53, 1.58] }));
       crumple(turn(NY, [[0.07, 1.5], [0.09, 1.508], [0.1, 1.524], [0.0985, 1.538], [0.092, 1.546], [0.098, 1.556], [0.096, 1.572], [0.086, 1.585], [0.076, 1.588]], 0, 0, 0.01, sc, { n: 24, sz: 1.06, fl: { bl: ['chest', 1.52, 1.58] } }), 0.012, 30, 0.7);
       crumple(soft(NY, 0.05, 0.042, 0.034, 0, 1.592, -0.108, sd, { r: 0.014, puff: 0.006, fl: NS }), 0.006, 60, 0.5); for (const [x, z, rz] of [[0.016, 0.05, 0.16], [-0.014, 0.075, -0.2]]) crumple(soft(NY, 0.036, 0.088, 0.008, x, 1.545, -0.118 - z * 0.06, sd, { r: 0.003, puff: 0.003, rx: 0.2, rz: rz, fl: NS }), 0.008, 40, 0.5);
       if (K.winter) {      // winter: a thick wool scarf, wound a second time round the neck, its two ends hanging down the chest
@@ -431,12 +434,12 @@
       for (const s of [-1, 1]) { const L = []; for (let i = 0; i <= 3; i++) L.push(onHead(s * lerp(1.3, 2.4, i / 3), lerp(1.69, 1.715, i / 3), 0.006)); ribbon(NY, L, 0.018, 0.004, hd, { m: 5 }, NS); } }
     // eyes: goggles (a frame, a lens, a strap round the head), or wrap-round glasses
     const ER = masked ? [0.102, 0.112] : [0.097, 0.107];
-    if (K.eyes === 'goggles' && face !== 'gas' && face !== 'mask') {
+    if (eyes === 'goggles' && face !== 'gas' && face !== 'mask') {
       const nose = (k) => (a) => EY - k + 0.62 * k * (1 - sm(0.0, 0.3, Math.abs(a))), brow = (k, e) => (a) => EY + k - 0.35 * k * sm(e - 0.25, e, Math.abs(a));
       pad(HD, { a0: -1.02, a1: 1.02, y0: nose(0.029), y1: brow(0.028, 1.02), cz: -0.006, rx: ER[0] - 0.004, rz: ER[1] - 0.004, t: 0.016, e: 0.007, n: 20, m: 7 }, hd);
       pad(LN, { a0: -0.86, a1: 0.86, y0: nose(0.0205), y1: brow(0.0205, 0.86), cz: -0.006, rx: ER[0] + 0.0095, rz: ER[1] + 0.0105, t: 0.0045, e: 0.006, n: 16, m: 5 }, lc);
       pad(NY, { a0: 0.98, a1: PI * 2 - 0.98, y0: (a) => EY - 0.013, y1: (a) => EY + 0.013, cz: -0.006, rx: ER[0] - 0.002, rz: ER[1] - 0.003, t: 0.005, e: 0.003, n: 18, m: 3 }, col(NY, 0x18181a), NS); if (hi) for (const s of [-1, 1]) box(HD, 0.02, 0.032, 0.007, s * (ER[0] * Math.sin(1.06) + 0.004), EY, -0.006 + Math.cos(1.06) * (ER[1] + 0.004), hc, { ry: s * 1.06, ch: 0.003, fl: NS }); }
-    else if (K.eyes === 'glasses') {
+    else if (eyes === 'glasses') {
       const under = (a) => EY - 0.0175 + 0.013 * (1 - sm(0.02, 0.24, Math.abs(a))) + 0.005 * sm(0.55, 0.9, Math.abs(a));
       pad(LN, { a0: -0.92, a1: 0.92, y0: under, y1: (a) => EY + 0.0135 - 0.003 * sm(0.5, 0.92, Math.abs(a)), cz: -0.006, rx: ER[0] + 0.002, rz: ER[1] + 0.005, t: 0.0035, e: 0.004, n: 18, m: 5 }, lc);
       pad(HD, { a0: -0.95, a1: 0.95, y0: (a) => EY + 0.011 - 0.003 * sm(0.5, 0.92, Math.abs(a)), y1: (a) => EY + 0.0185 - 0.003 * sm(0.5, 0.92, Math.abs(a)), cz: -0.006, rx: ER[0] + 0.002, rz: ER[1] + 0.005, t: 0.0055, e: 0.003, n: 18, m: 3 }, hd, NS);      // the frame's top bar
@@ -482,7 +485,7 @@
         const xs = K.nvg === 4 ? [-0.038, -0.013, 0.013, 0.038] : [-0.015, 0.015], tb = [[0.0, -0.022], [0.0115, -0.022], [0.0125, -0.014], [0.0125, 0.004], [0.0145, 0.006], [0.0145, 0.02], [0.0125, 0.023], [0.0112, 0.0225], [0.0105, 0.018]];      // the tubes side by side, pointing up and forward, the lenses at their ends
         for (const x of xs) { const out = Math.abs(x) > 0.03 ? Math.sign(x) * 0.16 : 0, m = xf(x, 1.795, fz + 0.046, 0.85, 0, -out); put(MO.lathe(tb, N(12)), HD, m, hc); put(new THREE.SphereGeometry(0.0106, N(10), 3, 0, 2 * PI, 0, PI / 2), LN, m.clone().multiply(new THREE.Matrix4().makeScale(1, 0.3, 1).setPosition(0, 0.0185, 0)), col(LN, 0x2a5a3a), NS); } }
       if (helm === 'fc' && K.mount && !K.nvg) box(HD, 0.026, 0.034, 0.014, 0, 1.768, fz + 0.012, hd, { rx: -0.75, ch: 0.003, fl: NS });
-      if (face === 'bala' || face === 'scarf' || face === 'resp') chin(hc1 ? 1.72 : 1.655, masked ? 0.003 : 0.013); }
+      if (face === 'bala' || face === 'scarf' || face === 'resp') chin(hc1 ? 1.72 : 1.655, masked || bare ? 0.003 : 0.013); }
     else if (helm === 'flare') {      // the old flared helmet, in a fabric cover with a band round it: the crown, the ridge where the skirt begins, the skirt swept out over the ears and the neck, a peak in front
       const prof = [[0.05, 0.133], [0.031, 0.1335], [0.052, 0.1285], [0.075, 0.1195], [0.096, 0.105], [0.112, 0.0855], [0.122, 0.062], [0.1275, 0.036], [0.129, 0.016], [0.1245, 0.0], [0.1245, -0.014], [0.128, -0.034], [0.1335, -0.052], [0.142, -0.069], [0.152, -0.081], [0.1575, -0.0855]].slice(1), P = (r, y, a, off, sh) => { const cc = Math.cos(a), tt = MO.sat((0.012 - y) / 0.1), fr = Math.pow(MO.sat((cc - 0.2) / 0.8), 1.2), bk = MO.sat((-cc - 0.3) / 0.7); return [Math.sin(a) * (r + off), HY + y + (0.125 * fr - 0.012 * bk) * tt - 0.02 * 0.1 * cc, -0.012 + cc * (r + off) * 1.09]; };
       const ring = (q, off, sh, m, flat) => { const p = [], s = []; for (let i = 0; i < m; i++) { const a = PI + i / m * 2 * PI, n = flat ? 0 : (MO.vnoise(Math.sin(a) * 4 * q[0] * 8 + 3, Math.cos(a) * 32 * q[0] + q[1] * 40 + 9) - 0.5); p.push(P(q[0], q[1], a, off + n * 0.002)); s.push(sh * (1 + n * 0.2)); } return { p: p, sh: s, b: [c.BI.head, c.BI.head], w: 1 }; }, m = lo ? 14 : 28, L = lo ? prof.filter((q, i) => i % 2 === 0 || i === prof.length - 1) : prof, last = prof[prof.length - 1];
@@ -491,10 +494,16 @@
       if (hi) for (let i = 0; i < 6; i++) { const a = (i + 0.5) / 6 * 2 * PI; box(NY, 0.014, 0.03, 0.003, Math.sin(a) * 0.1345, 1.712, -0.012 + Math.cos(a) * 0.1345 * 1.09, gx, { ry: a, rx: -0.08, fl: NS }); }      // the loops that hold it
       for (const s of [-1, 1]) ball(HD, 0.0065, s * 0.129, 1.697, 0.012, 0.6, 1, 1, hd, 8, 5, NS);
       if (face !== 'gas') chin(1.655, masked ? 0.003 : 0.013); }
-    else if (helm === 'cap') {      // a soft patrol cap: a flat-topped crown, a band and a short curved peak
-      crumple(put(MO.lathe([[0.1035, -0.012], [0.1055, 0.012], [0.107, 0.034], [0.1085, 0.06], [0.106, 0.0725], [0.098, 0.079], [0.07, 0.083], [0.035, 0.085], [0, 0.0855]], N(26)), NY, xf(0, 1.7, -0.008, 0, 0, 0, 1, 1, 1.08), cv), 0.0045, 34, 0.4);
-      put(B.pad({ a0: -PI, a1: PI, y0: 1.688, y1: 1.712, cz: -0.008, rx: 0.1055, rz: 0.1135, t: 0.003, e: 0.003, n: N(24), m: 3 }), NY, null, col(NY, K.cover, 0.72), NS);
-      peak(1.698, 0.104, 0.112, 0.062, 0.013, col(NY, K.cover, 0.85), 1.1); box(NY, 0.052, 0.03, 0.003, 0, 1.742, 0.1125, col(NY, K.cover, 0.6), { rx: -0.04, fl: NS }); }
+    else if (helm === 'peaked') {   // an officer's peaked cap: a dark band, a wide pale crown that stands up in front, a short shiny peak and a cord over it. Pale so that he can be told from the helmets at 30 m at night
+      const RB = 0.1075, RD = 0.1155, m = lo ? 14 : 30, cc = col(NY, K.crown, 1), pipe = col(NY, K.crown, 1.25), dark = col(NY, 0x22231f), up = (a) => 0.013 * Math.cos(a) + 0.013 * Math.pow(Math.max(0, Math.cos(a)), 3);
+      const ring = (out, y, k, sh) => { const p = []; for (let i = 0; i <= m; i++) { const a = PI + i / m * 2 * PI, w = 1 + 0.01 * k * Math.sin(a * 5 + 0.7) + 0.007 * k * Math.sin(a * 3 + 2), rx = Math.max(0.0005, RB + out), rz = Math.max(0.0005, RD + out * 1.05); p.push([Math.sin(a) * rx * w, y + up(a) * k, -0.008 + Math.cos(a) * rz * w]); } return { p: p, sh: sh, b: [c.BI.head, c.BI.head], w: 1 }; };
+      put(B.pad({ a0: -PI, a1: PI, y0: 1.697, y1: 1.747, cz: -0.008, rx: RB, rz: RD, t: 0.004, e: 0.002, n: N(28), m: 3 }), NY, null, dark, NS);
+      B.loft(b, NY, [ring(0.002, 1.743, 0, 0.7), ring(0.01, 1.751, 0.25, 0.8), ring(0.021, 1.762, 0.6, 0.9), ring(0.029, 1.773, 0.95, 1), ring(0.031, 1.778, 1, 1), ring(0.0285, 1.7835, 1, 1), ring(0.02, 1.7865, 0.95, 1), ring(-0.03, 1.794, 0.6, 0.99), ring(-0.075, 1.8, 0.25, 0.99), ring(-0.1075, 1.802, 0, 0.99)], { col: cc, uv: [1, 0.2], flip: true, ns: true });
+      if (hi) { const line = (out, y, k) => ring(out, y, k, 1).p; cord(NY, line(0.0315, 1.777, 1), 0.0019, pipe, 4); cord(NY, line(0.0045, 1.746, 0), 0.0017, pipe, 4); }
+      peak(1.709, RB + 0.002, RD + 0.002, 0.047, 0.012, col(HD, 0x0d0d0c), 1.12, HD, 0.019);
+      const o = []; for (let i = 0; i <= 8; i++) { const a = lerp(-1.12, 1.12, i / 8); o.push([Math.sin(a) * (RB + 0.0065), 1.7155 - 0.004 * Math.pow(Math.abs(a / 1.12), 2), -0.008 + Math.cos(a) * (RD + 0.0065)]); } cord(HD, o, 0.0026, col(HD, 0x8a8474), 4);
+      if (hi) { for (const q of [o[0], o[8]]) ball(HD, 0.0052, q[0], q[1], q[2], 1, 1, 1, col(HD, 0x8a8474), 8, 6, NS); ball(HD, 0.0085, 0, 1.7325, -0.008 + RD + 0.005, 1, 1, 0.4, col(HD, 0x8f8b7c), 12, 8, NS); }
+    }
     else if (helm === 'boonie') {      // a wide soft brim hat with a band, the brim drooping and rippled, a cord under the chin
       crumple(put(MO.lathe([[0.1105, 0.0], [0.112, 0.022], [0.1105, 0.05], [0.106, 0.069], [0.094, 0.08], [0.066, 0.0865], [0.03, 0.089], [0, 0.0895]], N(26)), NY, xf(0, 1.703, -0.008, 0, 0, 0, 1, 1, 1.07), cv), 0.008, 28, 0.55);
       const br = (r, y, k, sh) => { const p = [], m = lo ? 16 : 32; for (let i = 0; i < m; i++) { const a = PI + i / m * 2 * PI, w = (Math.sin(a * 3 + 0.8) * 0.011 + Math.sin(a * 5 + 2) * 0.005 + Math.abs(Math.sin(a)) * 0.012) * k; p.push([Math.sin(a) * r, 1.72 + y + w, -0.008 + Math.cos(a) * r * 1.07]); } return { p: p, sh: sh, b: [c.BI.head, c.BI.head], w: 1 }; };
@@ -517,20 +526,19 @@
     if (K.up && H) { pad(HD, H.over(-0.8, 0.8, (a) => 1.725 + 0.006 * (1 - sm(0, 0.25, Math.abs(a))), (a) => 1.774 - 0.012 * sm(0.5, 0.8, Math.abs(a)), { off: 0.001, t: 0.017, e: 0.007, n: 16, m: 7 }), hd);
       pad(LN, H.over(-0.68, 0.68, (a) => 1.732 + 0.006 * (1 - sm(0, 0.25, Math.abs(a))), (a) => 1.767 - 0.01 * sm(0.45, 0.68, Math.abs(a)), { off: 0.016, t: 0.0045, e: 0.006, n: 14, m: 5 }), col(LN, 0x3a2a16), NS);
       put(B.pad(H.over(0.78, PI * 2 - 0.78, 1.737, 1.761, { off: 0.0015, t: 0.004, e: 0.003, n: N(20), m: 3 })), NY, null, col(NY, 0x18181a), NS); }
-    // a headset: ear cups over the ears, hung from the rails of a high-cut helmet, or on a band over a cap (one ear) or under a
+    // a headset: ear cups over the ears, hung from the rails of a high-cut helmet, or under a
     // boonie (the full cut and the flared helmet cover the ears); a boom microphone to the mouth, over a balaclava or a scarf
-    const cups = helm === 'hc' || helm === 'boonie' || helm === 'watch' ? [-1, 1] : helm === 'cap' ? [1] : [];
+    const cups = helm === 'hc' || helm === 'boonie' || helm === 'watch' ? [-1, 1] : [];
     for (const s of cups) { const x = s * (helm === 'watch' ? 0.102 : 0.0945), cup = [[0.028, -0.004], [0.038, -0.003], [0.0395, 0.003], [0.037, 0.008], [0.0385, 0.0095], [0.0385, 0.017], [0.0365, 0.0205], [0.029, 0.0215], [0.027, 0.0195], [0.012, 0.0195], [0.0105, 0.0225], [0.0, 0.0225]];
       put(MO.lathe(cup, N(18)), HD, new THREE.Matrix4().makeRotationZ(-s * PI / 2).multiply(new THREE.Matrix4().makeScale(1.12, 1, 0.92)).setPosition(x, 1.658, -0.008), hc); if (hi) { box(HD, 0.004, 0.03, 0.014, x + s * 0.0225, 1.66, -0.008, hd, { ch: 0.001, fl: NS }); cord(HD, [[x + s * 0.02, 1.622, -0.016], [s * 0.108, 1.58, -0.03], [s * 0.086, 1.53, -0.06], [s * 0.07, 1.49, -0.11]], 0.0024, hd, 4); }
       if (helm === 'hc') ribbon(HD, [[x + s * 0.022, 1.672, -0.008], [s * 0.1245, 1.7, -0.009], H.y(s * 1.6, 1.738, 0.009)], 0.014, 0.004, hd, { m: 5 }, NS); }
-    if (helm === 'cap') { const L = []; for (let i = 0; i <= 10; i++) { const a = lerp(-1.45, 1.45, i / 10); L.push([Math.sin(a) * 0.113, 1.69 + Math.cos(a) * 0.0885 - 0.0, -0.01]); } ribbon(HD, L, 0.018, 0.005, hd, { m: lo ? 6 : 16, face: [0, 1, 0.01] }, NS); }
     if (K.mic && (face === 'bala' || face === 'scarf')) { const sx = helm === 'watch' ? 0.118 : 0.108; cord(HD, [[sx, 1.648, 0.02], [0.1, 1.622, 0.078], [0.064, 1.602, 0.122], [0.026, 1.6, 0.138]], 0.0028, hd, 5); ball(HD, 0.0105, 0.024, 1.6, 0.138, 1.35, 1, 1, col(HD, 0x111111), 9, 6, NS); }
 
     /* the chinstrap: from the edge of a helmet at the height y down each side to a cup under the chin, off the head by `off` */
     function chin(y, off) { const cl = col(NY, 0x1a1a1a); for (const s of [-1, 1]) { ribbon(NY, [onHead(s * 1.15, y, off), onHead(s * 1.02, lerp(y, 1.6, 0.6), off + 0.001), onHead(s * 0.72, 1.584, off + 0.002), onHead(s * 0.3, 1.566, off + 0.002)], 0.012, 0.003, cl, { m: 8 }, NS); if (hi) { ribbon(NY, [onHead(s * 2.0, y - 0.02, off), onHead(s * 1.6, lerp(y - 0.02, 1.61, 0.6), off + 0.001), onHead(s * 1.02, 1.606, off + 0.002)], 0.011, 0.003, cl, { m: 6 }, NS); const p = onHead(s * 0.98, 1.61, off + 0.005); box(HD, 0.016, 0.016, 0.004, p[0], p[1], p[2], hd, { ry: s * 1.0, ch: 0.001, fl: NS }); } }
       const q = onHead(0, 1.569, off); soft(NY, 0.052, 0.02, 0.012, 0, 1.567, q[2] + 0.002, cl, { r: 0.005, puff: 0.003, rx: 0.5, fl: NS }); }
     /* the peak of a cap: from the crown's edge (half-widths rx, rz) out `d` in front, curved down at the sides by `dr` */
-    function peak(y, rx, rz, d, dr, cl, wd) { const m = lo ? 7 : 13, row = (k, dy, off, sh) => { const p = []; for (let i = 0; i < m; i++) { const a = lerp(-wd, wd, i / (m - 1)), e = Math.cos(a / wd * PI / 2), x = Math.sin(a) * rx * (1 + 0.03 * k), z = -0.008 + Math.cos(a) * rz + d * k * Math.pow(e, 0.55); p.push([x, y + dy - dr * Math.pow(Math.abs(a / wd), 2) * k - 0.014 * k + off, z]); } return { p: p, sh: sh, b: [c.BI.head, c.BI.head], w: 1 }; };
-      B.loft(b, NY, [row(0, 0.004, 0, 1), row(0.35, 0.004, 0.001, 1), row(0.7, 0.003, 0.001, 1), row(0.96, 0.002, 0, 0.9), row(1, 0, -0.002, 0.65), row(0.95, -0.003, -0.002, 0.45), row(0.4, -0.003, 0, 0.35), row(0, -0.002, 0, 0.3)], { col: cl, open: true, flip: false, ns: true }); }
+    function peak(y, rx, rz, d, dr, cl, wd, mat, dn) { const m = lo ? 7 : 13, row = (k, dy, off, sh) => { const p = []; for (let i = 0; i < m; i++) { const a = lerp(-wd, wd, i / (m - 1)), e = Math.cos(a / wd * PI / 2), x = Math.sin(a) * rx * (1 + 0.03 * k), z = -0.008 + Math.cos(a) * rz + d * k * Math.pow(e, 0.55); p.push([x, y + dy - dr * Math.pow(Math.abs(a / wd), 2) * k - (dn || 0.014) * k + off, z]); } return { p: p, sh: sh, b: [c.BI.head, c.BI.head], w: 1 }; };
+      B.loft(b, mat || NY, [row(0, 0.004, 0, 1), row(0.35, 0.004, 0.001, 1), row(0.7, 0.003, 0.001, 1), row(0.96, 0.002, 0, 0.9), row(1, 0, -0.002, 0.65), row(0.95, -0.003, -0.002, 0.45), row(0.4, -0.003, 0, 0.35), row(0, -0.002, 0, 0.3)], { col: cl, open: true, flip: false, ns: true }); }
   };
 })();

@@ -235,7 +235,7 @@ Chräbeli
 Anisbrötli
 Willisauer Ringli
 Luxemburgerli
-Engadiner Nusstorte
+Engadiner Nusstorte|nusstorte
 Gâteau du Vully
 Salée au sucre
 Gâteau à la crème
@@ -555,6 +555,8 @@ Polenta Taragna
 Brasato al Merlot
 Mazzafegati
 Cicitt
+Alpine cheese|Mountain cheese
+tilsiter|Tilsit cheese|tilsit
 
 [drop]
 pierogi

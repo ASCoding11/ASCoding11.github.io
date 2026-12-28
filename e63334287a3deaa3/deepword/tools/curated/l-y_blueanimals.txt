@@ -461,7 +461,7 @@ Blue-green damsel
 Blue king crab
 Blue-tailed bee-eater
 Blue-throated bee-eater
-European roller
+European roller|roller
 Abyssinian roller
 Racket-tailed roller
 Blue-bellied roller
@@ -510,6 +510,10 @@ Marine blue
 Reakirt's blue
 Long-tailed blue|pea blue
 Plains cupid
+Blue macaw
+Barn swallow|swallow
+Snake|blue snake
+Blue marlin|marlin
 
 [drop]
 jamaican petrel

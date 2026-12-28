@@ -457,7 +457,7 @@ Viconia
 Jan Jansen
 Nalia
 Yennefer|Yennefer of Vengerberg
-Triss Merigold
+Triss Merigold|triss
 Philippa Eilhart
 Keira Metz
 Fringilla Vigo
@@ -898,5 +898,20 @@ Puck the spirit
 Puck|Robin Goodfellow
 Dorothea Arnault
 Miss Cackle|Ada Cackle
-Sorcerer Mickey|Sorcerer's Apprentice Mickey
+Sorcerer Mickey|Sorcerer's Apprentice Mickey|mickey
 Morgana from The Little Mermaid|Ursula's sister Morgana
+Meg|meg and mog
+Grotbags
+Sooty
+Mildred Hubble|the worst witch
+Minerva McGonagall|mcgonagall
+Draco Malfoy|draco
+Agatha Harkness|agatha
+Willow Rosenberg|willow
+Samantha Stephens|samantha
+Bellatrix Lestrange|bellatrix
+Luna Lovegood|luna
+Neville Longbottom|neville
+The Wizard of Oz|oz
+Raistlin Majere|raistlin
+Queen Grimhilde|wicked queen|the wicked queen

@@ -266,7 +266,7 @@ Rescue boat
 Inflatable
 Liferaft canister
 Life ring
-Lifebuoy
+Lifebuoy|rubber ring
 Throw rope
 Immersion suit
 Personal flotation device|pfd
@@ -434,7 +434,7 @@ Icebox
 Sink
 Faucet
 Shower
-Marine toilet
+Marine toilet|toilet
 Pump out
 Holding tank vent
 Water heater
@@ -848,3 +848,5 @@ Jet blast deflector
 Ski jump
 Landing signal
 Angled deck
+staircase|stairs
+pool|swimming pool

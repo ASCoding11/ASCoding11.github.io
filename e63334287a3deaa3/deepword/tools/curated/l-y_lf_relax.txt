@@ -55,3 +55,20 @@ Float in a pool
 Pop bubble wrap
 Swing in a hammock
 Sensory deprivation tank
+
+[add]
+Sit in the garden
+Drink wine|glass of wine|wine
+Chat|chatting
+See friends|seeing friends
+Stroke the cat|stroking the cat
+Light a candle|candles
+Chill on the sofa|lie on the sofa
+Watch a movie|watch a film
+Take a bath|have a bath
+Take a shower|shower
+Drink tea|have a cup of tea|cup of tea
+Breathe|deep breaths
+Go on vacation|holiday|go on holiday
+Play board games|Play games
+playing music|Play music

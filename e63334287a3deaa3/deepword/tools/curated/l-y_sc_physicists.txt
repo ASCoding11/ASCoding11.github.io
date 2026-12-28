@@ -53,3 +53,7 @@ bobby henderson
 jacob aall
 sheldon cooper
 leonard hofstadter
+
+[add]
+Carl Sagan|sagan
+Louis de Broglie|de broglie

@@ -291,7 +291,7 @@ Triangle leaf bursage
 Jojoba bush
 Desert lavender
 Desert sage
-Purple sage
+Purple sage|sage
 White sage
 Bladder sage
 Turpentine bush

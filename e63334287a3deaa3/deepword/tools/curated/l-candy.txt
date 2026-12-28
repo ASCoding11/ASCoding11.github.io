@@ -191,8 +191,6 @@ kendal mint cake
 idaho spud
 tanghulu
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 snickers|snickers bars|sneakers bar|snicker|snickers almond|snikkers
@@ -969,7 +967,7 @@ Mr Tom Bar
 5th Avenue Bar
 7 Up Candy|7up candy
 5 Star Crunch
-99 Flake|ninety nine flake|99 cone flake
+99 Flake|ninety nine flake|99 cone flake|99|flake 99
 mounds|peter paul mounds
 almond joy|peter paul almond joy
 dum dums|spangler dum dums
@@ -1263,6 +1261,7 @@ coffee crisp|nestle coffee crisp
 carlos v|nestle carlos v
 prestigio|nestle prestigio
 chokito|nestle chokito
+7 Up bar|7up bar
 
 [drop]
 # Cocoa products and decorations, not a candy or a bar.

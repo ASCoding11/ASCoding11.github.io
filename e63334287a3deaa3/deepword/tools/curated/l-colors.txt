@@ -161,8 +161,6 @@ sienna
 goldenrod
 cornflower blue
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 red|redd|pure red|primary red|true red
@@ -1916,6 +1914,7 @@ Cold brew
 Java
 Arabica
 Kona
+British racing green|racing car green
 
 [drop]
 # Not colour names: a heraldic beast, a word for "one colour", and a family of pigments (its members are answers).

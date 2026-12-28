@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="viewer.css?v=20261225c">
+<link rel="stylesheet" href="viewer.css?v=20261225d">
 </head>
 <body>
 <p id="wait" role="status">Opening the map…</p>
@@ -28,10 +28,18 @@
   </header>
   <p id="flag" hidden></p>
   <main>
-    <div id="board" tabindex="-1"></div>
+    <div id="stage">
+      <div id="board" tabindex="-1"></div>
+      <div id="zoom" role="group" aria-label="Move around the map">
+        <button type="button" class="sm" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" class="sm" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="sm" id="zfit">Fit</button>
+        <button type="button" class="sm" id="arr">As columns</button>
+      </div>
+    </div>
     <aside id="panel" aria-label="About what is chosen"></aside>
   </main>
 </div>
-<script src="viewer.js?v=20261225d"></script>
+<script src="viewer.js?v=20261225e"></script>
 </body>
 </html>

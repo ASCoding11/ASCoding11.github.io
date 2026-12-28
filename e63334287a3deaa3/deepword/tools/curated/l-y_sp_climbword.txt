@@ -853,3 +853,5 @@ Powder cloud
 Handhold
 Pendulum
 Descender
+Ascent|ascend|ascending
+descent|descend|descending

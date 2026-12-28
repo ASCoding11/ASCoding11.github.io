@@ -326,6 +326,9 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   `node e63334287a3deaa3/shop/tests/server.test.mjs` (the functions with Stripe and Firestore faked) and, with
   `python3 -m http.server 8962` running from the repo root, `node e63334287a3deaa3/shop/tests/shop.test.mjs` (the
   shop in Playwright, its API answered by the real functions over the fakes),
+  `node e63334287a3deaa3/shop/tests/tycoonshop.test.mjs` (the three tycoon games' own shop bought from in the real games:
+  passes, cash, a dropped connection, signed out, too few emeralds, below zero; also checks that every reason the server
+  gives for selling nothing has its Spanish),
   `node e63334287a3deaa3/shop/tests/packs.test.mjs` (every emerald pack bought start to finish: signed out, cancelled,
   declined card, the browser's Back button, tab closed after paying, paid twice, refund, another computer) and
   `node e63334287a3deaa3/shop/tests/pricing.test.mjs` (the admin page's Pricing tab, the same way).
@@ -360,7 +363,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   address of the Terms, which say what the law may add; Stripe's `consent_collection` is not
   used, it needs dashboard setup). A refund the owners make by hand in the Stripe dashboard, or a chargeback a bank
   forces, takes the emeralds' mangos back automatically (see "Buying emeralds"; the webhook events are in the setup
-  checklist). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
+  checklist). Under the packs, before anyone pays, a line tells under 18s to ask a parent and links the Terms (in a new
+  tab, `[data-terms]`). Someone with a problem uses the **Payment help** link under the emerald packs (also shown with "Your
   emeralds haven’t arrived yet." when a purchase didn't show up within 45 seconds): their email (required), what
   happened (required, at most 500 characters), and automatically their account id, the Checkout session they came
   back from (if any) and the wallet's last 5 ledger lines (time, change, what, and the Stripe session id for emerald
@@ -373,7 +377,8 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
 - **Spanish.** The whole shop follows the Back Room language (`lang.js`, `_docs/site/lang.md`). Its table is the
   `BackRoomLang.add` call in `shop/index.html`; it also holds the server's answers a buyer can see and the ledger
   lines `functions/_wallet.js` writes ("Bought …", "Gift to …", "Taken back (refund): …"), so a new line in either
-  place needs its Spanish there too. Those lines are stored in English and put into Spanish when shown (`why()`).
+  place needs its Spanish there too. The tycoon games' shop (`tycoon-shop.js`) shows the same answers from a list of its
+  own, so a new answer a tycoon buyer can get goes in both (`tycoonshop.test.mjs` fails when one is missing). Those lines are stored in English and put into Spanish when shown (`why()`).
   Amounts in words ("1 emerald 11 mangos") come from `BackRoomWallet.format`, which has its own Spanish in
   `wallet.js`. Item, drop and game names stay in English. The page redraws on `backroom:lang`.
 - **Captains' preview.** While `PAYMENTS.enabled` is false, a captain who opens `shop/` on the live site gets the
@@ -567,5 +572,10 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   anything a non-captain got from a test payment before this check existed (their `orders` ids start `cs_test_`),
   and delete it. 5. To go live: swap both Stripe values in Cloudflare together for the live key and the live
   webhook's secret (with the same lookup keys on the live prices; while only one is swapped every payment is
-  recorded `unclaimed` with reason `mode` and credits nobody), set `PAYMENTS.enabled: true` in `wallet.js`, run
-  `node e63334287a3deaa3/shop/tools/server-data.js`, and commit `wallet.js` and `functions/_catalog.js` together.
+  recorded `unclaimed` with reason `mode` and credits nobody). Cloudflare gives new values to the site only on its
+  next deployment, so after swapping them retry the latest deployment (Workers & Pages → the site → Deployments) or
+  let the commit below deploy. The Marketplace has no switch of its own: from that deployment on it takes real money.
+  Then set `PAYMENTS.enabled: true` in `wallet.js`, run `node e63334287a3deaa3/shop/tools/server-data.js`, and commit
+  `wallet.js`, `functions/_catalog.js` and `gameshop.js` together (without `gameshop.js` the shop button stays hidden
+  inside games). Browsers may keep the old `wallet.js` and `gameshop.js` for up to 4 hours, so some players see the
+  shop open later than others.

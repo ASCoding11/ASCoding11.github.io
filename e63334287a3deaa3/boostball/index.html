@@ -200,6 +200,12 @@ details[open] summary::before{content:"– "}
 #pauseBtn{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));pointer-events:auto;width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:rgba(8,12,30,.7);font-family:var(--f-d);font-size:15px}
 #board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,94vw)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#rpFade{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none}
+#rpFade.a{animation:rpA .4s ease-out}#rpFade.b{animation:rpB .4s ease-out}
+@keyframes rpA{from{opacity:1}to{opacity:0}}@keyframes rpB{from{opacity:1}to{opacity:0}}
+#rpTag{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(8,12,30,.86);border:2px solid var(--t0-2);border-radius:10px;padding:9px 18px;font-size:16px;white-space:nowrap}
+#rpTag[hidden]{display:none}#rpTag b{font-family:var(--f-d);font-size:20px;letter-spacing:.08em}#rpTag i{font-style:normal;color:var(--ink-2);font-size:15px}
+#hud.rp #boost,#hud.rp #speed,#hud.rp #camTag,#hud.rp #hint,#hud.rp #arrow,#hud.rp #ballMark,#hud.rp #banner,#hud.rp #tags i{visibility:hidden}
 #waitNote{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 70px);transform:translateX(-50%);font-size:15px;color:var(--ink-2);background:rgba(8,12,30,.7);padding:4px 12px;border-radius:6px;white-space:nowrap}
 
 /* touch controls */
@@ -342,6 +348,8 @@ body.touch #keysMenu,body.touch #keysPause,body.touch #volPause{display:none}   
   <canvas id="view" aria-label="Boostball game view"></canvas>
 
   <div id="hud" hidden>
+    <div id="rpFade"></div>
+    <div id="rpTag" hidden data-noi18n><b></b><span></span><i></i></div>
     <div id="scorebar"><div class="sc b" id="sBlue">0</div><div id="clock">4:00</div><div class="sc o" id="sOrange">0</div></div>
     <div id="tnames">Blue · Orange</div>
     <div id="waitNote" hidden></div>
@@ -2809,9 +2817,95 @@ function remainingAt(now){if(!R)return MATCH_MS;return R.rem-Math.max(0,now-R.ko
 // can hold a page from before this, and both must see the same thing.
 const BIP_MAX=20000; // safety net: never wait more than 20 s for the ball to come down
 function ballInPlay(now){return !!R&&mode!=='attract'&&mode!=='free'&&R.rem>0&&!R.fin&&now>=R.ko&&remainingAt(now)<=0&&(R.sb!==R.so||mode==='practice')}
+// ---------- the goal replay: matches against bots only (online play never waits for anything) ----------
+// The last few seconds are always being written down, 60 pictures a second. After a goal, once the fireball has died down,
+// they are shown again from the side: the shot, then the goal itself in slow motion. The match clock and the kickoff wait
+// for it, and Jump skips it. While it runs the real cars and ball stand still: each frame the recorded ones are put in
+// their place just to be drawn (rpIn), then taken out again (rpOut).
+const RP_MAX=360,RP_CAR=14,RP_ROW=7+RP_CAR*8,RP_BEFORE=165,RP_AFTER=54,RP_SLOW=33,RP_WAIT=2200;   // in recorded frames; the wait in ms
+const RP={on:false,want:false,held:false,t:0,rate:1,buf:null,n:0,odd:false,goal:0,after:0,who:[],keep:[],gp:new V3(),team:0,name:'',kmh:0,sc:null,side:1,jw:false,snap:false,flip:false,
+  inp:newInput(),q:new QT(),v:new V3(),bp:new V3(),bv:new V3(),bh:false};
+const rpOk=()=>mode==='practice'&&!online&&state==='playing'&&!!R&&!(SOLO&&SOLO.live);
+const rpRow=i=>(i%RP_MAX)*RP_ROW,rpFirst=()=>Math.max(0,RP.n-RP_MAX);
+const rpFar=(b,o,p)=>{const x=b[p]-b[o],y=b[p+1]-b[o+1],z=b[p+2]-b[o+2];return x*x+y*y+z*z>25};   // moved over 5 m in one frame: it was put there, not driven
+function rpWrite(){
+  const b=RP.buf||(RP.buf=new Float32Array(RP_MAX*RP_ROW));let o=rpRow(RP.n++);
+  b[o]=ball.pos.x;b[o+1]=ball.pos.y;b[o+2]=ball.pos.z;b[o+3]=ball.vel.x;b[o+4]=ball.vel.y;b[o+5]=ball.vel.z;b[o+6]=ballHidden?1:0;o+=7;
+  for(const c of RP.who){
+    b[o]=c.pos.x;b[o+1]=c.pos.y;b[o+2]=c.pos.z;b[o+3]=c.q.x;b[o+4]=c.q.y;b[o+5]=c.q.z;b[o+6]=c.q.w;b[o+7]=c.vel.x;b[o+8]=c.vel.y;b[o+9]=c.vel.z;
+    b[o+10]=(c.boosting?1:0)|(c.onGround?2:0)|(c.demo>0||c.active===false?4:0)|(c.hb?8:0);b[o+11]=c.inp.steer;b[o+12]=c.slideAmt;b[o+13]=c.yaw;o+=RP_CAR;
+  }
+}
+const rpSame=()=>RP.who.length===Math.min(8,cars.length)&&RP.who.every((c,i)=>c===cars[i]);
+function rpTick(ph){                                  // after every physics tick, 120 a second: every other one is written down
+  if(!rpOk()||!(RP.want?RP.after<RP_AFTER:ph==='play'))return;
+  if(!rpSame()){RP.who=cars.slice(0,8);RP.n=0;RP.want=false}
+  RP.odd=!RP.odd;if(RP.odd)return;
+  rpWrite();if(RP.want)RP.after++;
+}
+function rpWant(v,sc,name){                           // a goal: keep what led to it
+  if(!rpOk()||RP.on||RP.n<45||!rpSame())return;
+  RP.want=true;RP.after=0;RP.goal=RP.n-1;RP.gp.set(+v.gx||0,+v.gy||BR,+v.gz||0);RP.team=v.gt|0;RP.sc=sc;RP.name=name||(v.sc?'':T('Own goal'));RP.kmh=v.gs|0;
+}
+function rpDrop(){
+  RP.on=RP.want=false;RP.n=0;RP.sc=null;$('hud').classList.remove('rp');$('rpTag').hidden=true;
+}
+function rpFade(){RP.flip=!RP.flip;$('rpFade').className=RP.flip?'a':'b'}   // a quick dip to black between the match and the replay
+function rpStart(now){
+  RP.want=false;RP.on=true;RP.snap=true;RP.rate=1;RP.t=Math.max(rpFirst(),RP.goal-RP_BEFORE);RP.jw=jumpWas||jumpPad;
+  let x=0;for(let i=RP.t|0;i<=RP.goal;i++)x+=RP.buf[rpRow(i)];RP.side=x>0?-1:1;   // from the middle of the pitch, never from behind the wall
+  clearFx();if(KIT)KIT.clearGoal();clearSkids();for(const c of cars)c.skid=null;
+  shakeT=0;camDip=camDipV=0;acc=0;tweens.length=0;ballVisOff.set(0,0,0);
+  const k=inputKind(),key=k==='pad'?'A':k==='touch'?T('JUMP'):KB.short('jump'),el=$('rpTag');
+  el.style.borderColor=RP.team?'var(--t1-2)':'var(--t0-2)';
+  el.children[0].textContent=T('REPLAY');el.children[1].textContent=(RP.name?RP.name+' · ':'')+RP.kmh+' km/h';el.children[2].textContent=T('{k} to skip',{k:key});
+  el.hidden=false;$('hud').classList.add('rp');rpFade();R.ko=now+COUNT_MS+2000;
+}
+function rpEnd(now){                                  // back to the match: the kickoff countdown, or the final whistle if that goal won it
+  rpDrop();R.ko=now+COUNT_MS;acc=0;tweens.length=0;clearFx();clearSkids();for(const c of cars)c.skid=null;camSnap=true;rpFade();
+}
+function rpRun(dt,now){                               // one frame of it; false once it is over
+  R.ko=now+COUNT_MS+2000;
+  if(!rpSame()){rpEnd(now);return false}
+  if(!testInput){readInput(RP.inp);jumpQ.length=0;const d=jumpWas||jumpPad;if(d&&!RP.jw){rpEnd(now);return false}RP.jw=d}
+  RP.rate=RP.t>=RP.goal-RP_SLOW&&RP.t<RP.goal+1?.45:1;
+  const was=Math.floor(RP.t);RP.t+=dt*60*RP.rate;
+  if(RP.t>=RP.n-1){rpEnd(now);return false}
+  for(let i=was+1;i<=RP.t;i++){                       // what happened in it happens again: the wrecks and the goal
+    const o=rpRow(i),p=rpRow(i-1),b=RP.buf;
+    RP.who.forEach((c,j)=>{const f=o+7+j*RP_CAR,g=p+7+j*RP_CAR;
+      if((b[f+10]&4)&&!(b[g+10]&4)){RP.v.set(b[g],b[g+1],b[g+2]);burst(RP.v,110,20,1,1.6,[0xffb347,0xff6a1a,0xffffff,0x555555],8);shockRing(RP.v,0xffa040);sfx('demo',RP.v)}});
+    if(i===RP.goal+1){const s=RP.sc;goalExplosion(RP.gp,RP.team,s&&s.kit&&!giftByNo(s.kit[2])?s:null);sfx('goal',null,RP.team)}
+  }
+  return true;
+}
+function rpIn(){
+  const b=RP.buf,i=Math.min(RP.n-1,Math.floor(RP.t)),j=Math.min(RP.n-1,i+1),a=clamp(RP.t-i,0,1);let o=rpRow(i),p=rpRow(j);RP.held=true;
+  const mix=(to,o,p,k)=>to.set(b[o]+(b[p]-b[o])*k,b[o+1]+(b[p+1]-b[o+1])*k,b[o+2]+(b[p+2]-b[o+2])*k);
+  RP.bp.copy(ball.pos);RP.bv.copy(ball.vel);RP.bh=ballHidden;
+  mix(ball.pos,o,p,rpFar(b,o,p)||b[p+6]?0:a);mix(ball.vel,o+3,p+3,a);ballHidden=!!b[o+6];o+=7;p+=7;
+  RP.who.forEach((c,n)=>{
+    const k=RP.keep[n]||(RP.keep[n]={pos:new V3(),vel:new V3(),q:new QT()}),f=b[o+10]|0,m=rpFar(b,o,p)?0:a;
+    k.pos.copy(c.pos);k.vel.copy(c.vel);k.q.copy(c.q);k.boosting=c.boosting;k.onGround=c.onGround;k.demo=c.demo;k.hb=c.hb;k.steer=c.inp.steer;k.slideAmt=c.slideAmt;k.yaw=c.yaw;k.landT=c.landT;
+    mix(c.pos,o,p,m);mix(c.vel,o+7,p+7,m);c.q.set(b[o+3],b[o+4],b[o+5],b[o+6]);if(m)c.q.slerp(RP.q.set(b[p+3],b[p+4],b[p+5],b[p+6]),m);
+    c.boosting=!!(f&1);c.onGround=!!(f&2);c.demo=f&4?1:0;c.hb=f&8?1:0;c.inp.steer=b[o+11];c.slideAmt=b[o+12];c.yaw=b[o+13];c.landT=0;
+    o+=RP_CAR;p+=RP_CAR;
+  });
+}
+function rpOut(){
+  RP.held=false;ball.pos.copy(RP.bp);ball.vel.copy(RP.bv);ballHidden=RP.bh;
+  RP.who.forEach((c,n)=>{const k=RP.keep[n];c.pos.copy(k.pos);c.vel.copy(k.vel);c.q.copy(k.q);c.boosting=k.boosting;c.onGround=k.onGround;c.demo=k.demo;c.hb=k.hb;c.inp.steer=k.steer;c.slideAmt=k.slideAmt;c.yaw=k.yaw;c.landT=k.landT});
+}
+// When it starts: once the goal's fireball has died down. An exclusive goal effect (Carbon Star and so on) fills the whole
+// celebration, so that one is shown to its end first.
+function rpDue(now){
+  const end=R.ko-COUNT_MS-(remainingAt(now)<=0&&R.sb!==R.so?1000:50);
+  return now>=(GIFTS.some(g=>g.fx&&g.fx.live)?end:Math.min(end,R.ko-COUNT_MS-CELEBRATE_MS+RP_WAIT));
+}
 function phaseOf(now){
   if(!R)return 'wait';
   if(mode==='free')return 'play';
+  if(RP.on)return 'replay';
   const rem=remainingAt(now);
   if(ballInPlay(now))return 'play';
   if(mode!=='attract'&&rem<=0&&R.sb!==R.so)return R.g>0&&now<R.ko-COUNT_MS-900?'celebrate':'over';
@@ -2848,6 +2942,7 @@ function applyRound(v){
   if((v.g|0)>(prev.g|0))onGoal(v);
 }
 function newMatch(){
+  rpDrop();
   for(const c of cars){if(!c.remote)c.stats={g:0,a:0,sv:0,sh:0,dm:0,t:0}}
   renameBots();
   touches=[];kickKey='';cdShown=-1;otShown=false;endShown=false;goalPending=false;bipShown=false;
@@ -2870,7 +2965,7 @@ function kickoffSpot(c){
   return c.team===0?[x,z]:[-x,-z];
 }
 function setupKickoff(){
-  clearSkids();for(const c of cars)c.skid=null;if(KIT)KIT.clearGoal();giftStop();
+  rpDrop();clearSkids();for(const c of cars)c.skid=null;if(KIT)KIT.clearGoal();giftStop();
   ball.pos.set(0,BR,0);ball.vel.set(0,0,0);ball.ang.set(0,0,0);ballVisOff.set(0,0,0);ballHidden=false;ballBack=0;
   touches=[];lastTouchBt=R?R.ko:0;owner=online?Net.hostUid():'local';goalPending=false;
   for(const p of PADS)p.t=0;
@@ -2963,9 +3058,10 @@ function onGoal(v){
   const sub=(v.bz?T('At the buzzer')+' · ':'')+(v.sc?(name||T('Someone'))+(v.as&&as?' · '+(isYou(as)?T('assist You'):T('assist {n}',{n:as.name})):'')+' · '+(v.gs|0)+' km/h':T('Own goal'));
   banner('GOAL!',sub,3,t);
   addFeed(v.sc?sc&&isYou(sc)?T('You scored for {t}',{t:TN(t)}):T('{n} scored for {t}',{n:name||T('Someone'),t:TN(t)}):T('Own goal for {t}',{t:TN(t)}),'t'+t);
+  rpWant(v,sc,name);
 }
 function endMatch(){
-  giftStop();
+  giftStop();rpDrop();
   if(window.BackRoomReplay)BackRoomReplay.end();   // offer the last ~15 s as a clip
   state='end';endShown=true;$('hud').hidden=true;$('board').hidden=true;$('pause').hidden=true;paused=false;
   const win=R.sb>R.so?0:1,mine=me?me.team:0;
@@ -3139,13 +3235,26 @@ function netBump(v,a,n,rel,hit,ts){
   bumpPush(v,_v1,rel,hit,a);
   if(v===me&&rel>6)sfx('bump',v.pos,Math.min(1,rel/25));
 }
+// Does car x, going xv, take out car y? _v1 points from the second car of the pair to the first: s is 1 when x is the first.
+function wrecks(x,xv,y,yv,s,now){
+  carAxes(x);
+  return xv.length()>=SUPER-1&&-_f.dot(_v1)*s>.55&&_v2.subVectors(xv,yv).dot(_v1)*s<-14&&!(y.demoGuard>now);
+}
 function carCar(a,o,now){
   if(a.demo>0||o.demo>0||o.active===false)return;
   const av=a.bv||a.vel,ov=o.bv||o.vel,pen=carTouch(a,o,_kV.subVectors(ov,av),H_STEP);
   if(!pen)return;
   if(a.team!==o.team&&!(mode==='attract')){
     carAxes(a);_v1.subVectors(a.pos,o.pos).normalize();   // a demolition is still judged middle to middle
-    if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}
+    if(online){if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}}
+    else{
+      // Both ways at once, by the speeds before any bump: your car is handled first, so a rival judged on its own turn
+      // had already been slowed by hitting you and could never take you out. Head-on at top speed, both are out.
+      const oOut=wrecks(a,av,o,ov,1,now),aOut=wrecks(o,ov,a,av,-1,now);
+      if(oOut){o.demoGuard=now+1500;demolish(o,a,true)}
+      if(aOut){a.demoGuard=now+1500;demolish(a,o,true)}
+      if(oOut||aOut)return;
+    }
   }
   _v1.copy(_kN);
   a.pos.addScaledVector(_v1,pen*(o.remote?1:.5));
@@ -3980,6 +4089,13 @@ function updateCamera(dt){
     orbitA+=dt*.07;
     const des=_t2.set(Math.sin(orbitA)*110,46,Math.cos(orbitA)*135);
     camPos.lerp(des,1-Math.exp(-dt*1.5));camLook.lerp(_t3.set(bvis.x*.5,3,bvis.z*.5),1-Math.exp(-dt*2));
+  }else if(RP.on){
+    // the goal replay: behind the shot and to one side of it, turned a little toward whoever took it while they are near
+    const s=TEAM[RP.team].dir,b=ballHidden?RP.gp:bvis,c=RP.sc;
+    _t2.set(b.x+RP.side*8,clamp(b.y*.75+5,3,AH-4),b.z-s*13);
+    camPos.lerp(_t2,RP.snap?1:kp*.6);camV.set(0,0,0);collideArena(camPos,camV,.8,0,0);
+    _t3.copy(b);if(c&&c.demo<=0)_t3.lerp(c.pos,.25*clamp((30-c.pos.distanceTo(b))/15,0,1));
+    camLook.lerp(_t3,RP.snap?1:kl);camUp.copy(Y_AXIS);RP.snap=false;if(me)me.dipKick=0;
   }else if(!me||me.demo>0||!me.placed||mode==='online'&&me.active===false){
     // demolished: it stays by where it happened, a little higher, and watches the ball. Waiting for a place: from above our
     // own goal. Always inside the arena, and never right over the ball, where the view would spin round.
@@ -4059,7 +4175,7 @@ function updateCamera(dt){
   camera.position.copy(camPos);
   if(shakeT>0){shakeT-=dt;const s=shakeA*Math.max(0,shakeT/.5);camera.position.x+=rand(-s,s);camera.position.y+=rand(-s,s)*.6;camera.position.z+=rand(-s,s)}
   // tilt the camera's up a little toward the wall you're on, so looking straight up a wall never flips the view
-  const onWall=me&&state==='playing'&&mode!=='attract'&&me.demo<=0;
+  const onWall=me&&state==='playing'&&mode!=='attract'&&me.demo<=0&&!RP.on;
   camera.up.copy(Y_AXIS);if(onWall)camera.up.lerp(camUp,.6).normalize();
   if(me&&me.dipKick){if(!REDUCED_MOTION&&state==='playing')camDipV-=me.dipKick*shakeAmt;me.dipKick=0}
   if(camDip||camDipV){
@@ -4069,7 +4185,7 @@ function updateCamera(dt){
   }
   if(me&&state==='playing'&&mode!=='attract'){camV.set(0,0,0);collideArena(camera.position,camV,.35,0,0)}   // shake and dip stay inside too
   camera.lookAt(camDip?_cdl.copy(camLook).addScaledVector(camUp,camDip*.6):camLook);
-  const sup=me&&state==='playing'&&me.vel.length()>SUPER?6:0;
+  const sup=!RP.on&&me&&state==='playing'&&me.vel.length()>SUPER?6:0;
   const base=baseFov();
   if(Math.abs(camera.fov-(base+sup))>.05){camera.fov=lerp(camera.fov,base+sup,1-Math.exp(-dt*4));camera.updateProjectionMatrix()}
 }
@@ -4132,7 +4248,7 @@ function updateHud(dt,now){
   {const o=far.toFixed(2);if(hudCache.far!==o){hudCache.far=o;$('ballMark').style.opacity=o}}
   const seen=new Set();
   for(const c of cars){
-    if(c===me||c.demo>0||!c.mesh||!c.mesh.g.visible||c.active===false)continue;
+    if(c===me&&!RP.on||c.demo>0||!c.mesh||!c.mesh.g.visible||c.active===false)continue;
     _hp.copy(c.pos);_hp.y+=1.7;const dist=_hp.distanceTo(camera.position);_hp.project(camera);
     if(_hp.z>1||_hp.x<-1.1||_hp.x>1.1||_hp.y<-1.1||_hp.y>1.1||dist>220)continue;
     tagList.push({c,dist,x:(_hp.x+1)/2*W,y:(1-_hp.y)/2*H});
@@ -4157,7 +4273,7 @@ function updateHud(dt,now){
   for(const [id,el] of tagEls)if(!seen.has(id)&&el.style.display!=='none')el.style.display='none';
   // ball arrow when the ball is off screen
   const ar=$('arrow');
-  if(ballHidden||!me||me.demo>0){ar.style.opacity=0}
+  if(ballHidden||!me||me.demo>0||RP.on){ar.style.opacity=0}
   else{
     _hp.copy(ball.pos).add(ballVisOff).project(camera);
     let x=_hp.x,y=_hp.y;const behind=_hp.z>1;
@@ -4853,7 +4969,7 @@ function setupAttract(){
   for(const [,el] of tagEls)el.remove();tagEls.clear();
 }
 function prepOnline(){
-  if(SOLO)SOLO.leave();
+  if(SOLO)SOLO.leave();rpDrop();
   document.body.classList.remove('free');ballHold=0;saveProfile();initAudio();clearCars(false);R=null;
   mode='online';paused=false;
   makeMe(0);me.placed=false;
@@ -5101,7 +5217,11 @@ function physStep(h,now,ph){
 }
 function simulate(dt,freeze){
   const now=nowMs();
+  if((RP.on||RP.want)&&!rpOk())rpDrop();
+  if(freeze&&RP.on)RP.jw=true;                        // (the button that closes the pause menu doesn't also skip)
   if(!freeze){
+    if(RP.want&&!RP.on&&rpDue(now))rpStart(now);
+    if(RP.on&&rpRun(dt,now))return;
     if(R)updateMatch(now);
     const ph=R?phaseOf(now):'play';let mine=null;
     if(me&&!me.isBot){if(testInput)testInput(me.inp,now,me);   // (tests hand your car to a bot)
@@ -5110,7 +5230,7 @@ function simulate(dt,freeze){
     // other players' cars move first, so the ball is checked against where they are drawn this frame
     if(online)updateRemotes(dt);
     acc+=dt;let n=0;
-    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;if(mine)jumpTick(mine,now-acc*1000,acc<H_STEP||n===13);botsTick(now-acc*1000,ph);tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false)}
+    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;if(mine)jumpTick(mine,now-acc*1000,acc<H_STEP||n===13);botsTick(now-acc*1000,ph);tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false);rpTick(ph)}
     if(n>=13)acc=0;
     for(const c of localCars()){
       if(c.demo>0){c.demo-=dt;if(c.demo<=0){c.demo=0;if(ph!=='countdown')respawnCar(c);else{const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z))}}}
@@ -5127,33 +5247,34 @@ function step(dt,bg){
   if(!bg){padPoll();if(state!=='playing'||paused)padMenu(dt)}
   simulate(dt,freeze);
   // visuals, drawn part-way between the last two physics ticks (see tweenMark)
-  tweenIn();
-  try{stepVisuals(dt,now,freeze)}finally{tweenOut()}
+  if(RP.on)rpIn();else tweenIn();
+  try{stepVisuals(dt,now,freeze)}finally{if(RP.held)rpOut();else tweenOut()}
   if(!noRender&&!bg)drawScene();
   if(state==='menu'&&!$('menu').hidden)renderGarage(dt);
   if(cold&&!bg)warmUp();
 }
 function stepVisuals(dt,now,freeze){
+  const fd=RP.on?dt*RP.rate:dt;                       // the replay's slow motion slows the wheels, trails and sparks too
   ballVisOff.multiplyScalar(Math.exp(-dt*9));
   lookSync();
   ballMesh.visible=!ballHidden;ballShadow.visible=!ballHidden;ballRing.visible=!ballHidden;
   if(!ballHidden){
     ballMesh.position.copy(ball.pos).add(ballVisOff);
     if(sdf(ball.pos,_v4)<BR+.08)ball.ang.crossVectors(_v4,ball.vel).multiplyScalar(1/BR);else ball.ang.multiplyScalar(Math.exp(-dt*.3));
-    const w=ball.ang.length();if(w>1e-4&&!freeze&&!ballHold){_qa.setFromAxisAngle(_v5.copy(ball.ang).multiplyScalar(1/w),w*dt);ballMesh.quaternion.premultiply(_qa)}
+    const w=ball.ang.length();if(w>1e-4&&!freeze&&!ballHold){_qa.setFromAxisAngle(_v5.copy(ball.ang).multiplyScalar(1/w),w*fd);ballMesh.quaternion.premultiply(_qa)}
     const hgt=ballMesh.position.y-BR;const k=clamp(1-hgt/20,.25,1);
     ballShadow.position.set(ballMesh.position.x,.04,ballMesh.position.z);ballShadow.scale.set(k,k,k);ballShadow.material.opacity=realSh?.85*clamp(1-hgt/3,0,1):k;if(realSh){const c=.62+.38*clamp(hgt/3,0,1);ballShadow.scale.set(c,c,c)}
     ballRing.position.set(ballMesh.position.x,.05,ballMesh.position.z);ballRing.material.opacity=hgt>3?.4:0;
   }
-  updateLanding(state==='playing');
+  updateLanding(state==='playing'&&!RP.on);
   for(const c of cars){
-    updateCarMesh(c,dt,clock);
-    if(c.boosting&&c.demo<=0&&!freeze)boostTrail(c,dt);
-    if(!freeze)driftFx(c,dt,clock);
-    if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze)superTrail(c,dt);
+    updateCarMesh(c,fd,clock);
+    if(c.boosting&&c.demo<=0&&!freeze)boostTrail(c,fd);
+    if(!freeze)driftFx(c,fd,clock);
+    if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze)superTrail(c,fd);
   }
   padsVisual(now,clock);
-  if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT){KIT.update(dt);kitWarm()}}
+  if(!freeze){updateParts(fd);updateRings(fd);updateFx(fd);if(KIT){KIT.update(fd);kitWarm()}}
   updateSkids(clock);
   updateCamera(dt);
   if(!freeze)for(const g of GIFTS)if(g.fx)g.fx.update(dt);   // the gifts: after everything else has moved, so they can dress the cars as drawn
@@ -5355,7 +5476,7 @@ function giftPreview(id){
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
 if(navigator.webdriver)window.__bb={get SOLO(){return SOLO},takeLook,placeCar,toMenu,get matchMin(){return matchMin},DIFF,pad,get ballCam(){return ballCam},get ballHold(){return ballHold},get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},get SW(){return GIFTS[4].fx},get DF(){return GIFTS[5].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,carTouch,netBump,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
-  get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,looks,driveTime,
+  RP,rpWait:RP_WAIT,get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,looks,driveTime,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.
   manual(v){manual=!!v},set noRender(v){noRender=!!v},set testInput(f){testInput=f},

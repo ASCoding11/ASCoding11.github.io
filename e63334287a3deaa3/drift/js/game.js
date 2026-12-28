@@ -87,7 +87,7 @@
       G.view = new CarLook.CarView(id, G.look, 1); W.scene.add(G.view.g); G.smoke = G.look.smoke;
       if (mode === 'run' || mode === 'daily') G.dur = RUN; if (mode === 'battle') { G.dur = BATTLE; G.seed = 'solo' + Date.now(); G.ease = Math.min(1, 0.4 + 0.15 * save.st.wins); /* the bots score less until you have won a few */ addBots(G.seed, 0, 5, BATTLE); } if (mode === 'free') { G.seed = 'free' + Date.now(); addBots(G.seed, 0, 2, 240); }
       if (mode === 'race') { G.dur = 0; raceStart(o); } else grid(0); if (mode === 'learn') { roomy(); } if (G.dur && !G.net) { G.phase = 'count'; G.t = -3.2; }
-      const b = document.body.classList; b.add('playing'); b.remove('inmenu'); b.toggle('learning', mode === 'learn'); b.toggle('net', G.net); b.toggle('battle', G.battle); b.toggle('race', mode === 'race'); b.toggle('autogas', !!save.set.gas); hudInit(); snapCam(); if (mode === 'learn') lesson(0); frameOnce(); $('load').hidden = true; cv.focus({ preventScroll: true });
+      const b = document.body.classList; b.add('playing'); b.remove('inmenu'); b.toggle('learning', mode === 'learn'); b.toggle('net', G.net); b.toggle('battle', G.battle); b.toggle('race', mode === 'race'); b.toggle('autogas', !!save.set.gas); hudInit(); snapCam(); if (mode === 'learn') lesson(0); frameOnce(); $('load').hidden = true; cv.focus({ preventScroll: true }); if (o.cup) toast(cupLine(o.cup, o.cup.i + 1), 3600);
     } catch (e) { console.error(e); $('load').hidden = true; menu('home'); toast(X('That didn’t load. Try again.')); } finally { busy = false; rest = 1; last = performance.now(); }
   }
   function stop() { if (!G) return; Snd.quiet(); if (G.view) G.view.dispose(); for (const o of G.cars.values()) o.view.dispose(); G = null; $('tags').textContent = ''; document.body.classList.remove('playing', 'learning', 'net', 'battle', 'race'); }
@@ -181,9 +181,9 @@
   const lapT = (t) => t == null ? '–' : Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60).toFixed(2);
   function raceStart(o) {
     const own = mine();
-    G.race = DR.newRace({ place: G.place, car: G.id, up: own.up, tune: own.tune, level: save.race.lv, name: save.name || X('You'), seed: Math.random() * 1e9 | 0, auto: o.auto });
+    G.race = DR.newRace({ place: G.place, car: G.id, up: own.up, tune: own.tune, level: o.cup ? o.cup.lv : save.race.lv, name: save.name || X('You'), seed: Math.random() * 1e9 | 0, auto: o.auto, crew: o.cup ? o.cup.crew : null });
     G.c = G.race.me.c; G.c.px = G.c.x; G.c.pz = G.c.z; G.c.ph = G.c.h; G.c.py = G.c.y;
-    for (const e of G.race.cars) { if (e.me) continue; const v = other('r' + e.k, e.n, e.id, { paint: e.paint, rim: e.k % 3, kit: 1 + e.k % 3, style: e.k % 5, low: 0.6 }, e.paint, true); v.e = e; }
+    for (const e of G.race.cars) { if (e.me) continue; const v = other('r' + e.k, e.n, e.id, { paint: e.paint, rim: e.look % 3, kit: 1 + e.look % 3, style: e.look % 5, low: 0.6 }, e.paint, true); v.e = e; }
     G.raced = { lit: 0, order: '', place: 0, goT: 0, endT: 0, said: false, hinted: 0, flash: 0, split: 0 };
     raceViews(1);
   }
@@ -227,10 +227,12 @@
     H.goT = Math.max(0, H.goT - dt); const lit = r.lit || 0; W.lights(lit, H.goT > 0); cls('lights', r.phase === 'lights' ? 'on n' + lit : H.goT > 0 ? 'on go' : '');
     put('rPos', ORD(me.pos)); put('rOf', X('of {n}', { n: r.cars.length })); put('rLap', X('Lap {a}/{b}', { a: clamp(me.lap, 1, r.laps), b: r.laps }));
     put('rTime', lapT(me.done ? me.time : go ? r.t : 0)); put('rLast', lapT(me.last)); put('rBest', lapT(me.best));
-    hudT -= dt; if (hudT <= 0) { hudT = 0.12;
-      const a = me.pos > 1 && r.order[me.pos - 2], b = r.order[me.pos];
-      put('rAhead', go && a && me.ahead != null ? a.n + '  −' + me.ahead.toFixed(1) : ''); put('rBehind', go && b && me.behind != null ? b.n + '  +' + me.behind.toFixed(1) : '');
-      let key = ''; for (let i = 0; i < r.order.length; i++) key += r.order[i].i; if (key !== H.order) { H.order = key; const L = $('rOrder'); while (L.children.length < r.order.length) { const li = el('li'); li.append(el('b'), el('i'), el('span')); L.append(li); } r.order.forEach((e, i) => { const li = L.children[i]; li.className = e.me ? 'me' : ''; li.children[0].textContent = i + 1; li.children[1].style.background = e.me ? G.look.paint : e.paint; li.children[2].textContent = e.n; }); }
+    // the list changes in the same frame as the big place number, so the two never disagree; only the gaps wait their turn
+    let key = ''; for (let i = 0; i < r.order.length; i++) key += r.order[i].i; const moved = key !== H.order;
+    hudT -= dt; if (hudT <= 0 || moved) { hudT = 0.12;
+      const a = me.pos > 1 && r.order[me.pos - 2], b = r.order[me.pos], sec = (v) => Math.max(0.1, v).toFixed(1);
+      put('rAhead', go && a && me.ahead != null ? a.n + '  −' + sec(me.ahead) : ''); put('rBehind', go && b && me.behind != null ? b.n + '  +' + sec(me.behind) : '');
+      if (moved) { H.order = key; const L = $('rOrder'); while (L.children.length < r.order.length) { const li = el('li'); li.append(el('b'), el('i'), el('span')); L.append(li); } r.order.forEach((e, i) => { const li = L.children[i]; li.className = e.me ? 'me' : ''; li.children[0].textContent = i + 1; li.children[1].style.background = e.me ? G.look.paint : e.paint; li.children[2].textContent = e.n; }); }
     }
     const n = me.nitro, full = n >= 0.999; sty('rFill', 'transform', `scaleX(${n.toFixed(3)})`); cls('rNitro', me.on ? 'on' : full ? 'full' : n >= DR.RACE.min ? 'ready' : ''); cls('tNit', 'tb' + (n >= DR.RACE.min ? ' ready' : '') + (touch.nit ? ' on' : ''));
     put('rHint', me.fill > 0.25 ? X('Filling') : me.draft > 0.3 ? X('In the tow') : '');
@@ -244,14 +246,33 @@
   }
   // the race is over: what you won, the order with times, and the records
   function raceResults() {
-    const r = G.race, res = r.result(save.race), rec = DR.raceSave(save.race, res); save.st.runs++; stat('add', 'runs', 1); earn(res.cr); store();
+    const r = G.race, res = r.result(save.race), rec = DR.raceSave(save.race, res), cup = G.o.cup ? DR.cupAdd(G.o.cup, res) : null; G.cup = cup; save.st.runs++; stat('add', 'runs', 1); earn(res.cr); if (cup && cup.prize) earn(cup.prize); store();
     const out = res.time == null, title = out ? X('Did not finish') : res.pos === 1 ? X('You win!') : X('Finished {pos}', { pos: ORD(res.pos) });
-    $('resT').textContent = X(DR.placeOf(G.place).n) + ' · ' + X(res.level === 'ace' ? 'Ace' : res.level === 'pro' ? 'Pro' : 'Rookie'); $('resN').textContent = out ? '–' : ORD(res.pos);
+    $('resT').textContent = X(DR.placeOf(G.place).n) + ' · ' + (cup ? X('Race {i} of {n}', { i: cup.i, n: DR.cupOf(cup.id).at.length }) : lvN(res.level)); $('resN').textContent = out ? '–' : ORD(res.pos);
     const M = $('resM'); M.textContent = title; M.hidden = false; $('resC').textContent = ''; $('resC').append(el('i', 'coin'), el('span', '', X('+{n} credits', { n: F(res.cr) })));
     const g = $('resG'); g.textContent = ''; g.hidden = !res.bits.length; for (const [t, w] of res.bits) { const part = t === 'Taking part', li = el('li', part ? '' : 'y'); li.append(el('span', '', part ? '·' : '✓'), el('span', '', X(t)), el('b', '', '+' + F(w))); g.append(li); }
-    const b = $('resB'); b.textContent = ''; b.hidden = false; res.order.forEach((e, i) => { const li = el('li', e.me ? 'me' : ''); li.append(el('span', '', i + 1), el('span', 'n', e.n), el('span', 'lt', e.best == null ? '' : lapT(e.best)), el('span', '', e.time == null ? '–' : i ? '+' + Math.max(0, e.time - res.order[0].time).toFixed(1) : lapT(e.time))); b.append(li); });
+    if (cup) standings(cup); const b = $('resB'); if (!cup) b.textContent = ''; b.hidden = false; if (!cup) res.order.forEach((e, i) => { const li = el('li', e.me ? 'me' : ''); li.append(el('span', '', i + 1), el('span', 'n', e.n), el('span', 'lt', e.best == null ? '' : lapT(e.best)), el('span', '', e.time == null ? '–' : i ? '+' + Math.max(0, e.time - res.order[0].time).toFixed(1) : lapT(e.time))); b.append(li); });
     const s = $('resS'); s.textContent = ''; for (const [t, v, hot] of [[X('Race time'), out ? X('Did not finish') : lapT(res.time), rec.time], [X('Best lap'), lapT(res.best), rec.best], [X('Clean passes'), F(res.passes || 0)]]) s.append(el('span', '', t), el('b', hot ? 'rec' : '', hot ? v + ' · ' + X('Record') : v));
-    $('res').classList.add('race'); $('rAgain').hidden = $('rPick').hidden = $('rGar').hidden = $('rMenu').hidden = $('rNext').hidden = false; show('res');
+    $('res').classList.add('race'); resBtns(!cup ? 'race' : cup.over ? 'last' : 'mid'); show('res');
+  }
+  /* ---------- a cup ---------- js/race.js keeps the points; G.o.cup is the cup as it stood before this race, G.cup after it */
+  const lvN = (l) => X(l === 'ace' ? 'Ace' : l === 'pro' ? 'Pro' : 'Rookie'), cupLine = (c, i) => X(DR.cupOf(c.id).n) + ' · ' + X('Race {i} of {n}', { i, n: DR.cupOf(c.id).at.length });
+  // the points so far, best first; at the end with the place in every race, in place of what the last one was worth
+  function standings(cup, end) {
+    const h = $('resH'), b = $('resB'); h.hidden = false; h.textContent = X(end ? 'Final standings' : '{cup} standings', { cup: X(DR.cupOf(cup.id).n) }); b.textContent = '';
+    cup.table.forEach((q, i) => { const li = el('li', q.me ? 'me' : ''); li.append(el('span', '', i + 1), el('span', 'n', q.n), el('span', 'lt', end ? q.run.map((p) => p || '–').join('\u2002') : '+' + q.add), el('span', '', X('{n} pts', { n: q.pts }))); b.append(li); });
+  }
+  function cupEnd(cup) {
+    G.cupEnd = true; $('resT').textContent = X(DR.cupOf(cup.id).n) + ' · ' + lvN(cup.lv); $('resN').textContent = ORD(cup.pos); const M = $('resM'), C = $('resC'); M.textContent = cup.pos === 1 ? X('You win the cup!') : X('{n} pts', { n: cup.table[cup.pos - 1].pts }); M.hidden = false;
+    C.textContent = ''; if (cup.prize) C.append(el('i', 'coin'), el('span', '', X('+{n} credits', { n: F(cup.prize) }))); else C.textContent = X('The top three win credits');
+    $('resG').textContent = $('resS').textContent = ''; $('resG').hidden = true; standings(cup, true); resBtns('end'); show('res'); if (cup.prize) Snd.medal();
+  }
+  function cupNext() { const c = G && G.cup; if (!c) return; if (!c.over) drive('race', DR.cupOf(c.id).at[c.i], { ...G.o, cup: c }); else if (!G.cupEnd) cupEnd(c); else cupStart(c.id, c.lv, G.o); }
+  function cupStart(id, lv, o) { drive('race', DR.cupOf(id).at[0], { ...o, cup: DR.cupNew(id, lv) }); }
+  // which buttons a results screen has. In a cup nothing drives the same race again
+  function resBtns(k) {
+    const on = { race: 'rAgain rNext rPick rGar rMenu', mid: 'rCup rMenu', last: 'rCup rMenu', end: 'rCup rPick rGar rMenu', drift: 'rAgain rPick rGar rMenu', net: '' }[k].split(' '); for (const id of ['rCup', 'rAgain', 'rNext', 'rPick', 'rGar', 'rMenu']) $(id).hidden = !on.includes(id);
+    $('rCup').textContent = k === 'mid' ? 'Next race' : k === 'last' ? 'See the final standings' : 'Race this cup again'; $('rPick').textContent = k === 'end' ? 'Another cup' : 'Another place'; $('rMenu').textContent = k === 'mid' ? 'Leave the cup' : 'Menu'; if (k === 'race' || k === 'drift' || k === 'net') $('resH').hidden = true;
   }
   function nextPlace() { const L = DR.PLACES, i = L.findIndex((p) => p.id === G.place), p = L[(i + 1) % L.length]; save.lastPlace = p.id; drive('race', p.id); }
 
@@ -336,10 +357,10 @@
     earn(cr); showRes(title, p, cr, gl, list, S); if (G.medal) Snd.medal();
   }
   function showRes(title, p, cr, gl, list, S) {
-    $('res').classList.remove('race'); $('rNext').hidden = true; $('resT').textContent = title; const N = $('resN'); let t0 = performance.now(); const up = (t) => { const k = calm ? 1 : clamp((t - t0) / 900, 0, 1); N.textContent = F(p * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); }; up(t0); const M = $('resM'); M.textContent = ''; M.hidden = !(G.mode === 'run' && G.medal); if (!M.hidden) M.append(el('i', DOT[G.medal - 1]), el('span', '', X(['Bronze', 'Silver', 'Gold'][G.medal - 1]))); $('resC').textContent = ''; $('resC').append(el('i', 'coin'), el('span', '', X('+{n} credits', { n: F(cr) })));
+    $('res').classList.remove('race'); $('resT').textContent = title; const N = $('resN'); let t0 = performance.now(); const up = (t) => { const k = calm ? 1 : clamp((t - t0) / 900, 0, 1); N.textContent = F(p * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); }; up(t0); const M = $('resM'); M.textContent = ''; M.hidden = !(G.mode === 'run' && G.medal); if (!M.hidden) M.append(el('i', DOT[G.medal - 1]), el('span', '', X(['Bronze', 'Silver', 'Gold'][G.medal - 1]))); $('resC').textContent = ''; $('resC').append(el('i', 'coin'), el('span', '', X('+{n} credits', { n: F(cr) })));
     const g = $('resG'); g.textContent = ''; g.hidden = !gl.length; for (const [t, w, y] of gl) { const li = el('li', y ? 'y' : ''); li.append(el('span', '', y ? '✓' : '·'), el('span', '', t)); if (w) { const q = el('b', '', w); li.append(q); } g.append(li); }
     const b = $('resB'); b.textContent = ''; b.hidden = !list; if (list) list.forEach((l, i) => { const li = el('li', l.me ? 'me' : ''); li.append(el('span', '', i + 1), el('span', 'n', l.n), el('span', '', F(l.p))); b.append(li); });
-    const s = $('resS'); s.textContent = ''; for (const [t, v] of [[X('Best chain'), F(S.best)], [X('Longest slide'), X('{n} s', { n: S.longest.toFixed(1) })], [X('Posts'), S.clipN], [X('Lost to spins and walls'), F(S.lost)]]) s.append(el('span', '', t), el('b', '', v)); $('rAgain').hidden = $('rPick').hidden = $('rGar').hidden = !!G.net; $('rMenu').hidden = !!G.net; show('res');
+    const s = $('resS'); s.textContent = ''; for (const [t, v] of [[X('Best chain'), F(S.best)], [X('Longest slide'), X('{n} s', { n: S.longest.toFixed(1) })], [X('Posts'), S.clipN], [X('Lost to spins and walls'), F(S.lost)]]) s.append(el('span', '', t), el('b', '', v)); resBtns(G.net ? 'net' : 'drift'); show('res');
   }
 
   /* ---------- the lesson ---------- */
@@ -397,13 +418,21 @@
   function esc() { if (KB.busy()) return; if (scr === 'set' || scr === 'how') return closeTop(); if (G) { if (scr === 'pause') return resume(); if (!scr) pause(); return; } if (scr && scr !== 'home') { menu('home'); Snd.ui(); } }
   function closeTop() { const b = back.pop(); if (b) show(b); else { hideAll(); } Snd.ui(); }
   const over = (id) => { back.push(scr); show(id); Snd.ui(); };
-  function pause() { if (!G || G.phase === 'end') return; $('pauseT').textContent = X(G.net ? 'In the room' : 'Paused'); $('pAgain').hidden = G.net || G.mode === 'learn'; $('roomRow').hidden = !G.net; if (G.net) { $('roomN').textContent = Net.room; const h = Net.host; $('hostRow').hidden = !h; if (h) hostPlaces(); } else $('hostRow').hidden = true; show('pause'); Snd.quiet(); }
+  function pause() { if (!G || G.phase === 'end') return; $('pauseT').textContent = X(G.net ? 'In the room' : 'Paused'); const cup = G.o && G.o.cup; $('pAgain').hidden = G.net || G.mode === 'learn' || !!cup; $('pQuit').textContent = cup ? 'Leave the cup' : 'Leave'; $('roomRow').hidden = !G.net; if (G.net) { $('roomN').textContent = Net.room; const h = Net.host; $('hostRow').hidden = !h; if (h) hostPlaces(); } else $('hostRow').hidden = true; show('pause'); Snd.quiet(); }
   function hostPlaces() { const b = $('hostPl'); b.textContent = ''; for (const p of DR.PLACES) { const q = el('button', '', X(p.n)); q.type = 'button'; q.setAttribute('aria-pressed', Net.rd.p === p.id); q.onclick = () => { Net.rd = newRound(Net.rd.k, p.id); Net.dirty = true; hideAll(); swapRound(); }; b.append(q); } }
   function resume() { hideAll(); last = performance.now(); cv.focus({ preventScroll: true }); }
   function freeBox() { if (free) return free; const p = scr === 'home' ? $('homeP') : scr === 'gar' ? $('garP') : null, tall = vw / vh < 1; if (!p) return (free = { x: 0, y: 0, w: 1, h: 1 }); const b = p.getBoundingClientRect(); return (free = tall ? { x: 0, y: 0.08, w: 1, h: Math.max(0.2, b.top / vh - 0.08) } : scr === 'home' ? { x: b.right / vw, y: 0, w: 1 - b.right / vw, h: 1 } : { x: 0, y: 0, w: b.left / vw, h: 1 }); }
   function home() { credits(); $('mLearn').hidden = save.learned; $('mDrive').classList.toggle('go', save.learned); const d = daily(); $('dailyS').textContent = X(d.p.n) + ', ' + d.c.n; $('dailyT').hidden = !save.daily.done && !save.daily.streak; $('dailyT').textContent = save.daily.done ? X('Done') : X('{n} in a row', { n: save.daily.streak }); $('hcN').textContent = DR.carOf(save.car).n; $('hcS').textContent = X('Your car'); }
-  let mode = 'race'; const NOTE = { race: 'A grid, five rivals and three laps or more. Slide to fill your boost, then spend it to get past.', run: 'Two minutes against the clock. Medals and side goals pay credits the first time you reach them.', free: 'No clock. Every chain you bank turns into credits, and two locals are out for tandems.', battle: 'Three minutes against five bots. Most points in the bank wins.' };
-  function places() { for (const b of $('modeSeg').children) b.setAttribute('aria-pressed', b.dataset.v === mode); $('modeNote').textContent = NOTE[mode]; const racing = mode === 'race', lv = $('lvSeg'); $('lvRow').hidden = !racing; if (racing) { for (const b of lv.children) b.setAttribute('aria-pressed', b.dataset.v === save.race.lv); $('lvNote').textContent = X(DR.RACE.levels.find((l) => l.id === save.race.lv).about); } const P = $('places'); P.textContent = ''; for (const p of DR.PLACES) { const b = el('button', 'pl'), B = save.best[p.id]; b.type = 'button'; b.dataset.p = p.id; const im = el('div', 'im'); im.style.backgroundImage = `url(places/${p.id}.webp)`; const tx = el('div', 'tx'), g = el('div', 'g'); g.dataset.noi18n = ''; for (let i = 0; i < 3; i++) { const d = el('i', B.g[i] ? DOT[i] : 'dot'); d.title = X(['Bronze', 'Silver', 'Gold'][i]) + ' ' + F(p.goals[i]); g.append(d); } if (B.p) g.append(el('span', 'b', F(B.p))); else g.append(el('span', 'b tk', F(p.goals[0]))); if (racing) { const E = DR.raceOf(p.id), R = save.race.by[p.id]; g.textContent = ''; g.append(el('span', 'lp', X('{n} laps · {m}', { n: E.laps, m: save.set.kmh ? (E.len / 1000).toFixed(2) + ' km' : (E.len / 1609.34).toFixed(2) + ' mi' }))); if (R && R.pos) { g.append(el('span', 'pos p' + R.pos, ORD(R.pos))); if (R.time) g.append(el('span', 'b', lapT(R.time))); } else g.append(el('span', 'b tk', X('Not raced'))); } tx.append(el('h3', '', p.n), el('p', '', p.tag), g); b.append(im, tx); b.onclick = () => { Snd.ui(); save.lastPlace = p.id; drive(mode, p.id); }; P.append(b); } }
+  let mode = 'race'; const NOTE = { race: 'A grid, five rivals and three laps or more. Slide to fill your boost, then spend it to get past.', cup: 'A few races against the same five rivals. Each race scores 10, 7, 5, 3, 2 or 1, and the top three at the end win credits.', run: 'Two minutes against the clock. Medals and side goals pay credits the first time you reach them.', free: 'No clock. Every chain you bank turns into credits, and two locals are out for tandems.', battle: 'Three minutes against five bots. Most points in the bank wins.' };
+  function places() { for (const b of $('modeSeg').children) b.setAttribute('aria-pressed', b.dataset.v === mode); $('modeNote').textContent = NOTE[mode]; const racing = mode === 'race', cups = mode === 'cup', lv = $('lvSeg'); $('lvRow').hidden = !racing && !cups; if (racing || cups) { for (const b of lv.children) b.setAttribute('aria-pressed', b.dataset.v === save.race.lv); $('lvNote').textContent = X(DR.RACE.levels.find((l) => l.id === save.race.lv).about); } const P = $('places'); P.textContent = ''; P.classList.toggle('cups', cups); if (cups) return cupCards(P); for (const p of DR.PLACES) { const b = el('button', 'pl'), B = save.best[p.id]; b.type = 'button'; b.dataset.p = p.id; const im = el('div', 'im'); im.style.backgroundImage = `url(places/${p.id}.webp)`; const tx = el('div', 'tx'), g = el('div', 'g'); g.dataset.noi18n = ''; for (let i = 0; i < 3; i++) { const d = el('i', B.g[i] ? DOT[i] : 'dot'); d.title = X(['Bronze', 'Silver', 'Gold'][i]) + ' ' + F(p.goals[i]); g.append(d); } if (B.p) g.append(el('span', 'b', F(B.p))); else g.append(el('span', 'b tk', F(p.goals[0]))); if (racing) { const E = DR.raceOf(p.id), R = save.race.by[p.id]; g.textContent = ''; g.append(el('span', 'lp', X('{n} laps · {m}', { n: E.laps, m: save.set.kmh ? (E.len / 1000).toFixed(2) + ' km' : (E.len / 1609.34).toFixed(2) + ' mi' }))); if (R && R.pos) { g.append(el('span', 'pos p' + R.pos, ORD(R.pos))); if (R.time) g.append(el('span', 'b', lapT(R.time))); } else g.append(el('span', 'b tk', X('Not raced'))); } tx.append(el('h3', '', p.n), el('p', '', p.tag), g); b.append(im, tx); b.onclick = () => { Snd.ui(); save.lastPlace = p.id; drive(mode, p.id); }; P.append(b); } }
+
+  function cupCards(P) {
+    for (const c of DR.CUPS) {
+      const b = el('button', 'pl'), im = el('div', 'im cut'), tx = el('div', 'tx'), g = el('div', 'g'), win = el('span', 'b'); b.type = 'button'; b.dataset.c = c.id; g.dataset.noi18n = '';
+      for (const p of c.at) { const s = el('i'); s.style.backgroundImage = `url(places/${p}.webp)`; im.append(s); } win.append(X('Win') + ' ', el('i', 'coin'), F(DR.cupPay(c.id, save.race.lv, 1))); g.append(el('span', 'lp', X('{n} races', { n: c.at.length })), win);
+      const via = el('p', 'via', c.at.map((p) => X(DR.placeOf(p).n)).join(' · ')); via.dataset.noi18n = ''; tx.append(el('h3', '', c.n), el('p', '', c.d), via, g); b.append(im, tx); b.onclick = () => { Snd.ui(); cupStart(c.id, save.race.lv); }; P.append(b);
+    }
+  }
 
   /* ---------- the garage ---------- */
   const gar = { tab: 'cars', prev: null, wheel: false }, bit = (k, i) => k + ':' + i;
@@ -438,9 +467,9 @@
   const on = (id, f) => { $(id).addEventListener('click', f); }, ui = (f) => () => { Snd.start(); Snd.ui(); f(); };
   on('mLearn', ui(() => drive('learn', 'lot'))); on('mDrive', ui(() => show('pick'))); on('mDaily', ui(() => { const d = daily(); store(); drive('daily', d.p.id, { car: d.c.id, up: d.up, look: { kit: 3, style: 1, rim: 2 }, goal: d.goal }); })); on('mGar', ui(() => show('gar'))); on('mNet', ui(() => { $('name').value = save.name; note(''); $('nRoomB').textContent = 'Battle room'; $('nRoomF').hidden = false; show('net'); })); on('homeBtn', ui(() => menu('home')));
   on('nBattle', () => online('battle')); on('nFree', () => online('free')); const code = () => { const c = Net.cleanRoom($('room').value) || ['apex', 'smoke', 'kerb', 'boost', 'slick', 'sway'][Math.floor(Math.random() * 6)] + '-' + (100 + Math.floor(Math.random() * 900)); $('room').value = c; return c; }; on('nRoomB', () => online('battle', code())); on('nRoomF', () => online('free', code()));
-  on('copyBtn', () => { const u = location.origin + location.pathname + '#' + Net.room, ok = () => toast(X('Invite link copied')); if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, () => toast(u, 6000)); else toast(u, 6000); });
+  on('copyBtn', () => { const u = location.origin + '/#' + Net.room, ok = () => toast(X('Invite link copied')); if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, () => toast(u, 6000)); else toast(u, 6000); });
   on('pauseBtn', () => pause()); on('pGo', ui(resume)); on('pAgain', ui(() => again())); on('pSet', () => { segs(); over('set'); }); on('pHow', () => over('how')); on('pQuit', ui(() => menu('home'))); on('setBtn', () => { segs(); over('set'); }); on('setX', closeTop); on('setH', () => over('how')); on('setK', () => KB.open()); on('howX', closeTop); on('lsX', () => { save.learned = true; store(); menu('home'); });
-  const again = () => { const g = G; drive(g.mode, g.place, g.o); }; on('rAgain', ui(again)); on('rPick', ui(() => menu('pick'))); on('rGar', ui(() => menu('gar'))); on('rNext', ui(nextPlace)); on('rMenu', ui(() => menu('home')));
+  const again = () => { const g = G; drive(g.mode, g.place, g.o); }; on('rAgain', ui(again)); on('rCup', ui(cupNext)); on('rPick', ui(() => menu('pick'))); on('rGar', ui(() => menu('gar'))); on('rNext', ui(nextPlace)); on('rMenu', ui(() => menu('home')));
   $('garT').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { gar.tab = b.dataset.t; if (gar.prev) { gar.prev = null; GAR.show(save.car, mine().look); } Snd.ui(); garage(); } });
   document.addEventListener('backroom:lang', () => { if (scr === 'home') home(); if (scr === 'pick') places(); if (scr === 'gar') garage(true); if (G) { hudInit(); if (G.ls) lesson(G.ls.i); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.net && !scr) pause(); last = performance.now(); });

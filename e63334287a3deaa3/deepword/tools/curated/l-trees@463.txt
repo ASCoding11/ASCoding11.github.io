@@ -283,7 +283,7 @@ Gravenstein apple|Gravenstein
 Baldwin apple|Baldwin
 Newtown Pippin apple|Newtown Pippin
 Bramley apple|Bramley
-Cox's Orange Pippin|Cox's Orange Pippin
+Cox's Orange Pippin|Cox's Orange Pippin|cox
 Egremont Russet apple|Egremont Russet
 Russet apple
 Discovery apple
@@ -695,7 +695,7 @@ Beechnut
 American beech
 European beech
 Copper beech
-Oak acorn
+Oak acorn|acorn
 Bur oak
 White oak
 Holm oak

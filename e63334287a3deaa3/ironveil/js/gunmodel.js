@@ -522,9 +522,15 @@
     return done(B, grp);
   }
   function buildClip(grp) {            // origin: the top of the clip, level with the receiver's opening
+    // eight rounds in two columns of four, in a clip of bent steel: two sides with a rib along each, a back, open at the front and on top
     const B = newB(), K = kit(B);
-    K.box(SD, 0.019, 0.026, 0.06, 0, -0.0145, 0, { ch: 0.002, col: 1.3 });
-    [-1, 1].forEach((s) => { B.add(rodG(0.0056, 0.05, 0.5, 10), 'brass', MO.xf(s * 0.0058, -0.001, 0.004, PI / 2, 0, 0)); B.add(MO.lathe([[0, 0], [0.0042, 0], [0.0038, 0.012], [0.0018, 0.024], [0, 0.026]], 10), 'brass', MO.xf(s * 0.0058, -0.001, -0.021, -PI / 2, 0, 0), 0.5); });
+    for (let r = 0; r < 4; r++) [-1, 1].forEach((s) => { const x = s * (r ? 0.0053 : 0.0058), y = -0.001 - r * 0.0098 + (r && s > 0 ? 0.0012 : 0);
+      // (the two on top are seen close: a rim, the groove before it and a primer in the middle of the base)
+      if (r) B.add(rodG(0.0056, 0.05, 0.5, 8), 'brass', MO.xf(x, y, 0.004, PI / 2, 0, 0), 0.8);
+      else [[[[0, 0.0003], [0.0021, 0.0003]], 0.95], [[[0.0021, 0.0003], [0.0025, 0.0003]], 0.3], [[[0.0025, 0], [0.0052, 0]], 0.8], [[[0.0052, 0], [0.0056, 0.0004], [0.0056, 0.0013]], 1.1], [[[0.0056, 0.0013], [0.0049, 0.0015], [0.0049, 0.0026], [0.0056, 0.0034]], 0.4], [[[0.0056, 0.0034], [0.0056, 0.0502]], 0.85]].forEach((q) => B.add(MO.lathe(q[0], 16), 'brass', MO.xf(x, y, 0.0292, -PI / 2, 0, 0), q[1]));
+      B.add(MO.lathe([[0, 0], [0.0042, 0], [0.0038, 0.012], [0.0018, 0.024], [0, 0.026]], 10), 'brass', MO.xf(x, y, -0.021, -PI / 2, 0, 0), 0.5); });
+    [-1, 1].forEach((s) => { K.box(ST, 0.0011, 0.0325, 0.043, s * 0.0116, -0.0205, 0.0085, { ch: 0.0004, col: 0.62 }); K.box(ST, 0.0010, 0.0026, 0.037, s * 0.0123, -0.0215, 0.0085, { ch: 0.0004, col: 0.8 }); });
+    K.box(ST, 0.0238, 0.0325, 0.0011, 0, -0.0205, 0.0302, { ch: 0.0004, col: 0.62 }); K.box(ST, 0.022, 0.0012, 0.04, 0, -0.0365, 0.0085, { ch: 0.0004, col: 0.5 });
     return done(B, grp);
   }
 
@@ -710,6 +716,38 @@
     return doneHand(B, grp);
   }
 
+  /* The right hand with a rifle clip in it, built round the clip's own origin (the middle of its top): the hand is on the
+     clip's right, palm to it, the index and middle fingers bent round onto its side, the other two under it, and the thumb
+     over the top, its pad on the cartridges, which is what pushes the clip down into the rifle. The sleeve goes back, down
+     and out to the right. (weapon.js moves it; until December 2026 it was the hand off the grip, trigger finger and all.) */
+  function buildClipHand(grp) {
+    const B = newB(), M = new THREE.Matrix4(), Wr = v(0.080, -0.027, 0.080), d = v(0.42, -0.36, 0.83).normalize();
+    glove(B, M, 'clip', { pts: [v(0.048, -0.008, 0.000), v(0.057, -0.012, 0.018), v(0.065, -0.016, 0.038), v(0.073, -0.021, 0.058), Wr], S0: v(0, -0.97, -0.236).normalize(), hw: HW, ht: HT, Wr: Wr, d: d, mid: v(0, -0.01, 0.02),
+      fingers: [
+        [[v(0.048, 0.022, 0.0075), v(0.047, 0.015, -0.029), v(0.033, 0.004, -0.042), v(0.0190, -0.004, -0.028)], FR(0.99)],
+        [[v(0.048, 0.002, 0.0025), v(0.047, -0.005, -0.036), v(0.032, -0.014, -0.049), v(0.0190, -0.0195, -0.0335)], FR(1)],
+        [[v(0.048, -0.018, -0.001), v(0.045, -0.026, -0.038), v(0.030, -0.034, -0.046), v(0.0205, -0.0385, -0.028)], FR(0.98)],
+        [[v(0.049, -0.0375, 0.001), v(0.044, -0.046, -0.030), v(0.031, -0.053, -0.036), v(0.0235, -0.0555, -0.020)], FR(0.88)],
+        [[v(0.033, 0.012, 0.045), v(0.020, 0.022, 0.028), v(0.006, 0.0225, 0.008), v(-0.004, 0.0150, -0.012)], TH]],
+      balls: [[v(0.052, -0.002, 0.060), v(0.042, 0.006, 0.050), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
+  }
+  /* the hand that brings the M1903 its rounds: a cartridge held by its base between the thumb and two fingers, the other
+     two curled into the palm. Its origin is the cartridge's (the middle of its base, the bullet down -Z), so weapon.js puts
+     the two in the same place. The hand is drawn at 0.85 and the cartridge is not, so the fingertips close on 0.0069. */
+  function buildRoundHand(grp) {
+    const B = newB(), M = new THREE.Matrix4(), Wr = v(0.080, -0.027, 0.080), d = v(0.42, -0.36, 0.83).normalize();
+    glove(B, M, 'round', { pts: [v(0.048, -0.008, 0.000), v(0.057, -0.012, 0.018), v(0.065, -0.016, 0.038), v(0.073, -0.021, 0.058), Wr], S0: v(0, -0.97, -0.236).normalize(), hw: HW, ht: HT, Wr: Wr, d: d, mid: v(0, -0.01, 0.02),
+      fingers: [
+        [[v(0.048, 0.022, 0.0075), v(0.045, 0.018, -0.027), v(0.030, 0.010, -0.037), v(0.0145, 0.003, -0.024)], FR(0.99)],
+        [[v(0.048, 0.002, 0.0025), v(0.045, -0.005, -0.034), v(0.028, -0.013, -0.040), v(0.0090, -0.0120, -0.028)], FR(1)],
+        [[v(0.048, -0.018, -0.001), v(0.044, -0.026, -0.036), v(0.027, -0.034, -0.030), v(0.0270, -0.0290, -0.003)], FR(0.98)],
+        [[v(0.049, -0.0375, 0.001), v(0.044, -0.046, -0.028), v(0.030, -0.052, -0.022), v(0.0310, -0.0460, 0.002)], FR(0.88)],
+        [[v(0.033, 0.012, 0.045), v(0.020, 0.022, 0.028), v(0.005, 0.0225, 0.008), v(-0.006, 0.0150, -0.012)], TH]],
+      balls: [[v(0.052, -0.002, 0.060), v(0.042, 0.006, 0.050), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
+  }
+
   /* A fist round something held upright at its own origin, for either hand (m: 1 the right, -1 the left, mirrored): the
      grenade (actions.js). wide: closed round the grenade's body (a 33 mm radius), the thumb round the back; otherwise
      closed tight on something small, the pin's ring, as the bolt hand is on its knob. The sleeve goes down and back. */
@@ -722,6 +760,20 @@
       fingers: [0, 0.0195, 0.038, 0.055].map((t, i) => { const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = wide ? [80, 28, -30, -84 + i * 3] : i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170]; return [[W(t, a[0], 0.0108), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], FR(k)]; }).concat([
         [wide ? [K(0.03, 186, 0.016), K(0.014, 222, 0.014), K(0.002, 256, 0.012), K(-0.006, 288, 0.0105)] : [mx(-0.006, -0.008, 0.017), mx(-0.0155, 0.002, 0.0084), mx(-0.0185, 0.012, -0.0012), mx(-0.016, 0.018, -0.011)], TH]]),
       balls: [wide ? [tp, tp, 0.018] : [mx(-0.002, -0.029, 0.020), mx(-0.003, -0.015, 0.0175), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
+  }
+
+  // a hand laid flat on top of something, fingers ahead: its pads are at the origin, on y = 0. For climbing (climb.js)
+  function buildPalm(grp, m) {
+    const B = newB(), M = new THREE.Matrix4(), mx = (x, y, z) => v(x * m, y, z), Wr = mx(0, 0.022, 0.135), d = mx(0.18, -0.42, 0.89).normalize(), fw = [0, 0.008, 0.004, -0.010];
+    glove(B, M, 'palm' + m, {
+      pts: [mx(0, 0.029, 0.040), mx(0, 0.030, 0.058), mx(0, 0.029, 0.080), mx(0, 0.027, 0.105), Wr], S0: v(m, 0, 0), hw: HW, ht: HT, Wr: Wr, d: d, mid: v(0, -0.02, 0.04),
+      fingers: [0, 1, 2, 3].map((i) => {
+        const x = -0.029 + i * 0.0195, f = fw[i];
+        return [[mx(x, 0.030, 0.045), mx(x * 1.05, 0.033, 0.004 - f), mx(x * 1.1, 0.022, -0.024 - f), mx(x * 1.12, 0.011, -0.046 - f)], FR(i === 3 ? 0.88 : 1)];
+      }).concat([[[mx(-0.026, 0.022, 0.100), mx(-0.043, 0.018, 0.072), mx(-0.052, 0.014, 0.044), mx(-0.055, 0.011, 0.018)], TH]]),
+      balls: [[mx(-0.022, 0.022, 0.098), mx(-0.032, 0.019, 0.082), 0.0185, 0.0165]]
+    });
     return doneHand(B, grp);
   }
 
@@ -745,7 +797,9 @@
     skinMat: skinMat, UVS: UVS,
     /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
        patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
-    buildNadeHands() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, true); buildFist(l, -1, false); return { rhand: r, lhand: l, builder: newB, done: done }; },
+    buildNadeHands() { return this.buildFists(true, false); },
+    buildPalms() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildPalm(r, 1); buildPalm(l, -1); return { rhand: r, lhand: l }; },      // both laid flat
+    buildFists(rw, lw) { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, rw); buildFist(l, -1, lw); return { rhand: r, lhand: l, builder: newB, done: done }; },      // each closed on something wide or on something thin
     build() {
       prep();
       const root = new THREE.Group(), gun = new THREE.Group(), bolt = new THREE.Group(), mag = new THREE.Group(), trigger = new THREE.Group(), rhand = new THREE.Group(), lhand = new THREE.Group();
@@ -765,7 +819,8 @@
       mag.position.set(0, 0.0292, -0.04); buildClip(mag);
       trigger.position.set(0, -0.034, -0.026); buildTrigger(trigger);
       buildRightHand(rhand); buildLeftHand(lhand); finish(root);
-      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, lfingers: null, rfinger: null,
+      const chand = new THREE.Group(); root.add(chand); buildClipHand(chand); chand.visible = false;      // (the right hand with a clip in it; weapon.js swaps it in)
+      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, chand: chand, lfingers: null, rfinger: null,
         muzzle: v(0, R_BORE, R_MUZ - 0.002), eject: v(0.012, 0.036, -0.04), sight: v(0, R_SIGHT, 0.071), magWell: v(0, 0.04, -0.04) };
     },
     /* the scoped rifle: `sight` is the eye point behind the scope; `mag` is the round the right hand loads; `knob` is the
@@ -778,7 +833,8 @@
       trigger.position.set(0, -0.034, -0.026); buildTrigger(trigger);
       buildRightHand(rhand); buildLeftHand(lhand); finish(root);
       const bhand = new THREE.Group(); root.add(bhand); buildBoltHand(bhand); bhand.visible = false;      // (the right hand on the bolt; weapon.js swaps it in)
-      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, bhand: bhand, lfingers: null, rfinger: null, knob: KNOB.clone(), bore: v(0, R_BORE, 0), grip: GT.clone().addScaledVector(GA, 0.034),
+      const ahand = new THREE.Group(); root.add(ahand); buildRoundHand(ahand); ahand.visible = false;    // (the right hand with a round in it, for the reload)
+      return { root: root, gun: gun, bolt: bolt, mag: mag, trigger: trigger, rhand: rhand, lhand: lhand, bhand: bhand, ahand: ahand, lfingers: null, rfinger: null, knob: KNOB.clone(), bore: v(0, R_BORE, 0), grip: GT.clone().addScaledVector(GA, 0.034),
         muzzle: v(0, R_BORE, S_MUZ - 0.002), eject: v(0.016, R_BORE + 0.012, -0.03), sight: v(0, SC_Y, SC_Z + 0.09), magWell: v(0, R_BORE + 0.006, -0.05) };
     }
   };

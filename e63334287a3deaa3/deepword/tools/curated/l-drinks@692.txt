@@ -1,7 +1,7 @@
 prompt: 692 | Name a drink that is usually served hot
 # List "drinks", filter is a list of hot-drink words. It lets through every tea and coffee name, iced and bottled
 # ones too: those are dropped below. It missed the hot drinks without one of its words in the name: those are
-# added. Nothing alcoholic (no hot toddy, mulled wine or Irish coffee).
+# added. Hot toddy, mulled wine and Irish coffee count too.
 
 [said]
 coffee
@@ -174,7 +174,7 @@ Lemon and ginger
 Hot honey water
 Hot apple juice
 Ginger and honey
-Oxo drink
+Oxo drink|Oxo|oxo cube drink
 Cafe con miel
 Cappuccino
 Cortadito
@@ -288,6 +288,15 @@ Kahawa
 Hyeonmi cha
 Nokcha
 Gyulpi cha
+earl grey
+cuppa
+decaf
+Mulled wine|gluhwein
+Cup-a-Soup|cup a soup|cupasoup
+Lemsip
+Wassail
+Hot buttered rum|buttered rum
+Glogg
 
 [drop]
 # Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",

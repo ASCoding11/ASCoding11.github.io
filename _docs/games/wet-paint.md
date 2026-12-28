@@ -131,6 +131,9 @@ real ones in the public domain (`CREDITS.md`).
     rooms and, once they are searching, your face, unless you are in the crowd (close to two or more visitors and
     not running).
 
+    **Guards who search spread out** (`hunt()`): a guard who has lost you checks your doubles and corners that no
+    other searching guard has on their list first, and shares one only when nothing else is near.
+
     **The crowd works during a chase, too:** a guard more than 1.4 m off (`MELT`) can't tell which one you are once
     you stand or walk among visitors, and slows down to look at the faces (`FACES`). **Doors** (`js/doors.js`,
     `WP.doors`; only alone, as the thief): chased through a public doorway, the button shuts it behind you for 7, 6,
@@ -240,7 +243,10 @@ real ones in the public domain (`CREDITS.md`).
     beside a doorway stays under the wall over it (`low()` in `js/museum.js`).
     At closing time with nothing stolen the guard's card says that the three are safe (and that the thief got away,
     or that one of the two is in the cell). An older call to a room ends as soon as a clue names another
-    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`). Held sideways,
+    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`): one of them takes
+    a quick step (`glides`), whoever is caught turns round to the guard (`ctl.face` in `js/crowd.js`), and the guard
+    puts a hand out to their collar (`ANIM.arrest` in `js/figure.js`). For the game, and online, a guard's arrest is
+    still called `reach`; only what is drawn is `arrest`. Held sideways,
     a phone shows the whole plan on the map page (`drawMap()`). `tests/taps.js` opens and shuts
     everything on a phone (friends, locker, map, paintings page, Change character) with real taps only. It also taps
     through every button of those pages (the Locker's own buttons excepted) and insists that each can be reached.

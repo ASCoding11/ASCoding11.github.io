@@ -107,7 +107,7 @@
         if (prev) for (const s of [-0.75, 0.75]) PR.wire(b, prev[0], 7.66, prev[1] + s, x, 7.66, pz + s, 0.9); prev = [x, pz]; }
 
       L.exit = { x: 30, z: roadZ(30) };      // never opened: the mission ends on the bridge when the last attack is beaten
-      const cut = { kind: 'charge', instant: true, verb: 'Hold to cut the wires', doneMsg: 'Wires cut', y0: PR.DECK, reach: 2.4 };
+      const cut = { kind: 'charge', instant: true, verb: 'Hold to cut the wires', work: 'cut', doneMsg: 'Wires cut', y0: PR.DECK, reach: 2.4 };
       L.targets = [Object.assign({ id: 'A', label: 'A', x: -1.2, z: -2.2, ry: 0, cp: { x: 4.5, z: 0.4, yaw: 1.5 } }, cut), Object.assign({ id: 'B', label: 'B', x: -10.6, z: 2.2, ry: Math.PI, cp: { x: -4, z: -0.4, yaw: 1.5 } }, cut)];
       L.spawn = { x: 52, z: 64, yaw: 0.72 };      // the far corner of the south field, two hedgerows from the road
       L.posts = [
@@ -140,7 +140,7 @@
       L.tank = PR.tank(); L.tank.visible = false; S.add(L.tank);
       L.mgw = { g: PR.mgGun(), s: null }; L.mgw.g.position.set(NEST.x + 0.85, 0.77, NEST.z); L.mgw.g.rotation.y = NEST.face; S.add(L.mgw.g); },
     lean: () => (MO.mission.state_().phase === 1 ? 0.25 : 1),      // (squad.js: while you hold the bridge the fight is yours to win: Hale and Marsh used to beat the first attack alone)
-    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
+    marks: (M) => [{ x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, ammo: true, get hide() { return M.state_().phase !== 1; } }, M.foeSide(-40, roadZ(-40), (st) => st.phase === 1 && st.waveOn)],
     bombs: () => shells,
     objective: (M) => { const st = M.state_();
       if (!st.phase) return { title: 'Cut the wires on both charges', count: 'Charges', done: M.done, total: 2 };

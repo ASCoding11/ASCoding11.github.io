@@ -76,3 +76,7 @@ sandro nicevic
 norbert madaras
 petar naumoski
 joel embiid
+
+[add]
+Romain Ntamack|ntamack
+Frankie Dettori|dettori

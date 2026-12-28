@@ -740,3 +740,6 @@ Take medicine|take tablets
 Close the curtains|draw the curtains
 Eat a snack|have a snack|supper|have supper
 Pack your bag|pack your school bag|pack school bag
+Use the bathroom|wee|go for a wee|toilet|go to the loo
+Put on pajamas|pyjamas on|put pyjamas on|get pyjamas on|pjs on|put pjs on
+Go on your phone|check their phone

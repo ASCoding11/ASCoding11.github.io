@@ -326,9 +326,9 @@ Navy peacoat
 Police hat
 Italy jersey|azzurri
 France jersey|les bleus
-Chelsea jersey
+Chelsea jersey|chelsea|chelsea shirt|chelsea kit
 Manchester City jersey
-Everton jersey
+Everton jersey|everton|everton shirt|everton kit
 Rangers jersey
 Duke Blue Devils
 Kentucky Wildcats
@@ -561,3 +561,7 @@ Blue sequins
 Blue feather
 Blue peacock feather
 Clear sky
+Lagoon
+British passport|passport|blue passport
+Pen|biro|blue biro
+Tarp|Tarpaulin

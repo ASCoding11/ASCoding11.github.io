@@ -629,3 +629,11 @@ pejibaye palm
 sylvester date palm
 silver date palm
 wild loquat
+Holm oak
+Cork oak
+Arbutus
+Bay tree
+Pine tree
+Fir tree
+Leylandii
+Thuja

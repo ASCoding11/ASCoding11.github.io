@@ -570,3 +570,5 @@ Boterham
 Kramiek
 Paardenrookvlees
 Hollandse biefstuk
+endive|chicory
+fries|chips and mayo

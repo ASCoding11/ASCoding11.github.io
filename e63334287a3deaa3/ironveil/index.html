@@ -11,8 +11,11 @@
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
 /* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
-   its own. The browser's flag is one for both ('ironveil:preview'). */
+   its own. The browser's flag is one for both ('ironveil:preview'). While it is true nothing is counted (stats.js, the tracker). */
 window.WZ_PREVIEW = true;
+/* Warzone is listed on the admin page only, but whoever has its address (ascoding11.com/warzone) gets the lobby without
+   the flag, to type a room's code or open a room. false: only the flag or an invite link opens it, as before 26 December 2026. */
+window.WZ_BY_ADDRESS = true;
 /* THE LOCKER (looks and the shop: js/looks.js, js/locker.js). false: only the site's captains (../captains.js) can see it,
    and everything in it is free for them to try. True opens it to everyone, together with `live: true` in
    ../shop/catalog/ironveil.js or warzone.js (README, WWII: Frontline, Locker: the one step). [Frontline, Warzone] */
@@ -26,6 +29,7 @@ window.IV_MP = window.IV_WZ === true;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
+  if (window.IV_MP && window.WZ_BY_ADDRESS) return;      // whoever has WWII Frontline: Warzone's address: the same, the lobby and nothing else of the game
   if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
@@ -95,9 +99,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* ---- HUD ---- */
 /* the words have a dark rim (--shadow), and the quieter ones are a solid grey here: as a see-through white over their own shadow they were lost on snow, a dusk sky or pale concrete */
 #hud{--dim:#b9b5a9;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
-body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
-/* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
-@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
+body:not(.touch) #hud,body:not(.touch) #radio,body:not(.touch) #intro{zoom:var(--ui,1)}
+body:not(.touch) #intro{padding:0 var(--gr) calc(var(--gb) + var(--rs) + 7px) var(--gl)}body:not(.touch) #intro span{line-height:20px}      /* the date (Warzone: the rules) stands between the map and the tip box, clear of the radio line */
+/* a small window on a computer: the radio stays between the radar and the ammunition */
+@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}
@@ -209,11 +214,15 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 .mk-t{background:linear-gradient(45deg,transparent 40%,#b3261e 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#b3261e 40% 60%,transparent 60%)}
 .mk-e{border:2px solid #1f4f8a;border-radius:50%}.mk-y{background:#b98a2c;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}.mk-p{background:#2e78c7;border-radius:50%}.mk-c{opacity:.7}
 .h-ammo #h-wo{opacity:.8;margin-top:2px}body.touch #h-wo{display:none}
-.h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.45);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.1em}
+.h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.45);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark.want{color:#fff3cf}.h-mark.want i{border-style:solid;border-color:#fff3cf;background:var(--brass)}.h-mark b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.1em}
 .h-mark.bare b,.h-mark.bare span{visibility:hidden}.h-mark span{font-family:var(--f-num);font-weight:500;font-size:16px;line-height:1;letter-spacing:.04em}
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
 #radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #radio span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.7vw,19px);line-height:1.35}
+#radio p{display:inline;margin:0}
+/* computers: a soft dark patch behind the goal, the ammunition and the line on the radio, or they vanish on lit snow and pale walls */
+body:not(.touch) #radio p{display:inline-block;vertical-align:bottom;background:rgba(8,10,12,.6);box-shadow:0 0 10px 10px rgba(8,10,12,.6)}
+body:not(.touch) :is(.h-ammo,.h-obj:not(:has(b:empty))){background:rgba(8,10,12,.56);box-shadow:0 0 16px 16px rgba(8,10,12,.56)}
 
 /* ---- touch controls (touch screens only) ---- */
 #touch{position:absolute;inset:0;display:none;touch-action:none}
@@ -309,6 +318,7 @@ body.touch .t-keys{display:none}@media (max-height:720px){.t-keys{display:none}}
 #missions .card>.t-btns,#settings .card>.t-btns,#controls .card>.t-btns,#story .card>.t-btns,#pause .card>.t-btns,#dead .card>.t-btns{position:sticky;bottom:-22px;z-index:1;margin:12px -28px -22px;padding:8px 28px 14px;background:#0b0d0f}
 /* Settings has a dozen rows: on a screen wide enough they go in two columns, so the card fits a 768-pixel-high laptop without scrolling */
 @media (min-width:700px){#settings .card{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start}#settings .card>h2,#settings .card>p,#settings .card>.t-btns{grid-column:1/-1}#s-diff,#s-keys{max-width:72%}}
+@media (min-width:1000px){#settings .card{width:min(1060px,100%)}#s-diff,#s-keys{max-width:none}}      /* (a computer: room for the longest choice, in Spanish too) */
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
@@ -448,7 +458,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
     <div id="h-status"><h3 id="hs-t"></h3><dl id="hs-l"></dl></div>
     <div id="h-map"><canvas id="h-mapc"></canvas><p id="h-mapk"></p></div>
   </div>
-  <div id="radio" data-noi18n><b id="r-who"></b><span id="r-txt"></span></div>
+  <div id="radio" data-noi18n><p><b id="r-who"></b><span id="r-txt"></span></p></div>
 
   <div id="touch">
     <div id="t-stick"><div id="t-nub"></div></div>
@@ -544,6 +554,7 @@ body.touch:not(.mp) .h-clock.w{font-size:13px;letter-spacing:.02em}      /* (a w
     <label class="row"><span>Difficulty</span><select id="s-diff"><option value="recruit">Recruit: they miss more, hit softer</option><option value="regular">Regular</option><option value="veteran">Veteran: they miss less, hit harder</option></select></label>
     <label class="row"><span>Brightness</span><input type="range" id="s-bright" min="0.6" max="1.6" step="0.05"></label>
     <label class="row"><span>Look speed</span><input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
+    <label class="row"><span>Aiming speed</span><input type="range" id="s-asens" min="0.4" max="1.6" step="0.05"></label>
     <label class="row" id="s-help-row" hidden><span>Aim help</span><input type="checkbox" id="s-help"></label>
     <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="60" max="95" step="1"></label>
     <label class="row"><span>Volume</span><input type="range" id="s-vol" min="0" max="1" step="0.05"></label>
@@ -589,13 +600,13 @@ else {
   // autores.js remembers how sharp a picture this computer could draw (1 to 0.5) and sharpens it again only a step at a time.
   // So each visit starts two steps sharper than the last one ended; a slow computer loses them in seconds
   try { var ak = 'autores:' + location.pathname, av = parseFloat(localStorage.getItem(ak)); if (av < 1) localStorage.setItem(ak, String(Math.min(1, Math.round(av * 10 + 2) / 10))); } catch (e) {}
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../controls.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/vehicles.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/glove.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/body.js', 'js/gear.js', 'js/arms.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../controls.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/vehicles.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/glove.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/body.js', '../peoplekit/people.js', 'js/real.js', 'js/gear.js', 'js/arms.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
   if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone';
     document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
-  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
+  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js', 'js/work.js', 'js/climb.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

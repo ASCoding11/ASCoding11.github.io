@@ -37,7 +37,7 @@
   // ---------- the picture ----------
   const TIER = { low: 0, medium: 1, high: 2 }, auto = () => { let q = COARSE || (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 2; if (save.slow) q = Math.max(0, q - save.slow); return q; };
   let q = Q.has('gfx') && TEST ? +Q.get('gfx') : TIER[save.set.gfx] == null ? auto() : TIER[save.set.gfx], V, S = null;
-  const view = (cv) => { SF.low = q < 1; V = new SF.View(cv, q); V.calm = !!save.set.calm; V.wear(save.kit); V.size(); };
+  const view = (cv) => { SF.low = q < 1; V = new SF.View(cv, q); V.calm = !!save.set.calm; V.heard = (k) => { if (S && mode !== 'title') A.event({ t: 'body', into: k }, S); }; V.gone = () => { if (S && mode !== 'title') A.event({ t: 'under' }, S); }; V.wear(save.kit); V.size(); };
   try { view($('gl')); } catch (e) { console.error(e); $('nogl').hidden = false; $('load').hidden = true; return; }
   addEventListener('resize', () => V.size());
 
@@ -133,7 +133,7 @@
       else if (e.t === 'spit') toast(tr('Blown out of the barrel')); else if (e.t === 'sec') { for (const s of $('rd-t').children) if (Math.abs(s.x0 - e.x) < 1) again1(s, 'ping'); }
       else if (e.t === 'end') { toast(tr('Wave {n} ridden to the end', { n: S.n + 1 }) + (e.pts ? '  +' + num(e.pts) : '')); hint(''); }
       else if (e.t === 'next') { turn = { t: 0 }; $('fade').classList.add('on'); }
-      else if (e.t === 'fall') { slow = save.set.calm ? 0.7 : 0.32; over = 0; finished(); hint(''); $('live').className = ''; $('touch').hidden = !tch.on; $('pauseb').hidden = true; letGo(); }
+      else if (e.t === 'fall') { slow = save.set.calm ? 0.75 : 0.45; over = 0; finished(); hint(''); $('live').className = ''; $('touch').hidden = !tch.on; $('pauseb').hidden = true; letGo(); }
       goals(e);
     }
   }
@@ -236,7 +236,7 @@
     pads = gamepad(); if (mode === 'load') return;
     if (turn && mode === 'play') { turn.t += dt; if (!turn.done) { if (turn.t < 0.17) return; turn.done = 1; wave(); if (!turn.same) placeName(); $('fade').classList.remove('on'); last = 0; } else turn = null; hud(false, dt); V.update(S, 0, mode, 1); V.render(); return; } // the old wave stays up until the fade has covered it
     if (mode === 'play') {
-      if (S.over) { over += dt; slow += (1 - slow) * (over > 0.5 ? 1 - Math.exp(-4 * dt) : 0); } sim(dt); if (turn) return;
+      if (S.over) { over += dt; slow += (1 - slow) * (over > 0.4 ? 1 - Math.exp(-4 * dt) : 0); } sim(dt); if (turn) return;
       if (S.over) { hud(false, dt); if (over > 2.6) { mode = 'over'; over = 0; $('hud').hidden = true; $('touch').hidden = true; show('over'); } } else { teach(dt); hud(false, dt); }
     } else if (mode === 'title' || mode === 'over') sim(dt); // the sea keeps moving behind the menus
     if (mode === 'pause') dt = 0; V.update(S, dt * slow, mode, clamp(acc / SF.DT, 0, 1)); V.render(); A.tick(S, mode, dt);

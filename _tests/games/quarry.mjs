@@ -1,5 +1,5 @@
 // Quarry (archived). The page gives no way into its own numbers, so everything here goes through keys, the F3 lines, the hotbar and the saved world.
-const GRASS = 1, STONE = 3, COBBLE = 4, LOG = 7, PLANKS = 9, FURNACE = 26, RAW_IRON = 90, COAL = 101, IRON = 102, GEM = 104, BREAD = 129, WOOD_PICK = 130, BED = 230;
+const GRASS = 1, STONE = 3, COBBLE = 4, LOG = 7, PLANKS = 9, FURNACE = 26, RAW_IRON = 90, COAL = 101, IRON = 102, GEM = 104, BREAD = 129, WOOD_PICK = 130, BED = 230, CHEST = 35, OBSIDIAN = 58, LAPIS = 94, IRON_PICK = 132, FLINT_STEEL = 301, TNT = 406, SHELF = 23, TABLE = 454, DIAMOND_ARMOUR = [552, 553, 554, 555];
 const PLAT = 60, floor = more => [-2, -1, 0, 1, 2].flatMap(x => [-3, -2, -1, 0, 1, 2].map(z => [x, PLAT, z, STONE])).concat(more || []).map(b => b.join()).join(';');
 const shaft = [1, 2, 3, 4].flatMap(h => [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([x, z]) => [x, PLAT + h, z, STONE]));      // walls round where you stand, so what you drop stays there
 // a world of its own, already saved: you stand on a stone floor high in the air, looking along it
@@ -14,6 +14,12 @@ const pause = t => (t.touch ? t.press('#tPause') : t.eval(() => document.exitPoi
 const kept = async t => { await pause(t); await t.needs(shown, 2000, 'it did not pause', 'pause'); return t.eval(() => { const s = JSON.parse(localStorage.getItem('quarry:w:t1')); return { bag: s.inv.filter(Boolean).map(a => [a[0], a[1]]), hp: s.hp, food: s.fd }; }); };
 const at = async t => (await line(t, 'XYZ:')).split(' / ').map(Number), use = async t => { await t.page.mouse.down({ button: 'right' }); await t.run(60); await t.page.mouse.up({ button: 'right' }); await t.run(400); };
 const again = async t => { await t.load(true); await begin(t); };
+
+const slots = async (t, l) => { for (const r of l) { await t.press(`[data-r="${r}"]`); await t.run(400); } }, saved = t => t.eval(() => JSON.parse(localStorage.getItem('quarry:w:t1')));
+const CHESTS = 'a chest keeps what you put in when the world is opened again, and gives it all back when you dig it out', WORLDS = 'a world goes only when you press twice, and one that can not be read stays closed, just as it is saved',
+  BLAST = 'TNT blows a hole and hurts, and armour takes most of it and wears', ENCHANT = 'an enchantment costs levels and lapis, stays on the tool, and one you have too few levels for is not to be had';
+const three = more => { const w = world({}).flags, l = JSON.parse(w['quarry:worlds'])[0]; return { flags: { ...w, 'quarry:worlds': JSON.stringify([{ ...l, last: 3 }, { ...l, id: 't2', name: 'Other', last: 2 }, { ...l, id: 't3', name: 'Third', last: 1 }]), 'quarry:w:t2': w['quarry:w:t1'], 'quarry:w:t3': w['quarry:w:t1'], ...more } }; };
+const listed = t => t.eval(() => [...document.querySelectorAll('#worldList .wn b')].map(e => e.textContent)), kept3 = t => t.eval(() => [1, 2, 3].map(i => localStorage.getItem('quarry:w:t' + i)));
 
 export default {
   flags: { 'quarry:name': '"Wren"', 'quarry:mod_aj': '"off"' }, limit: 200, plain: true,
@@ -69,6 +75,33 @@ export default {
       await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(300); t.same(await see(), stone, 'what you look at after one click on the plank'); const s = await kept(t); t.same([s.bag, s.hp], [[[PLANKS, 1]], 20], 'the bag and your hearts'); await t.press('#resume'); await t.run(300);
       await t.key(' ', 60); await t.run(80); await t.key(' ', 1200); await t.run(1000); const up = (await at(t))[1]; await t.run(1500); t.check(up > PLAT + 4 && Math.abs((await at(t))[1] - up) < 0.6, `two taps on Space, the second held, took you up to ${up}, and a second and a half later you are at ${(await at(t))[1]}`);
     } },
+    [CHESTS]: { spec: world({ e: floor([[0, PLAT + 2, -2, CHEST]]), inv: [[GEM, 5, 0], [BREAD, 3, 0]] }), test: async t => {
+      const open = async () => { await use(t); await t.needs(shown, 2000, 'the chest did not open', 'inv'); }, shut = async () => { await t.key('e'); await t.run(300); };
+      await begin(t); await open(); await slots(t, ['i:0', 'b:3']); await t.page.click('[data-r="i:1"]', { button: 'right' }); await t.run(400); await slots(t, ['b:26']); await shut(); t.same((await kept(t)).bag, [[BREAD, 1]], 'the bag with five gems and the bigger half of three breads in the chest');
+      await again(t); await open(); await t.page.click('[data-r="b:26"]', { modifiers: ['Shift'] }); await t.run(400); await shut(); t.same((await kept(t)).bag, [[BREAD, 3]], 'the bag after taking the bread out, the world opened again in between'); await t.press('#resume'); await t.run(300);
+      await t.page.mouse.down(); await t.needs(() => !/Looking at: *Chest/i.test(document.querySelector('#debug').textContent), 9000, 'the chest can not be dug out'); await t.page.mouse.up(); await t.key('w', 450); await t.run(1200); t.same((await kept(t)).bag.sort((a, b) => a[0] - b[0]), [[CHEST, 1], [GEM, 5], [BREAD, 3]], 'the bag after digging the chest out');
+    } },
+    // (the third world is cut off in the middle)
+    [WORLDS]: { spec: three({ 'quarry:w:t3': '{"e":"0,60,0,3;1,60' }), test: async t => {
+      const del = '.world:nth-child(2) .del', all = await kept3(t); t.same(await listed(t), ['Test', 'Other', 'Third'], 'the worlds at the start'); await t.press(del); t.same((await listed(t)).length, 3, 'worlds after one press on ×'); await t.run(3500); await t.press(del); t.same([await listed(t), await kept3(t)], [['Test', 'Other', 'Third'], all], 'the worlds, and what is saved of them, after another press some seconds later');
+      await t.press(del); const left = [['Test', 'Third'], [all[0], null, all[2]]]; t.same([await listed(t), await kept3(t)], left, 'the same after a second press right behind it'); await t.press('.world:nth-child(2) .ghost'); await t.run(4000); t.same([await t.eval(shown, 'menu'), await t.eval(shown, 'hud')], [true, false], 'whether the title and a world are there after pressing Play on the one that can not be read');
+      t.check((await t.text('#netMsg')).includes('Third'), 'it says nothing about that world: ' + await t.text('#netMsg')); await t.load(true); t.same([await listed(t), await kept3(t)], left, 'the worlds, and what is saved of them, after opening the game again'); await begin(t); t.check((await line(t, 'Quarry')).includes('Test'), 'the first world does not open: ' + await line(t, 'Quarry'));
+    } },
+    // (an obsidian room, which no TNT can hurt; not quite full, so no heart comes back)
+    [BLAST]: { spec: world({ e: [-2, -1, 0, 1, 2].flatMap(x => [-4, -3, -2, -1, 0, 1, 2].flatMap(z => [PLAT, ...Math.abs(x) === 2 || z === -4 || z === 2 ? [1, 2, 3, 4, 5].map(h => PLAT + h) : []].map(y => [x, y, z, OBSIDIAN]))).concat([[0, PLAT + 2, -2, TNT], [0, PLAT + 2, -3, PLANKS]]).map(b => b.join()).join(';'), inv: [[FLINT_STEEL, 1, 60], ...DIAMOND_ARMOUR.map(id => [id, 1, 300])], fd: 14 }), test: async t => {
+      const start = await saved(t), boom = async () => { t.check(/TNT/i.test(await line(t, 'Looking at:')), 'you look at: ' + await line(t, 'Looking at:')); await use(t); t.check(/planks/i.test(await line(t, 'Looking at:')), 'once the TNT is lit you look at: ' + await line(t, 'Looking at:')); const hp = (await kept(t)).hp; await t.press('#resume'); await t.run(2500); t.check(/planks/i.test(await line(t, 'Looking at:')), 'it went off within three seconds'); await t.run(2500); return hp - (await kept(t)).hp; };
+      await begin(t); const bare = await boom(), after = await saved(t); t.check(bare >= 6 && bare < 20, `the TNT took ${bare} half hearts of 20`); const has = (s, w) => s.e.includes([0, PLAT + 2, -3, w].join()); t.check(!has(after, PLANKS), 'the planks behind it are still there'); await t.press('#leave'); await t.needs(shown, 3000, 'Save & quit did not go back to the title', 'menu');
+      await t.eval(s => localStorage.setItem('quarry:w:t1', JSON.stringify(s)), start); await begin(t); for (const k of ['2', '3', '4', '5']) { await t.key(k); await use(t); } await t.key('1'); await t.run(300); const armed = await boom(), s = await saved(t); t.check(armed > 0 && armed < bare / 2, `in full diamond armour it took ${armed} half hearts, without ${bare}`);
+      t.same([s.inv.slice(1, 5), s.inv.slice(36, 40).map(a => a[0])], [[0, 0, 0, 0], DIAMOND_ARMOUR], 'the armour in the bag and on you'); t.check(s.inv.slice(36, 40).every(a => a[2] < 300), 'the armour did not wear: ' + s.inv.slice(36, 40).map(a => a[2])); t.same(s.inv[0][2], 59, 'what is left of a flint and steel good for 60');
+    } },
+    // (with two bookshelves the third offer costs four levels or more and the first at most three, whatever the numbers drawn)
+    [ENCHANT]: { spec: world({ e: floor([[0, PLAT + 2, -2, TABLE], [-2, PLAT + 2, -2, SHELF], [2, PLAT + 2, -2, SHELF]]), inv: [[IRON_PICK, 1, 200], [LAPIS, 5, 0]], xp: 30 }), test: async t => {
+      const level = async () => +(await t.text('#xpLvl')) || 0, offers = () => t.eval(() => [...document.querySelectorAll('#eopts .eopt')].map(e => [+(e.querySelector('em') || {}).textContent || 0, !e.classList.contains('no')])), open = async () => { await use(t); await t.needs(shown, 2000, 'the table did not open', 'inv'); await slots(t, ['i:0', 'e:0', 'i:1', 'e:1']); };
+      await begin(t); const had = await level(); t.same(had, 3, 'levels at the start'); await open(); const l = await offers(); t.same(l.map(o => o[1]), l.map(o => o[0] > 0 && o[0] <= had), `which of the three can be had, with ${had} levels and prices of ${l.map(o => o[0])}`);
+      t.check(l[2][0] >= 4, 'with two bookshelves the third costs ' + l[2][0]); await t.press('#eopts .eopt:nth-child(3)'); await t.run(300); t.same(await offers(), l, 'the offers after pressing one that costs too many levels');
+      await t.press('#eopts .eopt:nth-child(1)'); await t.run(300); await t.key('e'); await t.run(300); t.same(await level(), had - 1, 'levels after the first of the three'); await pause(t); await t.run(200); const s = await saved(t), pick = s.inv.find(a => a && a[0] === IRON_PICK); t.check(/^[a-z]+\d/.test(pick[3] || ''), 'the pickaxe is saved as ' + JSON.stringify(pick)); t.same(s.inv.filter(a => a && a[0] === LAPIS).map(a => a[1]), [4], 'lapis left of five');
+      await again(t); t.same(await level(), had - 1, 'levels when the world is opened again'); t.same((await kept(t)).bag.length, 2, 'things in the bag'); t.same((await saved(t)).inv.find(a => a && a[0] === IRON_PICK), pick, 'the pickaxe then');
+    } },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(playing, 40000, 'could not get into the world'); },
@@ -88,6 +121,20 @@ export default {
     { name: 'the bed is not where you come back', find: 'pl.bed={x:hx,y:hy,z:hz};toast(', put: 'toast(', test: 'a bed takes you to the morning, and is where you come back after you die' },
     { name: 'blocks run out in Creative', find: "if(!s||mode!=='survival')return;s.n--;", put: 'if(!s)return;s.n--;', test: 'in Creative nothing hurts, blocks don\'t run out, and two taps on Space let you fly' },
     { name: 'a fall hurts in Creative', find: "if(mode!=='survival'||(state!=='play'", put: "if((state!=='play'", test: 'in Creative nothing hurts, blocks don\'t run out, and two taps on Space let you fly' },
+    { name: 'chests are not written down', find: 'for(const [k,b] of boxes)bx[k]=packBox(b);', put: "for(const [k,b] of boxes)if(b.k==='f')bx[k]=packBox(b);", test: CHESTS },
+    { name: 'a chest dug out takes everything with it', find: "if(box){if(mode==='survival'||true)", put: 'if(box){if(false)', test: CHESTS },
+    { name: 'one press deletes a world', find: 'if(del.dataset.armed){worlds=', put: 'if(true){worlds=', test: WORLDS },
+    { name: 'a world stays ready to be deleted', find: 'delete del.dataset.armed;', put: '', test: WORLDS },
+    { name: 'a deleted world leaves its blocks behind', find: "store.del('w:'+w.id);", put: '', test: WORLDS },
+    { name: 'a world that can not be read is opened', find: "if(store.broken('w:'+w.id)){", put: 'if(false){', test: WORLDS },
+    { name: 'TNT does not hurt', find: "hurtBy(dmg,pl.x-x,pl.z-z,o.cause||'boom')", put: '0', test: BLAST },
+    { name: 'TNT breaks nothing', find: 'edit(X,Y,Z,AIR);removeOther(X,Y,Z,id);gone.push([X,Y,Z]);', put: 'gone.push([X,Y,Z]);', test: BLAST },
+    { name: 'armour helps nothing', find: 'pl.hitAt=now;hurt(armorReduce(n,cause),cause);', put: 'pl.hitAt=now;armorReduce(n,cause);hurt(n,cause);', test: BLAST },
+    { name: 'armour lasts for ever', find: 's.d-=n;if(s.d<=0){inv.armor[i]=null;', put: 'if(s.d<=0){inv.armor[i]=null;', test: BLAST },
+    { name: 'enchanting costs no levels', find: 'spendLevels(o.lapis);l.n-=o.lapis;', put: 'l.n-=o.lapis;', test: ENCHANT },
+    { name: 'enchantments are not written down', find: 'const packSt=s=>s?(s.e?', put: 'const packSt=s=>s?(false?', test: ENCHANT },
+    { name: 'the levels are not written down', find: 'won:session.won?1:0,xp:pl.xp,', put: 'won:session.won?1:0,', test: ENCHANT },
+    { name: 'every enchantment can be had', find: 'lvl>=o.cost&&lap>=o.lapis);', put: 'lap>=o.lapis);', test: ENCHANT },
     { name: 'food does not fill you', find: 'pl.food=Math.min(20,pl.food+food[0]);', put: '', test: 'bread fills the hunger bar, and well fed you heal' },
   ],
 };

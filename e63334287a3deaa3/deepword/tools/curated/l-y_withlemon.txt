@@ -172,7 +172,7 @@ Lemon whipped cream
 Lemon syrup
 Candied lemon peel
 Candied lemon slices
-Lemon popsicle
+Lemon popsicle|lemon ice lolly
 Lemon yogurt
 Lemon kefir
 Lime tart
@@ -204,7 +204,7 @@ Lemon souffle
 Lemon cobbler
 Lemon crumble
 Lemon fool
-Lemon syllabub
+Lemon syllabub|syllabub
 Lemon granita
 Lemon biscotti
 Lemon pancakes
@@ -263,3 +263,5 @@ Lime tortilla chips
 Takis fuego
 Lime popcorn
 Lemon pepper popcorn
+Thai green curry
+hollandaise sauce|hollandaise

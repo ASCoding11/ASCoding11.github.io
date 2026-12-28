@@ -413,7 +413,7 @@ Ixora|jungle geranium
 Allamanda|golden trumpet
 Mandevilla|dipladenia
 lobsterclaw|heliconia
-Ginger lily|torch ginger|red ginger|ginger flower
+Ginger lily|torch ginger|red ginger|ginger flower|ginger
 Peace lily|spathiphyllum
 Banksia
 Waratah
@@ -676,6 +676,9 @@ Arabian jasmine|pikake|sampaguita
 Standing cypress
 Helenium
 Pear blossom
+cherry blossom|cherry
+black eyed susan|susan
+Cow parsley
 
 [drop]
 # Two teas, a rose variety with a baseball name, and the fruit tree (flowering quince stays).

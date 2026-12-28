@@ -10,6 +10,9 @@ const place = (t, near, far, see) => t.eval(([near, far, see]) => { const { P, E
 // from the menu into a run on this difficulty, on a map made after choosing it
 const on = async (t, d) => { await t.press(`[data-diff="${d}"]`); await t.press('#play'); await t.run(200); await t.key('p', 50); await t.press('#restart'); await t.run(200); };
 const leave = async t => { await t.key('p', 50); await t.press('#quit'); };
+// it stays far off and in its first seconds, when it leaves you alone
+const away = t => t.eval(() => { const { EN, P, G } = __bre; G.t = 1; Object.assign(EN, { x: P.x < 44 ? 86 : 2, z: P.z < 44 ? 86 : 2, state: 'wander', path: [], pi: 0, sees: false }); });
+const TIRED = 'running wears you out, and only a rest lets you run again', GENTLE = 'Gentler scare keeps its face out of yours, and the settings are still there the next time', WALLS = 'a wall stops you, and a doorway or an open side lets you through', DARK = 'in the dark the flashlight keeps you calm, but it sees you from further away';
 
 export default {
   ready: () => window.__bre && __bre.ROOMS,
@@ -70,8 +73,44 @@ export default {
     'the difficulty you choose on the menu is the one you play': async t => {
       const name = await t.eval(() => document.querySelector('[data-diff="2"]').firstChild.textContent.trim()); await t.press('[data-diff="2"]'); await t.press('#play'); await t.run(200); await escape(t, 200); const end = await t.text('#overBest'); t.check(end.includes(name), `you chose ${name} and got out, and the results say: ${end}`);
     },
+    [TIRED]: async t => {
+      const speed = () => t.eval(() => __bre.P.speed), tired = () => t.eval(() => document.querySelector('#bSta').classList.contains('low')), hold = async (ms, run) => { if (run) await t.page.keyboard.down('Shift'); await t.page.keyboard.down('w'); await t.run(ms); const v = await speed(); await t.page.keyboard.up('w'); if (run) await t.page.keyboard.up('Shift'); return v; };
+      await t.press('#play'); await t.run(200); await away(t); const walk = await hold(700); await t.run(1000); await away(t); const run = await hold(5000, true); t.check(run > walk * 1.5, `running for five seconds you go ${run.toFixed(1)}, walking ${walk.toFixed(1)}`); t.same(await tired(), false, 'whether the bar is red after five seconds');
+      await t.eval(() => { __bre.P.sta = 0.1; }); await away(t); const out = await hold(1200, true); t.check(Math.abs(out - walk) < 0.2, `out of breath you go ${out.toFixed(1)}, walking ${walk.toFixed(1)}`); t.same(await tired(), true, 'whether the bar is red when you are out of breath');
+      await t.run(700); await away(t); const soon = await hold(400, true); t.check(soon < walk + 0.2, `after less than a second of rest you go ${soon.toFixed(1)} again`); await t.run(2000); await away(t); const rested = await hold(700, true); t.check(rested > walk * 1.5, `after a rest you go ${rested.toFixed(1)}`);
+    },
+    [GENTLE]: async t => {
+      // how near its face comes to yours when it has you, by its head and the camera (which first falls in from above)
+      const face = async () => { await t.press('#play'); await t.run(1200); await t.eval(() => { const { G, EN, P } = __bre; G.t = 60; EN.x = P.x + 0.5; EN.z = P.z; }); await t.needs(() => __bre.G.state === 'caught', 500, 'it did not catch you'); let near = 9; for (let i = 0; i < 12; i++) { await t.run(100); near = Math.min(near, await t.eval(() => { const { head, cam } = __bre; return head.getWorldPosition(head.position.clone()).distanceTo(cam.position); })); } await t.needs(() => !document.querySelector('#over').hidden, 3000, 'no results after it caught you'); await t.press('#toMenu'); return near; };
+      const set = () => t.eval(() => [document.querySelector('#gentle').checked, document.querySelector('#gfx').value, +document.querySelector('#sens').value]), kept = () => t.eval(() => { const o = JSON.parse(localStorage['bre:settings'] || '{}'); return [o.gentle, o.gfx, o.sens]; }), was = await set(), wild = await face(); await t.press('.set summary');
+      await t.press('#gentle'); t.same(await kept(), await set(), 'the settings kept after Gentler scare'); await t.page.selectOption('#gfx', 'low'); t.same(await kept(), await set(), 'the settings kept after the graphics'); await t.page.focus('#sens'); await t.keys(['ArrowRight', 'ArrowRight', 'ArrowRight']); t.same(await kept(), await set(), 'the settings kept after the sensitivity');
+      const mine = await set(); t.same([was[0], mine[0], mine[1], mine[2] > was[2]], [false, true, 'low', true], 'Gentler scare before and after, the graphics, and whether the sensitivity went up'); const calm = await face(); t.check(wild < 0.6 && calm > wild + 0.3, `its face came to ${wild.toFixed(2)} m from yours, and with Gentler scare to ${calm.toFixed(2)} m`); await t.load(true); t.same(await set(), mine, 'the settings, the game opened again');
+    },
+    [WALLS]: async t => {
+      // walks for a second and a half from the middle of a cell that has this on this side (1 a wall, 2 a doorway, 0 nothing): how many metres you got
+      const go = async (side, run) => { const at = await t.eval(side => { const { N, C, P, Ew, Sw } = __bre, E = Ew(), S = Sw(); for (let i = N + 1; i < N * (N - 1); i++) { const x = i % N, z = Math.floor(i / N); if (!x || x === N - 1) continue; const l = [[E[i], -Math.PI / 2], [E[i - 1], Math.PI / 2], [S[i], Math.PI], [S[i - N], 0]].find(s => s[0] === side); if (!l) continue; P.x = (x + 0.5) * C; P.z = (z + 0.5) * C; P.yaw = l[1]; P.pitch = 0; P.speed = 0; return [P.x, P.z]; } return null; }, side); t.need(at, 'no cell with side ' + side); await away(t); if (run) await t.page.keyboard.down('Shift'); await t.key('w', 1500); if (run) await t.page.keyboard.up('Shift'); return t.eval(([x, z]) => Math.hypot(__bre.P.x - x, __bre.P.z - z), at); };
+      await t.press('#play'); await t.run(200); for (const run of [false, true]) { const wall = await go(1, run); t.check(wall > 1.2 && wall < 1.9, `${run ? 'running' : 'walking'} at a wall 2 m away you went ${wall.toFixed(1)} m`); } for (const [side, what] of [[2, 'a doorway'], [0, 'an open side']]) { const on = await go(side); t.check(on > 3, `walking at ${what} 2 m away you went ${on.toFixed(1)} m`); }
+    },
+    [DARK]: async t => {
+      // the middle of a cell with every light round it dead, and it (looking your way) this many cells down a straight way with nothing between
+      const dark = (near, far) => t.eval(([near, far]) => { const { N, C, P, EN, PAN, los } = __bre, L = PAN(), at = i => [(i % N + 0.5) * C, (Math.floor(i / N) + 0.5) * C]; for (let i = N + 1; i < N * (N - 1); i++) { const x = i % N; if (!x || x === N - 1 || [-1, 0, 1].some(a => [-N, 0, N].some(b => L[i + a + b] !== 1))) continue; const [px, pz] = at(i); for (const d of [1, -1, N, -N]) for (let n = near; n <= far; n++) { const j = i + d * n; if (j < 0 || j >= N * N || (Math.abs(d) === 1 && Math.floor(j / N) !== Math.floor(i / N))) break; const [ex, ez] = at(j); if (!los(ex, ez, px, pz)) break; Object.assign(P, { x: px, z: pz, san: 100, light: false, speed: 0 }); __bre.setTorch(); Object.assign(EN, { x: ex, z: ez, rx: ex, rz: ez, yaw: Math.atan2(-(px - ex), -(pz - ez)), state: 'wander', tx: px, tz: pz, path: [], pi: 0, repath: 0, seeT: 0, sees: false }); return n * C; } } return 0; }, [near, far]);
+      const fall = async () => { await away(t); const was = await t.eval(() => __bre.P.san); await t.run(2000); return was - await t.eval(() => __bre.P.san); }, state = () => t.eval(() => __bre.EN.state);
+      await t.press('#play'); await t.run(200); let m = 0; for (let seed = 1; seed < 30 && !m; seed++) { await t.eval(s => __bre.newRun(s), seed); m = await dark(3, 5); } t.need(m > 8 && m < 21, 'no dark place with a straight way to it'); await t.run(50); const black = await fall(); await t.key('f', 50); const lit = await fall(); t.check(lit > 0 && black > lit * 2, `two seconds in the dark cost ${black.toFixed(2)} of your sanity, with the flashlight on ${lit.toFixed(2)}`);
+      await dark(3, 5); await t.eval(() => { __bre.G.t = 20; }); await t.run(300); t.same(await state(), 'wander', `what it does when it looks your way in the dark from ${m} m`); await t.key('f', 50); await t.run(200); t.same(await state(), 'chase', 'what it does when you switch the flashlight on');
+    },
   },
   breaks: [
+    { name: 'you can run for ever', find: 'P.sta + (run ? -dt / 6 :', put: 'P.sta + (run ? 0 :', test: TIRED },
+    { name: 'a moment’s rest is enough', find: 'if (P.tired && P.sta > 0.35) P.tired = false;', put: 'if (P.tired && P.sta > 0.05) P.tired = false;', test: TIRED },
+    { name: 'Gentler scare changes nothing', find: 'const soft = SET.gentle || RM;', put: 'const soft = RM;', test: GENTLE },
+    { name: 'Gentler scare is forgotten', find: 'SET.gentle = e.target.checked; saveSet();', put: 'SET.gentle = e.target.checked;', test: GENTLE },
+    { name: 'the graphics are forgotten', find: 'SET.gfx = e.target.value; saveSet();', put: 'SET.gfx = e.target.value;', test: GENTLE },
+    { name: 'the settings are kept but not used', find: "Object.assign(SET, JSON.parse(localStorage.getItem('bre:settings') || '{}'));", put: '', test: GENTLE },
+    { name: 'the sensitivity is forgotten', find: 'SET.sens = +e.target.value; saveSet();', put: 'SET.sens = +e.target.value;', test: GENTLE },
+    { name: 'you walk through walls', find: 'pushOut(P, 0.33);', put: '', test: WALLS },
+    { name: 'the doorways are walled up', find: 'if (type === 1) seg(', put: 'if (type) seg(', test: WALLS },
+    { name: 'the dark does nothing to you', find: 'if (lit < 0.35 && !P.light) drain += 0.8;', put: '', test: DARK },
+    { name: 'it does not mind the flashlight', find: 'if (P.light && P.bat > 0) range = Math.max(range, 25);', put: '', test: DARK },
     { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a run is Spanish, and EN brings the English back' },
     { name: 'the exit opens with four tapes', find: 'if (G.tapes === TAPES) {', put: 'if (G.tapes === TAPES - 1) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },
     { name: 'any escape is a new best', find: 'if (!prev || G.t < prev) {', put: 'if (true) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },

@@ -231,7 +231,7 @@ Spicy scallop
 Spicy shrimp|spicy prawn
 Salmon skin|crispy salmon skin
 Sweet potato|sweet potato tempura|yam|yam tempura
-Vegetable|veggie|vegetarian|vegetable maki|garden|yasai
+Vegetable|veggie|vegetarian|vegetable maki|garden|yasai|veggie maki
 Avocado cucumber|avocado and cucumber|asparagus avocado cucumber|aac
 Asparagus
 Mushroom|shiitake

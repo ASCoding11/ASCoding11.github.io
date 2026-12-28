@@ -55,7 +55,8 @@ rules, plus `ch` (character), `j` (joined), `k` (its last 7 hops with times), `v
 (the bots' hops). Others are shown by replaying whole hops a moment late (`../netsmooth.js` picks how late), not by
 moving to a position. Each player's own browser decides their fate; a shove (Last one standing) is a request the
 pushed player's browser carries out. The host is whoever has been in the room longest; if they leave, the next one
-takes over the bots (`adopt()`). Rounds with another person in them are rated (`../elo.js`).
+takes over the bots (`adopt()`). A bot that is pushed drops the hops it had planned (`stepBot`, when `p.ns` changes)
+and thinks again from its new tile. Rounds with another person in them are rated (`../elo.js`).
 
 **Daily course**: the seed is the UTC date. The ranking is one node each in `rooms/cr-d<YYYYMMDD>/players/<uid>`
 with `s` (rows), `ch` and `rp` (the whole run as seed and presses); every score shown is checked by playing the run

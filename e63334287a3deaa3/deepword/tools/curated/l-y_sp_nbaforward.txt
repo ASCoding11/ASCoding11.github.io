@@ -33,6 +33,9 @@ Julius Randle
 Chris Bosh
 Pau Gasol
 Dominique Wilkins
+Anthony Davis
+--- 30
+Victor Wembanyama
 
 [gem]
 Elgin Baylor
@@ -41,3 +44,15 @@ Shawn Kemp
 Toni Kukoc
 Robert Horry
 Bob Pettit
+
+[add]
+Anthony Davis
+Karl Malone
+Victor Wembanyama|wembanyama|wemby
+Breanna Stewart
+A'ja Wilson
+Angel Reese
+Elena Delle Donne|delle donne
+Dirk Nowitzki|dirk
+Draymond Green|draymond
+Zion Williamson|zion

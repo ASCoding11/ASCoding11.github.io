@@ -83,7 +83,7 @@ Toastmaster
 Grandparents
 Aunts and uncles
 Cousins
-Kids
+Kids|children running around
 Babies
 Plus ones
 Parents
@@ -1985,3 +1985,5 @@ Saber arch
 Honor guard
 Bugler
 National anthem
+Dancing|Disco
+Tables|centrepieces

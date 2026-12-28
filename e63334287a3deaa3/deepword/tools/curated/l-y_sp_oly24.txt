@@ -127,7 +127,7 @@ Oblique Seville
 Fred Kerley
 Kenny Bednarek
 Erriyon Knighton
-Matthew Hudson-Smith
+Matthew Hudson-Smith|matt hudson-smith
 Kirani James
 Rai Benjamin
 Karsten Warholm
@@ -162,7 +162,7 @@ Sifan Hassan
 Faith Kipyegon
 Beatrice Chebet
 Gudaf Tsegay
-Keely Hodgkinson
+Keely Hodgkinson|kelly hodgkinson
 Tsige Duguma
 Marileidy Paulino
 Salwa Eid Naser
@@ -205,7 +205,7 @@ Miltiadis Tentoglou
 Thea LaFond
 Shanieka Ricketts
 Nafissatou Thiam
-Katarina Johnson-Thompson
+Katarina Johnson-Thompson|kjt
 Markus Rooth
 Lindon Victor
 Damian Warner
@@ -491,7 +491,7 @@ Cao Yuan
 Wang Zongyuan
 Xie Siyi
 Chang Yani
-Andrea Spendolini-Sirieix
+Andrea Spendolini-Sirieix|andrea spendolini
 Jack Laugher
 Noah Williams
 Osmar Olvera
@@ -802,6 +802,10 @@ Felice Albers
 Becky Downie
 Abigail Martin
 Miu Hirano
+Zharnel Hughes
+Bryony Page
+Nathan Hales
+Amber Rutter
 
 [drop]
 france womens national football team

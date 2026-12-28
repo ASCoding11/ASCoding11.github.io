@@ -632,3 +632,6 @@ Fried avocado
 Guacamole salsa
 Salsa cremosa
 Cheese crumbles
+cheese|grated cheese
+chili|chilli con carne
+cilantro|coriander

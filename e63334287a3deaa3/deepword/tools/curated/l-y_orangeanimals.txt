@@ -543,3 +543,9 @@ Northern red bishop bird
 Zanzibar red bishop
 Orange-billed babbler
 Rufous-throated partridge
+Salmon
+Orange slug|slug
+Hamster
+Cat|ginger tom
+Koi|koi carp
+Spider|orange spider

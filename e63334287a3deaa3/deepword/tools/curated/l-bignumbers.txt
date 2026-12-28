@@ -70,8 +70,6 @@ vigintillion
 fourscore
 shannon number
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 million|a million|1 million|one million|millon|milion|mil
@@ -297,7 +295,7 @@ Zetta
 Yotta
 Ronna
 Quetta
-Gigabyte
+Gigabyte|gig
 Terabyte
 Petabyte
 Exabyte
@@ -918,7 +916,3 @@ Megalitre
 Kilolightyear
 Megalightyear
 Gigalightyear
-
-[drop]
-
-[show]

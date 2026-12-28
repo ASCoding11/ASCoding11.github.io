@@ -37,3 +37,10 @@ Nahanni
 Coppermine
 Saguenay
 Stikine
+
+[add]
+Red River|red
+Okanogan River|okanagan
+Grand River|grand
+Rivière George|george|george river
+Rivière Manicouagan|manicouagan

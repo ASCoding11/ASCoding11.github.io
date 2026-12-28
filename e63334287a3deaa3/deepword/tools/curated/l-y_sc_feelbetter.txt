@@ -77,7 +77,7 @@ Seltzer
 Flat soda
 Coke
 Ice chips
-Ice pop|freeze pop
+Ice pop|freeze pop|ice lolly
 Fruit popsicle
 Frozen yogurt
 Sherbet
@@ -132,7 +132,7 @@ Motrin
 Aleve|naproxen
 Aspirin
 Excedrin
-Pain reliever|painkillers
+Pain reliever|painkillers|pills
 Fever reducer
 Children's Tylenol
 Antacid
@@ -550,7 +550,7 @@ Shaved ice
 Frozen fruit
 Frozen grapes
 Smoothie bowl
-Fresh fruit
+Fresh fruit|fruit
 Orange slices
 Fruit cup
 Fruit salad
@@ -807,3 +807,19 @@ Goulash
 Bouillon
 Consomme
 Cup of soup
+Duvet
+Hot lemon|hot lemon and honey
+Olbas oil
+Antiseptic cream|savlon|germolene|antiseptic|tcp
+Laughter
+Band-Aid|plaster
+heating pad|heat pad
+Vicks VapoRub|vapour rub|vapor rub
+cough drops|cough sweets
+tea|cup of tea
+drinking lots of fluids|drinks
+saltwater gargle|gargle
+bath|hot bath
+mom|mum|your mum
+hug|a hug
+movies|films

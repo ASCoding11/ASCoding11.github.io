@@ -44,3 +44,7 @@ kohlrabi
 okra
 edible flowers
 ground cherries
+
+[add]
+hot peppers|chillies
+tomatoes|toms

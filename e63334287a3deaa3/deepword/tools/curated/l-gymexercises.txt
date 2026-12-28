@@ -164,8 +164,6 @@ windshield wipers
 pallof press
 human flag
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 dumbbell shrug|dumbbell shrugs
@@ -417,7 +415,7 @@ Zumba|zumba class
 Dance class|dance|dancing|dance fitness
 Kickboxing|cardio kickboxing|kick boxing
 Boxing|box|boxing class
-Punching bag|heavy bag|bag work|hitting the bag|speed bag
+Punching bag|heavy bag|bag work|hitting the bag|speed bag|punch bag
 Barre|barre class
 Crossfit|cross fit|wod
 Bootcamp|boot camp

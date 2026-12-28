@@ -100,7 +100,7 @@ Magic cloak
 Magic hat
 Magic book
 Magic staff
-Magic amulet
+Magic amulet|amulet
 Magic belt
 Magic pebble|Sylvester's magic pebble
 Magic paintbrush|Ma Liang's paintbrush
@@ -729,3 +729,8 @@ Golden Feather
 Phantom Hourglass
 Spirit Flute
 Lokomo Sword
+Philosopher's Stone|sorcerer's stone
+magic lamp|lamp
+broomstick|broom
+Magic Mirror|mirror
+Jack Sparrow's compass|compass

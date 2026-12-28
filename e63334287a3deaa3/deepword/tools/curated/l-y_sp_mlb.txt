@@ -43,3 +43,8 @@ Honus Wagner
 Rickey Henderson
 Josh Gibson
 Ozzie Smith
+
+[add]
+Sammy Sosa
+Pete Rose
+Jose Canseco

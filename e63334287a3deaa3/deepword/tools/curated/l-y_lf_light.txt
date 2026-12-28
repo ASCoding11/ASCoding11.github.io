@@ -665,3 +665,6 @@ Sewing machine light
 Sewing lamp
 Crafting lamp
 Red night light
+Phone|phone torch|mobile
+Headlamp|head torch
+Fire|flame

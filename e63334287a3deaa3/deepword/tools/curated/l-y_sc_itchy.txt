@@ -90,7 +90,7 @@ Jellyfish
 Fire coral
 Sea anemones|sea anemone
 Sea urchins
-Pinworms|pinworm
+Pinworms|pinworm|threadworms
 Hookworms|hookworm
 Worms
 Parasites
@@ -732,3 +732,8 @@ Grass skirt
 Leis|lei
 Raffia
 Straw
+Washing powder
+lice|nits
+wasp sting|wasp
+wool|woolly jumper
+fiberglass|fibreglass

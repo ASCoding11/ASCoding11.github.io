@@ -32,6 +32,7 @@ Take pictures
 Pop balloons
 Light sparklers
 Go to Times Square
+Go to a bar
 
 [lure]
 Watch a movie
@@ -68,7 +69,7 @@ Paint your nails
 Go to a party
 Throw a party|host a party
 Go to a club|go clubbing
-Go to a bar
+Go to a bar|go to the pub|pub
 Go to a gala
 Go to a ball
 Go to a masquerade|masquerade party
@@ -222,7 +223,7 @@ Go for a run|run a race|new years eve run
 Go hiking
 Go sledding
 Go snowboarding
-Go swimming
+Go swimming|Go for a swim|swim|swimming
 Go to the pool
 Go to a hot spring
 Go to a sauna
@@ -425,7 +426,7 @@ Watch the stars
 Watch the snow
 Go outside at midnight
 Open a window at midnight
-Open the back door
+Open the back door|open the door
 Let the old year out
 Sing songs
 Sing in the street
@@ -668,7 +669,7 @@ Eat a bagel
 Eat appetizers all night
 Have a snack table
 Have a dessert table
-Have a buffet
+Have a buffet|Buffet
 Have a fancy dinner
 Have a candlelight dinner
 Have dinner at a fancy restaurant
@@ -840,3 +841,12 @@ Bake bread
 Bake a pie
 Bake brownies
 Bake a cake
+Watch Jools Holland|jools holland|hootenanny
+Go out
+Stay in
+Link arms
+Ceilidh
+Eat twelve grapes|eat grapes
+Dress up|fancy dress
+Play board games|Board games
+Watch a movie|Watch a film

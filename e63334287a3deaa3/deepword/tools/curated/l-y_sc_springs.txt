@@ -117,7 +117,7 @@ Flush valve
 Pop up drain
 Garden hose nozzle
 Spray nozzle
-Water gun
+Water gun|water pistol
 Super soaker
 Squirt gun
 Cap gun
@@ -241,7 +241,7 @@ Spring assisted knife
 Box cutter
 Utility knife
 Retractable utility knife
-Tape measure blade
+Tape measure blade|retractable tape measure
 Measuring tape
 Retractable cord
 Cord reel
@@ -264,7 +264,7 @@ Folding chair
 Folding table
 Ironing board
 Clothes airer
-Clothes peg
+Clothes peg|peg
 Chip clip
 Bag clip
 Food clip
@@ -294,7 +294,7 @@ Thermos
 Travel mug
 Water bottle lid
 Flip top lid
-Pump bottle
+Pump bottle|pump dispenser
 Soap pump
 Shampoo pump
 Hand soap dispenser
@@ -735,3 +735,6 @@ Twin mattress
 Queen mattress
 King mattress
 Crib spring
+Seat
+shock absorbers|suspension
+pen|biro

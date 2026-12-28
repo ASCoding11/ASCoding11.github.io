@@ -568,6 +568,9 @@ Yellow-legged buttonquail
 Houbara bustard
 Little bustard
 Great bustard
+Plover
+Flycatcher
+Bewick's swan|bewick swan
 
 [drop]
 wood hoopoe

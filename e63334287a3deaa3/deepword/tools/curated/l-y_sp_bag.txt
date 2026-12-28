@@ -382,7 +382,7 @@ Jazz shoes
 Pointe shoes
 Sandals
 Crocs
-Spare clothes
+Spare clothes|clean clothes
 Tank top|vest
 Base layer
 Thermal top
@@ -400,7 +400,7 @@ Team shirt
 Running shorts
 Bike shorts|cycling shorts
 Board shorts
-Swim trunks
+Swim trunks|trunks
 Bikini
 Wetsuit
 Rash guard|rash vest
@@ -485,7 +485,7 @@ Antifungal spray
 Epipen
 Allergy tablets
 Wristbands for sweat
-Hair bands|hair elastics
+Hair bands|hair elastics|bobble|bobbles
 Scrunchie
 Hair clips
 Hair gel
@@ -523,7 +523,7 @@ Roll on
 Razor
 Tampons
 Sanitary pads
-Clean underwear
+Clean underwear|pants
 Spare underwear
 Spare socks
 Dry socks
@@ -896,3 +896,7 @@ Shot blocks
 Gels
 Caffeine gel
 Caffeine tablets
+shoes|football boots|boots
+tracksuit|joggers
+racket|racquet
+sports drink|lucozade

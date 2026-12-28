@@ -49,7 +49,7 @@ export default {
       t.same([await t.eval(() => /\d+/.exec(document.querySelector('#oBest').textContent)?.[0]), await t.eval(() => document.querySelector('#btnRevive').disabled)], ['50', true], 'the best after a worse run, and whether going on is out of reach with 7 shards'); await t.load(true); t.same([await t.text('#mShards'), await t.text('#mBest')], ['7', '50'], 'shards and best after opening the game again');
     } },
     'a ship that is yours stays on, and one that is not can’t be taken': { spec: saved({ shards: 0, owned: ['comet', 'mint'], missions: FAR }), test: async t => {
-      const on = () => t.eval(() => [save.skin, [...document.querySelectorAll('#skins .eq')].map(b => b.dataset.id)]), dear = await t.eval(() => SKINS.reduce((a, b) => (b.cost > a.cost ? b : a)).id); await t.press('#btnHangar'); t.same(await on(), ['comet', ['comet']], 'the ship you start with'); await t.press('#skins [data-id=mint]'); t.same(await on(), ['mint', ['mint']], 'the ship after choosing one of yours'); await t.press(`#skins [data-id=${dear}]`); t.same(await on(), ['mint', ['mint']], 'the ship after choosing the dearest one without a shard');
+      const on = () => t.eval(() => [save.skin, [...document.querySelectorAll('#skins .eq')].map(b => b.dataset.id)]), dear = await t.eval(() => SKINS.reduce((a, b) => (b.cost > a.cost ? b : a)).id); await t.press('#btnHangar'); t.same(await on(), ['comet', ['comet']], 'the ship you start with'); await t.press('#skins [data-id=mint]'); t.same(await on(), ['mint', ['mint']], 'the ship after choosing one of yours'); t.same(await t.eval(() => [...document.querySelectorAll('#skins .skin')].map(b => b.dataset.id).sort()), await t.eval(() => [...save.owned].sort()), 'the ships shown while the shop is closed'); await t.eval(id => { const b = document.createElement('button'); b.className = 'skin'; b.dataset.id = id; b.textContent = id; document.querySelector('#skins').append(b); }, dear); await t.press(`#skins [data-id=${dear}]`); t.same(await on(), ['mint', ['mint']], 'the ship after trying for the dearest one, which is not yours');
       await t.load(true); await t.press('#btnHangar'); t.same(await on(), ['mint', ['mint']], 'the ship after opening the game again'); await t.press('#btnHangarBack'); await t.press('#btnPlay'); await hop(t); t.same(await t.eval(() => save.skin), 'mint', 'the ship you fly');
     } },
     'a new best is kept when you close the page in the middle of a run': { spec: saved({ best: 2, missions: FAR }), test: async t => {
@@ -57,6 +57,7 @@ export default {
     } },
   },
   breaks: [
+    { name: 'the closed hangar shows every ship', find: 'SKINS.filter(k => SHOP_OPEN || save.owned.includes(k.id))', put: 'SKINS', test: 'a ship that is yours stays on, and one that is not can’t be taken' },
     { name: 'every landing is a plain one', find: 'const perfect = b <= n.r + 1.5;', put: 'const perfect = false;', test: 'a landing is a point, and perfect ones in a row are worth more and more' },
     { name: 'it can be bought back again and again', find: 'run.revived = true;', put: '', test: 'drifting off ends the run, and once 30 shards buy it back' },
     { name: 'the best is not saved', find: "save.best = Math.max(save.best, run.score); save.bestNode", put: 'save.bestNode', test: 'drifting off ends the run, and once 30 shards buy it back' },

@@ -33,6 +33,8 @@ The Doctor
 Kermit the Frog
 Charlie Brown
 Ron Swanson
+Peppa Pig
+--- 30
 
 [gem]
 Fonzie
@@ -40,3 +42,37 @@ Gilligan
 Mr. Feeny
 Columbo
 Lucy Ricardo
+
+[add]
+Jesse Pinkman|pinkman
+Jon Snow
+Daenerys Targaryen|daenerys|khaleesi
+Tyrion Lannister|tyrion
+David Brent
+Rodney Trotter|rodney
+Manuel
+Alf Roberts
+Captain Mainwaring|mainwaring
+Frank Spencer
+Victor Meldrew|meldrew
+Saul Goodman
+Tony Soprano
+Don Draper
+Dexter Morgan|dexter
+Barney Stinson
+Carrie Bradshaw
+Eric Cartman|cartman
+Peter Griffin
+Stewie Griffin|stewie
+Peppa Pig|peppa
+Jim Royle
+Nessa Jenkins|nessa
+Smithy
+Sherlock Holmes|sherlock
+Chandler Bing|chandler
+Ross Geller|ross
+Edmund Blackadder|blackadder
+Deirdre Barlow|deirdre
+Buffy Summers|buffy
+Lucifer Morningstar|lucifer
+Geralt of Rivia|geralt

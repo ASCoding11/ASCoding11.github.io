@@ -17,7 +17,7 @@
   TW.Levels.hold = function () {
     var L = { id: 'hold', people: ['draug', 'draugb', 'jotun', 'jotunb'], atmos: 'honey', water: { level: 0, swell: .8, chop: .8 }, storm: true, bounds: { x0: -58, x1: 58, z0: -58, z1: 58 }, assets: function (p) { return K.load('yard', p).then(function (l) { L.lv = l; }); } }, off = [], hour = 0, felled = 0, silver0 = 0, over = false, twist = null, bolts = 0, P, order = [], s0;
     function on(n, f) { off.push(TW.on(n, f)); }
-    L.build = function () { K.use(L, L.lv); TW.W.buildNav(1); };
+    L.build = function () { K.use(L, L.lv); K.yardNav(L.root); };
     L.end = function () { off.forEach(function (f) { if (typeof f === 'function') f(); }); TW.Runes.giveBack(); if (TW.Front) TW.Front.clear(); };
     L.hour = function (n) { if (n) hour = n - 1; return hour; };
     L.step = function (dt) {
@@ -26,7 +26,7 @@
     // lightning that says where first
     function warn(p) { F.ring(p.x, p.y + .06, p.z, 2.2, .3, 1.05, [.9, 1.6, 3], { a: .8 }); TW.run(function* () { for (var i = 0; i < 6; i++) { F.arcs(p.x, p.y + .2, p.z, 1.2, 1); yield .17; } if (over) return; TW.Storm.strike(p, { dmg: 60, k: .8, jumps: 0 }); if (!P.dead && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < 1.9) P.hurt(14, { kind: 'bolt', dir: new V3(0, 1, 0), at: P.cpos.clone(), from: p.clone() }); }, 'hold'); }
     function place() { // somewhere they can walk in from, not on top of anybody
-      for (var i = 0; i < 30; i++) { var a = Math.random() * 6.283, r = M.rnd(17, 27), x = P.pos.x * .3 + Math.sin(a) * r, z = P.pos.z * .3 + Math.cos(a) * r; if (Math.abs(x) > 50 || Math.abs(z) > 50 || Math.hypot(x - P.pos.x, z - P.pos.z) < 11) continue; var h = TW.W.terrainH(x, z); if (h < .8) continue; var pt = TW.W.path(x, z, P.pos.x, P.pos.z, 9000, h); if (pt && pt.length) return [x, z]; }
+      for (var i = 0; i < 30; i++) { var a = Math.random() * 6.283, r = M.rnd(17, 27), x = P.pos.x * .3 + Math.sin(a) * r, z = P.pos.z * .3 + Math.cos(a) * r; if (Math.abs(x) > 50 || Math.abs(z) > 50 || Math.hypot(x - P.pos.x, z - P.pos.z) < 11) continue; var h = TW.W.terrainH(x, z); if (h < .8 || !TW.W.navOk(x, z)) continue; var pt = TW.W.path(x, z, P.pos.x, P.pos.z, 9000, h); if (pt && pt.length) return [x, z]; }
       return [s0.x, s0.z + 14];
     }
     function add(k) {

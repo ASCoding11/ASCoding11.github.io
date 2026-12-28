@@ -447,3 +447,5 @@ Egg-and-spoon|egg and spoon
 Obstacle course
 Water obstacle race
 Mud racing run
+bmx racing|bmx
+race walking|walking

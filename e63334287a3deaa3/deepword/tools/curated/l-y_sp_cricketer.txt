@@ -45,3 +45,14 @@ Kapil Dev
 Rashid Khan
 Harmanpreet Kaur
 Jack Hobbs
+
+[add]
+David Gower
+Imran Khan
+Fred Trueman
+Mike Gatting
+Phil Tufnell
+Dickie Bird
+Monty Panesar
+Garfield Sobers|gary sobers
+Kevin Pietersen|kp

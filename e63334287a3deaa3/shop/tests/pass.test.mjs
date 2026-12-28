@@ -10,6 +10,7 @@ import * as webhook from '../../../functions/api/stripe-webhook.js';
 import * as checkout from '../../../functions/api/checkout.js';
 import * as ownedApi from '../../../functions/api/owned.js';
 import { PASSES } from '../../../functions/_passes.js';
+import { CATALOG } from '../../../functions/_wallet.js';
 import { resetLimits } from '../../../functions/_lib.js';
 
 const SKU = 'deepword_unlimited', PASS = PASSES[SKU], GAME = 'https://ascoding11.com/e63334287a3deaa3/deepword/';
@@ -21,7 +22,7 @@ const shipped = PASS.open;
 let fs, st;
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, st)(u, o);
 const doc = (p) => { const d = fs.docs.get(p); return d ? plain(d.fields) : null; };
-const fresh = (isOpen) => { fs = fakeFirestore(); st = fakeStripe({}); resetLimits(); PASS.open = !!isOpen; };
+const fresh = (isOpen) => { fs = fakeFirestore(); st = fakeStripe({}); resetLimits(); PASS.open = !!isOpen; CATALOG.PUBLIC = false; };   // the emerald shop's own switch is off here, whichever way the repo has it
 
 async function ask(uid, e, body) {
   const request = new Request('https://ascoding11.com/api/checkout', { method: 'POST', headers: { Origin: 'https://ascoding11.com', ...(uid ? { Authorization: 'Bearer ' + await keys.token(uid) } : {}) }, body: JSON.stringify({ sku: SKU, back: GAME, ...body }) });

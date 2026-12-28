@@ -208,3 +208,14 @@ export function plain(fields) {
     : 'nullValue' in v ? null : 'arrayValue' in v ? (v.arrayValue.values || []).map(d) : 'mapValue' in v ? plain(v.mapValue.fields || {}) : v;
   const o = {}; for (const k of Object.keys(fields || {})) o[k] = d(fields[k]); return o;
 }
+
+// The page's payments switch (wallet.js, and its copy in gameshop.js, as server-data.js writes it) set to on or off for one
+// browser context, whichever way the repo has it, so every test means the same before and after purchases are switched on.
+export async function shopSwitch(ctx, on) {
+  for (const [f, re, to] of [['wallet.js', /^(\s*)enabled: (?:true|false),/m, '$1enabled: ' + !!on + ','], ['gameshop.js', /var OPEN = (?:true|false),/, 'var OPEN = ' + !!on + ',']])
+    await ctx.route('**/e63334287a3deaa3/' + f, async r => {
+      const res = await r.fetch(), was = await res.text();
+      if (!re.test(was)) throw new Error('shopSwitch: no switch found in ' + f);
+      r.fulfill({ response: res, body: was.replace(re, to) });
+    });
+}

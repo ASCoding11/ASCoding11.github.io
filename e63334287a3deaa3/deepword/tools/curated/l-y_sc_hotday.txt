@@ -197,7 +197,7 @@ Fountain
 Splash fountain
 Run through the sprinklers
 Garden hose
-Hose|water hose
+Hose|water hose|hosepipe
 Squirt gun
 Super soaker
 Water fight
@@ -213,7 +213,7 @@ Barefoot|go barefoot
 Light clothes|lightweight clothing
 Loose clothing|loose clothes
 Light colors|light colored clothing|white clothes
-Linen pants
+Linen pants|linen
 Cargo shorts
 Board shorts
 Bike shorts
@@ -256,7 +256,7 @@ SPF|spf 50
 Sun cream
 Spray sunscreen
 Zinc oxide
-After sun lotion
+After sun lotion|after sun
 Lip balm with spf
 Antiperspirant
 Deodorant
@@ -333,7 +333,7 @@ Cookout
 Barbecue party
 Eat light
 Eat cold food
-Drink cold drinks
+Drink cold drinks|cold drink|cold drinks
 Spicy food
 Salty snacks
 Fruit
@@ -610,7 +610,7 @@ Shorts and t shirt
 Short sleeves
 Tank
 Singlet
-Vest top
+Vest top|vest
 Spaghetti straps
 Off the shoulder top
 Linen dress
@@ -764,3 +764,16 @@ Ice cream stand
 Ice cream van
 Dairy queen|blizzard
 Sno ball stand
+Deckchair|deck chair
+Squash
+Take off a layer|take your jumper off|take off layers|strip off layers
+air conditioning|air con
+barbecue|bbq
+slushie|slush
+swimsuit|swimming costume|swimming cossie
+swim trunks|trunks
+water gun|water pistol
+sunscreen|suntan lotion
+kiddie pool|paddling pool
+sundress|summer dress|dress
+pool float|lilo

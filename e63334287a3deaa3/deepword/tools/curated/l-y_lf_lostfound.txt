@@ -223,3 +223,10 @@ sack back gown
 sea anchor bag
 drogue bag
 under deck bag
+
+[add]
+Hair tie|hair band|bobble
+Credit card|bank card|debit card
+Dentures|false teeth
+Cane|walking stick
+Pacifier|Dummy

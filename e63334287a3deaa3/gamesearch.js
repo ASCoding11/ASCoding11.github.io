@@ -71,6 +71,7 @@
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
   // add a line here.
   var KEYWORDS = {
+    'drift': 'drifting racing cars slide sideways tuning garage driving',
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
     'boostball': 'rocket soccer football sports ball driving jump flying',
     'rampline': 'stunt jumps ramps racing track builder editor time trial driving',
@@ -93,6 +94,7 @@
     'odd-one-out': 'prop hunt hide seek hiding disguise hunters',
     'showdown': 'poker cards card game holdem casino chips betting',
     'puffer-party': 'words category party pufferfish',
+    'keyed-up': 'typing type speed test wpm words per minute keyboard race handicap',
     'putterby': 'mini golf minigolf putt putting sports',
     'sketchy': 'draw drawing guess pictures art',
     'stackfall': 'falling blocks tetromino lines sand',
@@ -184,6 +186,7 @@
     'asteroid-run': ['run 3', 'subway surfers', 'temple run'],
     'rollaway': ['slope game', 'going balls'],
     'showdown': ['world series of poker', 'zynga poker'],
+    'keyed-up': ['typeracer', 'type racer', 'nitro type', 'monkeytype', 'typing club'],
     'puffer-party': ['bomb party', 'jklm', 'jackbox', 'scattergories'],
     'sketchy': ['skribbl', 'skribbl io', 'pictionary', 'gartic phone', 'jackbox'],
     'stackfall': ['tetris', 'sandtris'],
@@ -221,7 +224,7 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
@@ -256,7 +259,7 @@
       'Look through a type instead:': 'Mira un tipo de juego:',
       'All': 'Todos', 'All games': 'Todos los juegos', 'Every ASCoding game, A to Z. Pick how you want to play.': 'Todos los juegos de ASCoding, de la A a la Z. Elige cómo quieres jugar.',
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
-      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios', '{n} games': '{n} juegos',
+      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
       'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
@@ -414,7 +417,7 @@
     var n = 0, all = 0;
     host.querySelectorAll('.al-it').forEach(function (it) { var on = !filter || it.getAttribute('data-how').indexOf(filter) >= 0; it.classList.toggle('al-out', !on); all++; if (on) n++; });
     var hd = phone ? document.querySelector('.mode.all .n') : document.querySelector('.br-games .gs-all .gs-n'), sm = phone && document.querySelector('#mt-all small');   // the heading's count, and the phone tab's (layout.js counts the Back Room page's tab)
-    if (hd) hd.textContent = T('{n} games', { n: n });
+    if (hd) hd.textContent = T('{n} games', { n: n });   // es.js has each number's Spanish: a '{n} games' pattern would also catch sentences that end in "games"
     if (sm) sm.textContent = String(all);
   }
 

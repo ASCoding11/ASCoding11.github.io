@@ -45,3 +45,14 @@ Sergeant Stubby
 Alex
 Washoe
 Jonathan
+
+[add]
+Arkle
+Desert Orchid
+Frankel
+Keiko|free willy
+Simon|simon the cat
+Bubbles|bubbles the chimp
+Grumpy Cat|tardar sauce
+Benson|Benson the carp
+Freya|Freya the walrus

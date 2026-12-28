@@ -68,6 +68,7 @@
   const SPHERES = { fighter: [[0, 0, 0, 1.8], [3.6, 0, 0.4, 1.5], [-3.6, 0, 0.4, 1.5], [0, 0, -3.8, 1.3]], raider: [[0, 0, 0, 1.8], [3.4, 0, 0.4, 1.5], [-3.4, 0, 0.4, 1.5], [0, 0, -3.6, 1.3]],
     bomber: [[0, 0, 2, 2.6], [0, 0, -3, 2.2], [6, 0.2, 0.6, 2.4], [-6, 0.2, 0.6, 2.4], [0, 0.4, -7, 1.8]], heron: [[0, 0, 2, 2.5], [0, 0, -3, 2.1], [6, 0.8, 0.6, 2.3], [-6, 0.8, 0.6, 2.3], [0, 0.4, -7, 1.7]],
     jet: [[0, 0, 0.5, 1.8], [3.3, 0, -0.6, 1.4], [-3.3, 0, -0.6, 1.4], [0, 0.2, -4.2, 1.3]], ejet: [[0, 0, 0.5, 1.8], [3.4, -0.2, -0.6, 1.5], [-3.4, -0.2, -0.6, 1.5], [0, 0.2, -4.0, 1.3]], torpedo: [[0, 0, 0, 2], [4.2, -0.3, 0.4, 1.7], [-4.2, -0.3, 0.4, 1.7], [0, 0, -4.4, 1.4]], dive: [[0, 0, 0, 2], [3.8, -0.3, 0.4, 1.6], [-3.8, -0.3, 0.4, 1.6], [0, 0, -4.2, 1.4]] };
+  const ROLLOUT = 2.6;      // radians a second: how quickly it rolls upright after going over the top
   class AIPlane {
     constructor(o) {
       Object.assign(this, { role: 'fighter', team: 'red', skill: 1, hpK: 1 }, o);
@@ -86,8 +87,18 @@
       this.orient();
       this.prev.copy(this.pos); this.prevQ.copy(this.q);
     }
-    orient() {
-      const f = this.dir; let up = tA.copy(UPW).addScaledVector(f, -f.y); if (up.lengthSq() < 1e-4) up.set(0, 0, 1); up.normalize();
+    // which way up it is: level (wings to the horizon), turned by its bank. Over the top of a loop, or out of a dive past the vertical, "level" is
+    // suddenly the other way up: with dt it keeps the way up it had (`top`, carried along with the nose) and rolls out of it, as a pilot does,
+    // instead of being upright again in one frame. Without dt it is simply level: a new place.
+    orient(dt) {
+      const f = this.dir, flat = 1 - f.y * f.y, up = tA.copy(UPW).addScaledVector(f, -f.y); if (up.lengthSq() < 1e-4) up.set(0, 0, 1).addScaledVector(f, -f.z); up.normalize();
+      if (!this.top) this.top = up.clone();
+      else if (!dt) this.top.copy(up);
+      else {
+        const top = this.top.addScaledVector(f, -this.top.dot(f)); if (top.lengthSq() < 1e-4) top.copy(up); top.normalize();
+        const off = Math.atan2(tB.crossVectors(top, up).dot(f), top.dot(up));      // how far it is from level, about the nose; nose straight up or down there is no level to roll to
+        top.applyAxisAngle(f, off * Math.min(1 - Math.exp(-7 * dt), ROLLOUT * dt * Math.min(1, flat * 3) / Math.max(1e-6, Math.abs(off)))); up.copy(top);
+      }
       const x = tB.crossVectors(up, f).normalize(); mB.makeBasis(x, up, f); this.q.setFromRotationMatrix(mB);
       tq.setFromAxisAngle(tC.set(0, 0, 1), this.bank); this.q.multiply(tq);
     }
@@ -346,7 +357,7 @@
         this.fallT += dt; this.vel.y -= T.g * dt * 0.9;
         this.vel.applyAxisAngle(UPW, this.spin * (this.lostWing ? 0.3 : 0.12) * Math.min(1, this.fallT) * dt);
         this.pos.addScaledVector(this.vel, dt); this.bank += this.spin * dt * (this.lostWing ? 1.5 : 1);
-        this.dir.copy(this.vel).normalize(); this.orient();
+        this.dir.copy(this.vel).normalize(); this.orient(dt);
         IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, 1, dt, this.trailSt);
         if (this.pos.y < IW.world.groundAt(this.pos.x, this.pos.z) + 1 || this.fallT > 25) {
           const sea = IW.world.landAt(this.pos.x, this.pos.z) < 0, big = this.big;
@@ -372,7 +383,7 @@
       // bank into the turn (left turn about +up = left bank)
       const w = tA.crossVectors(old, this.dir).multiplyScalar(1 / dt); const up = tB.set(0, 1, 0);
       const wantBank = IW.clamp(-Math.atan(w.dot(up) * this.speed / T.g), -1.4, 1.4);
-      this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient();
+      this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient(dt);
       if (this.lame) this.lameStep(dt); else if (this.role !== 'fighter' && this.role !== 'drone' && this.role !== 'ferry') this.gunnersStep(dt);
       // damage shows: a thin grey trail from about a third down, black smoke past half, fire near the end
       const dk = 1 - this.hp / this.maxHp;
@@ -402,7 +413,7 @@
       }
       this.vel.copy(np).sub(this.pos).multiplyScalar(1 / dt); this.pos.copy(np);
       const want = tB.copy(face); want.y = this.rolled ? 0 : -0.05; this.dir.lerp(want.normalize(), turn).normalize();
-      this.bank = IW.damp(this.bank, 0, 3, dt); this.orient();
+      this.bank = IW.damp(this.bank, 0, 3, dt); this.orient(dt);
       if (this.parked) { this.vel.set(0, 0, 0); this.speed = 0; }
     }
     frame(alpha, dt) {

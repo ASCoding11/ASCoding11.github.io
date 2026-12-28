@@ -120,9 +120,6 @@ genet
 african wild dog
 blue-spotted stingray
 
-[deep]
-# (every hand-written answer of weight 3 to 5 is on the said list)
-
 [add]
 # More names for answers the list has. A kind of an answer is a spelling of it (rainbow trout is trout).
 leopard|amur leopard|african leopard|persian leopard|arabian leopard|indian leopard|spotted leopard
@@ -188,7 +185,7 @@ Spotted sandpiper
 Spotted towhee
 Spotted dove
 African penguin|cape penguin|black footed penguin
-Stingray|sting ray|freshwater stingray|motoro stingray|leopard stingray|leopard whipray|round stingray|spotted stingray
+Stingray|sting ray|freshwater stingray|motoro stingray|leopard stingray|leopard whipray|round stingray|spotted stingray|ray
 Blue-spotted stingray|blue spotted stingray|bluespotted stingray|blue spotted ray|bluespotted ribbontail ray|blue spotted ribbontail ray|ribbontail ray|ribbontail stingray
 Moray eel|moray|spotted moray|honeycomb moray|snowflake moray|leopard moray
 Salmon|chinook salmon|king salmon|coho salmon|atlantic salmon
@@ -222,7 +219,7 @@ Quoll|tiger quoll|spotted tailed quoll|spotted tail quoll|eastern quoll|western 
 Spotted cuscus|cuscus|common spotted cuscus
 Spotted bat
 Chevrotain|mouse deer|spotted chevrotain|indian spotted chevrotain|water chevrotain|spotted mouse deer
-African wild dog|painted dog|painted wolf|cape hunting dog|african painted dog|african hunting dog
+African wild dog|painted dog|painted wolf|cape hunting dog|african painted dog|african hunting dog|wild dog
 Leopard cat
 Fishing cat
 Rusty-spotted cat|rusty spotted cat
@@ -1227,9 +1224,6 @@ Sunda leopard cat
 Amur leopard cat
 Iriomote cat
 Tsushima leopard cat
-
-[drop]
-# (the list has no data answers)
 
 [show]
 quail egg|Quail

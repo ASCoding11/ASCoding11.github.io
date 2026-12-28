@@ -238,7 +238,7 @@ Construction site
 Muddy construction site
 Crane
 Puddle on the road
-Car splashing pedestrian
+Car splashing pedestrian|spray from cars
 Cars driving slowly
 Traffic jam
 Fender bender
@@ -949,3 +949,7 @@ Wheelbarrow
 Hose
 Garden gloves
 Muddy gloves
+Getting wet|wet
+raincoat|coat|cagoule|waterproofs
+umbrella|brolly
+windshield wipers|windscreen wipers|wipers

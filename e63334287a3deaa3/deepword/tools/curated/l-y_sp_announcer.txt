@@ -242,8 +242,8 @@ Mean Gene Okerlund|gene okerlund
 Howard Finkel
 Lilian Garcia
 Excalibur
-Martin Brundle
-David Croft
+Martin Brundle|brundle
+David Croft|crofty
 Ken Squier
 Mike Joy
 Bob Varsha
@@ -312,7 +312,7 @@ Ravi Shastri
 Sunil Gavaskar
 Brian Johnston
 John Arlott
-Henry Blofeld
+Henry Blofeld|blowers
 Tony Greig
 Ian Chappell
 Bill Lawry
@@ -438,3 +438,10 @@ Ken Rosenthal
 Brian Kenny
 Greg Amsinger
 Dave Revsine
+Harry Carpenter
+Kelly Cates
+Laura Woods
+Kirsty Gallacher|kirsty gallagher
+Steve Rider
+Dickie Davies
+John Virgo
