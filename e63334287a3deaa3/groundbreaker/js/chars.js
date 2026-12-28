@@ -324,7 +324,8 @@
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.1, out: 0.36, soft: 0.1 },
     absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.1, out: 0.24 },
-    halt: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 }
+    about: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 },   // (turning back while running: the legs stay with the run)
+    halt: { dur: 0.55, clip: 'brake', c0: 0.3, c1: 0.8, mask: 'strike', legs: 1, in: 0.13, out: 0.3, soft: 0.16 }
   };
   C.MOVES = MOVES;
   // where the right hand goes to draw or put away (character frame for a 1.8 m body [x left, y up, z forward]) and
@@ -788,7 +789,7 @@
     for (i = 0; i < 4; i++) { k = SECS[i]; sw[k] = snap ? (k === sec ? 1 : 0) : M.approach(sw[k], k === sec ? 1 : 0, 6, dt); }
     var fl = this._fast ? 80 : 60;
     warpT = sw.F * M.clamp(pd, -fl, fl) + sw.B * M.clamp(wrapDeg(pd - 180), -60, 60) + sw.L * M.clamp(pd - 90, -45, 45) + sw.R * M.clamp(pd + 90, -45, 45);
-    var mW = M.smooth(s / (0.45 * sc));
+    var mW = this._mT = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
     var at = this._mix || (this._mix = []), still = snap || this._mW < 0.02;   // standing: nothing to change from
@@ -892,7 +893,7 @@
       if (m.c && d.clip && !d.proc) {
         var ct = clipTime(m), cT = m.from ? contactT(d) : 0; A.sample(m.c, ct, T1); if (m.t < cT) { A.copy(T1, m.from); A.sample(m.c, m.c.hit, T2); A.mix(T1, T2, m.t / cT); } if (d.thru && this.thru && m.t > contactT(d)) this.thru(T1, d.thru, m.t - contactT(d));
         if (d.mask === 'full') A.mix(P, T1, w);
-        else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
+        else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * (d.legs ? 1 : still)); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
         if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, m.c.hit)) * d.hips * w * (1 - still);
@@ -1069,8 +1070,8 @@
     // Faster than 3 m/s the feet ride along with him: a dash covers half a metre in a frame, and a planted foot was flung from in front of him to behind him in one
     var gc = gv > 3 * Math.max(1, this.hs) ? 1 - 3 * Math.max(1, this.hs) / gv : 0, gcx = gc ? (R.position.x - this._gx) * gc : 0, gcz = gc ? (R.position.z - this._gz) * gc : 0;
     this._gx = R.position.x; this._gz = R.position.z;
-    this._glW = snap || this._glW == null ? gw : M.clamp(gw, this._glW - dt * 10, this._glW + dt * 4);
-    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW) * (1 - lie) * this._glW;
+    this._glW = snap || this._glW == null ? gw : M.clamp(gw, this._glW - dt * 10, this._glW + dt * 10);
+    var lockW = (1 - M.smooth(Math.min(mW, this._mT) / 0.3)) * free * (1 - this._stepW) * (1 - lie) * this._glW;
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door): take new ground at once. Left behind: a foot drags along, never further back than this
