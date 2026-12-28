@@ -94,6 +94,11 @@ const kickLeft = async ([who, how]) => { const D = __dz, e = who === 'me' ? D.pl
   set(true); await wait(how === 'out' ? 300 : 1200); const kept = (u.rcx || 0) + (u.rcs || 0); set(false);
   let left = 0, n = 0; for (let i = 0; i < 90 && n < 6; i++) { await wait(16); if (!(u.dk > 0 || u.rk > 0) && !u.fall) { left = Math.max(left, back() - rest); n++; } }
   return { was, kept, left, n }; };
+// how close the two soles come over a second of holding one key (the knee is bent by the shader, so it is worked out here)
+const feetGap = t => async key => { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await t.run(500); let least = 9;
+        for (let i = 0; i < 24; i++) { await t.run(34); least = Math.min(least, await t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
+          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); })); }
+        await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
   start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
@@ -332,12 +337,10 @@ export default {
     },
     'stepping sideways, the two feet keep their own lanes': async t => {
       await field(t); await t.run(600);
-      // where the two soles are (the knee is bent by the shader, so it is worked out here), over a second of strafing each way: the least they come to each other
-      const gap = async key => { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await t.run(500); let least = 9;
-        for (let i = 0; i < 24; i++) { await t.run(34); least = Math.min(least, await t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
-          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); })); }
-        await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
+      const gap = feetGap(t);
       for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
+      // and from one fixed place, strafing onto the map's stairs (which foot is in front and where the stride is are left over from before: set them)
+      for (const key of ['KeyA', 'KeyD']) { await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(50, 50, 16); D.player.yaw = -.22; D.player.vel.set(0, 0, 0); }); await t.run(600); await t.eval(() => { __dz.player.walk = 0; Object.assign(__dz.player.model.userData, { stag: -1, lr: 0, la: 0 }); }); const d = await gap(key); t.check(d > 0.25, `by the map's stairs the feet came within ${d} of each other stepping sideways (${key})`); }
     },
     'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
       await field(t); await t.run(600);
@@ -589,6 +592,7 @@ export default {
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
+    { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);{const c=STEP_SHORT*q*(1-dn);f-=c*((1-side)*Math.max(0,f)+.6*side*Math.max(0,FEET[1],FEET[4]))}lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-STEP_SHORT*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },

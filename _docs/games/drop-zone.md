@@ -514,7 +514,9 @@ the slope as it would be above flat ground, and tipped at the ankle (`legF`, bes
 lies along it. A foot raised for a slope bends the knee, and a thigh that comes far forward stands in front of the belt, so no
 thigh is drawn further forward than `THIGH_UP` (.55 rad from the hips; `THIGH_DOWN`, .65, facing downhill): past that the foot
 goes back instead and the knee folds behind (`thighBack`). On a steep slope the forward step is also shorter (`STEP_SHORT`,
-not facing downhill) and the feet a little closer (`STEP_IN`), so from the side the stride uphill is smaller than it was. A leg
+not facing downhill) and the feet a little closer (`STEP_IN`), so from the side the stride uphill is smaller than it was. Stepping sideways on a slope the
+feet are not drawn closer but set a little further apart, both are drawn back together so one stays behind the other, and the
+thigh cap is slightly looser: without this the two shoes nearly touched. A leg
 that can't reach stretches a little (hip down up to .09 units, 14% longer at most: drop it further and a leaning thigh shows its
 open end under the belt). **Beside a build ramp or the map's stairs** the ground is asked for under each point of a shoe
 (`footY`), not under the body, so a foot already on the ramp, or still behind on the flat, is fitted to what it is really over;
