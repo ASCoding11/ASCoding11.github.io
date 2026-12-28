@@ -336,6 +336,51 @@ export default {
       }
     },
 
+    'walked off the edge of a step, you stop with both boots on it: neither hangs over the drop, and no foot jumps there': async t => {
+      await from(t, 1, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; });
+        const v = new THREE.Vector3(), w = new THREE.Vector3();
+        SR.on('drawn', () => { const q = window.__step; if (!q) return; const a = SR.G.player.actor, W = SR.W; a.root.updateMatrixWorld(true);
+          for (const s of ['l', 'r']) {
+            const f = a.bones['foot_' + s].getWorldPosition(new THREE.Vector3()), b = a.bones['ball_' + s].getWorldPosition(new THREE.Vector3());
+            const pts = [f.clone().setY(f.y - .085 * a.hs), b.clone().setY(b.y - .035), b.clone().addScaledVector(w.copy(b).sub(f).setY(0).normalize(), .07).setY(b.y - .035)];
+            const low = Math.min(...pts.map(p => p.y)), down = pts.filter(p => p.y < low + .05);
+            const off = down.filter(p => p.y - W.ground(p.x, p.z, f.y + .45, .03, {}).y > .12).length;
+            if (low - W.ground(f.x, f.z, f.y + .45, .03, {}).y < .06 || off) { q.n++; if (off / down.length >= .3) q.hang++; }
+            if (q[s]) q.pop = Math.max(q.pop, q[s].distanceTo(f)); q[s] = f;
+          } }); });
+      // two steps of the cave, each walked off towards the drop: [x, z, the way up it, the low floor, its height]
+      for (const [x, z, yaw, y, j] of [[-22.84, 30.97, 3.14, 0, .55], [30.52, -27.79, 1.57, -.01, .56]]) {
+        await t.eval(([x, z, yaw, y, j]) => { const P = SR.G.player, W = SR.W, px = x + Math.sin(yaw) * 1.3, pz = z + Math.cos(yaw) * 1.3; window.__step = null; P.god = true; P.vel.set(0, 0, 0); P.auto = { x: 0, y: 0 };
+          P.place(px, W.ground(px, pz, y + j + .3, .05).y, pz, yaw + Math.PI); SR.Cam.snap(yaw + Math.PI, 0); }, [x, z, yaw, y, j]);
+        await t.run(400); await t.eval(() => { SR.G.player.auto = { x: 0, y: 1, speed: 1 }; }); await t.run(900);
+        await t.eval(() => { SR.G.player.auto = { x: 0, y: 0 }; }); await t.run(400);
+        await t.eval(() => { window.__step = { n: 0, hang: 0, pop: 0 }; }); await t.run(800);
+        const q = await t.eval(() => ({ n: window.__step.n, hang: window.__step.hang, pop: window.__step.pop })), say = 'at ' + x + ',' + z + ': ' + JSON.stringify(q);
+        t.check(q.n > 30, 'the boots were not watched ' + say); t.check(q.hang === 0, 'a boot hangs over the drop ' + say); t.check(q.pop < .03, 'a foot jumps while you stand ' + say);
+      }
+    },
+
+    'Kit walking and sprinting on flat ground: the sole that is down is on the floor, neither over it nor in it': async t => {
+      await from(t, 3, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; }); SR.G.player.god = true;
+        const down = window.__down = {}, od = SR.In.down; SR.In.down = x => down[x] || od(x);
+        const V = THREE.Vector3, v = new V(), a = SR.G.player.actor, pts = [];
+        a.root.traverse(o => { if (!o.isSkinnedMesh) return; const sk = o.skeleton, g = o.geometry.attributes, at = n => new V().setFromMatrixPosition(sk.boneInverses[sk.bones.findIndex(b => b.name === n)].clone().invert());
+          for (const s of ['l', 'r']) { const idx = []; for (let i = 0; i < g.position.count; i++) { let w = 0; for (let k = 0; k < 4; k++) { const n = sk.bones[g.skinIndex.getComponent(i, k)].name; if (n === 'foot_' + s || n === 'ball_' + s) w += g.skinWeight.getComponent(i, k); } if (w > .8) idx.push(i); }
+            if (!idx.length) continue; const up = at('pelvis').sub(at('foot_' + s)).normalize(), h = idx.map(i => new V().fromBufferAttribute(g.position, i).applyMatrix4(o.bindMatrix).dot(up)), low = Math.min(...h); idx.filter((i, j) => h[j] < low + .014).forEach(i => pts.push([o, i])); } });
+        SR.on('drawn', () => { if (!window.__w) return; a.root.updateMatrixWorld(true); let lo = 1e9; for (const [o, i] of pts) { v.fromBufferAttribute(o.geometry.attributes.position, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld); lo = Math.min(lo, v.y - SR.W.ground(v.x, v.z, v.y + .4, .03, {}).y - (a.up || 0)); } __w.push(lo * 100); }); });
+      for (const [how, sprint] of [['walking', 0], ['sprinting', 1]]) {
+        await t.eval(() => { const P = SR.G.player; window.__w = null; for (const k in __down) delete __down[k]; P.auto = { x: 0, y: 0 }; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); });
+        await t.run(600); await t.eval(s => { SR.G.player.auto = { x: 0, y: 1, speed: 1 }; if (s) __down.sprint = 1; }, sprint); await t.run(700);
+        await t.eval(() => { window.__w = []; }); await t.run(1200);
+        // (a run leaves the ground between strides: only the pictures with a boot within 5 cm of it are a footfall, and the first and last of one are on their way down or up)
+        const q = await t.eval(() => { const w = window.__w, near = w.filter(y => y < 5), stance = w.filter((y, i) => y < 5 && w[i - 1] < 5 && w[i + 1] < 5); return { n: stance.length, low: +Math.min(...near).toFixed(2), high: +Math.max(...stance).toFixed(2) }; }), say = how + ': ' + JSON.stringify(q);
+        t.check(q.n > 25, 'the footfalls were not watched ' + say); t.check(q.low > -.5, 'a sole goes into the floor ' + say); t.check(q.high < .5, 'the sole that is down floats over the floor ' + say);
+      }
+      await t.eval(() => { SR.G.player.auto = null; window.__w = null; });
+    },
+
     'a dash on the ground is run out of: you do not fold down into a crouch when it ends': async t => {
       await from(t, 4, 1);
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; }); const P = SR.G.player; P.god = true; P.can.dash = true;
@@ -644,6 +689,36 @@ export default {
       await t.needs(() => __b.hit1, 8000, 'its slam never lands');
       t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
     },
+  'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
+    await from(t, 3, 1);
+    await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
+    await t.page.keyboard.down('KeyE'); await t.run(120); await t.page.keyboard.up('KeyE');
+    let worst = 0, seen = 0;
+    for (let i = 0; i < 700 && seen < 26; i++) {
+      await t.run(200);
+      const f = await t.eval(() => {
+        if (SR.G.player.kind !== 'bird' || !SR.G.cine) return null;
+        const L = SR.G.level, cam = SR.R.camera, R = new THREE.Raycaster(); L.root.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+        let near = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 7; j++) { R.setFromCamera({ x: (i + .5) / 6 - 1, y: (j + .5) / 3.5 - 1 }, cam); const h = R.intersectObjects([L.dyn.gantryL, L.dyn.gantryR], true)[0]; if (h && h.distance < 1.6) near++; }
+        return near / 84;
+      });
+      if (f !== null) { seen++; worst = Math.max(worst, f); }
+    }
+    t.check(seen >= 20, `the gantry did not open with the suit on (${seen} looks at it)`);
+    t.check(worst < .2, `the arms of the gantry cross right in front of the camera: ${Math.round(worst * 100)}% of the view`);
+  },
+  'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top': async t => {
+    await from(t, 3, 1); await t.run(1000);
+    await t.eval(() => { const G = SR.G, L = G.level, a = L.X.jobs.press, s = L.spots.press; G.player.place(s[0], s[1], s[2], s[3]); L.dyn.press.visible = false; SR.Build.play('press', { at: new THREE.Vector3(a.at[0], a.at[1], a.at[2]), yaw: a.yaw }); });
+    await t.run(2500);
+    const look = () => t.eval(() => { const g = SR.Build.cur, a = SR.G.player.actor, v = new THREE.Vector3(); if (!g) return null; a.root.updateMatrixWorld(true); g.grp.updateMatrixWorld(true); let out = 9, low = 9, n = 0; a.root.traverse(o => { if (!o.isBone || !/^(hand|index|middle|ring|pinky|thumb)/i.test(o.name)) return; o.getWorldPosition(v); g.grp.worldToLocal(v); n++; out = Math.min(out, Math.hypot(v.x, v.z)); low = Math.min(low, v.y); }); return { out, low, n, k: g.k }; });
+    const seen = []; const watch = async n => { for (let i = 0; i < n; i++) { await t.run(34); const m = await look(); if (m) seen.push(m); } };
+    for (let i = 0; i < 3; i++) { await t.page.mouse.down(); await watch(14); for (let j = 0; j < 40 && (seen.at(-1) || {}).k <= .73; j++) await watch(1); await t.page.mouse.up(); await watch(20); }
+    t.check(seen.length > 80 && seen[0].n > 20, 'the press was not watched with his hands on it: ' + seen.length + ' frames');
+    const out = Math.min(...seen.map(m => m.out)), low = Math.min(...seen.map(m => m.low));
+    t.check(out > .38, 'a hand is under the head of the press (it is .34 across): ' + out.toFixed(2) + ' m from its middle');
+    t.check(low > -.065, 'a hand is sunk in the table (its top is at -0.04): ' + low.toFixed(3));
+  },
   },
 
   breaks: [
@@ -687,6 +762,9 @@ export default {
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a foot reaches for whatever is under it', file: 'js/chars.js', find: 'off > 0.3 || off > 0.22 &&', put: 'off > 9 || off > 9 &&', test: 'at a ledge a foot stays on the level you stand on, standing and walking over it' },
+    { name: 'a boot stays out over the drop', file: 'js/chars.js', find: 'want = bootClear(this,', put: 'want = null && bootClear(this,', test: 'walked off the edge of a step, you stop with both boots on it: neither hangs over the drop, and no foot jumps there' },
+    { name: 'a walking foot is left a finger over the floor', file: 'js/foot.js', find: 'actor.plant = !!actor.boots;', put: 'actor.plant = false;', test: 'Kit walking and sprinting on flat ground: the sole that is down is on the floor, neither over it nor in it' },
+    { name: 'the legs guess where his soles are', file: 'js/foot.js', find: 'actor.boots = soles(actor);', put: 'actor.boots = null;', test: 'Kit walking and sprinting on flat ground: the sole that is down is on the floor, neither over it nor in it' },
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
@@ -711,5 +789,7 @@ export default {
     { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'the camera stays where the gantry arms sweep', file: 'js/levels/coast.js', find: 'dr([.7, .25, -3.4], [.2, .55, -2.4], [0, 1.6, 3]', put: 'dr([.7, .8, -2.2], [0, 1.4, -1.0], [0, 1.45, 3]', test: 'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way' },
+    { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
   ],
 };

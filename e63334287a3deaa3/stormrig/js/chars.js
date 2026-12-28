@@ -1133,6 +1133,30 @@
     }
     return false;
   }
+  // A boot at a step (not a slope): how far to draw it in, so that neither its toe nor its heel is inside the face or out over the
+  // empty side. at: the ankle, (dx, dz): the way the toe points, toe and heel: how far they reach, g: the level the boot stands at.
+  // Back, forward or in toward him, the least that will do and no more than 32 cm; nothing where nothing will
+  var _bh = [0, 0, 0, 0], _bk2 = [-0.07, 0, 0.5, 1];
+  function bootClear(a, at, dx, dz, toe, heel, g, ry, rise) {
+    var R = a.root.position, rx = R.x - at.x, rz = R.z - at.z, rl = Math.hypot(rx, rz) || 1;
+    function bad(ox, oz) {
+      var worst = 0, step = false, i;
+      for (i = 0; i < 4; i++) {
+        var d = i === 0 ? -heel : _bk2[i] * toe, x = at.x + ox + dx * d, z = at.z + oz + dz * d, h = SR.W.ground(x, z, ry + 0.55, 0.05, _fg).y;
+        if (rise) h += SR.W.rise(x, h, z, true);
+        _bh[i] = h; if (i && Math.abs(h - _bh[i - 1]) > 0.12) step = true;
+        worst = Math.max(worst, h - g - 0.05, g - h - 0.11);
+      }
+      return (step || Math.abs(_bh[1] - g) > 0.12) && worst > 0;
+    }
+    if (!bad(0, 0)) return null;
+    for (var k = 0.04; k < 0.33; k += 0.04) for (var j = 0; j < 3; j++) {
+      var ox = (j === 0 ? -dx : j === 1 ? dx : rx / rl) * k, oz = (j === 0 ? -dz : j === 1 ? dz : rz / rl) * k;
+      if (!bad(ox, oz)) return _bo.set(ox, oz);
+    }
+    return null;
+  }
+  var _bo = new T.Vector2();
   AP._legs = function (dt, free, gfree) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
@@ -1240,7 +1264,16 @@
       var lv = ry - (this.sole || 0);   // (at a kerb or a stair the foot goes to it; a ledge or a face further off is not stretched up or down to)
       var off = Math.abs(g - lv);
       if (off > 0.3 || off > 0.22 && stepBetween(R.position.x, R.position.z, _ft[s].x, _ft[s].z, lv, this.up != null)) g = lv;
-      var gs = g; g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
+      var gs = g;
+      var bo = this._bo || (this._bo = { l: new T.Vector2(), r: new T.Vector2() }), o = bo[s], want = null;
+      if (lift < 0.13 * this.hs) {
+        b['ball_' + s].getWorldPosition(_v2).sub(b['foot_' + s].getWorldPosition(_v)); var tl2 = Math.hypot(_v2.x, _v2.z);
+        if (tl2 > 0.02) want = bootClear(this, _ft[s], _v2.x / tl2, _v2.z / tl2, tl2 + 0.07 * this.hs, 0.07 * this.hs, gs, ry, this.up != null);
+      }
+      if (snap) o.set(want ? want.x : 0, want ? want.y : 0);
+      else { var ex = (want ? want.x : 0) - o.x, ez2 = (want ? want.y : 0) - o.y, el = Math.hypot(ex, ez2), most = 0.9 * dt; if (el > most) { ex *= most / el; ez2 *= most / el; } o.x += ex; o.y += ez2; }
+      if (o.x * o.x + o.y * o.y > 1e-6) { _ft[s].x += o.x * free; _ft[s].z += o.y * free; changed = true; }
+      g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (lift > 0.25) dd *= 0.4;                          // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * (Math.abs(dd - fd[s]) > 0.12 ? kg : kg + (1 - kg) * down);   // (a boot that is down on a hill is on it now, not a moment behind him; over an edge it takes a few frames)
       if (!hill) continue;
@@ -1267,25 +1300,36 @@
     kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (this._hipRoll) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, this._hipRoll)); changed = true; }
-    if (this._above()) changed = true;
+    if (this._above(true)) changed = true;
     if (changed) this._legsTo();
   };
   // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing, and getting up off the ground); true if a foot had to come up
-  AP._above = function () {
+  var _gap = [0, 0];
+  AP._above = function (plant) {
     for (var b = this.bones, fd = this._fd, pl = this.plane, o = this.root.position, i = 0, up = false; i < 2; i++) {
       var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
       ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var t = this._ft2 && this._ft2[s], kit = this.boots;
       if (kit) {   // (a suit: the lowest point of the boot as it will be drawn, against the ground the sole stands on)
-        bl.updateWorldMatrix(true, false); for (var j = 0, need = 0, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
+        bl.updateWorldMatrix(true, false); for (var j = 0, need = -9, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
           var c = kit[s][j]; _v.copy(c.p).applyMatrix4(b[c.bone].matrixWorld).sub(ank).applyQuaternion(_fdq);
           var x = _ft[s].x + _v.x, z = _ft[s].z + _v.z, gp = o.y - (this.sole || 0) + (fd ? fd[s] : 0) + (t ? t.x * _v.x + t.y * _v.z : 0) + (pl ? pl.x * (x - o.x) + pl.y * (z - o.z) : 0);
           need = Math.max(need, gp - _ft[s].y - _v.y);
         }
-        if (need > 0.002) { _ft[s].y += need; up = true; }
+        _gap[i] = -need; if (need > 0.002) { _ft[s].y += need; up = true; }
         continue;
       }
       var toe = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq), y = toe.y, n = (t ? t.x * toe.x + t.y * toe.z : 0) + o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
       if (n > 0.002) { _ft[s].y += n; up = true; }
+    }
+    // your own boots on your feet: a clip's walk has both a finger's width off the floor as one foot takes over from the other,
+    // so the lower one (and the other if it is nearly as low) is set down. Three to five centimetres and more is a stride's flight
+    if (plant && this.plant) {
+      var m = Math.min(_gap[0], _gap[1]), c = m * (1 - M.smooth((m - 0.035) / 0.025));
+      if (c > 0.001) {
+        for (i = 0; i < 2; i++) { var d = c * (1 - M.smooth((_gap[i] - m) / 0.03)); if (d > 0.001) _ft[FS[i]].y -= d; }
+        // (the hips come down with it, or a leg already straight would not reach)
+        b.pelvis.getWorldPosition(_v); _v.y -= c; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); up = true;
+      }
     }
     return up;
   };
