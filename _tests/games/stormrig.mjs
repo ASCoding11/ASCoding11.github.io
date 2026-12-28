@@ -109,6 +109,16 @@ export default {
       t.check(up.ahead < -.1 && up.leg > hang.leg + .02, 'the climb is no long push with the arms behind:' + all);
       t.check(down.high > hang.high + .45 && down.wide > hang.wide + .2, 'sinking, the arms are not spread high and wide:' + all);
     },
+    'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1000);
+      await t.eval(() => { const P = SR.G.player, b = P.actor.bones.pelvis, q = window.__r = []; let was = null; P.dashCool = 0; window.__off = SR.on('drawn', () => { P.actor.root.updateMatrixWorld(true); const now = b.getWorldQuaternion(new THREE.Quaternion()); if (was) q.push(was.angleTo(now) * 57.3); was = now; }); SR.In.fake = { right: 1 }; });
+      await t.run(60); await t.eval(() => { SR.In.fake = { right: 1, sprint: 1 }; }); await t.run(100); await t.eval(() => { SR.In.fake = {}; }); await t.run(700);
+      const v = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
+      const turned = v.reduce((a, b) => a + b, 0), jump = Math.max(...v.map((x, i) => i ? Math.abs(x - v[i - 1]) : 0));
+      t.check(turned > 300, 'there was no roll: the hips turned ' + Math.round(turned) + ' degrees');
+      t.check(jump < 9, 'from one frame to the next the turn of the hips changes by ' + jump.toFixed(1) + ' degrees');
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -955,6 +965,7 @@ export default {
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
     { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
+    { name: 'the side dash rolls at one even speed', file: 'js/bird.js', find: 'S.dashS * rolled(1 - S.dashT / TF.dashT)', put: 'S.dashS * (1 - S.dashT / TF.dashT)', test: 'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
