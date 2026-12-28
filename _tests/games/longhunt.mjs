@@ -21,6 +21,10 @@ const pin = async (t, k, part) => { await scoped(t); t.need(await t.eval(([k, pa
       g.aim.yaw = yaw - g.aim.sx; g.aim.p = p - g.aim.sy; g.aim.kick = g.aim.kv = 0; c.pinned = 1; return 1; } } return 0;
 }, [k, part]), 'no open ground to hit the ' + k + ' on'); await t.page.mouse.down(); await t.run(50); await t.page.mouse.up(); await t.needs(() => !__lh.shots.length, 3000, 'the bullet is still flying'); };
 const over = () => __lh.mode === 'menu' && !!document.querySelector('.res'), saved = t => t.eval(() => JSON.parse(localStorage['longhunt:v1'] || '{}'));
+// a bullet into the sky
+const wide = async t => { await scoped(t); await t.eval(() => { __lh.aim.p = 0.5; }); await t.key(' ', 50); await t.needs(() => !__lh.shots.length, 9000, 'the bullet is still flying'); };
+const again = async t => { await t.press('[data-go="again"]'); await t.needs(() => __lh.mode === 'play' && __lh.H.t < 2, 3000, 'no second hunt'); };
+const ONLY = 'when only the pale stag may be taken any other deer ends the hunt', ONE = 'one bullet is one bullet: a miss ends the hunt, a hit wins it, and a bigger magazine gives no more', KIT = 'what is fitted in the workshop works in the hunts after it', RUN = 'hits in a row are worth more and more until one misses, and a heart shot more than a body shot';
 
 export default {
   ready: () => window.__lh && document.querySelector('.home'),
@@ -80,6 +84,36 @@ export default {
       t.same(await open({ stars: { a1: [1, 0, 1], a2: 5, a3: [1] }, kit: [3], set: 'x', took: [1] }), [300, { a1: [1, 0, 1], a3: [1, 0, 0] }, 0, 0, 0.8, 1, {}], 'the same with one bad hunt among the good ones, and lists where there should be parts');
       await t.press('[data-go="hunts"]'); await t.needs(() => document.querySelector('[data-go$=":a1"]'), 3000, 'the list of hunts did not open'); await go(t, 'a1');
     },
+    [ONLY]: async t => {
+      await go(t, 'a3'); await pin(t, 'stag', 'vital'); t.same(await t.eval(() => [__lh.H.done, __lh.H.why]), ['lose', 'wrong'], 'how it ended after another stag was taken'); await t.needs(over, 4000, 'no results'); t.check((await t.text('.res')).includes('That was the wrong animal.'), 'the results do not say that it was the wrong one'); t.same((await saved(t)).stars, {}, 'stars');
+      await again(t); await pin(t, 'pale', 'vital'); await t.needs(over, 4000, 'the pale stag is down and the hunt goes on'); t.same((await saved(t)).stars.a3, [1, 1, 0], 'stars for the pale stag, for one shot, and for one from far away (it was near)');
+    },
+    [ONE]: async t => {
+      await t.eval(() => { localStorage['longhunt:v1'] = JSON.stringify({ v: 1, cash: 0, stars: {}, kit: { mag: 3 }, set: { cam: 0 } }); }); await t.load(true); const left = () => t.eval(() => [__lh.gun.n, document.querySelectorAll('#ammo i:not(.no)').length, __lh.H.done, __lh.H.why || '']); await go(t, 'a1'); t.check((await left())[0] > 4, 'the best magazine holds no more than the first');
+      await go(t, 'f5'); t.same(await left(), [1, 1, null, ''], 'bullets, bullets on screen, and the end, before the shot'); await wide(t); await t.run(1500); t.same(await left(), [0, 0, 'lose', 'bullets'], 'the same after a miss'); await t.needs(over, 4000, 'no results'); t.same((await saved(t)).stars, {}, 'stars after a miss');
+      await again(t); await pin(t, 'caribou', 'vital'); await t.needs(over, 4000, 'the caribou is down and the hunt goes on'); t.same((await saved(t)).stars.f5, [1, 1, 1], 'stars for the caribou, for a heart shot, and for being quick');
+    },
+    [KIT]: async t => {
+      // bullets; how far the wheel zooms in; how far the sights wander, free and with the breath held; how long that lasts
+      const wander = ms => t.eval(ms => { let m = 0; const run = n => (n > 0 ? __clk.run(50).then(() => { m = Math.max(m, Math.abs(__lh.aim.sx)); return run(n - 50); }) : m * 1e5); return run(ms); }, ms);
+      const test = async () => {
+        await go(t, 'a1'); await scoped(t); const bullets = await t.eval(() => __lh.gun.n), icons = await t.eval(() => document.querySelectorAll('#ammo i').length); t.same(icons, bullets, 'bullets on screen'); await t.page.mouse.move(700, 400); for (let i = 0; i < 14; i++) { await t.page.mouse.wheel(0, -100); await t.run(34); }
+        const free = await wander(12000), t0 = await t.eval(() => __lh.H.t); await t.page.keyboard.down('Shift'); await t.run(1500); const held = await wander(1500); await t.needs(() => __lh.aim.tired > 0, 15000, 'the breath lasts for ever'); await t.page.keyboard.up('Shift');
+        return { bullets, zoom: await t.eval(() => __lh.aim.zoom), free, held, breath: await t.eval(t0 => __lh.H.t - t0, t0) };
+      };
+      const a = await test(); t.check(a.held < a.free / 4, `with the breath held the sights wander ${a.held.toFixed(0)}, without ${a.free.toFixed(0)}`); await t.eval(() => { localStorage['longhunt:v1'] = JSON.stringify({ v: 1, cash: 99999, stars: {}, kit: {}, set: { cam: 0 } }); }); await t.load(true);
+      await t.press('[data-go="shop"]'); for (const id of ['mag', 'scope', 'stock', 'stock', 'stock']) await t.press(`[data-go="buy:${id}"]`); await t.load(true); const b = await test();
+      t.check(b.bullets > a.bullets, `bullets with a new magazine: ${b.bullets}, before ${a.bullets}`); t.check(b.zoom > a.zoom + 1, `the new scope zooms to ${b.zoom.toFixed(1)}, the old one to ${a.zoom.toFixed(1)}`); t.check(b.breath > a.breath + 1, `the breath lasts ${b.breath.toFixed(1)} s with the best stock, before ${a.breath.toFixed(1)}`); t.check(b.free < a.free * 0.75, `the sights wander ${b.free.toFixed(0)} with the best stock, before ${a.free.toFixed(0)}`);
+    },
+    [RUN]: async t => {
+      await t.eval(() => { __lh.S.set.cam = 0; }); await t.press('[data-go="open"]'); await t.press('[data-go="season:alder"]'); await t.needs(() => __lh.mode === 'play', 3000, 'the season did not begin'); await t.run(300);
+      // a wolf at a time, always in the same place, and what it scores (it stands there for a moment first: until then it lies as the last one fell)
+      const wolf = async part => { await t.eval(() => { const g = __lh, l = g.wild.list, was = window.__at; g.H.next = g.H.birdsNext = 999; l.forEach(c => { if (!c.dead) c.leave(); }); const c = g.wild.herd({ k: 'wolf', n: 1, r: [100, 160], a: [-0.3, 0.3] })[0]; if (was) { c.x = was[0]; c.z = was[1]; c.pinned = 1; } c.think = () => { c.want = c.v = 0; }; c.think(); g.aim.yaw = Math.atan2(c.x, -c.z); window.__wolf = c; }); await t.run(400); const n = await t.eval(() => __lh.H.score); await pin(t, 'wolf', part); return t.eval(n => { window.__at = window.__at || [__wolf.x, __wolf.z]; return __lh.H.score - n; }, n); };
+      const none = await wolf('vital'), l = []; await wide(t); for (let i = 0; i < 3; i++) l.push(await wolf('vital')); await wide(t); t.same(await t.eval(() => __lh.H.miss), 2, 'misses'); l.push(await wolf('vital')); l.push(await wolf('body')); const [one, two, three, after, body] = l;
+      t.check(one > 0 && two > one && three > two, `three heart shots in a row scored ${l.slice(0, 3).join(', ')}`); t.same(after, one, 'the score of the first after a miss'); t.check(body < one, `a body shot scored ${body}, a heart shot ${one}`); const sum = l.reduce((a, b) => a + b, none); t.same((await t.text('#prog')).replace(/\D/g, ''), String(sum), 'the score on screen');
+      const far = await t.eval(() => Math.max(...__lh.H.spots.map(s => s.d))); await t.eval(() => { __lh.H.t = 179.9; }); await t.needs(over, 5000, 'three minutes are over and the season goes on'); t.same([(await t.text('.bigp')).replace(/\D/g, ''), await t.eval(() => [...document.querySelectorAll('.sum tr:not(.tot) td:last-child')].map(e => parseInt(e.textContent)))], [String(sum), [6, 5, far, 3]], 'the results: score, animals, heart shots, farthest hit and best run');
+      await t.load(true); await t.press('[data-go="guide"]'); t.same(await t.eval(() => document.querySelector('canvas[data-sp="wolf"]').parentNode.querySelector('small').textContent.match(/\d+/g).map(Number)), [6, far], 'wolves taken and the farthest, in the field guide after opening the game again');
+    },
   },
   breaks: [
     { name: 'lost stars in the save stop the game', file: 'js/game.js', find: 'S.stars = {}; for (const [id, s] of map(o.stars))', put: 'for (const [id, s] of map(o.stars))', test: 'a save with a bad part in it still opens, and keeps the rest' },
@@ -100,6 +134,16 @@ export default {
     { name: 'one star is called stars', file: 'js/game.js', find: 'LH.NEED[place] - allStars() === 1', put: 'false', test: 'a locked place says how many stars it still needs' },
     { name: 'every place is open', file: 'js/game.js', find: 'allStars() >= LH.NEED[p]', put: 'true', test: 'the sixth star opens the plains, and a worse hunt takes no star away' },
     { name: 'a worse hunt takes stars away', file: 'js/game.js', find: 'Math.max(v, st[i])', put: 'st[i]', test: 'the sixth star opens the plains, and a worse hunt takes no star away' },
+    { name: 'any deer will do for the pale stag', file: 'js/game.js', find: "if (H.goal.type === 'only' && !(H.goal.best ? c.best : c.k === H.goal.k)) {", put: 'if (false) {', test: ONLY },
+    { name: 'the last bullet missed ends nothing', file: 'js/game.js', find: "if (!H.done && H.left === 0 && !shots.length) finish(false, 'bullets');", put: '', test: ONE },
+    { name: 'a bigger magazine gives a one-bullet hunt more', file: 'js/game.js', find: 'if (H.left != null) gun.n = Math.min(gun.n, H.left);', put: '', test: ONE },
+    { name: 'a new magazine holds no more', file: 'js/game.js', find: "gun.n = kitv('mag'); if (H.left", put: 'gun.n = 4; if (H.left', test: KIT },
+    { name: 'a new scope zooms no further', file: 'js/game.js', find: 'aim.zoom = clamp(aim.zoom * k, 3, KIT.zoom[S.kit.scope]);', put: 'aim.zoom = clamp(aim.zoom * k, 3, KIT.zoom[0]);', test: KIT },
+    { name: 'a new stock changes nothing', file: 'js/game.js', find: "breath: 'stock', sway: 'stock'", put: "breath: 'barrel', sway: 'barrel'", test: KIT },
+    { name: 'holding your breath steadies nothing', file: 'js/game.js', find: 'hold ? .1 : aim.tired', put: 'hold ? 1 : aim.tired', test: KIT },
+    { name: 'a miss keeps the run of hits', file: 'js/game.js', find: 'H.miss++; H.streak = 0;', put: 'H.miss++;', test: RUN },
+    { name: 'a body shot scores as much as a heart shot', file: 'js/game.js', find: '(vit && !c.bird ? 1.5 : 1)', put: '1.5', test: RUN },
+    { name: 'the farthest hit is forgotten', file: 'js/game.js', find: 'S.far[c.k] = Math.max(S.far[c.k] || 0, d);', put: '', test: RUN },
     { name: 'the pause does not stop the hunt', file: 'js/game.js', find: "mode = 'pause'; for", put: 'for' },
     { name: 'nothing is saved', file: 'js/game.js', find: "try { localStorage.setItem('longhunt:v1', JSON.stringify(S)); }", put: 'try { }' },
   ],
