@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Melon Merge'], items: [
+      'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},
     {date: '2026-12-28', version: '2.249.12', title: 'Spire: the top-of-the-tower message is all in Spanish', kind: 'fix',
      tags: ['Spanish', 'Spire'], items: [
       'Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.']},

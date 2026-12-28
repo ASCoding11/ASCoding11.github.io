@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Melon Merge: chains in Spanish": "Melon Merge: las cadenas en español",
+    "Melon Merge's \"Chain ×3\" pop-up now shows in Spanish when you play in Spanish.": "El aviso de cadena de Melon Merge ahora dice \"Cadena ×3\" cuando juegas en español.",
+    "Spanish": "Español",
+    "Melon Merge": "Melon Merge",
     "Spire: the top-of-the-tower message is all in Spanish": "Spire: el mensaje de la cima, todo en español",
     "Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.": "Llega a la cima en una escalada en línea y la línea que avisa que el reloj ahora corre el doble de rápido sale en español cuando juegas en español.",
     "Spanish": "Español",
