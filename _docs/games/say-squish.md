@@ -32,7 +32,7 @@ there were other rounds.
   counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
   No hug or spread orders with two players.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The best bots (0.7 and up) stay at the holder's
-  shoulder and jump in during the last three seconds; the rest chase it all round. The numbers are in `SNATCH`. The solo job
+  shoulder and jump in during the last three seconds; the rest chase it all round. No bot in a show is that good, only those in the solo job. The numbers are in `SNATCH`. The solo job
   The influencer convention has bots of 0.77 that do it: over 150 tries a row an ordinary player passes about as often (skill 0.6: 41% then 43%), a strong one more
   (0.8: 61% then 78%), so its target stays at 8.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
@@ -320,11 +320,16 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
   See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo!, Bad Photographer and Beach Ball (their pay, above)
   changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 3 and with 6 to 8 is a little under it.
-  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which only the one
-  sharp bot in a show reaches (next point), and no bot in a solo job of those rounds.
+  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot
+  in a show reaches any more (next point), nor any bot in a solo job of those rounds. They are kept for measuring how a good player does.
 - **One bot to beat** (December 2026): the bots used to be nearly alike, so nobody at the table was good or bad. `SPREAD` in `show.js` gives each its own
-  skill by the order they sit down: the first is sharp (0.8 in a quick game, 0.85 online) and the rest go from 0.2 to 0.55. The first round's card says who
-  to watch out for (`Sh.rival`). Measured for a middling player (skill 0.5), old spread then new, over 300 shows at 4 and 6 players and 900 at 8: they win 25% then 25%, 17% then 16%, 16% then 15%; they come last 20% then 17%, 14% then 11%, 11% then 9%; and the bot in that seat wins 24% then 55%, 15% then 43%, 11% then 34%. Solo jobs pass `even` and keep the old narrow spread,
+  skill by the order they sit down: the first is the best (0.6 in a quick game, 0.65 online) and the rest go from 0.2 to 0.55. The first round's card says who
+  to watch out for (`Sh.rival`). It was 0.2 sharper still at first (0.8 and 0.85), and that was too much. The
+  first measurement counted each round's points more than once (`p.sum` is the running total of the whole show, so a script sets its totals from it and
+  never adds it on) and said a middling player won as often as before. They didn't. Counted properly, over 300 quick games of five rounds, a middling player
+  (skill 0.5) and that bot win, at the first setting then this one: 2 players 15% and 85%, then 35% and 65%; 4 players 16% and 67%, then 30% and 46%; 6 players
+  16% and 49%, then 24% and 29%; 8 players 14% and 41%, then 15% and 25%. With no bot like it they won 30% at 4 and 14% at 8. A good player (0.7) now wins 52% at 4,
+  42% at 6 and 35% at 8, more than the bot does each time. Solo jobs pass `even` and keep the old narrow spread,
   because their targets were measured with it. A friend who leaves is played at the plain skill, and nobody else's changes. Nothing about it is sent.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
