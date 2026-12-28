@@ -79,6 +79,13 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   await a.close(); await sleep(9000); const s3 = await c.evaluate(() => ({ sc: MO.mp._.sc().join('-'), n: MO.mp.bots.list.length, j: MO.mp.net.judge(), st: MO.mp.state, up: MO.enemies.list.filter((s) => s.net && s.net.bot).length + MO.squad.list.length }));
   const was = sa.split('-').map(Number), is = s3.sc.split('-').map(Number); check(s3.j && s3.st === 'match' && s3.n === 7 && s3.up > 0 && is[0] >= was[0] && is[1] >= was[1], 'the first player goes: the other\'s page runs them, seven now, and the score stands (' + sa + ', then ' + s3.sc + ')');
   const finish = async (L) => { for (const p of L) await p.evaluate(() => { clearInterval(window.__h); MO.mp._.TV.time = 0.001; }); for (const p of L) await p.waitForFunction(() => MO.mp.state === 'over', null, { timeout: 30000 }); };
+  /* a side with a tenth of the limit to go is said once, its number is underlined, and both go again with the score */
+  const nearly = await c.evaluate(async () => {
+    const sc = MO.mp._.sc(), was = sc.slice(), L = +MO.mp._.round().lim, me = MO.mp.me.tm, msg = document.getElementById('h-msg'), nap = (ms) => new Promise((r) => setTimeout(r, ms)), out = [];
+    const put = async (t, v) => { sc[0] = sc[1] = 0; sc[t] = v; msg.textContent = ''; await nap(500); const o = [msg.textContent, document.querySelectorAll('#mp-score .f.nr').length, document.querySelectorAll('#mp-score .e.nr').length]; msg.textContent = ''; await nap(300); o.push(msg.textContent); out.push(o.join('|')); };
+    await put(me, L - 5); await put(me, L - 3); await put(1 - me, L - 3); sc[0] = was[0]; sc[1] = was[1]; await nap(300); out.push(document.querySelectorAll('#mp-score .nr').length); return { L, out };
+  });
+  check(nearly.L === 30 && nearly.out.join(', ') === '|0|0|, You are close to winning|1|0|, They are close to winning|0|1|, 0', 'a side close to winning is said once, and its number is underlined', nearly);
   /* the last minute is said once as it begins, with the clock red until the end, and the result says that time ran out */
   const clock = () => c.evaluate(() => { const k = document.getElementById('h-clock'); return { t: k.textContent, col: getComputedStyle(k).color, say: document.getElementById('h-msg').textContent }; }), end = (n) => c.evaluate((n) => { MO.mp._.TV.time = (Date.now() - MO.mp._.round().t0) / 1000 + n; }, n);
   await end(75); await sleep(400); const early = await clock(); await end(61.5); await c.waitForFunction(() => /^0:5/.test(document.getElementById('h-clock').textContent), null, { timeout: 30000 }).catch(() => {}); const last = await clock();

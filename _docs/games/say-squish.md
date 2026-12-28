@@ -66,29 +66,31 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. The numbers are in `POND`. Like the scarf, being good at it counts most with 2 to 4 players.
+  ones when time is short. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
+  in the old one eight people knocked each other over so much that playing well lost.
 - **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
   your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time
   (it runs down again, slower, while you keep away). Whoever spotted you glares at you for a second
   (`glare` in `game.js`, only drawn, never sent). People see a heart over anybody whose fan is close, but not whose fan it is. The photo
   pays 100 for getting yours and 50 if your own fan didn't get you, and both together is the star. Who likes whom is drawn again for every
   photo, always in one big ring, so everybody has exactly one fan; two players take turns at being the one who is chased. The numbers are
-  in `FANS`, and `spot` is the rule for being spotted. Rushing straight in loses; playing it very well pays only about a tenth more.
+  in `FANS`, and `spot` is the rule for being spotted. Rushing straight in loses; what pays is keeping away until about a second before
+  the flash and not wasting time guessing who your own fan is.
 - **Ah-Choo!** (`sneeze`): five photos of five seconds, and somebody has hay fever (two of them from six players up). Only your own
   phone tells you when it's you. Your nose goes red for everybody to see 1.15 s before the end, you slow down and can't hop, and 0.2 s
   before the photo you sneeze: everybody within `reach` (1.7, or 1.45 with six or more players) is blown over. The sneezer is paid for each
   one (100 with two players, 150 with three, 80 with four or five, 50 from six up: `each`) and gets the star for two or more, or for
   the only other player. Everybody else gets 100 for a face in the photo without being blown over. Landing on the sneezer's head while the
-  nose is going stops it (`stifle`): they get nothing, and whoever did it gets 50 more and the star. The numbers are in `AH`. Playing it
-  well pays 1.5 times the others with three players, about 1.1 with six and next to nothing with eight, where it is mostly luck;
-  standing still loses with any number.
+  nose is going stops it (`stifle`): they get nothing, and whoever did it gets 75 more and the star. The numbers are in `AH`. It was 50
+  until December 2026: in a crowd that didn't make up for the risk of being blown over while trying, so playing well barely paid.
+  Standing still loses with any number.
 - **See-Saw** (`seesaw`): five photos of five seconds. Everybody stands on one long plank and the picture only takes in whoever is up high, so
   run to the light end; but everybody runs there and it stops being the light end. A fat cat walks along the plank, naps, and turns back
   (`prowl`); it weighs half a person for every player (`SEE.cat`), because without it the first end to go down stayed down. The plank is the first prop
   (`k` 10): its `x` is the tilt, -1 to 1, with the right end up above 0, not a place. The cat is the second (`k` 11): `down` is 0 for a nap, 1 for
   walking right, 2 for left. A player's `y` is how high they are above the plank, so jumping and standing on heads work as on any stage; `height` and `raised`
-  give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. Playing it well pays about 1.4 times the others
-  in the test; standing still and hopping all the time both lose.
+  give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. A jump just before the flash
+  pays even from only barely on the high side; standing still and hopping all the time both lose.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
@@ -141,9 +143,10 @@ there were other rounds.
   photo (`culprit`, from the seed and the photo's number, weighted to even out turns); the dog is likelier with few players
   (`dog`). The numbers are `WHO` in `core.js`. Measured with bots over 100 rounds a size with 0.2 s of delay, 2 to 8 players:
   the culprit makes 64 to 103 a photo and somebody innocent 60 to 96, within about a tenth of each other; a careful watcher
-  names the culprit by the flash 92% of the time with two, 84% with three and 74 to 79% with four to eight. **Still weak**:
-  skill pays the innocent only a little at big tables, watching is easy with two or three, and it has not been tried with
-  people. Nothing on anybody
+  names the culprit by the flash 92% of the time with two, 84% with three and 74 to 79% with four to eight. What pays an innocent
+  is keeping beside somebody, watching right up to the end and stepping away from the suspect in the last two seconds.
+  **Still weak**: with eight that is worth only about 1.15 times as much (even knowing the culprit for certain barely helps),
+  watching is easy with two or three, and it has not been tried with people. Nothing on anybody
   else's screen gives the culprit away before the flash, but the line under the culprit's own picture says it, so somebody who
   can see that phone knows.
 - **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
@@ -273,12 +276,18 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 
 ## Tests
 
-- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
+- **Does playing well pay?** (December 2026) Measured by giving one seat a sharp bot (0.9) or a dull one (0.2) with everybody
+  else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
+  See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond) and Ah-Choo! (75) changed the round itself.
+  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot in a show or a solo
+  job reaches in those rounds, so they change what is measured and nothing a player sees.
+- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's, the hats', the mirror's and Who Was It?'s rules one by one. `fair` has
   Bad Photographer's: turns, pay, who can steer and snap, the length of a round, both jobs at 2 to 8 players, and that skill pays in each.
-  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck, and 40 of Who Was It?).
+  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan and Pie Fight, where 14 were mostly luck, and 40 of Who Was It?).
+  `pay` checks that playing well pays with eight in Ducks and Ah-Choo! (under a minute).
   `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard, the camera in your hands and in somebody else's) and `tests/online.js play|kinds|hand|camera|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real
