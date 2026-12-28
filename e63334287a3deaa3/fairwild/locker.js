@@ -766,7 +766,7 @@
     },
     show(k, slot) {
       const p = S; if (p.it) { p.s.remove(p.it.g); p.it.free(); p.it = null; } p.slot = slot; p.no = k[slot] | 0; trying = k; p.t = 0;
-      if (slot === 'outfit') GAME.dressGolfer();
+      if (GAME.golfer.userData.close) GAME.golfer.userData.close(); if (slot === 'outfit') GAME.dressGolfer();
       if (slot === 'ball') p.it = ballThing(p.no); else if (slot === 'clubs') p.it = clubThing(p.no); else if (slot === 'bag') p.it = bagThing(p.no); else if (slot === 'trail') p.it = trailThing(p.no); if (p.it) p.s.add(p.it.g);
     },
     draw(r, slot, yaw, aspect, thumb) {
