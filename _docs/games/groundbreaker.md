@@ -83,7 +83,7 @@ why) before changing it.
   frame) they ride along whole. The feet pass fades in and out (`_near` in `chars.js`) as he floats more than about half a metre up or
   goes far away. Switching it in one frame made hips jump about 30 cm (`tests/hips.js` checks it).
 - **Touching the floor.** The landing's own move (`absorb`, `absorbRun` in `js/chars.js`) comes in over a tenth of a second, and a planted foot is
-  never held higher than the move has it: a foot is often planted a frame or two before the body arrives, still in the air, and used to
+  never left hanging over the floor (only above standing height: a foot that stands is left where it is): a foot is often planted a frame or two before the body arrives, still in the air, and used to
   hang there until the next step (`tests/land.js` checks both).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
