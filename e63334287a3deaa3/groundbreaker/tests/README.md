@@ -25,6 +25,8 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/chase.js`: chasing a foe who was knocked away, from 8 m and 40 m, level, up and down: he lands in time, the arm
   he draws back is the arm that hits, the fist is within 1.4 m of the foe at the hit, no hand jumps more than 30 cm in a frame
   on the way, and the arm comes down when there is nobody left to hit. About a minute.
+- `node tests/chain.js`: punches on the ground at four rhythms: after the haymaker the same hand strikes again, and it must not come back
+  faster than 28 cm a frame. Nothing in it is by chance.
 - `node tests/dizzy.js`: each kind of Tally thrown while still dizzy, from the front and the side, at eight moments of the
   stagger: no hand or foot moves more than half a metre against the body in one frame. Nothing in it is by chance.
 - `node tests/goals.js [chapters]`: every place the story sends you to can be got to: none is inside a house or a tower, there is room near
