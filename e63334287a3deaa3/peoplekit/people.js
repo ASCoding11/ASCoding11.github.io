@@ -198,7 +198,7 @@ RP.face = {
   // (which way the head is turned, for the front of the eye)
   vend: ' vLook = mat3(modelViewMatrix) * mat3(bindMatrixInverse) * mat3(boneMatX) * mat3(bindMatrix) * vec3(sin(uGaze.x) * cos(uGaze.y), sin(uGaze.y), cos(uGaze.x) * cos(uGaze.y));',
   fpars: `
-uniform sampler2D uPore; uniform vec4 uFace, uGaze; uniform vec3 uIris; uniform float uGloss; varying vec3 vBall; float rpLid = 1.0, rpSky = 1.0; float rpCornea = 0.0; vec3 rpSun = vec3(0.0); varying vec3 vLook; varying float vLidOn; vec3 rpStrand = vec3(0.0, 1.0, 0.0); float rpShift = 0.0, rpGlint = 1.0;
+uniform mediump sampler2DArray uPore; float rpCloth = 0.0, rpThin = 0.0, rpFine = 0.0, rpOily = 0.0; vec3 rpSoft = vec3(0.0); uniform vec4 uFace, uGaze; uniform vec3 uIris; uniform float uGloss; varying vec3 vBall; float rpLid = 1.0, rpSky = 1.0; float rpCornea = 0.0; vec3 rpSun = vec3(0.0); varying vec3 vLook; varying float vLidOn; vec3 rpStrand = vec3(0.0, 1.0, 0.0); float rpShift = 0.0, rpGlint = 1.0;
 float rpStrands(vec3 c) { float l = dot(c, vec3(0.333)); rpGlint = clamp(l * 9.0, 0.15, 1.6); return (l - 0.05) * 1.0; }
 float rpHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float rpFib(float a, float r) { float x = a * 14.0, i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); float k = floor(r * 3.0); return mix(rpHash(vec2(mod(i, 88.0), k)), rpHash(vec2(mod(i + 1.0, 88.0), k)), f); }
@@ -215,7 +215,17 @@ vec3 rpEyeball() {
 }
 // inside the mouth: how far a point of the head is in it (up: metres above the neck's edge; across: how much of the picture's width the skin takes)
 float rpMouth(vec2 uv, float up, float across) { return step(0.04, up) * step(0.724, uv.y) * step(uv.x, 0.166 * across); }
-vec3 rpPores(vec2 uv) { return texture2D(uPore, uv).xyz * 2.0 - 1.0; }
+vec4 rpMicro(vec2 uv, float what) { return texture(uPore, vec3(uv, what)) * 2.0 - 1.0; }
+vec3 rpPores(vec2 uv) { return rpMicro(uv, 0.0).xyz; }
+// cloth close up: the threads (what: 1 knit, 2 twill, 3 rib) at a scale, over soft creases. Gives a tilt, how deep between the threads, how rough
+vec4 rpWeave(vec2 uv, float what, float size, float crease) { vec4 t = rpMicro(uv * size, what), c = rpMicro(uv * 3.1, 4.0); return vec4(t.xy + c.xy * crease, t.z, t.w); }
+// how oily a point of the face is, from where it is beside the eye (rel: metres out from the middle of the face, up and forward from the eye): forehead, nose and chin shine, cheeks and jaw don't
+float rpOil(vec3 rel) { float fw = exp(-pow(rel.x / 0.042, 2.0) - pow((rel.y - 0.048) / 0.024, 2.0)), ns = exp(-pow(rel.x / 0.015, 2.0)) * smoothstep(-0.062, -0.045, rel.y) * smoothstep(0.012, -0.006, rel.y), ch = exp(-pow(rel.x / 0.016, 2.0) - pow((rel.y + 0.105) / 0.012, 2.0)), ck = exp(-pow((rel.x - 0.045) / 0.016, 2.0) - pow((rel.y + 0.022) / 0.013, 2.0)); return clamp(fw * 0.75 + ns + ch * 0.45 + ck * 0.4, 0.0, 1.0); }
+// what the face is like there: how oily (lips count as smooth: tone is the skin beside its usual colour, and lips are redder), and how thin, for light to come through: the ears, and a little the sides of the nose
+void rpFace(vec3 rel, vec3 tone, float skin) {
+  rpOily = max(rpOil(rel), smoothstep(1.12, 1.4, tone.r / max(tone.g, 0.05)) * smoothstep(-0.045, -0.055, rel.y) * smoothstep(0.05, 0.03, rel.x) * 0.8);
+  rpThin = max(smoothstep(0.070, 0.080, rel.x) * smoothstep(0.45, 0.75, dot(tone, vec3(0.333))) * smoothstep(-0.05, -0.03, rel.y) * smoothstep(0.022, 0.008, rel.y) * smoothstep(-0.06, -0.08, rel.z) * skin, 0.35 * exp(-pow((rel.x - 0.013) / 0.007, 2.0) - pow((rel.y + 0.042) / 0.010, 2.0)) * smoothstep(-0.005, 0.01, rel.z));
+}
 `,
   // light on skin goes a little past the edge of the shadow, red furthest; its shine is two layers, a broad dull one and a tight oily one. Hair: two bands across the strands
   direct: `
@@ -226,8 +236,18 @@ void RE_Direct_RP(const in IncidentLight directLight, const in vec3 geometryPosi
     float s1 = pow(max(1.0 - th1 * th1, 0.0), 60.0), s2 = pow(max(1.0 - th2 * th2, 0.0), 11.0); reflectedLight.directSpecular += min(directLight.color, vec3(3.5)) * fr * (s1 * 0.016 + s2 * (material.diffuseColor * 0.2 + 0.002));
     if (rpHair > 0.9) { reflectedLight.directDiffuse += directLight.color * RECIPROCAL_PI * material.diffuseColor * clamp((nl + 0.35) / 1.35, 0.0, 1.0); return; }
   }
-  float dull = 1.0 - rpHair; if (rpSkin < 0.02) { vec3 sp = reflectedLight.directSpecular; RE_Direct_Physical(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directSpecular = mix(sp, reflectedLight.directSpecular, dull); return; }
-  vec3 w = vec3(0.34, 0.17, 0.12) * rpSkin, df = clamp((nl + w) / (1.0 + w), 0.0, 1.0); reflectedLight.directDiffuse += sky * (df * df * (3.0 - 2.0 * df) * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor + df * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor);
+  float dull = 1.0 - rpHair;
+  if (rpCloth > 0.02 && rpSkin < 0.02) {      // cloth: no gloss, only a faint broad one, and the light that catches in its loose fibres when it comes from the side
+    float n1 = saturate(nl), nv = saturate(dot(geometryNormal, geometryViewDir)), nh = saturate(dot(geometryNormal, hv)), vh = saturate(dot(geometryViewDir, hv)), a = pow2(material.roughness), th = clamp((nl + 0.12) / 1.12, 0.0, 1.0);
+    reflectedLight.directDiffuse += directLight.color * RECIPROCAL_PI * material.diffuseColor * mix(n1, th, 0.6) * (1.0 - 0.10 * rpCloth);
+    reflectedLight.directSpecular += n1 * directLight.color * ((0.03 + 0.2 * pow(1.0 - vh, 5.0)) * D_GGX(a, nh) * V_GGX_SmithCorrelated(a, n1, nv) * (1.0 - 0.6 * rpCloth) + (material.diffuseColor * 0.75 + 0.02) * rpCloth * 0.6366 * (1.0 - nh * nh) / (4.0 * (n1 + nv - n1 * nv) + 0.02)); return;
+  }
+  if (rpSkin < 0.02) { vec3 sp = reflectedLight.directSpecular; RE_Direct_Physical(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); reflectedLight.directSpecular = mix(sp, reflectedLight.directSpecular, dull); return; }
+  // light that goes in: it comes out again a little way off, red the furthest. So red hardly sees the pores and folds (it is lit by the smooth shape), blue sees them all, and each goes its own way past the edge of the shade
+  vec3 sn = dot(rpSoft, rpSoft) > 0.5 ? rpSoft : geometryNormal, dl = vec3(dot(normalize(mix(sn, geometryNormal, 0.5)), directLight.direction), dot(normalize(mix(sn, geometryNormal, 0.75)), directLight.direction), nl);
+  vec3 w = vec3(0.34, 0.18, 0.12) * rpSkin * (1.0 + 0.7 * rpThin), df = clamp((dl + w) / (1.0 + w), 0.0, 1.0);
+  // and where he is thin, ears most, a light behind him shows through, red
+  if (rpThin > 0.02) reflectedLight.directDiffuse += rpThin * directLight.color * RECIPROCAL_PI * vec3(0.42, 0.075, 0.03) * (0.25 + 0.75 * pow(saturate(dot(geometryViewDir, -normalize(directLight.direction + sn * 0.35))), 2.0)) * saturate(0.3 - dl.r); reflectedLight.directDiffuse += sky * (df * df * (3.0 - 2.0 * df) * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor + df * 0.5 * directLight.color * RECIPROCAL_PI * material.diffuseColor);
   float n1 = saturate(nl), nv = saturate(dot(geometryNormal, geometryViewDir)), nh = saturate(dot(geometryNormal, hv)), vh = saturate(dot(geometryViewDir, hv)), a1 = pow2(material.roughness), a2 = pow2(material.roughness * 0.62), F = 0.028 + 0.972 * pow(1.0 - vh, 5.0);
   reflectedLight.directSpecular += n1 * directLight.color * F * (D_GGX(a1, nh) * V_GGX_SmithCorrelated(a1, n1, nv) * 0.8 + D_GGX(a2, nh) * V_GGX_SmithCorrelated(a2, n1, nv) * 0.2) * (1.0 - 0.45 * rpCav) * dull * sky.g;
 }
@@ -246,14 +266,30 @@ void RE_Direct_RP(const in IncidentLight directLight, const in vec3 geometryPosi
  }
 `
 };
-// Skin close up: pores and the fine creases between them, as a tilt (r, g) and how deep (b). Made here, one small picture for everybody.
-let poreTex = null, strandTex = null;
+// What things are made of close up: five small pictures that repeat, made here once for everybody (one array, so a shader spends one texture on them). Each is a tilt
+// (r, g), how deep (b) and how rough (alpha; 0.5 in the middle). 0 skin (pores and the fine creases between them; oil lies unevenly), 1 a jersey's knit, 2 twill, 3 ribbed knit, 4 soft creases
+let microTex = null, strandTex = null; const SKIN = 0, KNIT = 1, TWILL = 2, RIB = 3, CREASE = 4;
 RP.face.pores = function () {
-  if (poreTex) return poreTex; const n = 256, h = new Float32Array(n * n); let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const dot = (cx, cy, r, k) => { const m = Math.ceil(r * 2.5); for (let y = -m; y <= m; y++) for (let x = -m; x <= m; x++) h[((cy + y + n) % n | 0) * n + ((cx + x + n) % n | 0)] += k * Math.exp(-(x * x + y * y) / (r * r)); };
-  for (let i = 0; i < 1500; i++) dot(R() * n, R() * n, 1.6 + R() * 1.7, -0.5 - R() * 0.7); for (let i = 0; i < 700; i++) dot(R() * n, R() * n, 4 + R() * 6, (R() - 0.5) * 0.7);
-  const d = new Uint8Array(n * n * 4), at = (x, y) => h[((y + n) % n) * n + (x + n) % n]; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; d[i] = 128 + clamp((at(x - 1, y) - at(x + 1, y)) * 90, -120, 120); d[i + 1] = 128 + clamp((at(x, y - 1) - at(x, y + 1)) * 90, -120, 120); d[i + 2] = 128 + clamp(-at(x, y) * 80, -120, 120); d[i + 3] = 255; }
-  poreTex = new T.DataTexture(d, n, n); poreTex.wrapS = poreTex.wrapT = T.RepeatWrapping; poreTex.magFilter = T.LinearFilter; poreTex.minFilter = T.LinearMipmapLinearFilter; poreTex.generateMipmaps = true; poreTex.anisotropy = 4; poreTex.needsUpdate = true; return poreTex;
+  if (microTex) return microTex; const n = 256, out = new Uint8Array(n * n * 4 * 5); let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, w = (v) => ((v % n) + n) % n, TAU = Math.PI * 2;
+  const blank = () => new Float32Array(n * n), dot = (h, cx, cy, r, k) => { const m = Math.ceil(r * 2.5); for (let y = -m; y <= m; y++) for (let x = -m; x <= m; x++) h[(w(cy + y) | 0) * n + (w(cx + x) | 0)] += k * Math.exp(-(x * x + y * y) / (r * r)); };
+  const layer = (l, h, tilt, deep, rough) => { const at = (x, y) => h[w(y) * n + w(x)]; let mean = 0; for (const v of h) mean += v / h.length; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = ((l * n + y) * n + x) * 4; out[i] = 128 + clamp((at(x - 1, y) - at(x + 1, y)) * tilt, -120, 120); out[i + 1] = 128 + clamp((at(x, y - 1) - at(x, y + 1)) * tilt, -120, 120); out[i + 2] = 128 + clamp((mean - at(x, y)) * deep, -120, 120); out[i + 3] = 128 + clamp(rough(y * n + x) * 120, -120, 120); } };
+  const skin = blank(), oil = blank(); for (let i = 0; i < 1500; i++) dot(skin, R() * n, R() * n, 1.6 + R() * 1.7, -0.5 - R() * 0.7); for (let i = 0; i < 700; i++) dot(skin, R() * n, R() * n, 4 + R() * 6, (R() - 0.5) * 0.7);
+  for (let i = 0; i < 260; i++) dot(oil, R() * n, R() * n, 7 + R() * 12, (R() - 0.5) * 0.9); for (let i = 0; i < 2600; i++) dot(oil, R() * n, R() * n, 1.4 + R() * 1.6, (R() - 0.5) * 0.9);
+  layer(SKIN, skin, 90, 80, (i) => oil[i] * 0.5 - skin[i] * 0.25);
+  // a jersey: columns of little Vs, each side of a V a loop of yarn leaning in, one tucked under the next. 16 columns and 20 rows
+  const knit = blank(), loose = new Float32Array(16 * 20).map(() => 0.85 + R() * 0.3), W = n / 16, H = n / 20;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const c = Math.floor(x / W), u = x / W - c, side = u < 0.5 ? -1 : 1, s = Math.abs(u - 0.5) * 2, v = y / H + s * 0.85, row = Math.floor(v), f = v - row, across = Math.sin(Math.PI * clamp(s * 1.08, 0, 1)), along = Math.sin(Math.PI * Math.min(1, f * 1.05)); knit[y * n + x] = Math.pow(Math.max(0, across), 0.6) * Math.pow(Math.max(0, along), 0.6) * loose[c * 20 + ((row % 20) + 20) % 20] + (side > 0 ? 0.02 : 0); }
+  layer(KNIT, knit, 95, 110, (i) => 0.45 - knit[i] * 0.6);
+  // twill: two threads over, two under, each row one along, which draws the slanted lines of drill and denim. 32 threads each way
+  const twill = blank(), th = n / 32, fat = new Float32Array(64).map(() => 0.88 + R() * 0.24);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = Math.floor(x / th), j = Math.floor(y / th), fu = x / th - i, fv = y / th - j, over = ((i + j) % 4 + 4) % 4 < 2, t = over ? Math.sin(Math.PI * fu) * fat[i] : Math.sin(Math.PI * fv) * 0.8 * fat[32 + j], end = over ? (((i + j) % 4) + fv) / 2 : (((i + j) % 4) - 2 + fu) / 2; twill[y * n + x] = Math.pow(Math.max(0, t), 0.7) * (0.55 + 0.45 * Math.sin(Math.PI * clamp(end, 0, 1))); }
+  layer(TWILL, twill, 80, 110, (i) => 0.35 - twill[i] * 0.55);
+  const rib = blank(); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const c = 0.5 + 0.5 * Math.cos(x / n * TAU * 12); rib[y * n + x] = Math.pow(c, 0.7) * (0.86 + 0.14 * Math.abs(Math.sin(y / n * Math.PI * 24 + Math.abs(c - 0.5) * 2))); }
+  layer(RIB, rib, 80, 90, (i) => 0.3 - rib[i] * 0.5);
+  // creases: long soft ridges lying mostly one way, as cloth falls
+  const fold = blank(); for (let i = 0; i < 46; i++) { const cx = R() * n, cy = R() * n, a = (R() - 0.5) * 1.9 + (R() < 0.25 ? 1.2 : 0), L = 26 + R() * 50, r = 3.5 + R() * 7, k = (R() < 0.6 ? 1 : -1) * (0.35 + R() * 0.65), bend = (R() - 0.5) * 0.02, m = Math.ceil(L * 1.4), ca = Math.cos(a), sa = Math.sin(a), near = r * r * 6; for (let y = -m; y <= m; y++) for (let x = -m; x <= m; x++) { const s = x * ca + y * sa, t = -x * sa + y * ca + bend * s * s; if (t * t > near) continue; const g = Math.exp(-(t * t) / (r * r) - Math.pow(s / L, 4) * 2); if (g > 0.004) fold[(w(cy + y) | 0) * n + (w(cx + x) | 0)] += k * g; } }
+  layer(CREASE, fold, 300, 60, (i) => -fold[i] * 0.2);
+  microTex = new T.DataArrayTexture(out, n, n, 5); microTex.wrapS = microTex.wrapT = T.RepeatWrapping; microTex.magFilter = T.LinearFilter; microTex.minFilter = T.LinearMipmapLinearFilter; microTex.generateMipmaps = true; microTex.anisotropy = 8; microTex.needsUpdate = true; return microTex;
 };
 // hair cut across: r how tall each strand stands, g where it is thicker and thinner
 RP.face.strands = function () {
@@ -298,7 +334,7 @@ const PRE = `
 uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uA, uB2, uSleeve, uCuff, uTrim, uSock, uSockT, uShoe, uSole, uGlove, uBandL, uBandR, uLegL, uLegR;
 uniform vec4 uOn, uOn2, uSh, uEl, uHand, uBox, uBox2, uTop, uHB, uHBy, uCrew; uniform vec3 uArm, uShoeT; uniform float uVest; varying vec4 vMat; varying float vPart; varying vec3 vRest;
 uniform vec4 uTrou, uBelt, uArmL, uArmR; uniform vec3 uStripe; varying vec3 vTint, vSurf; float rpGlow = 0.0, rpMetal = 0.0;
-uniform float uNeck, uAcross, uPale, uSculpt; varying float vLayer; uniform sampler2D uStrand; vec3 rpN = vec3(0.5, 0.5, 0.1); float rpCav = 0.0, rpSeam = 0.0, rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0; vec2 rpKit = vec2(0.5, 0.02);
+uniform float uNeck, uAcross, uPale, uSculpt; varying float vLayer; uniform sampler2D uStrand; vec3 rpN = vec3(0.5, 0.5, 0.1); float rpCav = 0.0, rpSeam = 0.0, rpSkin = 0.0, rpRough = 0.8, rpEye = 0.0, rpHair = 0.0, rpWv = 0.0, rpFlat = 1.0; vec2 rpKit = vec2(0.5, 0.02);
 float rpLit(vec3 c) { return clamp(dot(c, vec3(0.3333)) / 0.617, 0.0, 1.6); }`;
 const MAP = `
  vec2 rpUv = vMapUv, rdx = dFdx(vMapUv), rdy = dFdy(vMapUv); vec4 rc, rn;
@@ -322,12 +358,17 @@ const MAP = `
    // where the head meets the body: two people's necks, so both sides run into one plain skin colour, with their own fine detail kept
    rpSeam = (1.0 - smoothstep(0.035, 0.085, vRest.y - uNeck)) * step(abs(vRest.x), 0.14) * mix(vMat.x, 1.0, (1.0 - smoothstep(0.004, 0.03, vRest.y - uNeck)) * smoothstep(-0.03, 0.0, vRest.z)); if (rpSeam > 0.0) { vec3 soft = textureLod(uHeadC, vMapUv, 5.0).rgb; col = mix(col, uFlat * uSkinH * mix(clamp(rc.rgb / max(soft, vec3(0.02)), 0.93, 1.06), vec3(1.0), vMat.y), vPart > 50.0 ? rpSeam : 0.0); rpN.xy = mix(rpN.xy, vec2(0.5), rpSeam); rpSky = mix(rpSky, 1.0, rpSeam); }
    if (vPart > 50.0 && vPart < 150.0) { float ld = smoothstep(0.12, 0.45, vLidOn); col = mix(col, uFlat * uSkinH * vec3(1.16, 1.06, 1.03), ld * 0.95); rpSky = mix(rpSky, 0.9, ld); rpN.xy = mix(rpN.xy, vec2(0.5), ld); }      // (a lid that is down shows skin that was folded away, and the picture has only the crease)
-   vec3 po = rpPores(vMapUv * (vPart > 50.0 ? 18.0 : 24.0)); rpCav = max(po.z, 0.0) * vMat.x; rpN.xy += po.xy * 0.17 * vMat.x; col *= 1.0 - 0.13 * po.z * vMat.x;
+   vec4 po = rpMicro(vMapUv * (vPart > 50.0 ? 18.0 : 24.0), 0.0); rpFine = po.w; rpCav = max(po.z, 0.0) * vMat.x; rpN.xy += po.xy * 0.17 * vMat.x; col *= 1.0 - 0.13 * po.z * vMat.x;
    if (vPart > 50.0 && vPart < 150.0) { float hr = smoothstep(0.0, 0.05, vRest.y - uNeck - 0.09) * (1.0 - smoothstep(0.30, 0.62, dot(rc.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333)))) * (1.0 - vMat.x * 0.6); rpHair = hr * 0.85; rpShift = rpStrands(rc.rgb); rpSkin *= 1.0 - 0.85 * hr; }
   }
+#ifdef STANDARD
+  if (vPart > 50.0 && vPart < 150.0) {      // where the face is oily, where it is thin (the ears, the sides of the nose), and lips, which are smoother
+   rpFace(vec3(abs(vRest.x), vBall.yz * 0.02), rc.rgb / max(uFlat, vec3(0.02)), rpSkin);
+  }
+#endif
   if (vPart < 50.0) {
 #ifdef RP_KIT
-   vec3 p = vRest, gx = dFdx(vRest), gy = dFdy(vRest); float sd = p.x < 0.0 ? -1.0 : 1.0, shade = rpLit(rc.rgb);
+   vec3 p = vRest, gx = dFdx(vRest), gy = dFdy(vRest); float sd = p.x < 0.0 ? -1.0 : 1.0, chest = smoothstep(1.10, 1.17, p.y) * smoothstep(1.46, 1.40, p.y) * smoothstep(-0.02, 0.03, p.z) * smoothstep(0.24, 0.2, abs(p.x)), shade = mix(rpLit(rc.rgb), 1.0, chest * 0.9);
    float boot = smoothstep(0.62, 0.86, rn.a), sock = smoothstep(0.1, 0.24, rn.a) * (1.0 - boot), kit = smoothstep(0.1, 0.35, rc.a) * (1.0 - sock - boot), shorts = step(0.75, vMat.w), sleeve = step(0.25, vMat.w) * (1.0 - shorts);
    vec3 q = vec3(abs(p.x), p.yz), ua = q - uSh.xyz, fa = q - uEl.xyz; float ut = dot(ua, normalize(uEl.xyz - uSh.xyz)), ft = dot(fa, normalize(uHand.xyz - uEl.xyz)) / length(uHand.xyz - uEl.xyz), arm = step(0.0, ut) * step(0.85, p.y) * (1.0 - kit);
    if (kit > 0.0) {
@@ -359,12 +400,18 @@ const MAP = `
    // a body with ankle socks only (the basketball player): the rest of a taller sock is painted up the shin, and a high-top up round the ankle
    if (uCrew.x > 0.0 && bare > 0.5 && p.y < uCrew.x) { cv = mix(uSock, uSockT, step(uCrew.x - 0.034, p.y) * step(p.y, uCrew.x - 0.014) * uOn.w) * sl; cvd = 1.0; }
    if (uCrew.y > 0.0) { if (uOn.z < 0.5 && boot < 0.5 && kit < 0.5 && p.y < uCrew.y) { cv = (p.y > uCrew.y - 0.012 ? uShoeT : uShoe) * sl; cvd = 1.0; } if (boot > 0.5 && rc.r > rc.g * 1.7 + 0.03) cv = uShoeT * shade; }
+   rpCloth = max(cvd, clamp(kit + sock + (uTrou.x > 0.5 && p.y < 0.995 && abs(p.x) < 0.3 ? 1.0 : 0.0), 0.0, 1.0)) * (1.0 - boot); rpWv = sock > 0.5 || (uCrew.x > 0.0 && p.y < uCrew.x && kit < 0.5) ? 3.0 : 1.0; rpFlat = 0.6 - 0.6 * chest;      // cloth hangs over the chest, it isn't painted on: the body's own bumps go
    col = cv; rpSkin *= 1.0 - max(cvd, clamp(kit + sock + boot, 0.0, 1.0)); rpN.xy = mix(rpN.xy, vec2(0.5), cvd * 0.5);
 #else
-   col *= mix(vec3(1.0), uA, rc.a) * mix(vec3(1.0), uB2, rn.a * (1.0 - rc.a));
+   col *= mix(vec3(1.0), uA, rc.a) * mix(vec3(1.0), uB2, rn.a * (1.0 - rc.a)); rpCloth = max(rc.a, rn.a) * step(0.09, vRest.y); rpWv = rn.a > rc.a ? 2.0 : 1.0;
+#endif
+#ifdef STANDARD
+   if (rpCloth > 0.02) { vec4 wv = rpWeave(rpUv, rpWv, rpWv > 2.5 ? 26.0 : rpWv > 1.5 ? 40.0 : 44.0, 0.66) * rpCloth; rpN.xy = mix(vec2(0.5), rpN.xy, mix(1.0, rpFlat, rpCloth)) + wv.xy * 0.36; col *= 1.0 - 0.36 * wv.z; rpFine = wv.w; }
+#else
+   if (rpCloth > 0.02) col *= 1.0 - rpCloth * (0.52 * rpMicro(rpUv * 3.1, 4.0).y + 0.30 * rpMicro(rpUv * 44.0, rpWv).z);      // (a slow device, whose light doesn't see tilts: the folds and the weave as light and shade)
 #endif
   }
-  diffuseColor.rgb = col; rpRough = mix(mix(rpRough, 0.5, rpN.b * 0.5), mix(0.66, 0.46, rpN.b), rpSkin); rpRough = mix(rpRough, 0.08, rpEye);
+  diffuseColor.rgb = col; rpRough = mix(mix(mix(rpRough, 0.5, rpN.b * 0.5), 0.9, rpCloth) + 0.10 * rpFine, mix(0.64, 0.50, rpN.b) + (vPart > 50.0 ? 0.03 : 0.05) - 0.17 * rpOily + 0.13 * rpFine, rpSkin); rpRough = clamp(rpRough, 0.24, 1.0); rpRough = mix(rpRough, 0.08, rpEye);
  }
  // a headband is painted on the head itself (skin and hair), a little higher at the front than the back
  if (uHB.w > 0.5 && vPart > 50.0) { float hy = vRest.y - (vRest.z - uHBy.z) * 0.12; if (hy > uHBy.x && hy < uHBy.y) { diffuseColor.rgb = uHB.rgb * (0.82 + 0.18 * smoothstep(uHBy.x, uHBy.x + 0.008, hy)); rpSkin = 0.0; rpRough = 0.85; rpN.xy = vec2(0.5); } }
@@ -402,13 +449,13 @@ function material(o, body, head, u) {
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rpRough;')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = rpMetal;')
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n if (rpHair > 0.9) normal = nonPerturbedNormal = normalize(vNormal);')      // hair is lit as one round head of it, whichever way a card faces
-      .replace('#include <normal_fragment_maps>', 'if (rpHair < 0.9) {\n' + NMAP + '\n}\n if (rpEye > 0.5) { vec3 lk = normalize(vLook); normal = normalize(normal + (normal - lk * dot(normal, lk)) * rpCornea); }\n if (rpHair > 0.02) { vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz + vec3(0.0, 0.0, 0.25)); rpStrand = normalize(up - normal * dot(up, normal) + 0.001); }')
+      .replace('#include <normal_fragment_maps>', 'rpSoft = normal; if (rpHair < 0.9) {\n' + NMAP + '\n}\n if (rpEye > 0.5) { vec3 lk = normalize(vLook); normal = normalize(normal + (normal - lk * dot(normal, lk)) * rpCornea); }\n if (rpHair > 0.02) { vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz + vec3(0.0, 0.0, 0.25)); rpStrand = normalize(up - normal * dot(up, normal) + 0.001); }')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularF90 = mix(0.3, 1.0, max(max(rpSkin, rpEye), rpN.b)); if (rpHair > 0.3) { material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12; }')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + RP.face.wet)
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.indirectDiffuse *= vec3(pow(rpSky, 0.85), rpSky, rpSky); reflectedLight.indirectSpecular *= rpSky * rpSky;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * rpGlow;' + (rim ? '\n { float rf = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0); totalEmissiveRadiance += (diffuseColor.rgb * 0.7 + 0.12 * (1.0 - rpHair)) * vec3(' + rc + ') * (rf * rf * rf * ' + (rim * 0.6).toFixed(3) + ' * (0.35 + 0.65 * clamp(normal.y * 0.5 + 0.5, 0.0, 1.0))); }' : ''));
   };
-  m.customProgramCacheKey = () => 'rp2:' + (low ? 'l' : 's') + rim + rc;
+  m.customProgramCacheKey = () => 'rp3:' + (low ? 'l' : 's') + rim + rc;
   return m;
 }
 // no kit picture: a shirt and shorts in one colour each (the picture's top half is the shirt)

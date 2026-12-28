@@ -305,7 +305,7 @@
   // y on a body 0 cloth (to 0.45: plainer), 1 its own skin, 2 skin painted over cloth; on a head 0 skin, 1 the eyes, 2 the throat)
   const PRE = (window.RealPeople ? window.RealPeople.face.fpars.replace(/varying (vec3|float)/g, '$1') : '') + `
 uniform vec3 uBallL, uBallR; uniform float uBallR0, uAcross; uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uThroat, uBlink, uMarks, uPaint, uBald;
-varying vec2 vRU, vAR; vec3 rlN = vec3(0.0); float rlSkin = 0.0;
+varying vec2 vRU, vAR; vec3 rlN = vec3(0.0); float rlSkin = 0.0, rlFab = 0.0; vec4 rlMic = vec4(0.0);      // (rlMic: skin or cloth close up, from ../peoplekit/people.js)
 float rlL(vec3 c) { return dot(c, vec3(0.3333)); }
 float rlG(vec2 d, float s) { return exp(-dot(d, d) / (s * s)); }`;
   const SHADE = `
@@ -314,9 +314,9 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
   if (vAR.x < 1.5 || vAR.x > 3.5) {
     bool boot = vAR.x > 3.5;
     vec4 tx = boot ? textureGrad(uFC, ru, dx, dy) : textureGrad(uBC, ru, dx, dy), tn = boot ? textureGrad(uFN, ru, dx, dy) : textureGrad(uBN, ru, dx, dy);
-    rlN = tn.xyz;
+    rlN = tn.xyz; rlMic = rpMicro(ru * (vAR.y > 0.5 ? 24.0 : 40.0), boot || vAR.y > 0.5 ? 0.0 : 2.0); rlFab = boot || vAR.y > 0.5 ? 0.0 : 1.0;
     if (vAR.y > 1.5) { diffuseColor.rgb *= 0.93 + 0.14 * texture(uDirtN, vBP * 40.0).r; rlN = vec3(0.0); }
-    else if (vAR.y > 0.5) diffuseColor.rgb *= tx.rgb;
+    else if (vAR.y > 0.5) { diffuseColor.rgb *= tx.rgb; rlSkin = 1.0; }
     else {
       float cl = max(tx.a, tn.a), sh = rlL(tx.rgb) / 0.617, other = sqrt(rlL(tx.rgb) / 0.07);
       // (its hem, over the belt, is plainer: the picture has a dark gap there, between a jacket and trousers it is not worn with here)
@@ -367,7 +367,7 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
         if (uPaint > 0.5) col = mix(col, vec3(0.62, 0.016, 0.01), smoothstep(0.0105, 0.0088, abs(q.y - 0.014 + 0.026 - 0.002 * ax / 0.068)) * smoothstep(0.072, 0.066, ax) * 0.95);
       }
       if (q.y > -0.1 && rpMouth(ru, 1.0, uAcross) > 0.5) col = tx.rgb * tint * 0.3;
-      rlSkin = 1.0 - hairy;
+      rlSkin = 1.0 - hairy; rlMic = rpMicro(ru * 18.0, 0.0); rpFace(vec3(abs(q.x), q.yz - uBallL.yz), tx.rgb / max(uTone, 0.02), 1.0);
     } else if (vAR.y < 1.5) {
       // the eyes: the iris in the colour picked, and the lids shutting over them
       vBall = (q - (q.x > 0.0 ? uBallL : uBallR)) / uBallR0; col = rpEyeball(); rlN = vec3(0.0);
@@ -379,6 +379,7 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
     col = mix(col, uSkinC * mix(1.0, clamp(rlL(tx.rgb) / (vAR.y > 1.5 ? uThroat : uTone), 0.6, 1.2), 0.6) * 0.92, foot);
     diffuseColor.rgb = col;
   }
+  diffuseColor.rgb *= 1.0 - rlMic.z * (rlFab > 0.5 ? 0.28 : 0.13 * rlSkin);
 } else if (vAR.x > 2.5) {
   // the hair: fine strands running down it
   // (light hair shows them far less than dark hair: at the same strength it looks spotted)
@@ -391,7 +392,7 @@ if (dot(rlN, rlN) > 0.0) {
   vec3 q1p = cross(q1, normal), q0p = cross(normal, q0), tT = q1p * st0.x + q0p * st1.x, tB = q1p * st0.y + q0p * st1.y;
   float det = max(dot(tT, tT), dot(tB, tB));
   if (det > 0.0) {
-    vec2 m = rlN.xy * 2.0 - 1.0; float sc = inversesqrt(det);
+    vec2 m = rlN.xy * 2.0 - 1.0 + rlMic.xy * (rlFab > 0.5 ? 0.6 : 0.34 * rlSkin); float sc = inversesqrt(det);
     normal = normalize(tT * (m.x * sc) + tB * (m.y * sc) + normal * sqrt(max(0.0, 1.0 - dot(m, m))));
   }
 }`;
