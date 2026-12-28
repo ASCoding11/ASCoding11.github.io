@@ -124,6 +124,8 @@
   // ------------------------------------------------------------------ the room
   room = RP.Rooms.add({
     id: 'subway', at: { x: 0, z: 0, yaw: 0 }, lift: HIGH, noWall: true, a: 1, b: 0.8, lazy: function () { return false; },
+    // the two stairs, foot to top (flight() in tools/rooms/rooms/subway.py): platform to mezzanine, mezzanine to street
+    flights: [{ line: [[0, 24.5], [0, 18.8]], y: [0, 3.15] }, { line: [[0, 6.85], [0, 1.15]], y: [3.15, 6.3] }],
     use: function (r) {
       var p = r.points; ids = []; build(r); hang(r); function use(id, u) { u.id = 'subway.' + id; ids.push(u.id); RP.Use.add(u); }
       bars = [RP.W.addBox({ x: r.at(0, 0, GATE).x, z: r.at(0, 0, GATE).z, y0: r.fl + 3.15, y1: r.fl + 4.13, hx: 2.0, hz: 0.09, yaw: r.yaw, mat: 'metal', kind: 'gate', room: 'subway', live: true })]; r.boxes.push(bars[0]);

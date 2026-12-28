@@ -9,6 +9,8 @@
   function room() { var r = RP.Rooms.all[J]; return r.st === 'in' ? r : null; }
   function lift(r) { var b = r.parts.boards; if (!b || b.up) return; b.up = true; b.show(false); RP.W.navStale = true; if (RP.FX) { var q = r.points.workshop; RP.FX.dust(q.x - 0.9, q.y + 0.1, q.z, 0, 1, 0, '#c9bfae', 12, 0.3, 1.2); } if (RP.Audio.play) RP.Audio.play('door.wood.open', { gain: 0.8, rate: 0.8 }); }
   RP.Rooms.add({ id: J, at: { x: 475.935, z: -156.55, yaw: 0 },
+    // the stairs to the workshop, foot to top (tools/rooms/rooms/jewel.py), so whoever is after you can follow
+    flights: [{ line: [[5.17, 2.85], [5.17, 8.15]], y: [0, 3] }],
     rob: { clerk: { kind: 'guest', name: 'Pike' }, till: { cash: [300, 600] }, safe: { at: 'safe', loot: 'loot', cash: [3500, 5000] }, fuse: 'fuse', bell: 5, not: [M9],
       cases: { a: [450, 1.6], b: [550, 2], c: [700, 2.4], d: [800, 2.8], e: [900, 3.2], f: [1200, 3.8], g: [1400, 4.4], h: [2600, 5] },
       staff: function (q) { return q.z > 12.1 || q.x < -2.35; } },
