@@ -179,6 +179,8 @@ mesh), metal into thin plates and dark rods, hay into straws; a tree also sheds 
 pieces built with no material that would otherwise count as stone (the tractor, the log pile, the timber posts); it
 changes only how they look breaking, not health or sound. Pieces share the `BIT_CAP` pool; Fast graphics and phones
 get about half.
+A crate is small and was hard to see breaking from a few metres off, so it throws more and bigger boards, a little
+higher and for longer, in a puff of pale sawdust (small cubes from the same pool that drift up; none with reduced motion).
 
 **Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
 shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map

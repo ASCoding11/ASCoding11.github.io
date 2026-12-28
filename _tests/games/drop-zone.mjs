@@ -173,6 +173,12 @@ export default {
       const [, hip] = await chest(false), [on, aimed] = await chest(true);
       t.check(on && aimed > hip - .12, `looking up, your chest is at ${hip.toFixed(2)} of the way up the view from the hip and ${aimed.toFixed(2)} aiming (no more than 0.12 lower wanted)${on ? '' : ', and you are not aiming'}`);
     },
+    'a breaking crate goes up in a cloud of sawdust you can see from across a yard': async t => {
+      await field(t);
+      const g = await t.eval(() => { const D = __dz, P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === 'crate'); if (!P) return null; D.bits.length = 0; D.mpBreak(P, true);
+        return { boards: D.bits.filter(b => b.box).length, dust: D.bits.filter(b => !b.box && !b.rock && b.g < 0 && b.size > .3 && b.life >= .6).length }; });
+      t.check(g && g.boards >= 8 && g.dust >= 6, g ? `a broken crate threw ${g.boards} boards and ${g.dust} puffs of sawdust (8 and 6 wanted)` : 'no crate to break');
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -971,6 +977,7 @@ export default {
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'aiming lifts the camera as much as the hip', find: 'liftFor(tgt,pivot,U,back,near,vp,ads&&w?', put: 'liftFor(tgt,pivot,U,back,near,vp,0?', test: 'aiming upward over the shoulder, your body stays in the picture' },
+    { name: 'a crate leaves no sawdust', find: 'const box=R===DEBRIS.crate,', put: 'const box=false,', test: 'a breaking crate goes up in a cloud of sawdust you can see from across a yard' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(owner&&owner.pos)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },

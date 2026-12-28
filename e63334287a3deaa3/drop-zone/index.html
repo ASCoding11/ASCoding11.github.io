@@ -4671,14 +4671,16 @@ const DEBRIS={wood:[[4,1.3,.1,.26,0],[6,.7,.05,.08,0xd9b07a]],crate:[[6,.95,.14,
 const shade=(hex,k)=>_col.setHex(hex).multiplyScalar(k).getHex();
 function debris(P){
   const lo=gfxPref==='fast'||touchUI,mn=P.min,mx=P.max,ex=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],big=Math.max(...ex),R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,rock=R===DEBRIS.stone;
-  const sz=clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
+  const box=R===DEBRIS.crate,sz=box?1.3:clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:box?18:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
   const throwIt=(p,box,hex,life,grav,isRock,lift)=>{const out=new V3(p.x-_mc.x,0,p.z-_mc.z).normalize().multiplyScalar(1+Math.random()*2.2);
     bit(p,RM?new V3():out.add(rv(2,0)).setY(Math.random()*lift),hex,1,life,grav);const b=bits[bits.length-1];b.rock=isRock;b.box=box;b.q=q();b.a=0;
     b.flat=isRock?q():new THREE.Quaternion().setFromAxisAngle(_cl.set(0,1,0),Math.random()*6.28);b.w=RM?0:(3+Math.random()*7)*(Math.random()<.5?-1:1);
     b.ax=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();b.floor=floor+(isRock?box.y*.4:.04)+Math.random()*.05};
   const at=i=>(mn[i]+mx[i])/2+(Math.random()-.5)*Math.min(ex[i],4.5)*.85;
   for(let i=0;i<n;i++){const r=R[i*7%10<R[0][0]?0:1],j=()=>sz*(.65+Math.random()*.7);
-    throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),1.2+Math.random()*.6,rock?16:13,rock,rock?4:5)}
+    throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),(box?1.7:1.2)+Math.random()*.6,rock?16:13,rock,rock?4:box?6.5:5)}
+  // a crate is small, so it also goes up in a cloud of its own sawdust: what you see of it from across a yard
+  if(box&&!RM)for(let i=0;i<(lo?6:11);i++)bit(new V3(at(0),at(1),at(2)),new V3((Math.random()-.5)*2.4,.5+Math.random()*1.6,(Math.random()-.5)*2.4),i%3?0xe3cfa4:shade(P.hex,1.25),.34+Math.random()*.3,.6+Math.random()*.5,-.4);
   if(P.leaf!=null)for(let i=0;i<(lo?8:16);i++)throwIt(new V3(at(0),mx[1]-Math.random()*Math.min(ex[1]*.45,2.5),at(2)),new V3(.26,.025,.17),shade(P.leaf,.85+Math.random()*.4),1.5+Math.random()*.8,3.5,false,2);
 }
 // a knockout: a burst of stars, confetti in the player's colour and a few pale puffs that drift up (no mess)
