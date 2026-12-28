@@ -544,7 +544,10 @@
      as the warning ends. Slowing the whole move to fit the warning made every blow drift in. After it the arms come
      down over all that is left of the move. */
   AP.windUp = function (name, secs) {
+    var had = this.moves.map(function (o) { return [o, o.fadeOut > 0 && !o.keep ? Math.min(1, o.fadeT / o.fadeOut) : 0]; });
     var m = this.move(name), h = m && m.def.hit;
+    /* An arm still raised from a blow that never came goes over to this one slowly, not in the few frames a real blow takes. */
+    had.forEach(function (x) { var o = x[0]; if (o.old && o.snap != null && o.t <= o.snap) { o.keep = 0; o.fadeOut = .3; o.fadeT = .3 * x[1]; } });
     if (!h) return m;
     var top = h[0] * .5, blow = h[0] + .02 - top;
     m.snap = top; m.tin = top * .75; m.tout = m.dur - h[1] - .03; m.speed = top / Math.max(.06, secs - blow);
@@ -1093,7 +1096,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && TL.R && TL.R.q && TL.R.q.shadow)) this._legs(dt, free);
+    this._near(dt, free, lod === 0 || !!(lod === 1 && TL.R && TL.R.q && TL.R.q.shadow));
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     if (this.handAt && lod < 2) this._reachOut();
@@ -1105,9 +1108,15 @@
   // ---- 4: feet. The stride stretched or shortened to the speed (stride warping), the feet held still on the ground
   // while standing (turning on the spot takes steps), feet on stairs and slopes with the hips coming down.
   var _fe = [new T.Vector3(), new T.Vector3()];
-  var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
+  var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _gt = { l: new T.Vector3(), r: new T.Vector3() }, _gq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
   var FS = ['l', 'r'];
-  AP._legs = function (dt, free) {
+  /* The feet pass is only for people near enough to see it. It comes and goes over a quarter of a second: dropped in one frame, his hips jump by as much as it had moved them. */
+  AP._near = function (dt, free, on) {
+    var w = this._lgW == null || this._snap ? (on ? 1 : 0) : M.clamp(this._lgW + (on ? dt : -dt) * 4, 0, 1);
+    this._lgW = w;
+    if (w > 0) this._legs(dt, free, M.smooth(w)); else this._fd = this._lk = null;
+  };
+  AP._legs = function (dt, free, near) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     if (!TL.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
     // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
@@ -1115,7 +1124,7 @@
     if (ry - TL.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = null; return; }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
-    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
+    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _gt[s].copy(_ft[s]); _gq[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
@@ -1194,9 +1203,11 @@
     if (this._hb) { var hb = this._hb; drop -= Math.max(-.06, hb.x[6]); hx += AXL.x * hb.x[7] + AXF.x * hb.x[8]; hz += AXL.z * hb.x[7] + AXF.z * hb.x[8]; }
     // standing about: the weight over one leg, the hips tipped with it, over feet that stay
     var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
+    if (near < 1) { drop *= near; hx *= near; hz *= near; }
     if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
-    if (sd && sd.w > .002) sd.hips(this._turn);
+    if (sd && sd.w > .002) sd.hips(this._turn, near);
     if (!changed) return;
+    if (near < 1) for (i = 0; i < 2; i++) { s = i ? 'r' : 'l'; _ft[s].lerp(_gt[s], 1 - near); _fq[s].slerp(_gq[s], 1 - near); }
     for (i = 0; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
       // the knee keeps the way it was bending (out to the side in a wide crouch), turned a little forward
