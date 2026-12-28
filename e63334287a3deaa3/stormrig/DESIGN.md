@@ -245,8 +245,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
   wide like a frog. He pushes up on his hands (or sits up, from his back), brings one knee under him, plants the other foot and
-  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
-  (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
+  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged, and far off
+  (LOD 2) it is the same pose (about 0.1 ms more for each far man while he is getting up). A stepping foot leaves the ground,
+  goes, and is set down, so it does not skate. On a hill he gets up off the slope he is on. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the

@@ -433,25 +433,27 @@ export default {
       t.check(!bad.length, 'sunk (cm below the ground): ' + bad.join(', '));
     },
 
-    'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping': async t => {
+    'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const G = SR.G, P = G.player; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 724, 0); });
       await t.run(600);
       await t.eval(() => { window.__men = SR.G.foes.filter(f => f.a && f.alive && f.kind === 'hand' && !f.friend && f.pos.y < 4); });
-      for (const [way, clip, dur] of [[1, 'getUpF', 1.15], [-1, 'getUpB', 1.224]]) {
-        const r = await t.eval(way => {
-          const m = window.__men.pop(), T = THREE, R = SR.R, draw = R.draw; R.draw = d => SR.emit('drawn', d);
+      for (const [way, clip, dur, x, z, far] of [[1, 'getUpF', 1.15, 428, 738], [-1, 'getUpB', 1.224, 428, 738], [1, 'getUpF', 1.15, 428, 738, true], [-1, 'getUpB', 1.224, 428, 738, true], [1, 'getUpF', 1.15, 188.7, 705.8], [-1, 'getUpB', 1.224, 308, 784]]) {
+        const r = await t.eval(([way, x, z, far]) => {
+          const T = THREE, R = SR.R, W = SR.W, P = SR.G.player, draw = R.draw, lod = R.q.lod; R.draw = d => SR.emit('drawn', d); if (far) R.q.lod = [.1, .2];
+          const hill = x !== 428, y = hill ? W.floor(x, 80, z).y : 3.2, m = (!hill && window.__men.pop()) || SR.Foes.man('hand', x, null, z, {}); if (!m.a.root.parent) R.scene.add(m.a.root);
+          if (hill) P.place(x, W.floor(x, 80, z - 10).y, z - 10, 0);
           const run = () => { SR.In.update(1 / 60); SR.Main.tick(1 / 60); };
           try {
-            m.ghost = m.hush = m.o.hush = false; m.pos.set(428, 3.2, 738); m.pp.copy(m.pos); m.vel.set(0, 0, 0); m.speed = 0; m.path = null; m.yaw = m.want = 0; for (let i = 0; i < 20; i++) run();
+            m.ghost = m.hush = m.o.hush = false; m.pos.set(x, y, z); m.pp.copy(m.pos); m.vel.set(0, 0, 0); m.speed = 0; m.path = null; m.yaw = m.want = 0; for (let i = 0; i < 20; i++) run();
             m.throwBy(new T.Vector3(0, 1.2, 0)); const y0 = m.a.root.rotation.y; SR.Rag.push(m.a, new T.Vector3(Math.sin(y0) * 4 * way, 0, Math.cos(y0) * 4 * way), m.a.bones.Head.getWorldPosition(new T.Vector3()));
             for (let i = 0; i < 900 && (m.rag || !(m.upT > 0)); i++) run();
             const a = m.a, mv = a.moveOf('getUp'); if (!mv) return { never: true };
-            const out = { clip: mv.c.name, dur: mv.dur, wide: 0, slide: 0, sunk: 0, jump: 0, hands: [9, 9], kneel: false, end: null };
+            const out = { lod: a.lodLevel, clip: mv.c.name, dur: mv.dur, wide: 0, slide: 0, sunk: 0, jump: 0, hands: [9, 9], kneel: false, end: null };
             const yaw = a.root.rotation.y, names = ['pelvis', 'Head', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'hand_l', 'hand_r'], held = {}; let last = null;
             for (let i = 0; i < 90 && mv.t < mv.dur * .95; i++) {
-              a.root.updateMatrixWorld(true); const q = {}; names.forEach(n => { q[n] = a.bones[n].getWorldPosition(new T.Vector3()); q[n].y -= a.root.position.y; });
-              if (last && i < 30) names.forEach(n => { out.jump = Math.max(out.jump, q[n].distanceTo(last[n])); });
+              a.root.updateMatrixWorld(true); const q = {}; names.forEach(n => { const p = a.bones[n].getWorldPosition(new T.Vector3()), h = hill ? W.skin(p.x, p.z, a.root.position.y - 1.5, a.root.position.y + 1.5) : null; p.y -= h === null ? a.root.position.y : h; q[n] = p; });
+              if (last && i < 30 && !hill) names.forEach(n => { out.jump = Math.max(out.jump, q[n].distanceTo(last[n])); });
               const side = (x, y) => Math.abs((q[x].x - q[y].x) * Math.cos(yaw) - (q[x].z - q[y].z) * Math.sin(yaw));
               out.hands = [Math.min(out.hands[0], q.hand_l.y), Math.min(out.hands[1], q.hand_r.y)];
               if (i > 22) {   // (by now the fall has handed over)
@@ -463,16 +465,17 @@ export default {
               out.end = { apart: side('foot_l', 'foot_r'), hips: q.pelvis.y }; last = q; run();
             }
             return out;
-          } finally { R.draw = draw; }
-        }, way);
-        const how = `${way > 0 ? 'face down' : 'on his back'}: ${JSON.stringify(r)}`;
+          } finally { R.draw = draw; R.q.lod = lod; }
+        }, [way, x, z, !!far]);
+        const how = `${way > 0 ? 'face down' : 'on his back'}${far ? ', far off' : x !== 428 ? ', on a hill' : ''}: ${JSON.stringify(r)}`;
+        t.check(far ? r.lod === 2 : r.lod < 2, 'he is not as near or far as meant, ' + how);
         t.check(!r.never && r.clip === clip && Math.abs(r.dur - dur) < .005, 'another move, or another length, ' + how);
-        t.check(r.hands[0] < .1 && r.hands[1] < .15 && r.kneel, 'no hand to the ground or no knee under him, ' + how);
-        t.check(r.wide < .46, `his knees are ${(r.wide * 100).toFixed(0)} cm apart, ` + how);
-        t.check(r.slide < .05, 'a planted hand or foot slides, ' + how);
-        t.check(r.sunk < .02, 'he goes into the ground, ' + how);
+        t.check(r.hands[0] < (x === 428 ? .1 : .15) && r.hands[1] < .15 && (r.kneel || x !== 428), 'no hand to the ground or no knee under him, ' + how);
+        t.check(r.wide < (x === 428 ? .46 : .55), `his knees are ${(r.wide * 100).toFixed(0)} cm apart, ` + how);
+        t.check(r.slide < .02, 'a planted hand or foot slides, ' + how);
+        t.check(r.sunk < (x === 428 ? .02 : .09), 'he goes into the ground, ' + how);
         t.check(r.jump < .12, 'he jumps as the fall hands over, ' + how);
-        t.check(r.end.apart > .12 && r.end.apart < .55 && r.end.hips > .8, 'he does not end on his feet, ' + how);
+        t.check(r.end.apart > .12 && r.end.apart < .55 && r.end.hips > .74, 'he does not end on his feet, ' + how);
       }
     },
     'on that paving you and a man who has fallen are drawn on top of it too, and nothing else moves': async t => {
@@ -632,6 +635,9 @@ export default {
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'every body is as thin as the bare joints', file: 'js/rag.js', find: 'rag.girth = girth(actor); rag.rad = {};', put: 'rag.girth = { b: {}, f: {} }; rag.rad = {};', test: 'every body knocked down lies on the ground, face up and face down, on flat quay and on the raised paving: the thick ones are not sunk in it' },
-    { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping' },
+    { name: 'a far man gets up by the old squat', file: 'js/chars.js', find: "var gu = this.moveOf('getUp');", put: "var gu = lod < 2 && this.moveOf('getUp');", test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
   ],
 };

@@ -702,7 +702,7 @@
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
     // laid over with the ground under it (a.lie, about the soles, in the root's own frame): a hard landing on a slope
     if (this.lie) { this.model.quaternion.premultiply(this.lie); this.model.position.applyQuaternion(this.lie); this.model.position.x -= this.nudge; this.model.position.z += this.nudgeZ; }
-    if (this._blendFrom && !(this.lodLevel < 2 && this.moveOf('getUp'))) this._ragBlend(dt);   // (near to, a man getting up blends after his pose is made)
+    if (this._blendFrom && !this.moveOf('getUp')) this._ragBlend(dt);   // (a man getting up blends after his pose is made)
     this.root.updateMatrixWorld(true);
     this._post(dt);
     if (this.dead) this._deadFit(dt);
@@ -931,7 +931,7 @@
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
         if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, m.c.hit)) * d.hips * w * (1 - still);
       } else if (d.proc === 'getUp') {
-        if (this.lodLevel >= 2) { A.sample(m.c, Math.min(m.t * m.g.speed, m.g.end), T1); A.mix(P, T1, w); }   // (near to, _getUpPose moves him: far off, the capture will do)
+        // (_getUpPose moves him, after the pose is applied)
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
@@ -956,7 +956,7 @@
   var _rbq = new T.Quaternion(), _rbp = new T.Vector3();
   AP._ragBlend = function (dt) {
     this._blendT -= dt; var bu = M.smooth(Math.max(0, this._blendT / this._blendMax)), b = this.bones;
-    var gua = this._guArm && this.lodLevel < 2 && this.moveOf('getUp');   // (getting up, the arms are reached from where they lay instead: a turn blended joint by joint can flip over)
+    var gua = this._guArm && this.moveOf('getUp');   // (getting up, the arms are reached from where they lay instead: a turn blended joint by joint can flip over)
     for (var k in this._blendFrom) { var bb = b[k]; if (bb && k !== 'pelvis' && !(gua && /^(upper|lower)arm_[lr]$/.test(k))) bb.quaternion.slerp(this._blendFrom[k], bu); }
     var pb = b.pelvis;
     if (this._blendPelW) {
@@ -1091,8 +1091,16 @@
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
     if (this.handAt && lod < 2) this._reachOut(dt);
-    var gu = lod < 2 && this.moveOf('getUp');
-    if (gu) { this._getUpPose(gu); if (this._blendFrom) this._ragBlend(dt); this._getUpArms(gu); this._palms(); this._soles(); }
+    var gu = this.moveOf('getUp');
+    if (gu) {
+      // (on a hill he gets up off the slope he lies on, not off a level floor through the middle of it)
+      var pl = this.plane, o = this.root.position;
+      if (!pl && this.up != null && SR.W.skin) {   // (read once, as he begins: a slope that was read again each picture would shift his hands under him)
+        if (!gu.pl) { var h = SR.W.skin(o.x, o.z, o.y - 0.6, o.y + 0.6); if (h !== null) gu.pl = slope(o.x, o.z, h, new T.Vector2()); }
+        this.plane = gu.pl || null;
+      }
+      this._getUpPose(gu); if (this._blendFrom) this._ragBlend(dt); this._getUpArms(gu); this._palms(); this._soles(); this.plane = pl;
+    }
     this._quickest(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
@@ -1290,7 +1298,8 @@
     var a = k[i], b = k[Math.min(i + 1, k.length - 1)], t = b[0] > a[0] ? M.smooth((u - a[0]) / (b[0] - a[0])) : 0;
     var va = a[1] == null ? base : a[1], vb = b[1] == null ? base : b[1];
     if (!out) return va + (vb - va) * t;
-    out.set(0, 0, 0); if (va.isVector3) out.copy(va); else out.fromArray(va); _gu.copy(vb.isVector3 ? vb : _gv.fromArray(vb)); out.lerp(_gu, t); out.y += (b[2] || 0) * Math.sin(Math.PI * t);
+    var up = t; if (b[2] && b[0] > a[0]) t = M.smooth(M.clamp(((u - a[0]) / (b[0] - a[0]) - 0.15) / 0.65, 0, 1));   // (a stepping foot leaves the ground, goes, and is set down: it does not skate)
+    out.set(0, 0, 0); if (va.isVector3) out.copy(va); else out.fromArray(va); _gu.copy(vb.isVector3 ? vb : _gv.fromArray(vb)); out.lerp(_gu, t); out.y += (b[2] || 0) * Math.sin(Math.PI * up);
     return out;
   }
   var _gu = new T.Vector3(), _gv = new T.Vector3(), _gb = { pel: new T.Vector3(), ftl: new T.Vector3(), ftr: new T.Vector3(), hdl: new T.Vector3(), hdr: new T.Vector3() };
@@ -1312,7 +1321,9 @@
     var pl = this.plane, i, s, P0 = R.position;
     function local(o, out) { o.getWorldPosition(out).sub(P0); var x = out.dot(AXL), z = out.dot(AXF); return out.set(x / hs, out.y / hs, z / hs); }
     function world(v, out) { var x = v.x, y = v.y, z = v.z; out.copy(P0).addScaledVector(AXL, x * hs).addScaledVector(AXF, z * hs); out.y += y * hs; if (pl) out.y += pl.x * (out.x - P0.x) + pl.y * (out.z - P0.z); return out; }
-    local(pb, _gb.pel); local(b.foot_l, _gb.ftl); local(b.foot_r, _gb.ftr); 
+    local(pb, _gb.pel); local(b.foot_l, _gb.ftl); local(b.foot_r, _gb.ftr);
+    var iw = pl ? M.smooth(this._ikw || 0) : 0;   // (where the legs have already stood him on the slope, it is not added a second time)
+    if (iw) [_gb.pel, _gb.ftl, _gb.ftr].forEach(function (v) { v.y -= iw * (pl.x * (AXL.x * v.x + AXF.x * v.z) + pl.y * (AXL.z * v.x + AXF.z * v.z)); });
     b.foot_l.getWorldQuaternion(_gfq[0]); b.foot_r.getWorldQuaternion(_gfq[1]);
     // the hips: where they are, how far the body leans over them, and the back's own bend
     var pitch = track(g.pitch, u, 0) * D, curl = track(g.curl, u, 0) * D;
@@ -1391,8 +1402,8 @@
   AP._palms = function () {
     for (var b = this.bones, y0 = this.root.position.y, hs = this.hs, i = 0; i < 2; i++) {
       var s = FS[i], up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], kn = b['middle_01_' + s]; if (!hd) return;
-      hd.getWorldPosition(_v2); var n = y0 + 0.045 * hs - _v2.y; if (kn) n = Math.max(n, y0 + 0.025 * hs - kn.getWorldPosition(_v).y); if (n < 0.002) continue;
-      _v2.y += n; hd.getWorldQuaternion(_fdq); lo.getWorldPosition(_fk); _v.subVectors(_fk, up.getWorldPosition(_v)).normalize(); _fk.addScaledVector(_v, 0.3); _fk.y = Math.max(_fk.y, y0 + 0.08); ikPole(up, lo, hd, _v2, _fk, 1); setWorldQ(hd, _fdq);
+      hd.getWorldPosition(_v2); var pl = this.plane, o = this.root.position, gy = y0 + (pl ? pl.x * (_v2.x - o.x) + pl.y * (_v2.z - o.z) : 0), n = gy + 0.045 * hs - _v2.y; if (kn) n = Math.max(n, gy + 0.025 * hs - kn.getWorldPosition(_v).y); if (n < 0.002) continue;
+      _v2.y += n; hd.getWorldQuaternion(_fdq); lo.getWorldPosition(_fk); _v.subVectors(_fk, up.getWorldPosition(_v)).normalize(); _fk.addScaledVector(_v, 0.3); _fk.y = Math.max(_fk.y, gy + 0.08); ikPole(up, lo, hd, _v2, _fk, 1); setWorldQ(hd, _fdq);
     }
   };
   // both legs bent so that the feet are at _ft, turned as in _fq (fwd: how far the knees are turned to the front; none for somebody on the ground)
