@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: your best round is always kept": "Putt Putt: tu mejor ronda siempre se guarda",
+    "Putt Putt": "Putt Putt",
+    "Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.": "Mete el último putt y tu nueva mejor ronda cuenta al instante, aunque vayas directo al menú o cierres el juego antes de que salga la tarjeta.",
     "Battle Royale: opens sooner and rests while paused": "Battle Royale: se abre antes y descansa en pausa",
     "Battle Royale": "Battle Royale",
     "The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.": "El menú se abre antes, con un parón más corto mientras se crea la isla. La isla y todo lo que hay en ella se ven igual.",

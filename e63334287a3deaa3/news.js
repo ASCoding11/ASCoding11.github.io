@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.8', title: 'Putt Putt: your best round is always kept', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.']},
     {date: '2026-12-27', version: '2.248.7', title: 'Battle Royale: opens sooner and rests while paused', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.',
