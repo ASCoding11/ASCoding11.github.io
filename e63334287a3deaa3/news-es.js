@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Canvas Wrapped: a fairer look at your year": "Canvas Wrapped: una mirada más justa a tu año",
+    "In January the story opens on the year you just finished, not a new year with one assignment in it.": "En enero la historia se abre en el año que acabas de terminar, no en un año nuevo con una sola tarea.",
+    "Your greatest hits now favor the big ones: a 99 on a final beats full marks on a one-point exit ticket.": "Tus grandes éxitos ahora dan prioridad a lo importante: un 99 en un examen final vale más que la nota máxima en una tarea de un punto.",
+    "Long first names stay in one piece on the opening slide.": "Los nombres largos ya no se cortan en la primera diapositiva.",
+    "Canvas Wrapped": "Canvas Wrapped",
     "Putt Putt: your best round is always kept": "Putt Putt: tu mejor ronda siempre se guarda",
     "Putt Putt": "Putt Putt",
     "Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.": "Mete el último putt y tu nueva mejor ronda cuenta al instante, aunque vayas directo al menú o cierres el juego antes de que salga la tarjeta.",
