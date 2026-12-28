@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248', title: 'Docket now reads Moodle and Schoology', kind: 'feature',
+     items: [
+      'Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.',
+      'Choose several calendar files at once and Docket now adds all of them, not just the first.']},
     {date: '2026-12-27', version: '2.247', title: 'Real skin on every face in the realistic 3D games', kind: 'feature',
      items: [
       'Footballers, golfers, soldiers, swimmers and skaters now have real skin, with pores, freckles and stubble, lit by each game\'s own sun and lamps.',
