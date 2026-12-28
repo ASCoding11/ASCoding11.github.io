@@ -1038,6 +1038,8 @@
       if (this._limp > 0.01) { var lm = this._limp * free, lq = this._limpC; rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, (-0.07 * lq + 0.01) * lm)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, (-0.15 * lq - 0.05) * lm)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, (0.06 + 0.08 * lq) * lm)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXF, 0.13 * lq * lm)); }
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
       var bk = (this.brace || 0) * free; if (bk > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, -bk * 0.14)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, bk * 0.3)); }   // (braced: rocked back, chin down behind the iron)
+      var co = (this.coil || 0) * free; if (Math.abs(co) > 0.004) {   // a throw: the chest turns the arm back and through, the eyes stay on the mark (foot.js)
+        rotWorld(b.spine_01, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, co > 0 ? -co * 0.09 : -co * 0.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, -co * 0.42)); }
       var gb = this._give.x * free; if (Math.abs(gb) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, gb * 1.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -gb * 0.7)); }   // (pulling up: the back gives over the knees, the face stays up)
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
@@ -1295,6 +1297,8 @@
     if (eas > 0.001) { hx -= AXL.x * 0.035 * eas; hz -= AXL.z * 0.035 * eas; drop -= 0.008 * eas; }   // (soft knees, the weight mostly on the back leg)
     // a heavy blow on the door he holds (hatch.js): the knees give, the right foot goes back a short step and takes the weight, and comes up again
     if (this.brace > 0.001) { var br = this.brace * free; drop -= 0.17 * br; hx -= AXF.x * 0.13 * br; hz -= AXF.z * 0.13 * br; _ft.r.x -= AXF.x * 0.24 * br; _ft.r.z -= AXF.z * 0.24 * br; _ft.r.y += 0.2 * br * (1 - br) * free; changed = true; }
+    // and under a throw: the throwing side's foot steps back and takes him, and the hips go back over it, then through (foot.js)
+    if (this.coilStep > 0.001 || Math.abs(this.coil || 0) > 0.001) { var cs = M.smooth(this.coilStep || 0) * free, cw = (this.coil || 0) * free, ch = cw > 0 ? -0.09 * cw : -0.11 * cw; drop -= 0.07 * cs; hx += AXF.x * ch; hz += AXF.z * ch; _ft.l.x -= AXF.x * 0.3 * cs; _ft.l.z -= AXF.z * 0.3 * cs; _ft.l.y += 0.24 * cs * (1 - cs); changed = true; }
     drop = drop * free + po * gfree; drop = Math.max(-0.45, drop);   // (the hips go down to the lower boot whatever the arms are at)
     if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };

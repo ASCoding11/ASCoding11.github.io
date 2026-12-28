@@ -481,6 +481,8 @@ for a man past the near distance on Low, or the knees would not give there.
 last, a metre behind it in fast flight, so the flash and its lamp are put down after the picture has posed the hand, and the line of the
 bolt hangs from a point that travels with the body (`muz`, read by `js/combat.js`). Where the bolt really goes and what it hits are as before.
 
+**A thrown bolt is thrown with the whole body** (it was the left arm alone, over two feet held together). While Kit aims, `actor.coil` turns the chest back (about 29 degrees, the eyes staying on the mark), the hips go back and the throwing side's foot steps 30 cm behind (`actor.coilStep`, only when standing); as he lets go the chest comes through the same way and the weight goes onto the front foot, which does not move. Both are set in `foot.js` and applied in `chars.js`. A crouched throw goes down onto the knee the same way. The landing spot of the bolt and its noise are as before.
+
 ## Rules the game plays by
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last

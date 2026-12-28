@@ -778,6 +778,20 @@ export default {
       t.check(r.rise > 8, 'the shot hardly moves the gun: ' + JSON.stringify(r));
       t.check(r.up > .35, 'the gun drops as soon as he has fired: ' + JSON.stringify(r));
     },
+    'a thrown bolt is thrown with the whole of him: wound back onto the rear foot, through onto the front one': async t => {
+      await from(t, 1, 1); await skip(t, () => !SR.G.cine && !SR.G.player.frozen, 12000, 'the scene cannot be skipped'); t.same(await t.eval(() => SR.G.player.kind), 'foot', 'Kit is not on foot');
+      const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; SR.stopScripts(); G.cine = null; SR.Cam.cine = null; SR.scene = null; SR.fade(0, .01); G.level.step = () => {}; P.god = true; P.frozen = false; P.auto = P.push = null; P.canThrow = true;
+        const b = P.actor.bones, at = n => P.actor.root.worldToLocal(b[n].getWorldPosition(new V()));
+        const read = () => { P.actor.root.updateMatrixWorld(true); const s = at('upperarm_l').sub(at('upperarm_r')); return { turn: Math.atan2(-s.z, s.x), back: at('foot_r').z - at('foot_l').z, front: b.foot_r.getWorldPosition(new V()) }; };
+        let worst = 0, from0 = null; const run = (sec, keys) => { SR.In.fake = keys; for (let i = 0; i < sec * 60; i++) { SR.In.update(1 / 60); SR.Main.tick(1 / 60); if (from0) worst = Math.max(worst, read().front.distanceTo(from0)); } return read(); };
+        SR.Cam.snap(P.actor.root.rotation.y, 0); const rest = run(1.5, {}); from0 = rest.front; const wound = run(.7, { fire: 1 }), thrown = run(.22, {}), after = run(1.6, {}); SR.In.fake = null;
+        return { rest: [rest.turn, rest.back], wound: [wound.turn, wound.back], thrown: [thrown.turn, thrown.back], after: [after.turn, after.back], slid: worst }; });
+      t.check(r.wound[0] - r.rest[0] > .25, 'the chest is not turned back for the throw: ' + JSON.stringify(r));
+      t.check(r.wound[1] - r.rest[1] > .2, 'the throwing side never steps back to take the weight: ' + JSON.stringify(r));
+      t.check(r.wound[0] - r.thrown[0] > .5, 'the chest does not come through with the arm: ' + JSON.stringify(r));
+      t.check(Math.abs(r.after[0] - r.rest[0]) < .12 && Math.abs(r.after[1] - r.rest[1]) < .08, 'he stays wound up afterwards: ' + JSON.stringify(r));
+      t.check(r.slid < .015, 'the foot he stands on slides: ' + JSON.stringify(r));
+    },
     'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand': async t => {
       await from(t, 5, 0);
       const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; SR.stopScripts(); G.cine = null; SR.Cam.cine = null; SR.scene = null; SR.fade(0, .01); G.level.step = () => {}; P.god = true; P.frozen = false; P.auto = P.push = null; for (const k in P.can) P.can[k] = true; G.foes.length = 0; G.actors = [];
@@ -910,6 +924,7 @@ export default {
     { name: 'the hop lands on stiff legs again', file: 'js/bird.js', find: "actor.dip(3.4);", put: "", test: 'the hop that ends three punches comes down into the knees, not onto straight legs' },
     { name: 'the flash is put where the hand was', file: 'js/bird.js', find: 'p = m.p || suit.fist[m.s];', put: 'p = m.p || suit.fist[m.s].clone().addScaledVector(P.v, -1 / 60);', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
     { name: 'the line of a bolt is left behind in flight', file: 'js/bird.js', find: 'm.shot.muz = {', put: 'm.shot.no = {', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
+    { name: 'a throw is only the arm again', file: 'js/foot.js', find: 'actor.coil = M.damp(actor.coil || 0, wind,', put: 'actor.coil = M.damp(actor.coil || 0, 0,', test: 'a thrown bolt is thrown with the whole of him: wound back onto the rear foot, through onto the front one' },
     { name: 'their guns barely kick again', file: 'js/foes.js', find: " a.recoil = 2.8;", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
     { name: 'they lower the gun as they fire', file: 'js/foes.js', find: " || this.fired && a._kickT < .45", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
   ],
