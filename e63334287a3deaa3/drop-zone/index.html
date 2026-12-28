@@ -64,6 +64,7 @@ button:disabled{opacity:.5;cursor:default}
 #info .al b{color:var(--sun)}
 #stormT{display:block;background:var(--panel);padding:4px 8px;font-size:17px;font-weight:800;letter-spacing:.04em;color:var(--safe);text-align:center;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #stormT.closing{color:#1d1300;background:var(--sun)}
+#stormT{align-self:flex-end;min-width:100%}   /* words wider than the map (a wider fallback font) grow leftward, not off the screen */
 /* top centre, one column: compass, storm warning, messages, the name of the place you landed in */
 #topc{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:calc(100vw - 32px)}
 #compass{position:relative;width:min(300px,46vw);height:26px;overflow:hidden;background:var(--panel);border-radius:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
@@ -7636,7 +7637,7 @@ function updateHud(dt){
   const al=inPlay()?(GM==='cr'?crHere():SQ?sqTeamsAlive().size:aliveIds().length):0;hudSet(hud.alive,'#al',String(al));hudSet(hud.kills,'#k',String(myKills));hudSet(hud.aliveL,'#alL',T(GM==='cr'?'here':SQ?(al===1?'team':'teams'):'left'));
   let stx='',closing=false;
   if(!inPlay())stx='';
-  else if(t<0)stx=T('Boarding · {n}',{n:Math.ceil(-t)});
+  else if(t<0)stx=T('Boarding');   // (no number: the red-light line in the middle is the one countdown)
   else if(MS.ph==='end')stx=T('Match over');
   else if(S.closing){stx=T(touchUI?'Closing · {t}':'Storm closing · {t}',{t:fmtT(S.left)});closing=true}
   else if(S.phase<stormPh.length)stx=T(touchUI?'Storm in {t}':S.showNext?'Storm moves in {t}':'Storm in {t}',{t:fmtT(S.left)});
@@ -7685,9 +7686,9 @@ function updateHud(dt){
   let netTxt='';
   if(inPlay()){
     if(spec){const tg=camTarget();if(tg&&tg!==player)netTxt=T('Watching {n}',{n:tg.name})+(specCandidates().length>1?T(touchUI?' · tap Next':' · click for the next'):'');else if(!inMatch)netTxt=T(GM==='br'?'Watching · you\'ll drop in the next match':'Watching · you\'ll join at the next round')}
+    else if(!locked&&!fallback&&!touchUI&&!paused&&!bigMap&&!toolsOpen)netTxt=T('Click to play');   // the browser did not give the mouse
     else if(p.st==='bus')netTxt=t<busLine.tIn||t<0?T('Red light · green over the island in {n}',{n:Math.ceil(Math.max(0,busLine.tIn)-t)}):T('Green light · {k} · auto-drop in {n}',{k:touchUI?T('tap Jump'):T('{k} to jump',{k:T(KB.name(KB.keys('jump')[0]||'Space'))}),n:Math.ceil(busLine.tOut-t)});
     else if(p.st==='fall')netTxt=T('{k} opens the glider',{k:touchUI?T('Jump'):T(KB.name(KB.keys('jump')[0]||'Space'))});
-    else if(online&&!locked&&!fallback&&!touchUI&&!paused)netTxt=T('Click to play');
   }
   hud.net.hidden=!netTxt;if(netTxt&&hud.net.textContent!==netTxt)hud.net.textContent=netTxt;
   placeT-=dt;if(placeT<=0)hud.place.classList.remove('on');
@@ -7744,7 +7745,14 @@ function updateMap(dt){mapClock-=dt;if(mapClock>0)return;mapClock=.12;if(!mapBg)
 function setBigMap(on){bigMap=on;$('bigmap').hidden=!on;if(on){mapClock=0;updateMap(0)}}
 
 /* ---------- lobby, pause and results ---------- */
-function showHud(){if(window.BackRoomReplay)BackRoomReplay.start(renderer.domElement);   /* replay clips: record the match (../replay.js) */Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=false;lastHud=''}
+function showHud(){if(window.BackRoomReplay)BackRoomReplay.start(renderer.domElement);   /* replay clips: record the match (../replay.js) */Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=false;lastHud='';shutReplay()}
+// The last match's replay panel (../replay.js) sits bottom right, on the hotbar: shut it once a match is on, also when it
+// only turns up then (the clip is still kept in My replays). It stays for the results and the lobby.
+function shutReplay(){
+  if($('hud').hidden||!$('end').hidden||!$('lobby').hidden)return;
+  for(const d of document.querySelectorAll('body>[role=dialog]'))if(/^(Replay clip|Clip de repetición)$/.test(d.getAttribute('aria-label'))){const x=d.querySelector('button[aria-label="Close"],button[aria-label="Cerrar"]');if(x)x.click()}
+}
+new MutationObserver(shutReplay).observe(document.body,{childList:true});
 function showLobby(){lobbyShown=true;$('lobby').hidden=false;$('hud').hidden=!inPlay();renderLobby();if(document.pointerLockElement)document.exitPointerLock()}
 function hideLobby(){lobbyShown=false;$('lobby').hidden=true;if(inMatch&&state==='playing'&&!touchUI)requestLock(false)}
 function renderLobby(){
@@ -8721,17 +8729,22 @@ const firing=()=>lmb||!!tAct.fire;
 function clearInput(){lmb=false;keys.clear();for(const k in tAct)tAct[k]=false;editHold=null}
 const view=renderer.domElement;
 let lockFromClick=false;
+let lockAsked=-1e9;   // when the browser was last asked for the mouse and has not answered yet
 function requestLock(fromClick){
   if(fallback||locked||touchUI||state!=='playing')return;
-  lockFromClick=!!fromClick;
+  // One request at a time: a second one while the first is pending made the browser drop the mouse for a moment, which
+  // paused the new match (Play again asked twice in one go).
+  if(performance.now()-lockAsked<1000){lockFromClick=lockFromClick||!!fromClick;return}
+  lockAsked=performance.now();lockFromClick=!!fromClick;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(onLockError)}catch(e){onLockError()}
 }
 function onLockError(){
+  lockAsked=-1e9;
   if(!everLocked&&lockFromClick){fallback=true;if(paused)resumeGame();return}
   if(paused)$('pauseMsg').textContent='Your browser needs a second before it gives the mouse back. Click Resume again.';
 }
 document.addEventListener('pointerlockerror',onLockError);
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===view;if(locked)everLocked=true;else if(state==='playing'&&!lobbyShown&&$('end').hidden&&!bigMap&&!toolsOpen)pauseGame()});
+document.addEventListener('pointerlockchange',()=>{lockAsked=-1e9;locked=document.pointerLockElement===view;if(locked)everLocked=true;else if(state==='playing'&&!lobbyShown&&$('end').hidden&&!bigMap&&!toolsOpen)pauseGame()});
 const canLook=()=>state==='playing'&&!paused&&!lobbyShown&&!toolsOpen&&inMatch&&player.alive&&inPlay()&&!cheering();
 document.addEventListener('mousemove',e=>{
   if(!canLook())return;

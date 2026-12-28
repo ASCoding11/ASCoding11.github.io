@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Only one countdown shows while you board the Drifter.',
+      'Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.']},
+    {date: '2026-12-28', version: '2.249.25', title: 'Storm timer stays on screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The storm timer under the map no longer runs off the screen if the game\'s font fails to load']},
+    {date: '2026-12-28', version: '2.249.24', title: 'Play again starts playing', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Play again drops you straight into the next match instead of opening on the pause screen']},
     {date: '2026-12-28', version: '2.249.23', title: 'Tidier legs on hills', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt']},
