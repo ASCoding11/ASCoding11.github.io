@@ -11,6 +11,7 @@
  *   class   get your face in the frame and hold still to smile. The star's place counts double. The frame moves every time.
  *   hide    the camera sees the whole stage: hide your face behind people and cardboard cutouts. A hop knocks a cutout over.
  *   orders  the photographer shouts an order a few seconds before the flash (ORDERS). 100 for doing it, up to 50 more for being seen doing it.
+ *           In the later photos they change their mind on the way ('left>right') or want two things at once ('left+jump'): DRILL says which photo gets which.
  *   selfie  the frame follows whoever has the phone. Bump them hard to take it, or photobomb.
  *   cake    Grandma naps by her cake. Carry slices to a basket. No countdown: one eye opens, and whoever still moves at the flash loses that nap's cake.
  *   stools  stools drop out of the ceiling, fewer every time. Be on one at the flash. A hop knocks somebody off theirs, and it's yours if you're quick.
@@ -97,7 +98,9 @@
 
   // ------------------------------------------------------------------ a round
   var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 }, ball: { shots: 5, show: 3.4 }, scarf: { shots: 5, show: 3.4 }, ducks: { shots: 5, show: 3.4 }, fans: { shots: 5, show: 3.6 }, sneeze: { shots: 5, show: 3.4 }, seesaw: { shots: 5, show: 3.4 }, wedding: { shots: 5, show: 3.4 }, pano: { shots: 12, show: 3.6 }, camera: { shots: 6, show: 3.4 }, hats: { shots: 5, show: 3.4 }, mirror: { shots: 6, show: 3.4 }, who: { shots: 5, show: 3.6 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
-  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark', 'sea'], PHASES = ['ready', 'go', 'show', 'over'];
+  var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star',
+    'left>right', 'right>left', 'front>back', 'back>front', 'huddle>spread', 'grin>nosmile', 'left+jump', 'right+jump', 'back+jump', 'huddle+jump', 'left+grin', 'right+grin', 'front+nosmile', 'back+nosmile'],
+    CHANGE = 2.2, DRILL = ['', '', '>', '', '+', '>', '+'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark', 'sea'], PHASES = ['ready', 'go', 'show', 'over'];
   function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n + (kind === 'ducks' ? POND.room * Math.max(0, n - 4) : 0); }      // Bad Mirror has a stage each side of the glass, and a crowd after ducklings gets a bigger pond
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
@@ -180,7 +183,7 @@
     else if (S.kind === 'pile') {         // and everybody off, all over the place
         S.len = 7 + rand() * 1.2; S.ps.forEach(function (p) { if (p.on >= 0) { p.on = -1; p.air = p.used = true; p.vy = 2 + rand() * 2; p.vx = (rand() * 2 - 1) * 3; p.vz = (rand() * 2 - 1) * 2; } });
       } else {
-        S.len = 4.7 + rand() * 0.8; do S.order = ORDERS[Math.floor(rand() * ORDERS.length)]; while (S.said.indexOf(S.order) >= 0 || (S.order === 'huddle' && n < 3)); S.said.push(S.order); if (S.said.length > 8) S.said.shift(); if (S.order === 'star') S.star = { x: (rand() * 2 - 1) * (S.half - 0.8), z: 0.5 + rand() * (DEEP - 1) };
+        S.len = 4.7 + rand() * 0.8; do S.order = ORDERS[Math.floor(rand() * ORDERS.length)]; while (S.said.indexOf(S.order) >= 0 || (/[>+]/.exec(S.order) || [''])[0] !== DRILL[S.shot % 7] || (n < 3 && /huddle|spread/.test(S.order))); S.said.push(S.order); if (S.said.length > 8) S.said.shift(); if (S.order.indexOf('star') === 0) S.star = { x: (rand() * 2 - 1) * (S.half - 0.8), z: 0.5 + rand() * (DEEP - 1) };
       }
     }
   }
@@ -257,7 +260,9 @@
     if (ahh(S, p.i)) { put(S, p.i, 5); put(S, by.i, slot(S, by.i) | 4); S.ev.push({ k: 'stifle', p: p.i, by: by.i }); }
     if (S.kind === 'pie') { if (slot(S, p.i) & 1 && !(slot(S, by.i) & 1)) { put(S, p.i, slot(S, p.i) & 6); put(S, by.i, slot(S, by.i) | 1); S.ev.push({ k: 'pinch', p: by.i, q: p.i }); } return; }
     if (S.kind === 'selfie') { if (S.hold === p.i && !S.held) give(S, by); }
-    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); } }
+    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); }
+      // the plate is empty: what is in a basket is fair game, one slice a knock, and it still has to be carried home
+      else if (v > 1 && !(w & 1) && w < 6 && !cakeLeft(S)) { put(S, p.i, v - 2); put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }, { k: 'nick', p: p.i }); } }
     else if (S.kind === 'stools' && p.sit) { off(S, p, 0.9); if (!by.sit) seat(S, by, p.seat); }       // whoever knocks you off is on your stool at once
   }
   // just sat down: for half a second whoever jumps at you only bounces off. Back from a dodge it is much shorter, or everybody would hop a second before the flash and nothing more could happen
@@ -540,13 +545,13 @@
     }
   }
   function brings(S, i) { return line(S, i).filter(function (b) { var q = project(b.x, 0.15, b.z); return inFrame(S.frame, q.x, q.y); }).length; }
-  // a good player in a crowd: picks no fights, goes only for a duckling there is time to bring back and nobody is nearer to, then waits in the picture with room round them
+  // a good player in a crowd: picks no fights, goes only for a duckling there is time to bring back and nobody is nearer to, goes to the edge to meet one still walking on, then waits in the picture with room round them
   function keeper(S, p, left) {
-    var l = line(S, p.i), f = S.to, k = project(0, 0, 2).s, cx = clamp(f.x / k, -S.half, S.half), w = f.w * 0.5 / k, i, q, b, d, t, v, best = null, bd = -9, x, z;
+    var c, e, l = line(S, p.i), f = S.to, k = project(0, 0, 2).s, cx = clamp(f.x / k, -S.half, S.half), w = f.w * 0.5 / k, i, q, b, d, t, v, best = null, bd = -9, x, z;
     if (!p.air) for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q !== p && q.air && !q.used && gap(p, q) < 2 && (p.x - q.x) * q.vx + (p.z - q.z) * q.vz > 0) return go(p, 2 * p.x - q.x + (cx - p.x) * 0.5, 2 * p.z - q.z + (2 - p.z) * 0.6, false); }
     if (left > Math.max(0, Math.abs(p.x - cx) - w * 0.5) / 3 + l.length * POND.gap * 0.27 + 0.3) S.props.forEach(function (b) {
-      if (b.down || Math.abs(b.x) > S.half + 0.2) return; d = gap(p, b); if (b.safe > 0 && b.safe > d / 3 || d / 3 + Math.max(0, Math.abs(b.x - cx) - w * 0.5) / 3 + 0.3 > left) return;
-      v = 1 / (0.4 + d); S.ps.forEach(function (o) { if (o !== p && !lying(o) && gap(o, b) < d - 0.1) v -= 0.3; }); if (v > bd) { bd = v; best = b; }
+      if (b.down) return; e = { x: clamp(b.x, -S.half, S.half), z: b.z }; d = gap(p, e); c = Math.max(d / 3, b.safe, (Math.abs(b.x) - S.half) / POND.walk - 0.2); if (c + Math.max(0, Math.abs(e.x - cx) - w * 0.5) / 3 + 0.3 > left) return;
+      v = 1 / (0.4 + c * 3); S.ps.forEach(function (o) { if (o !== p && !lying(o) && gap(o, e) < d - 0.1) v -= 0.3; }); if (v > bd) { bd = v; best = e; }
     });
     if (best) return go(p, best.x, best.z, false);
     for (i = -1, bd = -1e9; i <= 1; i++) for (z = 0.6; z < 4; z += 0.8) { x = cx + i * w * 0.5; d = 2; S.ps.forEach(function (o) { if (o !== p) d = Math.min(d, Math.hypot(o.x - x, o.z - z)); }); v = d - 0.3 * Math.hypot(x - p.x, z - p.z); if (v > bd) { bd = v; t = x; q = z; } }
@@ -659,11 +664,13 @@
   }
   // did they do as they were told?
   function near(S, p, r) { var n = 0; S.ps.forEach(function (q) { if (q !== p && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < r) n++; }); return n; }
-  function obeyed(S, p) {
-    if (p.off) return false;
-    switch (S.order) {
+  // The orders in force right now: 'left>right' is left until CHANGE seconds before the flash and right after that, 'left+jump' is both at once.
+  function asks(S, t) { var o = S.order, k = o.indexOf('>'); if (k >= 0) o = S.ph === 'go' && (t === undefined ? S.t : t) > CHANGE ? o.slice(0, k) : o.slice(k + 1); return o.split('+'); }
+  function obeyed(S, p) { return !p.off && asks(S).every(function (o) { return does(S, p, o); }); }
+  function does(S, p, o) {
+    switch (o) {
       case 'jump': return p.air; case 'left': return p.x < -S.half * 0.3; case 'right': return p.x > S.half * 0.3; case 'front': return p.z < 1.15; case 'back': return p.z > DEEP - 1.15;
-      case 'huddle': return near(S, p, 1.12) >= Math.min(2, S.n - 1); case 'spread': return near(S, p, 1.3) === 0; case 'nosmile': return p.smile < 0.3 && p.down <= 0; case 'grin': return p.smile > 0.85; case 'freeze': return p.calm > 0.9; case 'star': return Math.hypot(p.x - S.star.x, p.z - S.star.z) < 0.95;
+      case 'huddle': return near(S, p, 1.12) >= Math.min(2, S.n - 1); case 'spread': return near(S, p, 1.3) === 0; case 'nosmile': return p.smile < 0.3 && p.down <= 0; case 'grin': return p.smile > 0.85; case 'freeze': return p.calm > 0.1 && p.calm < 1; case 'star': return Math.hypot(p.x - S.star.x, p.z - S.star.z) < 0.95;
     } return false;
   }
   // ---- See-Saw: everybody is on one long plank, and the picture only takes in whoever is up in the air. The first prop is the plank: its x is the
@@ -1081,28 +1088,37 @@
     p.x = wx; p.z = wz; p.y = wy; A.x = kx; A.z = kz;
   }
   function obey(S, p, skill, A, left) {
-    var i, q, d, bx = 0, bz = 0, n = 0, h = S.half; if (A.shot !== S.shot) { A.shot = S.shot; A.deaf = S.rand() < 0.3 - 0.25 * skill; A.slow = 0.9 + S.rand() * (1.1 - 0.7 * skill); A.at = 0.12 + S.rand() * (0.55 - 0.3 * skill); A.x = p.x; A.z = p.z; A.r = S.rand(); A.t = 0; }
+    var i, q, d, bx = 0, bz = 0, n = 0, h = S.half, L, act = '', far = false; if (A.shot !== S.shot) { A.shot = S.shot; A.deaf = S.rand() < 0.3 - 0.25 * skill; A.slow = 0.9 + S.rand() * (1.1 - 0.7 * skill); A.at = 0.12 + S.rand() * (0.55 - 0.3 * skill); A.x = p.x; A.z = p.z; A.r = S.rand(); A.t = 0; A.late = 0.35 + S.rand() * (0.9 - 0.65 * skill); A.half = S.rand() < 0.45 - 0.45 * skill; }
     if (S.ph !== 'go' || S.len - S.t < A.slow) { if (A.t <= 0) { A.t = 0.8 + S.rand(); A.x = clamp(p.x + S.rand() * 2 - 1, -h + 0.6, h - 0.6); A.z = clamp(p.z + S.rand() * 2 - 1, 0.4, DEEP - 0.4); } return S.rand() < 0.5 && Math.hypot(A.x - p.x, A.z - p.z) > 0.3 ? go(p, A.x, A.z) : STAY; }
     if (A.deaf) return Math.hypot(A.x - p.x, A.z - p.z) > 0.2 ? go(p, A.x, A.z) : STAY;
-    switch (S.order) {
-      case 'jump': return left < A.at + 0.2 && !p.air ? { mx: 0, mz: 0, hop: true } : STAY;
-      case 'left': case 'right': bx = (S.order === 'left' ? -1 : 1) * h * (0.45 + 0.35 * A.r); bz = p.z; break;
-      case 'front': bx = p.x; bz = 0.2 + 0.5 * A.r; break; case 'back': bx = p.x; bz = DEEP - 0.2 - 0.5 * A.r; break;
-      case 'star': bx = S.star.x; bz = S.star.z; break;
-      case 'nosmile': return { mx: Math.sin(S.tick * 0.13 + p.i) * 0.6, mz: 0, hop: false };
-      case 'freeze': return STAY;
-      case 'grin': return left > 1.3 + 0.9 * A.r ? { mx: Math.sin(S.tick * 0.09 + p.i * 2) * 0.7, mz: Math.cos(S.tick * 0.07 + p.i) * 0.5, hop: false } : STAY;    // too early and the smile goes stale
-      case 'huddle': S.ps.forEach(function (q) { if (q !== p && !q.off) { d = 1 / (0.4 + Math.hypot(q.x - p.x, q.z - p.z)); bx += q.x * d; bz += q.z * d; n += d; } }); bx /= n || 1; bz /= n || 1; if (near(S, p, 1.08) >= 2) return STAY; break;
-      case 'spread': for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && !q.off && d < 1.6) { bx += (p.x - q.x) / (d + 0.1); bz += (p.z - q.z) / (d + 0.1); n++; } } if (!n) return STAY; bx = clamp(p.x + bx, -h + 0.3, h - 0.3); bz = clamp(p.z + bz, 0.1, DEEP - 0.1); break;
-    }
-    d = Math.hypot(bx - p.x, bz - p.z); if (d < 0.25) return STAY; return go(p, bx, bz, !A.hop && left > 0.6 && S.rand() < 0.012 * A.bold && (A.hop = 2));
+    L = asks(S, A.half ? 99 : S.t + A.late); if (A.half && L.length > 1) L = [L[A.r < 0.5 ? 0 : 1]];    // a slow one misses the change of mind, or does half of what was asked
+    L.forEach(function (o) {
+      switch (o) {
+        case 'left': case 'right': bx = (o === 'left' ? -1 : 1) * h * (0.45 + 0.35 * A.r); bz = p.z; far = true; break;
+        case 'front': bx = p.x; bz = 0.2 + 0.5 * A.r; far = true; break; case 'back': bx = p.x; bz = DEEP - 0.2 - 0.5 * A.r; far = true; break;
+        case 'star': bx = S.star.x; bz = S.star.z; far = true; break;
+        case 'huddle': S.ps.forEach(function (q) { if (q !== p && !q.off) { d = 1 / (0.4 + Math.hypot(q.x - p.x, q.z - p.z)); bx += q.x * d; bz += q.z * d; n += d; } }); bx /= n || 1; bz /= n || 1; far = near(S, p, 1.08) < 2; break;
+        case 'spread': for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && !q.off && d < 1.6) { bx += (p.x - q.x) / (d + 0.1); bz += (p.z - q.z) / (d + 0.1); n++; } } far = n > 0; bx = clamp(p.x + bx, -h + 0.3, h - 0.3); bz = clamp(p.z + bz, 0.1, DEEP - 0.1); break;
+        default: act = o;
+      }
+    });
+    if (act === 'jump' && left < A.at + 0.2) return { mx: 0, mz: 0, hop: !p.air };
+    if (far && Math.hypot(bx - p.x, bz - p.z) >= 0.25) return go(p, bx, bz, !A.hop && left > 0.6 && S.rand() < 0.012 * A.bold && (A.hop = 2));
+    if (act === 'nosmile') return { mx: Math.sin(S.tick * 0.13 + p.i) * 0.6, mz: 0, hop: false };
+    if ((act === 'grin' && left > 1.3 + 0.9 * A.r) || (act === 'freeze' && left > A.at + 0.3)) return { mx: Math.sin(S.tick * 0.09 + p.i * 2) * 0.7, mz: Math.cos(S.tick * 0.07 + p.i) * 0.5, hop: false };    // too early and the smile goes stale
+    return STAY;
   }
+  var SNATCH = { pro: 0.7, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
   function selfie(S, p, skill, A, left) {
     var h = S.hold >= 0 ? S.ps[S.hold] : null, i, q, d, e, bx, bz; if (!h) return S.phone ? go(p, S.phone.x, S.phone.z) : STAY;
     if (h === p) {                            // run from whoever is closest, then stop in time to smile
       if (left < 0.75 + 0.3 * (1 - skill)) return STAY; if (A.t <= 0) { A.t = 0.3 + S.rand() * 0.2; var top = -9; for (i = 0; i < 10; i++) { bx = (S.rand() * 2 - 1) * (S.half - 0.5); bz = 0.2 + S.rand() * (DEEP - 0.4); e = 9; for (var k = 0; k < S.n; k++) { q = S.ps[k]; if (q !== p && !q.off) e = Math.min(e, Math.hypot(q.x - bx, q.z - bz)); } e -= Math.hypot(bx - p.x, bz - p.z) * 0.25 + S.rand() * (1 - skill); if (e > top) { top = e; A.x = bx; A.z = bz; } } } return go(p, A.x, A.z);
     }
-    d = Math.hypot(h.x - p.x, h.z - p.z); if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
+    d = Math.hypot(h.x - p.x, h.z - p.z);
+    if (skill >= SNATCH.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
+      if (left < SNATCH.go && d < SNATCH.near && !p.cd) return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); return d > SNATCH.by + 0.15 ? go(p, h.x, h.z) : d < SNATCH.by - 0.15 ? go(p, p.x * 2 - h.x, p.z * 2 - h.z) : STAY;
+    }
+    if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
     bx = h.x + (p.i % 2 ? 0.8 : -0.8) * (0.7 + 0.5 * (p.i % 3) / 2); bz = clamp(h.z + (p.i % 3 - 1) * 0.6, 0, DEEP); return left < 0.8 && d < 1.7 || Math.hypot(bx - p.x, bz - p.z) < 0.2 ? STAY : go(p, bx, bz);
   }
 
@@ -1112,7 +1128,17 @@
     var n = nap(S), v = slot(S, p.i), b, i, q, d; A.seen = n.eye > 0 ? A.seen + DT : 0; if (S.ph !== 'go' || A.seen > A.react || S.len - S.t < A.lazy || v >= 6) return STAY;
     if (v & 1) { b = S.props[gap(p, S.props[1]) + (A.side === 2 ? 0.8 : 0) < gap(p, S.props[2]) + (A.side === 1 ? 0.8 : 0) ? 1 : 2]; return go(p, b.x, b.z); }
     if (A.bold > 0.45 && !p.cd && !A.hop) for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && slot(S, i) & 1 && !q.off && !q.safe && d < 1.8 && d > 0.9 && S.rand() < 0.05 * A.bold) { A.hop = 2.5; return go(p, q.x + q.vx * 0.25, q.z + q.vz * 0.25, true); } }
-    if (!cakeLeft(S) && S.rand() < 0.97) return A.bold > 0.45 ? go(p, A.r * 1.5, 1.4) : STAY; b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+    if (!cakeLeft(S)) return nick(S, p, skill, A, v); b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+  }
+  // the plate is empty: go for the fullest basket near by, or keep out of the way with your own
+  function nick(S, p, skill, A, v) {
+    var i, q, d, w, best = null, top = 0, near = null, nd = 2.2;
+    if (A.nap !== S.shot) { A.nap = S.shot; A.keen = S.rand() < 0.35 + 0.6 * skill; A.wait = 0.2 + S.rand() * (1.1 - skill); }
+    if ((A.wait -= DT) > 0) return STAY;
+    for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off) continue; d = gap(p, q); if (d < nd && slot(S, i) < 6) { nd = d; near = q; } w = (slot(S, i) >> 1) + (slot(S, i) & 1) - d * (0.5 - 0.3 * skill); if (slot(S, i) && !q.safe && w > top - 9 * !best) { top = w; best = q; } }
+    if (v > 1 && near && S.rand() < skill) return go(p, clamp(p.x + (p.x - near.x) * 2, -WIDE / 2 + 0.6, WIDE / 2 - 0.6), clamp(p.z + (p.z - near.z) * 2, 0.6, DEEP - 0.6));
+    if (!best || !A.keen) return STAY; d = gap(p, best);
+    return go(p, best.x + best.vx * 0.25, best.z + best.vz * 0.25, !p.cd && d < 1.7 && d > 0.8 && S.rand() < 0.04 + 0.12 * skill);
   }
   function sitter(S, p, skill, A, left) {
     var best = 9, j, i, b, d, o;
@@ -1124,8 +1150,8 @@
     if (p.duck || S.ph !== 'go' || S.len - S.t < A.wait) return STAY;
     if (A.t <= 0) { A.t = 0.25 + S.rand() * 0.4 * (1.2 - skill); A.goal = -1; for (j = 0; j < S.props.length; j++) { b = S.props[j]; if (S.len - S.t < lands(j) - 0.7) continue; o = null; for (i = 0; i < S.n; i++) if ((S.ps[i].sit || S.ps[i].duck) && S.ps[i].seat === j) o = S.ps[i]; d = gap(p, b) + (o ? 1.4 - A.bold : 0) + S.rand() * (1 - skill) + (o && o.safe ? 2 : 0); if (d < best) { best = d; A.goal = j; A.foe = o; } } }
     if (A.goal < 0 || !S.props[A.goal]) return Math.hypot(A.x - p.x, A.z - p.z) > 0.3 ? go(p, A.x, A.z) : STAY; b = S.props[A.goal]; d = gap(p, b); if (above(S, A.goal) && d < 0.95) return d < 0.75 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY;   // not under it
-    // a taken stool: get close, and jump at them, some at once and some later
-    if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.1 + 0.3 * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
+    // a taken stool: get close, and jump at them, some at once and some later. An opening takes them a moment to see (about 0.2 s for the best, 0.6 to 0.7 s for the bots in a quick game): any faster and nobody can hold a stool, however well they play
+    if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.01 + 0.09 * skill * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
   }
   function climber(S, p, skill, A, left) {
     if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; if (skill >= POND.pro) { A.base = false; A.wait = 0; } }      // a good one never stands about offering to carry
@@ -1227,7 +1253,7 @@
     if (S.kind === 'ball' && (S.props.length !== 1 || S.props[0].k !== 7)) return null;   // nor without its ball
     if (S.kind === 'scarf') { q = 0; if (S.ps.some(function (p, i) { var m = mate(S, i); if (m === i) q++; return m >= S.n || mate(S, m) !== i; }) || S.props.length !== q) return null; S.props.forEach(function (b) { b.k = 8; }); }   // nor with nobody on the other end
     if (S.kind === 'fans' && S.ps.some(function (p, i) { return idol(S, i) >= S.n; })) return null;   // nor with somebody whose idol isn't in the show
-    if (S.order === 'star' && !S.star) return null; if (S.kind === 'camera' && S.hold < 0) return null;       // nor without a photographer
+    if (S.order.indexOf('star') === 0 && !S.star) return null; if (S.kind === 'camera' && S.hold < 0) return null;       // nor without a photographer
     if (S.kind === 'who') { if (S.props.some(function (b) { return b.k < 14; })) return null; S.past = []; }
     if (S.kind === 'hats' && S.props.some(function (b) { return b.k < 12; })) return null;
     if (S.kind === 'stools') S.ps.forEach(function (p) { if (slot(S, p.i)) S.props.forEach(function (b, j) { if (!p.sit && gap(p, b) < 0.5) { p.sit = true; p.seat = j; p.g = SEAT; p.push = -GRIP; } }); });
@@ -1267,6 +1293,6 @@
     }
   }
 
-  G.SQ = { WHO: WHO, culprit: culprit, culpritAt: culpritAt, puffAt: puffAt, lateOf: lateOf, puffAge: puffAge, nextPuff: nextPuff, dog: dog, fumed: fumed, company: company, since: since, MIRROR: MIRROR, cast: cast, likeness: likeness, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, front: front, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { WHO: WHO, culprit: culprit, culpritAt: culpritAt, puffAt: puffAt, lateOf: lateOf, puffAge: puffAge, nextPuff: nextPuff, dog: dog, fumed: fumed, company: company, since: since, MIRROR: MIRROR, cast: cast, likeness: likeness, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, front: front, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, asks: asks, does: does, CHANGE: CHANGE, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);

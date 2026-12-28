@@ -21,7 +21,8 @@ const blow = async (t, x, z, pitch, ms) => {
 // the title, Stories, this one: the page opens again with it
 const story = async (t, id) => { await t.press('#storiesBtn'); const again = t.page.waitForEvent('load'); await t.page.click(`[data-story=${id}]`); await t.run(500).catch(() => {}); await again; await t.load(true); t.same(await t.eval(() => WR.test.story()), id, 'the story that opened'); };
 const DAMAGED = 'a save with a bad part in it still opens, and keeps the rest';
-const GATE = 'a gate needs half of the garden before it and its price, and opens by itself when nothing is left to earn', SHED = 'a bigger sack holds more, bigger handfuls pick up more, and rich compost pays more', BLOW = 'the blower drives leaves along, and a yellow grate pays for them at once', FEET = 'the blower moves the leaves you look at, near ones too', STORY = 'another story is another garden with a save of its own';
+const GATE = 'a gate needs half of the garden before it and its price, and opens by itself when nothing is left to earn', SHED = 'a bigger sack holds more, bigger handfuls pick up more, and rich compost pays more', BLOW = 'the blower drives leaves along, and a yellow grate pays for them at once', FEET = 'the blower moves the leaves you look at, near ones too', STORY = 'another story is another garden with a save of its own',
+  WEEK = 'the weekly garden is the same for everybody, starts fresh each week, and a cleared one is kept', NET = 'the brook carries leaves into its net, a full one takes no more, and emptying it pays';
 
 export default {
   ready: () => window.WR && WR.test,
@@ -102,6 +103,36 @@ export default {
       s = await open('windrow:v1:gull', { acorns: 50, up: 'x', tool: 'x' }); t.same([s.acorns, s.up[2], s.tool], [50, 1, 1], 'the rake every story starts with, when the upgrades are damaged');
       s = await open('windrow:v1:gull', { acorns: 50, up: { rake: 'x', sack: 2 }, tool: 1 }); t.same([s.up[0], s.up[2], s.tool], [2, 1, 1], 'the same when only the rake is damaged');
     },
+    'a clear garden gives its reward: Shift does nothing until the court is clear, then it sprints': async t => {
+      await inCourt(t, 0); const walked = async key => { await stand(t, -4, 13); await t.eval(() => { WR.test.p.yaw = 0; }); if (key) await t.page.keyboard.down(key); await t.run(100); const at = () => t.eval(() => [WR.test.p.x, WR.test.p.z]); const [x, z] = await at(); await t.key('w', 1000); if (key) await t.page.keyboard.up(key); const [u, v] = await at(); return Math.hypot(u - x, v - z); };
+      const plain = await walked(), early = await walked('Shift'); t.check(plain > 3 && Math.abs(early - plain) < 0.1, `metres walked in a second before the court is clear: ${plain.toFixed(2)}, with Shift ${early.toFixed(2)}`);
+      await cleared(t, 0, 1); await t.run(500); const late = await walked('Shift'); t.check(late > plain * 1.4, `and once it is clear: ${late.toFixed(2)} with Shift`); t.check(Math.abs(await walked() - plain) < 0.1, 'walking without Shift is not what it was'); await t.key('Escape');
+      await t.load(true); await t.press('#playBtn'); const again = await walked('Shift'); t.check(again > plain * 1.4, `after opening the game again: ${again.toFixed(2)} with Shift`);
+    },
+    'fewer leaves for a slow computer keep what is cleared, what is in the sack and what a garden pays': async t => {
+      await inCourt(t, 0); const at = () => t.eval(() => { const s = WR.test.state(), l = WR.test.ctx.leaves; return { n: l.counts[0], share: l.share(0) * 100, bag: +s.bagFill.toFixed(2), units: +s.bagUnits.reduce((a, b) => a + b, 0).toFixed(2), acorns: s.acorns }; });
+      await t.eval(() => { WR.test.p.pitch = -.9; }); for (const x of [-2, 0, 2]) { await face(t, x, 21, -.9); await grab(t); } await cleared(t, 0, .4); const a = await at(); t.check(a.bag > 0 && a.acorns > 0 && a.share >= 40, `before the change: ${JSON.stringify(a)}`);
+      const set = async q => { await t.key('Escape'); await t.press('#pSet'); await t.page.selectOption('#sQ', q); await t.run(300); await t.key('Escape'); await t.press('#resumeBtn'); await t.run(300); }, same = o => [o.bag, o.units, o.acorns]; await set('low'); const b = await at(); t.check(b.n < a.n * .8, `leaves in the court: ${a.n}, and on Low ${b.n}`); t.check(Math.abs(b.share - a.share) < 3, `the court was ${a.share.toFixed(1)}% clear, on Low ${b.share.toFixed(1)}%`); t.same(same(b), same(a), 'the sack (how full, worth) and the acorns on Low');   // (which leaves stay is drawn leaf by leaf, so the percent moves a little)
+      await t.load(true); const c = await at(); t.same([c.n, c.share.toFixed(2), ...same(c)], [b.n, b.share.toFixed(2), ...same(b)], 'the same after opening the game again'); await t.press('#playBtn'); const bonus = await t.eval(() => WR.AREAS[0].bonus), part = await t.eval(() => WR.test.ctx.leaves.alive[0] / WR.test.ctx.leaves.counts[0]), had = await acorns(t); await cleared(t, 0, 1); await t.run(500);
+      const rest = await acorns(t) - had - bonus, want = await t.eval(part => WR.AREAS[0].units * part, part); t.check(Math.abs(rest - want) < 1, `the rest of the court paid ${rest.toFixed(1)} acorns on Low, not ${want.toFixed(1)}`);
+    },
+    [WEEK]: { spec: { query: '?story=weekly&wk=60' }, test: async t => {
+      const garden = () => t.eval(() => JSON.stringify([WR.AREAS.map(a => [a.name, a.x0, a.x1, a.z0, a.z1, a.cost]), WR.BINS, WR.GATES.map(g => [g.x, g.z]), WR.test.info().alive])), st = () => t.eval(() => { const s = WR.test.state(); return [s.acorns, s.done, s.unlocked]; }), record = () => t.eval(() => JSON.parse(localStorage['windrow:weekly'] || 'null'));
+      const a = await garden(), first = await st(); await t.press('#playBtn'); await t.eval(() => { WR.test.state().acorns = 50; }); await t.key('Escape'); await t.page.addInitScript(() => { for (let i = 0; i < 99; i++) Math.random(); });   // (somebody with other luck, from here on)
+      await t.load(true); t.check(await garden() === a, 'somebody with other luck has another garden in the same week'); t.same((await st())[0], 50, 'the acorns of this week after opening the game again');
+      t.url = t.url.replace('wk=60', 'wk=61'); await t.load(); t.check(await garden() !== a, 'the next week has the same garden'); t.same(await st(), first, 'acorns, gardens clear and gates open at the start of the next week'); t.same(await record(), null, 'weeks cleared before any was');
+      await t.press('#playBtn'); for (let i = 0; i < first[1].length; i++) { await t.eval(i => WR.test.ctx.open(i), i); await cleared(t, i, 1); } await t.run(500); const r = await record(); t.same([r && r.w, r && r.n, r && r.t > 0], [61, 1, true], 'the week that was cleared, how many so far, and whether its time was kept');
+      t.url = t.url.replace('wk=61', 'wk=62'); await t.load(); t.same([await st(), await record()], [first, r], 'the week after that: a fresh start, and the record');
+    } },
+    [NET]: { spec: { query: '?story=brook' }, test: async t => {
+      const net = () => t.eval(() => { const s = WR.test.state(), n = s.nets[1]; return { n: n.n, worth: n.u.reduce((a, b) => a + b, 0), cap: WR.CHUTES[1].cap, left: WR.test.info().alive[1] }; });
+      await t.press('#playBtn'); const a = await net(); t.need(await t.until(() => WR.test.state().nets[1].n >= WR.CHUTES[1].cap, 120000), `two minutes of running water, and the net holds ${(await net()).n} of ${a.cap}`); const b = await net(); t.same(a.left - b.left, b.n, 'leaves gone from the bank, and leaves in the net');
+      // (it is full: the leaves that still come down the brook have to wait)
+      await t.run(6000); const c = await net(); t.same([c.n, c.left], [b.cap, b.left], 'leaves in the full net and on the bank six seconds later'); await t.eval(() => WR.test.ctx.open(1));
+      const spot = await t.eval(() => { const c = WR.CHUTES[1]; for (let r = 1.2; r < 2.4; r += .2) for (let i = 0; i < 24; i++) { const x = c.x + Math.cos(i * Math.PI / 12) * r, z = c.z + Math.sin(i * Math.PI / 12) * r; if ([[0, 0], [.4, 0], [-.4, 0], [0, .4], [0, -.4]].every(([u, v]) => !WR.solidAt(x + u, z + v))) return [x, z]; } }); t.need(spot, 'nowhere to stand by the net');
+      await stand(t, ...spot); await t.run(400); const had = await acorns(t); await t.key('e'); const d = await net(); t.check(d.n < 20 && b.worth > 5, `the net after E: ${d.n} leaves (it held ${b.n}, worth ${b.worth.toFixed(1)})`); t.check(Math.abs(await acorns(t) - had - b.worth) < 0.5, `the net was worth ${b.worth.toFixed(1)} and paid ${(await acorns(t) - had).toFixed(1)}`);
+      await t.needs(() => WR.test.state().nets[1].n > 10, 20000, 'the emptied net takes no more leaves'); await t.key('Escape'); const e = [(await net()).n, await acorns(t)]; await t.load(true); t.same([(await net()).n, await acorns(t)], e, 'leaves in the net and acorns after opening the game again');
+    } },
   },
   breaks: [
     { name: 'a bad part of a save is kept', file: 'js/game.js', find: 'if (!kind(state[k], raw[k])) state[k] = f[k]; else if', put: 'if', test: DAMAGED },
@@ -132,5 +163,15 @@ export default {
     { name: 'the pause does not stop the garden', file: 'js/game.js', find: 'function playing() { return inGame && !ov.length; }', put: 'function playing() { return inGame; }' },
     { name: 'the picking glove is never shaped', file: 'js/hands.js', find: 'JOBS.push(function () { closing(g, open);', put: 'JOBS.push(function () {', test: 'every glove has its shape once play starts' },
     { name: 'a file is missing', find: 'js/hands.js', put: 'js/hand.js' },
+    { name: 'a clear garden gives nothing', file: 'js/game.js', find: 'state.rewards[a.reward] = 1; acDirty', put: 'acDirty', test: 'a clear garden gives its reward: Shift does nothing until the court is clear, then it sprints' },
+    { name: 'everybody can sprint from the start', file: 'js/game.js', find: 'var sprint = !!state.rewards.sprint && !kneeling', put: 'var sprint = !kneeling', test: 'a clear garden gives its reward: Shift does nothing until the court is clear, then it sprints' },
+    { name: 'other graphics bring the leaves back', file: 'js/game.js', find: 'state.gone = A.map(function (a, i) { return leaves.share(i); }); carry', put: 'state.gone = A.map(function () { return 0; }); carry', test: 'fewer leaves for a slow computer keep what is cleared, what is in the sack and what a garden pays' },
+    { name: 'fewer leaves pay less', file: 'js/leaves.js', find: 'return a.units / counts[i]; });', put: 'return a.units / (open[i] * 24 * (a.dense || 1)); });', test: 'fewer leaves for a slow computer keep what is cleared, what is in the sack and what a garden pays' },
+    { name: 'last week is still there on Monday', file: 'js/story-weekly.js', find: 'if (old && !(old.story && old.story.week === WEEK)) localStorage.removeItem(KEY);', put: '', test: WEEK },
+    { name: 'everybody has another weekly garden', file: 'js/story-weekly.js', find: 'var r = rng(Math.imul(WEEK + 1, 2654435761) ^ 0x5eed);', put: 'var r = Math.random;', test: WEEK },
+    { name: 'a cleared week is not counted', file: 'js/story-weekly.js', find: 'o.n = (o.n | 0) + 1;', put: '', test: WEEK },
+    { name: 'a net is never full', file: 'js/leaves.js', find: "if (d.kind !== 'net' || !d.cap) return true;", put: 'return true;', test: NET },
+    { name: 'a net pays nothing', file: 'js/game.js', find: 'var amt = pay(units, 1); Au.bin();', put: 'var amt = 0; Au.bin();', test: NET },
+    { name: 'an emptied net stays shut', file: 'js/leaves.js', find: 'this.emptyNet = function (k) { if (netH[k]) {', put: 'this.emptyNet = function (k) { if (false) {', test: NET },
   ],
 };

@@ -2,7 +2,7 @@
  * Dark Splash's swimmers as the site's photo-real people (../peoplekit: Microsoft Rocketbox avatars, MIT). figures.js asks for
  * one here once the files have come; until then, and if they never do, its own code-made swimmer is used.
  *
- *   const R = DarkReal(THREE, MK)     R.load(small)  R.ready  R.loading()  R.textures()
+ *   const R = DarkReal(THREE, MK)     R.load(small)  R.ready  R.loading()  R.textures(colour)   (that swimmer's pictures; no colour: everyone's)
  *   R.human(o, colour, plain)         o: the MK.human options figures.js and locker.js made (top, bottom, legs, socks, shoes,
  *                                     hair, extra, mat). A rig like MK.human's, its one mesh shaded by o.mat (the game's `wet`).
  *
@@ -18,6 +18,7 @@ window.DarkReal = function (THREE, MK) {
   // each player colour has its own face, and the skin that goes with it
   const FACES = { '#e8604c': ['blond', '#e3b797'], '#3b8fd1': ['sleek', '#8a5636'], '#f2c14e': ['goatee', '#d59f78'], '#7a5cff': ['stubble', '#e3b797'],
     '#35cf8b': ['quiff', '#a06a44'], '#ff8fb1': ['crop', '#c98f6a'], '#f08a1c': ['short', '#c98f6a'], '#5ec8ff': ['fair', '#d59f78'] };
+  const faceOf = (colour) => FACES[String(colour).toLowerCase()] || ['stubble', '#d59f78'];
   const HEADS = ['blond', 'goatee', 'stubble', 'sleek', 'quiff', 'crop', 'fair', 'short'];
   let failed = false, asked = null;
   R.load = (small) => {
@@ -31,7 +32,7 @@ window.DarkReal = function (THREE, MK) {
     }).catch((e) => { failed = true; console.warn('the photo-real swimmers did not load, so the built ones are used', e); return false; }));
   };
   R.loading = () => !!asked && !R.ready && !failed;
-  R.textures = () => { const L = []; for (const k of HEADS) { const h = RP && RP.head[k]; if (h) L.push(h.map, h.nrm); } const b = RP && RP.body.swim; if (b) L.push(b.map, b.nrm); return L.filter(Boolean); };
+  R.textures = (colour) => { const L = [], own = colour && faceOf(colour)[0]; for (const k of own ? [own] : HEADS) { const h = RP && RP.head[k]; if (h) L.push(h.map, h.nrm); } const b = RP && RP.body.swim; if (b) L.push(b.map, b.nrm); return L.filter(Boolean); };
 
   // ---------------------------------------------------------------- from the code-made figure to this body
   // Where the old figure's joints are (metres): MK.human's own numbers with a swimmer's build. Gear is made round these.
@@ -151,7 +152,7 @@ window.DarkReal = function (THREE, MK) {
   let NMAP = null, white = null;
 
   R.human = function (o, colour, plain) {
-    const body = RP.body.swim, [hk, skinHex] = FACES[String(colour).toLowerCase()] || ['stubble', '#d59f78'], head = RP.head[hk], A = body.at;
+    const body = RP.body.swim, [hk, skinHex] = faceOf(colour), head = RP.head[hk], A = body.at;
     const eyeY = (A.head.y + head.info.eyes[1]) * S;
     const top = o.top || {}, bot = o.bottom || {}, tank = top.kind === 'tank';
     const tucked = top.tuck == null ? tank || bot.kind === 'shorts' : top.tuck, loose = !plain && !tucked;

@@ -41,8 +41,8 @@
       get: function (t, k) { var i = keyIdx(k); return i < 0 ? undefined : GRID[i]; },
       set: function (t, k, v) { var i = keyIdx(k); if (i >= 0) GRID[i] = v; return true; }
     });
-    W.hf = null; W.coverPts = []; W.coverGrid = {}; W.nav = null; W.water = -1e9; W.zones = [];
-    W._q = 0; W.cave = null; W.vols = [];
+    W.hf = null; W.coverPts = []; W.coverGrid = {}; W.nav = null; W.water = -1e9; W.zones = []; W.floors = null;
+    W._q = 0; W.cave = null; W.vols = []; W.skin = null;
   };
 
   // ------------------------------------------------------------------ boxes
@@ -90,6 +90,27 @@
   };
 
   // ------------------------------------------------------------------ terrain heightfield
+  // Cobbles that are drawn over ground which is lower than they are (the coast's height map is coarse and is kept down round the
+  // streets, and the boxes under them leave wedges): the drawn triangles themselves are floor. `t` is nine numbers a triangle.
+  var FC = 4, FL = function (i, k) { return (i + 8192) * 16384 + k + 8192; };
+  W.setFloors = function (t, land) {
+    W.floors = null; if (!t || !t.length) return; var g = new Map(), a, v, rock = t.length;
+    if (land) {   // the drawn hill, where it stands clear of the height map: anywhere else that already holds you
+      var keep = [], B = W.bounds; for (a = 0; a < land.length; a += 9) if (land[a] > B.x0 && land[a] < B.x1 && land[a + 2] > B.z0 && land[a + 2] < B.z1) for (v = a; v < a + 9; v += 3) if (land[v + 1] > W.terrainH(land[v], land[v + 2]) + .35) { for (v = a; v < a + 9; v++) keep.push(land[v]); break; }
+      var all = new Float32Array(rock + keep.length); all.set(t); all.set(keep, rock); t = all;
+    }
+    for (a = 0; a < t.length; a += 9) for (var i = Math.floor(Math.min(t[a], t[a + 3], t[a + 6]) / FC); i <= Math.floor(Math.max(t[a], t[a + 3], t[a + 6]) / FC); i++) for (var k = Math.floor(Math.min(t[a + 2], t[a + 5], t[a + 8]) / FC); k <= Math.floor(Math.max(t[a + 2], t[a + 5], t[a + 8]) / FC); k++) { var key = FL(i, k), l = g.get(key); if (!l) g.set(key, l = []); l.push(a); }
+    W.floors = { t: t, g: g, rock: rock, hit: 0 };   // (the cobbles first, the rock from `rock` on; `hit`: where the last answer was)
+  };
+  function floorAt(x, z, top) {   // the highest of them at (x, z) that is not above `top`
+    var F = W.floors, l = F.g.get(FL(Math.floor(x / FC), Math.floor(z / FC))), best = -1e9; if (!l) return best;
+    for (var n = 0; n < l.length; n++) {
+      var t = F.t, a = l[n], d = (t[a + 5] - t[a + 8]) * (t[a] - t[a + 6]) + (t[a + 6] - t[a + 3]) * (t[a + 2] - t[a + 8]); if (!d) continue;
+      var p = ((t[a + 5] - t[a + 8]) * (x - t[a + 6]) + (t[a + 6] - t[a + 3]) * (z - t[a + 8])) / d, q = ((t[a + 8] - t[a + 2]) * (x - t[a + 6]) + (t[a] - t[a + 6]) * (z - t[a + 8])) / d, r = 1 - p - q; if (p < -1e-4 || q < -1e-4 || r < -1e-4) continue;
+      var y = p * t[a + 1] + q * t[a + 4] + r * t[a + 7]; if (y > best && y <= top) { best = y; F.hit = a; }
+    }
+    return best;
+  }
   W.setTerrain = function (hf) { W.hf = hf; };   // {x0, z0, cell, nx, nz, h: Float32Array}
   W.terrainH = function (x, z) {
     var hf = W.hf; if (!hf) return 0;
@@ -121,13 +142,22 @@
   // where he is, what he collides with and how he aims are as before. [x0, x1, z0, z1, rise]
   var PAVED = [[414.92, 416.3, 730.52, 752.1, .13], [455.72, 457.1, 730.02, 752.1, .13], [414.92, 430.2, 750.72, 752.1, .13], [435.82, 457.1, 750.72, 752.1, .13], [377, 415, 717.05, 718.6, .1], [457, 486, 717.05, 718.6, .1]];
   W.paved = function (x, z, y) { if (y < 3.1 || y > 3.32) return 0; for (var i = 0; i < PAVED.length; i++) { var q = PAVED[i]; if (x >= q[0] && x <= q[1] && z >= q[2] && z <= q[3]) return q[4]; } return 0; };
-  // how far up to draw something whose soles are at (x, y, z), so that it does not sink into that paving: all of the step on it and just
-  // over it, easing to nothing a hand's width outside the kerb and 60 cm up, so it is never seen to jump, and nothing coming down goes through
-  W.rise = function (x, y, z) {
-    if (y < 3.1 || y > 3.85) return 0;
-    var k = M.sat(1 - (y - 3.25) / .6), r = 0; for (var i = 0; i < PAVED.length; i++) { var q = PAVED[i], d = Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - z, 0, z - q[3])); if (d < .2) r = Math.max(r, q[4] * (1 - d / .2)); }
-    return r * k;
+  // How far up (or down) to draw something whose soles are at (x, y, z), so that it stands on what is drawn there: the raised paving,
+  // and the rock of the hills, which is a finer shape than what stops you (W.skin, mat.js: the drawn rock's own height) and lies as much
+  // as 40 cm over it or under it. All of the difference at the ground and just over it, none 60 cm up, so nothing coming down jumps.
+  // Where he is, what he collides with and what hits him stay as they were. `stands` for somebody's own feet: on a slope what stops
+  // him can hold him a hand's breadth clear of the ground, and he is drawn down onto it too (a joint of a fallen man is not).
+  W.rise = function (x, y, z, stands) {
+    var r = 0, i, q, d;
+    if (y >= 3.1 && y <= 3.85) { for (i = 0; i < PAVED.length; i++) { q = PAVED[i]; d = Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - z, 0, z - q[3])); if (d < .2) r = Math.max(r, q[4] * (1 - d / .2)); } r *= M.sat(1 - (y - 3.25) / .6); }
+    if (!W.skin) return r;
+    var g = W.ground(x, z, y + .3, .25), gy = g.y, box = g.box || g.floor, k = M.sat(1 - (y - gy - .2) / .4); if (!k || y < gy - .7) return r;
+    var t = W.skin(x, z, gy - .9, gy + .9); if (t === null) return r;
+    d = t - (stands ? y : gy); if (box && d < 0) return r;   // (on a floor, rock under it is nothing to him)
+    d *= k * M.sat((.85 - Math.abs(d)) / .3); return Math.abs(d) > Math.abs(r) ? d : r;
   };
+  // (the drawn rock has ledges that what you stand on does not: a figure walking over one takes it in a few frames, not at once)
+  W.riseTo = function (was, x, y, z, dt) { var r = W.rise(x, y, z, true); return was == null || Math.abs(r - was) > .6 ? r : M.damp(was, r, 18, dt); };
   W.ground = function (x, z, yRef, step, out) {
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;
@@ -139,10 +169,12 @@
       var top = topAt(b, _l.z);
       if (top <= yRef + step && top > best) { best = top; bb = b; }
     }
+    var onF = false; if (W.floors) { var fy = floorAt(x, z, yRef + step); if (fy > best) { best = fy; bb = null; onF = true; } }
     // the top of a carved rock is ground too
     var vm = null, y0 = Math.min(yRef + step, 110), vh = W.vols.length && y0 > best + 0.25 ? volRay(x, y0, z, 0, -1, 0, y0 - best) : null;
-    if (vh) { best = y0 - vh.t; bb = null; vm = vh.ny > 0.8 && best > 7 ? 'grass' : 'stone'; }
-    out.y = best; out.box = bb; out.water = best < W.water;
+    if (vh) { best = y0 - vh.t; bb = null; vm = vh.ny > 0.8 && best > 7 ? 'grass' : 'stone'; onF = false; }
+    if (onF) vm = W.floors.hit < W.floors.rock ? 'stone' : best > 7 ? 'grass' : 'stone';
+    out.y = best; out.box = bb; out.floor = onF; out.water = best < W.water;
     if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = vm; }
     else out.mat = vm || (bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt'));
     return out;

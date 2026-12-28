@@ -118,6 +118,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Picked up after {a} shots: {b}': 'Bola levantada tras {a} golpes: {b}',
   'Time’s up': 'Se acabó el tiempo',
   'Picked up: {n}': 'Bola levantada: {n}',
+  'You missed a hole': 'Te perdiste un hoyo',
+  'You missed {n} holes': 'Te perdiste {n} hoyos',
   'Aim line on': 'Línea de tiro activada',
   'Aim line off': 'Línea de tiro desactivada',
   // The power text

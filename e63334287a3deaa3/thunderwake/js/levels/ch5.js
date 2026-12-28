@@ -13,7 +13,7 @@
     function gy(x, z) { return W.ground(x, z, W.terrainH(x, z) + 1.3, 0).y; }
     function put(m, x, z, yaw, y) { m.stop(); m.pos.set(x, y == null ? gy(x, z) : y, z); m.pp.copy(m.pos); m.yaw = m.want = yaw || 0; m.a.root.position.copy(m.pos); m.a.root.rotation.y = m.yaw; return m; }
     function friend(kind, x, z, yaw, o) { return TW.Foes.friend(kind, x, gy(x, z), z, Object.assign({ yaw: yaw }, o)); }
-    L.build = function () { lv = K.use(L, L.lv); boat = lv.dyn.lship; ['dship', 'anchor', 'boat2'].forEach(function (n) { lv.dyn[n].visible = false; }); var N = TW.Finds.put; N('c5a', 'stone', -24, 13, 1.2); N('c5b', 'stone', 25, 14, -1.6); N('c5c', 'stone', -21, 113, 2); N('k1', 'chest', 14, 91, 2.6); N('k2', 'chest', -28, 20.5, 1.2); K.nav(); };
+    L.build = function () { lv = K.use(L, L.lv); boat = lv.dyn.lship; ['dship', 'anchor', 'boat2'].forEach(function (n) { lv.dyn[n].visible = false; }); var N = TW.Finds.put; N('c5a', 'stone', -24, 13, 1.2); N('c5b', 'stone', 25, 14, -1.6); N('c5c', 'stone', -21, 113, 2); N('k1', 'chest', 14, 91, 2.6); N('k2', 'chest', -28, 20.5, 1.2); K.hull(lv.dyn.boat); K.nav(); };
     L.end = function () { off.forEach(function (f) { if (typeof f === 'function') f(); }); W.back = null; TW.Beasts.clear(); if (snake) snake.remove(); if (chain) K.unchain(chain); };
     L.draw = function (dt) { if (L.each) L.each(dt); }; L.step = function (dt) { if (L.tick) L.tick(dt); };
     L.begin = function () {

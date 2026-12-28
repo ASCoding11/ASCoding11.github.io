@@ -13,7 +13,7 @@ const hurry = (t, ph) => t.eval(ph => { const M = __sq.M; M.seats[0].bot = true;
 const quit = async t => { if (await t.seen('#menuBtn')) { await t.press('#menuBtn'); await t.press('#leave'); } }, ticks = t => t.eval(() => document.querySelectorAll('#endAims li.on').length);
 const job = async (t, sum) => { await t.press('#ready'); await t.run(300); await t.eval(() => { const M = __sq.M; M.seats[0].bot = true; while (M.S.shot < M.S.shots - 1 || M.S.t > 0.3) SQShow.step(M, [], true); M.seats[0].bot = false; }); await t.eval(sum => { __sq.S.ps[0].sum = sum; if (sum < 0) __sq.M.pics.forEach(p => { p.rows[0].see = 0; }); }, sum); await t.needs(() => __sq.page === 'end', 9000, 'the job never ended'); };
 const enter = async t => { if (!await t.seen('#codeRow')) await t.press('#goCode'); await t.page.fill('#code', 'mop-123'); await t.press('#codeRow button'); await t.needs(() => __sq.page !== 'menu', 8000, 'could not get into the room: ' + await t.text('#msg')); };
-const PIES = 'in Pie Fight a trolley gives you a pie, the button throws it, and a clean face and a face in your cream both pay, but a pie in the hand takes the hit', BALL = 'in Beach Ball a team scores with the ball on the other towel, whoever booted it over gets more, and nobody off their own towel gets anything',
+const PIES = 'in Pie Fight a trolley gives you a pie, the button throws it, and a clean face and a face in your cream both pay, but a pie in the hand takes the hit', BALL = 'in Beach Ball a team scores with the ball on the other towel, whoever stands nearest the line gets more, and nobody off their own towel gets anything',
   DARE = 'a secret dare pays extra only when it is done often enough, and twice as much in the double round', SHOWS = 'the first show opens with a Class Photo, the next has five other rounds, and one round picked is that round alone';
 
 export default {
@@ -79,9 +79,9 @@ export default {
     [BALL]: async t => {
       await round(t, [{ kind: 'ball', tw: '', shots: 2 }], 4); const team = await t.eval(() => [0, 1, 2, 3].map(i => SQ.team(__sq.S, i))), us = i => team[i] === team[0], key = team[0] ? 'ArrowLeft' : 'ArrowRight'; t.same(team.filter(k => k).length, 2, 'people on the right-hand team');
       const place = async f => { await spare(t); await set(t, `(S, at) => { const side = i => SQ.team(S, i) ? 1 : -1, n = [0, 0]; S.ps.forEach((p, i) => at(i, side(i) * 1.5, i ? 0.6 + 3 * n[SQ.team(S, i)]++ : 1.9)); (${f})(S, at, side, S.props[0]); }`); };
-      await place('(S, at, side, b) => { Object.assign(b, { x: 0, z: 1.9, vx: 0, vz: 0, down: 0 }); at(0, side(0) * 1.3, 1.9); }'); await t.page.keyboard.down(key); await t.key(' '); await t.run(500); await t.page.keyboard.up(key); await set(t, '(S, at) => at(0, SQ.team(S, 0) ? 1.5 : -1.5, 1.9)'); await t.run(1500); t.check(await t.eval(() => __sq.S.props[0].x * (SQ.team(__sq.S, 0) ? -1 : 1) > 0.5), 'you hopped into the ball and it is not on the other towel');
-      await soon(t); const a = (await photo(t)).chips; t.same(a, [0, 1, 2, 3].map(i => (us(i) ? 100 : 0) + (i ? 0 : 50)), 'points for you, who booted it over, and the others by team ' + team); await next(t);
-      const lost = team.findIndex(k => k !== team[0]); await place(`(S, at, side, b) => { Object.assign(b, { x: side(0) * 0.9, z: 3.4, vx: 0, vz: 0, down: 0 }); at(${lost}, side(0) * 0.5, 1); }`); await soon(t); const b = (await photo(t)).chips; t.same(b.map((v, i) => v - a[i]), [0, 1, 2, 3].map(i => us(i) || i === lost ? 0 : 100), `what everybody got with the ball on your towel, and number ${lost} there too`);
+      await place('(S, at, side, b) => { Object.assign(b, { x: 0, z: 1.9, vx: 0, vz: 0, down: 0 }); at(0, side(0) * 1.3, 1.9); }'); await t.page.keyboard.down(key); await t.key(' '); await t.run(500); await t.page.keyboard.up(key); await set(t, `(S, at) => S.ps.forEach((p, i) => at(i, (SQ.team(S, i) ? 1 : -1) * (i ? 1.2 : 2), p.z))`); await t.run(1500); t.check(await t.eval(() => __sq.S.props[0].x * (SQ.team(__sq.S, 0) ? -1 : 1) > 0.5), 'you hopped into the ball and it is not on the other towel');
+      await soon(t); const a = (await photo(t)).chips; t.same(a, [0, 1, 2, 3].map(i => us(i) ? (i ? 150 : 100) : 0), 'points for you, who booted it over but stand further back, and the others by team ' + team); await next(t);
+      const lost = team.findIndex(k => k !== team[0]); await place(`(S, at, side, b) => { Object.assign(b, { x: side(0) * 0.9, z: 3.4, vx: 0, vz: 0, down: 0 }); at(${lost}, side(0) * 0.5, 1); }`); await soon(t); const b = (await photo(t)).chips; t.same(b.map((v, i) => v - a[i]), [0, 1, 2, 3].map(i => us(i) || i === lost ? 0 : 150), `what everybody got with the ball on your towel, and number ${lost} there too`);
     },
     [DARE]: async t => {
       // a show whose second round dares you to stand beside Mop, whatever its number is
@@ -121,7 +121,8 @@ export default {
     { name: 'your cream on somebody pays nothing', file: 'core.js', find: 'Math.round(v * 40)) + n * 30; }', put: 'Math.round(v * 40)); }', test: PIES },
     { name: 'a face full of cream still pays', file: 'core.js', find: 'pts = (p.goo > 0 ? 0 : Math.round(v * 40))', put: 'pts = (Math.round(v * 40))', test: PIES },
     { name: 'a pie in the hand is no shield', file: 'core.js', find: 'get: 0.9, shield: 1,', put: 'get: 0.9, shield: 0,', test: PIES },
-    { name: 'the last boot pays nothing', file: 'core.js', find: 'pts = n ? 100 + (st ? 50 : 0) : 0; }', put: 'pts = n ? 100 : 0; }', test: BALL },
+    { name: 'whoever booted it over gets more, wherever they stand', file: 'core.js', find: 'st = n && front(S) === i;', put: 'st = n && S.props[0].by === i;', test: BALL },
+    { name: 'standing nearest the line pays nothing', file: 'core.js', find: 'pts = n ? 100 + (st ? BALL.edge : 0) : 0; }', put: 'pts = n ? 100 : 0; }', test: BALL },
     { name: 'the team with the ball on its towel scores', file: 'core.js', find: '(q & 1) !== spoilt(S)', put: '(q & 1) === spoilt(S)', test: BALL },
     { name: 'it does not matter which towel you are on', file: 'core.js', find: 'n = !p.off && home(S, p) && (q & 1)', put: 'n = !p.off && (q & 1)', test: BALL },
     { name: 'a dare pays when it was done once', file: 'show.js', find: 'd && dared(M, M.at, i) >= d.n ? d.pts : 0', put: 'd && dared(M, M.at, i) ? d.pts : 0', test: DARE },

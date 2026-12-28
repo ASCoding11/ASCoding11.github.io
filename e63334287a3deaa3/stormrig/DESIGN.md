@@ -48,7 +48,7 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
    **Hermit** (a crane-crab living in a shipping container), then the sea comes in: one shot of steam up the shaft into the
    storm. Lightning finds the rig, and the rig drinks it.
 3. **The Penny Light.** Home. Build Kittiwake (press the shell, wind the coil, seat the lens), the long suit-up, then learn
-   to fly over the islands and catch a bolt on purpose.
+   to fly over the islands and catch a bolt on purpose. When the suit is on, the camera watches from low and well back while the gantry opens, so no arm crosses the lens.
 4. **False Light.** The Wreckers raid Porthveor under a storm. Land hard on the quay, clear it, sink the gunboats, push the
    ferry *Marigold* off the rocks, chase the false light home. It answers in a voice Kit knows.
 5. **The Eye.** Through the storm wall to the Storm Engine. Break its three masts, then Vane stands up inside the
@@ -150,6 +150,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+* **At the lens he leans in** (`games.lens` in build.js): a step closer and bent from the hips over the lamp table, elbows bent, breathing, a little further in as
+  the rings come together. The lean is put on the body only while the job is on.
+* **Hanging still is not holding still** (`hang` in bird.js). In a hover with nothing else to do the suit breathes, looks about, and every few seconds the
+  wind shoves it (harder where the level has a storm): a side gust swings the body and the arm and legs answer, a gust from in front is braced against,
+  a down-draught drops it and it pushes back up. Only the drawn body moves; where the player is, aim and shots do not. Skipping a scene keeps it.
 - **Standing is alive** (`AP._atRest` in chars.js, for the flying suit only: `actor.atRest`, set in bird.js). After about a second of real stillness the weight goes slowly from one boot to the other (about 5 cm each way, an 11-second round), the loaded hip up and the shoulders tipped the other way, the chest breathes, and the head takes a slow look about, on top of the library idle and its habits. The leg solver holds the boots where they are. It goes out within a quarter of a second for walking, aiming, a move, a crouch or the air, its clock is the game's (so the pause screen is still), and with the device's reduced-motion setting only the breathing is left. The heavy suit keeps its own springs.
 - **A man who has fired a gun does not stay crouched** (the draw step in foes.js; lampmen, the foreman's flare gun, anyone else handed a gun). If he
   stays where he is, he takes the kick and then comes up over about three quarters of a second into an upright stance with the gun low, feet about a
@@ -245,9 +250,17 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
   wide like a frog. He pushes up on his hands (or sits up, from his back), brings one knee under him, plants the other foot and
-  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
-  (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
+  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged, and far off
+  (LOD 2) it is the same pose (about 0.1 ms more for each far man while he is getting up). A stepping foot leaves the ground,
+  goes, and is set down, so it does not skate. On a hill he gets up off the slope he is on. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+  A man with a stick in his hand plants that hand like the other: the hand lies along the slope (`palmDown` takes it), which
+  lays the stick on the ground. A gun is still held up off it. Before, the wrist was held
+  14 cm up and the stick ran up to 41 cm into the ground. Each finger is measured against the ground under itself, not under
+  the wrist, or a hill lifts the whole hand.
+* **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
+  measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
+  ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
@@ -261,7 +274,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   alpha below 0 brightens what is there, which is how broken edges catch light; Low clamps it and shows the dark half.
 * **Smoke behind a rocket** (`F.trail`, `look: 2`) curls, frays, widens and thins out with age. One that comes at the hero has `near`, or it lies across them.
 * **Whoever stands on the ground has a shadow under them on every quality** (`F.blob`, one sheet for all): soft, on the side away from the light that is baked into that place.
-  `F.lying(bones, y)` for somebody on the floor.
+  `F.lie(bones, y)` and `F.lying(patches, k)` for somebody on the floor.
 * **The coast's stone takes its colour from the weather**: `rock` in `R.ATMOS` is how much of its own warm colour it keeps, and how light it stays.
 * **Faces that point inward** are not drawn, and a hull closed by a script can have some: `heal` (mat.js) turns them by their normals.
 * **Things carried in both arms** are given by `P.carry({ mesh, hold })`: `at` from the breastbone, how it is turned, and for each hand where it is, where its fingers point and where its palm
@@ -405,6 +418,51 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A mark behind something solid is faint** (`hid`, `veil` in hud.js): a place to go that is more than sixty metres off, with a rock well in front of it, drops to a good third. A tip over a
   foe turns to a thin veil until the foe is out from behind it.
 * **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
+
+**Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
+
+**Boots on a side slope.** Each boot is put on the rock under it and turned to lie along it: the uphill knee bends, the hips go down for the lower leg, and a boot lifted to step or kick is left to the animation. It holds through the full-body blows too, which used to take the legs off the ground altogether (8 to 25 cm out on a 25 degree side slope, now as on the flat).
+
+**The suits' own boots.** The legs kept toes and heels off the floor as if every foot were bare: an ankle 10 cm up and one point at the
+toe. A suit's boot is longer and thicker, so it swung up to 5.6 cm under flat ground walking (the Kettle) and 5 cm in a punch or a sprint.
+Each suit now hands over the outermost points of its boots' undersides (about 25 a foot) and the ankle is raised by whatever the lowest
+of them needs. Within half a centimetre on flat ground now, for both suits. Drawing only, about 5 microseconds a frame.
+
+**Kit's own soles.** On foot Kit uses the same test, with points taken from the shoe's skin (`soles` in foot.js), and one thing
+more, since the walk and sprint clips are not flat: walking, both shoes were up to 2 cm over the floor as one foot took over, and
+sprinting one went 1.1 cm into it. A low foot is now set down as well as raised, and the hips go down with it; a foot more than
+3.5 cm up is beginning to be in the air, and more than 6 cm is left alone. Within 0.5 cm walking, creeping, jogging and sprinting
+on the flat, and the feet are where they were along the ground. Drawing only.
+
+**At a ledge.** Each foot used to go to whatever was under it, up to half a metre down or up, so beside a ledge one knee folded or a leg
+reached into the drop. Now a foot more than 30 cm from the level the body stands on, or more than 22 cm with a sharp break in the ground
+between, stays on that level (see the next paragraph for the boot itself). Kerbs, stairs and hills are
+followed as before. Walking over eight ledges and nine hills, a foot is moved 30 cm at most (was 50, on up to a third of the frames).
+
+**Boots at the edge of a step.** Walked off a step, you stop with your middle right on the edge, and one boot stood wholly out over the
+drop at the height of the step. Now a low foot whose heel or toe is inside a step face or out over an empty side is drawn in (back,
+forward or toward him, the least that will do, 32 cm at most, at no more than 0.9 m a second, so it does not jump). Slopes are left
+alone. Drawing only; he stands where he stood. About 0.07 ms a frame.
+
+**Out of a dash.** A dash moves him at 34 m/s for under half a second. The legs were told that speed, and when it ended they took
+the loss as the hardest of stops: the hips fell from 90 cm to 40 and the back folded over, on every dash along the ground. The
+legs are now told no more than a sprint (`TF.sprint`); the body still travels as before.
+
+**Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
+frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
+first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a
+spot's pieces are ready `W.skin` says null and the old height is drawn.
+
+**Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
+a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
+drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
+real shadows it is drawn at under half strength, so the two do not add up to a black hole.
+
+**A blow on the door.** A heavy hit on the hatch man's door used to slide him 28 cm with hardly a change of posture. Now `HP.dent`
+starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0.32 s to 0.77 s): in chars.js his hips drop 17 cm and go
+13 cm back, the right foot steps 24 cm back, the back folds and the head is kept up, and the door is driven about 8 cm more in toward him.
+Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
+for a man past the near distance on Low, or the knees would not give there.
 
 ## Rules the game plays by
 
@@ -585,7 +643,8 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
   the next. A hit costs charge and height. Then the boiler goes cold, it is a long way down, and the
   lifeboat's crew get a line on Kit.
 * **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
-  Three building jobs: press the shell, wind the coil, seat the lens. Kit has the controls after about nine seconds (a microphone to try), and Tern tells the plan
+  Three building jobs: press the shell, wind the coil, seat the lens. On the press Kit's hands hold the near corners of the table (0.45 m from the middle of a head
+  0.68 m across), so the head never passes through them; he draws back a little as it comes down and they jump as it lands (`games.press.hands` in build.js). Kit has the controls after about nine seconds (a microphone to try), and Tern tells the plan
   on the way to the press. The long suit-up, feet to helmet, Tern calling the parts. The doors
   open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
   Gannet Rock, which goes to pieces: glowing sheets of her fly off the ledge, splash and sink (there is one charge for it, and no more until the storm); the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.

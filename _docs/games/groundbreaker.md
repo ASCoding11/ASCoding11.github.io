@@ -78,6 +78,10 @@ why) before changing it.
   The haymaker let go on the ground must not freeze where it lands: `lunge` has `thru: 'hay'`, and `actor.thru` in `hero.js`
   carries the fist on across him, turns the chest after it and brings him back up to guard (`PO.hayThru`, `PO.hayUp`). It is
   only how he looks after the hit: when it lands, its reach, damage and length are the move's own. A move without `thru` is untouched.
+- **Enemies glide, so their feet read the ground, not a walking speed.** Nothing sets `st.speed` for an enemy, so the foot locks
+  measure how fast he really moves over the ground: past walking pace the feet come with him, and in a dash (up to half a metre a
+  frame) they ride along whole. The feet pass fades in and out (`_near` in `chars.js`) as he floats more than about half a metre up or
+  goes far away. Switching it in one frame made hips jump about 30 cm (`tests/hips.js` checks it).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
   up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:

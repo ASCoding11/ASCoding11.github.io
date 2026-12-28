@@ -645,9 +645,10 @@ round by the fields to the north road, and set a charge on that one too; then th
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
 
-**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in the enemy's field grey, a
-shade darker and matte (`paint_armour` in `tex.js`, so its big flat plates don't mirror a bright dawn sky and read
-as cream), with a plain white chevron on the turret, sloped armour, road wheels that turn and track links that run
+**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in worn dark yellow
+with soft-edged green and red-brown bands, chips, dust and rain streaks (`paint_armour`, its own texture `armour` in
+`tex.js`; only this tank uses it, and it is matte so the big flat plates don't mirror the sky), with a plain
+chevron on the turret, spare track links hung on the hull, turret and glacis, a tow cable, stowage, sloped armour, road wheels that turn and track links that run
 round the sprocket and idler (each track at its own speed as it turns), a turret that turns at a limited rate, a gun
 that rises, recoils and fires high-explosive shells, and two machine guns, one in the hull and one beside the gun.
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
@@ -662,7 +663,8 @@ both counted; now the first one is aimed as on Regular and keeps about 3.1 m awa
 the later ones are Veteran's), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
-of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
+of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. The links and the cable are drawn in `wreck` (rusty plate): `steel_dark` is
+near-black metal, and no tint makes it look like worn steel. None of the hung kit has a collider. Bullets spark off it and
 grenades do nothing: only a charge on its engine deck stops it (a target of kind `tank`, `PR.target.tank`, which can
 only be planted from the ground and only once it has parked, `t.locked`; its marker hides while it is away or
 wrecked, `t.hidden`, and follows it as it drives). The charge wrecks it: the turret lifted and knocked round, the
@@ -719,6 +721,9 @@ sandbags), the drive down an avenue of limes to the lodge at the main gate, and 
 to the east the terrace, and the stable yard behind its wall, with the stables along its north side (a hayloft over
 them), the coach house on its east side (its arch leads to the back gate), and on its south side the signals office
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
+The study's bookcases (`bookcase` and `shelf` in `js/maps/chateau.js`) hold single books, each with its own width, height, depth
+and colour, some in matching sets with gilt bands and some leaning. They were blocks half a metre wide before, which read as
+brickwork. The books take their sizes from the case's own random stream, so nothing else in the house moves.
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
 you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
@@ -839,7 +844,7 @@ see (a car is its running gear, body, bonnet, windscreen and seats or roof, abou
 body or roof and a round over the bonnet or through a burnt-out car's empty windows goes on through; a lorry is its
 front, bonnet, cab, bed and canvas; a crate, a tent and a knocked-out tank likewise; until December 2026 each was
 one padded box); bevelled boxes, lathes, extrusions, tubes, leaf cards; on Low quality a mission's world is built
-with a lighter bevelled box, 44 triangles in place of 108, because a sandbag wall is hundreds of them: the shape is
+with a lighter bevelled box, 44 triangles in place of 108, and a sandbag (`MO.sandbag`) with 42 in place of 108, because a wall of them is hundreds: the shape is
 the same, only the roundness of the edge is less, and the weapon keeps the round one (the figures took it too until
 December 2026's kit: on Low they now take the light one); and in the copy of the world that only the shadow pass
 draws, each bevelled box stands in as a plain 12-triangle box when its bevel is up to 6 cm (a bigger one, as the
@@ -1277,6 +1282,12 @@ every target, checkpoint, gate and way out that cannot be walked to by the path 
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
 
+**Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
+ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
+fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,
+so nothing else in a mission moves; the boxes you bump into are as before. The sackcloth (`burlap` in `tex.js`) has 128 threads
+across 0.8 m; far fewer looks knitted. Warzone uses the same bags.
+
 **Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
 the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
 shot by shot on six maps: at most 0.33 of 255 apart, but for a flickering fire) and a frame takes about a third less to draw in the software renderer (High,
@@ -1377,6 +1388,8 @@ and broken chimneys, and a burnt one shows burnt rooms behind its windows (with 
 (`shutter`: one material for every colour, the paint's colour in the vertex colour, `vtint` in `patchStd`); a
 shutter blown off lies in the street under its window, and fences sag. The smeared band across Battery's fields was
 the dust laid along the foot of walls, lying on the hedges' earth banks: grass takes little dust now.
+Broken walls show what they are made of: plaster and brick houses break open to `rubble` (nearly half of it red brick), stone
+houses to `rubble_stone` (the same pattern with no brick in it). `broken(mat)` in `props.js` picks it; pass it the wall's `mat`.
 
 **Snow** (The Radio Mast) was rebuilt: `MO.ground.snowField` works out, once the colliders are known, how the snow
 has drifted (in the lee of what stands up out of it, banked against its windward side), where it is trodden (the
@@ -1758,7 +1771,7 @@ divided by `MO.uiK`.
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
-checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). On a computer the grenade warning's words sit under the crosshair, and above it while a "hold E" prompt is up (`#h-prompt.on ~ #h-nade b`), because both want the same place and a grenade often lands while you are planting; `labels.js` checks that. The prompt and the notices have a soft dark band behind them on a computer (`::before`, takes no room), or they are lost over lit snow. The grenade warning (`#h-nade b`) is two short
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 

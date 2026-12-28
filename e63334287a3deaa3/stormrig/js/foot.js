@@ -11,8 +11,27 @@
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, Cam = SR.Cam, V3 = T.Vector3, Q4 = T.Quaternion, TF = SR.TUNING.foot, NZ = SR.TUNING.noise;
   var v0 = new V3(), v1 = new V3(), v2 = new V3(), q0 = new Q4(), snd = function (n, o) { if (SR.Audio) SR.Audio.play(n, o); };
 
+  // The soles of his own boots, as his skin has them: the lowest points of each foot and toe toward the heel, the toe and each
+  // side, as bone-local places, so the legs can put the drawn sole on the floor and not a guess at it (chars.js, _above)
+  function soles(actor) {
+    var out = { l: [], r: [] }, best = {}, v = new V3(), dirs = [], pitch, roll;
+    for (pitch = -1.2; pitch < 1.3; pitch += .3) for (roll = -.4; roll < .5; roll += .4) dirs.push(new V3(Math.sin(roll), -Math.cos(pitch) * Math.cos(roll), Math.sin(pitch)));
+    actor.root.traverse(function (o) {
+      if (!o.isSkinnedMesh) return; var sk = o.skeleton, g = o.geometry.attributes;
+      for (var i = 0; i < g.position.count; i++) {
+        var most = 0, at = -1;
+        for (var k = 0; k < 4; k++) { var w = g.skinWeight.getComponent(i, k); if (w > most) { most = w; at = g.skinIndex.getComponent(i, k); } }
+        var m = most > .5 && /^(foot|ball)_([lr])$/.exec(sk.bones[at].name); if (!m) continue;
+        v.fromBufferAttribute(g.position, i).applyMatrix4(o.bindMatrix);
+        var b = best[m[0]] || (best[m[0]] = { side: m[2], inv: sk.boneInverses[at], e: [] });
+        for (var d = 0; d < dirs.length; d++) { var far = v.dot(dirs[d]); if (!b.e[d] || far > b.e[d].far) b.e[d] = { far: far, v: v.clone() }; }
+      }
+    });
+    Object.keys(best).forEach(function (j) { var b = best[j], seen = {}; b.e.forEach(function (e) { var id = e.v.x + ' ' + e.v.y + ' ' + e.v.z; if (seen[id]) return; seen[id] = true; out[b.side].push({ bone: j, p: e.v.clone().applyMatrix4(b.inv) }); }); });
+    return out.l.length && out.r.length ? out : null;
+  }
   SR.Foot = function (o) {
-    o = o || {}; var actor = SR.Chars.spawn(o.body || 'kit', {}); actor.isPlayer = true; actor.deep = .20; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
+    o = o || {}; var actor = SR.Chars.spawn(o.body || 'kit', {}); actor.isPlayer = true; actor.deep = .20; actor.boots = soles(actor); actor.plant = !!actor.boots; SR.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
     var P = { kind: 'foot', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), v: new V3(), dir: new V3(0, 0, 1), mode: 'ground', yaw: 0, hp: 100, hpMax: 100, hitR: .4, radius: .28, height: 0, fast: 0, bank: 0, lagK: .03, floorY: true, dead: false, frozen: false, crouch: false, lit: 0, noise: 0, carrying: null, canThrow: true, spd: 0, charge: 0, chargeMax: 1 }; P.c = P.cpos;
     var S = { rollT: 0, rollD: new V3(), aim: 0, throwT: 0, cool: 0, crK: 0, idleT: 0, stepN: 0, bench: 0, litS: 0, fall: 0 }, bodyYaw = 0, hands = actor.handAt = { l: { p: new V3(), w: 0, q: null, pole: new V3(.7, -.6, -.2) }, r: { p: new V3(), w: 0, q: null, pole: new V3(-.7, -.6, -.2) } }; P.S = S; P.hands = hands;
     var benchL = actor.layer('bench', { pose: SR.Poses.P.bench, rate: 4, mask: null }), slumpL = actor.layer('slump', { pose: SR.Poses.P.slump, rate: 1.6 });
@@ -93,7 +112,7 @@
       var k = 1 - Math.exp(-5 * dt); edD.lerp(side.d, k); edC.lerp(side.c, k); edK = M.damp(edK, M.smooth(M.inv(.002, .03, side.l)) * M.lerp(.46, .10, M.smooth(M.inv(.05, .6, P.lit || 0))), 5, dt); actor.edge(edD, edC, Math.max(1e-4, edK));
     }
     P.draw = function (al, dt) {
-      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); S.crK = M.damp(S.crK, P.crouch ? 1 : 0, 9, dt); P.cpos.set(pos.x, pos.y + .95 - .3 * S.crK, pos.z); pos.y += actor.up = P.up = W.rise(pos.x, pos.y, pos.z); P.mid = .95 - .3 * S.crK; var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, P.yaw, 22, dt); actor.root.rotation.y = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
+      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); S.crK = M.damp(S.crK, P.crouch ? 1 : 0, 9, dt); P.cpos.set(pos.x, pos.y + .95 - .3 * S.crK, pos.z); pos.y += actor.up = P.up = W.riseTo(P.up, pos.x, pos.y, pos.z, dt); P.mid = .95 - .3 * S.crK; var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, P.yaw, 22, dt); actor.root.rotation.y = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
       var sp = P.spd, mv = sp > .2 ? Math.atan2(P.v.x, P.v.z) : bodyYaw, aiming = S.aim > .2; actor.drive({ speed: sp, dir: M.wrap(mv - bodyYaw), strafe: aiming ? 1 : 0, ready: 0, stealth: S.crK, sprint: sp > 4.2 ? 1 : 0, turnRate: tr, accel: 0 }); actor.noHabits = S.bench > .05 || slumpL.w > .05 || !!P.carrying || G.cine || P.still;
       S.bench = M.approach(S.bench, S.benchTo || 0, 2.4, dt); benchL.to = S.bench > .5 ? 1 : 0; var rel = M.wrap(Cam.yaw - bodyYaw); actor.attend = M.damp(actor.attend || 0, P.watch || P.look ? .8 : 0, 5, dt); if (P.watch || P.look) { var lk = P.watch ? actor.toward(P.watch) : P.look; actor.setAim(lk[0], lk[1]); } else actor.setAim(S.bench > .3 ? 0 : M.clamp(Cam.pitch * .5, -.6, .5), S.bench > .3 ? 0 : M.clamp(rel, -1.2, 1.2) * (Math.abs(rel) > 2.2 ? 0 : .7));
       actor.update(dt); carryPose(dt); outline(dt); var ht = S.fall ? Math.max(0, P.pos.y - S.gy) : 0; F.blob(pos.x, P.pos.y - ht + (ht ? 0 : P.up), pos.z, 1 + ht * .12, 1.72 * (1 - .32 * S.crK) * Math.max(0, 1 - ht / .9), 1, actor); dim.k = M.damp(dim.k, G.cine || S.bench > .3 ? 0 : .32 * (1 - M.smooth(M.inv(.02, .42, P.lit || 0))), 4, dt); var cs = Math.sin(Cam.yaw), cc = Math.cos(Cam.yaw); dim.pos.set(pos.x - cs * .95 - cc, pos.y + 2.15 - .5 * S.crK, pos.z - cc * .95 + cs);

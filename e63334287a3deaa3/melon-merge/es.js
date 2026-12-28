@@ -9,7 +9,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Faces: on': 'Caritas: sí', 'Faces: off': 'Caritas: no', 'Start over?': '¿Empezar de nuevo?', 'This jar and its score of': 'Se perderán este frasco y sus',
   'will be lost.': 'puntos.', 'Start over': 'Empezar de nuevo', 'Keep playing': 'Seguir jugando', 'Game over': 'Fin del juego',
   'The jar overflowed': 'El frasco se desbordó', "Jar's full!": '¡Frasco lleno!', 'Biggest:': 'La más grande:', 'New best': 'Nuevo récord', 'Merges': 'Uniones',
-  'The goal': 'El objetivo',
+  'The goal': 'El objetivo', 'Chain ×{n}': 'Cadena ×{n}',
   'Drop fruit into the jar. When two of the same fruit touch, they merge into the next fruit up. Merges set off more merges, and every merge in a chain scores.': 'Suelta frutas en el frasco. Cuando dos frutas iguales se tocan, se unen en la fruta siguiente. Una unión desata otras, y cada unión de la cadena suma puntos.',
   'Fruit, smallest to biggest': 'Frutas, de la más chica a la más grande',
   'Cherry, strawberry, grape, tangerine, persimmon, apple, pear, peach, pineapple, melon, watermelon. You only ever get the first five to drop.': 'Cereza, frutilla, uva, mandarina, caqui, manzana, pera, durazno, ananá, melón, sandía. Solo te tocan las primeras cinco para soltar.',

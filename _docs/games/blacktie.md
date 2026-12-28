@@ -152,6 +152,10 @@ round for every joint (`oneWay` in `_ragBlend`): a plain slerp changes its mind 
 `tests/jump-check.js` plays three missions at random and fails if a limb moves more than 20 cm in a frame more than in the frames
 around it (a jab at full speed is 18). Run it after touching `chars.js` or `player.js`.
 
+**Swimming** (`AP._post` in `js/chars.js`): the head's height above the water he is in is set after posing, by where the
+hands are: chin clear while the arms sweep in, down to about the eyes as they reach forward. The crown stays 17 to 28 cm
+out; held lower, he can't be seen at all from the camera behind him.
+
 **Fights** (`MOVES`): a jab and a cross out of a high guard, two hooks and an uppercut from one boxer's rounds (CMU
 14_01), a front kick (135_04), a baseball swing for the bat, the nine iron and the pry bar (124_07: both hands on
 the handle, the whole body turning through, facing forward at contact), an overhead chop for the claw hammer and the
@@ -199,7 +203,8 @@ hollows and worn edges in its vertex colours, the parts that move as pieces of t
 shapes for further off; every shape is made once and shared); gun metal is fairly rough (about 0.6) and polymer
 matte (about 0.75), because a glossier receiver caught the sun like a mirror for a frame at some angles and a slung
 rifle flashed white as the player turned; one weapon per slot (melee, pistol, SMG, rifle, shotgun, sniper, heavy;
-throwables stack), chosen on a wheel. Guards drop their guns as the real model; walking over one takes it or its
+throwables stack), chosen on a wheel. Guns take shadows (`receiveShadow`), or a low
+sun shines through the man onto the gun on his back. Guards drop their guns as the real model; walking over one takes it or its
 ammo, E swaps it for the one in that slot, B (or Drop in the wheel) drops yours; health, armour and ammo are touch
 pickups, and every other man in body armour leaves a plate beside him (a quarter of a full set; `items.js`); weapon
 mods (suppressor, extended magazine, scope, foregrip) are pickups fitted to the gun in hand (`RP.Weapons.eff`;

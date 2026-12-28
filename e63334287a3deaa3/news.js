@@ -117,6 +117,90 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Only one countdown shows while you board the Drifter.',
+      'Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.']},
+    {date: '2026-12-28', version: '2.249.25', title: 'Storm timer stays on screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The storm timer under the map no longer runs off the screen if the game\'s font fails to load']},
+    {date: '2026-12-28', version: '2.249.24', title: 'Play again starts playing', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Play again drops you straight into the next match instead of opening on the pause screen']},
+    {date: '2026-12-28', version: '2.249.23', title: 'Tidier legs on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt']},
+    {date: '2026-12-28', version: '2.249.22', title: 'Feet stay put', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Turning on the spot, characters now keep their feet where they are, twist at the hips and then step round, and they plant a foot when they stop instead of sliding']},
+    {date: '2026-12-28', version: '2.249.21', title: 'Feet land on ramps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running up, down or across ramps, stairs and hills, characters now set their feet on the slope instead of running as if the ground were flat']},
+    {date: '2026-12-28', version: '2.249.20', title: 'Headshots on runners land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A side shot at a running player\'s face now counts, as on someone standing still, unless they are swinging the crowbar']},
+    {date: '2026-12-28', version: '2.249.19', title: 'Battle Royale: livelier jumps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight.']},
+    {date: '2026-12-28', version: '2.249.18', title: 'Battle Royale: see your hits land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Someone you shoot now twists round, flings an arm back and buckles at the knees, so you can see the hit from where you stand.']},
+    {date: '2026-12-28', version: '2.249.17', title: 'Battle Royale: cleaner sidesteps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stepping sideways, your feet now step past each other instead of going through each other.',
+      'No more gaps under the belt while running: the tops of the legs stay joined to the hips.']},
+    {date: '2026-12-28', version: '2.249.16', title: 'Battle Royale: you can see people build', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp.']},
+    {date: '2026-12-28', version: '2.249.15', title: 'Games always start with their newest version', kind: 'fix',
+     items: [
+      'Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game']},
+    {date: '2026-12-28', version: '2.249.14', title: 'Replays page explains an empty list', kind: 'fix',
+     items: [
+      'If your browser blocks saved data, the Replays page now tells you why nothing shows up, instead of staying blank']},
+    {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Melon Merge'], items: [
+      'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.12', title: 'Spire: the top-of-the-tower message is all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Spire'], items: [
+      'Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.11', title: 'Dark Splash: uses less memory', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The game only keeps the faces of swimmers who are in the water, not all eight.']},
+    {date: '2026-12-28', version: '2.249.10', title: 'Golf Tour: a smaller download before the first hole', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Your golfer\'s full-size face now waits until you open the Wardrobe, so the first hole needs less.']},
+    {date: '2026-12-28', version: '2.249.9', title: 'Putt Putt: missed holes, now in Spanish too', kind: 'fix',
+     tags: ['Spanish', 'Putt Putt'], items: [
+      'If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.8', title: 'Blitzline: a sharper face in the Locker', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'On computers, your player\'s face in the Locker now shows in full detail.']},
+    {date: '2026-12-28', version: '2.249.7', title: 'Fastbreak: games start with a much smaller download', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'On computers, a game now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the court.']},
+    {date: '2026-12-28', version: '2.249.6', title: 'Connecting to a game, now all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Online play'], items: [
+      '“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.',
+      'So does Lokop\'s “Finding a room…” when you press Quick match.']},
+    {date: '2026-12-28', version: '2.249.5', title: 'Pitchside: matches start with a much smaller download', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On computers, a match now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the pitch.']},
+    {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Screen readers now read each Showdown card by its name, in English or Spanish.',
+      'The message while it finds you a table is now in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.3', title: 'Slipstream: a missing message in Spanish', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If the Grand Prix weekend or the Championship can\'t load, Slipstream now says so in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.2', title: 'Dark Splash explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Dark Splash', 'Spanish'], items: [
+      'When Dark Splash can\'t reach the game server, or a room is full, the message now shows in Spanish too, with what to try next.']},
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
     {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
      tags: ['Online'], items: [
       'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',

@@ -44,7 +44,7 @@
     '½ pot': '½ pozo', '¾ pot': '¾ pozo', 'Min': 'Mín', 'All-in': 'All-in', 'Bet size': 'Tamaño de apuesta', 'Bet amount': 'Monto', 'Fold': 'Retirarse', 'Check': 'Pasar',
     'Call': 'Igualar', 'Bet': 'Apostar', 'Raise': 'Subir', 'Raise to': 'Subir a', 'Muck': 'Tirar', 'Next hand starting…': 'Empieza otra mano…',
     'Waiting for another player…': 'Esperando a otro jugador…', 'Waiting for players…': 'Esperando jugadores…',
-    'Joining the table…': 'Entrando a la mesa…', "You're watching. You'll get a seat when one opens up.": 'Estás mirando. Te sientas cuando se libere un lugar.',
+    'Finding a table…': 'Buscando una mesa…', 'Joining the table…': 'Entrando a la mesa…', "You're watching. You'll get a seat when one opens up.": 'Estás mirando. Te sientas cuando se libere un lugar.',
     "You're out of chips.": 'Te quedaste sin fichas.', 'Rebuy {a}': 'Recomprar {a}', "You're sitting out.": 'Estás fuera de juego.', "I'm back": 'Volví',
     'Check / fold': 'Pasar / retirarse', 'Next hand in a moment.': 'Otra mano en un momento.', 'All in. Good luck.': 'All-in. ¡Suerte!',
     'Waiting for the next hand.': 'Esperando la próxima mano.', 'Sit out next hand': 'No jugar la próxima mano',
@@ -120,4 +120,10 @@
     'Midnight Blue': 'Azul medianoche', 'Casino Red': 'Rojo casino', 'Striped Pitch': 'Césped a rayas', 'Purple Velvet': 'Terciopelo violeta', "Ship's Deck": 'Cubierta del barco',
     'Confetti': 'Papel picado', 'Coin Shower': 'Lluvia de monedas', 'Trophy': 'Trofeo', 'Fireworks': 'Fuegos artificiales', 'Treasure Chest': 'Cofre del tesoro'
   });
+  // Each card's name, for screen readers ("Ace of spades"): 13 ranks in 4 suits.
+  var SU = { spades: 'picas', hearts: 'corazones', diamonds: 'diamantes', clubs: 'tréboles' }, cards = {};
+  Object.keys(R).forEach(function (r) { Object.keys(SU).forEach(function (s) {
+    cards[r + ' of ' + s] = R[r].charAt(0).toUpperCase() + R[r].slice(1) + ' de ' + SU[s];
+  }); });
+  L.add(cards);
 })();

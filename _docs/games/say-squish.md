@@ -27,12 +27,22 @@ there were other rounds.
 - **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
 - **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
   fall when you hop into them.
-- **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
-- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
+- **Do As I Say**: the photographer shouts an order and you have a moment to do it. Of the seven photos, three have one plain order, two have the photographer changing
+  their mind 2.2 seconds before the flash (`left>right`), and two want two things at once (`left+jump`). `DRILL` in `core.js` says which photo gets which, `asks(S)` gives what
+  counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
+  No hug or spread orders with two players.
+- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The best bots (0.7 and up) stay at the holder's
+  shoulder and jump in during the last three seconds; the rest chase it all round. The numbers are in `SNATCH`. The solo job
+  The influencer convention has bots of 0.77 that do it: over 150 tries a row an ordinary player passes about as often (skill 0.6: 41% then 43%), a strong one more
+  (0.8: 61% then 78%), so its target stays at 8.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
-  gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
-- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
+  gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`), and from then on
+  hopping into somebody takes one slice out of their basket and into your hands (`rob`), so it still has to be carried home. Before this
+  everyone stood about for the last 3.5 seconds or so of each nap. It doesn't work while there is cake left, or with your hands or your own basket full.
+  It makes the two "Never get caught moving" jobs a choice: a middling bot that joins in passes about 45% of the time (75% before), one that stops when the plate
+  is empty passes 94% but wins far less often. So their targets stay at 5 of 5.
+- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200. Bots take a moment to see that a sitter can be knocked off (about 0.2 s for the best, about 0.7 s for one in the middle). They used to jump within 0.1 s, so nobody could hold a stool and skill hardly counted: with 5 players the best bot won 25% of rounds, now about 43%.
   Walk into a stool to sit; push again to get up. Hopping into somebody knocks them off, and you are on their stool at once (`rob`,
   `seat`). For the first half second you can't be knocked off (`SNUG`), and you have your breath back, so you can dodge.
   **Dodging:** hop on the spot (thumb let go) as somebody dives at you. They go sprawling underneath (`dodge`), nobody can touch you
@@ -70,7 +80,8 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
+  ones when time is short. With three or more players the best bots (0.7 and up) also go to the edge to meet ducklings still
+  walking on. The ordinary bots don't: giving it to them was tried, and with five players the best bot won less often. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
   in the old one eight people knocked each other over so much that playing well lost.
 - **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
   your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time
@@ -165,7 +176,7 @@ there were other rounds.
   can see that phone knows.
 - **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
-  could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
+  could stay up, nor Do As I Say, where too many went over the edge. From the second show on, one round in the middle has it too.
   Bad Photographer goes with the fan and the Dark. Not with Ice (nobody can turn round in time: the photographer made 61 a photo against 10 with two players, 34 against
   16 with eight) and not at Sea (everybody slides out of the picture: 44 against 27 with three, 36 against 22 with five).
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo
@@ -294,8 +305,12 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
   See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo!, Bad Photographer and Beach Ball (their pay, above)
   changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 3 and with 6 to 8 is a little under it.
-  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot in a show or a solo
-  job reaches in those rounds, so they change what is measured and nothing a player sees.
+  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which only the one
+  sharp bot in a show reaches (next point), and no bot in a solo job of those rounds.
+- **One bot to beat** (December 2026): the bots used to be nearly alike, so nobody at the table was good or bad. `SPREAD` in `show.js` gives each its own
+  skill by the order they sit down: the first is sharp (0.8 in a quick game, 0.85 online) and the rest go from 0.2 to 0.55. The first round's card says who
+  to watch out for (`Sh.rival`). Measured for a middling player (skill 0.5), old spread then new, over 300 shows at 4 and 6 players and 900 at 8: they win 25% then 25%, 17% then 16%, 16% then 15%; they come last 20% then 17%, 14% then 11%, 11% then 9%; and the bot in that seat wins 24% then 55%, 15% then 43%, 11% then 34%. Solo jobs pass `even` and keep the old narrow spread,
+  because their targets were measured with it. A friend who leaves is played at the plain skill, and nobody else's changes. Nothing about it is sent.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,

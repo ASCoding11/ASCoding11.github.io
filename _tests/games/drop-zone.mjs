@@ -23,6 +23,39 @@ const field = async t => { await land(t); t.need(await foe(t), 'no clear ground 
 const hit = (t, who, amt, by) => t.eval(([who, amt, by]) => { const D = __dz, e = who === 'me' ? D.player : D.bots.get(who); D.damageEntity(e, amt, false, by, e.pos.clone(), 'ar'); }, [who, amt, by]);
 const mode = (id, opts) => ({ flags: { 'driftfall:mode': id, ['driftfall:opts:' + id]: JSON.stringify(opts || {}) } });
 
+// on the page: the part of the belt's front that a thigh is in front of, looked at straight from the hips' front
+const beltHid = () => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const g = m.children.find(c => c.isSkinnedMesh).geometry, B = g.attributes.position, I = g.index, face = [], on = n => g.attributes.skinIndex.getY(n) === 0 && g.attributes.skinWeight.getY(n) > .999; for (let n = 0; n < (I || B).count; n += 3) { const t = [0, 1, 2].map(o => I ? I.getX(n + o) : n + o); if (t.every(on)) face.push(t.map(i => new V().fromBufferAttribute(B, i))); }
+          // where the hips' front face is at x,y (their triangles, looked at from the front; none there: no belt there to hide)
+          const front = (x, y) => { let z = null; for (const [a, b, c] of face) { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y); if (!D) continue; const u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue; const q = u * a.z + v * b.z + (1 - u - v) * c.z; if (z === null || q < z) z = q; } return z; };
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(), tris = [];
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv); for (let n = 0; n < P.count; n += 3) if (Math.max(P.getY(n), P.getY(n + 1), P.getY(n + 2)) > -.3) tris.push([0, 1, 2].map(o => new V().fromBufferAttribute(P, n + o).applyMatrix4(A))); }
+          let hid = 0, all = 0; for (let i = -10; i <= 10; i++) { const x = i * .03; for (let j = 0; j < 5; j++) { const y = .84 + j * .027, z = front(x, y); if (z === null || z > 0) continue; all++;
+            if (tris.some(([a, b, c]) => { const D = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y), u = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / D, v = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / D; return u >= 0 && v >= 0 && u + v <= 1 && u * a.z + v * b.z + (1 - u - v) * c.z < z - .003; })) hid++; } }
+          return hid / all; };
+// on the page: how far below the belt the open top of a trouser leg comes (the belt's lower edge is .826 up the hips)
+const legGap = () => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
+          const hips = m.userData.bones[0]; hips.updateMatrix(); const inv = new M().multiplyMatrices(m.matrixWorld, hips.matrix).invert(); let worst = 0;
+          for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix).premultiply(inv), c = new V().applyMatrix4(A), top = Array(8).fill(-9);
+            for (let n = 0; n < P.count; n++) { if (P.getY(n) < -.3) continue; const v = new V().fromBufferAttribute(P, n).applyMatrix4(A), k = Math.floor((Math.atan2(v.z - c.z, v.x - c.x) / (2 * Math.PI) + 1) * 8) % 8; if (v.y > top[k]) top[k] = v.y; }
+            worst = Math.max(worst, .826 - Math.min(...top)); }
+          return worst; };
+// on the page: stands you on a ramp (window[which]) heading up it, down it or across it
+const onRamp = ([which, place]) => { const D = __dz, p = D.player, r = window[which], at = [[r.ax0 + 2, r.az0 + .3], [r.ax1 - .3, r.az0 + 2], [r.ax0 + 2, r.az1 - .3], [r.ax0 + .3, r.az0 + 2]],
+          h = at.map(c => D.rampH(r, c[0], c[1])), i = h.indexOf(Math.max(...h)), [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i], cx = r.ax0 + 2, cz = r.az0 + 2;   // (dx, dz: uphill)
+          const [x, z, y, yaw] = place === 'up' ? [cx - dx * 1.8, cz - dz * 1.8, r.base + .6, Math.atan2(-dx, -dz)] : place === 'down' ? [cx + dx * 1.8, cz + dz * 1.8, r.base + 4.15, Math.atan2(dx, dz)]
+            : [cx - Math.abs(dz) * 1.8, cz - Math.abs(dx) * 1.8, r.base + 2.15, Math.atan2(-Math.abs(dz), -Math.abs(dx))];
+          D.keys.clear(); D.teleport(x, z, y); p.yaw = yaw; p.vel.set(0, 0, 0); window.__on = r; };
+// on the page, running on the ramp window.__on: how far the lowest sole corner is over it (null off the ramp or slow)
+const shoeLow = () => { const D = __dz, p = D.player, m = p.model, V = p.pos.constructor, r = window.__on, h = D.rampH(r, p.pos.x, p.pos.z);
+            if (!(p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06 && Math.hypot(p.vel.x, p.vel.z) > 5)) return null; m.updateMatrixWorld(true);
+            let min = 9;
+            for (const L of m.userData.legs) { L.updateMatrix(); const a = L.ank || 0, k = -L.k;
+              for (const x of [-.12, .12]) for (const z0 of [-.27, .16]) {   // the sole's corners: tipped at the ankle, then bent at the knee
+                const y1 = -.095, z1 = z0 + .035, ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
+                const v = new V(x, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+                const g = D.rampH(r, v.x, v.z); if (g >= 0) min = Math.min(min, v.y - g); } }
+            return min; };
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
   start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
@@ -42,6 +75,20 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'one countdown at the start of a match': async t => {
+      await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
+      const seen = [];
+      for (let i = 0; i < 30 && await t.eval(() => __dz.matchT() < -.1); i++) { seen.push(await t.eval(() => ['#stormT', '#net', '#banner .big'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && /\d/.test(e.textContent); }))); await t.run(150); }
+      t.need(seen.length > 5, 'too few looks before the plane set off'); t.same(Math.max(...seen.map(v => v.length)), 1, 'countdowns on screen at once (' + [...new Set(seen.map(String))].join(' / ') + ')');
+    },
+    'the replay of the last match is not over the next one': async t => {
+      const panel = () => t.eval(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'));
+      await land(t); t.need(await t.eval(() => !!window.BackRoomReplay && BackRoomReplay.recording), 'no replay is being recorded here'); await t.run(5000);
+      await t.eval(() => __dz.die(__dz.player, null, 'ar')); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the end screen never came'); await t.needs(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'), 6000, 'no replay was offered after the match');
+      await t.run(300); t.check(await panel(), 'the replay is not offered with the results');
+      await t.press('#again'); await t.needs(() => __dz.inMatch && __dz.player.alive, 5000, 'Play again started nothing'); await t.run(600); t.check(!await panel(), 'the last replay is still up over the next match');
+      await t.run(5000); await t.eval(() => { BackRoomReplay.end(); }); await t.run(900); t.check(!await panel(), 'a replay that only turns up during a match stays on the screen');
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -170,6 +217,183 @@ export default {
       await t.key('w', 300); t.same(await have(), [[null, null, null, null], 5, 30], 'what you have before you get there'); for (let i = 0; i < 4; i++) { await t.eval(() => { const i = __dz.itemList[0]; if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(250); } const got = await have(); t.same([got[0].filter(Boolean).sort(), got[1], got[2], await things()], [[['bd', 0, 4], ['hr', 3, 7]], 50, 50, []], 'what you have after walking over it all, and what still lies there');
       await t.eval(() => { const D = __dz, p = D.player; p.inv = ['ar', 'sm', 'sg', 'pi'].map(t => ({ t, r: 0, n: 1 })); D.selectSlot(p, -1); D.addItem({ id: 'test1', t: 'sr', r: 4, n: 3, x: p.pos.x + 0.5, y: p.pos.y, z: p.pos.z }); }); await t.key('2'); await t.run(500); t.same(await things(), [['sr', 4, 3]], 'the sniper on the ground with your four slots full'); await t.key('g'); await t.run(200); t.same([(await have())[0], await things()], [[['ar', 0, 1], ['sr', 4, 3], ['sg', 0, 1], ['pi', 0, 1]], [['sm', 0, 1]]], 'your slots after G, and what you put down');
     },
+    'building puts the gun away and throws a hand up for each piece, yours and a bot\'s': async t => {
+      await field(t);
+      // whether the gun shows, and how far the right upper arm points up (-1 hanging, 0 straight ahead)
+      const look = who => t.eval(who => { const D = __dz, e = who ? __b : D.player, u = e.model.userData; return [u.gun.visible, +D.player.pos.clone().set(0, 0, -1).applyQuaternion(u.bones[3].quaternion).y.toFixed(2)]; }, who);
+      const put = (type, who) => t.eval(([type, who]) => __dz.tryBuild(__dz.playerBuildSpec(type), who ? __b : __dz.player), [type, who]);
+      await t.eval(() => { const D = __dz; D.give('ar', 0); D.selectSlot(D.player, 0); }); await t.run(900); t.same((await look())[0], true, 'the gun shows before you build');
+      await t.eval(() => { __dz.mode = 'build'; }); await t.run(600); const ready = await look(); t.same(ready[0], false, 'the gun shows in build mode');
+      t.need(await put('wall'), 'no wall went up'); await t.run(150); const up = await look(); t.check(up[1] > ready[1] + 0.5, `the right arm went from ${ready[1]} to ${up[1]} as the wall went up`);
+      await t.run(900); const down = await look(); t.check(Math.abs(down[1] - ready[1]) < 0.15, `the arm stayed at ${down[1]} afterwards, not ${ready[1]}`);
+      await t.eval(() => { __dz.mode = 'combat'; }); await t.run(50); t.same((await look())[0], true, 'the gun shows straight after build mode');
+      const was = await look(1); await t.eval(() => { __dz.player.yaw += Math.PI; }); t.need(await put('wall', 1), 'no second wall went up'); await t.run(150); const bot = await look(1); t.check(bot[1] > was[1] + 0.5, `a bot's right arm went from ${was[1]} to ${bot[1]} as its piece went up`);
+    },
+    'stepping sideways, the two feet keep their own lanes': async t => {
+      await field(t); await t.run(600);
+      // where the two soles are (the knee is bent by the shader, so it is worked out here), over a second of strafing each way: the least they come to each other
+      const gap = async key => { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await t.run(500); let least = 9;
+        for (let i = 0; i < 24; i++) { await t.run(34); least = Math.min(least, await t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
+          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); })); }
+        await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
+      for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
+    },
+    'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      // (a wide build, from that colour, on the same ramp every time: what only showed with some random numbers on the hills)
+      const most = async (place, key, measure) => { await t.eval(onRamp, ['__build', place]); await t.run(600); await t.eval(key => { __dz.keys.add(key); }, key); let n = 0;
+        for (let i = 0; i < 22; i++) { await t.run(34); if (await t.eval(() => { const D = __dz, p = D.player, h = D.rampH(window.__on, p.pos.x, p.pos.z); return p.onGround && h >= 0 && Math.abs(h - p.pos.y) < .06; })) n = Math.max(n, await measure()); } await t.eval(() => { __dz.keys.clear(); }); return n; };
+      const hid = await most('up', 'KeyA', () => t.eval(beltHid)), gap = await most('down', 'KeyW', () => t.eval(legGap)), soles = [];
+      await most('down', 'KeyW', async () => { const v = await t.eval(shoeLow); if (v !== null && v < 9) soles.push(v); return 0; });
+      t.check(hid < 0.23, `stepping sideways up the ramp, a thigh covered ${Math.round(hid * 100)}% of the belt's front`);
+      t.check(gap < 0.005, `running down the ramp, the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open`);
+      const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
+      t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
+    } },
+    'Play again asks for the mouse once, and says Click to play when the browser does not give it': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.damageEntity(p, 999, false, [...D.bots.keys()][0], p.pos.clone(), 'ar'); });
+      await t.needs(() => !document.querySelector('#end').hidden, 20000, 'the match never ended');
+      await t.run(800);
+      // (a browser that takes the request and never gives the mouse)
+      await t.eval(() => { window.__asks = 0; Element.prototype.requestPointerLock = () => { window.__asks++; }; });
+      await t.press('#again'); await t.run(1500);
+      const r = await t.eval(() => ({ asks: window.__asks, paused: !document.querySelector('#pause').hidden, chip: [...document.querySelectorAll('#hud *')].some(e => !e.children.length && e.textContent === 'Click to play' && e.offsetParent !== null) }));
+      t.check(r.asks === 1, `Play again asked for the mouse ${r.asks} times in one go`);
+      t.check(!r.paused, 'the new match opened on the pause screen');
+      t.check(r.chip, 'with no mouse, nothing said Click to play');
+    },
+    'a storm chip with wider letters than the map grows leftward and stays on the screen': async t => {
+      await field(t);
+      for (const [w, h] of [[1366, 768], [1280, 720], [1920, 1080]]) {
+        await t.page.setViewportSize({ width: w, height: h });
+        const r = await t.eval(() => { const e = document.querySelector('#stormT'), f = e.style.fontFamily; e.style.fontFamily = 'monospace'; e.textContent = 'Storm moves in 0:07';   // (as wide as a fallback font gets)
+          const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), b = e.getBoundingClientRect(), m = document.querySelector('#mapBox').getBoundingClientRect(); e.style.fontFamily = f;
+          return { left: a.left - b.left, right: b.right - a.right, edge: b.right - m.right }; });
+        t.check(r.left > -.5 && r.right > -.5 && r.edge < .5, `at ${w}x${h} the storm chip's words stick ${(-r.right).toFixed(0)} px out of it on the right`);
+      }
+    },
+    'stepping sideways, no thigh comes up in front of the belt': async t => {
+      await field(t); await t.run(600);
+      // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
+      for (const key of ['KeyA', 'KeyD']) { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); let most = 0;
+        for (let i = 0; i < 24; i++) { await t.run(34); most = Math.max(most, await t.eval(beltHid)); }
+        await t.eval(() => { __dz.keys.clear(); }); await t.run(600); t.check(most < 0.23, `a thigh covered ${Math.round(most * 100)}% of the belt's front (${key})`); }
+    },
+    'whoever fired sees the hit, and the head stays where a shot at it counts': async t => {
+      await field(t); await t.run(600);
+      // the middle of the drawn head on every frame of a hit: how far off your spot, how high, whether a shot there counts as a head shot, and what else shows
+      const look = who => t.eval(who => { const D = __dz, e = who === 'me' ? D.player : __b, u = e.model.userData; if (!u.fp) return null; e.model.updateMatrixWorld(true);
+        const h = u.bones[7].getWorldPosition(new e.pos.constructor()), x = -Math.sin(e.yaw), z = -Math.cos(e.yaw), r = D.raycast([h.x + x * 6, h.y, h.z + z * 6], [-x, 0, -z], 12, who === 'me' ? __b : D.player, true);
+        return [Math.hypot(h.x - e.pos.x, h.z - e.pos.z), h.y - e.pos.y, r && r.hit.ent === e && r.hit.head ? 1 : 0, Math.abs(u.fv[2]), Math.abs(u.bones[7].rotation.z), u.fv[3]]; }, who);
+      for (const [who, most] of [['bot', 0.12], ['me', 0.12]]) for (const [name, amt, head, n] of [['a burst', 20, false, 5], ['a sniper headshot', 100, true, 1], ['a shotgun hit', 90, false, 1]]) {
+        if (who === 'me') { await t.eval(() => { __dz.player.hp = 100; __dz.aimAt(__b); __dz.keys.add('KeyW'); }); await t.run(400); }
+        let side = 0, low = 9, miss = 0, frames = 0, twist = 0, tilt = 0, knees = 0;
+        for (let i = 0; i < 14; i++) {
+          if (i < n) await t.eval(([who, amt, head]) => { const D = __dz, e = who === 'me' ? D.player : __b, from = e.pos.clone(); from.x -= Math.sin(e.yaw) * 6; from.z -= Math.cos(e.yaw) * 6;
+            D.hurtFx(e, from, amt, head, e.pos.clone().setY(e.pos.y + (head ? 1.5 : 1.1)), 'ar'); }, [who, amt, head]);
+          await t.run(34); const r = await look(who); if (!r) continue;
+          side = Math.max(side, r[0]); low = Math.min(low, r[1]); miss += 1 - r[2]; frames++; twist = Math.max(twist, r[3]); tilt = Math.max(tilt, r[4]); knees = Math.max(knees, r[5]);
+        }
+        await t.eval(() => { __dz.keys.clear(); }); const who2 = who === 'me' ? 'somebody running' : 'somebody standing';
+        t.check(frames > 5 && side <= most && low >= 1.3 && !miss, `${name} on ${who2}: the head's middle went ${(side * 100).toFixed(1)} cm off and down to ${low.toFixed(2)} m, and ${miss} of ${frames} shots at it were no head shot`);
+        t.check(twist > 0.2 && tilt > 0.1 && knees > 0.5, `${name} on ${who2} hardly shows: twist ${twist.toFixed(2)}, head tilt ${tilt.toFixed(2)}, knees ${knees.toFixed(2)}`); await t.run(600);
+      }
+    },
+    'running, a shot anywhere on the drawn head from the side counts': async t => {
+      await field(t); await t.run(600);
+      const home = await t.eval(() => { const p = __dz.player; return [p.pos.x, p.pos.z, p.pos.y]; });
+      for (const item of ['the crowbar', 'a pistol']) for (const [way, key] of [['forward', 'KeyW'], ['backward', 'KeyS']]) {
+        await t.eval(([item, home]) => { const D = __dz; D.keys.clear(); D.teleport(home[0], home[1], home[2]); D.player.yaw = 0; if (item === 'a pistol' && !D.player.inv[0]) D.give('pi'); }, [item, home]); await t.run(500);
+        await t.eval(key => { __dz.keys.add(key); }, key);
+        let all = 0, head = 0, lean = 0;
+        for (let i = 0; i < 24; i++) {
+          if (i === 16) await t.eval(() => { __dz.keys.add('Space'); }); if (i === 18) await t.eval(() => { __dz.keys.delete('Space'); });
+          await t.run(34); const r = await t.eval(() => { const D = __dz, e = D.player, m = e.model, V = e.pos.constructor; m.updateMatrixWorld(true);
+            // the drawn head (and hat) seen from either side: every point of a 3 cm grid that it covers gets a shot
+            const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), tris = [], S = .03;
+            m.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const G = o.geometry, si = G.attributes.skinIndex, I = G.index, v = new V(), at = k => I ? I.getX(k) : k;
+              for (let i = 0; i < (I ? I.count : G.attributes.position.count); i += 3) { const k = [at(i), at(i + 1), at(i + 2)]; if (!k.every(q => si.getX(q) === 7)) continue;
+                tris.push(k.map(q => { o.getVertexPosition(q, v).applyMatrix4(o.matrixWorld); return [(v.x - e.pos.x) * fx + (v.z - e.pos.z) * fz, v.y - e.pos.y]; })); } });
+            const cells = new Set();
+            for (const [a, b, c] of tris) { const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-10) continue;
+              for (let i = Math.ceil(Math.min(a[0], b[0], c[0]) / S); i <= Math.max(a[0], b[0], c[0]) / S; i++) for (let j = Math.ceil(Math.min(a[1], b[1], c[1]) / S); j <= Math.max(a[1], b[1], c[1]) / S; j++) {
+                const l1 = ((b[1] - c[1]) * (i * S - c[0]) + (c[0] - b[0]) * (j * S - c[1])) / den, l2 = ((c[1] - a[1]) * (i * S - c[0]) + (a[0] - c[0]) * (j * S - c[1])) / den;
+                if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) cells.add(i + ' ' + j); } }
+            let all = 0, head = 0;
+            for (const s of [-1, 1]) for (const c of cells) { const [i, j] = c.split(' ').map(Number), q = D.raycast([e.pos.x + fx * i * S - fz * s * 2.5, e.pos.y + j * S, e.pos.z + fz * i * S + fx * s * 2.5], [fz * s, 0, -fx * s], 4, null, true).hit;
+              if (q && q.kind === 'map') continue; all++; if (q && q.ent === e && q.head) head++; }
+            const h = m.userData.bones[7].getWorldPosition(new V());
+            return [all, head, Math.abs((h.x - m.position.x) * fx + (h.z - m.position.z) * fz)]; });
+          all += r[0]; head += r[1]; lean = Math.max(lean, r[2]);
+        }
+        await t.eval(() => { __dz.keys.clear(); });
+        t.check(all > 2000 && head / all >= 0.95 && lean > 0.15, `running ${way} with ${item} out, ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side (${all} shots; head ${(lean * 100).toFixed(1)} cm ahead of the drawn feet)`);
+      }
+    },
+    'running up, down and across a slope, the feet are planted on it': async t => {
+      await field(t); await t.run(600);
+      // a build ramp in the open, and the first of the map's stairs (a smooth ramp under the steps)
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      const made = await t.eval(() => { const D = __dz, p = D.player; if (!D.tryBuild(D.playerBuildSpec('ramp'), p)) return false; window.__build = D.ramps[D.ramps.length - 1]; window.__stair = D.ramps.find(r => r.piece == null); return true; });
+      t.need(made, 'the ramp could not be built');
+      // how high the lowest corner of either drawn shoe is over the ramp under it, frame after frame while running on it
+      const along = async (name, which, place) => {
+        await t.eval(onRamp, [which, place]);
+        await t.run(600); await t.eval(() => { __dz.keys.add('KeyW'); });
+        const low = [];
+        for (let i = 0; i < 24; i++) { await t.run(34); const f = await t.eval(shoeLow);
+          if (f != null && f < 9) low.push(f); }
+        await t.eval(() => { __dz.keys.clear(); });
+        low.sort((a, b) => a - b); const mid = low[low.length >> 1];
+        t.check(low.length > 6 && Math.abs(mid) < 0.06, `${name}, the lower shoe was typically ${(mid * 100).toFixed(0)} cm from the surface (${low.length} frames)`);
+      };
+      await along('running up a built ramp', '__build', 'up');
+      await along('running down it', '__build', 'down');
+      await along('running across it', '__build', 'across');
+      await along('running up the stairs', '__stair', 'up');
+      await along('running down the stairs', '__stair', 'down');
+    },
+    'turning on the spot, the feet stay where they are and step round, and the view is not held back': async t => {
+      await field(t); await t.eval(() => { __dz.keys.clear(); __dz.player.yaw = 0; __dz.player.vel.set(0, 0, 0); }); await t.run(800);
+      // a quarter turn to each side at 90 degrees a second: the middle of each drawn sole, frame after frame
+      for (const way of [1, -1]) {
+        const rows = [];
+        for (let i = 0; i < 84; i++) { await t.eval(([way, i]) => { if (i < 60) __dz.player.yaw += way * Math.PI / 120; }, [way, i]); await t.run(17);
+          rows.push(await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true);
+            return { off: Math.abs(Math.atan2(Math.sin(m.rotation.y - p.yaw), Math.cos(m.rotation.y - p.yaw))), feet: m.userData.legs.map(L => { L.updateMatrix(); const a = L.ank || 0, k = -L.k, y1 = -.095, z1 = -.02,
+              ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
+              const v = new V(0, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+              return [v.x, v.z, v.y - p.pos.y]; }) }; })); }
+        let slid = 0, up = 0;
+        for (let i = 1; i < rows.length; i++) { const q = rows[i].feet, r = rows[i - 1].feet, j = q[0][2] <= q[1][2] ? 0 : 1; slid += Math.hypot(q[j][0] - r[j][0], q[j][1] - r[j][1]); up = Math.max(up, Math.abs(q[0][2] - q[1][2])); }
+        const off = Math.max(...rows.map(r => r.off)), side = way > 0 ? 'left' : 'right';
+        t.check(slid < .19 && up > .03 && off < .001, `turning ${side} on the spot, the planted shoe slid ${(slid * 100).toFixed(0)} cm in a quarter turn, a foot came up ${(up * 100).toFixed(0)} cm, and the figure was ${off.toFixed(3)} rad behind the view`);
+      }
+    },
+    'a jump gathers the knees over the top and reaches down to land': async t => {
+      await field(t); await t.run(600);
+      // every other frame of a jump on the spot: how fast it is rising, and how far the lower foot is off the spot you are on
+      await t.eval(() => { __dz.keys.clear(); __dz.keys.add('Space'); }); await t.run(34); await t.eval(() => { __dz.keys.clear(); });
+      const rows = [];
+      for (let i = 0; i < 24; i++) { rows.push(await t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const foot = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld).y - p.pos.y; });
+        return [p.onGround ? 1 : 0, p.vel.y, Math.min(...foot)]; })); await t.run(34); }
+      const air = rows.filter(r => !r[0]), top = Math.max(0, ...air.filter(r => Math.abs(r[1]) < 2).map(r => r[2])), low = Math.min(9, ...air.filter(r => r[1] < -6).map(r => r[2]));
+      t.check(top > 0.15 && low < 0.1, `over the top of a jump the lower foot was drawn up ${(top * 100).toFixed(0)} cm, and coming down it reached to ${(low * 100).toFixed(0)} cm`);
+    },
+    'running any way, no open trouser leg shows under the belt': async t => {
+      await field(t); await t.run(600);
+      // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
+      for (const keys of [['KeyA'], ['KeyD'], ['KeyW'], ['KeyW', 'KeyD'], ['KeyS', 'KeyA']]) { await t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys); await t.run(500); let gap = 0;
+        for (let i = 0; i < 24; i++) { await t.run(34); gap = Math.max(gap, await t.eval(legGap)); }
+        t.check(gap < 0.005, `the top of a leg came ${(gap * 100).toFixed(1)} cm below the belt, open, running with ${keys.join(' ')}`); }
+      await t.eval(() => { __dz.keys.clear(); });
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -182,6 +406,9 @@ export default {
     },
   },
   breaks: [
+    { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
+    { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
+    { name: 'a late replay is left on the screen', find: 'new MutationObserver(shutReplay).observe(document.body,{childList:true});', put: '', test: 'the replay of the last match is not over the next one' },
     { name: 'nobody can be picked up', find: 'if(e.revT>=REV_T){', put: 'if(e.revT>=99){', test: 'in Duos a knocked-down team-mate can be picked up, and you are out only when both are down' },
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
@@ -211,6 +438,22 @@ export default {
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
+    { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
+    { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
+    { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
+    { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
+    { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
+    { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
+    { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
+    { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'the storm chip held to the width of the map', find: '#stormT{align-self:flex-end;min-width:100%}', put: '#stormT{}', test: 'a storm chip with wider letters than the map grows leftward and stays on the screen' },
+    { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],

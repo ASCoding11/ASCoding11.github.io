@@ -87,7 +87,8 @@ colours are converted for the lights (`lin()`). Players are the photo-real peopl
 [peoplekit](../site/peoplekit.md) (`../peoplekit/people.js`, body `hoops`), one skinned mesh each; if their files are
 blocked or take more than 12 seconds, everyone is an `MK.human` from `../modelkit.js` instead (`real()` decides once, with
 the first man). `human(o, mem)` makes either from the same look, `faceOf()` gives each squad spot the same head every game
-(picked by skin tone from `FACE_POOL`, hardly any twins in a team) and `sizePeople()` tells each how big he is on screen.
+(picked by skin tone from `FACE_POOL`, hardly any twins in a team; half-size pictures, and the full-size face only for the player in
+the Locker, `rig.sharpen()` in `locker.js`) and `sizePeople()` tells each how big he is on screen.
 Each has a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
 spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in (see **The start**).
 `animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased

@@ -108,7 +108,7 @@ export default {
     { name: 'a worse go replaces your best', find: 'if (D.pts > was) { practice', put: 'if (true) { practice', test: 'in practice a goal off the rail counts double, and your best and its stars stay' },
     { name: 'any win on the ladder opens the next rival', find: 'if (at === ladder.up) { ladder.up++;', put: 'if (true) { ladder.up++;', test: 'on the ladder a loss, or beating an old rival again, opens nothing new' },
     { name: 'the ladder is not saved', find: 'storeAs(LAD_KEY, ladder);', put: '', test: 'beating a rival on the ladder opens the next' },
-    { name: 'the pause does not stop the match', find: "(net && G.mode === 'pause'));", put: "G.mode === 'pause');" },
+    { name: 'the pause does not stop the match', find: "(net && (G.mode === 'pause' || G.mode === 'help')));", put: "G.mode === 'pause');" },
     { name: 'the guest’s mallet is not sent', find: 'o.m = [r3(m.x), r3(m.y)];', put: 'o.m = [0, 0];', test: 'online' },
     { name: 'a goal let in counts in practice', find: 'result(S, save ? (g === 2 ? 1 : 0)', put: 'result(S, save ? 1', test: 'in practice each shot kept out is a point and one let in is none, and its stars are its own and stay' },
     { name: 'the two practices share one best', find: "starText(starsOf('save', practice.save))", put: "starText(starsOf('save', practice.shoot))", test: 'in practice each shot kept out is a point and one let in is none, and its stars are its own and stay' },

@@ -255,6 +255,8 @@
     tail.at.forEach((first, j) => {
       const [x, y, z, w, depth] = tail.secs[j];
       last = Math.max(0, far(x, y, 1, w + 0.006, 0.022) + 0.004 - (z - depth));
+      // (its top comes out from under the roll round the neck, whatever collar stands there)
+      if (y > 1.45) last = Math.min(last, 0.112 - z);
       for (let i = first; i < first + tail.n; i++) P[i * 3 + 2] += last;
     });
     P[tail.cap * 3 + 2] += last;
@@ -1869,6 +1871,9 @@
         '  vec3 cR1 = cross(clSy, normal), cR2 = cross(normal, clSx); float cDet = dot(clSx, cR1);',
         '  if (abs(cDet) > 1e-14) normal = normalize(abs(cDet) * normal - sign(cDet) * (cD.x * cR1 + cD.y * cR2));',
         '}'].join('\n'));
+      // (on the last hair's breadth of a cheek, an ear or a finger the surface already turns away from whoever looks, and may
+      // face the sun behind it: thinner than a pixel, that was a row of bright dots along every edge. Its light is faded out)
+      f = f.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ float ek = smoothstep( 0.0, 0.32, dot( normal, normalize( vViewPosition ) ) ); reflectedLight.directDiffuse *= ek; reflectedLight.directSpecular *= ek; }');
       sh.fragmentShader = f.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n{ float rk = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), r3 = rk * rk * rk; totalEmissiveRadiance += ( diffuseColor.rgb + 0.55 * rk * uWet * vWet ) * uRim * r3 * ( 0.6 + 0.4 * normal.y ); totalEmissiveRadiance += uHit.y * diffuseColor.rgb + uHit.x * ( 0.12 + 0.88 * rk * rk ) * vec3( 1.0, 0.8, 0.66 ); }');
     };
     m.customProgramCacheKey = () => 'hk-body';

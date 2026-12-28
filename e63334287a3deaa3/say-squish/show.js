@@ -16,9 +16,9 @@
   var ABOUT = {
     class: { n: 'Class Photo', go: 'Get your face in the frame. Hold still to smile.', tip: 'The star counts double.' },
     hide: { n: 'Not Me!', go: 'Hide your face behind anybody or anything.', tip: 'Hop into the cutouts to knock them over.' },
-    orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'Be seen doing it for extra points.' },
-    selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it.' },
-    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'No countdown. Listen to the snoring.' },
+    orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'They change their mind. Be seen doing it for extra points.' },
+    selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it. Late is best.' },
+    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'Plate empty? Hop into someone and nick theirs.' },
     stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'Hop at people to steal a stool. Seated? Hop to dodge.' },
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' },
@@ -77,11 +77,17 @@
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function make(o) {
-    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had, o.only), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
+    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had, o.only), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, even: !!o.even, S: null, pics: [], aw: null, ev: [] };
     M.plan.forEach(function (p) { if (p.kind === 'camera') p.shots = SQ.CAM.shots[M.seats.length]; });
     M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
   }
-  function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }
+  // The bots are not all alike. In the order they sit down the first is sharp and the rest go from poor to fair, so there is one to beat.
+  // A friend who left has a uid and plays at the plain skill, so the others stay as they were. Solo jobs ('even') keep the narrow spread their targets were measured with.
+  var SPREAD = [0.4, -0.05, -0.2, 0.05, -0.15, 0.1, -0.25];
+  function skills(M) {
+    var k = 0; return M.seats.map(function (q, i) { if (!q.bot) return null; return Math.max(0, Math.min(1, M.skill + (M.even ? (i % 3 - 1) * 0.12 : q.uid ? 0 : SPREAD[k++] || 0))); });
+  }
+  function rival(M) { for (var i = 0; i < M.seats.length && !M.even; i++) if (M.seats[i].bot && !M.seats[i].uid) return i; return -1; }
   // ---- Secret dares ----
   // From the second round on, everybody who isn't a bot has a small private dare for extra points. Nobody sends one: it comes from the show's number, the round
   // and the seat, so every screen works out the same one. Which dares a kind can have, and in how many photos, was measured: rare by accident, easy on purpose.
@@ -176,13 +182,13 @@
   var JOBS = [
     { n: 'School photo', by: 'Year 4, back row', kind: 'class', seats: 4, skill: 0.1, own: 'Be seen in 5 of 6 photos', of: 5, want: function (M) { return pics(M, function (r) { return r.see > 0.5; }); } },
     { n: 'The usual suspects', by: 'Somebody ate the cake', kind: 'hide', seats: 5, skill: 0.15, own: 'Vanish completely once', of: 1, want: function (M) { return pics(M, function (r) { return r.star; }); } },
-    { n: 'Obedience class', by: 'It is meant to be for dogs', kind: 'orders', seats: 5, skill: 0.2, own: 'Obey 6 of 7 orders', of: 6, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'Obedience class', by: 'It is meant to be for dogs', kind: 'orders', seats: 5, skill: 0.2, own: 'Obey 5 of 7 orders', of: 5, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'Holiday snaps', by: 'One phone, no manners', kind: 'selfie', seats: 4, skill: 0.25, own: 'Hold the phone for 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'The big family do', by: 'Eight of you, one sofa', kind: 'class', seats: 8, skill: 0.35, own: 'Get 2 star shots', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'Ice rink opening', by: 'The mayor has already fallen over', kind: 'class', tw: 'ice', seats: 5, skill: 0.4, own: 'Never fall off the stage', of: 1, want: function (M) { return M.ph === 'end' && !M.st[0].off ? 1 : 0; } },
     { n: 'Witness line-up', by: 'It was definitely one of you', kind: 'hide', seats: 7, skill: 0.4, own: 'Knock over 4 cutouts', of: 4, want: function (M) { return M.boards | 0; } },
     { n: 'First school on the Moon', by: 'No gravity, no parking', kind: 'class', tw: 'moon', seats: 6, skill: 0.5, own: 'Squash 2 people', of: 2, want: function (M) { return M.stomps | 0; } },
-    { n: 'Drill practice', by: 'The sergeant takes his own photos', kind: 'orders', seats: 8, skill: 0.6, own: 'Obey every single order', of: 7, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'Drill practice', by: 'The sergeant takes his own photos', kind: 'orders', seats: 8, skill: 0.6, own: 'Obey 6 of 7 orders', of: 6, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'The influencer convention', by: 'Everyone wants the phone', kind: 'selfie', seats: 8, skill: 0.65, own: 'Knock into 8 people', of: 8, want: function (M) { return M.bonks | 0; } },
     { n: 'Skating suspects', by: 'They slid that way', kind: 'hide', tw: 'ice', seats: 6, skill: 0.45, own: 'Stay mostly hidden in 3 photos', of: 3, want: function (M) { return pics(M, function (r, p) { return !p.off && r.see < 0.5; }); } },
     { n: 'The cover shoot', by: 'Only one face fits', kind: 'class', seats: 8, skill: 0.95, own: 'Score 90 or more in one photo', of: 1, want: function (M) { return pics(M, function (r) { return r.pts >= 90; }) ? 1 : 0; } },
@@ -208,6 +214,6 @@
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 
-  G.SQShow = { DARES: DARES, dare: dare, dared: dared, dareText: dareText, ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
+  G.SQShow = { DARES: DARES, dare: dare, dared: dared, dareText: dareText, ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, skills: skills, rival: rival, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
   if (typeof module === 'object' && module.exports) module.exports = G.SQShow;
 })(typeof window === 'object' ? window : globalThis);
