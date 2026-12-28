@@ -4435,7 +4435,7 @@ function syncLimbs(){
     const u=g.userData;g.updateMatrix();
     if(u.leg){if(u.legs[0].visible&&nf+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();fitLegIM.setMatrixAt(nf,_lm.multiplyMatrices(g.matrix,l.matrix));fk[nf]=l.k;fa[nf]=l.ank||0;legPut(fitLegIM.geometry,nf++,u.leg)}}
     else if(u.legs[0].visible&&nl+2<=LIMB_N*2)for(const l of u.legs){l.updateMatrix();lk[nl]=l.k;la[nl]=l.ank||0;legIM.setMatrixAt(nl++,_lm.multiplyMatrices(g.matrix,l.matrix))}
-    const old=u.swp>0&&u.swp<SW_IN&&!!WEAP[u.gk]&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
+    const old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
     let im=(u.gs||u.lxO)&&LX?LX.gunIM(dk,u.gs,u.lxO):gunIM[dk];
     if(u.rlE&&im&&GUN_MAG[u.gk]&&u.gun.visible){const o=emptyOf(im,u.gk);if(o.count<RL_N){const a=o.geometry.attributes.gsk;if(a){a.array[o.count]=u.gs;a.needsUpdate=true}im=o}}   // its magazine is in the hand
     if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,u.rlK==='shell'?_rlBig:_rlS).premultiply(g.matrix))}
@@ -8159,7 +8159,13 @@ function killCam(){const g=gotMe;if(!g||!g.on||player.alive)return 0;const s=cla
 // the shotgun is loaded out to the right with the chest turned after it, so it shows from behind; the head stays on the
 // chest's own axis (where a shot counts it), looking down at the gun
 function reloadTurn(u,q){if(!u.bones)return;u.bones[1].rotateY(-.6*q);u.bones[7].rotation.y+=.35*q;u.bones[7].rotation.x-=.4*q}
-function animModel(e,dt){
+// A swap to or from the crowbar or a heal: for the first part the figure is posed still holding the old thing, which goes
+// down, and only then takes the new one (from one weapon to another the gun goes over the shoulder instead: GSTOW)
+function animModel(e,dt){if(e.local)setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);
+  const u=e.model.userData,k=u.gk;
+  if(u.sw>0&&!RM&&1-Math.max(0,u.sw-dt*4.5)<SW_IN&&gunIM[u.gq]&&!(WEAP[k]&&WEAP[u.gq])){u.gk=u.gq;u.held=true}
+  posedModel(e,dt);u.gk=k;u.held=false}
+function posedModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
   poseModel(e,dt);
@@ -8327,7 +8333,7 @@ function poseModel(e,dt){
     // gliding, the legs hang and trail; they swing like a pendulum out of a turn (u.ls), lagging the bank, and kick slowly
     u.lsV=(u.lsV||0)+((-u.roll*1.3-(u.ls||0))*26-(u.lsV||0)*3.6)*h;u.ls=(u.ls||0)+u.lsV*h;const sw=e.glide?u.ls*fl:0,kc=e.glide?Math.sin(now*.0037)*.09*fl:0;
     L0.rotation.set(-.28+gw+kc,0,-u.roll*.25+sw*.55,'XYZ');L1.rotation.set(-.36-gw-kc,0,-u.roll*.25+sw*.55,'XYZ');L0.k=.35+gw+Math.max(0,kc);L1.k=.45-gw+Math.max(0,-kc)}
-  if(e.local)setHeldModel(m,heldKey(e),heldItem(e)?heldItem(e).r:-1);
+  if(e.local&&!u.held)setHeldModel(m,heldKey(e),heldItem(e)?heldItem(e).r:-1);   // (not while the old thing is still posed: animModel)
   const since=now-(e.builtAt||-1e9),bld=!air&&!lh&&!e.glide&&!e.dn&&e.st==='ground'&&(e===player?mode==='build':since<BUILD_HOLD&&!(e.shotAt>e.builtAt)&&!(e.swAt>e.builtAt));
   u.bld=bld;if(bld)u.gun.visible=false;
   u.bj=bld&&!RM?(u.bj||0)+((since<160?1:0)-(u.bj||0))*(1-Math.exp(-dt*(since<160?20:9))):0;   // (eased both ways, so turbo building holds the hand up rather than twitching it)
@@ -8421,11 +8427,14 @@ function poseModel(e,dt){
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
   // All of it is worked out as if the arm were at rest and then carried along with the right arm (heldFollow).
   const g=u.gun,gk=u.gk,wp=!!WEAP[gk],K=KICK[gk];let rlp=-1;u.rlK=null;u.rlE=false;
+  // how far through a swap (0 none), and how far down it has whatever is in the hand: away with the old, up with the new
+  u.swp=u.sw>0&&!RM?1-Math.max(0,u.sw-dt*4.5):0;
+  const swd=!u.swp?0:u.swp<SW_IN?sm01(u.swp/SW_IN):1-sm01((u.swp-SW_IN)/(1-SW_IN));
   if(u.rt>0&&!(e.reloadT>0&&gk==='sg')){u.rt=Math.max(0,u.rt-dt*6);reloadTurn(u,u.rt)}   // a shotgun reload cut off: the chest comes back round over a moment
   if(gk==='cb'){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
     const b=u.bones;b[0].updateMatrix();b[1].updateMatrix();_cM.multiplyMatrices(b[0].matrix,b[1].matrix);_cq.multiplyQuaternions(b[0].quaternion,b[1].quaternion);
-    let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){const q=u.sw*u.sw;hy-=q*.2;bp-=q*.9}}   // just taken out: it swings up from below
+    let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){hy-=swd*.4;bp-=swd*1.2}}   // swapped to: what was in the hand goes down, then this comes up
     if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
     b[3].updateMatrix();b[5].updateMatrix();_cN.multiplyMatrices(_cM,b[3].matrix).multiply(b[5].matrix);_ht.set(ARM_H[1][0]-ARM_E[1][0],ARM_H[1][1]-ARM_E[1][1],ARM_H[1][2]-ARM_E[1][2]).applyMatrix4(_cN);   // the hand
     _pe.set(bp,pf[11],0,'YXZ');g.quaternion.setFromEuler(_pe).premultiply(_cq);g.scale.set(1,1,1);
@@ -8477,17 +8486,17 @@ function poseModel(e,dt){
   // just taken out: it swings up from below
   // a swap between weapons: the old one goes back over the right shoulder (a pistol down to the hip), the new one comes from its own
   // place, and the left hand lets go and arrives last; over before the first shot can be fired (switchT)
-  u.swp=0;let swq=0;
+  let swq=0;
   if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){
-    if(H&&!hh){const p=u.swp=1-u.sw;swq=p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
+    if(H&&!hh){const p=1-u.sw;swq=swd;
       const a=GSTOW[WEAP[u.gq]&&famOf(u.gq)!=='pi'?0:1],b=GSTOW[H.one?1:0],k=sm01((p-SW_IN+.12)/.24),q=swq;
       x+=(a[0]+(b[0]-a[0])*k-x)*q;y+=(a[1]+(b[1]-a[1])*k-y)*q;z+=(a[2]+(b[2]-a[2])*k-z)*q;rx+=(a[3]+(b[3]-a[3])*k)*q}
-    else{const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}}
+    else{y-=swd*.4;rx-=swd*1.2}}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
   if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(R)g.position.add(_rca);
-  if(hh){const q=u.hk,b1=u.bones[1],up=u.sw>0&&!RM?u.sw*u.sw*.3:0;
+  if(hh){const q=u.hk,b1=u.bones[1],up=swd*.4;
     // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
     // lower down, in the left hand
     let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);

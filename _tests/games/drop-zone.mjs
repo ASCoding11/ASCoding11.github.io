@@ -682,6 +682,16 @@ export default {
       for (let i = 0; i < 20; i++) { await t.run(16.7); const c = (await meas()).chest; most = Math.max(most, Math.abs(c - last)); last = c; }
       t.check(most < .4, `cutting the reload off, the chest jumped ${most.toFixed(2)} rad in one picture`);
     },
+    'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = 0; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('ar'); D.give('bd'); p.inv[1].n = 3; });
+      const meas = () => t.eval(() => { const u = __dz.player.model.userData; return { gd: u.gd, gk: u.gk }; });
+      for (const [from, to, old, now] of [['1', '2', 'ar', 'hp'], ['1', 'v', 'ar', 'cb'], ['v', '1', 'cb', 'ar'], ['2', '1', 'hp', 'ar']]) {
+        await t.key(from); await t.run(700); await t.key(to); await t.run(33);
+        const early = await meas(); await t.run(400); const late = await meas();
+        t.check(early.gd === old && late.gd === now, `${old} to ${now}: just after the press the figure holds ${early.gd}, then ${late.gd}`);
+      }
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -761,6 +771,7 @@ export default {
     { name: 'the chest snaps back when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
+    { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

@@ -456,7 +456,9 @@ players' too, from their shot events), a reload motion for each kind (`RELOAD_ST
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
 and a swap when another item is taken out (`userData.sw`, 1 to 0 in 0.22 s, over before `switchT` lets you fire): for its
 first part (`SW_IN`) the old gun still shows (`gq`; `gd` is the one drawn) and goes over the right shoulder, a one-handed gun to the hip (`GSTOW`),
-the new one comes from its own place, and the left hand lets go and lands last. Healing items and the crowbar swing up from below. Reloads show for you and for bots only, since a
+the new one comes from its own place, and the left hand lets go and lands last. Swapping to or from a heal or the crowbar
+works the same in two halves (`animModel`): for the first `SW_IN` the figure is posed still holding the old thing, which is
+lowered, and only then takes the new one, which comes up. Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
