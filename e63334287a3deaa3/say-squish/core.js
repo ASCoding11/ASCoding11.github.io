@@ -561,7 +561,7 @@
     return Math.hypot(t - p.x, q - p.z) < 0.3 ? STAY : go(p, t, q, false);
   }
   function herder(S, p, skill, A, left) {
-    if (skill >= POND.pro && S.n > 2) return keeper(S, p, left);          // with only two, knocking the other one's line over is still the thing to do
+    if (S.n > 2 && pro(S, A, skill)) return keeper(S, p, left);          // with only two, knocking the other one's line over is still the thing to do
     var l = line(S, p.i), f = S.to, cx = clamp(f.x / project(0, 0, 2).s, -S.half, S.half), best, bd, i, b, v, c, d, hop = false;
     if (A.shot !== S.shot) { A.shot = S.shot; A.wise = S.rand() < skill; A.t = 0; A.turn = S.rand() < 0.5 ? 1 : -1; A.late = (1 - skill) * 0.7 * S.rand(); }
     var home = Math.max(0, Math.abs(p.x - cx) - f.w * 0.2) / 3 + l.length * POND.gap / 3 * 0.8 + 0.25 - A.late;
@@ -1020,7 +1020,7 @@
     // a puff that has come up: a sharp one nearly always sees it
     while (A.seen < S.props.length && S.props[A.seen].k === 14 && puffAge(S, S.props[A.seen]) >= lag + 0.1 * (1 - skill)) { b = S.props[A.seen++]; if (S.rand() < 0.45 + 0.55 * skill) suspect(S, p, skill, A, b, lag); }
     var now = ago(S, lag), next = me ? nextPuff(S) : null, soon = me && next !== null && next < WHO.warn * clamp(skill * 1.4, 0, 1);
-    if (A.t <= 0 || soon && A.was !== 1 || skill >= POND.pro && !me && left < 1.8 && A.t > 0.12) { A.t = 0.45 - 0.25 * skill + S.rand() * 0.2; A.was = soon ? 1 : 0; (me ? prowl2 : shelter)(S, p, skill, A, left, now, soon); }      // a good one looks again and again as the flash gets close
+    if (A.t <= 0 || soon && A.was !== 1 || pro(S, A, skill) && !me && left < 1.8 && A.t > 0.12) { A.t = 0.45 - 0.25 * skill + S.rand() * 0.2; A.was = soon ? 1 : 0; (me ? prowl2 : shelter)(S, p, skill, A, left, now, soon); }      // a good one looks again and again as the flash gets close
     var d = Math.hypot(A.x - p.x, A.z - p.z), hop = false;
     if (d < 0.16) return STAY;
     return go(p, A.x, A.z, hop);
@@ -1038,7 +1038,7 @@
     places(S, p, skill, A, now).forEach(function (q, k) {
       var x = q[0], z = q[1], d = Math.hypot(x - p.x, z - p.z), risk = 0, buddy = 0, crowd = 0, i, e; if (d > reach && k > 1) return;
       for (i = 0; i <= S.n; i++) { if (i === p.i || now[i][2]) continue; e = Math.hypot(now[i][0] - x, now[i][1] - z); risk += A.sus[i] * clamp((WHO.cloud + 0.35 - e) / 0.5, 0, 1); if (i < S.n) { if (e < WHO.company - 0.05 && e > 0.75) buddy = Math.max(buddy, 1); if (e < 0.9) crowd++; } }
-      var v = -risk * (0.5 + 1.4 * late) * (0.2 + 0.8 * skill) * (skill >= POND.pro ? 6 : 2.4) + buddy * (skill >= POND.pro ? 1.2 : 0.55) - crowd * 0.25 - d * (0.06 + 0.3 * skill * (left < 1.6)) + (S.rand() - 0.5) * (0.6 - 0.5 * skill) + (k ? 0 : 0.1 + 0.3 * skill) + (k === 1 && left < 0.9 ? 0.5 * skill : 0);
+      var v = -risk * (0.5 + 1.4 * late) * (0.2 + 0.8 * skill) * (pro(S, A, skill) ? 6 : 2.4) + buddy * (pro(S, A, skill) ? 1.2 : 0.55) - crowd * 0.25 - d * (0.06 + 0.3 * skill * (left < 1.6)) + (S.rand() - 0.5) * (0.6 - 0.5 * skill) + (k ? 0 : 0.1 + 0.3 * skill) + (k === 1 && left < 0.9 ? 0.5 * skill : 0);
       if (v > best) { best = v; A.x = x; A.z = z; }
     });
   }
@@ -1118,8 +1118,7 @@
       if (left < 0.75 + 0.3 * (1 - skill)) return STAY; if (A.t <= 0) { A.t = 0.3 + S.rand() * 0.2; var top = -9; for (i = 0; i < 10; i++) { bx = (S.rand() * 2 - 1) * (S.half - 0.5); bz = 0.2 + S.rand() * (DEEP - 0.4); e = 9; for (var k = 0; k < S.n; k++) { q = S.ps[k]; if (q !== p && !q.off) e = Math.min(e, Math.hypot(q.x - bx, q.z - bz)); } e -= Math.hypot(bx - p.x, bz - p.z) * 0.25 + S.rand() * (1 - skill); if (e > top) { top = e; A.x = bx; A.z = bz; } } } return go(p, A.x, A.z);
     }
     d = Math.hypot(h.x - p.x, h.z - p.z);
-    if (A.snap !== S.shot) { A.snap = S.shot; A.pro = S.rand() < (skill - SNATCH.from) / (SNATCH.all - SNATCH.from); }   // decided afresh for every photo: the better they are, the more often they do it
-    if (A.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
+    if (pro(S, A, skill) && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
       if (left < SNATCH.go && d < SNATCH.near && !p.cd) return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); return d > SNATCH.by + 0.15 ? go(p, h.x, h.z) : d < SNATCH.by - 0.15 ? go(p, p.x * 2 - h.x, p.z * 2 - h.z) : STAY;
     }
     if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
@@ -1157,6 +1156,8 @@
     // a taken stool: get close, and jump at them, some at once and some later. An opening takes them a moment to see (about 0.2 s for the best, 0.6 to 0.7 s for the bots in a quick game): any faster and nobody can hold a stool, however well they play
     if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.01 + 0.09 * skill * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
   }
+  // the best trick of a round is not for every bot: they decide afresh for each photo, and the better they are, the more often they do it
+  function pro(S, A, skill) { if (A.pros !== S.shot) { A.pros = S.shot; A.pro = S.rand() < (skill - SNATCH.from) / (SNATCH.all - SNATCH.from); } return A.pro; }
   function climber(S, p, skill, A, left) {
     if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? S.shot < S.shots - 1 && (S.shot + S.seed + p.i) % 2 > 0 && S.rand() >= skill - 0.5 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.leap = 0; A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; if (skill >= POND.pro && S.n > 2) { A.base = false; A.wait = 0; } }      // a good one never stands about offering to carry, but with two of them they take turns, or the other never gets up at all
     if (S.ph !== 'go' || S.len - S.t < A.wait || p.air) return p.air && A.up ? go(p, A.up.x, A.up.z) : STAY; var me = slot(S, p.i), i, q, d, best = null, top = 9;
