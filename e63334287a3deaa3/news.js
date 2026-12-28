@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246.4', title: 'Geometry Run: your best percent is always kept', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.']},
     {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
      tags: ['Blitzline', 'Loading'], items: [
       'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},
