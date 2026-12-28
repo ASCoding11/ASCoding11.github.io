@@ -185,6 +185,8 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
   and stays down till it has gone off (as `nerve.js` does for the enemy).
 - **Under half health (`hurt`), or just hit:** he goes to a spot near his place that hides him, kneeling, from the men
   he has seen (where he saw them), and kneels there. He comes back when better, or when you have moved `reach` 6 m.
+  He walks to within 0.2 m of the spot (it was 0.4, but a spot is only 0.3 m in from the end of what hides him, so a
+  man at the end of a wall could kneel in plain sight), and a spot must have room to stand (`blocked`).
   Never if he is more than `far` 12 m from you, running in, or holding a post. A hidden man does not shoot.
 - **Whom he shoots:** not simply the nearest (`rank`): a man about to throw first, then a machine gunner, then one
   aiming at you or near you, and one your other man has not taken. He stays with a target for about a second

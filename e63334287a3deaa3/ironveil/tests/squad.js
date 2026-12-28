@@ -51,6 +51,14 @@ let bad = 0; const check = (ok, name, x) => { if (!ok) bad++; console.log((ok ? 
   check(h.every((r) => r.open && r.hid && r.knee > 0.6 && r.off < 9), 'hurt: he gets behind cover by his place and kneels, out of the enemy\'s sight', h);
   check(h.every((r) => r.hid && r.back < 2.2), 'hurt: better again, he comes back to his place', h);
   check(h.every((r) => r.hid2 && r.followed < 10.5), 'hurt: and he does not stay behind when you move on', h);
+  // (hit a step from the end of a wall, half in the open, with his spot 0.35 m further in: he goes all the way, he does not
+  //  stop because he is nearly there. And no spot is inside the wall itself)
+  const edge = await p.evaluate(() => { const o = { n: 0, start: 0, seen: 0, far: 0, inwall: 0 }; for (let k = 0; k < 40; k++) { const d = (k % 10) * 0.1; N.clear(); N.wall(-6.5, -3, 7.8 - d, 8.2 - d, 1.1); N.built(); N.you(0, 6); const f = N.ours(-3.05, 8.75 - d), e = N.post('r', 0, -10); N.step(1); o.n++;
+      f.x = N.at.x - 3.05; f.z = N.at.z + 8.75 - d; if (N.seen(f, e.x, e.z)) o.start++; f.hp = 35; f.hurtT = 0.5; f.covT = MO.time + 9; const c = { x: f.x - 0.35, z: f.z }; f.cov = { x: c.x, z: c.z, px: MO.player.pos.x, pz: MO.player.pos.z, way: [c] }; f.way = [c]; f.wi = 0; f.repathT = 1;
+      N.step(45); if (N.seen(f, e.x, e.z)) o.seen++; if (Math.hypot(f.x - c.x, f.z - c.z) > 0.25) o.far++;
+      f.cov = f.way = null; f.x = N.at.x - 1.9; f.z = N.at.z + 8.8; f.hurtT = 0; f.covT = 0; N.step(3); if (f.cov && MO.phys.blocked(f.cov.x, f.y, f.cov.z, 0.25, 0.6)) o.inwall++; } return o; });
+  check(edge.start > 30 && edge.seen === 0 && edge.far === 0, 'hurt: a step from the end of a wall, he goes all the way behind it', edge);
+  check(edge.inwall === 0, 'hurt: and no spot he picks is inside the wall', edge);
 
   // ---- whom he shoots
   const c = await p.evaluate(() => { const one = (set) => { N.clear(); N.you(0, 6); const f = N.ours(-2, 9), a = N.post('r', 1, -3), far = N.post('r', -3, -9, set); if (set && set.wind) far.windT = MO.time + 99; N.step(20); return f.target === far ? 'far' : f.target === a ? 'near' : 'none'; };
