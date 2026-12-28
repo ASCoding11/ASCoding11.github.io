@@ -2229,6 +2229,18 @@ var BV = (function () {
     if (GAME.mode === 'play') { r.a = (r.a || 0) + 1; if (pct > r.b) { r.b = pct; if (pct >= 10) toast(TX('New best: {p}%', { p: pct })); } saveAll(); }
     else if (GAME.mode === 'practice') { if (pct > (r.pb || 0)) { r.pb = pct; saveAll(); } }
   }
+  // A run you leave without crashing or finishing (from the pause card, or by closing the page) keeps its best too.
+  // `leave` also counts the attempt; putting the page away doesn't, because the same run can carry on afterwards.
+  function keepRun(leave) {
+    if ((GAME.state !== 'play' && GAME.state !== 'paused') || GAME.S.dead || GAME.won) return;
+    var play = GAME.mode === 'play';
+    if (!play && GAME.mode !== 'practice') return;
+    var r = rec(GAME.meta.id), pct = BV.progress(GAME.L, GAME.S), k = play ? 'b' : 'pb';
+    var more = pct > (r[k] || 0), count = leave && play && pct > 0;
+    if (more) r[k] = pct;
+    if (count) r.a = (r.a || 0) + 1;
+    if (more || count) saveAll();
+  }
   function win() {
     var S = GAME.S, r = rec(GAME.meta.id), meta = GAME.meta, secs = (S.n - (GAME.from ? GAME.from.n : 0)) / HZ;
     GAME.won = 0.0001; GAME.wonAt = performance.now();
@@ -2381,7 +2393,8 @@ var BV = (function () {
   function blurAll() { if (anyHeld()) { held.keys.clear(); held.ptr.clear(); held.pad = 0; if (GAME.state === 'play') push(false); } }
   Controls.letGo(blurAll);
   addEventListener('blur', function () { if (GAME.state === 'play' && !GAME.won && !GAME.S.dead) pauseGame(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { blurAll(); if (GAME.state === 'play' && !GAME.won) pauseGame(); } else if (A.ctx && A.ctx.state === 'suspended') A.ctx.resume(); });
+  addEventListener('pagehide', function () { keepRun(false); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { keepRun(false); blurAll(); if (GAME.state === 'play' && !GAME.won) pauseGame(); } else if (A.ctx && A.ctx.state === 'suspended') A.ctx.resume(); });
   // Tap or click anywhere on the stage (not on a button) acts.
   $('app').addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'touch' && !document.body.classList.contains('touch')) { document.body.classList.add('touch'); }
@@ -2458,9 +2471,9 @@ var BV = (function () {
   }
   $('pauseBtn').addEventListener('click', function () { if (GAME.state === 'play') pauseGame(); else if (GAME.state === 'paused') resumeGame(); });
   $('resume').addEventListener('click', resumeGame);
-  $('restartBtn').addEventListener('click', function () { $('pause').hidden = true; GAME.state = 'play'; fullRestart(); });
-  $('pracBtn').addEventListener('click', function () { var m = GAME.mode === 'practice' ? 'play' : 'practice'; startLevel(GAME.meta, { mode: m }); });
-  $('quit').addEventListener('click', function () { if (GAME.meta.kind === 'edit' && ED.ret) edOpen(ED.cur, true); else showMenu(GAME.meta.kind === 'edit' ? 'mine' : 'lv'); });
+  $('restartBtn').addEventListener('click', function () { keepRun(true); $('pause').hidden = true; GAME.state = 'play'; fullRestart(); });
+  $('pracBtn').addEventListener('click', function () { keepRun(true); var m = GAME.mode === 'practice' ? 'play' : 'practice'; startLevel(GAME.meta, { mode: m }); });
+  $('quit').addEventListener('click', function () { keepRun(true); if (GAME.meta.kind === 'edit' && ED.ret) edOpen(ED.cur, true); else showMenu(GAME.meta.kind === 'edit' ? 'mine' : 'lv'); });
   ['pMv', 'pSv'].forEach(function (id) { $(id).addEventListener('input', function () { SET[id === 'pMv' ? 'mv' : 'sv'] = +$(id).value; setVolumes(); store('beatvault:set', SET); }); });
 
   function showResults(info) {

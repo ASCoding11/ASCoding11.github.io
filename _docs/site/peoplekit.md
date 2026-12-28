@@ -37,19 +37,26 @@ shine, and a jagged cut at the neck. So now:
 - *The neck*: a head is moved until its joint is where the body has it (`rise()`: use the joint, not `neckY`, which depends on
   where a body was cut), both sides run into one skin colour, and the cut edge goes on down inside the collar (`skirt()`),
   or one could look in from behind.
-**The heads are sculpted and painted in code** (`tools/sculpt.py`; Arjun, 27 December 2026: "still looks like a face image has been
-pasted on a head"). Under its photograph a Rocketbox head is a smooth, soft shape: the photograph drew every feature, with its
-own light baked in. So the photograph is gone from the skin, and a head with `sculpt` in the cast is made like this:
+**The heads are sculpted, and their skin is the real one with its light taken out** (`tools/sculpt.py`). Arjun, 27 December 2026: "still
+looks like a face image has been pasted on a head"; then, of a skin painted wholly in code, "the faces still are not good enough" and "use
+the realistic 3D model you already made as a starting point". Under its photograph a Rocketbox head is a smooth, soft shape: the photograph
+drew every feature, with its own light baked in. So shape and light are parted, for each head with `sculpt` in the cast:
 - *Shape.* The avatar's fine surface (its `_head_normal` picture, which has sockets, lids, nostrils, lips, folds and ears in it) is
   turned from a tilt into height, and the mesh is cut finer where that needs it and moved there. The edges of the lids and of the
   neck stay put (or eyes close, and heads stop fitting), and ears move less.
-- *Paint.* Skin by place (blood in cheeks, nose and ears, thin lids, a shaved jaw, lips), with brows, stubble and beards drawn hair by
-  hair. The photograph is only asked where hair grows, where the lips end and what colours they are; **the hair on the scalp is still its own**.
-  The number after `sculpt` is how dark the shaved jaw is (0 to 1).
+- *Skin* (`delight()`). The full-size photograph, less its light: what follows from which way the skin faces and how much sky it sees is
+  worked out and divided away, then most of the broad light and dark that is left. Pores, freckles, brows, lashes, stubble and lips are
+  the avatar's own. Nothing is lifted past the skin round it, or creases glow. The number after `sculpt` only says whether he has a beard (0.8 and
+  up): a beard is dark because it is hair, so it is left dark.
+- *Room* (`warp()`, `stretch()`). The head's picture is pulled about so the face gets some 2.5 times as many dots and the scalp and neck
+  fewer, at the same file size. The uvs are moved to match, on the heads and on every body's `Collar` (`warp` in the cast), so **a body and
+  the heads must come from the same build**, and numbers in shaders that ask where on the head's picture they are (`rpMouth`, `shells()`)
+  are in the pulled picture's terms.
 - *Shade.* How much sky each point sees is in the picture's alpha, on its own, so a game's light can use it: `rpSky`, on when the
   file says `sculpt` (`uSculpt`). Alpha on a head is this and not see-through; only the loose hair beside it uses alpha to cut.
-A game's own material that ignores all this still gets the shape and the paint. At the neck the head's skin goes just
-inside the body's (`join()`), or the two show through each other in patches.
+A game's own material that ignores all this still gets the shape and the skin. At the neck the head's skin goes just
+inside the body's (`join()`), or the two show through each other in patches, and the body's bit of neck takes the slant of the
+head's skin beside it, or a jagged edge shows under the chin.
 **A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
 `moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpPores()`), `direct` and `wet` (light, for a standard
 material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
@@ -95,7 +102,7 @@ is shirt, sleeve, shorts, sock or boot is written into the pictures and `aMat` b
 the shader effects of `sportlooks.js` (shimmer, rolling colour) landing where they did on `MK.human`; don't take it out.
 
 **The fans in the stands** are photographs of these people (`assets/crowd.webp`, 257 KB: ten people, each sitting, leaning,
-clapping, cheering and standing about; `tools/crowd.mjs` takes them, how is at its top). `MK.crowd(seats, { people: true })`
+clapping, cheering and standing about; `tools/crowd.mjs` takes them, how is at its top; a face there is some 15 dots across, so they were not taken again when the faces changed). `MK.crowd(seats, { people: true })`
 in `modelkit.js` draws them, two triangles a fan, for Pitchside, Fastbreak and Blitzline (its sideline staff too: `stand`,
 and `cast` picks which of the ten). The bottom half of the picture says where the shirt is, so each fan gets a colour. If the
 picture can't be had the old drawn fans are there. They are blurry nearer than about 6 m.
@@ -107,7 +114,7 @@ measurements in `uBox`, `uBox2` and `uTop`.
 `EXTRA` is for heads a game asks for by name (`bunf`, Curb Club's Tula): `pick()` never deals them, so adding one changes
 nobody in the other games, and because no older file changed, `VERSION` stays and nobody downloads the kit again.
 
-**Weight.** A body is about 160 KB, a head 260 to 580 KB (125 to 220 with `small`): a sculpted head has more points and a full-size
+**Weight.** A body is about 160 KB, a head 270 to 540 KB (130 to 210 with `small`): a sculpted head has more points and a full-size
 tilt picture, so heads are about twice what they were before December 27. Close up a person is about 13,000 to 16,000 triangles
 (some 3,500 of them the shells of short hair, which is why the scalp isn't given the finer mesh), at a middle distance about
 3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body: Pitchside (15 heads) 6.2 MB on computers and
