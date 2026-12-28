@@ -196,10 +196,12 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float wv = 0.5 + 0.25 * (sin(uv.x * 6.2832 * 110.0) * sin(uv.y * 6.2832 * 55.0 + sin(uv.x * 6.2832 * 110.0)) + sin((uv.x + uv.y) * 6.2832 * 55.0) * 0.6);
       float n = fbm(uv, vec2(9.0), 5), f = fbm(uv, vec2(60.0), 3);
       s.tint = 1.0; s.alb = vec3(0.7) * (0.72 + 0.3 * wv) * (0.72 + 0.5 * n) * (0.9 + 0.2 * f); s.r = 0.94; s.h = wv * 0.6 + n * 0.3; s.ao = 0.8 + 0.2 * wv;` },
-    burlap: { tile: 0.8, bump: 2.0, src: `
-      float a = sin(uv.x * 6.2832 * 64.0), b = sin(uv.y * 6.2832 * 64.0), wv = 0.5 + 0.25 * (a * b + a + b) * 0.6, n = fbm(uv, vec2(7.0), 5);
-      s.alb = vec3(0.27, 0.22, 0.135) * (0.6 + 0.5 * wv) * (0.6 + 0.7 * n); s.alb = mix(s.alb, vec3(0.07, 0.055, 0.035), smoothstep(0.55, 0.8, fbm(uv + 0.7, vec2(5.0), 4)) * 0.6);
-      s.r = 0.95; s.h = wv * 0.7 + n * 0.2; s.ao = 0.7 + 0.3 * wv;` },
+    burlap: { tile: 0.8, bump: 1.3, src: `
+      // jute: 128 threads across 0.8 m, some thicker than others, and the soft dents of what is packed behind it
+      float a = sin(uv.x * 6.2832 * 128.0), b = sin(uv.y * 6.2832 * 128.0), wv = 0.5 + 0.25 * (a * b + a + b) * 0.6, n = fbm(uv, vec2(7.0), 5);
+      float slub = fbm(uv + 0.3, vec2(6.0, 90.0), 3) * 0.5 + fbm(uv + 0.6, vec2(90.0, 6.0), 3) * 0.5, dent = fbm(uv + 0.15, vec2(4.0, 6.0), 3);
+      s.alb = vec3(0.27, 0.22, 0.135) * (0.74 + 0.26 * wv) * (0.55 + 0.7 * n) * (0.8 + 0.4 * slub); s.alb = mix(s.alb, vec3(0.07, 0.055, 0.035), smoothstep(0.55, 0.8, fbm(uv + 0.7, vec2(5.0), 4)) * 0.6);
+      s.r = 0.95; s.h = wv * 0.3 + slub * 0.25 + dent * 1.1 + n * 0.2; s.ao = 0.8 + 0.2 * wv;` },
     bark: { tile: 1, bump: 3.0, src: `
       float g = ridge(uv, vec2(14.0, 2.0), 5), n = fbm(uv, vec2(30.0), 4);
       s.alb = mix(vec3(0.03, 0.025, 0.02), vec3(0.11, 0.09, 0.07), g * g) * (0.7 + 0.6 * n); s.alb = mix(s.alb, vec3(0.05, 0.08, 0.035), smoothstep(0.6, 0.8, fbm(uv, vec2(4.0), 4)) * 0.5);

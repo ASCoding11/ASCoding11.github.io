@@ -40,6 +40,32 @@
     g.dispose(); return p;
   }
 
+  /* a filled sandbag, its length along z: a belly that is flat underneath and full on top, ends drawn in to a flat seam that
+     hangs a little low, no two quite alike (`seed`). The colour it carries darkens the seams and the underside, so a row
+     reads as bags and not as one roll. 108 triangles, 42 on Low: no more than the bevelled box that stood here. */
+  const BAG = [[1, -0.15], [0.93, 0.55], [0.56, 0.95], [0, 1.06], [-0.56, 0.95], [-0.93, 0.55], [-1, -0.15], [-0.74, -0.94], [0.74, -0.94]];
+  const BAG_LO = [[1, -0.1], [0.72, 0.88], [0, 1.08], [-0.72, 0.88], [-1, -0.1], [-0.72, -0.94], [0.72, -0.94]];
+  //               how far along, width, height, shade
+  const BAG_Z = [[-1, 0.66, 0.1, 0.16], [-0.9, 0.8, 0.5, 0.42], [-0.62, 0.98, 0.93, 0.96], [0, 1, 1, 1], [0.62, 0.98, 0.93, 0.96], [0.9, 0.8, 0.5, 0.42], [1, 0.66, 0.1, 0.16]];
+  const BAG_ZLO = [[-1, 0.68, 0.16, 0.2], [-0.72, 0.96, 0.88, 0.9], [0.72, 0.96, 0.88, 0.9], [1, 0.68, 0.16, 0.2]];
+  MO.sandbag = (w, h, d, seed) => {
+    const lo = MO.lightBoxes, C = lo ? BAG_LO : BAG, Z = lo ? BAG_ZLO : BAG_Z, m = C.length, P = [], K = [], I = [];
+    const q = (k) => { const v = Math.sin((seed || 0) * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v) - 0.5; };
+    Z.forEach((r, i) => {
+      const end = 1 - r[2], hw = w / 2 * r[1] * (1 + q(i) * 0.09), hh = h / 2 * r[2] * (1 + q(i + 9) * 0.1), x0 = q(i + 20) * 0.03, y0 = -h * 0.16 * end + q(i + 30) * 0.05 * end, tip = q(i + 40) * 0.5 * end;
+      C.forEach((c, j) => {
+        const x = c[0] * hw, y = c[1] * hh;
+        P.push(x0 + x, y0 + y + x * tip, r[0] * d / 2 - (i === 0 ? -1 : i === Z.length - 1 ? 1 : 0) * 0.02 * (1 - c[0] * c[0]));      // the seam's corners stand out like ears
+        const s = r[3] * (c[1] < -0.5 ? 0.55 : c[1] < 0 ? 0.85 : 1); K.push(s, s, s);
+      });
+    });
+    for (let i = 0; i < Z.length - 1; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b = i * m + (j + 1) % m; I.push(a, b, a + m, b, b + m, a + m); }
+    const g = new THREE.BufferGeometry(); g.setIndex(I);
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3));
+    g.computeVertexNormals(); g.userData.sh = [w * 0.98, h * 0.98, d * 0.97, 0.09];
+    return g;
+  };
+
   /* the same box with a single flat bevel: 44 triangles in place of 108. The level builder uses it on Low quality
      (MO.lightBoxes is set while a mission's world is built), where a sandbag wall is hundreds of these; the shape and the
      shared, blended normals are the same, only the roundness of the edge is less. The weapon and the figures keep the round one. */
