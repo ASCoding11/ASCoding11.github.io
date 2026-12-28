@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #3f6f
 /* until you have moved once: a thumb that shows how */
 #hint{position:absolute;left:calc(var(--sl) + 18px);bottom:calc(var(--sb) + 34px);width:150px;height:96px;text-align:center;color:var(--paper);font-size:20px;line-height:1}
 #hint::before{content:'';position:absolute;left:15px;right:15px;top:0;height:58px;border-radius:29px;background:rgba(255,246,227,.28);border:3px solid rgba(43,33,64,.5)}
-#hint i{position:absolute;left:50%;top:3px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);animation:drag 1.8s ease-in-out infinite}#hint span{position:absolute;left:0;right:0;bottom:0;text-shadow:0 2px 0 var(--ink)}#hint.keys::before,#hint.keys i{display:none}#hint.keys{width:auto;height:auto;font-size:24px}#hint.keys span{position:static}
+#hint i{position:absolute;left:50%;top:3px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);animation:drag 1.8s ease-in-out infinite}#hint span{position:absolute;left:0;right:0;bottom:0;text-shadow:0 2px 0 var(--ink)}#hint.keys::before,#hint.keys i{display:none}#hint.keys{width:auto;height:auto;font-size:24px}#hint.keys span{position:static}#hint.side.keys{width:210px;text-align:left;line-height:1.1;bottom:calc(var(--sb) + 12px)}#count.side{left:auto;width:260px;font-size:150px}
 @keyframes drag{0%,100%{transform:translateX(-32px)}50%{transform:translateX(32px)}}
 #hop.down{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}#hop.throw{background:var(--star);color:var(--ink);font-size:24px}#hop.wait{background:#b9685a}
 #flash{position:fixed;inset:0;background:#fffdf2;opacity:0;pointer-events:none}

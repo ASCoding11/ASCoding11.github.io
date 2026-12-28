@@ -204,7 +204,8 @@ step and trims the reload. Heals (`HEALS`): Bandage +25 health (2.5 s), Medkit t
 mouse wheel, or tapping the slots); ammo, scrap, heals and weapons are picked up by walking over them when there's
 room, and G (or the touch Open/Take/Swap button) opens chests and swaps the item in your hand for one on the floor
 (with nothing in reach it edits the build you are aiming at, see Building and editing). Knocked-out players drop
-everything.
+everything. Those things are on the ground, and can be picked up, at once; while the body is still there they are only
+drawn small and low (`dropsUnder`), so it can be seen falling, and they grow to full size as it puffs away.
 
 **Reaching** (drawing only): opening a chest or taking something with G, or walking over a gun or a heal, shows the
 free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure leans, tips its head down and turns it toward the thing (the head bone turns about its middle), and the gun drops

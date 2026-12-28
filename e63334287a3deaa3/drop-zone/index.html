@@ -2605,18 +2605,24 @@ function removeItem(id){
 }
 function clearLoot(){items.clear();itemList.length=0;picked.clear();for(const k in itemIM)itemIM[k].count=0;if(glowIM)glowIM.count=0;for(const c of chests){c.present=false;c.open=false;drawChest(c)}}
 let itemClock=0;
+// A knocked-out player's things are on the ground at once (and can be picked up at once), but while the body is still
+// there they are drawn small and low, so it can be seen falling; they grow to full size as it puffs away. Drawing only.
+function dropsUnder(){const out=[];for(const e of ents){if(e.alive||!e.model.visible)continue;
+  const k=clamp((e.dieT-(RM?2:1.15))/.2,0,1);if(k<1)out.push('x'+shortId(e.id)+'.',.3+.7*k*k*(3-2*k))}
+  return out}
 const ITEM_S={bd:.85,mk:1.25,sf:.9,sj:1.4,mt:.8};
 function drawItems(dt){
   itemClock+=dt;if(!glowIM)return;
   for(const k in itemIM)itemIM[k].count=0;
-  let ng=0;const c=camera.position;
+  let ng=0;const c=camera.position,fell=dropsUnder();
   for(const it of itemList){
     const dx=it.x-c.x,dz=it.z-c.z,d2=dx*dx+dz*dz;if(d2>110*110)continue;          // too far to make out
     const m=itemIM[it.gk];if(m.count>=m.userData.cap)continue;
     const w=!!WEAP[it.t],bob=RM?0:Math.sin(itemClock*2.2+it.ph)*.07;
     if(!w||d2<75*75){const i=m.count++;   // past 75 m a weapon is only its glow (the model would be a few dots)
-    _o.position.set(it.x,it.y+(w?.62:.4)+bob,it.z);_o.rotation.set(w?.2:0,RM?it.ph:itemClock*.9+it.ph,0,'YXZ');
-    _o.scale.setScalar(w?1.45:ITEM_S[it.t]||.75);_o.updateMatrix();m.setMatrixAt(i,w?_lm.multiplyMatrices(_o.matrix,GUN_MID[it.t]):_o.matrix);   // a weapon turns about its own middle, nearly level
+    let sk=1;if(fell.length&&it.id[0]==='x')for(let j=0;j<fell.length;j+=2)if(it.id.startsWith(fell[j]))sk=fell[j+1];
+    _o.position.set(it.x,it.y+((w?.62:.4)+bob)*sk,it.z);_o.rotation.set(w?.2:0,RM?it.ph:itemClock*.9+it.ph,0,'YXZ');
+    _o.scale.setScalar((w?1.45:ITEM_S[it.t]||.75)*sk);_o.updateMatrix();m.setMatrixAt(i,w?_lm.multiplyMatrices(_o.matrix,GUN_MID[it.t]):_o.matrix);   // a weapon turns about its own middle, nearly level
     if(it.gk==='box')m.setColorAt(i,_col.setHex(it.col))}
     // the glow: bigger and brighter the rarer the weapon
     const r=w?it.r|0:0,gs=w?1.7+r*.3:1.2;
