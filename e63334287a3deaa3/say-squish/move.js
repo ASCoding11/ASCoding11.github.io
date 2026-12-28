@@ -41,6 +41,7 @@
     if (s > 0 && m && m.fling > 0) { k = m.fling / 0.28; return [w + 0.3 + 0.3 * Math.sin(k * Math.PI), ay - (h * 0.9 + 0.1) * k, 0.04]; }   // and gone
     if (p.tray) return [s * 0.27, -h - 0.22, 0.2];                                     // a slice of cake, over your head where nobody can reach it
     if (p.under && !(p.flat > 0)) return [s * 0.36, -h + 0.02, 0.3];                    // holding somebody up
+    if (m && p.cling && !(p.down > 0)) return [s * 0.3, -h - 0.06, 0.24];           // just lost a hat: both hands on the rest, and nobody can take another
     if (p.sat) return [s * (w + 0.03), h * 0.8, 0.14];                                  // holding on to the seat
     if (p.tops) return [s * (w + 0.32), ay - 0.16, 0.02];                               // arms out, for balance
     if (p.down > 0) { if (m && p.down < 0.22) return [s * (w + 0.06), ay + 0.3, 0.1]; return [s * (w + 0.2), ay - 0.02 - 0.26 * kick(t * 3.1 + (s > 0 ? 0.5 : 0)), 0.12]; }
@@ -96,7 +97,7 @@
       if (m.had && !p.pie) m.fling = 0.28; else if (m.fling > 0) m.fling -= dt; m.had = !!p.pie; feet(p, o, m, dt, ice, function (v) { if (p.vj != null) p.vj += Math.min(2.6, v * 0.8); }); e = p.air || p.down > 0 || p.flat > 0 || p.tray || p.sat || p.tops || p.under ? null : ears(p, V.ps, shot);
       for (i = 0; i < 2; i++) {
         s = i ? 1 : -1; q = hand(p, o, s, m, m.t, V.ps, shot, e); var x = q[0], y = q[1], d = m.H[i], T = out(o, x, y); if (p.holds && s > 0) { d.x = d.tx = T[0]; d.y = d.ty = T[1]; d.vx = d.vy = 0; } else swing(d, T[0], T[1], 190, 13, 0.5, dt);
-        T = back(o, d.x, d.y); var ax = s * o.w / o.s * 0.9, ay = h * 0.18, l = Math.hypot(T[0] - ax, T[1] - ay), max = p.tray || p.under || e && e.s === s ? 1.3 : 0.8; if (l > max) { T[0] = ax + (T[0] - ax) * max / l; T[1] = ay + (T[1] - ay) * max / l; q = out(o, T[0], T[1]); d.x = q[0]; d.y = q[1]; } m.hands[i] = { x: T[0], y: T[1], e: hand(p, o, s, m, m.t, V.ps, shot, e)[2], v: !!q[3] };
+        T = back(o, d.x, d.y); var ax = s * o.w / o.s * 0.9, ay = h * 0.18, l = Math.hypot(T[0] - ax, T[1] - ay), max = p.tray || p.under || p.cling || e && e.s === s ? 1.3 : 0.8; if (l > max) { T[0] = ax + (T[0] - ax) * max / l; T[1] = ay + (T[1] - ay) * max / l; q = out(o, T[0], T[1]); d.x = q[0]; d.y = q[1]; } m.hands[i] = { x: T[0], y: T[1], e: hand(p, o, s, m, m.t, V.ps, shot, e)[2], v: !!q[3] };
       }
       // the head: hair and bows trail behind a point just above it; a hat has only its own weight
       q = out(o, 0, -h - 0.2); swing(m.top, q[0], q[1], 420, 15, 0.55, dt); q = back(o, m.top.x, m.top.y); m.hat.lean = clamp(q[0] * 3.4, -0.6, 0.6); m.hat.tall = 1 + clamp(-(q[1] + h + 0.2) * 3, -0.35, 0.6);

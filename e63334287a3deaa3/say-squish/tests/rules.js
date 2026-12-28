@@ -110,6 +110,7 @@ if (want('kinds')) {
       const hit = (n, mine) => { const S = room(n, mine); return go(S, 60, 1).includes('knock1') ? S.ps[1].mine : 0; }, take = (n, mine) => { const S = room(n, mine); S.props.push({ x: S.ps[1].x, z: 2, k: 12, down: 3 }); return go(S, 3).includes('hat1'); };
       ok(take(5, 0.9) && !take(5, 1.2) && !take(3, 0.9) && take(3, 0), 'hats: after losing one you can pick up again a second before you can be robbed, from four players', [take(5, 0.9), take(5, 1.2), take(3, 0.9), take(3, 0)]);
       ok(!hit(5, 2) && hit(5, 0) > SQ.HATS.lock && hit(3, 0) > 0 && hit(3, 0) <= SQ.HATS.lock, 'hats: and nobody can take another one until then', [hit(5, 2), hit(5, 0), hit(3, 0)]);
+      ok(SQ.spared({ n: 5 }) > SQ.HATS.lock && SQ.spared({ n: 3 }) === SQ.HATS.lock, 'hats: the hands stay on the hats for just as long', [SQ.spared({ n: 5 }), SQ.spared({ n: 3 })]);
     }
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.62; ev = go(S, 8, 0.2); ok(!ev.includes('knock1') && SQ.slot(S, 1) === 3, 'hats: a gentle lean does not', ev);
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.75; ev = go(S, 90, 1, true); ok(SQ.slot(S, 1) <= 1, 'hats: a hop onto them knocks two off', [ev, SQ.slot(S, 1)]);
