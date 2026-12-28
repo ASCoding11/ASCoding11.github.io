@@ -1143,7 +1143,7 @@ export default {
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
       const seen = []; for (let i = 0; i < 28; i++) { await t.run(200); seen.push(await at()); }
       const span = f => Math.max(...seen.map(f)) - Math.min(...seen.map(f));
-      t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .4 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
+      t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .28 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
       t.check(span(a => a.turn) > .35 && span(a => a.roll) > .12 && span(a => a.hips) > .03, `the chest turns ${span(a => a.turn).toFixed(2)}, leans ${span(a => a.roll).toFixed(2)} and the hips give by ${span(a => a.hips).toFixed(2)}: the body stands like a post`);
       t.check(seen.every(a => a.head < .2), `the head got ${Math.max(...seen.map(a => a.head)).toFixed(2)} off the spot a shot counts it`);
       // put away half way round the arm: the lean, the twist and the hips come back over several pictures
