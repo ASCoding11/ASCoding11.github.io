@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: a clearer match start": "Battle Royale: un comienzo de partida más claro",
+    "Battle Royale": "Battle Royale",
+    "Only one countdown shows while you board the Drifter.": "Solo aparece una cuenta atrás mientras subes al Drifter.",
+    "Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.": "Tu última repetición ya no tapa la barra de objetos en la siguiente partida. Sigue en Mis repeticiones.",
+    "Storm timer stays on screen": "El reloj de la tormenta no se sale",
+    "Battle Royale": "Battle Royale",
+    "The storm timer under the map no longer runs off the screen if the game's font fails to load": "El reloj de la tormenta bajo el mapa ya no se sale de la pantalla si la fuente del juego no carga",
+    "Play again starts playing": "Jugar otra vez ya te pone a jugar",
+    "Battle Royale": "Battle Royale",
+    "Play again drops you straight into the next match instead of opening on the pause screen": "Jugar otra vez te lleva directo a la siguiente partida en lugar de abrir en la pantalla de pausa",
     "Tidier legs on hills": "Piernas más limpias en las cuestas",
     "Battle Royale": "Battle Royale",
     "On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt": "En rampas, escaleras y laderas, los zapatos ya no se hunden al bajar y las piernas siguen unidas al cinturón",
