@@ -324,7 +324,7 @@
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.1, out: 0.36, soft: 0.1 },
     absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.1, out: 0.24 },
-    about: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 },   // (turning back while running: the legs stay with the run)
+    about: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', legs: 1, in: 0.13, out: 0.3, soft: 0.16 },   // (turning back while running: the legs stay with the run)
     halt: { dur: 0.55, clip: 'brake', c0: 0.3, c1: 0.8, mask: 'strike', legs: 1, in: 0.13, out: 0.3, soft: 0.16 }
   };
   C.MOVES = MOVES;
@@ -460,6 +460,13 @@
     return m;
   };
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
+  // He starts to come back the way he came: which foot is in front, and where both of them stand
+  var PIVOT = { hold: 0.07, off: 0.11, round: 0.15, end: 0.2, lift: 0.1 };
+  AP.pivot = function () {
+    var f = this._lf, R = this.root; if (!f || this._pv) return;
+    var on = (f.r.x - f.l.x) * Math.sin(R.rotation.y) + (f.r.z - f.l.z) * Math.cos(R.rotation.y) > 0 ? 'r' : 'l';
+    this._pv = { t: 0, on: on, l: f.l.clone(), r: f.r.clone() }; this.phase = on === 'r' ? 0.3 : 0.8;
+  };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
@@ -1061,6 +1068,16 @@
       } else { h.on = false; h.o.multiplyScalar(snap ? 0 : Math.exp(-14 * dt)); }
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
+    // turning round at a run: the braking foot, out in front of him, stays where it is and he turns over it, so it ends up behind him as the foot he
+    // pushes off with. The other is picked up and comes round to the new front. (Both were swung round flat on the floor with him.)
+    var pv = this._pv; if (pv && (snap || pv.t >= PIVOT.end)) pv = this._pv = null;
+    if (pv) {
+      pv.t += dt; changed = true;
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var pu = s === pv.on ? M.clamp((pv.t - PIVOT.hold) / PIVOT.off, 0, 1) : M.clamp(pv.t / PIVOT.round, 0, 1), pk = (1 - M.smooth(pu)) * free;
+        _ft[s].lerp(pv[s], pk); _ft[s].y += Math.sin(Math.PI * pu) * PIVOT.lift * free;
+      }
+    }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     // (nor has anyone who is thrown on his back or lying there: his feet go where his body goes. Held to the street they were dragged behind it, then let go in one frame)
     var lie = 0; for (i = 0; i < this._ll.length; i++) if (this._ll[i].down) lie = Math.max(lie, this._ll[i].w);
@@ -1071,7 +1088,7 @@
     var gc = gv > 3 * Math.max(1, this.hs) ? 1 - 3 * Math.max(1, this.hs) / gv : 0, gcx = gc ? (R.position.x - this._gx) * gc : 0, gcz = gc ? (R.position.z - this._gz) * gc : 0;
     this._gx = R.position.x; this._gz = R.position.z;
     this._glW = snap || this._glW == null ? gw : M.clamp(gw, this._glW - dt * 10, this._glW + dt * 10);
-    var lockW = (1 - M.smooth(Math.min(mW, this._mT) / 0.3)) * free * (1 - this._stepW) * (1 - lie) * this._glW;
+    var lockW = (1 - M.smooth(Math.min(mW, this._mT) / 0.3)) * free * (1 - this._stepW) * (1 - lie) * this._glW * (pv ? 0 : 1);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door): take new ground at once. Left behind: a foot drags along, never further back than this
@@ -1126,6 +1143,7 @@
     if (near < 1) { drop *= near; hx *= near; hz *= near; }
     if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (sd && sd.w > .002) sd.hips(this._turn, near);
+    var lf = this._lf || (this._lf = { l: new T.Vector3(), r: new T.Vector3() }); lf.l.copy(_ft.l); lf.r.copy(_ft.r);   // (where the feet were left, for pivot)
     if (!changed) return;
     if (near < 1) for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerp(_gt[s], 1 - near); _fq[s].slerp(_gq[s], 1 - near); }
     for (i = 0; i < 2; i++) {

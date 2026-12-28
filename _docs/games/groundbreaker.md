@@ -90,9 +90,13 @@ why) before changing it.
 - **Stopping from a run:** his body stops in about 11 frames from 5.6 m/s, but his legs used to walk
   on underneath it, so his feet slid 50 to 100 cm on the spot. Now the braking step (`halt` in
   `js/chars.js`) has the legs too, not just the upper body, and the foot lock goes by how fast he
-  really is, not by the eased running weight. `about` is the old, upper-body-only version, for
-  turning round at a run. The step fades in over .13 s: faster snaps the foot, slower lets it slide
+  really is, not by the eased running weight. The step fades in over .13 s: faster snaps the foot, slower lets it slide
   (`tests/feet.js` checks both).
+- **Turning straight back at a run:** the body used to spin round on both feet and drag them 33 to 177 cm. `about` brakes with
+  the legs too now, and when the body turns `actor.pivot` (`js/chars.js`, times in `PIVOT`) keeps the front foot planted where
+  it is in the world while the other steps round; then the run starts again at the point of the stride that fits. He is running
+  the other way just as soon as before (22 frames). Both feet are off the floor for about 7 of the 17 frames after the turn: that
+  is the run's own flight (9 in a straight run), not a fault (`tests/feet.js`).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
   up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
