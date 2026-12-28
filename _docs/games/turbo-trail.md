@@ -42,7 +42,8 @@ string, which party.js puts back after a party launch), `color`, settings (`sens
 `mus`, `gfx`, `zoom`, `slock`, `hostC`, `room`), `prog` (`{reached, best: [25 times], run: {t, sp: [25 splits]},
 speed, trail, clears, falls, runs}`), `ghost:<level>` (your best run on that level, 20 samples a second as
 comma-separated whole tenths of x, y, z and hundredths of the facing, replayed as a see-through runner when Best
-ghost is on) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
+ghost is on; the first 35 seconds of a run; one saved before 28 December 2026 runs up to a sixth too fast until it
+is beaten) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
 own node `rooms/sr-<code>/players/<uid>`, which must always hold `n, c, x, z, h, ts`: also `y`, `a` (animation, 5
 while respawning), `l` (which level of the course you're on), `r` (the race the position belongs to), `tr` (trail),
 `j` (join time) and `f` (a finish claim, `race:milliseconds`). The host (newest host number `he`, else whoever has

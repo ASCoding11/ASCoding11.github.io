@@ -2030,12 +2030,12 @@ function restartRun(){if(G.mode==='run'){startRun();flash(.3)}}
 
 // ---------- the ghost of your best run on a level ----------
 // Recorded 20 times a second during an attempt (x, y, z, facing, as whole tenths) and saved as turbotrail:ghost:<level>
-// when it's a new best, then replayed as a see-through runner on later attempts.
+// when it's a new best, then replayed as a see-through runner on later attempts. The first 35 seconds of a run are kept.
 const GHOST_HZ=20;
 function recordSample(){
   if(G.lvT0==null||G.mode==='menu'||G.mode==='online')return;
-  const t=G.t-G.lvT0;if(t<G.recT)return;G.recT=t+1/GHOST_HZ;
-  if(G.rec.length<GHOST_HZ*120)G.rec.push(Math.round(me.x*10),Math.round(me.y*10),Math.round(me.z*10),Math.round(me.yaw*100));
+  if(G.t-G.lvT0<G.recT)return;G.recT+=1/GHOST_HZ;   // (from the last mark, not from now: a step late each time made the ghost faster than the run)
+  if(G.rec.length<GHOST_HZ*4*35)G.rec.push(Math.round(me.x*10),Math.round(me.y*10),Math.round(me.z*10),Math.round(me.yaw*100));
 }
 function saveGhost(i){if(G.rec.length>=8){try{localStorage.setItem(KEY+'ghost:'+i,G.rec.join(','))}catch(e){}}}
 function loadGhostData(i){try{const s=localStorage.getItem(KEY+'ghost:'+i);if(!s||s.length>400000)return null;const a=s.split(',').map(Number);if(a.length<8||a.length%4||a.some(v=>!isFinite(v)))return null;return a}catch(e){return null}}

@@ -1172,8 +1172,10 @@
       ikPole(th, cf, ft, _zt, _zk, 1); setWorldQ(ft, _zq);
     }
   };
+  var GLIDE = { at: 7, up: .05, down: .07, front: .1, back: .16 }, _gh = { l: 0, r: 0 };   // metres a second, seconds, metres
   AP._legs = function (dt, free, near) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
+    var gx = R.position.x - (this._rx == null ? R.position.x : this._rx), gz = R.position.z - (this._rz == null ? R.position.z : this._rz); this._rx = R.position.x; this._rz = R.position.z;   // (how far he went this frame)
     if (!TL.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = this._pv = this._lf = null; return; }
     // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
     // step that puts a left-behind foot back under the body snapped the knees)
@@ -1215,6 +1217,9 @@
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     // (a blow that cuts a kick short doesn't cut the feet loose: the hold lets go over a sixth of a second)
     var pw = this._plantK = Math.max(this._plantW || 0, (this._plantK || 0) - dt / .16), lockW = Math.max(1 - M.smooth(mW / 0.3), pw) * free * (1 - this._stepW);
+    // a blow that throws him across a gap: he springs off the floor and comes down as he gets there, never dragging both feet along it
+    var gv = Math.hypot(gx, gz) / Math.max(dt, .001), gl = this._glide = snap ? 0 : M.clamp((this._glide || 0) + (pw > 0 && gv > GLIDE.at && gv < 60 ? dt / GLIDE.up : -dt / GLIDE.down), 0, 1), gf = (_ft.l.x - _ft.r.x) * gx + (_ft.l.z - _ft.r.z) * gz > 0 ? 'l' : 'r';
+    if (gl > 0) for (i = 0; i < 2; i++) { s = FS[i]; _gh[s] = M.smooth(gl) * (s === gf ? GLIDE.front : GLIDE.back) * this.hs * free; _ft[s].y += _gh[s]; } else _gh.l = _gh.r = 0;
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door): take new ground at once
@@ -1253,7 +1258,7 @@
       for (i = 0; i < 2; i++) {
         s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08);
         // in a kick the foot is let go by the height of its ball, over 15 cm; one coming down is taken where it lands
-        if (pw > 0) { var bh = b['ball_' + s].getWorldPosition(_bw).y - ry; up = M.lerp(up, M.smooth((bh - .05 * this.hs) / .15), pw); if (up > 0 && bh < f.h) f.p.lerp(_ft[s], Math.min(1, dt * 25)); f.h = bh; }
+        if (pw > 0) { var bh = b['ball_' + s].getWorldPosition(_bw).y - ry + _gh[s]; up = M.lerp(up, M.smooth((bh - .05 * this.hs) / .15), pw); if (up > 0 && bh < f.h) f.p.lerp(_ft[s], Math.min(1, dt * 25)); f.h = bh; }
         /* and a foot that lifts while it is still behind catches up in the air: up at once, along over a sixth of a second */
         var ua = f.u = pw > 0 ? Math.min(up, (f.u || 0) + dt / .16) : up;
         _fe[i].copy(_ft[s]);

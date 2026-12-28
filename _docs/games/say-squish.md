@@ -137,7 +137,8 @@ there were other rounds.
   across and wider than tall) `size()` in `game.js` gives `#hud` the class `side`: the photographer's bubble goes to the left and
   the hint to the bottom left, so everybody is about a third bigger. Since December 2026 every other round does the same when it makes people
   at least 12% bigger than the layout with the bubble on top (Hats On, which has the tallest photo, nearly always). Bad Photographer
-  keeps room below the stage for whoever holds the camera, so its people sit a little higher. The keys
+  keeps room below the stage for whoever holds the camera, so its people sit a little higher, and its status box (`#me`) sits under
+  the scores instead of at the bottom, where it covered the holder. The keys
   hint sits 12 px off the bottom there, not 34, so it stays clear of the corner of Bad Mirror's wide photo. The countdown is a big number at the right on every wide screen, whichever layout the round has, so it's on nobody's face.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
@@ -152,6 +153,8 @@ there were other rounds.
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
+  The lookout is bright on purpose, and the veil outside the frame is lighter than in other rounds (`game.js`, where
+  the photo frame is drawn): the frame is so narrow here that the usual veil left most of the screen dark.
 - **Bad Photographer** (`camera`): one person has the camera and steers the picture to cut everybody out of it, and everybody else runs after it.
   Whoever has it (`hold`) stands with their back to us in front of the stage: `off` is 1, so nobody can push them and they are in nobody's way. The
   stick swings the picture, which has weight (`CAM.top`, `grip`), and jump takes the photo once 42% of the time has gone (`wait`, `ready`).
