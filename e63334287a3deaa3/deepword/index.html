@@ -1232,20 +1232,27 @@ function placePrompt(p){
 // A plural in -es is only made from, or cut back to, a word that takes one (it ends in s, x, z, ch, sh or o:
 // fox/foxes, church/churches, tomato/tomatoes), so "snak" is never read as a listed "snakes", nor "fires" as "fir".
 const ES=/(?:[sxzo]|ch|sh)$/;
+// "a cat", "an apple", "some bread": the words after a leading a, an or some, or '' when there is none. norm() leaves
+// these on, because answers start with them too ("A Star Is Born", "Some Like It Hot"), so what was typed is always
+// tried whole first.
+function noArticle(t){const x=/^(?:an?|some) (.+)$/.exec(t);return x?x[1]:''}
 function check(p,text){
-  const t=norm(text);check.how='';check.typed=String(text==null?'':text).trim();
+  const t=norm(text),u=noArticle(t);check.how='';check.typed=String(text==null?'':text).trim();
   if(!t)return null;const m=mapOf(p);
   let e=m.get(t);if(e){check.how='exact';return e}
+  // the same without its "a" ("a cat"), before level A closes the gap ("a tv" is TV, not ATV). One letter by itself
+  // waits for level A ("a c" can be AC)
+  if((p.words||u.length>1)&&(e=m.get(u))){check.how='exact';return e}
   if(p.words)return null;
   // level A. A stray plural either way (-s and -es; typed -ies for -y and -ves for -f or -fe: "puppies", "calves"),
   // and "cheddar cheese", "Mount Everest", "Labrador dog", "Arial font": the answer with a generic word around it
   check.how='same';
-  if((e=levelA(p,t,m)))return e;
+  if((e=levelA(p,t,m)||(u&&levelA(p,u,m))))return e;
   // a place with its state or country after it ("Austin TX", "Austin, Texas, USA"): the place alone, by level A
   if(placePrompt(p)&&t.indexOf(' ')>0&&(e=placeOnly(p,t.split(' '),m,2)))return e;
   // level B
   check.how='fix';
-  if((e=guess(p,t)))return e;
+  if((e=guess(p,t)||(u&&guess(p,u))))return e;
   check.how='';return null;
 }
 // The words w of a typed place less a state, province or country at the end (up to `more` of them), when what is
@@ -1313,6 +1320,7 @@ function suggest(p,text){
     for(const [b,e] of deepIx(p)[t[0]]||[]){if(Math.abs(b.length-t.length)>dl||dlev(t,b,dl)>dl)continue;if(hit&&hit!==e){many=true;break}hit=e}
     if(hit&&!many){out.push(hit);out.deep=hit}
   }
+  const u=noArticle(norm(text));if(u&&!out.length)return suggest(p,u); // "an axolotll"
   return out;
 }
 const madeP=new Map();

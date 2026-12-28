@@ -36,12 +36,17 @@ guessed (`BY_HAND` in `guard.js` holds the few pairs its rules can't find, like 
 events). Two names are only treated as the same thing there when one answer has both as spellings, never through a
 chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
 
+**A leading "a", "an" or "some"** (December 2026, `noArticle`): "a cat" is read as "cat" at every level, on word prompts
+too. It isn't part of `norm`, because answers start with those words ("A Star Is Born"): what was typed is always
+tried whole first, then without it, and only then by level A, so "a tv" is TV and not ATV. The tools that compare the lists' own answers load the
+game with `articles: false`, which leaves this out: there "A flat" must not become a spelling of "ballet flats".
+
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
 (two from seven letters), and one deep answer with the first letter right, one edit away from seven letters typed
 (two from eleven), only when no other deep answer is that close, so a typo of a real deep answer isn't lost;
 pressing it gives the full score. So a slip next to an obscure answer is never turned into a deep score by itself,
-while every way of writing a real answer counts. Word prompts use `norm` only (a word one letter out is a different
-word) and offer familiar words one letter away as buttons; the Brawl uses levels A and B (it has no buttons).
+while every way of writing a real answer counts. Word prompts use `norm` only, less an "a" (a word one letter out is
+a different word) and offer familiar words one letter away as buttons; the Brawl uses levels A and B (it has no buttons).
 
 **The November 2026 expansion** (from 332 prompts and about 18,000 answers to 832 and about 52,000) wrote more
 answers and spellings into the existing lists and put every new list and prompt in the `EXPANSION` section at the

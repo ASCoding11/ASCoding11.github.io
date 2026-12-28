@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: opens sooner and rests while paused": "Battle Royale: se abre antes y descansa en pausa",
+    "Battle Royale": "Battle Royale",
+    "The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.": "El menú se abre antes, con un parón más corto mientras se crea la isla. La isla y todo lo que hay en ella se ven igual.",
+    "Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too.": "Al pausar una partida en solitario, el juego deja de dibujar detrás del menú, así que tu ordenador o tu móvil también descansan.",
+    "Slither Snake: your longest snake is always kept": "Slither Snake: tu serpiente más larga siempre se guarda",
+    "Slither Snake": "Slither Snake",
+    "Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.": "Sal, cambia de app o cierra la página en plena partida récord y tu nueva serpiente más larga cuenta igual.",
+    "Deepword: “a cat” counts as “cat”": "Deepword: «a cat» cuenta como «cat»",
+    "Deepword": "Deepword",
+    "Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.": "Escribe «a cat», «an apple» o «some bread» y cuenta igual que la palabra sola.",
     "Trivium: your streak and bests are always kept": "Trivium: tu racha y tus récords siempre se guardan",
     "Trivium": "Trivium",
     "Start the daily ten just before midnight and finish after it: your streak carries on.": "Empieza las diez del día justo antes de la medianoche y termínalas después: tu racha sigue.",
