@@ -87,6 +87,12 @@ why) before changing it.
   hang there until the next step (`tests/land.js` checks both).
 - **Leaving the ground:** the jump's pose takes over in .13 s (`in` on `jump` and `jumpUp` in `js/chars.js`). At .06 s a hand and the
   trailing foot snapped 40-47 cm in one frame at the end of a run. The jump itself starts just as soon (`tests/takeoff.js` checks both).
+- **Stopping from a run:** his body stops in about 11 frames from 5.6 m/s, but his legs used to walk
+  on underneath it, so his feet slid 50 to 100 cm on the spot. Now the braking step (`halt` in
+  `js/chars.js`) has the legs too, not just the upper body, and the foot lock goes by how fast he
+  really is, not by the eased running weight. `about` is the old, upper-body-only version, for
+  turning round at a run. The step fades in over .13 s: faster snaps the foot, slower lets it slide
+  (`tests/feet.js` checks both).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
   up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
