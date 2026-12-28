@@ -417,6 +417,8 @@
     reel: { dur: 0.62, clip: 'stagger', mask: 'upper', keepWeapon: true, in: 0.04, out: 0.24 },
     // pulling up from a run: the feet out in front, the weight back over the heels
     halt: { dur: 0.6, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.07, out: 0.28, soft: 0.12 },
+    // turning back at a run: the hero brakes upright, then goes round over the planted foot (AP.pivot)
+    about: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', legs: 1, in: 0.13, out: 0.3, soft: 0.16 },
     absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.15, out: 0.36, soft: 0.1 },
     absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.13, out: 0.24 }
   };
@@ -562,6 +564,14 @@
 
   // knock: seconds, for a blow that a hit breaks off. The swing stops where it is, the body lets go in the usual .15 s and the arms take this long to fall. Let go in .15 s with the swing still running, they whipped half a metre in a frame
   AP.endMove = function (name, knock) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) { m.fadeOut = knock || 0.15; m.eased = true; if (knock) { m.speed = 0; m.snap = 0; m.knock = true; } } } }); };
+  /* turning round at a run: the foot out in front stays where it is while the body goes round over it, and ends up behind as the one that pushes off;
+     the other is picked up and comes round to the new front. hold, off: how long the planted foot stays and how long it takes to leave; round: the step; lift: how high */
+  var PIVOT = { hold: 0.07, off: 0.11, round: 0.15, end: 0.2, lift: 0.1 };
+  AP.pivot = function () {
+    var f = this._lf, R = this.root; if (!f || this._pv) return;
+    var on = (f.r.x - f.l.x) * Math.sin(R.rotation.y) + (f.r.z - f.l.z) * Math.cos(R.rotation.y) > 0 ? 'r' : 'l';
+    this._pv = { t: 0, on: on, l: f.l.clone(), r: f.r.clone() }; this.phase = on === 'r' ? 0.8 : 0.3;
+  };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
@@ -589,7 +599,7 @@
     ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
   };
   // the ragdoll takes over: drop every layer
-  AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
+  AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = this._pv = this._lf = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
   // The ragdoll lets go (TL.Rag.release): the get-up clip for how the body lies (face up or face down) is lined up with
   // it, so the clip's first frame lies where the body is (the body's length along the same line, the hips on the
   // hips), and the bones blend from the ragdoll's pose into it. Returns where the feet (root) and facing go.
@@ -1128,14 +1138,14 @@
   AP._near = function (dt, free, on) {
     var w = this._lgW == null || this._snap ? (on ? 1 : 0) : M.clamp(this._lgW + (on ? dt : -dt) * 4, 0, 1);
     this._lgW = w;
-    if (w > 0) this._legs(dt, free, M.smooth(w)); else this._fd = this._lk = null;
+    if (w > 0) this._legs(dt, free, M.smooth(w)); else this._fd = this._lk = this._pv = this._lf = null;
   };
   AP._legs = function (dt, free, near) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!TL.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    if (!TL.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = this._pv = this._lf = null; return; }
     // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
     // step that puts a left-behind foot back under the body snapped the knees)
-    if (ry - TL.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = null; return; }
+    if (ry - TL.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = this._pv = this._lf = null; return; }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _gt[s].copy(_ft[s]); _gq[s].copy(_fq[s]); }
@@ -1161,6 +1171,14 @@
         if (h.o.lengthSq() > 0.032) { h.o.setLength(0.178); h.on = false; }    // left too far behind: let it go
       } else { h.on = false; h.o.multiplyScalar(snap ? 0 : Math.exp(-14 * dt)); }
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
+    }
+    var pv = this._pv; if (pv && (snap || pv.t >= PIVOT.end)) pv = this._pv = null;
+    if (pv) {
+      pv.t += dt; changed = true;
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var pu = s === pv.on ? M.clamp((pv.t - PIVOT.hold) / PIVOT.off, 0, 1) : M.clamp(pv.t / PIVOT.round, 0, 1), pk = (1 - M.smooth(pu)) * free;
+        _ft[s].lerp(pv[s], pk); _ft[s].y += Math.sin(Math.PI * pu) * PIVOT.lift * free;
+      }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
@@ -1222,6 +1240,7 @@
     if (near < 1) { drop *= near; hx *= near; hz *= near; }
     if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (sd && sd.w > .002) sd.hips(this._turn, near);
+    var lf = this._lf || (this._lf = { l: new T.Vector3(), r: new T.Vector3() }); lf.l.copy(_ft.l); lf.r.copy(_ft.r);   // (where the feet were left, for pivot)
     if (!changed) return;
     if (near < 1) for (i = 0; i < 2; i++) { s = i ? 'r' : 'l'; _ft[s].lerp(_gt[s], 1 - near); _fq[s].slerp(_gq[s], 1 - near); }
     for (i = 0; i < 2; i++) {
