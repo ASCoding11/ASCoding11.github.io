@@ -356,6 +356,30 @@ export default {
       }
     },
 
+    'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player, A = P.actor, rig = P.suit.rig, V = THREE.Vector3; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
+        // rays out of the knee, across the front of it: centimetres between where the leg under the cap ends and where the cap begins
+        window.__gap = s => { A.root.updateMatrixWorld(true); const body = [], cap = [], v = new V();
+          A.root.traverse(o => { if (!o.isMesh) return; for (let q = o; q && q !== A.root; q = q.parent) if (!q.visible) return; const g = o.geometry, pos = g.attributes.position, idx = g.index, own = rig.meshes.indexOf(o) >= 0, si = g.attributes.skinIndex, pts = [];
+            for (let i = 0; i < pos.count; i++) { if (own) v.fromBufferAttribute(pos, i).applyMatrix4(rig.plates[si.getX(i)].m).applyMatrix4(A.root.matrixWorld); else o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); pts.push(v.clone()); }
+            const n = idx ? idx.count : pos.count; for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(j => idx ? idx.getX(i + j) : i + j); (own && rig.plates[si.getX(k[0])].def.name === 'knee_' + s ? cap : body).push(k.map(j => pts[j])); } });
+          const at = n => A.bones[n + '_' + s].getWorldPosition(new V()), kn = at('calf'), a = kn.clone().sub(at('thigh')), b = at('foot').sub(kn), ax = new V().crossVectors(a, b).normalize(), mid = new V(); let n = 0;
+          for (const tri of cap) for (const p of tri) if (Math.abs(p.clone().sub(kn).dot(ax)) < .035) { mid.add(p); n++; }
+          const out = mid.divideScalar(n).sub(kn); out.addScaledVector(ax, -out.dot(ax)).normalize();
+          const ray = new THREE.Ray(), hit = new V(), cast = (tris, d, far, first) => { ray.set(kn, d); let r = null; for (const q of tris) if (ray.intersectTriangle(q[0], q[1], q[2], false, hit)) { const l = hit.distanceTo(kn); if (l <= far && (r === null || (first ? l < r : l > r))) r = l; } return r; };
+          return { bend: Math.round(a.angleTo(b) * 57.3), cm: [-20, -10, 0, 10, 20].map(deg => { const d = out.clone().applyAxisAngle(ax, deg / 57.3), c = cast(cap, d, .25, true); return c === null ? 99 : Math.round((c - (cast(body, d, c) || 0)) * 1000) / 10; }) }; }; });
+      for (const [how, at, vel, keys, ready] of [['landing slide', [498, 10, 712], [-28, -24], { crouch: 1, up: 1 }, () => SR.G.player.S.skidT > 0 && SR.G.player.S.skidT <= .36], ['hard landing', [436, 12, 720], [0, -34], { crouch: 1 }, () => SR.G.player.S.softT > .4]]) {
+        await t.run(900);
+        await t.eval(([at, vel, keys, ready]) => { const P = SR.G.player, yaw = vel[0] ? 4.712 : 0, ok = eval('(' + ready + ')'); P.S.skidT = 0; P.S.softT = 0; P.place(at[0], at[1], at[2], yaw); P.mode = 'air'; SR.Cam.snap(yaw, 0); P.vel.set(vel[0], vel[1], 0); SR.In.fake = keys; window.__kn = null;
+          if (window.__off) window.__off(); window.__off = SR.on('drawn', () => { if (!window.__kn && P.mode === 'ground' && ok()) window.__kn = ['l', 'r'].map(window.__gap); }); }, [at, vel, keys, String(ready)]);
+        await t.until(() => !!window.__kn, 5000, 'no ' + how);
+        const r = await t.eval(() => { SR.In.fake = {}; return window.__kn; });
+        t.check(Math.max(r[0].bend, r[1].bend) > 90, 'no knee is folded in the ' + how + ': ' + JSON.stringify(r));
+        t.check(r.every(q => q.cm.every(c => c <= 3.8)), 'a knee cap hangs off the leg on the ' + how + ' (cm, left and right): ' + JSON.stringify(r));
+      }
+    },
+
     'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(255, 120, 908, 4.712); P.mode = 'air'; SR.Cam.snap(4.712, 0); SR.In.fake = { up: 1, sprint: 1 }; });
@@ -953,6 +977,7 @@ export default {
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a knee cap hangs off the folded knee', file: 'js/suit.js', find: 'pos.z = -.038 *', put: 'pos.z = 0 *', test: 'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing' },
     { name: 'a landing slide stands level on a hillside', file: 'js/bird.js', find: 'S.skidT > .1 ? 1 : act.land3.w', put: 'act.land3.w', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'a landing slide is a few frames behind the rise of the hill', file: 'js/bird.js', find: 'grounded() && S.skidT > .1 ? null : P.up,', put: 'P.up,', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'braking, he lies back as if in a chair', file: 'js/bird.js', find: 'M.clamp(sz.x * .36, -.5, .5) * (1 - brakeK) - brakeK * .38', put: 'M.clamp(sz.x * .36, -.5, .5) - brakeK * .5', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },
