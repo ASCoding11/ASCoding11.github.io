@@ -507,6 +507,10 @@ it. The three build pieces are only in the hotbar while you are building (`#slot
 comes back out, and Q/Z, F/X and C/E still go straight to a piece as before; a slot key, the crowbar or Aim leaves
 build mode and the pieces go away again.
 
+**The pickaxe swing goes round the chest (December 2026):** `SWING`'s hand targets (`h`, `SWING_CHAIN`) stay wide of
+the chest and well ahead of it: over the shoulder in the wind-up, out in front of the right hip in the follow-through.
+The left hand only comes to the bar (`lw`) as the bar comes forward, or its arm has to reach through the chest.
+
 **Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
 `animModel`), and `animModel` around it eases the legs (`EASE_LEG`, 0.13 s) and the arms (`EASE_ARM`, 0.16 s) from where
 they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the ground, 2 skydive, 3 a jump on foot, 4 and
@@ -597,7 +601,9 @@ running), and someone in the air comes down to the ground first (`F.air`); a cro
 sinks flat. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
 and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
-before); one character costs about 0.001 ms more.
+before); one character costs about 0.001 ms more. On a slope (hills and ramps) the lying body is tipped to the ground under it (December 2026, `slopeQ` and
+`tiltAbout`, worked out from `groundAt` on each screen; nothing is sent): each way it takes the gentler of the two sides, so
+that a ledge or a crate beside the body does not tip it. Reduced motion's still pose is tipped the same way.
 
 **Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
 Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`). Each piece placed takes both hands
