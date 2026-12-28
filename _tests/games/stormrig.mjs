@@ -10,6 +10,18 @@ const talks = () => !!SR.sliding || !!(SR.scene && SR.scene.open);
 const skip = async (t, done, ms, say) => { for (const end = ms; ; ) { await t.run(300); ms -= 300; if (await t.eval(done)) return t.run(100); if (ms <= 0) return t.needs(done, 1, say + ` (${end} ms)`); if (!await t.eval(talks)) continue; if (t.touch) { await t.finger('touchStart', [await t.eval(() => !!SR.sliding) ? [200, 200] : await t.mid('#touch [data-act=jump]')]); await t.run(50); await t.finger('touchEnd'); } else await t.key(' ', 50); } };
 const keep = (t, o) => t.eval(o => { localStorage['stormrig:save'] = JSON.stringify(o); }, o);
 // a saved game at a save point, gone on with from the title
+// window.__gap('l'): the knee's bend in degrees and, on five rays out across its front, centimetres between the leg under the cap and the cap
+const kneeGap = () => { const P = SR.G.player, A = P.actor, rig = P.suit.rig, V = THREE.Vector3; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
+        // rays out of the knee, across the front of it: centimetres between where the leg under the cap ends and where the cap begins
+        window.__gap = s => { A.root.updateMatrixWorld(true); const body = [], cap = [], v = new V();
+          A.root.traverse(o => { if (!o.isMesh) return; for (let q = o; q && q !== A.root; q = q.parent) if (!q.visible) return; const g = o.geometry, pos = g.attributes.position, idx = g.index, own = rig.meshes.indexOf(o) >= 0, si = g.attributes.skinIndex, pts = [];
+            for (let i = 0; i < pos.count; i++) { if (own) v.fromBufferAttribute(pos, i).applyMatrix4(rig.plates[si.getX(i)].m).applyMatrix4(A.root.matrixWorld); else o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); pts.push(v.clone()); }
+            const n = idx ? idx.count : pos.count; for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(j => idx ? idx.getX(i + j) : i + j); (own && rig.plates[si.getX(k[0])].def.name === 'knee_' + s ? cap : body).push(k.map(j => pts[j])); } });
+          const at = n => A.bones[n + '_' + s].getWorldPosition(new V()), kn = at('calf'), a = kn.clone().sub(at('thigh')), b = at('foot').sub(kn), ax = new V().crossVectors(a, b).normalize(), mid = new V(); let n = 0;
+          for (const tri of cap) for (const p of tri) if (Math.abs(p.clone().sub(kn).dot(ax)) < .035) { mid.add(p); n++; }
+          const out = mid.divideScalar(n).sub(kn); out.addScaledVector(ax, -out.dot(ax)).normalize();
+          const ray = new THREE.Ray(), hit = new V(), cast = (tris, d, far, first) => { ray.set(kn, d); let r = null; for (const q of tris) if (ray.intersectTriangle(q[0], q[1], q[2], false, hit)) { const l = hit.distanceTo(kn); if (l <= far && (r === null || (first ? l < r : l > r))) r = l; } return r; };
+          return { bend: Math.round(a.angleTo(b) * 57.3), cm: [-20, -10, 0, 10, 20].map(deg => { const d = out.clone().applyAxisAngle(ax, deg / 57.3), c = cast(cap, d, .25, true); return c === null ? 99 : Math.round((c - (cast(body, d, c) || 0)) * 1000) / 10; }) }; }; };
 const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
 const back = async t => { await t.needs(() => !SR.Menu.failing && SR.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['stormrig:save']); return [s.cpc, s.cp]; });
@@ -440,17 +452,7 @@ export default {
 
     'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing': async t => {
       await from(t, 4, 1);
-      await t.eval(() => { const P = SR.G.player, A = P.actor, rig = P.suit.rig, V = THREE.Vector3; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
-        // rays out of the knee, across the front of it: centimetres between where the leg under the cap ends and where the cap begins
-        window.__gap = s => { A.root.updateMatrixWorld(true); const body = [], cap = [], v = new V();
-          A.root.traverse(o => { if (!o.isMesh) return; for (let q = o; q && q !== A.root; q = q.parent) if (!q.visible) return; const g = o.geometry, pos = g.attributes.position, idx = g.index, own = rig.meshes.indexOf(o) >= 0, si = g.attributes.skinIndex, pts = [];
-            for (let i = 0; i < pos.count; i++) { if (own) v.fromBufferAttribute(pos, i).applyMatrix4(rig.plates[si.getX(i)].m).applyMatrix4(A.root.matrixWorld); else o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); pts.push(v.clone()); }
-            const n = idx ? idx.count : pos.count; for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(j => idx ? idx.getX(i + j) : i + j); (own && rig.plates[si.getX(k[0])].def.name === 'knee_' + s ? cap : body).push(k.map(j => pts[j])); } });
-          const at = n => A.bones[n + '_' + s].getWorldPosition(new V()), kn = at('calf'), a = kn.clone().sub(at('thigh')), b = at('foot').sub(kn), ax = new V().crossVectors(a, b).normalize(), mid = new V(); let n = 0;
-          for (const tri of cap) for (const p of tri) if (Math.abs(p.clone().sub(kn).dot(ax)) < .035) { mid.add(p); n++; }
-          const out = mid.divideScalar(n).sub(kn); out.addScaledVector(ax, -out.dot(ax)).normalize();
-          const ray = new THREE.Ray(), hit = new V(), cast = (tris, d, far, first) => { ray.set(kn, d); let r = null; for (const q of tris) if (ray.intersectTriangle(q[0], q[1], q[2], false, hit)) { const l = hit.distanceTo(kn); if (l <= far && (r === null || (first ? l < r : l > r))) r = l; } return r; };
-          return { bend: Math.round(a.angleTo(b) * 57.3), cm: [-20, -10, 0, 10, 20].map(deg => { const d = out.clone().applyAxisAngle(ax, deg / 57.3), c = cast(cap, d, .25, true); return c === null ? 99 : Math.round((c - (cast(body, d, c) || 0)) * 1000) / 10; }) }; }; });
+      await t.eval(kneeGap);
       for (const [how, at, vel, keys, ready] of [['landing slide', [498, 10, 712], [-28, -24], { crouch: 1, up: 1 }, () => SR.G.player.S.skidT > 0 && SR.G.player.S.skidT <= .36], ['hard landing', [436, 12, 720], [0, -34], { crouch: 1 }, () => SR.G.player.S.softT > .4]]) {
         await t.run(900);
         await t.eval(([at, vel, keys, ready]) => { const P = SR.G.player, yaw = vel[0] ? 4.712 : 0, ok = eval('(' + ready + ')'); P.S.skidT = 0; P.S.softT = 0; P.place(at[0], at[1], at[2], yaw); P.mode = 'air'; SR.Cam.snap(yaw, 0); P.vel.set(vel[0], vel[1], 0); SR.In.fake = keys; window.__kn = null;
@@ -460,6 +462,18 @@ export default {
         t.check(Math.max(r[0].bend, r[1].bend) > 90, 'no knee is folded in the ' + how + ': ' + JSON.stringify(r));
         t.check(r.every(q => q.cm.every(c => c <= 3.8)), 'a knee cap hangs off the leg on the ' + how + ' (cm, left and right): ' + JSON.stringify(r));
       }
+    },
+
+    'the heavy suit keeps its knee caps on its legs: walking, leaping and coming down a folded knee has no more gap under the cap than a straight one': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.can.hop = true; P.god = true; P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); });
+      await t.eval(kneeGap);
+      await t.run(600);
+      await t.eval(() => { const out = window.__kk = []; let n = 0; window.__off = SR.on('drawn', () => { if (++n % 4 === 0) out.push(window.__gap('l'), window.__gap('r')); }); });
+      for (const [keys, ms] of [[{ up: 1 }, 1400], [{ jump: 1 }, 100], [{}, 1100], [{ up: 1 }, 300], [{ up: 1, jump: 1 }, 100], [{ up: 1 }, 1000]]) { await t.eval(k => { SR.In.fake = k; }, keys); await t.run(ms); }
+      const r = await t.eval(() => { SR.In.fake = {}; window.__off(); return window.__kk.map(q => [q.bend, Math.max(...q.cm)]); }), bent = r.filter(q => q[0] > 70);
+      t.check(bent.length > 6 && Math.max(...bent.map(q => q[0])) > 100, 'no knee was folded: ' + bent.length);
+      t.check(bent.every(q => q[1] <= 6), 'a knee cap of the heavy suit hangs off the leg (bend, cm): ' + JSON.stringify(bent.sort((a, b) => b[1] - a[1]).slice(0, 6)));
     },
 
     'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head': async t => {
@@ -1077,7 +1091,8 @@ export default {
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
-    { name: 'a knee cap hangs off the folded knee', file: 'js/suit.js', find: 'pos.z = -.038 *', put: 'pos.z = 0 *', test: 'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing' },
+    { name: 'a knee cap hangs off the folded knee', file: 'js/suit.js', find: 'fold(this.a.bones, by, e, .038,', put: 'fold(this.a.bones, by, e, 0,', test: 'a folded knee keeps its cap on it: on a landing slide and a hard landing the cap is no further off the leg than standing' },
+    { name: 'the heavy suit leaves its knee caps out in front', file: 'js/suit.js', find: "fold(this.a.bones, by, '_l', .06, .5, 1.5); fold(this.a.bones, by, '_r', .06, .5, 1.5);", put: '', test: 'the heavy suit keeps its knee caps on its legs: walking, leaping and coming down a folded knee has no more gap under the cap than a straight one' },
     { name: 'a landing slide stands level on a hillside', file: 'js/bird.js', find: 'S.skidT > .1 ? 1 : act.land3.w', put: 'act.land3.w', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'a landing slide is a few frames behind the rise of the hill', file: 'js/bird.js', find: 'grounded() && S.skidT > .1 ? null : P.up,', put: 'P.up,', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'braking, he lies back as if in a chair', file: 'js/bird.js', find: 'M.clamp(sz.x * .36, -.5, .5) * (1 - brakeK) - brakeK * .38', put: 'M.clamp(sz.x * .36, -.5, .5) - brakeK * .5', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },

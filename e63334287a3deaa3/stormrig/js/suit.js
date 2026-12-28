@@ -80,6 +80,12 @@
     this.rig.update(this.joints); this.points();
   };
   var FEATHERS = ['feather0', 'feather1', 'feather2'];
+  // the knee cap stands off the joint further than the leg under it: straight, the thigh and shin plates hide that, but on a folded knee
+  // it hangs in the air, so it is drawn in (up to `deep` metres, from a bend of `from` radians over `span` more) and stays on the leg
+  function fold(b, by, e, deep, from, span) {
+    var k = _a.setFromMatrixPosition(b['calf' + e].matrixWorld), bend = _b.setFromMatrixPosition(b['foot' + e].matrixWorld).sub(k).angleTo(_p1.copy(k).sub(_p2.setFromMatrixPosition(b['thigh' + e].matrixWorld)));
+    if (by['knee' + e]) by['knee' + e].pos.z = -deep * M.sat((bend - from) / span);
+  }
   SP.bird = function (by, s) {
     var t = this.t, sides = ['_l', '_r'], v = s.vane.x, buzz = this.shake;
     for (var i = 0; i < 2; i++) {
@@ -90,10 +96,7 @@
       set(by, 'shade' + e, st * (M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x))); set(by, 'sprat' + e, -.95 * s.hatch.x);
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
-      // the knee cap stands off the joint further than the leg under it: straight, the thigh and shin plates hide that, but on a folded knee
-      // it hangs in the air, so it is drawn in as the knee bends and stays on it
-      var b = this.a.bones, k = _a.setFromMatrixPosition(b['calf' + e].matrixWorld), bend = _b.setFromMatrixPosition(b['foot' + e].matrixWorld).sub(k).angleTo(_p1.copy(k).sub(_p2.setFromMatrixPosition(b['thigh' + e].matrixWorld)));
-      if (by['knee' + e]) by['knee' + e].pos.z = -.038 * M.sat((bend - .5) / 1.75);
+      fold(this.a.bones, by, e, .038, .5, 1.75);
     }
     // the helmet opens: the brow and its glass go up, the cheeks swing out and run back along the jaw till the whole face is free from the side too
     v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;
@@ -101,6 +104,7 @@
   SP.kettle = function (by, s, dt) {
     var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30)); var j = this.jar = this.jar || { x: 0, v: 0 }; if (dt > 0) M.spring(j, 0, 30, .15, Math.min(dt, 1 / 30));   // (jar: every footfall rings in the chimneys)
     set(by, 'needle', -2.1 + 4.2 * M.clamp(s.needle.x, 0, 1.1) + Math.sin(t * 41) * .02); if (by.ram_head) by.ram_head.slide = this.ram.x; set(by, 'chimney_l', c + j.x); set(by, 'chimney_r', j.x * .85 - c * .8); set(by, 'port', 2.1 * s.port.x); if (by.winch) by.winch.turn = this.reel || 0; set(by, 'belly', (this.doorOpen || -1.6) * s.door.x);
+    fold(this.a.bones, by, '_l', .06, .5, 1.5); fold(this.a.bones, by, '_r', .06, .5, 1.5);
     if (by.boiler) { by.boiler.pos.x = Math.sin(t * 47) * .0018 * (1 + 3 * (this.heat || 0)); by.boiler.pos.y = Math.sin(t * 53) * .0018 * (1 + 3 * (this.heat || 0)); }
   };
   // where light, sparks and jets come out, in the world, from the drawn pose

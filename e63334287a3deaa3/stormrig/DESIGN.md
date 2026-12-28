@@ -724,4 +724,4 @@ One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on t
 
 Skerries and small stacks between, so there is always something to fly past.
 
-**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`SP.bird` in suit.js). Drawing only.
+**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`fold` in suit.js). The heavy suit's caps do the same, by up to 6 cm: folded they stood 9 to 12 cm off the leg against 4.5 standing, now 5.4 at most. Drawing only.
