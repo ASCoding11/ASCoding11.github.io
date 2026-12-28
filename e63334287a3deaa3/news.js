@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.7', title: 'Battle Royale: opens sooner and rests while paused', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.',
+      'Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too.']},
     {date: '2026-12-27', version: '2.248.6', title: 'Slither Snake: your longest snake is always kept', kind: 'fix',
      tags: ['Slither Snake'], items: [
       'Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.']},
