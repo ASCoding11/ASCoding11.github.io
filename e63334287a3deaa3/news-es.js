@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: better pickaxe swing, better falls on hills": "Battle Royale: mejor golpe de pico y mejores caídas en las cuestas",
+    "Battle Royale": "Battle Royale",
+    "Both arms now go round the body in a pickaxe swing instead of passing through the chest.": "Al golpear con el pico, los dos brazos ahora rodean el cuerpo en vez de atravesar el pecho.",
+    "A knocked-out player on a hill or a ramp now lies along the slope instead of half inside it.": "Un jugador eliminado en una colina o en una rampa ahora queda tendido sobre la pendiente, no medio enterrado en ella.",
     "Battle Royale: your character puts its arms into building": "Battle Royale: tu personaje mueve los brazos al construir",
     "Battle Royale": "Battle Royale",
     "Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.": "Al colocar una pieza ahora se mueven los dos brazos y el pecho: la pared se levanta, el suelo se empuja hacia abajo y la rampa se alza de abajo arriba.",

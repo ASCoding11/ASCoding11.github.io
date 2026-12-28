@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.10', title: 'Battle Royale: better pickaxe swing, better falls on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Both arms now go round the body in a pickaxe swing instead of passing through the chest.',
+      'A knocked-out player on a hill or a ramp now lies along the slope instead of half inside it.']},
     {date: '2026-12-28', version: '2.250.9', title: 'Battle Royale: your character puts its arms into building', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.',
