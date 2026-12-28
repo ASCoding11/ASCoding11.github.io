@@ -247,11 +247,13 @@ vec4 gpTex(vec2 uv, float layer) { vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= fl
     // its shadow on the ground, with the rest of the golfer's (updateGolferShadow in index.html): the same bones, flattened
     shadow = new T.SkinnedMesh(rig.mesh.geometry, shadowMat); shadow.bindMode = 'detached'; shadow.bind(rig.mesh.skeleton, M()); shadow.matrixAutoUpdate = false; shadow.frustumCulled = false; shadow.renderOrder = 2;
     shadow.userData.src = golfer; shadow.userData.skinned = true; shadow.onBeforeRender = () => rig.mesh.onBeforeShadow(); scene.add(shadow); shadows.push(shadow);      // (the lightest mesh, no hair)
-    golfer.userData.real = rig;
+    golfer.userData.real = rig; if (near && rig.sharpen) rig.sharpen();
     golfer.userData.pose(last[0], last[1]);
   }
+  // The Wardrobe and the Locker look at him close up, so they ask for the full-size pictures of his face. On the course he is too small for them
+  let near = false; golfer.userData.close = () => { near = true; if (rig && rig.sharpen) rig.sharpen(); };
   const lite = ctx.low();
-  const loading = RP.load({ bodies: ['golf'], heads: [HEAD], small: lite }).then(build).catch((e) => console.warn('Golf Tour: the golfer is the drawn one (' + e.message + ')'));
+  const loading = RP.load({ bodies: ['golf'], heads: [HEAD], small: lite ? true : 'heads' }).then(build).catch((e) => console.warn('Golf Tour: the golfer is the drawn one (' + e.message + ')'));
   return {
     loading,
     // a slow breath while he stands over the ball (the hands and the club do not move)

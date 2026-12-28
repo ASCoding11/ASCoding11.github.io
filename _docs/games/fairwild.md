@@ -120,7 +120,8 @@ the top, not four separate tubes.
 
 **The golfer on screen** is one of the site's photo-real people (`person.js`, body `golf` and head `stubble` from
 `../peoplekit/`, `../../site/peoplekit.md`); the jointed figure above is still built and posed, and is what shows if the files
-can't be had. `person.js` wraps `golfer.userData.pose`: after each pose it puts the person's hips, chest, head, knees and feet
+can't be had. The face loads half-size; opening the Wardrobe or the Locker calls `golfer.userData.close()`, which fetches the
+full-size one. `person.js` wraps `golfer.userData.pose`: after each pose it puts the person's hips, chest, head, knees and feet
 where the pieces are, closes both hands round the plain club's grip (finger shapes worked out once) and reaches the arms to
 them, then moves the replaced pieces to layer 1, which no camera draws. Hats, clubs and most Locker add-ons are still the
 figure's own pieces (the head ones ride on the person's head, a little bigger). Wardrobe's tops, the glove and the Locker's
