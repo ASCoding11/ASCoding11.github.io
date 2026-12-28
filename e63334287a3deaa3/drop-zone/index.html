@@ -4616,12 +4616,15 @@ function gunPoint(e,ly,lz,lx){const m=e&&e.model;if(e===player&&m&&!m.visible&&e
   if(!m||!m.visible||e.st!=='ground'||!e.alive)return null;const g=m.userData.gun;
   return _gt.set(lx||0,ly,lz).applyQuaternion(g.quaternion).add(g.position).multiplyScalar(BS).applyAxisAngle(Y_AX,e.yaw).add(e.pos)}
 const gunTip=(e,wid)=>GUN_TIP[wid]?gunPoint(e,GUN_TIP[wid][0],GUN_TIP[wid][1]):null;
+const _hang=new THREE.Vector3(-.46,.98,-.04);
+// their gun is tipped up out of a wall's way: flashes and streaks then start at the shot's own start, not up at the muzzle
+const gunUp=e=>!!(e&&e.model&&e.model.visible&&e.model.userData.tk>.35);
 // a spent case hops out of the right-hand side (shotgun shells are red); only near the camera, and not with reduced motion
 function shell(e,wid){if(RM)return;const p=gunPoint(e,.19,-.08,.07);if(!p||p.distanceToSquared(camera.position)>900)return;const r=rightOf(e.yaw);
   bit(p,new V3(r.x*(1.6+Math.random())+(Math.random()-.5),2.2+Math.random()*1.2,r.z*(1.6+Math.random())+(Math.random()-.5)),famOf(wid)==='sg'?0xe8483f:0xffc93c,famOf(wid)==='sg'?.075:.05,.55,13)}
 // p: where the shot starts (used when the weapon itself isn't in view). Returns nothing; sets the weapon moving in e's hands.
 function muzzleFlash(e,p,dir,wid){
-  const F=FLASH[wid]||[.6,1],fam=famOf(wid),tip=gunTip(e,wid);let q=tip||p,sz=F[0];
+  const F=FLASH[wid]||[.6,1],fam=famOf(wid),tip=gunTip(e,wid);let q=gunUp(e)?p:tip||p,sz=F[0];
   if(e===player&&!tip&&player.alive){   // looking down your own sights: a small flash under the sight, none in a scope
     if(fam==='sr')q=null;else{q=_gt.copy(camera.position).addScaledVector(dir,1.3);q.y-=.2;sz*=.45}}
   const vmf=e===player&&tip&&!e.model.visible;if(vmf)sz*=.13*Math.tan(camera.fov*Math.PI/360)/.4245;   // from your gun drawn at the eye, half a metre away: a flash its size
@@ -5536,7 +5539,7 @@ function killFeed(k,v,w){
 function muzzleOf(e){return e.pos.clone().add(new V3(0,MUZ_Y,0)).addScaledVector(rightOf(e.yaw),.3*BS).addScaledVector(fwdOf(e.yaw,e.pitch),.5*BS)}
 function resolveShot(shooter,w,r,rays,color){
   const entAcc=new Map(),pcAcc=new Map(),mpAcc=new Map(),ends=[];let anyHit=false;
-  const tp=w!==CROW?gunTip(shooter,w.id):null;let vo=tp?tp.clone():null;   // the streak is drawn from the end of the barrel (the shot itself is unchanged)
+  const tp=w!==CROW&&!gunUp(shooter)?gunTip(shooter,w.id):null;let vo=tp?tp.clone():null;   // the streak is drawn from the end of the barrel (the shot itself is unchanged)
   if(!vo&&shooter===player&&w!==CROW&&player.alive&&rays.length){vo=camera.position.clone().addScaledVector(rays[0].d,1.3);vo.y-=.2}   // down your own sights: from just under the sight
   for(const ry of rays){
     const res=raycast(arr(ry.o),arr(ry.d),ry.max,shooter,true);
@@ -6554,7 +6557,7 @@ function handleEvent(from,e){
         if(actor.alive&&actor.pos.distanceToSquared(camera.position)<1600){const d=fwdOf(actor.yaw,actor.pitch),mz=muzzleOf(actor),r=raycast(arr(mz),arr(d),CROW.range,actor,true);
           if(r.hit){const p=mz.addScaledVector(d,r.t),mt=hitMat(r.hit,arr(p)),th=r.hit.kind==='piece'?r.hit.piece:r.hit.kind==='ent'?null:mpAt(r.hit.s,arr(p)),v=1/(1+camera.position.distanceTo(p)*.06);actor.swHit=true;
             setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sndAt(p);sfxCb('body',v);sndAt()}else{cbImpact(p,mt,d,v);jolt(th,d)}},SWING_HIT)}}}
-      const tp=actor&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o;   // drawn from the end of their barrel when they are in view
+      const tp=actor&&!gunUp(actor)&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o;   // drawn from the end of their barrel when they are in view
       if(Array.isArray(e.e))for(const p of e.e.slice(0,12))if(Array.isArray(p)){const v=new V3(+p[0],+p[1],+p[2]);if([v.x,v.y,v.z].every(isFinite)){addTracer(vo,v,0xffb08a,String(e.w));spark(v);if(!fd){fd=v.clone().sub(o).normalize();muzzleFlash(actor,o,fd,String(e.w))}}}
       sndAt(o);sfxShot(String(e.w),1/(1+camera.position.distanceTo(o)*.05));sndAt();
     }
@@ -8649,6 +8652,15 @@ function poseModel(e,dt){
     else{y-=swd*.4;rx-=swd*1.2}}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
   if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
+  // a wall, a ramp or a tree nearer than the barrel is long (drawing only; shots are unchanged): the weapon is drawn back and
+  // its muzzle tipped up, just far enough not to go into it (or through it, for whoever is on the far side)
+  let tb=0,ta=0;
+  if(H&&!hh&&!far&&e.st==='ground'&&g.visible){const T=GUN_TIP[gk],len=.12-T[1],h0=-(z+.12),a=clamp(u.aim||0,-1.15,1.15),ca=Math.cos(a),out=h0+len*ca,
+      d=fwdOf(ey,a),oy=e.pos.y+(y-h0*Math.tan(clamp(a,-.8,.8)))*BS,r=raycast([e.pos.x+Math.cos(ey)*x*BS,oy,e.pos.z-Math.sin(ey)*x*BS],arr(d),(out/ca+.12)*BS,e,false);
+    if(r.hit&&!(a<-.35&&(r.hit.ground||oy+d.y*r.t<e.pos.y+.3))){const room=r.t*ca/BS-.08;   // (looking down, what you stand on isn't in the way)
+      if(out>room){const h=clamp(room-len*ca,Math.min(h0,.14),h0);tb=h0-h;if(h+len*ca>room)ta=Math.max(0,Math.min(1.5,Math.acos(clamp((room-h)/len,0,1)))-rx)}}}
+  u.tb=(u.tb||0)+(tb-(u.tb||0))*(1-Math.exp(-dt*(tb>(u.tb||0)?28:10)));u.tk=(u.tk||0)+(ta-(u.tk||0))*(1-Math.exp(-dt*(ta>(u.tk||0)?28:10)));
+  if(H&&u.tk+u.tb>.002){z+=u.tb;rx+=u.tk;y-=.05*Math.min(1,u.tk)}else u.tk=u.tb=0;
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(R)g.position.add(_rca);
   if(hh){const q=u.hk,b1=u.bones[1],up=swd*.4;
@@ -8671,7 +8683,9 @@ function poseModel(e,dt){
   if(rlp>=0)rlHands(u,g,gk,rlp,H);
   else if(H.one){if(ak>.01)armIK(u,0,_ht.set(-.045,-.07,.16).applyMatrix4(g.matrix),GH_POLE[0],ak)}
   else{const rl=e.reloadT>0?Math.min(1,(1-e.reloadT/Math.max(.1,wReload(WEAP[gk],0)))*6,e.reloadT*4):0;
-    const hf=H.ff&&H.ff[WEAP[gk].fam]!=null?H.ff[WEAP[gk].fam]:H.f;_ht.set(0,-.04-.06*rl,.12-hf*(1-rl*.6)).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],(1-swq)*clamp(1+ha*1.4,0,1))}
+    const hf=H.ff&&H.ff[WEAP[gk].fam]!=null?H.ff[WEAP[gk].fam]:H.f;_ht.set(0,-.04-.06*rl,.12-hf*(1-rl*.6)).applyMatrix4(g.matrix);
+      const let_go=clamp(u.tk*2.5+u.tb*Math.max(0,rx-.6)*8,0,1);if(let_go>0)_ht.lerp(_hang,let_go);   // (held up out of a wall's way: the left hand lets go and hangs by the side)
+      armIK(u,0,_ht,GH_POLE[0],(1-swq)*Math.max(let_go,clamp(1+ha*1.4,0,1)))}
 }
 // Holding a weapon (November 2026): P is the pose for the rest of the body, h where the right hand grips (the body's
 // units, before the hips turn), f how far in front of the grip the left hand holds (ff: per family, the SMGs' by the magazine). GH_POLE: where the elbows point.

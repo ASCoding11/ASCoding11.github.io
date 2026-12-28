@@ -495,6 +495,13 @@ Floor loot is the same model, turning about its own middle (`GUN_MID`) and nearl
 glow in the rarity colour with a clearer ring; past 75 m a weapon is only its glow. The rarity band on a held weapon
 is a cut-edged sleeve to match the bodies (`RTAG`, drawn by `rarIM` as before).
 
+**A gun doesn't go into what you stand against (drawing only, December 2026):** each frame `poseModel` casts one ray from
+the held gun along the aim (only for a figure on the ground, holding a gun, within 70 m). If something is nearer than the
+barrel is long, the gun is first drawn back and then tipped up (`u.tb`, `u.tk`, eased), and on a two-handed gun the left
+hand lets go and hangs at the side. While it is tipped up, flashes and tracers start where the shot itself does (`gunUp`),
+not at the raised muzzle. The pickaxe, items and your first-person view are unchanged; shots and what is sent are too.
+Other players are drawn this way from their position and aim, which are already sent.
+
 **Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
 real model: the ten weapons, the crowbar, a first-aid box for Bandage and Medkit, a bottle for the two shields, and
 the three build pieces), with the rounds loaded or the count in the top right corner, the name underneath (a
