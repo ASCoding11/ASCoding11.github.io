@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Melon Merge'], items: [
+      'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.12', title: 'Spire: the top-of-the-tower message is all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Spire'], items: [
+      'Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.11', title: 'Dark Splash: uses less memory', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The game only keeps the faces of swimmers who are in the water, not all eight.']},
     {date: '2026-12-28', version: '2.249.10', title: 'Golf Tour: a smaller download before the first hole', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Your golfer\'s full-size face now waits until you open the Wardrobe, so the first hole needs less.']},

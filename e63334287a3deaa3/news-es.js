@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Melon Merge: chains in Spanish": "Melon Merge: las cadenas en español",
+    "Melon Merge's \"Chain ×3\" pop-up now shows in Spanish when you play in Spanish.": "El aviso de cadena de Melon Merge ahora dice \"Cadena ×3\" cuando juegas en español.",
+    "Spanish": "Español",
+    "Melon Merge": "Melon Merge",
+    "Spire: the top-of-the-tower message is all in Spanish": "Spire: el mensaje de la cima, todo en español",
+    "Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.": "Llega a la cima en una escalada en línea y la línea que avisa que el reloj ahora corre el doble de rápido sale en español cuando juegas en español.",
+    "Spanish": "Español",
+    "Spire": "Spire",
+    "Dark Splash: uses less memory": "Dark Splash: usa menos memoria",
+    "Dark Splash": "Dark Splash",
+    "The game only keeps the faces of swimmers who are in the water, not all eight.": "El juego solo guarda las caras de los nadadores que están en el agua, no las ocho.",
     "Golf Tour: a smaller download before the first hole": "Golf Tour: menos descarga antes del primer hoyo",
     "Golf Tour": "Golf Tour",
     "Your golfer's full-size face now waits until you open the Wardrobe, so the first hole needs less.": "La cara a tamaño completo de tu golfista espera ahora a que abras el vestuario, así que el primer hoyo necesita menos.",
