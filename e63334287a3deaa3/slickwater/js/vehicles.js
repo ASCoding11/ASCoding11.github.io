@@ -95,6 +95,15 @@
     for (i = 0; i < 4; i++) { if (t.two && (i & 1)) { v.gnd[i] = v.gnd[i - 1]; v.gv[i] = v.gv[i - 1]; continue; } var x = i & 1 ? -tw : tw, z = i < 2 ? zb : -zb, h = W.ground(v.pos.x + x * c + z * s, v.pos.z - x * s + z * c, v.pos.y + 0.5, 0.35).y, o = v.gnd[i]; if (now) { v.gnd[i] = h; v.gv[i] = 0; } else { v.gnd[i] = o + M.clamp(h - o, -0.09, 0.055); v.gv[i] = (v.gnd[i] - o) * 60; } }   // (a tyre climbs a kerb over a few hundredths of a second)
     if (b) b.off = off;
   }
+  // a bike knocked over: it tips to the side it was pushed to (v.fallen: 1 or -1), faster the further it leans, bounces once
+  // on its handlebar, scrapes to a stop and lies there until somebody gets on it
+  function lie(v, dt) {
+    var flat = Math.atan(2.2 / v.ty.wid), sp = Math.hypot(v.vx, v.vz), k; v.vr = 0;
+    if (v.tip) { v.tip += (3 + 11 * Math.sin(Math.max(0, v.lay))) * dt; v.lay += v.tip * dt; if (v.lay >= flat) { v.lay = flat; v.tip = v.tip > 1.4 ? -v.tip * 0.22 : 0; } v.still = 0; }
+    v.roll = -v.fallen * v.lay;
+    if (sp > 0) { k = Math.max(0, 1 - 5.5 * dt / sp); v.vx *= k; v.vz *= k; v.w *= 1 - Math.min(1, 4 * dt); }
+  }
+  V.topple = function (v, side) { if (!v.ty.two || v.driver || v.fallen) return; v.fallen = side < 0 ? -1 : 1; v.lay = -v.roll * v.fallen; v.tip = 1.2; v.asleep = false; v.still = 0; };
   function springs(v, dt) {
     var t = v.ty, tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, sum = 0, mp = 0, mr = 0, nf = 0, nr = 0;
     for (var i = 0; i < 4; i++) {
@@ -105,7 +114,7 @@
     v.vy += (sum - G9 * (sum < 0.5 ? 1.35 : 1)) * dt; v.vp += (mp - v.ax * t.cg * (t.two ? 0.22 : 0.85)) / t.ky2 * dt; v.vr += (mr + v.ay * t.cg * 0.72) / t.kx2 * dt; v.vp *= 1 - 0.8 * dt; v.vr *= 1 - 0.8 * dt;
     v.pos.y += v.vy * dt; v.pitch += v.vp * dt; v.roll += v.vr * dt; v.air = sum < 0.5; v.nf = nf; v.nr = nr;
     // (it can't sink through the road, nor turn over: there is no way to climb out of a car on its roof)
-    var low = Math.min(v.gnd[0], v.gnd[1], v.gnd[2], v.gnd[3]) - 0.16; if (v.pos.y < low) { v.pos.y = low; if (v.vy < 0) v.vy = 0; } if (Math.abs(v.pitch) > 0.5) { v.pitch = M.clamp(v.pitch, -0.5, 0.5); v.vp = 0; } if (t.two) { var ln = v.driver || v.ctl || Math.abs(v.v) > 1 ? -Math.atan(M.clamp(v.ay / G9, -1.1, 1.1)) * 0.92 : -0.15; v.vr = 0; v.roll += (ln - v.roll) * Math.min(1, 7 * dt); } else v.roll = M.clamp(v.roll, -0.42, 0.42);
+    var low = Math.min(v.gnd[0], v.gnd[1], v.gnd[2], v.gnd[3]) - 0.16; if (v.pos.y < low) { v.pos.y = low; if (v.vy < 0) v.vy = 0; } if (Math.abs(v.pitch) > 0.5) { v.pitch = M.clamp(v.pitch, -0.5, 0.5); v.vp = 0; } if (t.two) { if (v.fallen && !v.driver) lie(v, dt); else { var ln = v.driver || v.ctl || Math.abs(v.v) > 1 ? -Math.atan(M.clamp(v.ay / G9, -1.1, 1.1)) * 0.92 : -0.15; v.vr = 0; v.roll += (ln - v.roll) * Math.min(1, 7 * dt); } } else v.roll = M.clamp(v.roll, -0.42, 0.42);
   }
   function drive(v, dt) {
     var t = v.ty, q = v.ctl, thr = 0, br = 0, st = 0, hand = 0; if (q) { thr = M.clamp(q.throttle || 0, -1, 1); br = M.clamp(q.brake || 0, 0, 1); st = M.clamp(q.steer || 0, -1, 1); hand = q.hand ? 1 : 0; } else br = v.driver ? 0 : 0.35;
@@ -165,7 +174,7 @@
       var vn = ux * nx + uz * nz; if (vn >= 0) continue; var e = vn < -3 ? 0.12 : 0, j = -(1 + e) * vn / (im + om + a * a * ii + oa * oa * oi), tx = -nz, tz = nx, vt = ux * tx + uz * tz, ta = rz * tx - rx * tz, oa2 = oz * tx - ox * tz, jt = M.clamp(-vt / (im + om + ta * ta * ii + oa2 * oa2 * oi), -0.28 * j, 0.28 * j);
       v.vx += (j * nx + jt * tx) * im; v.vz += (j * nz + jt * tz) * im; v.w += (j * a + jt * ta) * ii; if (o && !o.rail) { o.vx -= (j * nx + jt * tx) * om; o.vz -= (j * nz + jt * tz) * om; o.w -= (j * oa + jt * oa2) * oi; }
       var dv = j * im; if (Math.abs(vt) > 4 && RP.FX && RP.FX.sparks && Math.random() < 0.3 && b.mat !== 'dirt' && b.mat !== 'wood') RP.FX.sparks(px, v.pos.y + 0.5, pz, nx, 0.2, nz, 2);
-      if (o) { var odv = j * om; if (odv > 1.6) V.damage(o, (odv - 1.6) * 2.4, px, v.pos.y + 0.55, pz, -nx, -nz, odv); if (odv > 1.6) { o.hit = Math.max(o.hit || 0, odv); if (odv > 2.5) RP.emit('crash', { v: o, with: v, dv: odv, pos: { x: px, y: v.pos.y + 0.5, z: pz } }); } }
+      if (o) { var odv = j * om; if (odv > 1.6) V.damage(o, (odv - 1.6) * 2.4, px, v.pos.y + 0.55, pz, -nx, -nz, odv); if (odv > 1.6) { if (o.ty.two && !o.ctl && !o.rail) V.topple(o, nz * Math.sin(o.yaw) - nx * Math.cos(o.yaw)); o.hit = Math.max(o.hit || 0, odv); if (odv > 2.5) RP.emit('crash', { v: o, with: v, dv: odv, pos: { x: px, y: v.pos.y + 0.5, z: pz } }); } }
       if (dv > big) { big = dv; bx = px; bz = pz; bnx = nx; bnz = nz; who = o; wmat = b.mat; }
     }
     if (big > 1.6) { v.hit = Math.max(v.hit || 0, big); V.damage(v, (big - 1.6) * (v.driver && v.driver === RP.G.player ? 1.5 : 2.4), bx, v.pos.y + 0.55, bz, bnx, bnz, big); if (big > 2.5) RP.emit('crash', { v: v, with: who, dv: big, pos: { x: bx, y: v.pos.y + 0.5, z: bz }, mat: wmat }); }
@@ -292,7 +301,7 @@
   };
   V.enter = function (p, v) {
     if (p.state !== 'move' || v.driver || p.st < 0.3) return false;   // (not on the frame you got out)
-    if (v.owner && v.owner.eject) v.owner.eject(v, p); v.rail = false; v.asleep = false; v.still = 0; v.siren = 0; v.ind = 0;
+    if (v.owner && v.owner.eject) v.owner.eject(v, p); v.rail = false; v.fallen = 0; v.asleep = false; v.still = 0; v.siren = 0; v.ind = 0;
     if (p === RP.G.player) { v.used = true; if (v.ty.water && RP.Cam) { RP.Cam.yaw = v.yaw; RP.Cam.pitch = -0.16; } }   // (a boat: look out over the bow, not back at the quay)
     v.driver = p; v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; p.vehicle = v; RP.Player.setState(p, 'drive'); v.box.see = true;   // (sight goes through the glass to the driver; bullets still hit the bodywork)
     p.speed = 0; p.cover = null; p.reload = null; p.melee = null; p.stealth = false; p.sprinting = false; var D = RP.Weapons && RP.Weapons.DEFS[p.cur];

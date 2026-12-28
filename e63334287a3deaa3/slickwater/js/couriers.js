@@ -39,7 +39,9 @@
   function drop(r) { var i = L.indexOf(r); if (i >= 0) L.splice(i, 1); r.v.owner = null; }
   // knocked off, or pulled off: the bike is anybody's now
   function off(r, how) {
-    var v = r.v, P = RP.Peds, m = null, who = RP.Saddle && RP.Saddle.who ? RP.Saddle.who(v) : null; drop(r); v.rail = false; v.ctl = null; v.empty = true; if (P && P.add) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw); m = P.add({ x: v.pos.x - c * 0.9, z: v.pos.z + s * 0.9, yaw: v.yaw }, how === 'hit' ? { mood: 'stand', body: who } : { mood: 'angry', at: G.player && G.player.pos, robbed: true, body: who }); if (m && how === 'hit') { P.down(m, s * 2.5, c * 2.5); m.keep = false; } } return m;
+    var v = r.v, P = RP.Peds, m = null, who = RP.Saddle && RP.Saddle.who ? RP.Saddle.who(v) : null; drop(r); v.rail = false; v.ctl = null; v.empty = true; if (P && P.add) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), d = -1, h = Math.hypot(v.vx, v.vz), f = h > 0.1 ? Math.min(7, Math.max(1.5, h)) / h : 0;
+    if (how === 'hit') { d = (v.vx - s * r.sp) * c - (v.vz - c * r.sp) * s; d = Math.abs(d) < 0.2 ? (v.uid % 2 ? 1 : -1) : d < 0 ? -1 : 1; RP.Vehicles.topple(v, d); d = v.fallen || d; }   // (which side the knock came from: they go down away from it)
+    m = P.add({ x: v.pos.x + d * c * 0.7, z: v.pos.z - d * s * 0.7, yaw: v.yaw }, how === 'hit' ? { mood: 'stand', body: who } : { mood: 'angry', at: G.player && G.player.pos, robbed: true, body: who }); if (m && how === 'hit') { P.down(m, v.vx * f + d * c * 1.2, v.vz * f - d * s * 1.2); m.keep = false; } } return m;
   }
   function eject(v, pos) { for (var i = 0; i < L.length; i++) if (L[i].v === v) { var m = off(L[i], 'robbed'); v.empty = false; v.stolen = true; RP.emit('crime', { kind: 'carjack', pos: v.pos, by: G.player, victim: m, loud: 18, vehicle: v }); return; } }
 
