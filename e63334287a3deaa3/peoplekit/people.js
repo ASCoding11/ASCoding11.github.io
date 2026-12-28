@@ -65,13 +65,15 @@ function template(g) {
   return t;
 }
 const asked = {};
+// Heads a game asks for by name. They are in no list, so RP.pick never deals them and a load without `heads` does not fetch them
+const EXTRA = { bunf: 1 };
 // { bodies, heads: names (heads left out: all of them), small: half-size pictures for everything, or 'heads' for the heads only }. Can be called again for more
 RP.load = function (o) {
   o = o || {}; const lite = o.small === true, bodies = o.bodies || ['kit'], heads = o.heads || Object.keys(HEADS), jobs = [];
   const tools = RP.tools || (RP.tools = (T.GLTFLoader ? Promise.resolve() : script('/lib/three/r187/three-addons.min.js')).then(() => (window.MeshoptDecoder ? null : script(HERE + '../motionkit/meshopt_decoder.js'))).then(() => window.MeshoptDecoder.ready));
   const get = (k, into, url) => { if (into[k]) return; const id = url; jobs.push(asked[id] || (asked[id] = tools.then(() => new Promise((ok, no) => { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(url + '?v=' + VERSION, ok, undefined, () => no(new Error('could not load ' + url))); })).then((g) => { into[k] = template(g); }))); asked[id].catch(() => { delete asked[id]; }); };
   for (const k of bodies) get(k, RP.body, (OWN[k] ? HERE + 'assets/' : SHARED) + 'b_' + k + (lite ? '_s' : '') + '.glb');
-  for (const k of heads) get(k, RP.head, ((HEADS[k] && HEADS[k].own) || WOMEN[k] ? HERE + 'assets/' : SHARED) + 'h_' + k + (lite || o.small === 'heads' ? '_s' : '') + '.glb');
+  for (const k of heads) get(k, RP.head, ((HEADS[k] && HEADS[k].own) || WOMEN[k] || EXTRA[k] ? HERE + 'assets/' : SHARED) + 'h_' + k + (lite || o.small === 'heads' ? '_s' : '') + '.glb');
   return Promise.all(jobs).then(() => { RP.ready = true; return RP; });
 };
 
@@ -402,6 +404,8 @@ const lab = (c) => { const l = Math.cbrt(0.4122 * c[0] + 0.5363 * c[1] + 0.0515 
 const lin = (t) => { const c = new T.Color(t[0] / 255, t[1] / 255, t[2] / 255).convertSRGBToLinear(); return [c.r, c.g, c.b]; };
 // the loaded head nearest to a skin colour, a hair style and a beard; seed: which of those that are nearly as good; used: { name: how many
 // already have it }, filled in here, so a team is not eleven twins
+// For a game that puts one of these heads on a body of its own (skate/heads.js): the pieces a whole person is made with
+RP.build = { material, shells, skirt };
 RP.pick = function (skin, style, beard, seed, used) {
   const L = lab(MK.rgb(skin)), list = Object.keys(RP.head).filter((k) => HEADS[k]).map((k) => { const h = HEADS[k], i = h.s.indexOf(style); return [k, Math.abs(lab(lin(RP.head[k].info.tone)) - L) * 3.5 + (i < 0 ? 0.9 : i * 0.12) + Math.abs(h.b - (beard || 0)) * 0.35 + (used && used[k] || 0) * 0.7]; }).sort((a, b) => a[1] - b[1]);
   const near = list.filter((q) => q[1] < list[0][1] + 0.45); const f = near[Math.floor(Math.abs(seed || 0) * 7.13) % near.length][0]; if (used) used[f] = (used[f] || 0) + 1; return f;

@@ -61,6 +61,10 @@ cut from its body's triangles doesn't use `human()`. It loads the files with `Re
 onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
 `modelkit.js` for this.
 
+**Only the head, on a game's own body** (Curb Club, `skate/heads.js`): it loads heads and no bodies, cuts the neck below the
+collar, skins what is left to its own head, neck and chest bones, and gives it the skin colour of its own body, using the
+picture for detail only. See "Heads" in `_docs/games/skate.md`.
+
 **The bodies.** `swim`, a bare swimmer in trunks with no kit picture: Dark Splash paints its own suits on him and lights
 him with its own material (`hush-pools/real.js`), using `human()` with `extra` and `oneMesh` for its gear. `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
 socks, trainers). Each has its own measurements in `OWN` in `people.js` (where a kit picture goes on it). `hoops` also:
@@ -97,9 +101,11 @@ and `cast` picks which of the ten). The bottom half of the picture says where th
 picture can't be had the old drawn fans are there. They are blurry nearer than about 6 m.
 
 **Adding a body or a head:** put it in `peoplekit/tools/cast.py`, run `tools/all.sh` (how is at its top; about 25 seconds
-each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `people.js`, bump `VERSION`, and add the file to
+each), look at the `zones.jpg` it leaves, add the name to `OWN`, `HEADS` or `EXTRA` in `people.js`, bump `VERSION`, and add the file to
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
 measurements in `uBox`, `uBox2` and `uTop`.
+`EXTRA` is for heads a game asks for by name (`bunf`, Curb Club's Tula): `pick()` never deals them, so adding one changes
+nobody in the other games, and because no older file changed, `VERSION` stays and nobody downloads the kit again.
 
 **Weight.** A body is about 160 KB, a head 260 to 580 KB (125 to 220 with `small`): a sculpted head has more points and a full-size
 tilt picture, so heads are about twice what they were before December 27. Close up a person is about 13,000 to 16,000 triangles
