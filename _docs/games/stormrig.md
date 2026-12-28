@@ -67,6 +67,8 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   of the body's level (`root.y - sole`), or 22 cm where the ground between jumps by more than 17 cm in a fifth of the way. Past that it
   stays on the body's level. A change of more than 12 cm in a foot's ground is eased over a few frames.
 - **The legs during a dash** (`js/bird.js`, drawing only): the pose is driven with at most `TF.sprint`, whatever speed the body has; told the dash's 34 m/s it folded into a deep crouch as the dash ended.
+- **Coming out of a landing slide the arms follow on** (`slideArms` in `js/bird.js`, drawing only): at most 11 degrees a
+  frame through the slide and just after it; punches and aiming are not held back.
 - **The flying suit's arms have a top speed** (`easeArms` in `js/bird.js`, drawing only): into and out of fast flight
   shoulders and elbows build up to and brake from 8.5 degrees a frame. A new air pose that moves them goes through it.
 - **Both suits' knee caps are drawn in as the knee bends** (`fold` in `js/suit.js`, drawing only), or they hang off the leg.

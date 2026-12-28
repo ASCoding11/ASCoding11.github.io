@@ -49,6 +49,13 @@
         a.q.toArray(T1.q, a.k);
       }
     }
+    // A landing slide lets go of its arms onto whatever he does next. Blended with a running arm they can be more than half a turn apart, and the blend then takes the
+    // other way round, a swing in three frames. So through the slide and just after it the drawn arms follow no faster than 11 degrees a frame
+    var SL = [], slideT = 0, SL_V = 11 * Math.PI / 180 * 60; ['upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r'].forEach(function (n) { SL.push({ n: n, q: new Q4() }); });
+    function slideArms(dt) {
+      slideT = actor._fresh > 0 || !grounded() ? 0 : S.skidT > 0 ? .35 : slideT - dt; var ease = slideT > 0 && !actor.moves.length && !(S.armW > .1);
+      for (var i = 0; i < SL.length; i++) { var a = SL[i], b = actor.bones[a.n]; if (!ease) a.q.copy(b.quaternion); else { a.q.rotateTowards(b.quaternion, SL_V * dt); b.quaternion.copy(a.q); } }
+    }
     var airL = actor.layer('air', { rate: 5, smooth: false, pose: function (T1, ly, who) {
       AN.copy(T1, PO.hover); AN.mix(T1, PO.hoverB, .5 + .5 * Math.sin(S.bobT * .9)); var fx = M.clamp(sz.x, -1, 1), sd = M.clamp(sx.x, -1, 1), n = 1 - flyK;
       if (fx > .01) AN.mix(T1, PO.lagF, fx * n); else if (fx < -.01) AN.mix(T1, PO.lagB, -fx * n); if (sd > .01) AN.mix(T1, PO.lagR, sd * .8 * n); else if (sd < -.01) AN.mix(T1, PO.lagL, -sd * .8 * n);
@@ -461,7 +468,7 @@
       // what opens
       var w = suit.want; w.vane = gnd ? 0 : fly ? .35 + .5 * M.sat(Math.abs(sb.x)) + (P.spd > 60 ? -.25 * boostK : .15) : .62 + brakeK * .5; if (S.dashT > 0) w.vane = 1.1; if (P.tuck) w.vane = -.05; w.flap = gnd ? 0 : fly ? .25 : .7 + brakeK * .4; w.pod = gnd ? 0 : 1; suit.podA = M.damp(suit.podA || 0, fly ? 0 : -.55 - brakeK * .5 + sz.x * .3, 8, dt); w.fork = S.armW > .1 || S.coil >= 0 || S.storm > 0 ? 1 : 0; w.shade = S.beam > 0 ? 1 : S.painting ? .3 : 0; w.hatch = S.painting || S.volley.length || S.volShow > .25 ? 1 : 0; w.visor = P.visor || 0; suit.steer = sb.x; suit.shake = M.damp(suit.shake || 0, fast * .6 + (S.beam > 0 ? 1 : 0), 6, dt);
       P.soot = Math.max(0, P.soot - dt / (P.hp < P.hpMax ? 60 : 16)); suit.mat.userData.u.uSoot.value = M.damp(suit.mat.userData.u.uSoot.value, P.soot, 7, dt);
-      frameN++; armDt = dt; actor.update(dt); if (S.wl && S.wlK > .02 || Math.abs(S.wo) > .003) onWall(S.wlK > .02 ? S.wl : null, dt); muzzles(); glow(dt); effects(dt, gnd, fly, fast); mode(gnd, fly, dt); sounds(dt, gnd, fly, fast);
+      frameN++; armDt = dt; actor.update(dt); slideArms(dt); if (S.wl && S.wlK > .02 || Math.abs(S.wo) > .003) onWall(S.wlK > .02 ? S.wl : null, dt); muzzles(); glow(dt); effects(dt, gnd, fly, fast); mode(gnd, fly, dt); sounds(dt, gnd, fly, fast);
     };
     // no boot goes into the wall, and while they are on it both of them stand on it: the whole body is moved out or in by what is missing
     // (S.wo: how far, along S.wn. It is let go of little by little)

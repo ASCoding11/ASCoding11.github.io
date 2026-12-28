@@ -427,6 +427,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
   The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
+* **The slide lets go of the arms gently** (`slideArms` in bird.js): through the slide and 0.35 s after it the drawn arms turn no more
+  than 11 degrees a frame. Blended with a running arm the slide's arm can be over half a turn away, and the blend then flips to the
+  other way round (40 degrees a frame before). A blow or aiming takes the arms at once.
 * **The slide lies with the ground too.** While the landing slide has the legs it tilts with the hill and takes
   the height of the drawn rock at once instead of easing to it (boots were up to 50 cm inside a slope). The sparks come off the ground under the boot. The player does not move.
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
