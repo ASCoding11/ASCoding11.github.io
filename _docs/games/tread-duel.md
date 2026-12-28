@@ -16,7 +16,7 @@ controls and the stick points and drives like the touch stick; every key can be 
 `GPAD.seat`, the shared script moves through the menus, and in 2 Players pulling out either one pauses. P2 fires
 on / or O rather than K because K is already Back in the I J K L cluster. Against a bot either player's keys work.
 On a phone the 2 Players card has no Play button until a key is pressed or two controllers are connected (`twoOk()`,
-`body.notwo`). The menu picks the arena (one of six, or Mixed: a different one each round, in a random order per match), the rounds
+`body.notwo`). The menu picks the arena (one of six, or Mixed: a different one each round, always in the same order from a random first one), the rounds
 to win (3, 5 or 7) and turns Pickups on or off.
 
 **The core** is the `<script id="core">` block (`window.TDCore`): the whole match as plain functions on plain
