@@ -10,6 +10,12 @@ const near = t => t.eval(() => { const p = S.prompts[S.i]; for (const r of p.rec
 const log = t => t.eval(() => [...document.querySelectorAll('#log li')].map(l => [l.querySelector('.a').textContent, l.querySelector('.t').firstChild.textContent]));
 // the time of this prompt runs out (its first twenty seconds are taken off)
 const late = async t => { await t.eval(() => { S.tStart -= 20000; }); await t.run(5500); };
+const HOW = 'a word from the question, a first name, one s too many or an accent does not make an answer wrong', CLOCK = 'every prompt has its own full time: a wrong answer takes nothing off it, and reading the last answer costs none', HANDS = 'a whole dive can be made with the keyboard alone, and one Enter too many skips nothing',
+  MISSED = 'a missed day ends the streak, and making its dive later in the Archive does not mend it';
+// the streak in the menu at the side
+const streak = async t => { await t.press('#menuBtn'); const s = await t.text('#navStreak'); await t.key('Escape'); t.check(!await t.seen('#drawer'), 'Escape does not close the menu'); return +(/\d+/.exec(s) || [0])[0]; };
+// every prompt with a word that may come along: [the prompt, the word, how many answers are not taken with it, one of them]
+const along = t => t.eval(() => [...PROMPTS, ...Object.values(PACKS).flatMap(p => p.prompts)].flatMap(p => (p.strip || []).filter(w => !/^the ./.test(w)).map(w => { const no = p.recs.filter(r => !r.display.toLowerCase().split(/[^a-z]+/).includes(w) && lookup(p, r.display + ' ' + w).rec !== r); return [p.q, w, no.length, no[0]?.display]; })));
 const LEFT = 'a dive left halfway counts for nothing, and the next one begins at the surface', ALIAS = 'another name for the same thing counts as that answer, in capitals and with “the” in front too', SINK = 'you sink with every answer and not with a miss, and each stretch of the sea has its own name', PICKS = 'after every prompt you see what most people say and what hardly anyone says';
 
 export default {
@@ -77,8 +83,49 @@ export default {
       const picks = () => t.eval(() => ['#popPicks', '#deepPicks'].map((id, i) => { const p = S.prompts[S.i], kind = i ? (p.byTier[5].length ? 5 : 4) : 0, l = p.recs.filter(r => r.tier === kind).map(r => r.display).sort((a, b) => b.length - a.length); let s = document.querySelector(id).textContent, n = 0; for (const d of l) if (s.includes(d)) { s = s.replace(d, ''); n++; } return [n, s.replace(/[, ]/g, '')]; })), good = [[3, ''], [3, '']];
       await t.press('#startBtn'); t.same(await t.seen('#popPicks'), false, 'whether the picks are there before you answer'); await say(t, await rare(t, 0)); await sunk(t); t.same([await t.seen('#popPicks'), await picks()], [true, good], 'popular picks and deep cuts after an answer: how many, and names that do not belong there'); await next(t); t.same(await t.seen('#popPicks'), false, 'whether they are gone with the next prompt'); await late(t); await sunk(t); t.same([await t.seen('#popPicks'), await picks()], [true, good], 'popular picks and deep cuts when the time was up');
     },
+    [HOW]: async t => {
+      const r = await t.eval(() => { const all = [...PROMPTS, ...Object.values(PACKS).flatMap(p => p.prompts)], no = all.flatMap(p => p.recs.filter(r => { const l = lookup(p, r.display); return l.rec !== r || l.corrected; }).map(r => `${r.display} (${p.q})`)); return [all.length > 50, no.slice(0, 3)]; }); t.same(r, [true, []], 'answers that are turned down, or taken for another, just as the game itself writes them');
+      const words = await along(t); t.check(words.length > 20, 'hardly any prompt lets a word come along: ' + words.length); for (const [q, w, n, one] of words) t.check(!n, `“${one} ${w}” and ${n - 1} more are not taken where you have to name ${q}`);
+      // one of each, typed: prompts that have such an answer take the places of the first four
+      await t.press('#startBtn'); const ways = await t.eval(() => {
+        const l = [[p => p.strip && !/ /.test(p.strip[0]), r => /^[a-z]{5,}$/i.test(r), (r, p) => `${r} ${p.strip[0]}`], [p => p.last, r => /^[a-z]{5,}$/i.test(r), r => 'Old ' + r], [p => !p.strip && !p.last, r => /^[a-z]{4,}[bdgklmnprt]$/i.test(r), r => r + 's'], [p => !p.strip && !p.last, r => /^[b-df-hj-np-tv-z]+e[a-z]{4,}$/i.test(r), r => r.replace('e', 'é')]], used = [];
+        return l.map(([p, r, how], i) => { for (const q of PROMPTS) { const a = p(q) && !used.includes(q) && q.recs.find(x => r(x.display)); if (a) { used.push(q); S.prompts[i] = q; return [how(a.display, q), a.display, TIERS[a.tier].pts]; } } return null; });
+      }); t.need(ways.every(Boolean), 'no prompt to try one of these on: ' + JSON.stringify(ways)); await t.eval(() => showPrompt());
+      for (const [typed, meant, pts] of ways) { const had = await t.eval(() => S.pts); await say(t, typed); t.need(await t.eval(() => S.answered), `“${typed}” is turned down: ` + await t.text('#fb')); await sunk(t); t.same([(await t.text('#tierName')).split(' · ')[0], await t.eval(() => S.pts) - had, await t.seen('#autoNote')], [meant, pts, false], `what “${typed}” was taken for, its points, and whether it was called a mistake`); await next(t); }
+    },
+    [CLOCK]: async t => {
+      const left = async () => +(await t.text('#timeNum')), full = await t.eval(() => ROUND_SECONDS), about = async (want, when) => { const s = await left(); t.check(Math.abs(s - want) <= 1, `${when} the clock says ${s}, not about ${want}`); };
+      await t.press('#startBtn'); await about(full, 'at the first prompt'); await t.run(8000); await about(full - 8, 'after 8 seconds'); for (let i = 0; i < 3; i++) { await say(t, 'qqqq' + i); t.need(await t.eval(() => !S.answered), 'a wrong answer ended the prompt'); } await about(full - 8, 'after three wrong answers'); await t.run(8000); await about(full - 16, 'after 16 seconds');
+      await say(t, await rare(t, 0)); await sunk(t); const pts = await t.eval(() => S.pts); await t.run(60000); t.same(await t.eval(() => [S.i, S.pts, S.results.length]), [0, pts, 1], 'the prompt you are at, your points and your answers after a minute with the first answer on the screen');
+      await next(t); await about(full, 'at the second prompt'); await t.run((full - 2) * 1000); t.need(await t.eval(() => !S.answered), 'the second prompt was over before its time was'); await t.run(3000); t.same([await t.eval(() => S.answered), await t.text('#tierName'), await t.eval(() => S.pts)], [true, 'Time\'s up', pts], 'after its time: whether it is over, the words, and your points'); await next(t); await about(full, 'at the third prompt');
+    },
+    [HANDS]: async t => {
+      const typed = async s => { await t.page.keyboard.type(s); await t.run(100); }, at = () => t.eval(() => [S.i, S.results.length, document.querySelector('#end').hidden]);
+      for (let i = 0; i < 40 && await t.eval(() => document.activeElement.id) !== 'startBtn'; i++) await t.page.keyboard.press('Tab'); await t.key('Enter'); t.need(await t.eval(() => S.playing), 'Tab and Enter do not start the dive');
+      for (let i = 0; i < 7; i++) {
+        t.same(await at(), [i, i, true], `at prompt ${i + 1}: how many are behind you, how many answers you gave, and that it is not over`); await t.key('Enter'); t.same(await at(), [i, i, true], 'the same after Enter with nothing typed');
+        const a = await rare(t, 0); await typed(a); t.need(await t.eval(() => document.querySelector('#answerInput').value) === a, `at prompt ${i + 1} what you type does not land in the box`); await t.key('Enter'); await t.key('Enter'); t.same(await at(), [i, i + 1, true], 'the same after an answer and one Enter too many'); await sunk(t); await t.key('Enter'); if (i < 6) t.need((await at())[0] === i + 1, `Enter does not go on after answer ${i + 1}`);
+      }
+      t.same([await at(), (await log(t)).length], [[6, 7, false], 7], 'at the end: the last prompt, seven answers, the end page, and how many it lists');
+    },
+    [MISSED]: { spec: days({ '2026-12-16': 200, '2026-12-17': 200, '2026-12-19': 300 }), test: async t => {
+      const row = n => t.eval(n => { const l = document.querySelector(`#archiveList li:nth-child(${n})`); return [l.querySelector('button').dataset.date, (/([\d,]+) m$/.exec(l.querySelector('.l span').textContent) || [])[1] || null]; }, n), again = async (n, tier) => { await go(t, 'archive'); await t.press(`#archiveList li:nth-child(${n}) button`); await dive(t, 7, tier); await go(t, 'archive'); };
+      t.same(await streak(t), 1, 'the streak with a day missed before yesterday'); await go(t, 'archive'); t.same([await row(1), await row(2)], [['2026-12-19', '3,000'], ['2026-12-18', null]], 'yesterday and the missed day in the Archive'); await again(2, 5); const made = (await row(2))[1]; t.check(made, 'the dive of the missed day is not in the Archive'); t.same(await streak(t), 1, 'the streak after making the dive of the missed day');
+      await again(1, 0); t.same(await row(1), ['2026-12-19', '3,000'], 'yesterday in the Archive after diving it once more, less deep'); await t.press('#markBtn'); await t.press('#startBtn'); t.same(await t.eval(() => S.mode), 'daily', 'what Start dive begins after two dives from the Archive'); await dive(t, 7, 0); t.same(await streak(t), 2, 'the streak after today’s dive'); await t.load(true); t.same([await streak(t), await t.text('#todayStreak')], [2, 'Streak: 2 days'], 'the streak in both menus, the game opened again'); await go(t, 'archive'); t.same((await row(2))[1], made, 'the missed day in the Archive, the game opened again');
+    } },
   },
   breaks: [
+    { name: 'the word from the question makes it wrong', find: 'if(strip){ const c=n.replace(strip', put: 'if(false){ const c=n.replace(strip', test: HOW },
+    { name: 'a first name makes it wrong', find: 'if(p.last){ const w=n.split', put: 'if(false){ const w=n.split', test: HOW },
+    { name: 'one s too many is a mistake', find: 'if(k.endsWith("s")) v.push(k.slice(0,-1));', put: '', test: HOW },
+    { name: 'an accent makes it wrong', find: '.normalize("NFD")', put: '', test: HOW },
+    { name: 'the clock of the first prompt runs through all of them', find: 'S.playing=true; S.tStart=performance.now();', put: 'S.playing=true; if(!S.i) S.tStart=performance.now();', test: CLOCK },
+    { name: 'a wrong answer winds the clock up again', find: 'f.classList.add("shake");', put: 'f.classList.add("shake"); S.tStart=performance.now();', test: CLOCK },
+    { name: 'a wrong answer costs five seconds', find: 'f.classList.add("shake");', put: 'f.classList.add("shake"); S.tStart-=5000;', test: CLOCK },
+    { name: 'you have to click the box before you type', find: 'inp.focus({preventScroll:true});', put: '', test: HANDS },
+    { name: 'you have to click for the next prompt', find: '$("nextBtn").focus({preventScroll:true});', put: '', test: HANDS },
+    { name: 'a missed day does not end the streak', find: 'while(store.days[todayStr(d)]){ n++;', put: 'n=Object.keys(store.days).length; while(false){', test: MISSED },
+    { name: 'a dive from the Archive counts as made on its day', find: 'store.archive[S.date]={pts:S.pts,results:S.results};', put: 'store.days[S.date]={pts:S.pts,results:S.results};', test: MISSED },
     { name: 'the points of the dive you left come along', find: 'S.i=0; S.results=[]; S.pts=0;', put: 'S.i=0; S.results=[];', test: LEFT },
     { name: 'the answer you left behind still comes up', find: 'clearTimeout(S.revealTimer);', put: '', test: LEFT },
     { name: 'only the first name counts', find: 'const keys=aliases.map(key).filter(Boolean);', put: 'const keys=aliases.slice(0,1).map(key).filter(Boolean);', test: ALIAS },

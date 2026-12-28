@@ -1,6 +1,6 @@
 // Back Four: sixteen players, four links of four, four mistakes
 import { football, mode, overOnPhone, KIT, NIGHT, midnight, nightBreak } from './_football.mjs';
-import { seen, fourInARow, WON, LOST, counted, notCounted, untouched } from './_daily.mjs';
+import { seen, fourInARow, WON, LOST, counted, notCounted, untouched, late } from './_daily.mjs';
 const groups = t => t.eval(() => __game.PZ[__game.S.i].map(g => g[1]));
 const tile = async (t, n) => t.press(`.tile:nth-child(${1 + await t.eval(n => [...document.querySelectorAll('.tile')].findIndex(e => e.textContent === n), n)})`);
 const send = async (t, names, key) => {
@@ -16,6 +16,7 @@ const share = async (t, button) => { await t.eval(() => { navigator.clipboard.wr
 const names = (t, on = '') => t.eval(on => [...document.querySelectorAll('.tile' + on)].map(e => e.textContent), on);
 const SHARE = 'what you share shows every try in the colours of its links', PICKS = 'four names at most are picked, and shuffling or opening the game again keeps them', FREE = 'Unlimited has a streak of its own and keeps a puzzle half done', LAPSED = 'a day missed ends the streak, but not the best one', ENTER = 'Enter on a button does what the button says';
 const SAME = 'everybody gets the same puzzle, laid out the same way, and every day another one', PERFECT = 'a win without a mistake is in the stats window and on the leaderboard, and one in Unlimited is not', FOUND = 'a link you find leaves the board with its four names, and after a loss yours are shown first', FIRST = 'a new player gets the rules first and only once, and Enter sends nothing behind an open window';
+const FAIR = 'every puzzle in the list has sixteen names, and each name fits one link only', TURN = 'back at the page on a later day the next puzzle is there, unless you are in the middle of one', HINT = 'only three of a link are “one away”, and the same four in another order cost nothing', DAYS = 'three days in a row, one without a mistake, one with one and one lost, each have their own ending, text to share and place in the stats';
 // the links shown above the board: [colour, names]
 const links = t => t.eval(() => [...document.querySelectorAll('.grp')].map(e => [+e.className.match(/g(\d)/)[1], e.querySelector('span').textContent]));
 
@@ -84,12 +85,47 @@ export default {
       const g = await groups(t), tries = () => t.eval(() => __game.S.hist.length); for (const n of wrong(g, 0)) await tile(t, n); for (const [b, h] of [['#fbHelp', '#fbHowT'], ['#fbStats', '#fbStT']]) { await t.press(b); await t.press(h); await t.key('Enter'); t.same([await tries(), await left(t)], [0, 4], `tries and mistakes left after Enter behind ${h}`); await t.key('Escape'); t.check(!await t.seen(h), `Escape does not close ${h}`); }
       t.same((await names(t, '.on')).length, 4, 'names still picked'); await t.press('#sub'); t.same([await tries(), await left(t)], [1, 3], 'tries and mistakes left after Submit');
     } },
+    [FAIR]: async t => {
+      const r = await t.eval(() => { const by = new Map(FOOTBALL.players.map(p => [p.name, p])), T = FBCAT.test, bad = [], say = (i, w) => bad.push(`puzzle ${i + 1}: ${w}`); __game.PZ.forEach((z, i) => {
+        const l = z.flatMap(g => g[1]); if (z.length !== 4 || z.some(g => g[1].length !== 4) || new Set(l).size !== 16) say(i, 'not four times four different names'); for (const [id] of z) { const w = FBCAT.long(id), v = id.split(':')[1]; if (!w || /:|undefined/.test(w) || (v !== 'MLS' && /^[A-Z]+$/.test(v) && [`Played for ${v}`, `Played in ${v}`, `${v} internationals`, v].includes(w))) say(i, `a link is called “${w}”`); }
+        z.forEach((g, k) => g[1].forEach(n => { const p = by.get(n); if (!p) return say(i, `nobody is called ${n}`); z.forEach(([id], j) => { if (T(p, id) !== (j === k)) say(i, `${n} ${j === k ? 'does not fit' : 'also fits'} “${FBCAT.long(id)}”`); }); })); }); return [__game.PZ.length > 100, bad.length, bad.slice(0, 3)]; });
+      t.same(r, [true, 0, []], 'whether there are puzzles enough, how many faults they have, and the first of them'); const g = await t.eval(() => __game.PZ[__game.S.i].map(g => FBCAT.long(g[0]))); await solve(t); t.same(await t.eval(() => [...document.querySelectorAll('.grp b')].map(e => e.textContent)), g, 'what the links found are called');
+    },
+    [TURN]: { spec: late('back-four'), test: async t => {
+      const away = async ms => { await t.eval(() => __clk.away(true)); await t.run(ms); await t.eval(() => __clk.away(false)); await t.run(300); }, at = async () => [(await t.text('#meta')).match(/Dec \d+/)?.[0], await t.eval(() => [__game.S.hist.length, __game.S.done])];
+      await away(5000); t.same(await at(), ['Dec 20', [0, false]], 'the date, the tries and whether it is over, back at the page on the same day'); await away(60000); t.same(await at(), ['Dec 21', [0, false]], 'the same, back after midnight with nothing played');
+      await t.load(true); t.same(await at(), ['Dec 20', [0, false]], 'the same, the page opened again (which puts the clock back before midnight)'); await send(t, wrong(await groups(t), 0)); await away(60000); t.same(await at(), ['Dec 20', [1, false]], 'the same, back after midnight in the middle of the puzzle'); await solve(t); t.same(await at(), ['Dec 20', [5, true]], 'the same, once it is solved');
+      await away(60000); t.same(await at(), ['Dec 21', [0, false]], 'the same, back once more after that'); if (await t.seen('#fbSt')) await t.press('#fbSt .x'); await send(t, wrong(await groups(t), 1)); t.same([await at(), await left(t)], [['Dec 21', [1, false]], 3], 'the next puzzle after a try, and the mistakes left');
+    } },
+    [HINT]: async t => {
+      const [a, b, c, d] = await groups(t), words = [], tries = () => t.eval(() => __game.S.hist.length), go = async four => { await send(t, four); words.push(await t.text('#toast.on')); };
+      await go([a[0], a[1], b[0], b[1]]); await go([a[0], a[1], c[0], d[0]]); await go([c[0], c[1], d[1], c[2]]); t.same([words[1] === words[0], words[2] === words[0]], [true, false], `whether two of a link are told apart from two and two, and three from two (it says ${words.join(' | ')})`); t.same([await tries(), await left(t)], [3, 1], 'the tries and the mistakes left');
+      await t.press('#shuf'); await t.load(true); for (const four of [[c[2], d[1], c[1], c[0]], [b[1], a[1], b[0], a[0]]]) { await go(four); t.same([await tries(), await left(t), await t.eval(() => __game.S.done)], [3, 1, false], 'the tries, the mistakes left and whether it is over after the same four in another order, the game opened again'); } t.check(!words.slice(0, 3).includes(words[3]), `it does not say that you had them already: ${words[3]}`);
+    },
+    [DAYS]: { spec: fourInARow('back-four'), test: async t => {
+      const out = [], stats = () => t.eval(() => [['#fbP', '#fbS', '#fbM'].map(s => +document.querySelector(s).textContent), [...document.querySelectorAll('#fbD i')].map(e => +e.textContent)]);
+      for (const [i, bad] of [0, 1, 4].entries()) {
+        if (i) { await t.eval(d => __fb.setToday(d), 20261220 + i + ''); await mode(t, 'unl'); await mode(t, 'daily'); } t.same(await t.eval(() => [__game.S.hist.length, __game.S.done]), [0, false], `the tries on day ${i + 1}, and whether it is over`); const g = await groups(t); for (let k = 0; k < bad; k++) await send(t, wrong(g, k)); if (bad < 4) await solve(t);
+        const s = await share(t, '#shareB'), [, n, how] = /#(\d+) (\d+|X)/.exec(s.split('\n')[0]) || []; out.push({ n: +n, how, rows: s.split('\n').filter(x => /^\p{So}+$/u.test(x)).length, end: await t.text('#res .lbl') }); await t.run(4000); t.same((await stats())[1], [0, 1, 4].map((m, k) => k <= i ? 1 : 0).flatMap((v, k) => k === 2 ? [0, 0, v] : [v]), `the bars in the stats after day ${i + 1}: no mistake, one, two, three, lost`); await t.press('#fbSt .x');
+      }
+      const n = out[0].n; t.same(out.map(o => [o.n, o.how, o.rows]), [[n, '0', 4], [n + 1, '1', 5], [n + 2, 'X', 4]], 'the number of the puzzle, the mistakes and the tries in the texts to share'); t.same(new Set(out.map(o => o.end)).size, 3, 'different words at the end of the three: ' + out.map(o => o.end).join(' | '));
+      await t.press('#fbStats'); t.same((await stats())[0], [9, 0, 6], 'played, streak and best streak after the three days'); t.same(await t.eval(() => { const o = JSON.parse(localStorage['daily:back-four']); return ['20261220', '20261221', '20261222'].map(d => [o.days[d].win, o.days[d].tries]); }), [[true, 4], [true, 5], [false, 4]], 'the three days in the record');
+    } },
     'everything can be reached on a phone when it is over': overOnPhone(solve),
   },
   breaks: [
     { name: 'Enter on a button sends the four as well', find: "&&!(e.target.closest&&e.target.closest('button,a'))", put: '', test: ENTER },
     { name: 'Enter after a click on Shuffle shuffles again', find: 'if(b)b.blur()', put: '', test: ENTER },
     nightBreak,
+    { name: 'a link takes in more than it says', file: '../football-data/cats.js', find: "case 'y': return p.born === +v;", put: "case 'y': return Math.abs(p.born - v) < 2;", test: FAIR },
+    { name: 'a link has no name', file: '../football-data/cats.js', find: "case 'wy': return 'Won the ' + v + ' World Cup';", put: '', test: FAIR },
+    { name: 'the old puzzle is still there the next day', file: KIT, find: 'if (!document.hidden) turnDay();', put: '', test: TURN },
+    { name: 'the next day takes the puzzle you are in', file: KIT, find: "(todayDone() || !store.get(cfg.slug + ':day:' + puzzleDay, null))", put: 'true', test: TURN },
+    { name: 'the same four in another order are four others', find: "S.sel.slice().sort().join('|')", put: "S.sel.slice().join('|')", test: HINT },
+    { name: 'two of a link are one away too', find: "top===3?'One away…'", put: "top>=2?'One away…'", test: HINT },
+    { name: 'a loss is shared like a win', find: '(st.win?(st.mist+', put: '(true?(st.mist+', test: DAYS },
+    { name: 'without a mistake is nothing special', find: "(S.mist?'Solved':'Perfect')", put: "'Solved'", test: DAYS },
+    { name: 'every day has the number of the first', file: KIT, find: 'keyDate(k || day()) - LAUNCH', put: "keyDate(k || '20261220') - LAUNCH", test: DAYS },
     { name: 'everybody gets another puzzle', find: 'const i=K.dailyIndex(PZ.length,SLUG)', put: 'const i=Math.floor(Math.random()*PZ.length)', test: SAME },
     { name: 'everybody has the names in other places', find: 'newState(i,K.hash(K.today()))', put: 'newState(i,Math.random()*1e9)', test: SAME },
     { name: 'the puzzle of the day never changes', find: 'const i=K.dailyIndex(PZ.length,SLUG)', put: "const i=K.dailyIndex(PZ.length,SLUG,'20261220')", test: SAME },
