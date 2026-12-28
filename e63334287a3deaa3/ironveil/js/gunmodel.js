@@ -783,7 +783,8 @@
     skinMat: skinMat, UVS: UVS,
     /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
        patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
-    buildNadeHands() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, true); buildFist(l, -1, false); return { rhand: r, lhand: l, builder: newB, done: done }; },
+    buildNadeHands() { return this.buildFists(true, false); },
+    buildFists(rw, lw) { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, rw); buildFist(l, -1, lw); return { rhand: r, lhand: l, builder: newB, done: done }; },      // each closed on something wide or on something thin
     build() {
       prep();
       const root = new THREE.Group(), gun = new THREE.Group(), bolt = new THREE.Group(), mag = new THREE.Group(), trigger = new THREE.Group(), rhand = new THREE.Group(), lhand = new THREE.Group();
