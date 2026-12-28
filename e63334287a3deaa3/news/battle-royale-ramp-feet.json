@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: cleaner running on ramps",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Feet no longer sink into ramps and stairs as you run on or off them.",
+    "Your legs no longer come up over your belt on ramps."
+  ],
+  "es": {
+    "Battle Royale: cleaner running on ramps": "Battle Royale: carrera más limpia en las rampas",
+    "Battle Royale": "Battle Royale",
+    "Feet no longer sink into ramps and stairs as you run on or off them.": "Los pies ya no se hunden en las rampas y escaleras al subir o bajar de ellas.",
+    "Your legs no longer come up over your belt on ramps.": "Las piernas ya no tapan el cinturón en las rampas."
+  }
+}

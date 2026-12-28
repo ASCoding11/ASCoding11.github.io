@@ -354,6 +354,38 @@ export default {
       const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
       t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
     } },
+    'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1];
+        window.__stairs = D.ramps.find(r => r.piece == null && r.ax0 === 44 && r.az0 === 48); return !!window.__stairs; }), 'the ramp could not be built, or the map has lost its stairs');
+      // (rel: the way you face, from uphill; along: where you start, in metres up from the middle. The deepest a sole corner
+      // goes under the stairs or the ground, and the most a thigh covers of the belt's face while the body is on the slope)
+      const cases = [['up', 0, 'KeyW', -3.6], ['down', Math.PI, 'KeyW', 1.5], ['backing down', 0, 'KeyS', 1.5], ['stepping up', -Math.PI / 2, 'KeyA', -3.4], ['stepping down', -Math.PI / 2, 'KeyD', 1.3]];
+      for (const [which, what] of [['__build', 'a built ramp'], ['__stairs', "the map's stairs"]]) for (const [name, rel, key, along] of cases) {
+        await t.eval(([which, rel, along]) => { const D = __dz, p = D.player, r = window[which], cx = r.ax0 + 2, cz = r.az0 + 2;
+          const at = [[cx, r.az0 + .3], [r.ax1 - .3, cz], [cx, r.az1 - .3], [r.ax0 + .3, cz]], h = at.map(c => D.rampH(r, c[0], c[1])), i = h.indexOf(Math.max(...h)), [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i];
+          const x = cx + dx * along, z = cz + dz * along, g = D.rampH(r, x, z);
+          D.keys.clear(); D.teleport(x, z, g >= 0 ? g : D.groundAt(x, z, r.base + 1)); p.yaw = Math.atan2(-dx, -dz) + rel; p.vel.set(0, 0, 0); window.__on = r; window.__up = [dx, dz]; }, [which, rel, along]);
+        await t.run(700); await t.eval(k => { __dz.keys.add(k); }, key);
+        let deep = 0, hid = 0;
+        for (let i = 0; i < 60; i++) { await t.run(16);
+          const f = await t.eval(() => { const D = __dz, p = D.player, m = p.model, V = p.pos.constructor, r = window.__on, [dx, dz] = window.__up, s = (p.pos.x - r.ax0 - 2) * dx + (p.pos.z - r.az0 - 2) * dz;
+            if (!(p.onGround && s > -2.9 && s < 2.6 && Math.hypot(p.vel.x, p.vel.z) > 4)) return null; m.updateMatrixWorld(true);
+            let deep = 0;
+            for (const L of m.userData.legs) { L.updateMatrix(); const a = L.ank || 0, k = -L.k;
+              for (const x of [-.12, .12]) for (const z0 of [-.27, .16]) { const y1 = -.095, z1 = z0 + .035, ay = Math.cos(a) * y1 - Math.sin(a) * z1 - .775, az = Math.sin(a) * y1 + Math.cos(a) * z1 - .035;
+                const v = new V(x, Math.cos(k) * (ay + .42) - Math.sin(k) * (az + .035) - .42, Math.sin(k) * (ay + .42) + Math.cos(k) * (az + .035) - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld);
+                const up = (v.x - r.ax0 - 2) * dx + (v.z - r.az0 - 2) * dz, over = -(v.x - r.ax0 - 2) * dz + (v.z - r.az0 - 2) * dx, top = Math.abs(up) <= 2 && Math.abs(over) <= 2 ? r.base + .15 + up + 2 : -1e9;
+                deep = Math.max(deep, Math.max(top, D.walkH(v.x, v.z)) - v.y); } }
+            return { deep, on: Math.abs(s) < 1.9 }; });
+          if (!f) continue; deep = Math.max(deep, f.deep); if (f.on) hid = Math.max(hid, await t.eval(beltHid)); }
+        await t.eval(() => { __dz.keys.clear(); });
+        t.check(deep < 0.058, `${name} on ${what}, a shoe went ${(deep * 100).toFixed(1)} cm into it`);
+        t.check(hid < 0.23, `${name} on ${what}, a thigh covered ${Math.round(hid * 100)}% of the belt's front`);
+      }
+    } },
     'Play again asks for the mouse once, and says Click to play when the browser does not give it': async t => {
       await field(t);
       await t.eval(() => { const D = __dz, p = D.player; D.damageEntity(p, 999, false, [...D.bots.keys()][0], p.pos.clone(), 'ar'); });
@@ -566,7 +598,7 @@ export default {
     { name: 'an enemy being picked up rises out of the box', find: 'u.own=!!u.rp&&ownSide(e);', put: 'u.own=!!u.rp;', test: 'being picked up, a team-mate comes up as you work and sinks back if you let go, an enemy keeps his head where a shot counts, and both stand without a jump' },
     { name: 'a kick is still there on standing again', find: 'if(still)kickClear(u);', put: '', test: 'a shot kicks the body behind the gun, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'the one being picked up lies still', find: 'u.up=u.own?.72*liftAt(u.rp):0', put: 'u.up=0', test: 'being picked up, a team-mate comes up as you work and sinks back if you let go, an enemy keeps his head where a shot counts, and both stand without a jump' },
-    { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
+    { name: 'the legs run a flat stride on slopes', find: '(slope||u.rm&&u.go>.05)&&stood>=0', put: '0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
@@ -574,9 +606,10 @@ export default {
     { name: 'the storm chip held to the width of the map', find: '#stormT{align-self:flex-end;min-width:100%}', put: '#stormT{}', test: 'a storm chip with wider letters than the map grows leftward and stays on the screen' },
     { name: 'the lanes swap straight across', find: 'u.lx=wr*Math.cos(u.la);u.lf=u.lr*Math.sin(u.la);', put: 'u.lx=(u.qx||0)+(tx-(u.qx||0))*eo;u.lf=(u.qf||0)+(tf-(u.qf||0))*eo;u.qx=u.lx;u.qf=u.lf;', test: 'going from a sidestep to a slant, the two feet do not go through each other' },
     { name: 'no wider step while the other foot takes the lead', find: 'const wr=u.lr+.12*', put: 'const wr=u.lr+0*', test: 'going from a sidestep to a slant, the two feet do not go through each other' },
-    { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
-    { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'a raised leg cannot fold far enough for the slope', find: 'BS*.75,.1,1.15);', put: 'BS*.75,.55,1.15);', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
+    { name: 'a foot is fitted to the ground under the body, not under itself', find: 'for(const r of u.slR){const t=rampT', put: 'for(const r of []){const t=rampT', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
+    { name: 'a knee raised for a slope comes forward over the belt', find: 'THIGH_UP=.55,', put: 'THIGH_UP=2.2,', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },

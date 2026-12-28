@@ -7870,26 +7870,53 @@ function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=g
 // or lowered until the sole is as far over the slope as it was over the flat. SOLE: the corners of a shoe's underside in the
 // leg's own space (below the knee, which bends by L.k). Where a leg cannot reach down that far, its top comes down a little
 // into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
-// Stepping sideways (side), a foot raised for the slope is also drawn back under the hips, or its knee would bring the thigh
-// up in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
+// A foot raised for the slope is drawn back under the hips where its knee would bring the thigh up in front of the belt
+// (thighBack, below). The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
 const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
 // the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
 // u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
 const slopeY=(e,u,x,z)=>clamp(u.slH+u.slx*(x-u.slAX)+u.slz*(z-u.slAZ),u.slLo,u.slHi)-e.pos.y;
+// Beside a built ramp or the map's stairs (u.rm: the ones near are in u.slR) the surface is asked for under each point of a
+// shoe instead, so a foot already on the ramp, or still behind on the flat, is fitted to what is really under it while the
+// body is not there yet. A ramp's foot is a 15 cm lip over the land: its slope is carried on down to the land, so a foot
+// comes up onto it over that much ground and not in one frame. u.rmOn: the ramp the body itself stands on.
+function footY(e,u,x,z){if(!u.rm)return slopeY(e,u,x,z);const y=e.pos.y;let s=u.rmOn?Math.max(walkH(x,z),y-.5):y;
+  for(const r of u.slR){const t=rampT(r,x,z),out=r===u.rmOn?0:Math.max(0,Math.abs(r.dir&1?x-r.x0-2:z-r.z0-2)-2),h=r.base+.15+4*Math.min(t,r.t1)-out;if(t<r.t1+.25&&h<y+.9&&h>s)s=h}
+  return s-y}
 // a point of the shoe (in the leg's own units) as the leg is drawn: tipped at the ankle, bent at the knee, then placed
 function shoeAt(m,L,q,ank){let y=q[1]-ANK_Y,z=q[2]-KNEE_Z,c=Math.cos(ank),s=Math.sin(ank);const ay=c*y-s*z+ANK_Y-KNEE_Y,az=s*y+c*z;c=Math.cos(-L.k);s=Math.sin(-L.k);
   return _sv.set(q[0],c*ay-s*az+KNEE_Y,s*ay+c*az+KNEE_Z).applyMatrix4(L.matrix).applyMatrix4(m.matrix)}
 // the lowest of one shoe's corners over flat ground at e.pos, or (on) over the slope the figure is on
 function soleLow(e,u,m,L,on){L.updateMatrix();let low=1e9;
-  for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?slopeY(e,u,v.x,v.z):0))}return low}
+  for(const q of SOLE){const v=shoeAt(m,L,q,on?L.ank:0);low=Math.min(low,v.y-(on?footY(e,u,v.x,v.z):0))}return low}
 // how far to tip a shoe so its sole lies along the slope under it (the rise over .4 m of the way the shoe points)
 function ankleFor(e,u,m,L){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0),d=Math.hypot(t.x-x,t.z-z)||1,fx=(t.x-x)/d*.2,fz=(t.z-z)/d*.2,now=Math.atan2(t.y-y,d);
-  return clamp(Math.atan((slopeY(e,u,x+fx,z+fz)-slopeY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
-function fitFeet(e,u,m,pit,more){m.updateMatrix();const side=Math.min(1,Math.hypot(u.lx||0,u.lf||0)/(LANE/2));
-  for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_,x=FEET[3*j],f=FEET[3*j+1],was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false)),reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));let h=FEET[3*j+2]-more;
+  return clamp(Math.atan((footY(e,u,x+fx,z+fz)-footY(e,u,x-fx,z-fz))/.4)-now,-1.3,1.3)}
+// How far forward a thigh is drawn (as legTo sets it), and how far back its foot must be for it to come no further than
+// that. A foot raised for a slope bends the knee, and past THIGH_UP the thigh stands in front of the belt: the knee folds
+// behind instead (THIGH_DOWN: the same, facing down the slope). Up a steep one STEP_SHORT of a step forward is given up,
+// and STEP_IN of its width; a step back keeps its whole length, and down a slope the front foot reaches its whole way.
+const THIGH_UP=.55,THIGH_DOWN=.65,STEP_SHORT=.65,STEP_IN=.3;
+function thighUp(x,f,h,pit){let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
+  const K=Math.max(KNEE_0,Math.acos(clamp((D*D-THIGH*THIGH-SHIN*SHIN)/(2*THIGH*SHIN),-1,1))),r=THIGH+SHIN*Math.cos(K);
+  return Math.atan2(f,h)+Math.atan2(SHIN*Math.sin(K),r*Math.cos(Math.asin(clamp(x/r,-1,1))))-THIGH_0-pit}
+function thighBack(x,f,h,pit,max){if(thighUp(x,f,h,pit)<=max)return f;let lo=f-.7,hi=f;for(let i=0;i<9;i++){const c=(lo+hi)/2;if(thighUp(x,c,h,pit)>max)hi=c;else lo=c}return lo}
+function fitFeet(e,u,m,pit,more){m.updateMatrix();
+  for(let j=0;j<2;j++){const L=u.legs[j],turn=u.tn?u.tn[j]:u.lt_;let x=FEET[3*j],f=FEET[3*j+1];const was=Math.max(e.pos.y-.02,soleLow(e,u,m,L,false));let h=FEET[3*j+2]-more;
     L.ank=ankleFor(e,u,m,L);
-    for(let i=0;i<4;i++){h=clamp(h-(was-soleLow(e,u,m,L,true))/BS,.1,1.15);
-      const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14);L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f-Math.min(side*2.5*Math.max(0,FEET[3*j+2]-more-h),.22),(h-down)/long,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
+    // (q: how far from flat the ground under this shoe is, in a run (standing, a foot stays where it was put). Going up, the forward step is shorter, so less has to be made up,
+    // and no thigh comes further forward than the cap. dn: facing downhill, where back is uphill and pulling a foot back
+    // only puts it on higher ground, so the steps keep their length and the cap is looser)
+    const q=u.go*Math.max(Math.min(1,Math.hypot(u.slx||0,u.slz||0)/.6),clamp(Math.abs(soleLow(e,u,m,L,false)-soleLow(e,u,m,L,true))/.12,0,1)),
+      dn=clamp(((u.slx||0)*Math.sin(m.rotation.y)+(u.slz||0)*Math.cos(m.rotation.y))/.6,0,1);
+    let lim=2.2+(THIGH_UP+(THIGH_DOWN-THIGH_UP)*dn-2.2)*q,g=1;x*=1-STEP_IN*q;if(f>0)f*=1-STEP_SHORT*q*(1-dn);
+    const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f));
+    // (asked again with what came of it: the knee and ankle move the sole too. Where the sole is still under the ground,
+    // the cap gives a little and the step gets shorter still)
+    for(let i=0;i<12;i++){const short=was-soleLow(e,u,m,L,true);if(i>2&&Math.abs(short)<.01)break;const last=h;h=clamp(h-short/BS*.75,.1,1.15);if(i>2&&short<.03&&Math.abs(h-last)<.001)break;
+      if(i>0){const under=Math.max(0,short-.03);lim+=under*.3;g=Math.max(0,g-under*(4-3*dn)*u.go)}
+      const down=clamp(h-reach,0,.09),long=clamp((h-down)/reach,1,1.14),hh=(h-down)/long;L.position.y=LEG_U-down;L.scale.y=long;
+      legTo(L,x*g,thighBack(x*g,f*g,hh,pit,lim),hh,pit,turn);L.ank=ankleFor(e,u,m,L)}}}
 // Standing, turning on the spot and coming to a stop: each foot holds its own spot on the ground and the way it points, the
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
@@ -8198,9 +8225,12 @@ function poseModel(e,dt){
     let qx=e.pos.x,qz=e.pos.z;
     if(!_sl[0]&&!_sl[1]&&sp>2){const ax=e.vel.x/sp,az=e.vel.z/sp;qx+=ax*.4;qz+=az*.4;slopeUnder(qx,e.pos.y+.15,qz);if(!(_sl[0]*ax+_sl[1]*az>.2))_sl[0]=_sl[1]=0}
     u.slPX=e.pos.x;u.slPY=e.pos.y;u.slPZ=e.pos.z;u.slTX=_sl[0];u.slTZ=_sl[1];
+    (u.slR||(u.slR=[])).length=0;near(rhash,e.pos.x-1.6,e.pos.z-1.6,e.pos.x+1.6,e.pos.z+1.6,NBS);
+    for(const r of NBS)if(e.pos.y>r.base+4*r.t0-.8&&e.pos.y<r.base+4*r.t1+1)u.slR.push(r);
     if(_sl[0]||_sl[1]){u.slAX=qx;u.slAZ=qz;u.slH=_sl[2];u.slLo=_sl[3];u.slHi=_sl[4]}}
   {const q=1-Math.exp(-dt*25);u.slx=(u.slx||0)+((feet?u.slTX:0)-(u.slx||0))*q;u.slz=(u.slz||0)+((feet?u.slTZ:0)-(u.slz||0))*q}
   const steep=Math.hypot(u.slx,u.slz),slope=feet&&steep>.03,pit=u.pit-(slope?.1*clamp(-u.slx*sy-u.slz*cy,-1,1)*rk:0);
+  u.rm=feet&&!!u.slR&&u.slR.length>0;u.rmOn=null;if(u.rm)for(const r of u.slR){const h=rampH(r,e.pos.x,e.pos.z),t=rampT(r,e.pos.x,e.pos.z);if(h>=0&&Math.abs(h-e.pos.y)<.3&&t>=r.t0&&t<=r.t1){u.rmOn=r;break}}
   m.rotation.set(pit,ey,u.roll,'YXZ');if(GS&&u.glk>.01)GS.body(m,u,dt,fl);
   // the glider unfolds over about a fifth of a second when it opens and folds away as you land
   // (a spring, a little under-damped on the way out so it snaps open past its size and settles; folding is quicker and
@@ -8349,7 +8379,8 @@ function poseModel(e,dt){
   // a heavy gun puts the weight onto the back foot: the hips go back over the planted feet, which stay where they are
   if(R&&R[4]&&pl&&on){const q=rc*R[4]*clamp(1-sp*2,0,1);u.rwx=Math.sin(e.yaw)*q;u.rwz=Math.cos(e.yaw)*q;m.position.x+=u.rwx;m.position.z+=u.rwz}
   if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
-  if(slope&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
+  u.go=clamp(Math.hypot(e.vel.x,e.vel.z)/2,0,1);
+  if((slope||u.rm&&u.go>.05)&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.

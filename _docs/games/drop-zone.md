@@ -509,14 +509,20 @@ and eased out when going down). The lean stays as it was and a shot anywhere on 
 does standing. Only the drawing moves: boxes, speeds and what is sent are as before. **Recoil seen from outside (`bodyKick`, `BODY_KICK`, December 2026):** every shot throws the drawn figure, yours, a bot's or another player's, as a spring started by the shot itself (a new `e.shotAt`, which `muzzleFlash` sets from the `k:'s'` event, so nothing new is sent): the right shoulder turns back with the gun still in it, held in both hands (`armIK`), and the face stays on the target. Per gun in `BODY_KICK`: turn, lean, spring rate, build over a burst and how far the hips' weight goes back. The AR's is short and builds a little over a burst, the SMG's lighter and faster, the shotgun's and sniper's one heavy shove onto the back foot with a slower return. The feet stay planted (`u.rwx`, `u.rwz` are taken back out in `plantFeet`; no hip shift in a run). Not gliding, down, holding something to heal with or while a hit shows, and going down, gliding, taking a heal in hand, kneeling or dying drops what is left of a kick (`kickClear`), so it doesn't show later; a gun or item switch lets it run out with the gun that made it. Off with reduced motion. Shots, spread, fire rate, your camera and the hit boxes are untouched. **Slopes (December 2026):** on a ramp, map
 stairs or a hillside the feet are fitted to the ground (`slopeUnder`, `fitFeet`). The slope under the figure is looked up
 again only when it has moved a quarter metre, so it works for others' figures too and isn't a world query every frame.
-Running uphill the body leans in a little and the feet are set further back, so the front knee lifts and the back leg
-stretches out; downhill and across, the stride is the flat one. Each shoe is then placed so it is as far above the slope as
-it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole lies
-along it. Stepping sideways, a foot raised for the slope is also drawn back under the hips (at most .22), or its knee would bring the
-thigh up in front of the belt. A leg that can't reach stretches a little (hip down up to .09 units, 14% longer at most:
-drop it further and a leaning thigh shows its open end under the belt). The rule that stands a wide build on a built ramp
-holds the last two, so they don't depend on which colour or hill a test run draws. At a ramp's foot and
-top a shoe can still dip into the lip for a few frames. On flat ground nothing changes. Head and body stay where they
+Running uphill the body leans in a little and the feet are set further back. Each shoe is then placed so it is as far above
+the slope as it would be above flat ground, and tipped at the ankle (`legF`, beside the knee's `legK` in `kneeVS`) so the sole
+lies along it. A foot raised for a slope bends the knee, and a thigh that comes far forward stands in front of the belt, so no
+thigh is drawn further forward than `THIGH_UP` (.55 rad from the hips; `THIGH_DOWN`, .65, facing downhill): past that the foot
+goes back instead and the knee folds behind (`thighBack`). On a steep slope the forward step is also shorter (`STEP_SHORT`,
+not facing downhill) and the feet a little closer (`STEP_IN`), so from the side the stride uphill is smaller than it was. A leg
+that can't reach stretches a little (hip down up to .09 units, 14% longer at most: drop it further and a leaning thigh shows its
+open end under the belt). **Beside a build ramp or the map's stairs** the ground is asked for under each point of a shoe
+(`footY`), not under the body, so a foot already on the ramp, or still behind on the flat, is fitted to what it is really over;
+a ramp's foot is a 15 cm lip, and its slope is carried on down to the land for this. Shoes stay within 5 cm of the surface going
+on and off (they went up to 28 cm in). The rules that stand a wide build on a built ramp and on the map's stairs hold this and
+the belt, so they don't depend on which colour or hill a test run draws. It costs more than before: with 12 figures all
+running on a ramp at once, about 0.4 ms more a frame on the test machine. A knee can still go from folded to straight in one
+frame running down a ramp. On flat ground nothing changes. Head and body stay where they
 were, so the head counts the same on a ramp. A crowbar swing and an emote
 are left free (`HEAD_FREE`), so a swing still carries the head up to about .4 m out; skydiving, gliding and lying down
 are not touched. `fallPose` is a knockout: thrown over by 40 damage or more or a
