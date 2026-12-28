@@ -844,7 +844,7 @@ see (a car is its running gear, body, bonnet, windscreen and seats or roof, abou
 body or roof and a round over the bonnet or through a burnt-out car's empty windows goes on through; a lorry is its
 front, bonnet, cab, bed and canvas; a crate, a tent and a knocked-out tank likewise; until December 2026 each was
 one padded box); bevelled boxes, lathes, extrusions, tubes, leaf cards; on Low quality a mission's world is built
-with a lighter bevelled box, 44 triangles in place of 108, because a sandbag wall is hundreds of them: the shape is
+with a lighter bevelled box, 44 triangles in place of 108, and a sandbag (`MO.sandbag`) with 42 in place of 108, because a wall of them is hundreds: the shape is
 the same, only the roundness of the edge is less, and the weapon keeps the round one (the figures took it too until
 December 2026's kit: on Low they now take the light one); and in the copy of the world that only the shadow pass
 draws, each bevelled box stands in as a plain 12-triangle box when its bevel is up to 6 cm (a bigger one, as the
@@ -1281,6 +1281,12 @@ main button when it opens, so the keyboard works them, and drops it when play st
 every target, checkpoint, gate and way out that cannot be walked to by the path grid: it should return an empty list
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
+
+**Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
+ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
+fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,
+so nothing else in a mission moves; the boxes you bump into are as before. The sackcloth (`burlap` in `tex.js`) has 128 threads
+across 0.8 m; far fewer looks knitted. Warzone uses the same bags.
 
 **Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
 the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
