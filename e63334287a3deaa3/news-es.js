@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Games always start with their newest version": "Los juegos siempre arrancan con su versión más nueva",
+    "Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game": "Volver a un juego poco después de una actualización podía mezclar la página nueva con un archivo viejo e impedir que arrancara. Ahora tu navegador busca los archivos más nuevos cada vez que abres un juego",
+    "Replays page explains an empty list": "La página de repeticiones explica por qué está vacía",
+    "If your browser blocks saved data, the Replays page now tells you why nothing shows up, instead of staying blank": "Si tu navegador bloquea los datos guardados, la página de repeticiones ahora te dice por qué no aparece nada, en vez de quedarse en blanco",
     "Melon Merge: chains in Spanish": "Melon Merge: las cadenas en español",
     "Melon Merge's \"Chain ×3\" pop-up now shows in Spanish when you play in Spanish.": "El aviso de cadena de Melon Merge ahora dice \"Cadena ×3\" cuando juegas en español.",
     "Spanish": "Español",
