@@ -1,15 +1,19 @@
-// The foot he kicks from stays where it is planted. Real chains on an enemy who can't fall: how far each foot slides while its ball is on the ground.
+// Feet stay where they are planted in kicks and punches. Real chains on an enemy who can't fall: how far each foot slides while its ball is on the ground,
+// and, with the button pressed faster and faster, how far a foot lurches in one frame when one move cuts another short.
 //   node tests/plant.js [hero]      PORT= another server
 const { chromium } = require('playwright'), PORT = process.env.PORT || 8000;
-// the most a foot may slide in one of these kicks, in cm, as an average (before: dez's kick 29, his whirl 124, pip's hop kick 37)
-const MOST = { dez: { kick: 20, whirl: 55 }, pip: { hopKick: 22 } };
+// the most a foot may slide in one of these moves, in cm, as an average (before: dez's kick 29, his whirl 124, pip's hop kick 37;
+// punches: dez's cross 53, pip's jab 80, cross 37, hook 46, marlow's right 76, left 39, uppercut 49)
+const MOST = { dez: { kick: 20, whirl: 55, cross: 40 }, pip: { hopKick: 22, jab: 66, cross: 25, hook: 30 }, marlow: { right: 48, left: 26, uppercut: 40 } };
+// the most a foot may lurch: how much further it goes in one frame than in the frames before and after it, in cm (before: pip 25, dez 30, marlow 27)
+const LURCH = 18;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
   let bad = 0, n = 0; const say = (ok, what) => { n++; if (!ok) bad++; console.log(ok ? '  ok' : ' BAD', what); };
   for (const hero of process.argv[2] ? [process.argv[2]] : Object.keys(MOST)) {
     const p = await b.newPage({ viewport: { width: 320, height: 180 } }), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 150)));
     await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-    await p.addInitScript(() => { let s = 1; window.__seed = v => { s = v; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
+    await p.addInitScript(() => { let s = 1; window.__seed = v => { s = v; }; window.AudioContext = window.webkitAudioContext = undefined; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
     await p.goto(`http://127.0.0.1:${PORT}/e63334287a3deaa3/threeline/?test&ch=brawl&foe=hand&st=brick&q=low&hero=${hero}`);
     await p.waitForFunction('window.TL&&TL.G&&TL.G.running&&TL.G.player', null, { timeout: 60000 });
     const r = await p.evaluate(() => {
@@ -31,13 +35,30 @@ const MOST = { dez: { kick: 20, whirl: 55 }, pip: { hopKick: 22 } };
         }
         f.gone = true; f.alive = false; if (f.a) f.a.setVisible(false); tick(); G.foes.length = 0;
       }
-      return M;
+      /* a foot against the pelvis, in the hero's own turn, with the button pressed faster and faster */
+      let lurch = 0, where = '';
+      for (const every of [7, 8, 11, 17]) for (const seed of [1, 2]) {
+        window.__seed(seed * 77 + every); P.place(X, Y, Z, 0); for (let i = 0; i < 40; i++) tick(); P.god = true;
+        const f = TL.Foes.man('hand', 'clip', X, Y, Z + 1.6, { yaw: Math.PI, hp: 9999, hush: 1 }), H = [];
+        for (let i = 0; i < 520; i++) {
+          tick(i % every < 2 ? { fire: 1 } : {}); a.root.updateMatrixWorld(true);
+          const c = a.bones.pelvis.getWorldPosition(new V()), q = a.root.quaternion.clone().invert();
+          H.push(['foot_l', 'foot_r'].map(k => a.bones[k].getWorldPosition(new V()).sub(c).applyQuaternion(q)));
+        }
+        for (let j = 0; j < 2; j++) for (let i = 2; i < H.length - 1; i++) {
+          const d = k => H[k][j].distanceTo(H[k - 1][j]), e = d(i) - Math.max(d(i - 1), d(i + 1));
+          if (e > lurch) { lurch = e; where = `${j ? 'right' : 'left'} foot, a press every ${every} frames`; }
+        }
+        f.gone = true; f.alive = false; if (f.a) f.a.setVisible(false); tick(); G.foes.length = 0;
+      }
+      return { M, lurch: lurch * 100, where };
     });
     for (const k in MOST[hero]) {
-      const m = r[k] || { n: 0, l: 0, r: 0 }, l = m.l / m.n * 100, d = m.r / m.n * 100;
+      const m = r.M[k] || { n: 0, l: 0, r: 0 }, l = m.l / m.n * 100, d = m.r / m.n * 100;
       say(m.n >= 10, `${hero}, times the ${k} was thrown: ${m.n}   wanted 10 or more`);
       say(Math.max(l, d) <= MOST[hero][k], `${hero}, ${k}: the left foot slides ${l.toFixed(0)} cm on the ground, the right ${d.toFixed(0)} cm   wanted ${MOST[hero][k]} at most`);
     }
+    say(r.lurch <= LURCH, `${hero}, the furthest a foot lurches in one frame: ${r.lurch.toFixed(0)} cm (${r.where})   wanted ${LURCH} at most`);
     say(!errs.length, `${hero}, page errors: ${errs.length} ${errs[0] || ''}`); await p.close();
   }
   await b.close(); console.log(bad ? `BAD: ${bad}` : `all ok: ${n}`); process.exit(bad ? 1 : 0);

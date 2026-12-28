@@ -7,9 +7,10 @@ const { chromium } = require('playwright');
   const LIM = { nothing: 7, hidden: 4, wall: 16, stops: 3, hoops: 5 }; let bad = 0;
   await Promise.all(WHO.map(async w => {
     const p = await (await b.newContext({ viewport: { width: 640, height: 360 } })).newPage(); p.on('pageerror', e => { bad++; console.log('[e]', (e.stack || e.message).slice(0, 400)); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-    await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&q=low&ch=${CH[w]}&cp=0`, { waitUntil: 'load' }); await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 90000 });
+    await p.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; let s = +(new URLSearchParams(location.search).get('sd') || 7); window.__seed = v => { s = v; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
+    await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&sd=${process.env.SD||7}&q=low&ch=${CH[w]}&cp=0`, { waitUntil: 'load' }); await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 90000 });
     const r = await p.evaluate(({ secs, w }) => {
-      let sd = 7; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647; if (window.AutoRes) AutoRes.off(); const G = TL.G, dt = 1 / 60; TL.R.draw = d => TL.emit('drawn', d); const tick = k => { TL.In.fake = k; TL.In.update(dt); TL.Main.tick(dt); };
+      window.__seed(+(new URLSearchParams(location.search).get('sd') || 7)); if (window.AutoRes) AutoRes.off(); const G = TL.G, dt = 1 / 60; TL.R.draw = d => TL.emit('drawn', d); const tick = k => { TL.In.fake = k; TL.In.update(dt); TL.Main.tick(dt); };
       for (let i = 0; i < 6000 && (G.cine || i < 60); i++) tick({ jump: i % 50 < 3 }); TL.stopScripts(); G.cine = false; TL.Cam.cine = null; TL.Hud.goal(null); G.player.god = true;
       // round the avenues for as long as it is asked: hoops at each half street, always one ahead
       const P = G.player, B = P.b, C = TL.City, st = { nothing: 0, hidden: 0, wall: 0, stops: 0, hoops: 0, small: 0, first: 0, air: 0, n: 0, sp: 0, far: 0 }, path = 'NENWNESENWWNWSSESWSSENE'.repeat(9), r = TL.Kit.route(Math.round(B.c.x / C.CX), Math.round(B.c.z / C.CZ), path.slice(0, 60), { y: 23, wave: 4 }).filter(h => Math.abs(h.x) < C.CX * 4 && Math.abs(h.z) < C.CZ * 4); let ex = 0, js = -99, last = 0, fallen = 0, cam = TL.R.camera, v = new THREE.Vector3(), why = {}, walls = [], first = true, stuck = 0;
