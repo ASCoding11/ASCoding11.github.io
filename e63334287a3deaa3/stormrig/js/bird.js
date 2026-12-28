@@ -390,6 +390,8 @@
     function react(d, dmg) {
       var gr = grounded(), s = Math.sin(bodyYaw), c = Math.cos(bodyYaw), f = d.x * s + d.z * c, l = d.x * c - d.z * s, q = Math.hypot(f, l) || 1, k = M.clamp(dmg / 34 * (gr ? 1.7 : 1), .12, 1); f /= q; l /= q; ht.p.v += f * k * 8; ht.r.v -= l * k * 8; ht.y.v += (Math.random() < .5 ? -1 : 1) * k * (2 + 3 * Math.abs(l)); actor.flinch(d.x, d.z, Math.min(1, .4 + k)); LIMB.forEach(function (n) { if (n !== 'hy') FX[n].v += M.rnd(-1, 1) * 9 * k; });   // (not the turn of the head: `flinch` has that)
      
+      // (off the ground a shot from in front or behind is all pitch and arms, which from the camera is next to nothing: the blow rolls him over and drops him on the jets too)
+      if (!gr && dmg >= 8) { var side = Math.abs(l) > .35 ? (l > 0 ? -1 : 1) : Math.random() < .5 ? -1 : 1; ht.r.v += side * k * 7; HOV.y.v -= k * 3.2; HOV.x.v -= side * k * 2.2; }   // (in his own frame: the way his head goes)
       if (dmg < (gr ? 3 : 8) || S.reT < .16 && k <= S.reK) return; S.reP = Math.abs(f) > Math.abs(l) * .8 ? f < 0 ? 'hitF' : 'hitB' : l > 0 ? 'hitR' : 'hitL'; S.reT = 0; S.reK = Math.min(1, .45 + k * .6);
     }
     // thrown: a fist the size of a van has things to say about where you were going

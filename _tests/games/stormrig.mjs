@@ -119,6 +119,15 @@ export default {
       t.check(on.length > 5 && late.length > 1, 'he never slid'); t.check(amount / times > 6, `the slide throws ${(amount / times).toFixed(1)} of sparks a step`);
       const low = Math.min(...on.map(v => v[1])), rose = late[late.length - 1][1] - low; t.check(rose > 0.07, `near the end of the slide his hips are ${rose.toFixed(2)} m over where they were in it`);
     },
+    'a shot that catches the suit in the air from in front rolls it over, far enough to see from behind': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); P.mode = 'air'; SR.Cam.snap(0, 0); });
+      // how far the line from his hips to his head leans to one side, seen from behind
+      const read = () => t.eval(() => { const P = SR.G.player, a = P.actor; a.root.updateMatrixWorld(true); const v = n => a.bones[n].getWorldPosition(new THREE.Vector3()), u = v('spine_03').sub(v('pelvis')), r = new THREE.Vector3(Math.cos(P.yaw), 0, -Math.sin(P.yaw)); return Math.atan2(u.dot(r), u.y) * 180 / Math.PI; });
+      await t.run(1200); const rest = await read(); await t.eval(() => { const P = SR.G.player, d = new THREE.Vector3(-Math.sin(P.yaw), 0, -Math.cos(P.yaw)); P.god = false; P.safe = 0; P.hurt(20, { kind: 'bolt', dir: d, from: P.pos.clone().addScaledVector(d, -20) }); P.god = true; });
+      let most = 0; for (let i = 0; i < 24; i++) { await t.run(1000 / 60); most = Math.max(most, Math.abs(await read() - rest)); }
+      t.check(most > 16, `he rolls ${most.toFixed(0)} degrees`);
+    },
     'a run pulls up with weight: the knees give, the chest goes on, then it stands up again': async t => {
       await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player, v = new THREE.Vector3(), w = new THREE.Vector3(); P.god = true; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, 0); SR.Cam.snap(0, 0); P.mode = 'ground';
@@ -785,6 +794,7 @@ export default {
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
     { name: 'a slide is held to its last moment', file: 'js/bird.js', find: 'M.sat(S.skidT / .3) : 0', put: 'M.sat(S.skidT / .1) : 0', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
+    { name: 'a blow in the air does not show from behind', file: 'js/bird.js', find: 'if (!gr && dmg >= 8) {', put: 'if (false) {', test: 'a shot that catches the suit in the air from in front rolls it over, far enough to see from behind' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a run stops without weight', file: 'js/chars.js', find: 'drop -= this._give.x * free;', put: '', test: 'a run pulls up with weight: the knees give, the chest goes on, then it stands up again' },

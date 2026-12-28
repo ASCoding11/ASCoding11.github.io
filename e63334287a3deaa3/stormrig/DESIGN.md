@@ -365,6 +365,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   without control are the same as before. Looking away from the wall with the flight key still held turns the push into a start at 44 m/s that way. `onWall` moves the drawn body so that the boots stand
   on the stone, and lets go of that little by little (`S.wo`): dropped at once, somebody who dies there jumps by 37 cm. `S.wl` has to be gone as soon as the flight is, or a hero who brakes just before
   a wall hangs in the air with the boots out. A push from something that moves (`P.bump`) does none of this.
+* **A blow off the ground rolls him** (`react`). From in front, which is where most shots come from, it was all pitch and one arm and hardly showed from behind: from 8 damage up the suit now also
+  rolls over to one side and, hovering, drops on its jets and catches itself. Only the drawing.
 * **Every shot throws its arm** (`arm` in bird.js, `S.kick`): the hand goes back, up past the shoulder and out, the elbow lifts and the chest turns with it, then settles before that hand's next
   turn. Most of a recoil straight back along the aim is away from the camera and could not be seen: from behind he fired with both arms held still. Drawing only; the shot still leaves the fist as
   it is raised and flies at what you aim at.
