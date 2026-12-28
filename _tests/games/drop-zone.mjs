@@ -184,6 +184,34 @@ export default {
       }
       t.check(!bad.length, bad.join('; ') || 'every gun points where you look');
     },
+    'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was': async t => {
+      await field(t);
+      const found = await t.eval(() => {
+        const D = __dz, p = D.player;
+        for (const P of D.mpieces) { if (P.broken || P.mt !== 'crate') continue; const cx = (P.min[0] + P.max[0]) / 2, cz = (P.min[2] + P.max[2]) / 2;
+          for (const a of [0, 1.57, 3.14, 4.71]) for (const r of [1.2, 1.6, 2]) {
+            D.teleport(cx + Math.sin(a) * r, cz + Math.cos(a) * r); if (p.pos.y > Math.max(D.groundAt(cx, cz, P.min[1] + .6), P.min[1]) + .8) continue;
+            const o = [p.pos.x, p.pos.y + 1.2, p.pos.z], d = [-Math.sin(a), 0, -Math.cos(a)], h = D.raycast(o, d, 2.6, p, true);
+            if (h.hit && h.hit.s && D.mpAt(h.hit.s, [o[0] + d[0] * h.t, o[1], o[2] + d[2] * h.t]) === P) { p.yaw = a; p.pitch = -.12; D.selectSlot(p, -1); window.__P = P; window.__off = () => { let m = 0; for (const q of P.parts) { const A = q.B.pos.array, B = q.B.p0; for (let i = q.start * 3; i < (q.start + q.count) * 3; i += 3) m = Math.max(m, Math.hypot(A[i] - B[i], A[i + 2] - B[i + 2])); } return m; }; return true; }
+          } }
+        return false;
+      });
+      t.need(found, 'no crate to stand at'); await t.run(400);
+      const swing = async () => { await t.eval(() => __dz.fire()); let most = 0; for (let i = 0; i < 16; i++) { await t.run(40); most = Math.max(most, await t.eval(() => __off())); } await t.run(400); return [most, await t.eval(() => __off())]; };
+      const solids = () => t.eval(() => JSON.stringify(__P.solids.map(s => [s.min, s.max, s.x, s.y, s.z])));
+      const was = await solids(), [most, left] = await swing();
+      t.check(most > .04, 'the crate did not move when the pickaxe hit it: ' + most.toFixed(3)); t.check(left < .001, 'the crate did not go back to where it was: ' + left.toFixed(3)); t.same(await solids(), was, 'the solid crate, which must not move');
+      const built = await t.eval(() => {
+        const D = __dz, p = D.player, all = []; D.scene.traverse(o => { if (o.isInstancedMesh) all.push([o, o.count]); });
+        D.teleport(60, 72); p.yaw = .6; p.mats = 500; p.pitch = -.15; D.selectSlot(p, -1); D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec(), p, false); D.mode = 'combat';
+        const hit = all.find(([o, n]) => o.count === n + 1); if (!hit) return false;
+        const M = hit[0], ix = hit[1], at = () => M.instanceMatrix.array.slice(ix * 16 + 12, ix * 16 + 15); window.__at = at; return true;
+      });
+      t.need(built, 'no wall was built'); await t.run(600);
+      await t.eval(() => { const h = __at(); window.__off = () => Math.hypot(__at()[0] - h[0], __at()[2] - h[2]); });
+      const [m2, l2] = await swing();
+      t.check(m2 > .03, 'the built wall did not move when the pickaxe hit it: ' + m2.toFixed(3)); t.check(l2 < .001, 'the built wall did not go back to where it was: ' + l2.toFixed(3));
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -916,6 +944,7 @@ export default {
     { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the arms do not paddle in the air', find: 'pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;', put: '', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
+    { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
