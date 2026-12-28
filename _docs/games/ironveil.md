@@ -192,7 +192,10 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
 The enemy (`enemy.js`):
 - **A rifleman under half health falls back once** (`MO.TUNE.enemy.back`) to a spot further from you with something
   solid in the way. Not an officer, a man in the middle of a charge, one sent after you by the mission, or with you
-  within 5.5 m.
+  within 5.5 m. He looks only in the half that leads away from you (240 spots): looking all round with 120, he
+  missed the few good ones about once in 25 looks and then walked on towards you, out of reach of them.
+  Every place anyone picks for cover is also tested for room to stand (`blocked`, his own 0.3 m): the walking map is in
+  squares, so the skin of a wall can count as ground, and about 1 pick in 10 was in there. He then stood against your side of it.
 - **Cover is chosen, not first found:** near, at a fair range, and not where a mate is.
 - **Without sight of you** he picks cover, faces and moves by where he last saw or heard you, and a hit or a mate's
   death tells him only what he could have heard or felt (`heard`), never your true place through a wall.
