@@ -97,17 +97,20 @@ export default {
       await hover(); let n = 0, low = false; for (let i = 0; i < 10; i++) for (let j = 0; j < 12; j++) { if (!j) await k.down('Space'); if (j === 3) await k.up('Space'); await t.run(17); const l = (await legs())[0]; if (l < rest[0] - .06 && !low) { n++; low = true; } else if (l > rest[0] - .04) low = false; }
       t.check(n && n <= 5, 'tapped ten times in two seconds, and it draws in ' + n + ' times');
     },
-    'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide': async t => {
+    'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide': async t => {
       await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 40, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1300);
       // the hands from the shoulders (how high, how far ahead) and how far apart they are, and hip to ankle
       const read = () => t.eval(() => { const a = SR.G.player.actor; a.root.updateMatrixWorld(true); const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()), y = a.root.rotation.y, h = s => at('hand_' + s).sub(at('upperarm_' + s)), l = h('l'), r = h('r');
-        return { high: (l.y + r.y) / 2, ahead: (l.x + r.x) / 2 * Math.sin(y) + (l.z + r.z) / 2 * Math.cos(y), wide: at('hand_l').distanceTo(at('hand_r')), leg: (at('thigh_l').distanceTo(at('foot_l')) + at('thigh_r').distanceTo(at('foot_r'))) / 2 }; });
+        const knee = s => { const k = at('calf_' + s), t = k.clone().sub(at('thigh_' + s)); return t.angleTo(at('foot_' + s).sub(k)) * 57.3; }, fwd = v => v.x * Math.sin(y) + v.z * Math.cos(y);
+        return { knee: Math.max(knee('l'), knee('r')), top: Math.max(l.y, r.y), split: Math.abs(fwd(l) - fwd(r)), high: (l.y + r.y) / 2, ahead: (l.x + r.x) / 2 * Math.sin(y) + (l.z + r.z) / 2 * Math.cos(y), wide: at('hand_l').distanceTo(at('hand_r')), leg: (at('thigh_l').distanceTo(at('foot_l')) + at('thigh_r').distanceTo(at('foot_r'))) / 2 }; });
       const n = o => JSON.stringify(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(2)])));
       const hang = await read(); await t.eval(() => { SR.In.fake = { jump: 1 }; }); await t.run(750); const up = await read(); await t.eval(() => { SR.In.fake = { crouch: 1 }; }); await t.run(850); const down = await read(); await t.eval(() => { SR.In.fake = null; });
       const all = ' climbing ' + n(up) + ', hanging ' + n(hang) + ', sinking ' + n(down);
       t.check(up.ahead < -.1 && up.leg > hang.leg + .02, 'the climb is no long push with the arms behind:' + all);
-      t.check(down.high > hang.high + .45 && down.wide > hang.wide + .2, 'sinking, the arms are not spread high and wide:' + all);
+      t.check(up.knee < 14, 'climbing, a knee stays bent:' + all);
+      t.check(down.high > hang.high + .3 && down.wide > hang.wide + .2, 'sinking, the arms are not held out wide:' + all);
+      t.check(down.top < .1 && down.split > .3, 'sinking, seen from the side it is one raised arm: a hand is up over its shoulder, or the two are not one ahead and one behind:' + all);
     },
     'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next': async t => {
       await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
@@ -147,6 +150,20 @@ export default {
       t.check(into > 1.5, 'in the turn his chest curves ' + into.toFixed(1) + ' degrees into it');
       t.check(trail < 6, 'in the turn his legs are flung ' + trail.toFixed(1) + ' degrees wide');
       t.check(Math.abs(end[0]) < 2.5 && Math.abs(end[1]) < 2.5, `after it he is still bent ${end[0].toFixed(1)} and ${end[1].toFixed(1)} degrees`);
+    },
+    'the crew thrown off a sinking gunboat are drawn, in the air and in the sea, though the sea bed is far below them': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 14, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {};
+        const b = window.__b = SR.Foes.boat(600, 420, { yaw: 1.6, speed: 4 }), hit = (part, kind, dmg) => b.hurt(dmg, { kind, part: b.parts[part], at: b.parts[part].c, dir: new THREE.Vector3(0, 0, 1), from: P.cpos, force: 9 }); hit('turret', 'punch', 400); b.hp = 1; hit('hull', 'bolt', 9999); });
+      // a camera close on each man's hips, as when you fly past: which of his skinned meshes does the renderer take?
+      const look = () => t.eval(() => SR.G.foes.filter(m => m !== window.__b && m.a && m.a.rag).map(m => { const R = SR.R, c = R.camera, was = [c.position.clone(), c.quaternion.clone()], at = m.a.bones.pelvis.getWorldPosition(new THREE.Vector3()); let drawn = 0;
+        const skins = m.a.meshes.filter(o => o.isSkinnedMesh && o.visible); skins.forEach(o => { o.onBeforeRender = () => { drawn++; }; });
+        c.position.set(at.x + 3.5, at.y + 1, at.z + 4.5); c.lookAt(at); c.updateMatrixWorld(true); R.draw(1 / 600); skins.forEach(o => { o.onBeforeRender = () => {}; }); c.position.copy(was[0]); c.quaternion.copy(was[1]); c.updateMatrixWorld(true);
+        return { up: +(at.y - SR.Water.height(at.x, at.z)).toFixed(1), deep: +(at.y - m.a.root.position.y).toFixed(1), skins: skins.length, drawn: drawn > 0 }; }));
+      await t.run(800); const air = await look(); await t.run(2400); const sea = await look();
+      const all = ' in the air ' + JSON.stringify(air) + ', in the water ' + JSON.stringify(sea);
+      t.check(air.length === 2 && sea.length === 2 && air.every(m => m.up > 1.5 && m.deep > 6 && m.skins > 0) && sea.every(m => m.up < .5), 'there are not two men thrown over a deep sea:' + all);
+      t.check(air.concat(sea).every(m => m.drawn), 'a man of the crew is not drawn:' + all);
     },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
@@ -982,6 +999,7 @@ export default {
   },
 
   breaks: [
+    { name: 'the body is culled with the sea bed', file: 'js/rag.js', find: 'cullAt(a, p.pelvis);', put: '', test: 'the crew thrown off a sinking gunboat are drawn, in the air and in the sea, though the sea bed is far below them' },
     { name: 'the time before a restart is lost', file: 'js/menu.js', find: 'show(null); bank(); if (!cp', put: 'show(null); if (!cp', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'the clock of the title counts for the chapter', file: 'js/menu.js', find: 'G.time; N.on = false; }', put: 'G.time; }', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'a later save point counts as played from the start', file: 'js/menu.js', find: 'N.id !== id || N.cp !== cp)', put: 'N.id !== id)', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
@@ -1000,8 +1018,10 @@ export default {
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
-    { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
-    { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
+    { name: 'sinking, both hands are up over his head', file: 'js/poses.js', find: 'armL: arm([.62, -.44, .65], [.46, .10, .88], [.42, .02, .91], [.05, -.99, .08], 7), armR: arm([-.80, -.40, -.45], [-.80, .12, -.59], [-.76, .14, -.63], [-.04, -.99, .10], 8)', put: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
+    { name: 'climbing, one knee stays bent', file: 'js/poses.js', find: '[-.02, -.999, -.04]', put: '[-.015, -.955, -.29]', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
+    { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'armL: arm([.62, -.44, .65], [.46, .10, .88], [.42, .02, .91], [.05, -.99, .08], 7), armR: arm([-.80, -.40, -.45], [-.80, .12, -.59], [-.76, .14, -.63], [-.04, -.99, .10], 8)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
+    { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
     { name: 'the side dash rolls at one even speed', file: 'js/bird.js', find: 'S.dashS * rolled(1 - S.dashT / TF.dashT)', put: 'S.dashS * (1 - S.dashT / TF.dashT)', test: 'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next' },
     { name: 'an arm starts at full speed out of a flight', file: 'js/bird.js', find: 'brA = M.damp(brA, brakeK, 18, dt);', put: 'brA = brakeK;', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
     { name: 'out of a flight the arms hang', file: 'js/bird.js', find: 'if (openK > .01) AN.mix(T1, PO.flare, openK);', put: '', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },

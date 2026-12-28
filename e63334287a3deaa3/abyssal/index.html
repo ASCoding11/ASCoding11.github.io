@@ -1305,7 +1305,7 @@ function dlev(a,b,max){
   return d[m][n];
 }
 function buildPrompt(p){
-  const strip = p.strip ? new RegExp("\\b("+p.strip.map(w=>norm(w)).join("|")+")\\b","g") : null;
+  const strip = p.strip ? new RegExp("\\b(the )?("+p.strip.map(w=>norm(w)).join("|")+")\\b","g") : null;
   p.keyFn = s => { let n=norm(s,p.keepArticle); if(strip){ const c=n.replace(strip," ").replace(/\s+/g," ").trim(); if(c) n=c; } return n; };
   const key = s => p.keyFn(s).replace(/ /g,"");
   p.idx=new Map(); p.canonIdx=new Map(); p.byTier=[[],[],[],[],[],[]]; p.recs=[];

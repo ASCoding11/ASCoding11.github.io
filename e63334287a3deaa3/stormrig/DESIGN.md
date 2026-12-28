@@ -167,8 +167,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
   well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
 * **Up, hang and down are three shapes** (`rise`, `hover`, `sink` in poses.js): climbing, one long line with straight arms down and behind the hips
-  and the legs together; hanging, at rest; sinking, the arms spread high and wide and the legs apart. Let go of the climb and the knees ride up and the
-  arms float out for a moment (a push on the springs in `climb()`).
+  and the legs together and straight (the soft idle bend in the knees goes out with `riseK`); hanging, at rest; sinking, the arms held out wide with
+  the hands near chest height, one a little ahead and one a little behind, and the legs apart. Both hands in one plane, or over the head, read from
+  exactly side-on as a single raised arm. Let go of the climb and the knees ride up and the arms float out for a moment (a push on the springs in `climb()`).
 * **Braking is a stop, not a lounge** (`brake` in poses.js, `brakeK` in bird.js): coming off fast flight one boot is driven out ahead, the other knee drawn up, the chest curled
   over them and both hands pushed forward below the chin. The whole body leans back only about 20 degrees; at 55 he lay as if in a chair and from behind put both hands up.
 * **The side dash's roll is wound up and comes to rest** (`rolled` in bird.js). At one even speed it went from nothing to 17 degrees a frame and back
@@ -273,6 +274,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
+* **A thrown body is drawn wherever it is** (`cullAt` in rag.js). The ragdoll keeps the actor's root on the ground under
+  the hips, and each skinned mesh is culled by a sphere on that root. Over the sea the ground is the bed, 17 to 25 m down,
+  so the crew of a sinking gunboat were never seen, in the air or floating: only their guns. The spheres now ride on
+  the hips and go back to the root when he gets up. The root stays where it was.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A man's shot is seen** (`a.recoil` = 2.8 on the Wreckers, foes.js; `_kick` in chars.js). Their guns moved a few centimetres, and the gun
   dropped to the hip the moment a burst ended, so from across a square nothing happened but a flash. Now the muzzle jumps about 15 degrees and the

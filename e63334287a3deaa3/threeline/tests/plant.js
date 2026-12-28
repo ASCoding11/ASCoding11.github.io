@@ -4,9 +4,10 @@
 const { chromium } = require('playwright'), PORT = process.env.PORT || 8000;
 // the most a foot may slide in one of these moves, in cm, as an average (before: dez's kick 29, his whirl 124, pip's hop kick 37;
 // punches: dez's cross 53, pip's jab 80, cross 37, hook 46, marlow's right 76, left 39, uppercut 49)
-const MOST = { dez: { jab: 45, kick: 20, whirl: 55, cross: 40 }, pip: { hopKick: 22, jab: 30, cross: 25, hook: 30 }, marlow: { right: 18, left: 26, uppercut: 40 } };
+const MOST = { dez: { jab: 45, kick: 20, whirl: 55, cross: 40 }, pip: { hopKick: 22, jab: 30, cross: 25, hook: 30 }, marlow: { right: 18, left: 26, haymaker: 25, uppercut: 18 } };
 // the most a foot may lurch: how much further it goes in one frame than in the frames before and after it, in cm (before: pip 25, dez 30, marlow 27)
 const LURCH = 18;
+const BENT = 145, CLIMB = 7; // an uppercut: degrees at the elbow (180 is a straight arm), and cm
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
   let bad = 0, n = 0; const say = (ok, what) => { n++; if (!ok) bad++; console.log(ok ? '  ok' : ' BAD', what); };
@@ -31,6 +32,12 @@ const LURCH = 18;
           const y = a.root.position.y, now = (a.moves || []).filter(m => !m.old && !m.def.proc).pop() || null, q = {};
           if (now !== was) { was = now; cur = null; if (now) { cur = M[now.name] = M[now.name] || { n: 0, l: 0, r: 0 }; cur.n++; } }
           for (const s of ['l', 'r']) { q[s] = a.bones['ball_' + s].getWorldPosition(new V()); q[s].h = q[s].y - y; if (old && cur && q[s].h < .05 && old[s].h < .05) cur[s] += Math.hypot(q[s].x - old[s].x, q[s].z - old[s].z); }
+          /* an uppercut goes up: from the moment it lands the elbow stays bent and the fist keeps climbing */
+          if (now && now.name === 'uppercut' && now.t > .24 && now.t < .36) {
+            const g = k => a.bones[k + now.def.hand].getWorldPosition(new V()), s = g('upperarm_'), e = g('lowerarm_'), h = g('hand_'), m = M.uppercut;
+            m.bend = Math.max(m.bend || 0, 180 - e.clone().sub(s).angleTo(h.clone().sub(e)) * 57.3); if (cur.from === undefined || now !== cur.of) { cur.of = now; cur.from = h.y; cur.top = h.y; (m.up = m.up || []).push(0); }
+            cur.top = Math.max(cur.top, h.y); m.up[m.up.length - 1] = cur.top - cur.from;
+          }
           old = q;
         }
         f.gone = true; f.alive = false; if (f.a) f.a.setVisible(false); tick(); G.foes.length = 0;
@@ -51,12 +58,18 @@ const LURCH = 18;
         }
         f.gone = true; f.alive = false; if (f.a) f.a.setVisible(false); tick(); G.foes.length = 0;
       }
+      for (const k in M) delete M[k].of;
       return { M, lurch: lurch * 100, where };
     });
     for (const k in MOST[hero]) {
       const m = r.M[k] || { n: 0, l: 0, r: 0 }, l = m.l / m.n * 100, d = m.r / m.n * 100;
       say(m.n >= 10, `${hero}, times the ${k} was thrown: ${m.n}   wanted 10 or more`);
       say(Math.max(l, d) <= MOST[hero][k], `${hero}, ${k}: the left foot slides ${l.toFixed(0)} cm on the ground, the right ${d.toFixed(0)} cm   wanted ${MOST[hero][k]} at most`);
+    }
+    if (r.M.uppercut) {
+      const m = r.M.uppercut, up = m.up.reduce((x, y) => x + y, 0) / m.up.length * 100;
+      say(m.bend <= BENT, `${hero}, uppercut: the straightest its elbow gets from the hit on: ${m.bend.toFixed(0)} degrees   wanted ${BENT} at most`);
+      say(up >= CLIMB, `${hero}, uppercut: the fist climbs ${up.toFixed(0)} cm after it lands   wanted ${CLIMB} or more`);
     }
     say(r.lurch <= LURCH, `${hero}, the furthest a foot lurches in one frame: ${r.lurch.toFixed(0)} cm (${r.where})   wanted ${LURCH} at most`);
     say(!errs.length, `${hero}, page errors: ${errs.length} ${errs[0] || ''}`); await p.close();
