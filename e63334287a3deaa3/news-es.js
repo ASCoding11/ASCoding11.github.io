@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: leans into a run, debris stays on slopes": "Battle Royale: inclinación al correr y escombros que se quedan en las cuestas",
+    "Battle Royale": "Battle Royale",
+    "Characters lean into a start and rock back to a stop.": "Los personajes se inclinan al arrancar y se echan hacia atrás al frenar.",
+    "Pieces broken off walls and crates now land on the ground under them, even on slopes.": "Los trozos de muros y cajas rotos ahora caen sobre el suelo que tienen debajo, incluso en cuestas.",
     "Flip Rider: sound comes back after erasing your progress": "Flip Rider: el sonido vuelve después de borrar tu progreso",
     "Flip Rider": "Flip Rider",
     "If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.": "Si silenciabas el juego y luego borrabas tu progreso, seguía en silencio aunque el silencio estaba desactivado. Ahora se oye de nuevo enseguida.",

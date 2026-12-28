@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.8', title: 'Battle Royale: leans into a run, debris stays on slopes', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Characters lean into a start and rock back to a stop.',
+      'Pieces broken off walls and crates now land on the ground under them, even on slopes.']},
     {date: '2026-12-28', version: '2.250.7', title: 'Flip Rider: sound comes back after erasing your progress', kind: 'fix',
      tags: ['Flip Rider'], items: [
       'If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.']},
