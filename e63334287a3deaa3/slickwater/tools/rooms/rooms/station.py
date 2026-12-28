@@ -210,6 +210,7 @@ def stairs(R):
         for i in range(16): (x0, y0), (x1, y1) = ar[i], ar[i + 1]; fq(R, (x0, y0, 0), (x1, y1, 0), (x1, y1, .3), (x0, y0, .3), (0, 1, .15), 'subway', GREEN); k = 1.1; g = lambda a, b, m: (a * m, 1.55 + (b - 1.55) * (m + .06 * (m > 1)), -.03); fq(R, g(x0, y0, 1), g(x0, y0, k), g(x1, y1, k), g(x1, y1, 1), (0, 1, -9), 'subway', GREEN)
         for s in (-1, 1): fq(R, (s * x, 0, 0), (s * x, 0, .3), (s * x, 1.55, .3), (s * x, 1.55, 0), (0, 1, .15), 'subway', '#cbbf9f'); R.box(s * (x + .065), 0, -.015, .13, 1.55, .03, 'subway', GREEN, bevel=0); R.solid(s * (x + (w / 2 - x) / 2), 0, .15, w / 2 - x + .05, 4, .3, 0, 'stone')
         L = n * run; Z = .3 + L + 1.2
+        R.solid(0, LOW, .1, 2 * x, -LOW, .5, 0, 'stone')   # the floor in the thick of the wall: the platform's ends at the wall's face and the first step starts behind it
         for i in range(n):
             y = (i + 1) * rise; z = .3 + i * run; R.quad((x, y - rise, z), (-x, y - rise, z), (-x, y, z), (x, y, z), 'granite', '#8f8878'); R.poly([(-x, z), (x, z), (x, z + run), (-x, z + run)], y, 'granite', '#a39c8c') ; R.solid(0, 0, z + run / 2, 2 * x, y, run, 0, 'stone')
         Y = n * rise; R.poly([(-x, .3 + L), (x, .3 + L), (x, Z), (-x, Z)], Y, 'granite', '#a39c8c'); R.solid(0, 0, (.3 + L + Z) / 2, 2 * x, Y, 1.2, 0, 'stone'); R.poly([(-x, 0), (x, 0), (x, .3), (-x, .3)], 0, 'granite', '#a39c8c')

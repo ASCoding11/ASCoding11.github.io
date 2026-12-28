@@ -20,8 +20,18 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   out of all 53 packs, once; **never run it on a packed room again** (a room baked anew has it done by `bake.py`). Chrome, brass, paint and the shiny floors showed a mosaic, which was the relief pictures' own packing: they are kept
   without loss now (`relief` in `surfs.py`, `smooth.py`). The veil on a shop's front window goes while you are inside (`uVeil` in `js/rooms.js`). The plainest nine were built again with more
   in them (28 December): precinct, records, tower, the flat on the park, bookshop, laundry, the law firm's lobby, gallery and seaport; the pieces are in `tools/rooms/dress.py` (portraits, notice boards, flags,
-  typewriters, papers, umbrellas, wall panels, rails). `tests/rooms-check.js` ends with code 0 even when it prints BAD: read its lines. Some BAD lines on `tower`, `parkflat`, `books0`, `laundry0`, `gallery` and `seaport` are limits of that
-  test (rooms inside a landmark have no front of their own, points on the pavement); the packs from before the rebuild give the same ones.
+  typewriters, papers, umbrellas, wall panels, rails). `node tests/rooms-check.js <ids>` (no ids: only the
+  garage) now asks the right questions of every kind of room: rooms inside a landmark fold its front away, some have no street door, some stand up a stoop. It walks every
+  street door, floods the floor from there, and says BAD (and ends with code 1) when a place cannot be reached or a player could walk out through a wall or fall through a gap in the floor. "did not come in" only
+  means the machine was busy: run that room again alone. The Arch's walls give way only while the player is in it, so the check puts a stand-in there first. An everyday shop's id has a number (`tavern0`), its pack has none.
+- **Walls you could walk through**: beside the towers of the church and the cathedral, at the museum's staff passage, and beside the four stairs and along the shop fronts upstairs in the
+  Oculus. The picture had a wall there, the collision boxes did not. Fixed in the packs and in `tools/rooms/rooms/*.py`, so a new bake keeps them. `R.wall()` adds its own boxes; a
+  recess or an arch made of loose pieces needs `R.solid()`.
+- **A floor that was drawn but not solid**: the doorway at the foot of the station's exit stairs (a drop of 1.1 m onto the track bed). `R.poly()` only draws; a floor needs `R.solid()` too.
+- **The Oculus upstairs**: the four stairs stopped under the gallery's slab and the gallery had no solid floor. The slab is open over the stairs now and you can walk the gallery on both sides.
+- **A room with stairs must list them** (`flights` in `js/rooms/<id>.js`): the route finder knows only the ground floor otherwise. With the redrawn stairs of the Oculus nobody found a way between the balconies and the floor until the four flights were listed.
+- **`rooms-check` had never really looked at the station, the pier and the subway**: the pier's piece of city lies further out than the test loaded (`reach` 220 there), the subway has no place of its own until the game puts it under a street (the test puts it under the deli's), and the station waits for its mission.
+- **Shut shutters and lift doors are one drawing** (`joined()` in `js/rooms.js`): the auction's slats went from 45 draw calls to 39. They split into slats again as soon as one moves.
 - **The Oculus' floor** is slabs of pale marble now, not a white speckle. **Signs whose words ran over their border** (about a dozen, in eight rooms) are drawn again: `sign()` in `stuff.py` keeps words inside the border, and
   `tools/rooms/repaint.py` swaps a sign in a packed room without lighting it again.
 - **Baking a room in a cloud session works.** `python3 -m venv` somewhere outside the repo, then pip: numpy scipy shapely mapbox_earcut trimesh embreex meshoptimizer pillow fonttools brotli. The fonts for signs come from npm
