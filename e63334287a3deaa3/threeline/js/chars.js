@@ -261,18 +261,31 @@
     var q = P.q, i = PEL, z = Math.sin(a / 2), c = Math.cos(a / 2), x = q[i], y = q[i + 1], u = q[i + 2], w = q[i + 3];
     q[i] = c * x - z * y; q[i + 1] = c * y + z * x; q[i + 2] = c * u + z * w; q[i + 3] = c * w - z * u;
   }
+  // How far in the turn is, 0 to 1: up to speed over the first third, then even, easing a little as the blow lands.
+  function turnIn(u) {
+    if (u >= 1) return 1; if (u <= 0) return 0;
+    var a = 0.3, b = 0.7, c = 0.6, y = u < a ? u * u / (2 * a) : u < b ? a / 2 + u - a : a / 2 + u - a - c * (u - b) * (u - b) / (2 * (1 - b));
+    return y / (1 - a / 2 - c * (1 - b) / 2);
+  }
   function spinOf(m, ct, w, P) {
-    var h = A.turned(m.c, ct), s = m.spin, full = 2 * Math.PI;
+    var h = A.turned(m.c, ct), s = m.spin, full = 2 * Math.PI, d = m.def, t = m.t + m.laps * m.dur, T = d.hit ? contactT(d) : d.in || 0.13;
     if (!s) {
-      s = m.spin = { h: h, w: 0, base: M.clamp(poseHeading(P), -1, 1), dir: A.turned(m.c, m.c.dur) < h ? -1 : 1, on: 0, cut: false };
+      s = m.spin = { h: h, w: 0, v: 0, base: M.clamp(poseHeading(P), -1, 1), dir: A.turned(m.c, m.c.dur) < h ? -1 : 1, on: 0, end: 0, home: 0, off: 0, cut: false };
       s.on = h - s.base; s.on -= full * Math.round(s.on / full); if (s.on * s.dir < -2) s.on += full * s.dir;
+      s.end = s.on + A.turned(m.c, clipTime({ c: m.c, def: d, t: T, dur: m.dur, speed: m.speed, laps: 0 })) - h;
     }
-    s.on += h - s.h; s.h = h;
+    s.on += h - s.h; s.h = h; s.v = s.on;
+    // The clip starts facing somewhere else, as much as half a turn away. Brought in with the pose, all of that went by in five frames.
+    // It has its own way in, at an even speed, and is all there when the blow lands.
+    if (t < T) s.v = s.end * turnIn(t / T);
+    // Right round once and facing the front again after the blow: that is where it stops. Some clips turn on, and coming home from there took it round again.
+    else if (!s.home && d.hit && t > d.hit[1] && s.on * s.dir > full - 0.1) s.home = t;
+    if (s.home) s.v += (full * s.dir - s.v) * M.smooth((t - s.home) / 0.16);
     if (w < s.w - 1e-4 && !s.cut) {   // going out: home by the near way, or on round once it is past a third of a turn
-      var by = s.on * s.w, to = by - full * Math.round(by / full); if (to * s.dir > 2.1) to -= full * s.dir;
-      s.cut = true; s.on += (to - by) / s.w;
+      var by = s.v * s.w, to = by - full * Math.round(by / full); if (to * s.dir > 2.1) to -= full * s.dir;
+      s.cut = true; s.off = (to - by) / s.w;
     }
-    s.w = w; return s;
+    s.v += s.off; s.w = w; return s;
   }
   // While a whole-body move fades in, the hips under it keep the angle they started at from the move's own. Left to turn on
   // (a roll cut into by a kick, upside down), they passed half a turn from it and the blend swapped to the other way round.
@@ -947,7 +960,7 @@
         var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1);
         if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); }
         if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
-        if (sp1) turn += sp1.on * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
+        if (sp1) turn += sp1.v * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
         if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
         else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w); }
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
