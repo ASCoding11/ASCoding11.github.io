@@ -84,9 +84,10 @@ for (const game of NAMES) {
     const ps = []; for (const n of ['Ann', 'Ben', 'Cat']) { const p = await newPlayer(lab, game, { name: n }); await openGame(p, game); ps.push(p); }
     await Promise.all(ps.map(p => join(p, code, p.name, 12000)));
     const full = /already has two|ya tiene dos/, out = await until(async () => { const l = []; for (const p of ps) if (await told(p, full)) l.push(p); return l.length === 1 && l; }, 15000);
-    if (!ok(out, 'three pressed Join at once and nobody was told the room is full')) return;
+    const all = async () => { const l = [], n = await nodes(lab, game, code); for (const p of ps) { const v = await view(p); l.push([p.name, (await told(p, full)) ? 'told' : 'in', String(v.uid).slice(0, 5), v.host, v.people]); } return JSON.stringify([l, Object.entries(n).map(([k, v]) => [k.slice(0, 5), v && v.j, v && v.ts])]); };
+    if (!ok(out, 'three pressed Join at once and not exactly one was told the room is full: ' + (out ? '' : await all()))) return;
     const c = out[0], two = ps.filter(p => p !== c); for (const p of two) p.uid = (await view(p)).uid;
-    const first = await until(async () => { const r = Object.entries(await nodes(lab, game, code)).filter(([, v]) => v && v.j).sort((x, y) => x[1].j - y[1].j); return r.length === 2 && r[0][0]; }, 8000);
+    const first = await until(async () => { const r = Object.entries(await nodes(lab, game, code)).filter(([, v]) => v && v.j).sort((x, y) => x[1].j - y[1].j || (x[0] < y[0] ? -1 : 1)); return r.length === 2 && r[0][0]; }, 8000);
     if (!ok(first && two.some(p => p.uid === first), 'the room does not hold just the two who are in')) return;
     const a = two.find(p => p.uid === first), b = two.find(p => p !== a); await begin(a, b); const was = await look(a);
     b.line.cut(); await sleep(5000); await join(c, code, 'Cat', 8000); await sleep(4000);
