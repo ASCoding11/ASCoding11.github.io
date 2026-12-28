@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.6', title: 'Battle Royale: better view aiming up, clearer crate breaks', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aiming upward with a gun held over the shoulder now shows more of your character.',
+      'Breaking a crate now throws bigger boards and a puff of sawdust you can see from further away.']},
+    {date: '2026-12-28', version: '2.250.5', title: 'Flip Rider: lit ramps pay in full', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.']},
     {date: '2026-12-28', version: '2.250.4', title: 'Forkful: your hint stays on the board', kind: 'fix',
      tags: ['Forkful'], items: [
       'The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn\'t get them back.']},
