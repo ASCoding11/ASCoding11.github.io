@@ -61,7 +61,9 @@ why) before changing it.
   `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
   In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
-  not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
+  not drop it. When the hand that strikes is the one that has just struck (the `right` after the `haymaker`),
+  `AP.move` gives it `tin` .12 to .14 s instead of its own `in`, or the arm is yanked back faster than it punches
+  (`tests/chain.js`, strip `combo4`); the blow still lands at the same time. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
   The two charges, the crouch before the big leap (`act.coil`) and the held haymaker (`act.hayWind`), must never freeze:
   each has a first, a loaded and a strained pose (`coilA`, `coil`, `coilD`, `coilE`; `hayWind`, `hayLoad`, and `hayAir`
