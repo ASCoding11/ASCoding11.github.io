@@ -86,6 +86,14 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-l
 #album figure.night{outline:5px solid var(--star);outline-offset:0}#album figure.night::before{content:attr(data-r);position:absolute;left:-6px;top:-17px;background:var(--star);border:3px solid var(--ink);border-radius:8px;padding:5px 11px 6px;font:400 17px/1 var(--d);transform:rotate(-3deg)}
 #night{display:block;width:100%;min-height:44px;margin:-4px 0 8px;padding:6px 4px;background:none;border:0;color:var(--ink);font:400 20px/1.15 var(--h);text-align:center}#night.on{background:var(--star);border:3px solid var(--ink);border-radius:14px;cursor:pointer}
 @media (min-width:700px) and (min-height:560px){#album{grid-template-columns:1fr 1fr}}
+/* the round card on a computer: the words on the left and big Yes and No pictures on the right, so it can be read across a room and still fits a low window */
+@media (min-width:900px) and (min-height:521px){
+  #intro .sheet{width:min(100%,980px);padding:22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-rows:auto 1fr repeat(7,auto) 1fr auto;gap:0 22px}
+  #inRow{grid-area:1/1/2/3;margin-bottom:16px}#inRow li{flex:0 1 104px}#inK{grid-area:3/1}#inT{grid-area:4/1}#inGo{grid-area:5/1}#inTip{grid-area:6/1}#inRival{grid-area:7/1}#inDare{grid-area:8/1}#inAims{grid-area:9/1}
+  :is(#inT,#inGo,#inTip,#inRival,#inDare,#inAims){margin-top:10px}#intro .ex{grid-area:2/2/11/3;align-self:center;gap:16px}#ready{grid-area:11/1/12/3;margin-top:18px}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:640px){#intro .sheet{padding:14px 20px}#inRow{margin-bottom:8px}#ready{margin-top:10px}}
+@media (min-width:1600px) and (min-height:880px){#intro .sheet{zoom:1.3}}
 @media (max-width:359px){.who{grid-template-columns:46px 92px 46px;justify-content:center}.nm{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px}.go{font-size:23px}}
 /* a small phone: the button is smaller and the line about you moves out of its way */
 @media (max-height:719px) and (orientation:portrait){#hop{width:96px;height:96px;font-size:25px;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 16px)}#me{left:37%}#hint{bottom:calc(var(--sb) + 8px);height:84px}}
