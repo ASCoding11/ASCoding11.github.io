@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.7', title: 'Flip Rider: sound comes back after erasing your progress', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.']},
     {date: '2026-12-28', version: '2.250.6', title: 'Battle Royale: better view aiming up, clearer crate breaks', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Aiming upward with a gun held over the shoulder now shows more of your character.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flip Rider: sound comes back after erasing your progress": "Flip Rider: el sonido vuelve después de borrar tu progreso",
+    "Flip Rider": "Flip Rider",
+    "If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.": "Si silenciabas el juego y luego borrabas tu progreso, seguía en silencio aunque el silencio estaba desactivado. Ahora se oye de nuevo enseguida.",
     "Battle Royale: better view aiming up, clearer crate breaks": "Battle Royale: mejor vista al apuntar arriba y cajas que se ven romper",
     "Battle Royale": "Battle Royale",
     "Aiming upward with a gun held over the shoulder now shows more of your character.": "Al apuntar hacia arriba con un arma al hombro, ahora se ve más de tu personaje.",
