@@ -4548,6 +4548,8 @@ const SWING_END=.45,SWING_HIT=140,HIT_STOP=.065,SWING_REL=.16;
 // Catmull-Rom through four values at t (0 to 1, between b and c)
 const crom=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
 const CB_POLE=new V3(1,-.7,.25);
+// the left arm once a swing close to something has to let go of the bar: low by the side, the elbow bent, as a counterbalance
+const CB_FREE=pose({L:[-1.3,.35,-.08,1.15]});
 function makeModel(hex,skinIx,fit,face){
   fit=fitOf(fit);face=faceOf(face);
   const g=new THREE.Group();g.scale.setScalar(BS);
@@ -4617,14 +4619,17 @@ function gunPoint(e,ly,lz,lx){const m=e&&e.model;if(e===player&&m&&!m.visible&&e
   return _gt.set(lx||0,ly,lz).applyQuaternion(g.quaternion).add(g.position).multiplyScalar(BS).applyAxisAngle(Y_AX,e.yaw).add(e.pos)}
 const gunTip=(e,wid)=>GUN_TIP[wid]?gunPoint(e,GUN_TIP[wid][0],GUN_TIP[wid][1]):null;
 const _hang=new THREE.Vector3(-.46,.98,-.04);
-// their gun is tipped up out of a wall's way: flashes and streaks then start at the shot's own start, not up at the muzzle
+// their gun is tipped up out of a wall's way: the flash then comes out of the raised barrel, pointing along it, not at the wall
+// where the shot starts; a shot that lands right there has no streak, and a longer one has its streak from the muzzle
 const gunUp=e=>!!(e&&e.model&&e.model.visible&&e.model.userData.tk>.35);
+const _cbV=new V3(),_cbW=new V3(),_cbQ=new THREE.Quaternion(),_bd=new V3(),barrelDir=e=>_bd.set(0,0,-1).applyQuaternion(e.model.userData.gun.quaternion).applyAxisAngle(Y_AX,e.yaw);
 // a spent case hops out of the right-hand side (shotgun shells are red); only near the camera, and not with reduced motion
 function shell(e,wid){if(RM)return;const p=gunPoint(e,.19,-.08,.07);if(!p||p.distanceToSquared(camera.position)>900)return;const r=rightOf(e.yaw);
   bit(p,new V3(r.x*(1.6+Math.random())+(Math.random()-.5),2.2+Math.random()*1.2,r.z*(1.6+Math.random())+(Math.random()-.5)),famOf(wid)==='sg'?0xe8483f:0xffc93c,famOf(wid)==='sg'?.075:.05,.55,13)}
 // p: where the shot starts (used when the weapon itself isn't in view). Returns nothing; sets the weapon moving in e's hands.
 function muzzleFlash(e,p,dir,wid){
-  const F=FLASH[wid]||[.6,1],fam=famOf(wid),tip=gunTip(e,wid);let q=gunUp(e)?p:tip||p,sz=F[0];
+  const F=FLASH[wid]||[.6,1],fam=famOf(wid),tip=gunTip(e,wid);let q=tip||p,sz=F[0];
+  if(tip&&gunUp(e))dir=barrelDir(e).clone();
   if(e===player&&!tip&&player.alive){   // looking down your own sights: a small flash under the sight, none in a scope
     if(fam==='sr')q=null;else{q=_gt.copy(camera.position).addScaledVector(dir,1.3);q.y-=.2;sz*=.45}}
   const vmf=e===player&&tip&&!e.model.visible;if(vmf)sz*=.13*Math.tan(camera.fov*Math.PI/360)/.4245;   // from your gun drawn at the eye, half a metre away: a flash its size
@@ -5539,12 +5544,12 @@ function killFeed(k,v,w){
 function muzzleOf(e){return e.pos.clone().add(new V3(0,MUZ_Y,0)).addScaledVector(rightOf(e.yaw),.3*BS).addScaledVector(fwdOf(e.yaw,e.pitch),.5*BS)}
 function resolveShot(shooter,w,r,rays,color){
   const entAcc=new Map(),pcAcc=new Map(),mpAcc=new Map(),ends=[];let anyHit=false;
-  const tp=w!==CROW&&!gunUp(shooter)?gunTip(shooter,w.id):null;let vo=tp?tp.clone():null;   // the streak is drawn from the end of the barrel (the shot itself is unchanged)
+  const tp=w!==CROW?gunTip(shooter,w.id):null,up=!!tp&&gunUp(shooter);let vo=tp?tp.clone():null;   // the streak is drawn from the end of the barrel (the shot itself is unchanged)
   if(!vo&&shooter===player&&w!==CROW&&player.alive&&rays.length){vo=camera.position.clone().addScaledVector(rays[0].d,1.3);vo.y-=.2}   // down your own sights: from just under the sight
   for(const ry of rays){
     const res=raycast(arr(ry.o),arr(ry.d),ry.max,shooter,true);
     const end=ry.o.clone().addScaledVector(ry.d,res.t);ends.push(end);
-    if(w!==CROW)addTracer(vo&&res.t>1.5?vo:ry.o,end,color,w.id);
+    if(w!==CROW&&!(up&&res.t<=1.5))addTracer(vo&&res.t>1.5?vo:ry.o,end,color,w.id);   // (gun up, the wall right there: the flash and the hit are the picture)
     if(!res.hit)continue;anyHit=true;
     let dmg=w===CROW?CROW.dmg:wDmg(w,r);
     if(w.falloff)dmg*=res.t<6?1:Math.max(.3,1-(res.t-6)/22);
@@ -6557,8 +6562,8 @@ function handleEvent(from,e){
         if(actor.alive&&actor.pos.distanceToSquared(camera.position)<1600){const d=fwdOf(actor.yaw,actor.pitch),mz=muzzleOf(actor),r=raycast(arr(mz),arr(d),CROW.range,actor,true);
           if(r.hit){const p=mz.addScaledVector(d,r.t),mt=hitMat(r.hit,arr(p)),th=r.hit.kind==='piece'?r.hit.piece:r.hit.kind==='ent'?null:mpAt(r.hit.s,arr(p)),v=1/(1+camera.position.distanceTo(p)*.06);actor.swHit=true;
             setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sndAt(p);sfxCb('body',v);sndAt()}else{cbImpact(p,mt,d,v);jolt(th,d)}},SWING_HIT)}}}
-      const tp=actor&&!gunUp(actor)&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o;   // drawn from the end of their barrel when they are in view
-      if(Array.isArray(e.e))for(const p of e.e.slice(0,12))if(Array.isArray(p)){const v=new V3(+p[0],+p[1],+p[2]);if([v.x,v.y,v.z].every(isFinite)){addTracer(vo,v,0xffb08a,String(e.w));spark(v);if(!fd){fd=v.clone().sub(o).normalize();muzzleFlash(actor,o,fd,String(e.w))}}}
+      const tp=actor&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o,up=!!tp&&gunUp(actor);   // drawn from the end of their barrel when they are in view
+      if(Array.isArray(e.e))for(const p of e.e.slice(0,12))if(Array.isArray(p)){const v=new V3(+p[0],+p[1],+p[2]);if([v.x,v.y,v.z].every(isFinite)){if(!(up&&v.distanceToSquared(o)<=2.25))addTracer(vo,v,0xffb08a,String(e.w));spark(v);if(!fd){fd=v.clone().sub(o).normalize();muzzleFlash(actor,o,fd,String(e.w))}}}
       sndAt(o);sfxShot(String(e.w),1/(1+camera.position.distanceTo(o)*.05));sndAt();
     }
     // builds (pd) and map pieces (md) at the health the shooter reports, the lowest wins, but no lower than one shot of
@@ -8592,11 +8597,22 @@ function poseModel(e,dt){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
     const b=u.bones;b[0].updateMatrix();b[1].updateMatrix();_cM.multiplyMatrices(b[0].matrix,b[1].matrix);_cq.multiplyQuaternions(b[0].quaternion,b[1].quaternion);
     let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){hy-=swd*.4;bp-=swd*1.2}}   // swapped to: what was in the hand goes down, then this comes up
-    if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
+    // a swing at a wall, a tree or a rock stops at its face (drawing only; what a swing hits is unchanged): room is how far
+    // ahead it is, the hand stays short of it and the bar stays up, its head against it, instead of going inside; close in
+    // (bk) the hand stays out to the right and lets go with the left, so the bar isn't hidden behind your own chest
+    let room=9;if((u.swOn||u.relT<SWING_REL)&&e.st==='ground'){const d=fwdOf(ey,0),r=raycast([e.pos.x,e.pos.y+1.2*BS,e.pos.z],arr(d),1.8*BS,e,false);if(r.hit)room=r.t/BS-.04}
+    let bk=0;
+    if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);const s=Math.max(0,.1-room-_ht.z);bk=clamp(s/.2,0,1);_ht.z+=s;_ht.x+=Math.max(0,.4-_ht.x)*bk;armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
     b[3].updateMatrix();b[5].updateMatrix();_cN.multiplyMatrices(_cM,b[3].matrix).multiply(b[5].matrix);_ht.set(ARM_H[1][0]-ARM_E[1][0],ARM_H[1][1]-ARM_E[1][1],ARM_H[1][2]-ARM_E[1][2]).applyMatrix4(_cN);   // the hand
     _pe.set(bp,pf[11],0,'YXZ');g.quaternion.setFromEuler(_pe).premultiply(_cq);g.scale.set(1,1,1);
     _gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh);
-    if(pf[15]>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15],0,1))}   // the left hand joins on the bar for the swing
+    if(room<9){const v=_cbV.set(0,.1,-.8).applyQuaternion(g.quaternion),L=v.length(),z0=-room-g.position.z;
+      if(v.z<z0){const w=_cbW.copy(v);w.z=Math.min(z0,L);const h=L*L-w.z*w.z;w.x+=Math.max(0,.45*L-w.x)*clamp((z0-v.z)/.3,0,1);w.x=clamp(w.x,-Math.sqrt(h),Math.sqrt(h));   // (and its head out to the right, past your own body, where it can be seen)
+        w.y=Math.sqrt(Math.max(0,h-w.x*w.x));
+        g.quaternion.premultiply(_cbQ.setFromUnitVectors(v.divideScalar(L),w.divideScalar(L)));_gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh)}}
+    const fk_=u.cbk=(u.cbk||0)+(bk-(u.cbk||0))*(1-Math.exp(-dt*14));   // (eased, so the arm comes and goes without a pop)
+    if(fk_>.001){_pe.set(CB_FREE[2],CB_FREE[3],CB_FREE[4],'ZXY');b[2].quaternion.slerp(_cbQ.setFromEuler(_pe),fk_);b[4].quaternion.slerp(_cbQ.setFromAxisAngle(ARM_AX[0],CB_FREE[12]),fk_)}
+    if(pf[15]*(1-fk_)>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15]*(1-fk_),0,1))}   // the left hand joins on the bar for the swing
     // the strike leaves a pale streak behind the bar's head for a tenth of a second (a short arc about the shoulder each
     // frame, in the tracers' mesh, so no extra draw call), close to the camera only and not with reduced motion
     if(st>.095&&st<.3&&!RM&&g.visible&&camera.position.distanceToSquared(e.pos)<625){m.updateMatrix();
