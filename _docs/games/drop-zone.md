@@ -186,6 +186,13 @@ room, and G (or the touch Open/Take/Swap button) opens chests and swaps the item
 (with nothing in reach it edits the build you are aiming at, see Building and editing). Knocked-out players drop
 everything.
 
+**Reaching** (drawing only): opening a chest or taking something with G, or walking over a gun or a heal, shows the
+free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure leans and looks at it and the gun drops
+out of the way; over a chest the hand then lifts the lid, otherwise it brings the thing in to the chest. The chest opens and
+the item is taken at once, as before. Ammo and scrap walked over show nothing. Others' reaches come from the `o` and `u`
+events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept
+where a shot counts it.
+
 **Storm** (`STORM`, `makeStorm`): the circle (180 m radius, `R0`) covers the island at first, then closes in six
 phases toward seeded centres, each pulled toward the middle if it would fall at sea (first close 70 s after the
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to

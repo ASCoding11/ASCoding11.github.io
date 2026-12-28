@@ -592,6 +592,46 @@ export default {
         t.check(air > 60 && least > 0.245, `jumping with ${from.join(' ')} then ${to.join(' ') || 'nothing'} (stag ${stag}), the feet came within ${least.toFixed(2)} of each other (${air} frames off the ground)`);
       }
     },
+    'opening a chest and picking a gun up with G are seen: the free hand goes to it, and the head still counts': async t => {
+      await field(t); await t.run(600);
+      for (const what of ['a chest', 'a gun on the floor']) {
+        await t.eval(what => {
+          const D = __dz, p = D.player, c = window.__c;
+          D.keys.clear(); p.yaw = c.yaw + Math.PI; D.teleport(c.x - Math.sin(c.yaw) * 1.6, c.z - Math.cos(c.yaw) * 1.6, c.y);
+          D.items.clear(); D.itemList.length = 0; D.chests.forEach(o => { o.present = false; });
+          if (what === 'a chest') { c.present = true; c.open = false; } else D.give('pi');
+        }, what); await t.run(900);
+        if (what !== 'a chest') await t.eval(() => { const D = __dz, p = D.player; D.addItem({ id: 'zzar', t: 'ar', r: 0, n: 30, x: p.pos.x - Math.sin(p.yaw) * 1.3, y: p.pos.y, z: p.pos.z - Math.cos(p.yaw) * 1.3 }); });
+        const hand = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+          const h = new V(0.169, -0.013, -0.325).applyMatrix4(u.bones[4].matrixWorld), a = window.__aim; return h.distanceTo(new V(a[0], a[1], a[2])); });
+        await t.eval(what => { const p = __dz.player, c = window.__c; window.__aim = what === 'a chest' ? [c.x, c.y + .55, c.z] : [p.pos.x - Math.sin(p.yaw) * 1.3, p.pos.y + .2, p.pos.z - Math.cos(p.yaw) * 1.3]; }, what);
+        const rest = await hand(); await t.page.keyboard.down('g'); await t.run(34); await t.page.keyboard.up('g');
+        let near = rest, all = 0, head = 0;
+        for (let i = 0; i < 24; i++) {
+          await t.run(34); near = Math.min(near, await hand());
+          const r = await t.eval(() => { const D = __dz, e = D.player, m = e.model, V = e.pos.constructor; m.updateMatrixWorld(true);
+            // the drawn head (and hat) seen from either side: every point of a 3 cm grid that it covers gets a shot
+            const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), tris = [], S = .03;
+            m.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const G = o.geometry, si = G.attributes.skinIndex, I = G.index, v = new V(), at = k => I ? I.getX(k) : k;
+              for (let i = 0; i < (I ? I.count : G.attributes.position.count); i += 3) { const k = [at(i), at(i + 1), at(i + 2)]; if (!k.every(q => si.getX(q) === 7)) continue;
+                tris.push(k.map(q => { o.getVertexPosition(q, v).applyMatrix4(o.matrixWorld); return [(v.x - e.pos.x) * fx + (v.z - e.pos.z) * fz, v.y - e.pos.y]; })); } });
+            const cells = new Set();
+            for (const [a, b, c] of tris) { const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-10) continue;
+              for (let i = Math.ceil(Math.min(a[0], b[0], c[0]) / S); i <= Math.max(a[0], b[0], c[0]) / S; i++) for (let j = Math.ceil(Math.min(a[1], b[1], c[1]) / S); j <= Math.max(a[1], b[1], c[1]) / S; j++) {
+                const l1 = ((b[1] - c[1]) * (i * S - c[0]) + (c[0] - b[0]) * (j * S - c[1])) / den, l2 = ((c[1] - a[1]) * (i * S - c[0]) + (a[0] - c[0]) * (j * S - c[1])) / den;
+                if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) cells.add(i + ' ' + j); } }
+            let all = 0, head = 0;
+            for (const s of [-1, 1]) for (const c of cells) { const [i, j] = c.split(' ').map(Number), q = D.raycast([e.pos.x + fx * i * S - fz * s * 2.5, e.pos.y + j * S, e.pos.z + fz * i * S + fx * s * 2.5], [fz * s, 0, -fx * s], 4, null, true).hit;
+              if (q && q.kind === 'map') continue; all++; if (q && q.ent === e && q.head) head++; }
+            return [all, head]; });
+          all += r[0]; head += r[1];
+        }
+        const got = await t.eval(what => what === 'a chest' ? window.__c.open : __dz.player.inv.some(i => i && i.t === 'ar'), what);
+        t.check(got && rest - near > 0.2, `G at ${what}: ${got ? '' : 'nothing was taken; '}the free hand got ${((rest - near) * 100).toFixed(0)} cm nearer to it`);
+        t.check(all > 1000 && head / all >= 0.95, `G at ${what}: ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side while reaching (${all} shots)`);
+        t.check(await t.eval(() => !__dz.player.rch && !__dz.player.model.userData.rq), `the reach at ${what} never ended`);
+      }
+    },
     'running any way, no open trouser leg shows under the belt': async t => {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
@@ -661,6 +701,7 @@ export default {
     { name: 'the legs splay in under each other in the air', find: 'L0.rotation.z=Math.min(0,L0.rotation.z)-o;L1.rotation.z=Math.max(0,L1.rotation.z)+o;', put: 'L0.rotation.z-=o;L1.rotation.z+=o;', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
     { name: 'the lanes ease open again after a jump', find: 'eo=down?1:', put: 'eo=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
     { name: 'the foot in front in the air is not kept in front on landing', find: 'if(down&&(u.lr||0)<.08)u.stag=', put: 'if(0)u.stag=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
+    { name: 'nothing is seen when you open or take something', find: 'if(t>=REACH_END||RM||', put: 'if(1||', test: 'opening a chest and picking a gun up with G are seen: the free hand goes to it, and the head still counts' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },

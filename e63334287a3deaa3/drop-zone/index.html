@@ -5376,19 +5376,23 @@ function selectSlot(e,i){
 const byStairs=o=>o.y<walkH(o.x,o.z)+.7||!!inBld(o.x,o.y,o.z);
 function nearestChest(e,maxD,filter,stairs){let best=null,bd=maxD;for(const c of chests){const h=Math.abs(c.y-e.pos.y);if(!c.present||c.open||(h>2.2&&!(stairs&&byStairs(c)))||(filter&&!filter(c)))continue;const d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z)+(stairs?h*2:0);if(d<bd){bd=d;best=c}}return best}
 function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of itemList){const h=Math.abs(it.y-e.pos.y);if(h>1.8&&!(stairs&&byStairs(it)))continue;const d=Math.hypot(it.x-e.pos.x,it.z-e.pos.z)+(stairs?h*2:0);if(d<bd&&(!filter||filter(it))){bd=d;best=it}}return best}
-function doOpen(e,c){if(openChest(c)){if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
+function doOpen(e,c){if(openChest(c)){reach(e,c.x,c.y+.55,c.z,1);if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
+// Opening a chest or taking something with G (December 2026) is seen: the free hand goes to it (reachPose). Drawing only:
+// the thing is opened or taken at once, as before. lid: a chest, whose lid the hand then lifts.
+function reach(e,x,y,z,lid){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid}}   // (one at a time: a second never restarts it half way)
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
   if(!e.alive||e.st!=='ground')return;
   const c=nearestChest(e,2.8);if(c){doOpen(e,c);return}
   const it=nearestItem(e,2.4);if(!it)return;
-  if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
+  reach(e,it.x,it.y+.2,it.z);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
 }
 let autoT=0;
 function autoPickup(e,dt){
   e.autoT=(e.autoT||0)-dt;if(e.autoT>0)return;e.autoT=.15;
   const it=nearestItem(e,1.5,it=>(it.t==='mt'||isAmmo(it.t)||HEALS[it.t]||WEAP[it.t])&&canTake(e,it));
-  if(it)pickUp(e,it);
+  if(!it)return;
+  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z);pickUp(e,it);
 }
 // what's in reach, for the prompt
 function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestChest(e,2.8);if(c)return{c};const it=nearestItem(e,2.4);return it?{it}:null}
@@ -6322,7 +6326,7 @@ function updateBot(b,dt,t){
       if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
       else if(ai.goal.spot&&L<2.5){mx=mz=0;b.yaw=wrapAng(b.yaw+dt*3.4);if((ai.lookT+=dt)>1.8){const m=ai.mem.get(ai.goal.spot);if(m)m.done=true;setGoal(b,null)}}   // (where it last knew of them: a look all round, then on)
       else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it))pickUp(b,it);setGoal(b,null);ai.think=.1}}}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -6506,8 +6510,8 @@ function handleEvent(from,e){
       if(!pc&&edOk(s.kind,e.ed)&&!(performance.now()-(bdGone.get(k)||-1e9)<BD_GRACE)&&tryBuild(s,actor,true,actorId))pc=pieces.get(k);
       if(pc&&mayEditPc(actorId,pc)&&e.n>pc.en)editPiece(pc,e.ed,false,e.n);
     }}}
-  else if(e.k==='o'){const c=chests[e.c|0];if(c)openChest(c)}
-  else if(e.k==='u'){removeItem(String(e.id))}
+  else if(e.k==='o'){const c=chests[e.c|0];if(c&&openChest(c)&&actor)reach(actor,c.x,c.y+.55,c.z,1)}
+  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z);removeItem(String(e.id))}
   else if(e.k==='dr'){const it=cleanItem(e.it);if(it)addItem(it)}
   else if(e.k==='x'){
     const v=actor;if(Array.isArray(e.it))for(const d of e.it.slice(0,12)){const it=cleanItem(d);if(it)addItem(it)}
@@ -8169,7 +8173,16 @@ function animModel(e,dt){
   }
   z.lk=u.lk;z.gk=u.gk;z.bld=u.bld;z.d=m.position.y-e.pos.y-(e.sy||0);
   for(let i=0;i<2;i++){z.l[i].copy(u.legs[i].quaternion);z.k[i]=u.legs[i].k}for(let i=0;i<4;i++)z.a[i].copy(b[i+2].quaternion);
+  if(u.rq&&e.rch&&e.alive)reachArm(e,u,u.rq);
 }
+// The left hand (the free one) goes to what is being opened or taken; after it gets there it lifts the lid, or brings the
+// thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
+const REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
+function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
+  const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
+  _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,Math.min(z,-.55));
+  if(R.lid){_rcT.y+=.55*f;_rcT.z+=.12*f}else _rcT.lerp(_ht.set(-.14,1.12,-.3),f);
+  armIK(u,0,_rcT,REACH_POLE,q)}
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
@@ -8362,6 +8375,14 @@ function poseModel(e,dt){
   else if(u.swOn){u.swOn=false;u.relT=0;u.sr.set(u.po)}
   if(u.relT<SWING_REL&&!RM){u.relT+=dt;const r=clamp(u.relT/SWING_REL,0,1),k=r*r*(3-2*r);for(let j=0;j<POSE_N;j++)pf[j]=u.sr[j]+(pf[j]-u.sr[j])*k}
   if(u.fp)dip=Math.max(dip,u.fv[3]);   // (hit: the knees give)
+  // reaching for a chest or a thing on the floor (reach): leaning over it and turned to it, the knees giving; the hips go back
+  // under the lean (u.rn below) so the head stays over the spot a shot counts it. The arm and the eyes follow further down.
+  let rq=0;const rc_=e.rch;
+  if(rc_){const t=(now-rc_.at)/1000;
+    if(t>=REACH_END||RM||e.shotAt>=rc_.at||e.swAt>=rc_.at||e.reloadT>0||e.useT>0)e.rch=null;
+    else if(e.st==='ground'&&e.onGround&&!lo&&!bld){rq=sm01(t/.16)*(1-sm01((t-.34)/(REACH_END-.34)))*(1-(e.aimK||0));
+      const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq)}}
+  u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
   if(u.bj>.001){for(const [i,v] of BUILD_JAB)pf[i]+=v*u.bj;
@@ -8378,6 +8399,7 @@ function poseModel(e,dt){
   if(R){const b1=u.bones[1];b1.updateMatrix();_rca.set(...ARM_P[1]);_rca.y-=SPINE_Y;_rcb.copy(_rca).applyMatrix4(b1.matrix);
     b1.rotation.y-=rc*R[0];b1.rotation.x+=rc*R[1];b1.updateMatrix();_rca.applyMatrix4(b1.matrix).sub(_rcb);u.bones[7].rotation.y+=rc*R[0]}
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
+  if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq}
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
@@ -8454,6 +8476,7 @@ function poseModel(e,dt){
       x+=(a[0]+(b[0]-a[0])*k-x)*q;y+=(a[1]+(b[1]-a[1])*k-y)*q;z+=(a[2]+(b[2]-a[2])*k-z)*q;rx+=(a[3]+(b[3]-a[3])*k)*q}
     else{const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
+  if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
   g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(R)g.position.add(_rca);
   if(hh){const q=u.hk,b1=u.bones[1],up=u.sw>0&&!RM?u.sw*u.sw*.3:0;

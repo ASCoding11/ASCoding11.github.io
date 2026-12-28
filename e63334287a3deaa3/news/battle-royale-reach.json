@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: you reach for your loot",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Open a chest or grab something and your fighter leans in, looks at it and reaches with a free hand, instead of standing still while it happens."
+  ],
+  "es": {
+    "Battle Royale: you reach for your loot": "Battle Royale: ahora alargas la mano hacia el botín",
+    "Battle Royale": "Battle Royale",
+    "Open a chest or grab something and your fighter leans in, looks at it and reaches with a free hand, instead of standing still while it happens.": "Abre un cofre o recoge algo y tu luchador se inclina, lo mira y alarga la mano libre, en vez de quedarse quieto."
+  }
+}
