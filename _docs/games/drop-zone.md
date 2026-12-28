@@ -675,6 +675,9 @@ screen-up (nothing turns), from a pitch of about 0.1 to 1.4 m at 0.8 and over, s
 instead of filling the view. A ray up from the pivot keeps it under ceilings. The view direction is always the yaw and
 pitch (`lookAt` from the camera, not from the pivot), so the shot line is the crosshair's, also when the ground has
 pushed the camera up.
+Aiming a gun held over the shoulder brings the camera from 4 m to about 3 m and narrows the view, so the look-up lift is
+scaled by both (`liftFor`'s `size`, about 0.6): your body stays at the height on screen it has from the hip, where the
+full lift had pushed it off the bottom of the picture.
 When a low wall or rock behind you would hide your body (no line from the camera to your hips, then your chest), it
 lifts further, up to 2.4 m, to the first height that sees you; a whole wall can't be cleared, so it comes in closer as before.
 
