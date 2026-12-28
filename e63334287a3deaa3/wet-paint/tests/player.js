@@ -28,7 +28,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     J.fit.forEach(w => { const q = F.filter(f => f.work === w.id)[0]; if (!q) return; M.put(w.x + w.nx * 1.1, w.z + w.nz * 1.1, Math.atan2(-w.nx, -w.nz)); const x = M.pos.x, z = M.pos.z; M.keys.up = true; for (let k = 0; k < 40; k++) { M.face(Math.atan2(-w.nx, -w.nz), 0.2); M.step(0.05); } M.keys.up = false; out.drift = Math.max(out.drift, Math.abs((M.pos.x - x) * w.nz - (M.pos.z - z) * w.nx)); });
     return out;
   });
-  ok(r.stuck < 45, 'walking on into furniture leads round it (main before: 120 of 1,480 walks stuck for a second or more)', r); ok(r.drift < 0.35, 'and nobody drifts away from a picture they walk up to', r.drift);
+  ok(r.stuck < 42, 'walking on into furniture leads round it (33 of 1,500 walks stuck for a second or more, most of them at the rope of a picture; it was 50 with a look to each side only, 120 without)', r); ok(r.drift < 0.35, 'and nobody drifts away from a picture they walk up to', r.drift);
 
   // ---- along every piece of furniture, running, 45 degrees off square, a second at a time: how often that ends in a dead stop
   r = await p.evaluate(() => {
@@ -44,7 +44,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     }
     return out;
   });
-  ok(r.stops < 175, 'running along furniture at 45 degrees seldom ends in a dead stop (main before: 222 of 2,842; what is left are corners of rooms and gaps too narrow for a body)', r);
+  ok(r.stops < 105, 'running along furniture at 45 degrees seldom ends in a dead stop (74 of 2,842; it was 222; what is left are corners of rooms and gaps too narrow for a body)', r);
 
   // ---- the arrest prompt
   r = await p.evaluate(() => {

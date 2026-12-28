@@ -902,6 +902,7 @@ function finishHole(sunk){
   if(G.mode==='daily'){dailyDone(st);return}
   G.card[G.holeIdx]=st;
   if(G.mode==='local')G.pl[G.cur].done=true;
+  if(G.mode==='solo'&&G.holeIdx>=G.len-1)keepSolo();
   if(G.mode==='online'){G.hd=G.holeIdx;Net.pubBall(true);Net.upd({sc:cardStr(),hd:G.hd,s:st})}
   updateHud();
 }
@@ -914,12 +915,15 @@ function noteBest(i,st){const a=holeBests(),was=a[i];if(was&&was<=st)return fals
 
 // ---- solo ----
 function startSolo(k){Net.leave();G.mode='solo';setCourse(k||pickedCourse());loadHole(prepHole(courseHole(0)));show(null);startHint()}
-function nextSolo(){
-  if(G.holeIdx<G.len-1){G.holeIdx++;loadHole(prepHole(courseHole(G.holeIdx)));startHint();return}
-  G.state='over';const tot=G.card.reduce((a,b)=>a+b,0),key=COURSES[G.ck].best;
+// the round is kept as the last putt drops, not when the card comes up, so leaving in between loses nothing
+function keepSolo(){
+  const tot=G.card.reduce((a,b)=>a+b,0),key=COURSES[G.ck].best;
   if(G.ck==='front')stat('min','card9',tot);
   const best=store.get(key,0);G.newBest=!best||tot<best;G.wasBest=best;if(G.newBest)store.set(key,tot);
-  showCard(true);
+}
+function nextSolo(){
+  if(G.holeIdx<G.len-1){G.holeIdx++;loadHole(prepHole(courseHole(G.holeIdx)));startHint();return}
+  G.state='over';showCard(true);
 }
 function pickedCourse(){const k=store.get('course','front');return COURSES[k]?k:'front'}
 
@@ -1181,7 +1185,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')chargeEnd()});
 Controls.letGo(()=>{for(const k in keys)keys[k]=false;if(drag&&drag.key)cancelAim()});
 function toggleView(){cam.over=!cam.over;$('bView').classList.toggle('on',cam.over);if(cam.over&&drag&&drag.aim)cancelAim()}
-function toggleMenuConfirm(){if(G.mode==='online'){if(confirm(LT('Leave this room?')))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&(G.strokes||G.card.some(v=>v!=null))){if(confirm(LT('Leave this round? The card won’t be kept.')))toMenu()}else toMenu()}
+function toggleMenuConfirm(){if(G.mode==='online'){if(confirm(LT('Leave this room?')))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&!(G.state==='done'&&G.holeIdx>=G.len-1)&&(G.strokes||G.card.some(v=>v!=null))){if(confirm(LT('Leave this round? The card won’t be kept.')))toMenu()}else toMenu()}
 $('bView').onclick=toggleView;$('bCard').onclick=()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else showCard(false,{user:1})};$('bMenu').onclick=toggleMenuConfirm;
 
 // ---- a controller (../controls.js): the sticks turn, A held and let go putts, Menu opens the card; the shared script does the menus ----

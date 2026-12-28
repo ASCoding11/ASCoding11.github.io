@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.9', title: 'Canvas Wrapped: a fairer look at your year', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'In January the story opens on the year you just finished, not a new year with one assignment in it.',
+      'Your greatest hits now favor the big ones: a 99 on a final beats full marks on a one-point exit ticket.',
+      'Long first names stay in one piece on the opening slide.']},
+    {date: '2026-12-27', version: '2.248.8', title: 'Putt Putt: your best round is always kept', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.']},
+    {date: '2026-12-27', version: '2.248.7', title: 'Battle Royale: opens sooner and rests while paused', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.',
+      'Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too.']},
+    {date: '2026-12-27', version: '2.248.6', title: 'Slither Snake: your longest snake is always kept', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.']},
+    {date: '2026-12-27', version: '2.248.5', title: 'Deepword: “a cat” counts as “cat”', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.']},
     {date: '2026-12-27', version: '2.248.4', title: 'Trivium: your streak and bests are always kept', kind: 'fix',
      tags: ['Trivium'], items: [
       'Start the daily ten just before midnight and finish after it: your streak carries on.',

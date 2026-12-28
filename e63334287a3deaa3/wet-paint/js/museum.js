@@ -289,24 +289,45 @@
       p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2.2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
-  // Walking on into a plinth, a pot or a stand, the player goes round it: past the nearer side that is clear within ROUND metres. Never along a wall, or
-  // somebody who stands at a painting would drift off, and always the same way until they are past, or they would dither in the middle.
-  var ROUND = 1.6, round = 0, probe = { x: 0, z: 0 };
+  // Walking on into a plinth, a pot or a stand, or into the gap between two that is too narrow, the player goes round: the shortest way, at most ROUND metres
+  // of it, that gets them further on. It is looked for once and then followed to its end (`way`), or they would dither in the middle. Never along a wall, or
+  // somebody who stands at a painting would drift off.
+  var ROUND = 3.2, ROPE = 1.95, G = 0.2, SIDE = 14, BACK = 3, ON = 6, way = null, sulk = 0, probe = { x: 0, z: 0 };
+  function stands(x, z) { return MAP.tight(x, z, RADIUS) <= 0.02; }
+  function walks(x, z, tx, tz) { for (var dx = tx - x, dz = tz - z, n = Math.ceil(Math.sqrt(dx * dx + dz * dz) / 0.04) || 1, k = 1; k <= n; k++) if (!stands(x + dx * k / n, z + dz * k / n)) return false; return true; }
+  // out of a wedge, sliding along what holds them: does that work, in the short steps of a fast computer and the long ones of a slow one?
+  function gets(x, z, tx, tz, step) { var p = { x: x, z: z }, n, dx, dz, d; for (n = 0; n < 0.5 / step; n++) { dx = tx - p.x; dz = tz - p.z; d = Math.sqrt(dx * dx + dz * dz); if (d < 0.05) return step > 0.05 || gets(x, z, tx, tz, 0.09); MAP.move(p, dx * Math.min(1, step / d), dz * Math.min(1, step / d), RADIUS); } return false; }
   function rounded(ix, iz) {
-    var best = 0, bd = 9, s, d, n, x, z;
     function ahead(d) { probe.x = pos.x; probe.z = pos.z; for (var i = 0; i < 3; i++) MAP.move(probe, ix * d / 3, iz * d / 3, RADIUS); return (probe.x - pos.x) * ix + (probe.z - pos.z) * iz; }
-    if (ahead(0.18) > 0.09 || (shownWork && ix * shownWork.nx + iz * shownWork.nz < -0.7)) return 0;      // (clear ahead, or up to the rope in front of a picture: stay)
-    var walls = 0; for (n = -1; n < 2; n++) for (d = RADIUS * 0.6; d < RADIUS + 0.4; d += 0.08) { x = pos.x + ix * d - iz * n * 0.2; z = pos.z + iz * d + ix * n * 0.2; if (MAP.blocked(x, z)) { if (MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1) walls++; break; } }
-    if (walls > 1) return 0;                  // what is in the way is mostly wall
-    for (s = -1; s < 2; s += 2) {
-      x = pos.x; z = pos.z; probe.x = x; probe.z = z;
-      for (d = 0.1; d <= ROUND; d += 0.1) {
-        MAP.move(probe, iz * s * 0.1, -ix * s * 0.1, RADIUS); if ((probe.x - pos.x) * iz * s - (probe.z - pos.z) * ix * s < d - 0.06) break;      // no way through on this side
-        x = probe.x; z = probe.z; for (n = 0; n < 3; n++) MAP.move(probe, ix * 0.15, iz * 0.15, RADIUS); n = (probe.x - x) * ix + (probe.z - z) * iz; probe.x = x; probe.z = z;
-        if (n > 0.38) { if (d - (s === round ? 0.5 : 0) < bd) { bd = d - (s === round ? 0.5 : 0); best = s; } break; }
+    if (ahead(0.18) > 0.09) return null;
+    // up to the rope in front of a picture: stay. (Further off it is a bench or a table that stands before the picture)
+    if (shownWork && ix * shownWork.nx + iz * shownWork.nz < -0.7 && (pos.x - shownWork.x) * shownWork.nx + (pos.z - shownWork.z) * shownWork.nz < ROPE) return null;
+    var walls = 0, n, d, x, z; for (n = -1; n < 2; n++) for (d = RADIUS * 0.6; d < RADIUS + 0.4; d += 0.08) { x = pos.x + ix * d - iz * n * 0.2; z = pos.z + iz * d + ix * n * 0.2; if (MAP.blocked(x, z)) { if (MAP.kind[MAP.cj(z) * MAP.W + MAP.ci(x)] === 1) walls++; break; } }
+    if (walls > 1) return null;                  // what is in the way is mostly wall
+    // the floor around them in steps of G, a to the side and b on: the cheapest way over it to a spot from which it goes on
+    var w = 2 * SIDE + 1, h = BACK + ON + 1, N = w * h, len = [], from = [], ok = [], done = [], a, b, c, m, q, e, best = -1;
+    function at(c, o) { a = c % w - SIDE; b = (c - c % w) / w - BACK; o.x = pos.x + (iz * a + ix * b) * G; o.z = pos.z + (iz * b - ix * a) * G; return o; }
+    for (c = 0; c < N; c++) { at(c, probe); ok.push(stands(probe.x, probe.z)); len.push(1e9); from.push(-1); done.push(false); }
+    m = BACK * w + SIDE; ok[m] = true; len[m] = 0;
+    for (;;) {
+      for (c = -1, q = 0; q < N; q++) if (!done[q] && len[q] <= ROUND && (c < 0 || len[q] < len[c])) c = q;
+      if (c < 0) return null;
+      done[c] = true; at(c, probe); if (b >= 3 && ok[c + w] && (b + 1 >= ON || ok[c + 2 * w])) { best = c; break; }
+      for (var u = -1; u < 2; u++) for (var v = -1; v < 2; v++) {
+        if (!u && !v || a + u < -SIDE || a + u > SIDE || b + v < -BACK || b + v >= ON) continue; q = c + v * w + u; if (done[q] || !ok[q] || (u && v && !(ok[c + u] && ok[c + v * w]))) continue;
+        e = len[c] + (u && v ? 1.414 : 1) * G; if (e >= len[q]) continue; x = probe.x; z = probe.z; if (c === m ? gets(x, z, x + (iz * u + ix * v) * G, z + (iz * v - ix * u) * G, 0.03) : stands(x + (iz * u + ix * v) * G / 2, z + (iz * v - ix * u) * G / 2)) { len[q] = e; from[q] = c; }
       }
     }
-    return best;
+    var pts = []; for (c = best; from[c] >= 0; c = from[c]) pts.unshift(at(c, { x: 0, z: 0 })); return { pts: pts, x: ix, z: iz, left: 1e9, held: 0 };
+  }
+  // the direction to walk in: straight on, or along the way round
+  function heading(ix, iz, dt) {
+    sulk -= dt; if (way && way.x * ix + way.z * iz < 0.9) way = null; if (!way && sulk <= 0) { way = rounded(ix, iz); if (!way) sulk = 0.1; } if (!way) return null;
+    var P = way.pts, q, dx, dz, d;
+    while (P.length > 1 && walks(pos.x, pos.z, P[1].x, P[1].z)) P.shift();                         // the furthest one they can walk straight to
+    q = P[0]; dx = q.x - pos.x; dz = q.z - pos.z; d = Math.sqrt(dx * dx + dz * dz); if (d < 0.12) { P.shift(); if (!P.length) { way = null; return null; } return heading(ix, iz, 0); }
+    if (d + P.length * G < way.left - 0.02) { way.left = d + P.length * G; way.held = 0; } else if ((way.held += dt) > 0.5) { way = null; sulk = 0.6; return null; }      // somebody stands in it
+    return { x: dx / d, z: dz / d };
   }
   function step(dt) {
     var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && side === 'guard' ? job.net ? job.net.RUN : AFTER : RUN;       // online, a guard is a little quicker than a thief who runs
@@ -314,7 +335,7 @@
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = stick.run ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
-    if (speed > 0) { round = rounded(ix, iz); if (round) { q = ix; ix = iz * round; iz = -q * round; } } else round = 0;
+    if (speed > 0) { q = heading(ix, iz, dt); if (q) { ix = q.x; iz = q.z; } } else way = null;
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
     var bx = pos.x, bz = pos.z, pen = job && job.pen; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS); if (pen) { pos.x = clamp(pos.x, pen[0], pen[2]); pos.z = clamp(pos.z, pen[1], pen[3]); }
     var went = dt > 0 ? Math.sqrt((pos.x - bx) * (pos.x - bx) + (pos.z - bz) * (pos.z - bz)) / dt : 0;
@@ -323,7 +344,7 @@
     if (speed > 0) { var want = Math.atan2(ix, iz), dy = want - yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; yaw += dy * (1 - Math.exp(-dt * 12)); }
     // while the guard has somebody by the collar the view stays on the two of them
     var grab = lone() && keys.act && job.hands, gy; if (grab) { gy = wrap(Math.atan2(grab.x - pos.x, grab.z - pos.z) - aimYaw); if (Math.abs(gy) > 0.5) aimYaw = wrap(aimYaw + (gy - (gy > 0 ? 0.5 : -0.5)) * (1 - Math.exp(-dt * 6))); }
-    if (speed > 0 && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
+    if (speed > 0 && !way && !held && !grab && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
     if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
     if (pose && (pose.anim === 'caught' || pose.two) && pose.yaw !== null) { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1 : -1) * (pose.two ? 1.1 : 1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim === 'reach' && side === 'guard' ? 'arrest' : pose.anim, 0.2); me.rate = 1; }

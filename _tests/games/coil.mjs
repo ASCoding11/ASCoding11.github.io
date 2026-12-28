@@ -79,12 +79,18 @@ export default {
       await ride(-1800, 6500); const before = await ride(-1800, 6500); await t.page.keyboard.down(' '); const cost = -await ride(-1500, 2000); await t.page.keyboard.up(' '); await t.run(50); const after = await ride(-1800, 6500);
       t.check(before < 5, `everything was eaten, and the same way again gave ${before.toFixed(1)}`); t.check(cost > 10 && after > before + cost * 0.3 && after < before + cost, `two seconds of boost cost ${cost.toFixed(1)}, and the same way after it gave ${after.toFixed(1)}`);
     },
-    'a record counts when you leave the game from the pause card': async t => {
+    'a record counts when you leave the game, hide it or close it': async t => {
       const best = () => t.text('#pbMenu'), a = await best(); await t.press('#practice'); await alone(t); await t.run(600); await t.eval(() => { __coil.player.score = __coil.player.peak = 300; }); await t.run(300); const len = +await t.text('#sLen'); t.check(len >= 299, `the length on screen is ${len}`); await t.key('Escape'); await t.press('#leave'); await t.run(300); const b = await best(); t.check(+b >= len, `a snake of ${len}, and the best length on the front page went from ${a} to ${b}`);
+      const saved = () => t.eval(() => +JSON.parse(localStorage.getItem('coil:best'))), grow = n => t.eval(n => { __coil.player.score = __coil.player.peak = n; }, n);
+      await t.press('#practice'); await alone(t); await t.run(600); await grow(420); await t.run(300); await t.eval(() => __clk.away(true)); t.check(await saved() >= 419, `a snake of 420, the tab hidden, and the best is ${await saved()}`); await t.eval(() => __clk.away(false));
+      await grow(560); await t.run(100); await t.load(true); t.check(+await best() >= 559, `a snake of 560, the page closed, and the best length on the front page is ${await best()}`);
+    },
+    'a better best saved in another tab is not lost': async t => {
+      await t.press('#practice'); await alone(t); await t.run(600); await t.eval(() => { localStorage.setItem('coil:best', '900'); __coil.player.score = __coil.player.peak = 300; }); await t.run(300); await t.eval(() => __clk.away(true));
+      const saved = await t.eval(() => +JSON.parse(localStorage.getItem('coil:best'))); t.check(saved === 900, `another tab saved 900, this one had a snake of 300, and the best is ${saved}`);
     },
   },
 
-  known: [{ test: 'a record counts when you leave the game from the pause card', has: 'the best length on the front page', bug: 'a record length is lost when you leave a game from the pause card' }],
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __coil.mode === 'online' && __coil.player && __coil.player.alive, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
     players: () => [...__coil.snakes.values()].filter(s => s.alive && !s.bot && !/^b/.test(s.id)).length,
@@ -94,6 +100,10 @@ export default {
     { name: 'food gives nothing', find: 's.score+=gained;', put: '', test: 'food makes the snake longer' },
     { name: 'the edge does nothing', find: '{killLocal(s,null);continue}', put: '{}', test: 'leaving the arena ends the run and saves the best' },
     { name: 'the best is never saved', find: "pb=peak;store.set('best',pb)", put: 'pb=peak', test: 'leaving the arena ends the run and saves the best' },
+    { name: 'leaving loses the best', find: 'function setupAttract(){\n  keepEarly();', put: 'function setupAttract(){', test: 'a record counts when you leave the game, hide it or close it' },
+    { name: 'hiding the tab saves nothing', find: "if(document.hidden)keepEarly()", put: '', test: 'a record counts when you leave the game, hide it or close it' },
+    { name: 'closing the page saves nothing', find: "addEventListener('pagehide',keepEarly,true);", put: '', test: 'a record counts when you leave the game, hide it or close it' },
+    { name: 'a better best from another tab is lost', find: "pb=Math.max(pb,+store.get('best',0)||0);", put: '', test: 'a better best saved in another tab is not lost' },
     { name: 'snakes drive through each other', find: 'if(o)killLocal(s,o);', put: '', test: 'a snake that runs into you is out, and it counts' },
     { name: 'the level buttons change nothing', find: 'function setDiff(d){diffKey=d;', put: 'function setDiff(d){', test: 'the level you choose decides how many are against you, and stays chosen' },
     { name: 'the level is not kept', find: "store.set('diff',d);", put: '', test: 'the level you choose decides how many are against you, and stays chosen' },

@@ -714,7 +714,7 @@ function spawnPlayer(){
   if(player)snakes.delete(player.id);
   player=newSnake({id:online?Net.uid:'me',name:myName||(online?'Guest':LT('You')),skin:mySkin,x:p.x,y:p.y,h:p.h,score:START,local:true,sp:spawnSeq,look:myLook});
   layPath(player);buildSegs(player);snakes.set(player.id,player);
-  run={t0:clock,peak:START,best:99,kills:0};
+  run={t0:clock,peak:START,best:99,kills:0,was:pb};
   cam.follow=player;state='playing';
   sfx('spawn');
   if(online)Net.publish(true);
@@ -751,10 +751,18 @@ function killLocal(s,killer){
   else{if(near)sfx('crash');if(s.bot)setTimeout(()=>{if(bots.includes(s)){removeBot(s);if(wantBots()>bots.length)spawnBot(s.brain)}},rand(1500,4000))}
 }
 function gotKill(name){run.kills++;sfx('kill');toast(LT('You cut off {n}!',{n:name}));if(window.BackRoomStats)BackRoomStats.add('kills',1)}
+// the longest this run has been, in whole pieces, kept if it beats your best
+function keepBest(){
+  pb=Math.max(pb,+store.get('best',0)||0);   // another tab may have saved a better one
+  run.peak=Math.max(run.peak,player.peak);const peak=Math.floor(run.peak);if(peak>pb){pb=peak;store.set('best',pb)}
+  return peak;
+}
+// a snake you leave before it crashes (Leave, the tab hidden, the page closed) keeps a new best too
+function keepEarly(){if(state==='playing'&&run&&player&&Math.max(run.peak,player.peak)>START)keepBest()}
 function onPlayerDied(killer){
   const len=Math.floor(player.score);
   state='dead';$('hint').textContent='';
-  run.peak=Math.max(run.peak,player.peak);const peak=Math.floor(run.peak),newPb=peak>pb;if(newPb){pb=peak;store.set('best',pb)}
+  const peak=keepBest(),newPb=peak>run.was&&peak>=pb;
   setTimeout(()=>{
     if(state!=='dead')return;
     $('endTitle').innerHTML=killer?esc(LT('Cut off by'))+' <span data-noi18n></span>':esc(LT('Out of bounds'));
@@ -1368,6 +1376,7 @@ let hintTimer=0;
 const TOUCH_HINT='Drag to steer · hold Boost to speed up';
 function hint(t){$('hint').textContent=t;$('hint').style.opacity=1;clearTimeout(hintTimer);hintTimer=setTimeout(()=>{$('hint').style.opacity=0},6000)}
 function setupAttract(){
+  keepEarly();
   online=false;mode='attract';state='menu';paused=false;
   clearWorld((Math.random()*4294967296)>>>0);
   for(let i=0;i<16;i++)spawnBot(DIFFS.normal);
@@ -1394,6 +1403,9 @@ function toMenu(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setupAttract();
 }
+// before stats.js sends the best as the page goes, hence the capture
+addEventListener('pagehide',keepEarly,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepEarly()},true);
 // a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&mode==='practice'&&!paused)openPause()});
 function openPause(){

@@ -222,6 +222,84 @@ export default {
     t.check(Math.abs(fallen) <= .03, 'after a fall a lifted man stands ' + (fallen * 100).toFixed(0) + ' cm off the ground');
     },
 
+    'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out': async t => {
+      await from(t, 4, 1);
+      const land = async () => {
+        await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(410, 24, 708, 0); P.mode = 'air'; });
+        for (let i = 0; i < 6; i++) { await t.eval(() => { SR.In.mouseDY += 130; }); await t.run(50); }
+        await t.eval(() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyV' }))); await t.run(50); await t.eval(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyV' })));
+        await t.until(() => SR.G.player.mode === 'ground', 4000, 'the dive does not land'); await t.run(450);
+      };
+      // centimetres above the ground he stands on, and each hand under its own shoulder
+      const shape = () => t.eval(() => { const P = SR.G.player, b = P.actor.bones, V = THREE.Vector3; P.actor.root.updateMatrixWorld(true); const y = n => Math.round((b[n].getWorldPosition(new V()).y - P.pos.y) * 100);
+        return { left: y('upperarm_l') - y('hand_l'), right: y('upperarm_r') - y('hand_r'), fist: y('hand_r'), hips: y('pelvis'), low: Math.min(y('foot_l'), y('foot_r'), y('calf_l'), y('calf_r'), y('hand_l'), y('hand_r')) }; });
+      for (const calm of [false, true]) {
+        await t.eval(c => { SR.settings.shake = !c; SR.settings.flashes = !c; }, calm); await land(); const a = await shape(), how = (calm ? 'with shaking and flashes off, ' : '') + JSON.stringify(a);
+        t.check(a.left >= 20 && a.right >= 20, 'an arm is stuck out level with the shoulder in the landing: ' + how);
+        t.check(a.fist <= 30 && a.hips <= 50, 'he is not down on the ground with a fist to it: ' + how);
+        t.check(a.low >= 0, 'part of him is under the ground: ' + how);
+        await t.run(1500); t.check((await shape()).hips > 75, 'he does not get up again');
+      }
+    },
+
+    'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him': async t => {
+      await from(t, 4, 1);
+      // dropped hard, facing up the slope (yaw null) or as told; centimetres of each bone over the ground straight under it, and to the wall behind
+      const land = async (x, z, yaw) => {
+        await t.eval(([x, z, yaw]) => { const P = SR.G.player, W = SR.W; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
+          const f = (a, b) => W.floor(a, 80, b).y, gy = f(x, z); if (yaw === null) yaw = Math.atan2(f(x + 1, z) - f(x - 1, z), f(x, z + 1) - f(x, z - 1));
+          P.place(x, gy + 1.6, z, yaw); P.mode = 'air'; SR.Cam.snap(yaw, -.25); P.vel.set(0, -26, 0); }, [x, z, yaw]);
+        await t.until(() => SR.G.player.mode === 'ground', 4000, 'the drop does not land'); await t.run(250);
+        return t.eval(() => { const P = SR.G.player, W = SR.W, A = P.actor, V = THREE.Vector3; A.root.updateMatrixWorld(true); const o = { lie: A.plane ? A.plane.length() : 0 };
+          for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) { const q = A.bones[n].getWorldPosition(new V()); o[n] = Math.round((q.y - W.floor(q.x, q.y + .8, q.z).y) * 100);
+            const s = Math.sin(A.root.rotation.y), c = Math.cos(A.root.rotation.y), h = W.ray(q.x, q.y, q.z, -s, 0, -c, 2); if (n === 'foot_r') o.behind = h && h.box ? Math.round(h.t * 100) : null; }
+          return o; });
+      };
+      const flat = await land(410, 708, 0);
+      t.check(flat.lie < .02, 'he leans on flat ground: ' + JSON.stringify(flat));
+      for (const [x, z] of [[268, 744], [308, 784]]) {
+        await t.run(1500); const a = await land(x, z, null), how = x + ',' + z + ' ' + JSON.stringify(a) + ', flat ' + JSON.stringify(flat);
+        for (const n of ['foot_l', 'foot_r', 'hand_r', 'calf_r']) t.check(Math.abs(a[n] - flat[n]) <= 12, n + ' is not where the slope is: ' + how);
+      }
+      await t.run(1500); t.check(await t.eval(() => !SR.G.player.actor.lie), 'still leaning after he has got up');
+      const w = await land(407.14, 740, -Math.PI / 2);
+      t.check(w.behind !== null && w.behind >= 41, 'the back leg is in the wall: ' + JSON.stringify(w));
+    },
+
+    'a man on the raised paving round the harbour is drawn standing on it, and is where he was': async t => {
+      await from(t, 4, 1);
+      const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; P.god = true; P.place(428, 3.2, 734, -1.57);
+        const f = G.foes.find(f => f.a && f.alive && f.wn !== undefined && !f.friend && f.pos.y < 4); window.__man = f; f.hush = false;
+        f.tick = f.think = f.step = f.update = function () { this.pp.copy(this.pos); };
+        f.speed = 0; f.yaw = 0; f.a.root.rotation.y = 0;
+        const at = x => { f.pos.set(x, 3.2, 735); f.pp.copy(f.pos); f.vel.set(0, 0, 0); };
+        window.__at = at; at(415.75); return 1; });
+      const read = () => t.eval(() => { const f = window.__man, a = f.a; a.root.updateMatrixWorld(true); const v = new THREE.Vector3();
+        return { pos: f.pos.y, root: a.root.position.y, feet: ['foot_l', 'foot_r'].map(n => a.bones[n].getWorldPosition(v).y - a.root.position.y) }; });
+      await t.run(800); const on = await read();
+      await t.eval(() => window.__at(420)); await t.run(800); const off = await read();
+      const how = 'on ' + JSON.stringify(on) + ', off ' + JSON.stringify(off);
+      t.check(Math.abs(on.pos - 3.2) < .001, 'he has been moved: ' + how);
+      t.check(Math.abs(on.root - 3.33) < .02, 'he is sunk in the paving: ' + how);
+      t.check(Math.abs(off.root - 3.2) < .02, 'he floats over the square: ' + how);
+      for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
+    },
+
+    'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
+      await t.run(600);
+      const read = () => t.eval(() => { const P = SR.G.player, A = P.actor, V = THREE.Vector3; A.root.updateMatrixWorld(true);
+        const p = n => A.bones[n].getWorldPosition(new V()), bent = s => Math.round(180 - p('thigh_' + s).sub(p('calf_' + s)).angleTo(p('foot_' + s).sub(p('calf_' + s))) * 57.3);
+        return { mode: P.mode, l: bent('l'), r: bent('r') }; });
+      await t.eval(() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' })));
+      await t.run(167); const off = await read();
+      await t.run(166); const push = await read();
+      await t.eval(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space' })));
+      t.check(off.mode === 'air', 'he has not left the ground a sixth of a second after the press: ' + JSON.stringify(off));
+      t.check(push.l < 35 && push.r < 38, 'he goes up folded, not pushing off: knees bent ' + JSON.stringify(push));
+    },
+
     'the men on a storm mast keep to boards that are drawn under them for as long as the watch lasts': async t => {
       await keep(t, { v: 1, ch: 5, done: {}, cpc: 5, cp: 1 }); await t.load(true);
       await t.eval(() => { const man = SR.Foes.man; window.__men = []; SR.Foes.man = function () { const m = man.apply(this, arguments); __men.push(m); return m; }; });
@@ -311,6 +389,11 @@ export default {
     { name: 'every paint is open', file: 'js/suit.js', find: 'return !!l && (!l.ch ||', put: 'return !!l || (!l.ch ||', test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
     { name: 'the rig flies in its first colours', file: 'js/bird.js', find: "'kittiwake', { livery: SR.save.livery }", put: "'kittiwake', {}", test: 'a paint is shut until it is earned, and the one you choose is on the rig and stays' },
     { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
+    { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
+    { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'the men sink into the harbour paving', file: 'js/foes.js', find: 'a.root.position.y += a.up;', put: '', test: 'a man on the raised paving round the harbour is drawn standing on it, and is where he was' },
+    { name: 'the take-off has no push', file: 'js/bird.js', find: "show('leap', S.leap > 0 && !gnd ? 1 : 0", put: "show('leap', 0", test: 'taking off, the suit pushes itself long off the ground before it gathers its knees, and leaves on the same frame' },
     { name: 'the lamps of a night are not added', file: 'js/levels/patrol.js', find: 'B.lamps += won;', put: '', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
