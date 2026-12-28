@@ -394,6 +394,10 @@ if (want('moves')) {
   let all = 0, off = 0, ears = 0; for (let r = 0; r < 6; r++) play({ seed: 300 + r, seats: seats(5 + r % 4), rounds: 5 }, null).pics.forEach(a => { const b = Sh.unpackPic(Sh.packPic(a)), A = a.at.map((p, i) => ({ ...p, i })), B = b.at.map((p, i) => ({ ...p, i })); A.forEach((p, i) => { if (p.off) return; const x = Mv.still(p, A, a.s), y = Mv.still(B[i], B, b.s); all++; if (x.hands.some(q => q.v)) ears++; if (x.hands.concat(x.feet).some((q, k) => { const z = y.hands.concat(y.feet)[k]; return Math.hypot(q.x - z.x, q.y - z.y) > 0.08; }) || Math.abs(x.hat.lift - y.hat.lift) > 0.08) off++; }); });
   ok(off <= all * 0.004, 'a photo looks the same on every phone (' + off + ' of ' + all + ' people differ)'); ok(ears > all * 0.01 && ears < all * 0.12, 'rabbit ears turn up now and then (' + ears + ' of ' + all + ')');
 }
+if (want('shows')) {  // Selfie Stick bots get harder step by step: no strength where they turn from beatable into unbeatable
+  const R = 200, wins = [.5, .65, .7, .9].map(s => { let w = 0; for (let r = 0; r < R; r++) { const i = r % 4, bots = [.5, .5, .5, .5]; bots[i] = s; const S = SQ.newRound({ kind: 'selfie', n: 4, seed: 7000 + (r >> 2) * 89, bots }); let k = 0; while (S.ph !== 'over' && k++ < 9000) SQ.step(S, []); const top = Math.max(...S.ps.map(q => q.sum)); if (S.ps[i].sum === top) w++; } return Math.round(w / R * 100); });
+  ok(wins[1] > wins[0] + 5 && wins[2] - wins[1] < 18 && wins[3] > wins[2] + 10, 'Selfie Stick bots get harder step by step (a bot of 0.5, 0.65, 0.7 and 0.9 wins ' + wins.join(', ') + '% against three of 0.5)', wins);
+}
 if (want('shows')) {  // one bot in a show is sharp, the first to sit down; a friend who leaves is played at the plain skill and moves nobody else; solo jobs keep the narrow spread
   const near = (a, b) => a.length === b.length && a.every((v, i) => v === b[i] || Math.abs(v - b[i]) < 1e-9), mk = o => Sh.make({ seed: 9, rounds: 5, ...o });
   const quick = mk({ seats: seats(6, 1), skill: .4 }), net = mk({ seats: seats(8, 3), skill: .45 }), job = mk({ seats: seats(6, 1), skill: .4, even: true });

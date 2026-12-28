@@ -31,10 +31,12 @@ there were other rounds.
   their mind 2.2 seconds before the flash (`left>right`), and two want two things at once (`left+jump`). `DRILL` in `core.js` says which photo gets which, `asks(S)` gives what
   counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
   No hug or spread orders with two players.
-- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The best bots (0.7 and up) stay at the holder's
-  shoulder and jump in during the last three seconds; the rest chase it all round. No bot in a show is that good, only those in the solo job. The numbers are in `SNATCH`. The solo job
-  The influencer convention has bots of 0.77 that do it: over 150 tries a row an ordinary player passes about as often (skill 0.6: 41% then 43%), a strong one more
-  (0.8: 61% then 78%), so its target stays at 8.
+- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The sharper bots stay at the holder's shoulder and
+  jump in during the last three seconds; the rest chase it all round. How often a bot does that is drawn for every photo and rises with its strength: never
+  at 0.55 and below, about one photo in five at 0.62, always from 0.9. It used to be every photo from 0.7 and never below, so a bot of 0.65 won 32% at a table of four and
+  one of 0.7 won 65%; now it is 46% and 49% (400 games each, against three of 0.5). The sharpest bot in a show (0.60 or 0.65) does it now and then. The numbers are in
+  `SNATCH`. The solo job The influencer convention (bots of 0.53, 0.65 and 0.77) was measured again, 150 tries a row: 39% of players of 0.6 still knock into 8 people, and
+  68% of players of 0.8 (56% before), so its target stays at 8.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`), and from then on
