@@ -577,8 +577,10 @@
   var tick = 0;
   RP.sys.add('rooms', {
     order: 70,
+    // (where the rooms' fronts are has to be known before the first tile puts tables and boards out on the pavement)
+    load: function () { return known().catch(function (e) { console.warn(e.message); }); },
     init: function () { X.list.forEach(function (r) { var o = r.def.landmark && RP.Landmarks && RP.Landmarks.by[r.def.landmark]; if (o) o.opens = true; });   // (such a building keeps its numbers in the page: fold)
-      known().catch(function (e) { console.warn(e.message); }); lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
+      lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
     // (a new start takes every prompt away, but the rooms round you stay: theirs come back)
     clear: function () { X.here = null; X.list.forEach(function (r) { r.uses = []; if (r.st === 'in') for (var k in RP.Use.all) if (k.indexOf('room.' + r.id + '.') === 0 || k.indexOf(r.id + '.') === 0) r.uses.push(RP.Use.all[k]); }); },
     start: function () { X.list.forEach(function (r) { if (r.st === 'in') (r.uses || []).forEach(function (u) { if (!RP.Use.all[u.id]) RP.Use.add(u); }); r.uses = []; }); },

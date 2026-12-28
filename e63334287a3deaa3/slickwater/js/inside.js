@@ -49,8 +49,39 @@
     g.ways.forEach(function (w) { w.doors = []; g.levels.forEach(function (l) { l.doors.forEach(function (d) { for (var i = 1; i < w.L.length; i++) { var a = w.L[i - 1], b = w.L[i], u = (a.x - d.x) * d.nx + (a.z - d.z) * d.nz, v = (b.x - d.x) * d.nx + (b.z - d.z) * d.nz, t = u / (u - v); if (u * v < 0 && Math.hypot(a.x + (b.x - a.x) * t - d.x, a.z + (b.z - a.z) * t - d.z) < d.w / 2 + 0.2 && Math.abs(l.y - Math.max(a.y, b.y)) < 1.2) w.doors.push(d.p); } }); }); });
     return g;
   }
+  // which floor hangs together: behind a counter without a way in is an area of its own
+  function areas(g) {
+    var ok = g.ok, i, k, R = g.reg = new Uint8Array(ok.length), Q = [], c1, n = 0; for (i = 0; i < ok.length; i++) if (ok[i] && !R[i]) { n = Math.min(n + 1, 255); R[i] = n; Q.push(i); while (Q.length) { c1 = Q.pop(); k = c1 % g.nx; if (k && ok[c1 - 1] && !R[c1 - 1]) { R[c1 - 1] = n; Q.push(c1 - 1); } if (k < g.nx - 1 && ok[c1 + 1] && !R[c1 + 1]) { R[c1 + 1] = n; Q.push(c1 + 1); } if (ok[c1 - g.nx] && !R[c1 - g.nx]) { R[c1 - g.nx] = n; Q.push(c1 - g.nx); } if (ok[c1 + g.nx] && !R[c1 + g.nx]) { R[c1 + g.nx] = n; Q.push(c1 + g.nx); } } }
+    g.areas = n;
+  }
+  // a way in can be wide enough for somebody and still fall between the squares: the 0.76 m at the end of a shop's counter
+  // leaves 0.12 m for their middle, less than a square. Two areas that hang together through such squares are joined by
+  // the shortest row of them (js/world.js slides whoever walks there clear of the sides)
+  var FIT = 0.325, WAY = 12;
+  function fits(r, g, o) {
+    var p = pt(r, g, o), l = W.near(p.x, p.z, 0.6, _n), m = W.nearN;
+    for (var i = -2; i < 3; i++) for (var j = -2; j < 3; j++) {
+      var x = p.x + i * 0.05, z = p.z + j * 0.05, k = 0;
+      for (; k < m; k++) { var b = l[k]; if (b.nocol || b.live || b.off || b.part && !b.part.locked || b.y0 > g.y + 1.6 || b.y1 < g.y + 0.4) continue; var dx = x - b.x, dz = z - b.z, cs = Math.cos(b.yaw), sn = Math.sin(b.yaw), u = Math.max(0, Math.abs(dx * cs - dz * sn) - b.hx), w = Math.max(0, Math.abs(dx * sn + dz * cs) - b.hz); if (u * u + w * w < FIT * FIT) break; }
+      if (k === m) return true;
+    }
+    return false;
+  }
+  function narrow(r, g, near) {
+    var ok = g.ok, R = g.reg, N = g.nx, T = new Uint8Array(ok.length), any = false, i, k, D = [1, -1, N, -N];   // T: 1 not looked at yet, 2 fits, 3 doesn't
+    if (g.areas < 2) return false; for (i = 0; i < near.length; i++) if (!ok[near[i]]) T[near[i]] = 1;
+    for (var a = 1; a <= g.areas; a++) {
+      var from = {}, Q = [], end = -1; for (i = 0; i < near.length; i++) if (T[near[i]]) for (k = 0; k < 4; k++) if (R[near[i] + D[k]] === a) { from[near[i]] = -1; Q.push([near[i], 1]); break; }
+      for (i = 0; i < Q.length && end < 0; i++) {
+        var o = Q[i][0]; if (T[o] === 1) T[o] = fits(r, g, o) ? 2 : 3; if (T[o] === 3) continue;
+        for (k = 0; k < 4; k++) { var q = o + D[k]; if (R[q] && R[q] !== a) { end = o; break; } if (T[q] && Q[i][1] < WAY && from[q] === undefined) { from[q] = o; Q.push([q, Q[i][1] + 1]); } }
+      }
+      for (; end >= 0; end = from[end]) { ok[end] = 1; any = true; }
+    }
+    return any;
+  }
   function fill(r, g) {   // what stands on a floor, its doors, its cover
-    var ok = g.ok, i, j, k;
+    var ok = g.ok, near = [], i, j, k;
     var c = r.at(g.x0 + g.nx * S / 2, 0, g.z0 + g.nz * S / 2), l = W.near(c.x, c.z, Math.hypot(g.nx, g.nz) * S / 2, _n), m = W.nearN;
     for (k = 0; k < m; k++) {
       var b = l[k]; if (b.nocol || b.live || b.off || b.part && !b.part.locked || b.y0 > g.y + 1.6 || b.y1 < g.y + 0.4) continue;
@@ -58,7 +89,7 @@
       var i1 = Math.min(g.nx - 1, Math.floor((q.x + ex - g.x0) / S)), j1 = Math.min(g.nz - 1, Math.floor((q.z + ez - g.z0) / S));
       for (j = Math.max(0, Math.floor((q.z - ez - g.z0) / S)); j <= j1; j++) for (i = Math.max(0, Math.floor((q.x - ex - g.x0) / S)); i <= i1; i++) {
         var dx = g.x0 + (i + 0.5) * S - q.x, dz = g.z0 + (j + 0.5) * S - q.z, u = Math.max(0, Math.abs(dx * cs - dz * sn) - b.hx), w = Math.max(0, Math.abs(dx * sn + dz * cs) - b.hz), d = u * u + w * w, o = j * g.nx + i;
-        if (d < RAD * RAD) ok[o] = 0; else if (d < 0.18 && ok[o] === 2) ok[o] = 1;
+        if (d < RAD * RAD) { if (ok[o]) { ok[o] = 0; if (d > 0.02) near.push(o); } } else if (d < 0.18 && ok[o] === 2) ok[o] = 1;
       }
     }
     // the doors: middle, the way through (nx, nz), and which of them lead out
@@ -66,8 +97,7 @@
       var s = p.boxes[0][1], at = r.at(s.x, 0, s.z), y = s.yaw + r.yaw, d = { p: p, x: at.x, z: at.z, nx: Math.sin(y), nz: Math.cos(y), w: p.q.w }, A = r.has(d.x + d.nx, d.z + d.nz, g.y + 0.5), B = r.has(d.x - d.nx, d.z - d.nz, g.y + 0.5);
       d.out = A && !B ? -1 : B && !A ? 1 : 0; return d;
     });
-    // which floor hangs together: behind a counter without a way in is an area of its own
-    var R = g.reg = new Uint8Array(ok.length), Q = [], c1, n = 0; for (i = 0; i < ok.length; i++) if (ok[i] && !R[i]) { n = Math.min(n + 1, 255); R[i] = n; Q.push(i); while (Q.length) { c1 = Q.pop(); k = c1 % g.nx; if (k && ok[c1 - 1] && !R[c1 - 1]) { R[c1 - 1] = n; Q.push(c1 - 1); } if (k < g.nx - 1 && ok[c1 + 1] && !R[c1 + 1]) { R[c1 + 1] = n; Q.push(c1 + 1); } if (ok[c1 - g.nx] && !R[c1 - g.nx]) { R[c1 - g.nx] = n; Q.push(c1 - g.nx); } if (ok[c1 + g.nx] && !R[c1 + g.nx]) { R[c1 + g.nx] = n; Q.push(c1 + g.nx); } } }
+    areas(g); for (i = 0; i < 4 && near.length && narrow(r, g, near); i++) areas(g);
     g.pts = cover(r, g);
   }
   X.grid = function (r) { return r.nav || make(r); };
