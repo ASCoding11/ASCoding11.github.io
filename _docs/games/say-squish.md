@@ -133,7 +133,9 @@ there were other rounds.
   give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. A jump just before the flash
   pays even from only barely on the high side; standing still and hopping all the time both lose. On a wide screen (900 or more
   across and wider than tall) `size()` in `game.js` gives `#hud` the class `side`: the photographer's bubble goes to the left and
-  the hint to the bottom edge, so everybody is about a third bigger. Only See-Saw does this; every other round takes the class off again.
+  the hint to the bottom left, so everybody is about a third bigger. Since December 2026 every other round does the same when it makes people
+  at least 12% bigger than the layout with the bubble on top (Hats On, which has the tallest photo, nearly always), except Bad Photographer and
+  Bad Mirror. The countdown is a big number at the right on every wide screen, whichever layout the round has, so it's on nobody's face.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
