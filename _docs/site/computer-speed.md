@@ -55,6 +55,22 @@ clock that stands still (the player fell before the timing began, say) fails too
 If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the new weight is worth it, write new limits with
 `check.mjs --set <game>` and say so in the pull request.
 
+### The photo-real people (December 2026)
+
+The new players (`peoplekit.md`) arrived after these games were fixed, and the check failed on download and memory. Two causes were
+waste and are fixed: computers fetched every player's full-size face though nobody is seen that close in a match (now half-size, and
+only the person in the Locker or Wardrobe gets the full-size one), and Dark Splash put all eight faces on the graphics card (now only
+the swimmers in the water). The rest is the new people themselves (half-size heads, one body, the fans' picture), so these limits went up,
+and nothing else did:
+
+| Game | KB before you can play | Limit | MB held after three minutes | Limit |
+|---|---|---|---|---|
+| Pitchside | 6423 → 3309 | 1995 → 3589 | 401 → 274 | 250 → 323 |
+| Fastbreak | 5364 → 2802 | 1604 → 3042 | 277 → 190 | 166 → 227 |
+| Blitzline | 2494 → 2495 (it had half-size heads already) | 1180 → 2710 | 312 → 312 | 292 → 368 |
+| Golf Tour | 1207 → 981 | 938 → 1075 | 267 → 256 | 293, unchanged |
+| Dark Splash | 641 | 999, unchanged | 81 → 62 | 68, unchanged |
+
 ## Before and after
 
 Old and new version timed in turns on the same machine, so both met it equally busy.
@@ -74,6 +90,7 @@ Old and new version timed in turns on the same machine, so both met it equally b
 | Sloped | 1.1 → 0.5 | 1.5 → 1.1 | 365 → 189 | 345 → 348 | 16.8 → 16.8 | 9.8 → 7.3 | 268.7 → 267.5 | 0 → 0 | 59 → 59.2 | 55.2 → 54.9 |
 | Dark Splash | 1.3 → 0.7 | 1.8 → 1.5 | 505.5 → 125 | 498 → 501 | 33.3 → 33.3 | 7.8 → 8.9 | 190.4 → 182.9 | 0 → 0 | 51.4 → 51.6 | 51.5 → 51.8 |
 | Escapade | 1.2 → 0.8 | 1.5 → 1.2 | 497.5 → 213.5 | 517 → 520 | 16.8 → 16.7 | 5.9 → 5.9 | 296.8 → 102 | 0 → 0 | 48.3 → 39.9 | 48.6 → 36.9 |
+| Battle Royale | 2.4 → 1.9 | 2.9 → 2.4 | 1288 → 855 | 791 → 794 | 16.8 → 16.7 | 13.2 → 11.9 | 208 → 156.6 | 54 → 53 |  |  |
 <!-- /fixed -->
 
 ## The first numbers

@@ -110,14 +110,27 @@
     b.col(0, h / 2, 0, w, h, d, 'wood'); b.at();
   }
   const BOOKS = [[1.5, 0.45, 0.35], [0.55, 0.75, 1.1], [1.6, 1.25, 0.7], [0.7, 0.95, 0.55], [1.9, 1.75, 1.35], [1.2, 0.3, 0.3], [0.9, 0.8, 0.6]];
+  // One run of books `bw` wide: single spines, each its own width, height, depth and colour, now and then a set of volumes that match, and one that
+  // leans on its neighbour at the end. `own` is the case's own dice, so the rest of the house stays exactly where it was.
+  const CLOTH = [[1.2, 1.0, 0.8], [0.55, 1.25, 1.0], [0.4, 0.85, 1.9], [1.1, 0.4, 0.4], [2.1, 2.9, 3.3], [0.7, 0.75, 0.75], [1.5, 1.9, 1.9], [0.35, 0.5, 0.65]];
+  function shelf(b, own, at, bw, y, bh, tone) {
+    const set = own() < 0.2, end = at + bw, pick = () => CLOTH[Math.floor(own() * CLOTH.length)], base = own() < 0.35 ? tone : pick(); let x = at, sw = 0.034 + own() * 0.014, sh = bh * (0.86 + own() * 0.1);
+    while (x < end - 0.016) {
+      const w = Math.min(end - x, set ? sw : 0.018 + own() * own() * 0.05), h = set ? sh : bh * (0.66 + own() * 0.34), d = set ? 0.22 : 0.17 + own() * 0.07;
+      const c = set ? base : own() < 0.15 ? tone : pick(), k = set ? 0.88 + own() * 0.2 : 0.7 + own() * 0.45, col = [c[0] * k, c[1] * k, c[2] * k];
+      const room = end - x - w, lean = !set && room < 0.05 && room > 0.012 ? Math.min(0.16, room / h) : 0, z = 0.145 - d / 2 - own() * 0.012;
+      b.box('leather', w - 0.002, h, d, x + w / 2 + lean * h / 2, y + h / 2, z, { ch: 0, col, rz: lean }); if (lean) break;
+      if (set || own() < 0.35) for (const k of set ? [0.2, 0.8] : [0.78]) b.box('leather', w - 0.004, 0.012, 0.004, x + w / 2, y + h * k, z + d / 2, { ch: 0, col: [4.2, 4.6, 3] });
+      x += w; }
+  }
   function bookcase(b, x, z, ry, w, rnd) {
-    const h = 2.3, d = 0.38; b.at(x, 0, z, ry);
+    const h = 2.3, d = 0.38, own = MO.rng(Math.round(x * 100) + 77); b.at(x, 0, z, ry);
     b.box('walnut', w, h, 0.04, 0, h / 2, -d / 2 + 0.02, { ch: 0, col: 0.55 });
     for (const s of [-1, 1]) b.box('walnut', 0.05, h, d, s * (w / 2 - 0.025), h / 2, 0, { ch: 0.01 });
     b.box('walnut', w + 0.08, 0.08, d + 0.05, 0, h + 0.04, 0.01, { ch: 0.02 }); b.box('walnut', w, 0.1, d, 0, 0.05, 0, { ch: 0.01, col: 0.7 });
     for (let r = 0; r < 5; r++) { const y = 0.1 + r * 0.44; if (r) b.box('walnut', w - 0.1, 0.03, d - 0.04, 0, y, 0.01, { ch: 0 });
       let at = -w / 2 + 0.07; for (;;) { const bw = 0.18 + rnd() * 0.32, bh = 0.25 + rnd() * 0.11; if (at + bw > w / 2 - 0.06) break; if (rnd() < 0.08) { at += bw; continue; }
-        b.box('leather', bw, bh, 0.25, at + bw / 2, y + 0.015 + bh / 2, 0.02, { ch: 0.004, col: BOOKS[Math.floor(rnd() * BOOKS.length)] }); at += bw + 0.012; } }
+        shelf(b, own, at, bw, y + 0.015, bh, BOOKS[Math.floor(rnd() * BOOKS.length)]); at += bw + 0.012; } }
     b.col(0, h / 2, 0, w, h, d, 'wood'); b.at();
   }
   /* a fireplace against a wall, its embers low: a dim warm light */
@@ -507,10 +520,10 @@
       const safeOpen = () => tg('S').destroyed;
       L.targets = [
         { id: 'S', label: 'Safe', kind: 'safe', later: (M) => phase(M.state_()) < 1, x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
-        { id: 'P', label: 'Plans', kind: 'papers', x: SAFE.x, z: SAFE.z, ry: -PI / 2, py: 0.52, reach: 2.3, instant: true, verb: 'Hold to take the plans', doneMsg: 'Plans taken',
+        { id: 'P', label: 'Plans', kind: 'papers', x: SAFE.x, z: SAFE.z, ry: -PI / 2, py: 0.52, reach: 2.3, instant: true, verb: 'Hold to take the plans', work: 'papers', doneMsg: 'Plans taken',
           locked: () => !safeOpen(), hidden: () => !safeOpen(), cp: { x: 18, z: -20, yaw: -PI / 2 } },
         { id: 'R', label: 'Radio', kind: 'radio', later: (M) => phase(M.state_()) < 3, x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
-        { id: 'O', label: 'Maps', kind: 'papers', later: (M) => phase(M.state_()) !== 1, x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
+        { id: 'O', label: 'Maps', kind: 'papers', later: (M) => phase(M.state_()) !== 1, x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', work: 'papers', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
       ];
       b.col(37, 0.9, -8.95, 2.3, 1.8, 0.6, 'metal');      // the radio's cabinets (the target has no collider of its own)
       // --- the soldiers (see PART)

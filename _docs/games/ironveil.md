@@ -71,7 +71,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 
 **Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
-officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
+officer has the only cap (his loadout `s[0]` in gear.js, `helm: 'peaked'`; pale on purpose, so it reads at 30 m at
+night), the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
 While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
 diamond, or waits if that would be under the mark. The compass still shows it.
@@ -96,6 +97,12 @@ come after some 20 s, so missions take no longer. A man who was watching needs 0
 poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
+
+**Nobody appears in front of your eyes (28 December 2026; test: `tests/arrive.js`).** Reinforcements come in by one of the map's gates (`L.gates`).
+The gate only had to be 38 m away, so on open ground men popped up in plain sight: 21 of 24 at one spot on Radio Mast, 12 of 24 on the bridge.
+`feed` in `enemy.js` now leaves out every gate you could see (a clear line to a man's head or chest, no farther than `1.5 / fog density`, about where
+the fog hides him) while another is left, and picks the nearest two of the rest. On a 6 m grid over all eight maps every spot has a hidden gate. A
+wave with gates of its own still always comes, even if you are looking at them all. Campaign only (`!MO.mp`).
 
 **Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
@@ -141,6 +148,18 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**Your hands do the work (28 December 2026; test: `tests/plant.js`, about 2 minutes).** Holding E on a target used
+to fill a ring while the gun stayed up. `js/work.js`, campaign only (index.html leaves it out for Warzone), now
+lowers the gun (`W.stowK`) and shows both gloved hands on the job, posed from how far along the hold is, so letting
+go or walking off stops them there and the gun comes back. A target says which job with `work`: `charge` (none
+given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's firing
+wires: three thin ones that leave the left fist, arch over and end at the charge, `ARCH` in `js/work.js`, so you can see
+what you are cutting and the charge itself. Straight rods there read as one painted pole across the view). A new kind
+is a new builder in `work.js`; the kinds a map needs are built on deploy, and one that fails to build goes to
+`MO.errors` and leaves the gun up. The hold still takes 2.4 s (`HOLD` in `js/mission.js`). You can't fire while the
+hands are busy; a reload or a throw already under way finishes first. The paper is the `paper` line in `js/tex.js`
+(`flat` weakens the leather's bumps so it reads as paper).
+
 **What a guard's body says (25 December 2026; test: `tests/tells.js`).** `js/tells.js`, campaign only, as `nerve.js`; its numbers are `MO.TUNE.tells`.
 A guard who half saw you looked straight ahead until he was in the fight, his weapon came up with no sign that he was surprised, and one with nothing to do
 swayed on the spot. Now his head comes round to you, and his chest after it, while he makes you out (`aware` 0.18 to 0.5, about 0.6 to 1.1 s before he is
@@ -168,6 +187,8 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
   and stays down till it has gone off (as `nerve.js` does for the enemy).
 - **Under half health (`hurt`), or just hit:** he goes to a spot near his place that hides him, kneeling, from the men
   he has seen (where he saw them), and kneels there. He comes back when better, or when you have moved `reach` 6 m.
+  He walks to within 0.2 m of the spot (it was 0.4, but a spot is only 0.3 m in from the end of what hides him, so a
+  man at the end of a wall could kneel in plain sight), and a spot must have room to stand (`blocked`).
   Never if he is more than `far` 12 m from you, running in, or holding a post. A hidden man does not shoot.
 - **Whom he shoots:** not simply the nearest (`rank`): a man about to throw first, then a machine gunner, then one
   aiming at you or near you, and one your other man has not taken. He stays with a target for about a second
@@ -175,7 +196,10 @@ The squad's numbers are in `MO.TUNE.squad`, in order of what he does first:
 The enemy (`enemy.js`):
 - **A rifleman under half health falls back once** (`MO.TUNE.enemy.back`) to a spot further from you with something
   solid in the way. Not an officer, a man in the middle of a charge, one sent after you by the mission, or with you
-  within 5.5 m.
+  within 5.5 m. He looks only in the half that leads away from you (240 spots): looking all round with 120, he
+  missed the few good ones about once in 25 looks and then walked on towards you, out of reach of them.
+  Every place anyone picks for cover is also tested for room to stand (`blocked`, his own 0.3 m): the walking map is in
+  squares, so the skin of a wall can count as ground, and about 1 pick in 10 was in there. He then stood against your side of it.
 - **Cover is chosen, not first found:** near, at a fair range, and not where a mate is.
 - **Without sight of you** he picks cover, faces and moves by where he last saw or heard you, and a hit or a mate's
   death tells him only what he could have heard or felt (`heard`), never your true place through a wall.
@@ -328,6 +352,13 @@ plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how 
 a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
 while a film runs, and back as it was for the mission (`strike` in `cine.js`).
 
+**The arm bands bend with the sleeve (27 December 2026).** A band used to be a stiff tube hung on the upper arm, so a bent
+elbow pushed the sleeve out through its lower edge and the band looked torn. `EN.armBands(s, h, name)` in `js/enemy.js` makes
+them for both games now (the squad's here, both sides' marks in Warzone): each point of the cloth follows the same bones as
+the sleeve under it. The band is 11 cm tall, and is drawn 3.5 cm nearer than it is, so a fold in the crook of the arm can't
+bite a piece out. The two bands are children of the soldier's `group`, not of the arm bones: to find one in a script, use the
+arm bone, and to size one, set `userData.grow` (wider, taller), never `scale`.
+
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
 start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,
@@ -438,6 +469,13 @@ wagons' running gear leaves out the wheel flange on Low, where it is hidden behi
 heaviest map: about 577k triangles on Low (196k of them the copy the shadow pass draws) and about 1.0M on High (248k
 of them that copy), most of it the 64 parked wagons and the six of the fuel train.
 
+**Seeing in the yard** (28 December 2026). The night light of `fire` in `js/sky.js` (only this mission uses it) went
+from 1.35 to 3.4, because the dark side of a wagon was one black shape and the lanes between two rows could not be
+read; the sky stays black. It is a look only: guards do not read light. The one rule about dark places is a mission's
+own `shade`, and only the château has one. The goods wagons' boards (`boards` and `wagon_red` in `js/tex.js`) are a
+duller red with soot, chalky patches and dirty water marks; they had bright pale dashes all over that looked like snow.
+Each of the three charges has a hand lamp on the ground beside it; only the first had one before.
+
 **Mission 4, The Clocktower** (`js/maps/clocktower.js`; December 2026): the evening after the rail yard, at dusk, a
 market town inland. Marcel, the driver who got you out of the yard, has the plans of the coast batteries in his coat
 and has to walk across the town square, and you keep him alive from the clock tower with the scoped M1903
@@ -504,7 +542,8 @@ hedges, a ruined barn and the road the lorries use; a belt of wire right across 
 east end (a striped pole and a sentry box); a sap at x -42.5 that runs north through the wire into the trench line;
 the trench line, bays 16 m long zig-zagging along the north foot of an earth bank from the command post's door at
 the west end to the point at the east (walls 1.8 m high, two machine-gun nests laid north over the wire); under the
-bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, trolleys, store
+bank, the gallery, a lit concrete corridor 3 m wide and 2.8 m high from x -60 to 60 (caged lamps, whose light hangs a metre under the ceiling, over
+half a metre below the bulb: level with the lintels and the air duct it left their undersides navy blue; trolleys, store
 rooms to the north at x -32, 0 and 32, the middle one the crew room with bunks, a branch south to the back door of
 each casemate, a machine gun at the east end laid down its length, and a door out at each end); the command post at
 its west end (the officer at the map table, the wireless operator and the man at the periscope, all with their backs
@@ -615,9 +654,10 @@ round by the fields to the north road, and set a charge on that one too; then th
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
 
-**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in the enemy's field grey, a
-shade darker and matte (`paint_armour` in `tex.js`, so its big flat plates don't mirror a bright dawn sky and read
-as cream), with a plain white chevron on the turret, sloped armour, road wheels that turn and track links that run
+**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in worn dark yellow
+with soft-edged green and red-brown bands, chips, dust and rain streaks (`paint_armour`, its own texture `armour` in
+`tex.js`; only this tank uses it, and it is matte so the big flat plates don't mirror the sky), with a plain
+chevron on the turret, spare track links hung on the hull, turret and glacis, a tow cable, stowage, sloped armour, road wheels that turn and track links that run
 round the sprocket and idler (each track at its own speed as it turns), a turret that turns at a limited rate, a gun
 that rises, recoils and fires high-explosive shells, and two machine guns, one in the hull and one beside the gun.
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
@@ -627,10 +667,13 @@ or prone), over its own hull too (its own colliders don't count in `look()`; unt
 stood within about 35 m in front of its gun), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
 sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
 and 1: the first is a warning to run, and never bursts within `warn`, 2.6 m, of you unless walls all round leave no
-other spot), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
+other spot. On Veteran it took 55 of 100 health as a rule, twice Regular's, because his better aim and the harder hits
+both counted; now the first one is aimed as on Regular and keeps about 3.1 m away, so it costs you the same, about 30, and only
+the later ones are Veteran's), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
-of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
+of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. The links and the cable are drawn in `wreck` (rusty plate): `steel_dark` is
+near-black metal, and no tint makes it look like worn steel. None of the hung kit has a collider. Bullets spark off it and
 grenades do nothing: only a charge on its engine deck stops it (a target of kind `tank`, `PR.target.tank`, which can
 only be planted from the ground and only once it has parked, `t.locked`; its marker hides while it is away or
 wrecked, `t.hidden`, and follows it as it drives). The charge wrecks it: the turret lifted and knocked round, the
@@ -687,6 +730,9 @@ sandbags), the drive down an avenue of limes to the lodge at the main gate, and 
 to the east the terrace, and the stable yard behind its wall, with the stables along its north side (a hayloft over
 them), the coach house on its east side (its arch leads to the back gate), and on its south side the signals office
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
+The study's bookcases (`bookcase` and `shelf` in `js/maps/chateau.js`) hold single books, each with its own width, height, depth
+and colour, some in matching sets with gilt bands and some leaning. They were blocks half a metre wide before, which read as
+brickwork. The books take their sizes from the case's own random stream, so nothing else in the house moves.
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
 you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
@@ -807,7 +853,7 @@ see (a car is its running gear, body, bonnet, windscreen and seats or roof, abou
 body or roof and a round over the bonnet or through a burnt-out car's empty windows goes on through; a lorry is its
 front, bonnet, cab, bed and canvas; a crate, a tent and a knocked-out tank likewise; until December 2026 each was
 one padded box); bevelled boxes, lathes, extrusions, tubes, leaf cards; on Low quality a mission's world is built
-with a lighter bevelled box, 44 triangles in place of 108, because a sandbag wall is hundreds of them: the shape is
+with a lighter bevelled box, 44 triangles in place of 108, and a sandbag (`MO.sandbag`) with 42 in place of 108, because a wall of them is hundreds: the shape is
 the same, only the roundness of the edge is less, and the weapon keeps the round one (the figures took it too until
 December 2026's kit: on Low they now take the light one); and in the copy of the world that only the shadow pass
 draws, each bevelled box stands in as a plain 12-triangle box when its bevel is up to 6 cm (a bigger one, as the
@@ -843,7 +889,9 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. **The shadows' shaders come in two sets**
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for what a wound needs: `MO.wounds.prime`
+lists the triangles of every outfit, and an arm band has its own listed when it is put on (`MO.wounds.ready`), so the first
+round to hit a squadmate finds them there. Anything new that is worn over the clothes must call it too. **The shadows' shaders come in two sets**
 (26 December 2026; test: `tests/shadows.js`, computer size): three gives them one for each number of lights in the drawing, and with the gun out of
 sight (behind the scope, in a film, shot down in Warzone) the scene has one light fewer. That second set was built in the middle of play, two or three
 of them on Clock Tower at the first look down the scope. `R.warm` now draws the world twice more by itself, very small (`bare`), and has every object
@@ -875,8 +923,11 @@ the tone curve, with `lift`, how much more its dark part gets (`render.js`: all 
 before exposure, none of it above 0.09, which is about a moonlit wall): night is `exp` 1.15 with `lift` 1.3, so the
 darks get 1.5 and what the moon lights 1.15, and dawn is 1.3 all over. Both were a little too dark until December
 2026; night was then made 1.5 times brighter all over, which turned walls and soldiers facing the low moon a
-daylight grey, as if floodlit, so a few days later the lift took its place), how much rain falls and whether there
-is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+daylight grey, as if floodlit, so a few days later the lift took its place), `cool`, how blue the darkest parts of the
+picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
+under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
+everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
+pictures use 0.25. At half strength or less it also fades out on near-black, below 0.03: the tint is added, so on black steel it is all there is to see, and by day the held gun looked navy in the open. Under a moon it stays whole), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
@@ -1113,8 +1164,10 @@ carrier with magazine pouches, a flap pouch and a cummerbund with rows of webbin
 plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hydration carrier, an assault pack or
 a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
 pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
-round full-cut one, the old flared shape in a cover, a patrol cap or a boonie, over a balaclava with goggles, a gas
-mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
+round full-cut one, the old flared shape in a cover, an officer's peaked cap or a boonie, over a balaclava with goggles, a gas
+mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. The officer's scarf is
+pulled up over his mouth; it keeps its close weave of points on Low (until 28 December 2026 his mouth and chin came
+through it there). Winter (December
 2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
 (`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
 overwhites with a smock that swings with the thighs, white and grey helmet covers, grey kit and boots, knit gaiters,
@@ -1238,6 +1291,16 @@ every target, checkpoint, gate and way out that cannot be walked to by the path 
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
 
+**Top stones.** The stones on top of a `PR.wall` made of `stone` use a surface of their own, `coping` (`js/tex.js`): one plain cut stone each, with pits, lichen and a little moss. With the wall's own `stone` its joints ran across every top stone, and from close up they looked like cracked planks.
+
+**Coal.** Rail Yard's heaps, open wagons and engine tender all use one helper, `coal` in `js/props.js`: a rough skin of small coal over the shape of the load, with broken lumps set into it and, round a heap, a few rolled out on the ground. It has its own random stream, so nothing else in the yard moves when it changes, and Low draws about a third of the lumps. The heaps' board wall and what you bump into are unchanged. Before this (28 December 2026) each load was five to seven smooth boulders as big as a person.
+
+**Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
+ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
+fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,
+so nothing else in a mission moves; the boxes you bump into are as before. The sackcloth (`burlap` in `tex.js`) has 128 threads
+across 0.8 m; far fewer looks knitted. Warzone uses the same bags.
+
 **Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
 the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
 shot by shot on six maps: at most 0.33 of 255 apart, but for a flickering fire) and a frame takes about a third less to draw in the software renderer (High,
@@ -1266,6 +1329,13 @@ was not measured):
   half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
   autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
   sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
+- **One spoilt pixel must not reach the glow** (28 December 2026, both games). When a roof's or wall's corner lies exactly
+  level with your eye (in the plane the camera looks out from, seen in The Clock Tower), a graphics chip can hand the
+  shader a surface with no slope and painted colours thousands of times too strong. That gave pixels with no colour at
+  all, the bloom spread them into a white glow, and up to a third of the picture went black. So `wBump` (`tex.js`) adds
+  no bump where there is no slope, the painted colours are held between 0 and 4 (the real ones are 0.015 to 3), and
+  `render.js` leaves spoilt pixels out of the glow and draws them black. A new shader that works out its own slope needs
+  the same guard. Test: `tests/glow.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1290,7 +1360,9 @@ interior mapping, with the stone reveal, wallpaper, floor, ceiling, a curtain, t
 room its lamp), and marks on surfaces are one mesh per map (`MO.decalMat`, `MO.decalGeo`: soot over openings, scorch
 on the ground, runs under sills, stains; each mark's seed is its vertex colour); both carry their data in their UVs,
 so they are added with `keepUV`. Houses take shell holes, burnt roofs and soot (`damage()` in `props.js`); the huts
-were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). New props:
+were rebuilt (siding, boards gone, tin roofs with sheets missing, a stovepipe, a door ajar). A hut stands on piers 45 cm
+high: the space under it is a dark block closed by rough boards between the piers, because the lit ground showing
+straight through made the huts look as if they hovered. New props:
 `wreckTruck`, `wreckCar`, `wreckTank` (now in `vehicles.js`), `crater`, `rubble` (low cover), `litter`, `kit`,
 `brokenWall`, `fallenTree`, `tinSheet`, `timber`, `snowBank`, and `PR.blaze`, a fire that burns on. Each map has a
 December 2026 section of wrecks, craters, rubble and cover inside `PR.apart(k, fn)`, which gives it a random stream
@@ -1317,7 +1389,9 @@ stains, moss low down and on north faces, lichen on roofs, and on a burnt buildi
 relief from how a height changes across the screen, `wBump`). The stone (redrawn 26 December 2026) is rubble
 laid in courses, as masons do it: 13 crooked courses in 3 m, none quite the same height, stones of every length with
 broken corners, a few split into two thin ones, and lime mortar a little darker than the stone. Until then it was
-shapes of all sizes with no courses, which read as crazy paving stood on end. `PR.house` takes `wear`, `burnt` (one house in seven burns when
+shapes of all sizes with no courses, which read as crazy paving stood on end. Where the concrete
+has broken away (`sp` in `concrete`) gravel of about 2 cm shows, set in cement, close to it in colour; the 5 cm stones
+it had before 27 December 2026, near-black next to cream, looked like camouflage paint. `PR.house` takes `wear`, `burnt` (one house in seven burns when
 the map does not say), `cave` (a section of its roof fallen in, the charred rafters across the gap) and `shell`
 (burnt out to its walls: no roof, the gables broken; its collider stops at the tops of the walls, so a map makes one
 only where nothing could see over it before; three at the crossroads' edges and one in Night Drop, none in The
@@ -1327,6 +1401,8 @@ and broken chimneys, and a burnt one shows burnt rooms behind its windows (with 
 (`shutter`: one material for every colour, the paint's colour in the vertex colour, `vtint` in `patchStd`); a
 shutter blown off lies in the street under its window, and fences sag. The smeared band across Battery's fields was
 the dust laid along the foot of walls, lying on the hedges' earth banks: grass takes little dust now.
+Broken walls show what they are made of: plaster and brick houses break open to `rubble` (nearly half of it red brick), stone
+houses to `rubble_stone` (the same pattern with no brick in it). `broken(mat)` in `props.js` picks it; pass it the wall's `mat`.
 
 **Snow** (The Radio Mast) was rebuilt: `MO.ground.snowField` works out, once the colliders are known, how the snow
 has drifted (in the lee of what stands up out of it, banked against its windward side), where it is trodden (the
@@ -1385,6 +1461,17 @@ shared random stream on Low, which moved everything built after them, so on Low 
 heights differed slightly from Medium and High in all three missions. Each tree and hedge now takes High's count of
 numbers on every quality, and Low just builds fewer of the shapes (keep it that way: anything quality-dependent
 takes its numbers from a stream of its own, or takes the same count on every quality).
+
+**Bare winter trees (December 2026):** on a map with snow (`PR.winter`, only The Radio Mast) every tree that is not a
+spruce stands without leaves, 68 of them. `bareCrown()` (`props.js`) builds the crown: a leader and four or five
+crooked limbs that taper, smaller branches all round each limb, and on every end a card of fine twigs (`twigcard` in
+`tex.js`: a crooked stem, side twigs turn about, finer ones on those). The twig cards are lit as part of one round
+crown, so the side towards the moon looks frosted and the side against the sky is black. Until then a bare tree was a
+trunk with a few straight, thick arms that stopped short. The card's alpha test is lower than the leaves' (`cut: 0.16`
+in the material's line, 0.4 without it), because thin twigs fade out first when seen small. The normal passed to
+`b.add` is a list of three numbers; a `Vector3` there gives NaN colours, which draw black with a white glow. The
+trunk's collider, the shared-stream draws and the rule that nothing hangs below 2.5 x the tree's scale are the old
+tree's. At the mission's start High went from 1.28 to 1.34 million triangles and Low from 369,000 to 374,000.
 
 **Hedgerows and bushes (December 2026):** a hedgerow (`PR.hedge`) is a long leafy mass on a rounded earth bank, both
 made by `mound` in `props.js`: a tube along the hedge, pushed in and out by noise along it and round it, with a top
@@ -1469,6 +1556,10 @@ over it (`layout` and `H.update`, `hud.js`; test: `tests/lines.js`). Warzone has
 **Words at the foot of the picture on a computer (25 December 2026; test: `tests/lines.js`).** A radio line is up to three lines long and grows upward; the notice
 (`#h-msg`, "Stop the runner...") and the prompt (`#h-prompt`) stand at 70% and 62% of the height, or, in a low window, just above where a third line would be, because at 960x540
 the notice was printed through it. The test reads every radio line, notice and prompt from the source and tries the longest together in eight windows and both languages.
+
+**The place and date on a computer (27 December 2026; test: `tests/lines.js`).** The line at the start of a mission (`#intro`; in Warzone it says the rules) was printed over the
+round map in a big window and through the first hint in a small one. It now stands just above the map, at the left, as big as the rest of the HUD (`--ui`), and on every window size it is
+clear of the map, the hint and the radio line. Its place is worked out from the map's own size (`--gb`, `--rs`), so a bigger map moves it too. Touch screens are as they were.
 
 **Nothing on the picture is printed through anything else, on a computer (26 December 2026; test: `tests/labels.js`).** A goal's marker, a Warzone letter or a man's name
 used to run straight through a notice, the red words, a hint, a prompt or another name. Now `H.update` (`hud.js`) hides, with a short fade, whichever matters less while
@@ -1660,6 +1751,19 @@ page's `window.__mo` and a script that stands in front of every plain box with a
 Jump (41 tried on mission 1: 33 climbed, 7 of the thin ones vaulted with forward held, the rest had a wall or a
 hedge on top), then `tests/play.js nightdrop` (reach, paths and the walk all still pass).
 
+**Your hands on the wall (December 2026).** The view used to rise over a wall by itself, with the gun dipped and no
+hand touching anything. `js/climb.js`, campaign only like `work.js` (index.html leaves it out for Warzone), now puts
+them there. A climb: both hands go flat on the edge and stay on it while you rise past them, and the gun is down. A
+vault: your left hand leaves the gun, goes down on top of the wall and pushes off, while your right keeps the gun
+up, muzzle high (`MO.climb.gun`, read by `weapon.js`). The hands are `MO.gunModel`'s `buildPalms()`, made as a
+mission starts so the first wall doesn't stutter. They hold a point in the world, taken once from the move
+(`P.man`, which `player.js` now shows), and only their way there and back is in front of the camera. `atGun()`
+finds the middle of the gun's own left hand, so the hand comes home to where that one appears; with a fixed point
+it was 20 cm off and you saw it pop. Nothing about how far, how fast or where you climb changed, and the gun still
+can't fire until the move is over. `tests/climb.js` climbs and vaults a box of its own at 60 and 30 frames a second
+and with two guns: hands on the edge and still there, never two left hands or none, home within 3 cm, and nothing
+left behind when a mission restarts or you fall half way over.
+
 **The glider's wings (mission 1's start):** the raised wing's collider was one block 9 m long and 1.8 m tall with
 the wing well above most of it (an invisible wall beside the wreck you wake up next to), and the other wing had no
 collider at all; each is now a run of short turned boxes that follow the slab (`wing()` in `PR.glider`, `props.js`):
@@ -1680,7 +1784,7 @@ divided by `MO.uiK`.
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
-checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). On a computer the grenade warning's words sit under the crosshair, and above it while a "hold E" prompt is up (`#h-prompt.on ~ #h-nade b`), because both want the same place and a grenade often lands while you are planting; `labels.js` checks that. The prompt and the notices have a soft dark band behind them on a computer (`::before`, takes no room), or they are lost over lit snow. The grenade warning (`#h-nade b`) is two short
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 

@@ -117,6 +117,327 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
+     items: [
+      'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',
+      'Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.',
+      'Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.']},
+    {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
+     items: [
+      'Your character now works with the Medkit while healing, instead of holding it still.',
+      'Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.',
+      'Pick something off the floor while standing on level ground and your character steps toward it.']},
+    {date: '2026-12-28', version: '2.251.4', title: 'Battle Royale: better pickups and rifle swaps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Pick something up off the floor and your character\'s hand now goes down toward it.',
+      'Switching to or from the rifle while aiming now shows the swap: one gun goes down before the next comes up.']},
+    {date: '2026-12-28', version: '2.251.3', title: 'Battle Royale: cleaner weapon swaps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Changing weapons now reads properly: the old one is lowered, your hands come free for a moment and the new one is brought up.',
+      'Long guns no longer swing up over your shoulder when you put them away.']},
+    {date: '2026-12-28', version: '2.251.2', title: 'Turbo Trail: your ghost keeps the right pace', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level\'s best time.']},
+    {date: '2026-12-28', version: '2.251.1', title: 'Battle Royale: tidier ramp knock-outs and drinking', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.',
+      'When you or a bot drinks a Shield Fizz or Shield Jug, the bottle now reaches the lips, masks and costume heads included.']},
+    {date: '2026-12-28', version: '2.251', title: 'Real fabric and softer skin in the realistic 3D games', kind: 'feature',
+     items: [
+      'Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.',
+      'Light soaks into skin and glows through ears, and faces shine only where real faces do.',
+      'It\'s on in Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-28', version: '2.250.14', title: 'Battle Royale: you can see a knocked-out player fall', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A knocked-out player\'s things are drawn small until the body has gone, so they no longer hide the fall.']},
+    {date: '2026-12-28', version: '2.250.13', title: 'Battle Royale: shots and swings look right up close', kind: 'fix',
+     items: [
+      'Firing with your gun tipped up at a wall now flashes out of the muzzle.',
+      'A crowbar swing now stops at the face of a wall instead of sinking into it.']},
+    {date: '2026-12-28', version: '2.250.12', title: 'Handwriting has practised on more real writing', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.',
+      'It reads new photos slightly better, and fewer wrong letters get saved as your handwriting.']},
+    {date: '2026-12-28', version: '2.250.11', title: 'Battle Royale: guns stay out of walls', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.',
+      'With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.']},
+    {date: '2026-12-28', version: '2.250.10', title: 'Battle Royale: better pickaxe swing, better falls on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Both arms now go round the body in a pickaxe swing instead of passing through the chest.',
+      'A knocked-out player on a hill or a ramp now lies along the slope instead of half inside it.']},
+    {date: '2026-12-28', version: '2.250.9', title: 'Battle Royale: your character puts its arms into building', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.',
+      'Your hands flick out when you go into build mode or swap to another piece.']},
+    {date: '2026-12-28', version: '2.250.8', title: 'Battle Royale: leans into a run, debris stays on slopes', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Characters lean into a start and rock back to a stop.',
+      'Pieces broken off walls and crates now land on the ground under them, even on slopes.']},
+    {date: '2026-12-28', version: '2.250.7', title: 'Flip Rider: sound comes back after erasing your progress', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.']},
+    {date: '2026-12-28', version: '2.250.6', title: 'Battle Royale: better view aiming up, clearer crate breaks', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aiming upward with a gun held over the shoulder now shows more of your character.',
+      'Breaking a crate now throws bigger boards and a puff of sawdust you can see from further away.']},
+    {date: '2026-12-28', version: '2.250.5', title: 'Flip Rider: lit ramps pay in full', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.']},
+    {date: '2026-12-28', version: '2.250.4', title: 'Forkful: your hint stays on the board', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn\'t get them back.']},
+    {date: '2026-12-28', version: '2.250.3', title: 'Battle Royale: clearer view and better breaking', kind: 'fix',
+     items: [
+      'Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.']},
+    {date: '2026-12-28', version: '2.250.2', title: 'Battle Royale: aiming and breaking things look better', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aim up or down and the whole upper body tips with it, so the gun points where you look.',
+      'Rocks, trees, crates, walls and builds shake when your pickaxe hits them.',
+      'A broken build comes apart into boards that fall and land on the ground.']},
+    {date: '2026-12-28', version: '2.250.1', title: 'Battle Royale: moves you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now shows from behind: elbows out, and a hand flies up for each piece',
+      'Drop from high up or touch down off the glider and your fighter lands in a deep squat',
+      'Skydivers kick and paddle in the wind instead of hanging stiff']},
+    {date: '2026-12-28', version: '2.250', title: 'Battle Royale: fighters that look alive', kind: 'feature',
+     cover: 'Livelier fighters', tags: ['Battle Royale'], items: [
+      'Jump and your fighter throws an arm out for balance',
+      'A hit now rocks the whole upper body, so you can see it land',
+      'Stand still and fighters breathe, shift their weight and look around',
+      'A picked-up fighter now gets back on their feet much sooner on screen']},
+    {date: '2026-12-28', version: '2.249.31', title: 'Battle Royale: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and you no longer walk off by yourself']},
+    {date: '2026-12-28', version: '2.249.30', title: 'Boostball: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself']},
+    {date: '2026-12-28', version: '2.249.29', title: 'Stackfall: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.28', title: 'Melon Merge: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.27', title: 'Battle Royale: see every shot, heal and pickup', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Every gun now kicks the figure that fires it: you, bots and other players',
+      'Heals are held up where you can see them, and the Pump Shotgun swings out to the side while you load it',
+      'Your fighter reaches and looks toward the loot, and puts the old item away before the new one comes up',
+      'Pick a teammate up and watch them lift their head and push up as you work on them',
+      'Feet stay apart on turns, stops and sidestep jumps, and no longer sink into ramps and stairs']},
+    {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Only one countdown shows while you board the Drifter.',
+      'Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.']},
+    {date: '2026-12-28', version: '2.249.25', title: 'Storm timer stays on screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The storm timer under the map no longer runs off the screen if the game\'s font fails to load']},
+    {date: '2026-12-28', version: '2.249.24', title: 'Play again starts playing', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Play again drops you straight into the next match instead of opening on the pause screen']},
+    {date: '2026-12-28', version: '2.249.23', title: 'Tidier legs on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt']},
+    {date: '2026-12-28', version: '2.249.22', title: 'Feet stay put', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Turning on the spot, characters now keep their feet where they are, twist at the hips and then step round, and they plant a foot when they stop instead of sliding']},
+    {date: '2026-12-28', version: '2.249.21', title: 'Feet land on ramps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running up, down or across ramps, stairs and hills, characters now set their feet on the slope instead of running as if the ground were flat']},
+    {date: '2026-12-28', version: '2.249.20', title: 'Headshots on runners land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A side shot at a running player\'s face now counts, as on someone standing still, unless they are swinging the crowbar']},
+    {date: '2026-12-28', version: '2.249.19', title: 'Battle Royale: livelier jumps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight.']},
+    {date: '2026-12-28', version: '2.249.18', title: 'Battle Royale: see your hits land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Someone you shoot now twists round, flings an arm back and buckles at the knees, so you can see the hit from where you stand.']},
+    {date: '2026-12-28', version: '2.249.17', title: 'Battle Royale: cleaner sidesteps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stepping sideways, your feet now step past each other instead of going through each other.',
+      'No more gaps under the belt while running: the tops of the legs stay joined to the hips.']},
+    {date: '2026-12-28', version: '2.249.16', title: 'Battle Royale: you can see people build', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp.']},
+    {date: '2026-12-28', version: '2.249.15', title: 'Games always start with their newest version', kind: 'fix',
+     items: [
+      'Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game']},
+    {date: '2026-12-28', version: '2.249.14', title: 'Replays page explains an empty list', kind: 'fix',
+     items: [
+      'If your browser blocks saved data, the Replays page now tells you why nothing shows up, instead of staying blank']},
+    {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Melon Merge'], items: [
+      'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.12', title: 'Spire: the top-of-the-tower message is all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Spire'], items: [
+      'Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.11', title: 'Dark Splash: uses less memory', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The game only keeps the faces of swimmers who are in the water, not all eight.']},
+    {date: '2026-12-28', version: '2.249.10', title: 'Golf Tour: a smaller download before the first hole', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Your golfer\'s full-size face now waits until you open the Wardrobe, so the first hole needs less.']},
+    {date: '2026-12-28', version: '2.249.9', title: 'Putt Putt: missed holes, now in Spanish too', kind: 'fix',
+     tags: ['Spanish', 'Putt Putt'], items: [
+      'If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.8', title: 'Blitzline: a sharper face in the Locker', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'On computers, your player\'s face in the Locker now shows in full detail.']},
+    {date: '2026-12-28', version: '2.249.7', title: 'Fastbreak: games start with a much smaller download', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'On computers, a game now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the court.']},
+    {date: '2026-12-28', version: '2.249.6', title: 'Connecting to a game, now all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Online play'], items: [
+      '“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.',
+      'So does Lokop\'s “Finding a room…” when you press Quick match.']},
+    {date: '2026-12-28', version: '2.249.5', title: 'Pitchside: matches start with a much smaller download', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On computers, a match now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the pitch.']},
+    {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Screen readers now read each Showdown card by its name, in English or Spanish.',
+      'The message while it finds you a table is now in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.3', title: 'Slipstream: a missing message in Spanish', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If the Grand Prix weekend or the Championship can\'t load, Slipstream now says so in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.2', title: 'Dark Splash explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Dark Splash', 'Spanish'], items: [
+      'When Dark Splash can\'t reach the game server, or a room is full, the message now shows in Spanish too, with what to try next.']},
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
+    {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
+     tags: ['Online'], items: [
+      'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',
+      'The game tells you when the connection is gone, and when it is back.',
+      'Typed the wrong room code? The game now tells you that nobody else is there.',
+      'A friend who closes the game leaves the room at once instead of standing there for 15 seconds.',
+      'Play together and Join now take you straight into Tower Defense rooms.',
+      'Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.',
+      'Reload in the middle of a duel, a match in the shooters or a round of golf and you keep your score.',
+      'Your detailed paint in Chromaflage now reaches everybody, and so does a base of hundreds of builds in Battle Royale.',
+      'Two friends going for the last seat in a room? The first one gets it, and the other hears that the room is full.',
+      'Golf Tour invite links keep you on the Join screen.']},
+    {date: '2026-12-27', version: '2.248.12', title: 'Prompted finds schools by their nicknames', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.',
+      'Small slips still work too: "St Louis" without the dot, "UNC Chapel Hill" and "John Hopkins" all find their school.']},
+    {date: '2026-12-27', version: '2.248.11', title: 'Harvest Steps opens on more computers', kind: 'fix',
+     tags: ['Harvest Steps'], items: [
+      'If a school network blocks the 3D library, the page now loads this site\'s own copy, so the model still shows.',
+      'If your browser can\'t show 3D, the energy calculator, parts list and build steps still work, and the page says why the model is missing.']},
+    {date: '2026-12-27', version: '2.248.10', title: 'Rampline shows how much you beat your best by', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Beat your best time and the finish now shows how much faster you were, not +0.000.',
+      'A new medal is named in the results when you earn it with a new best.',
+      'Turn the ghost off or on in the pause and it changes right away.']},
+    {date: '2026-12-27', version: '2.248.9', title: 'Canvas Wrapped: a fairer look at your year', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'In January the story opens on the year you just finished, not a new year with one assignment in it.',
+      'Your greatest hits now favor the big ones: a 99 on a final beats full marks on a one-point exit ticket.',
+      'Long first names stay in one piece on the opening slide.']},
+    {date: '2026-12-27', version: '2.248.8', title: 'Putt Putt: your best round is always kept', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.']},
+    {date: '2026-12-27', version: '2.248.7', title: 'Battle Royale: opens sooner and rests while paused', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.',
+      'Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too.']},
+    {date: '2026-12-27', version: '2.248.6', title: 'Slither Snake: your longest snake is always kept', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.']},
+    {date: '2026-12-27', version: '2.248.5', title: 'Deepword: “a cat” counts as “cat”', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.']},
+    {date: '2026-12-27', version: '2.248.4', title: 'Trivium: your streak and bests are always kept', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Start the daily ten just before midnight and finish after it: your streak carries on.',
+      'Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.',
+      'The menu no longer shows a streak you have already lost.']},
+    {date: '2026-12-27', version: '2.248.3', title: 'Docket\'s pages now say it works with Moodle and Schoology', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Docket\'s page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.']},
+    {date: '2026-12-27', version: '2.248.2', title: 'Dark Splash with friends keeps up on slow computers', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.',
+      'In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.',
+      'If the player running the room has a slow computer, the monster and the clock no longer slow down for the whole room.']},
+    {date: '2026-12-27', version: '2.248.1', title: 'Stackfall: your best score is always kept', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.']},
+    {date: '2026-12-27', version: '2.248', title: 'Docket now reads Moodle and Schoology', kind: 'feature',
+     items: [
+      'Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.',
+      'Choose several calendar files at once and Docket now adds all of them, not just the first.']},
+    {date: '2026-12-27', version: '2.247', title: 'Real skin on every face in the realistic 3D games', kind: 'feature',
+     items: [
+      'Footballers, golfers, soldiers, swimmers and skaters now have real skin, with pores, freckles and stubble, lit by each game\'s own sun and lamps.',
+      'Faces are much sharper up close, with calmer eyes and a clean join at the neck.']},
+    {date: '2026-12-27', version: '2.246.4', title: 'Geometry Run: your best percent is always kept', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.']},
+    {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
+     tags: ['Blitzline', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.2', title: 'Fastbreak shows your game loading', kind: 'fix',
+     tags: ['Fastbreak', 'Loading'], items: [
+      'On a slow connection, the wait after Tip off in Fastbreak now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.1', title: 'Pitchside shows your match loading', kind: 'fix',
+     tags: ['Pitchside', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Pitchside now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246', title: 'Boostball: goal replays', kind: 'feature',
+     cover: 'Goal replays', tags: ['Boostball'], items: [
+      'Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.',
+      'See who scored and how fast the shot was.',
+      'The clock and the kickoff wait for you. Press jump to skip it.']},
+    {date: '2026-12-27', version: '2.245.10', title: 'Sandspike: the player picker reads out in Spanish', kind: 'fix',
+     tags: ['Sandspike', 'Spanish'], items: [
+      'Using a screen reader in Spanish? The player picker in Sandspike\'s room lobby is now announced as "Tu jugador".']},
+    {date: '2026-12-27', version: '2.245.9', title: 'Showdown: practice tables call you "Tú" in Spanish', kind: 'fix',
+     tags: ['Showdown', 'Spanish'], items: [
+      'Play a practice game in Spanish without a saved name and your seat now says "Tú" instead of "You".']},
+    {date: '2026-12-27', version: '2.245.8', title: 'Battle Royale explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Spanish'], items: [
+      'If the game server can\'t be reached, the menu now tells you why, and what to try, in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.7', title: 'Backrooms explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4', 'Spanish'], items: [
+      'With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.']},
+    {date: '2026-12-27', version: '2.245.6', title: 'Slither Snake calls you Tú in Spanish', kind: 'fix',
+     tags: ['Slither Snake', 'Spanish'], items: [
+      'Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.']},
+    {date: '2026-12-27', version: '2.245.5', title: 'Deepword\'s waiting line is in Spanish too', kind: 'fix',
+     tags: ['Deepword', 'Spanish'], items: [
+      'Playing in Spanish in a room? The line you see while the next prompt loads now matches: "Ya viene la ronda 2…".']},
+    {date: '2026-12-27', version: '2.245.4', title: 'The leaderboard\'s game menu is fully in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Leaderboard'], items: [
+      'With the site in Spanish, the menu\'s group headings and the Daily Puzzles board now show in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.3', title: 'Showdown: every name and chip count fits', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'On smaller windows, opponents\' names and chip counts now fit on their plates.']},
+    {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},
+    {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
+     tags: ['Stringwatch', 'Español'], items: [
+      'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
+    {date: '2026-12-27', version: '2.245', title: 'Slide Squad: race for a cup', kind: 'feature',
+     cover: 'Race for a cup', games: ['Slide Squad'], tags: ['Slide Squad', 'Racing'], items: [
+      'Three cups to win: Street, Mountain and Squad, with three or six races each.',
+      'The same five rivals come back in every race, and every finish is worth points.',
+      'Standings after each race show who you have to beat next.',
+      'The top three win extra credits, and Pro and Ace pay more.']},
+    {date: '2026-12-27', version: '2.244.3', title: 'Game info in Spanish for nine more games', kind: 'fix',
+     tags: ['Back Room', 'Phone page', 'Español'], items: [
+      'With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.',
+      'The phone page describes nine more games in Spanish too.']},
+    {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'All six places fit on a laptop screen, so there is no scrolling to pick one.',
+      'The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.',
+      'The race list changes at the same moment as your place.']},
     {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',

@@ -10,7 +10,11 @@ code", so a new avatar for a realistic game's people is fine, and nothing else i
 
 **Using it.** Needs three r152 or newer (it does nothing on r128), and `modelkit.js` for `human()`. `await RealPeople.load({ bodies, heads,
 small })` fetches the files, and the loader if the page lacks it; `small: true` for phones (half-size pictures), `'heads'`
-to halve only the heads. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
+to halve only the heads. **A game with a team of people loads `'heads'` on computers, never the full-size ones for everybody**: at the size
+a player has in a match nobody can tell them apart, and ten to fifteen full-size heads cost 3 to 6 MB of download and over 100 MB of
+memory. For the one person looked at close up (a Locker, a Wardrobe) call `rig.sharpen()`: it fetches that head's full-size
+pictures, he wears the small ones until they come and keeps them if they can't be had. It does nothing on phones or where the full size
+is already loaded. Then `RealPeople.human(o)` takes `MK.human`'s options and gives back the same rig, so `MK.pose`,
 `MK.stride`, `MK.reach`, kits painted with `MK.kit` and `extra(add, J)` all work. Extra options: `body`, `head` (names; else
 picked by skin, hair and beard), `a` and `b` (dyes, for Longspur's bodies), `seed`, `fingers` (jointed fingers), `ownShoes`
 (the game brings its own in `extra`). `RealPeople.pick(skin, style, beard, seed, used)` chooses a face; pass one `used`
@@ -37,29 +41,52 @@ shine, and a jagged cut at the neck. So now:
 - *The neck*: a head is moved until its joint is where the body has it (`rise()`: use the joint, not `neckY`, which depends on
   where a body was cut), both sides run into one skin colour, and the cut edge goes on down inside the collar (`skirt()`),
   or one could look in from behind.
-**The heads are sculpted and painted in code** (`tools/sculpt.py`; Arjun, 27 December 2026: "still looks like a face image has been
-pasted on a head"). Under its photograph a Rocketbox head is a smooth, soft shape: the photograph drew every feature, with its
-own light baked in. So the photograph is gone from the skin, and a head with `sculpt` in the cast is made like this:
+**The heads are sculpted, and their skin is the real one with its light taken out** (`tools/sculpt.py`). Arjun, 27 December 2026: "still
+looks like a face image has been pasted on a head"; then, of a skin painted wholly in code, "the faces still are not good enough" and "use
+the realistic 3D model you already made as a starting point". Under its photograph a Rocketbox head is a smooth, soft shape: the photograph
+drew every feature, with its own light baked in. So shape and light are parted, for each head with `sculpt` in the cast:
 - *Shape.* The avatar's fine surface (its `_head_normal` picture, which has sockets, lids, nostrils, lips, folds and ears in it) is
   turned from a tilt into height, and the mesh is cut finer where that needs it and moved there. The edges of the lids and of the
   neck stay put (or eyes close, and heads stop fitting), and ears move less.
-- *Paint.* Skin by place (blood in cheeks, nose and ears, thin lids, a shaved jaw, lips), with brows, stubble and beards drawn hair by
-  hair. The photograph is only asked where hair grows, where the lips end and what colours they are; **the hair on the scalp is still its own**.
-  The number after `sculpt` is how dark the shaved jaw is (0 to 1).
+- *Skin* (`delight()`). The full-size photograph, less its light: what follows from which way the skin faces and how much sky it sees is
+  worked out and divided away, then most of the broad light and dark that is left. Pores, freckles, brows, lashes, stubble and lips are
+  the avatar's own. Nothing is lifted past the skin round it, or creases glow. The number after `sculpt` only says whether he has a beard (0.8 and
+  up): a beard is dark because it is hair, so it is left dark.
+- *Room* (`warp()`, `stretch()`). The head's picture is pulled about so the face gets some 2.5 times as many dots and the scalp and neck
+  fewer, at the same file size. The uvs are moved to match, on the heads and on every body's `Collar` (`warp` in the cast), so **a body and
+  the heads must come from the same build**, and numbers in shaders that ask where on the head's picture they are (`rpMouth`, `shells()`)
+  are in the pulled picture's terms.
 - *Shade.* How much sky each point sees is in the picture's alpha, on its own, so a game's light can use it: `rpSky`, on when the
   file says `sculpt` (`uSculpt`). Alpha on a head is this and not see-through; only the loose hair beside it uses alpha to cut.
-A game's own material that ignores all this still gets the shape and the paint. At the neck the head's skin goes just
-inside the body's (`join()`), or the two show through each other in patches.
+A game's own material that ignores all this still gets the shape and the skin. At the neck the head's skin goes just
+inside the body's (`join()`), or the two show through each other in patches, and the body's bit of neck takes the slant of the
+head's skin beside it, or a jagged edge shows under the chin.
+**Skin and cloth are physically based** (28 December 2026: "subtle subsurface scattering", "micro-surface roughness maps so skin and
+clothing don't look like shiny plastic", "normal maps for fabric weave and skin pores"). All of it is in the shader and made in code:
+- *The close-up pictures* (`RP.face.pores()`): one array texture, 256 dots square, five layers: 0 skin, 1 jersey knit, 2 twill, 3 rib, 4 soft
+  folds. Each holds a tilt (r, g), how deep (b) and how rough (alpha), 0.5 in the middle. One array, so it costs a shader one texture
+  (Hunger Trials is short of them). `rpMicro(uv, layer)` reads one, `rpWeave(uv, layer, size, folds)` threads over folds. About 40 repeats
+  over a body's picture makes stitches of 2 to 3 mm. `rpN.xy` is stored round 0.5, so to flatten it mix towards 0.5, don't multiply.
+- *Cloth* sets `rpCloth` (0 to 1): rough, hardly any gloss, and a soft light in its fibres from the side. Cloth hangs over the chest, so
+  the body's own bumps and shading are taken out there (`chest`), or a shirt looks painted on.
+- *Light in skin* (`direct`): red is lit by the smooth shape and goes furthest past the shade, blue sees every pore; thin parts (`rpThin`:
+  ears, sides of the nose) let light from behind through, red.
+- *Shine* (`rpFace()`): forehead, nose, chin and lips are smoother (`rpOily`), cheeks and jaw rougher, uneven from pore to pore (`rpFine`).
+- *A slow device* has a material that doesn't see tilts, so the weave and folds are drawn there as light and shade, two reads for each dot of cloth.
 **A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
-`moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpPores()`), `direct` and `wet` (light, for a standard
+`moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpMicro()`, `rpWeave()`, `rpFace()`), `direct` and `wet` (light, for a standard
 material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
-writes colours straight to the screen, so the eye is converted), Hunger Trials the eyes. The heads now have the inside of a
+writes colours straight to the screen, so the eye is converted; its suits are knitted and matt), Hunger Trials the eyes, pores and weave. The heads now have the inside of a
 mouth in them: a material that leaves out `rpMouth` shows it as skin.
 
 **Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
 cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices
 onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
 `modelkit.js` for this.
+
+**Only the head, on a game's own body** (Curb Club, `skate/heads.js`): it loads heads and no bodies, cuts the neck below the
+collar, skins what is left to its own head, neck and chest bones, and gives it the skin colour of its own body, using the
+picture for detail only. See "Heads" in `_docs/games/skate.md`.
 
 **The bodies.** `swim`, a bare swimmer in trunks with no kit picture: Dark Splash paints its own suits on him and lights
 him with its own material (`hush-pools/real.js`), using `human()` with `extra` and `oneMesh` for its gear. `kit`, a footballer (shirt, shorts, long socks, boots), and `hoops`, a basketball player (vest, shorts, ankle
@@ -91,19 +118,22 @@ is shirt, sleeve, shorts, sock or boot is written into the pictures and `aMat` b
 the shader effects of `sportlooks.js` (shimmer, rolling colour) landing where they did on `MK.human`; don't take it out.
 
 **The fans in the stands** are photographs of these people (`assets/crowd.webp`, 257 KB: ten people, each sitting, leaning,
-clapping, cheering and standing about; `tools/crowd.mjs` takes them, how is at its top). `MK.crowd(seats, { people: true })`
+clapping, cheering and standing about; `tools/crowd.mjs` takes them, how is at its top; a face there is some 15 dots across, so they were not taken again when the faces changed). `MK.crowd(seats, { people: true })`
 in `modelkit.js` draws them, two triangles a fan, for Pitchside, Fastbreak and Blitzline (its sideline staff too: `stand`,
 and `cast` picks which of the ten). The bottom half of the picture says where the shirt is, so each fan gets a colour. If the
 picture can't be had the old drawn fans are there. They are blurry nearer than about 6 m.
 
 **Adding a body or a head:** put it in `peoplekit/tools/cast.py`, run `tools/all.sh` (how is at its top; about 25 seconds
-each), look at the `zones.jpg` it leaves, add the name to `OWN` or `HEADS` in `people.js`, bump `VERSION`, and add the file to
+each), look at the `zones.jpg` it leaves, add the name to `OWN`, `HEADS` or `EXTRA` in `people.js`, bump `VERSION`, and add the file to
 `CREDITS.md` and `.githooks/allowed-models.txt`. A body that takes a kit needs its garments told apart (`zone`), and its own
 measurements in `uBox`, `uBox2` and `uTop`.
+`EXTRA` is for heads a game asks for by name (`bunf`, Curb Club's Tula): `pick()` never deals them, so adding one changes
+nobody in the other games, and because no older file changed, `VERSION` stays and nobody downloads the kit again.
 
-**Weight.** A body is about 160 KB, a head 260 to 580 KB (125 to 220 with `small`): a sculpted head has more points and a full-size
+**Weight.** A body is about 160 KB, a head 270 to 540 KB (130 to 210 with `small`): a sculpted head has more points and a full-size
 tilt picture, so heads are about twice what they were before December 27. Close up a person is about 13,000 to 16,000 triangles
 (some 3,500 of them the shells of short hair, which is why the scalp isn't given the finer mesh), at a middle distance about
-3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body: Pitchside (15 heads) 6.2 MB on computers and
-2.6 MB on phones; Fastbreak (12) 5.1 and 2.1; Blitzline (10) 4.3 and 1.8; WWII: Frontline (5) 2.6 and 1.0; Golf Tour (1) 0.6 and 0.3;
-Hunger Trials (10) about 5.0 and 2.3. Dark Splash loads one body and 8 heads.
+3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body and half-size heads, which is
+what these games load everywhere (computers since December 28; before that some of them took the full-size heads, more than twice as
+much): Pitchside (15 heads) 2.6 MB; Fastbreak (12) 2.1; Blitzline (10) 1.8; WWII: Frontline (5) 1.0; Golf Tour (1) 0.3; Hunger
+Trials (10) about 2.3. Each person seen close up in a Locker or Wardrobe adds one full-size head, 0.3 to 0.5 MB. Dark Splash loads one body and 8 heads.

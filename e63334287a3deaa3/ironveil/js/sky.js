@@ -32,13 +32,13 @@
       below: [0.012, 0.014, 0.019], cover: 0.28, storm: false, rain: 0, rainVol: 0.24,
       wet: 0, dust: 0.05, snow: 1, snowC: [0.235, 0.275, 0.365], grime: 0.8, fade: 0.12, spec: 0.4, roomAmb: 0.06, snowfall: 1, ash: 0, wind: [8.5, 0, 2.6] },
     // mission 3: first light under broken cloud, the sun just up in the east, the rain easing to drizzle, mist on the river
-    dawn: { sun: [0.93, 0.21, -0.3], light: [1.0, 0.76, 0.56], lightI: 1.3, hemiSky: [0.24, 0.29, 0.38], hemiGnd: [0.075, 0.066, 0.056], hemiI: 0.95, fog: [0.105, 0.118, 0.142], fogD: 0.0125, env: 1.25,
+    dawn: { cool: 0.5, sun: [0.93, 0.21, -0.3], light: [1.0, 0.76, 0.56], lightI: 1.3, hemiSky: [0.24, 0.29, 0.38], hemiGnd: [0.075, 0.066, 0.056], hemiI: 0.95, fog: [0.105, 0.118, 0.142], fogD: 0.0125, env: 1.25,
       zen: [0.05, 0.078, 0.13], hor: [0.17, 0.18, 0.21], cloudA: [0.032, 0.038, 0.055], cloudB: [0.34, 0.27, 0.27], rim: [1.3, 0.75, 0.42], halo: [1.0, 0.7, 0.42], disc: 0.7, fire: 0.35, band: [0.9, 0.5, 0.24], fig: [0.15, 0.12, 0.09], far: 17, exp: 1.3,
       below: [0.02, 0.022, 0.026], cover: 0.05, storm: false, rain: 0.35, rainVol: 0.6,
       wet: 0.3, dust: 0.55, snow: 0, grime: 1, fade: 0.26, spec: 0.6, roomAmb: 0.16, ash: 0.5, wind: [1.6, 0, 0.6] },
     // mission 5: the evening after, the sun just down behind the roofs in the north-west, the cloud breaking up red and the
     // last of the shower blowing through
-    dusk: { sun: [-0.82, 0.1, -0.56], light: [1.0, 0.6, 0.4], lightI: 1.1, hemiSky: [0.18, 0.2, 0.32], hemiGnd: [0.06, 0.05, 0.045], hemiI: 0.9, fog: [0.09, 0.095, 0.125], fogD: 0.011, env: 1.3,
+    dusk: { cool: 0.5, sun: [-0.82, 0.1, -0.56], light: [1.0, 0.6, 0.4], lightI: 1.1, hemiSky: [0.18, 0.2, 0.32], hemiGnd: [0.06, 0.05, 0.045], hemiI: 0.9, fog: [0.09, 0.095, 0.125], fogD: 0.011, env: 1.3,
       zen: [0.03, 0.045, 0.1], hor: [0.2, 0.15, 0.17], cloudA: [0.03, 0.03, 0.045], cloudB: [0.38, 0.24, 0.22], rim: [1.4, 0.65, 0.35], halo: [1.0, 0.6, 0.35], disc: 0.6, fire: 0.3, band: [1.0, 0.45, 0.2], fig: [0.85, 0.66, 0.56], far: 3.1, exp: 1.25, lift: 1.25,
       below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45,
       wet: 0.16, dust: 0.65, snow: 0, grime: 1, fade: 0.28, spec: 0.6, roomAmb: 0.1, ash: 0.6, wind: [1.4, 0, -0.8] }
@@ -53,7 +53,7 @@
   // mission 3: 01:20, a town on fire behind the yard. A black night, the glow low on the horizon and on the underside of the smoke,
   // no moon and no disc of any kind (until 23 December 2026 the whole sky was orange with a pale round glow in it, and it read as a
   // sunset). What you play by is the ground's own light: enough of it, cold from above and warm from the fire's side, to see a man
-  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.9, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 1.35, fog: [0.034, 0.028, 0.034], fogD: 0.0115, env: 1.35,
+  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.9, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 3.4, fog: [0.034, 0.028, 0.034], fogD: 0.0115, env: 1.35,
     zen: [0.006, 0.008, 0.016], hor: [0.020, 0.017, 0.022], cloudA: [0.007, 0.008, 0.013], cloudB: [0.030, 0.017, 0.016], rim: [0.015, 0.006, 0.003], halo: [0, 0, 0], disc: 0, fire: 0.6, band: [0.035, 0.011, 0.003], below: [0.008, 0.006, 0.006], fig: [1.2, 0.9, 0.65], far: 4.7, cover: 0.1, ash: 1, dust: 0.75, wet: 0.2 });
   // mission 5: the hour before sunrise over the sea. No moon and no hard shadows: a pale green east, mist off the water
   MOODS.sea = like('clear', { sun: [0.8, 0.3, -0.5], light: [0.62, 0.86, 0.9], lightI: 0.85, hemiSky: [0.17, 0.27, 0.32], hemiGnd: [0.055, 0.065, 0.062], hemiI: 1.05, fog: [0.07, 0.104, 0.114], fogD: 0.0115, env: 1.3,
@@ -111,7 +111,7 @@
     // how bright the frame is made before the tone curve, and how much more its dark part gets (render.js). Night was a little
     // too dark to read until December 2026, so it was made 1.5 times brighter all over; that turned walls and soldiers facing
     // the low moon a daylight grey, as if floodlit. Now the dark part keeps that 1.5 and what the moon lights gets 1.15.
-    MO.R.exposure = Q.exp || 1; MO.R.lift = Q.lift || 1;
+    MO.R.exposure = Q.exp || 1; MO.R.lift = Q.lift || 1; MO.R.cool = Q.cool || 1; MO.R.roof = -1;      // cool: how blue the darkest parts are (render.js); half where no moon shines
     K.moonDir.fromArray(Q.sun).normalize(); K.fogColor.fromArray(Q.fog);
     const mat = K.mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
       vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',      // (as far away as anything can be: see the dome below)

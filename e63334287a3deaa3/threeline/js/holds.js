@@ -13,8 +13,9 @@
     function one(x, y, up, lo, end, hand, pair) { return { x: x * S, y: (y + .95) * S - .95, off: hand ? .055 : .10, up: up, lo: lo, end: end, hand: hand, pair: pair, p: new V3(), from: new V3(), t: 1, lift: 0, w: new V3() }; }
     var L = D.limbs = [one(.30, .60, 'upperarm_l', 'lowerarm_l', 'hand_l', true, 0), one(-.30, .60, 'upperarm_r', 'lowerarm_r', 'hand_r', true, 1), one(.26, -.48, 'thigh_l', 'calf_l', 'foot_l', false, 1), one(-.26, -.48, 'thigh_r', 'calf_r', 'foot_r', false, 0)], REACH, FULL = .27 * S;
     function home(l, o, out) { out.copy(o.c).addScaledVector(a, l.x).addScaledVector(UP, l.y); var d = o.r - l.off; out.addScaledVector(o.n, -d); return out; }
+    // (let go of, the holds come along with the body while the limbs leave them: left behind on the wall, they pulled a leg out after him)
     D.frame = function (dt, o) {
-      var i, l, was = D.on; D.on = o.on; D.k = o.on ? Math.min(1, D.k + dt * 9) : Math.max(0, D.k - dt * 9); if (!o.on) return; D.n = o.n; a.set(-o.n.z, 0, o.n.x);
+      var i, l, was = D.on; D.on = o.on; D.k = o.on ? Math.min(1, D.k + dt * 5) : Math.max(0, D.k - dt * 5.5); if (!o.on) { if (D.k && D.c) for (i = 0; i < 4; i++) L[i].p.add(o.c).sub(D.c); if (D.c) D.c.copy(o.c); return; } (D.c = D.c || new V3()).copy(o.c); D.n = o.n; a.set(-o.n.z, 0, o.n.x);
       if (!was) { REACH = FULL; for (i = 0; i < 4; i++) { l = L[i]; home(l, o, l.p); l.p.y += (l.pair ? -.5 : .5) * REACH; l.t = 1; l.lift = 0; } moving = -1; }
       var sp = o.v.length(), far = [0, 0]; REACH = FULL * (1 - .5 * Math.abs(a.dot(o.v)) / Math.max(sp, .1)); var   // (sideways the steps are shorter: a hand never crosses over the other)
         step = M.clamp(REACH * .8 / Math.max(sp, .1), .07, .24); rest = sp < .3 ? rest + dt : 0;

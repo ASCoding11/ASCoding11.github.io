@@ -99,9 +99,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* ---- HUD ---- */
 /* the words have a dark rim (--shadow), and the quieter ones are a solid grey here: as a see-through white over their own shadow they were lost on snow, a dusk sky or pale concrete */
 #hud{--dim:#b9b5a9;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
-body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
-/* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
-@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
+body:not(.touch) #hud,body:not(.touch) #radio,body:not(.touch) #intro{zoom:var(--ui,1)}
+body:not(.touch) #intro{padding:0 var(--gr) calc(var(--gb) + var(--rs) + 7px) var(--gl)}body:not(.touch) #intro span{line-height:20px}      /* the date (Warzone: the rules) stands between the map and the tip box, clear of the radio line */
+/* a small window on a computer: the radio stays between the radar and the ammunition */
+@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}
@@ -167,7 +168,11 @@ body.touch #scope .sc-hint{left:calc(var(--gl) + 98px);bottom:auto;top:calc(var(
 .h-msg{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .h-msg.on{animation:msg 2.6s ease forwards}
 /* (in a low window on a computer: above a radio line of three lines, and the prompt above that) */
-@media (min-width:641px){body:not(.touch) .h-msg{top:min(70%,calc(100% - var(--gb) - 190px))}body:not(.touch) .h-prompt{top:min(62%,calc(100% - var(--gb) - 236px))}}
+@media (min-width:641px){body:not(.touch) .h-msg{top:min(70%,calc(100% - var(--gb) - 190px))}body:not(.touch) .h-prompt{top:min(62%,calc(100% - var(--gb) - 236px))}
+  /* thin white words are lost over lit snow: a soft dark band behind them, which takes up no room */
+  body:not(.touch) .h-prompt::before,body:not(.touch) .h-msg::before{content:"";position:absolute;inset:-5px -44px;z-index:-1;background:linear-gradient(90deg,rgba(9,11,13,0),rgba(9,11,13,.55) 18%,rgba(9,11,13,.55) 82%,rgba(9,11,13,0))}
+  /* the grenade warning sits where the prompt is, so while there is a prompt its words go above the crosshair */
+  body:not(.touch) .h-prompt.on~#h-nade b{top:-104px}}
 /* the hint stands under the horizon, over the radar: at 38% it lay on the markers and, on a narrow window, on the crosshair (until 23 December 2026) */
 #h-hint{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--rs) + 34px);max-width:min(420px,44vw);padding:8px 14px 9px 12px;background:rgba(9,11,13,.55);border-left:3px solid var(--brass);display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:7px 12px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
 #h-hint.on{opacity:1;transform:none}
@@ -605,7 +610,7 @@ else {
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
-  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
+  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js', 'js/work.js', 'js/climb.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

@@ -54,9 +54,9 @@
     h = h || 1.25; t = t || 0.5; mat = mat || 'stone';
     const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
     b.add(MO.chamferBox(t, h, len, 0.05), mat, xf(mx, h / 2, mz, 0, a, 0));
-    const n = Math.max(1, Math.round(len / 0.6));
+    const n = Math.max(1, Math.round(len / 0.6)), top = mat === 'stone' ? 'coping' : mat;      // (each top stone is one cut stone: the wall's own surface would draw joints across it)
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, gone = rnd() < 0.06;
-      if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), mat, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
+      if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), top, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
     b.colSeg(x1, z1, x2, z2, t, 0, h + 0.13, 'stone');
     { const q = own(mx, mz, 0x3f84d5b5); PR.wear.push({ seg: [x1, z1, x2, z2], t: t, wear: 0.45 + 0.5 * q(), burnt: 0, top: h + 0.2, seed: q() }); }      // (worn: tex.js)
   };
@@ -212,20 +212,53 @@
       b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
     }
   }
+  /* a bare crown, for winter and for dead trees: the trunk goes on up as a leader and four or five limbs leave it, every one
+     crooked, thinning towards its end and forking into smaller branches, and all of them end in cards of fine twigs, so
+     the outline against the sky is a haze of twigs and never a cut-off pipe. top is the fork, h how high the tree is.
+     No twig hangs below 2.5 x the tree's scale (as with the leaves: they hide nobody the enemy can see) */
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z), UPV = V3(0, 1, 0), twigG = new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0).toNonIndexed();
+  const taper = (pts, r0, r1, sides, n) => {
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, r0, sides, false), P = g.attributes.position, c = V3(), v = V3();
+    for (let i = 0, o = 0; i <= n; i++) { g.parameters.path.getPointAt(i / n, c); const k = 1 + (r1 / r0 - 1) * i / n; for (let j = 0; j <= sides; j++, o++) { v.fromBufferAttribute(P, o).sub(c).multiplyScalar(k).add(c); P.setXYZ(o, v.x, v.y, v.z); } }
+    return g; };
+  /* the direction d turned by ang away from itself, towards roll round it */
+  const veer = (d, ang, roll) => { const a = Math.abs(d.y) > 0.95 ? V3(1, 0, 0) : V3().crossVectors(d, UPV).normalize(), c = V3().crossVectors(d, a); return d.clone().multiplyScalar(Math.cos(ang)).addScaledVector(a, Math.sin(ang) * Math.cos(roll)).addScaledVector(c, Math.sin(ang) * Math.sin(roll)).normalize(); };
+  function bareCrown(b, q, s, top, h, apple) {
+    const mid = top.clone().addScaledVector(UPV, (h - top.y) * 0.3), floor = 2.5 * s, tone = 0.85 + q() * 0.3;
+    const twig = (p, d, len, roll) => {
+      const wid = len * 0.7, a = veer(d, Math.PI / 2, roll), n = p.clone().sub(mid).normalize().addScaledVector(d, 0.5).normalize();
+      if (p.y + Math.min(0, d.y) * len - Math.abs(a.y) * wid * 0.5 < floor) return;
+      b.add(twigG, 'twigcard', new THREE.Matrix4().makeBasis(d.clone().multiplyScalar(len), a.clone().multiplyScalar(wid), V3().crossVectors(d, a)).setPosition(p.x, p.y, p.z), tone * (0.85 + q() * 0.3), { keepUV: true, normal: [n.x, n.y, n.z] });
+    };
+    const grow = (p, d, len, r, lvl, lift) => {
+      const n = lvl ? 3 : 4, pts = [p.clone()], ds = [d.clone()], e = d.clone();
+      for (let i = 1; i <= n; i++) { e.x += (q() - 0.5) * 0.55; e.z += (q() - 0.5) * 0.55; e.y += (q() - 0.5) * 0.3 + lift; e.normalize(); pts.push(pts[i - 1].clone().addScaledVector(e, len / n)); ds.push(e.clone()); }
+      b.add(taper(pts, r, r * 0.3, lvl ? 3 : LOW ? 4 : 6, LOW ? n - 1 : lvl ? 3 : 5), 'bark');
+      const at = (t) => { const i = Math.min(n - 1, Math.floor(t * n)); return [pts[i].clone().lerp(pts[i + 1], t * n - i), ds[i + 1]]; }, r0 = q() * 6.283;
+      twig(pts[n].clone().addScaledVector(e, -0.06 * s), e, (0.95 + q() * 0.4) * s, r0); if (!LOW) twig(pts[n].clone().addScaledVector(e, -0.06 * s), e, (0.8 + q() * 0.4) * s, r0 + 1.57);
+      if (!lvl) { const K = LOW ? 2 : HIGH ? 5 : 4;      // smaller branches, all round it and longest near the trunk
+        for (let k = 0; k < K; k++) { const t = 0.28 + 0.66 * (k + q() * 0.7) / K, a = at(t); grow(a[0], veer(a[1], 0.6 + q() * 0.45, r0 + k * 2.4 + q() * 0.7), len * (0.66 - 0.32 * t), r * (1 - 0.7 * t) * 0.62, 1, 0.1); } }
+      else for (let k = 0, K = LOW ? 1 : HIGH ? 3 : 2; k < K; k++) { const a = at(0.3 + 0.6 * (k + q() * 0.7) / K); twig(a[0], veer(a[1], 0.55 + q() * 0.4, r0 + k * 2.4 + q()), (0.75 + q() * 0.4) * s, q() * 6.283); }
+    };
+    const L = 4 + Math.floor(q() * 2), a0 = q() * 6.283, up = h - top.y;
+    if (!apple) grow(top.clone().addScaledVector(UPV, 0.1 * s), V3((q() - 0.5) * 0.3, 1, (q() - 0.5) * 0.3).normalize(), up * 0.85, 0.12 * s, 0, 0.12);
+    for (let i = 0; i < L; i++) { const a = a0 + (i + (q() - 0.5) * 0.5) * 6.283 / L, y = apple ? 0.35 + q() * 0.3 : 0.45 + q() * 0.45, len = (apple ? 1.9 : 2.0) * s * (0.8 + q() * 0.4);
+      grow(top.clone().addScaledVector(UPV, -q() * (apple ? 0.25 : 0.7) * s), V3(Math.cos(a), y, Math.sin(a)).normalize(), len, (0.085 + q() * 0.02) * s, 0, apple ? 0.04 : 0.09); }
+  }
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
     const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 15 : HIGH ? 36 : 28;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
     { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
+    if (bare || PR.winter) return bareCrown(b, q, s, new THREE.Vector3(tx, fork, tz), Math.max(h, fork + 2.4 * s), apple);      // (in winter, PR.winter, a broadleaf stands bare: the shared stream's draws are as before)
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
     for (let i = 0; i < L; i++) {
       const a = a0 + i * 6.283 / L + (q() - 0.5) * 0.8, d = reach * (0.7 + q() * 0.55), up = d * lift * (0.68 + q() * 0.3), y0 = fork - (q() * (apple ? 0.3 : 0.6)) * s;
       const ca = Math.cos(a), sa = Math.sin(a), ex = tx + ca * d, ey = y0 + up, ez = tz + sa * d;
       b.add(limb([[tx, y0, tz], [tx + ca * d * 0.45, y0 + up * 0.38, tz + sa * d * 0.45], [ex, ey, ez]], (apple ? 0.075 : 0.09) * s, 5), 'bark');
-      if (bare || PR.winter || q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
+      if (q() < 0.5) { const b2 = a + (q() - 0.5) * 1.6, l2 = d * 0.5;
         b.add(limb([[tx + ca * d * 0.5, y0 + up * 0.45, tz + sa * d * 0.5], [tx + ca * d * 0.5 + Math.cos(b2) * l2, y0 + up * 0.45 + l2 * lift * 0.8, tz + sa * d * 0.5 + Math.sin(b2) * l2]], 0.05 * s, 4), 'bark'); }
       ends.push([ex, ey, ez]);
     }
-    if (bare || PR.winter) return;      // (in winter, PR.winter, a broadleaf stands bare: the shared stream's draws are as before)
     // the crown: a mass on the end of every limb, a core and one or two over it, big enough to run into each other
     const cy = fork + reach * lift * 0.75 + (apple ? 0.4 : 0.8) * s, top = cy + 1.7 * s, sh = (y) => 0.72 + 0.5 * MO.clamp((y - fork) / Math.max(0.5, top - fork), 0, 1);
     for (const [ex, ey, ez] of ends) {
@@ -360,24 +393,26 @@
   const ragged = (q, n, r, k) => { const p = []; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, rr2 = r * (1 - k * 0.5 + k * q()); p.push([Math.cos(a) * rr2, Math.sin(a) * rr2 * 0.85]); } return p; };
   /* a frame for a shape drawn flat on a wall: its x along (tx, tz), its y up, its z out along (nx, nz), at (px, py, pz) */
   const onWall = (tx, tz, nx, nz, px, py, pz) => new THREE.Matrix4().makeBasis(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx, 0, nz)).setPosition(px, py, pz);
+  /* what a wall of mat is made of where it has broken open: stone with no brick in a stone wall, the mix behind render */
+  const broken = (mat) => mat === 'stone' ? 'rubble_stone' : 'rubble';
   /* a shell hole through a wall: you see into it (the window material draws the opening: the depth of the wall round
      it, a burnt room behind, the sky in it too where the roof over it has gone, sky true); a ring of broken brick and
      stone round it, chunks of the face standing proud, joists broken off in it upstairs, soot above. (lx, ly) on the
      face at lz facing +Z after ry; r its radius */
-  function shellHole(b, q, lx, ly, lz, ry, r, sky) {
+  function shellHole(b, q, lx, ly, lz, ry, r, sky, mat) {
     const m = xf(lx, ly, lz, 0, ry, 0), at = (g, mt, x, y, z, col, rx, rry, rz) => b.add(g, mt, m.clone().multiply(xf(x, y, z, rx || 0, rry || 0, rz || 0)), col, ku(mt));
     const np = LOW ? 8 : 15, hole = ragged(q, np, r, 0.55); at(MO.holeGeo(hole, sky ? 2 : 1), 'window', 0, 0, 0.012);
-    const ring = ragged(q, np, r * 1.55, 0.5); at(MO.extrude(ring, 0.04, [hole.slice().reverse()]), 'rubble', 0, 0, 0.022, 0.85);      // the broken edge: brick and stone where the face came away
+    const ring = ragged(q, np, r * 1.55, 0.5); at(MO.extrude(ring, 0.04, [hole.slice().reverse()]), broken(mat), 0, 0, 0.022, 0.85);      // the broken edge: brick and stone where the face came away
     for (let i = 0, n = LOW ? 4 : 11; i < n; i++) { const a = q() * PI * 2, dd = r * (0.95 + q() * 0.7), s = 0.08 + q() * 0.16;
-      at(new THREE.BoxGeometry(s * 1.4, s, s * 0.8), q() < 0.5 ? 'stone' : 'rubble', Math.cos(a) * dd, Math.sin(a) * dd * 0.85, 0.04 + q() * 0.05, 0.8 + q() * 0.4, (q() - 0.5) * 0.6, q() * 3, (q() - 0.5) * 0.6); }      // (plain boxes: a bevel on a chunk this small is not seen, and on High it is 108 triangles)
+      at(new THREE.BoxGeometry(s * 1.4, s, s * 0.8), q() < 0.5 ? 'stone' : broken(mat), Math.cos(a) * dd, Math.sin(a) * dd * 0.85, 0.04 + q() * 0.05, 0.8 + q() * 0.4, (q() - 0.5) * 0.6, q() * 3, (q() - 0.5) * 0.6); }      // (plain boxes: a bevel on a chunk this small is not seen, and on High it is 108 triangles)
     if (ly > 2.6) for (let i = 0, n = 2 + Math.floor(q() * 2); i < n; i++) at(new THREE.BoxGeometry(0.07, 0.09, 0.45 + q() * 0.4), q() < 0.6 ? 'charcoal' : 'planks_dark', (q() - 0.5) * r * 1.1, -r * (0.15 + q() * 0.45), 0.06, 0.6, (q() - 0.5) * 0.5, (q() - 0.5) * 0.5, 0);      // joists broken off in it
     at(MO.decalGeo(0, r * 3.4, r * 4.6), 'decal', 0, r * 1.25, 0.03, dsd(b, m, r));      // scorched round it, more above
   }
   /* rubble fallen at the foot of a wall (no collider: it lies low enough to walk over) at (lx, lz) in this frame */
   function footRubble(b, q, lx, lz, r, mat) {
-    b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf(lx, -r * 0.08, lz, 0, q() * 6.28, 0, r, r * 0.3, r * 0.75), 0.85);
+    b.add(MO.blob(Math.floor(q() * 6)), broken(mat), xf(lx, -r * 0.08, lz, 0, q() * 6.28, 0, r, r * 0.3, r * 0.75), 0.85);
     for (let i = 0, n = LOW ? 3 : 10; i < n; i++) { const a = q() * PI * 2, dd = r * (0.3 + q() * 1.2), s = 0.08 + q() * 0.18;
-      b.box(q() < 0.5 ? mat : 'rubble', s * 1.4, s * 0.55, s, lx + Math.cos(a) * dd, s * 0.25 + Math.max(0, r * 0.22 - dd * 0.2), lz + Math.sin(a) * dd * 0.6, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.5, col: 0.75 + q() * 0.4 }); }
+      b.box(q() < 0.5 ? mat : broken(mat), s * 1.4, s * 0.55, s, lx + Math.cos(a) * dd, s * 0.25 + Math.max(0, r * 0.22 - dd * 0.2), lz + Math.sin(a) * dd * 0.6, { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.5, col: 0.75 + q() * 0.4 }); }
     if (q() < 0.5) b.box(q() < 0.6 ? 'charcoal' : 'planks_dark', 0.13, 0.12, 1.4 + q() * 1.2, lx + (q() - 0.5) * r, 0.12, lz + (q() - 0.5) * 0.4, { ch: 0.02, ry: q() * 3, rx: (q() - 0.5) * 0.4, col: 0.7 });      // a beam in it
   }
   /* a hole in a pitched roof (the slab of roof() on side sd, +1 the front): slates gone, charred rafters across it, slates
@@ -414,22 +449,22 @@
     const gable = [[-d / 2, 0], [d / 2, 0], [d * 0.18, rh * (0.55 + q() * 0.2)], [d * 0.04, rh * (0.75 + q() * 0.2)], [-d * 0.12, rh * (0.6 + q() * 0.3)], [-d * 0.3, rh * (0.35 + q() * 0.2)]];
     for (const s of [-1, 1]) b.add(MO.extrude(gable, 0.45), mat, xf(s * (w / 2 - 0.225), h - 0.01, 0, 0, PI / 2, 0));
     b.box('charcoal', w - 0.9, 0.06, d - 0.9, 0, h + 0.02, 0, { ch: 0 });      // what is left inside, charred
-    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) b.add(MO.blob(Math.floor(q() * 6)), 'rubble', xf((q() - 0.5) * (w - 2), h + 0.05, (q() - 0.5) * (d - 2), 0, q() * 6, 0, 0.7 + q() * 0.8, 0.3, 0.6 + q() * 0.6), 0.6);
+    for (let i = 0, n = LOW ? 3 : 6; i < n; i++) b.add(MO.blob(Math.floor(q() * 6)), broken(mat), xf((q() - 0.5) * (w - 2), h + 0.05, (q() - 0.5) * (d - 2), 0, q() * 6, 0, 0.7 + q() * 0.8, 0.3, 0.6 + q() * 0.6), 0.6);
     if (q() < 0.65) b.box('charcoal', w - 0.6, 0.2, 0.2, 0, h + rh * 0.62, 0, { ch: 0.02 });      // the ridge beam, if it held
     for (let x = -w / 2 + 1.0; x < w / 2 - 0.8; x += 1.1 + q() * 0.8) { const k = q(); if (k < 0.35) continue;
       for (const s of [-1, 1]) { if (k < 0.6 && s > 0) continue; const len = hyp(d / 2, rh * 0.62) * (k < 0.75 ? 0.5 + q() * 0.3 : 1);
         b.box('charcoal', 0.1, 0.14, len, x + (q() - 0.5) * 0.2, h + rh * 0.31 - (k < 0.75 ? 0.15 : 0), s * d / 4, { ch: 0.01, rx: s * Math.atan2(rh * 0.62, d / 2) * (k < 0.75 ? 0.5 : 1), rz: (q() - 0.5) * 0.15, col: 0.8 }); } }
     for (let i = 0, n = LOW ? 8 : 16; i < n; i++) { const e = q() < 0.5, s = q() < 0.5 ? -1 : 1, a = (q() - 0.5) * (e ? d : w) * 0.9, sz = 0.15 + q() * 0.2;      // loose along the wall tops
-      b.box(q() < 0.6 ? mat : 'rubble', sz * 1.4, sz * 0.7, sz, e ? s * (w / 2 - 0.2) : a, h + sz * 0.3, e ? a : s * (d / 2 - 0.2), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+      b.box(q() < 0.6 ? mat : broken(mat), sz * 1.4, sz * 0.7, sz, e ? s * (w / 2 - 0.2) : a, h + sz * 0.3, e ? a : s * (d / 2 - 0.2), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
   }
   /* a corner shot away: the face broken off round it on both walls (the stone under it showing), bits at its foot.
      (sx, sz) which corner of a w by d house, y how high, r how far along each wall */
-  function chipCorner(b, q, w, d, sx, sz, y, r) {
+  function chipCorner(b, q, w, d, sx, sz, y, r, mat) {
     const sh = ragged(q, LOW ? 6 : 11, r, 0.65).map((p) => [Math.abs(p[0]), p[1] * 1.3]);
-    b.add(MO.extrude(sh, 0.035), 'rubble', onWall(-sx, 0, 0, sz, sx * w / 2, y, sz * (d / 2 + 0.014)), 0.8);
-    b.add(MO.extrude(sh.map((p) => [p[0] * (0.7 + q() * 0.5), p[1]]), 0.035), 'rubble', onWall(0, -sz, sx, 0, sx * (w / 2 + 0.014), y, sz * d / 2), 0.8);
+    b.add(MO.extrude(sh, 0.035), broken(mat), onWall(-sx, 0, 0, sz, sx * w / 2, y, sz * (d / 2 + 0.014)), 0.8);
+    b.add(MO.extrude(sh.map((p) => [p[0] * (0.7 + q() * 0.5), p[1]]), 0.035), broken(mat), onWall(0, -sz, sx, 0, sx * (w / 2 + 0.014), y, sz * d / 2), 0.8);
     for (let i = 0, n = LOW ? 1 : 4; i < n; i++) { const s = 0.1 + q() * 0.16;
-      b.box(q() < 0.5 ? 'stone' : 'rubble', s * 1.4, s * 0.6, s, sx * (w / 2 + 0.3 + q() * 0.8), s * 0.25, sz * (d / 2 + 0.3 + q() * 0.8), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
+      b.box(q() < 0.5 ? 'stone' : broken(mat), s * 1.4, s * 0.6, s, sx * (w / 2 + 0.3 + q() * 0.8), s * 0.25, sz * (d / 2 + 0.3 + q() * 0.8), { ch: 0, ry: q() * 3, rz: (q() - 0.5) * 0.4, col: 0.75 }); }
   }
   /* a chimney stack at cx on a roof of height rh; broken: a shell took its top off (shorter, ragged, its pots gone, a
      few bricks left on it and slid down the roof) */
@@ -447,12 +482,12 @@
     const wear = o.wear, n = (q() < 0.45 + 0.3 * wear ? 1 : 0) + (wear > 0.6 && q() < 0.5 ? 1 : 0);
     for (let k = 0; k < n; k++) { const sd = q() < 0.5 ? 1 : -1; let hx = (q() - 0.5) * (w - 2.6); const r = 0.3 + q() * 0.13, hy = 3.0 + q() * 0.14;
       if (sd > 0 && door !== undefined && Math.abs(hx - door) < 1.5) hx = MO.clamp(door + (hx < door ? -1.6 : 1.6), -w / 2 + 1.2, w / 2 - 1.2);      // (the rubble not in front of the door)
-      shellHole(b, q, hx, hy, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, r, false); footRubble(b, q, hx + (q() - 0.5), sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); }
+      shellHole(b, q, hx, hy, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, r, false, mat); footRubble(b, q, hx + (q() - 0.5), sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); }
     for (const e of ['r', 'l']) if ((o.ends || '').indexOf(e) >= 0 && q() < 0.25 + 0.45 * wear) { const s = e === 'r' ? 1 : -1, r = 0.45 + q() * 0.3, hz = (q() < 0.5 ? -1 : 1) * (1.12 + r + q() * Math.max(0, d / 2 - 1.4 - 2 * r)), hy = 1.9 + q() * 2.6;      // (clear of the end's windows, in its middle)
-      shellHole(b, q, s * (w / 2 + 0.002), hy, hz, s * PI / 2, r, o.sky && hy > 3); footRubble(b, q, s * (w / 2 + 0.7), hz + (q() - 0.5), 0.9 + q() * 0.6, mat); }
+      shellHole(b, q, s * (w / 2 + 0.002), hy, hz, s * PI / 2, r, o.sky && hy > 3, mat); footRubble(b, q, s * (w / 2 + 0.7), hz + (q() - 0.5), 0.9 + q() * 0.6, mat); }
     if (q() < 0.3 || o.burnt > 0.3) { const sd = q() < 0.5 ? 1 : -1, hx = door !== undefined && sd > 0 ? door : (q() - 0.5) * (w - 2);      // the ground floor burnt: soot up the face from a doorway or a window
       b.add(MO.decalGeo(0, 2.4, 4.0), 'decal', xf(hx, 2.1, sd * (d / 2 + 0.03), 0, sd > 0 ? 0 : PI, 0), dsd(b, null, hx, sd), KEEP); }
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.2 + 0.55 * wear) chipCorner(b, q, w, d, sx, sz, 0.8 + q() * (h - 1.8), 0.35 + q() * 0.55);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.2 + 0.55 * wear) chipCorner(b, q, w, d, sx, sz, 0.8 + q() * (h - 1.8), 0.35 + q() * 0.55, mat);
   }
   /* a two-storey stone or plaster house; ry in quarter turns keeps its collider exact. How it has worn (December 2026,
      second pass) comes from a stream of its own unless o says: o.wear and o.burnt (0 to 1; one house in seven burns),
@@ -527,8 +562,8 @@
     for (let c = 0; c < cols; c++) { const wx = (c + 0.5) / cols * w - w / 2; windowAt(b, wx, 4.25, d / 2, 0, lit.indexOf(k) >= 0, sh, { burnt: ub(1, wx) }); k++; windowAt(b, wx, 4.25, -d / 2, PI, lit.indexOf(k) >= 0, sh, { burnt: ub(-1, wx) }); k++; }
     windowAt(b, w / 2, 4.25, 0, PI / 2, false, sh, { burnt: burnt ? 1 : 0 }); windowAt(b, -w / 2, 4.25, 0, -PI / 2, false, sh, { burnt: burnt ? 1 : 0 });
     for (let c = 0; c < (o.chimneys || 1); c++) chimney(b, qw, (c ? -1 : 1) * (w / 2 - 0.7), h, rh, qw() < 0.15 + 0.35 * wear);
-    { const q = own(x, z, 0x5be0cd19); for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.25 + 0.5 * wear) chipCorner(b, q, w, d, sx, sz, 0.7 + q() * (h - 1.6), 0.35 + q() * 0.5);      // corners shot away
-      if (q() < 0.5 + 0.4 * wear) { const sd = q() < 0.5 ? 1 : -1, hx = (q() - 0.5) * (w - 3); shellHole(b, q, hx, 2.98 + q() * 0.12, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, 0.3 + q() * 0.14, false); footRubble(b, q, hx, sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); } }      // a shell hole upstairs
+    { const q = own(x, z, 0x5be0cd19); for (const sx of [-1, 1]) for (const sz of [-1, 1]) if (q() < 0.25 + 0.5 * wear) chipCorner(b, q, w, d, sx, sz, 0.7 + q() * (h - 1.6), 0.35 + q() * 0.5, mat);      // corners shot away
+      if (q() < 0.5 + 0.4 * wear) { const sd = q() < 0.5 ? 1 : -1, hx = (q() - 0.5) * (w - 3); shellHole(b, q, hx, 2.98 + q() * 0.12, sd * (d / 2 + 0.002), sd > 0 ? 0 : PI, 0.3 + q() * 0.14, false, mat); footRubble(b, q, hx, sd * (d / 2 + 0.6), 0.8 + q() * 0.5, mat); } }      // a shell hole upstairs
     for (const q of o.lamps || []) { b.cyl('steel_dark', 0.006, 0.006, H1 - 2.25, q[0], (H1 + 2.25) / 2, q[1], { seg: 4 }); b.cyl('paint_dark', 0.16, 0.04, 0.1, q[0], 2.25, q[1], { seg: 10 }); b.sph('glow_warm', 0.05, q[0], 2.17, q[1], { seg: 6, seg2: 4 });
       const p = new THREE.Vector3(q[0], 2.0, q[1]).applyMatrix4(b.base); PR.lights.push({ x: p.x, y: p.y, z: p.z, c: [1, 0.55, 0.2], i: 1.9, d: 9 }); }
     const c0 = new THREE.Vector3(-w / 2, 0, -d / 2).applyMatrix4(b.base), c1 = new THREE.Vector3(w / 2, 0, d / 2).applyMatrix4(b.base);
@@ -590,7 +625,7 @@
   PR.sandbags = (b, x1, z1, x2, z2, rows) => {
     rows = rows || 3; const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 0.6));
     for (let r = 0; r < rows; r++) for (let i = 0; i < n - (r % 2); i++) { const u = (i + 0.5 + (r % 2) * 0.5) / n;
-      b.add(MO.chamferBox(0.36 + jit(0.04), 0.2, len / n * 1.02, 0.09), 'burlap', xf(x1 + (x2 - x1) * u + jit(0.04), 0.1 + r * 0.185, z1 + (z2 - z1) * u + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.75 + rnd() * 0.5); }
+      b.add(MO.sandbag(0.37 + jit(0.04), 0.205, len / n * 1.05, x1 * 3.1 + z1 * 7.3 + i + r * 17), 'burlap', xf(x1 + (x2 - x1) * u + jit(0.04), 0.1 + r * 0.185, z1 + (z2 - z1) * u + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.75 + rnd() * 0.5); }
     b.colSeg(x1, z1, x2, z2, 0.4, 0, rows * 0.185 + 0.03, 'dirt');
   };
   PR.sandbagRing = (b, x, z, r, gapA, rows) => {
@@ -780,6 +815,14 @@
     w = w || 9; d = d || 5; const h = 2.7, y0 = 0.45, top = y0 + h, q = own(x, z, 0x7f4a7c15); b.at(x, 0, z, ry);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.box('concrete', 0.4, 0.45, 0.4, -w / 2 + 0.4 + i * (w - 0.8) / 3, 0.22, (j ? 1 : -1) * (d / 2 - 0.3), { ch: 0.03 });
     for (let i = 0; i < Math.floor(w / 0.32); i++) rnd();      // (the old battens' draws)
+    /* under the floor it is dark, and rough boards close it between the piers, one here and there gone or hanging: with the
+       lit grass showing straight through, the hut seemed to hover over the ground */
+    { const u = own(x, z, 0x51c3a7b9); b.box('void', w - 0.5, 0.75, d - 0.4, 0, 0.08, 0, { ch: 0 });
+      const run = (n, len, put) => { for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) { const r = u(), off = (u() - 0.5) * 0.03, tl = (u() - 0.5) * 0.02, c = 0.45 + u() * 0.3; if (r < 0.14) continue;
+        put(-(n - 1) * len / 2 + i * len, len + 0.06 - u() * 0.05, 0.13 + j * 0.2 + off, r > 0.9 ? tl * 9 : tl, c); } };
+      for (const s of [-1, 1]) {
+        run(3, (w - 0.8) / 3, (px, len, py, tl, c) => b.box('planks_dark', len, 0.17, 0.03, px, py, s * (d / 2 - 0.085), { ch: 0.006, rz: tl, col: c }));
+        run(1, d - 0.6, (pz, len, py, tl, c) => b.box('planks_dark', 0.03, 0.17, len, s * (w / 2 - 0.185), py, pz, { ch: 0.006, rx: tl, col: c })); } }
     const sid = q() < 0.6 ? 'siding' : 'siding_red', winX = [-0.3 * w, 0.3 * w];
     b.box(sid, w, h, d, 0, y0 + h / 2, 0, { ch: 0.015 });
     b.box('planks_dark', w + 0.1, 0.18, d + 0.1, 0, y0 + 0.09, 0, { ch: 0.02, col: 0.5 });      // the sill beam
@@ -948,7 +991,7 @@
     b.add(MO.chamferBox(0.95, h - 0.05, len + 0.5, 0.3), 'mud', xf(mx + ox * 0.5, (h - 0.05) / 2, mz + oz * 0.5, 0, a, 0), 0.8);
     b.add(MO.chamferBox(1.5, h * 0.5, len + 0.9, 0.35), 'grass', xf(mx + ox * 1.1, h * 0.25 - 0.05, mz + oz * 1.1, 0, a, 0), 0.6);
     const n = Math.max(1, Math.round(len / 0.6));
-    for (let i = 0; i < n; i++) { if (rnd() < 0.12) continue; const u = (i + 0.5) / n; b.add(MO.chamferBox(0.36 + jit(0.04), 0.2, len / n * 1.02, 0.09), 'burlap', xf(x1 + (x2 - x1) * u + ox * 0.14 + jit(0.04), h + 0.05, z1 + (z2 - z1) * u + oz * 0.14 + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.7 + rnd() * 0.5); }
+    for (let i = 0; i < n; i++) { if (rnd() < 0.12) continue; const u = (i + 0.5) / n; b.add(MO.sandbag(0.37 + jit(0.04), 0.205, len / n * 1.05, x1 * 3.1 + z1 * 7.3 + i), 'burlap', xf(x1 + (x2 - x1) * u + ox * 0.14 + jit(0.04), h + 0.05, z1 + (z2 - z1) * u + oz * 0.14 + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.7 + rnd() * 0.5); }
     b.colSeg(x1 + ox * 0.45, z1 + oz * 0.45, x2 + ox * 0.45, z2 + oz * 0.45, 1.0, 0, h + 0.2, 'dirt'); b.colSeg(x1 + ox * 1.35, z1 + oz * 1.35, x2 + ox * 1.35, z2 + oz * 1.35, 0.9, 0, h * 0.45, 'dirt');
   };
   PR.duckboards = (b, x1, z1, x2, z2) => {
@@ -1147,7 +1190,8 @@
     b.box('planks_dark', L, 0.09, W, 0, y0 - 0.03, 0, { ch: 0.01, col: 0.5 });
     for (const s of [-1, 1]) { b.box(o.mat || 'planks', L - 0.1, H, 0.09, 0, y0 + H / 2, s * (W / 2 - 0.05), { ch: 0.012, col: 0.6 * c }); b.box(o.mat || 'planks', 0.09, H, W - 0.1, s * (L / 2 - 0.1), y0 + H / 2, 0, { ch: 0.012, col: 0.55 * c });
       for (let i = 0; i <= 5; i++) b.box('steel_dark', 0.07, H + 0.04, 0.04, -L / 2 + 0.2 + i * (L - 0.4) / 5, y0 + H / 2, s * (W / 2 + 0.01), { ch: 0 }); }
-    if (o.load === 'coal') for (let i = 0; i < 6; i++) b.blob('coal', 0.95 + rnd() * 0.25, -L / 2 + 0.9 + i * (L - 1.8) / 5 + jit(0.3), y0 + H - 0.4, jit(0.35), { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 });
+    if (o.load === 'coal') { for (let i = 0; i < 6; i++) { rnd(); jit(1); jit(1); rnd(); }      // the shared stream stays where it was
+      coal(b, 0, y0 + H - 0.14, 0, L / 2 - 0.14, W / 2 - 0.09, 11, -0.09, (dx, dz) => 0.03 + 0.4 * (1 - Math.pow(Math.abs(dz) / 1.3, 1.6)) * Math.min(1, (L / 2 - Math.abs(dx)) / 1.1) * (0.8 + 0.2 * Math.sin(dx * 2.1 + x))); }
     b.col(0, (y0 + H + 0.1) / 2, 0, L + 1.0, y0 + H + 0.1, W + 0.1, 'wood');
     b.at();
   };
@@ -1238,7 +1282,8 @@
     b.box(BL, 7.6, 2.05, 2.9, TX, 2.42, 0, { ch: 0.08 });
     for (const s of [-1, 1]) b.box(BL, 4.6, 0.55, 0.06, TX + 1.3, 3.72, s * 1.42, { ch: 0.01 });
     b.box(BL, 0.06, 0.55, 2.9, TX - 0.95, 3.72, 0, { ch: 0.01 });
-    for (let i = 0; i < 5; i++) b.blob('coal', 0.92, TX + 3.1 - i * 0.92, 3.5, jit(0.3), { i: i + 2, sy: 0.5, col: 0.9 + rnd() * 0.3 });
+    for (let i = 0; i < 5; i++) { jit(1); rnd(); }      // the shared stream stays where it was
+    coal(b, TX + 1.33, 3.6, 0, 2.27, 1.39, 14, -0.09, (dx, dz) => (0.62 - 0.3 * Math.max(0, dx + 0.6) / 2.87) * (1 - 0.5 * Math.pow(Math.abs(dz) / 1.39, 1.8)));      // dug down towards the cab
     b.cyl('steel_dark', 0.32, 0.32, 0.2, TX - 2.6, 3.52, 0, { seg: 12 });
     b.box(RD, 0.22, 0.5, 2.9, TX - 3.95, 1.15, 0, { ch: 0.03 });
     for (const t of [-1, 1]) { b.cyl('steel_dark', 0.09, 0.12, 0.42, TX - 4.27, 1.08, t * 0.875, { rz: PI / 2, seg: 10 }); b.cyl('steel', 0.22, 0.22, 0.05, TX - 4.5, 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }
@@ -1359,9 +1404,40 @@
     b.col(0, n * 0.075, 0, 2.75, n * 0.15, 1.1, 'wood');
     b.at();
   };
+  /* 28 December 2026: loose coal, for a heap, a wagon's load and the tender. It was a few big smooth balls with lumps
+     painted on, which close up looked like cracked boulders. Now it is a rough skin of small coal over the middle point
+     (x, y, z), hx and hz to each side, as high as h(dx, dz) says (under 0: no coal there), with broken lumps lying on it,
+     `per` to the square metre, and some rolled up to `foot` metres out. Its own random numbers, so nothing else moves */
+  const FACES = [[1, 3, 7, 5], [0, 4, 6, 2], [2, 6, 7, 3], [0, 1, 5, 4], [4, 5, 7, 6], [0, 2, 3, 1]];
+  const coal = (b, x, y, z, hx, hz, per, foot, h) => {
+    const e = b.base && b.base.elements, R = own(x + (e ? e[12] : 0), z + (e ? e[14] : 0), 0x3c0a1), nx = Math.ceil(hx / 0.11), nz = Math.ceil(hz / 0.11), G = [];
+    const put = (P, C, uv) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
+      b.add(g, 'coal', MO.xf(x, y, z), 1, { uv: uv }); };
+    let P = [], C = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const ex = i % nx === 0, ez = j % nz === 0, dx = -hx + 2 * hx * i / nx + (ex ? 0 : (R() - 0.5) * 0.13), dz = -hz + 2 * hz * j / nz + (ez ? 0 : (R() - 0.5) * 0.13), k = h(dx, dz);
+      G.push([dx, k < 0 ? -0.06 : k + (R() - 0.5) * 0.08, dz, 0.55 + R() * 0.45, k]); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = G[j * (nx + 1) + i], c = G[(j + 1) * (nx + 1) + i], d = G[j * (nx + 1) + i + 1], f = G[(j + 1) * (nx + 1) + i + 1];
+      for (const t of [[a, c, d], [d, c, f]]) if (Math.max(t[0][4], t[1][4], t[2][4]) > 0) for (const v of t) { P.push(v[0], v[1], v[2]); C.push(v[3], v[3], v[3]); } }
+    put(P, C, 1.6); P = []; C = [];
+    const M = new THREE.Matrix4(), E = new THREE.Euler(), q = new THREE.Vector3();
+    for (let n = Math.round(4 * (hx + foot) * (hz + foot) * per * (LOW ? 0.35 : 1)); n > 0; n--) {
+      const dx = (R() * 2 - 1) * (hx + foot), dz = (R() * 2 - 1) * (hz + foot), k = h(dx, dz), s = 0.035 + Math.pow(R(), 2.4) * 0.1, lit = 0.6 + R() * 0.8, keep = R();
+      M.makeRotationFromEuler(E.set(R() * 6.3, R() * 6.3, R() * 6.3));
+      const K = []; for (let i = 0; i < 8; i++) { q.set((i & 1 ? 1 : -1) * (0.7 + R() * 0.55), (i & 2 ? 1 : -1) * (0.5 + R() * 0.4), (i & 4 ? 1 : -1) * (0.6 + R() * 0.5)).multiplyScalar(s).applyMatrix4(M); K.push([q.x, q.y, q.z]); }
+      if (k < 0 && (!foot || Math.abs(dz) > hz + foot || dz < -hz || keep > 0.5 * (1 + k / (foot * 0.7)))) continue;
+      for (const F of FACES) { const a = K[F[0]], c = K[F[1]], d = K[F[2]], ny = (c[2] - a[2]) * (d[0] - a[0]) - (c[0] - a[0]) * (d[2] - a[2]);
+        if (ny < -s * s * 1.6) continue;                            // the side it lies on
+        for (const i of [0, 1, 2, 0, 2, 3]) { const v = K[F[i]]; P.push(dx + v[0], Math.max(0, k) + s * 0.4 + v[1], dz + v[2]); C.push(lit, lit, lit); } }
+    }
+    put(P, C, 0.35);
+  };
   /* a heap of coal by the coaling stage, r metres across, held back by a wall of old sleepers on its -z side */
   PR.coalHeap = (b, x, z, r) => {
-    for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2, d = i ? r * 0.45 : 0; b.blob('coal', r * (i ? 0.45 : 0.6), x + Math.cos(a) * d, 0.1, z + Math.sin(a) * d, { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 }); }
+    for (let i = 0; i < 7; i++) rnd();      // the shared stream stays where it was
+    const H = Math.min(1.25, r * 0.52);
+    coal(b, x, 0, z + 0.1, r + 0.1, r + 0.2, 26, 0.55, (dx, dz) => {
+      dz += 0.1; const d = Math.hypot(dx, Math.max(0, dz + r * 0.3) / 1.3), a = (r - 0.12 - d + 0.16 * Math.sin(dx * 2.3 + x) + 0.12 * Math.sin(dz * 3.1 + dx * 1.3 + z)) * 0.7;
+      return a < 0 ? a : H * (1 - Math.exp(-a / H)) * (1 - 0.28 * MO.clamp((-dz - r * 0.45) / (r * 0.55), 0, 1)); });
     for (let i = 0; i < 4; i++) b.box('planks_dark', 2 * r + 0.6, 0.24, 0.16, x, 0.12 + i * 0.24, z - r - 0.15, { ch: 0.01, col: 0.4 });
     b.col(x, 0.6, z, 2 * r, 1.2, 2 * r + 0.4, 'dirt');
   };

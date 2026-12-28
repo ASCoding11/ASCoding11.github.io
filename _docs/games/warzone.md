@@ -60,7 +60,11 @@ Someone who touches nothing for 90 seconds is taken out of a match with others.
 themselves with two in and keep going; its button is hidden until `QUICK_MATCH` in `js/mp.js` is true, which the
 owners decide at the opening, since a changed page there could still aim for its player, see through walls or refuse
 to fall. You come back 2.5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
-seconds or until you fire. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
+seconds or until you fire. (The red arcs that say where a hit came from are hidden while you are down with
+`visibility`, never `display`: a browser starts an animation again when something comes back from `display:none`, so up
+to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) As the last minute begins the game says so once
+and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
+"Time ran out." When a side has a tenth of the limit or less to go (2 or 3 kills, 18 points in Strongpoints) that is said once too, and its number in the score is underlined (`near` in `hud()`). Test for all of it: `versus-bots.js`. Practice has none of it. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
@@ -88,7 +92,9 @@ record stays on the page and is not saved. Test: `ironveil/tests/versus-even.js`
 **Telling the sides apart (December 2026):** besides the name tags, `mark()` in `js/mp.js` puts lit bands on every
 other player's soldier, by which side he is on for the one looking: orange on both arms and in a stripe over the
 helmet from front to back for the other side, pale blue on the arms and round the helmet for your own (so it does
-not rest on colour alone). They go out when he falls. They grow with distance past 20 m (`markSize()`), so they
+not rest on colour alone). They go out when he falls. The arm bands
+are cut to the sleeve and bend with it (`EN.armBands` in `js/enemy.js`, shared with the campaign's squad). They are
+narrow close to, half as tall again by 14 m, and grow with distance past 20 m (`markSize()`), so they
 still show at 40 m on low quality in the rain. In Warzone the other side also always wears the flared helmet and
 your own the round one (the kits in `gear.js` are changed on this page only). A Locker outfit can't cover the bands,
 and there is no switch for them. On the night map both sides also catch 14 times the campaign's light on figures
@@ -120,7 +126,10 @@ not either. In the same place, for the day map only: `dayGround()` makes the gra
 patches, with straw, bare spots and the light and dark of the blades near you (it was one flat bright green), and
 `dayGun()` makes the steel of the guns a warm near-black (it was painted cold for moonlight, and under a blue sky it
 looked navy). Each finds a line in another file's shader and changes it, so `versus-map.js` checks that all three still
-take. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
+take: **run it after any change to `patchStd` in `js/tex.js`**. On 28 December 2026 the white glow fix (#2099) took out
+the line the leaves were waiting for, that test wasn't run, and the crowns were black balls again until the next fix.
+The leaves now wait for `/* painted */`, a marker `tex.js` leaves right after the painted colour, and a line that has
+gone missing writes an error in the console (`swap()` in `js/mp.js`) instead of the look going without a word. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
 
 **Start places:** `findSpawns()` in `js/mp.js` works them out from the map once, then drops places until no start of
 one side can see a start of the other (it was about one small match in eleven). Coming back, a place no living enemy
@@ -196,7 +205,10 @@ again; friends who all pick one side stay together and fight the bots. One page 
 the bot. When that page goes, the next judge carries on from the last rows. Every page draws them with the players'
 own code, but they are kept in a map of their own (`bots`, never `others`), so nothing that asks who is in the room
 takes one for a player, and falls of bots count for nothing. Each is named "Bot ...". The old practice soldiers now
-come only with bots off. Test: `ironveil/tests/versus-bots.js`; the older tests turn bots off.
+come only with bots off. Test: `ironveil/tests/versus-bots.js`; the older tests turn bots off. A start
+place is moved up to half a metre each way, so beside a wall a man can
+come in a step off the walking grid (`MO.phys.walkable`). He isn't stuck (tried in eight directions on both maps), so
+the test lets a bot be off the grid within a metre of a start place and nowhere else.
 
 **Getting away from a grenade (26 December 2026).** A bot runs from a live grenade of the other side's: not on Easy,
 and people's own bots do it as on Regular. He only knows of one he could see (in front, clear line, within 6.5 m) or

@@ -56,7 +56,7 @@
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
     st = cp ? Object.assign({}, cp.st) : {};
     if (!fromCp) { M.time = 0; M.retries = 0; P.reset(L.spawn); } else { P.reset(cp ? cp.pos : L.spawn); M.retries++; }
-    MO.weapon.reset(); MO.actions.reset(); MO.hud.clock(''); MO.hud.escort('');
+    MO.weapon.reset(); MO.actions.reset(); MO.work && MO.work.reset(); MO.climb && MO.climb.reset(); MO.hud.clock(''); MO.hud.escort('');
     for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; downs.delete(p.x + ',' + p.z); MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
     if (fromCp) for (const p of L.posts) if (downs.has(p.x + ',' + p.z) && !(def.skipPost && def.skipPost(p, st))) { sure++; before[0]++; } downs.clear();      // (he fell after the checkpoint and nobody takes his post again: he counts)
     if (def.onBegin) def.onBegin(M, st, !!cp);
@@ -106,10 +106,11 @@
     let near = null, best = 2.6; P.forward(fwd);
     for (const t of L.targets) { if (t.planted || (t.locked && t.locked(M))) continue; const dx = t.x - P.pos.x, dz = t.z - P.pos.z, d = Math.hypot(dx, dz); if (d < (t.reach || best) && (d < 1.1 || (dx * fwd.x + dz * fwd.z) / d > 0.45) && Math.abs(P.pos.y - (t.y0 || 0)) < 0.3 && clear(t, P.pos.x, P.pos.y + P.eye, P.pos.z)) { best = d; near = t; } }
     if (near !== active) { active = near; prog = 0; }
+    M.workT = active && P.alive && I.use ? active : null; M.workDone = false;      // (work.js: what the hands are doing)
     if (active && P.alive) {
       if (I.use) { prog += dt / HOLD; tickT -= dt; if (tickT <= 0) { tickT = 0.16; A.play('plant_tick', { vol: 0.6 }); } } else prog = Math.max(0, prog - dt * 1.6);
-      MO.hud.prompt(T(active.verb || 'Hold to plant the charge'), MO.sat(prog));
-      if (prog >= 1) { const t = active; t.planted = true; prog = 0; active = null; A.play('plant_done', { vol: 0.9 });
+      MO.hud.prompt(T(active.verb || 'Hold to plant the charge'), MO.sat(prog)); M.workK = MO.sat(prog);
+      if (prog >= 1) { const t = active; t.planted = true; prog = 0; active = null; M.workT = null; M.workDone = true; A.play('plant_done', { vol: 0.9 });
         if (t.instant) { if (t.doneMsg) MO.hud.msg(T(t.doneMsg)); finish(t); }
         else { fuses.push({ t: t, f: t.fuse || FUSE }); A.play('fuse', { x: t.x, y: 1, z: t.z }); MO.hud.msg(T('Charge set. Get clear!')); setObjective(); } }
     } else MO.hud.prompt('', 0);

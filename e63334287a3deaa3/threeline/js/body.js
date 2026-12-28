@@ -22,8 +22,8 @@
 
   TL.Body = function (who) {
     var K = TL.HERO[who], b = { who: who, K: K, c: new V3(), p: new V3(), v: new V3(), pc: new V3(), yaw: 0, mode: 'air', ctl: { x: 0, z: 0, look: new V3(0, 0, 1), line: false, jump: false, dive: false, crawl: false, zip: false },
-      piv: new V3(), grip: new V3(), gripN: new V3(), L: 0, want: 0, side: 1, line: null, n: new V3(), run: false, t: 0, airT: 0, wait: 0, coyote: 0, fallV: 0, floor: 0, zipTo: null, chain: 0, diving: false, spin: 0, k: 1, ev: function () {} };
-    function set(m) { if (b.mode === m) return; var o = b.mode; b.mode = m; b.t = 0; b.ev('mode', m, o); }
+      piv: new V3(), grip: new V3(), gripN: new V3(), L: 0, want: 0, side: 1, line: null, n: new V3(), run: false, t: 0, airT: 0, wait: 0, coyote: 0, fallV: 0, floor: 0, zipTo: null, chain: 0, diving: false, plunge: 0, spin: 0, k: 1, ev: function () {} };
+    function set(m) { if (b.mode === m) return; var o = b.mode; b.mode = m; b.t = 0; b.plunge = 0; b.diving = false; b.ev('mode', m, o); }
     b.place = function (x, y, z, yaw) { b.c.set(x, y + HALF, z); b.pc.copy(b.c); b.v.set(0, 0, 0); b.yaw = yaw || 0; b.drop(); b.zipTo = b.hop = null; set('ground'); b.floor = y; b.p.set(x, y, z); };
     b.drop = function () { if (b.line) { b.ev('let', b.line); b.line = null; } };
     b.push = function (x, y, z) { b.drop(); b.hop = null; b.v.x += x; b.v.y += y; b.v.z += z; if (b.mode !== 'air') { set('air'); b.coyote = 0; } };
@@ -32,7 +32,7 @@
     function heading(o) { var c = b.ctl, s = hspeed(), m = Math.hypot(c.x, c.z); if (s > 5) o.set(b.v.x / s, 0, b.v.z / s); else o.set(c.look.x, 0, c.look.z).normalize(); if (m > .2) { var k = s > 5 ? .75 : 2; o.x += c.x / m * k; o.z += c.z / m * k; } if (o.lengthSq() < 1e-4) o.set(Math.sin(b.yaw), 0, Math.cos(b.yaw)); return o.normalize(); }
 
     function throwLine() {
-      heading(h); var c0 = b.ctl, m0 = Math.hypot(c0.x, c0.z), v0 = hspeed(); if (m0 > .2 && v0 > 4) { var a0 = Math.atan2(b.v.x, b.v.z), d0 = M.clamp(M.wrap(Math.atan2(c0.x, c0.z) - a0), -K.bend, K.bend); h.set(Math.sin(a0 + d0), 0, Math.cos(a0 + d0)); } var sp = b.v.length(), a = TL.Lines.find(b.c, h, Math.min(K.reach * .72, K.len[0] + sp * K.len[1]), K.reach, b.side); if (!a) { b.wait = .12; b.ev('miss'); return false; }
+      heading(h); var c0 = b.ctl, m0 = Math.hypot(c0.x, c0.z), v0 = hspeed(); if (m0 > .2 && v0 > 4) { var a0 = Math.atan2(b.v.x, b.v.z), d0 = M.clamp(M.wrap(Math.atan2(c0.x, c0.z) - a0), -K.bend, K.bend); h.set(Math.sin(a0 + d0), 0, Math.cos(a0 + d0)); } var sp = b.v.length(), a = TL.Lines.find(b.c, h, Math.min(K.reach * .72, K.len[0] + sp * K.len[1]), K.reach, b.side); if (!a) { b.wait = .12; if (b.v.y < -2 && b.plunge < 2 && b.c.y - W.floor(b.c.x, b.c.y, b.c.z, fl).y > 18) b.plunge++; b.ev('miss'); return false; } b.plunge = 0;
       b.grip.set(a.x, a.y, a.z); b.gripN.set(a.nx, a.ny, a.nz);
       // the pivot: out from the wall, over the way we are going
       t0.subVectors(b.grip, b.c); var along = t0.x * h.x + t0.z * h.z, sx = t0.x - h.x * along, sz = t0.z - h.z * along; b.piv.set(b.grip.x - sx * .62, b.grip.y, b.grip.z - sz * .62);
@@ -66,7 +66,7 @@
     }
     function land() {
       var vy = -b.v.y, s = hspeed(); b.fallV = vy; b.drop(); b.c.y = b.floor + HALF; b.v.y = 0; b.chain = 0; b.diving = false; b.wait = 0;
-      var roll = s > 13 && vy > 7 || b.ctl.dive && vy > 9; if (vy > 26 && !roll) { b.v.multiplyScalar(.15); b.stun = .42; } set('ground'); b.ev('land', vy, roll);
+      var roll = s > 13 && vy > 7 || (b.ctl.dive || b.plunge > 1) && vy > 9; if (vy > 26 && !roll) { b.v.multiplyScalar(.15); b.stun = .42; } set('ground'); b.ev('land', vy, roll);
     }
     // -------------------------------------------------------------------- one step
     b.step = function (dt) {
@@ -93,7 +93,7 @@
     function jump(k) { b.ctl.jump = false; var s = hspeed(); b.v.y = K.jump * k + Math.min(3, s * .18); b.coyote = 0; b.wait = .16; b.stun = 0; if (b.mode === 'ground' && b.ctl.line && s > 4) { b.v.x *= 1.18; b.v.z *= 1.18; } set('air'); b.ev('jump'); }
     function air(dt, c, m) {
       if (b.hop) return travel(dt); b.coyote -= dt; if (c.jump) { if (b.coyote > 0) return jump(1); b.ev('airJump'); }
-      b.diving = c.dive && b.v.y < 4; var g = K.grav + (b.diving ? 17 : 0); if (!b.diving && Math.abs(b.v.y) < 3) g *= .72;         // a breath at the top of the arc
+      if (!c.line || b.kite) b.plunge = 0; b.diving = (c.dive || b.plunge > 1) && b.v.y < 4;   /* the line asked for twice, and every roof far below: down to them, quickly */ var g = K.grav + (b.diving ? 17 : 0); if (!b.diving && Math.abs(b.v.y) < 3) g *= .72;         // a breath at the top of the arc
       if (b.kite) g *= .30; b.v.y -= g * dt; var term = b.diving ? K.dive : b.kite ? 7 : 46; if (b.v.y < -term) b.v.y = M.damp(b.v.y, -term, 4, dt);
       if (m > .1) { var s0 = hspeed(), a = K.air * dt; b.v.x += c.x * a; b.v.z += c.z * a; var s1 = hspeed(), cap = Math.max(s0, 12); if (s1 > cap) { b.v.x *= cap / s1; b.v.z *= cap / s1; } } if (b.diving) { var s2 = hspeed(); if (s2 < 24) { heading(h); b.v.x += h.x * 7 * dt; b.v.z += h.z * 7 * dt; } }
       if (c.line && b.wait <= 0 && b.v.y < 3.5 && !b.kite) if (throwLine()) return;

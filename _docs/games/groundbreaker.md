@@ -49,6 +49,9 @@ why) before changing it.
   word on where it is every frame: off every wall, nothing between it and him (a lamp post may pass), under a bridge and not
   on top of it. With a wall at his back there is no room behind him, so it goes to where his head is and he is not drawn
   (`P.actor.root.visible`; a scene that hides him must use `actor.setVisible`, which the camera respects).
+  He is hidden while the camera is within about a metre of his head or his middle (looking steeply up from the ground puts it by his feet). `tests/camera.js` plays each chapter from a seed, so a failure can be played again exactly: `SEEDS=11 node tests/camera.js 1 bot`. The seeds in `MORE` once failed and are always played too.
+  **It checks him, not only the place it looks from**: a hard blow leaves that place (his body plus the lag plus the shoulder) up to 2 m to his side, and a wall's edge can stand between the camera and him while the way to that place is clear. When his middle and his head are both hidden (`hid`), `tight` draws that place in to him, and it stays in for as long as the place further out would lose him again. Checked by chapter 3, seed 30.
+- **Walking inside a broken-open building**: once a building has a hole in it, `W.move` (`js/world.js`) asks the building which cells still stand (`BP.wall` in `js/city.js`), as flying already did. Before, it was one solid block to anyone on foot, so smashing down into one flung the hero up to 6 m sideways into its outer wall. Checked in `tests/fight.js`.
 - **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
   quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
   stop from cruise. Jump, Dodge and Punch pressed while he is still landing or finishing a blow are kept until he can.
@@ -58,7 +61,9 @@ why) before changing it.
   `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
   In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
-  not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
+  not drop it. When the hand that strikes is the one that has just struck (the `right` after the `haymaker`),
+  `AP.move` gives it `tin` .12 to .14 s instead of its own `in`, or the arm is yanked back faster than it punches
+  (`tests/chain.js`, strip `combo4`); the blow still lands at the same time. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
   The two charges, the crouch before the big leap (`act.coil`) and the held haymaker (`act.hayWind`), must never freeze:
   each has a first, a loaded and a strained pose (`coilA`, `coil`, `coilD`, `coilE`; `hayWind`, `hayLoad`, and `hayAir`
@@ -69,9 +74,31 @@ why) before changing it.
   thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
+  Let go on the ground, the held haymaker goes from the pose he is in straight to the blow landing (`actor.loose(S.mv, act.hayWind)`
+  in `hero.js`, `m.from` in `chars.js`): the `lunge` clip starts with the fist at the hip, so without it the wound-up fist dropped
+  .6 m and came back up in two frames. `tests/moves.js` checks it after a short hold and a long one (`r.loose`).
   The haymaker let go on the ground must not freeze where it lands: `lunge` has `thru: 'hay'`, and `actor.thru` in `hero.js`
   carries the fist on across him, turns the chest after it and brings him back up to guard (`PO.hayThru`, `PO.hayUp`). It is
   only how he looks after the hit: when it lands, its reach, damage and length are the move's own. A move without `thru` is untouched.
+- **Enemies glide, so their feet read the ground, not a walking speed.** Nothing sets `st.speed` for an enemy, so the foot locks
+  measure how fast he really moves over the ground: past walking pace the feet come with him, and in a dash (up to half a metre a
+  frame) they ride along whole. The feet pass fades in and out (`_near` in `chars.js`) as he floats more than about half a metre up or
+  goes far away. Switching it in one frame made hips jump about 30 cm (`tests/hips.js` checks it).
+- **Touching the floor.** The landing's own move (`absorb`, `absorbRun` in `js/chars.js`) comes in over a tenth of a second, and a planted foot is
+  never left hanging over the floor (only above standing height: a foot that stands is left where it is): a foot is often planted a frame or two before the body arrives, still in the air, and used to
+  hang there until the next step (`tests/land.js` checks both).
+- **Leaving the ground:** the jump's pose takes over in .13 s (`in` on `jump` and `jumpUp` in `js/chars.js`). At .06 s a hand and the
+  trailing foot snapped 40-47 cm in one frame at the end of a run. The jump itself starts just as soon (`tests/takeoff.js` checks both).
+- **Stopping from a run:** his body stops in about 11 frames from 5.6 m/s, but his legs used to walk
+  on underneath it, so his feet slid 50 to 100 cm on the spot. Now the braking step (`halt` in
+  `js/chars.js`) has the legs too, not just the upper body, and the foot lock goes by how fast he
+  really is, not by the eased running weight. The step fades in over .13 s: faster snaps the foot, slower lets it slide
+  (`tests/feet.js` checks both).
+- **Turning straight back at a run:** the body used to spin round on both feet and drag them 33 to 177 cm. `about` brakes with
+  the legs too now, and when the body turns `actor.pivot` (`js/chars.js`, times in `PIVOT`) keeps the front foot planted where
+  it is in the world while the other steps round; then the run starts again at the point of the stride that fits. He is running
+  the other way just as soon as before (22 frames). Both feet are off the floor for about 7 of the 17 frames after the turn: that
+  is the run's own flight (9 in a straight run), not a fault (`tests/feet.js`).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
   up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
@@ -99,6 +126,31 @@ why) before changing it.
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.
+- **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
+  between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
+  mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 40 cm to 3 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 44 cm. The Tally fly, so a blow swings their legs in
+  the air; the swing goes as they come down to the street, or both feet left the ground behind a standing man.
+- **Blow after blow in the air** (December 2026; `AP.cut` in `js/chars.js`, used in `blow` and the rush in `js/hero.js` and in `set` in
+  `js/foe.js`; `tests/moves.js`, `tests/film.js` strip `airCombo`): the hero's air blows and the Tally's poses are layers drawn
+  straight from a function, so a new blow over an old one, or a new state over an old one, used to appear whole in one frame.
+  `actor.cut(layer, seconds)` makes a layer ease to its new pose from the last one it showed: call it whenever a layer's pose
+  changes at once. The furthest his hand or foot jumps between blows went from 1.47 m to .22 m, theirs from 2.04 m to .70 m. The blow
+  itself is left out of that measurement: a fist really does travel half a metre a frame.
+- **Blow after blow on the street** (December 2026; `punch`, `rush` and the rush's arrival in `js/hero.js`, `m.quick` in `js/chars.js`;
+  `tests/moves.js`): the furthest a hand or foot jumps in one frame went from .96 m to .43 m, the blows themselves included. Three causes:
+  reaching the enemy skipped the rest of the wind-up (now it is played through quickly, in .05 to .08 s, by `m.quick`, and the blow lands
+  that much after he arrives instead of .035 s); a punch thrown in the air still held the last ground punch in `S.mv` and wound it back
+  (`punch` now lets go of it); and the two big swings went out in .06 s (now .09 s). In the air chain the damage still comes as the swing
+  starts, so there the fist arrives .13 s after it, not .08 s.
+- **Taking the blows on the street** (December 2026; `_takeBlow` and `_legs` in `js/chars.js`, `down` on two layers in `js/foe.js`;
+  `tests/moves.js`, `tests/film.js` strip `foeCombo`): the furthest an enemy's hand or foot jumps in one frame went from .73 m to .44 m,
+  with half as many jumps. Two causes. A blow kicks the chest over in one frame, and the arms and legs copied it at once; now they follow
+  a second, slower spring (`HARM`), so the chest goes first and the limbs trail it. And someone thrown on his back, or lying there, still
+  had his feet held to the street and then let go; a layer marked `down = 1` (`knock` and `flat`) lets go of them as it fades in. Mark any
+  new layer that takes a body off its feet the same way.
 - **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
@@ -130,7 +182,9 @@ why) before changing it.
   the blow leaves, and afterwards nobody stands like a statue. The pulling line is hauled in with one hand and then the other
   (`PO.haulR`, `PO.haulL`, for as long as `HAUL`), any other blow is drawn back to a guard, the body first and the arms after,
   and then the foe rocks past the guard and catches himself (`way.rock`, a spring: quick for the clerk, slow for the assessor;
-  on the street the feet stay put). This is only how it looks: the warning time, the damage and the length of the recovery
+  on the street the feet stay put). The strike sets off from the last pose of the wind-up (`wound`), which goes past the drawn pose,
+  and a blow cut short by a hit keeps its last pose (`kept`) while it fades, or the hand jumps in one frame.
+  This is only how it looks: the warning time, the damage and the length of the recovery
   are the same as before, and `tests/foes.js` fails if a shape is held for more than a quarter of a second.
   The levy lands with the chest leaning in, so both hands are nearly at full stretch when the line reaches you, and only then rocks back into the pull (`haul` in `js/poses.js`; leaning back as it lands leaves the hands short, and `tests/moves.js` checks it).
   Staggering, throwing or flooring the one who drew the line cuts it, and with it the palm that would have followed (`f.levy` in `js/foe.js`). The line is drawn from the enemy's own `draw`, which runs before `FX.update`,
@@ -141,6 +195,18 @@ why) before changing it.
   On the street the weight goes from one foot to the other: the hips move and the legs are worked out so the feet stay put.
   Only how it looks: speed, aim and blows are the same. `tests/foes.js` fails if one shape is held for longer than .6 s flying
   or .9 s waiting, or if a foot slides more than 3 cm.
+- **Chasing a foe he knocked away** (December 2026; `CHASE`, `stepChase` in `js/hero.js`; `tests/chase.js`): the blow is picked
+  before he gets there, so the arm drawn back on the way is the arm that hits. It starts early enough to land as he arrives.
+  Each blow has its own stopping distance (`near`), and he rears up out of lying flat (`rear`), or the fist would go into the
+  ground. If the chase is called off the arm comes down at once.
+- **Someone thrown while still dizzy** (December 2026; `hurt` in `js/foe.js`; `tests/dizzy.js`): the staggered pose runs on `f.t`, and a throw sets `f.t` back to 0 without going through `set()`, so the pose was gone in one frame with the feet up to 0.68 m away. The throw now holds the last pose and fades it (`a.cut(L.brake, .24)`). Anything else that sets `f.st` and `f.t` itself needs the same, or should use `set()`.
+- **The sign at the end of the first flight** (December 2026; `flight` in `js/levels/c1.js`; `tests/goals.js`): it is built on a roof
+  that has 70 m of open air in front of it, because the last three marks are one straight run at it. Until then any roof would do:
+  the sign stood 34 m behind a tower, the last mark hung inside that tower, and the marks before it turned back on themselves. The test
+  bot lets go of him while a chapter is flying him (`P.auto` without `bot`), or he would never reach the sign.
+- **An arm with a long way to turn** (December 2026; `A.turn` in `js/anim.js`, a layer's `way`): when two poses of a joint are
+  almost half a turn apart, the short way round can change sides while they are being mixed, and the hand jumps half a metre in
+  one frame. The hero's blows keep to the side they set off on.
 - **Walls count for the Tally too** (December 2026; `look`, `route`, `follow` in `js/foe.js`): five times a second a foe who is
   coming at you checks whether he can see you. If not, he finds the shortest way to somewhere he can (round a corner, level
   with you, or up over the roofs) and goes there. He starts no blow until he sees you, and a palm, a stamp or the pulling line

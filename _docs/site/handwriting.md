@@ -65,17 +65,24 @@ into letters first, so writing that touches or leans together beat it. This one 
   v2 and openly licensed handwriting typefaces, with text from the sources listed above for the letter table. Since 27 December 2026 also from
   real photos: the training pages of the GNHK handwriting dataset (GoodNotes, CC BY 4.0, keep the credit in `words-data.js`). 456 pages teach it,
   cut into rows by this page's own code, and 55 more (whole blocks of page numbers) are kept back to set `Words.tune` and `doubt`.
-- Tested on the 163 GNHK test pages that were never used for either (`GT=…/gx rd.js`, `bag.js`, `cal2.js`), against the version before real photos:
-  letters wrong in a row 26.3% to 15.8%, words found on the page 52.2% to 61.5%, words written that are right 51.8% to 63.0%. The first 27 test
-  photos (easier ones): 63.1% to 72.7% found; the letter reader alone found about 30% of those. GNHK doesn't say who wrote which page, so some
-  writers may be in both halves. Photos whose words we know (the alphabet, practice sentences) don't use the word reader.
-- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 1): 56% of letters, 3.7% of
-  them wrong, on those 163 pages (before: 44%, 5.5% wrong). Another 1 in 100 is a mark that isn't on any word. `cal2.js` checks each letter against
-  the word it sits on; the older `cal.js` compares whole pages in order, so words out of order count as wrong.
+- Since 28 December 2026 also from six more sets, all CC BY 4.0 (keep the credits): CREMMA-Wikipedia, CREMMA-AN Testaments de Poilus, Moonshines,
+  Peraire Ground Truth, Memorials for Jane Lathrop Stanford and ClozeForm Handwriting: 575 pages and about 3,000 single words,
+  mostly French with the accents taken off. `newok.py` drops rows whose ink the cutting lost. The old French pages leave the mix halfway: errors fell fastest after that.
+- Looked at and turned down, so nobody tries them again: IAM and IMGUR5K (licence), Copiste d'un jour (its volunteers were promised no commercial
+  use), SSL-HWD-Words (taken from the web without asking), the Kaggle handwritten names (children's names from school forms), share-alike sets.
+- Tested on the 163 GNHK test pages that were never used for either (`GT=…/gx rd.js`, `bag.js`, `cal2.js`), before real photos, with GNHK, and with
+  the six sets too: letters wrong in a row 26.3%, 15.8%, 15.2%; words found on the page 52.2%, 61.5%, 62.2%; words written that are right 51.8%,
+  63.0%, 64.3%. So the six sets helped only a little: they are mostly older or French writing, unlike a photo of today's English notes. GNHK
+  doesn't say who wrote which page, so some writers may be in both halves. Photos whose words we know (the alphabet, practice sentences) don't use the word reader.
+- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 1): 57% of letters, 3.4% of
+  them wrong, on those 163 pages (before real photos: 44%, 5.5% wrong). Another 1 in 100 is a mark that isn't
+  on any word. `cal2.js` checks each letter against the word it sits on; the older `cal.js` compares whole pages in order, so words out of order count as wrong.
 - To train it again, everything is in the project files, `handwriting/training/words/` (`corpus.py` text, `lines.py` practice rows, `mkl.py` makes
   them, `wtrain.py` trains on made-up rows, `realrows.js` cuts labelled rows out of real photos, `wt5.py` goes on with both kinds mixed, `mix.py`
-  blends the result with the network before it (90/10, which reads neat writing better), `wexport.py` writes `words-data.js`). Two and a half hours
-  on 4 cores, then 70 minutes for the real photos. It stopped getting better on the pages kept back, so more real writing would help more than more time.
+  blends the result with the network before it, `alto.py`, `clozepage.py` and `realrows2.js` prepare the six sets, `wt6.py` adds them, `avg.py`
+  blends with weights you give, `wexport.py` writes `words-data.js`). Two and a half hours on 4 cores, then 70 minutes for GNHK and two hours for the
+  six sets; the page uses 85% of that last network (`w6b.pt`) and 15% of the one before. On a processor without AMX, half precision is about four
+  times slower, so `wt6.py` checks. More time no longer helps; present-day English writing would (school_notebooks_EN on Hugging Face is MIT).
 
 Separate and half-joined letters work; fully joined cursive is still hard, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
 `preview-1920.webp`: make them again if the picture is retaken.

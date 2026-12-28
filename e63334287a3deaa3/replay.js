@@ -296,7 +296,8 @@
     });
   }
   function listMeta() {
-    if (!window.indexedDB) return Promise.reject(new Error('none'));
+    var have = false; try { have = !!window.indexedDB; } catch (e) {}   // with site data blocked, some browsers throw on the read itself
+    if (!have) return Promise.reject(new Error('none'));
     return tx(['meta'], 'readonly', function (t) { return t.objectStore('meta').getAll(); }).then(function (a) { return (a || []).sort(function (x, y) { return y.at - x.at; }); });
   }
   function getClip(m) {

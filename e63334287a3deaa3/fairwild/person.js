@@ -65,7 +65,7 @@ vec4 gpTex(vec2 uv, float layer) { vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= fl
     if (gpOn.x > 0.5 && gpOn.x < 2.5 && sleeve && ft > 0.82) cloth = gpTrim;
     if (gpOn.x > 1.5 && gpOn.x < 2.5 && !sleeve && cy > 0.46) cloth = gpTrim;
    }
-   diffuseColor.rgb = cloth * (longArm > 0.5 && shirt < 0.5 ? mix(1.0, lit, 0.25) : lit); if (shirt < 0.5) { rpSkin = 0.0; rpRough = 0.8; rpN.xy = vec2(0.5); }
+   diffuseColor.rgb = cloth * (longArm > 0.5 && shirt < 0.5 ? mix(1.0, lit, 0.25) : lit); if (shirt < 0.5) { rpSkin = 0.0; rpRough = 0.9; rpCloth = 1.0; vec4 wv = rpWeave(vMapUv, 1.0, 44.0, 0.4); rpN.xy = vec2(0.5) + wv.xy * 0.36; diffuseColor.rgb *= 1.0 - 0.36 * wv.z; }
   }
   if (legs > 0.5) {
    float ky = p.y - gpY.y;      // height from the knee
@@ -247,11 +247,13 @@ vec4 gpTex(vec2 uv, float layer) { vec2 dx = dFdx(uv), dy = dFdy(uv); dx.x -= fl
     // its shadow on the ground, with the rest of the golfer's (updateGolferShadow in index.html): the same bones, flattened
     shadow = new T.SkinnedMesh(rig.mesh.geometry, shadowMat); shadow.bindMode = 'detached'; shadow.bind(rig.mesh.skeleton, M()); shadow.matrixAutoUpdate = false; shadow.frustumCulled = false; shadow.renderOrder = 2;
     shadow.userData.src = golfer; shadow.userData.skinned = true; shadow.onBeforeRender = () => rig.mesh.onBeforeShadow(); scene.add(shadow); shadows.push(shadow);      // (the lightest mesh, no hair)
-    golfer.userData.real = rig;
+    golfer.userData.real = rig; if (near && rig.sharpen) rig.sharpen();
     golfer.userData.pose(last[0], last[1]);
   }
+  // The Wardrobe and the Locker look at him close up, so they ask for the full-size pictures of his face. On the course he is too small for them
+  let near = false; golfer.userData.close = () => { near = true; if (rig && rig.sharpen) rig.sharpen(); };
   const lite = ctx.low();
-  const loading = RP.load({ bodies: ['golf'], heads: [HEAD], small: lite }).then(build).catch((e) => console.warn('Golf Tour: the golfer is the drawn one (' + e.message + ')'));
+  const loading = RP.load({ bodies: ['golf'], heads: [HEAD], small: lite ? true : 'heads' }).then(build).catch((e) => console.warn('Golf Tour: the golfer is the drawn one (' + e.message + ')'));
   return {
     loading,
     // a slow breath while he stands over the ball (the hands and the club do not move)

@@ -7,14 +7,19 @@ function watch() {
   const B = __bb, T = B.THREE; let sd = 7; Math.random = () => { sd = sd * 16807 % 2147483647; return sd / 2147483647; };
   B.manual(true); B.noRender = true; B.startLocal('practice', { size: 2, len: 600000, mates: [{ d: 'normal' }], foes: [{ d: 'hard' }, { d: 'hard' }] });
   const me = B.me; me.isBot = true; me.diff = 'hard';
-  const n = new T.Vector3(), q = new T.Vector3(), pc = new T.Vector3(), pm = new T.Vector3(), o = { alive: 0, out: 0, wall: 9, wallOut: 9, ballOff: 0, carOff: 0, hidden: 0, jump: 0, lost: 0, both: 0 };
+  const n = new T.Vector3(), q = new T.Vector3(), pc = new T.Vector3(), pm = new T.Vector3(), o = { alive: 0, out: 0, wall: 9, wallOut: 9, ballOff: 0, carOff: 0, hidden: 0, jump: 0, lost: 0, both: 0, rep: 0, repOff: 0, repWall: 9, repJump: 0 };
   const off = (v) => Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02 || v.z > 1;
   const blocked = (a, b) => { for (let i = 1; i < 24; i++) { q.lerpVectors(a, b, i / 24); if (B.sdf(q, n) < -.15) return true; } return false; };
-  let was = false, since = 0, last = 0;
+  let was = false, since = 0, last = 0, rs = 0;
   for (let i = 0; i < 60 * 150; i++) {
     B.setPaused(false); if (i % 1500 === 1200) B.demolish(me, B.cars.find((c) => c.team !== me.team));
     B.advance(1 / 60);
-    const c = B.camera.position, d = B.sdf(c, n), alive = me.demo <= 0; B.camera.updateMatrixWorld();
+    const c = B.camera.position, d = B.sdf(c, n), alive = me.demo <= 0 && !B.RP.on; B.camera.updateMatrixWorld();
+    if (B.RP.on) {   // the replay of a goal has a camera of its own: it stays inside, keeps the ball in the picture and moves smoothly
+      const R = B.RP, k = Math.floor(R.t) % 360 * (R.buf.length / 360); o.rep++; o.repWall = Math.min(o.repWall, d); if (R.t < R.goal && off(q.set(R.buf[k], R.buf[k + 1], R.buf[k + 2]).project(B.camera))) o.repOff++;
+      if (rs++) o.repJump = Math.max(o.repJump, c.distanceTo(pc)); was = false; pc.copy(c); pm.copy(me.pos); continue;
+    }
+    rs = 0;
     if (!was || !alive || pm.distanceTo(me.pos) > 3) since = 0; else since++;
     if (alive) o.wall = Math.min(o.wall, d); else { o.out++; o.wallOut = Math.min(o.wallOut, d); if (!B.ballHidden && off(q.copy(B.ball.pos).project(B.camera))) o.lost++; }
     if (alive && since > 45) {   // the first moments after a new start are a cut, not a move
@@ -72,6 +77,7 @@ function goals() {
     check(o.wallOut > .2, 'and while you are out after a demolition', o.wallOut.toFixed(2));
     check(o.lost < o.out * .12, 'where it still shows the ball', o.lost + ' of ' + o.out + ' frames without it');
     check(!o.hidden, 'no wall comes between the camera and your car', o.hidden + ' frames');
+    check(o.rep > 0 && o.repWall > .2 && !o.repOff && o.repJump < 3, 'the camera of the replays stays inside, on the ball and smooth', o.rep + ' frames, ' + o.repWall.toFixed(2) + ' from the nearest wall, ' + o.repOff + ' without the ball, at most ' + o.repJump.toFixed(2) + ' in a frame');
     // (a ball right under the roof and the car beneath it do not both fit on a phone held sideways)
     check(o.carOff < o.alive * .022, 'your car stays on the screen', 'off it ' + pc(o.carOff)); check(o.both < o.alive * .006, 'and never leaves it together with the ball', pc(o.both));
     if (/ball/.test(k)) check(o.ballOff < o.alive * .01, 'and so does the ball', 'off it ' + pc(o.ballOff));

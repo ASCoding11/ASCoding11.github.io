@@ -40,11 +40,11 @@
     'Hand log, chat and players (L)': 'Registro, chat y jugadores (L)', 'Four-color deck': 'Mazo de cuatro colores', 'Sound (M)': 'Sonido (M)', 'Leave': 'Salir',
     'Hands': 'Manos', 'Chat': 'Chat', 'Players': 'Jugadores', 'Say something': 'Escribe algo', 'Chat message': 'Mensaje', 'Send': 'Enviar',
     'Sound off': 'Sonido apagado', 'Sound on': 'Sonido encendido', 'Your turn': 'Te toca', 'Open seat': 'Lugar libre', 'Away': 'Ausente', 'Busted': 'Sin fichas',
-    'Sitting out': 'Fuera de juego', 'Main {a}': 'Principal {a}', 'Side {a}': 'Secundario {a}', 'Pot {a}': 'Pozo {a}', 'Total {a}': 'Total {a}', 'Pot': 'Pozo',
+    'Sitting out': 'En pausa', 'Main {a}': 'Principal {a}', 'Side {a}': 'Secundario {a}', 'Pot {a}': 'Pozo {a}', 'Total {a}': 'Total {a}', 'Pot': 'Pozo',
     '½ pot': '½ pozo', '¾ pot': '¾ pozo', 'Min': 'Mín', 'All-in': 'All-in', 'Bet size': 'Tamaño de apuesta', 'Bet amount': 'Monto', 'Fold': 'Retirarse', 'Check': 'Pasar',
     'Call': 'Igualar', 'Bet': 'Apostar', 'Raise': 'Subir', 'Raise to': 'Subir a', 'Muck': 'Tirar', 'Next hand starting…': 'Empieza otra mano…',
     'Waiting for another player…': 'Esperando a otro jugador…', 'Waiting for players…': 'Esperando jugadores…',
-    'Joining the table…': 'Entrando a la mesa…', "You're watching. You'll get a seat when one opens up.": 'Estás mirando. Te sientas cuando se libere un lugar.',
+    'Finding a table…': 'Buscando una mesa…', 'Joining the table…': 'Entrando a la mesa…', "You're watching. You'll get a seat when one opens up.": 'Estás mirando. Te sientas cuando se libere un lugar.',
     "You're out of chips.": 'Te quedaste sin fichas.', 'Rebuy {a}': 'Recomprar {a}', "You're sitting out.": 'Estás fuera de juego.', "I'm back": 'Volví',
     'Check / fold': 'Pasar / retirarse', 'Next hand in a moment.': 'Otra mano en un momento.', 'All in. Good luck.': 'All-in. ¡Suerte!',
     'Waiting for the next hand.': 'Esperando la próxima mano.', 'Sit out next hand': 'No jugar la próxima mano',
@@ -92,6 +92,7 @@
     "You're in a hand. Leaving folds it, and you'll keep your stack if you come back to this room soon.": 'Estás en una mano. Si sales la tiras, y conservas tus fichas si vuelves pronto a esta sala.',
     "You're in a hand. Leaving ends this practice session.": 'Estás en una mano. Si sales termina esta práctica.',
     'Player': 'Jugador', 'Net': 'Neto', 'Net counts rebuys. Everyone starts with {a} play chips.': 'El neto cuenta las recompras. Todos empiezan con {a} fichas de juego.',
+    'Nobody else is at this table yet': 'Todavía no hay nadie más en esta mesa',
     'Say hi to the table.': 'Saluda a la mesa.', 'Invite link copied': 'Invitación copiada', 'Public table {n}': 'Mesa pública {n}',
     'You were invited to room sd-{c}. Press Play in room to join.': 'Te invitaron a la sala sd-{c}. Pulsa Jugar en sala para entrar.',
     'Still signing in…': 'Todavía iniciando sesión…',
@@ -119,4 +120,10 @@
     'Midnight Blue': 'Azul medianoche', 'Casino Red': 'Rojo casino', 'Striped Pitch': 'Césped a rayas', 'Purple Velvet': 'Terciopelo violeta', "Ship's Deck": 'Cubierta del barco',
     'Confetti': 'Papel picado', 'Coin Shower': 'Lluvia de monedas', 'Trophy': 'Trofeo', 'Fireworks': 'Fuegos artificiales', 'Treasure Chest': 'Cofre del tesoro'
   });
+  // Each card's name, for screen readers ("Ace of spades"): 13 ranks in 4 suits.
+  var SU = { spades: 'picas', hearts: 'corazones', diamonds: 'diamantes', clubs: 'tréboles' }, cards = {};
+  Object.keys(R).forEach(function (r) { Object.keys(SU).forEach(function (s) {
+    cards[r + ' of ' + s] = R[r].charAt(0).toUpperCase() + R[r].slice(1) + ' de ' + SU[s];
+  }); });
+  L.add(cards);
 })();

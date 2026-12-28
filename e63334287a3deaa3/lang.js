@@ -21,7 +21,7 @@
  *     'Storm moves in {t}': 'La tormenta avanza en {t}',     // {name} parts are copied across as they are
  *     'You placed #{n} of {m}': 'Quedaste #{n} de {m}'
  *   });
- * Any text node, and the placeholder, title, aria-label and alt of any element, whose whole (trimmed) text is a key,
+ * Any text node, and the placeholder, title, aria-label, alt and label (a menu's group heading) of any element, whose whole (trimmed) text is a key,
  * or matches a key with {name} parts (the one with the most fixed words wins, so keep patterns specific: avoid
  * keys like '{a} and {b}' that would catch other sentences), is shown in Spanish while the language is 'es'. Text added or changed later
  * (menus built by script, scores, messages) is translated as it appears (a MutationObserver), and the English is
@@ -99,7 +99,7 @@
   }
 
   // ---------------- Translating the page ----------------
-  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'label']; // label: a menu's group headings (<optgroup>)
   var origText = new WeakMap(), shownText = new WeakMap(), origAttr = new WeakMap();
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1, PRE: 1, svg: 1, SVG: 1 };
   function skipped(el) {
@@ -271,7 +271,7 @@
   add({
     'Play': 'Jugar', 'Play again': 'Jugar de nuevo', 'Back': 'Volver', 'Close': 'Cerrar', 'Cancel': 'Cancelar', 'Done': 'Listo',
     'Save': 'Guardar', 'Reset': 'Restablecer', 'Settings': 'Configuración', 'Controls': 'Controles', 'Pause': 'Pausa', 'Resume': 'Seguir',
-    'Quit': 'Salir', 'Leave': 'Salir', 'Next': 'Siguiente', 'Start': 'Empezar', 'Ready': 'Listo', 'Loading…': 'Cargando…',
+    'Quit': 'Salir', 'Leave': 'Salir', 'Next': 'Siguiente', 'Start': 'Empezar', 'Ready': 'Listo', 'Loading…': 'Cargando…', 'Connecting…': 'Conectando…', 'Finding a room…': 'Buscando una sala…',
     'Practice': 'Práctica', 'Quick match': 'Partida rápida', 'Create room': 'Crear sala', 'Join room': 'Unirse a una sala',
     'Room code': 'Código de sala', 'Invite link': 'Enlace de invitación', 'Copy link': 'Copiar enlace', 'Copied!': '¡Copiado!',
     'Your name': 'Tu nombre', 'Name': 'Nombre', 'Score': 'Puntos', 'Time': 'Tiempo', 'Best': 'Récord', 'Round': 'Ronda',

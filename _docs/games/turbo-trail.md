@@ -42,7 +42,8 @@ string, which party.js puts back after a party launch), `color`, settings (`sens
 `mus`, `gfx`, `zoom`, `slock`, `hostC`, `room`), `prog` (`{reached, best: [25 times], run: {t, sp: [25 splits]},
 speed, trail, clears, falls, runs}`), `ghost:<level>` (your best run on that level, 20 samples a second as
 comma-separated whole tenths of x, y, z and hundredths of the facing, replayed as a see-through runner when Best
-ghost is on) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
+ghost is on; the first 35 seconds of a run; one saved before 28 December 2026 runs up to a sixth too fast until it
+is beaten) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
 own node `rooms/sr-<code>/players/<uid>`, which must always hold `n, c, x, z, h, ts`: also `y`, `a` (animation, 5
 while respawning), `l` (which level of the course you're on), `r` (the race the position belongs to), `tr` (trail),
 `j` (join time) and `f` (a finish claim, `race:milliseconds`). The host (newest host number `he`, else whoever has
@@ -55,7 +56,11 @@ when everyone live has finished, 30 s after the first finish, or after 45 s a le
 freeze them. The race clock is the simulation clock, so every runner sees the moving parts in the same places; other
 runners are see-through ghosts (with their trails) drawn from a short history of their updates with
 `../netsmooth.js`, only while they're on the same level as you, and a list on the right shows everyone's progress.
-The host takes finish claims at their word, so it isn't cheat-proof. A background tab keeps its node fresh (and, for
+The host only takes a finish claim that is possible (not later than now, not under half the gold times), but it isn't
+cheat-proof. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, never makes itself the host and comes back into the race the others are running;
+a race is told apart by its number and start time together (`G.roundId`). A background tab keeps its node fresh (and, for
 the host, the race moving) with a 1 s timer. Camera: behind you, pulled in so it never ends up inside a wall, easing
 round to the way you're running while you hold forward (not while strafing, and not for 0.7 s after you turn it
 yourself; Settings → Camera: Free turns that off), and a little wider at high speed. On computers clicking the game

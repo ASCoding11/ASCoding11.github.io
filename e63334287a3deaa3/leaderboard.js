@@ -101,7 +101,7 @@
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
       '{game} leaderboard': 'Tabla de posiciones de {game}', // the panel's title inside a game; the name stays as it is
-      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
+      'Daily Puzzles': 'Puzles diarios', 'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
       'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
       'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',
       'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.': 'Sin ranking: puntajes de partidas con el interruptor del juego en Sin ranking, contados desde diciembre de 2026. El Elo nunca es sin ranking.',
@@ -1868,7 +1868,7 @@
     var end = spans ? (wk ? ' · this week' : ' · all time') : md === 'u' ? ' · unranked' : md === 't' ? ' · ranked + unranked' : '';
     if (miles) $h.textContent = 'Miles · all games' + end;
     else {   // Each part is its own piece of text, so lang.js can translate the board's name and the ending and leave the game's name alone.
-      var gn = el('span', '', BY[view.g].n); gn.setAttribute('data-noi18n', '');
+      var gn = el('span', '', BY[view.g].n); if (view.g !== 'daily') gn.setAttribute('data-noi18n', ''); // Daily Puzzles is a plain name with its own Spanish
       $h.replaceChildren(gn, document.createTextNode(' · '), document.createTextNode(st.l), document.createTextNode(end));
     }
     $list.textContent = '';

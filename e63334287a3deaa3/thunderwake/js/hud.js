@@ -26,6 +26,7 @@
     TW.on('hit', function (f, d, h) { if (f.friend || !(f.kind in TW.Foes.KINDS) || h.kind === 'fall') return; if (G.time - cL < .03) { cL = G.time; return; } cN++; cL = G.time; cT = 3.2; cP = 1; }); TW.on('hurt', function () { cEnd(0); });
     TW.on('slip', function () { H.word('Slipped'); }); TW.on('finish', function () { H.word('Finished'); }); TW.on('crashed', function () { H.word('Head first'); }); TW.on('hotStrike', function () { H.word('Caught it hot'); });
   };
+  var pale = null;   // the look the words were last fitted to: over snow and a white sky they stand on dark plates (#hud.pale in game.css)
   H.show = function (on) { H.on = on; if (root) root.classList.toggle('on', on); };
   H.clear = function () { H.marks = {}; boss = null; root && root.classList.remove('boss'); el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); gau = prs = null; H.count = null; H.over = null; H.foes = true; vT = 0; el.verse.classList.remove('on'); cN = 0; cT = 0; cW = 0; el.run.classList.remove('on'); };
   var cN = 0, cL = -9, cT = 0, cP = 0, cW = 0, purse = 0; function cEnd(pay) { if (pay && cN >= 10 && TW.Runes) { var n = Math.floor(cN / 5) * 2; TW.Runes.give(n); el.run.children[1].textContent = TW.T('+{n} silver', { n: n }); cW = 1.6; } cN = 0; cT = 0; }
@@ -59,7 +60,7 @@
   H.proj = proj;
 
   H.frame = function (real) {
-    if (!g) return; size(); t += real; hitT += real; killT += real; chT += real; noT += real; fullT += real; if (tipT > 0) { tipT -= real; if (tipT <= 0 || H.tipDone && H.tipDone()) H.tip(null); } if (cardT > 0) { cardT -= real; if (cardT <= 0) el.card.classList.remove('on'); }
+    if (!g) return; if (pale !== TW.R.atmosName) { pale = TW.R.atmosName; root.classList.toggle('pale', pale === 'whiteout' || pale === 'pewter'); } size(); t += real; hitT += real; killT += real; chT += real; noT += real; fullT += real; if (tipT > 0) { tipT -= real; if (tipT <= 0 || H.tipDone && H.tipDone()) H.tip(null); } if (cardT > 0) { cardT -= real; if (cardT <= 0) el.card.classList.remove('on'); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); if (H.count != null || el._c) { el._c = H.count != null; el.goal.querySelector('span').textContent = H.count == null ? '' : String(Math.max(0, Math.ceil(H.count))); el.goal.classList.toggle('hurry', H.count != null && H.count < 11); }
     if (vT > 0) { vT -= real; if (vT <= 0) el.verse.classList.remove('on'); } streaks(real); var P = G.player; prompt(); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'round'; g.lineJoin = 'round'; if (prs && !G.paused) press(real); if (!H.on || !P || G.cine) { H.k = 0; g.globalAlpha = 1; return; } H.k = M.approach(H.k, 1, 3, real);
     hpShow = M.damp(hpShow, P.hp / P.hpMax, 6, real); beltShow = M.damp(beltShow, P.belt || 0, 8, real); marks(P); if (H.foes) foes(P, H.k); self(P, H.k); if (!P.noReticle) reticle(P, H.k); hurts(P, real); if (boss) bossbar(real); if (gau) gauge(H.k); g.globalAlpha = 1;

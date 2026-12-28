@@ -138,6 +138,7 @@
     'Rounds won': 'Rondas ganadas', 'Back to the lobby': 'Volver a la sala',
     'BOT': 'BOT', 'round': 'ronda', 'rounds': 'rondas',
     'Could not reach the game server. Check your connection, or play Practice.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión o juega Práctica.',
+    'Couldn\'t reach the game server. A school or work network may be blocking it; try another network, or play Practice.': 'No se pudo conectar con el servidor del juego. Quizás la red de la escuela o del trabajo lo bloquea; prueba con otra red o juega Práctica.',
     'Sign-in failed': 'No se pudo iniciar sesión', 'Connecting…': 'Conectando…', 'Finding a room…': 'Buscando una sala…',
     'That room is full ({n} players). Pick another code.': 'Esa sala está llena ({n} jugadores). Elige otro código.',
 
@@ -370,7 +371,7 @@
     'JUMP': 'SALTO', 'NEXT ▸': 'SIGUIENTE ▸', 'FLY': 'VOLAR', 'DOWN (fly)': 'BAJAR', 'DOWN': 'CAÍDO', 'OPEN': 'ABRIR', 'TAKE': 'TOMAR', 'SWAP': 'CAMBIO', 'REVIVE': 'REVIVIR',
     'TILE': 'MARCAR', 'PLACE': 'PONER', 'USE': 'USAR', 'HIT': 'GOLPE', 'FIRE': 'FUEGO', 'DONE': 'LISTO', 'EDIT': 'EDITAR', 'RESET': 'BORRAR', 'RELOAD': 'RECARGA',
     'CANCEL': 'SALIR', 'AIM': 'MIRA', 'Pause': 'Pausa', 'Map': 'Mapa', 'N NE E SE S SW W NW': 'N NE E SE S SO O NO',
-    'Boarding · {n}': 'Embarque · {n}', 'Closing · {t}': 'Se cierra · {t}', 'Closing {t}': 'Se cierra {t}', 'Storm closing · {t}': 'Se cierra · {t}',
+    'Boarding': 'Embarque', 'Closing · {t}': 'Se cierra · {t}', 'Closing {t}': 'Se cierra {t}', 'Storm closing · {t}': 'Se cierra · {t}',
     'Storm in {t}': 'Tormenta en {t}', 'Storm moves in {t}': 'Tormenta en {t}', 'Final storm': 'Tormenta final', 'Round clock {t}': 'Reloj de la ronda {t}',
     'Round over': 'Fin de la ronda', 'Get ready': 'Prepárate',
     'STORM CLOSING': 'LA TORMENTA SE CIERRA', 'Follow the marker on the compass to the safe zone': 'Sigue la marca de la brújula hasta la zona segura',

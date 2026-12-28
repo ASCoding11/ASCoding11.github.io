@@ -82,7 +82,7 @@ third downs made, 23.5 points and 3.6 penalties a team per 60 minutes, close to 
 
 **The look** (December 2026): players are the photo-real people of [peoplekit](../site/peoplekit.md) (`buildMesh`):
 its `kit` body and ten of its heads (`FACES`, none with loose hair; `faceOf()` picks by team and number, no two alike
-in a team until the ten run out). The game shapes them for football with the kit's options: shoulder, thigh and knee
+in a team until the ten run out; half-size pictures, and the full-size face only for the player in the Locker, `rig.sharpen()`). The game shapes them for football with the kit's options: shoulder, thigh and knee
 pads (`pads`), extra arm, belly and thigh for linemen and linebackers and less for receivers and backs (`girth`),
 long tight trousers with a belt and stripe (`trousers`), sleeves arm by arm (`armSleeves`), and `helmet`, which draws
 in whatever of a head would come through the shell. The helmet's paint, stripe and team badge (`LOGO`) share the kit
@@ -119,7 +119,7 @@ of the two teams (28 more, for kicks and other formations) are made after that i
 while a play is live, kickoff men first (`queueRigs()`); one needed sooner is made on the spot by `getMesh()`. `nextRig()`
 works 2 ms in one picture, or 6 on a computer that draws slowly (`frameMs`); with more than that a busy computer
 stutters through the coin toss. Kick off starts at once if the field and nearly all the 22 are there. Before
-that, or with other teams, it waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()` calls
+that, or with other teams, it waits behind the loading screen (`kickOff()`). After 0.7 seconds that screen says what it is waiting for, with a bar (`loadSay()`): "Loading the players" while the people's files download, then "Getting the game ready" as the players and the field are made. Tests don't wait: `startGame()` calls
 `allNow()`, which makes the rest at once. Anything new that is drawn in a game should be in the scene when
 `drawOnce()` runs, or its first showing is a hitch. Every wait for the graphics chip has a limit of about a second, so
 one that never answers can't keep a player out.

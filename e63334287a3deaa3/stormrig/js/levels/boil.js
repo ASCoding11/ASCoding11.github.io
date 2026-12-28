@@ -189,7 +189,7 @@
     // ---- back up the haulage way, and they come from both ends at once
     function* cells(cp) {
       if (cp === 2) { crew([[29.6, -23.4, -HPI], [30.6, -21.6, -HPI], [29.0, -21.2, -HPI]]); [den, jago, tam].forEach(follow); } say('c2_14'); goal('Take them to the iron door', vec(10, 1.7, 36.6));
-      var a = squad([['hand', 9.2, 3.2, { hatch: true }], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.6, 13.5]], true); yield function () { return P.pos.z > -13.5 && P.pos.x < 13 || a.up; }; a.wake(); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. It clears the room, and it mends you', 9, SR.In.tried('beam'), true); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
+      var a = squad([['hand', 9.2, 3.2, { hatch: true }], ['hand', 10.8, 5.0], ['hand', 7.6, 2.0], ['hand', 9.6, 7.5], ['stoker', 10.4, 10.5], ['lampman', 9.2, 13.5]], true); yield function () { return P.pos.z > -13.5 && P.pos.x < 13 || a.up; }; a.wake(); P.steam = Math.max(P.steam, .55); SR.after(1.2, function () { P.give('boil'); SR.Hud.tip('{beam} opens every valve at once. It clears the room, and it mends you', 9, SR.In.tried('beam'), true); }); yield a.to(1); yield near(10, 30, 7); SR.Menu.checkpoint(3);
     }
 
     // ---- "It's a foot thick." "So am I."

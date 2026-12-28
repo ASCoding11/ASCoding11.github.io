@@ -76,7 +76,7 @@ saves load, but riders are not drawn and the Riders tab in the garage is hidden.
 
 **Run multiplier and gems (1.54)**: every run has a multiplier `s.rm` (the badge in the score pill) that multiplies
 trick, loop and gem points. A loop adds `RM_LOOP` 0.3 (double for radius ≥ 5.5 m), a clean landing 0.1 plus 0.15 per
-flip (three times that per flip if it took off in a lit flip zone, `tr.fzs`), a gold crown (a gem of kind `crown`,
+flip (three times that per flip if it took off in a lit flip zone, `tr.fzs`, also when the bike bounces as it lands), a gold crown (a gem of kind `crown`,
 at the top of some loops) 0.5; a sloppy landing halves what is above ×1; it stops at ×6. Gems (`tr.gems`, cyan
 diamonds) are worth 25 × the multiplier and are counted in the HUD next to the coins; every loop has seven round its
 inside, which only a bike riding the loop can reach. Gems don't change the coins you earn (coins still come from

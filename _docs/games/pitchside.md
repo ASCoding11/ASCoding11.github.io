@@ -118,7 +118,8 @@ in the gaps between the stands (its clouds are painted three times, one picture-
 where the picture's ends meet), a mowed pitch with worn goalmouths, contact shadows and a close camera on the scorer
 (`G.cele`). In play it draws about 35 calls and 40,000 triangles on computers, shadows included (46 and 62,000 in the busiest
 moments), and about 30 and 30,000 on phones; before the photo-real people it was 36 and 90,000 on computers. What they cost
-is the download: 1.8 MB before you can play instead of 0.5 (the limit in `budgets-computer.json` was raised for it); a simulated second costs about 2 ms.
+is the download (the limit in `budgets-computer.json` was raised for it); a simulated second costs about 2 ms. Computers load the heads
+half-size (`small: 'heads'`), and only the player in the Locker gets the full-size face (`rig.sharpen()` in `buildMesh`).
 Two functions keep it there. A photo-real player has three sizes of his own (`m.size()`). `slim()` gives every `MK.human` body a second, coarser list of triangles over the same points,
 used for every shadow and for anyone under `SMALL` drawn pixels tall, so a player is still one shape and one draw
 call. `lighten()` runs after the camera moves and picks who gets it, and leaves out any stand, and the shadow of any
@@ -131,7 +132,9 @@ and the record and remembers a button pressed that early (`early`), which is pre
 script. Behind it `building()` makes the officials, 22 men and the grass in steps of about 10 ms (`run()`, `STAGE`),
 waits up to 1.5 s for the lettering, gets every shader ready one by one (`shaders()`) and draws each thing once onto
 a picture of 4 dots nobody sees (`drawOnce()`); only then does `arrive()` start the match behind the menu. Kick off
-before that, or with other clubs, waits behind the loading screen (`kickOff()`). Tests don't wait: `startGame()`
+before that, or with other clubs, waits behind the loading screen (`kickOff()`). While it waits, `loadSay()` says under the name what for:
+the people's files (a bar that only moves, as they all come in side by side), then the match itself (a bar filled by
+how much of `toMake()` is done, never guessed). Neither shows for a wait under 0.7 s. Tests don't wait: `startGame()`
 calls `finish()`, which makes the rest at once. Anything new that is drawn in a match should be in the scene when
 `drawOnce()` runs, or its first showing is a hitch. Both waits for the graphics chip end after about a
 second, so one that never answers can't keep a player out (and the tests' own clock can't run out first).

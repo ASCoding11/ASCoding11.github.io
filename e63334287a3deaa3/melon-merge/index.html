@@ -1000,7 +1000,7 @@ function handleEvents(){
       for(let i=S.bodies.length-1;i>=0;i--)if(S.bodies[i].id===e.id){S.bodies[i].vp=G.clk;break}
       burst(e.x,e.y,e.s,6+e.s*2);
       popup(e.x,e.y-RADII[e.s]*.3,'+'+e.v,e.c>1?'#ffd166':'#fff6ea',14+e.s*1.6);
-      if(e.c>1)popup(e.x,e.y+RADII[e.s]*.35,'Chain ×'+e.c,'#ff9a72',13+e.c);
+      if(e.c>1)popup(e.x,e.y+RADII[e.s]*.35,T('Chain ×{n}',{n:e.c}),'#ff9a72',13+e.c);
       sfxMerge(e.s,e.c);
       G.shake=Math.max(G.shake,e.s>=8?e.s*.6:0);
       if(e.s===11){if(window.BackRoomStats){try{BackRoomStats.add('melons',1)}catch(x){}}}
@@ -1567,6 +1567,7 @@ addEventListener('keyup',e=>{
   keyAim();
 });
 addEventListener('blur',()=>{held.clear();keyAim();G.armed=false});
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code)){held.clear();keyAim()}},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // buttons (blur after click so Space doesn't re-press them)
 function btn(id,fn){$(id).addEventListener('click',e=>{ensureAudio();fn(e);try{e.currentTarget.blur()}catch(x){}})}

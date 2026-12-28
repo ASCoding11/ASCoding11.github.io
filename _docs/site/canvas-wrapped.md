@@ -25,6 +25,13 @@ pauses. Closing the story puts the keyboard back on whatever opened it (`from`),
 
 Course names and titles in the slides wrap even with no spaces in them (`overflow-wrap:anywhere` on `.s p` and `.list span`).
 
+**Which year opens, and the greatest hits (December 2026):** the story opens on the newest year with at least a quarter
+as many things turned in as the busiest year (`mainYear`), else on All time, so an early January doesn't open on a
+nearly empty new year. The menu still lists every year and term. The five greatest hits are picked by
+percent (capped at 100) weighed by points (`worth` in `stats`), so a 99 out of 100 final beats full marks on a one-point ticket or a five-point
+bonus; the five picked are then listed by percent. The name on the first slide shrinks with its longest word, so a long
+first name is never split.
+
 **The longer story (December 2026):** up to 16 slides, and a slide is left out when its numbers aren't there (the
 course awards need two courses, the phases two months with three things each, the top word a word in three titles,
 the early finish something two days ahead). `more` works out the new ones from the same data, in the browser: the

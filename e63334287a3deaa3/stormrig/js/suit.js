@@ -38,9 +38,25 @@
     // the pose the plates were made on: the body's rest pose
     var tpl = SR.Chars.template(actor.body), rest = this.rest = {}, b = {}; tpl.updateMatrixWorld(true); tpl.traverse(function (o) { if (o.isBone) b[o.name] = o; }); for (var n in b) rest[n] = new M4().copy(b[n].matrixWorld).invert();
     this.jm = {}; this.stamp = 0; this.want = {}; this.s = {}; var sp = SPR[name]; for (var k in sp) { this.want[k] = 0; this.s[k] = { x: 0, v: 0 }; } this.t = Math.random() * 9; this.lodN = 0; this.shake = 0;
-    var me = this; this.joints = function (j, d) { return me.joint(j, d); }; actor.sole = this.lift; actor.after = function (dt) { me.update(dt); }; actor.onLod = function (l) { me.lod(Math.min(l, 1)); };
+    var me = this; this.joints = function (j, d) { return me.joint(j, d); }; actor.sole = this.lift; actor.boots = boots(this); actor.after = function (dt) { me.update(dt); }; actor.onLod = function (l) { me.lod(Math.min(l, 1)); };
     if (name === 'kittiwake') { b = this.rig.by; b.cheek_l.def.slide = [.020, -.004, -.076]; b.cheek_r.def.slide = [-.020, -.004, -.076]; b.chin.def.slide = [0, -.031, -.034]; }
     this.lens = new T.Vector3(); this.chestF = new T.Vector3(); this.fist = { l: new T.Vector3(), r: new T.Vector3() }; this.jet = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() }; this.jetD = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() };
+  }
+  // The undersides of this suit's boots and toe caps, for the leg code (chars.js, _above): the outermost points of each as the foot tips and rolls, in the
+  // space of the foot's or the ball's bone. A bare foot's ankle and toe say nothing about where a long heel or a thick sole is
+  function boots(suit) {
+    var out = { l: [], r: [] }, R = suit.rig, g = R.meshes[0].geometry, pos = g.attributes.position, si = g.attributes.skinIndex, dirs = [], best = {}, p = new T.Vector3(), pitch, roll;
+    for (pitch = -1.2; pitch < 1.3; pitch += .3) for (roll = -.4; roll < .5; roll += .4) dirs.push(new T.Vector3(Math.sin(roll), -Math.cos(pitch) * Math.cos(roll), Math.sin(pitch)));
+    for (var i = 0; i < pos.count; i++) {
+      var q = R.plates[si.getX(i)], m = q && /^(foot|ball)_([lr])$/.exec(q.joint || ''); if (!m) continue; p.fromBufferAttribute(pos, i);
+      var b = best[q.joint] || (best[q.joint] = []);
+      for (var k = 0; k < dirs.length; k++) { var d = p.dot(dirs[k]); if (!b[k] || d > b[k].d) b[k] = { d: d, i: i }; }
+    }
+    Object.keys(best).forEach(function (j) {
+      var m = /^(foot|ball)_([lr])$/.exec(j), rest = suit.rest[j], seen = {}; if (!rest) return;
+      best[j].forEach(function (e) { if (seen[e.i]) return; seen[e.i] = true; out[m[2]].push({ bone: j, p: new T.Vector3().fromBufferAttribute(pos, e.i).applyMatrix4(rest) }); });
+    });
+    return out.l.length && out.r.length ? out : null;
   }
   var SP = Suit.prototype, _inv = new M4(), _a = new T.Vector3(), _b = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _p1 = new T.Vector3(), _p2 = new T.Vector3(), _m = new M4(), _mk = new M4(), _s1 = new T.Vector3(1, 1, 1), _sc = new T.Vector3();
   SP.lod = function (l) { this.lodN = l; this.rig.lod(l); };
@@ -74,6 +90,10 @@
       set(by, 'shade' + e, st * (M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x))); set(by, 'sprat' + e, -.95 * s.hatch.x);
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
+      // the knee cap stands off the joint further than the leg under it: straight, the thigh and shin plates hide that, but on a folded knee
+      // it hangs in the air, so it is drawn in as the knee bends and stays on it
+      var b = this.a.bones, k = _a.setFromMatrixPosition(b['calf' + e].matrixWorld), bend = _b.setFromMatrixPosition(b['foot' + e].matrixWorld).sub(k).angleTo(_p1.copy(k).sub(_p2.setFromMatrixPosition(b['thigh' + e].matrixWorld)));
+      if (by['knee' + e]) by['knee' + e].pos.z = -.038 * M.sat((bend - .5) / 1.75);
     }
     // the helmet opens: the brow and its glass go up, the cheeks swing out and run back along the jaw till the whole face is free from the side too
     v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;

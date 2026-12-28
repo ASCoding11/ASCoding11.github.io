@@ -4,6 +4,7 @@ module.exports=(o={})=>`(function(o){var G=GB.G,Cam=GB.Cam,M=GB.M,V3=THREE.Vecto
  GB.on('checkpoint',function(){});var s0=GB.say;if(!GB.__s){GB.__s=1;GB.say=function(id,o){window.__say.push(id);return s0(id,o);};}
  function look(p,rate){d.subVectors(p,G.player.cpos);var y=Math.atan2(d.x,d.z),pi=Math.atan2(d.y,Math.hypot(d.x,d.z)),k=rate||10;Cam.yaw=M.dampAngle(Cam.yaw,y,k,dt0);Cam.pitch=M.damp(Cam.pitch,pi,k,dt0);return d.length();}
  window.__bot=function(dt){var P=G.player;if(!P||!G.level)return;t+=dt;GB.In.fake=null;if(G.level.part!==part){part=G.level.part;window.__log.push('part '+part+' at '+t.toFixed(0)+' hp '+P.hp.toFixed(0));}
+  if(P.auto&&!P.auto.bot)return; /* the chapter is steering him: hands off */
   var a=P.auto=P.auto&&P.auto.bot?P.auto:{bot:1};['x','y','sprint','jump','use','fire','crouch','up','hay','clap','grab','_fire','_jump','_use','_clap','_grab','_dodge'].forEach(function(k){delete a[k];});
   var st=GB.Hud.strain();if(st){a.use=1;if(st.ring>0&&st.ring<.3)a._jump=true;return;}
   if(G.cine||P.frozen){if(!${o.watch?1:0}&&(tap+=dt)>.35){tap=0;GB.In.fake={jump:1};}return;}

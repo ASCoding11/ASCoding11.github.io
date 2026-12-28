@@ -23,7 +23,7 @@ let names = 0, bytes = 0, files = 0;
 for (let at = 0; at < lists.length; at += 12) {
   const part = lists.slice(at, at + 12), need = new Set(part);
   for (const k of part) for (const q of C0.lists.get(k).inherit) need.add(q);
-  const g = game.load({ bank, files: [...need], rank: false }), C = curate.readCurated(g, path.join(__dirname, 'curated'));
+  const g = game.load({ bank, files: [...need], rank: false, articles: false }), C = curate.readCurated(g, path.join(__dirname, 'curated'));
   const RES = curate.compileAll(g, C, part);
   for (const k of part) {
     const d = ((RES.get(k) || {}).payload || {}).d || '', gone = new Set(d.split(';').filter(t => t && !t.includes('|')).map(norm));

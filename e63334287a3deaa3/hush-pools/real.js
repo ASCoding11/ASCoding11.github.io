@@ -2,7 +2,7 @@
  * Dark Splash's swimmers as the site's photo-real people (../peoplekit: Microsoft Rocketbox avatars, MIT). figures.js asks for
  * one here once the files have come; until then, and if they never do, its own code-made swimmer is used.
  *
- *   const R = DarkReal(THREE, MK)     R.load(small)  R.ready  R.loading()  R.textures()
+ *   const R = DarkReal(THREE, MK)     R.load(small)  R.ready  R.loading()  R.textures(colour)   (that swimmer's pictures; no colour: everyone's)
  *   R.human(o, colour, plain)         o: the MK.human options figures.js and locker.js made (top, bottom, legs, socks, shoes,
  *                                     hair, extra, mat). A rig like MK.human's, its one mesh shaded by o.mat (the game's `wet`).
  *
@@ -18,6 +18,7 @@ window.DarkReal = function (THREE, MK) {
   // each player colour has its own face, and the skin that goes with it
   const FACES = { '#e8604c': ['blond', '#e3b797'], '#3b8fd1': ['sleek', '#8a5636'], '#f2c14e': ['goatee', '#d59f78'], '#7a5cff': ['stubble', '#e3b797'],
     '#35cf8b': ['quiff', '#a06a44'], '#ff8fb1': ['crop', '#c98f6a'], '#f08a1c': ['short', '#c98f6a'], '#5ec8ff': ['fair', '#d59f78'] };
+  const faceOf = (colour) => FACES[String(colour).toLowerCase()] || ['stubble', '#d59f78'];
   const HEADS = ['blond', 'goatee', 'stubble', 'sleek', 'quiff', 'crop', 'fair', 'short'];
   let failed = false, asked = null;
   R.load = (small) => {
@@ -31,7 +32,7 @@ window.DarkReal = function (THREE, MK) {
     }).catch((e) => { failed = true; console.warn('the photo-real swimmers did not load, so the built ones are used', e); return false; }));
   };
   R.loading = () => !!asked && !R.ready && !failed;
-  R.textures = () => { const L = []; for (const k of HEADS) { const h = RP && RP.head[k]; if (h) L.push(h.map, h.nrm); } const b = RP && RP.body.swim; if (b) L.push(b.map, b.nrm); return L.filter(Boolean); };
+  R.textures = (colour) => { const L = [], own = colour && faceOf(colour)[0]; for (const k of own ? [own] : HEADS) { const h = RP && RP.head[k]; if (h) L.push(h.map, h.nrm); } const b = RP && RP.body.swim; if (b) L.push(b.map, b.nrm); return L.filter(Boolean); };
 
   // ---------------------------------------------------------------- from the code-made figure to this body
   // Where the old figure's joints are (metres): MK.human's own numbers with a swimmer's build. Gear is made round these.
@@ -93,7 +94,7 @@ window.DarkReal = function (THREE, MK) {
   const FRAG_PRE = FACE.fpars + `uniform float uNeck, uAcross; uniform sampler2D uBodyC, uBodyN, uHeadC, uHeadN; uniform vec3 uSkinB, uSkinH, uFlat, uSh, uEl, uHa, uHeadP; uniform float uRefB;
     uniform vec4 uTop, uSide, uSleeve, uCuff, uHem, uArm, uPants, uLegL, uLegR, uSock, uGlove, uCapC; uniform vec4 uCut, uCut2; uniform float uCapOn, uPlain;
     varying vec4 vMat; varying float vPart; varying vec3 vRest, vTint, vGear;
-    vec3 rpN = vec3(0.5, 0.5, 0.0), dsS = vec3(0.6, 0.0, 0.0);
+    vec3 rpN = vec3(0.5, 0.5, 0.0), dsS = vec3(0.6, 0.0, 0.0); float dsSkin = 0.0;
     ${CAP}    float dsLum(vec3 c) { return dot(c, vec3(0.3333)); }\n`;
   // uCut: how far down the arm the sleeve ends (0 shoulder, 1 wrist), how far down the leg the pants end (m), the top of the socks,
   // the bottom of the shirt. uCut2: below this the feet are in shoes, below this the legs' own colour, a cuff, the neck line.
@@ -113,6 +114,10 @@ window.DarkReal = function (THREE, MK) {
           skin = mix(skin, uFlat * uSkinH, foot); rpN.xy = mix(rpN.xy, vec2(0.5), foot); }
       }
       vec3 col = skin; dsS = vec3(mix(0.56, 0.2, vMat.z), 0.0, 0.0);
+      if (vMat.x > 0.5) {      // skin close up: pores, water lying unevenly on it, and the oily parts of the face the shiniest
+        vec4 po = rpMicro(vMapUv * (vPart > 50.0 ? 18.0 : 24.0), 0.0); dsSkin = vMat.x; rpFine = po.w; if (vPart > 50.0 && vPart < 150.0) rpFace(vec3(abs(p.x), vBall.yz * 0.02), rc.rgb / max(uFlat, vec3(0.02)), 1.0);
+        rpN.xy += po.xy * 0.17; col *= 1.0 - 0.12 * po.z; dsS.x = clamp(0.64 + 0.16 * po.w - 0.14 * rpOily, 0.2, 0.95);
+      }
       vec4 cloth = vec4(0.0); float on = 0.0, rough = 0.6, glow = 0.0;
       if (vPart < 150.0) {
         vec3 q = vec3(abs(p.x), p.yz), ab = uEl - uSh, fc = uHa - uEl;
@@ -141,7 +146,9 @@ window.DarkReal = function (THREE, MK) {
       if (on > 0.5) {      // cloth takes the shape of the body under it: the light and shade of the skin, evened out
         float sh = rc.a > 0.35 && vPart < 50.0 ? dsLum(rc.rgb) / 0.808 : dsLum(rc.rgb) / (vPart < 50.0 ? uRefB : max(dsLum(uFlat), 0.05));
         if (vPart > 50.0) { sh = 1.0; rpN.xy = vec2(0.5); }      // (the throat is drawn from the head's picture, whose shading is not the body's)
-        col = cloth.rgb * mix(1.0, clamp(sh, 0.55, 1.2), 0.45); dsS = vec3(rough, cloth.w, glow); rpN.xy = mix(rpN.xy, vec2(0.5), 0.25);
+        col = cloth.rgb * mix(1.0, clamp(sh, 0.55, 1.2), 0.45); dsSkin = 0.0;
+        vec4 wv = rpWeave(vMapUv, rough > 0.8 ? 3.0 : 1.0, rough > 0.8 ? 26.0 : 52.0, 0.3); col *= 1.0 - 0.26 * wv.z;      // the knit of the suit: matt, with the wet caught in it here and there
+        dsS = vec3(clamp(rough + 0.18 + 0.12 * wv.w, 0.0, 0.96), cloth.w, glow); rpN.xy = mix(rpN.xy, vec2(0.5), 0.35) + wv.xy * 0.26;
       }
       if (vPart > 50.0 && vPart < 150.0 && uCapOn > 0.5) { vec3 h = p - uHeadP; float e = h.y - capLine(h);
         if (e > 0.0) { col = uCapC.rgb * (0.8 + 0.2 * smoothstep(0.002, 0.012, e)); dsS = vec3(0.4, uCapC.w, 0.0); rpN.xy = vec2(0.5); } }
@@ -151,7 +158,7 @@ window.DarkReal = function (THREE, MK) {
   let NMAP = null, white = null;
 
   R.human = function (o, colour, plain) {
-    const body = RP.body.swim, [hk, skinHex] = FACES[String(colour).toLowerCase()] || ['stubble', '#d59f78'], head = RP.head[hk], A = body.at;
+    const body = RP.body.swim, [hk, skinHex] = faceOf(colour), head = RP.head[hk], A = body.at;
     const eyeY = (A.head.y + head.info.eyes[1]) * S;
     const top = o.top || {}, bot = o.bottom || {}, tank = top.kind === 'tank';
     const tucked = top.tuck == null ? tank || bot.kind === 'shorts' : top.tuck, loose = !plain && !tucked;
@@ -201,6 +208,8 @@ window.DarkReal = function (THREE, MK) {
         .replace('#include <skinning_vertex>', '#include <skinning_vertex>\n' + FACE.vend)
         .replace('#include <fog_vertex>', '#include <fog_vertex>\n if (aPart.x > 150.0 && aPart.x < 230.0) gl_Position = vec4(0.0, 0.0, 2.0, 1.0);');      // no hair: it would come through the cap
       sh.fragmentShader = FRAG_PRE + sh.fragmentShader.replace(/vSurf\./g, 'dsS.')
+        // (light that goes into skin comes out past the edge of the shade, red the furthest)
+        .replace('max(dot(n, d) * 0.85 + 0.15, 0.0)', 'max(dot(n, d) * mix(vec3(0.85), vec3(0.72, 0.84, 0.88), dsSkin) + mix(vec3(0.15), vec3(0.28, 0.16, 0.12), dsSkin), 0.0)')
         .replace('#include <map_fragment>', MAP).replace('#include <normal_fragment_maps>', NMAP)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n lnn = inverseTransformDirection(normal, viewMatrix);');
     };

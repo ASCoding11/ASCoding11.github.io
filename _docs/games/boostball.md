@@ -716,6 +716,16 @@ the browser can. Pressing Play ends it early. `AutoRes.hold` keeps those busy fr
   - **Saved** in this browser: `boostball-training` (`{v:1,best:{'striker-1':420}}`), `boostball-tour` (`no` or
     `done`), `boostball-season` (described above `LEAGUES` in the file; anything unreadable starts a new season) and
     `boostball-len`.
+- **Goal replays** (search for `RP_BEFORE`, December 2026; matches against bots only, `rpOk`): while the ball is in play every
+  other physics tick is written into one ring buffer (`rpWrite`, six seconds, no memory made per frame): the ball, and each
+  car's place, turn, boost and demolition. About 2.2 s after a goal (`rpDue`; later while a goal effect is still running) the
+  picture dips to black and the last seconds before it are shown from behind the shot (`else if(RP.on)` in `updateCamera`),
+  slowed down for the last half second, with the scorer and the shot's speed in `#rpTag`. Jump (`A` on a pad) skips it; a jump
+  held since before it, or the one that closed the pause menu, does not. `rpIn` and `rpOut` put the recorded places into the
+  cars and the ball only while a frame is drawn, so nothing of the match itself changes. `R.ko` is pushed on while it runs, so
+  the clock and the kickoff wait; a goal that wins at 0:00 or in overtime is shown before the final whistle. Online, free play,
+  training and the tutorial have none. It is drawn by the game and has nothing to do with `../replay.js`, which films clips.
+  Tests: the three rules on it in `_tests/games/boostball.mjs`, and `tests/camera.js` measures its camera.
 - **Match length and overtime**: against bots a match is two, three or five minutes (`boostball-len`, five unless
   changed), and level at 0:00 the ball is played until it lands, then overtime starts with a new kickoff. Online
   matches stay at four minutes and go straight on into overtime, because a room can hold a page from before this: it
@@ -733,3 +743,6 @@ touch, three rows at most (two on a very short screen), because on the right it 
 boost dial; computers keep it top right. On a sideways phone (`max-height:420px`) the boost dial sits in the top right
 corner and shrinks with the height (`calc(100% - 242px)`), so the Boost button never covers the number. Upright, the
 "Waiting for players" line wraps below the hint, and in the results table the MVP tag may drop to a second line.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`letGoKeys` in `index.html`), the same as leaving the window does.

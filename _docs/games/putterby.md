@@ -129,6 +129,13 @@ rooms start again after 30 s). Someone who joins during a round plays from the h
 they arrive between holes) and, missing the earlier holes, isn't ranked. Other balls are drawn from a short history
 of updates (`NetSmooth`), sent at most 10 times a second while the ball moves and every 2 s otherwise.
 
+**Losing the connection** (December 2026): a page only decides who hosts while it knows who is there (`Net.sure()`: its own
+connection is up, and after coming back it has heard everyone it knows of again, 10 s at most). Before, a page without
+signal took itself for the last one left, became host with a newer number, and pulled everybody back to its own hole when
+it returned. Holes the others finished while you were away count as picked up (`pickUpMissed`, 8), so you stay ranked. The
+tab keeps your card, and the shots on your hole, in sessionStorage (`putterby:round`), so a reload brings you back with them,
+straight onto the hole: the lobby only opens after joining if no hole has come in yet (`G.holeRid`).
+
 **On phones:** under 420 px wide the score against par (`#hInfo i`) sits at the top right of the plate, beside the
 hole's name (`#holeBox.tot`), because at the end of the second line it ran under Card; check the longest name,
 Homeward Bound, at 360 px. The menu button asks before it drops a solo round with a putt played (touch screens only;
@@ -140,6 +147,9 @@ pass and play and online ask everywhere). `setMsg` scrolls the menu to its line 
 on each hole in solo and online rounds, 0 for none yet), `putterby:course` (the course picked on the menu),
 `putterby:aim`, `putterby:locals` and `putterby:localN` (names and colours for pass and play, and how many),
 `putterby:daily`, `putterby:sound`, `putterby:hinted`.
+
+**The solo round's best** is saved as the last putt drops (`keepSolo`, called from the hole-out), not when the card
+comes up two seconds later, so pressing Menu or closing the page in between loses nothing.
 
 **Stats** (stats.js): `holes` (holes finished in the cup), `aces`, `card9` (fewest strokes for the front nine in one
 round, solo or online; in stats.js's `LOWER`. Back nine and eighteen-hole cards aren't sent: they would need their

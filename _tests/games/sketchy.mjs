@@ -10,6 +10,10 @@ const say = async (t, w) => { await t.press('#chatIn'); await t.page.keyboard.ty
 const spot = (t, x, y) => t.eval(([x, y]) => { const b = document.querySelector('#cv').getBoundingClientRect(); return [b.x + b.width * x / 800, b.y + b.height * y / 600]; }, [x, y]);
 const line = async (t, x0, y0, x1, y1) => t.drag(...await spot(t, x0, y0), ...await spot(t, x1, y1), 200);
 const dots = (t, l) => t.eval(l => l.map(([x, y]) => [...document.querySelector('#cv').getContext('2d').getImageData(x, y, 1, 1).data].slice(0, 3).join()), l);
+const bye = async (t, n) => { await t.db.write([[R + n + '/bye', 1]], null); await t.db.write([[R + n, null]], null); };     // pressing Leave: the page says so just before its entry goes (without that it may be a lost signal, and the game waits)
+const guessed = async (t, all) => {      // everyone has guessed it, so the turn is over
+  const [tn, dr] = await t.eval(() => [__sk.G.rs.tn, __sk.G.rs.dr]); await t.db.write(all.filter(n => n !== dr).map(n => [R + n + '/gk', tn + '.9000']), null); if (dr !== t.uid) await say(t, await word(t)); await t.needs(() => __sk.G.rs.ph === 'reveal', 3000, 'the turn did not end when everyone had guessed');
+};
 const last = t => t.eval(() => { const r = __sk.G.rs; r.rn = r.set.r; r.oi = r.ord.length - 1; r.ends = __sk.Net.now() + 300; });    // the last turn is nearly over
 
 export default {
@@ -61,14 +65,61 @@ export default {
       await t.page.fill('#room', 'another'); await t.press('#joinRoom'); await t.needs(() => __sk.G.screen === 'game', 9000, 'you can’t get into any other room either');
     },
     'when the artist leaves the turn ends and the game goes on, until you are alone': async t => {
-      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await go(t); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Bo', 'who draws first'); const w = await word(t); await t.run(3000); await t.db.write([[R + 'Bo', null]], null); await t.run(600);
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await go(t); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Bo', 'who draws first'); const w = await word(t); await t.run(3000); await bye(t, 'Bo'); await t.run(600);
       t.same(await t.eval(() => [__sk.G.rs.ph, document.querySelector('#ov .w') && document.querySelector('#ov .w').textContent]), ['reveal', w], 'after the artist left: the turn, and the word it was'); await t.needs(() => __sk.G.rs.ph === 'choose', 8000, 'nobody else got a turn'); t.check(await t.eval(() => __sk.G.rs.dr === __sk.Net.uid), 'it is not your turn'); await pick(t);
-      await t.db.write([[R + 'Cy', null]], null); await t.needs(() => __sk.G.rs.ph === 'lobby', 9000, 'everybody left and the game goes on without them'); await t.press('#startBtn'); await t.run(500); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'Start with nobody else there'); await friend(t, 'Di'); await go(t); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.ord.length]), [1, 2], 'the round and the players of the next game');
+      await bye(t, 'Cy'); await t.needs(() => __sk.G.rs.ph === 'lobby', 9000, 'everybody left and the game goes on without them'); await t.press('#startBtn'); await t.run(500); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'Start with nobody else there'); await friend(t, 'Di'); await go(t); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.ord.length]), [1, 2], 'the round and the players of the next game');
     },
     'Play joins the fullest public room that has a place, and it starts by itself': async t => {
       const pub = n => `rooms/sk-pub-${n}/players/`; await friend(t, 'Al', 9e13, pub(1)); for (const n of ['Bo', 'Cy']) await friend(t, n, 9e13, pub(3)); for (let i = 0; i < 12; i++) await friend(t, 'Full' + i, 9e13, pub(4));
       await t.page.fill('#name', 'Tester'); await t.press('#quick'); await t.needs(() => __sk.G.screen === 'game' && __sk.G.host && __sk.G.rs.as, 9000, 'Play leads to no room'); t.same(await t.eval(() => __sk.G.room), 'sk-pub-3', 'the room'); t.check(!await t.seen('#startBtn'), 'a public room has a Start button');
       const at = await t.eval(() => Math.round((__sk.G.rs.as - __sk.Net.now()) / 1000)); t.check(at > 3 && at < 30, `it starts in ${at} seconds`); await t.run((at - 2) * 1000); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'two seconds before that'); await t.needs(() => __sk.G.rs.ph === 'choose', 4000, 'the game never starts by itself'); t.same(await t.eval(() => __sk.G.rs.ord.length), 3, 'players in the game');
+    },
+    'everyone draws once a round, in the order they came, and a latecomer is in from the next round': async t => {
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await t.page.selectOption('#sRounds', '2'); await go(t); const turns = [], all = ['Bo', 'Cy'], name = u => u === t.uid ? 'you' : u;
+      for (let i = 0; i < 7; i++) {
+        await t.needs(() => /choose|over/.test(__sk.G.rs.ph), 9000, 'there was no next turn'); if (await t.eval(() => __sk.G.rs.ph) === 'over') break; await t.run(100); const [dr, two, chip] = await t.eval(() => [__sk.G.rs.dr, __sk.choicesFor(__sk.G.rs), document.querySelector('#roundChip').textContent]); turns.push(chip.replace(/\D+/g, ' ').trim() + ' ' + name(dr));
+        // nobody presses a word here: after 15 seconds one of those on offer is taken
+        await t.run(13500); t.same(await t.eval(() => __sk.G.rs.ph), 'choose', 'after 13.5 seconds to choose'); await t.needs(() => __sk.G.rs.ph === 'draw', 3000, 'no word was picked after 15 seconds'); const w = await word(t); t.check(two.includes(w), `the word picked for ${name(dr)}, “${w}”, was not on offer: ${two}`);
+        if (i === 1) { await friend(t, 'Di', 9.1e13); all.push('Di'); } await guessed(t, all);
+      }
+      t.same(turns, ['1 2 Bo', '1 2 you', '1 2 Cy', '2 2 Bo', '2 2 you', '2 2 Cy', '2 2 Di'], 'the round and who draws, turn by turn'); await t.needs(() => __sk.G.rs.ph === 'over', 9000, 'the game goes on after the last round'); await t.run(100);
+      t.same((await t.eval(() => [...document.querySelectorAll('#ov .podium .nm')].map(e => e.textContent))).length, 3, 'places on the podium'); t.check(await t.eval(() => __sk.G.rs.sc.Di > 0), 'the latecomer has no points');
+    },
+    'the rubber, the brush sizes and the keys do what they say': async t => {
+      const thick = y => t.eval(y => { const d = document.querySelector('#cv').getContext('2d').getImageData(400, y - 30, 1, 60).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 128) n++; return n; }, y), at = async (x, y) => (await dots(t, [[x, y]]))[0], black = '0,0,0', white = '255,255,255', red = '239,31,31', wide = [], two = [], undo = async () => { await t.page.keyboard.press('Control+z'); await t.run(50); };
+      await room(t); await friend(t, 'Bo'); await go(t); await pick(t);
+      for (let i = 0; i < 5; i++) { await t.key(String(i + 1)); await line(t, 200, 60 + i * 90, 600, 60 + i * 90); wide.push(await thick(60 + i * 90)); } t.check(wide[0] > 1 && wide.every((v, i) => !i || v > wide[i - 1] * 1.3), 'lines with the keys 1 to 5 are this many dots thick: ' + wide);
+      await t.press('#tClear'); for (const i of [0, 4]) { await t.press(`#sizes button[data-s="${i}"]`); await line(t, 200, 100 + i * 50, 600, 100 + i * 50); two.push(await thick(100 + i * 50)); } t.same(two, [wide[0], wide[4]], 'the thinnest and the thickest line with the buttons');
+      await t.key('e'); await line(t, 400, 250, 400, 350); t.same([await at(400, 300), await at(300, 300)], [white, black], 'after the rubber went across the line: where it went, and beside it'); await undo(); t.same(await at(400, 300), black, 'the line after Ctrl+Z');
+      await t.key('f'); await t.press('#pal button:nth-child(3)'); await t.tapAt(...await spot(t, 100, 500)); t.same(await at(700, 500), red, 'the rest after filling with F'); await t.press('#tErase'); await t.tapAt(...await spot(t, 100, 500)); t.same([await at(100, 500), await at(700, 500)], [white, red], 'after a dab with the rubber: there, and further on');
+      await t.key('b'); await line(t, 200, 500, 600, 500); await t.press('#pal button:nth-child(14)'); await line(t, 200, 550, 600, 550); t.same(await at(400, 550), await t.eval(() => getComputedStyle(document.querySelector('#pal button:nth-child(14)')).backgroundColor.replace(/[^\d,]/g, '')), 'a line with the brush again');
+      // in the chat they are only letters
+      await t.key('3'); const was = await t.eval(() => [__sk.Pen.tool, __sk.Pen.size, __sk.Pen.ops.length]); await t.key('Enter'); await t.page.keyboard.type('feb 15'); await undo(); t.same(await t.eval(() => [__sk.Pen.tool, __sk.Pen.size, __sk.Pen.ops.length]), was, 'tool, size and strokes after typing in the chat');
+    },
+    'when the host leaves somebody else carries the game on, with the same turns and points': async t => {
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); t.check(await t.seen('#startBtn'), 'the host has no Start button');
+      // Bo is the host now: the room is as Bo’s page says it is
+      const host = f => t.eval(f).then(rs => t.db.write([[R + 'Bo/rs', rs], [R + 'Bo/he', 5]], null)); await host(() => { const r = JSON.parse(JSON.stringify(__sk.G.rs)); r.set.r = 5; return JSON.stringify(r); }); await t.run(600);
+      t.same(await t.eval(() => [__sk.G.host, document.querySelector('#sRounds').value, document.querySelector('#sRounds').disabled, !!document.querySelector('#startBtn')]), [false, '5', true, false], 'as a guest: host, rounds, whether they are locked, a Start button');
+      await host(() => { const r = JSON.parse(JSON.stringify(__sk.G.rs)); __sk.startGame(r, __sk.liveIds(), __sk.Net.now()); Object.assign(r, { ph: 'reveal', wr: 'lamp', rn: 2, ends: __sk.Net.now() + 5000 }); r.sc = { Bo: 300, Cy: 205, [__sk.Net.uid]: 510 }; return JSON.stringify(r); }); await t.run(600); t.same(await t.eval(() => __sk.G.rs.ph), 'reveal', 'the game that Bo started');
+      const see = () => t.eval(() => { const r = __sk.G.rs; return [r.set.r, r.rn, r.ord, r.sc.Bo, r.sc.Cy, r.sc[__sk.Net.uid]]; }), was = await see(); await bye(t, 'Bo'); await t.run(1000); t.check(await t.eval(() => __sk.G.host), 'nobody is the host any more'); t.same(await see(), was, 'rounds, round, turns and points after the host left');
+      await t.needs(() => __sk.G.rs.ph === 'choose', 8000, 'the game stands still without its host'); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.dr === __sk.Net.uid]), [2, true], 'the round, and whether it is your turn'); await pick(t); t.check(/510/.test(await t.text(`#players .pl-row[data-uid="${t.uid}"]`)), 'your row in the list: ' + await t.text(`#players .pl-row[data-uid="${t.uid}"]`));
+      const sent = JSON.parse(t.db.at(R + t.uid).rs || 'null'); t.check(sent && sent.ph === 'draw' && sent.sc.Cy === 205, 'the others are not told how the game goes on'); await guessed(t, ['Cy']); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Cy', 'who draws next');
+    },
+    'an artist whose line drops has 15 seconds to come back': async t => {
+      const now = () => t.eval(() => [__sk.G.rs.ph, __sk.G.rs.dr]), drop = n => t.db.write([[R + n, null]], null);      // (no word of goodbye: the line, not Leave)
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy', 2); await go(t); await theirs(t); const w = await word(t); await drop('Bo'); await t.run(12000); t.same(await now(), ['draw', 'Bo'], 'twelve seconds after the line dropped');
+      await friend(t, 'Bo', 1); await t.run(12000); t.same(await now(), ['draw', 'Bo'], 'twelve seconds after coming back'); await drop('Bo'); await t.run(12000); t.same(await now(), ['draw', 'Bo'], 'twelve seconds after it dropped again'); await t.needs(() => __sk.G.rs.ph === 'reveal', 5000, 'the game waits for ever for somebody who has gone'); await t.run(100); t.same(await t.text('#ov .w'), w, 'the word it was');
+      // a page opened afresh has neither the word nor the picture: that turn is over
+      await t.needs(() => __sk.G.rs.dr === 'Cy' && __sk.G.rs.ph === 'draw', 30000, 'the next one never drew'); await t.run(2000); t.same(await now(), ['draw', 'Cy'], 'two seconds into the next turn'); await drop('Cy'); await t.run(1000); await friend(t, 'Cy', 9e13); await t.run(500); t.same(await now(), ['reveal', 'Cy'], 'after the artist opened the page again');
+    },
+    'the chat stars rude words, takes out links and numbers, and a muted player is not heard': async t => {
+      const rude = 'fuvg'.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97)), sent = () => t.db.at(R + t.uid).m || '', log = () => t.text('#log'); let n = 0;      // (kept as the game keeps them, so this file has none in it)
+      const hear = async s => { n++; await t.db.write([[R + 'Bo/m', JSON.stringify([[n, s, 0, 0]])]], null); await t.run(300); }, mute = async () => { await t.press('#players .pl-row[data-uid=Bo]'); await t.press('#pmenu button:not(.bad)'); await t.run(300); };
+      await room(t); await friend(t, 'Bo'); await say(t, `oh ${rude} a peacock`); await say(t, 'see www.example.com or call 555 123 4567'); const m = sent(); t.check(m.includes('oh s') && m.includes('a peacock') && !m.includes(rude), 'the others were sent ' + m); t.check(m.includes('see ') && !/example|4567/.test(m), 'with a link and a number the others were sent ' + m);
+      await hear(`my ${rude} is at bad.example.com`); const l = await log(); t.check(l.includes('is at') && !l.includes(rude) && !l.includes('bad.example'), 'what came from a page that cleans nothing: ' + l); await hear('hello from Bo'); t.check((await log()).includes('hello from Bo'), 'what a friend says is not there');
+      await mute(); await hear('can you hear me'); t.check(!(await log()).includes('can you hear me'), 'a muted player is still heard'); await mute(); await hear('and now'); t.check((await log()).includes('and now'), 'after Unmute the player is still not heard');
+      await t.run(5000); for (const s of ['one', 'two', 'three', 'four', 'five']) await say(t, s); t.check(sent().includes('"four"') && !sent().includes('"five"'), 'five lines at once: the others were sent ' + sent()); t.same(await t.page.inputValue('#chatIn'), 'five', 'what waits in the box'); await t.run(4000); await t.key('Enter'); t.check(sent().includes('"five"'), 'it can’t be sent a moment later either');
     },
   },
   online: {
@@ -93,10 +144,22 @@ export default {
     { name: 'no hints', find: 'const cap=Math.max(0,Math.min(rs.set.hn,', put: 'const cap=Math.max(0,Math.min(0,', test: 'the host picks the words, how many to choose from, the time and the hints' },
     { name: 'one vote is enough', find: 'function kickNeed(n){return Math.max(2,Math.ceil((n-1)/2))}', put: 'function kickNeed(n){return 1}', test: 'two votes put a player out of the room, and out they stay' },
     { name: 'whoever was put out comes straight back', find: "try{sessionStorage.setItem('sketchy:kicked:'+G.room,String(Date.now()))}catch(e){}", put: '', test: 'two votes put a player out of the room, and out they stay' },
-    { name: 'the turn goes on without its artist', find: 'if(!liveSet.has(rs.dr)||allIn||', put: 'if(allIn||', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
-    { name: 'a turn goes on for nobody', find: '||live.length<2){endTurn(', put: '){endTurn(', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
+    { name: 'the turn goes on without its artist', find: 'if(ag||allIn||', put: 'if(allIn||', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
+    { name: 'a turn goes on for nobody', find: '||tooFew(rs,live)){endTurn(', put: '){endTurn(', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
     { name: 'Play takes the first room', find: 'if(n<MAX_ROOM&&n>bn){bn=n;best=i}', put: '', test: 'Play joins the fullest public room that has a place, and it starts by itself' },
     { name: 'a public room never starts', find: 'else if(now>=rs.as){startGame(rs,live,now);ch=true}', put: '', test: 'Play joins the fullest public room that has a place, and it starts by itself' },
+    { name: 'a latecomer never gets a turn', find: 'rs.ord=live.map(p=>p.uid).slice(0,MAX_ROOM);oi=0;', put: 'oi=0;', test: 'everyone draws once a round, in the order they came, and a latecomer is in from the next round' },
+    { name: 'one round too few', find: 'if(rs.rn>rs.set.r){', put: 'if(rs.rn>=rs.set.r){', test: 'everyone draws once a round, in the order they came, and a latecomer is in from the next round' },
+    { name: 'every brush is as thick', find: 'ctx.lineWidth=SIZES[o.z];', put: 'ctx.lineWidth=SIZES[1];', test: 'the rubber, the brush sizes and the keys do what they say' },
+    { name: 'the rubber paints', find: "const c=this.tool==='eraser'?0:this.col;", put: 'const c=this.col;', test: 'the rubber, the brush sizes and the keys do what they say' },
+    { name: 'letters in the chat change the tool', find: 'if(typing||!Pen.canDraw())return;', put: 'if(!Pen.canDraw())return;', test: 'the rubber, the brush sizes and the keys do what they say' },
+    { name: 'a new host starts again from the lobby', find: 'G.rs=G.rs||newLobby(G.isPublic);', put: 'G.rs=newLobby(G.isPublic);', test: 'when the host leaves somebody else carries the game on, with the same turns and points' },
+    { name: 'a lost line counts as leaving', find: 'const AWAY_MS=15000;', put: 'const AWAY_MS=0;', test: 'an artist whose line drops has 15 seconds to come back' },
+    { name: 'the game waits for ever for a lost artist', find: 'const AWAY_MS=15000;', put: 'const AWAY_MS=9e9;', test: 'an artist whose line drops has 15 seconds to come back' },
+    { name: 'the turn goes on with an artist who lost the word', find: "||rs.ph==='draw'&&!!j&&j!==G.dr.j}", put: '}', test: 'an artist whose line drops has 15 seconds to come back' },
+    { name: 'what others send is not cleaned', find: 'const text=Censor.clean(str(x[1],120)),', put: 'const text=str(x[1],120),', test: 'the chat stars rude words, takes out links and numbers, and a muted player is not heard' },
+    { name: 'Mute does nothing', find: 'if(!text||G.muted.has(uid))continue;', put: 'if(!text)continue;', test: 'the chat stars rude words, takes out links and numbers, and a muted player is not heard' },
+    { name: 'a line too many is lost', find: "if(G.sendRate.length>=4){toast('Slow down a little!');return}", put: "if(G.sendRate.length>=4){inp.value='';return}", test: 'the chat stars rude words, takes out links and numbers, and a muted player is not heard' },
     { name: 'the drawing is never sent', find: "o['g'+i]=part||null;", put: '', test: 'online' },
     { name: 'the room is not remembered', find: "store.set('room',code);", put: '' },
     { name: 'points carry over to the next game', find: 'rs.sc={};for(const p of live)rs.sc[p.uid]=0;', put: '' },

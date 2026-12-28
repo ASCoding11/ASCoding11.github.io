@@ -77,7 +77,7 @@ CAST = {
     'kit': {'src': 'Professions/Sports_Male_02', 'only': 'body', 'bare': 1, 'ops': {'body': [flatten(CLOTH), flatten(SOCKS, wide=24)]}, 'a': CLOTH, 'b': either(SOCKS, SHOE), 'bw': lambda p: np.where(SHOE(p), 1.0, 0.5), 'zone': ZONE},
     # a soldier: a plain combat jacket and cargo trousers bloused over laced boots, all of which the game colours; bare hands
     'soldier': {'src': 'Professions/Military_Male_06', 'only': 'body', 'ops': {'body': [uniform(UNIFORM)]}, 'a': UNIFORM, 'b': LEATHER},
-    # athletes' heads (Longspur's list has more). `sculpt`: features with real height and skin painted in code (sculpt.py), and how blue his jaw is with shaved beard
+    # athletes' heads (Longspur's list has more). `sculpt`: features with real height and real skin with its light taken out (sculpt.py). From 0.8 up he has a beard, so his jaw is left dark
     'fair': {'src': 'Professions/Sports_Male_02', 'only': 'head', 'sculpt': 0.45}, 'stubble': {'src': 'Professions/Sports_Male_01', 'only': 'head', 'sculpt': 1}, 'locs': {'src': 'Professions/Sports_Male_03', 'only': 'head', 'sculpt': 0.7},
     'crop': {'src': 'Professions/Sports_Male_04', 'only': 'head', 'sculpt': 0.6}, 'afro': {'src': 'Adults/Male_Adult_04', 'only': 'head', 'sculpt': 0.9}, 'blond': {'src': 'Adults/Male_Adult_16', 'only': 'head', 'sculpt': 0.3},
     'buzz': {'src': 'Adults/Male_Adult_11', 'only': 'head', 'sculpt': 0.7}, 'fringe': {'src': 'Adults/Male_Adult_10', 'only': 'head', 'sculpt': 0.35}, 'sleek': {'src': 'Professions/Business_Male_02', 'only': 'head', 'sculpt': 0.6},
@@ -85,5 +85,8 @@ CAST = {
     # the heads of Longspur's people that the other games borrow, built again with a face that moves (Longspur keeps its own files)
     'vest': {'src': 'Professions/Business_Male_04', 'only': 'head', 'sculpt': 0.6}, 'suit': {'src': 'Professions/Business_Male_05', 'only': 'head', 'sculpt': 0.6}, 'shirt': {'src': 'Professions/Business_Male_06', 'only': 'head', 'sculpt': 0.6},
     'wool': {'src': 'Adults/Male_Adult_07', 'only': 'head', 'sculpt': 0.6}, 'rolled': {'src': 'Adults/Male_Adult_08', 'only': 'head', 'sculpt': 0.6}, 'h_curly': {'src': 'Adults/Male_Adult_12', 'only': 'head', 'sculpt': 0.6}, 'h_dark': {'src': 'Professions/Medical_Male_01', 'only': 'head', 'sculpt': 0.6},
+    'bunf': {'src': 'Adults/Female_Adult_17', 'only': 'head', 'sculpt': 0, 'skip': ['opacity']},
     'coatf': {'src': 'Adults/Female_Adult_09', 'only': 'head', 'sculpt': 0}, 'knit': {'src': 'Adults/Female_Adult_02', 'only': 'head', 'sculpt': 0}, 'sheriff': {'src': 'Adults/Female_Adult_04', 'only': 'head', 'sculpt': 0}, 'leatherf': {'src': 'Adults/Female_Adult_07', 'only': 'head', 'sculpt': 0},
 }
+for _k in CAST.values():
+    if _k.get('only') == 'body': _k['warp'] = 1      # the skin in his collar is looked up in a head's picture, which is stretched (sculpt.py, warp())

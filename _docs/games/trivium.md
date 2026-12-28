@@ -37,6 +37,24 @@ Questions, answers, facts and player names are English by design, kept out of tr
 "En inglés" tag on the logo; contests still store only answer indexes and names, so Spanish and English screens
 share a contest.
 
+**Online** (December 2026; Trivium, Boxed and Hype Cycle Exchange do these the same way, so change one and look at the
+others):
+- **The clock.** `endsAt` is the host's own time. Every other screen works out how far its own clock is from the host's when
+  a question opens while it watches (`setClock`, `gap`), so a phone that is a minute off still counts down right. A phone
+  that came in the middle doesn't know yet, and never locks the answers by itself.
+- **The host's screen runs the contest.** When time is up it waits 1.5 seconds for answers still on their way, then `grade()`
+  asks the server for everybody's answers (never its own copy, which is behind after a lost signal or a locked phone). With
+  no connection it tries again every second. Somebody who let the last two questions go by is waited for only half the time.
+  A question opened with no signal gets its full time from when it really opened.
+- **Lost signal:** `sent()` and the metadata of the contest's own document drive the site's "Connection lost. Reconnecting…"
+  notice (`netkeep.js`). When the host's screen is gone, players read that they are waiting for it.
+- **What others write is never trusted as it is:** `readGame`, `readPlayer` and `picked` turn it into numbers, text and
+  answers 0 to 3 before anything uses it. Two people with the same name show as "Ben" and "Ben 2" (`named`).
+- **Reads:** Firestore bills for every document every phone reads. Only the host's screen (and everybody in the lobby)
+  listens to the whole list of players; the others listen to the contest and their own document, and get the standings from
+  `scores`. With 30 players a question was about 1,000 reads that way, and is about 180 now.
+- Contests are never deleted. The tests are in `.claude/scripts/online/tests/other.mjs`.
+
 **Looks:** `locker.js` (see `pagelooks.js`) draws avatars, avatar frames, themes, buzzers, badges and win effects;
 the avatars, frames and badges themselves are in `tiles.js`
 (`TriviumTiles.tile(ctx, size, {avatar, frame, name}, t)` and `badge()`), drawn from code at any size, some of them
@@ -52,3 +70,5 @@ in Survival or Blitz. Test hooks: `__tv` (a solo game, and a contest that never 
 **Loading:** the question files and Firebase are at the end of the `<body>`, right before the game's script, so a slow phone
 shows the menu first (they were in the `<head>`, and the page stayed blank until all of them had arrived). A new category's
 file goes there too. `earlytap.js` keeps a tap made on the menu in the meantime.
+
+**What a solo game saves, and when.** The daily ten count at the tenth answer (`countDay`), not at See results, and they count for the day they belong to (`solo.date`): ten begun before midnight and finished after it keep the streak. Survival and Blitz keep a new best at the answer that makes it (`keepBest`), so closing the page loses nothing. The menu shows a streak only while it is alive, that is when the last day played is today or yesterday (or tomorrow, for a player who has flown west). Keys: `trivium.daily.<date>`, `trivium.streak`, `trivium.best.survival`, `trivium.best.blitz`.

@@ -310,37 +310,55 @@
   // ---- the ground under whoever is near it: a soft dark patch where they touch it and, wherever there is baked light (the mine, the boathouse, the quays), the shadow
   // their body throws away from it. The box of baked light knows for every spot which way its light comes from, so this costs one look into it for each person and no
   // shadow map: it works on Low too, turns and grows as they walk past a lamp, and has their own two feet in it. (In the air the patch says how high you are.)
-  var BN = 96, BM, bP, bH, bF; F.blobs = [];
+  var BN = 192, BM, bP, bH, bF, bS; F.blobs = [];
   function buildBlobs() {
     var g = new T.InstancedBufferGeometry(), pl = new T.PlaneGeometry(2, 2); pl.rotateX(-Math.PI / 2); g.index = pl.index; g.setAttribute('position', pl.attributes.position);
-    [['iP', 4], ['iH', 2], ['iF', 4]].forEach(function (q, i) { var at = new T.InstancedBufferAttribute(new Float32Array(BN * q[1]), q[1]); at.setUsage(T.DynamicDrawUsage); g.setAttribute(q[0], at); if (i === 0) bP = at; else if (i === 1) bH = at; else bF = at; });
+    [['iP', 4], ['iH', 2], ['iF', 4], ['iS', 3]].forEach(function (q, i) { var at = new T.InstancedBufferAttribute(new Float32Array(BN * q[1]), q[1]); at.setUsage(T.DynamicDrawUsage); g.setAttribute(q[0], at); if (i === 0) bP = at; else if (i === 1) bH = at; else if (i === 2) bF = at; else bS = at; });
     var m = new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: Object.assign({ uK: { value: new T.Vector2(R.q.shadow ? .62 : .8, R.post ? 1 : .68) } }, R.vol),
-      vertexShader: ['precision highp sampler3D; uniform sampler3D tVolA, tVolB; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uVolK; attribute vec4 iP, iF; attribute vec2 iH;',
-        'varying vec2 vC; varying vec4 vS; varying vec4 vF;',
+      vertexShader: ['precision highp sampler3D; uniform sampler3D tVolA, tVolB; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uVolK; attribute vec4 iP, iF; attribute vec2 iH; attribute vec3 iS;',
+        'varying vec2 vC; varying vec4 vS; varying vec4 vF; varying float vK;',
         'void main(){ vec3 q = iP.xyz + vec3( 0.0, iH.x * 0.5, 0.0 ), v = ( q - uVolO.xyz ) * uVolS; float k = 0.0, L = 0.0, r = iP.w * 0.5, w = r; vec2 aw = vec2( 0.0, 1.0 );',
         ' if ( iH.x > 0.0 && uVolO.w > 0.5 && v == clamp( v, 0.0, 1.0 ) ) { vec3 d = texture( tVolB, v ).xyz * 2.0 - 1.0, c = texture( tVolA, v ).rgb; c *= c * 4.0 * uVolK; float h = length( d.xz );',
         '  k = ( 1.0 - pow( 1.0 - clamp( length( d ), 0.0, 1.0 ), 2.6 ) ) * smoothstep( 0.006, 0.06, dot( c, vec3( 0.3, 0.59, 0.11 ) ) ); if ( h > 1e-3 ) aw = - d.xz / h; L = iH.x * min( 1.7, 1.3 * h / max( d.y, 0.05 ) ); w = max( r, 0.62 * iH.y ); }',
         ' vec2 sd = vec2( aw.y, - aw.x ), u = vec2( position.x * w, mix( - r, max( r, L * 0.95 + 0.35 ), position.z * 0.5 + 0.5 ) ); vC = u; vS = vec4( r, L, iH.y, k ); vF = vec4( dot( iF.xy, sd ), dot( iF.xy, aw ), dot( iF.zw, sd ), dot( iF.zw, aw ) );',
-        ' vec4 e = viewMatrix * vec4( iP.x + sd.x * u.x + aw.x * u.y, iP.y + 0.03, iP.z + sd.y * u.x + aw.y * u.y, 1.0 ); vS.w *= 1.0 - smoothstep( 22.0, 42.0, - e.z ); gl_Position = projectionMatrix * e; }'].join('\n'),
+        ' vK = iS.z; vec2 o = sd * u.x + aw * u.y; vec4 e = viewMatrix * vec4( iP.x + o.x, iP.y + 0.03 + dot( iS.xy, o ), iP.z + o.y, 1.0 ); vS.w *= 1.0 - smoothstep( 22.0, 42.0, - e.z ); gl_Position = projectionMatrix * e; }'].join('\n'),
       fragmentShader: ['uniform vec2 uK; varying vec2 vC; varying vec4 vS; varying vec4 vF;',
-        'float seg( vec2 p, vec2 a, vec2 b ){ p -= a; b -= a; return length( p - b * clamp( dot( p, b ) / max( dot( b, b ), 1e-4 ), 0.0, 1.0 ) ); }',
+        'varying float vK; float seg( vec2 p, vec2 a, vec2 b ){ p -= a; b -= a; return length( p - b * clamp( dot( p, b ) / max( dot( b, b ), 1e-4 ), 0.0, 1.0 ) ); }',
         'void main(){ float q = clamp( 1.0 - length( vC ) / vS.x, 0.0, 1.0 ), a = uK.x * q * ( 1.5 - 0.5 * q );',
         ' if ( vS.w > 0.01 ) { float L = vS.y, z = vS.z, d = min( seg( vC, vF.xy, vec2( 0.09 * z, L * 0.5 ) ), seg( vC, vF.zw, vec2( - 0.09 * z, L * 0.5 ) ) ) - 0.085 * z;',
         '  d = min( d, seg( vC, vec2( 0.0, L * 0.55 ), vec2( 0.0, L * 0.76 ) ) - 0.21 * z ); d = min( d, length( vC - vec2( 0.0, L * 0.93 ) ) - 0.12 * z );',
         '  float t = clamp( vC.y / max( L, 0.3 ), 0.0, 1.0 ), s = ( 0.05 + 0.17 * t ) * z; a = 1.0 - ( 1.0 - a ) * ( 1.0 - vS.w * ( 0.86 - 0.42 * t ) * ( 1.0 - smoothstep( - s, s, d ) ) ); }',
-        ' if ( a < 0.004 ) discard; gl_FragColor = vec4( 0.0, 0.0, 0.0, 1.0 - pow( 1.0 - a, uK.y ) ); }'].join('\n') });
+        ' a *= vK; if ( a < 0.004 ) discard; gl_FragColor = vec4( 0.0, 0.0, 0.0, 1.0 - pow( 1.0 - a, uK.y ) ); }'].join('\n') });
     BM = new T.Mesh(g, m); BM.frustumCulled = false; BM.renderOrder = 2; g.instanceCount = 0; R.scene.add(BM);
   }
   // F.blob(x, y (ground), z, width of the patch, height of whoever stands there (none: only the patch), how broad (1: a person), their body): asked for every frame by whoever wants one
-  F.blob = function (x, y, z, s, tall, wide, body) {
+  // (gx, gz: the slope it lies on; k: how strong, 1 for someone standing)
+  F.blob = function (x, y, z, s, tall, wide, body, gx, gz, k) {
     var b = F.blobs, B = body && body.bones, l = B && B.foot_l, r = B && B.foot_r, o = body && body.root; b.push(x, y, z, s, tall || 0, wide || 1);
     if (tall && l && r && o) { l = l.matrixWorld.elements; r = r.matrixWorld.elements; o = o.matrixWorld.elements; b.push(l[12] - o[12], l[14] - o[14], r[12] - o[12], r[14] - o[14]); } else b.push(.1, 0, -.1, 0);
+    b.push(gx || 0, gz || 0, k == null ? 1 : k);
   };
-  // someone lying there: three patches along the body
-  F.lying = function (B, y) { ['Head', 'pelvis', 'foot_l', 'foot_r'].forEach(function (n, i) { if (!B[n]) return; var e = B[n].matrixWorld.elements; F.blob(e[12], y, e[14], [.62, 1.25, .5, .5][i]); }); };
+  // Someone lying there: a soft patch under the head, the chest, the hips, the knees, the feet and the hands, each on the ground as it
+  // is drawn under it and tilted with it, weaker the further that part is off it. F.lie() looks at where they are (kept by whoever asks,
+  // so a body that has stopped is looked at once); F.lying() draws what it saw, k from 0 to 1. (With real shadows, only a little.)
+  var LIE = [['Head', .75, .13], ['spine_03', 1.2, .16], ['pelvis', 1.2, .16], ['calf_l', .72, .08], ['calf_r', .72, .08], ['foot_l', .6, .08], ['foot_r', .6, .08], ['hand_l', .45, .05], ['hand_r', .45, .05]], _lf = {};
+  F.lie = function (B, y, into) {
+    var out = into || [], W = SR.W, n = 0;
+    function top(x, z, yr) { var g = W.floor(x, yr, z, _lf).y; return g > -1e3 ? g + W.rise(x, g, z) : -1e4; }
+    LIE.forEach(function (p) {
+      var bone = B[p[0]]; if (!bone) return;
+      var e = bone.matrixWorld.elements, x = e[12], z = e[14], yr = Math.max(y, e[13]) + .3, g = top(x, z, yr); if (g < -1e3) return;
+      var h = e[13] - g - p[2], k = M.sat(1 - (h - .12) / .6); if (!k) return;
+      // (the slope from either side of it: at a ledge or beside a wall one side is nonsense, and the gentler one is taken)
+      function side(dx, dz) { var a = (top(x + dx, z + dz, yr) - g) / .3, b = (g - top(x - dx, z - dz, yr)) / .3, s = Math.abs(a) < Math.abs(b) ? a : b; return Math.abs(s) > 1.2 ? 0 : s; }
+      var q = out[n] || (out[n] = {}); n++; q.x = x; q.y = g; q.z = z; q.s = p[1]; q.gx = side(.3, 0); q.gz = side(0, .3); q.k = k;
+    });
+    out.length = n; return out;
+  };
+  F.lying = function (at, k) { k *= R.q.shadow ? .45 : 1; for (var i = 0; i < at.length; i++) { var q = at[i]; F.blob(q.x, q.y, q.z, q.s, 0, 1, null, q.gx, q.gz, q.k * k); } };
   function drawBlobs() {
-    var b = F.blobs, n = Math.min(BN, b.length / 10), i, j; for (i = 0, j = 0; i < n; i++, j += 10) { bP.setXYZW(i, b[j], b[j + 1], b[j + 2], b[j + 3]); bH.setXY(i, b[j + 4], b[j + 5]); bF.setXYZW(i, b[j + 6], b[j + 7], b[j + 8], b[j + 9]); }
-    BM.geometry.instanceCount = n; BM.visible = n > 0; if (n) bP.needsUpdate = bH.needsUpdate = bF.needsUpdate = true; b.length = 0;
+    var b = F.blobs, n = Math.min(BN, b.length / 13), i, j; for (i = 0, j = 0; i < n; i++, j += 13) { bP.setXYZW(i, b[j], b[j + 1], b[j + 2], b[j + 3]); bH.setXY(i, b[j + 4], b[j + 5]); bF.setXYZW(i, b[j + 6], b[j + 7], b[j + 8], b[j + 9]); bS.setXYZ(i, b[j + 10], b[j + 11], b[j + 12]); }
+    BM.geometry.instanceCount = n; BM.visible = n > 0; if (n) bP.needsUpdate = bH.needsUpdate = bF.needsUpdate = bS.needsUpdate = true; b.length = 0;
   }
 
   // ================================================================== moving lights: a few, shared

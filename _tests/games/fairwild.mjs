@@ -5,8 +5,9 @@ const aim = t => t.needs(() => __fw.GS.mode === 'aim', 15000, 'it is not our sho
 // past the look round the hole, to the first shot
 const tee = async t => { await t.needs(() => /fly|aim/.test(__fw.GS.mode), 15000, 'no hole'); if (await t.eval(() => __fw.GS.mode === 'fly')) { if (t.touch) { const [x, y] = await t.mid('#view'); await t.tapAt(x, y); } else await t.key(' '); } await aim(t); };
 const start = async (t, holes, { fmt, course, players, rounds } = {}) => { await t.press(rounds ? '#tTour' : '#tNew'); if (course) await choose(t, '#courseList', course); await choose(t, '#segHoles', holes); if (players) await choose(t, '#segPlayers', players); if (fmt) await choose(t, '#segFmt', fmt); if (rounds) await choose(t, '#segRounds', rounds); await t.press('#sGo'); await tee(t); };
-// three holes, on low graphics (a hole is built faster)
+// three holes (the first a par 3), on low graphics (a hole is built faster); or nine, and the first has a fairway
 const quick = async (t, o) => { await t.eval(() => { __fw.SET.gfx = 'low'; }); await start(t, 'Quick 3', o); };
+const nine = async t => { await t.eval(() => { __fw.SET.gfx = 'low'; }); await start(t, 'Front 9'); };
 const press = t => t.touch ? t.press('#swingBtn') : t.key(' ');
 // three presses, like a player: start, how hard, and as the mark comes back to the line
 const swing = async (t, power) => { await press(t); await t.needs(p => __fw.GS.p >= p - 0.02, 5000, 'the swing does not go back', power); await press(t); await t.needs(() => __fw.GS.mode !== 'swing' || __fw.GS.m < 0.05, 5000, 'the swing does not come down'); await press(t); t.need(await t.until(() => __fw.GS.mode === 'flight', 500), 'the ball was not hit'); };
@@ -15,6 +16,11 @@ const rest = t => t.needs(() => __fw.GS.mode !== 'flight' || __fw.GS.paused, 400
 // so many strokes played, and the ball this near the hole (or anywhere)
 const lie = (t, strokes, at) => t.eval(([n, at]) => { const { GS } = __fw; GS.strokes = n; GS.ball.x = at.x != null ? at.x : GS.pin.x - at.d * __fw.H.app.x; GS.ball.z = at.z != null ? at.z : GS.pin.z - at.d * __fw.H.app.z; __fw.prepareShot(); }, [strokes, at]);
 const tap = async (t, strokes) => { await lie(t, strokes - 1, { d: 0.5 }); await swing(t, 0.2); await rest(t); };
+// a spot on the fairway, so many metres from the hole or a little less
+const fairway = async (t, d) => { const p = await t.eval(d => { const { H, GS } = __fw; for (let s = 40; s < H.len; s += 2) { const p = H.pointAt(s), left = Math.hypot(GS.pin.x - p.x, GS.pin.z - p.z); if (left < d && left > d - 50 && H.surf(p.x, p.z) === 2) return { x: p.x, z: p.z }; } return null; }, d); t.need(p, `no fairway ${d} m from the hole`); return p; };
+// from the menu to the practice ground
+const practice = async (t, what, level, wind) => { await choose(t, '#segPrac', what); await choose(t, '#segPracD', level); await choose(t, '#segPracW', wind); await t.press('#prGo'); await aim(t); };
+const where = t => t.eval(() => { const { GS } = __fw; return { x: GS.ball.x, z: GS.ball.z, n: GS.strokes, left: Math.hypot(GS.pin.x - GS.ball.x, GS.pin.z - GS.ball.z) }; });
 const G = t => t.eval(() => { const { GS } = __fw, r = GS.round; return { n: GS.strokes, x: Math.round(GS.ball.x), z: Math.round(GS.ball.z), mode: GS.mode, scores: r && [...r.scores], hole: __fw.H.num, par: __fw.H.par, i: r && r.i }; });
 
 export default {
@@ -75,6 +81,34 @@ export default {
       await t.eval(n => { localStorage['fairwild:round'] = JSON.stringify({ ...n, i: 2, scores: [1, 1] }); }, next); await t.load(true); await t.press('#tResume'); await tee(t); await done(); const T = await t.eval(() => ({ win: __fw.GS.round.tour.win, prize: __fw.GS.endInfo.prize })); t.check(T.win === -1 && T.prize > 0, `we are far ahead of everyone, and the winner is number ${T.win}, the prize ${T.prize} XP`);
       const { played, wins, best } = await saved('tours'); t.same([played, wins, best], [1, 1, 1], 'tournaments played, won, and the best place'); t.same(await saved('round'), null, 'the round to go on with after the last one');
     },
+    'a ball you cannot play is dropped for one stroke and never nearer the hole; playing it as it lies is free': async t => {
+      const ask = async () => { await t.key('u'); return t.seen('#relief'); }, pick = async nth => { t.need(await ask(), 'nobody asks where to drop'); await t.press(`#rlList button:${nth}`); await aim(t); return where(t); }, off = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+      await nine(t); t.check(!await ask(), 'a drop is offered before the first shot'); await lie(t, 1, await fairway(t, 260)); const from = await where(t); await swing(t, 0.4); await rest(t); await aim(t); t.check(!await t.seen('#relief'), 'a drop is offered for a ball on dry land'); const was = await where(t); t.check(was.n === 2 && off(was, from) > 20, `strokes ${was.n}, and the ball went ${off(was, from).toFixed(0)} m`);
+      t.same(await pick('last-child'), was, 'the ball and the strokes after playing it as it lies');
+      // (the hole is moved to the side where the first place the game looks at is nearer to it)
+      const pin = await t.eval(() => { const { GS } = __fw, p = { ...GS.pin }; GS.pin.x = GS.ball.x + 60; GS.pin.z = GS.ball.z; return p; }), a = await where(t), b = await pick('first-child'); t.same(b.n, 3, 'strokes after a drop'); t.check(off(a, b) > 0.3 && off(a, b) < 3, `the ball was dropped ${off(a, b).toFixed(1)} m away`); t.check(b.left >= a.left - 0.01, `the ball was ${a.left.toFixed(2)} m from the hole, and was dropped ${b.left.toFixed(2)} m from it`);
+      const c = await pick('nth-last-child(2)'); t.same([c.n, off(c, from) < 0.01], [4, true], 'strokes, and whether the ball is back where the last shot was played from'); await t.eval(p => { Object.assign(__fw.GS.pin, p); }, pin); await lie(t, 4, { d: 4 }); t.check(!await ask(), 'a drop is offered on the green');
+    },
+    'let the club go on the line and it flies straight; early and late go to either side, and a harder level forgives less': async t => {
+      // three presses, the last one this many thousandths of a second after the line (or, below 0, before it), and how far right of the aim it ends
+      const hit = async ms => { const n = await t.eval(() => __fw.GS.pr.n); await press(t); await t.needs(() => __fw.GS.p >= 0.95, 5000, 'the swing does not go back'); await press(t); await t.needs(ms => __fw.GS.ph === 'down' && -__fw.GS.m / __fw.downSpeed() * 1000 >= ms, 5000, 'the swing does not come down', ms); await press(t); await rest(t); await aim(t); return t.eval(n => { const l = __fw.GS.pr.list; return l.length === n + 1 ? Math.round(l[n].side * 10) / 10 : null; }, n); };
+      await t.press('#tPrac'); await practice(t, 'range', 'Pro', 'None'); const on = await hit(0), early = await hit(-80), late = await hit(80); t.check(Math.abs(on) < 12, `on the line, and it ends ${on} m to the side`); t.check(early < -15 && late > 15, `early it ends ${early} m to the right, late ${late}`);
+      const other = async level => { await t.press('#bMenu'); await t.press('#pAbandon'); await practice(t, 'range', level, 'None'); return Math.abs(await hit(-44)); }, easy = await other('Amateur'), hard = await other('Tour'); t.check(hard > easy * 1.2, `the same small mistake ends ${easy} m to the side on Amateur, ${hard} on Tour`);
+    },
+    'practice gives ball after ball from one place, N finds another, and none of it counts': async t => {
+      const kept = () => t.eval(() => ['round', 'career'].map(k => localStorage['fairwild:' + k] || null)), ball = async () => { const { x, z } = await where(t); return [x, z, await t.eval(() => __fw.GS.pr.n)]; }, leave = async () => { await t.press('#bMenu'); await t.press('#pQuit'); await t.needs(() => !document.querySelector('#title').hidden, 2000, 'no menu after leaving'); };
+      await quick(t); await tap(t, 3); await tee(t); await lie(t, 2, await fairway(t, 150)); const at = await G(t); await leave(); const had = await kept(); t.need(had[0] && had[1], 'the round and the points were not saved'); await t.press('#tPrac'); await practice(t, 'Approach', 'Pro', 'Light'); const [x, z, n] = await ball(); t.same(n, 0, 'balls hit at first');
+      for (let i = 1; i < 3; i++) { await swing(t, 0.8); await rest(t); await aim(t); t.same(await ball(), [x, z, i], `the place, and the balls hit, after ball ${i}`); } await t.key('n'); const [x2, z2] = await ball(); t.check(Math.hypot(x2 - x, z2 - z) > 1, 'N, and the ball is where it was'); await swing(t, 0.8); await rest(t); await aim(t); t.same(await ball(), [x2, z2, 3], 'the place, and the balls hit, after one from the new place');
+      await leave(); t.same(await kept(), had, 'the round and the points that are saved'); await t.load(true); await t.press('#tResume'); await tee(t); t.same(await G(t), at, 'the shot of the round that was left for it');
+    },
+    'the caddie lines up a shot and a putt, and doing as he says leaves the ball by the hole': async t => {
+      const tip = () => t.needs(() => __fw.CAD.tip && !__fw.CAD.on, 8000, 'the caddie says nothing'), play = async () => { await tip(); t.check(await t.seen('#caddie'), 'what the caddie says is nowhere to be read'); const yaw = await t.eval(() => __fw.GS.yaw); await t.key('a', 700); const turned = await t.eval(y => Math.abs(__fw.GS.yaw - y), yaw); t.check(turned > 0.05, 'A does not turn us'); await t.key('v'); await swing(t, await t.eval(() => __fw.tipPower())); await rest(t); return t.eval(() => { const { GS } = __fw; return GS.mode === 'done' ? 0 : Math.hypot(GS.pin.x - GS.ball.x, GS.pin.z - GS.ball.z); }); };
+      await nine(t); await lie(t, 1, await fairway(t, 150)); const far = (await where(t)).left, left = await play(); t.check(left < 10, `from ${far.toFixed(0)} m, as the caddie says, and it ends ${left.toFixed(1)} m from the hole`); await lie(t, 2, { d: 4 }); const putt = await play(); t.check(putt < 1, `a putt from 4 m, as the caddie says, and it ends ${putt.toFixed(1)} m from the hole`);
+    },
+    'an invite link shows the Join screen, and it stays when the first hole is ready': async t => {
+      await t.eval(() => { location.hash = 'gt-4321'; }); await t.page.reload({ waitUntil: 'load' }); await t.needs(() => window.__fw && __fw.H, 30000, 'no hole behind the menu'); await t.run(300);
+      t.same(await t.eval(() => [['title', 'online'].filter(id => !document.getElementById(id).hidden), document.querySelector('#room').value]), [['online'], '4321'], 'the screen, and the room filled in');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#tOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 20000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -100,6 +134,17 @@ export default {
     { name: 'Power does nothing', find: "(1 + 0.015 * LV('pow')) * ", put: '', test: 'an upgrade costs its price, makes the ball go farther, and is still there next time' },
     { name: 'the next round is not saved', find: "if (!TEST || QS.get('save')) store.set('round', e.next); return; }", put: 'return; }', test: 'a tournament goes on with its second round, and the lowest total wins it' },
     { name: 'tournaments are not counted', find: "t.played++; if (me.p === 1) t.wins++;", put: '', test: 'a tournament goes on with its second round, and the lowest total wins it' },
+    { name: 'a drop is free', find: 'GS.strokes += pen; GS.plugLie = false;', put: 'GS.plugLie = false;', test: 'a ball you cannot play is dropped for one stroke and never nearer the hole; playing it as it lies is free' },
+    { name: 'you can drop nearer the hole', find: ' || Math.hypot(GS.pin.x - x, GS.pin.z - z) < dp ||', put: ' ||', test: 'a ball you cannot play is dropped for one stroke and never nearer the hole; playing it as it lies is free' },
+    { name: 'playing it as it lies costs a stroke', find: "'No penalty', () => {}, true);", put: "'No penalty', () => { GS.strokes++; }, true);", test: 'a ball you cannot play is dropped for one stroke and never nearer the hole; playing it as it lies is free' },
+    { name: 'when you hit the line does not matter', find: 'doStrike(-GS.m / downSpeed() * 1000);', put: 'doStrike(0);', test: 'let the club go on the line and it flies straight; early and late go to either side, and a harder level forgives less' },
+    { name: 'early and late go the same way', find: 'doStrike(-GS.m / downSpeed() * 1000);', put: 'doStrike(Math.abs(GS.m) / downSpeed() * 1000);', test: 'let the club go on the line and it flies straight; early and late go to either side, and a harder level forgives less' },
+    { name: 'every level forgives the same', find: 'let win = D.win * acc *', put: 'let win = 27 * acc *', test: 'let the club go on the line and it flies straight; early and late go to either side, and a harder level forgives less' },
+    { name: 'practice takes the place of your round', find: 'if (GS.round && (GS.round.match || GS.round.prac)) return;', put: 'if (GS.round && GS.round.match) return;', test: 'practice gives ball after ball from one place, N finds another, and none of it counts' },
+    { name: 'every practice ball is somewhere else', find: "function pracNext() { pracSpot(GS.round.prac === 'putt'); }", put: 'function pracNext() { pracSpot(true); }', test: 'practice gives ball after ball from one place, N finds another, and none of it counts' },
+    { name: 'N does nothing', find: "else if (code === 'KeyN' && GS.round.prac) pracSpot(true);", put: '', test: 'practice gives ball after ball from one place, N finds another, and none of it counts' },
+    { name: 'V does nothing', find: "else if (code === 'KeyV') caddieTake();", put: '', test: 'the caddie lines up a shot and a putt, and doing as he says leaves the ball by the hole' },
+    { name: 'the caddie says too little', find: 'p: CAD.p, yaw: CAD.yaw, plays:', put: 'p: CAD.p * 0.7, yaw: CAD.yaw, plays:', test: 'the caddie lines up a shot and a putt, and doing as he says leaves the ball by the hole' },
     { name: 'the others never hear your score', find: "sc: r ? r.scores.join(',') : ''", put: "sc: ''", test: 'online' },
     { name: 'the pause does not stop the ball', find: "if (!GS.paused) {\n    if (m === 'fly')", put: "if (true) {\n    if (m === 'fly')" },
   ],

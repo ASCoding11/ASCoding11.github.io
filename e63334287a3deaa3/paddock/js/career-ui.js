@@ -12,16 +12,29 @@
   const evMedal = (e) => { const b = save.ev[e.id]; return b ? Math.max(0, 4 - b.p) : 0; };
 
   /* ---------- the list of events ---------- */
+  const roundText = ([, laps, tod, wet]) => plain([X('{n} laps', { n: laps }), tod && X(LIGHT[tod]), wet && X('Rain')].filter(Boolean).join(' · '));
+  // the panel at the top of the Career page: what to do next, and in which car
+  function nextPanel() {
+    const N = FP.nextUp(save); if (!N) return null; const box = (map, ...kids) => h('div', { class: 'next' }, map, h('div', {}, h('h3', { class: 'sub' }, 'Next up'), kids)), cta = (t, on) => h('div', { class: 'acts' }, h('button', { class: 'cta', 'data-f': true, on }, t));
+    if (N.kind === 'tests') return box(null, h('h2', {}, N.l.n), h('p', {}, 'Five short tests. Pass them all and the next events open.'), h('p', { class: 'dim' }, plain(N.l.gift ? X('Pass all five and the {c} is yours.', { c: carName(N.l.gift) }) : X('Pass all five for {c}.', { c: cr(N.l.cash) }))), cta('Take the tests', () => licences()));
+    const e = N.e, q = e.rounds[N.r], won = save.ev[e.id] && save.ev[e.id].p === 1;
+    return box(mapOf(q[0]), h('h2', {}, e.n), h('p', {}, N.kind === 'run' ? X('Round {a} of {b} next', { a: N.r + 1, b: e.rounds.length }) : e.about), h('p', { class: 'dim' }, plain(FP.trackOf(q[0]).n), ' · ', roundText(q), ' · ', X('1st place pays {p}', { p: cr(FP.prizeFor(e, 1, !won)) })),
+      h('p', {}, N.car ? X('Your {c} fits. It’s rated {a} and the others are around {b}.', { c: carName(N.car), a: rate(N.car), b: e.rate }) : X('You don’t own a car for this one yet. It needs: {w}.', { w: whoText(e) })), cta(N.kind === 'run' ? 'Go to the next round' : 'Go to this event', () => event(e.id, N.car)));
+  }
+  const FIT = { car: 'You need a car for this', fast: 'Your car is too quick', '': 'Your car fits' };
+  const fitOf = (e) => { if (FP.carFor(save, e)) return ''; return Object.keys(save.own).some((c) => FP.mayEnter(e, c)) ? 'fast' : 'car'; };
   function career() {
     Game.unload(); Mn.hideMenu(); const L = lic(), R = save.run;
+    const row = (e, open) => { const run = R && R.ev === e.id, f = fitOf(e); return h('button', { class: 'evr map1', disabled: !open, on: () => event(e.id) }, mapOf(e.rounds[run ? R.r : 0][0]), h('b', {}, e.n), medal(evMedal(e)), h('span', {}, plain(whoText(e))),
+      h('div', { class: 'evB' }, h('em', {}, run ? X('Round {a} of {b} next', { a: R.r + 1, b: e.rounds.length }) : plain((e.rounds.length > 1 ? X('{n} rounds', { n: e.rounds.length }) + ' · ' : '') + cr(e.prize))), open && !run && h('i', { class: 'fit' + (f ? ' no' : '') }, FIT[f]))); };
     const groups = [0, 1, 2, 3].map((g) => { const open = L >= g, evs = FP.EVENTS.filter((e) => e.lic === g); return [h('div', { class: 'grp' }, h('h3', {}, g ? FP.LICS[g - 1].n : 'Open to everyone'), !open && h('button', { class: 'gh sm', on: () => licences() }, 'Take the tests')), !open && h('p', { class: 'note', style: 'margin:0 0 6px' }, 'These open when you hold this licence.'),
-      h('div', { class: 'evs' }, evs.map((e) => h('button', { class: 'evr', disabled: !open, 'data-f': R && R.ev === e.id, on: () => event(e.id) }, h('b', {}, e.n), medal(evMedal(e)), h('span', {}, plain(whoText(e))), h('em', {}, R && R.ev === e.id ? X('Round {a} of {b} next', { a: R.r + 1, b: e.rounds.length }) : plain((e.rounds.length > 1 ? X('{n} rounds', { n: e.rounds.length }) + ' · ' : '') + cr(e.prize))))))]; });
-    show('career', h('section', { class: 'page' }, top('Career', Mn.home, cash()), groups), { back: Mn.home });
+      h('div', { class: 'evs evs3' }, evs.map((e) => row(e, open)))]; });
+    show('career', h('section', { class: 'page' }, top('Career', Mn.home, cash()), nextPanel(), groups), { back: Mn.home });
   }
   function standings(e, pts) { const f = FP.eventField(e, save.run ? save.run.seed : 1), rows = pts.map((p, i) => ({ p, n: i ? f[i - 1].name : X('You'), me: !i })).sort((a, b) => b.p - a.p || (b.me - a.me)); return { rows, el: h('table', { class: 'res pts' }, h('thead', {}, h('tr', {}, ['', 'Driver', 'Points'].map((q) => h('th', {}, q)))), h('tbody', {}, rows.map((q, i) => noT(h('tr', { class: q.me ? 'me' : null }, h('td', {}, String(i + 1)), h('td', {}, q.n), h('td', {}, String(q.p))))))) }; }
   function event(id, pickId) {
-    Game.unload(); Mn.hideMenu(); const e = FP.eventOf(id), R = save.run && save.run.ev === id ? save.run : null, mine = Object.keys(save.own).filter((c) => FP.mayEnter(e, c)), okFor = (c) => !FP.fits(e, c, own(c).tune); let sel = R ? R.car : pickId && mine.includes(pickId) ? pickId : mine.includes(save.car) && okFor(save.car) ? save.car : mine.filter(okFor).sort((a, b) => rate(b) - rate(a))[0] || mine[0];
-    const rounds = h('div', { class: 'rnds' }, e.rounds.map(([t, laps, tod, wet], i) => h('div', { class: 'rnd' + (R && i < R.r ? ' past' : '') }, mapOf(t), h('div', {}, noT(h('b', {}, FP.trackOf(t).n)), h('span', {}, plain([X('{n} laps', { n: laps }), tod && X(LIGHT[tod]), wet && X('Rain')].filter(Boolean).join(' · ')))))));
+    Game.unload(); Mn.hideMenu(); const e = FP.eventOf(id), R = save.run && save.run.ev === id ? save.run : null, mine = Object.keys(save.own).filter((c) => FP.mayEnter(e, c)), okFor = (c) => !FP.fits(e, c, own(c).tune); let sel = R ? R.car : pickId && mine.includes(pickId) ? pickId : FP.carFor(save, e) || mine[0];
+    const rounds = h('div', { class: 'rnds' }, e.rounds.map((q, i) => h('div', { class: 'rnd' + (R && i < R.r ? ' past' : '') }, mapOf(q[0]), h('div', {}, noT(h('b', {}, FP.trackOf(q[0]).n)), h('span', {}, roundText(q))))));
     const prizes = h('div', { class: 'przs' }, [1, 2, 3].map((p) => h('div', {}, medal(4 - p), h('b', {}, plain(cr(FP.prizeFor(e, p))))))), right = h('div', {}), first = !save.ev[id] || save.ev[id].p > 1;
     const side = () => {
       const bad = sel ? FP.fits(e, sel, own(sel).tune) : 'none'; fill(right, R && [h('h3', { class: 'sub' }, X('Round {a} of {b}', { a: R.r + 1, b: e.rounds.length })), standings(e, R.pts).el], !R && h('h3', { class: 'sub' }, 'Your car'),

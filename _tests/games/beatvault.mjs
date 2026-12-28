@@ -14,7 +14,7 @@ const put = (t, all) => t.page.addInitScript(all => { if (!sessionStorage.__put)
 const near = (t, got, want, by, words) => t.check(Math.abs(got - want) <= by, `${words}: ${(+got).toFixed(2)}, and not about ${(+want).toFixed(2)}`);
 const results = t => t.needs(() => !document.querySelector('#results').hidden, 4000, 'no results at the end of the level');
 const LAST = 'a pause just after the end of a level does not lose the results', ALL = 'all six levels can be finished', DISCS = 'all three gold discs of every level can be taken in one run', PARTS = 'a pad throws you by itself, a ring only at a press, and gates change your speed, your size and which way you fall';
-const BLOCKS = 'a block carries you, its side and a hole end the attempt, and the results count attempts, jumps and time', SETTINGS = 'the volumes, the delay and Reduced effects stay as you set them', LEFT = 'a best counts when you leave or restart from the pause card';
+const BLOCKS = 'a block carries you, its side and a hole end the attempt, and the results count attempts, jumps and time', SETTINGS = 'the volumes, the delay and Reduced effects stay as you set them', LEFT = 'a best counts when you leave mid-run, from the pause card or by closing the page';
 // runs on: is the attempt still going past x?
 const over = async (t, x) => { await t.until(x => __bv.GAME.S.dead || __bv.GAME.S.x > x, 9000, x); return t.eval(() => !__bv.GAME.S.dead); };
 const HOLE = 'a hole nobody jumps ends the attempt', SIDES = 'a wall too high for a hop ends the attempt';
@@ -110,17 +110,22 @@ export default {
       await t.load(true); t.same(await opened(), want, 'music, effects, delay, Reduced effects, hit boxes and still lights after opening the game again'); await t.press('#setDone'); await play(t); await t.run(300); await t.key('Escape'); t.same(await t.eval(() => +document.getElementById('pMv').value), want[0], 'the music in the pause card'); await t.page.fill('#pMv', '12'); await t.load(true); want[0] = 12; t.same(await opened(), want, 'the same after the music was changed in the pause card');
     },
     [LEFT]: async t => {
-      for (const [out, words] of [['#quit', 'Back to levels'], ['#restartBtn', 'Restart']]) { await play(t); await bot(t, words === 'Restart' ? 104 : 72); await t.key('Escape'); const pct = await t.eval(() => __bv.BV.progress(__bv.GAME.L, __bv.GAME.S)); t.need(pct > 5, `it only got to ${pct}%`); await t.press(out); await t.run(200); t.same(await t.eval(() => (JSON.parse(localStorage['beatvault:save'] || '{"lv":{}}').lv['first-fold'] || { b: 0 }).b), pct, `the best percent after ${words} in the pause card`); }
+      const pct = () => t.eval(() => __bv.BV.progress(__bv.GAME.L, __bv.GAME.S)), got = async () => { const l = await t.eval(() => (JSON.parse(localStorage['beatvault:save'] || '{"lv":{}}').lv['first-fold'] || {})); return [l.b || 0, l.a || 0]; };
+      let n = 0, p = 0, far = 60; const out = async () => { const was = p; await play(t); await bot(t, far); far += 12; p = await pct(); t.need(p > was, `it got to ${p}%, no further than the ${was}% before`); };
+      for (const [btn, words] of [['#quit', 'Back to levels'], ['#restartBtn', 'Restart'], ['#pracBtn', 'Practice']]) { if (btn !== '#quit') await t.load(); await out(); n++; await t.key('Escape'); await t.press(btn); await t.run(200); t.same(await got(), [p, n], `the best percent and the attempts after ${words} in the pause card`); }
+      await t.load(); await out(); await t.eval(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; }); t.same(await got(), [p, n], 'the best percent and the attempts with the page put away');
+      await t.load(); await out(); await t.eval(() => dispatchEvent(new Event('pagehide'))); t.same(await got(), [p, n], 'the best percent and the attempts with the page closed');
+      await t.key('r'); await t.run(100); t.same(await got(), [p, n + 1], 'the best percent and the attempts after the page came back and the same run ended');
     },
     [HOLE]: async t => {
       await play(t); const [x, w, end] = await t.eval(() => [...__bv.GAME.meta.d.o.find(a => a[0] === 'h').slice(1), __bv.GAME.L.endX]); await nearEnd(t, end - x + 4); t.check(!await over(t, x + w + 1), 'First Fold goes on past its first hole without a jump');
     },
     [SIDES]: async t => { await built(t, [['b', 24, 0, 6, 4]]); await at(t, 21.5, 'on an empty floor'); await t.key(' ', 50); t.check(!await over(t, 26), `a hop into the side of a wall four high ends on top of it, at ${await t.eval(() => __bv.GAME.S.y.toFixed(1))}`); },
   },
-  known: [
-    { test: LEFT, has: 'in the pause card', bug: 'a best percent is lost when you press Back to levels, Restart or Practice in the pause card, or close the page, before you crash (R in play keeps it)' },
-  ],
   breaks: [
+    { name: 'leaving from the pause card forgets the best', find: 'if (more) r[k] = pct;', put: '', test: LEFT },
+    { name: 'closing the page forgets the best', find: "addEventListener('pagehide', function () { keepRun(false); });", put: '', test: LEFT },
+    { name: 'putting the page away counts an attempt', find: 'if (document.hidden) { keepRun(false);', put: 'if (document.hidden) { keepRun(true);', test: LEFT },
     { name: 'you roll over a hole', find: 'if (s.floor && pt > 0.25) continue;', put: 'if (s.floor) { S.y = s.y1 + hs; S.vy = 0; S.grounded = true; continue; }', test: HOLE },
     { name: 'a hop into the side of a wall lifts you on top', find: "if (px + hs <= s.x0 && Math.min(pt, pb) > Math.max(0.25, hs)) { die(S, 'wall'); return; }   // met", put: '// met', test: SIDES },
     { name: 'a disc over a wall too high to clear with it', find: '................\n................\n.k..............\n................\n.....#..........\n.....#..........\n..p..#', put: '................\n.k..............\n................\n.....#..........\n.....#..........\n.....#..........\n..p..#', test: DISCS },

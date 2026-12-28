@@ -76,7 +76,7 @@
     'Boost': 'Turbo', 'Jump': 'Saltar', 'Drift': 'Derrapar', 'Drive': 'Manejo', 'Reverse': 'Retroceder', 'Steer left': 'Girar a la izquierda', 'Steer right': 'Girar a la derecha',
     'Air roll left': 'Giro aéreo a la izquierda', 'Air roll right': 'Giro aéreo a la derecha', 'Pitch nose up in the air': 'Subir la trompa en el aire',
     'Pitch nose down in the air': 'Bajar la trompa en el aire', 'Match': 'Partido', 'Hold': 'Mantener', 'Mouse': 'Mouse',
-    'GO!': '¡YA!', 'GOAL!': '¡GOL!', 'SAVE!': '¡ATAJADA!', 'Own goal': 'Gol en contra', 'Next goal wins': 'El próximo gol gana', 'Victory!': '¡Victoria!', 'Defeat': 'Derrota',
+    'GO!': '¡YA!', 'GOAL!': '¡GOL!', 'SAVE!': '¡ATAJADA!', 'Own goal': 'Gol en contra', 'REPLAY': 'REPETICIÓN', '{k} to skip': '{k} para saltar', 'Next goal wins': 'El próximo gol gana', 'Victory!': '¡Victoria!', 'Defeat': 'Derrota',
     'Paused': 'Pausa', 'Switch team': 'Cambiar de equipo', 'Leave match': 'Salir del partido', 'Copy invite link': 'Copiar invitación', 'Menu': 'Menú',
     'Nice shot!': '¡Buen tiro!', 'Great pass!': '¡Gran pase!', 'What a save!': '¡Qué atajada!', 'Thanks!': '¡Gracias!',
     'Quick chat 1': 'Chat rápido 1', 'Quick chat 2': 'Chat rápido 2', 'Quick chat 3': 'Chat rápido 3', 'Quick chat 4': 'Chat rápido 4',

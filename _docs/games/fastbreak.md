@@ -87,7 +87,8 @@ colours are converted for the lights (`lin()`). Players are the photo-real peopl
 [peoplekit](../site/peoplekit.md) (`../peoplekit/people.js`, body `hoops`), one skinned mesh each; if their files are
 blocked or take more than 12 seconds, everyone is an `MK.human` from `../modelkit.js` instead (`real()` decides once, with
 the first man). `human(o, mem)` makes either from the same look, `faceOf()` gives each squad spot the same head every game
-(picked by skin tone from `FACE_POOL`, hardly any twins in a team) and `sizePeople()` tells each how big he is on screen.
+(picked by skin tone from `FACE_POOL`, hardly any twins in a team; half-size pictures, and the full-size face only for the player in
+the Locker, `rig.sharpen()` in `locker.js`) and `sizePeople()` tells each how big he is on screen.
 Each has a kit texture per team (`kitTex()`: number, name and one of six patterns) and a fixed look per squad
 spot, so a player is the same person every game; `dress()` changes a rig over when someone subs in (see **The start**).
 `animatePlayers()` poses them from the state the simulation already keeps, and the ball is drawn at `ballAt`, eased
@@ -108,7 +109,7 @@ the ten starters in steps of about 10 ms (`run()`, `STAGE`), asks for the shader
 everything once onto a picture of 4 dots nobody sees (`drawOnce()`, `unseen()`); only then does `arrive()` start the
 game behind the menu. The six on the bench follow, one small step a picture (`bench()`): behind the menu, while
 paused, during the tip-off and while the ball is dead. Tip off and Play again start at once if both teams and the
-floor are there; someone who presses before that, or picks other teams, waits behind the loading screen (`kickOff()`).
+floor are there; someone who presses before that, or picks other teams, waits behind the loading screen (`kickOff()`). While it waits, `loadSay()` says under the name what for: "Loading the players" with a moving bar while the people's files come in (side by side, so there is nothing to count), then "Getting the game ready" with a bar that fills with what has been made. It shows only after 0.7 s.
 Tests don't wait: a game started before that makes whatever is missing itself (`allNow()`, from `dress()`). What has to
 stay true:
 - **The men and the floor stay for the next game.** `newSquads()` makes new squads and `handOn()` gives them the last

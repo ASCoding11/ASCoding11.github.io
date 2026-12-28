@@ -41,8 +41,9 @@ toast queue, panels, the Crew panel, the Stars card, the menu, input, saving, th
 
 **The rock beside the mine** (`js/deep.js`): on a computer the mine is a narrow column, so the rest of the screen has layers
 of rock that get darker with depth, roots under the trees, the depth of each shaft and finds on a loose grid: fossils,
-geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes that
-duck for 3 seconds when clicked. `KINDS` lists what lies in each mine; the same mine always has the same finds
+geodes of the ore of that depth, pools, chests, lava in Cinder Gorge, glowing mushrooms, and moles, worms and eyes. Each
+one answers a click (`o.hit`, `o.tap`): the animals duck for 3 seconds, pools and lava splash, the rest shake for half a
+second (`SHAKE`) and throw a little dust (`DUST` has the colors). `KINDS` lists what lies in each mine; the same mine always has the same finds
 (`MLDeep.at`), nothing is saved and nothing pays. A new mine needs a line in `KINDS`. Finds that stand still are drawn once
 and copied, so all of it costs about half a millisecond a frame; on the low graphics setting and with reduced motion
 nothing moves. Keep them paler than the mine (`SINK`), and keep the mine's own column free.
@@ -96,7 +97,8 @@ x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest
 **Gold veins** (`js/vein.js`, `D.VEIN`, `core.vein`, nothing saved) are the quick hand work of a mine that runs itself:
 from the second mine or the first cash-in on, a shaft on the screen hits gold 75 seconds into a visit, and again 200
 seconds after the last one was cracked. 30 taps open it, but one on the bright spot (`VEIN` in `game.js`; the nearest
-of its four places counts, so a thumb needn't aim) is worth three and the spot then jumps, so it is ten good taps. It
+of its four places counts, so a thumb needn't aim; all four stay under the shaft's number and share, which get a dark plate
+while a crystal or a vein glows there) is worth three and the spot then jumps, so it is ten good taps. It
 pays 120 seconds of what the mines earn by themselves (`core.cashFor(s, true)`, as an ad does, no boosts), a tenth at
 each of four steps and the rest at the end, so it is worth the same on day 12 as on day 1 (and more with Rich Veins, a Star Power). It waits: no countdown,
 nobody else cracks it, and it comes along to the mine the player goes to. The page picks the shaft (`veinTick`), never

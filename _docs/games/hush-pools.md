@@ -47,15 +47,26 @@ pools…") it runs 45 ms at a time by `MessageChannel`, not once a frame, and do
 lobby has no monster, so the player goes in as soon as the rest stands (`playable`) and the monster follows (`tail`:
 2 ms a frame, 6 on a slow one, from one second after going in; if a run needs it sooner it is made at once).
 `ensureWorld` finishes whatever is left of the level, so nothing can meet half of one. Only one thing of each kind is
-sent ahead on purpose: sending everything added 18 MB of memory. The monster is made once and put back to its start
+sent ahead on purpose: sending everything added 18 MB of memory. Of the eight faces only your own goes ahead (`R.textures(colour)`);
+a friend's goes when they turn up, and faces nobody wears never do. The monster is made once and put back to its start
 pose (`newPose`) for every new world, and the last level's materials are let go after the new one has been drawn
 (`oldMats`), so their shaders aren't made again.
 `__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
 
-**A slow screen (December 2026):** alone, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at most 0.05 s
-(`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a room it is
-still one step of at most 0.05 s a frame, so below 20 frames a second an online game runs slow, as before: changing that
-changes what the host is sent and judges, which is an owner's decision.
+**A slow screen (December 2026):** alone and in a room, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at
+most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a
+room the host works out speed from the stamps on the reports, and three steps stamped at once would look like a sprint or a
+cheat, so a report carries the moment its own step ends. `Net.played` is that moment: `playFrame` sets it before every step,
+counting back from when the picture began (not from when it ran, which varies on a slow computer). `Net.at()` gives it to
+whatever stamps something, so nothing is stamped later than a step still to come; it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
+step passes how much of the step was left (`late`). Stamps always rise (`Net.sent`), since the host skips a report no newer
+than the last; when the room's clock is put back a little they go on at nine tenths of their real spacing until it has caught
+up, because the host would hear reports squeezed together as running. A message without a place (chat, a marked spot, an item)
+keeps the last report's stamp (`Net.same`), or the host would take it for a report that you stood still and hear you as
+quieter than you are. The host judges its own player every step too, but sends the run once a frame, after the last step
+(`pubDue`), so its place, clock and stamp agree. A guest works out the run's clock from the host's stamp, so moving tiles are
+where the host has them. A slow computer now sends as often as a fast one; the fields sent, and what the host does with
+them, haven't changed.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
@@ -169,7 +180,10 @@ sideways), Memory Bridge (six rows of three tiles: the safe one in each row ligh
 you), Crushing Walls (one lane in three is safe, shown by a green light) and the Maintenance Lock: two red valves
 (hold E, loud) raise the water and a stair, four number pillars give the keypad code, and the door out opens.
 Everything that moves is worked out from the run's clock and seed (`updateDyn`, `plankAngle`, `moverPos`,
-`crushOut`, `memLit`), so every browser agrees without sending it.
+`crushOut`, `memLit`), so every browser agrees without sending it. A moving tile or a turning plank carries you by how far
+it has gone since your own last step (`p.gx`, `gy`, `gz` in `stepPlayer`), never by its own last move (`b.dx`): tiles and
+players don't take the same number of steps in a picture, and adding the tile's move on each of yours slid you off in one to
+two seconds. A jump of more than a metre (or a radian) is a jump in time, and carries nobody.
 
 **Items** (1–5): pebbles (6 to start, 3 more from each grey stone pile every 20 s; they skip on the water), bottles
 (loud, with an echo), wind-up toys (rattle for 8 s), flares (stun the monster for 5 s if it's within 6 m, and free
@@ -190,8 +204,11 @@ checkpoints and coins, and checks speed and floating; `hostAct` checks every thr
 rope; `hostStep` runs the monsters, items, valves, revives and the exit) and publishes it as JSON in its own node's
 `rs` about 10 times a second (`encodeRS`; clients check every value in `decodeRS`). Players move themselves (so
 jumps feel instant) and the host moves them only by teleport (`tp`), after a fall, a too-fast move, a revive or a
-checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`) and
-carries on. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
+checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`; it says how far each player's `ac` was handled, so a throw made while there was no host still counts, once, wherever the player is by then) and
+carries on. (A host on an older page doesn't say; then every action so far counts as done, so nothing is thrown or used twice.) A page the
+server has stopped answering, or that has just woken up or joined, neither makes itself host nor runs the run until it
+has been answered again for a moment (`Net.sure`), so somebody coming back never pulls the party into an old run. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
 (`hushpools:last`). `?dev=1` adds a fake-lag slider to Settings for testing.
 
 **Saved in this browser** (localStorage, all `hushpools:`): `name`, `set` (settings: sensitivity, field of view,

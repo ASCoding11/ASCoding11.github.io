@@ -1026,9 +1026,12 @@ function onEvent(type,a){
 let hardJust=false;
 function finishScore(){
   const g=game;if(!g)return;
+  bestNow=Math.max(bestNow,readNum(bestKey)); // another tab may have saved a better one since this game began
   if(g.score>bestNow){bestNow=g.score;store.set(bestKey,String(Math.floor(g.score)))}
   try{if(window.BackRoomStats){BackRoomStats.max(g.mode==='classic'?'classic':'sand',Math.floor(g.score));if(g.mode==='classic')BackRoomStats.max('lines',g.lines)}}catch(e){}
 }
+// A game left before it ends (Restart, Back to modes, the page closed) keeps a new best too.
+function keepBest(){if(screen==='game'&&game&&game.score>0)finishScore()}
 function startGame(m){
   ensureAudio();
   mode=m;paused=false;overT=-1;hardJust=false;lockFx=0;callouts.length=0;floaters.length=0;clearParticles();
@@ -1042,6 +1045,7 @@ function startGame(m){
   resize();kick();
 }
 function toModes(){
+  keepBest();
   game=null;screen='menu';paused=false;overT=-1;
   for(const id of ['pause','over','how'])$(id).hidden=true;
   $('menu').hidden=false;$('pauseBtn').hidden=true;
@@ -1049,7 +1053,7 @@ function toModes(){
 }
 function pause(){if(screen!=='game'||!game||game.phase==='over'||paused)return;paused=true;input.dir=0;input.l=input.r=input.soft=false;releaseTouch();$('pauseSub').textContent=game.mode==='classic'?'Classic':'Sand · '+sandCols+' colours';$('pause').hidden=false;$('resume').focus()}
 function resume(){if(!paused)return;paused=false;$('pause').hidden=true;$('how').hidden=true;last=performance.now()}
-function restart(){if(!game)return;startGame(game.mode)}
+function restart(){if(!game)return;keepBest();startGame(game.mode)}
 function showOver(){
   const g=game;if(!g)return;const sand=g.mode==='sand';
   $('overTitle').textContent=sand?'Sand overflow':'Topped out';
@@ -1120,7 +1124,9 @@ addEventListener('keydown',e=>{
   for(const a of acts){if(GAME_ACTS.indexOf(a)<0)continue;if(e.repeat&&a!=='soft')continue;act(a,true)}
 });
 addEventListener('keyup',e=>{const acts=KB.actionsFor(e.code);for(const a of acts)if(a==='left'||a==='right'||a==='soft')act(a,false)});
-addEventListener('blur',()=>{input.dir=0;input.l=input.r=input.soft=false;releaseTouch()});
+const letGo=()=>{input.dir=0;input.l=input.r=input.soft=false;releaseTouch()};
+addEventListener('blur',letGo);
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))letGo()},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // touch buttons
 const touchBtns=[...document.querySelectorAll('#touch button')];
@@ -1204,6 +1210,9 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 function kick(){if(!running&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame)}}
+// Before stats.js sends what it has as the page goes, hence the capture.
+addEventListener('pagehide',keepBest,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepBest()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(screen==='game'&&game&&game.phase!=='over')pause()}else kick()});
 addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(app);

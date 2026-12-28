@@ -7,6 +7,10 @@ const right = async (t, n) => { for (const [i, d] of await empty(t, n)) await fi
 const solve = async t => { await t.eval(() => __nf.fillAll(1)); await right(t, 1); };
 const day = t => t.eval(() => { const o = JSON.parse(localStorage['daily:ninefold']); return { played: o.played, wins: o.wins, streak: o.streak, max: o.maxStreak, levels: Object.keys((o.days['20261220'] || {}).lv || {}) }; });
 
+const UNLIMITED = 'an unlimited puzzle waits for you, the next is another one, and none counts for the day', TIMES = 'the best time is the fastest without a hint, and the average is of every puzzle', AGAIN = 'each level comes back as you left it: notes, clock, mistakes, hints and Undo', QUIET = 'with Show mistakes off a wrong number is not given away, until a hint takes it out';
+const ready = async t => { await t.needs(() => document.querySelector('#busy').hidden && !__nf.paused, 6000, 'the puzzle was not made'); await t.run(100); }, mode = async (t, n) => { await t.press(`#modeRow .seg button:nth-of-type(${n})`); await ready(t); }, level = async (t, n) => { await t.press(`#lvRow .seg button:nth-of-type(${n})`); await ready(t); };
+const board = t => t.eval(() => [...document.querySelectorAll('#board [data-i]')].map(e => { const n = [...e.querySelectorAll('.n span')].map(x => x.textContent).join(''); return n ? `(${n})` : e.textContent || '.'; }).join('')), secs = s => { const m = /(?:(\d+):)?(\d+):(\d\d)/.exec(s || ''); return m ? (+m[1] || 0) * 3600 + m[2] * 60 + +m[3] : null; };
+
 export default {
   still: true, flags: { 'ninefold:seen': '1', 'ninefold:renamed': '1' },
   ready: () => window.__nf && __nf.st,
@@ -52,6 +56,29 @@ export default {
       const r = await t.eval(() => ['easy', 'medium', 'hard'].map(l => { const p = __nf.dailyPuzzle('20261224', l), g = __nf.SU.fromStr(p), clues = g.filter(x => x).length; localStorage.removeItem('ninefold:cache'); return [l, __nf.SU.countSolutions(g, 2), clues >= __nf.SU.FLOOR[l] && clues < 60, __nf.SU.rate(g, 3).tier, __nf.dailyPuzzle('20261224', l) === p]; }));
       t.same(r, [['easy', 1, true, 1, true], ['medium', 1, true, 2, true], ['hard', 1, true, 3, true]], 'level, answers, enough numbers given, how hard, and the same again');
     },
+    [UNLIMITED]: async t => {
+      const p = () => t.eval(() => __nf.st.p), record = () => t.eval(() => localStorage['daily:ninefold'] || ''); await right(t, 2); const day = [await p(), await board(t)], was = await record(); await mode(t, 2); const one = await p(); t.check(one !== day[0], 'Unlimited gives the puzzle of the day'); await right(t, 3); const mine = await board(t);
+      await mode(t, 1); t.same([await p(), await board(t)], day, 'the puzzle of the day, back from Unlimited'); await mode(t, 2); t.same(await board(t), mine, 'the unlimited puzzle, back from the daily one'); await t.load(true); await mode(t, 2); t.same(await board(t), mine, 'the unlimited puzzle after opening the game again');
+      await t.press('#lvRow .newb'); await ready(t); const two = await p(); t.check(two !== one && two !== day[0], 'New puzzle gives the same puzzle again'); await solve(t); t.need(await t.seen('#endBox'), 'the last right number did not finish the puzzle'); await t.press('#endBox .row button:nth-child(2)'); await ready(t); const three = await p(); t.check(three !== two && !(await t.eval(() => __nf.st.done)), 'New puzzle on the finish card gives the solved one again');
+      t.same(await record(), was, 'the record of the daily puzzles after an unlimited one was solved'); await t.press('#statsBtn'); t.same(await t.text('.modal .lvt tr:nth-child(2) td:nth-child(2)'), '1', 'easy puzzles solved, in the statistics');
+    },
+    [TIMES]: async t => {
+      const took = [], badge = [], best = [], one = async (sec, hint) => { await t.run(sec * 1000); if (hint) { await t.press('#hintBtn'); await t.press('#hintBox button'); } await solve(t); took.push(secs(await t.text('#endBox h2'))); badge.push(await t.seen('#endBox .nb')); await t.press('#statsBtn'); best.push(secs(await t.text('.modal .lvt tr:nth-child(2) td:nth-child(3)'))); };
+      const next = async () => { await t.press('.modal .x'); await t.press('#endBox .row button:nth-child(2)'); await ready(t); }; await t.press('#modeRow .seg button:nth-of-type(2)'); await ready(t); await one(25); await next(); await one(14); await next(); await one(38); await next(); await one(9, true);
+      t.need(took[1] < took[0] && took[0] < took[2] && took[3] < took[1], 'the times on the finish cards: ' + took); t.same(best, [took[0], took[1], took[1], took[1]], `the best time in the statistics after puzzles of ${took} seconds, the last one with a hint`); t.same(badge, [true, true, false, false], 'the finish card says it is a new best time');
+      const rows = await t.eval(() => [...document.querySelectorAll('.modal .lvt tr')].slice(1).map(r => [...r.querySelectorAll('td')].slice(1).map(e => e.textContent))); t.same(rows[0][0], '4', 'easy puzzles solved'); t.same(secs(rows[0][2]), Math.floor(took.reduce((a, b) => a + b) / 4), 'the average of ' + took + ' seconds'); t.same(rows.slice(1).map(r => r[0]), ['0', '0'], 'medium and hard puzzles solved');
+    },
+    [AGAIN]: async t => {
+      const clean = await board(t), all = async () => ({ board: await board(t), red: await t.eval(() => document.querySelectorAll('#board .bad').length), 'hints and mistakes': await t.text('#meta') }), clock = async () => secs(await t.text('#timer'));
+      await right(t, 1); await t.press('#hintBtn'); await t.press('#hintBox button'); const l = await empty(t, 2); await fill(t, l[0][0], l[0][1] % 9 + 1); await t.press('#notesBtn'); await fill(t, l[1][0], l[1][1]); await fill(t, l[1][0], l[1][1] % 9 + 1); await t.press('#notesBtn'); await t.run(9000); const easy = await all(), at = await clock(); t.need(easy.red === 1 && easy.board.includes('(') && easy['hints and mistakes'] === '11' && at >= 9, 'the board before leaving it: ' + JSON.stringify([easy, at]));
+      await level(t, 2); t.check((await clock()) < 3, 'the clock of a medium puzzle just begun is at ' + await clock() + ' seconds'); await right(t, 2); const medium = await all(); await t.load(true); t.same(await all(), medium, 'the medium puzzle after opening the game again'); await level(t, 1); t.same(await all(), easy, 'the easy puzzle after opening the game again'); const now = await clock(); t.check(now >= at && now <= at + 2, `the clock was at ${at} seconds and comes back at ${now}`);
+      let n = 0; while (n < 9 && await t.eval(() => !document.querySelector('#undoBtn').disabled)) { await t.press('#undoBtn'); n++; } t.same([n, await board(t)], [5, clean], 'how often Undo goes back after opening the game again, and the board after that');
+    },
+    [QUIET]: async t => {
+      const off = async () => { await t.press('#setBtn'); const v = await t.eval(() => document.querySelector('#set-check').getAttribute('aria-checked')); return v; }, red = () => t.eval(() => document.querySelectorAll('#board .bad').length); t.same(await off(), 'true', 'Show mistakes at first'); await t.press('#set-check'); await t.press('.modal .x');
+      await t.eval(() => __nf.fillAll(2)); const [[a, x], [b, y]] = await empty(t, 2); await fill(t, a, x % 9 + 1); t.same([await red(), await t.text('#meta')], [0, ''], 'red numbers, and the count of mistakes, with Show mistakes off'); await fill(t, b, y); t.same([await t.eval(() => __nf.st.done), await red()], [false, 0], 'solved, and red numbers, with every cell full and one wrong'); t.check(await t.eval(() => document.querySelector('#toast').classList.contains('on')), 'a full grid that is wrong says nothing');
+      await t.load(true); t.same(await red(), 0, 'red numbers after opening the game again'); t.same(await off(), 'false', 'Show mistakes after opening the game again'); await t.press('.modal .x'); await t.press('#hintBtn'); t.same(await t.eval(([a, b]) => [__nf.st.v[a], __nf.st.v[b]], [a, b]), [0, y], 'the wrong number and the right one after a hint'); await t.press('#hintBox button'); await fill(t, a, x); t.check(await t.eval(() => __nf.st.done) && await t.seen('#endBox'), 'the right number did not win'); t.check(!/mistake/i.test(await t.text('#endBox .facts')), 'the finish card tells the mistakes');
+    },
   },
   breaks: [
     { name: 'a half-done puzzle is swapped at midnight', find: ': !st.began)) {', put: ': true)) {', test: BEGUN },
@@ -74,6 +101,20 @@ export default {
     { name: 'hints give a best time', find: 'if (!hints) { x.clean++;', put: '{ x.clean++;', test: 'a hint fills in a right number, says why, and gives no best time' },
     { name: 'notes stay', find: 'if (d && settings.autoNotes) {', put: 'if (false) {', test: 'notes go away when their number is placed beside them' },
     { name: 'the hard puzzle is an easy one', file: 'sudoku.js', find: 'if (countSolutions(g, 2) === 1 && rate(g, tier).solved)', put: 'if (clues > 30)', test: 'the three puzzles of a day are the same for everyone, with one answer each' },
+    { name: 'an unlimited puzzle is lost when you look at the daily one', find: '} else if (!newOne && saved &&', put: '} else if (false && saved &&', test: UNLIMITED },
+    { name: 'New puzzle gives the same one', find: '} else if (!newOne && saved &&', put: '} else if (saved &&', test: UNLIMITED },
+    { name: 'unlimited puzzles count for the day', find: "if (st.mode === 'daily') Daily.solved(st.day,", put: 'Daily.solved(today(),', test: UNLIMITED },
+    { name: 'the last time is the best', find: 'if (!x.best || secs < x.best) {', put: '{', test: TIMES },
+    { name: 'a puzzle with a hint is not in the average', find: 'x.n++; x.sum += Math.round(secs);', put: 'x.n++; if (!hints) x.sum += Math.round(secs);', test: TIMES },
+    { name: 'every time is a new best one', find: 'lastBest = recordLevel(st.lv, st.t, st.hints);', put: 'recordLevel(st.lv, st.t, st.hints); lastBest = true;', test: TIMES },
+    { name: 'every puzzle counts as a hard one', find: 'const o = lvStats(), x = o[lv];', put: 'const o = lvStats(), x = o.hard;', test: TIMES },
+    { name: 'the notes are not kept', find: 's.n = saved.n.map((x) => (+x || 0) & 511);', put: ';', test: AGAIN },
+    { name: 'the clock starts again', find: 's.t = +saved.t || 0;', put: '', test: AGAIN },
+    { name: 'the mistakes are forgotten', find: 's.miss = +saved.miss || 0;', put: '', test: AGAIN },
+    { name: 'Undo is empty after opening the game again', find: 'if (Array.isArray(saved.u)) s.u = saved.u;', put: '', test: AGAIN },
+    { name: 'wrong numbers are red all the same', find: 'const bad = v && !given && settings.check &&', put: 'const bad = v && !given &&', test: QUIET },
+    { name: 'the choice is not kept', find: "const saveSettings = () => store.set(SLUG + ':set', settings);", put: 'const saveSettings = () => {};', test: QUIET },
+    { name: 'a hint leaves a wrong number', find: 'const d = st.v[i];\n    change([[i, 0, 0, 0]]);', put: 'const d = st.v[i];', test: QUIET },
     { name: 'the game in progress is not kept', find: "function save() {\n  if (!st) return;", put: 'function save() {\n  return;' },
     { name: 'the pause does not stop the clock', find: 'return st && !st.done && !paused &&', put: 'return st && !st.done &&' },
   ],

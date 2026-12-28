@@ -122,7 +122,7 @@
     R.fs = { scene: new THREE.Scene(), cam: new THREE.Camera(), quad: q }; R.fs.scene.add(q);
 
     R.mPre = pass(`uniform sampler2D tA; uniform vec2 uPx;
-      vec3 s(vec2 o){ vec3 c = texture2D(tA, vUv + o * uPx).rgb; return min(c, vec3(60.0)); }
+      vec3 s(vec2 o){ vec3 c = texture2D(tA, vUv + o * uPx).rgb; return abs(c.r + c.g + c.b) < 2e4 ? clamp(c, 0.0, 60.0) : vec3(0.0); }   // (a spoilt pixel stays one pixel: the glow would spread it)
       float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }
       void main(){ vec3 a = s(vec2(-1, -1)), b = s(vec2(1, -1)), c = s(vec2(-1, 1)), d = s(vec2(1, 1));
         float wa = kw(a), wb = kw(b), wc = kw(c), wd = kw(d); vec3 col = (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd);   // Karis average: no fireflies
@@ -135,20 +135,20 @@
       void main(){ vec3 c = texture2D(tA, vUv + vec2(-1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(1, 0) * uPx).rgb + texture2D(tA, vUv + vec2(0, -1) * uPx).rgb + texture2D(tA, vUv + vec2(0, 1) * uPx).rgb;
         c = c * 0.125 + texture2D(tA, vUv).rgb * 0.5; gl_FragColor = vec4(texture2D(tB, vUv).rgb + c * uK, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uK: { value: 0.9 } });
     R.mFinal = pass(`uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uExp; uniform float uBloom; uniform float uTime; uniform float uHurt; uniform float uLow; uniform float uFade; uniform float uFlash; uniform float uAim; uniform float uLift;
-      uniform sampler2D tBl; uniform vec4 uBl; uniform vec4 uSp[4];
+      uniform sampler2D tBl; uniform vec4 uBl; uniform vec4 uSp[4]; uniform float uCool;
       ${LENS}
       float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
         // no colour fringing: until December 2026 red and blue were pulled apart toward the edges (each moved about 6 pixels
         // in the corners at 1080p), which turned anything a pixel fine, like distant chain-link in the searchlight, magenta and green
-        vec3 c = texture2D(tA, vUv).rgb;
+        vec3 c = texture2D(tA, vUv).rgb; if (!(abs(c.r + c.g + c.b) < 2e5)) c = vec3(0.0);
         vec3 b = texture2D(tB, vUv).rgb; c += b * uBloom; c += uFlash * vec3(1.0, 0.82, 0.6);
         c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, dot(c, vec3(0.2126, 0.7152, 0.0722))));      // the dark part of the picture gets more (sky.js: lift)
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(vec3(l), c, 1.08);                                   // filmic curve, pulled a little toward neutral so bright lights don't go neon
         vec3 t = aces(c); float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 0.9 - 0.25 * smoothstep(0.6, 1.0, tl));
-        t += vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows
+        t += uCool * mix(smoothstep(0.0, 0.03, tl), 1.0, clamp(uCool * 2.0 - 1.0, 0.0, 1.0)) * vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows: the moon's blue, so half of it by day and a fifth under a roof (uCool). It is added, so on near-black it is all there is to see: only the moon may turn black blue, elsewhere it fades out below 0.03
         t *= mix(vec3(1.0), vec3(1.05, 1.0, 0.93), smoothstep(0.45, 1.0, tl));     // warm highlights
         float vig = smoothstep(0.95, 0.25, sqrt(r2) * (1.25 - 0.15 * uAim)); t *= mix(0.42, 1.0, vig);
         float tg = dot(t, vec3(0.299, 0.587, 0.114)); t = mix(t, vec3(tg) * vec3(1.0, 0.9, 0.88), uLow * 0.6);
@@ -157,8 +157,8 @@
         t = pow(max(t, 0.0), vec3(1.0 / 2.2));
         float g = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 91.7) - 0.5; t += g * (0.035 * (1.0 - tl) + 0.012);
         gl_FragColor = vec4(t * uFade, 1.0); }`, { tA: { value: null }, tB: { value: null }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uBloom: { value: 0.09 }, uTime: { value: 0 }, uHurt: { value: 0 }, uLow: { value: 0 }, uFade: { value: 1 }, uFlash: { value: 0 }, uAim: { value: 0 }, uLift: { value: 1 },
-      tBl: { value: null }, uBl: { value: new THREE.Vector4(0, 0, 1, 16 / 9) }, uSp: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0.2, 0)) } });
-    R.exposure = 1; R.lift = 1; R.hooks = []; R.w = 0; R.h = 0;
+      tBl: { value: null }, uCool: { value: 1 }, uBl: { value: new THREE.Vector4(0, 0, 1, 16 / 9) }, uSp: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0.2, 0)) } });
+    R.exposure = 1; R.lift = 1; R.cool = 1; R.roof = -1; R.hooks = []; R.w = 0; R.h = 0;
     R.resize();
     // iPhone Safari sends 'resize' before the page has its new size (hiding the toolbar, turning the phone), so also
     // watch the game area itself, and check again a moment after anything that can change the size
@@ -231,6 +231,15 @@
   const hide = (l, on) => { for (let i = 0; i < l.length; i++) l[i].layers.mask = on ? 0 : 2; };
   function gunPass(list, other) { const r = R.renderer, gl = r.getContext(); hide(other, true); gl.depthRange(0, NEAR); MO.fx.forGun(true); r.render(R.scene, R.wcam); MO.fx.forGun(false); gl.depthRange(0, 1); hide(other, false); }
   const size = new THREE.Vector2(); R.frame = 0;
+  /* how blue the darkest parts are: the mood's R.cool in the open, a fifth of it under a roof (MO.props.dry), where no
+     moon shines and it turned black iron navy. Eased over a doorway, at once on a cut or a jump. */
+  const was = { x: 1e9, z: 0 };
+  function cool(dt) {
+    const c = R.camera.position; let roof = 0;
+    for (const b of MO.props.dry) if (c.x > b.minX && c.x < b.maxX && c.z > b.minZ && c.z < b.maxZ && c.y < b.maxY) { roof = 1; break; }
+    if (R.roof < 0 || Math.hypot(c.x - was.x, c.z - was.z) > 3) R.roof = roof; else R.roof += (roof - R.roof) * (1 - Math.exp(-dt * 5));
+    was.x = c.x; was.z = c.z; return R.cool * (1 - 0.8 * R.roof);
+  }
   R.render = (time, dt) => {
     const r = R.renderer; r.getDrawingBufferSize(size);
     const w = Math.max(2, Math.floor(size.x)), h = Math.max(2, Math.floor(size.y));
@@ -254,7 +263,7 @@
     for (let i = B.length - 1; i > 0; i--) {     // add each smaller level into the one above it (additive blend into the existing target)
       R.mAdd.uniforms.tA.value = B[i].texture; R.mAdd.uniforms.uPx.value.set(1 / B[i].width, 1 / B[i].height); blit(R.mAdd, B[i - 1]);
     }
-    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; const bk = MO.settings.bright || 1; u.uExp.value = R.exposure * Math.pow(bk, 0.4); u.uLift.value = R.lift * Math.pow(bk, 0.6);      // Settings: Brightness, mostly in the dark part (all of it there, 0.4 of it in what is lit)
+    const u = R.mFinal.uniforms; u.tA.value = R.hdr.texture; u.tB.value = B[0].texture; u.uTime.value = time; const bk = MO.settings.bright || 1; u.uExp.value = R.exposure * Math.pow(bk, 0.4); u.uLift.value = R.lift * Math.pow(bk, 0.6); u.uCool.value = cool(dt);      // Settings: Brightness, mostly in the dark part (all of it there, 0.4 of it in what is lit)
     if (!u.tBl.value) bakeLens(); if (MO.mission && MO.mission.state === 'title') u.uBl.value.x = 0;      // (no blood on the title after quitting a fight)
     blit(R.mFinal, null);
   };
