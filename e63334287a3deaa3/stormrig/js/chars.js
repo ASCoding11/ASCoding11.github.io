@@ -1124,6 +1124,15 @@
     return out;
   }
   var _sl = new T.Vector2(), _sn = new T.Vector3();
+  // A step, not a slope, between where the body stands (ax, az, at height y) and a foot at (x, z): going there a fifth of the way at a time,
+  // the ground jumps by more than any hill would. A foot past one stays on the level the body stands on. rise: the drawn rock is what counts
+  function stepBetween(ax, az, x, z, y, rise) {
+    for (var i = 1, last = y; i <= 5; i++) {
+      var px = ax + (x - ax) * i / 5, pz = az + (z - az) * i / 5, h = SR.W.ground(px, pz, y + 0.55, 0.05, _fg).y; if (rise) h += SR.W.rise(px, h, pz, true);
+      if (Math.abs(h - last) > 0.17) return true; last = h;
+    }
+    return false;
+  }
   AP._legs = function (dt, free, gfree) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
@@ -1228,9 +1237,12 @@
       var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y;
       // (his own feet: all the way onto what is drawn, not by the difference from a second look at what stops him, which on the rocks can be 15 cm out)
       if (this.up != null) g += SR.W.rise(_ft[s].x, g, _ft[s].z, true);
+      var lv = ry - (this.sole || 0);   // (at a kerb or a stair the foot goes to it; a ledge or a face further off is not stretched up or down to)
+      var off = Math.abs(g - lv);
+      if (off > 0.3 || off > 0.22 && stepBetween(R.position.x, R.position.z, _ft[s].x, _ft[s].z, lv, this.up != null)) g = lv;
       var gs = g; g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (lift > 0.25) dd *= 0.4;                          // a foot swinging high through the air mostly keeps its arc
-      fd[s] += (dd - fd[s]) * (kg + (1 - kg) * down);      // (a boot that is down on a hill is on it now, not a moment behind him)
+      fd[s] += (dd - fd[s]) * (Math.abs(dd - fd[s]) > 0.12 ? kg : kg + (1 - kg) * down);   // (a boot that is down on a hill is on it now, not a moment behind him; over an edge it takes a few frames)
       if (!hill) continue;
       // and the sole lies along the slope: the boot turns about the ankle, which goes up by what that takes off its height
       slope(_ft[s].x, _ft[s].z, gs, _sl).multiplyScalar(down * M.sat(gfree));
@@ -1262,7 +1274,17 @@
   AP._above = function () {
     for (var b = this.bones, fd = this._fd, pl = this.plane, o = this.root.position, i = 0, up = false; i < 2; i++) {
       var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
-      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var toe = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq), y = toe.y, t = this._ft2 && this._ft2[s], n = (t ? t.x * toe.x + t.y * toe.z : 0) + o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
+      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var t = this._ft2 && this._ft2[s], kit = this.boots;
+      if (kit) {   // (a suit: the lowest point of the boot as it will be drawn, against the ground the sole stands on)
+        bl.updateWorldMatrix(true, false); for (var j = 0, need = 0, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
+          var c = kit[s][j]; _v.copy(c.p).applyMatrix4(b[c.bone].matrixWorld).sub(ank).applyQuaternion(_fdq);
+          var x = _ft[s].x + _v.x, z = _ft[s].z + _v.z, gp = o.y - (this.sole || 0) + (fd ? fd[s] : 0) + (t ? t.x * _v.x + t.y * _v.z : 0) + (pl ? pl.x * (x - o.x) + pl.y * (z - o.z) : 0);
+          need = Math.max(need, gp - _ft[s].y - _v.y);
+        }
+        if (need > 0.002) { _ft[s].y += need; up = true; }
+        continue;
+      }
+      var toe = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq), y = toe.y, n = (t ? t.x * toe.x + t.y * toe.z : 0) + o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
       if (n > 0.002) { _ft[s].y += n; up = true; }
     }
     return up;
