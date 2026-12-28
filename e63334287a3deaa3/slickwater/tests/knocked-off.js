@@ -12,12 +12,15 @@ const ready = async () => { for (let i = 0, t0 = await ev(() => RP.G.time); i < 
 await ready();
 let last = null;
 for (const [name, side, speed] of [['from the left', -1, 6], ['from the right', 1, 6], ['from behind', 0, 11]]) {
+  // (up to four riders are looked at: when nobody comes by with room for the car beside them, there is nothing to hit yet and the player goes to the next one)
+  let got = null;
+  for (let go = 0; go < 4 && !got; go++) {
   const near = await ev(() => {
-    const C = RP.Couriers, P = RP.G.player; let r = null; for (let i = 0; i < 80 && !(r = C.list.find(r => r.sp > 3.5 && !r.link && !r.why)); i++) __RP__.sim(15); if (!r) return false;
+    const C = RP.Couriers, P = RP.G.player; let r = null; const seen = window.__seen = window.__seen || new Set(); for (let i = 0; i < 80 && !(r = C.list.find(r => r.sp > 3.5 && !r.link && !r.why && !seen.has(r)) || C.list.find(r => r.sp > 3.5 && !r.link && !r.why)); i++) __RP__.sim(15); if (!r) return false; seen.add(r);
     P.pos.set(r.v.pos.x - Math.sin(r.v.yaw) * 6, r.v.pos.y, r.v.pos.z - Math.cos(r.v.yaw) * 6); return true;
   }); if (near) await ready();
   // the car starts beside the rider and keeps up with them on its way in, with nobody at the wheel; the player stands close by (people far from the player are taken off the street)
-  const got = await ev(([side, speed]) => {
+  got = await ev(([side, speed]) => {
     const C = RP.Couriers, V = RP.Vehicles, P = RP.G.player.pos, W = RP.W, near = [];
     // (nothing may stand where the car starts, a parked car above all: that would shove it round before it gets to the rider)
     const room = v => { if (!side) return true; const c = Math.cos(v.yaw) * side, s = -Math.sin(v.yaw) * side, tr = RP.Parcels.list.find(o => o.v === v); for (let m = 1.4; m < 6; m += 0.6) { const x = v.pos.x + c * m, z = v.pos.z + s * m; W.near(x, z, 1.3, near); for (let i = 0; i < W.nearN; i++) { const b = near[i], q = W.toLocal(b, x, z, { x: 0, z: 0 }); if (b !== v.box && !(tr && b === tr.box) && !b.nocol && b.y1 > v.pos.y + 0.35 && b.y0 < v.pos.y + 1.4 && Math.abs(q.x) < b.hx + 1.1 && Math.abs(q.z) < b.hz + 1.1) return false; } } return true; };
@@ -29,6 +32,7 @@ for (const [name, side, speed] of [['from the left', -1, 6], ['from the right', 
     for (let i = 0; i < 90 && !v.empty; i++) { push(); rode = RP.Saddle.who(v); RP._noDraw = true; __RP__.step(1); RP._noDraw = false; hit++; }
     const m = window.__m; window.__where = () => { const m = window.__m, g = m && m.actor && m.actor.rag; return g ? [g.p.pelvis.x, g.p.pelvis.z, g.p.pelvis.y] : [m.pos.x, m.pos.z, m.pos.y]; }; if (m) window.__p0 = window.__where(); __RP__.step(1); return { hit, off: v.empty, rode, now: m && m.actor && [m.actor.body, m.h && m.h.tint], same: !rode || !!(m && m.actor && m.h) && m.actor.body === rode && !m.h.tint, who: !!m, down: m && m.state, y, bike: [v.vx, v.vz], sp: r.sp };
   }, [side, speed]);
+  }
   if (!got || !got.off) { ok(name + ': the rider was hit', false); log(JSON.stringify(got)); continue; }
   const tag = name.split(' ').pop(); await shot(tag + '0'); const out = [];
   for (const n of [15, 25, 80]) { out.push(await ev(n => { __RP__.sim(n); const m = window.__m, v = window.__b, A = m && m.actor, h = A && A.root ? A.root.position : m && m.pos; return { roll: +v.roll.toFixed(2), v: +Math.hypot(v.vx, v.vz).toFixed(1), at: m && [m.pos.x, m.pos.z], st: m && m.state }; }, n)); await shot(tag + (out.length)); }
