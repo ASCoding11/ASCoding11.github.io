@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
+     items: [
+      'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',
+      'Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.',
+      'Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.']},
     {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
      items: [
       'Your character now works with the Medkit while healing, instead of holding it still.',

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: cleaner Medkit, aiming and pickup moves": "Battle Royale: botiquín, apuntado y recogida más pulidos",
+    "The Medkit's lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.": "La tapa del botiquín ahora se abre a la vista mientras te curas y se cierra al final, sin que los brazos atraviesen la caja.",
+    "Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.": "Si cambias de arma mientras apuntas con un rifle, la cámara ahora espera a que el rifle baje y salga de la vista antes de alejarse.",
+    "Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.": "Al recoger algo cuesta abajo, en una pendiente o rampa, tu personaje se agacha, baja un paso y acerca más la mano.",
     "Battle Royale: better Medkit, swap and pickup moves": "Battle Royale: mejores movimientos del botiquín, al cambiar y al recoger",
     "Your character now works with the Medkit while healing, instead of holding it still.": "Tu personaje ahora usa el botiquín mientras se cura, en vez de sostenerlo quieto.",
     "Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.": "Si cambias de arma mientras apuntas con un rifle, ahora baja hasta salir de la vista en vez de desaparecer.",
