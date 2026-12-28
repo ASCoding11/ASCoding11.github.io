@@ -34,7 +34,8 @@ Should the bot pickup change be merged into Battle Royale for everyone, once it 
 ## Next, in order
 
 1. Stormrig round: merge newest main, run `node _tests/run.mjs stormrig --workers=1` (about 15 minutes), look at the landing
-   slide and at Low graphics, delete this `_docs/handoff/` folder, open the pull request with the label `no-news`, merge when green.
+   slide and at Low graphics, copy the bot pickup patch
+   somewhere safe (it exists only here), delete this `_docs/handoff/` folder, open the pull request with the label `no-news`, merge when green.
    If the `news` check fails because the label came a moment late, merge newest main and push once more.
 2. Bot pickup, only after a yes: own branch from main, `git am -3` the patch, full Battle Royale test, two windows in one
    unranked room, then its own pull request.
