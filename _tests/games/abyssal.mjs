@@ -11,7 +11,7 @@ const log = t => t.eval(() => [...document.querySelectorAll('#log li')].map(l =>
 // the time of this prompt runs out (its first twenty seconds are taken off)
 const late = async t => { await t.eval(() => { S.tStart -= 20000; }); await t.run(5500); };
 const HOW = 'a word from the question, a first name, one s too many or an accent does not make an answer wrong', CLOCK = 'every prompt has its own full time: a wrong answer takes nothing off it, and reading the last answer costs none', HANDS = 'a whole dive can be made with the keyboard alone, and one Enter too many skips nothing',
-  MISSED = 'a missed day ends the streak, and making its dive later in the Archive does not mend it';
+  MISSED = 'a missed day ends the streak, and making its dive later in the Archive does not mend it', THE = 'a name with “the musical” or “the show” after it is taken, and with “musical” or “show” alone';
 // the streak in the menu at the side
 const streak = async t => { await t.press('#menuBtn'); const s = await t.text('#navStreak'); await t.key('Escape'); t.check(!await t.seen('#drawer'), 'Escape does not close the menu'); return +(/\d+/.exec(s) || [0])[0]; };
 // every prompt with a word that may come along: [the prompt, the word, how many answers are not taken with it, one of them]
@@ -93,6 +93,10 @@ export default {
       }); t.need(ways.every(Boolean), 'no prompt to try one of these on: ' + JSON.stringify(ways)); await t.eval(() => showPrompt());
       for (const [typed, meant, pts] of ways) { const had = await t.eval(() => S.pts); await say(t, typed); t.need(await t.eval(() => S.answered), `“${typed}” is turned down: ` + await t.text('#fb')); await sunk(t); t.same([(await t.text('#tierName')).split(' · ')[0], await t.eval(() => S.pts) - had, await t.seen('#autoNote')], [meant, pts, false], `what “${typed}” was taken for, its points, and whether it was called a mistake`); await next(t); }
     },
+    [THE]: async t => {
+      const l = await t.eval(() => [...PROMPTS, ...Object.values(PACKS).flatMap(p => p.prompts)].flatMap(p => (p.strip || []).filter(w => /^the ./.test(w)).flatMap(w => [w, w.slice(4)].map(w => { const no = p.recs.filter(r => { const l = lookup(p, r.display + ' ' + w); return l.rec !== r || l.corrected; }); return [p.q, w, p.recs.length, no.length, no[0]?.display]; })))); t.check(l.length > 1, 'no prompt lets “the” and a word come along');
+      for (const [q, w, all, n, one] of l) t.check(!n, `${n} of ${all} names are not taken, or called a mistake, with “${w}” after them where you have to name ${q}: ${one} ${w}`);
+    },
     [CLOCK]: async t => {
       const left = async () => +(await t.text('#timeNum')), full = await t.eval(() => ROUND_SECONDS), about = async (want, when) => { const s = await left(); t.check(Math.abs(s - want) <= 1, `${when} the clock says ${s}, not about ${want}`); };
       await t.press('#startBtn'); await about(full, 'at the first prompt'); await t.run(8000); await about(full - 8, 'after 8 seconds'); for (let i = 0; i < 3; i++) { await say(t, 'qqqq' + i); t.need(await t.eval(() => !S.answered), 'a wrong answer ended the prompt'); } await about(full - 8, 'after three wrong answers'); await t.run(8000); await about(full - 16, 'after 16 seconds');
@@ -119,6 +123,8 @@ export default {
     { name: 'a first name makes it wrong', find: 'if(p.last){ const w=n.split', put: 'if(false){ const w=n.split', test: HOW },
     { name: 'one s too many is a mistake', find: 'if(k.endsWith("s")) v.push(k.slice(0,-1));', put: '', test: HOW },
     { name: 'an accent makes it wrong', find: '.normalize("NFD")', put: '', test: HOW },
+    { name: 'only the word is dropped and “the” stays', find: '"\\\\b(the )?("', put: '"\\\\b("', test: THE },
+    { name: 'the word counts only with “the” before it', find: 'p.strip.map(w=>norm(w)).join', put: 'p.strip.map(w=>norm(w,true)).join', test: THE },
     { name: 'the clock of the first prompt runs through all of them', find: 'S.playing=true; S.tStart=performance.now();', put: 'S.playing=true; if(!S.i) S.tStart=performance.now();', test: CLOCK },
     { name: 'a wrong answer winds the clock up again', find: 'f.classList.add("shake");', put: 'f.classList.add("shake"); S.tStart=performance.now();', test: CLOCK },
     { name: 'a wrong answer costs five seconds', find: 'f.classList.add("shake");', put: 'f.classList.add("shake"); S.tStart-=5000;', test: CLOCK },
