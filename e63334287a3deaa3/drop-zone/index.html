@@ -8320,6 +8320,11 @@ function poseModel(e,dt){
   u.dv=(u.dv||0)+((air?clamp((-(e.pitch||0)-.3)/.55,0,1):0)-(u.dv||0))*(1-Math.exp(-dt*4));
   // on the ground the body also leans into a speed-up and back out of a stop (u.acc, smoothed), and into turns while running
   u.acc=(u.acc||0)+(clamp(dt>0?(sp-(u.sp0||0))/dt:0,-40,40)-(u.acc||0))*(1-Math.exp(-dt*10));u.sp0=sp;
+  // and the chest is thrown after it (u.ln, forward when more than nothing; added below): it dips into a start, and at a stop
+  // goes back past upright and settles. A spring, so it overshoots a little; running backwards, the other way round.
+  if(sp>.5)u.fdir=fwd/sp;
+  const lnt=RM||air||e.glide||e.st!=='ground'||e.dn?0:clamp((u.acc-clamp(u.acc,-3,3))*.019,-.26,.26)*(u.fdir||0)*(1-.6*(e.aimK||0)),lnh=Math.min(dt,.05)/2;
+  for(let i=0;i<2;i++){u.lnv=(u.lnv||0)+(260*(lnt-(u.ln||0))-17*(u.lnv||0))*lnh;u.ln=(u.ln||0)+u.lnv*lnh}
   const ptg=air?-1.38-.62*u.dv+1.1*jumpK:e.glide?(GS?GS.pit:-.3):-.09*rk*Math.sign(fwd+.01)*Math.min(1,Math.abs(fwd)/(sp+.01)+.2)-(RM?0:clamp(u.acc*.006,-.07,.09));
   u.pit+=(ptg-u.pit)*(air?1-Math.exp(-dt*5):k8);
   u.roll+=((RM?0:e.glide?clamp(yr*.2-lat*.035,-.42,.42):air?clamp(yr*.22-lat*.02,-.35,.35):e.onGround?clamp(yr*rk*.05,-.1,.1):0)-u.roll)*k8;
@@ -8505,6 +8510,7 @@ function poseModel(e,dt){
   u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
+  if(u.ln<-.02&&e.onGround&&!lo){const q=Math.min(1.6,-u.ln*7);m.position.y-=q*.05*BS;L0.k+=q*.2;L1.k+=q*.28;L0.rotation.x+=q*.09;L1.rotation.x+=q*.11}   // (and the knees give under a stop)
   if(u.bj>.001){for(const [i,v] of BUILD_JAB)pf[i]+=v*u.bj;
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
@@ -8529,6 +8535,7 @@ function poseModel(e,dt){
   // where you stand), the head looks the way, and the arms and gun swing about the shoulders (below). Drawing only.
   u.aim=(u.aim||0)+((WEAP[u.gk]&&e.st==='ground'&&!lo&&!dn&&!(e.useT>0)?clamp(u.ep,-AIM_MAX,AIM_MAX):0)-(u.aim||0))*(1-Math.exp(-dt*14));
   if(u.aim&&u.bones){u.bones[1].rotation.x+=.2*u.aim;u.bones[7].rotation.x+=.45*u.aim}
+  if(u.ln&&u.bones){u.bones[1].rotation.x-=u.ln;u.bones[7].rotation.x+=.7*u.ln}   // (the start and stop lean; the eyes stay ahead)
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
