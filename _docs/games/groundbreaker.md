@@ -45,7 +45,8 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
-- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last He is hidden while the camera is within about a metre of his head or his middle (looking steeply up from the ground puts it by his feet). `tests/camera.js` plays each chapter from a seed, so a failure can be played again exactly: `SEEDS=11 node tests/camera.js 1 bot`. The seeds in `MORE` once failed and are always played too.
+- **Walking inside a broken-open building**: once a building has a hole in it, `W.move` (`js/world.js`) asks the building which cells still stand (`BP.wall` in `js/city.js`), as flying already did. Before, it was one solid block to anyone on foot, so smashing down into one flung the hero up to 6 m sideways into its outer wall. Checked in `tests/fight.js`.
   word on where it is every frame: off every wall, nothing between it and him (a lamp post may pass), under a bridge and not
   on top of it. With a wall at his back there is no room behind him, so it goes to where his head is and he is not drawn
   (`P.actor.root.visible`; a scene that hides him must use `actor.setVisible`, which the camera respects).
@@ -111,14 +112,19 @@ why) before changing it.
   straight from a function, so a new blow over an old one, or a new state over an old one, used to appear whole in one frame.
   `actor.cut(layer, seconds)` makes a layer ease to its new pose from the last one it showed: call it whenever a layer's pose
   changes at once. The furthest his hand or foot jumps between blows went from 1.47 m to .22 m, theirs from 2.04 m to .70 m. The blow
-  itself is left out of that measurement: a fist really does travel half a metre a frame. Still to do: an enemy
-  sent flying out of a stagger, which can still move a hand or foot over half a metre in a frame.
+  itself is left out of that measurement: a fist really does travel half a metre a frame.
 - **Blow after blow on the street** (December 2026; `punch`, `rush` and the rush's arrival in `js/hero.js`, `m.quick` in `js/chars.js`;
   `tests/moves.js`): the furthest a hand or foot jumps in one frame went from .96 m to .43 m, the blows themselves included. Three causes:
   reaching the enemy skipped the rest of the wind-up (now it is played through quickly, in .05 to .08 s, by `m.quick`, and the blow lands
   that much after he arrives instead of .035 s); a punch thrown in the air still held the last ground punch in `S.mv` and wound it back
   (`punch` now lets go of it); and the two big swings went out in .06 s (now .09 s). In the air chain the damage still comes as the swing
   starts, so there the fist arrives .13 s after it, not .08 s.
+- **Taking the blows on the street** (December 2026; `_takeBlow` and `_legs` in `js/chars.js`, `down` on two layers in `js/foe.js`;
+  `tests/moves.js`, `tests/film.js` strip `foeCombo`): the furthest an enemy's hand or foot jumps in one frame went from .73 m to .44 m,
+  with half as many jumps. Two causes. A blow kicks the chest over in one frame, and the arms and legs copied it at once; now they follow
+  a second, slower spring (`HARM`), so the chest goes first and the limbs trail it. And someone thrown on his back, or lying there, still
+  had his feet held to the street and then let go; a layer marked `down = 1` (`knock` and `flat`) lets go of them as it fades in. Mark any
+  new layer that takes a body off its feet the same way.
 - **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and

@@ -152,6 +152,7 @@
         for (var i = 0; i < ln; i++) {
           var b = l[i];
           if (b.y0 >= p.y + height || b.nocol) continue;
+          if (b.cut) { var c = b.bld.wall(p.x, p.z, r, p.y + step, p.y + height); if (c) { p.x += c.x * c.pen; p.z += c.z * c.pen; pushed = true; hits++; W.lastHit.box = b; W.lastHit.nx = c.x; W.lastHit.nz = c.z; W.lastHit.top = c.top; } continue; }   // broken open: cell by cell, as for a flier (as one solid block it threw her 6 m into the far wall the moment she stood in the hole)
           toLocal(b, p.x, p.z, _l);
           var cx = M.clamp(_l.x, -b.hx, b.hx), cz = M.clamp(_l.z, -b.hz, b.hz);
           var top = topAt(b, cz);

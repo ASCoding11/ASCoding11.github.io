@@ -122,7 +122,7 @@
     R.fs = { scene: new THREE.Scene(), cam: new THREE.Camera(), quad: q }; R.fs.scene.add(q);
 
     R.mPre = pass(`uniform sampler2D tA; uniform vec2 uPx;
-      vec3 s(vec2 o){ vec3 c = texture2D(tA, vUv + o * uPx).rgb; return min(c, vec3(60.0)); }
+      vec3 s(vec2 o){ vec3 c = texture2D(tA, vUv + o * uPx).rgb; return abs(c.r + c.g + c.b) < 2e4 ? clamp(c, 0.0, 60.0) : vec3(0.0); }   // (a spoilt pixel stays one pixel: the glow would spread it)
       float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }
       void main(){ vec3 a = s(vec2(-1, -1)), b = s(vec2(1, -1)), c = s(vec2(-1, 1)), d = s(vec2(1, 1));
         float wa = kw(a), wb = kw(b), wc = kw(c), wd = kw(d); vec3 col = (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd);   // Karis average: no fireflies
@@ -142,13 +142,13 @@
       void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);
         // no colour fringing: until December 2026 red and blue were pulled apart toward the edges (each moved about 6 pixels
         // in the corners at 1080p), which turned anything a pixel fine, like distant chain-link in the searchlight, magenta and green
-        vec3 c = texture2D(tA, vUv).rgb;
+        vec3 c = texture2D(tA, vUv).rgb; if (!(abs(c.r + c.g + c.b) < 2e5)) c = vec3(0.0);
         vec3 b = texture2D(tB, vUv).rgb; c += b * uBloom; c += uFlash * vec3(1.0, 0.82, 0.6);
         c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, dot(c, vec3(0.2126, 0.7152, 0.0722))));      // the dark part of the picture gets more (sky.js: lift)
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         c = mix(vec3(l), c, 1.08);                                   // filmic curve, pulled a little toward neutral so bright lights don't go neon
         vec3 t = aces(c); float tl = dot(t, vec3(0.2126, 0.7152, 0.0722)); t = mix(vec3(tl), t, 0.9 - 0.25 * smoothstep(0.6, 1.0, tl));
-        t += uCool * vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows: the moon's blue, so half of it by day and a fifth under a roof (uCool)
+        t += uCool * mix(smoothstep(0.0, 0.03, tl), 1.0, clamp(uCool * 2.0 - 1.0, 0.0, 1.0)) * vec3(-0.012, 0.004, 0.022) * (1.0 - smoothstep(0.0, 0.35, tl));      // cool shadows: the moon's blue, so half of it by day and a fifth under a roof (uCool). It is added, so on near-black it is all there is to see: only the moon may turn black blue, elsewhere it fades out below 0.03
         t *= mix(vec3(1.0), vec3(1.05, 1.0, 0.93), smoothstep(0.45, 1.0, tl));     // warm highlights
         float vig = smoothstep(0.95, 0.25, sqrt(r2) * (1.25 - 0.15 * uAim)); t *= mix(0.42, 1.0, vig);
         float tg = dot(t, vec3(0.299, 0.587, 0.114)); t = mix(t, vec3(tg) * vec3(1.0, 0.9, 0.88), uLow * 0.6);
