@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash with friends keeps up on slow computers": "Dark Splash con amigos va al día en ordenadores lentos",
+    "Dark Splash": "Dark Splash",
+    "In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.": "En una sala, un ordenador lento ya no juega a cámara lenta: caminas, saltas y vadeas a la misma velocidad que los demás.",
+    "If the player running the room has a slow computer, the monster and the clock no longer slow down for the whole room.": "Si quien lleva la sala tiene un ordenador lento, el monstruo y el reloj ya no se ralentizan para toda la sala.",
+    "Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.": "Las losas móviles y los tablones giratorios ahora te llevan con ellos, a solas y con amigos. Antes, si te quedabas quieto, acababas en el agua en uno o dos segundos.",
+    "Stackfall: your best score is always kept": "Stackfall: tu mejor puntuación siempre se guarda",
+    "Stackfall": "Stackfall",
+    "Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.": "Reinicia, vuelve a los modos o cierra el juego en plena partida récord y tu nueva mejor puntuación cuenta igual.",
     "Docket now reads Moodle and Schoology": "Docket ahora lee Moodle y Schoology",
     "Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.": "Suelta tu archivo de calendario de Moodle o Schoology y Docket convierte las fechas de entrega en tareas que puede planificar. Los cuestionarios de Moodle entran como cuestionarios, con la clase ya puesta.",
     "Choose several calendar files at once and Docket now adds all of them, not just the first.": "Elige varios archivos de calendario a la vez y Docket ahora los añade todos, no solo el primero.",
