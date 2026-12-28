@@ -61,6 +61,7 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   the ground. An actor without them (everybody bare or in clothes) keeps the old bare-foot clearance. A new suit gets this by putting
   its boot plates on `foot_*` / `ball_*` joints.
 - **A foot at a ledge** (`stepBetween` and `_legs` in `js/chars.js`, drawing only): a foot follows the ground under it only within 30 cm
+- **The legs during a dash** (`js/bird.js`, drawing only): the pose is driven with at most `TF.sprint`, whatever speed the body has; told the dash's 34 m/s it folded into a deep crouch as the dash ended.
   of the body's level (`root.y - sole`), or 22 cm where the ground between jumps by more than 17 cm in a fifth of the way. Past that it
   stays on the body's level. A change of more than 12 cm in a foot's ground is eased over a few frames.
 - The hill sorting behind `W.skin` is spread over frames (`skin.work(ms, camera)`, called from `SR.Mat.lod`); it returns null until ready.

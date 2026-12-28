@@ -328,6 +328,21 @@ export default {
       }
     },
 
+    'a dash on the ground is run out of: you do not fold down into a crouch when it ends': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; }); const P = SR.G.player; P.god = true; P.can.dash = true;
+        const v = new THREE.Vector3(); window.__pel = 9; SR.on('drawn', () => { const a = SR.G.player.actor; if (window.__pel == null) return; a.root.updateMatrixWorld(true); window.__pel = Math.min(window.__pel, a.bones.pelvis.getWorldPosition(v).y - a.root.position.y); });
+        const was = SR.In.pressed; SR.In.pressed = k => { if (k === 'sprint' && window.__dash) { window.__dash = false; return true; } return was(k); }; });
+      // to the right, and backwards, on the flat of the harbour
+      for (const stick of [[1, 0], [0, -1]]) {
+        await t.eval(() => { const P = SR.G.player; P.vel.set(0, 0, 0); P.dashCool = 0; P.place(432, SR.W.ground(432, 720, 8, .5).y, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); });
+        await t.run(900); await t.eval(s => { window.__pel = 9; SR.In.fake = { stick: s }; }, stick); await t.run(40);
+        await t.eval(() => { window.__dash = true; }); await t.run(30); const dashed = await t.eval(() => { SR.In.fake = null; return SR.G.player.S.dashT > 0; }); await t.run(1100);
+        const low = await t.eval(() => window.__pel);
+        t.check(dashed, 'no dash happened with the stick at ' + stick); t.check(low > .65, 'the hips drop to ' + low.toFixed(2) + ' m after a dash with the stick at ' + stick);
+      }
+    },
+
     'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player, W = SR.W, lv = SR.G.level.lv, V = THREE.Vector3; SR.R.q.lod = [5000, 6000]; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
@@ -660,6 +675,7 @@ export default {
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a foot reaches for whatever is under it', file: 'js/chars.js', find: 'off > 0.3 || off > 0.22 &&', put: 'off > 9 || off > 9 &&', test: 'at a ledge a foot stays on the level you stand on, standing and walking over it' },
+    { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },

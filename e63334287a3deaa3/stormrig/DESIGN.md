@@ -424,6 +424,10 @@ reached into the drop. Now a foot more than 30 cm from the level the body stands
 between, stays on that level (it may then hang in the air over the drop, or sit in the face of the step up). Kerbs, stairs and hills are
 followed as before. Walking over eight ledges and nine hills, a foot is moved 30 cm at most (was 50, on up to a third of the frames).
 
+**Out of a dash.** A dash moves him at 34 m/s for under half a second. The legs were told that speed, and when it ended they took
+the loss as the hardest of stops: the hips fell from 90 cm to 40 and the back folded over, on every dash along the ground. The
+legs are now told no more than a sprint (`TF.sprint`); the body still travels as before.
+
 **Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
 frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
 first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a
