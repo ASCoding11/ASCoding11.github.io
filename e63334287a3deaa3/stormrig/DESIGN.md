@@ -248,6 +248,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
   (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+* **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
+  measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
+  ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light

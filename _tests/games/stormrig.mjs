@@ -289,6 +289,32 @@ export default {
       for (let i = 0; i < 2; i++) t.check(Math.abs(on.feet[i] - off.feet[i]) < .05, 'his feet are not on it: ' + how);
     },
 
+    'every body knocked down lies on the ground, face up and face down, on flat quay and on the raised paving: the thick ones are not sunk in it': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 724, 0); });
+      await t.run(400);
+      const bad = await t.eval(() => {
+        const T = THREE, W = SR.W, v = new T.Vector3(), bad = [], random = Math.random;
+        const top = (x, z, y) => { const g = W.ground(x, z, y + .6, 1.5).y; return g + W.rise(x, g, z); };
+        try {
+          for (const kind of Object.keys(SR.Chars.BODIES).filter(k => k !== 'kit')) for (const [place, x, z] of [['flat', 428, 738], ['paving', 415.6, 750.3]]) for (const way of [-1, 1]) {
+            const a = SR.Chars.spawn(kind); SR.R.scene.add(a.root); a.root.position.set(x, W.ground(x, z, 3.8, 1.5).y, z); a.root.rotation.y = 0;
+            for (let i = 0; i < 20; i++) a.update(1 / 60); a.root.updateMatrixWorld(true);
+            let seed = 7; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+            SR.Rag.start(a, new T.Vector3(0, 1.2, 4 * way), a.bones.Head.getWorldPosition(new T.Vector3()));
+            for (let i = 0; i < 300 && !(a.rag.still > .6 && a.rag.t > 1); i++) { SR.Rag.keep(); SR.Rag.update(1 / 60); }
+            const rag = a.rag; for (const j in rag.p) rag.r[j].copy(rag.p[j]); rag.pose(a); a.root.updateMatrixWorld(true);
+            let low = 9;
+            a.meshes.forEach(me => { if (!me.visible || !me.isSkinnedMesh) return; const p = me.geometry.attributes.position; for (let j = 0; j < p.count; j += 2) { v.fromBufferAttribute(p, j); me.applyBoneTransform(j, v); v.applyMatrix4(me.matrixWorld); low = Math.min(low, v.y - top(v.x, v.z, v.y)); } });
+            if (low < -.065) bad.push([kind, place, way, Math.round(low * 100)].join(' '));
+            SR.Rag.release(a); a.dispose();
+          }
+        } finally { Math.random = random; }
+        return bad;
+      });
+      t.check(!bad.length, 'sunk (cm below the ground): ' + bad.join(', '));
+    },
+
     'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const G = SR.G, P = G.player; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 724, 0); });
@@ -485,6 +511,7 @@ export default {
     { name: 'every chapter is open', file: 'js/menu.js', find: "e.disabled = !open; e.insertBefore(h('i', '', String(c))", put: "e.insertBefore(h('i', '', String(c))", test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
+    { name: 'every body is as thin as the bare joints', file: 'js/rag.js', find: 'rag.girth = girth(actor); rag.rad = {};', put: 'rag.girth = { b: {}, f: {} }; rag.rad = {};', test: 'every body knocked down lies on the ground, face up and face down, on flat quay and on the raised paving: the thick ones are not sunk in it' },
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping' },
   ],
 };
