@@ -16,7 +16,7 @@ const GAME = {
     mark: () => { const P = __hp.S.pl[__hp.Net.uid]; P.st = 2; P.dx = P.x; P.dy = P.y; P.dz = P.z; P.t = 1e6; P.dt = 1e6; },
   },
   blockstorm: {
-    begin: ps => ps[0].eval(() => __bs.hostStartMatch()), on: () => __bs.G.state === 'play',
+    begin: ps => ps[0].eval(() => { if (window.__noBots) __bs.NET.rs = { ...(__bs.NET.rs || {}), bl: 0 }; __bs.hostStartMatch(); }), on: () => __bs.G.state === 'play',
     look: () => ({ id: __bs.G.matchId, host: __bs.NET.mode === 'host', mark: Math.max(...__bs.G.chars.map(c => c.kills)) >= 77 ? 77 : 0 }),
     mark: () => { __bs.charById(__bs.NET.uid).kills = 77; __bs.NET.soon = true; },
   },
@@ -44,7 +44,7 @@ async function reload(p, code) {
   return (await view(p)).in || await join(p, code);
 }
 const look = p => p.eval(GAME[p.game].look), looks = ps => Promise.all(ps.map(look));
-const noBots = p => p.eval(() => { __bs.NET.rs = { ...(__bs.NET.rs || {}), bl: 0 }; });   // Blockstorm: people only, so nobody is knocked out in the middle of a test
+const noBots = p => p.eval(() => { window.__noBots = true; __bs.NET.rs = { ...(__bs.NET.rs || {}), bl: 0 }; });   // Blockstorm: people only, so nobody is knocked out in the middle of a test
 async function begin(ps, wait = 2500) {
   await sleep(wait); await GAME[ps[0].game].begin(ps);
   if (!await until(async () => { for (const p of ps) if (!await p.eval(GAME[p.game].on)) return false; const l = await looks(ps); return l.every(x => x.id === l[0].id); }, 30000)) throw new Error('the match never began for everyone: ' + J(await looks(ps)));
