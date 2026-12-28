@@ -72,15 +72,20 @@ function pull(t) {
   if (uv) for (let i = 0; i < uv.count; i++) uv.setXY(i, to(uv.getX(i), ACROSS), to(uv.getY(i), DOWN)); return t;
 }
 const asked = {};
+const file = (url) => new Promise((ok, no) => { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(url + '?v=' + VERSION, ok, undefined, () => no(new Error('could not load ' + url))); });
+const headFile = (k, half) => ((HEADS[k] && HEADS[k].own) || WOMEN[k] || EXTRA[k] ? HERE + 'assets/' : SHARED) + 'h_' + k + (half ? '_s' : '') + '.glb';
+// The full-size pictures of a head that was loaded with the half-size ones. The two files hold the very same shape, so only the pictures are
+// kept, once for everybody who wears it
+const sharp = {}, sharpOf = (k) => sharp[k] || (sharp[k] = file(headFile(k, false)).then((g) => { const t = template(g); for (const n in t.geo) t.geo[n].dispose(); return { map: t.map, nrm: t.nrm }; }), sharp[k].catch(() => { delete sharp[k]; }), sharp[k]);
 // Heads a game asks for by name. They are in no list, so RP.pick never deals them and a load without `heads` does not fetch them
 const EXTRA = { bunf: 1 };
-// { bodies, heads: names (heads left out: all of them), small: half-size pictures for everything, or 'heads' for the heads only }. Can be called again for more
+// { bodies, heads: names (heads left out: all of them), small: half-size pictures for everything, or 'heads' for the heads only (rig.sharpen() then fetches one man's full-size face) }. Can be called again for more
 RP.load = function (o) {
   o = o || {}; const lite = o.small === true, bodies = o.bodies || ['kit'], heads = o.heads || Object.keys(HEADS), jobs = [];
   const tools = RP.tools || (RP.tools = (T.GLTFLoader ? Promise.resolve() : script('/lib/three/r187/three-addons.min.js')).then(() => (window.MeshoptDecoder ? null : script(HERE + '../motionkit/meshopt_decoder.js'))).then(() => window.MeshoptDecoder.ready));
-  const get = (k, into, url, far) => { if (into[k]) return; const id = url; jobs.push(asked[id] || (asked[id] = tools.then(() => new Promise((ok, no) => { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(url + '?v=' + VERSION, ok, undefined, () => no(new Error('could not load ' + url))); })).then((g) => { into[k] = far ? pull(template(g)) : template(g); }))); asked[id].catch(() => { delete asked[id]; }); };
+  const get = (k, into, url, far, half) => { if (into[k]) return; const id = url; jobs.push(asked[id] || (asked[id] = tools.then(() => file(url)).then((g) => { into[k] = far ? pull(template(g)) : template(g); into[k].half = !!half; }))); asked[id].catch(() => { delete asked[id]; }); };
   for (const k of bodies) get(k, RP.body, (OWN[k] ? HERE + 'assets/' : SHARED) + 'b_' + k + (lite ? '_s' : '') + '.glb', !OWN[k]);
-  for (const k of heads) get(k, RP.head, ((HEADS[k] && HEADS[k].own) || WOMEN[k] || EXTRA[k] ? HERE + 'assets/' : SHARED) + 'h_' + k + (lite || o.small === 'heads' ? '_s' : '') + '.glb');
+  const half = o.small === 'heads'; for (const k of heads) get(k, RP.head, headFile(k, lite || half), false, half); // (half: a computer, so a Locker may ask for the full-size face)
   return Promise.all(jobs).then(() => { RP.ready = true; return RP; });
 };
 
@@ -470,6 +475,8 @@ RP.human = function (o) {
   rig.hand = (left) => { const h = left ? B.haL : B.haR; if (!h.grip) { h.grip = new T.Object3D(); h.grip.position.set((left ? -0.0126 : 0.0126) * H, -0.0378 * H, -0.0046 * H); h.add(h.grip); } return h.grip; };      // a point in the curl of the fingers
   // px: how tall he is on the screen. Which size of mesh that needs (with a little give, so nobody flickers between two)
   rig.size = (px) => { const k = rig.level, a = k < 1 ? 330 : 370, b = k < 2 ? 100 : 112; rig.level = px > a ? 0 : px > b ? 1 : 2; };
+  // for somebody looked at close up (a Locker): the full-size pictures of his face, where the game loaded the half-size ones. He wears those until the others come, and keeps them if they can't be had
+  rig.sharpen = () => { if (head.half) sharpOf(hk).then((t) => { uni.uHeadC.value = t.map; uni.uHeadN.value = t.nrm; }).catch((e) => console.warn(e)); return rig; };
   rig.shadow = (c, r) => { mesh.castShadow = c; mesh.receiveShadow = r == null ? c : r; if (rig.extra) { rig.extra.castShadow = c; rig.extra.receiveShadow = mesh.receiveShadow; } };
   // (the mesh itself stays: others wear it, and the next man will)
   rig.dispose = () => { mat.dispose(); if (geo !== J.g) geo.dispose(); if (rig.extra) { rig.extra.geometry.dispose(); rig.extra.material.dispose(); } skel.dispose(); };

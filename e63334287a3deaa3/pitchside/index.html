@@ -656,7 +656,7 @@ buildGoal(1); buildGoal(-1);
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4', '#6e452c'];
 const HAIRS = ['fade', 'short', 'side', 'buzz', 'afro', 'short', 'locs', 'flat', 'bun', 'fade', 'side', 'long', 'bald'], HAIRC = ['#17110d', '#2e1d12', '#17110d', '#5a3a20', '#b98d4f', '#17110d', '#7a4b26'];
 const FACES = ['fair', 'stubble', 'crop', 'blond', 'buzz', 'fringe', 'sleek', 'short', 'goatee', 'quiff', 'locs', 'afro', 'h_curly', 'suit', 'vest'];
-const people = window.RealPeople ? RealPeople.load({ bodies: ['kit'], heads: FACES, small: !HIGH }).catch((e) => console.warn(e)) : null, real = () => !!people && RealPeople.ready;
+const people = window.RealPeople ? RealPeople.load({ bodies: ['kit'], heads: FACES, small: HIGH ? 'heads' : true }).catch((e) => console.warn(e)) : null, real = () => !!people && RealPeople.ready;
 const human = (o) => real() ? RealPeople.human(o) : slim(MK.human(o));
 const kits = {};
 // A big picture goes to the graphics chip as soon as it is painted, and then its canvas is emptied: 22 kits and the grass were 110 MB, held twice.
@@ -731,7 +731,7 @@ function buildMesh(t, team, k, gk, fine) { // fine: one man close up, for the Lo
     low: !HIGH && !fine, rim: 0.42, rimColor: '#e6f0ff', extra: gk ? (add, J) => { for (const s of [1, -1]) add(MK.paint(MK.at(MK.ball(0.019 * h, 0.036 * h, 0.034 * h, 8), s * J.shX, J.wrist - 0.046 * h, 0.003 * h), '#f4f4f0', { r: 0.8 }), s > 0 ? 'haL' : 'haR'); } : null
   };
   if (real()) { o.extra = null; o.head = faceOf(ti, k); } const own = o.extra; if (D) D.wear(o); o.ownShoes = o.extra !== own; // (a look brings its own boots; a real hand needs no padding under the glove)
-  const rig = fine && !real() ? MK.human(o) : human(o); if (D) D.done(rig); if (fine) return rig;
+  const rig = fine && !real() ? MK.human(o) : human(o); if (D) D.done(rig); if (fine) return rig.sharpen ? rig.sharpen() : rig;
   if (rig.real) rig.shadow(HIGH); rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.who = [t, team, k]; rig.cyc = rig.cyc0 = R() * 6;
   scene.add(rig.g);
   return rig;
