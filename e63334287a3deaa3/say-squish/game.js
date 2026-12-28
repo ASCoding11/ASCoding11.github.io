@@ -189,6 +189,8 @@
   function say(who, t, small) { put($('sayWho'), who); var k = t + (small || ''); if ($('sayWhat').__k !== k) { $('sayWhat').__k = k; $('sayWhat').textContent = t; if (small) $('sayWhat').append(el('small', '', small)); $('say').classList.toggle('big', !!small); if (!small) $('say').classList.remove('big'); again($('say'), 'pop'); } }
   function chips() { var S = M.S; $('chips').replaceChildren(); V.chips = V.looks.map(function (l, i) { var e = el('div', 'chip' + (i === me ? ' me' : '')), k = document.createElement('canvas'), b = el('span', '', '0'); k.width = 92; k.height = 74; D.portrait(k.getContext('2d'), l, 46, 104, 70, { smile: 0.7 }); e.append(k, b); e.title = V.names[i]; $('chips').append(e); return { e: e, b: b }; }); scores(S); }
   function scores(S) { if (!V || !V.chips || !S) return; var top = Math.max.apply(null, S.ps.map(function (p) { return p.sum; })); V.chips.forEach(function (q, i) { put(q.b, String(S.ps[i].sum)); q.e.classList.toggle('top', top > 0 && S.ps[i].sum === top); }); dareSign(); }
+  // the last second before a flash in a crowd of six or more: only words about you, so the picture can be seen
+  function hush(S) { return S.n > 5 && S.ph === 'go' && S.t < 1.2; }
   function word(t, p, col, dx) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x + (dx || 0), y: p.y + 1.5, z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); if (M && M.S && M.S.n > 5) { fx[fx.length - 1].y += 0.75; fx[fx.length - 1].small = 0.7; } }
   function puff(p, n, col) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.28; fx.push({ k: 'p', x: p.x, y: p.y + 0.06, z: p.z, vx: Math.cos(a) * 1.6, vy: 0.6 + Math.random(), vz: Math.sin(a) * 0.8, a: 0, life: 0.35 + Math.random() * 0.25, c: col || C.paper, r: 0.06 + Math.random() * 0.08 }); } }
   function event(e) {
@@ -209,9 +211,9 @@
     if (e.k === 'fling') { p.vj -= 7; puff(p, 7, '#fff2cf'); Snd.play('fling', mine ? 1 : 0.6); word('WHEEE!', p, C.star); return; }
     if (e.k === 'boot') { V.air.kick = 1; Snd.play('boot', mine ? 1 : 0.5); puff(p, 5, '#fff2cf'); if (mine) word('BOOT!', p, SQ.team(S, e.p) ? '#ffb469' : '#8fc1ff'); return; }
     if (e.k === 'hop') { if (e.p === me && p.duck) V.dodged = performance.now() + 1400; p.vj -= 5; puff(p, 3); Snd.play('hop', v); } else if (e.k === 'land') { p.vj += 9; puff(p, 5); Snd.play('land', v); }
-    else if (e.k === 'flat') { if (mine || S.n < 6 || S.kind !== 'hats' && S.kind !== 'ball') word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
+    else if (e.k === 'flat') { if (mine || S.n < 6 || S.kind !== 'hats' && S.kind !== 'ball' && !hush(S)) word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
     else if (e.k === 'bonk') { p.vj += 7; if (mine || e.v > 0.85 && S.n < 6) word('BONK', p); if (mine) { shake = Math.max(shake, 0.6); Snd.shake(e.p === me ? 45 : 15); } Snd.play('bonk', v); if (e.by === 0) M.bonks = (M.bonks | 0) + 1; } else if (e.k === 'fell') Snd.play('fell', v);
-    else if (e.k === 'bump') { p.vj += 2.5; if (S.ps[e.by]) S.ps[e.by].vj += 2.5; if (mine) Snd.play('bump', 0.7); } else if (e.k === 'off') { word('WAAAH', { x: p.x - (e.s || p.side) * 0.6, y: 0.4, z: p.z }); Snd.play('off', mine ? 0.9 : 0.45); if (mine) Snd.shake(80); }
+    else if (e.k === 'bump') { p.vj += 2.5; if (S.ps[e.by]) S.ps[e.by].vj += 2.5; if (mine) Snd.play('bump', 0.7); } else if (e.k === 'off') { if (mine || !hush(S)) word('WAAAH', { x: p.x - (e.s || p.side) * 0.6, y: 0.4, z: p.z }); Snd.play('off', mine ? 0.9 : 0.45); if (mine) Snd.shake(80); }
     else if (e.k === 'slice') { Snd.play('slice', mine ? 1 : 0.4); p.vj += 4; if (mine) word('CAKE!', p, '#ffc5d8'); } else if (e.k === 'splat') { Snd.play('splat', mine ? 1 : 0.5); word('SPLAT', p, '#ffc5d8'); puff(p, 9, '#ff93b8'); }
     else if (e.k === 'nick') { p.vj += 6; Snd.play('pinch', mine ? 1 : 0.35); if (mine) word('HEY!', p); }
     else if (e.k === 'bank') { Snd.play('bank', mine ? 1 : 0.35); if (mine) word('SAFE!', p, C.star); } else if (e.k === 'sat') { p.vj += 9; Snd.play('sat', (mine ? 1 : 0.45) * (e.again ? 0.6 : 1)); if (mine && !e.again) word('MINE!', p, C.star); }
@@ -219,9 +221,9 @@
     else if (e.k === 'up') { p.vj += 8; if (S.ps[e.by]) S.ps[e.by].vj += 8; var lv = Math.max(1, Math.round(p.y / SQ.HEAD)); Snd.play('up', mine ? 1 : 0.45, 1 + 0.16 * (lv - 1)); if (mine) Snd.shake(15); if (lv > 1 || mine) word(lv > 1 ? lv + ' UP!' : 'HUP!', p, C.star); }
     else if (e.k === 'duck') { Snd.play('quack', mine ? 1 : 0.4, 1 + 0.07 * Math.min(e.v - 1, 7)); if (mine) { Snd.shake(12); word(e.v > 1 ? e.v + ' DUCKS!' : 'QUACK!', p, C.star); } }
     else if (e.k === 'choo') { Snd.play('choo', 1); if (!(V.choo || []).some(function (q) { return performance.now() - q.at < 400; })) word('AH-CHOO!', { x: p.x, y: p.y + 0.75, z: p.z }, '#e4f7a8'); shake = Math.max(shake, 0.6); if (mine) Snd.shake(60); (V.choo = V.choo || []).push({ p: e.p, at: performance.now() }); }
-    else if (e.k === 'stifle') { Snd.play('stifle', mine || e.by === me ? 1 : 0.5); word('BLESS YOU!', p, C.paper); if (mine || e.by === me) Snd.shake(30); }
+    else if (e.k === 'stifle') { Snd.play('stifle', mine || e.by === me ? 1 : 0.5); if (mine || e.by === me || !hush(S)) word('BLESS YOU!', p, C.paper); if (mine || e.by === me) Snd.shake(30); }
     else if (e.k === 'caught') { Snd.play('gasp', mine || e.q === me ? 1 : 0.35); word('CAUGHT!', p, mine ? '#ff9a8a' : C.paper, p.x < V.S.ps[e.q].x ? -0.6 : 0.6); if (mine) Snd.shake(30); glare(e.q, p); }
-    else if (e.k === 'spill') { Snd.play('spill', mine ? 1 : 0.6); puff(p, 6); if (mine || e.v > 2) word(e.v > 1 ? e.v + ' LOOSE!' : 'LOOSE!', p, C.star); }
+    else if (e.k === 'spill') { Snd.play('spill', mine ? 1 : 0.6); puff(p, 6); if (mine || e.v > 2 && !hush(S)) word(e.v > 1 ? e.v + ' LOOSE!' : 'LOOSE!', p, C.star); }
     else if (e.k === 'board') { Snd.play('board', mine ? 1 : 0.5); var b = S.props[e.b]; if (b) { b.fall = 0; puff(b, 7, '#e8d2a4'); } if (e.p === 0) M.boards = (M.boards | 0) + 1; } else if (e.k === 'phone') { Snd.play('phone', mine ? 1 : 0.5); if (mine) word('MINE!', p, C.star); }
   }
   // Pie Fight. True: heard, and nothing else is to be done about it
