@@ -9,6 +9,8 @@ const lay = (t, fill, rows = [], gems = []) => t.eval(([fill, rows, gems]) => { 
 const till = (t, m) => t.until(m => __ar.G.s.dead || __ar.G.s.d > m, 20000, m);
 // the end of the level that is open now, from the last full stretch of floor, run by the bot
 const finish = async t => { await t.eval(() => { const { G } = __ar, W = G.W, full = r => [...W.rows[r]].every(x => x === 1); let r = W.fin - 25; while (r > 0 && ![0, 1, 2, 3].every(k => full(r + k))) r--; G.s.d = (r + 1) * W.len / W.fin; G.hold = 0; __ar.autopilot(true); __ar.advance(60); }); await t.needs(shown, 4000, 'the bot is not at the gate'); await t.eval(() => __ar.autopilot(false)); };
+// starts Endless over with R: at once while you run, from the results after a fall
+const again = async t => { if (await t.eval(() => !!__ar.G.dying || __ar.G.s.dead)) { await t.needs(shown, 4000, 'you fell and there are no results'); await t.run(300); } await t.key('r'); t.need(await t.eval(() => !__ar.G.s.dead && __ar.G.s.d < 5), 'R did not start the run over'); };
 
 export default {
   ready: () => window.__ar && __ar.G.s,
@@ -102,6 +104,37 @@ export default {
       const now = async () => ({ ...await t.eval(() => { const l = [...document.querySelectorAll('#chars button')], n = b => b.querySelector('b').textContent; return { open: l.filter(b => !b.classList.contains('locked')).map(n), on: l.filter(b => b.getAttribute('aria-pressed') === 'true').map(n), lv: __ar.save.lv }; }), purse: await t.text('#pCr'), best: await t.text('#pBest') }), want = { open: ['Pip', 'Brick', 'Vex', 'Moppet'], on: ['Moppet'], lv, purse: '47', best: '812 m' };
       const a = await now(); for (const k in want) t.same(a[k], want[k], k); await t.press('#endBtn'); await t.run(200); t.check((await t.text('#lvlLbl')).includes('812'), 'the best of Moppet in Endless: ' + await t.text('#lvlLbl')); await t.load(true); const b = await now(); for (const k in want) t.same(b[k], want[k], k + ', after opening the game again');
     },
+    'the wall is a way round a hole: gravity turns with you, and all the way round you are back on the floor': async t => {
+      // which way is up for you: the up of the view, as it is drawn
+      const up = () => t.eval(() => { const u = __ar.camera.up.clone().set(0, 1, 0).applyQuaternion(__ar.camera.quaternion); return u.y > 0.8 ? 'up' : u.y < -0.8 ? 'down' : u.x > 0.6 ? 'right' : u.x < -0.6 ? 'left' : 'slanting'; }), face = () => t.eval(() => Math.floor(__ar.G.s.u / __ar.G.W.L)), N = () => t.eval(() => __ar.G.W.N);
+      // a floor of its own, where from here to there only these faces of the tunnel are left (0 is the one you start on)
+      const only = (from, to, faces) => t.eval(([from, to, faces]) => { const W = __ar.G.W; for (let r = from; r < to; r++) for (let j = 0; j < W.P; j++) if (!faces.includes(Math.floor(j / W.L))) W.rows[r][j] = 0; __ar.G.lastRow = -99; }, [from, to, faces]), walk = async (key, f) => { await t.page.keyboard.down(key); const ok = await t.until(f => __ar.G.s.dead || Math.floor(__ar.G.s.u / __ar.G.W.L) === f && Math.abs(__ar.G.s.u % __ar.G.W.L - __ar.G.W.L / 2) < 0.3, 6000, f); await t.page.keyboard.up(key); await t.run(400); return ok; };
+      await t.press('#endBtn'); const n = await N(), top = n / 2; t.check(await up() === 'up', 'at the start the view is not upright');
+      const go = async (key, side) => { await again(t); await lay(t, 1); await only(30, 54, [side]); if (key) await walk(key, side); await till(t, 87); return t.eval(() => (__ar.G.s.dead ? 'fell' : 'over')); };
+      t.same([await go('', 2), await go('ArrowRight', 2), await go('ArrowLeft', n - 2)], ['fell', 'over', 'over'], 'over a long hole in all but the wall: straight on, up the right wall, and up the left one');
+      await again(t); await lay(t, 1); await only(60, 80, [top]); await walk('ArrowRight', 2); t.same([await face(), await up()], [2, 'left'], 'the wall you are on after a while to the right, and where your up is'); await walk('ArrowRight', top); t.same([await face(), await up()], [top, 'down'], 'the same opposite the floor'); await till(t, 124); t.same(await t.eval(() => __ar.G.s.dead), false, 'whether you fell where only the ceiling is left'); await walk('ArrowRight', 0); t.same([await face(), await up(), await t.eval(() => __ar.G.s.dead)], [0, 'up', false], 'the same once you went on to the right, all the way round');
+    },
+    'a cracked tile carries you while you run and gives way under a landing, but never under Brick': async t => {
+      const all = await t.eval(() => __ar.AR.CHARS.map(c => c.id)); await save(t, { v: 2, lv: {}, bank: 0, ch: 'pip', own: all });
+      // cracked tiles from row 14 on: straight over them, and fifteen jumps onto them, each a little further on, so that they land all over a tile. How many of the runs end in a fall
+      const falls = async (who, jumps) => { await t.eval(() => __ar.toMenu()); await t.press(`#chars button:nth-of-type(${all.indexOf(who) + 1})`); await t.press('#endBtn'); let n = 0; for (let i = 0; i < jumps; i++) { await again(t); await lay(t, 1, [[14, 60, 2]]); if (jumps > 1) { await till(t, 17); await t.eval(i => { __ar.G.s.d = 18 + i * 0.1; }, i); await t.key(' ', 60); } await till(t, 42); if (await t.eval(() => __ar.G.s.dead)) n++; } t.need(await t.eval(() => __ar.G.ch.id) === who, who + ' was picked and does not run'); return n; };
+      t.same([await falls('pip', 1), await falls('brick', 1)], [0, 0], 'falls running straight over cracked tiles: Pip, Brick'); const pip = await falls('pip', 15), heavy = await falls('brick', 15); t.check(pip > 0 && pip < 15, `fifteen jumps onto cracked tiles, landing all over them, and Pip fell ${pip} times`); t.same(heavy, 0, 'falls in the same fifteen jumps of Brick');
+    },
+    'crystals picked up quickly one after another are a streak that pays more, and the purse gets it': async t => {
+      const purse = () => t.eval(() => +document.querySelector('#pCr').textContent), SIX = 6;
+      // six crystals in a row before you, this many rows apart, and a hole at the end
+      const run = async apart => { const was = await purse(); await t.press('#endBtn'); const rows = Array.from({ length: SIX }, (_, i) => 14 + i * apart), end = rows[SIX - 1] + 8; await lay(t, 1, [[end, end + 40, 0]], rows.map(r => [r, 0])); await till(t, (end - 2) * 1.5); const hud = +await t.text('#gems'), got = await t.eval(() => __ar.G.s.got); await t.needs(shown, 9000, 'you ran into a hole and the run goes on'); const says = await t.text('#resFacts'); await t.press('#resBtns .row2 .btn'); return { got, hud, says: +/\+(\d+)/.exec(says)[1], paid: await purse() - was }; };
+      const slow = await run(26), quick = await run(2); t.same(slow, { got: SIX, hud: SIX, says: SIX, paid: SIX }, 'six crystals two seconds and more apart: picked up, on the screen, on the results and in the purse'); t.same(quick.got, SIX, 'crystals picked up in quick succession'); t.check(quick.hud > SIX && quick.says === quick.hud && quick.paid === quick.hud, `six in quick succession: ${quick.hud} on the screen, ${quick.says} on the results and ${quick.paid} more in the purse`);
+      const last = await purse(); await t.load(true); t.same(await purse(), last, 'the purse after opening the game again');
+    },
+    'an Endless run keeps its crystals and its distance however it ends, and one that is carried on pays once': async t => {
+      const now = () => t.eval(() => ({ purse: __ar.wallet(), best: +document.querySelector('#pBest').textContent.replace(/\D/g, '') })), far = () => t.eval(() => Math.floor(__ar.G.s.d)), menu = async () => { await t.key('Escape'); await t.press('#quit'); };
+      await save(t, { v: 2, lv: {}, bank: 100, ch: 'pip', own: ['pip'] }); const gems = [[14, 0], [15, 0], [16, 0]];
+      await t.press('#endBtn'); await lay(t, 1, [], gems); await till(t, 40); await menu(); const one = await now(); t.same([one.purse, one.best >= 40], [103, true], 'the purse after three crystals and Quit in the pause, and whether the best is the 40 m you ran'); await t.load(true); t.same(await now(), one, 'the same after opening the game again');
+      await t.press('#endBtn'); await lay(t, 1, [], gems); await till(t, 80); await t.key('r'); await t.run(300); await menu(); const two = await now(); t.same([two.purse, two.best >= 80 && two.best < 90], [106, true], 'the purse after three more and a start over after 80 m, and whether they are the best');
+      // three crystals, a hole, and two more behind it
+      await t.press('#endBtn'); await lay(t, 1, [[34, 42, 0], [90, 130, 0]], [...gems, [60, 0], [61, 0]]); await t.needs(shown, 9000, 'you ran into a hole and the run goes on'); const cost = +(await t.text('#resBtns .btn.cyan')).replace(/\D/g, ''); t.same((await now()).purse, 109, 'the purse when the run ended'); await t.press('#resBtns .btn.cyan'); await t.run(300); await t.needs(shown, 20000, 'the run you carried on never ended'); const end = await far(); await t.press('#resBtns .row2 .btn'); t.same(await now(), { purse: 109 - cost + 2, best: Math.max(end, two.best) }, `the purse and the best after carrying on for ${cost} and picking up two more`);
+    },
   },
   breaks: [
     { name: 'everyone sees the closed crystal shop', find: 'const shopShown=()=>SHOP_OPEN||', put: 'const shopShown=()=>true||', test: 'until the crystal shop opens, only an owner sees what it will sell, and what you own stays yours' },
@@ -134,5 +167,16 @@ export default {
     { name: 'levels cleared free nobody', find: 'clearedCount()>=ch.free.lv:', put: 'false:', test: 'either level of a fork opens the next one, and the sixth level cleared frees Brick' },
     { name: 'an old save loses its runners', find: "if(n>=14)o.own.push('moppet');", put: '', test: 'a save from before runners were bought keeps its levels, crystals, runners and best' },
     { name: 'the old best belongs to nobody', find: 'if(o.best>0&&ids.includes(s.ch))o.bestBy[s.ch]=o.best;', put: '', test: 'a save from before runners were bought keeps its levels, crystals, runners and best' },
+    { name: 'the edge of the floor is a wall you can’t go up', find: 's.u=((nu%W.P)+W.P)%W.P;', put: 's.u=clamp(nu,.01,W.L-.01);', test: 'the wall is a way round a hole: gravity turns with you, and all the way round you are back on the floor' },
+    { name: 'the view does not turn with you', find: 'const ux=-Math.cos(cam.ang),uy=-Math.sin(cam.ang)', put: 'const ux=0,uy=1', test: 'the wall is a way round a hole: gravity turns with you, and all the way round you are back on the floor' },
+    { name: 'a cracked tile holds when you land on it', find: 'CR_LAND=.05;', put: 'CR_LAND=.3;', test: 'a cracked tile carries you while you run and gives way under a landing, but never under Brick' },
+    { name: 'a cracked tile gives way as you step on it', find: 'const CR_WALK=.3,', put: 'const CR_WALK=.03,', test: 'a cracked tile carries you while you run and gives way under a landing, but never under Brick' },
+    { name: 'Brick falls through too', find: 'heavy:true,', put: '', test: 'a cracked tile carries you while you run and gives way under a landing, but never under Brick' },
+    { name: 'a streak pays nothing', find: '{G.bonus++;', put: '{', test: 'crystals picked up quickly one after another are a streak that pays more, and the purse gets it' },
+    { name: 'a streak never ends', find: 'now-G.comboAt<2.4?', put: 'now-G.comboAt<240?', test: 'crystals picked up quickly one after another are a streak that pays more, and the purse gets it' },
+    { name: 'what a streak paid is not kept', find: 'save.bank+=got;', put: 'save.bank+=G.s.got;', test: 'crystals picked up quickly one after another are a streak that pays more, and the purse gets it' },
+    { name: 'a run you leave is worth nothing', find: "if(G.mode==='endless')endEndless(true);", put: '', test: 'an Endless run keeps its crystals and its distance however it ends, and one that is carried on pays once' },
+    { name: 'a run you start over is worth nothing', find: '{endEndless(true);startEndless(!!G.daily)}', put: '{startEndless(!!G.daily)}', test: 'an Endless run keeps its crystals and its distance however it ends, and one that is carried on pays once' },
+    { name: 'a run carried on pays twice', find: 'const r=G.contSnap;save.bank=r.bank;', put: 'const r=G.contSnap;', test: 'an Endless run keeps its crystals and its distance however it ends, and one that is carried on pays once' },
   ],
 };
