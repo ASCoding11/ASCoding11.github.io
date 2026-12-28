@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.31', title: 'Battle Royale: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and you no longer walk off by yourself']},
     {date: '2026-12-28', version: '2.249.30', title: 'Boostball: a Mac shortcut no longer leaves a key held down', kind: 'fix',
      tags: ['Controls'], items: [
       'Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself']},
