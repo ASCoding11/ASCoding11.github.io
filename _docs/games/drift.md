@@ -84,7 +84,8 @@ Credits are only ever earned by driving; nothing is for real money.
   carries `rd` (round id, place, start time); if they leave, the next one keeps the same round. A page that lost its own
   signal judges who is still here by `Net.asOf()` (`NetRelay.keepUp`), so it doesn't think everyone else left. A host who
   comes back after the others began the next battle joins theirs (`nextRound`), and a host looking at another tab still
-  starts the next one (`Net.hid`, called from the send timer). The result of a battle is worked out 1.6 s after the end,
+  starts the next one (`Net.hid`, called from the send timer). A guest looking at another tab takes on the host's new battle
+  there too, so that it carries that one on if the host leaves and it is next in line. The result of a battle is worked out 1.6 s after the end,
   so everybody's last score has arrived. `G.due` does it at once when the player leaves or the page closes first, and it
   counts whoever was there at the end, even if they have gone since. The last seat is checked by `NetKeep.enter`, so two
   people who press Join for it at the same moment don't both get in. Other cars are

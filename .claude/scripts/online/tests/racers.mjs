@@ -255,6 +255,10 @@ test('drift: the first driver is looking at another tab when a battle ends, and 
   const old = await inBattle([a, b], ok, 8); await a.eval(() => __lab.hide(true)); ok(await until(async () => await battle(b) !== old, 25000), 'the results stayed up: nobody began the next battle');
   const next = await battle(b); await a.eval(() => __lab.hide(false)); await sleep(6000); ok(await battle(a) === next && await battle(b) === next, 'two different battles once the first driver looked again');
 });
+test('drift: the second driver is looking at another tab, the first one leaves in the next battle, and the third keeps that battle', { game: 'drift', players: 3 }, async ({ ps: [a, b, c], ok }) => {
+  const old = await inBattle([a, b], ok, 8); await b.eval(() => __lab.hide(true)); ok(await until(async () => await battle(c) !== old && await battle(a) === await battle(c), 30000), 'the next battle never began');
+  const next = await battle(c); await sleep(4000); await a.leave(); await sleep(14000); ok(await battle(c) === next, 'the battle under way was thrown away'); ok(await battle(b) === next, 'the hidden driver, now the first one, holds another battle');
+});
 // A result is worked out 1.6 seconds after the end, so that the others' last points are in it. Both tests end a battle that was driven from its start.
 const toEnd = async ([a, b], ok) => {
   await inBattle([a, b], ok, 196); const id = await battle(a), left = s => a.eval(s => Math.round(__df.Net.now() - (180 - s) * 1000), s).then(async t0 => { for (const p of [a, b]) await p.eval(t => { __df.Net.rd.t0 = t; __df.Net.dirty = true; }, t0); });

@@ -394,12 +394,15 @@
   const overBy = (r) => r.k === 'battle' && Net.now() - r.t0 > (BATTLE + SHOWN) * 1000;
   // the next battle, from the host: one that somebody here is already in (this page lost its signal and they went on), else a new one
   function nextRound(ppl) { const o = ppl.find((p) => !p.me && p.rd && p.rd.k === 'battle' && !overBy(p.rd)); if (!o && Net.lost) return false; Net.rd = o ? o.rd : newRound('battle', PL[(PL.indexOf(Net.rd.p) + 1) % 6]); Net.dirty = true; return true; }
-  // a hidden tab draws nothing, so its loop stands still: the others still need their next battle
-  Net.hid = () => { if (busy || !G || !G.net || !Net.rd || !overBy(Net.rd)) return; const ppl = Net.people(); if (ppl[0].me) nextRound(ppl); };
+  // the host is in another round than this page, and it isn't one that is over while this one still runs
+  const moved = (host) => !host.me && host.rd && host.rd.id !== Net.rd.id && !(overBy(host.rd) && !overBy(Net.rd));
+  // a hidden tab draws nothing, so its loop stands still: the others still need their next battle, and it has to know which one
+  // they are in, or it would begin another when the host leaves and it is next in line
+  Net.hid = () => { if (busy || !G || !G.net || !Net.rd) return; const ppl = Net.people(), host = ppl[0]; if (moved(host)) Net.rd = host.rd; else if (host.me && overBy(Net.rd)) nextRound(ppl); };
   function netRound() {
     if (busy) return; const ppl = Net.people(), host = ppl[0]; if (!Net.refs) { menu('home'); return toast(X('You left the room.')); }
     if (G.rid !== Net.rd.id) return swapRound();
-    if (!host.me && host.rd && host.rd.id !== Net.rd.id && !(overBy(host.rd) && !overBy(Net.rd))) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
+    if (moved(host)) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
     const r = Net.rd, t = (Net.now() - r.t0) / 1000; if (r.k !== 'battle') { if (G.np !== 'free') { G.np = 'free'; $('clock').hidden = true; } return; }
     if (host.me && overBy(r) && nextRound(ppl)) return swapRound();
     const ph = t < -3.2 ? 'warm' : t < 0 ? 'count' : t < BATTLE ? 'go' : 'over';
