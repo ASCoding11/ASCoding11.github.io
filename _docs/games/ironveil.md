@@ -1284,6 +1284,13 @@ was not measured):
   half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
   autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
   sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
+- **One spoilt pixel must not reach the glow** (28 December 2026, both games). When a roof's or wall's corner lies exactly
+  level with your eye (in the plane the camera looks out from, seen in The Clock Tower), a graphics chip can hand the
+  shader a surface with no slope and painted colours thousands of times too strong. That gave pixels with no colour at
+  all, the bloom spread them into a white glow, and up to a third of the picture went black. So `wBump` (`tex.js`) adds
+  no bump where there is no slope, the painted colours are held between 0 and 4 (the real ones are 0.015 to 3), and
+  `render.js` leaves spoilt pixels out of the glow and draws them black. A new shader that works out its own slope needs
+  the same guard. Test: `tests/glow.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
