@@ -8328,7 +8328,10 @@ function poseModel(e,dt){
   else if(air){const f=Math.sin(now*.017)*.07*fl,g=Math.sin(now*.021+1)*.07*fl;
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
-    L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g}
+    L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g;
+    // and they ride the air, slow enough and big enough to see from the drop camera: the shins kick one after the other
+    if(u.aph==null)u.aph=Math.random()*6.283;const w=fl*(1-jumpK)*(1-.65*u.dv),a=now*.0065+u.aph,k=Math.sin(a)*w,q=Math.sin(a*.73+1.9)*w;
+    L0.rotation.x+=.17*k;L1.rotation.x-=.17*k;L0.k+=.38*q;L1.k-=.38*q}
   else if(hop){u.hopped=1;   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
     // the other knee driving up, both knees gathered over the top, then the legs reaching down for the ground.
     // Running, it is a stride through the air: the leading leg reaches ahead, the other trails with its knee bent, and they
@@ -8362,7 +8365,10 @@ function poseModel(e,dt){
   if(air&&jumpK>0)for(let i=0;i<POSE_N;i++)pf[i]+=(POSES.jump[i]-pf[i])*jumpK;
   // the clothes flutter in the air (flutVS): hardest in a dive, gently under the glider
   u.fa=(u.fa||0)+((RM?0:air?.75+.5*u.dv:e.glide?.4*ge:0)-(u.fa||0))*k8;u.bones[6].position.x=u.fa<.01?0:u.fa;
-  if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03}   // the air shaking the arms
+  if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03;   // the air shaking the arms
+    // and the slow part of it (u.aph, as the legs): the arms paddle, one up as the other goes down, and the chest rocks with them
+    const w=(1-jumpK)*(1-.75*u.dv),a=now*.0065+(u.aph||0),k=Math.sin(a*.87)*w,q=Math.sin(a*1.13+2.4)*w;
+    pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;pf[14]+=.1*k;pf[1]+=.1*q}
   if(!lo)u.hipT=0;
   if(e.onGround&&!lo&&sp>.05){
     // running (GAIT): the chest turns against the hips, a rifle's less than a free one, and leans in more the faster; with the

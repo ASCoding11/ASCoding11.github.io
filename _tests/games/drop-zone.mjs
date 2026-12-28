@@ -363,6 +363,18 @@ export default {
       t.check(big[0] > small[0] + 0.12 && big[0] > 0.25, `after 7 m the head came down ${big[0].toFixed(2)}, after a hop ${small[0].toFixed(2)}`);
       t.check(big[1] < 0.3 && Math.abs(back) < 0.05, `the head got ${big[1].toFixed(2)} off the middle and finished ${back.toFixed(2)} low`);
     },
+    'skydiving, the legs kick one after the other and the arms paddle': async t => {
+      await field(t);
+      await t.eval(() => { const p = __dz.player; p.pos.y += 250; p.st = 'fall'; p.onGround = false; p.pitch = 0; p.vel.set(0, 0, 0); });
+      await t.run(1200);
+      // for four seconds: how much more one knee is bent than the other, and how much higher one hand is than the other
+      const seen = []; for (let i = 0; i < 40; i++) { await t.run(100); seen.push(await t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const y = (k, x) => u.bones[4 + k].localToWorld(new V(x, -0.013, -0.325)).y; return [u.legs[0].k - u.legs[1].k, y(0, 0.169) - y(1, -0.0325), p.st === 'fall']; })); }
+      t.need(seen.every(s => s[2]), 'the fall ended too soon');
+      const range = i => Math.max(...seen.map(s => s[i])) - Math.min(...seen.map(s => s[i]));
+      t.check(range(0) > 0.8, `the difference between the two knees only changes by ${range(0).toFixed(2)}`);
+      t.check(range(1) > 0.42, `the hands only moved ${range(1).toFixed(2)} against each other`);
+    },
     'stepping sideways, the two feet keep their own lanes': async t => {
       await field(t); await t.run(600);
       const gap = feetGap(t);
@@ -883,6 +895,8 @@ export default {
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
     { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
+    { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },
+    { name: 'the arms do not paddle in the air', find: 'pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;', put: '', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
