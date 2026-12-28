@@ -27,7 +27,9 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   on the way, and the arm comes down when there is nobody left to hit. About a minute.
 - `node tests/dizzy.js`: each kind of Tally thrown while still dizzy, from the front and the side, at eight moments of the
   stagger: no hand or foot moves more than half a metre against the body in one frame. Nothing in it is by chance.
-- `node tests/feet.js`: letting go of the stick at a run, eight different moments of the stride: he stops at once, his feet stay where they are once he has, no foot jumps on the way, and setting off again straight after lets the stop go. Takes `PORT=`.
+- `node tests/goals.js [chapters]`: every place the story sends you to can be got to: none is inside a house or a tower, there is room near
+  it to stand or fly, and where a chapter flies him itself he arrives. The bot plays all five chapters; about half a minute.
+- `node tests/feet.js`: letting go of the stick at a run, eight different moments of the stride: he stops at once, his feet stay where they are once he has, no foot jumps on the way, and setting off again straight after lets the stop go. Then turning straight back at a run: one foot stays planted while the other steps round, and he is off the other way as fast as before. Takes `PORT=`.
   frame against the body, and the hero is off the ground within three frames of the press.
 - `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from
   one frame to the next. Ten seconds. `PORT=` compares with another copy. Also puts a wall between you and one of them: he finds the way round, starts nothing until he sees you, and nothing reaches you through it.

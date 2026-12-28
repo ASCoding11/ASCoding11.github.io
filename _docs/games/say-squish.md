@@ -41,7 +41,10 @@ there were other rounds.
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`), and from then on
   hopping into somebody takes one slice out of their basket and into your hands (`rob`), so it still has to be carried home. Before this
-  everyone stood about for the last 3.5 seconds or so of each nap. It doesn't work while there is cake left, or with your hands or your own basket full.
+  everyone stood about for the last 3.5 seconds or so of each nap. It doesn't work while there is cake left, or with your hands or your own basket full. The plate never holds more than 9
+  slices (4, 5, 7, 8 and 9 with 2 to 6 players, 9 from then on). It used to go up to 11 with 7 and 12 with 8, so in a big group the cake hardly ever
+  ran out: with 8 bots the plate was empty for 20% of the round and somebody was robbed about 4 times, now 42% and about 10 times (300 rounds each).
+  With 7 it went from 26% to 41%. A round with 8 pays about 194 points a person instead of 246.
   It makes the two "Never get caught moving" jobs a choice: a middling bot that joins in passes about 45% of the time (75% before), one that stops when the plate
   is empty passes 94% but wins far less often. So their targets stay at 5 of 5.
 - **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200. Bots take a moment to see that a sitter can be knocked off (about 0.2 s for the best, about 0.7 s for one in the middle). They used to jump within 0.1 s, so nobody could hold a stool and skill hardly counted: with 5 players the best bot won 25% of rounds, now about 43%.
@@ -65,7 +68,7 @@ there were other rounds.
   face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. A blocked pie still
   counts as a knock (`ouch` 0.4): `mend` in `net.js` only takes a shove from the host when something says there was one, and without it a friend's
   screen showed them up to a step away from where the host had them for about a second. Hopping into
-  somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
+  somebody takes their pie. At the flash: up to 60 for a clean face, 50 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
   With 2 or 3 people pies come back in half the time, cream lasts 3.2 s and the bots hang on to a pie for less time (`few` in `PIE`): at two, nothing at all
   used to happen in four photos out of ten.
 - **Beach Ball**: two teams, a towel each (Dots on the left, Stripes on the right), one big ball and five photos. Hop into the ball to boot it at the
@@ -89,7 +92,9 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. With three or more players the better bots also go to the edge to meet ducklings still
+  ones when time is short. A yellow ring on the edge of the lawn shows where each next duckling walks on and fills up
+  over its last 3.6 seconds (`doors` in `draw.js`, looks only, worked out from the duckling's own place and `SQ.WALK`),
+  because on a computer they used to come in unseen from the side. With three or more players the better bots also go to the edge to meet ducklings still
   walking on: `pro` in `core.js` rolls for it afresh for each photo, never at 0.55 and below, about one photo in five at 0.62, always from 0.9 (the same scale as the
   stick in Selfie Stick, and as the best bots' tricks in Who Was It?). It used to be every photo from 0.7 and never below, so at a table of four, against three of 0.5, a
   bot of 0.69 won 24% and one of 0.71 won 32%; now it is 33% and 33%. In Who Was It? at three players that was 35% and 54%, now 44% and 43% (240 to 400 games each). Bots in
@@ -114,6 +119,10 @@ there were other rounds.
   from three up it pays nothing. The numbers are in `AH`. They changed in December 2026 because playing well paid about 2.5 times as much
   as playing badly with 2, and only 1.18 times with 8; it is now 1.7 and 1.36, and 1.4 to 1.6 in between.
   Standing still loses with any number.
+- **How much a round counts** (December 2026): Pie, Not Me!, See-Saw and Bad Photographer hardly moved the score. With eight bots the points in one
+  of them lay 61 to 76 apart (standard deviation), against 86 to 155 in most other rounds, so a show was decided elsewhere. Each now pays about half
+  to two thirds more (`snap`, `SEE.all`, `CAM.pay`, `CAM.front`) and lies 100 to 123 apart. Who wins the round itself is the same as before.
+  Two other places follow those points: 'Perfect!' on a photo (`words.js`, 92% of `CAM.front`) and the See-Saw award at the end (`show.js`).
 - **See-Saw** (`seesaw`): five photos of five seconds. Everybody stands on one long plank and the picture only takes in whoever is up high, so
   run to the light end; but everybody runs there and it stops being the light end. A fat cat walks along the plank, naps, and turns back
   (`prowl`); it weighs half a person for every player (`SEE.cat`), because without it the first end to go down stayed down. The plank is the first prop
@@ -142,7 +151,7 @@ there were other rounds.
   there (cut out or not) and `tried` for the photographer when nobody is cut out (20 with two or three, 15 with four, 10 with five).
   Without it, playing well paid 3 times as much as playing badly with 2, 2.7 with 3 and 2 with 4; it is now 1.7, 1.8 and 1.5.
   **With two players** (December 2026) the better one won nearly every time, because a small difference decided every photo. Two things now apply to two
-  players only: a bot in front of the camera reacts and leads much the same however good it is (`chaser`), and cutting the other one out pays 56 and not 80,
+  players only: a bot in front of the camera reacts and leads much the same however good it is (`chaser`), and cutting the other one out pays 90, against up to 160 for a good face in front,
   because that bot is easier to cut out. In 500 games with bots, 0.6 against 0.4 won 90% and now wins 77%, and 0.9 against 0.5 won 98% and now wins 85%. It
   still leans to the better one. Tried and dropped: more and shorter photos, less grip, a wider picture that pays more, and a wider picture for whoever is behind.
   Either nothing changed or the photographer nearly always failed. The same softer bots with three or more made the camera pay far more than standing in front of it.
@@ -247,7 +256,7 @@ down on a stool they stole as soon as the runner says so: while it let the hop f
 A friend's copy of the props only takes `k` and `down` when a prop has moved, so `hats` in `game.js` reads a hat's from the newest update and times its flight
 there; photos keep them as sent. A caption's name (`offer` in `words.js`) must be eight letters or fewer or a friend's phone writes its own line; `rules.js words` checks.
 A Pie Fight round that arrives without its trolleys, or a Beach Ball round without its ball, is refused by `unpack`, as a cake round without its table is, and a One Scarf round where somebody is tied to nobody. So is a star order without its star, and a fans round where somebody's idol isn't in the show. A phone on the stage only counts in Selfie; a clock below nothing counts as nothing, and a number missing from a thing on the stage counts as 0. `tests/rules.js text` breaks every part of a round and plays on from it: a new kind of round is in that check as soon as it is in `NAMES`. When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair guess at what isn't sent: how far each pie has flown, how long a trolley has been
-empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
+empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 50 points for a face hit just before that.
 In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In One Scarf, who wound somebody up and which ends were awake isn't sent either: a friend's phone works out
   whose scarf it was from where everybody stands (`SQ.catcher`), and counts both ends as awake. Ducks in a Row loses
   nothing: whose line a duckling is in is sent with it (`down`, seat + 1, 0 for nobody), and the order is worked out from where they stand.
