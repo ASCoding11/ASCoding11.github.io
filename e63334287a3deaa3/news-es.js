@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Harvest Steps opens on more computers": "Harvest Steps se abre en más computadoras",
+    "Harvest Steps": "Harvest Steps",
+    "If a school network blocks the 3D library, the page now loads this site's own copy, so the model still shows.": "Si la red de la escuela bloquea la biblioteca 3D, la página ahora carga la copia de este sitio y el modelo se sigue viendo.",
+    "If your browser can't show 3D, the energy calculator, parts list and build steps still work, and the page says why the model is missing.": "Si tu navegador no puede mostrar 3D, la calculadora de energía, la lista de piezas y los pasos de construcción siguen funcionando, y la página explica por qué falta el modelo.",
     "Rampline shows how much you beat your best by": "Rampline muestra por cuánto superaste tu récord",
     "Rampline": "Rampline",
     "Beat your best time and the finish now shows how much faster you were, not +0.000.": "Supera tu mejor tiempo y la meta ahora muestra cuánto más rápido fuiste, no +0.000.",

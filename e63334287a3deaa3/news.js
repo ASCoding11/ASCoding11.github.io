@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.11', title: 'Harvest Steps opens on more computers', kind: 'fix',
+     tags: ['Harvest Steps'], items: [
+      'If a school network blocks the 3D library, the page now loads this site\'s own copy, so the model still shows.',
+      'If your browser can\'t show 3D, the energy calculator, parts list and build steps still work, and the page says why the model is missing.']},
     {date: '2026-12-27', version: '2.248.10', title: 'Rampline shows how much you beat your best by', kind: 'fix',
      tags: ['Rampline'], items: [
       'Beat your best time and the finish now shows how much faster you were, not +0.000.',
