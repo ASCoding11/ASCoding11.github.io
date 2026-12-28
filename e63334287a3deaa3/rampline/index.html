@@ -2015,7 +2015,7 @@ function startRace(track,key,builtin,test,comm){
 function restart(){
   const t0=performance.now();
   const B=G.B;G.car=RL.newCar(B);G.rec=[];padIn.key=padIn.n=0;G.acc=0;G.finShown=false;G.wantCp=false;G.wait=true;G.res=null;G.splits=[];
-  G.pb=G.key?bestOf(G.key):null;
+  const pb=G.key?bestOf(G.key):null;G.pb=pb?{...pb}:null; // a copy: finishing writes the new best into the saved one
   // the ghost: your best run's inputs, driven again by the same physics
   G.gcar=null;G.grec=null;
   ghostsReset();
@@ -2360,7 +2360,7 @@ document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventL
 document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderSegs();applyQuality();rebuildCars()}));
 document.querySelectorAll('#camSeg button').forEach(b=>b.addEventListener('click',()=>{set.cam=+b.dataset.c;saveSet();renderSegs()}));
 document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.ghost=+b.dataset.g;saveSet();renderSegs();
-  if(G.mode==='race'&&G.overlay==='pause'){if(!set.ghost){G.gcar=null;ghostObj.grp.visible=false}}}));
+  if(G.mode==='race'&&G.overlay==='pause')ghostsReset()}));
 const PATS=['Plain','Stripe','Twin stripes','Two-tone'];
 function renderCars(){
   const box=$('cars');box.textContent='';

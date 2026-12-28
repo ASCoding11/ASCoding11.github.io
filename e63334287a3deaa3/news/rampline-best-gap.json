@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Rampline shows how much you beat your best by",
+  "tags": ["Rampline"],
+  "items": [
+    "Beat your best time and the finish now shows how much faster you were, not +0.000.",
+    "A new medal is named in the results when you earn it with a new best.",
+    "Turn the ghost off or on in the pause and it changes right away."
+  ],
+  "es": {
+    "Rampline shows how much you beat your best by": "Rampline muestra por cuánto superaste tu récord",
+    "Rampline": "Rampline",
+    "Beat your best time and the finish now shows how much faster you were, not +0.000.": "Supera tu mejor tiempo y la meta ahora muestra cuánto más rápido fuiste, no +0.000.",
+    "A new medal is named in the results when you earn it with a new best.": "Si ganas una medalla nueva al superar tu récord, los resultados dicen cuál es.",
+    "Turn the ghost off or on in the pause and it changes right away.": "Activa o desactiva el fantasma en la pausa y cambia al instante."
+  }
+}
