@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flip Rider: lit ramps pay in full": "Flip Rider: las rampas iluminadas pagan completo",
+    "Flip Rider": "Flip Rider",
+    "A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.": "Una voltereta limpia desde una rampa FLIP ZONE ahora siempre da su triple impulso al multiplicador. Antes, un pequeño rebote al aterrizar te quitaba casi todo.",
     "Forkful: your hint stays on the board": "Forkful: tu pista se queda en el tablero",
     "Forkful": "Forkful",
     "The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn't get them back.": "Las casillas que marca una pista siguen marcadas después de una jugada equivocada, hasta que haces la correcta. Antes desaparecían y no podías volver a verlas.",
