@@ -1,6 +1,6 @@
 /*
  * Whoever stands between the camera and you turns see-through, so that a crowd never hides you: people only (trees and thin things do it on their own:
- * js/city/pool.js, RP.NEAR_FADE_GLSL). The card works it out for each person from where their head and feet are: closer than a metre to the camera they
+ * js/city/pool.js, inTheWay). The card works it out for each person from where their head and feet are: closer than a metre to the camera they
  * are gone altogether; between camera and player they thin out, over most of a metre to each side, so that nobody flickers when the view swings. Somebody lying on the ground is in nobody's way.
  *
  *   RP.Through.on(material, crowd)   a person's material, after its own onBeforeCompile is set; crowd: the place comes from the batch (js/crowd.js)

@@ -266,7 +266,9 @@
           '#ifdef PLANT_N', 'pT = (textureGrad(uPB, pUV, pX, pY).xy * 2.0 - 1.0) * 1.5; pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '#endif', '}',
           // whatever hangs right in front of the camera, or between it and the player, dissolves
           'if (pM < 2) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.6, 1.8, fd);',
-          '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w)); if (fk < 1.0 && ign() > fk - 0.001) discard; }'].join('\n'))
+          '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w)); if (fk < 1.0 && ign() > fk - 0.001) discard; }',
+          // (a trunk as wide as the player hid them whole: it thins out as a bench or a lamp post does)
+          'else inTheWay(-vViewPosition);'].join('\n'))
         .replace('#include <normal_fragment_maps>', ['normal = normalize(vNormal);', '#ifdef PLANT_N', 'normal = pBump(normal, pT, vU.xy, -vViewPosition);', '#endif'].join('\n'))   // (a leaf is lit the same from both sides)
         // the sky shines through a leaf from its other side, greener than it came: without this a crown is black from below and in the shade of a street
         // (and the sun, passed on from leaf to leaf, reaches every leaf of a crown that stands in it, most when you look toward it)

@@ -16,6 +16,7 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 
 ## New since the evening of 25 December
 
+- **Tree trunks thin out like posts (28 December).** The camera lets thin things pass instead of jumping forward, so whatever stands between it and you must turn see-through by itself: `inTheWay` in `js/city/pool.js`. Leaves, benches and lamp posts did, bark did not, and a thick trunk hid you whole. People have their own rule in `js/through.js`.
 - **Wet streets at night (28 December).** What makes rain at night is the light lying on the road, not the drops. `js/night.js` draws a mirror streak under every street lamp, signal, car light and lit shop front (`shine(y, walk)`;
   shop fronts come from `S.mirror(t)` in `js/city/shopfront.js`, 16 numbers a shop: ground, ink, second colour, style), and `js/city/ground.js` mixes it in by how wet and how flat the ground is, at night only. Sidewalks get a
   weaker one, and none on Low. Rain drops are bright only near a lamp (`js/weather.js`), and the sky under thick cloud is a blue grey, never black. Cars throw mist from the back wheels above 12 mph (`mist` in `js/skids.js`,
