@@ -5,6 +5,7 @@ viewer's right that seam came out smeared: folds in front of the ear, a dark pat
 coloured noise. The other side of the same picture is clean, and the two sides of a head line up when one is turned over,
 ears included. So the bad strip is taken from the good side, matched to the light on its own cheek, with a soft edge.
 The bump picture gets the same strip (turned over, so its left-right slope changes sign).
+The dark patch past the outer end of a brow, on either side, goes the same way (temple).
 
     python cheeks.py nyf01 nym19 ...     mends assets/people/<name>.glb
     python cheeks.py --all               every body that has not been mended yet
