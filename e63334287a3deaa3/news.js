@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
     {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
      tags: ['Online'], items: [
       'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',

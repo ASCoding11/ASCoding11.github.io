@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: the wait before the first hole says what's happening": "Golf Tour: la espera antes del primer hoyo dice qué pasa",
+    "While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game's name.": "Mientras se prepara un hoyo, la pantalla ahora dice que se está preparando el campo, en vez de mostrar solo el nombre del juego.",
+    "Golf Tour": "Golf Tour",
     "Online games hang on through bad signal": "Los juegos en línea aguantan la mala señal",
     "Online": "En línea",
     "Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.": "Si pierdes la conexión en un juego en línea, ahora vuelves siendo tú: mismo nombre, mismo color, mismo lugar en la sala.",
