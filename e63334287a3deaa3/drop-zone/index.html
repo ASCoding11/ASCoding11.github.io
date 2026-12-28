@@ -4478,11 +4478,11 @@ const POSES={rest:pose({}),
   glide:pose({L:[1.25,.3,-.3,1],R:[1.25,0,.3,1]}),                    // reaching up (armIK then puts the hands on the handles)
   jump:pose({lean:.1,L:[2.05,.3,-.35,.5],R:[2.05,0,.35,.5]}),        // leaving the Drifter: arms up
   dive:pose({L:[-2.2,.25,-.22,.2],R:[-2.2,-.25,.22,.2]}),             // diving head first: the arms swept back along the body
-  build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})};   // building: the gun away, both hands out in front (a placed piece: BUILD_JAB)
+  build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})};   // building: the gun away, both hands out in front and wide of the body, so they show from behind (a placed piece: BUILD_JAB)
 // Building (drawing only; nothing new is sent): you in build mode, or anyone for BUILD_HOLD ms after placing a piece
 // (tryBuild's owner.builtAt: yours, a bot's, or another player's build event) until they shoot or swing. BUILD_JAB is added
-// as a piece goes up: the right hand thrown up and out, the chest turning into it, a dip at the knees when standing still.
-const BUILD_HOLD=450,BUILD_JAB=[[0,-.14],[1,.3],[14,.07],[5,1.4],[6,-.6],[7,.3],[13,-.3],[2,-.2],[3,.25],[12,.3]];
+// as a piece goes up: the right hand thrown up and out to the side, well clear of the head from behind, the chest turning into it, a dip at the knees when standing still.
+const BUILD_HOLD=450,BUILD_JAB=[[0,-.14],[1,.28],[14,.09],[5,1.05],[6,-.55],[7,.22],[13,-.3],[2,-.15],[3,.1],[12,.25]];
 // The crowbar's swing (November 2026, remade for weight), keyed in seconds from the press, with how each stretch eases (0 in
 // and out, 1 speeding up, 2 slowing down); null is the pose it starts from (whatever was showing, so swings chain without a
 // jump) and goes back to. The keys are joined by a smooth curve (Catmull-Rom through them), so the bar's head travels in

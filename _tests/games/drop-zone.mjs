@@ -341,6 +341,16 @@ export default {
       await t.eval(() => { __dz.mode = 'combat'; }); await t.run(50); t.same((await look())[0], true, 'the gun shows straight after build mode');
       const was = await look(1); await t.eval(() => { __dz.player.yaw += Math.PI; }); t.need(await put('wall', 1), 'no second wall went up'); await t.run(150); const bot = await look(1); t.check(bot[1] > was[1] + 0.5, `a bot's right arm went from ${was[1]} to ${bot[1]} as its piece went up`);
     },
+    'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece': async t => {
+      await field(t);
+      // each hand, then its elbow: how far out to the side of the middle, and how high
+      const hands = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        return [[0.169, -1], [-0.0325, 1]].map(([x, side], k) => { const out = h => side * (h.x * Math.cos(p.yaw) - h.z * Math.sin(p.yaw)), h = u.bones[4 + k].localToWorld(new V(x, -0.013, -0.325)).sub(p.pos), e = u.bones[4 + k].getWorldPosition(new V()).sub(p.pos); return [out(h), h.y, out(e), e.y]; }); });
+      await t.eval(() => { __dz.mode = 'build'; }); await t.run(900); const ready = await hands();
+      t.check(ready[0][2] > 0.42 && ready[1][2] > 0.42, `the elbows are ${ready[0][2].toFixed(2)} and ${ready[1][2].toFixed(2)} out from the middle, hidden behind the body`);
+      t.need(await t.eval(() => __dz.tryBuild(__dz.playerBuildSpec('wall'), __dz.player)), 'no wall went up'); await t.run(180); const up = await hands();
+      t.check(up[1][0] > 0.4 && up[1][1] > 1.2 && up[1][1] > ready[1][1] + 0.25, `the right hand went ${up[1][0].toFixed(2)} out and ${up[1][1].toFixed(2)} up (from ${ready[1][1].toFixed(2)})`);
+    },
     'stepping sideways, the two feet keep their own lanes': async t => {
       await field(t); await t.run(600);
       const gap = feetGap(t);
@@ -859,6 +869,7 @@ export default {
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
+    { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
