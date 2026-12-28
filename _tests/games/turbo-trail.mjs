@@ -21,6 +21,7 @@ const finish = async (t, both) => {
   const least = 1 + await t.eval(() => __sr.G.rs.cs.reduce((t, c) => t + __sr.MEDALS[c][0] / 2, 0)); await both(90000, () => t.eval(s => __sr.G.t > s, least));
   await t.eval(() => { const { G, me } = __sr, p = G.W.portal; Object.assign(me, { x: p.x, y: p.y - 2.2, z: p.z, vx: 0, vy: 0, vz: 0 }); }); await both(1500);
 };
+const PACE = 'the ghost takes as long as your best run did';
 const OVER = 'online, the race is over half a minute after the first one home, and somebody else is the host when the host leaves';
 
 export default {
@@ -104,10 +105,13 @@ export default {
       const track = ms => t.eval(async ms => { const l = []; await __clk.run(ms, () => { const { G, me } = __sr, g = G.ghostAv; if (G.lvT0 != null) l.push([G.t - G.lvT0, me.x, me.z, g && g.root.visible ? [g.root.position.x, g.root.position.z] : null]); return false; }); return l; }, ms), level = () => t.eval(() => __sr.startLevels(0)), next = () => t.needs(() => __sr.G.li === 1, 1500, 'the portal did nothing');
       await level(); await t.page.keyboard.down('w'); const mine = await track(1000); await t.page.keyboard.up('w'); t.same(mine.some(p => p[3]), false, 'a ghost on a level never run before'); await portal(t, 9); await next(); const first = await data();
       const seen = async () => { await t.key(' '); return (await track(800)).filter(p => p[3] && p[0] > 0.1); }; await level(); const g = await seen(); t.check(g.length > 20, `the ghost was there in ${g.length} of 48 frames`);
-      const off = Math.max(...g.map(([s, , , [x, z]]) => { const m = mine.reduce((a, b) => (Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a)); return Math.hypot(m[1] - x, m[2] - z); })), far = g.length ? Math.hypot(g[g.length - 1][3][0] - mine[0][1], g[g.length - 1][3][1] - mine[0][2]) : 0; t.check(off < 2.6 && far > 4, `the ghost is up to ${off.toFixed(1)} away from where the best run was, and gets ${far.toFixed(1)} far`);
-      // (two metres of room: the ghost runs a little too fast)
+      const off = Math.max(...g.map(([s, , , [x, z]]) => { const m = mine.reduce((a, b) => (Math.abs(b[0] - s) < Math.abs(a[0] - s) ? b : a)); return Math.hypot(m[1] - x, m[2] - z); })), far = g.length ? Math.hypot(g[g.length - 1][3][0] - mine[0][1], g[g.length - 1][3][1] - mine[0][2]) : 0; t.check(off < 0.7 && far > 4, `the ghost is up to ${off.toFixed(1)} away from where the best run was, and gets ${far.toFixed(1)} far`);
       await portal(t, 12); await next(); t.check(await data() === first, 'a slower run is the ghost now'); await level(); await portal(t, 5); await next(); const fast = await data(); t.check(fast && fast !== first, 'a faster run did not become the ghost');
       await menu(); await t.press('#ghostSeg [data-v="0"]'); await t.load(true); await open(); t.same((await seen()).length, 0, 'frames with a ghost once it is switched off and the game opened again'); await menu(); await t.press('#ghostSeg [data-v="1"]'); await open(); await t.key(' '); t.check((await track(400)).some(p => p[3]), 'no ghost once it is switched on again');
+    },
+    [PACE]: async t => {
+      await t.eval(() => { __sr.startLevels(0); }); await t.run(11000); await t.eval(() => { __sr.autopilot(true); }); await t.needs(() => __sr.G.li === 1, 25000, 'the running bot never got through level 1-1'); await t.eval(() => { __sr.startLevels(0); }); await t.key(' ');
+      const ends = await t.eval(async () => { let last = 0; await __clk.run(20000, () => { const { G } = __sr, on = G.ghostAv && G.ghostAv.root.visible; if (on) last = G.t - G.lvT0; return last > 1 && !on; }); return last; }), best = (await prog(t)).best[0]; t.check(Math.abs(ends - best) < 0.2, `the best run took ${best.toFixed(2)} s, and its ghost is home after ${ends.toFixed(2)}`);
     },
     'lasers, crumbling and blinking blocks, ice and low gravity do their work': async t => {
       const go = i => t.eval(i => { __sr.prog.reached = __sr.LEVELS.length - 1; __sr.startLevels(i); }, i);
@@ -169,6 +173,7 @@ export default {
     { name: 'levels in a full run do not count', find: 'if(lt>0&&(!prev||lt<prev)){', put: "if(lt>0&&G.mode==='levels'&&(!prev||lt<prev)){", test: 'a full run shows how far ahead of your best run you are, at every portal and at the end' },
     { name: 'every run becomes the ghost', find: "if(G.mode==='levels'||!loadGhostData(i))saveGhost(i)}", put: '}saveGhost(i);', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
     { name: 'the ghost cannot be switched off', find: 'G.ghost=ghostOn&&', put: 'G.ghost=', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
+    { name: 'the ghost is home before your best time', find: 'G.recT+=1/GHOST_HZ;', put: 'G.recT=G.t-G.lvT0+1/GHOST_HZ;', test: PACE },
     { name: 'the ghost is too slow', find: 'const t=(G.t-G.lvT0)*GHOST_HZ,', put: 'const t=(G.t-G.lvT0)*GHOST_HZ*.4,', test: 'the ghost of your best run on a level runs along, unless you switch it off' },
     { name: 'lasers never go off', find: 'return p.kill&&(!p.timed||phaseOn(p.timed,t))', put: 'return p.kill', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
     { name: 'crumbling blocks stay away', find: 'if(e>=PHYS.CRUMBLE&&e<PHYS.CRUMBLE+PHYS.CRUMBLE_BACK)return false;', put: 'if(e>=PHYS.CRUMBLE)return false;', test: 'lasers, crumbling and blinking blocks, ice and low gravity do their work' },
