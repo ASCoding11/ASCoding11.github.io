@@ -68,7 +68,7 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
 - **Hair and faces.** Dark hair takes light from the sun and the sky instead of going flat black, and the hairline ends in fine hairs (`OWNLIT`, `furOf`, `strandsOf`, `scalpOf` in `js/chars.js`). On all 77 people the head picture
   was smeared between cheek and ear on one side, often with pink, orange or green in it. `tools/people/cheeks.py` lays the clean side over it, in colour and relief, straight in the GLBs. It is the last step: run it after
-  `build.py` and `pack.mjs`, or a rebuilt body has the smear back. A mended file is marked and skipped the next time. The same script clears the dark smudge past the brow ends (`temple`). Left: the ponytails and buns of 19 women stand 1 to 4 cm off the head.
+  `build.py` and `pack.mjs`, or a rebuilt body has the smear back. A mended file is marked and skipped the next time. The same script clears the dark smudge past the brow ends (`temple`). `tools/people/tails.py` then seats the 9 ponytails and 2 buns, which hung 1 to 2 cm off the head (bobs and long hair are left as they are); run it last, after `cheeks.py`, on any body built anew. It measures the gap in the finished file and marks what it has done.
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
 ## Rules to keep
