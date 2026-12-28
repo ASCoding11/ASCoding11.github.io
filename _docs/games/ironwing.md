@@ -390,6 +390,8 @@ Rock (`iwRock` in the ground's shader) is laid on from above where it is flat an
 only from the sides that show, with layers of uneven thickness that dip a little and moss on what faces up below a
 snow line. From above only, with evenly spaced layers, the mountains of The Narrows looked like sackcloth. It is
 looked up with `textureLod`: by gradients (`textureGrad`) the same picture took a third to a half longer to draw.
+Snow near by (under about 1,500 m) lies in the hollows of that rock (`low`) and ends in a clear edge; further off the
+edge is soft, as nothing that fine can be seen there.
 
 **Weather** (`js/weather.js`): rain streaks that live on the graphics card, as hard as the weather map says under
 the camera, and lightning that lights the cloud from inside, forks to the sea about half the time, is followed by
@@ -424,7 +426,9 @@ now) runs along the bottom edge: between the two panels on a computer (`--pn`), 
 phone, one line, never on your aircraft. On a touch screen there is one small panel (`strip()`, placed by `dash()`:
 speed, height, rounds, airframe, wheels) between the throttle and the bomb button, and Bomb and Rkt carry the number
 left; your own aircraft stands further off and lower than on a computer (`cam.side`, `cam.tall`), so that what is
-ahead is in view; and a mark that would lie under the stick or a button is an arrow beside it (`pressed()`). With a
+ahead is in view; and a mark that would lie under the stick or a button is an arrow beside it (`pressed()`). On a computer the same goes
+for a mark behind the radar, a panel or the kill feed (`plates()`, `hidden()`), which are half clear: names showed
+through the figures. The kill feed starts under the radar, wherever the window's size puts that (`--rad`). With a
 bomb or a rocket left and an enemy ship or building ahead within `cam.clear` (1,800 m), your own aircraft is drawn
 at `cam.faint` of its strength (`IW.art.seeThrough`: constant-alpha blending set just around its own draw calls, so
 nothing else is touched) so that the ring and the target show through it. What is drawn in gold (your objectives,

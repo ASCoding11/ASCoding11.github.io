@@ -1434,7 +1434,7 @@ for(let i=0;i<MAXS;i++){
 const L={tw:0,th:0,pos:[],bet:[],btn:[],cx:0,cy:0,N:6,base:0,land:true};
 function cardHTML(c,cls,style){
   if(c<0)return '<div class="cd back '+(cls||'')+'"'+(style?' style="'+style+'"':'')+'></div>';
-  const s=c&3;return '<div class="cd '+'shdc'[s]+' '+(cls||'')+'"'+(style?' style="'+style+'"':'')+' aria-label="'+RNAME[c>>2]+' of '+['spades','hearts','diamonds','clubs'][s]+'"><span class="r">'+RDISP[c>>2]+'</span><span class="s1">'+SUIT[s]+'</span><span class="s2">'+SUIT[s]+'</span></div>';
+  const s=c&3;return '<div class="cd '+'shdc'[s]+' '+(cls||'')+'"'+(style?' style="'+style+'"':'')+' role="img" aria-label="'+RNAME[c>>2]+' of '+['spades','hearts','diamonds','clubs'][s]+'"><span class="r">'+RDISP[c>>2]+'</span><span class="s1">'+SUIT[s]+'</span><span class="s2">'+SUIT[s]+'</span></div>';
 }
 function chipColor(n){return n>=5000?'#2b2b2b':n>=1000?'#e0b23e':n>=500?'#7b4fd0':n>=100?'#1f8a4c':n>=25?'#2b78d8':'#cc2f3c'}
 function chipsHTML(n){const k=clamp(Math.ceil(Math.log10(Math.max(n,1))),1,4);let h='<span class="chips">';for(let i=0;i<k;i++)h+='<span class="chip" style="--cc:'+chipColor(n)+'"></span>';return h+'</span>'}

@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Screen readers now read each Showdown card by its name, in English or Spanish.',
+      'The message while it finds you a table is now in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.3', title: 'Slipstream: a missing message in Spanish', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'If the Grand Prix weekend or the Championship can\'t load, Slipstream now says so in Spanish too.']},
+    {date: '2026-12-28', version: '2.249.2', title: 'Dark Splash explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Dark Splash', 'Spanish'], items: [
+      'When Dark Splash can\'t reach the game server, or a room is full, the message now shows in Spanish too, with what to try next.']},
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
     {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
      tags: ['Online'], items: [
       'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',

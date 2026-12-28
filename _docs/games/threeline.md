@@ -192,6 +192,18 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
   be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
   the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
+- **How a boss winds up** (December 2026; `AP.windUp(name, secs)` in `js/chars.js`): his arms come up slowly over the warning and wait at
+  the top, then the blow goes at its own full speed and lands as the warning ends (`m.snap` is where it lets go). Slowing the whole
+  move to fit the warning flung the arms up in a few frames and then made every blow drift in. When he is put somewhere in one step
+  (Halogen in the dark), copy `m.pos` to `m.pp` too, or he slides there. `tests/boss.js` holds his hands under 20 cm a frame. A daze leaves him .9 s to come round before he may swing (`m.wait`), and a rush that ends on a wall before the blow lets the raised arm drop (`m.mv.fadeOut`).
+
+**A blend keeps to one side** (December 2026; `A.mix(P, T, w, mask, was)` in `js/anim.js`): two poses are mixed the shortest way round, and picked afresh every frame that way swaps when they come half a turn apart, so the arm jumped right round in one frame. Every move now carries a memory of the side each joint went (`m.was`, and `m.was2` when a move is mixed in twice). Pass one for any blend whose two poses both move a lot. `tests/falls.js` checks it.
+
+**Halogen's blink** (`dash` in `js/machines.js`): he lands only on a clear spot on the roof, at least 2.2 m from the hero in the dark and 3.6 m in the light. A spot over the edge or inside a vent gets him pushed out in the same step, with his feet still on the old spot, and his hips and hands jump half a metre. Anything that moves an actor in one step also sets `pp` to `pos` and `_lk` to null.
+
+**A raised arm always comes down, and feet ease in and out by distance**: `m.drop()` in `js/machines.js` lowers a boss's raised arm whenever his blow is cut off (a daze, the end of a round, a rush that ends on a wall). Call it anywhere a new cut-off is added. `AP._near` in `js/chars.js` fades the feet and hips pass over a quarter second when the camera crosses the near distance (7 m on Low); switching it in one frame made hips jump. Checked by `tests/arms.js`.
+
+**How a beaten man comes to rest** (December 2026; `js/rag.js`): a joint only counts what is under its own feet as floor, so one that touches the side of a box is pushed out and not lifted onto it, and while his hips hang over a drop nothing holds his head or arms to the edge (`hang`), so he slides off. Before, 8 of 72 men thrown at a roof vent stayed hanging from it upright. `tests/falls.js` checks it.
 - **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
   chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
   moment the ring **arrives** (`m.eta`, `X.due`), not for the machine letting it go: dodging on the cue used to be too early and got you hit.

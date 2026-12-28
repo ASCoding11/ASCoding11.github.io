@@ -11,6 +11,7 @@
   H.resize = function () {
     if (!cv) return; dpr = Math.min(IW.touch && !(IW.S.quality | 0) ? 1.5 : 2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
     cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null; pauseX = 0; boxes = press = null; keepClear();
+    document.documentElement.style.setProperty('--rad', Math.ceil(216 * k) + 'px');      // (where the radar and the line under it end: the kill feed starts there. At a fixed place it lay over the lower third of the radar on a big screen)
     document.documentElement.style.setProperty('--pn', Math.ceil(214 * k) + 'px');      // (the instruments panel's far side, for the prompt between the two)
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
@@ -42,7 +43,7 @@
   // pulled up hard, the sight climbs over whatever is written there: by touch those words go faint until it has passed
   let words = [], sight = null;
   function faint() { for (const [e, r] of words) { const on = !!sight && r.width > 0 && sight.x > r.left - 14 * k && sight.x < r.right + 14 * k && sight.y > r.top - 14 * k && sight.y < r.bottom + 14 * k; if (e.hasAttribute('data-faint') !== on) e.toggleAttribute('data-faint', on); } }
-  H.feed = function (text, ally) { const f = $('feed'), d = document.createElement('div'); d.textContent = text; if (ally) d.className = 'ally'; f.prepend(d); while (f.children.length > 5) f.lastChild.remove(); setTimeout(() => d.remove(), 6000); };
+  H.feed = function (text, ally) { const f = $('feed'), d = document.createElement('div'); d.textContent = text; if (ally) d.className = 'ally'; f.prepend(d); while (f.children.length > 5) f.lastChild.remove(); boxes = null; setTimeout(() => { d.remove(); boxes = null; }, 6000); };
   H.hitMarker = function (big) { hitT = big ? 0.35 : 0.14; hitBig = !!big; };
   H.killMark = function () { killT = 0.6; };
   H.hurt = function (a) { hurtK = Math.min(1, hurtK + a); };
@@ -95,10 +96,16 @@
       const touch = IW.touch, D = touch && dash(), M = IW.mission, n = M.wards && M.wards.length || 0, r = radarAt(), q = 5 * k, at = id => { const e = $(id), b = e && !e.hidden && e.getBoundingClientRect(); return b && b.width ? [b.left - q, b.top - q - (id === 'tThr' ? 16 : 0), b.right + q, b.bottom + q] : null; };      // (the throttle's name stands above it)
       boxes = [[r.cx - r.R - q, r.cy - r.R - q, r.cx + r.R + q, Math.max(r.low, r.cy + r.R + 18 * k)], [Wd / 2 - 155 * k, 0, Wd / 2 + 155 * k, 50 * k], at('objList'), at('sub'), at('prompt')];
       if (touch) { boxes.push([D.x - q, D.y - q, D.x + D.w + q, Ht], ...['tStick', 'tThr', 'tFire', 'tBomb', 'tRkt', 'tGear', 'tLand', 'tPause'].map(at)); if ((n || M.site) && !upright()) boxes.push([Wd / 2 + 160 * k, 0, Wd / 2 + (n ? 250 + n * 13 : 300) * k, (M.wardNeed ? 50 : 36) * k]); }
-      else { boxes.push([22 * k - q, Ht - 134 * k - q, 212 * k + q, Ht], [Wd - 192 * k - q, Ht - 126 * k - q, Wd, Ht]); if (n || M.site) boxes.push([22 * k - q, Ht * 0.4 - 22 * k - q, 198 * k + q, Ht * 0.4 + (n ? 6 + (n + (M.wardNeed ? 1 : 0)) * 20 : 40) * k + q]); }
+      else boxes.push(...plates());
       boxes = boxes.filter(Boolean);
     }
     const a = own(); return a ? boxes.concat([a]) : boxes;
+  }
+  // on a computer: the instruments, the weapons, the escort list or the field's bar, and the kill feed
+  function plates() {
+    const M = IW.mission, n = M.wards && M.wards.length || 0, q = 5 * k, L = [[22 * k - q, Ht - 134 * k - q, 212 * k + q, Ht], [Wd - 192 * k - q, Ht - 126 * k - q, Wd, Ht]], f = $('feed').getBoundingClientRect();
+    if (n || M.site) L.push([22 * k - q, Ht * 0.4 - 22 * k - q, 198 * k + q, Ht * 0.4 + (n ? 6 + (n + (M.wardNeed ? 1 : 0)) * 20 : 40) * k + q]);
+    if (f.height) L.push([f.left - q, f.top - q, f.right + q, f.bottom + q]); return L;
   }
   function own() {      // your own aircraft on the screen
     const P = IW.player, a = proj(P.render), b = proj(mine.set(6.5, 0, 0).applyQuaternion(IW.world.camera.quaternion).add(P.render)), w = Math.min(Wd * 0.18, Math.abs(b.x - a.x));
@@ -211,13 +218,15 @@
   // stand close together: a line that would lie over one already there is left out
   const clearOf = (lines, x, y, w) => !lines.some(l => Math.abs(l[1] - y) < 16 * Math.max(1, k) && Math.abs(l[0] - x) < w + l[2]) && lines.push([x, y, w]);
   function name(t, d, p, lines) {
-    const s = (t.isGround && d < 4000 ? T(IW.mission.nameOf(t)) + ' ' : '') + fmtD(d), y = p.y + 20 * k; if (clearOf(lines, p.x, y, s.length * 4 * Math.max(1, k) + 4)) txt(s, p.x, y, 12, COL.brass, 'center');
+    const s = (t.isGround && d < 4000 ? T(IW.mission.nameOf(t)) + ' ' : '') + fmtD(d), y = p.y + 20 * k, w = s.length * 4 * Math.max(1, k) + 4; if ((IW.touch || !under(p.x, y, w)) && clearOf(lines, p.x, y, w)) txt(s, p.x, y, 12, COL.brass, 'center');
   }
-  const under = (x, y, w) => words.some(([e, r]) => r.width > 0 && !e.hidden && (e.id !== 'toast' || e.className) && x + w > r.left && x - w < r.right && y + 3 > r.top && y - px(11) < r.bottom);      // (a name that the radio line would cut through is left out: its dot is enough)
+  const under = (x, y, w) => !IW.touch && hidden().some(b => x + w > b[0] && x - w < b[2] && y > b[1] && y - px(11) < b[3]) || words.some(([e, r]) => r.width > 0 && !e.hidden && (e.id !== 'toast' || e.className) && x + w > r.left && x - w < r.right && y + 3 > r.top && y - px(11) < r.bottom);      // (a name that the radio line would cut through is left out: its dot is enough)
   /* a mark under the stick or a button is under a thumb as well: by touch it goes, like one that is off the screen, to the nearest free place on its line, as an arrow */
   const PRESS = ['tStick', 'tThr', 'tFire', 'tBomb', 'tRkt', 'tGear', 'tLand']; let press = null;
+  /* on a computer the same goes for a mark behind the radar or one of the panels: they are half clear, and names and rings showed through the figures */
+  const hidden = () => { if (!boxes) { shut = null; taken(); } if (!shut) { const r = radarAt(); shut = plates().concat([[r.cx - r.R, r.cy - r.R, r.cx + r.R, r.cy + r.R + 16 * k]]); } return shut; }; let shut = null;
   function pressed(p) {
-    if (!IW.touch) return false; if (!press) press = PRESS.map(id => $(id).getBoundingClientRect()).filter(b => b.width);
+    if (!IW.touch) return hidden().some(b => p.x > b[0] && p.x < b[2] && p.y > b[1] && p.y < b[3]); if (!press) press = PRESS.map(id => $(id).getBoundingClientRect()).filter(b => b.width);
     const m = 8 * k; return press.some(b => p.x > b.left - m && p.x < b.right + m && p.y > b.top - m && p.y < b.bottom + m);
   }
   // a ring or a landing mark (a place, not something to shoot at) that would lie on your own aircraft stands just over it
@@ -238,7 +247,7 @@
       }
     }
     // the leader of a raid on its way in: a second diamond round the first, and the word
-    for (const o of new Set(IW.units.planes.map(e => inbound(e) && e.raid))) { const e = o && o.lead(), p = e && proj(e.pos); if (p && p.on) { diamond(p.x, p.y, 13 * k, COL.brass); txt(T('LEADER'), p.x, p.y - (o.lead() === target ? 30 : 18) * k, 12, COL.brass, 'center', true); } }
+    for (const o of new Set(IW.units.planes.map(e => inbound(e) && e.raid))) { const e = o && o.lead(), p = e && proj(e.pos); if (p && p.on && !pressed(p)) { diamond(p.x, p.y, 13 * k, COL.brass); txt(T('LEADER'), p.x, p.y - (o.lead() === target ? 30 : 18) * k, 12, COL.brass, 'center', true); } }
     // aircraft and ships
     for (const e of IW.units.planes) {
       if (e.isPlayer || !e.alive) continue;
