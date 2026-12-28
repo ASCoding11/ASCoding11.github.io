@@ -214,7 +214,10 @@ there were other rounds.
   sent, and the room is level again for the photo. It goes with the rounds in `ROLL` in `show.js`; Pie Fight is left out
   because it turned into a lottery. From the third show on, between a third and half of the shows have one round at sea. The picture tilts
   a couple of degrees, only during play and never with reduced motion. More people fall off the edge than on land, about
-  as many as in a gale, most of all in the cake round.
+  as many as in a gale, most of all in the cake round. The sea rounds are in three parts of the ship, so two
+  of them don't look alike: `SHIP` in `draw.js` puts the beach ball, selfie and scarf rounds on the open deck, the stools
+  and cake rounds down in the cargo hold, and the rest in the cabin (Hide and Seek stays there on purpose: crates would
+  look like places to hide). `place(V)` gives the part, on every phone alike, and it is only a picture: nothing is sent.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
