@@ -18,7 +18,7 @@
     hide: { n: 'Not Me!', go: 'Hide your face behind anybody or anything.', tip: 'Hop into the cutouts to knock them over.' },
     orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'They change their mind. Be seen doing it for extra points.' },
     selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it. Late is best.' },
-    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'No countdown. Listen to the snoring.' },
+    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'Plate empty? Hop into someone and nick theirs.' },
     stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'Hop at people to steal a stool. Seated? Hop to dodge.' },
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' },

@@ -260,7 +260,9 @@
     if (ahh(S, p.i)) { put(S, p.i, 5); put(S, by.i, slot(S, by.i) | 4); S.ev.push({ k: 'stifle', p: p.i, by: by.i }); }
     if (S.kind === 'pie') { if (slot(S, p.i) & 1 && !(slot(S, by.i) & 1)) { put(S, p.i, slot(S, p.i) & 6); put(S, by.i, slot(S, by.i) | 1); S.ev.push({ k: 'pinch', p: by.i, q: p.i }); } return; }
     if (S.kind === 'selfie') { if (S.hold === p.i && !S.held) give(S, by); }
-    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); } }
+    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); }
+      // the plate is empty: what is in a basket is fair game, one slice a knock, and it still has to be carried home
+      else if (v > 1 && !(w & 1) && w < 6 && !cakeLeft(S)) { put(S, p.i, v - 2); put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }, { k: 'nick', p: p.i }); } }
     else if (S.kind === 'stools' && p.sit) { off(S, p, 0.9); if (!by.sit) seat(S, by, p.seat); }       // whoever knocks you off is on your stool at once
   }
   // just sat down: for half a second whoever jumps at you only bounces off. Back from a dodge it is much shorter, or everybody would hop a second before the flash and nothing more could happen
@@ -1126,7 +1128,17 @@
     var n = nap(S), v = slot(S, p.i), b, i, q, d; A.seen = n.eye > 0 ? A.seen + DT : 0; if (S.ph !== 'go' || A.seen > A.react || S.len - S.t < A.lazy || v >= 6) return STAY;
     if (v & 1) { b = S.props[gap(p, S.props[1]) + (A.side === 2 ? 0.8 : 0) < gap(p, S.props[2]) + (A.side === 1 ? 0.8 : 0) ? 1 : 2]; return go(p, b.x, b.z); }
     if (A.bold > 0.45 && !p.cd && !A.hop) for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && slot(S, i) & 1 && !q.off && !q.safe && d < 1.8 && d > 0.9 && S.rand() < 0.05 * A.bold) { A.hop = 2.5; return go(p, q.x + q.vx * 0.25, q.z + q.vz * 0.25, true); } }
-    if (!cakeLeft(S) && S.rand() < 0.97) return A.bold > 0.45 ? go(p, A.r * 1.5, 1.4) : STAY; b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+    if (!cakeLeft(S)) return nick(S, p, skill, A, v); b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+  }
+  // the plate is empty: go for the fullest basket near by, or keep out of the way with your own
+  function nick(S, p, skill, A, v) {
+    var i, q, d, w, best = null, top = 0, near = null, nd = 2.2;
+    if (A.nap !== S.shot) { A.nap = S.shot; A.keen = S.rand() < 0.35 + 0.6 * skill; A.wait = 0.2 + S.rand() * (1.1 - skill); }
+    if ((A.wait -= DT) > 0) return STAY;
+    for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off) continue; d = gap(p, q); if (d < nd && slot(S, i) < 6) { nd = d; near = q; } w = (slot(S, i) >> 1) + (slot(S, i) & 1) - d * (0.5 - 0.3 * skill); if (slot(S, i) && !q.safe && w > top - 9 * !best) { top = w; best = q; } }
+    if (v > 1 && near && S.rand() < skill) return go(p, clamp(p.x + (p.x - near.x) * 2, -WIDE / 2 + 0.6, WIDE / 2 - 0.6), clamp(p.z + (p.z - near.z) * 2, 0.6, DEEP - 0.6));
+    if (!best || !A.keen) return STAY; d = gap(p, best);
+    return go(p, best.x + best.vx * 0.25, best.z + best.vz * 0.25, !p.cd && d < 1.7 && d > 0.8 && S.rand() < 0.04 + 0.12 * skill);
   }
   function sitter(S, p, skill, A, left) {
     var best = 9, j, i, b, d, o;
