@@ -173,6 +173,13 @@ every path to the ground breaks too (a roof whose walls are gone), and chests an
 breaker gets twice the piece's crowbar scrap. Pieces are numbered in build order (1,185 of them), the same in every
 browser; a new match restores them (`resetMap`).
 
+**What a broken map piece flies apart into (December 2026):** `debris(P)`, by the piece's material (`P.bk` when set,
+else `P.mt`): wood and crates into boards and splinters, stone into uneven lumps (`chunkIM`, the one other instanced
+mesh), metal into thin plates and dark rods, hay into straws; a tree also sheds leaf flakes (`P.leaf`). `bk` is for
+pieces built with no material that would otherwise count as stone (the tractor, the log pile, the timber posts); it
+changes only how they look breaking, not health or sound. Pieces share the `BIT_CAP` pool; Fast graphics and phones
+get about half.
+
 **Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
 shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map
 piece's own vertices move (more at the top) and go back to the built ones (`B.p0`); a build's instance is nudged

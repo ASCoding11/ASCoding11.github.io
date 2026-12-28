@@ -137,6 +137,16 @@ export default {
         await t.run(3000);
       }
     },
+    'broken pieces come apart as what they were made of': async t => {
+      await field(t);
+      const got = await t.eval(() => { const D = __dz, out = {};
+        for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const P = D.mpieces.find(P => !P.broken && !P.bk && P.mt === k); if (!P) continue; D.bits.length = 0; D.mpBreak(P, true);
+          const made = D.bits.filter(b => b.box || b.rock); out[k] = { n: made.length, rock: made.filter(b => b.rock).length, long: made.filter(b => b.box && Math.max(...b.box) > 4 * Math.min(...b.box)).length }; }
+        return out; });
+      for (const k of ['stone', 'wood', 'crate', 'metal', 'hay']) { const g = got[k]; t.check(g && g.n > 3, 'nothing to see from a broken ' + k + ' piece'); if (!g) continue;
+        if (k === 'stone') t.check(g.rock === g.n, 'stone broke into ' + g.rock + ' lumps out of ' + g.n);
+        else t.check(!g.rock && g.long >= g.n / 2, k + ': ' + g.long + ' of ' + g.n + ' pieces are long or flat, and ' + g.rock + ' are lumps of rock'); }
+    },
     'a low wall at your back does not hide your body': async t => {
       await land(t);
       // on the motel roof, your back to the parapet
@@ -913,6 +923,7 @@ export default {
   },
   breaks: [
     { name: 'the red edge does not lean to the side of the hit', find: 'if(f===glowAt&&f.t>FROM_T-.9)', put: 'if(f===null)', test: 'a hit shows a big mark and a red edge on the side it came from' },
+    { name: 'everything breaks into stone', find: 'R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,', put: 'R=DEBRIS.stone,', test: 'broken pieces come apart as what they were made of' },
     { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
     { name: 'the view does not lift when you look up', find: 'const base=1.4*sm01((vp-.1)/.7)', put: 'const base=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
