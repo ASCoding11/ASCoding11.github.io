@@ -75,6 +75,20 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'one countdown at the start of a match': async t => {
+      await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
+      const seen = [];
+      for (let i = 0; i < 30 && await t.eval(() => __dz.matchT() < -.1); i++) { seen.push(await t.eval(() => ['#stormT', '#net', '#banner .big'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && /\d/.test(e.textContent); }))); await t.run(150); }
+      t.need(seen.length > 5, 'too few looks before the plane set off'); t.same(Math.max(...seen.map(v => v.length)), 1, 'countdowns on screen at once (' + [...new Set(seen.map(String))].join(' / ') + ')');
+    },
+    'the replay of the last match is not over the next one': async t => {
+      const panel = () => t.eval(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'));
+      await land(t); t.need(await t.eval(() => !!window.BackRoomReplay && BackRoomReplay.recording), 'no replay is being recorded here'); await t.run(5000);
+      await t.eval(() => __dz.die(__dz.player, null, 'ar')); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the end screen never came'); await t.needs(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'), 6000, 'no replay was offered after the match');
+      await t.run(300); t.check(await panel(), 'the replay is not offered with the results');
+      await t.press('#again'); await t.needs(() => __dz.inMatch && __dz.player.alive, 5000, 'Play again started nothing'); await t.run(600); t.check(!await panel(), 'the last replay is still up over the next match');
+      await t.run(5000); await t.eval(() => { BackRoomReplay.end(); }); await t.run(900); t.check(!await panel(), 'a replay that only turns up during a match stays on the screen');
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -239,6 +253,29 @@ export default {
       const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
       t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
     } },
+    'Play again asks for the mouse once, and says Click to play when the browser does not give it': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.damageEntity(p, 999, false, [...D.bots.keys()][0], p.pos.clone(), 'ar'); });
+      await t.needs(() => !document.querySelector('#end').hidden, 20000, 'the match never ended');
+      await t.run(800);
+      // (a browser that takes the request and never gives the mouse)
+      await t.eval(() => { window.__asks = 0; Element.prototype.requestPointerLock = () => { window.__asks++; }; });
+      await t.press('#again'); await t.run(1500);
+      const r = await t.eval(() => ({ asks: window.__asks, paused: !document.querySelector('#pause').hidden, chip: [...document.querySelectorAll('#hud *')].some(e => !e.children.length && e.textContent === 'Click to play' && e.offsetParent !== null) }));
+      t.check(r.asks === 1, `Play again asked for the mouse ${r.asks} times in one go`);
+      t.check(!r.paused, 'the new match opened on the pause screen');
+      t.check(r.chip, 'with no mouse, nothing said Click to play');
+    },
+    'a storm chip with wider letters than the map grows leftward and stays on the screen': async t => {
+      await field(t);
+      for (const [w, h] of [[1366, 768], [1280, 720], [1920, 1080]]) {
+        await t.page.setViewportSize({ width: w, height: h });
+        const r = await t.eval(() => { const e = document.querySelector('#stormT'), f = e.style.fontFamily; e.style.fontFamily = 'monospace'; e.textContent = 'Storm moves in 0:07';   // (as wide as a fallback font gets)
+          const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), b = e.getBoundingClientRect(), m = document.querySelector('#mapBox').getBoundingClientRect(); e.style.fontFamily = f;
+          return { left: a.left - b.left, right: b.right - a.right, edge: b.right - m.right }; });
+        t.check(r.left > -.5 && r.right > -.5 && r.edge < .5, `at ${w}x${h} the storm chip's words stick ${(-r.right).toFixed(0)} px out of it on the right`);
+      }
+    },
     'stepping sideways, no thigh comes up in front of the belt': async t => {
       await field(t); await t.run(600);
       // looked at straight from the hips' front: the part of the belt's face that a thigh is in front of, over a second of stepping each way
@@ -369,6 +406,9 @@ export default {
     },
   },
   breaks: [
+    { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
+    { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
+    { name: 'a late replay is left on the screen', find: 'new MutationObserver(shutReplay).observe(document.body,{childList:true});', put: '', test: 'the replay of the last match is not over the next one' },
     { name: 'nobody can be picked up', find: 'if(e.revT>=REV_T){', put: 'if(e.revT>=99){', test: 'in Duos a knocked-down team-mate can be picked up, and you are out only when both are down' },
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
@@ -407,6 +447,9 @@ export default {
     { name: 'the legs run a flat stride on slopes', find: 'if(slope&&stood>=0', put: 'if(0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
+    { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
+    { name: 'the storm chip held to the width of the map', find: '#stormT{align-self:flex-end;min-width:100%}', put: '#stormT{}', test: 'a storm chip with wider letters than the map grows leftward and stays on the screen' },
     { name: 'a raised leg cannot fold far enough for the slope', find: '/BS,.1,1.15);', put: '/BS,.3,1.15);', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'a thigh stepping sideways on a slope comes up with its foot', find: 'side*2.5*Math.max', put: 'side*0*Math.max', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },

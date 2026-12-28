@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: a clearer match start",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Only one countdown shows while you board the Drifter.",
+    "Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays."
+  ],
+  "es": {
+    "Battle Royale: a clearer match start": "Battle Royale: un comienzo de partida más claro",
+    "Battle Royale": "Battle Royale",
+    "Only one countdown shows while you board the Drifter.": "Solo aparece una cuenta atrás mientras subes al Drifter.",
+    "Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.": "Tu última repetición ya no tapa la barra de objetos en la siguiente partida. Sigue en Mis repeticiones."
+  }
+}
