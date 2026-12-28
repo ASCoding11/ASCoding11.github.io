@@ -31,12 +31,23 @@ const { chromium } = require('playwright');
     TL.stopScripts(); TL.Kit.ring = null; TL.In.fake = null; for (const id in TL.Hud.marks) TL.Hud.unmark(id); if (ar) { const c = TL.Kit.clearOn({ x: (ar.x0 + ar.x1) / 2, z: (ar.z0 + ar.z1) / 2, y: ar.y, hx: (ar.x1 - ar.x0) / 2, hz: (ar.z1 - ar.z0) / 2 }); P.place(c.x, ar.y, c.z, 0); } see(0, 0, -14); out.behind = TL.Hud.arrows || 0; see(0, 0, 10); out.front = TL.Hud.arrows || 0; see(5, 0, 160); out.farFront = TL.Hud.far === f ? 1 : 0; see(5, 0, -160); out.farBack = TL.Hud.far === f ? 1 : 0;
     out.blows = blows; out.cues = cues; out.hits = hits.length; out.soon = soon; return out; }, { diff }); await p.context().close(); r.who = who + ', ' + diff + ', ' + foe; r.rate = r.hits / Math.max(1, r.blows) * 100; return r; };
 
-  const jobs = [], res = []; ['marlow', 'dez', 'pip'].forEach(w => jobs.push(() => move(w))); [['marlow', 'normal', 'hand,hand,hand'], ['dez', 'normal', 'hand,thrower,heavy'], ['pip', 'normal', 'thrower,thrower,hand'], ['marlow', 'hard', 'hand,hand,heavy,thrower'], ['pip', 'easy', 'hand,hand,heavy']].forEach(a => jobs.push(() => fight(...a)));
-  await Promise.all([0, 1, 2, 3].map(async k => { while (jobs.length) { const i = 8 - jobs.length, j = jobs.shift(); res[i] = await j(); } }));
+  // hit, and then Dodge pressed once, twice or without end, with a blow tried at every frame: half a second to move in is always left, and nobody can dodge for ever
+  const mercy = async who => { const p = await open(`ch=brawl&st=brick&foe=hand&hero=${who}`), r = await p.evaluate(() => {
+    const G = TL.G, P = G.player, dt = 1 / 60, V = THREE.Vector3, x = P.c.x, y = P.pos.y, z = P.c.z, out = { mercy: 9 }; TL.R.draw = d => TL.emit('drawn', d); TL.stopScripts(); G.cine = false; TL.Cam.cine = null; P.frozen = false; TL.Kit.ring = null; TL.slow = TL.hitstop = () => {}; G.foes.forEach(f => { f.alive = false; f.gone = true; f.a.setVisible(false); }); G.foes.length = 0;
+    let hit = 0; TL.on('hurt', () => hit++); const step = A => { TL.In.fake = A || {}; TL.In.update(dt); TL.Main.tick(dt); }, busy = () => P.strike && P.strike.kind !== 'strike', first = () => { P.place(x, y, z, 0); P.hp = P.hpMax; for (let i = 0; i < 90; i++) step(); };
+    for (const kind of ['blow', 'heavy']) { const blow = () => P.hurt(5, { how: 'any', kind, by: null, dir: new V(0, .1, 1), from: new V(x, y, z - 1) });
+      for (const at of [[], [0], [20], [0, 7], [0, 30], [5, 12], [20, 40]]) { first(); hit = 0; blow(); if (!hit) { out.mercy = -1; continue; } hit = 0; let free = 0; for (let i = 0; i < 240 && !hit; i++) { step(at.includes(i) ? { dodge: 1 } : {}); if (!busy()) free++; blow(); } if (free / 60 < out.mercy) { out.mercy = free / 60; out.at = kind + ' ' + at.join('+'); } }
+      first(); blow(); hit = 0; for (let i = 0; i < 600; i++) { P.hp = P.hpMax; step(i % 5 ? {} : { dodge: 1 }); blow(); } out.mash = Math.min(out.mash == null ? 99 : out.mash, hit); }
+    return out; }); await p.context().close(); r.who = who; return r; };
+
+  const jobs = [], res = []; ['marlow', 'dez', 'pip'].forEach(w => jobs.push(() => move(w))); [['marlow', 'normal', 'hand,hand,hand'], ['dez', 'normal', 'hand,thrower,heavy'], ['pip', 'normal', 'thrower,thrower,hand'], ['marlow', 'hard', 'hand,hand,heavy,thrower'], ['pip', 'easy', 'hand,hand,heavy']].forEach(a => jobs.push(() => fight(...a))); ['marlow', 'dez', 'pip'].forEach(w => jobs.push(() => mercy(w)));
+  await Promise.all([0, 1, 2, 3].map(async k => { while (jobs.length) { const i = 11 - jobs.length, j = jobs.shift(); res[i] = await j(); } }));
   if (process.env.RAW) console.log(res.map(r => JSON.stringify(r)).join('\n'));
   for (const r of res) if (r.go) {
     line(r, 'go', .3, 'to a run'); line(r, 'stop', .35, 'to a stop'); line(r, 'slide', [.4, 1.6], 'slides', 'm'); line(r, 'back', .55, 'and back the other way'); line(r, 'sprint', .4, 'to full pace'); line(r, 'jump', .05, 'Jump, off the ground');
     line(r, 'earlyJump', .2, 'Jump pressed just before landing'); line(r, 'airDodge', .05, 'Dodge in the air'); line(r, 'blowJump', .3, 'Jump in the middle of a blow'); line(r, 'blowDodge', .05, 'Dodge in the middle of a blow'); line(r, 'blowPull', .4, 'Pull in the middle of a blow'); line(r, 'twice', .3, 'Dodge pressed too soon after the last');
+  } else if (r.mercy) {
+    line(r, 'mercy', [.5, 99], `time to move in after being hit, whatever is dodged (least: ${r.at})`); line(r, 'mash', [3, 99], 'times hit in ten seconds of pressing Dodge without end', '');
   } else {
     r.cued = r.cues / r.blows; line(r, 'cued', [.85, 1.03], 'trembles for each blow', ''); line(r, 'rate', 10, 'blows in a hundred that hit somebody who dodges at every tremble', ''); line(r, 'soon', [.5, 99], 'the soonest hit after being hit and free to move'); line(r, 'behind', [1, 1], 'arrows to one behind', ''); line(r, 'front', [0, 0], 'arrows to one in front', ''); line(r, 'farFront', [1, 1], '160 m ahead is marked', ''); line(r, 'farBack', [1, 1], '160 m behind is marked', '');
   }
