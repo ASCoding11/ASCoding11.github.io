@@ -412,7 +412,7 @@ float vn2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(vh2(i), vh2(i + vec2(1.0, 0.0)), f.x), mix(vh2(i + vec2(0.0, 1.0)), vh2(i + vec2(1.0, 1.0)), f.x), f.y); }
 /* a bump from a height (metres) worked out per pixel, from how it changes across the screen (as three's bump map does) */
 vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); float hx = dFdx(h), hy = dFdy(h);
-  vec3 r1 = cross(py, n), r2 = cross(n, px); float det = dot(px, r1); return normalize(abs(det) * n - sign(det) * (hx * r1 + hy * r2)); }
+  vec3 r1 = cross(py, n), r2 = cross(n, px); float det = dot(px, r1); if (!(abs(det) > 0.0)) return n; return normalize(abs(det) * n - sign(det) * (hx * r1 + hy * r2)); }
 `;
   /* the vertex side: where the point is (vWP; vOP in the object's own space, so a pattern sticks to a thing that moves),
      whether this is a figure (skinned) or the gun's own camera (its near plane is 0.01 m, the world's 0.08), and whether
@@ -548,7 +548,11 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n float wWet = 0.0, wDust = 0.0, wSnow = 0.0, wSoot = 0.0, wH = 0.0, gTint = 1.0;');      // (what the weathering found, for the lighting after it; wH a height for the walls' bump; gTint the map's tint mask)
       // vtint: the vertex colour tints only what the map lets the material's colour tint (painted wood: the paint takes
       // the colour, the bare wood under it only its brightness), so one material draws shutters and doors of every colour
-      if (o.vtint) f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  diffuseColor.rgb *= mix(vec3(dot(vColor.rgb, vec3(0.3333))), vColor.rgb, gTint * 0.75);\n#endif');
+      // a wall or roof with a corner exactly level with your eye (in the plane the camera looks out from) has no slope to read there and no
+      // sound painted colour: wBump answered with nothing at all, or the colour came out thousands of times too bright, and the glow then spread
+      // that over a third of the picture while the roof went black (until December 2026). so: no slope, no bump; and the paint stays within reach
+      const vc = o.vtint ? 'mix(vec3(dot(vCol, vec3(0.3333))), vCol, gTint * 0.75)' : 'vCol';
+      f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  vec3 vCol = clamp(vColor.rgb, 0.0, 4.0); diffuseColor.rgb *= ' + vc + ';' + (o.vtint ? '' : ' diffuseColor.a *= vColor.a;') + '\n#endif\n  /* painted */');      // (painted: Warzone's daylight puts its own colour after this line, mp.js)
       // own: the material works out its colour, roughness and normal itself from its own reads of the maps (the ground), so
       // three's reads of the same three maps, and the frame it builds for a normal map, would only be thrown away: leave them out
       if (o.own) f = f.replace('#include <map_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;')

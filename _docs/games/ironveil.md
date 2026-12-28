@@ -98,6 +98,12 @@ poor as any first one. An officer stays back while there is somebody to send. Me
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
 
+**Nobody appears in front of your eyes (28 December 2026; test: `tests/arrive.js`).** Reinforcements come in by one of the map's gates (`L.gates`).
+The gate only had to be 38 m away, so on open ground men popped up in plain sight: 21 of 24 at one spot on Radio Mast, 12 of 24 on the bridge.
+`feed` in `enemy.js` now leaves out every gate you could see (a clear line to a man's head or chest, no farther than `1.5 / fog density`, about where
+the fog hides him) while another is left, and picks the nearest two of the rest. On a 6 m grid over all eight maps every spot has a hidden gate. A
+wave with gates of its own still always comes, even if you are looking at them all. Campaign only (`!MO.mp`).
+
 **Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
 for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with
@@ -1126,7 +1132,9 @@ plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hy
 a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
 pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
 round full-cut one, the old flared shape in a cover, an officer's peaked cap or a boonie, over a balaclava with goggles, a gas
-mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
+mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. The officer's scarf is
+pulled up over his mouth; it keeps its close weave of points on Low (until 28 December 2026 his mouth and chin came
+through it there). Winter (December
 2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
 (`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
 overwhites with a smock that swings with the thighs, white and grey helmet covers, grey kit and boots, knit gaiters,
@@ -1278,6 +1286,13 @@ was not measured):
   half size after a few visits, and `index.html` was made to start each visit two steps sharper than the last one ended.
   autores.js now sharpens again by itself while you play (see its notes); the head start stays, because it gets there
   sooner. A computer that really is slow loses it again in seconds. Test: `tests/sharp.js`.
+- **One spoilt pixel must not reach the glow** (28 December 2026, both games). When a roof's or wall's corner lies exactly
+  level with your eye (in the plane the camera looks out from, seen in The Clock Tower), a graphics chip can hand the
+  shader a surface with no slope and painted colours thousands of times too strong. That gave pixels with no colour at
+  all, the bloom spread them into a white glow, and up to a third of the picture went black. So `wBump` (`tex.js`) adds
+  no bump where there is no slope, the painted colours are held between 0 and 4 (the real ones are 0.015 to 3), and
+  `render.js` leaves spoilt pixels out of the glow and draws them black. A new shader that works out its own slope needs
+  the same guard. Test: `tests/glow.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 

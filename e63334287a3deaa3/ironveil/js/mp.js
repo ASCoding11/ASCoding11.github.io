@@ -109,6 +109,9 @@
   /* The day map comes first (22 December 2026: easier to see on for a first match); until then an address without ?map= meant the hamlet, and so did
      a room whose host says no map (Net.join, onNode), which it still does. So links and reopened pages always name their map now. */
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', saysMp = (v) => { if (v === undefined) return { m: 'hamlet', md: '' }; const q = String(v).split('+'), m = mapOf(q[0]); return m && (q.length === 1 || (q.length === 2 && q[1] === 'hold')) ? { m: m, md: q[1] || '' } : { m: '?', md: '' }; }, other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
+  /* the day map's looks are other files' shaders with a line changed. A line that has been reworded there says so here, or the look would go without a word
+     (it did in December 2026: the crowns were black boulders again for a few hours) */
+  const swap = (s, at, by) => { if (!s.includes(at)) console.error('mp.js: the day map lost a line of a shader: ' + at.slice(0, 60)); return s.replace(at, by); };
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
      and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one: 0.75 of the fifth that leaves keep, tex.js `shine`). */
@@ -117,8 +120,8 @@
   const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
     diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
   function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
-    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''))
-      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, '/* painted */', '\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''));
+      sh.fragmentShader = swap(sh.fragmentShader, 'vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
   /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
      drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
   const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
@@ -130,7 +133,7 @@
       if (dist < 26.0) fg *= mix(0.42 + 1.16 * (vn2(vec2(g.x * 31.0 + a4 * 5.0, g.y * 11.0)) * 0.55 + vn2(vec2(g.x * 13.0, g.y * 37.0 + a4 * 5.0)) * 0.45), 1.0, smoothstep(6.0, 26.0, dist));
       alb = mix(alb, fg, gr); }`;
   function dayGround() { const m = MO.ground.mesh.material, was = m.onBeforeCompile, key = m.customProgramCacheKey, at = 'alb *= 0.78 + 0.44 * (vn3(vec3(g * 0.21, 3.0)) * 0.6 + vn3(vec3(g * 0.9, 7.0)) * 0.4);';
-    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace(at, LIE + FIELD); }; m.customProgramCacheKey = () => key() + '-day'; }
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, at, LIE + FIELD); }; m.customProgramCacheKey = () => key() + '-day'; }
   /* THE GUN BY DAY. Its steel is painted a cold blue-black for moonlight, and a day's blue sky on top of that made it navy. By day the steel itself is a warm
      near-black, so what you see is dark steel with the sky's blue in it. (A Locker camo has its own colours: gunmodel.js skinMat.) */
   let steel = false; const dayGun = () => { if (!MO.matInfo('gun_blue').gun) return; steel = true; for (const [n, c] of [['gun_blue', 0x322d27], ['gun_dark', 0x2a2621]]) MO.mat(n).color.copy(MO.lin(c)); };      // (once the gun is built, which is after the map: MP.update)
