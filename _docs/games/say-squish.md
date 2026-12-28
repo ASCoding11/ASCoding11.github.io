@@ -77,7 +77,9 @@ there were other rounds.
   over there). One step over the line and you're on the wrong towel, for nothing. Touching the ball last pays nothing now, but it still has its own
   label, captions and solo job. With odd numbers the team that is one short gets the smaller towel, so it has less to
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
-  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Until December 2026 the 50 went to the
+  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Whoever stands in front of the ball doesn't hide it: once more than about a quarter of it
+  is covered it shows faintly through them with a ring round it (`globe`, `cover` and `through` in `draw.js`; not on the
+  finished photo). Until December 2026 the 50 went to the
   last touch, and with 6 to 8 players playing well hardly paid (1.06 to 1.13 times playing badly), because sharp and dull bots get the last touch about
   as often. Nearest the line pays 1.50, 1.26, 1.32, 1.42, 1.29, 1.26 and 1.27 times with 2 to 8 players. 100 for it paid more, but then somebody who only
   ever stood at the line made as much as an average player with 8; at 50 they make 0.83 to 0.95 of one with 6 to 8, and less with fewer.
