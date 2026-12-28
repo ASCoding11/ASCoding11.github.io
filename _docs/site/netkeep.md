@@ -33,7 +33,8 @@ Keeps a player in their online room through a bad connection, and tells them whe
 - **`NetKeep.enter(refs, uid, node, max, now, live)`**, for every game with more than two seats, on the game relay too: writes the player's first entry in
   place of `refs.me.set(node)`. Counting the room before joining isn't enough: two people who press Join for the last seat at the same moment each count
   the room without the other. So the entry gets the server's own time (`sa`), the page then reads the room once more, and only the one who came last steps
-  out. It fails with an error that has `full: true`, which the game turns into its own "That room is full" text. `sa` is gone after the game's next whole
+  out. Two entries can have the very same millisecond, and then the lower uid was first. The page that wrote its entry first may not have the other one
+  yet, so whoever takes the last seat looks again after 250 ms (`AGAIN_MS`). It fails with an error that has `full: true`, which the game turns into its own "That room is full" text. `sa` is gone after the game's next whole
   write; an entry without it was there before (or is from an older page). What the game writes in the meantime waits. No answer in 4 seconds counts as in,
   so a slow line keeps nobody out. `live` is how old (in ms) an entry may be in the game's own count before it joins, 10 s when left out: both
   counts have to see the same players, or somebody is refused a free seat. **A new game calls it as `window.NetKeep && NetKeep.enter ? NetKeep.enter(...) : refs.me.set(node)`** and sets its

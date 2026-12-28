@@ -322,9 +322,12 @@
   // Of two entries the later one always finds the earlier one there, and only the page that came last steps out again. An
   // entry without that time was here before: the game has written over it since, or an older page wrote it. Whatever the game
   // writes while the page is still looking waits its turn, or the time would be gone before the others have seen it.
+  // Two entries can have the very same millisecond. Then the lower uid goes first, but the page that was really first may not
+  // have the other entry yet and can't know that it lost. So the page that got the last seat looks again a moment later.
   // When the room turned out to be full it fails with an error that has full: true, and the entry is on its way out again.
   // `live` is how old an entry may be in the game's own count; both counts have to see the same players.
   var LOOK_MS = 4000, JOIN_MS = 9000;      // no answer in this time: in. The games give up on a join after 10 s
+  var AGAIN_MS = 250;                      // the relay sends on what has changed every 50 ms
   function enter(refs, uid, node, max, now, live) {
     var me = refs.me, set = me.set, update = me.update, line = [], t0 = Date.now(), v = { sa: { '.sv': 'timestamp' } };
     function wait(f) { return function () { var a = arguments; return new Promise(function (res) { line.push(function () { res(f.apply(me, a)); }); }); }; }
@@ -334,12 +337,15 @@
       leave(me, null, true);
       var e = new Error('full'); e.full = true; throw e;
     }
-    function isFull(s) {
+    function ahead(s) {
       var all = (s && s.val()) || {}, at = (isObj(all[uid]) && all[uid].sa) || Infinity, t = now + Date.now() - t0;
       return Object.keys(all).filter(function (k) {
         var o = all[k];
         return k !== uid && isObj(o) && !o.bye && t - (+o.ts || 0) < (live || SEEN_MS) && (!o.sa || o.sa < at || (o.sa === at && k < uid));
-      }).length >= max;
+      }).length;
+    }
+    function look() {     // no answer: in, as the first count said
+      return new Promise(function (res) { setTimeout(res, Math.max(0, Math.min(LOOK_MS, JOIN_MS - (Date.now() - t0)))); refs.players.once('value').then(res, function () { res(); }); });
     }
     Object.keys(node).forEach(function (k) { v[k] = node[k]; });
     var sent = me.set(v);
@@ -347,10 +353,9 @@
     var gone = me.onDisconnect().remove(); if (gone) gone.catch(function () {});      // the page may close while it is still looking
     me._held = 0;
     me.set = wait(set); me.update = wait(update);
-    return sent.then(function () {
-      // no answer to the second look: in, as the first count said
-      return new Promise(function (res) { setTimeout(res, Math.max(0, Math.min(LOOK_MS, JOIN_MS - (Date.now() - t0)))); refs.players.once('value').then(res, function () { res(); }); });
-    }).then(function (s) { return free(isFull(s)); }, function (e) { free(false); throw e; });
+    return sent.then(look).then(function (s) {
+      return ahead(s) !== max - 1 ? s : new Promise(function (res) { setTimeout(res, AGAIN_MS); }).then(look);
+    }).then(function (s) { return free(ahead(s) >= max); }, function (e) { free(false); throw e; });
   }
 
   var CARRY = 'netkeep-match', CARRY_MS = 60000;      // longer than anybody waits for a player who is gone

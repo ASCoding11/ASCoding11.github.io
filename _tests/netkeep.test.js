@@ -413,17 +413,18 @@ test('leaving when the goodbye is refused: the entry goes all the same', async (
 });
 
 // A room several pages join at once. Whatever a page sends or asks waits in its own line until the test lets it through, so
-// the test decides who is first. The server stamps '.sv' with its own time, one later for every write.
+// the test decides who is first. The server stamps '.sv' with its own time, one later for every write (w.tick = 0: the same).
+// w.soon: what a page does again a moment later.
 function seats(all = {}) {
-  const T = 1e6, w = { all, time: T, timers: [], pages: [] }, copy = v => JSON.parse(JSON.stringify(v));
-  const G = { setTimeout: f => { w.timers.push(f); return f; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, addEventListener() {}, removeEventListener() {},
+  const T = 1e6, w = { all, time: T, tick: 1, timers: [], soon: [], pages: [] }, copy = v => JSON.parse(JSON.stringify(v));
+  const G = { setTimeout: (f, ms) => { (ms < 1000 ? w.soon : w.timers).push(f); return f; }, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, addEventListener() {}, removeEventListener() {},
     Promise, JSON, Object, Array, Math, String, Date: { now: () => T } };
   G.window = G; vm.runInNewContext(CODE, G);
   w.page = (uid, max, refuse) => {
     const p = { uid, line: [], full: undefined, bye: false }, turn = f => new Promise((ok, no) => p.line.push(() => { try { ok(f()); } catch (e) { no(e); } }));
     const put = (v, was) => {
       if (refuse) throw new Error('PERMISSION_DENIED');
-      w.time++; const o = { ...was };
+      w.time += w.tick; const o = { ...was };
       for (const k in v) o[k] = v[k] && v[k]['.sv'] ? w.time : v[k];
       if (o.bye) p.bye = true;
       all[uid] = o;
@@ -435,7 +436,10 @@ function seats(all = {}) {
     p.go = async () => { const f = p.line.shift(); if (f) f(); await answers(); };
     w.pages.push(p); return p;
   };
-  w.settle = async () => { while (w.pages.some(p => p.line.length)) for (const p of w.pages) await p.go(); };
+  w.later = async () => { const f = w.soon.shift(); if (f) f(); await answers(); };
+  w.settle = async () => {
+    do { while (w.pages.some(p => p.line.length)) for (const p of w.pages) await p.go(); await w.later(); } while (w.soon.length || w.pages.some(p => p.line.length));
+  };
   return w;
 }
 const here = (n, more) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['s' + i, { ...base(), ts: 1e6, ...more }]));
@@ -446,12 +450,19 @@ test('joining: two people take the last seat at the same moment, and the one who
   assert.equal(a.full, true); assert.equal(b.full, false); assert.ok(a.bye, 'left without a goodbye');
 });
 
+test('joining: two entries in the very same millisecond, and the page that was first can\'t have seen the other one', async () => {
+  const w = seats(here(3)), a = w.page('a', 4), z = w.page('z', 4); w.tick = 0;
+  z.join(); await z.go(); await z.go(); assert.equal(z.full, undefined, 'in before the other entry could be there');
+  a.join(); await w.settle(); assert.equal(a.full, false); assert.equal(z.full, true, 'both got the last seat');
+});
+
 test('joining: however the messages cross, the seats are all taken and never one too many', async () => {
   let n = 7; const rnd = k => (n = (n * 48271) % 2147483647) % k;
   for (let i = 0; i < 400; i++) {
     const max = 2 + rnd(4), was = rnd(max), k = 2 + rnd(4), w = seats(here(was)), ps = Array.from({ length: k }, (_, j) => w.page('p' + j, max));
     const late = ps.slice();
-    while (late.length || ps.some(p => p.line.length)) {
+    while (late.length || w.soon.length || ps.some(p => p.line.length)) {
+      if (rnd(3) === 0) await w.later();
       const p = ps[rnd(k)];
       if (late.includes(p)) { late.splice(late.indexOf(p), 1); p.join(); p.me.set({ ...base(), n: p.uid, ts: 1e6 }); }     // the game writes over its entry as soon as it may
       else await p.go();
