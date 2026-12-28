@@ -109,9 +109,9 @@ const bare = (c, f) => { const o = { h: c.h, seed: 1 + CG.CREW.indexOf(c) * 13, 
   if (f && f.c) { o.top.c = f.c[0]; delete o.top.trim; delete o.top.cuff; if (o.top.sleeve) o.top.sleeve = f.c[1]; o.bottom.c = f.c[1]; o.shoes = { c: f.c[2], sole: c.shoes.sole }; } return o; };
 CG.person = function (l, detail, low) {
   LOW = !!low;
-  const m = BODY.sculpt(bare(CG.CREW[l.crew] || CG.CREW[0], CG.FITS[l.fit]), low ? 0 : detail > 1 ? 2 : 1), r = BODY.rig(m.J, m.H), mesh = new T.SkinnedMesh(m.g, CG.personMat(low));
+  const c = CG.CREW[l.crew] || CG.CREW[0], hk = !low && window.CurbHeads && window.CurbHeads.for(c.id), m = BODY.sculpt(Object.assign(bare(c, CG.FITS[l.fit]), hk ? { noHead: hk, ownHair: window.CurbHeads.wears[c.id].own } : null), low ? 0 : detail > 1 ? 2 : 1), r = BODY.rig(m.J, m.H), mesh = new T.SkinnedMesh(m.g, CG.personMat(low));
   r.g.add(mesh); mesh.bind(r.skeleton, new T.Matrix4()); mesh.boundingSphere = new T.Sphere(new T.Vector3(0, m.H * 0.5, 0), m.H * 0.95); /* big enough for any pose */ mesh.castShadow = true; mesh.receiveShadow = !low; r.mesh = mesh; r.tris = m.g.index.count / 3;
-  r.dispose = () => { r.skeleton.dispose(); }; return r; // the sculpture itself is kept: the same person is never made twice
+  r.dispose = () => { r.skeleton.dispose(); if (r.head) r.head.material.dispose(); }; if (hk) window.CurbHeads.add(r, m, hk, c.id); return r; // the sculpture itself is kept: the same person is never made twice
 };
 
 // ---------- hard parts drawn with the same material: an MK shape given a colour and what it is made of ----------
