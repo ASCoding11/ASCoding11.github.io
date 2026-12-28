@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: you can see people build",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp."
+  ],
+  "es": {
+    "Battle Royale: you can see people build": "Battle Royale: ahora se ve a la gente construir",
+    "Battle Royale": "Battle Royale",
+    "Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp.": "Construir ya tiene su propio movimiento: el arma se guarda y una mano sube con cada pared, suelo o rampa."
+  }
+}

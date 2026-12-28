@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Headshots on runners land",
+  "tags": ["Battle Royale"],
+  "items": ["A side shot at a running player's face now counts, as on someone standing still, unless they are swinging the crowbar"],
+  "es": {
+    "Headshots on runners land": "Los tiros a la cabeza aciertan al que corre",
+    "Battle Royale": "Battle Royale",
+    "A side shot at a running player's face now counts, as on someone standing still, unless they are swinging the crowbar": "Un tiro de lado a la cara de quien corre ahora cuenta, igual que si estuviera quieto, salvo mientras golpea con la palanca"
+  }
+}

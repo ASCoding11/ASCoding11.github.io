@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Tidier legs on hills",
+  "tags": ["Battle Royale"],
+  "items": ["On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt"],
+  "es": {
+    "Tidier legs on hills": "Piernas más limpias en las cuestas",
+    "Battle Royale": "Battle Royale",
+    "On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt": "En rampas, escaleras y laderas, los zapatos ya no se hunden al bajar y las piernas siguen unidas al cinturón"
+  }
+}
