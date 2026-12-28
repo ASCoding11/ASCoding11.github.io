@@ -483,6 +483,23 @@ export default {
       await t.key('1'); await t.run(700); const back = await press(['2', 17], ['1', 600]); t.same([...new Set(back.map(x => x[1]))], ['ar'], 'what shows when you change your mind before the rifle is away');
       for (const gaps of [[17, 17, 17], [100, 34, 51], [150, 120, 34]]) { const Q = await press(['2', gaps[0]], ['1', gaps[1]], ['2', gaps[2]], ['1', 600]), end = Q[Q.length - 1]; t.same([end[0], end[1], end[2], end[3]], ['ar', 'ar', 0, 1], `held, shown, swap left and guns drawn after swapping ${gaps.join(', ')} ms apart`); }
     },
+    'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0);
+        const V = p.pos.constructor, I = p.model.matrix.clone();
+        // the guns drawn right in front of the camera: how far below the middle of the view each one is
+        window.__va = () => { const L = window.__vl = [], c = D.camera; clearInterval(window.__vi); window.__vi = setInterval(() => { c.updateMatrixWorld(); const q = []; p.model.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const v = new V().setFromMatrixPosition(I).applyMatrix4(c.matrixWorldInverse); if (v.length() < 0.8) q.push(v.y); } }); L.push([p.model.userData.swp || 0, q]); }, 16); }; });
+      const press = async k => { await t.eval(() => __va()); await t.run(100); await t.key(k); await t.run(600); return t.eval(() => { clearInterval(__vi); return __vl.slice(2); }); };
+      await t.key('1'); await t.run(700); await t.page.keyboard.down('Shift'); await t.run(700);
+      for (const [k, what] of [['2', 'a rifle for a rifle'], ['1', 'and back']]) {
+        const L = await press(k), rest = L[L.length - 1][1][0], low = Math.min(...L.filter(x => x[1].length).map(x => x[1][0])), first = L.findIndex(x => x[0] > 0);
+        t.check(L.every(x => x[1].length < 2), what + ': two guns in the view at once');
+        t.check(L.some(x => !x[1].length && x[0] > 0.3 && x[0] < 0.6), what + ': the view was never empty between the two guns');
+        t.check(first > 0 && low < rest - 0.05, `${what}: the gun went only ${((rest - low) * 100).toFixed(0)} cm down`);
+      }
+      await t.key('3'); await t.run(900); const L = await press('1'), in_ = L.filter(x => x[1].length), rest = L[L.length - 1][1][0];
+      t.check(in_.length && in_[0][1][0] < rest - 0.05, `from a pistol, the rifle first showed ${((rest - in_[0][1][0]) * 100).toFixed(0)} cm below where it is held`);
+      await t.page.keyboard.up('Shift');
+    },
     'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, v = p.pos; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('sg'); p.ammo.M = 60; p.ammo.S = 10; p.inv[0].n = 1; p.inv[1].n = 1;
         // looks at the gun and the left hand all through a reload: how far it is along, whether the gun has its magazine, what the hand holds, and how far the hand is from where it holds the gun and how high it is
@@ -1000,12 +1017,12 @@ export default {
         if (what !== 'a chest') await t.eval(() => { const D = __dz, p = D.player; D.addItem({ id: 'zzar', t: 'ar', r: 0, n: 30, x: p.pos.x - Math.sin(p.yaw) * 1.3, y: p.pos.y, z: p.pos.z - Math.cos(p.yaw) * 1.3 }); });
         const hand = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
           const h = new V(0.169, -0.013, -0.325).applyMatrix4(u.bones[4].matrixWorld), a = window.__aim; // how far it is from what was taken, and how far out in front of you it is
-          return [h.distanceTo(new V(a[0], a[1], a[2])), -(h.x - p.pos.x) * Math.sin(p.yaw) - (h.z - p.pos.z) * Math.cos(p.yaw)]; });
+          return [h.distanceTo(new V(a[0], a[1], a[2])), -(h.x - p.pos.x) * Math.sin(p.yaw) - (h.z - p.pos.z) * Math.cos(p.yaw), h.y - p.pos.y]; });
         await t.eval(what => { const p = __dz.player, c = window.__c; window.__aim = what === 'a chest' ? [c.x, c.y + .55, c.z] : [p.pos.x - Math.sin(p.yaw) * 1.3, p.pos.y + .2, p.pos.z - Math.cos(p.yaw) * 1.3]; }, what);
         const rest = await hand(); await t.page.keyboard.down('g'); await t.run(34); await t.page.keyboard.up('g');
-        let near = rest[0], out = rest[1], all = 0, head = 0;
+        let near = rest[0], out = rest[1], low = rest[2], all = 0, head = 0;
         for (let i = 0; i < 24; i++) {
-          await t.run(34); const at = await hand(); near = Math.min(near, at[0]); out = Math.max(out, at[1]);
+          await t.run(34); const at = await hand(); near = Math.min(near, at[0]); out = Math.max(out, at[1]); low = Math.min(low, at[2]);
           const r = await t.eval(() => { const D = __dz, e = D.player, m = e.model, V = e.pos.constructor; m.updateMatrixWorld(true);
             // the drawn head (and hat) seen from either side: every point of a 3 cm grid that it covers gets a shot
             const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), tris = [], S = .03;
@@ -1026,6 +1043,7 @@ export default {
         const got = await t.eval(what => what === 'a chest' ? window.__c.open : __dz.player.inv.some(i => i && i.t === 'ar'), what);
         // (a gun on the floor is further off than an arm can close on by much from a hanging hand: there it has to swing well out toward it, and get nearer)
         const closer = rest[0] - near, swung = out - rest[1];
+        if (what !== 'a chest') t.check(low < 0.42, `picking a gun up off the floor, the hand only got down to ${(low * 100).toFixed(0)} cm above it`);
         t.check(got && (what === 'a chest' ? closer > 0.2 : closer > 0.05 && swung > 0.12), `G at ${what}: ${got ? '' : 'nothing was taken; '}the free hand got ${(closer * 100).toFixed(0)} cm nearer to it and went ${(swung * 100).toFixed(0)} cm out`);
         t.check(all > 1000 && head / all >= 0.95, `G at ${what}: ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side while reaching (${all} shots)`);
         t.check(await t.eval(() => !__dz.player.rch && !__dz.player.model.userData.rq), `the reach at ${what} never ended`);
@@ -1208,6 +1226,7 @@ export default {
     { name: 'the lanes ease open again after a jump', find: 'eo=down?1:', put: 'eo=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
     { name: 'the foot in front in the air is not kept in front on landing', find: 'if(down&&(u.lr||0)<.08)u.stag=', put: 'if(0)u.stag=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
     { name: 'nothing is seen when you open or take something', find: 'if(t>=REACH_END||RM||', put: 'if(1||', test: 'opening a chest and picking a gun up with G are seen: the free hand goes to it, and the head still counts' },
+    { name: 'the arm stops at its own length above the floor', find: 'REACH_DROP=.2,REACH_LONG=.6,', put: 'REACH_DROP=0,REACH_LONG=0,', test: 'opening a chest and picking a gun up with G are seen: the free hand goes to it, and the head still counts' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
@@ -1226,6 +1245,7 @@ export default {
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
+    { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },

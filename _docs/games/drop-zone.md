@@ -212,7 +212,9 @@ free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure 
 out of the way; over a chest the hand then lifts the lid, otherwise it brings the thing in to the chest. The chest opens and
 the item is taken at once, as before. Ammo and scrap walked over show nothing. Others' reaches come from the `o` and `u`
 events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept
-where a shot counts it.
+where a shot counts it. So the figure can't crouch: for something low the shoulder slides down (`REACH_DROP`) and the
+upper arm draws out (`REACH_LONG`, `armIK`'s last argument) until the hand is about at the ground, and `posePut` puts
+both back every frame. Something farther off than the arm is long gets the hand down toward it, short of it.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
@@ -481,7 +483,9 @@ one drawn), which is lowered: a long gun to the front of the right thigh, a pist
 the change over (`SW_HIDE` either side, `swE`) nothing is drawn in the hand, then the new thing comes up and the left hand
 joins last. The same for guns, heals and the crowbar. Another swap part way (`swapTo`) carries on from where the hands are:
 while the old thing is still going down it keeps going (back to it, it comes straight back up), and once the new one is
-coming up that one goes down again from as low as it is. Reloads show for you and for bots only, since a
+coming up that one goes down again from as low as it is. A rifle aimed with the camera at your eye (`atEye`: the two ARs) is drawn in front of the view instead of on the
+body, and swaps there the same way (`swDown`, in `syncLimbs`): down out of the view, nothing for a moment, the new one up; a
+thing that was not in that view (a pistol, the crowbar) is not shown going down there. Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a

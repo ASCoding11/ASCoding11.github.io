@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: better pickups and rifle swaps",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Pick something up off the floor and your character's hand now goes down toward it.",
+    "Switching to or from the rifle while aiming now shows the swap: one gun goes down before the next comes up."
+  ],
+  "es": {
+    "Battle Royale: better pickups and rifle swaps": "Battle Royale: mejor al recoger y al cambiar de fusil",
+    "Battle Royale": "Battle Royale",
+    "Pick something up off the floor and your character's hand now goes down toward it.": "Al recoger algo del suelo, la mano de tu personaje ahora baja hacia ello.",
+    "Switching to or from the rifle while aiming now shows the swap: one gun goes down before the next comes up.": "Al cambiar desde o hacia el fusil mientras apuntas, ahora se ve el cambio: un arma baja antes de que suba la otra."
+  }
+}
