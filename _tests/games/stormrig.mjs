@@ -356,6 +356,23 @@ export default {
       }
     },
 
+    'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); P.place(255, 120, 908, 4.712); P.mode = 'air'; SR.Cam.snap(4.712, 0); SR.In.fake = { up: 1, sprint: 1 }; });
+      await t.run(1600);
+      await t.eval(() => { const P = SR.G.player, A = P.actor, V = THREE.Vector3; SR.In.fake = {}; let t0 = null; const out = window.__br = [];
+        window.__off = SR.on('drawn', () => { if (P.mode !== 'air') return; if (t0 === null) t0 = P.S.bobT; const k = P.S.bobT - t0; if (k < .3 || k > .75) return; A.root.updateMatrixWorld(true);
+          const y = A.root.rotation.y, at = n => A.bones[n].getWorldPosition(new V()), ahead = v => v.x * Math.sin(y) + v.z * Math.cos(y), hip = at('pelvis'), neck = at('neck_01').sub(hip), head = at('Head');
+          const rel = n => at(n).sub(hip);
+          out.push({ back: Math.round(Math.atan2(-ahead(neck), neck.y) * 57.3), boot: Math.round(Math.max(ahead(rel('foot_l')), ahead(rel('foot_r'))) * 100), hand: Math.round(Math.min(ahead(rel('hand_l')), ahead(rel('hand_r'))) * 100), over: Math.round(Math.max(at('hand_l').y - head.y, at('hand_r').y - head.y) * 100) }); }); });
+      await t.run(1000);
+      const r = await t.eval(() => window.__br), mid = r.filter((_, i) => i % 3 === 0);
+      t.check(r.length >= 10, 'the braking was not seen: ' + r.length);
+      t.check(r.every(q => q.back <= 40), 'he lies back as if in a chair (deg): ' + JSON.stringify(mid));
+      t.check(r.every(q => q.boot >= 25), 'no boot is out ahead to stop him (cm): ' + JSON.stringify(mid));
+      t.check(r.every(q => q.hand >= 25 && q.over <= -5), 'the hands are not pushed out ahead below the head (cm): ' + JSON.stringify(mid));
+    },
+
     'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
@@ -938,6 +955,8 @@ export default {
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a landing slide stands level on a hillside', file: 'js/bird.js', find: 'S.skidT > .1 ? 1 : act.land3.w', put: 'act.land3.w', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
     { name: 'a landing slide is a few frames behind the rise of the hill', file: 'js/bird.js', find: 'grounded() && S.skidT > .1 ? null : P.up,', put: 'P.up,', test: 'a landing slide on a hill keeps both boots on the hill: it leans with it, and is not a few frames behind the rise' },
+    { name: 'braking, he lies back as if in a chair', file: 'js/bird.js', find: 'M.clamp(sz.x * .36, -.5, .5) * (1 - brakeK) - brakeK * .38', put: 'M.clamp(sz.x * .36, -.5, .5) - brakeK * .5', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },
+    { name: 'braking, a hand is flung up over his head', file: 'js/poses.js', find: 'arm: arm([.48, -.60, .64], [.20, -.34, .92], [.08, .72, .69], [0, -.55, .83], 12)', put: 'arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12)', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
