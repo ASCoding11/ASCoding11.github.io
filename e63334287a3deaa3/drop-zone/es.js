@@ -371,7 +371,7 @@
     'JUMP': 'SALTO', 'NEXT ▸': 'SIGUIENTE ▸', 'FLY': 'VOLAR', 'DOWN (fly)': 'BAJAR', 'DOWN': 'CAÍDO', 'OPEN': 'ABRIR', 'TAKE': 'TOMAR', 'SWAP': 'CAMBIO', 'REVIVE': 'REVIVIR',
     'TILE': 'MARCAR', 'PLACE': 'PONER', 'USE': 'USAR', 'HIT': 'GOLPE', 'FIRE': 'FUEGO', 'DONE': 'LISTO', 'EDIT': 'EDITAR', 'RESET': 'BORRAR', 'RELOAD': 'RECARGA',
     'CANCEL': 'SALIR', 'AIM': 'MIRA', 'Pause': 'Pausa', 'Map': 'Mapa', 'N NE E SE S SW W NW': 'N NE E SE S SO O NO',
-    'Boarding · {n}': 'Embarque · {n}', 'Closing · {t}': 'Se cierra · {t}', 'Closing {t}': 'Se cierra {t}', 'Storm closing · {t}': 'Se cierra · {t}',
+    'Boarding': 'Embarque', 'Closing · {t}': 'Se cierra · {t}', 'Closing {t}': 'Se cierra {t}', 'Storm closing · {t}': 'Se cierra · {t}',
     'Storm in {t}': 'Tormenta en {t}', 'Storm moves in {t}': 'Tormenta en {t}', 'Final storm': 'Tormenta final', 'Round clock {t}': 'Reloj de la ronda {t}',
     'Round over': 'Fin de la ronda', 'Get ready': 'Prepárate',
     'STORM CLOSING': 'LA TORMENTA SE CIERRA', 'Follow the marker on the compass to the safe zone': 'Sigue la marca de la brújula hasta la zona segura',

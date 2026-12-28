@@ -23,6 +23,13 @@ a game. Online play never pauses.
 browser dropped the mouse for a moment in between, and the new match opened on the pause screen. Whenever you are in a match
 without the mouse (the browser said no), the HUD chip says Click to play, solo and online. Escape still pauses.
 
+**One countdown, and nothing over the hotbar (December 2026):** before the Drifter sets off, the red-light line in the middle
+is the only countdown; the line under the map says just Boarding (it used to count down too, so a 3 and a 9 stood
+on screen together). The replay panel of `../replay.js` sits bottom right, on the hotbar: `shutReplay` presses its
+close button as a match starts (`showHud`), and, through a `MutationObserver`, when it only turns up once a match is
+on. The results and the lobby keep it, and the clip is still saved to My replays. It finds the panel by its
+`role=dialog` and its `aria-label` in both languages, so change those here if `replay.js` changes them.
+
 **Storm chip:** the line under the minimap is as wide as the map, and wider only when its words need it (the web font has not
 loaded and a wider one stands in); it then grows leftward, so it never runs off the right edge of the screen.
 

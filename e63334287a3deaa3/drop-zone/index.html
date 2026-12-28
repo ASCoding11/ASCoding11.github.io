@@ -7637,7 +7637,7 @@ function updateHud(dt){
   const al=inPlay()?(GM==='cr'?crHere():SQ?sqTeamsAlive().size:aliveIds().length):0;hudSet(hud.alive,'#al',String(al));hudSet(hud.kills,'#k',String(myKills));hudSet(hud.aliveL,'#alL',T(GM==='cr'?'here':SQ?(al===1?'team':'teams'):'left'));
   let stx='',closing=false;
   if(!inPlay())stx='';
-  else if(t<0)stx=T('Boarding · {n}',{n:Math.ceil(-t)});
+  else if(t<0)stx=T('Boarding');   // (no number: the red-light line in the middle is the one countdown)
   else if(MS.ph==='end')stx=T('Match over');
   else if(S.closing){stx=T(touchUI?'Closing · {t}':'Storm closing · {t}',{t:fmtT(S.left)});closing=true}
   else if(S.phase<stormPh.length)stx=T(touchUI?'Storm in {t}':S.showNext?'Storm moves in {t}':'Storm in {t}',{t:fmtT(S.left)});
@@ -7745,7 +7745,14 @@ function updateMap(dt){mapClock-=dt;if(mapClock>0)return;mapClock=.12;if(!mapBg)
 function setBigMap(on){bigMap=on;$('bigmap').hidden=!on;if(on){mapClock=0;updateMap(0)}}
 
 /* ---------- lobby, pause and results ---------- */
-function showHud(){if(window.BackRoomReplay)BackRoomReplay.start(renderer.domElement);   /* replay clips: record the match (../replay.js) */Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=false;lastHud=''}
+function showHud(){if(window.BackRoomReplay)BackRoomReplay.start(renderer.domElement);   /* replay clips: record the match (../replay.js) */Locker.close();Face.close();state='playing';paused=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=false;lastHud='';shutReplay()}
+// The last match's replay panel (../replay.js) sits bottom right, on the hotbar: shut it once a match is on, also when it
+// only turns up then (the clip is still kept in My replays). It stays for the results and the lobby.
+function shutReplay(){
+  if($('hud').hidden||!$('end').hidden||!$('lobby').hidden)return;
+  for(const d of document.querySelectorAll('body>[role=dialog]'))if(/^(Replay clip|Clip de repetición)$/.test(d.getAttribute('aria-label'))){const x=d.querySelector('button[aria-label="Close"],button[aria-label="Cerrar"]');if(x)x.click()}
+}
+new MutationObserver(shutReplay).observe(document.body,{childList:true});
 function showLobby(){lobbyShown=true;$('lobby').hidden=false;$('hud').hidden=!inPlay();renderLobby();if(document.pointerLockElement)document.exitPointerLock()}
 function hideLobby(){lobbyShown=false;$('lobby').hidden=true;if(inMatch&&state==='playing'&&!touchUI)requestLock(false)}
 function renderLobby(){

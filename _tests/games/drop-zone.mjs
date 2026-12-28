@@ -75,6 +75,20 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'one countdown at the start of a match': async t => {
+      await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
+      const seen = [];
+      for (let i = 0; i < 30 && await t.eval(() => __dz.matchT() < -.1); i++) { seen.push(await t.eval(() => ['#stormT', '#net', '#banner .big'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && /\d/.test(e.textContent); }))); await t.run(150); }
+      t.need(seen.length > 5, 'too few looks before the plane set off'); t.same(Math.max(...seen.map(v => v.length)), 1, 'countdowns on screen at once (' + [...new Set(seen.map(String))].join(' / ') + ')');
+    },
+    'the replay of the last match is not over the next one': async t => {
+      const panel = () => t.eval(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'));
+      await land(t); t.need(await t.eval(() => !!window.BackRoomReplay && BackRoomReplay.recording), 'no replay is being recorded here'); await t.run(5000);
+      await t.eval(() => __dz.die(__dz.player, null, 'ar')); await t.needs(() => !document.querySelector('#end').hidden, 5000, 'the end screen never came'); await t.needs(() => !!document.querySelector('body>[role=dialog][aria-label="Replay clip"]'), 6000, 'no replay was offered after the match');
+      await t.run(300); t.check(await panel(), 'the replay is not offered with the results');
+      await t.press('#again'); await t.needs(() => __dz.inMatch && __dz.player.alive, 5000, 'Play again started nothing'); await t.run(600); t.check(!await panel(), 'the last replay is still up over the next match');
+      await t.run(5000); await t.eval(() => { BackRoomReplay.end(); }); await t.run(900); t.check(!await panel(), 'a replay that only turns up during a match stays on the screen');
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -392,6 +406,9 @@ export default {
     },
   },
   breaks: [
+    { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
+    { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
+    { name: 'a late replay is left on the screen', find: 'new MutationObserver(shutReplay).observe(document.body,{childList:true});', put: '', test: 'the replay of the last match is not over the next one' },
     { name: 'nobody can be picked up', find: 'if(e.revT>=REV_T){', put: 'if(e.revT>=99){', test: 'in Duos a knocked-down team-mate can be picked up, and you are out only when both are down' },
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
