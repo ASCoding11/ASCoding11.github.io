@@ -496,6 +496,27 @@ export default {
       t.check(r.split > 0.3, `the feet are only ${r.split.toFixed(2)} m apart, front to back, while reaching`);
       t.check(r.head > 1.4, `the head went down to ${r.head.toFixed(2)} m`);
     },
+    'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; p.inv = [null, null, null, null]; D.selectSlot(p, -1); D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      await t.eval(onRamp, ['__build', 'down']);
+      await t.eval(() => { const D = __dz, p = D.player, x = p.pos.x - Math.sin(p.yaw) * 1.3, z = p.pos.z - Math.cos(p.yaw) * 1.3; D.teleport(x, z, D.rampH(__build, x, z)); p.vel.set(0, 0, 0); });
+      await t.run(900);
+      await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, V = p.pos.constructor, s = Math.sin(p.yaw), c = Math.cos(p.yaw), x = p.pos.x - s * 0.4, z = p.pos.z - c * 0.4;
+        const it = { id: 'low', t: 'ar', r: 0, n: 3, x, y: D.rampH(__build, x, z), z }, at = p.pos.clone(); D.addItem(it); D.interact(p);
+        const R = window.__rs = { split: 0, head: 9, hand: 9, moved: 0, drop: at.y - it.y };
+        window.__rsi = setInterval(() => { m.updateMatrixWorld(true); const f = u.legs.map(L => { const v = new V(0, -(.42 + .355 * Math.cos(L.k)) * L.scale.y, (-.035 + .355 * Math.sin(L.k)) * L.scale.z).applyMatrix4(L.matrixWorld); return (p.pos.x - v.x) * s + (p.pos.z - v.z) * c; });
+          R.head = Math.min(R.head, new V().setFromMatrixPosition(u.bones[7].matrixWorld).y - p.pos.y); R.moved = Math.max(R.moved, p.pos.distanceTo(at));
+          if (u.rq > .9) { R.split = Math.max(R.split, f[1] - f[0]); const h = new V(.169, -.013, -.325).applyMatrix4(u.bones[4].matrixWorld); R.hand = Math.min(R.hand, Math.hypot(h.x - it.x, h.y - it.y - .2, h.z - it.z)); } }, 16); });
+      await t.run(700);
+      const r = await t.eval(() => { clearInterval(__rsi); return __rs; });
+      t.need(r.drop > 0.3, `the thing is only ${r.drop.toFixed(2)} m down`);
+      t.check(r.hand < 0.33, `the hand stops ${r.hand.toFixed(2)} m short of it`);
+      t.check(r.split > 0.25, `the feet are only ${r.split.toFixed(2)} m apart, front to back: no step`);
+      t.check(r.head > 1.24 && r.head < 1.41, `the head is at ${r.head.toFixed(2)} m at its lowest`);
+      t.check(r.moved < 0.01, `you moved ${(r.moved * 100).toFixed(0)} cm`);
+    },
     'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0); D.give('bd');
         const V = p.pos.constructor, I = p.model.matrix.clone();
@@ -1329,6 +1350,7 @@ export default {
     { name: 'the rifle drops out of the view as it is swapped away', find: 'vg=vmG=vl?vmG:vk&&', put: 'vg=vmG=vk&&', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
     { name: 'the camera leaves the sights at once', find: 'lw=self&&vmG&&player.alive', put: 'lw=0&&self&&vmG&&player.alive', test: 'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view' },
+    { name: 'a reach down a slope is the flat one', find: 'u.rdn=rq*clamp(', put: 'u.rdn=0*clamp(', test: 'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },

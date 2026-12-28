@@ -8070,7 +8070,8 @@ function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   for(let j=0;j<2;j++){const a=P.a[j],L=u.legs[j],yaw=gy+wrapAng(a.yaw-gy)*w,c=Math.cos(yaw),n=Math.sin(yaw),dx=(a.x-_plx[j])/BS,dz=(a.z-_plz[j])/BS,hg=FEET[3*j+2]-stood;
     const x=FEET[3*j]=FEET[3*j]*(1-w)+(dx*c-dz*n)*w,f=FEET[3*j+1]=FEET[3*j+1]*(1-w)+(-dx*n-dz*c)*w,h=FEET[3*j+2]=hg*(1-w)+((u.landT>0?hg:LEG_U)-a.up)*w;
     // as on a slope: where the leg cannot reach, its top comes down into the body and then it is drawn a little longer
-    const lg=level&&u.lg||0,fs=f+((j?PL_STEP:-.6*PL_STEP)-f)*lg,hs=j&&lg?h-.07*Math.sin(Math.PI*lg):h;   // (a reach for the floor: see poseModel)
+    const lg=(level||u.rdn>0)&&u.lg||0,fs=f+((j?PL_STEP:-.6*PL_STEP*(1-Math.min(1,2*u.rdn)))-f)*lg,hs=j&&lg?h-.07*Math.sin(Math.PI*lg):h;   // (a reach for the floor: see poseModel)
+    if(u.rdn>0&&lg){FEET[3*j+1]=fs;FEET[3*j+2]=hs}   // (on a slope fitFeet places the feet again, from FEET: the step goes with it)
     const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-fs*fs)),down=clamp(hs-reach,0,.12),long=clamp((hs-down)/reach,1,1.14);
     tn[j]=ey-yaw;L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,fs,(hs-down)/long,pit,tn[j])}
   m.updateMatrix();
@@ -8360,15 +8361,15 @@ function posedModel(e,dt){
 }
 // The left hand (the free one) goes to what is being opened or taken; after it gets there it lifts the lid, or brings the
 // thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
-const REACH_DROP=.2,REACH_LONG=.6,REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
+const REACH_DROP=.2,REACH_LONG=.6,REACH_SINK=.17,REACH_MORE=.45,REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
 const _rchq=new THREE.Quaternion(),_rchy=new THREE.Vector3(0,1,0);   // (the head round to a thing: turned about the chest's upright, so the tip down stays as it is)
 function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
   const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
   _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,clamp(z,R.lid?-9:-.9,-.55));
   if(R.lid){_rcT.y+=.55*f;_rcT.z+=.12*f}else _rcT.lerp(_ht.set(-.14,1.12,-.3),f);
   // the head can't go lower (its hit box stays put), so for something low the shoulder slides down and the upper arm draws out
-  const low=q*clamp((.85-_rcT.y)/.55,0,1),b=u.bones;b[2].position.y-=REACH_DROP*low;b[4].position.multiplyScalar(1+REACH_LONG*low);
-  armIK(u,0,_rcT,REACH_POLE,q,1+REACH_LONG*low)}
+  const low=q*clamp((.85-_rcT.y)/.55,0,1),b=u.bones,long=1+REACH_LONG*low+REACH_MORE*u.rdn;b[2].position.y-=REACH_DROP*low+.12*u.rdn;b[4].position.multiplyScalar(long);
+  armIK(u,0,_rcT,REACH_POLE,q,long)}
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
@@ -8604,14 +8605,16 @@ function poseModel(e,dt){
   if(u.fp)dip=Math.max(dip,u.fv[3]);   // (hit: the knees give)
   // reaching for a chest or a thing on the floor (reach): leaning over it and turned to it, the knees giving; the hips go back
   // under the lean (u.rn below) so the head stays over the spot a shot counts it. The arm and the eyes follow further down.
-  let rq=0,ra=0,rf=0;const rc_=e.rch;u.lg=0;
+  let rq=0,ra=0,rf=0;const rc_=e.rch;u.lg=0;u.rdn=0;
   if(rc_){const t=(now-rc_.at)/1000;
     if(t>=REACH_END||RM||e.shotAt>=rc_.at||e.swAt>=rc_.at||e.reloadT>0||e.useT>0)e.rch=null;
     else if(e.st==='ground'&&e.onGround&&!lo&&!bld){rq=sm01(t/.16)*(1-sm01((t-.34)/(REACH_END-.34)))*(1-(e.aimK||0));
       const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);ra=a;pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq);
       // for a thing on the floor the other foot steps out toward it (plantFeet: level ground, standing still); for one a stride
       // or more off, the reaching shoulder comes round too
-      if(!rc_.lid){u.lg=rq;rf=rq*sm01((Math.hypot(rc_.x-e.pos.x,rc_.z-e.pos.z)-.6)/.6);pf[1]-=.32*rf}}}
+      if(!rc_.lid){u.lg=rq;rf=rq*sm01((Math.hypot(rc_.x-e.pos.x,rc_.z-e.pos.z)-.6)/.6);pf[1]-=.32*rf;
+        // (br40: a thing lower than your feet, down a slope or a ramp: u.rdn, 0 to 1 by how far down; rc_.y is .2 above the thing)
+        u.rdn=rq*clamp((e.pos.y-rc_.y+.12)/.5,0,1);pf[0]-=.2*u.rdn}}}
   u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
@@ -8654,6 +8657,7 @@ function poseModel(e,dt){
   if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
   u.go=clamp(Math.hypot(e.vel.x,e.vel.z)/2,0,1);
   if((slope||u.rm&&u.go>.05)&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
+  if(u.rdn>.01&&stood>=0&&!(u.lxEw>0))kneeDip(u,m,u.rdn*REACH_SINK);   // (down to a thing below you: the knees give further; no more than the head's hit box allows)
   if(u.ln<-.02&&e.onGround&&stood>=0&&!(u.lxEw>0))kneeDip(u,m,Math.min(1.6,-u.ln*7)*.04);   // (and the knees give under a stop)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
