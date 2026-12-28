@@ -623,7 +623,8 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
   the next. A hit costs charge and height. Then the boiler goes cold, it is a long way down, and the
   lifeboat's crew get a line on Kit.
 * **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
-  Three building jobs: press the shell, wind the coil, seat the lens. Kit has the controls after about nine seconds (a microphone to try), and Tern tells the plan
+  Three building jobs: press the shell, wind the coil, seat the lens. On the press Kit's hands hold the near corners of the table (0.45 m from the middle of a head
+  0.68 m across), so the head never passes through them; he draws back a little as it comes down and they jump as it lands (`games.press.hands` in build.js). Kit has the controls after about nine seconds (a microphone to try), and Tern tells the plan
   on the way to the press. The long suit-up, feet to helmet, Tern calling the parts. The doors
   open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
   Gannet Rock, which goes to pieces: glowing sheets of her fly off the ledge, splash and sink (there is one charge for it, and no more until the storm); the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.

@@ -635,6 +635,18 @@ export default {
       await t.needs(() => __b.hit1, 8000, 'its slam never lands');
       t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
     },
+  'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top': async t => {
+    await from(t, 3, 1); await t.run(1000);
+    await t.eval(() => { const G = SR.G, L = G.level, a = L.X.jobs.press, s = L.spots.press; G.player.place(s[0], s[1], s[2], s[3]); L.dyn.press.visible = false; SR.Build.play('press', { at: new THREE.Vector3(a.at[0], a.at[1], a.at[2]), yaw: a.yaw }); });
+    await t.run(2500);
+    const look = () => t.eval(() => { const g = SR.Build.cur, a = SR.G.player.actor, v = new THREE.Vector3(); if (!g) return null; a.root.updateMatrixWorld(true); g.grp.updateMatrixWorld(true); let out = 9, low = 9, n = 0; a.root.traverse(o => { if (!o.isBone || !/^(hand|index|middle|ring|pinky|thumb)/i.test(o.name)) return; o.getWorldPosition(v); g.grp.worldToLocal(v); n++; out = Math.min(out, Math.hypot(v.x, v.z)); low = Math.min(low, v.y); }); return { out, low, n, k: g.k }; });
+    const seen = []; const watch = async n => { for (let i = 0; i < n; i++) { await t.run(34); const m = await look(); if (m) seen.push(m); } };
+    for (let i = 0; i < 3; i++) { await t.page.mouse.down(); await watch(14); for (let j = 0; j < 40 && (seen.at(-1) || {}).k <= .73; j++) await watch(1); await t.page.mouse.up(); await watch(20); }
+    t.check(seen.length > 80 && seen[0].n > 20, 'the press was not watched with his hands on it: ' + seen.length + ' frames');
+    const out = Math.min(...seen.map(m => m.out)), low = Math.min(...seen.map(m => m.low));
+    t.check(out > .38, 'a hand is under the head of the press (it is .34 across): ' + out.toFixed(2) + ' m from its middle');
+    t.check(low > -.065, 'a hand is sunk in the table (its top is at -0.04): ' + low.toFixed(3));
+  },
   },
 
   breaks: [
@@ -699,5 +711,6 @@ export default {
     { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
   ],
 };
