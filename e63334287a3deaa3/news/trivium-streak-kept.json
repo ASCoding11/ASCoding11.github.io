@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Trivium: your streak and bests are always kept",
+  "tags": [
+    "Trivium"
+  ],
+  "items": [
+    "Start the daily ten just before midnight and finish after it: your streak carries on.",
+    "Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.",
+    "The menu no longer shows a streak you have already lost."
+  ],
+  "es": {
+    "Trivium: your streak and bests are always kept": "Trivium: tu racha y tus récords siempre se guardan",
+    "Trivium": "Trivium",
+    "Start the daily ten just before midnight and finish after it: your streak carries on.": "Empieza las diez del día justo antes de la medianoche y termínalas después: tu racha sigue.",
+    "Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.": "Cierra la página justo después de responder y cuenta igual: las diez del día con la décima respuesta, y un récord de Supervivencia o Blitz con la respuesta que lo supera.",
+    "The menu no longer shows a streak you have already lost.": "El menú ya no muestra una racha que ya perdiste."
+  }
+}
