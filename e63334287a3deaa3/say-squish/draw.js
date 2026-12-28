@@ -870,9 +870,19 @@
     }
     c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = U * 0.035; c.beginPath(); c.moveTo.apply(c, at(-w * 0.45, H * 0.62, 0)); c.lineTo.apply(c, at(w * 0.35, H * 0.88, 0)); c.moveTo.apply(c, at(-w * 0.45, H * 0.42, 0)); c.lineTo.apply(c, at(w * 0.45, H * 0.74, 0)); c.stroke();
   }
+  // is i in my pair? (With an odd number of people one real one has two copying, and all three count.)
+  function ours(of, me, i) { var real = of[i] < 0 ? i : of[i]; return me >= 0 && (real === me || real === of[me]); }
+  // a spare sheet as big as the picture. People drawn on it are laid down as one see-through layer, so no arm shows through a body
+  var spare = null, QUIET = 0.42;
+  function sheet(c) {
+    var a = c.canvas, g; if (!spare) spare = document.createElement('canvas'); if (spare.width !== a.width || spare.height !== a.height) { spare.width = a.width; spare.height = a.height; }
+    g = spare.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, a.width, a.height); g.setTransform(c.getTransform()); return g;
+  }
+  function lay(c, a) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.drawImage(spare, 0, 0); c.restore(); }
   function rings(c, V, of, me, X, Y, U, t) {
     V.ps.forEach(function (p, i) {
-      if (p.off) return; var real = of[i] < 0 ? i : of[i], mine = me >= 0 && (real === me || real === of[me]), q = SQ.project(p.x, 0, p.z), r = U * q.s * (mine && !V.photo ? 0.6 + 0.04 * Math.sin(t * 7) : 0.54), k;
+      if (p.off) return; var real = of[i] < 0 ? i : of[i], mine = ours(of, me, i), q = SQ.project(p.x, 0, p.z), r = U * q.s * (mine && !V.photo ? 0.6 + 0.04 * Math.sin(t * 7) : 0.54), k;
+      if (me >= 0 && !mine) return;
       for (k = 0; k < 2; k++) { c.strokeStyle = k ? look(V, real).c : mine ? C.paper : C.ink; c.lineWidth = U * q.s * (k ? 0.11 : mine ? 0.21 : 0.16); ell(c, X(q.x), Y(q.y), r, r * 0.38); c.stroke(); }
     });
   }
@@ -922,14 +932,18 @@
     var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat(props.map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 16 ? 97 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && b.k < 12 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
     order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = props[e[1] - 100]; if (p.k === 10 || p.k === 11 || p.k === 14 || p.k === 16) return; if (p.k === 15) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.42 * q.s, U * 0.11 * q.s); c.fill(); return; } if (p.k >= 12) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.3 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
-    order.forEach(function (e) {
+    function one(e) {
       if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t);
       if (e[1] >= 100) { p = props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; }
         if (p.k === 14) return; if (p.k === 15) { q = SQ.project(p.x, 0, p.z); pup(c, X(q.x), Y(q.y), U * q.s * 1.15, p.down, p.walk ? o.t * 16 : 0, bad === V.ps.length ? 'oops' : p.walk ? 'pant' : ''); return; } if (p.k === 16) { q = SQ.project(p.x, 0, p.z); k = U * q.s; fluff(c, X(q.x), Y(q.y) - k * 0.95, k * 0.78, BIG, k * 0.05); return; }
         if (p.k >= 12) { k = p.k === 13 ? clamp((p.age || 0) / SQ.HATS.fly, 0, 1) : -1; q = SQ.project(p.x, k < 0 ? 0 : (1 - k) * 1.1 + Math.sin(k * Math.PI) * (V.ps.length > 5 ? 1.2 : 0.6), p.z); c.save(); c.translate(X(q.x), Y(q.y)); if (k >= 0) { c.translate(0, -U * q.s * 0.12); c.rotate(o.t * 14 + e[1]); c.translate(0, U * q.s * 0.12); } topper(c, p.down | 0, U * q.s * (k >= 0 && V.ps.length > 5 ? 0.85 : 1.15)); c.restore(); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
       var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; p.heel = tip; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
-    });
+    }
+    // Bad Mirror while it is on: everybody outside your pair is pale and behind it, or you can't find your partner in a crowd
+    var all = c, pale = of && me >= 0 ? order.filter(function (e) { return e[1] < 100 && !ours(of, me, e[1]); }) : [];
+    if (pale.length) { c = sheet(all); pale.forEach(one); c = all; lay(c, QUIET); order = order.filter(function (e) { return pale.indexOf(e) < 0; }); }
+    order.forEach(one);
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
     // puffs go over everybody, so that where one came up is never hidden behind somebody
     if (V.kind === 'who' && !at) props.forEach(function (b) { if (b.k !== 14) return; var age = b.show ? 0.5 : V.S && !V.photo ? SQ.puffAge(V.S, b) : -1; if (age >= 0 && age < SQ.WHO.hang) puffed(c, b, age, X, Y, U); });
