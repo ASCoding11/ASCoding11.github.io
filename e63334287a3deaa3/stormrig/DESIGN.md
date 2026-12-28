@@ -419,6 +419,11 @@ toe. A suit's boot is longer and thicker, so it swung up to 5.6 cm under flat gr
 Each suit now hands over the outermost points of its boots' undersides (about 25 a foot) and the ankle is raised by whatever the lowest
 of them needs. Within half a centimetre on flat ground now, for both suits. Drawing only, about 5 microseconds a frame.
 
+**At a ledge.** Each foot used to go to whatever was under it, up to half a metre down or up, so beside a ledge one knee folded or a leg
+reached into the drop. Now a foot more than 30 cm from the level the body stands on, or more than 22 cm with a sharp break in the ground
+between, stays on that level (it may then hang in the air over the drop, or sit in the face of the step up). Kerbs, stairs and hills are
+followed as before. Walking over eight ledges and nine hills, a foot is moved 30 cm at most (was 50, on up to a third of the frames).
+
 **Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
 frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
 first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a

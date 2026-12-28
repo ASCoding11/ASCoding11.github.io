@@ -60,6 +60,9 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
   outermost underside points of the boot and toe-cap plates in foot and ball bone space, and the ankle is raised until none is under
   the ground. An actor without them (everybody bare or in clothes) keeps the old bare-foot clearance. A new suit gets this by putting
   its boot plates on `foot_*` / `ball_*` joints.
+- **A foot at a ledge** (`stepBetween` and `_legs` in `js/chars.js`, drawing only): a foot follows the ground under it only within 30 cm
+  of the body's level (`root.y - sole`), or 22 cm where the ground between jumps by more than 17 cm in a fifth of the way. Past that it
+  stays on the body's level. A change of more than 12 cm in a foot's ground is eased over a few frames.
 - The hill sorting behind `W.skin` is spread over frames (`skin.work(ms, camera)`, called from `SR.Mat.lod`); it returns null until ready.
   Never sort a whole piece inside one call in play.
 - **Shade under a fallen man** (`F.lie` / `F.lying` in `js/fx.js`, asked for in `js/foes.js`): soft patches under nine bones, tilted to the drawn ground, fading in as he comes to rest and out as he gets up; only within 50 m; weaker when there are real shadows. A body at rest is looked at once and the patches are kept.

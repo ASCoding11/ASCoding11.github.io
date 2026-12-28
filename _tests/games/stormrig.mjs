@@ -310,6 +310,24 @@ export default {
       }
     },
 
+    'at a ledge a foot stays on the level you stand on, standing and walking over it': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; });
+        window.__reach = { most: 0, pop: 0, n: 0, was: null };
+        SR.on('drawn', () => { const a = SR.G.player.actor, q = window.__reach, f = a._fd; if (a.airborne || !f) { q.was = null; return; } q.n++; q.most = Math.max(q.most, Math.abs(f.l), Math.abs(f.r));
+          if (q.was) q.pop = Math.max(q.pop, Math.abs(f.l - q.was[0]), Math.abs(f.r - q.was[1])); q.was = [f.l, f.r]; }); });
+      // eight ledges and broken faces on the coast, each walked across two ways
+      for (const [x, z] of [[162.9, 696.4], [340, 744.6], [364.7, 758.9], [427.1, 760.2], [-305, 169.2], [-369.4, 144], [-323.2, 109], [-300.8, 120.2]]) {
+        for (const yaw of [.1, 1.67]) {
+          await t.eval(([x, z, yaw]) => { const P = SR.G.player, W = SR.W, px = x - Math.sin(yaw) * 1.6, pz = z - Math.cos(yaw) * 1.6; P.god = true; P.vel.set(0, 0, 0); P.auto = { x: 0, y: 0 };
+            P.place(px, W.ground(px, pz, W.floor(x, 80, z).y + .3, .6).y, pz, yaw); SR.Cam.snap(yaw, 0); }, [x, z, yaw]);
+          await t.run(700); await t.eval(() => { window.__reach = { most: 0, pop: 0, n: 0, was: null }; SR.G.player.auto = { x: 0, y: 1, speed: 1 }; }); await t.run(2100);
+          const q = await t.eval(() => window.__reach), say = 'at ' + x + ',' + z + ' going ' + yaw + ': ' + JSON.stringify(q);
+          t.check(q.n > 40, 'not watched on the ground long enough ' + say); t.check(q.most < .33, 'a foot is stretched to another level ' + say); t.check(q.pop < .36, 'a foot jumps from one level to another ' + say);
+        }
+      }
+    },
+
     'on a side slope each boot is down on the hill and lies along it, standing, walking and in the middle of a blow': async t => {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player, W = SR.W, lv = SR.G.level.lv, V = THREE.Vector3; SR.R.q.lod = [5000, 6000]; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; });
@@ -641,6 +659,7 @@ export default {
     { name: 'a lamp never goes out', file: 'js/levels/patrol.js', find: 'lamp.k = lamp.n / lamp.par;', put: 'lamp.k = 1;', test: 'Patrol: a lamp is kept if you are in time, and the lamps of all nights earn paint' },
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a foot reaches for whatever is under it', file: 'js/chars.js', find: 'off > 0.3 || off > 0.22 &&', put: 'off > 9 || off > 9 &&', test: 'at a ledge a foot stays on the level you stand on, standing and walking over it' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
