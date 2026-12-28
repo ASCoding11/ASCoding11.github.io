@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Prompted finds schools by their nicknames",
+  "tags": [
+    "Prompted"
+  ],
+  "items": [
+    "Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.",
+    "Small slips still work too: \"St Louis\" without the dot, \"UNC Chapel Hill\" and \"John Hopkins\" all find their school."
+  ],
+  "es": {
+    "Prompted finds schools by their nicknames": "Prompted encuentra universidades por su apodo",
+    "Prompted": "Prompted",
+    "Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.": "Escribe UMich, UCSD, CMU o WUSTL en Prompted y la universidad correcta sale primero.",
+    "Small slips still work too: \"St Louis\" without the dot, \"UNC Chapel Hill\" and \"John Hopkins\" all find their school.": "Los pequeños descuidos también valen: \"St Louis\" sin el punto, \"UNC Chapel Hill\" y \"John Hopkins\" encuentran su universidad."
+  }
+}
