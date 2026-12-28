@@ -599,16 +599,17 @@ export default {
           const D = __dz, p = D.player, c = window.__c;
           D.keys.clear(); p.yaw = c.yaw + Math.PI; D.teleport(c.x - Math.sin(c.yaw) * 1.6, c.z - Math.cos(c.yaw) * 1.6, c.y);
           D.items.clear(); D.itemList.length = 0; D.chests.forEach(o => { o.present = false; });
-          if (what === 'a chest') { c.present = true; c.open = false; } else D.give('pi');
+          if (what === 'a chest') { c.present = true; c.open = false; } else { p.inv.fill(null); p.sel = -1; D.give('pi'); }   // (empty handed but for a pistol, whatever the chest threw out: the free hand starts nearest the floor, the hardest case)
         }, what); await t.run(900);
         if (what !== 'a chest') await t.eval(() => { const D = __dz, p = D.player; D.addItem({ id: 'zzar', t: 'ar', r: 0, n: 30, x: p.pos.x - Math.sin(p.yaw) * 1.3, y: p.pos.y, z: p.pos.z - Math.cos(p.yaw) * 1.3 }); });
         const hand = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
-          const h = new V(0.169, -0.013, -0.325).applyMatrix4(u.bones[4].matrixWorld), a = window.__aim; return h.distanceTo(new V(a[0], a[1], a[2])); });
+          const h = new V(0.169, -0.013, -0.325).applyMatrix4(u.bones[4].matrixWorld), a = window.__aim; // how far it is from what was taken, and how far out in front of you it is
+          return [h.distanceTo(new V(a[0], a[1], a[2])), -(h.x - p.pos.x) * Math.sin(p.yaw) - (h.z - p.pos.z) * Math.cos(p.yaw)]; });
         await t.eval(what => { const p = __dz.player, c = window.__c; window.__aim = what === 'a chest' ? [c.x, c.y + .55, c.z] : [p.pos.x - Math.sin(p.yaw) * 1.3, p.pos.y + .2, p.pos.z - Math.cos(p.yaw) * 1.3]; }, what);
         const rest = await hand(); await t.page.keyboard.down('g'); await t.run(34); await t.page.keyboard.up('g');
-        let near = rest, all = 0, head = 0;
+        let near = rest[0], out = rest[1], all = 0, head = 0;
         for (let i = 0; i < 24; i++) {
-          await t.run(34); near = Math.min(near, await hand());
+          await t.run(34); const at = await hand(); near = Math.min(near, at[0]); out = Math.max(out, at[1]);
           const r = await t.eval(() => { const D = __dz, e = D.player, m = e.model, V = e.pos.constructor; m.updateMatrixWorld(true);
             // the drawn head (and hat) seen from either side: every point of a 3 cm grid that it covers gets a shot
             const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), tris = [], S = .03;
@@ -627,7 +628,9 @@ export default {
           all += r[0]; head += r[1];
         }
         const got = await t.eval(what => what === 'a chest' ? window.__c.open : __dz.player.inv.some(i => i && i.t === 'ar'), what);
-        t.check(got && rest - near > 0.2, `G at ${what}: ${got ? '' : 'nothing was taken; '}the free hand got ${((rest - near) * 100).toFixed(0)} cm nearer to it`);
+        // (a gun on the floor is further off than an arm can close on by much from a hanging hand: there it has to swing well out toward it, and get nearer)
+        const closer = rest[0] - near, swung = out - rest[1];
+        t.check(got && (what === 'a chest' ? closer > 0.2 : closer > 0.05 && swung > 0.12), `G at ${what}: ${got ? '' : 'nothing was taken; '}the free hand got ${(closer * 100).toFixed(0)} cm nearer to it and went ${(swung * 100).toFixed(0)} cm out`);
         t.check(all > 1000 && head / all >= 0.95, `G at ${what}: ${(head / all * 100).toFixed(0)}% of the drawn head counted from the side while reaching (${all} shots)`);
         t.check(await t.eval(() => !__dz.player.rch && !__dz.player.model.userData.rq), `the reach at ${what} never ended`);
       }
