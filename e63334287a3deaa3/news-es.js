@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Melon Merge: a Mac shortcut no longer leaves a key held down": "Melon Merge: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y la fruta que cuelga ya no se desliza sola",
+    "Controls": "Controles",
     "Battle Royale: see every shot, heal and pickup": "Battle Royale: se ve cada disparo, cada cura y cada recogida",
     "Battle Royale": "Battle Royale",
     "Every gun now kicks the figure that fires it: you, bots and other players": "Cada arma ahora sacude al personaje que dispara: tú, los bots y los demás jugadores",

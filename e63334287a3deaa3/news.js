@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.28', title: 'Melon Merge: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself']},
     {date: '2026-12-28', version: '2.249.27', title: 'Battle Royale: see every shot, heal and pickup', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Every gun now kicks the figure that fires it: you, bots and other players',
