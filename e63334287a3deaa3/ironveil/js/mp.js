@@ -556,7 +556,8 @@
     if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, took: round && round.md && !lone ? MP.hold.took : 0, held: round && round.md && !lone ? MP.hold.kept : 0, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
-    const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
+    const spent = !lone && !!round && lasts() - (Net.now() - round.t0) / 1000 <= 1, out = () => spent && sc[0] < round.lim && sc[1] < round.lim ? T('Time ran out.') + ' ' : '';      // (nobody got to the limit: say why it is over)
+    const table = () => { $('mp-ol').textContent = out() + T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     { mineRk = -1; if (Net.refs && !Net.noRk) Net.upd({ rk: myRank() }); }      // (he may have gone up)
     MP.record.results($('mp-rc2'), !lone && !me.k && !me.d ? 'This match does not count in your record: you brought nobody down and never went down yourself.' : '');
@@ -619,7 +620,10 @@
   /* ------------------------------------------------------------------ what you see: the score, who got whom, the wait to come back, the table */
   let say = (t) => MO.hud.msg(t), tapT = 0; const flip = () => { tapT = performance.now() < tapT ? 0 : performance.now() + 4000; };      // the table by touch: its button, or the score itself
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  let late = false;
   function hud(left) {
+    const lt = !!round && !prac.on && left <= 60;      // the last minute: said once, as it begins, and the clock is red until the end
+    if (lt !== late) { late = lt; $('hud').classList.toggle('late', lt); if (lt && left > 55) say(T('One minute left')); }
     const P = MO.player, L = Math.max(0, Math.ceil(left)), ck = Math.floor(L / 60) + ':' + String(L % 60).padStart(2, '0'); MO.hud.clock(ck);
     while (feed.length && feed[0].t < MO.time) { feed.shift(); hudKey = ''; }
     const key = sc[0] + ':' + sc[1] + ':' + feed.length + ':' + (feed.length ? feed[feed.length - 1].t : 0) + ':' + me.tm;
@@ -743,6 +747,7 @@ body.mp .h-obj b{white-space:nowrap}body.mp .h-alert,body.mp #h-status,body.mp #
 #mp-score{position:absolute;left:var(--gl);top:calc(var(--gt) + 30px);display:flex;align-items:baseline;gap:10px;font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #mp-score b{font-weight:600}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
 body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
+body.mp #hud.late .h-clock{color:var(--danger)}
 #mp-feed{position:absolute;right:var(--gr);top:var(--gt);display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 #mp-feed div{background:var(--plate);padding:2px 9px;font-family:var(--f-text);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap;text-shadow:none;animation:mpf .25s ease-out}
 svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linejoin:miter}svg.rk .fill{fill:var(--brass);stroke:none}#mp-feed svg.rk{width:15px;height:15px;margin-right:5px;vertical-align:-3px}#mp-dk svg.rk{width:26px;height:26px;margin-right:10px}.rc-r svg.rk{width:24px;height:24px;margin-right:8px;vertical-align:-5px}.rk-t{font-family:var(--f-text);font-weight:500;font-size:13px;color:var(--dim);white-space:nowrap}@media (max-width:900px){.rk-t{display:none}}

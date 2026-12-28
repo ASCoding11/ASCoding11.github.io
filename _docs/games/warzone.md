@@ -62,7 +62,9 @@ owners decide at the opening, since a changed page there could still aim for its
 to fall. You come back 2.5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
 seconds or until you fire. (The red arcs that say where a hit came from are hidden while you are down with
 `visibility`, never `display`: a browser starts an animation again when something comes back from `display:none`, so up
-to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
+to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) As the last minute begins the game says so once
+and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
+"Time ran out." Test: `versus-bots.js`. Practice has neither. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
