@@ -245,8 +245,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
   wide like a frog. He pushes up on his hands (or sits up, from his back), brings one knee under him, plants the other foot and
-  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
-  (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
+  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged, and far off
+  (LOD 2) it is the same pose (about 0.1 ms more for each far man while he is getting up). A stepping foot leaves the ground,
+  goes, and is set down, so it does not skate. On a hill he gets up off the slope he is on. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
@@ -410,6 +411,13 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
 
 **Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
+
+**Boots on a side slope.** Each boot is put on the rock under it and turned to lie along it: the uphill knee bends, the hips go down for the lower leg, and a boot lifted to step or kick is left to the animation. It holds through the full-body blows too, which used to take the legs off the ground altogether (8 to 25 cm out on a 25 degree side slope, now as on the flat).
+
+**Sorting the hills.** `skinOf` (mat.js) sorts a hill piece's upward faces the first time it is needed; one piece could take 73 ms in one
+frame (a spot under three pieces 150 ms). It is now done 1 ms a frame (`skin.work`, from `Mt.lod`), pieces within 14 m of the camera
+first lined up, 4 m squares (was 2 m): no frame over 1.5 ms measured, about 10 MB for all the hills round a chapter's ground. Until a
+spot's pieces are ready `W.skin` says null and the old height is drawn.
 
 **Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
 a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
