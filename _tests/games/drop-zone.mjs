@@ -1115,6 +1115,29 @@ export default {
       await t.page.keyboard.up('1');
       t.check(most < .21, `putting the Medkit away, the body jumped ${most.toFixed(2)} in one picture`);
     },
+    'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('mk'); p.inv[0].n = 3; p.hp = 30; });
+      await t.key('1'); await t.run(700);
+      // the lid as it is drawn (how far it is turned from the case), and how far into the case each arm's middle line gets
+      const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor, I = m.matrix.clone(); m.updateMatrixWorld(true); u.gun.updateMatrix();
+        const inv = m.matrix.clone().multiply(u.gun.matrix).invert(); let lid = null;
+        m.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); const e = I.premultiply(inv).elements;
+          if (Math.abs(e[0] - 1) < 1e-3 && Math.hypot(e[12], e[13], e[14]) < .5) { const a = Math.abs(Math.atan2(e[6], e[5])); if (lid === null || a > lid) lid = a; } } });
+        const gi = u.gun.matrixWorld.clone().invert(), deep = [0, 1].map(k => { const el = new V().setFromMatrixPosition(u.bones[4 + k].matrixWorld), h = new V(k ? -.03 : .17, -.01, -.33).applyMatrix4(u.bones[4 + k].matrixWorld); let d = 9;
+          for (let f = .2; f <= 1.001; f += .1) { const q = el.clone().lerp(h, f).applyMatrix4(gi), x = Math.abs(q.x) - .15, y = Math.abs(q.y) - .12, z = Math.abs(q.z + .1) - .09;
+            d = Math.min(d, Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(0, Math.max(x, y, z))); } return d; });
+        return { lid, l: deep[0], r: deep[1] }; });
+      const held = await at();
+      t.check(held.lid !== null && held.lid < .05, `just held, the lid is ${held.lid === null ? 'not drawn' : 'open by ' + held.lid.toFixed(2)}`);
+      await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
+      const seen = []; for (let i = 0; i < 29; i++) { await t.run(200); seen.push(await at()); }
+      t.check(Math.min(...seen.slice(5, 23).map(a => a.lid)) > 1.5, `at work, the lid is only ${Math.min(...seen.slice(5, 23).map(a => a.lid)).toFixed(2)} rad open`);
+      await t.run(500); const after = await at();
+      t.check(seen[28].lid < 1.5 && after.lid < .1, `the lid does not shut at the end: ${seen[28].lid.toFixed(2)} rad just before it, ${after.lid === null ? 'gone' : after.lid.toFixed(2)} after`);
+      const l = Math.min(...seen.map(a => a.l)), r = Math.min(...seen.map(a => a.r));
+      t.check(l > -.03 && r > -.04, `an arm goes into the case: left ${l.toFixed(3)}, right ${r.toFixed(3)}`);
+    },
     'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap': async t => {
       await field(t);
       await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('sg'); D.give('ar'); p.ammo.S = 60; p.ammo.M = 60; });
@@ -1281,6 +1304,8 @@ export default {
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the Medkit is held like a statue', find: 'else if(u.hm)medWork(e,u,pf,q,sp);else', put: 'else if(u.hm){}else', test: 'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts' },
+    { name: 'the Medkit lid stays shut', find: 'MED_OPEN=-1.85', put: 'MED_OPEN=0', test: 'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case' },
+    { name: 'the left hand reaches through the Medkit', find: '_ht.set(-w+(w-.08)*q,-.02-.18*q,-.1+.03*q)', put: '_ht.set(-w+(w+.1)*q,-.02,-.1)', test: 'the Medkit’s lid swings open on its hinge and shuts again, and neither arm goes into the case' },
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },

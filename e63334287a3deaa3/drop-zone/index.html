@@ -3340,6 +3340,9 @@ const legTx=y=>tabAt(LEG_TX,clamp(-y/.86,0,1)),legTz=y=>tabAt(LEG_TZ,clamp(-y/.8
 const TYPE_COL={};for(const k of WIDS)TYPE_COL[k]=WEAP[k].col;
 const GUN_TIP={},GUN_MAG={};   // GUN_MAG: which of a gun's corners are its magazine, [first, one past the last]: left out while a reload has it off the gun
 const GUN_OCT=new THREE.CylinderGeometry(.5412,.5412,1,8).rotateY(Math.PI/8).toNonIndexed();   // the cut-edge bar, lying along y
+// the held Medkit is a case in two parts, so its lid can open (br40): b the case with what's in it, l the lid. The merged
+// 'hp' model stays for the Bandage and for things lying on the ground.
+const MED_GEO={};
 const GUN_GEO=(()=>{const o={},TIP=0xff8a3a,DK=0x2a2d34,K=0x1b1d22,M=0x5a606b,L=0xa3acb6,WOOD=0x9a6a3c,WK=0x74492a,GOLD=0xffc93c,LENS=0xbfe8ff,RED=0xe8483f;
   const C8=new THREE.CylinderGeometry(1,1,1,8).toNonIndexed(),C6=new THREE.CylinderGeometry(1,1,1,6).toNonIndexed(),C12=new THREE.CylinderGeometry(1,1,1,12).toNonIndexed(),H=Math.PI/2;
   let B;
@@ -3464,6 +3467,9 @@ const GUN_GEO=(()=>{const o={},TIP=0xff8a3a,DK=0x2a2d34,K=0x1b1d22,M=0x5a606b,L=
     grip(K,A);guard()});
   o.cb=mk('cb',[0,-.8],()=>{bagBox(B,0,0,-.3,.07,.07,.82,0xd6402f);bagBox(B,0,.07,-.72,.07,.18,.07,0xd6402f);bagBox(B,0,.14,-.77,.07,.07,.14,0xd6402f);bagBox(B,0,0,.06,.085,.085,.22,0xffc93c)});
   o.hp=mk('hp',[0,-.2],()=>{bagRLo(B,0,0,-.1,.3,.24,.18,0xf4f1ea);bagBox(B,0,0,-.205,.16,.06,.02,0xe8483f);bagBox(B,0,0,-.205,.06,.16,.02,0xe8483f);bagBox(B,0,0,.005,.16,.06,.02,0xe8483f);bagBox(B,0,0,.005,.06,.16,.02,0xe8483f);bagBox(B,0,.15,-.1,.14,.04,.05,0x8b9098)});
+  B=Bag();bagRLo(B,0,-.025,-.1,.3,.19,.18,0xf4f1ea);for(const z of [-.192,-.008]){bagBox(B,0,-.02,z,.16,.05,.006,0xe8483f);bagBox(B,0,-.02,z,.05,.14,.006,0xe8483f)}
+  bagBox(B,0,.07,-.1,.25,.012,.13,0x3a4250);bagBox(B,-.065,.082,-.1,.075,.022,.095,0xfbf8ef);bagBox(B,.05,.08,-.125,.08,.018,.045,0xe8483f);bagBox(B,.05,.081,-.07,.085,.018,.04,0x4fb8f5);MED_GEO.b=bagGeo(B);
+  B=Bag();bagRLo(B,0,.095,-.1,.3,.05,.18,0xf4f1ea);bagBox(B,0,.124,-.1,.17,.01,.05,0xe8483f);bagBox(B,0,.124,-.1,.05,.01,.14,0xe8483f);bagBox(B,0,.067,-.1,.25,.008,.14,0x9fb2c4);bagBox(B,0,.135,-.028,.14,.03,.03,0x8b9098);MED_GEO.l=bagGeo(B);
   o.sh=mk('sh',[0,-.2],()=>{bagRLo(B,0,-.02,-.1,.18,.28,.18,0x4fb8f5);bagBox(B,0,-.03,-.1,.205,.1,.205,0xdff3ff);bagBox(B,0,.17,-.1,.09,.08,.09,0x2f86c9);bagBox(B,0,.23,-.1,.11,.04,.11,0xf4f1ea)});
   return o})();
 // where the rarity band sits on each weapon (a sleeve round the body, cut-edged like the body): y, z, then its width, height and depth
@@ -4452,6 +4458,7 @@ const NOOB=OUTFITS.findIndex(o=>o.id==='noob');   // the look everyone starts wi
 // Object3Ds that only carry the pose (position, rotation, visible).
 const LIMB_N=96,limbModels=new Set(),legIM=new THREE.InstancedMesh(kneeAttr(LEG_GEO.clone(),LIMB_N*2),LMAT,LIMB_N*2),gunIM={};
 for(const k in GUN_GEO)gunIM[k]=new THREE.InstancedMesh(GUN_GEO[k],MAT,LIMB_N);
+const medIM={b:new THREE.InstancedMesh(MED_GEO.b,MAT,LIMB_N),l:new THREE.InstancedMesh(MED_GEO.l,MAT,LIMB_N)},MED_HINGE=[.065,-.19],MED_OPEN=-1.85;
 // the rarity band on a held weapon (when its rarity is known: yours, a bot's, or another player's once they've fired it)
 const rarIM=new THREE.InstancedMesh(GUN_OCT.clone().rotateX(Math.PI/2),new THREE.MeshLambertMaterial({color:0xffffff}),LIMB_N);rarIM.setColorAt(0,new THREE.Color(1,1,1));
 // Outfit legs: everyone wearing an outfit that sets its legs is drawn by one more instanced mesh (one extra draw call
@@ -4461,12 +4468,12 @@ const fitLegIM=new THREE.InstancedMesh(fitLegGeo(LIMB_N*2),FLMAT,LIMB_N*2);
 function legPut(geo,i,L){const A=geo.attributes.legA,Bt=geo.attributes.legB,a=A.array,b=Bt.array,o=i*4,c=L.a;
   if(a[o]!==c[0]||a[o+1]!==c[1]||a[o+2]!==c[2]||a[o+3]!==c[3]){a[o]=c[0];a[o+1]=c[1];a[o+2]=c[2];a[o+3]=c[3];A.needsUpdate=true}
   if(b[o]!==L.shoe||b[o+1]!==L.pat){b[o]=L.shoe;b[o+1]=L.pat;Bt.needsUpdate=true}}
-for(const im of [legIM,fitLegIM,rarIM,...Object.values(gunIM)]){im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.count=0;im.visible=false;scene.add(im)}
+for(const im of [legIM,fitLegIM,rarIM,medIM.b,medIM.l,...Object.values(gunIM)]){im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.count=0;im.visible=false;scene.add(im)}
 legIM.customDepthMaterial=fitLegIM.customDepthMaterial=LDEPTH;   // the shadow pass bends the knees too
 const _lm=new THREE.Matrix4(),_tm=new THREE.Matrix4(),_iq=new THREE.Quaternion();
 const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0,vmG=null;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
 function syncLimbs(){
-  let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array,la=legIM.geometry.attributes.legF.array,fa=fitLegIM.geometry.attributes.legF.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
+  let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array,la=legIM.geometry.attributes.legF.array,fa=fitLegIM.geometry.attributes.legF.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;medIM.b.count=medIM.l.count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
   for(const g of limbModels){
     if(!g.visible||g.parent!==scene)continue;
     const u=g.userData;g.updateMatrix();
@@ -4476,7 +4483,10 @@ function syncLimbs(){
     let im=(u.gs||u.lxO)&&LX?LX.gunIM(dk,u.gs,u.lxO):gunIM[dk];
     if(u.rlE&&im&&GUN_MAG[u.gk]&&u.gun.visible){const o=emptyOf(im,u.gk);if(o.count<RL_N){const a=o.geometry.attributes.gsk;if(a){a.array[o.count]=u.gs;a.needsUpdate=true}im=o}}   // its magazine is in the hand
     if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,u.rlK==='shell'?_rlBig:_rlS).premultiply(g.matrix))}
-    if(u.gun.visible&&!u.swE&&im&&im.count<LIMB_N){u.gun.updateMatrix();im.setMatrixAt(im.count++,_lm.multiplyMatrices(g.matrix,u.gun.matrix));
+    if(u.gun.visible&&!u.swE&&im&&im.count<LIMB_N){u.gun.updateMatrix();
+      if(dk==='hp'&&(old?u.mq:u.mk)&&medIM.b.count<LIMB_N){medIM.b.setMatrixAt(medIM.b.count++,_lm.multiplyMatrices(g.matrix,u.gun.matrix));   // the Medkit: the case, and its lid turned about the hinge
+        _tm.makeTranslation(0,MED_HINGE[0],MED_HINGE[1]);_lm.multiply(_tm).multiply(_tm.makeRotationX(MED_OPEN*(u.lid||0))).multiply(_tm.makeTranslation(0,-MED_HINGE[0],-MED_HINGE[1]));medIM.l.setMatrixAt(medIM.l.count++,_lm)}
+      else im.setMatrixAt(im.count++,_lm.multiplyMatrices(g.matrix,u.gun.matrix));
       const T=old?null:RTAG[u.gk];if(T&&u.gr>=0&&nr<LIMB_N){rarIM.setMatrixAt(nr,_lm.multiply(_tm.compose(_p.set(0,T[0],T[1]),_iq,_s.set(T[2],T[3],T[4]))));rarIM.setColorAt(nr++,_col.setHex(RARC[u.gr]))}}
   }
   // (audit, November 2026) aiming an AR puts the camera at your eye and hides your body, which left nothing of the gun
@@ -4499,7 +4509,7 @@ function syncLimbs(){
   legIM.count=nl;legIM.visible=nl>0;if(nl){legIM.instanceMatrix.needsUpdate=true;legIM.geometry.attributes.legK.needsUpdate=legIM.geometry.attributes.legF.needsUpdate=true}
   fitLegIM.count=nf;fitLegIM.visible=nf>0;if(nf){fitLegIM.instanceMatrix.needsUpdate=true;fitLegIM.geometry.attributes.legK.needsUpdate=fitLegIM.geometry.attributes.legF.needsUpdate=true}
   rarIM.count=nr;rarIM.visible=nr>0;if(nr){rarIM.instanceMatrix.needsUpdate=true;rarIM.instanceColor.needsUpdate=true}
-  for(const M of [Object.values(gunIM),Object.values(looseIM),emptyIM.values()])for(const im of M){im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true}
+  for(const M of [Object.values(gunIM),Object.values(looseIM),Object.values(medIM),emptyIM.values()])for(const im of M){im.visible=im.count>0;if(im.count)im.instanceMatrix.needsUpdate=true}
   if(LX)LX.gunDone();   // weapons with a gun skin (locker-extra.js)
 }
 /* Poses: twenty numbers. [0] chest lean (forward is negative), [1] chest turn (left is positive), [2-4] left upper arm
@@ -4595,9 +4605,9 @@ const swDown=p=>!p?0:p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
 const atEye=w=>!!w&&w.fam==='ar'&&!w.ad;   // aimed with the camera at your eye and no scope: drawn in front of the view
 const gunLeaving=u=>u.swp>0&&u.swp<SW_IN&&u.gq===vmG;   // the gun drawn at the eye is the one being put away
 function swapTo(u,k){const p=u.sw>0?1-u.sw:1;
-  if(p>=SW_IN){u.gq=u.gk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);
+  if(p>=SW_IN){u.gq=u.gk;u.mq=u.mk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);
   u.gk=k;u.swNew=1}
-function setHeldModel(model,key,rar){const u=model.userData;const k=GUN_GEO[key]?key:HEALS[key]?(HEALS[key].sh?'sh':'hp'):'cb';u.gr=WEAP[k]&&rar>=0&&rar<5?rar|0:-1;if(u.gk!==k)swapTo(u,k)}   // sw: the new item swings up into the hands (animModel)
+function setHeldModel(model,key,rar){const u=model.userData;const k=GUN_GEO[key]?key:HEALS[key]?(HEALS[key].sh?'sh':'hp'):'cb';u.gr=WEAP[k]&&rar>=0&&rar<5?rar|0:-1;if(u.gk!==k)swapTo(u,k);u.mk=key==='mk'}   // sw: the new item swings up into the hands (animModel)
 function disposeModel(m){if(m)limbModels.delete(m);if(m&&m.userData.body){m.userData.body.geometry.dispose();if(m.userData.body.skeleton)m.userData.body.skeleton.dispose()}}
 // Entities: you, the other players (remotes) and, in Practice only, bots. local: moved by this browser's physics (you, and Practice bots).
 function newEnt(model){return{pos:new V3(),vel:new V3(),onGround:false,hp:100,sh:0,alive:true,present:true,hittable:true,local:false,yaw:0,pitch:0,model,walk:0,
@@ -5473,7 +5483,7 @@ function feedItem(it){hint2(`+ ${itemLabel(it.t,it.r)}${it.t==='mt'||isAmmo(it.t
 function selectSlot(e,i){
   if(i>=0&&!e.inv[i])i=-1;   // an empty slot holds the crowbar
   if(e.sel===i)return;
-  e.sel=i;e.reloadT=0;e.useT=0;e.switchT=.25;const ou=e.model.userData,og=ou.gk;setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);if(ou.gk===og)swapTo(ou,og);
+  e.sel=i;e.reloadT=0;e.useT=0;e.switchT=.25;const ou=e.model.userData,og=ou.gk,om=ou.mk;setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);if(ou.gk===og){const nm=ou.mk;ou.mk=om;swapTo(ou,og);ou.mk=nm}
   if(e===player){mode='combat';lastHud='';sfxSwitch(!!heldW(e))}
 }
 // (stairs: for bots that know their way indoors, loot a floor up or down in a building, or down on the land, only counts as further away)
@@ -8750,12 +8760,14 @@ function poseModel(e,dt){
   // chest and head have got to; the hands, reached for below, go with it
   if(hh&&u.hd&&u.hk>0){b[1].updateMatrix();b[7].updateMatrix();_ht.set(0,MOUTH_Y-HEAD_MID,mouthZ(u)+.006).applyMatrix4(b[7].matrix).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
     g.position.addScaledVector(_ht.sub(_healD.set(0,CAP_TOP[0],CAP_TOP[1]).applyMatrix4(g.matrix)),sm01(u.hk));g.updateMatrix()}
-  if(hh){const w=hh.w[gk],q=u.hk;_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);
+  if(hh){const w=gk==='hp'&&u.mk?.205:hh.w[gk],q=u.hk;_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);
     if(u.hm&&q>.01){medHand(u,g);_ht.lerp(_healD,q)}
     else if(!u.hd&&q>.01){   // the right hand: into the box, to the wound, two presses, and back
       _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);b[1].updateMatrix();_healW.set(HL.s>0?-.22:.13,(HL.s>0?1.42:1.13)-SPINE_Y,-.29+.035*HL.b).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
       _healD.lerp(_healW,HL.g);_healD.z-=.12*Math.sin(Math.PI*HL.g);_ht.lerp(_healD,q)}
-    armIK(u,1,_ht,GH_POLE[1],1);_ht.set(-w,-.02,-.1).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],u.hd===1?1-q:1);return}
+    armIK(u,1,_ht,GH_POLE[1],1);
+    if(u.hm&&!u.hd)_ht.set(-w+(w-.08)*q,-.02-.18*q,-.1+.03*q);else _ht.set(-w,-.02,-.1);   // (at work on the Medkit the left hand is under it, out of the lid's and the arm's way)
+    _ht.applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],u.hd===1?1-q:1);return}
   _ht.set(0,0,.12).applyMatrix4(g.matrix);armIK(u,1,_ht,GH_POLE[1],1);
   if(rlp>=0)rlHands(u,g,gk,rlp,H);
   else if(H.one){if(ak>.01)armIK(u,0,_ht.set(-.045,-.07,.16).applyMatrix4(g.matrix),GH_POLE[0],ak)}
@@ -8783,33 +8795,39 @@ function mouthZ(u){const geo=u.body.geometry;
   let z=MOUTH_Z.get(geo);
   if(z===undefined){const hit=new THREE.Raycaster(new V3(.001,MOUTH_Y,-2),new V3(0,0,1)).intersectObject(new THREE.Mesh(geo,BMAT))[0];z=hit?hit.point.z:-.24;MOUTH_Z.set(geo,z)}
   return z}
-const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1,i:0,q:0,o:0},_healC=new V3(),_healD=new V3(),_healW=new V3();
+const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1,i:0,q:0,o:0,n:5},_healC=new V3(),_healD=new V3(),_healW=new V3();
 function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t];let to=0;HL.p=HL.b=0;
   if(H)u.hm=it.t==='mk';
   if(H){const T=H.use,t=T-e.useT;u.hd=it.t==='sf'?1:it.t==='sj'?2:0;to=sm01(e.useT/.3);HL.p=t/T;
     if(u.hd){if(u.hd===2)to*=1-.6*(1-sm01(Math.abs(HL.p-.52)/.09));HL.b=RM||t<.35?0:.5-.5*Math.cos((t-.35)*12.6)}
-    else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));u.hi=i;u.hq=q;HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
+    else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));u.hi=i;u.hq=q;u.hn=n;HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
   else{HL.p=u.hp||0;HL.s=u.hs||1;HL.g=u.hg||0}
-  HL.i=u.hi||0;HL.q=u.hq||0;HL.o=HL.i?0:HL.g;
+  HL.i=u.hi||0;HL.q=u.hq||0;HL.o=HL.i?0:HL.g;HL.n=u.hn||5;
+  // the lid: up with the hand in the first turn, down under it at the end of the last; put away part way, it falls shut
+  u.lid=H&&u.hm?(HL.i?1:sm01((HL.q-.24)/.26))*(HL.i===HL.n-1?1-sm01((HL.q-.76)/.18):1):(u.lid||0)*(1-k);
   return u.hk=(u.hk||0)+(to-(u.hk||0))*k}
 // The Medkit (br39; the Bandage keeps the plain dabbing above). Its five turns are: open it (the right hand draws the lid up and
 // out, the box tipped to show inside), then twice each a dressing wound round the left arm and a pad patted on the right side.
 // medWork: the chest breathes, turns and leans to the place being seen to, the hips give a little and the head turns to
 // it (about its own middle). medHand: where the right hand is, left in _healD. Drawing only; the times are the heal's own.
+// (the first place is the lid itself, worked out in medEdge; this is only where the chest and head turn to)
 const MED_AT=[[.52,1.56,-.38],[-.4,1.43,-.2],[.43,1.08,-.16]];   // lid up, left arm, right side (model units)
 const medSpot=i=>!i?0:i%2?1:2;
 function medWork(e,u,pf,q,sp){const a=medSpot(HL.i),s=a===1?1:a===2?-1:0,w=HL.g*q,br=RM?0:Math.sin(HL.p*21.5),sw=RM?0:Math.sin(HL.p*12.9);
   pf[0]-=(.13+.06*w*(a===2?1:0)+.035*br)*q;pf[1]+=(.3*s*w)+.05*sw*q;pf[14]+=(.11*s*w+.045*sw*q);
   u.my=(a?.5*s:-.35)*w;   // (the head's turn: put on once posePut has set the bones)
   if(sp<.5&&e.onGround)e.model.position.y-=(.75*w+.3*(1-br))*q*.045*BS}   // (the hips give over the work and with each breath; the feet stay planted)
+// the lid's free edge, a hand's width out from it, in the case's own space turned to the lid's angle
+const medEdge=(u,g,v)=>{const t=MED_OPEN*(u.lid||0),c=Math.cos(t),s=Math.sin(t);return v.set(.12,MED_HINGE[0]+.085*c-.2*s,MED_HINGE[1]+.085*s+.2*c).applyMatrix4(g.matrix)};
 function medHand(u,g){const b=u.bones,i=HL.i,q=HL.q,a=medSpot(i),P=MED_AT[a];
-  _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);
+  const last=i===HL.n-1;_healD.set(.06,.215-.02*HL.b,-.08).applyMatrix4(g.matrix);
   b[1].updateMatrix();_healW.set(P[0],P[1]-SPINE_Y,P[2]);
-  const on=RM?0:sm01((q-.44)/.08)*(1-sm01((q-.78)/.08)),t=(q-.44)*Math.PI*11;
+  const on=RM?0:sm01((q-.44)/.08)*(1-sm01((q-(last?.58:.78))/.08)),t=(q-.44)*Math.PI*11;
   if(a===1){_healW.x+=.11*Math.cos(t)*on;_healW.y+=.12*Math.sin(t)*on}   // (winding it round, twice)
   else if(a===2){const d=on*Math.abs(Math.sin(t*.75));_healW.x+=.13*d;_healW.z-=.07*d}   // (patting it down)
-  _healW.applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
-  _healD.lerp(_healW,HL.g);_healD.z-=(a?.12:0)*Math.sin(Math.PI*HL.g)}
+  if(a)_healW.applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);else medEdge(u,g,_healW);
+  _healD.lerp(_healW,HL.g);_healD.z-=(a?.12:0)*Math.sin(Math.PI*HL.g);
+  if(last)_healD.lerp(medEdge(u,g,_healW),sm01((q-.64)/.12))}
 // The drawn head is kept over where you stand, since that is where a shot at the head counts (hitboxes, .225 either way, and
 // the head is about that deep itself, so its middle has to be nearly on the spot). On your feet the chest is turned back far
 // enough that the middle is within HEAD_RUN (within HEAD_OFF while a hit shows), and as you run the whole figure is drawn
