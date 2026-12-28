@@ -39,6 +39,27 @@ export default {
   saves: ['stormrig:save', 'stormrig:settings'], saved: () => [SR.save.ch, SR.save.cpc, SR.save.cp, SR.settings.difficulty],
 
   rules: {
+    'the suit comes down on the ground you see, cobbles and hillside alike, not into it': async t => {
+      await from(t, 4, 1); await skip(t, free, 15000, 'the scene cannot be skipped'); await t.eval(() => { SR.G.level.step = () => {}; SR.G.player.god = true; });
+      // the quay, the foot of a hill street, the street by the hill wall, and the hill behind the town: [x, the drawn ground there, z]
+      for (const [x, y, z] of [[471.25, 3.17, 748.25], [296.5, 20.05, 768.25], [302.5, 20.05, 784.3], [570, 33.9, 864]]) {
+        await t.eval(([x, y, z]) => { SR.G.player.place(x, y + 2.5, z, 0); }, [x, y, z]); await t.run(100); await t.key('c', 3500); await t.run(600);
+        const at = await t.eval(() => SR.G.player.pos.y); t.check(Math.abs(at - y) < 0.15, `at ${x}, ${z} it comes down to ${at.toFixed(2)} m and the ground is drawn at ${y}`);
+      }
+    },
+    'hanging in the storm, the suit braces and catches itself and is never still, and stays where it is': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); await t.eval(() => { SR.G.level.step = () => {}; SR.G.player.god = true; SR.G.player.place(60, 40, -330, 3); }); await t.run(2500);
+      const read = () => t.eval(() => { const P = SR.G.player; P.actor.root.updateMatrixWorld(true); return [P.pos.x, P.pos.z, ...['hand_l', 'hand_r', 'foot_l', 'foot_r'].map(n => P.actor.bones[n].getWorldPosition(new THREE.Vector3()).sub(P.pos).toArray())]; });
+      const S = []; for (let i = 0; i < 60; i++) { await t.run(150); S.push(await read()); }
+      const moved = []; for (let i = 0; i + 7 < S.length; i++) moved.push(Math.max(...[2, 3, 4, 5].map(n => Math.hypot(...S[i + 7][n].map((v, k) => v - S[i][n][k])))));
+      const mean = moved.reduce((a, b) => a + b, 0) / moved.length; t.check(mean > 0.15, `in a second of hanging his hands and feet move ${mean.toFixed(3)} m`); t.check(Math.hypot(S.at(-1)[0] - S[0][0], S.at(-1)[1] - S[0][1]) < 0.3, 'and he is blown off the spot');
+    },
+    'at the lens his arms are bent, and he stands up again afterwards': async t => {
+      await from(t, 3, 0); await t.eval(() => { const L = SR.G.level, a = L.X.jobs.lens, s = L.spots.lensStand, P = SR.G.player; SR.G.cine = null; P.frozen = P.still = false; P.place(s[0], s[1], s[2], s[3]); SR.Build.play('lens', { at: new THREE.Vector3(...a.at), yaw: a.yaw, up: .455, back: .30 }); }); await t.run(2500);
+      const arms = await t.eval(() => { const a = SR.G.player.actor, W = n => a.bones[n].getWorldPosition(new THREE.Vector3()); a.root.updateMatrixWorld(true); return ['l', 'r'].map(s => W('upperarm_' + s).distanceTo(W('hand_' + s)) / (W('upperarm_' + s).distanceTo(W('lowerarm_' + s)) + W('lowerarm_' + s).distanceTo(W('hand_' + s)))); });
+      t.check(Math.max(...arms) < 0.93, `shoulder to wrist is ${arms.map(v => v.toFixed(2)).join(' and ')} of the whole arm: held out straight`);
+      await t.eval(() => SR.Build.stop()); await t.run(300); t.same(await t.eval(() => !!SR.G.player.actor.flex), false, 'and the lean is still on him once the lens is done');
+    },
     'the gate: too slow and you start again, in time and chapter 2 opens': async t => {
       const bench = () => skip(t, () => SR.G.level.siege && !SR.G.cine && SR.Use.list.some(u => u.on), 12000, 'the men at the gate do not come'), job = async (label, x, z, kind) => { await t.eval(([x, z]) => { SR.G.player.place(x, null, z, 0); }, [x, z]); await t.eval(() => { const u = SR.Use.list.find(u => u.on), P = SR.G.player; SR.Cam.snap(Math.atan2(u.pos.x - P.pos.x, u.pos.z - P.pos.z), -0.1); }); await t.run(150); t.same(await t.eval(() => SR.Use.near && SR.Use.near.label), label, 'what E would do here'); await t.key('e', 700); };
       await from(t, 1, 3); await bench(); await t.eval(() => { SR.G.level.siege.t = 0.4; }); await t.needs(() => SR.Menu.failing, 2000, 'the gate is up and nothing comes of it'); await back(t); t.same(await kept(t), [1, 3], 'the chapter and the save point after it');
@@ -572,6 +593,10 @@ export default {
                 for (const [n, h] of [['foot_l', .14], ['foot_r', .14], ['hand_l', .1], ['hand_r', .1]]) { const down = q[n].y < h && Math.abs(q[n].y - last[n].y) < .006; if (!down) held[n] = null; else { held[n] = held[n] || q[n].clone(); out.slide = Math.max(out.slide, Math.hypot(q[n].x - held[n].x, q[n].z - held[n].z)); } }
                 for (const [k, f] of [['calf_l', 'foot_r'], ['calf_r', 'foot_l']]) if (q[k].y < .2 && q[f].y < .15 && q[f === 'foot_r' ? 'calf_r' : 'calf_l'].y > .25) out.kneel = true;
               }
+              if (i > 22 && a.held && a.held.userData.oneHandMelee && q.hand_r.y < .4) a.held.traverse(o => {   // (the stick in the hand that is on the ground)
+                if (!o.isMesh) return; o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox;
+                for (let c = 0; c < 8; c++) { const p = new T.Vector3(c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld), h = hill ? W.skin(p.x, p.z, a.root.position.y - 1.5, a.root.position.y + 1.5) : null; out.stick = Math.max(out.stick || 0, (h === null ? a.root.position.y : h) - p.y); }
+              });
               out.end = { apart: side('foot_l', 'foot_r'), hips: q.pelvis.y }; last = q; run();
             }
             return out;
@@ -585,6 +610,7 @@ export default {
         t.check(r.slide < .02, 'a planted hand or foot slides, ' + how);
         t.check(r.sunk < (x === 428 ? .02 : .09), 'he goes into the ground, ' + how);
         t.check(r.jump < .12, 'he jumps as the fall hands over, ' + how);
+        t.check(!(r.stick > .12), 'the stick in his hand goes into the ground while he leans on that hand, ' + how);
         t.check(r.end.apart > .12 && r.end.apart < .55 && r.end.hips > .74, 'he does not end on his feet, ' + how);
       }
     },
@@ -725,6 +751,10 @@ export default {
     { name: 'the time before a restart is lost', file: 'js/menu.js', find: 'show(null); bank(); if (!cp', put: 'show(null); if (!cp', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'the clock of the title counts for the chapter', file: 'js/menu.js', find: 'G.time; N.on = false; }', put: 'G.time; }', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'a later save point counts as played from the start', file: 'js/menu.js', find: 'N.id !== id || N.cp !== cp)', put: 'N.id !== id)', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
+    { name: 'nothing drawn holds you, only the height map', file: 'js/mat.js', find: 'W.setFloors(lv.floors, lv.land);', put: '', test: 'the suit comes down on the ground you see, cobbles and hillside alike, not into it' },
+    { name: 'the hill is drawn over you', file: 'js/mat.js', find: 'W.setFloors(lv.floors, lv.land);', put: 'W.setFloors(lv.floors);', test: 'the suit comes down on the ground you see, cobbles and hillside alike, not into it' },
+    { name: 'he hangs in one frozen pose', file: 'js/bird.js', find: 'breeze(dt); hang(dt);', put: 'breeze(dt);', test: 'hanging in the storm, the suit braces and catches itself and is never still, and stays where it is' },
+    { name: 'he reaches for the lens from too far off', file: 'js/build.js', find: 'var LENS_IN = .19, LENS_LEAN = .50,', put: 'var LENS_IN = .17, LENS_LEAN = 0,', test: 'at the lens his arms are bent, and he stands up again afterwards' },
     { name: 'the elbow of the giant is no hinge', file: 'js/breakwater.js', find: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2, true);", put: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2);", test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the hips of the giant stay in the middle', file: 'js/breakwater.js', find: 'H.x + st * 2.4 * on', put: 'H.x', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the giant keeps its foot in the air when it is staggered', file: 'js/breakwater.js', find: 'this.legs[0].up = this.legs[1].up = 0;', put: '', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
@@ -785,6 +815,7 @@ export default {
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'every body is as thin as the bare joints', file: 'js/rag.js', find: 'rag.girth = girth(actor); rag.rad = {};', put: 'rag.girth = { b: {}, f: {} }; rag.rad = {};', test: 'every body knocked down lies on the ground, face up and face down, on flat quay and on the raised paving: the thick ones are not sunk in it' },
+    { name: 'the stick in a planted hand digs into the ground', file: 'js/chars.js', find: 'var club = gun && this.held.userData.oneHandMelee;', put: 'var club = false;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a far man gets up by the old squat', file: 'js/chars.js', find: "var gu = this.moveOf('getUp');", put: "var gu = lod < 2 && this.moveOf('getUp');", test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
