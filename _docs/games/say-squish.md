@@ -52,12 +52,14 @@ there were other rounds.
   somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
 - **Beach Ball**: two teams, a towel each (Dots on the left, Stripes on the right), one big ball and five photos. Hop into the ball to boot it at the
   other towel, or walk into it to roll it. Running into a fast one lays you flat. At the flash, everyone standing on their own towel gets 100 if the ball
-  is on the *other* one, and whoever touched it last gets 50 more. With odd numbers the team that is one short gets the smaller towel, so it has less to
+  is on the *other* one, and whichever of them is on their feet nearest the middle line gets 50 more (`front`, with a ring round them while the ball is
+  over there). One step over the line and you're on the wrong towel, for nothing. Touching the ball last pays nothing now, but it still has its own
+  label, captions and solo job. With odd numbers the team that is one short gets the smaller towel, so it has less to
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
-  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Being good at it counts for a lot with 2
-  or 3 players and for little from 4 up (playing well pays 1.85 times playing badly with 2, 1.2 with 4, 1.08 with 8). Paying more for the last touch
-  can't fix that: sharp and dull bots get it about as often (0.15 and 0.11 a photo with 8), and even 200 for it only made 8 players 1.1 times.
-  It would take a change to the round itself, so it was left as it is.
+  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Until December 2026 the 50 went to the
+  last touch, and with 6 to 8 players playing well hardly paid (1.06 to 1.13 times playing badly), because sharp and dull bots get the last touch about
+  as often. Nearest the line pays 1.48, 1.34, 1.36, 1.39, 1.24, 1.19 and 1.28 times with 2 to 8 players. 100 for it paid more, but then somebody who only
+  ever stood at the line made as much as an average player with 8; at 50 they make 0.83 to 0.95 of one with 6 to 8, and less with fewer.
 - **One Scarf** (`scarf`): two people are tied together by one long scarf and trip everybody else with it. It has to be tight (over 1.15 between
   the two) and moving across somebody's shins, or them into it; hopping gets you over. Whoever is caught lies wound up for 3.4 s, less if they
   keep pressing hop. The photo pays 60 for being on your own feet and 80 more for each person your scarf has on the floor, the same to both
@@ -289,8 +291,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 
 - **Does playing well pay?** (December 2026) Measured by giving one seat a sharp bot (0.9) or a dull one (0.2) with everybody
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
-  See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo! and Bad Photographer (their pay, above)
-  changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 4 or more is under it.
+  See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo!, Bad Photographer and Beach Ball (their pay, above)
+  changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 6 to 8 is a little under it.
   Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot in a show or a solo
   job reaches in those rounds, so they change what is measured and nothing a player sees.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the

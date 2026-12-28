@@ -480,11 +480,13 @@
   // A phone that takes a round over knows only what was sent: where things are and what is in S.hold. Fill in the rest.
   // ---- The beach ball. Two teams, half the photo each, and whoever has the ball in their half when it flashes has theirs spoilt.
   // hold, for each seat: 1 = on the right-hand team, 2 = the last to touch the ball
-  var BALL = { r: 0.6, wall: 0.9, drag: 1.7, boot: 6.2, squash: 5.2, drop: 0.75, soft: 0.25, push: 0.8, aim: 0.5, odd: 0.34 };
+  var BALL = { r: 0.6, wall: 0.9, drag: 1.7, boot: 6.2, squash: 5.2, drop: 0.75, soft: 0.25, push: 0.8, aim: 0.5, odd: 0.34, edge: 50 };
   function team(S, i) { return slot(S, i) & 1; }
   function sides(S) { var l = [], i, j, q, r = rng(S.seed + 71); for (i = 0; i < S.n; i++) l.push(i); for (i = S.n - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); q = l[i]; l[i] = l[j]; l[j] = q; } return l.map(function (v) { return v % 2; }); }
   function middle(S) { var d = 0, i; for (i = 0; i < S.n; i++) d += team(S, i) ? -1 : 1; return d * BALL.odd; }             // a team that is one short has less of the photo to look after
   function spoilt(S) { return S.props[0].x > middle(S) ? 1 : 0; }
+  // Who is nearest the middle line on the clean towel, on their feet and on their own side of it: they get the extra points. -1 for nobody. Also asked by the page, with only what a friend's phone knows
+  function front(S) { var t = 1 - spoilt(S), m = middle(S), w = -1, d = 99; S.ps.forEach(function (p, i) { var e = Math.abs(p.x - m); if (!p.off && !(p.flat > 0) && team(S, i) === t && (p.x > m ? 1 : 0) === t && e < d) { d = e; w = i; } }); return w; }
   function serve(S) { var t = sides(S); S.ps.forEach(function (p) { put(S, p.i, t[p.i]); }); if (!S.shot) S.ps.forEach(function (p) { if (!home(S, p)) p.x = clamp(2 * middle(S) - p.x, 0.5 - S.half, S.half - 0.5); }); S.props = [{ x: middle(S), z: DEEP / 2, k: 7, down: 1, vx: 0, vz: 0, by: -1, age: 0 }]; }
   function last(S, i) { S.ps.forEach(function (p) { put(S, p.i, team(S, p.i) + (p.i === i ? 2 : 0)); }); }
   function home(S, p) { return (p.x > middle(S) ? 1 : 0) === team(S, p.i); }
@@ -897,7 +899,7 @@
       else if (S.kind === 'cake') { j[i].by = froze(p) ? -1 : 99; q = slot(S, i); st = j[i].by < 0 && q > 1; pts = j[i].by < 0 ? (q >> 1) * 50 + (q & 1) * 20 : 0; }           // by 99: caught
       else if (S.kind === 'stools') { st = p.sit; j[i].by = -1; pts = st ? 100 + Math.round(100 * S.shot / Math.max(1, S.shots - 1)) : 0; }
       else if (S.kind === 'pie') { var n = pied(S, i); j[i].by = p.goo > 0 ? p.by : -1; q = n; st = n > 0 && n === tall; pts = (p.goo > 0 ? 0 : Math.round(v * 40)) + n * 30; }
-      else if (S.kind === 'ball') { q = slot(S, i); j[i].by = q & 1; n = !p.off && home(S, p) && (q & 1) !== spoilt(S); st = n && q > 1; pts = n ? 100 + (st ? 50 : 0) : 0; }     // by: which team
+      else if (S.kind === 'ball') { q = slot(S, i); j[i].by = q & 1; n = !p.off && home(S, p) && (q & 1) !== spoilt(S); st = n && front(S) === i; pts = n ? 100 + (st ? BALL.edge : 0) : 0; }     // by: which team
       else if (S.kind === 'scarf') { n = tripped(S, i); q = n; j[i].by = mate(S, i); st = n > 0 && n === tall; pts = (upright(p) && v > 0.1 ? SCARF.up : 0) + n * SCARF.per; }     // by: who they were tied to
       else if (S.kind === 'ducks') { n = brings(S, i); q = n; j[i].by = n; st = n > 0 && n === tall; pts = (upright(p) && v > 0.1 ? POND.up : 0) + n * POND.per; }     // by: how many they brought
       else if (S.kind === 'seesaw') { q = v; pts = p.off || v < SEE.seen ? 0 : Math.round(v * (SEE.all + SEE.few * (S.n - up) / (S.n - 1))); st = pts > 0 && up === 1; j[i].by = up; }       // by: how many were up there
@@ -1167,6 +1169,8 @@
     }
     if (A.gone > 0) { A.gone -= DT; return STAY; }
     var here = (A.x - mid) * dir < 0.5, d = Math.hypot(b.x - p.x, b.z - p.z), post = Math.hypot(A.hx - p.x, A.hz - p.z) > 0.3 ? go(p, A.hx, A.hz) : STAY;
+    // the ball is over there and time is nearly up: toe the line. The better they are, the sooner they go and the closer they dare to stand
+    if (!here && home(S, p) && left < 0.5 + 1.1 * skill) { if (A.edge !== S.shot) { A.edge = S.shot; A.ex = mid - dir * (0.08 + (1 - skill) * 0.5 * (0.4 + 0.6 * Math.abs(A.bold || 0))); } return Math.abs(p.x - A.ex) > 0.06 ? go(p, A.ex, p.z) : STAY; }
     if (left < 0.45 && !home(S, p) && A.wise) return post;                     // back over the line for the photo
     if (!here || (!A.first && A.wise && !(skill >= POND.pro && left < 2.5))) return !A.wise && A.first && left > 1 ? go(p, A.x, A.z) : post;
     return go(p, A.x - dir * 0.3, A.z, !A.hop && d < near + 0.45 && S.rand() < 0.05 + 0.3 * skill && (A.hop = 0.35) > 0);
@@ -1263,6 +1267,6 @@
     }
   }
 
-  G.SQ = { WHO: WHO, culprit: culprit, culpritAt: culpritAt, puffAt: puffAt, lateOf: lateOf, puffAge: puffAge, nextPuff: nextPuff, dog: dog, fumed: fumed, company: company, since: since, MIRROR: MIRROR, cast: cast, likeness: likeness, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { WHO: WHO, culprit: culprit, culpritAt: culpritAt, puffAt: puffAt, lateOf: lateOf, puffAge: puffAge, nextPuff: nextPuff, dog: dog, fumed: fumed, company: company, since: since, MIRROR: MIRROR, cast: cast, likeness: likeness, HATS: HATS, hatOn: hatOn, CAM: CAM, sight: sight, ready: ready, whose: whose, behind: behind, speed: speed, reel: reel, steer: steer, missed: missed, WED: WED, PANO: PANO, turnout: turnout, won: won, SEE: SEE, height: height, raised: raised, AH: AH, reach: reach, itchy: itchy, ahh: ahh, FANS: FANS, idol: idol, fanOf: fanOf, got: got, keen: keen, caught: caught, POND: POND, line: line, brings: brings, SCARF: SCARF, mate: mate, knot: knot, strung: strung, tripped: tripped, catcher: catcher, upright: upright, BALL: BALL, team: team, home: home, middle: middle, spoilt: spoilt, front: front, WIND: WIND, fan: fan, place: place, gust: gust, heel: heel, SEA: SEA, HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, PIE: PIE, GONE: GONE, pieAt: pieAt, target: target, pied: pied, restock: restock, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);

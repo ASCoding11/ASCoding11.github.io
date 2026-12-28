@@ -419,7 +419,7 @@
   function poses(V) {
     var k = V.kind, ps = V.ps; function bit(i) { return V.bits > 0 ? V.bits >> 3 * i & 7 : 0; } ps.forEach(function (p) { p.tray = p.sat = p.under = p.tops = p.pie = p.last = false; p.team = p.mate = -1; p.cream = p.hats = 0; }); if (!SQ.BITS[k]) return;
     ps.forEach(function (p, i) { var v = bit(i); if (k === 'hats') { p.hats = p.off ? 0 : v; return; } if (k === 'wedding') { p.team = V.bits > 0 ? v & 1 : -1; return; }
-      if (k === 'ball') { p.team = V.bits > 0 ? v & 1 : -1; p.last = !!(v & 2); return; } if (k === 'scarf') { p.mate = v; return; } if (k === 'pie' && !p.off) { p.cream = v >> 1; p.pie = !!(v & 1) && !(p.down > 0); return; } if (p.off || p.down > 0) return; if (k === 'cake') p.tray = !!(v & 1); else if (k === 'stools') p.sat = !!v && !p.air; else if (v && !p.air) { p.tops = true; ps.forEach(function (q, j) { if (j !== i && bit(j) === v - 1 && !q.air && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < 0.7 && Math.abs(p.y - q.y - SQ.HEAD) < 0.5) q.under = true; }); } });
+      if (k === 'ball') { p.team = V.bits > 0 ? v & 1 : -1; return; } if (k === 'scarf') { p.mate = v; return; } if (k === 'pie' && !p.off) { p.cream = v >> 1; p.pie = !!(v & 1) && !(p.down > 0); return; } if (p.off || p.down > 0) return; if (k === 'cake') p.tray = !!(v & 1); else if (k === 'stools') p.sat = !!v && !p.air; else if (v && !p.air) { p.tops = true; ps.forEach(function (q, j) { if (j !== i && bit(j) === v - 1 && !q.air && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < 0.7 && Math.abs(p.y - q.y - SQ.HEAD) < 0.5) q.under = true; }); } });
   }
 
   // the phone on its stick
@@ -757,7 +757,7 @@
       // the half the ball is in is the half that gets spoiled: it goes dull as the ball rolls on to it
       if (i === bad) { c.beginPath(); patch(c, X, Y, l, r, n, f); c.fillStyle = 'rgba(43,33,64,.34)'; c.fill(); }
       c.beginPath(); patch(c, X, Y, l, r, n, f); c.strokeStyle = 'rgba(43,33,64,.35)'; c.lineWidth = U * 0.06; c.stroke(); c.restore(); }
-    if (!V.photo) V.ps.forEach(function (q) { if (!q.last || q.off) return; p = SQ.project(q.x, 0, q.z); c.beginPath(); c.ellipse(X(p.x), Y(p.y), U * 0.66 * p.s, U * 0.27 * p.s, 0, 0, TAU); c.strokeStyle = C.ink; c.lineWidth = U * 0.13; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.08; c.stroke(); });
+    if (!V.photo && V.bits > 0 && !(V.props[0].down > 0)) [V.ps[SQ.front({ ps: V.ps, n: V.ps.length, hold: V.bits, props: V.props })]].forEach(function (q) { if (!q) return; p = SQ.project(q.x, 0, q.z); c.beginPath(); c.ellipse(X(p.x), Y(p.y), U * 0.66 * p.s, U * 0.27 * p.s, 0, 0, TAU); c.strokeStyle = C.ink; c.lineWidth = U * 0.13; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.08; c.stroke(); });
   }
   // how high the ball is (it drops in at the start of every photo) and how squashed. A friend's phone is only told "falling" or "down", so the fall runs on its own clock
   function bounce(V, b, t) {

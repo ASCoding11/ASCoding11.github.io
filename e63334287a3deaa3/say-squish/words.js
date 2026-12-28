@@ -58,6 +58,7 @@
     hatloss: ['{a} is here for the food anyway.', 'Wrong hats, {a}. Sorry.', '{a} will bring this up at every birthday.', '{a} was told there would be more cousins.', 'A brave face from {a}\'s side of the church.'],
     hataway: ['{a} won this from the car park.', '{a} is just out of shot, cheering.', 'The family won. Nobody has told {a}.', '{a} sent the family in first.', 'Not pictured: {a}, very proud.'],
     // Beach Ball
+    toe: ['{a} had one toe on the line and no shame.', 'Any closer and {a} changes teams.', '{a} is guarding the border. Nobody asked.', 'One more step and {a} needs a passport.', '{a} measured it. Twice.'],
     boot: ['{a} sent it over. No apology.', 'Beach ball, with love from {a}.', '{a} has one good leg and no regrets.', 'That is their ball now. Signed, {a}.', '{a} kicked it, then smiled. In that order.'],
     beached: ['A lovely photo of a ball, and some of {a}.', '{a} and the ball are very close.', 'Somebody should have kicked it, says {a}.', 'Behind that ball is {a}\'s whole holiday.', '{a} brought the ball home. Nobody asked.'],
     lost: ['Wrong towel, {a}.', '{a} went over to say hello. Mid-photo.', '{a} got lost on a beach four steps wide.', '{a}\'s shirt says one team. {a}\'s feet say the other.'],
@@ -128,7 +129,7 @@
       else if (kind === 'scarf') { if (p.down > 0) offer('tangled', 2.7 + q, i); else if (r.star && r.mate === i) offer('rack', 3.1 + q, i); else if (r.star && r.mate >= 0) offer('trip', 3.1 + q, i, r.mate); else if (r.pts) offer('clear', 1.9 + q, i); }
       else if (kind === 'pano') { if (r.copies > 3) offer('four', 3.2 + q, i); else if (r.copies > 1) offer('twins', 2.2 + q + r.copies * 0.2, i); else if (!r.copies) offer('nowhere', 2.3 + q, i); }
       else if (kind === 'wedding') { if (r.pts > 100) offer('hatwin', 2.7 + q, i); else if (r.pts === 100) offer('hataway', 2.4 + q, i); else if (inn && !r.pts) offer('hatloss', 2.6 + q, i); }
-      else if (kind === 'ball') { if (r.star) offer('boot', 3.1 + q, i); else if ((p.x > SQ.middle({ n: pic.at.length, hold: pic.hold }) ? 1 : 0) !== r.team) offer('lost', 2.7 + q, i); else if (!r.pts) offer('beached', 2.6 + q, i); else if (r.see > 0.7) offer('sunny', 2.1 + q, i); }
+      else if (kind === 'ball') { if (r.pts && pic.hold >> 3 * i & 2) offer('boot', 3.1 + q, i); else if (r.star) offer('toe', 2.9 + q, i); else if ((p.x > SQ.middle({ n: pic.at.length, hold: pic.hold }) ? 1 : 0) !== r.team) offer('lost', 2.7 + q, i); else if (!r.pts) offer('beached', 2.6 + q, i); else if (r.see > 0.7) offer('sunny', 2.1 + q, i); }
       else if (kind === 'pie') { if (by >= 0) offer('pied', 2.9 + q, i, by); else if (r.star) offer('baker', 3.2 + q, i); else if (bit(i) & 1) offer('armed', 2.5 + q, i); else if (r.see > 0.8) offer('clean', 2.3 + q, i); }
       else if (kind === 'selfie' && pic.hold === i) { var b = -1; pic.rows.forEach(function (o, k) { if (k !== i && o.see > 0.45 && (b < 0 || o.see > pic.rows[b].see)) b = k; }); if (b >= 0) offer('bomb', 2.8 + q, i, b); else if (r.see > 0.8) offer('self', 2.5 + q, i); }
       else if (r.by >= 0 && r.by < 8 && r.see < 0.3 && inn) offer('hid', 2.6 + q, i, r.by); else if (r.out > 0.35 && r.out < 0.95) offer('out', 1.9 + q, i); else if (r.see > 0.7 && p.held > 2.4) offer('tired', 2.4 + q, i); else if (r.see > 0.9 && r.smile > 0.9) offer('grin', 1.2 + q, i);
@@ -158,7 +159,7 @@
     if (k === 'scarf') return p.down > 0 ? 'Tangled' : r.star ? 'Best catch!' : r.pts > 60 ? 'Caught one' : r.pts ? 'On your feet' : p.air ? 'Mid-hop' : 'Hidden';
     if (k === 'pano') return ['Not there', 'Just the one', 'Twins!', 'Triplets!', 'All four!'][r.by] || '';
     if (k === 'wedding') return r.pts > 100 ? 'Winning side!' : r.pts === 100 ? 'Family won it' : r.pts ? 'A draw' : p.flat > 0.25 ? 'Squashed' : p.down > 0 ? 'Down the aisle' : r.see > 0.1 ? 'Outnumbered' : 'Not in it';
-    if (k === 'ball') return p.flat > 0.25 ? 'Rolled over' : r.star ? 'Big boot!' : (p.x > SQ.middle({ n: pic.at.length, hold: pic.hold }) ? 1 : 0) !== r.by ? 'Wrong towel' : r.pts ? 'Clean towel' : 'Ball in the way';
+    if (k === 'ball') return p.flat > 0.25 ? 'Rolled over' : r.star ? 'Toe on the line!' : (p.x > SQ.middle({ n: pic.at.length, hold: pic.hold }) ? 1 : 0) !== r.by ? 'Wrong towel' : r.pts ? pic.hold >> 3 * pic.rows.indexOf(r) & 2 ? 'Big boot!' : 'Clean towel' : 'Ball in the way';
     if (k === 'pie') return r.by >= 0 ? 'Creamed!' : r.star ? 'Pie champion' : r.see > 0.8 ? 'Spotless' : r.see > 0.3 ? 'Half in' : 'Hiding';
     if (k === 'selfie' && r.star) return r.pts >= 120 ? 'Your selfie!' : r.pts ? 'You had it' : 'Oops';
     if (r.see < 0.1) return r.out > 0.6 ? 'Not in it' : 'Hidden'; if (p.flat > 0.2) return 'Pancake'; if (p.down > 0.1) return 'Timber!'; if (p.air) return 'Airborne'; if (k === 'class' && r.star && r.pts >= 150) return 'Star shot!'; if (k === 'selfie' && r.pts >= 45) return 'Photobomb!'; if (r.pts >= 92) return 'Perfect!'; if (p.ouch > 0) return 'Oof!'; if (r.see > 0.6 && r.smile < 0.35) return 'No smile'; if (r.out > 0.4) return 'Half in'; if (r.see < 0.55) return 'Peekaboo'; return 'Nice';
