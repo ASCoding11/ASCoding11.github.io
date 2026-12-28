@@ -6377,7 +6377,7 @@ function botThink(b,t){
   if(c0.act==='fight'&&hasGun){setGoal(b,null);return}
   if(c0.act==='threat'||c0.act==='search'||c0.act==='heard'){botSeek(b,c0.spot);return}
   if(ai.goal&&(ai.goal.spot||ai.goal.cover))setGoal(b,null);
-  if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>4)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
+  if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>(g.rev?.6:4))setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
   // loot nearby (with no gun, a gun before anything else; not in Duos and Trios)
   const near=want=>nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&want(it),inOn());
