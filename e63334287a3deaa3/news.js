@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.14', title: 'Battle Royale: you can see a knocked-out player fall', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A knocked-out player\'s things are drawn small until the body has gone, so they no longer hide the fall.']},
     {date: '2026-12-28', version: '2.250.13', title: 'Battle Royale: shots and swings look right up close', kind: 'fix',
      items: [
       'Firing with your gun tipped up at a wall now flashes out of the muzzle.',
