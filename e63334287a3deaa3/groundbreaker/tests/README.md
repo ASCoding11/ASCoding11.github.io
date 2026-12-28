@@ -21,6 +21,8 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
 - `node tests/hips.js [collector,clerk,assessor]`: no enemy's hips or feet jump in one frame while they stand, fight, dash and are hit, also as the camera's near/far detail switches, and no hand jumps where the wind-up of a blow turns into the strike. `WHERE=1` prints the frame of each worst jump, `PORT=` compares another copy.
 - `node tests/land.js [hop,jump,drop]`: coming down from a hop, a jump and a four-metre drop, the hero's hands don't jump in one frame and no foot is left hanging over the floor
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
+- `node tests/takeoff.js`: jumping from a stand and from a run, at six points in the stride, no hand or foot moves more than 30 cm in one
+  frame against the body, and the hero is off the ground within three frames of the press.
 - `node tests/foes.js`: how the Tally hold themselves: each kind its own way in the air, on the street and coming at you, never still, no two in step, feet on the street, nothing that jumps from
   one frame to the next. Ten seconds. `PORT=` compares with another copy. Also puts a wall between you and one of them: he finds the way round, starts nothing until he sees you, and nothing reaches you through it.
   The pulling line is seen while it pulls, and a stagger or a throw ends it and the palm after it.
