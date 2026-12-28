@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: your best percent is always kept": "Geometry Run: tu mejor porcentaje siempre se guarda",
+    "Geometry Run": "Geometry Run",
+    "If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.": "Si superas tu récord y luego vuelves a los niveles, reinicias, pasas a práctica o cierras la página, el nuevo mejor porcentaje se guarda. Antes solo se guardaba al chocar o al terminar.",
     "Blitzline shows your game loading": "Blitzline muestra cómo se carga tu partido",
     "On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.": "Con una conexión lenta, la espera después de tocar Empezar en Blitzline ahora dice qué se está cargando, con una barra, en vez de quedarse solo con el nombre.",
     "Loading": "Carga",
