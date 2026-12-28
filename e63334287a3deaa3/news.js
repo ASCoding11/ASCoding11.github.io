@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.15', title: 'Games always start with their newest version', kind: 'fix',
+     items: [
+      'Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game']},
+    {date: '2026-12-28', version: '2.249.14', title: 'Replays page explains an empty list', kind: 'fix',
+     items: [
+      'If your browser blocks saved data, the Replays page now tells you why nothing shows up, instead of staying blank']},
     {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
      tags: ['Spanish', 'Melon Merge'], items: [
       'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},
