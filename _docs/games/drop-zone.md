@@ -199,6 +199,11 @@ stays where a shot counts it) while the right hand works from it to the wound; a
 Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
 seen: other players' heals aren't sent.
 
+**Shotgun reload** (drawing only): the Pump Shotgun is held out to the right, belly up, with the chest turned after it
+(`reloadTurn`) so it shows from behind; the free hand takes a shell (drawn a little large) to it five times and then works
+the pump, inside the weapon's own reload time. Cut off by switching, the chest comes back over a moment. Other players'
+reloads aren't sent, so you only see yours and your machine's bots'.
+
 **Storm** (`STORM`, `makeStorm`): the circle (180 m radius, `R0`) covers the island at first, then closes in six
 phases toward seeded centres, each pulled toward the middle if it would fall at sea (first close 70 s after the
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to

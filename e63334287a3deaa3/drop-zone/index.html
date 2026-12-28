@@ -4438,7 +4438,7 @@ function syncLimbs(){
     const old=u.swp>0&&u.swp<SW_IN&&!!WEAP[u.gk]&&!!gunIM[u.gq],dk=u.gd=old?u.gq:u.gk;   // (the first part of a swap still shows the gun being put away)
     let im=(u.gs||u.lxO)&&LX?LX.gunIM(dk,u.gs,u.lxO):gunIM[dk];
     if(u.rlE&&im&&GUN_MAG[u.gk]&&u.gun.visible){const o=emptyOf(im,u.gk);if(o.count<RL_N){const a=o.geometry.attributes.gsk;if(a){a.array[o.count]=u.gs;a.needsUpdate=true}im=o}}   // its magazine is in the hand
-    if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,_rlS).premultiply(g.matrix))}
+    if(u.rlK&&u.gun.visible){const o=looseOf(u.rlK);if(o.count<RL_N)o.setMatrixAt(o.count++,_lm.compose(u.rlM,u.gun.quaternion,u.rlK==='shell'?_rlBig:_rlS).premultiply(g.matrix))}
     if(u.gun.visible&&im&&im.count<LIMB_N){u.gun.updateMatrix();im.setMatrixAt(im.count++,_lm.multiplyMatrices(g.matrix,u.gun.matrix));
       const T=old?null:RTAG[u.gk];if(T&&u.gr>=0&&nr<LIMB_N){rarIM.setMatrixAt(nr,_lm.multiply(_tm.compose(_p.set(0,T[0],T[1]),_iq,_s.set(T[2],T[3],T[4]))));rarIM.setColorAt(nr++,_col.setHex(RARC[u.gr]))}}
   }
@@ -8156,6 +8156,9 @@ const _cQ=new THREE.Quaternion();
 // Knocked out: half a second on your own fall, then the view turns to whoever got you and closes in on them, as far as they are
 // from you (behind a wall it only turns, and their name shows where they are). Until the end panel or your team-mate's view.
 function killCam(){const g=gotMe;if(!g||!g.on||player.alive)return 0;const s=clamp((outT()-.5)/(RM?.01:.7),0,1);return s*s*(3-2*s)}
+// the shotgun is loaded out to the right with the chest turned after it, so it shows from behind; the head stays on the
+// chest's own axis (where a shot counts it), looking down at the gun
+function reloadTurn(u,q){if(!u.bones)return;u.bones[1].rotateY(-.6*q);u.bones[7].rotation.y+=.35*q;u.bones[7].rotation.x-=.4*q}
 function animModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
@@ -8418,6 +8421,7 @@ function poseModel(e,dt){
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.
   // All of it is worked out as if the arm were at rest and then carried along with the right arm (heldFollow).
   const g=u.gun,gk=u.gk,wp=!!WEAP[gk],K=KICK[gk];let rlp=-1;u.rlK=null;u.rlE=false;
+  if(u.rt>0&&!(e.reloadT>0&&gk==='sg')){u.rt=Math.max(0,u.rt-dt*6);reloadTurn(u,u.rt)}   // a shotgun reload cut off: the chest comes back round over a moment
   if(gk==='cb'){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
     const b=u.bones;b[0].updateMatrix();b[1].updateMatrix();_cM.multiplyMatrices(b[0].matrix,b[1].matrix);_cq.multiplyQuaternions(b[0].quaternion,b[1].quaternion);
@@ -8462,12 +8466,12 @@ function poseModel(e,dt){
     const bump=(c,wd)=>Math.max(0,1-Math.abs(p-c)/wd),st=RELOAD_ST[gk]||RELOAD_ST.mag;
     if(RM)y-=.1*sm;
     else{rlp=p;                              // the gun comes up in front of the chest, its loading side turned to the left hand (rlHand does the rest)
-      if(gk==='sg'){const q=clamp((p-.12)/.6,0,1);y+=.02*sm+(q<1?.022*Math.abs(Math.sin(Math.PI*w.mag*q)):0);z+=.06*sm;rx+=.3*sm;ry+=.25*sm;rz-=.75*sm;z+=.07*bump(.87,.06)}   // rolled belly to the left, a shell at a time, then pumped
+      if(gk==='sg'){const q=clamp((p-.12)/.6,0,1);x+=.13*sm;y+=-.1*sm+(q<1?.035*Math.abs(Math.sin(Math.PI*w.mag*q)):0);z+=.02*sm;rx+=.6*sm;ry+=.1*sm;rz-=.95*sm;z+=.13*bump(.855,.06)}   // down and out to the right, belly up: a shell at a time, then pumped
       else if(gk==='hc'){y+=.02*sm;z+=.1*sm;rx+=.75*sm;ry+=.3*sm;rz+=.3*sm;y-=.025*(bump(.3,.05)+bump(.42,.05)+bump(.54,.05));rz-=.5*bump(.84,.08)}
       else if(gk==='pi'){y+=.02*sm;z+=.1*sm;rx+=.5*sm;ry+=.35*sm;rz-=.3*sm;y+=.05*bump(.6,.07);z+=.05*bump(.86,.06)}
       else if(gk==='sr'){y-=.02*sm;z+=.05*sm;rx+=.24*sm;ry+=.2*sm;rz-=.3*sm;y+=.04*bump(.52,.07);z+=.05*bump(.8,.06)}
       else{y-=.01*sm;z+=.07*sm;rx+=.46*sm;ry+=.3*sm;rz-=.42*sm;y-=.05*bump(.22,.07);rx-=.12*bump(.24,.08);y+=.05*bump(.6,.07);rx+=.1*bump(.6,.08);z+=.06*bump(.86,.06)}
-      if(u.bones)u.bones[1].rotateX(-.13*sm)}                                    // and looks down at it
+      if(u.bones){u.bones[1].rotateX(-.13*sm);if(gk==='sg')reloadTurn(u,u.rt=sm)}}   // and looks down at it
     while((e.rlS|0)<st.length&&p>=st[e.rlS|0][0]){const d=e===player?0:camera.position.distanceTo(e.pos);if(d<40){sndAt(d?e.pos:null);sfxReload(st[e.rlS|0][1],1/(1+d*.1));sndAt()}e.rlS=(e.rlS|0)+1}
   }else if(e.useT>0&&!hh)y-=.14;
   // just taken out: it swings up from below
@@ -8601,10 +8605,10 @@ const RLH={sm:rlMag([0,-.17,-.14],[-.1,.175,-.16]),ds:rlMag([-.07,-.11,-.165],[-
   pi:{k:'pi',m:[0,-.12,.14],held:[[.3,.59]],L:[[0,'g',-.1,-.12,.1],[.12,'g',-.1,-.14,.12],[.28,...RL_HIP],[.36,...RL_HIP],[.52,'g',-.02,-.28,.19],[.58,'g',0,-.12,.14],[.67,'g',0,-.12,.14],[.76,'g',-.03,.19,0],[.8,'g',-.03,.19,0],[.86,'g',-.03,.19,.13],[1,'g',-.12,.1,.12]]},
   sg:{k:'shell',m:[0,-.085,.02],held:[],L:[[0,'f']]},hc:{k:'shell',m:[-.09,-.03,.02],held:[],L:[[0,'g',-.12,.1,-.05],[.09,'g',-.12,.15,-.07],[.14,'g',-.1,.13,-.05]]}};
 for(let i=0;i<5;i++){const t=.14*(i+1);RLH.sg.L.push([t-.075,...RL_VEST],[t-.06,...RL_VEST],[t-.012,'g',0,-.075,-.1],[t+.012,'g',0,-.035,-.1]);RLH.sg.held.push([t-.07,t])}
-RLH.sg.L.push([.79,'f'],[.82,'f',0,0,.1],[.86,'f',0,0,.1],[.9,'f'],[1,'f']);
+RLH.sg.L.push([.79,'f'],[.82,'f',0,0,.13],[.86,'f',0,0,.13],[.9,'f'],[1,'f']);
 for(const t of [.3,.42,.54]){RLH.hc.L.push([t-.075,...RL_VEST],[t-.055,...RL_VEST],[t-.01,'g',-.1,.17,-.02],[t+.015,'g',-.08,.15,-.05]);RLH.hc.held.push([t-.065,t])}
 RLH.hc.L.push([.64,'g',-.2,.08,0],[.76,'g',-.2,.1,-.04],[.82,'g',-.07,.15,-.07],[.87,'g',-.07,.15,-.07],[1,'g',-.14,.08,0]);
-const _rlA=new V3(),_rlB=new V3(),_rlQ=new THREE.Quaternion(),_rlS=new V3(1,1,1);
+const _rlA=new V3(),_rlB=new V3(),_rlQ=new THREE.Quaternion(),_rlS=new V3(1,1,1),_rlBig=new V3(1.7,1.7,1.5);   // (a shell drawn big enough to see in the hand)
 const rlPt=(o,k,b,g,hf)=>k[1]==='b'?o.set(k[2],k[3]-SPINE_Y,k[4]).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix):k[1]==='f'?o.set(0,-.04,.12-hf+(k[4]||0)).applyMatrix4(g.matrix):o.set(k[2],k[3],k[4]).applyMatrix4(g.matrix);
 function rlWhere(o,L,p,b,g,hf){let i=0;while(i<L.length-2&&p>=L[i+1][0])i++;const A=L[i],Z=L[i+1],q=sm01(clamp((p-A[0])/(Z[0]-A[0]),0,1));return rlPt(o,A,b,g,hf).lerp(rlPt(_rlB,Z,b,g,hf),q)}
 function rlHands(u,g,gk,p,H){const D=RLH[gk],b=u.bones;if(!D)return;b[1].updateMatrix();

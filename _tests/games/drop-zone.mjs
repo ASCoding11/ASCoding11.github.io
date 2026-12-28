@@ -662,6 +662,26 @@ export default {
       await t.page.keyboard.up('1');
       t.check(most < .21, `putting the bandage away, the chest jumped ${most.toFixed(2)} rad in one picture`);
     },
+    'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('sg'); D.give('ar'); p.ammo.S = 60; p.ammo.M = 60; });
+      await t.key('1'); await t.run(900);
+      const meas = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const rt = new V(1, 0, 0).transformDirection(m.matrixWorld), fw = new V(0, 0, -1).transformDirection(m.matrixWorld), ch = new V(0, 0, -1).transformDirection(u.bones[1].matrixWorld);
+        return { gun: u.gun.position.x, hand: new V(0, -.3, 0).applyMatrix4(u.bones[4].matrixWorld).sub(p.pos).dot(rt), chest: Math.atan2(ch.dot(rt), ch.dot(fw)), head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
+      const rest = await meas();
+      await t.eval(() => { const p = __dz.player; p.inv[p.sel].n = 0; }); await t.key('r');
+      const seen = []; for (let i = 0; i < 16; i++) { await t.run(50); seen.push(await meas()); }
+      const all = seen.slice(6), mid = all[all.length - 1];
+      t.check(mid.gun > .5, `reloading the shotgun, the gun is only ${mid.gun.toFixed(2)} out to the right`);
+      t.check(mid.chest - rest.chest > .45, `the chest turns only ${(mid.chest - rest.chest).toFixed(2)} rad to show the loading`);
+      const hi = Math.max(...all.map(r => r.hand)), lo = Math.min(...all.map(r => r.hand));
+      t.check(hi > .17 && hi - lo > .25, `the loading hand gets ${hi.toFixed(2)} to the right and travels ${(hi - lo).toFixed(2)}`);
+      t.check(mid.head < .2, `the head is ${mid.head.toFixed(2)} off its spot while loading`);
+      let last = (await meas()).chest, most = 0; await t.key('2');
+      for (let i = 0; i < 20; i++) { await t.run(16.7); const c = (await meas()).chest; most = Math.max(most, Math.abs(c - last)); last = c; }
+      t.check(most < .4, `cutting the reload off, the chest jumped ${most.toFixed(2)} rad in one picture`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -739,6 +759,8 @@ export default {
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the chest snaps back when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
+    { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
+    { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
