@@ -387,7 +387,7 @@
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
     jumpUp: { dur: 0.5, hold: true, proc: 'jump', clip: 'hop', keepWeapon: true, in: 0.06 },
     land: { dur: 0.45, proc: 'land', keepWeapon: true, in: 0 },
-    hardLand: { dur: 0.75, clip: 'hardLand', c1: 1.15, mask: 'full', keepWeapon: true, fit: true, in: 0.03 },
+    hardLand: { jolt: true, dur: 0.75, clip: 'hardLand', c1: 1.15, mask: 'full', keepWeapon: true, fit: true, in: 0.03 },
     climb: { dur: 0.95, clip: 'climb', mask: 'full', in: 0.08 },
     mantle: { dur: 0.6, clip: 'climb', mask: 'full', in: 0.06 },
     vaultLean: { dur: 1 },
@@ -751,6 +751,7 @@
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
   // ------------------------------------------------------------------ per frame
+  var TURN = 20;   // radians a second: the most a hero's joint turns by itself
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; if (this.held) this._handsFar(); } return; }   // (what they hold goes down with them)
     // ---- LOD by camera distance
@@ -774,7 +775,12 @@
     // the bind pose at a mission start
     var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     this._step(dt);
-    this._apply(this._pose());
+    var P = this._pose();
+    // the hero's poses of the air and the wall lie up to half a turn apart (an arm up on the line, an arm down on the brick), and
+    // the short way between two such poses swaps sides: the arm was somewhere else in one frame. A joint only turns so fast. A blow,
+    // a body thrown by one and a hard landing (`jolt`) are as fast as they were made
+    if (this._ll.length) A.cap(P, this._last || (this._last = {}), TURN * dt, this._snap || this.moves.some(function (m) { return m.env > 0.02 && (m.knock || m.def.hit || m.def.jolt); }));
+    this._apply(P);
     // the body turns about its middle in the air
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
     if (this._blendFrom) this._ragBlend(dt);

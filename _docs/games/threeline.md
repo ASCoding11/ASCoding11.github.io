@@ -179,6 +179,13 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
   stood straight up over the head for a second after a roll or a hard landing. A swing up also dies sooner the slower he goes, or the ends came
   up past his neck out of a sideways roll; never a swing down, or they hang over his head after a hard landing.
+- **Hands and feet at walls and lines** (December 2026; `tests/smooth.js`): the poses of the air and the wall are layered, and two of
+  them lie about half a turn apart, so the short way between them could swap sides and move an arm up to a metre in one frame. `A.cap`
+  (`js/anim.js`, used in `AP.update`) lets a hero's joint turn at most `TURN` = 20 rad/s. Blows, a body thrown by one and moves marked
+  `jolt: true` (the hard landing) are left out, because those are meant to be that fast; give a new move that has to snap the same mark.
+  It holds joints only, not the turn of the whole body or a hand held on a line. The hand lets go of a line over .22 s (`LET`,
+  `js/hero.js`), the body's distance from the wall eases (`wOff`), and the four holds of a creep come and go more slowly (`js/holds.js`).
+  Still there now and then: the whole body turning in one frame when a line is thrown at an odd angle.
 - **Leaving the ground** (December 2026; `tests/takeoff.js`): the jumping pose comes in at `rate = 12` for the first tenth of a second (`ps` in
   `js/hero.js`), about four frames. At 24 it took a third of the way in every frame, and his hands went 25-40 cm in one. The jump itself doesn't wait
   for the pose: he is off the ground on the second frame after the press.
