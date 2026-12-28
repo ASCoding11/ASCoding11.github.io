@@ -739,6 +739,45 @@ export default {
       await t.needs(() => __b.hit1, 8000, 'its slam never lands');
       t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
     },
+    'the camera draws in for the big shot and still has the whole suit in the picture, boots and all': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; G.level.step = () => {}; P.god = true; G.foes.forEach(f => { f.ghost = true; }); P.place(428, 3.2, 734, -1.57); SR.Cam.snap(-1.57, -.05); });
+      await t.run(1500);
+      const see = () => t.eval(() => { const A = SR.G.player.actor, c = SR.R.camera, v = new THREE.Vector3(); c.updateMatrixWorld(true); A.root.updateMatrixWorld(true);
+        const y = ['Head', 'ball_l', 'ball_r'].map(n => { A.bones[n].getWorldPosition(v); if (n === 'Head') v.y += .22; return v.project(c).y; });
+        return { tall: (y[0] - Math.min(y[1], y[2])) / 2, low: Math.min(y[1], y[2]), fov: c.fov, charge: SR.G.player.S.coil }; });
+      await t.page.mouse.down({ button: 'right' }); await t.run(900);
+      const r = await see(); await t.page.mouse.up({ button: 'right' });
+      t.check(r.charge > .5 && r.fov < 58, 'the camera has not drawn in: ' + JSON.stringify(r));
+      t.check(r.low > -.97, 'the boots are off the bottom of the picture: ' + JSON.stringify(r));
+      t.check(r.tall < .55, 'the suit fills the picture: ' + JSON.stringify(r));
+    },
+    'the hop that ends three punches comes down into the knees, not onto straight legs': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; G.level.step = () => {}; P.god = true; G.foes.forEach(f => { f.ghost = true; }); G.foes.length = 0; P.place(428, 3.2, 734, -1.57); });
+      await t.run(1500);
+      const r = await t.eval(() => { const P = SR.G.player, A = P.actor, v = new THREE.Vector3(), hips = () => (A.root.updateMatrixWorld(true), A.bones.pelvis.getWorldPosition(v).y - P.pos.y);
+        const stand = hips(); let top = 0, low = 9, down = false;
+        for (let i = 0; i < 180; i++) { if (i === 0 || i === 27 || i === 54) P.melee(); SR.In.update(1 / 60); SR.Main.tick(1 / 60); top = Math.max(top, P.S.hop || 0); if (top > .5 && P.S.hop < .2) down = true; if (down) low = Math.min(low, hips()); }
+        return { top, give: stand - low, end: stand - hips() }; });
+      t.check(r.top > .5, 'the third punch does not hop: ' + JSON.stringify(r));
+      t.check(r.give > .07 && r.give < .3, 'the knees do not take the landing: ' + JSON.stringify(r));
+      t.check(Math.abs(r.end) < .03, 'he does not stand up again: ' + JSON.stringify(r));
+    },
+    'a man who shoots is kicked by it, and holds the gun up long enough to be seen': async t => {
+      await from(t, 4, 1);
+      const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; G.level.step = () => {}; P.god = true; G.foes.forEach(f => { f.ghost = true; }); G.foes.length = 0; P.place(428, 3.2, 734, -1.57); SR.M.pick = a => a[0];
+        const at = P.pos.clone(), m = SR.Foes.man('lampman', at.x - 12, null, at.z, { yaw: 1.57 }); m.fireT = .4;
+        const step = () => { P.pos.copy(at); P.vel.set(0, 0, 0); SR.In.update(1 / 60); SR.Main.tick(1 / 60); };
+        const gun = () => { m.a.root.updateMatrixWorld(true); const d = new V(0, 0, 1).applyQuaternion(m.gun.getWorldQuaternion(new THREE.Quaternion())); return { dir: d, pitch: Math.asin(d.y) * 57.3, y: m.gun.getWorldPosition(new V()).y - m.a.root.position.y }; };
+        let before = null; for (let i = 0; i < 900; i++) { const pre = gun(); step(); if (m.a._kickT < .02) { before = pre; break; } }
+        if (!before) return { shot: false };
+        let rise = 0, up = 0; for (let i = 0; i < 40; i++) { if (i) step(); const g = gun(); if (i < 8) rise = Math.max(rise, g.pitch - before.pitch); if (up === i && g.y > 1.2 && Math.abs(g.dir.y) < .25) up = i + 1; }
+        return { shot: true, rise, up: up / 60 }; });
+      t.check(r.shot, 'the man never fired: ' + JSON.stringify(r));
+      t.check(r.rise > 8, 'the shot hardly moves the gun: ' + JSON.stringify(r));
+      t.check(r.up > .35, 'the gun drops as soon as he has fired: ' + JSON.stringify(r));
+    },
   'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
     await from(t, 3, 1);
     await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
@@ -850,5 +889,9 @@ export default {
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'the camera stays where the gantry arms sweep', file: 'js/levels/coast.js', find: 'dr([.7, .25, -3.4], [.2, .55, -2.4], [0, 1.6, 3]', put: 'dr([.7, .8, -2.2], [0, 1.4, -1.0], [0, 1.45, 3]', test: 'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way' },
     { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
+    { name: 'the camera for the big shot is nose to back again', file: 'js/cam.js', find: 'aim: { side: 1.05, up: .48, back: 4.1, fov: 53, h: 1.36 },', put: 'aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },', test: 'the camera draws in for the big shot and still has the whole suit in the picture, boots and all' },
+    { name: 'the hop lands on stiff legs again', file: 'js/bird.js', find: "actor.dip(3.4);", put: "", test: 'the hop that ends three punches comes down into the knees, not onto straight legs' },
+    { name: 'their guns barely kick again', file: 'js/foes.js', find: " a.recoil = 2.8;", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
+    { name: 'they lower the gun as they fire', file: 'js/foes.js', find: " || this.fired && a._kickT < .45", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
   ],
 };
