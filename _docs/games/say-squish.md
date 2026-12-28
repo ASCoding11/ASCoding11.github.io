@@ -90,6 +90,8 @@ there were other rounds.
   stand on the other end. Standing there holding an end isn't enough: after 1.5 s without moving or hopping that end gets nothing for a catch, and
   the bots go for people who stand still. The numbers are in `SCARF`. Being good at it counts most with 2 to 4 players.
   With 2 or 3 people a slower scarf is enough to bring somebody down, and they lie there for 7 s (about 4 s if they keep hopping) (`few` in `SCARF`).
+  Its cloakroom has teal striped paper, cream panelling and a honey floor on purpose: the wall, the floor and the people
+  each have a brightness of their own, so nobody sinks into the background (it used to be brown on brown).
 - **Ducks in a Row** (`ducks`): ducklings wander in from the sides, three more than there are people, and each one follows whoever it meets
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
