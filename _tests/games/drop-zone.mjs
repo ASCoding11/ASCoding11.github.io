@@ -357,6 +357,29 @@ export default {
       const sole = soles.sort((x, y) => x - y)[soles.length >> 1];
       t.check(Math.abs(sole) < 0.06, `running down the ramp, the lower shoe was typically ${(sole * 100).toFixed(0)} cm from its surface`);
     } },
+    'running up a ramp, the stride stays a stride: a high front knee, a long back leg': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      // (how far apart the feet get the way you run, and how far the forward thigh comes up from straight down, at most
+      // over some strides: on the flat, then up the built ramp. keep: only while on the ramp itself)
+      const stride = async keep => { let apart = 0, knee = 0; for (let i = 0; i < 30; i++) { await t.run(34);
+        const v = await t.eval(keep => { const p = __dz.player, m = p.model, V = p.pos.constructor, fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw);
+          if (keep) { const h = __dz.rampH(window.__on, p.pos.x, p.pos.z); if (h < 0 || Math.abs(h - p.pos.y) > .06) return null; }
+          m.updateMatrixWorld(true); let knee = 0; const feet = m.userData.legs.map(L => { L.updateMatrix(); const a = .0831 - .1625 - L.k, at = (y, z) => new V(0, y, z).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld), along = q => q.x * fx + q.z * fz;
+            const hip = at(0, 0), k = at(-.4215 * Math.cos(.0831), -.4215 * Math.sin(.0831)), foot = at(-.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a));
+            knee = Math.max(knee, Math.atan2(along(k) - along(hip), hip.y - k.y) * 180 / Math.PI); return along(foot); });
+          return { apart: Math.abs(feet[0] - feet[1]), knee }; }, keep);
+        if (v) { apart = Math.max(apart, v.apart); knee = Math.max(knee, v.knee); } } return { apart, knee }; };
+      await t.eval(() => { const D = __dz, p = D.player; D.teleport(40, 90); p.yaw = 0; });
+      await t.run(400); await t.eval(() => { __dz.keys.add('KeyW'); }); await t.run(500);
+      const flat = await stride(false); await t.eval(() => { __dz.keys.clear(); });
+      await t.eval(onRamp, ['__build', 'up']); await t.run(600); await t.eval(() => { __dz.keys.add('KeyW'); });
+      const up = await stride(true); await t.eval(() => { __dz.keys.clear(); });
+      t.check(up.apart > flat.apart * 0.75, `up the ramp the feet got ${up.apart.toFixed(2)} apart, ${flat.apart.toFixed(2)} on the flat`);
+      t.check(up.knee > 55, `up the ramp the front knee came ${Math.round(up.knee)} degrees up`);
+    } },
     'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
       await field(t); await t.run(600);
       await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
@@ -592,7 +615,7 @@ export default {
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
     { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
-    { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);{const c=STEP_SHORT*q*(1-dn);f-=c*((1-side)*Math.max(0,f)+.6*side*Math.max(0,FEET[1],FEET[4]))}lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-STEP_SHORT*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
+    { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
@@ -613,7 +636,8 @@ export default {
     { name: 'a raised leg cannot fold far enough for the slope', find: 'BS*.75,.1,1.15);', put: 'BS*.75,.55,1.15);', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
     { name: 'the hips drop a leaning leg out of the body', find: 'h-reach,0,.09)', put: 'h-reach,0,.12)', test: 'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it' },
     { name: 'a foot is fitted to the ground under the body, not under itself', find: 'for(const r of u.slR){const t=rampT', put: 'for(const r of []){const t=rampT', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
-    { name: 'a knee raised for a slope comes forward over the belt', find: 'THIGH_UP=.55,', put: 'THIGH_UP=2.2,', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
+    { name: 'a knee raised for a slope comes forward over the belt', find: 'THIGH_BACK=.18;', put: 'THIGH_BACK=0;', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
+    { name: 'uphill the stride is cut to a shuffle', find: 'THIGH_UP=1.6,', put: 'THIGH_UP=.55,', test: 'running up a ramp, the stride stays a stride: a high front knee, a long back leg' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
