@@ -148,6 +148,9 @@ on each hole in solo and online rounds, 0 for none yet), `putterby:course` (the 
 `putterby:aim`, `putterby:locals` and `putterby:localN` (names and colours for pass and play, and how many),
 `putterby:daily`, `putterby:sound`, `putterby:hinted`.
 
+**The solo round's best** is saved as the last putt drops (`keepSolo`, called from the hole-out), not when the card
+comes up two seconds later, so pressing Menu or closing the page in between loses nothing.
+
 **Stats** (stats.js): `holes` (holes finished in the cup), `aces`, `card9` (fewest strokes for the front nine in one
 round, solo or online; in stats.js's `LOWER`. Back nine and eighteen-hole cards aren't sent: they would need their
 own names in `LOWER` first), `wins` (online rounds with at least two players who played every hole, lowest total;

@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.9', title: 'Canvas Wrapped: a fairer look at your year', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'In January the story opens on the year you just finished, not a new year with one assignment in it.',
+      'Your greatest hits now favor the big ones: a 99 on a final beats full marks on a one-point exit ticket.',
+      'Long first names stay in one piece on the opening slide.']},
+    {date: '2026-12-27', version: '2.248.8', title: 'Putt Putt: your best round is always kept', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Sink the last putt and your new best round counts right away, even if you go straight to the menu or close the game before the card comes up.']},
     {date: '2026-12-27', version: '2.248.7', title: 'Battle Royale: opens sooner and rests while paused', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.',

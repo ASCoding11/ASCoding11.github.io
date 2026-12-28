@@ -699,6 +699,8 @@
     this._apply(this._pose());
     // the body turns about its middle in the air
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
+    // laid over with the ground under it (a.lie, about the soles, in the root's own frame): a hard landing on a slope
+    if (this.lie) { this.model.quaternion.premultiply(this.lie); this.model.position.applyQuaternion(this.lie); this.model.position.x -= this.nudge; this.model.position.z += this.nudgeZ; }
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
@@ -1198,7 +1200,8 @@
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), kg = snap ? 1 : Math.min(1, dt * 16);
     for (i = 0; i < 2; i++) {
       s = FS[i];
-      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y + (this.sole || 0), dd = M.clamp(g - ry, -0.5, 0.5);
+      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y; if (this.up != null) g += SR.W.paved(_ft[s].x, _ft[s].z, g);
+      g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (_ft[s].y - ry > 0.25) dd *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * kg;
     }
@@ -1222,9 +1225,9 @@
   };
   // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing, and getting up off the ground); true if a foot had to come up
   AP._above = function () {
-    for (var b = this.bones, fd = this._fd, i = 0, up = false; i < 2; i++) {
+    for (var b = this.bones, fd = this._fd, pl = this.plane, o = this.root.position, i = 0, up = false; i < 2; i++) {
       var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
-      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var y = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq).y, n = this.root.position.y - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
+      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var y = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq).y, n = o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
       if (n > 0.002) { _ft[s].y += n; up = true; }
     }
     return up;
