@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Blitzline: a sharper face in the Locker",
+  "tags": [
+    "Blitzline"
+  ],
+  "items": [
+    "On computers, your player's face in the Locker now shows in full detail."
+  ],
+  "es": {
+    "Blitzline: a sharper face in the Locker": "Blitzline: una cara más nítida en el vestuario",
+    "Blitzline": "Blitzline",
+    "On computers, your player's face in the Locker now shows in full detail.": "En ordenadores, la cara de tu jugador en el vestuario se ve ahora con todo detalle."
+  }
+}

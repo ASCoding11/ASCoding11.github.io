@@ -67,6 +67,7 @@ and nothing else did:
 |---|---|---|---|---|
 | Pitchside | 6423 → 3309 | 1995 → 3589 | 401 → 274 | 250 → 323 |
 | Fastbreak | 5364 → 2802 | 1604 → 3042 | 277 → 190 | 166 → 227 |
+| Blitzline | 2494 → 2495 (it had half-size heads already) | 1180 → 2710 | 312 → 312 | 292 → 368 |
 
 ## Before and after
 
