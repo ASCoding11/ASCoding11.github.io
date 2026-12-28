@@ -41,7 +41,10 @@ there were other rounds.
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`), and from then on
   hopping into somebody takes one slice out of their basket and into your hands (`rob`), so it still has to be carried home. Before this
-  everyone stood about for the last 3.5 seconds or so of each nap. It doesn't work while there is cake left, or with your hands or your own basket full.
+  everyone stood about for the last 3.5 seconds or so of each nap. It doesn't work while there is cake left, or with your hands or your own basket full. The plate never holds more than 9
+  slices (4, 5, 7, 8 and 9 with 2 to 6 players, 9 from then on). It used to go up to 11 with 7 and 12 with 8, so in a big group the cake hardly ever
+  ran out: with 8 bots the plate was empty for 20% of the round and somebody was robbed about 4 times, now 42% and about 10 times (300 rounds each).
+  With 7 it went from 26% to 41%. A round with 8 pays about 194 points a person instead of 246, still more than Pie, Seesaw or Hide.
   It makes the two "Never get caught moving" jobs a choice: a middling bot that joins in passes about 45% of the time (75% before), one that stops when the plate
   is empty passes 94% but wins far less often. So their targets stay at 5 of 5.
 - **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200. Bots take a moment to see that a sitter can be knocked off (about 0.2 s for the best, about 0.7 s for one in the middle). They used to jump within 0.1 s, so nobody could hold a stool and skill hardly counted: with 5 players the best bot won 25% of rounds, now about 43%.
