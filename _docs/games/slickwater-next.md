@@ -66,6 +66,9 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   It runs in metres now (`K.wall` in `js/city/landmarks.js`). Looked at: London Terrace, E 29th St, Union Square South.
 - **The title of a job** goes under the goal's plate and not over the map in low windows (`under` in `js/hud.js`, `tests/title-check.js`). **Guards** have a heavier walk of their own.
 - **Slow Tail:** parked right on the mark, the van could stop just out of earshot and the meter never began.
+- **Hair and faces.** Dark hair takes light from the sun and the sky instead of going flat black, and the hairline ends in fine hairs (`OWNLIT`, `furOf`, `strandsOf`, `scalpOf` in `js/chars.js`). On all 77 people the head picture
+  was smeared between cheek and ear on one side, often with pink, orange or green in it. `tools/people/cheeks.py` lays the clean side over it, in colour and relief, straight in the GLBs. It is the last step: run it after
+  `build.py` and `pack.mjs`, or a rebuilt body has the smear back. A mended file is marked and skipped the next time. Left: nyf01's ponytail stands off the head, soft dark patches past some brow ends.
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
 ## Rules to keep
