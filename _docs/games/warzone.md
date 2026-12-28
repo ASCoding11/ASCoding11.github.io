@@ -205,7 +205,10 @@ again; friends who all pick one side stay together and fight the bots. One page 
 the bot. When that page goes, the next judge carries on from the last rows. Every page draws them with the players'
 own code, but they are kept in a map of their own (`bots`, never `others`), so nothing that asks who is in the room
 takes one for a player, and falls of bots count for nothing. Each is named "Bot ...". The old practice soldiers now
-come only with bots off. Test: `ironveil/tests/versus-bots.js`; the older tests turn bots off.
+come only with bots off. Test: `ironveil/tests/versus-bots.js`; the older tests turn bots off. A start
+place is moved up to half a metre each way, so beside a wall a man can
+come in a step off the walking grid (`MO.phys.walkable`). He isn't stuck (tried in eight directions on both maps), so
+the test lets a bot be off the grid within a metre of a start place and nowhere else.
 
 **Getting away from a grenade (26 December 2026).** A bot runs from a live grenade of the other side's: not on Easy,
 and people's own bots do it as on Regular. He only knows of one he could see (in front, clear line, within 6.5 m) or
