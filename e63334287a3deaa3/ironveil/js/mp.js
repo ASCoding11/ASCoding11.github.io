@@ -556,7 +556,8 @@
     if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, took: round && round.md && !lone ? MP.hold.took : 0, held: round && round.md && !lone ? MP.hold.kept : 0, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const tk = round && round.md && !lone && MP.hold ? MP.hold.took : 0, took = tk ? '. ' + (tk > 1 ? T('You took {n} places.', { n: tk }) : T('You took one place.')) : '';      // (each is worth points in the service record, as a man down is)
-    const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
+    const spent = !lone && !!round && lasts() - (Net.now() - round.t0) / 1000 <= 1, out = () => spent && sc[0] < round.lim && sc[1] < round.lim ? T('Time ran out.') + ' ' : '';      // (nobody got to the limit: say why it is over)
+    const table = () => { $('mp-ol').textContent = out() + T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }) + took; board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     { mineRk = -1; if (Net.refs && !Net.noRk) Net.upd({ rk: myRank() }); }      // (he may have gone up)
     MP.record.results($('mp-rc2'), !lone && !me.k && !me.d ? 'This match does not count in your record: you brought nobody down and never went down yourself.' : '');
@@ -619,12 +620,19 @@
   /* ------------------------------------------------------------------ what you see: the score, who got whom, the wait to come back, the table */
   let say = (t) => MO.hud.msg(t), tapT = 0; const flip = () => { tapT = performance.now() < tapT ? 0 : performance.now() + 4000; };      // the table by touch: its button, or the score itself
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  let late = false; const near = [false, false], NEAR_END = 0.1;
   function hud(left) {
+    const lt = !!round && !prac.on && left <= 60;      // the last minute: said once, as it begins, and the clock is red until the end
+    if (lt !== late) { late = lt; $('hud').classList.toggle('late', lt); if (lt && left > 55) say(T('One minute left')); }
+    for (const t of [0, 1]) {      // a side with a tenth of the limit or less to go: said once, and its number is underlined until the end
+      const n = !!round && !prac.on && sc[t] < limit() && limit() - sc[t] <= Math.max(2, limit() * NEAR_END); if (n === near[t]) continue;
+      near[t] = n; hudKey = ''; if (n) say(T(t === me.tm ? 'You are close to winning' : 'They are close to winning'));
+    }
     const P = MO.player, L = Math.max(0, Math.ceil(left)), ck = Math.floor(L / 60) + ':' + String(L % 60).padStart(2, '0'); MO.hud.clock(ck);
     while (feed.length && feed[0].t < MO.time) { feed.shift(); hudKey = ''; }
     const key = sc[0] + ':' + sc[1] + ':' + feed.length + ':' + (feed.length ? feed[feed.length - 1].t : 0) + ':' + me.tm;
     if (key !== hudKey) { hudKey = key; const s = $('mp-score'); s.textContent = '';
-      s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
+      s.appendChild(el('b', near[me.tm] ? 'f nr' : 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', near[1 - me.tm] ? 'e nr' : 'e', sc[1 - me.tm] + ' ' + T('Them')));
       const fd = $('mp-feed'); fd.textContent = ''; for (const f of feed) { const r = el('div');
         if (f.a) { badge(r, f.a); r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(HOW[f.how] || 'rifle'))); }
         badge(r, f.b); r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
@@ -741,8 +749,9 @@
 #mp-oh{margin-bottom:4px}#mp-ol{font-family:var(--f-num);font-size:26px;letter-spacing:.06em;color:var(--ink)}
 body.mp .h-obj b{white-space:nowrap}body.mp .h-alert,body.mp #h-status,body.mp #h-objs{display:none}
 #mp-score{position:absolute;left:var(--gl);top:calc(var(--gt) + 30px);display:flex;align-items:baseline;gap:10px;font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.05em;font-variant-numeric:tabular-nums}
-#mp-score b{font-weight:600}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
+#mp-score b{font-weight:600}#mp-score .nr{text-decoration:underline 2px;text-underline-offset:5px}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
 body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
+body.mp #hud.late .h-clock{color:var(--danger)}
 #mp-feed{position:absolute;right:var(--gr);top:var(--gt);display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 #mp-feed div{background:var(--plate);padding:2px 9px;font-family:var(--f-text);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap;text-shadow:none;animation:mpf .25s ease-out}
 svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linejoin:miter}svg.rk .fill{fill:var(--brass);stroke:none}#mp-feed svg.rk{width:15px;height:15px;margin-right:5px;vertical-align:-3px}#mp-dk svg.rk{width:26px;height:26px;margin-right:10px}.rc-r svg.rk{width:24px;height:24px;margin-right:8px;vertical-align:-5px}.rk-t{font-family:var(--f-text);font-weight:500;font-size:13px;color:var(--dim);white-space:nowrap}@media (max-width:900px){.rk-t{display:none}}
@@ -754,7 +763,7 @@ svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
 @media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 192px) var(--gr) 0 var(--gl)}}
 @media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}@media (max-height:460px) and (max-width:700px) and (orientation:landscape){body.mp.touch #intro div{max-width:calc(96vw - var(--gl) - var(--gr) - 320px)}}
-#hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}
+#hud:has(#mp-dead.on) .h-dmg{visibility:hidden}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 154px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone: the letters over the three places in Strongpoints are never printed over each other, at a computer's size, on both maps.
+/* WWII Frontline: Warzone: the letters over the three places in Strongpoints are never printed over each other, at a computer's size, on both maps; and the red
+   arcs that say where a hit came from don't play again when you come back.
    Run with the site served:
 
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-marks.js
@@ -33,6 +34,10 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     const all = []; for (let a = 0; a < 40; a++) { const i = a % 3, j = (a + 1 + (a >> 1) % 2) % 3, g = a * 2.4, R = 8 + (a % 5) * 7; all.push([pts[i][0] + Math.cos(g) * R, pts[i][1] + Math.sin(g) * R, pts[j][0], pts[j][1], 'spot ' + a]); }
     const any = await from(all), off = any.filter((r) => r.over.length); check(!off.length, map + ': nor from 40 places all over the map', off.map((r) => [r.what, r.x, r.z, r.over]));
     if (process.env.SHOTS && two.length) { const r = rows[line.indexOf(two[0])]; await from([r]); await p.evaluate(() => window.__draw && window.__draw()); await p.screenshot({ path: process.env.SHOTS + '/marks-' + map + '.png', timeout: 90000 }); }
+    /* the red arcs that say where a hit came from: gone while you are down, and an old one doesn't play again when you are back */
+    const arcs = () => p.evaluate(() => [...document.querySelectorAll('.h-dmg i')].map((e) => { const c = getComputedStyle(e); return c.visibility === 'hidden' || !e.offsetParent ? 0 : +c.opacity; })), dead = (on) => p.evaluate((on) => document.getElementById('mp-dead').classList.toggle('on', on), on);
+    await p.evaluate(() => { for (let i = 0; i < 3; i++) MO.emit('hurt', 20, i * 9, 9); }); const hit = await arcs(); await dead(true); const down = await arcs(); await p.waitForTimeout(1400); await dead(false); const back = await arcs();
+    check(hit.every((o) => o > .3) && down.every((o) => !o) && back.every((o) => !o), map + ': the red arcs of the hit that killed you are not shown while you are down, nor again when you are back', { hit, down, back });
     await p.context().close(); }
   check(!errs.length, 'no errors on the page', errs); await browser.close(); console.log(failed ? failed + ' FAILED' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log('FAIL', e); process.exit(1); });

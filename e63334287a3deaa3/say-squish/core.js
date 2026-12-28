@@ -97,7 +97,7 @@
   // ------------------------------------------------------------------ a round
   var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 }, pie: { shots: 5, show: 3.4 }, ball: { shots: 5, show: 3.4 }, scarf: { shots: 5, show: 3.4 }, ducks: { shots: 5, show: 3.4 }, fans: { shots: 5, show: 3.6 }, sneeze: { shots: 5, show: 3.4 }, seesaw: { shots: 5, show: 3.4 }, wedding: { shots: 5, show: 3.4 }, pano: { shots: 12, show: 3.6 }, camera: { shots: 6, show: 3.4 }, hats: { shots: 5, show: 3.4 }, mirror: { shots: 6, show: 3.4 }, who: { shots: 5, show: 3.6 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
   var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark', 'sea'], PHASES = ['ready', 'go', 'show', 'over'];
-  function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n; }      // Bad Mirror has a stage each side of the glass
+  function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n + (kind === 'ducks' ? POND.room * Math.max(0, n - 4) : 0); }      // Bad Mirror has a stage each side of the glass, and a crowd after ducklings gets a bigger pond
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
   function feel(tw, kind) { var f = {}; for (var k in F) f[k] = F[k]; f.glide = f.run; if (kind === 'pile') { f.hop = 8.3; f.lunge = 1.6; f.glide = 2; f.wait = 0.35; } if (kind === 'seesaw') { f.hop = SEE.hop; f.lunge = 3.4; } if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
@@ -506,7 +506,7 @@
   // everybody is tied to somebody, somebody else every photo; the odd one out, and both of two, to a coat stand on wheels. Pulled tight it trips whoever runs into it, or whoever it is run into. Loose, it lies on the floor
   // ------------------------------------------------------------------ ducks in a row
   // a duckling is a prop with k 9, and down says whose line it is in (seat + 1, 0 = nobody's yet). It stays with whoever it met first, until they fall over
-  var POND = { more: 3, near: 0.7, first: 0.6, gap: 0.46, run: 4.6, up: 20, per: 35, wide: 0.42, late: 0.55, walk: 1.3, last: 2.6 };
+  var POND = { more: 3, near: 0.7, first: 0.6, gap: 0.46, run: 4.6, up: 20, per: 35, wide: 0.42, late: 0.55, walk: 1.3, last: 2.6, room: 0.15, pro: 0.7 };
   function brood(S) {                         // a new photo: they are all over the pond again
     var n = S.n + POND.more, i; S.props = [];
     for (i = 0; i < n; i++) S.props.push({ x: ((i + 0.2 + S.rand() * 0.6) / n * 2 - 1) * S.half, z: 0.3 + S.rand() * (DEEP - 0.6), k: 9, down: 0, q: 0, vx: 0, vz: 0, safe: 0.4, a: S.rand() * 6.3 });
@@ -535,7 +535,20 @@
     }
   }
   function brings(S, i) { return line(S, i).filter(function (b) { var q = project(b.x, 0.15, b.z); return inFrame(S.frame, q.x, q.y); }).length; }
+  // a good player in a crowd: picks no fights, goes only for a duckling there is time to bring back and nobody is nearer to, then waits in the picture with room round them
+  function keeper(S, p, left) {
+    var l = line(S, p.i), f = S.to, k = project(0, 0, 2).s, cx = clamp(f.x / k, -S.half, S.half), w = f.w * 0.5 / k, i, q, b, d, t, v, best = null, bd = -9, x, z;
+    if (!p.air) for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q !== p && q.air && !q.used && gap(p, q) < 2 && (p.x - q.x) * q.vx + (p.z - q.z) * q.vz > 0) return go(p, 2 * p.x - q.x + (cx - p.x) * 0.5, 2 * p.z - q.z + (2 - p.z) * 0.6, false); }
+    if (left > Math.max(0, Math.abs(p.x - cx) - w * 0.5) / 3 + l.length * POND.gap * 0.27 + 0.3) S.props.forEach(function (b) {
+      if (b.down || Math.abs(b.x) > S.half + 0.2) return; d = gap(p, b); if (b.safe > 0 && b.safe > d / 3 || d / 3 + Math.max(0, Math.abs(b.x - cx) - w * 0.5) / 3 + 0.3 > left) return;
+      v = 1 / (0.4 + d); S.ps.forEach(function (o) { if (o !== p && !lying(o) && gap(o, b) < d - 0.1) v -= 0.3; }); if (v > bd) { bd = v; best = b; }
+    });
+    if (best) return go(p, best.x, best.z, false);
+    for (i = -1, bd = -1e9; i <= 1; i++) for (z = 0.6; z < 4; z += 0.8) { x = cx + i * w * 0.5; d = 2; S.ps.forEach(function (o) { if (o !== p) d = Math.min(d, Math.hypot(o.x - x, o.z - z)); }); v = d - 0.3 * Math.hypot(x - p.x, z - p.z); if (v > bd) { bd = v; t = x; q = z; } }
+    return Math.hypot(t - p.x, q - p.z) < 0.3 ? STAY : go(p, t, q, false);
+  }
   function herder(S, p, skill, A, left) {
+    if (skill >= POND.pro && S.n > 2) return keeper(S, p, left);          // with only two, knocking the other one's line over is still the thing to do
     var l = line(S, p.i), f = S.to, cx = clamp(f.x / project(0, 0, 2).s, -S.half, S.half), best, bd, i, b, v, c, d, hop = false;
     if (A.shot !== S.shot) { A.shot = S.shot; A.wise = S.rand() < skill; A.t = 0; A.turn = S.rand() < 0.5 ? 1 : -1; A.late = (1 - skill) * 0.7 * S.rand(); }
     var home = Math.max(0, Math.abs(p.x - cx) - f.w * 0.2) / 3 + l.length * POND.gap / 3 * 0.8 + 0.25 - A.late;
@@ -694,12 +707,12 @@
       for (i = -5; i <= 5; i++) { x = i / 5 * (h - 0.35); v = foresee(S, p, x, T, 0.1 + skill * 0.3) - Math.abs(x - p.x) * 0.04 + (S.rand() - 0.5) * (1 - skill) * 0.9; if (v > best) { best = v; A.x = x; } }
       A.z = SEE.z0 + S.rand() * (SEE.z1 - SEE.z0);
     }
-    if (left < A.when + 0.05 && left > 0.08 && A.jump && a * p.x > 0.2 && !p.air && p.cd <= 0) return { mx: 0, mz: 0, hop: true };
+    if (left < A.when + 0.05 && left > 0.08 && A.jump && a * p.x > (skill >= POND.pro && S.n > 6 ? -0.05 : 0.2) && !p.air && p.cd <= 0) return { mx: 0, mz: 0, hop: true };
     return Math.abs(A.x - p.x) < 0.15 ? STAY : go(p, A.x, A.z);
   }
   // ---- Ah-Choo!: one player (two of six or more) is about to sneeze, and only their own screen says who. Everybody can see it coming for the last
   // second and a bit. `hold`: 1 = the one with the sneeze, 2 = it has gone off (them) or it got you (anybody else), 4 = it was squashed out of them, or you did that
-  var AH = { wide: 0.48, len: 5, warn: 1.15, bang: 0.2, near: 1.7, pack: 1.45, slow: 0.7, dry: 100, stop: 50, each: [0, 0, 100, 150, 80, 80, 50, 50, 50] };
+  var AH = { wide: 0.48, len: 5, warn: 1.15, bang: 0.2, near: 1.7, pack: 1.45, slow: 0.7, dry: 100, stop: 75, each: [0, 0, 100, 150, 80, 80, 50, 50, 50] };
   function reach(S) { return S.n > 5 ? AH.pack : AH.near; }
   function tickle(S) {        // everybody gets a turn before anybody gets a second one
     var n = S.n, m = n > 5 ? 2 : 1, r = rng(S.seed + 77), o = [], i, k, a; for (i = 0; i < n; i++) o.push(i); for (i = n - 1; i > 0; i--) { k = Math.floor(r() * (i + 1)); a = o[i]; o[i] = o[k]; o[k] = a; }
@@ -733,7 +746,7 @@
     if (hot && bd < reach(S) + 0.5) {
       if (A.pin && bd > 0.9 && bd < 2.1 && !p.air && p.cd <= 0 && left > AH.bang + 0.45) return go(p, hot.x, hot.z, true);
       if (p.air) return go(p, hot.x, hot.z);
-      best = -99; for (i = 0; i < 16; i++) { a = i * Math.PI / 8; m = Math.max(0.3, (left - AH.bang) * 3); x = p.x + Math.cos(a) * m; z = p.z + Math.sin(a) * m; if (Math.abs(x) > S.half - 0.2 || z < 0.2 || z > DEEP - 0.2) continue; d = Math.hypot(x - hot.x, z - hot.z); v = Math.min(d, reach(S) + 0.35) * 2 + (room(x, z) ? 1 : 0); if (v > best) { best = v; A.x = x; A.z = z; } }
+      best = -99; for (i = 0; i < 16; i++) { a = i * Math.PI / 8; m = Math.max(0.3, (left - AH.bang) * 3); x = p.x + Math.cos(a) * m; z = p.z + Math.sin(a) * m; if (Math.abs(x) > S.half - 0.2 || z < 0.2 || z > DEEP - 0.2) continue; d = Math.hypot(x - hot.x, z - hot.z); if (skill >= POND.pro) S.ps.forEach(function (q) { if (q !== p && ahh(S, q.i)) d = Math.min(d, Math.hypot(x - q.x, z - q.z)); }); v = Math.min(d, reach(S) + 0.35) * 2 + (room(x, z) ? 1 : 0); if (v > best) { best = v; A.x = x; A.z = z; } }
       return go(p, A.x, A.z);
     }
     if (A.t <= 0) {
@@ -848,12 +861,12 @@
   }
   function groupie(S, p, skill, A, left) {
     var q = S.ps[idol(S, p.i)], f = S.to, cx = clamp(f.x / project(0, 0, 2).s, -S.half, S.half), w = f.w * 0.36, hot = keen(S, p.i), bad = null, bv = 14, d, x, z, o;
-    if (A.shot !== S.shot) { A.shot = S.shot; A.wise = S.rand() < 0.4 + skill * 0.6; A.sus = []; A.lead = 0.3 + (1 - skill) * 1.1 * S.rand(); A.pin = S.rand() < skill * 1.7 - 0.62; A.t = 0; }
+    if (A.shot !== S.shot) { A.shot = S.shot; A.wise = S.rand() < 0.4 + skill * 0.6; A.sus = []; A.lead = 0.3 + (1 - skill) * 1.1 * S.rand(); if (skill >= POND.pro) A.lead = 1; A.pin = S.rand() < skill * 1.7 - 0.62; A.t = 0; }
     S.ps.forEach(function (b) {              // my hearts are showing: who is near? Not showing: whoever is near me is not my fan
       if (b === p || b.off || b === q && S.n > 2) return; d = gap(p, b) < FANS.keen;
       A.sus[b.i] = clamp((A.sus[b.i] || 0) + (hot ? d ? 1 : -2 : d ? -2 : 0), -20, 40); if (!lying(b) && A.sus[b.i] > bv && gap(p, b) < 2.4) { bv = A.sus[b.i]; bad = b; }
     });
-    if (!A.wise) bad = null;
+    if (!A.wise || skill >= POND.pro) bad = null;      // and a good one does not waste the photo guessing who is after them
     if (A.t <= 0) { A.t = 0.3 - 0.2 * skill + S.rand() * 0.1; o = away(S, p); A.x = o.x; A.z = o.z; }
     if (A.pin && q !== p && !caught(S, p.i) && left < 2.6) {      // the good ones: creep up to a hop away, land on your idol so they stay put, then stand beside them
       d = gap(p, q); if (lying(q) || left < 0.75) return d < 0.75 ? go(p, p.x, p.z, false) : inside(S, p, q.x + q.vx * 0.12, q.z + q.vz * 0.12, false);
@@ -921,7 +934,7 @@
   }
   function thrower(S, p, skill, A, left) {
     var has = slot(S, p.i) & 1, T = carts(S), i, b, at, d, dx, dz, best, top, v, foe = null, far = 99, spare;
-    if (A.shot !== S.shot) { A.shot = S.shot; A.keep = S.rand() < skill ? 0.35 + S.rand() * (PIE.goo - 0.6) : 9; A.near = 1.1 + S.rand() * 1.3; A.mark = -1; A.side = S.rand() < 0.5 ? 1 : -1; A.t = S.rand() * (0.9 - 0.8 * skill); A.dodge = 0; }
+    if (A.shot !== S.shot) { A.shot = S.shot; A.keep = S.rand() < skill ? 0.35 + S.rand() * (PIE.goo - 0.6) : 9; A.near = 1.1 + S.rand() * 1.3; if (skill >= POND.pro) { A.keep = 1.6; A.near = 2.2; } A.mark = -1; A.side = S.rand() < 0.5 ? 1 : -1; A.t = S.rand() * (0.9 - 0.8 * skill); A.dodge = 0; }
     // one is coming: hop over it, the better ones more often. With a pie in hand all you can do is step aside
     for (i = T; i < S.props.length; i++) {
       b = S.props[i]; if (b.x >= GONE || b.by === p.i || A.seen === b) continue; at = pieAt(b); dx = p.x - at.x; dz = p.z - at.z; d = Math.hypot(dx, dz);
@@ -932,7 +945,7 @@
     S.ps.forEach(function (q) { if (q === p || q.off || !(slot(S, q.i) & 1)) return; d = gap(p, q); if (d < far) { far = d; foe = q; } });
     if (!has) {
       // somebody close has one: hop into them for it, or keep away once it's nearly time
-      if (foe && far < 1.35 && !p.cd && Math.abs(foe.x) < S.half - 0.4 && S.rand() < 0.02 + 0.1 * skill) return go(p, foe.x, foe.z, true);
+      if (foe && far < 1.35 && !p.cd && Math.abs(foe.x) < S.half - 0.4 && S.rand() < (skill >= POND.pro ? 0.5 : 0.02 + 0.1 * skill)) return go(p, foe.x, foe.z, true);
       best = null; top = 99; for (i = 0; i < T; i++) { b = S.props[i]; v = gap(p, b) + (b.down ? (1 - skill * 0.5) * 1.5 * (1 - (b.age || 0) / restock(S)) + 0.3 : 0) + (i === A.cart ? -0.3 : 0); S.ps.forEach(function (q) { if (q !== p && !q.off && !(slot(S, q.i) & 1) && gap(q, b) < gap(p, b)) v += skill * 0.8; }); if (v < top) { top = v; best = b; A.cart = i; } }
       if (foe && far < 1.8 && left < 1.2 && skill > 0.5 && gap(p, best) > left * F.run) return away(S, p, true);
       return gap(p, best) < PIE.get * 0.7 ? STAY : inside(S, p, best.x, best.z);
@@ -992,7 +1005,7 @@
     // a puff that has come up: a sharp one nearly always sees it
     while (A.seen < S.props.length && S.props[A.seen].k === 14 && puffAge(S, S.props[A.seen]) >= lag + 0.1 * (1 - skill)) { b = S.props[A.seen++]; if (S.rand() < 0.45 + 0.55 * skill) suspect(S, p, skill, A, b, lag); }
     var now = ago(S, lag), next = me ? nextPuff(S) : null, soon = me && next !== null && next < WHO.warn * clamp(skill * 1.4, 0, 1);
-    if (A.t <= 0 || soon && A.was !== 1) { A.t = 0.45 - 0.25 * skill + S.rand() * 0.2; A.was = soon ? 1 : 0; (me ? prowl2 : shelter)(S, p, skill, A, left, now, soon); }
+    if (A.t <= 0 || soon && A.was !== 1 || skill >= POND.pro && !me && left < 1.8 && A.t > 0.12) { A.t = 0.45 - 0.25 * skill + S.rand() * 0.2; A.was = soon ? 1 : 0; (me ? prowl2 : shelter)(S, p, skill, A, left, now, soon); }      // a good one looks again and again as the flash gets close
     var d = Math.hypot(A.x - p.x, A.z - p.z), hop = false;
     if (d < 0.16) return STAY;
     return go(p, A.x, A.z, hop);
@@ -1010,7 +1023,7 @@
     places(S, p, skill, A, now).forEach(function (q, k) {
       var x = q[0], z = q[1], d = Math.hypot(x - p.x, z - p.z), risk = 0, buddy = 0, crowd = 0, i, e; if (d > reach && k > 1) return;
       for (i = 0; i <= S.n; i++) { if (i === p.i || now[i][2]) continue; e = Math.hypot(now[i][0] - x, now[i][1] - z); risk += A.sus[i] * clamp((WHO.cloud + 0.35 - e) / 0.5, 0, 1); if (i < S.n) { if (e < WHO.company - 0.05 && e > 0.75) buddy = Math.max(buddy, 1); if (e < 0.9) crowd++; } }
-      var v = -risk * (0.5 + 1.4 * late) * (0.2 + 0.8 * skill) * 2.4 + buddy * 0.55 - crowd * 0.25 - d * (0.06 + 0.3 * skill * (left < 1.6)) + (S.rand() - 0.5) * (0.6 - 0.5 * skill) + (k ? 0 : 0.1 + 0.3 * skill) + (k === 1 && left < 0.9 ? 0.5 * skill : 0);
+      var v = -risk * (0.5 + 1.4 * late) * (0.2 + 0.8 * skill) * (skill >= POND.pro ? 6 : 2.4) + buddy * (skill >= POND.pro ? 1.2 : 0.55) - crowd * 0.25 - d * (0.06 + 0.3 * skill * (left < 1.6)) + (S.rand() - 0.5) * (0.6 - 0.5 * skill) + (k ? 0 : 0.1 + 0.3 * skill) + (k === 1 && left < 0.9 ? 0.5 * skill : 0);
       if (v > best) { best = v; A.x = x; A.z = z; }
     });
   }
@@ -1110,8 +1123,9 @@
     if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.1 + 0.3 * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
   }
   function climber(S, p, skill, A, left) {
-    if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; }
+    if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; if (skill >= POND.pro) { A.base = false; A.wait = 0; } }      // a good one never stands about offering to carry
     if (S.ph !== 'go' || S.len - S.t < A.wait || p.air) return p.air && A.up ? go(p, A.up.x, A.up.z) : STAY; var me = slot(S, p.i), i, q, d, best = null, top = 9;
+    if (skill >= POND.pro && S.n === 2 && !me) for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q !== p && q.air && !q.off && left > 0.6 && Math.hypot(q.x - p.x, q.z - p.z) < 1.5) return go(p, 2 * p.x - q.x, 2 * p.z - q.z); }      // and, one against one, gets out from under
     if (p.load) return left < A.quit && !me ? { mx: A.r, mz: 0, hop: false } : STAY; if (A.base && !me && (left > 2.5 || S.n === 2)) return Math.abs(p.x) > S.half - 0.8 ? go(p, 0, p.z) : STAY; if (left < 1 && (me || left < 0.75)) return STAY;
     if (A.t <= 0 || !A.up) { A.t = 0.5 + S.rand() * 0.5; for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off || q.air || q.down > 0 || q.on === p.i || Math.abs(q.y - p.y) > 0.4 || q.load) continue; d = Math.hypot(q.x - p.x, q.z - p.z) + S.rand() * (1 - skill) * 1.5; if (me && d > 1.5) continue; if (d < top) { top = d; best = q; } } A.up = best; }
     q = A.up; if (!q || q.off || q.down > 0 || q.load || Math.abs(q.y - p.y) > 0.4) { A.up = null; return STAY; } d = Math.hypot(q.x - p.x, q.z - p.z);
@@ -1151,7 +1165,7 @@
     if (A.gone > 0) { A.gone -= DT; return STAY; }
     var here = (A.x - mid) * dir < 0.5, d = Math.hypot(b.x - p.x, b.z - p.z), post = Math.hypot(A.hx - p.x, A.hz - p.z) > 0.3 ? go(p, A.hx, A.hz) : STAY;
     if (left < 0.45 && !home(S, p) && A.wise) return post;                     // back over the line for the photo
-    if (!here || (!A.first && A.wise)) return !A.wise && A.first && left > 1 ? go(p, A.x, A.z) : post;
+    if (!here || (!A.first && A.wise && !(skill >= POND.pro && left < 2.5))) return !A.wise && A.first && left > 1 ? go(p, A.x, A.z) : post;
     return go(p, A.x - dir * 0.3, A.z, !A.hop && d < near + 0.45 && S.rand() < 0.05 + 0.3 * skill && (A.hop = 0.35) > 0);
   }
   // pick the best of: a hat on the floor, somebody's to knock off. With the most on and the flash near, keep away. The good ones hop over whoever comes at them

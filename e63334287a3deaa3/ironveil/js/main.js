@@ -232,7 +232,7 @@
       if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
       else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = I.fireP = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.work && MO.work.update(dt);
       /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
          most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
       const mapP = I.mapP;      // (the catching up below clears the presses, and this one is read after it, by hud.js: without this the map key did nothing on a slow computer)

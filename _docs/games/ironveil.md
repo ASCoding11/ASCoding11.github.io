@@ -148,6 +148,16 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**Your hands do the work (28 December 2026; test: `tests/plant.js`, about 2 minutes).** Holding E on a target used
+to fill a ring while the gun stayed up. `js/work.js`, campaign only (index.html leaves it out for Warzone), now
+lowers the gun (`W.stowK`) and shows both gloved hands on the job, posed from how far along the hold is, so letting
+go or walking off stops them there and the gun comes back. A target says which job with `work`: `charge` (none
+given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's two wires). A new kind
+is a new builder in `work.js`; the kinds a map needs are built on deploy, and one that fails to build goes to
+`MO.errors` and leaves the gun up. The hold still takes 2.4 s (`HOLD` in `js/mission.js`). You can't fire while the
+hands are busy; a reload or a throw already under way finishes first. The paper is the `paper` line in `js/tex.js`
+(`flat` weakens the leather's bumps so it reads as paper).
+
 **What a guard's body says (25 December 2026; test: `tests/tells.js`).** `js/tells.js`, campaign only, as `nerve.js`; its numbers are `MO.TUNE.tells`.
 A guard who half saw you looked straight ahead until he was in the fight, his weapon came up with no sign that he was surprised, and one with nothing to do
 swayed on the spot. Now his head comes round to you, and his chest after it, while he makes you out (`aware` 0.18 to 0.5, about 0.6 to 1.1 s before he is
@@ -858,7 +868,9 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. **The shadows' shaders come in two sets**
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for what a wound needs: `MO.wounds.prime`
+lists the triangles of every outfit, and an arm band has its own listed when it is put on (`MO.wounds.ready`), so the first
+round to hit a squadmate finds them there. Anything new that is worn over the clothes must call it too. **The shadows' shaders come in two sets**
 (26 December 2026; test: `tests/shadows.js`, computer size): three gives them one for each number of lights in the drawing, and with the gun out of
 sight (behind the scope, in a film, shot down in Warzone) the scene has one light fewer. That second set was built in the middle of play, two or three
 of them on Clock Tower at the first look down the scope. `R.warm` now draws the world twice more by itself, very small (`bare`), and has every object
