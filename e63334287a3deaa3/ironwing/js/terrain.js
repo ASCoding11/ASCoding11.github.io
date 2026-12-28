@@ -282,8 +282,13 @@
       vec3 dirt = uDirt * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 al = sand * sp.r + grass * sp.g + forest * sp.b + rock * sp.a + dirt * dirtW;
       al = mix(al, uWorn * (0.8 + 0.34 * d2.g + 0.3 * (d1.r - 0.5) * nearK), texture2D(tWorn, (wq - uWornP.xy) * uWornP.zw).r);      // trodden bare round the guns and stores (T.worn)
-      // snow above the line, where the ground is not too steep to hold it
-      float snow = uTer.x > 0.0 ? smoothstep(uTer.x - 40.0, uTer.x + 60.0, vIwW.y + (d3.g - 0.5) * 160.0) * smoothstep(0.5, 0.78, nw.y + (d2.a - 0.5) * 0.25) : 0.0;
+      // snow above the line, where the ground is not too steep to hold it. From near by it lies in the hollows of the rock and ends in a clear
+      // edge (nothing in it was finer than 73 m, and close up it hung on the slopes like a cobweb); from far off it is as soft as before
+      float snow = 0.0;
+      if (uTer.x > 0.0) {
+        float low = (0.5 - rA) * nearK, soft = mix(0.14, 0.055, nearK), lie = nw.y + (d2.a - 0.5) * 0.25 + low * 0.85 + (rB.y * 0.1 + (d1.a - 0.5) * 0.06) * nearK;
+        snow = smoothstep(uTer.x - 40.0, uTer.x + 60.0, vIwW.y + (d3.g - 0.5) * 160.0 + low * 120.0) * smoothstep(0.64 - soft, 0.64 + soft, lie);
+      }
       al = mix(al, vec3(0.84, 0.88, 0.93), snow);
       // wet sand where the sea has just been
       float wet = (1.0 - smoothstep(0.3, 1.7, vIwW.y)) * sp.r;

@@ -164,6 +164,17 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       // matte army paint (December 2026: it had a satin shine), worn through to rust and bare metal at the chips
       s.tint = 1.0 - chip; s.alb = mix(vec3(0.62) * (0.8 + 0.3 * f) * (0.84 + 0.32 * fd) * (1.0 - 0.3 * halo - 0.35 * run), mix(mix(vec3(0.07, 0.065, 0.06), vec3(0.14, 0.12, 0.1), f), mix(vec3(0.18, 0.07, 0.025), vec3(0.26, 0.11, 0.04), f), rust), chip);
       s.m = chip * 0.55 * (1.0 - rust); s.r = mix(0.68 + 0.2 * f, mix(0.75, 0.95, rust), chip); s.h = 0.5 - chip * 0.25 + f * 0.04 + rust * 0.05; s.ao = 1.0 - 0.2 * chip;` },
+    /* the enemy tank's armour (December 2026): the paint takes the material's dark yellow, with soft-edged sprayed bands of green and
+       red-brown; chips and scratches a few millimetres across, dust in patches, rain streaks */
+    armour: { tile: 3, bump: 0.8, src: `
+      float g = smoothstep(0.445, 0.485, fbm(uv + 0.15, vec2(4.0, 3.0), 3)), b = smoothstep(0.455, 0.495, fbm(uv + 0.7, vec2(3.0, 4.0), 3)) * (1.0 - g);
+      float wp = fbm(uv + 0.6, vec2(6.0), 4), f = fbm(uv + 0.3, vec2(120.0), 3), fd = fbm(uv + 0.45, vec2(4.0), 4);
+      float scr = smoothstep(0.71, 0.76, fbm(uv + 0.2, vec2(14.0, 230.0), 3)) * smoothstep(0.5, 0.66, wp);
+      float chip = max(smoothstep(0.69, 0.71, fbm(uv, vec2(190.0), 3) * 0.7 + wp * 0.36), scr * 0.8), rust = chip * smoothstep(0.45, 0.7, fbm(uv + 0.8, vec2(30.0), 3));
+      float run = smoothstep(0.55, 0.9, fbm(uv, vec2(44.0, 4.0), 4)) * 0.4, dust = smoothstep(0.5, 0.8, fbm(uv + 0.33, vec2(5.0, 7.0), 4)) * 0.3;
+      vec3 band = mix(mix(vec3(1.0), vec3(0.3, 0.44, 0.46), g), vec3(0.5, 0.29, 0.34), b);
+      s.tint = 1.0 - chip; s.alb = mix(mix(band, vec3(0.95), dust) * 0.62 * (0.86 + 0.2 * f) * (0.86 + 0.28 * fd) * (1.0 - run), mix(vec3(0.085, 0.08, 0.075), vec3(0.16, 0.075, 0.035), rust), chip);
+      s.m = chip * 0.5 * (1.0 - rust); s.r = mix(0.76 + 0.16 * f, 0.72, chip); s.h = 0.5 - chip * 0.14 + f * 0.05; s.ao = 1.0 - 0.15 * chip;` },
     /* painted boards (the rail yard's goods wagons): the paint takes the material's tint; worn edges show the dark wood */
     boards: { tile: 2, bump: 1.4, src: `
       float pl = floor(uv.x * 12.0), fx = fract(uv.x * 12.0), id = hash(vec2(pl, 5.0));
@@ -620,9 +631,9 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
        blue moon turned a pale toy blue; paint_grey is still the soldiers' kit, the mast, lockers, bollards and searchlight */
     paint_olive: { f: 'paint', c: 0x4a5230, wet: 1 }, paint_grey: { f: 'paint', c: 0x5a6068, wet: 1 }, paint_dark: { f: 'paint', c: 0x2a2d2c, wet: 1 },
     paint_field: { f: 'paint', c: 0x4a4d42, wet: 1 },
-    /* the enemy tank's armour: the same field grey a shade darker, and matte, so its big flat plates don't mirror a bright dawn
+    /* the enemy tank's armour: dark yellow under its sprayed bands, and matte, so its big flat plates don't mirror a bright dawn
        sky and read as pale cream (December 2026) */
-    paint_armour: { f: 'paint', c: 0x3c3f36, wet: 1, r: 1.35, env: 0.5 },
+    paint_armour: { f: 'armour', c: 0x7d7048, wet: 1, r: 1.2, env: 0.5 },
     wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },

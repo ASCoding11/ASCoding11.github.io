@@ -264,7 +264,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   alpha below 0 brightens what is there, which is how broken edges catch light; Low clamps it and shows the dark half.
 * **Smoke behind a rocket** (`F.trail`, `look: 2`) curls, frays, widens and thins out with age. One that comes at the hero has `near`, or it lies across them.
 * **Whoever stands on the ground has a shadow under them on every quality** (`F.blob`, one sheet for all): soft, on the side away from the light that is baked into that place.
-  `F.lying(bones, y)` for somebody on the floor.
+  `F.lie(bones, y)` and `F.lying(patches, k)` for somebody on the floor.
 * **The coast's stone takes its colour from the weather**: `rock` in `R.ATMOS` is how much of its own warm colour it keeps, and how light it stays.
 * **Faces that point inward** are not drawn, and a hull closed by a script can have some: `heal` (mat.js) turns them by their normals.
 * **Things carried in both arms** are given by `P.carry({ mesh, hold })`: `at` from the breastbone, how it is turned, and for each hand where it is, where its fingers point and where its palm
@@ -408,6 +408,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A mark behind something solid is faint** (`hid`, `veil` in hud.js): a place to go that is more than sixty metres off, with a rock well in front of it, drops to a good third. A tip over a
   foe turns to a thin veil until the foe is out from behind it.
 * **First how to fly, then how to shoot** (opening.js): the second lesson waits until the first has been done, or for seven seconds.
+
+**Boots on the hills.** Everybody is drawn on the rock you see, not on the coarser ground that stops them: before, most hillsides were drawn about 20 cm over the soles. It is drawing only, and costs under a microsecond a figure's foot.
+
+**Shade under a fallen man.** On Low there are no real shadows, and the three or four round, level patches a body had were cut off by
+a hillside and popped on and off. Now a soft patch lies under his head, chest, hips, knees, feet and hands, each on the ground as it is
+drawn there and tilted with it, weaker the further that part is off it. It comes in as he comes to rest and goes as he gets up. With
+real shadows it is drawn at under half strength, so the two do not add up to a black hole.
+
+**A blow on the door.** A heavy hit on the hatch man's door used to slide him 28 cm with hardly a change of posture. Now `HP.dent`
+starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0.32 s to 0.77 s): in chars.js his hips drop 17 cm and go
+13 cm back, the right foot steps 24 cm back, the back folds and the head is kept up, and the door is driven about 8 cm more in toward him.
+Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
+for a man past the near distance on Low, or the knees would not give there.
 
 ## Rules the game plays by
 

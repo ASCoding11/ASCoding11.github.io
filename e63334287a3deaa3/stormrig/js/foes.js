@@ -81,7 +81,7 @@
     if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); if (this.fell > 2) landed(this, r.p.pelvis); this.skidT = 0; }
     // and skids on for a bit
     if (r.low && this.hitG && !wet) { var o = r.o.pelvis, q = r.p.pelvis, sp = Math.hypot(q.x - o.x, q.z - o.z) / dt; if (sp > 2) { if (!this.skidT) snd('scrape', q, { vol: .3 + .03 * sp, rate: 1.25 }); this.skidT += dt; if (this.skidT % .06 < dt) F.puff(q.x, q.y - .08, q.z, 1, { s0: .25, s1: .8 + .06 * sp, speed: .5, a: .22 }); } }
-    if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.a.up = SR.W.paved(this.pos.x, this.pos.z, this.pos.y); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
+    if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.a.up = SR.W.rise(this.pos.x, this.pos.y, this.pos.z, true); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
   };
   // thrown against something solid: it shows, it is heard, and it counts
   function splat(m, r) {
@@ -145,7 +145,7 @@
     if (this.o.hush && this.alive && !this.rag && !this.path && !this.friend && (this.seenN = (this.seenN || 0) + 1) > 4 && !inView(this.c)) return;   // standing about where nobody is looking: no need to work out how
     if (!this.rag && this.alive) {
       var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al);
-      var pv = SR.W.paved(this.pos.x, this.pos.z, this.pos.y); a.up = a.up == null ? pv : M.damp(a.up, pv, 14, dt); a.root.position.y += a.up; a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
+      var pv = SR.W.rise(this.pos.x, this.pos.y, this.pos.z, true); a.up = a.up == null ? pv : M.damp(a.up, pv, 14, dt); a.root.position.y += a.up; a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
       // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
       var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
       // (a man who has fired his gun and stays where he is comes up out of the ready crouch and stands easy; the next time he aims he is
@@ -157,7 +157,13 @@
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
-    a.update(dt); if (this.gone) return; if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!this.a.rag) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1, 1.78 * (1 - .32 * this.crouch), 1, a); else { if (!this.a.rag.frozen || this.lieY == null) { var gy = SR.W.floor(this.c.x, this.c.y + .3, this.c.z, _fl); this.lieY = gy && gy.y > -1e3 ? gy.y : a.root.position.y; } if (SR.R.camera.position.distanceToSquared(this.c) < 2500) F.lying(a.bones, this.lieY + SR.W.rise(this.c.x, this.lieY, this.c.z)); }
+    a.update(dt); if (this.gone) return;
+    // the patch of shade under him; lying, one that comes as he comes to rest and goes as he gets up
+    var rag = this.a.rag, near = SR.R.camera.position.distanceToSquared(this.c) < 2500;
+    if (rag && near && (!rag.frozen || !this.lay || !this.lay.length)) this.lay = F.lie(a.bones, this.c.y, this.lay);
+    this.shade = M.damp(this.shade || 0, rag ? rag.still > 0 || rag.frozen ? 1 : .8 : 0, rag ? 6 : 4, dt);
+    if (near && this.lay && this.shade > .02) F.lying(this.lay, this.shade); else if (!rag) this.lay = null;
+    if (this.line) F.blob(a.root.position.x, this.line.y0, a.root.position.z, 1); else if (!rag) F.blob(a.root.position.x, a.root.position.y, a.root.position.z, 1, 1.78 * (1 - .32 * this.crouch), 1, a);
     if (this.cone) { var h = a.bones.Head; h.getWorldPosition(this.cone.pos); h.getWorldQuaternion(q0); this.cone.dir.copy(a._headFwd).applyQuaternion(q0).normalize(); this.cone.pos.addScaledVector(this.cone.dir, .135); v2.set(0, 1, 0); this.cone.pos.addScaledVector(v2, .175); this.cone.dir.y -= .12; this.cone.dir.normalize(); }
   };
   // the hands stay on the rope: one over the other, slipping a little
