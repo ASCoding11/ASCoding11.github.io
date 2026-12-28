@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: you can see a knocked-out player fall": "Battle Royale: ya se ve caer a un jugador eliminado",
+    "Battle Royale": "Battle Royale",
+    "A knocked-out player's things are drawn small until the body has gone, so they no longer hide the fall.": "Las cosas de un jugador eliminado se ven pequeñas hasta que desaparece el cuerpo, así que ya no tapan la caída.",
     "Battle Royale: shots and swings look right up close": "Battle Royale: disparos y golpes se ven bien de cerca",
     "Firing with your gun tipped up at a wall now flashes out of the muzzle.": "Al disparar con el arma levantada junto a una pared, el destello ahora sale de la boca del cañón.",
     "A crowbar swing now stops at the face of a wall instead of sinking into it.": "Un golpe de palanca ahora se detiene en la superficie de la pared en vez de hundirse en ella.",
