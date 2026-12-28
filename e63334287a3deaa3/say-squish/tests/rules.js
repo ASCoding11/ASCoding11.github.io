@@ -105,6 +105,12 @@ if (want('kinds')) {
     const set = () => { const S = SQ.newRound({ kind: 'hats', n: 3, seed: 5, bots: [] }); while (S.ph !== 'go') SQ.step(S, []); S.props = []; S.drop = 99; S.ps.forEach((p, i) => { p.x = [-1.4, 0, 1.4][i]; p.z = 2; p.vx = p.vz = 0; }); return S; }, go = (S, k, mx, hop) => { const ev = []; for (let t = 0; t < k; t++) { SQ.step(S, [{ mx: mx || 0, mz: 0, hop: !!hop && t === 0 }, null, null]); S.ev.forEach(e => ev.push(e.k + (e.p === undefined ? '' : e.p))); } return ev; };
     let S = set(); S.props.push({ x: -1.4, z: 2, k: 12, down: 3 }); let ev = go(S, 2); ok(ev.includes('hat0') && SQ.slot(S, 0) === 1 && !S.props.length, 'hats: walking over one puts it on', ev);
     S = set(); S.hold = 3 << 3; ev = go(S, 90, 1); ok(ev.includes('knock1') && SQ.slot(S, 1) === 2 && S.props.length >= 1, 'hats: running into somebody knocks their top one off', [ev, SQ.slot(S, 1)]);
+    { // with four or more, a second of peace once you can pick up again; with fewer, none
+      const room = (n, mine) => { const S = SQ.newRound({ kind: 'hats', n, seed: 5, bots: [] }); while (S.ph !== 'go') SQ.step(S, []); S.props = []; S.drop = 99; S.ps.forEach((p, i) => { p.x = i < 2 ? i * 1.4 - 1.4 : 0.6 + i * 0.5; p.z = i < 2 ? 2 : 0.2; p.vx = p.vz = 0; }); S.hold = 3 << 3; S.ps[1].mine = mine; return S; };
+      const hit = (n, mine) => { const S = room(n, mine); return go(S, 60, 1).includes('knock1') ? S.ps[1].mine : 0; }, take = (n, mine) => { const S = room(n, mine); S.props.push({ x: S.ps[1].x, z: 2, k: 12, down: 3 }); return go(S, 3).includes('hat1'); };
+      ok(take(5, 0.9) && !take(5, 1.2) && !take(3, 0.9) && take(3, 0), 'hats: after losing one you can pick up again a second before you can be robbed, from four players', [take(5, 0.9), take(5, 1.2), take(3, 0.9), take(3, 0)]);
+      ok(!hit(5, 2) && hit(5, 0) > SQ.HATS.lock && hit(3, 0) > 0 && hit(3, 0) <= SQ.HATS.lock, 'hats: and nobody can take another one until then', [hit(5, 2), hit(5, 0), hit(3, 0)]);
+    }
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.62; ev = go(S, 8, 0.2); ok(!ev.includes('knock1') && SQ.slot(S, 1) === 3, 'hats: a gentle lean does not', ev);
     S = set(); S.hold = 3 << 3; S.ps[0].x = -0.75; ev = go(S, 90, 1, true); ok(SQ.slot(S, 1) <= 1, 'hats: a hop onto them knocks two off', [ev, SQ.slot(S, 1)]);
     S = set(); S.hold = 2; S.ps[0].mine = 1; S.props.push({ x: -1.4, z: 2, k: 12, down: 3 }); go(S, 30); ok(SQ.slot(S, 0) === 2, 'hats: nothing goes back on straight after losing one', SQ.slot(S, 0));
