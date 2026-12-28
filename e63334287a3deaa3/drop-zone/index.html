@@ -7948,7 +7948,7 @@ function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=g
 // into the body and then the leg is drawn a little longer; the body, the head and what can be shot stay where they were.
 // A thigh raised for the slope turns about a point set a little back in the hips (THIGH_BACK), so the knee can drive up
 // without the thigh standing in front of the belt. The top comes down .09 at most: further, and a leaning thigh showed its open end under the belt.
-const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
+const SOLE=[[-.12,-.87,-.27],[.12,-.87,-.27],[-.12,-.87,.16],[.12,-.87,.16]],_sv=new V3(),_kd=new V3(),_kt=new V3(),ANKLE=[0,ANK_Y,KNEE_Z],TOE=[0,ANK_Y,KNEE_Z-.3];
 // the height of the slope the figure is on at x,z, against e.pos: it goes through u.slH at u.slAX, u.slAZ, rising u.slx,
 // u.slz for each metre, and stops at u.slLo and u.slHi (a ramp's two ends)
 const slopeY=(e,u,x,z)=>clamp(u.slH+u.slx*(x-u.slAX)+u.slz*(z-u.slAZ),u.slLo,u.slHi)-e.pos.y;
@@ -8027,6 +8027,14 @@ function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   m.updateMatrix();
   for(const L of u.legs){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0);L.ank+=(clamp(-Math.atan2(t.y-y,Math.hypot(t.x-x,t.z-z)),-1.3,1.3)-L.ank)*w}   // (the shoe level: a bent knee must not dip its toe)
   return true}
+// The knees give: the hips come down by d (the figure's own units) and each leg, already placed, is folded so its ankle stays
+// where it was, the shoe at the angle it was. The ankle is .355 under a knee that is .42 under the hip and KNEE_Z off it.
+function kneeDip(u,m,d){m.position.y-=d*BS;const y=k=>-(.42+.355*Math.cos(k)),z=k=>KNEE_Z+.355*Math.sin(k);
+  for(const L of u.legs){const s=L.scale.y,w=L.scale.z,k=L.k;_sv.set(0,y(k)*s,z(k)*w).applyQuaternion(L.quaternion);_sv.y+=d;
+    const want=_sv.length();let lo=k,hi=k+2;for(let i=0;i<14;i++){const c=(lo+hi)/2;if(Math.hypot(y(c)*s,z(c)*w)>want)lo=c;else hi=c}
+    const th=L.ank-k;_kt.set(0,-Math.sin(th)*s,Math.cos(th)*w).applyQuaternion(L.quaternion);_kd.set(0,y(lo)*s,z(lo)*w).applyQuaternion(L.quaternion).normalize();
+    L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;
+    _kt.applyQuaternion(_lq.copy(L.quaternion).invert());L.ank=Math.atan2(-_kt.y/s,_kt.z/w)+lo}}
 // x to the right, f forward, h down from the hip (the figure's own units), in the leg's own frame, which is turned by `turn` (to the right) from the body's
 function legTo(L,x,f,h,pit,turn){
   let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
@@ -8510,7 +8518,6 @@ function poseModel(e,dt){
   u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
-  if(u.ln<-.02&&e.onGround&&!lo){const q=Math.min(1.6,-u.ln*7);m.position.y-=q*.05*BS;L0.k+=q*.2;L1.k+=q*.28;L0.rotation.x+=q*.09;L1.rotation.x+=q*.11}   // (and the knees give under a stop)
   if(u.bj>.001){for(const [i,v] of BUILD_JAB)pf[i]+=v*u.bj;
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
@@ -8545,6 +8552,7 @@ function poseModel(e,dt){
   if(pl){if(plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on))stood=0}else if(u.pl)u.pl.w=0;
   u.go=clamp(Math.hypot(e.vel.x,e.vel.z)/2,0,1);
   if((slope||u.rm&&u.go>.05)&&stood>=0&&!(u.lxEw>0))fitFeet(e,u,m,pit,stood);   // (last: the draw-back above moves the figure over the slope)
+  if(u.ln<-.02&&e.onGround&&stood>=0&&!(u.lxEw>0))kneeDip(u,m,Math.min(1.6,-u.ln*7)*.04);   // (and the knees give under a stop)
   if(u.glk>.01&&!u.gun.visible){u.glider.updateMatrix();const w=ge*(e.glide?1:clamp(u.glk*2-.6,0,1));for(let k=0;k<2;k++){const h=GS?GS.hands[k]:null;if(GS&&!h)continue;if(h)_ht.set(h[0],h[1],h[2]);else _ht.set(k?.48:-.48,0,0);_ht.applyMatrix4(u.glider.matrix);armIK(u,k,_ht,GS&&GS.pole?GS.pole[k]:GLIDE_POLE[k],w)}}
   // ---- the held item. A weapon sits with its grip in the right hand (HOLD), turned a little toward where the
   // crosshair is, and tips up and down with the aim; everything else here is added on top and turns about the hand.

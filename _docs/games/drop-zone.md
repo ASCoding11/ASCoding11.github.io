@@ -525,7 +525,7 @@ rising and forward falling, turned with the leading leg. A two-handed weapon sta
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25. Setting off and stopping (`u.ln`, a spring on how fast the speed changes,
-beyond 3 m/s a second): the chest tips into a start, rocks back to a stop with the knees giving a little, and settles; the
+beyond 3 m/s a second): the chest tips into a start, rocks back to a stop with the knees giving a little (`kneeDip`: the hips drop and each leg folds to match, so the boots stay where they stood), and settles; the
 head partly stays level. Less while aiming, none with reduced motion, in the air, gliding or down. `headKeep` runs after
 it, so hit areas are as before.
 

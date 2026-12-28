@@ -200,6 +200,22 @@ export default {
         return { rest: v[go - 1], start: Math.max(...v.slice(go, go + 20)), run: v[off - 1], back: Math.min(...v.slice(off)), end: v[v.length - 1] }; });
       const f = x => x.toFixed(3);
       t.check(r.start > r.run + .025 && r.back < r.rest - .06 && Math.abs(r.end - r.rest) < .03, `head ahead of chest, metres: standing ${f(r.rest)}, setting off ${f(r.start)}, running ${f(r.run)}, stopping ${f(r.back)}, stood again ${f(r.end)}`);
+      // the knees give under a stop, and the boots stay where they stood (the lean is held at a stop's, standing still)
+      const boots = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrix();
+        return m.userData.legs.map(L => { L.updateMatrix(); let low = 1e9; for (const x of [-.12, .12]) for (const z of [-.27, .16]) {
+          // a corner of the sole: tipped at the ankle (-.775), bent at the knee (-.42), then where the leg and the figure are
+          const tip = (y, z, a) => [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+          const [ay, az] = tip(-.095, z + .035, L.ank || 0), [y, zz] = tip(ay - .355, az, -L.k);
+          low = Math.min(low, new V(x, y - .42, zz - .035).applyMatrix4(L.matrix).applyMatrix4(m.matrix).y - p.pos.y); }
+          return { low, k: L.k }; }); });
+      for (const gun of [true, false]) {
+        await t.eval(gun => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; if (gun) { D.give('ar', 2); D.selectSlot(p, p.inv.findIndex(i => i && i.t === 'ar')); } else D.selectSlot(p, -1); }, gun);
+        await t.run(1500); const stood = await boots();
+        await t.eval(() => { window.__ls = setInterval(() => { const u = __dz.player.model.userData; u.ln = -.25; u.lnv = 0; }, 4); }); await t.run(300);
+        const dip = await boots(); await t.eval(() => clearInterval(window.__ls));
+        const off = Math.max(...dip.map((b, i) => Math.abs(b.low - stood[i].low))), bent = Math.min(...dip.map((b, i) => b.k - stood[i].k));
+        t.check(off < .012 && bent > .3, `${gun ? 'with a gun' : 'with the crowbar'}, at a stop a boot moved ${(off * 100).toFixed(1)} cm from where it stood (1.2 at most) and the knees bent ${bent.toFixed(2)} more`);
+      }
     },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
@@ -1048,6 +1064,7 @@ export default {
     { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
     { name: 'broken pieces all land at the height they started over', find: 'g=groundAt(x,z,y0-b.off+.1);if', put: 'g=b.g0!=null?b.g0:(b.g0=groundAt(x,z,y0-b.off+.1));if', test: 'on a slope, what breaks off comes to rest on the ground under each piece' },
     { name: 'the chest does not lean into a start or a stop', find: 'u.bones[1].rotation.x-=u.ln;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
+    { name: 'the hips drop at a stop and take the boots into the ground', find: 'L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
