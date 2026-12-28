@@ -1066,6 +1066,8 @@
     // How fast the ground really goes by under him. An enemy glides about, dashes and is knocked back without his walk ever
     // hearing of it (st.speed stays 0), and feet still planted then hold his hips back until they snap after him.
     var gv = dt > 0 && this._gx != null && !snap ? Math.hypot(R.position.x - this._gx, R.position.z - this._gz) / dt : 0, gw = 1 - M.smooth((gv - 0.8) / 1.6);
+    // Faster than 3 m/s the feet ride along with him: a dash covers half a metre in a frame, and a planted foot was flung from in front of him to behind him in one
+    var gc = gv > 3 * Math.max(1, this.hs) ? 1 - 3 * Math.max(1, this.hs) / gv : 0, gcx = gc ? (R.position.x - this._gx) * gc : 0, gcz = gc ? (R.position.z - this._gz) * gc : 0;
     this._gx = R.position.x; this._gz = R.position.z;
     this._glW = snap || this._glW == null ? gw : M.clamp(gw, this._glW - dt * 10, this._glW + dt * 4);
     var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW) * (1 - lie) * this._glW;
@@ -1074,7 +1076,7 @@
       // put somewhere else (a mission start, a car door): take new ground at once. Left behind: a foot drags along, never further back than this
       if (snap) L = null;
       if (L) for (i = 0; i < 2; i++) {
-        s = FS[i]; var fd = L[s].s >= 0 ? L[s].p0 : L[s].p, ox = fd.x - _ft[s].x, oz = fd.z - _ft[s].z, ol = Math.hypot(ox, oz), om = 0.3 * Math.max(1, this.hs);
+        s = FS[i]; var fd = L[s].s >= 0 ? L[s].p0 : L[s].p; fd.x += gcx; fd.z += gcz; var ox = fd.x - _ft[s].x, oz = fd.z - _ft[s].z, ol = Math.hypot(ox, oz), om = 0.3 * Math.max(1, this.hs);
         if (ol > om) { fd.x = _ft[s].x + ox * om / ol; fd.z = _ft[s].z + oz * om / ol; }
       }
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };

@@ -1,5 +1,5 @@
 // The Collections people glide, dash, float up and are knocked about without their walk ever hearing of it. This watches the hips
-// and feet of all three kinds while they stand, fight and are hit, and as the camera's distance switches the feet pass on and off:
+// and feet of all three kinds while they stand, fight, dash and are hit, and as the camera's distance switches the feet pass on and off:
 // nothing may jump in one frame. A jump is what one frame moves over and above the frames on either side of it, so a fast blow
 // that takes several frames is not one. An assessor is 2.7 times a person's size, so a foot of his is allowed 20 cm, not 16.
 // node tests/hips.js [collector,clerk,assessor]   PORT=8003 compares another copy
@@ -14,13 +14,14 @@ const { chromium } = require('playwright');
     const r = await p.evaluate(kind => {
       const G = GB.G, P = G.player, dt = 1 / 60, V = THREE.Vector3, out = {}, q = GB.R.q.lod, q0 = q.slice(); P.auto = {}; GB.R.draw = d => GB.emit('drawn', d); GB.stopScripts(); G.cine = false; P.frozen = false; P.god = true;
       const X = window._hx = window._hx || P.pos.x, Z = window._hz = window._hz || P.pos.z, floor = GB.W.floor(X, 50, Z).y; q[1] = 900;
-      for (const how of ['stands', 'fights', 'is hit']) {
+      for (const how of ['stands', 'fights', 'is hit', 'dashes']) {
         G.foes.slice().forEach(f => f.remove && f.remove()); G.foes.length = 0; P.pos.set(X, floor, Z); P.pp && P.pp.copy(P.pos);
         const f = GB.Foe(kind, { x: X, y: floor, z: Z + 5, yaw: Math.PI, hold: how === 'fights' ? 0 : 1 }), a = f.actor, w = n => a.root.worldToLocal(a.bones[n].getWorldPosition(new V())).multiplyScalar(a.root.scale.x);
         const T = { hips: [], foot_l: [], foot_r: [] }, was = {}, sw = []; let near = true; f.wait = how === 'fights' ? .4 : 999;
         for (let i = 0; i < 60 * 11; i++) {
           if (how === 'fights') { f.wait = Math.min(f.wait, .4); P.hp = P.maxhp || 100; }
           if (how === 'is hit' && i % 45 === 30) f.hurt(1, { dir: new V(0, 0, i % 90 < 45 ? 1 : -1), force: 3, at: f.pos.clone(), from: P, kind: 'jab' });
+          if (how === 'dashes') { const s = i % 50 < 48 ? .02 : -.48; f.pos.z += s; }   // backs off slowly, then half a metre forward in each of two frames
           if (i > 60 && i % 37 === 0) near = !near; q[0] = near ? 500 : 0;
           GB.In.update(dt); GB.Main.tick(dt); if (!f.actor || !a.root.parent) break; a.root.updateMatrixWorld(true); sw.push(i > 60 && i % 37 === 0);
           for (const n in T) { const v = w(n === 'hips' ? 'pelvis' : n); T[n].push(was[n] ? v.distanceTo(was[n]) * 100 : 0); was[n] = v; }
