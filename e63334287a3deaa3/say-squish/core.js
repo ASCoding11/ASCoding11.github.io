@@ -486,7 +486,7 @@
   function middle(S) { var d = 0, i; for (i = 0; i < S.n; i++) d += team(S, i) ? -1 : 1; return d * BALL.odd; }             // a team that is one short has less of the photo to look after
   function spoilt(S) { return S.props[0].x > middle(S) ? 1 : 0; }
   // Who is nearest the middle line on the clean towel, on their feet and on their own side of it: they get the extra points. -1 for nobody. Also asked by the page, with only what a friend's phone knows
-  function front(S) { var t = 1 - spoilt(S), m = middle(S), w = -1, d = 99; S.ps.forEach(function (p, i) { var e = Math.abs(p.x - m); if (!p.off && !(p.flat > 0) && team(S, i) === t && (p.x > m ? 1 : 0) === t && e < d) { d = e; w = i; } }); return w; }
+  function front(S) { var t = 1 - spoilt(S), m = middle(S), w = -1, d = 99; S.ps.forEach(function (p, i) { var e = Math.abs(p.x - m); if (!p.off && !(p.flat > 0.25) && team(S, i) === t && (p.x > m ? 1 : 0) === t && e < d) { d = e; w = i; } }); return w; }
   function serve(S) { var t = sides(S); S.ps.forEach(function (p) { put(S, p.i, t[p.i]); }); if (!S.shot) S.ps.forEach(function (p) { if (!home(S, p)) p.x = clamp(2 * middle(S) - p.x, 0.5 - S.half, S.half - 0.5); }); S.props = [{ x: middle(S), z: DEEP / 2, k: 7, down: 1, vx: 0, vz: 0, by: -1, age: 0 }]; }
   function last(S, i) { S.ps.forEach(function (p) { put(S, p.i, team(S, p.i) + (p.i === i ? 2 : 0)); }); }
   function home(S, p) { return (p.x > middle(S) ? 1 : 0) === team(S, p.i); }

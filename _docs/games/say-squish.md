@@ -58,7 +58,7 @@ there were other rounds.
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
   reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Until December 2026 the 50 went to the
   last touch, and with 6 to 8 players playing well hardly paid (1.06 to 1.13 times playing badly), because sharp and dull bots get the last touch about
-  as often. Nearest the line pays 1.48, 1.34, 1.36, 1.39, 1.24, 1.19 and 1.28 times with 2 to 8 players. 100 for it paid more, but then somebody who only
+  as often. Nearest the line pays 1.50, 1.26, 1.32, 1.42, 1.29, 1.26 and 1.27 times with 2 to 8 players. 100 for it paid more, but then somebody who only
   ever stood at the line made as much as an average player with 8; at 50 they make 0.83 to 0.95 of one with 6 to 8, and less with fewer.
 - **One Scarf** (`scarf`): two people are tied together by one long scarf and trip everybody else with it. It has to be tight (over 1.15 between
   the two) and moving across somebody's shins, or them into it; hopping gets you over. Whoever is caught lies wound up for 3.4 s, less if they
@@ -292,7 +292,7 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 - **Does playing well pay?** (December 2026) Measured by giving one seat a sharp bot (0.9) or a dull one (0.2) with everybody
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
   See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo!, Bad Photographer and Beach Ball (their pay, above)
-  changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 6 to 8 is a little under it.
+  changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 3 and with 6 to 8 is a little under it.
   Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot in a show or a solo
   job reaches in those rounds, so they change what is measured and nothing a player sees.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
