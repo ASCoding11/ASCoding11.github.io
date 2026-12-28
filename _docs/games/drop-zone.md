@@ -215,6 +215,9 @@ events already sent. Shooting, swinging, reloading or healing cuts it off; reduc
 where a shot counts it. So the figure can't crouch: for something low the shoulder slides down (`REACH_DROP`) and the
 upper arm draws out (`REACH_LONG`, `armIK`'s last argument) until the hand is about at the ground, and `posePut` puts
 both back every frame. Something farther off than the arm is long gets the hand down toward it, short of it.
+For a thing on the floor (not a chest) the right foot also steps out toward it and the left goes back (`PL_STEP`, in
+`plantFeet`; only standing still on level ground, so not on ramps), and for one a stride or more off the chest turns the
+reaching shoulder forward. Looks only: the head stays where it was, so a far item is still out of the hand's reach.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it

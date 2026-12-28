@@ -483,6 +483,19 @@ export default {
       await t.key('1'); await t.run(700); const back = await press(['2', 17], ['1', 600]); t.same([...new Set(back.map(x => x[1]))], ['ar'], 'what shows when you change your mind before the rifle is away');
       for (const gaps of [[17, 17, 17], [100, 34, 51], [150, 120, 34]]) { const Q = await press(['2', gaps[0]], ['1', gaps[1]], ['2', gaps[2]], ['1', 600]), end = Q[Q.length - 1]; t.same([end[0], end[1], end[2], end[3]], ['ar', 'ar', 0, 1], `held, shown, swap left and guns drawn after swapping ${gaps.join(', ')} ms apart`); }
     },
+    'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; p.inv = [null, null, null, null]; D.selectSlot(p, -1); });
+      await t.run(900);
+      await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, V = p.pos.constructor;
+        D.addItem({ id: 'far', t: 'ar', r: 0, n: 3, x: p.pos.x - Math.sin(p.yaw) * 1.3, y: p.pos.y, z: p.pos.z - Math.cos(p.yaw) * 1.3 }); D.interact(p);
+        const R = window.__rs = { split: 0, head: 9 }; window.__rsi = setInterval(() => { m.updateMatrixWorld(true); const f = u.legs.map(L => { const v = new V(0, -.77, 0).applyMatrix4(L.matrixWorld); return (p.pos.x - v.x) * Math.sin(p.yaw) + (p.pos.z - v.z) * Math.cos(p.yaw); });
+          if (u.rq > .9) R.split = Math.max(R.split, f[1] - f[0]); R.head = Math.min(R.head, new V().setFromMatrixPosition(u.bones[7].matrixWorld).y - p.pos.y); }, 16); });
+      await t.run(700);
+      const r = await t.eval(() => { clearInterval(__rsi); return __rs; });
+      t.check(r.split > 0.3, `the feet are only ${r.split.toFixed(2)} m apart, front to back, while reaching`);
+      t.check(r.head > 1.4, `the head went down to ${r.head.toFixed(2)} m`);
+    },
     'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0); D.give('bd');
         const V = p.pos.constructor, I = p.model.matrix.clone();
@@ -1272,6 +1285,7 @@ export default {
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the rifle drops out of the view as it is swapped away', find: 'vg=vmG=vl?vmG:vk&&', put: 'vg=vmG=vk&&', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
+    { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
