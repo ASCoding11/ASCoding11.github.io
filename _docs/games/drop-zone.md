@@ -931,3 +931,6 @@ the narrowest phone slots.
 
 **Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
 one for keys (`dl.keys.kbOnly`). When a control changes, change both.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`keys.clear()` in `index.html`), the same as leaving the window does.
