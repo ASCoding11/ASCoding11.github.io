@@ -100,21 +100,27 @@
 
   // ------------------------------------------------------------------ small things
   // where can be walked, again, after something has opened or shut. wade: how deep they will go into the water
-  K.nav = function (wade) { var w = W.water; W.water = TW.Water.level - (wade == null ? .9 : wade); W.buildNav(1); W.water = w; };
-  // the two houses on the field are shut. A doorway is narrower than the squares foes walk by, so whoever stood in one could not be reached and the night never ended.
-  // h: a house (as in tools/world/yard.py: middle, turn, length, width); d: its door (middle, turn)
+  K.nav = function (wade) { var w = W.water; W.water = TW.Water.level - (wade == null ? .9 : wade); W.buildNav(1); W.water = w; if (K.doors) noNav(K.doors); };
+  // houses that are shut. A doorway is narrower than the squares foes walk by, so whoever stood in one could not be reached: in the long night, which has no
+  // clock, for ever, and in the fights of chapters 1 and 2 he could throw from in there and nobody could come. h: a house (as in tools/world: middle, turn, length,
+  // width), and d: its door (middle, turn), or, with one door in the middle of its left side, only out: from the line of the wall to the middle of its thickness
   var HOUSES = [{ x: -17, z: -3, yaw: .3, l: 11, w: 5, d: [-14.57, -3.75, .30] }, { x: 18, z: -16, yaw: -1.2, l: 9, w: 4.6, d: [16.23, -17.81, -1.15] }];
-  function shutDoor(d, root) {
-    var g = new T.Group(), p, i; W.addBox({ x: d[0], z: d[1], y0: 4, y1: 7.2, hx: .12, hz: .62, yaw: d[2], mat: 'wood', kind: 'wall' });
-    function board(x, y, z, wide, long, across) { p = TW.Props.make('plank'); p.scale.set(wide / .18, 1.6, long / .9); if (across) p.rotation.set(0, 0, Math.PI / 2); else p.rotation.set(-Math.PI / 2, 0, Math.PI / 2); p.position.set(x, y, z); g.add(p); }
-    for (i = 0; i < 6; i++) board(0, .97, (i - 2.5) * .205, .2, 1.94 - (i % 3) * .015);
-    [-.045, .045].forEach(function (x) { board(x, .42, 0, .15, 1.2, true); board(x, 1.5, 0, .15, 1.2, true); });
-    g.position.set(d[0], W.terrainH(d[0], d[1]), d[1]); g.rotation.y = d[2]; root.add(g);
-  }
-  K.yardNav = function (root) {
-    HOUSES.forEach(function (h) { shutDoor(h.d, root); }); W.buildNav(1); var N = W.nav;
-    HOUSES.forEach(function (h) { var c = Math.cos(h.yaw), s = Math.sin(h.yaw); for (var k = 0; k < N.ok.length; k++) { var x = N.x0 + k % N.nx + .5 - h.x, z = N.z0 + (k / N.nx | 0) + .5 - h.z; if (Math.abs(c * x - s * z) < h.w / 2 + .3 && Math.abs(s * x + c * z) < h.l / 2 + .2) N.ok[k] = 0; } });
+  K.shut = function (houses, root) {
+    var p = TW.Props.make('plank'), src = null, ms = [], d6 = new T.Object3D(), g = new T.Object3D(); p.traverse(function (m) { if (m.isMesh && !src) src = m; }); p.updateMatrixWorld(true);
+    houses.forEach(function (h) {
+      var out = h.w / 2 + h.out, d = h.d || [h.x - Math.cos(h.yaw) * out, h.z + Math.sin(h.yaw) * out, h.yaw], y = W.terrainH(d[0], d[1]), i; W.addBox({ x: d[0], z: d[1], y0: y - 1, y1: y + 2.2, hx: .12, hz: .62, yaw: d[2], mat: 'wood', kind: 'wall' });
+      g.position.set(d[0], y, d[1]); g.rotation.y = d[2]; g.updateMatrix();
+      function board(x, y, z, wide, long, across) { d6.scale.set(wide / .18, 1.6, long / .9); if (across) d6.rotation.set(0, 0, Math.PI / 2); else d6.rotation.set(-Math.PI / 2, 0, Math.PI / 2); d6.position.set(x, y, z); d6.updateMatrix(); ms.push(new T.Matrix4().multiplyMatrices(g.matrix, d6.matrix).multiply(src.matrixWorld)); }
+      for (i = 0; i < 6; i++) board(0, .97, (i - 2.5) * .205, .2, 1.94 - (i % 3) * .015);
+      [-.045, .045].forEach(function (x) { board(x, .42, 0, .15, 1.2, true); board(x, 1.5, 0, .15, 1.2, true); });
+    });
+    var im = new T.InstancedMesh(src.geometry, src.material, ms.length); ms.forEach(function (m, i) { im.setMatrixAt(i, m); }); im.castShadow = im.receiveShadow = true; im.name = 'doors'; im.computeBoundingSphere(); root.add(im); K.doors = houses;
   };
+  // nobody is put, or walks, under the roof of a house that is shut (after K.nav or W.buildNav)
+  function noNav(houses) { var N = W.nav; houses.forEach(function (h) { var c = Math.cos(h.yaw), s = Math.sin(h.yaw); for (var k = 0; k < N.ok.length; k++) { var x = N.x0 + k % N.nx + .5 - h.x, z = N.z0 + (k / N.nx | 0) + .5 - h.z; if (Math.abs(c * x - s * z) < h.w / 2 + .3 && Math.abs(s * x + c * z) < h.l / 2 + .2) N.ok[k] = 0; } }); }
+  K.yardNav = function (root) { K.shut(HOUSES, root); W.buildNav(1); noNav(HOUSES); };
+  // a boat on land that is no part of the map is as solid as those that are (the view went inside it, and so did he). at: where it lies now; again after it has been moved
+  K.hull = function (m, half, wide) { if (m._hull) m._hull.off = true; var y = W.terrainH(m.position.x, m.position.z); m._hull = W.addBox({ x: m.position.x, z: m.position.z, y0: y - .3, y1: y + .75, hx: wide || .7, hz: half || 2.4, yaw: m.rotation.y, mat: 'wood', kind: 'ship' }); };
   K.bank = function (n) { if (TW.Audio && TW.Audio.bank) TW.Audio.bank(n); };
   K.music = function (n, f) { if (TW.Audio && TW.Audio.music) TW.Audio.music(n, f); };
   // sounds of a place, all the time: K.amb({ amSea: .5, amWind: .3 })
