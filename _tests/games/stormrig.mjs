@@ -111,6 +111,14 @@ export default {
       await t.page.mouse.move(600, 380); await t.page.mouse.down(); await t.run(600); const S = []; for (let i = 0; i < 40; i++) { await t.run(30); S.push(await read()); } await t.page.mouse.up();
       const rise = [0, 1].map(n => Math.max(...S.map(v => v[n])) - Math.min(...S.map(v => v[n]))); t.check(Math.min(...rise) > 0.13, `from one shot to the next his hands go up and down ${rise.map(v => v.toFixed(2)).join(' and ')} m`);
     },
+    'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(506, 7.5, 712, 4.712); SR.Cam.snap(4.712, 0); P.mode = 'fly'; P.dir.copy(SR.Cam.fwd); P.spd = 40; P.vel.set(-40, 0, 0); window.__sp = [0, 0]; const was = SR.FX.sparks; SR.FX.sparks = function (x, y, z, nx, ny, nz, n, o) { if (P.S.skidT > .1) { __sp[0] += n * ((o && o.size) || 1); __sp[1]++; } return was.apply(this, arguments); }; SR.In.fake = { up: 1, sprint: 1 }; });
+      await t.run(500); await t.eval(() => { SR.In.fake = { up: 1, crouch: 1 }; }); const S = []; for (let i = 0; i < 140; i++) { await t.run(1000 / 60); S.push(await t.eval(() => { const P = SR.G.player, a = P.actor; a.root.updateMatrixWorld(true); return [P.S.skidT, a.bones.pelvis.getWorldPosition(new THREE.Vector3()).y - P.pos.y]; })); }
+      const [amount, times] = await t.eval(() => { SR.In.fake = null; return __sp; }); const on = S.filter(v => v[0] > .28), late = S.filter(v => v[0] > .1 && v[0] < .17);
+      t.check(on.length > 5 && late.length > 1, 'he never slid'); t.check(amount / times > 6, `the slide throws ${(amount / times).toFixed(1)} of sparks a step`);
+      const low = Math.min(...on.map(v => v[1])), rose = late[late.length - 1][1] - low; t.check(rose > 0.07, `near the end of the slide his hips are ${rose.toFixed(2)} m over where they were in it`);
+    },
     'a run pulls up with weight: the knees give, the chest goes on, then it stands up again': async t => {
       await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player, v = new THREE.Vector3(), w = new THREE.Vector3(); P.god = true; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, 0); SR.Cam.snap(0, 0); P.mode = 'ground';
@@ -775,6 +783,8 @@ export default {
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
+    { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
+    { name: 'a slide is held to its last moment', file: 'js/bird.js', find: 'M.sat(S.skidT / .3) : 0', put: 'M.sat(S.skidT / .1) : 0', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a run stops without weight', file: 'js/chars.js', find: 'drop -= this._give.x * free;', put: '', test: 'a run pulls up with weight: the knees give, the chest goes on, then it stands up again' },
