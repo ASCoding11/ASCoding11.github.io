@@ -344,6 +344,12 @@ function periods(d){
   d.subs.forEach(s=>{if(s.t){ys.add(s.t.getFullYear());const k=termOf(s.t);ts.set(k,Math.max(ts.get(k)||0,+s.t))}});
   return[...[...ys].sort((a,b)=>b-a).map(String),...[...ts].sort((a,b)=>b[1]-a[1]).map(x=>x[0]),'All time'];
 }
+// The year the story opens on: the newest one that isn't nearly empty next to the busiest, so January doesn't open on two assignments.
+function mainYear(d){
+  const n={};d.subs.forEach(s=>{if(s.t){const y=s.t.getFullYear();n[y]=(n[y]||0)+1}});
+  const top=Math.max(0,...Object.values(n));
+  return Object.keys(n).filter(y=>n[y]*4>=top).sort((a,b)=>b-a)[0]||'All time';
+}
 const inside=(t,p)=>p==='All time'||(/^\d+$/.test(p)?t.getFullYear()===+p:termOf(t)===p);
 
 const TYPES={
@@ -381,7 +387,9 @@ function stats(d,p){
   const day=tally(s=>dayNo(s.t))[0];if(day){const t=new Date(day[0]*D);o.day=[MON[t.getUTCMonth()]+' '+t.getUTCDate(),day[1]]}
   const gr=per.filter(s=>s.s!=null&&s.p>0);
   o.avg=gr.length?gr.reduce((a,s)=>a+s.s,0)/gr.reduce((a,s)=>a+s.p,0)*100:null;o.graded=gr.length;
-  o.best=gr.map(s=>({n:s.n,c:d.courses[s.c].n,v:s.s/s.p*100,p:s.p})).sort((a,b)=>b.v-a.v||b.p-a.p).slice(0,5);
+  // Small items have to prove more: a full 1/1 (or a 5/1 bonus) ranks below a 99/100, but real extra credit still shows as over 100%.
+  const worth=s=>Math.min(s.s,s.p)/(s.p+1);
+  o.best=[...gr].sort((a,b)=>worth(b)-worth(a)).slice(0,5).map(s=>({n:s.n,c:d.courses[s.c].n,v:s.s/s.p*100,p:s.p})).sort((a,b)=>b.v-a.v||b.p-a.p);
   o.full=gr.filter(s=>s.s>=s.p).length;
   const of=due.length||1,pc=x=>Math.round(x*100),v={
     buzzer:[o.last/of,.3],night:[share(s=>h(s)>=22||h(s)<5),.35],early:[(o.med||0)/H,48],
@@ -484,8 +492,10 @@ $('mini').setAttribute('viewBox','20 20 260 260');$('mini').innerHTML=dial([9,5,
 const bars=(rows)=>{const m=rows[0]?.v||1;return`<ol class="list">${rows.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}</span><em>${r.v}</em><u style="width:${r.v/m*100}%"></u></li>`).join('')}</ol>`};
 function slides(o){
   const S=[],add=(b,f,html)=>S.push([b,f,html]),hi=o.name?esc(o.name)+', your':'Your';
+  // Longest piece of the title that can't wrap, so a long name shrinks the title instead of splitting mid-word.
+  const wide=Math.max(...`${o.name}, history, ${o.p},`.split(/[\s-]+/).map(w=>w.length));
   const QUIP=['The Sunday reset is real.','Starting the week swinging.','Nobody picks Tuesday. You did.','Midweek and unbothered.','Thursday, the opening act for Friday.','Homework on a Friday. Bold.','Saturdays are for the grind, apparently.'];
-  add('--yel','--ink',`<div><h2 style="font-size:clamp(46px,7.5vw,100px)">${o.p==='All time'?hi+' whole Canvas history, wrapped':`${hi} ${esc(o.p)}, wrapped`}</h2><p>${o.sample?'This is a made-up student, so you can see how it plays.':'Everything here comes from your own Canvas.'} Swipe, tap, or use the arrow keys.</p></div>${PENCIL}`);
+  add('--yel','--ink',`<div><h2 style="font-size:clamp(46px,min(7.5vw,calc(64vw/${wide}),calc(920px/${wide})),100px)">${o.p==='All time'?hi+' whole Canvas history, wrapped':`${hi} ${esc(o.p)}, wrapped`}</h2><p>${o.sample?'This is a made-up student, so you can see how it plays.':'Everything here comes from your own Canvas.'} Swipe, tap, or use the arrow keys.</p></div>${PENCIL}`);
   if(o.N<3){add('--pap','--ink',`<div class="wide"><h2>Not much happened here</h2><p>Only ${plural(o.N,'submission')} in this period. Pick a different one at the top.</p></div>`);return S}
   add('--blue','#fff',`<div><b class="n pop" data-n="${o.N}">${o.N.toLocaleString()}</b><h2>things turned in</h2><p>Across ${plural(o.courses.length,'course')}${o.every?', '+o.every:''}.${o.day&&o.day[1]>1?` Your biggest single day was ${o.day[0]}, with ${o.day[1]}.`:''}</p></div><div style="color:var(--pink)">${bars(o.kinds.map(([n,v])=>({n,v})))}</div>`);
   add('--pink','--ink',`<div><h2>${o.courses.length>1?'The course that got the most of you':'The only course you needed'}</h2><p>${esc(o.courses[0].n)} took ${Math.round(o.courses[0].v/o.N*100)}% of everything you turned in.</p></div><div style="color:var(--red)">${bars(o.courses.slice(0,5)).replaceAll('<li>','<li style="--c:1">').replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
@@ -586,7 +596,7 @@ function build(){
   }
 }
 let from=null;/* what opened the story, so closing it goes back there */
-function play(d){if($('story').hidden)from=document.activeElement;data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
+function play(d){if($('story').hidden)from=document.activeElement;data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('period').value=mainYear(d);$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
 function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null);
   (from&&from!==document.body&&from.isConnected?from:$('demo')).focus({preventScroll:true})}
 let tick;rail.addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur)mark(i)},90)});
