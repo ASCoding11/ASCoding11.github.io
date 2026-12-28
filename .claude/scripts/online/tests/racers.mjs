@@ -255,6 +255,20 @@ test('drift: the first driver is looking at another tab when a battle ends, and 
   const old = await inBattle([a, b], ok, 8); await a.eval(() => __lab.hide(true)); ok(await until(async () => await battle(b) !== old, 25000), 'the results stayed up: nobody began the next battle');
   const next = await battle(b); await a.eval(() => __lab.hide(false)); await sleep(6000); ok(await battle(a) === next && await battle(b) === next, 'two different battles once the first driver looked again');
 });
+// A result is worked out 1.6 seconds after the end, so that the others' last points are in it. Both tests end a battle that was driven from its start.
+const toEnd = async ([a, b], ok) => {
+  await inBattle([a, b], ok, 196); const id = await battle(a), left = s => a.eval(s => Math.round(__df.Net.now() - (180 - s) * 1000), s).then(async t0 => { for (const p of [a, b]) await p.eval(t => { __df.Net.rd.t0 = t; __df.Net.dirty = true; }, t0); });
+  await sleep(4000); for (const p of [a, b]) await p.eval(() => { BackRoomElo.report = o => { localStorage.setItem('t:rep', JSON.stringify(o)); return Promise.resolve(null); }; });
+  await left(4); ok(await until(() => a.eval(() => __df.Net.now() - __df.Net.rd.t0 > 180200), 9000, 40) && await battle(a) === id, 'the battle never ended');
+}, told = p => p.eval(() => JSON.parse(localStorage.getItem('t:rep') || 'null'));
+test('drift: a player who is gone a moment after the end still counts in the result', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const uid = await b.eval(() => __df.Net.uid); await toEnd([a, b], ok); await b.leave(); await sleep(3000); const r = await told(a), o = r && r.opp.find(x => x.u === uid);
+  ok(r, 'the match was not reported'); ok(o && o.u, 'the player who left is missing from the result: ' + JSON.stringify(r)); ok(await a.eval(() => /Ben/.test(document.getElementById('resB').textContent)), 'they are not on the list of results');
+});
+test('drift: a player who reloads a moment after the end has their own result counted', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const uid = await a.eval(() => __df.Net.uid); await toEnd([a, b], ok); await b.reload(); const r = await told(b);
+  ok(r && r.opp.some(x => x.u === uid), 'their result was lost: ' + JSON.stringify(r));
+});
 
 for (const [who, i] of [['the leader', 0], ['another player', 1]]) test(`keyed-up: ${who} loses the signal for 25 seconds in a race, and whoever stayed runs it`, { game: 'keyed-up', players: 2 }, async ({ ps, ok }) => {
   const st = p => p.eval(() => ({ host: __ku.G.host, ph: __ku.G.rs && __ku.G.rs.ph, key: __ku.G.race && __ku.G.race.key })), [a, b] = ps, gone = ps[i], here = ps[1 - i];
