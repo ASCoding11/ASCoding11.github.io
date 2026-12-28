@@ -424,7 +424,9 @@ now) runs along the bottom edge: between the two panels on a computer (`--pn`), 
 phone, one line, never on your aircraft. On a touch screen there is one small panel (`strip()`, placed by `dash()`:
 speed, height, rounds, airframe, wheels) between the throttle and the bomb button, and Bomb and Rkt carry the number
 left; your own aircraft stands further off and lower than on a computer (`cam.side`, `cam.tall`), so that what is
-ahead is in view; and a mark that would lie under the stick or a button is an arrow beside it (`pressed()`). With a
+ahead is in view; and a mark that would lie under the stick or a button is an arrow beside it (`pressed()`). On a computer the same goes
+for a mark behind the radar, a panel or the kill feed (`plates()`, `hidden()`), which are half clear: names showed
+through the figures. The kill feed starts under the radar, wherever the window's size puts that (`--rad`). With a
 bomb or a rocket left and an enemy ship or building ahead within `cam.clear` (1,800 m), your own aircraft is drawn
 at `cam.faint` of its strength (`IW.art.seeThrough`: constant-alpha blending set just around its own draw calls, so
 nothing else is touched) so that the ring and the target show through it. What is drawn in gold (your objectives,
