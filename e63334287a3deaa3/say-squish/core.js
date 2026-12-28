@@ -411,7 +411,7 @@
   }
   function fumed(S, p, at) { return !p.off && Math.hypot(p.x - at.x, p.z - at.z) < WHO.cloud; }
   function company(S, p) { return S.ps.some(function (q) { return q !== p && !q.off && Math.hypot(p.x - q.x, p.z - q.z) < WHO.company; }); }
-  function cakeLeft(S) { var n = Math.round(S.n * 1.4) + 1; for (var i = 0, v; i < S.n; i++) { v = slot(S, i); n -= (v >> 1) + (v & 1); } return Math.max(0, n); }
+  function cakeLeft(S) { var n = Math.min(9, Math.round(S.n * 1.4) + 1); for (var i = 0, v; i < S.n; i++) { v = slot(S, i); n -= (v >> 1) + (v & 1); } return Math.max(0, n); }
   function cake(S, p) {
     var v = slot(S, p.i), b = S.props; p.load = v & 1; if (p.off || p.down > 0 || p.flat > 0) { if (v & 1) { put(S, p.i, v & 6); S.ev.push({ k: 'splat', p: p.i }); } return; } if (S.ph !== 'go' || p.air) return;
     if (!(v & 1)) { if (v < 6 && gap(p, b[0]) < 1.12 && cakeLeft(S)) { put(S, p.i, v | 1); S.ev.push({ k: 'slice', p: p.i }); } } else if (gap(p, b[1]) < 0.98 || gap(p, b[2]) < 0.98) { put(S, p.i, (v & 6) + 2); S.ev.push({ k: 'bank', p: p.i }); }
