@@ -48,3 +48,12 @@ Kaleidoscope
 Ant farm
 Telescope
 Ice skates
+
+[add]
+Bath set|toiletry set|toiletries|smellies
+Selection box
+Football shirt
+Handbag
+Gift card|voucher|gift voucher
+Underwear|pants
+Board game|Game

@@ -35,6 +35,10 @@ Moonraker
 Live and Let Die
 Diamonds Are Forever
 --- 30
+The Godfather
+Alien
+The Exorcist
+Halloween
 
 [gem]
 Bugsy Malone
@@ -43,3 +47,33 @@ Silent Running
 Logan's Run
 Westworld
 The Cat from Outer Space
+
+[add]
+The Godfather|godfather
+Alien
+The Exorcist|exorcist
+Halloween
+Apocalypse Now
+Taxi Driver
+Monty Python's Life of Brian|life of brian
+Blazing Saddles
+The Sting
+Chinatown
+The Rocky Horror Picture Show|rocky horror
+A Clockwork Orange|clockwork orange
+Dirty Harry
+Get Carter
+Deliverance
+The Deer Hunter|deer hunter
+One Flew Over the Cuckoo's Nest
+Mad Max
+Enter the Dragon
+The Railway Children|railway children
+The Wicker Man|wicker man
+Network
+On the Buses
+Quadrophenia
+The Warriors
+Animal House
+The Amityville Horror|amityville horror
+Carrie

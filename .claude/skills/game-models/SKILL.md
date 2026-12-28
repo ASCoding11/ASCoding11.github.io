@@ -10,6 +10,13 @@ licence to track, and it draws the same on three r187 (`/lib/three/r187/`) and r
 Read Fastbreak (`kitTex`, `animatePlayers`, the arena) and Blitzline (pads and helmets, the far crowd, a swept stadium) as
 examples.
 
+## People in realistic games
+
+Owner decision, December 2026: every person in a realistic 3D game is one of the photo-real people in
+`e63334287a3deaa3/peoplekit/` (`window.RealPeople`, notes in `_docs/site/peoplekit.md`). `RealPeople.human()` takes the same
+options as `MK.human()` below and gives back the same rig, so everything here about posing, kits and extras still
+applies; `MK.human` stays as the fallback for when the files don't load, and for stylised games.
+
 ## Games that stay blocky
 
 Owner decision, December 2026: Backrooms 1v1–4v4 (the build-fight shooter) and the Roblox-style obstacle games (Spire,

@@ -28,7 +28,7 @@
   function whenBuilt(fn) {
     if (booted) { fn(); return; } if (wanted) return; wanted = fn;
     MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click');
-    if (!MO.touch) try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {}      // (now, on the press: a browser gives the mouse only to a page that has just been clicked)
+    if (!MO.touch && !MO.input.padOn()) try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {}      // (now, on the press: a browser gives the mouse only to a page that has just been clicked)
     show(''); $('boot').classList.remove('away');
   }
 
@@ -52,6 +52,7 @@
       await later(() => { MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.72); if (!ahead) ui(); });
       // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay). A mission that also
       // shows somebody else says so (figures: ['c'], Marcel), or he is made the moment he walks in and the picture stops for it
+      await MO.real.load();      // (the photo-real bodies and faces: real.js. If they can't be had, everybody is made in code)
       const v = MO.missions.current.views[0]; for (const k of ['r', 's', 'f'].concat((!MO.mp && MO.missions.current.figures) || [])) await later(() => { figs.push(MO.enemies.actor(k, v[3] + figs.length * 0.8, v[5])); bootStep(0.72 + 0.06 * figs.length); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
@@ -145,12 +146,17 @@
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
+    if (MO.input.padOn()) { const n = MO.input.padName, mp = !!(MO.mp || window.IV_MP);      // (a controller: the same list with its own buttons)
+      return [['Left stick', 'Move', 'Move'], ['Right stick', 'Look', 'Look'], [n('rt'), 'Fire', 'Fire'], [n('lt'), 'Aim down the sights', 'Aim'], [n('ls'), 'Sprint', 'Sprint'], [n('a'), 'Jump', 'Jump'],
+        [n('b'), 'Crouch (toggle); while sprinting: slide', 'Crouch'], mp ? null : [n('down'), 'Prone (toggle)', ''], [n('x'), 'Reload (automatic when empty)', 'Reload'], mp ? null : [n('lb'), 'Hold to plant a charge', 'Plant charge'],
+        [n('rs'), 'Melee: silent, kills from behind', 'Melee'], [n('rb'), 'Throw a grenade', 'Grenade'], [n('y'), 'Switch weapon', 'Switch'], [n('up'), 'Map', 'Map'], [n('left'), 'Inspect weapon', ''], [n('right'), 'Ping a spot', ''],
+        [n('view'), 'Status', ''], [n('menu'), 'Pause', '']].filter(Boolean); }
     if (MO.touch) return [['Left thumb', 'Drag to move. Push far forward to sprint.'], ['Right thumb', 'Drag to look around'], ['Fire', 'Hold to fire'], ['Aim', 'Aim down the sights'], ['Load', 'Reload'], ['Duck', 'Crouch. While sprinting: slide.'], ['Jump', 'Jump'], ['Nade', 'Throw a grenade'],
       ['Hit', MO.mp || window.IV_MP ? 'Rifle butt: kills at once from behind' : 'Rifle butt, when a man is close: silent, and it kills at once from behind'], ['Ammunition count', 'Tap it to switch weapons'], MO.mp || window.IV_MP ? ['Table', 'The players and their scores'] : ['Hold', 'Hold to plant a charge'], ['Map', 'Map'], ['II', 'Pause']].map((r) => [r[0], r[1], '']);      // (a touch screen: its own buttons, not the keys)
     const mac = MO.settings.keys === 'mac';
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],
-      mac ? ['Left Shift (hold)', 'Aim down the sights (right click too)', 'Aim'] : ['Right click (hold)', 'Aim down the sights', 'Aim'],
+      mac ? [MO.settings.aimTap ? 'Left Shift' : 'Left Shift (hold)', 'Aim down the sights (right click too)', 'Aim'] : [MO.settings.aimTap ? 'Right click' : 'Right click (hold)', 'Aim down the sights', 'Aim'],
       mac ? ['Left Control (hold) or W twice', 'Sprint', 'Sprint'] : ['Shift (hold) or W twice', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
@@ -162,6 +168,7 @@
       if (r[2]) { const s = document.createElement('span'), kk = document.createElement('kbd'); kk.textContent = MO.T(r[0].replace(' (hold)', '')); s.appendChild(kk); s.appendChild(document.createTextNode(MO.T(r[2]))); tk.appendChild(s); } }
   }
   function ui() {
+    MO.input.padStart();
     const S = MO.settings, on = (id, fn) => $(id).addEventListener('click', fn);
     on('b-accept', () => { try { localStorage.setItem('ironveil:terms', '1'); } catch (e) {} show('title'); });
     on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true));
@@ -186,7 +193,7 @@
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); MO.R.easeForget(); });      // (Auto chosen again looks at the computer afresh)
-    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
+    $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-asens').value = S.aimSens; $('s-asens').addEventListener('input', (e) => { S.aimSens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
     $('s-inv').addEventListener('change', (e) => { S.invertY = e.target.checked; });
@@ -196,15 +203,16 @@
     $('s-shake').value = S.shake || 'full'; $('s-shake').addEventListener('change', (e) => { S.shake = e.target.value; MO.applyFeel(); MO.store(); });
     $('s-hints').checked = S.hints !== false; $('s-hints').addEventListener('change', (e) => { S.hints = e.target.checked; if (S.hints) { MO.save.hintsSeen = {}; MO.hud.resetHints(); } MO.store(); });      // (back on: every hint again)
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
-    $('s-keys-row').hidden = !!MO.touch;      // (a phone has none)
-    $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-help').checked = S.help !== false; $('s-help').addEventListener('change', (e) => { S.help = e.target.checked; MO.store(); });      // (player.js: only for a thumb, and not against people)
+    $('s-keys-row').hidden = $('s-tap-row').hidden = !!MO.touch;      // (a phone has none)
+    $('s-help-row').hidden = !(MO.touch || MO.input.padOn()) || !!MO.mp; $('s-help').checked = S.help !== false; $('s-help').addEventListener('change', (e) => { S.help = e.target.checked; MO.store(); });      // (player.js: only for a thumb or a stick, and not against people)
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
+    $('s-tap').checked = S.aimTap === true; $('s-tap').addEventListener('change', (e) => { S.aimTap = e.target.checked; MO.store(); keyLists(); MO.input.reset(); });
     $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
     for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', () => MO.store());      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });      // (the sound stops and starts by itself, on every screen: audio.js)
-    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-keys-row').hidden = !!MO.touch; $('s-help-row').hidden = !MO.touch || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
+    MO.on('touch', () => { keyLists(); $('p-tip').hidden = canFull || !MO.touch; $('s-keys-row').hidden = $('s-tap-row').hidden = !!MO.touch; $('s-help-row').hidden = !(MO.touch || MO.input.padOn()) || !!MO.mp; $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); });      // (input.js: from fingers to the mouse and keys, or back)
     // the words this file and the HUD write themselves: again when the language is changed
     document.addEventListener('backroom:lang', () => { titleText(MO.missions.current); keyLists(); fullText(); if (booted) MO.hud.resetMap(); if (M.state !== 'title' && M.state !== 'boot' && !MO.mp) M.objective(); if (!MO.mp && M.state === 'pause') $('p-obj').textContent = MO.T(MO.missions.current.title) + ': ' + MO.T(MO.missions.current.objective(M).title); const lk = $('b-locker'); if (lk) lk.textContent = MO.T('Locker'); if (MO.mp) MO.mp.relang(); });
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
@@ -214,6 +222,7 @@
   let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
+    MO.input.padPoll();
     let dt, late = 0; if (manual === true) dt = 0.033; else { MO.R.watch(now - last, M.state !== 'pause' && !document.hidden); const raw = Math.max(0, (now - last) / 1000 || 0.016); dt = Math.min(0.05, raw); late = Math.min(0.3, raw) - dt; last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
     if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
@@ -223,7 +232,7 @@
       if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
       else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = I.fireP = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
+      P.update(dt); MO.climb && MO.climb.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.work && MO.work.update(dt);
       /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
          most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
       const mapP = I.mapP;      // (the catching up below clears the presses, and this one is read after it, by hud.js: without this the map key did nothing on a slow computer)

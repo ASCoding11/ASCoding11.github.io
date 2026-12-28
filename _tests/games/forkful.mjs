@@ -48,7 +48,7 @@ export default {
   },
   breaks: [
     ...ownBreaks('K.Daily.due(G.day, G.done, ', 'G.ply > 1 || G.mist || G.hints', 'K.Daily.put(SLUG, '),
-    { name: 'the streak starts again every day', file: '../wordplay/kit.js', find: 'o.streak + 1 : 1', put: '1 : 1', test: 'the daily solved without a slip counts once, with its streak' },
+    { name: 'the streak starts again every day', file: '../wordplay/kit.js', find: 'o.streak > 0) o.streak++;', put: 'o.streak > 0) o.streak = 1;', test: 'the daily solved without a slip counts once, with its streak' },
     { name: 'the time counts from midnight', find: 'openDaily(true);', put: 'openDaily();', test: 'a daily that came up by itself at midnight is timed from when the player is back' },
     { name: 'a puzzle that came up by itself has no time', find: 'asleep = itself === true;', put: 'asleep = false; if (itself) return setup(p);', test: 'a daily that came up by itself at midnight is timed from when the player is back' },
     { name: 'a solution shown counts as solved', find: 'G.busy = false; finish(false); return;', put: 'G.busy = false; finish(true); return;', test: 'showing the solution is not a win, and ends the streak' },

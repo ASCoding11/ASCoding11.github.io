@@ -50,3 +50,23 @@ Dog waste station
 Disc golf basket
 Memorial plaque
 Tai chi group
+
+[add]
+Climbing frame
+Cafe
+Bins|bin
+Zip wire|zipline
+Boats|boat
+Sunbathers
+Pushchairs|pushchair|prams
+Daisies|daisy
+War memorial
+Toilets
+Car park
+Families|family
+Merry-go-round|roundabout
+Ice cream truck|ice cream van
+Dog waste station|dog poo bin
+Sandbox|sandpit
+Swings|rope swing
+horse chestnut|Conkers|conker

@@ -34,12 +34,17 @@ When Google's sign-in keys can't be loaded, `/api/checkout` and `/api/owned` ans
 (`reason: 'server'`), as the wallet does. A 401 means only that the player isn't signed in.
 
 **One payment page at a time** (`onePage` in `checkout.js`; December 2026). A pass or an item is bought once, so a player
-has one open Stripe page for it. Its id and terms (price and return page) are kept in `entitlements/{uid}` as
+has one open Stripe page for it. Its id and terms (price, return page and Spanish) are kept in `entitlements/{uid}` as
 `open: { sku: { id, terms } }`, written by the checkout. Asking again gives the same page back while it is open, closes it
-for a new one when the price or the return page changed, and is refused (409, `reason: 'paid'`) once it has been paid, even
+for a new one when the price, the return page or the language changed, and is refused (409, `reason: 'paid'`) once it has been paid, even
 if the webhook hasn't arrived or recorded the payment as `unclaimed`. Buying again works after a full refund, a chargeback
 (on an `unclaimed` order these set `returned: true`) or a bank payment that failed. Emerald packs can be bought again and
 again, so they aren't held to one page.
+
+**Stripe's page in Spanish** (December 2026): the site sends its language with each checkout (`lang` in the body, from
+`BackRoomLang`). For `es`, `checkout.js` asks Stripe for `locale: 'es-419'` and uses its own Spanish lines above the Pay
+button (`FINAL_TEXT_ES`, `PASS_TEXT_ES`; a pass's `aboutEs`). Otherwise Stripe follows the browser's language, with our
+lines in English. Change an English line and its Spanish one together. Item and pack names come from Stripe as they are.
 
 **Passes** (`functions/_passes.js`): things bought once, straight with money, each with its own switch apart from
 the shop's and its price in that file instead of in Stripe; so far only Deepword Unlimited (see

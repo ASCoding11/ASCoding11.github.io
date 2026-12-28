@@ -99,5 +99,12 @@
   const testMedal = (d, t) => d.t.filter((q) => t <= q).length;
   // which licences a save holds: every test of it at bronze or better
   const licence = (lic) => { let n = 0; for (const L of LICS) { if (TESTS.filter((t) => t.lic === L.id).every((t) => (lic[t.id] || 0) > 0)) n = L.id; else break; } return n; };
-  Object.assign(FP, { PAINTS, NAMES, field, tuneTo, medalTimes, MEDAL, START, partCost, sellFor, PLACE, POINTS, racePay, MEDPAY, EVENTS, eventOf: (id) => EBY[id], mayEnter, fits, eventField, prizeFor, LICS, TESTS, testOf: (id) => XBY[id], Test, testMedal, licence }); if (typeof module !== 'undefined') module.exports = FP;
+  // The car a save would enter an event in: the one it drives if that fits, or the best of its others that does.
+  const carFor = (save, e) => { const ok = Object.keys(save.own).filter((id) => !fits(e, id, save.own[id].tune)), r = (id) => FP.rating(id, save.own[id].tune); return ok.includes(save.car) ? save.car : ok.sort((a, b) => r(b) - r(a))[0] || null; };
+  // What the Career page puts first: a championship under way, then the first open event not yet won that a car of yours
+  // fits, then the next licence, then an event that needs a car you don't have. Nothing once all of them are won.
+  const nextUp = (save) => { const L = licence(save.lic), R = save.run; if (R) return { kind: 'run', e: EBY[R.ev], car: R.car, r: R.r };
+    const left = EVENTS.filter((e) => e.lic <= L && !(save.ev[e.id] && save.ev[e.id].p === 1)), e = left.find((q) => carFor(save, q)); if (e) return { kind: 'event', e, car: carFor(save, e), r: 0 };
+    return L < LICS.length ? { kind: 'tests', l: LICS[L] } : left.length ? { kind: 'car', e: left[0], car: null, r: 0 } : null; };
+  Object.assign(FP, { carFor, nextUp, PAINTS, NAMES, field, tuneTo, medalTimes, MEDAL, START, partCost, sellFor, PLACE, POINTS, racePay, MEDPAY, EVENTS, eventOf: (id) => EBY[id], mayEnter, fits, eventField, prizeFor, LICS, TESTS, testOf: (id) => XBY[id], Test, testMedal, licence }); if (typeof module !== 'undefined') module.exports = FP;
 })(typeof window !== 'undefined' ? window : globalThis);

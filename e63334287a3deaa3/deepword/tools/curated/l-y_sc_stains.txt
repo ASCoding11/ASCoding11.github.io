@@ -45,3 +45,23 @@ nail polish
 popsicle
 hair dye
 egg yolk
+
+[add]
+Wee|urine|pee
+Red wine|wine
+Beetroot
+Ribena
+Deodorant
+Poo
+Beer
+Sauce
+ink|biro
+spaghetti sauce|bolognese
+bird droppings|bird poo
+vomit|sick
+bubble gum|chewing gum
+soda|cola
+nail polish|nail varnish
+marker|felt tip
+sunscreen|sun cream
+yogurt|yoghurt

@@ -35,6 +35,7 @@ Make TikToks
 Sing karaoke
 Eat ice cream
 --- 30
+Midnight snack
 
 [lure]
 Would you rather
@@ -55,3 +56,24 @@ Make friendship bracelets
 Two truths and a lie
 Bloody Mary
 Get homesick and call mom
+
+[add]
+Tell stories|telling stories
+Play pranks|pranks
+Read|reading
+Play with torches|torches|flashlights
+Cry|crying
+Watch movies|watch films
+Watch TV shows|watch tv
+Play video games|video games
+Play board games|board games
+Midnight snack|midnight feast
+Talk|chat|chatting
+Hide and seek|play hide and seek
+Build a fort|build a den|make a fort
+Eat candy|sweets|eat sweets
+Wear pajamas|get into pyjamas|wear pjs
+Sleep|sleep in sleeping bags
+Camp in the backyard|camp out
+Play Minecraft|minecraft
+Bake cookies|bake

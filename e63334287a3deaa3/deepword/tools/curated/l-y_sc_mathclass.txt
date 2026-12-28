@@ -45,3 +45,7 @@ graph paper
 show your work
 FOIL
 Kahoot
+
+[add]
+show your work|show your working
+eraser|rubber

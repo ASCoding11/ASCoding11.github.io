@@ -761,3 +761,6 @@ Wood ceiling
 Beam ceiling
 Exposed beams
 Rafters and purlins
+uPVC
+Putty
+insulation|loft insulation

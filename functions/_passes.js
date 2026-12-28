@@ -11,9 +11,10 @@
  *          (e63334287a3deaa3/shop/tests/pass.test.mjs fails while they disagree):
  *            deepword_unlimited   OPEN at the top of e63334287a3deaa3/deepword/pass.js
  *   cents  the price in US cents. The game shows its own copy (PRICE in the same file; the same test compares them).
+ *   about  what it is, on Stripe's page. aboutEs: the same in Spanish.
  * A pass's key is its sku for good: it is what players' accounts hold. Never rename one.
  */
 export const PASSES = {
-  deepword_unlimited: { name: 'Deepword Unlimited', about: 'Unlimited practice dives and past Daily Dives in Deepword, on your Google account.', cents: 399, currency: 'usd', open: false }
+  deepword_unlimited: { name: 'Deepword Unlimited', about: 'Unlimited practice dives and past Daily Dives in Deepword, on your Google account.', aboutEs: 'Buceos de práctica sin límite y Buceos diarios anteriores en Deepword, en tu cuenta de Google.', cents: 399, currency: 'usd', open: false }
 };
 export function passOf(sku) { return Object.prototype.hasOwnProperty.call(PASSES, sku) ? PASSES[sku] : null; }

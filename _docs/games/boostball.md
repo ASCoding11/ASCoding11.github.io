@@ -40,7 +40,8 @@ computer each get your share whichever is handled first, cars bump when their hi
 passing with a gap between them and let a nose sink into a tail or a corner first; of the box faces the cars have
 only just met on, the one met last is the one hit, so a full-speed head-on is pushed back along the cars and never
 over the roof, and a corner that clips by less than `CAR_CLIP` slides off sideways; a demolition is still judged
-middle to middle), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
+middle to middle; against bots `wrecks()` judges both cars at once by their speeds before the bump, so a rival can take
+you out and a head-on at top speed puts both out, while online each player's own car is judged as before), online a bump of `BUMP_NET` or more on someone else's car is also sent to them as a `bump` event
 on the room's `events` list (`{v, a, n, r, h, ts}`: the car hit, the car that hit it, the way to push, the closing
 speed, how much of it was the hitter's, and when on the room's clock) so the car that was hit is shoved even when
 its own screen never showed the two cars touch (`netBump`; `c.bT` keeps each pair to one push per hit: two within
@@ -715,6 +716,16 @@ the browser can. Pressing Play ends it early. `AutoRes.hold` keeps those busy fr
   - **Saved** in this browser: `boostball-training` (`{v:1,best:{'striker-1':420}}`), `boostball-tour` (`no` or
     `done`), `boostball-season` (described above `LEAGUES` in the file; anything unreadable starts a new season) and
     `boostball-len`.
+- **Goal replays** (search for `RP_BEFORE`, December 2026; matches against bots only, `rpOk`): while the ball is in play every
+  other physics tick is written into one ring buffer (`rpWrite`, six seconds, no memory made per frame): the ball, and each
+  car's place, turn, boost and demolition. About 2.2 s after a goal (`rpDue`; later while a goal effect is still running) the
+  picture dips to black and the last seconds before it are shown from behind the shot (`else if(RP.on)` in `updateCamera`),
+  slowed down for the last half second, with the scorer and the shot's speed in `#rpTag`. Jump (`A` on a pad) skips it; a jump
+  held since before it, or the one that closed the pause menu, does not. `rpIn` and `rpOut` put the recorded places into the
+  cars and the ball only while a frame is drawn, so nothing of the match itself changes. `R.ko` is pushed on while it runs, so
+  the clock and the kickoff wait; a goal that wins at 0:00 or in overtime is shown before the final whistle. Online, free play,
+  training and the tutorial have none. It is drawn by the game and has nothing to do with `../replay.js`, which films clips.
+  Tests: the three rules on it in `_tests/games/boostball.mjs`, and `tests/camera.js` measures its camera.
 - **Match length and overtime**: against bots a match is two, three or five minutes (`boostball-len`, five unless
   changed), and level at 0:00 the ball is played until it lands, then overtime starts with a new kickoff. Online
   matches stay at four minutes and go straight on into overtime, because a room can hold a page from before this: it

@@ -45,3 +45,9 @@ Wolverine
 Harpy eagle
 Three-toed sloth
 Crayfish
+
+[add]
+Dinosaur
+Gecko
+Chameleon
+Rooster|cockerel

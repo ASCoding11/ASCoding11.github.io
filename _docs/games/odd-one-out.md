@@ -173,6 +173,8 @@ prop found, 10 per 15 s survived, 150 for surviving the round and 50 to everyone
 watch the hunters until the next round; players who are out watch their own team (← →, or tap Next). Practice: Hunt
 practice against prop bots that copy an object standing in a group and park beside its twins, and Hide practice
 against hunter bots that notice movement, things out of place and pings (and now and then shoot a real object).
+A prop bot that is hit sometimes runs to a new hiding place; on Normal it looks at up to eight (`fleeSpot`) and takes
+one whose way there keeps clear of the hunter, so it seldom runs right past the gun. On Easy and Hard it takes the first it thinks of.
 Settings, name and keys are saved only in the browser (`oddone-…` and `keybinds:odd-one-out`). Parties can launch it
 (its row in `GAMES` in `party.js`). **Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks walk and look, and each button does its nearest
 job in each role: RT becomes what you aim at or shoots, LT locks your rotation or aims, X lines you up or reloads, LB and RB turn you or change

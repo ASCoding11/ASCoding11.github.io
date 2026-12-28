@@ -168,6 +168,7 @@ test('emerald checkout: consumable, captains only while closed, price checked, s
   assert.equal(p['metadata[sku]'], 'emeralds_7'); assert.equal(p['metadata[uid]'], CAP); assert.equal(p['metadata[kind]'], 'emeralds');
   assert.equal(p['custom_text[submit][message]'], checkout.FINAL_TEXT, 'all sales are final, shown on Stripe before paying');
   assert.match(checkout.FINAL_TEXT, /^All sales are final\. No refunds\./); assert.ok(checkout.FINAL_TEXT.length <= 1200);
+  assert.ok(!('locale' in p), 'no language sent: Stripe follows the browser');
   assert.equal(p['consent_collection[terms_of_service]'], undefined, 'no consent_collection (needs dashboard setup)');
   assert.ok(p.success_url.endsWith('&session={CHECKOUT_SESSION_ID}')); assert.ok(p.success_url.includes('purchase=success'));
   W.st.prices.emeralds_80.unit_amount = 899;
@@ -177,6 +178,12 @@ test('emerald checkout: consumable, captains only while closed, price checked, s
   assert.equal((await call(checkout, 'POST', 'checkout', { as: CAP, body: { sku: 'emeralds_80', back } })).status, 409);
   CATALOG.PUBLIC = true;
   assert.equal((await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back } })).status, 200);
+  // The site in Spanish: Stripe's page is too. Any other language given is ignored.
+  await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back, lang: 'es' } });
+  const es = W.st.sessions.at(-1).params; assert.equal(es.locale, 'es-419'); assert.equal(es['custom_text[submit][message]'], checkout.FINAL_TEXT_ES);
+  assert.match(checkout.FINAL_TEXT_ES, /^Todas las ventas son definitivas\. No hay reembolsos\./);
+  await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back, lang: 'xx' } });
+  const xx = W.st.sessions.at(-1).params; assert.ok(!('locale' in xx)); assert.equal(xx['custom_text[submit][message]'], checkout.FINAL_TEXT);
   assert.equal((await call(checkout, 'POST', 'checkout', { body: { sku: 'emeralds_39', back } })).status, 401);
   assert.equal((await call(checkout, 'POST', 'checkout', { as: ALICE, body: { sku: 'emeralds_39', back: 'https://evil.example/' } })).status, 400);
   CATALOG.PUBLIC = false;
@@ -694,8 +701,11 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/fairwild/index.html', "{ id: 'xp8000', xp: 8000 }", "{ id: 'xp8000', xp: 9000 }"],
     ['e63334287a3deaa3/adminkey.js', '"x": "VAh7', '"x": "WAh7'], ['functions/_adminkey.js', '"x":"VAh7', '"x":"WAh7'],
     ['e63334287a3deaa3/shop/catalog/files.json', '"2048.js",', ''], ['e63334287a3deaa3/gameshop.js', 'var OPEN = false', 'var OPEN = true'], ['functions/_catalog.js', '"moon-walker": [ "common", "s", "Moon Walker", "", 238, 0, 5 ]', '"moon-walker": [ "common", "s", "Moon Walker", "", 238, 0, 6 ]']];
-  for (const [f, a, b] of edits) {
+  // The shop's own switch is tried both ways round, so this passes before and after purchases are switched on.
+  const flip = { 'enabled: false,': 1, 'var OPEN = false': 1 };
+  for (let [f, a, b] of edits) {
     const p = path.join(tmp, f), was = fs.readFileSync(p, 'utf8');
+    if (flip[a] && !was.includes(a)) [a, b] = [b, a];
     assert.ok(was.includes(a), f + ' has ' + a);
     fs.writeFileSync(p, was.replace(a, b));
     assert.equal(run(), false, 'check fails after editing ' + f);

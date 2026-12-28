@@ -642,6 +642,7 @@ var BV = (function () {
       if (S.x + hs > s.x0 && S.x - hs < s.x1 && S.y + hs > s.y0 && S.y - hs < s.y1) {
         var pt = s.y1 - (S.y - hs), pb = (S.y + hs) - s.y0;
         if (s.floor && pt > 0.25) continue;   // already down in a hole: its far side is a wall, not a step
+        if (px + hs <= s.x0 && Math.min(pt, pb) > Math.max(0.25, hs)) { die(S, 'wall'); return; }   // met from the side, deeper than half the square: a wall, not a step
         if (pt < pb) { S.y = s.y1 + hs; if (S.vy < 0) S.vy = 0; if (gs > 0) S.grounded = true; }
         else { S.y = s.y0 - hs; if (S.vy > 0) S.vy = 0; if (gs < 0) S.grounded = true; }
       } } }
@@ -881,6 +882,7 @@ var BV = (function () {
         var lo = Math.round(c - gap / 2), hi = Math.round(c + gap / 2), w = opt.w || 1;
         // a key in the gap of the first obstacle at or after its column (a squeeze, not a detour)
         if (opt.key && opt.key[2] === 'gap' && bar === opt.key[0] && x >= opt.key[1] && !it.keyed) { it.push([x, 'k', Math.min(hi - 1, Math.max(lo, Math.round(c - 0.5)))]); it.keyed = 1; }
+        if (opt.open && !bar && !x) continue;   // the way in stays clear for whoever comes along the floor
         if (opt.both) { if (lo > 0) it.push([x, 'f', lo, w, opt.caps]); if (H - hi > 0) it.push([x, 'c', H - hi, w, opt.caps]); }
         else if ((x / every + bar) % 2 === 0) { if (lo > 0) it.push([x, 'f', lo, w, opt.caps]); }
         else if (H - hi > 0) it.push([x, 'c', H - hi, w, opt.caps]);
@@ -973,9 +975,9 @@ var BV = (function () {
 .....p...#..p..#`);
     b.g(`
 ................
+................
 .k..............
 ................
-.....#..........
 .....#..........
 .....#..........
 ..p..#..........`);
@@ -1303,7 +1305,7 @@ var BV = (function () {
     b.g('..^...^^.....^...^^.');
     b.g('.....^^^.......___..');
     b.sec('finale').speed(1).form('dart').ceil(9).cam(4.5);
-    weave(b, 4, 9, 4, 3.8, 301, { both: 1, swing: 2.2 });
+    weave(b, 4, 9, 4, 3.8, 301, { both: 1, swing: 2.2, open: 1 });
     b.form('hop').ceil(0).cam();
     b.g('......^...^...^.');
     b.rot(8, 4.5, 2.1, 2, 1, 0.5).g('................');

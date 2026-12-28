@@ -413,7 +413,7 @@
   function round(r, c, h) { const g = new T.Group(); g.add(new T.Mesh(MK.join([MK.paint(MK.turn([[0, -h], [r * 1.05, -h], [r * 1.05, -h * 0.35], [r, 0], [0, 0]], 64), c, { r: 0.45 }), MK.paint(MK.turn([[r * 1.062, -h * 0.62], [r * 1.075, -h * 0.55], [r * 1.062, -h * 0.48]], 64), '#ffc85a', { r: 0.3, e: 0.7 })]), MK.mat({}))); return g; }
   function patchFloor(size, C, lit) { const t = ctex(256, 256, (g, w, h) => { (C ? C.base : planks([PAL.wood, PAL.wood2], 0.08, 'rgba(60,30,10,.3)'))(g, w, h, (x) => x * 60, (z) => z * 60, 60, 60); }); return t; }
   function person(k, i) { // one of your own players, close up, in the looks being tried on
-    const mem = G.sq[0][i], w = W; let o; W = k; FINE = true; try { o = F.human(figure(mem), mem); } finally { W = w; FINE = false; } o.detail = 2; o.low = false; const rig = MK.human(o); if (k.jersey) cloth(rig.mesh.material, JERSEY[k.jersey].fx); return rig;
+    const mem = G.sq[0][i], w = W; let o; W = k; FINE = true; try { o = F.human(figure(mem), mem); } finally { W = w; FINE = false; } o.detail = 2; o.low = false; const rig = human(o, mem); if (k.jersey) cloth(rig.mesh.material, JERSEY[k.jersey].fx); return rig;
   }
   const stage = {
     thumbYaw: 0.5, sway: { court: 0.55, celebrate: 0.35 },

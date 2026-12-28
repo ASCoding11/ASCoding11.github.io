@@ -302,7 +302,7 @@ Reggia
 Riscossa
 Liguori
 Molisana
-Tesco Finest
+Tesco Finest|Tesco
 Napolina
 Sainsbury's
 Heinz
@@ -314,7 +314,7 @@ New Covent Garden
 Batchelors Super Noodles
 Batchelors Cup a Soup
 Ainsley Harriott
-Bachelors Pasta n Sauce
+Bachelors Pasta n Sauce|Pasta 'n' Sauce|pasta n sauce
 Uncle Ben's Express
 Tilda Basmati
 Veetee
@@ -489,7 +489,7 @@ Blue Dragon
 Sharwood's
 Amoy Straight to Wok
 Pot Noodle Bombay Bad Boy
-Kabuto Noodles
+Kabuto Noodles|Kabuto
 Itsu
 Itsu Noodle Cup
 Nissin Soba
@@ -591,7 +591,7 @@ Banza Mac
 Trader Joe's Mac
 Stouffer's Mac and Cheese
 Bertolli Frozen
-Birds Eye Voila
+Birds Eye Voila|Birds Eye
 Voila
 Rao's Homemade
 Classico
@@ -721,9 +721,9 @@ Maggi Soup
 Knorr Chicken Noodle
 Heinz Big Soup
 Baxters Favourites
-Crosse and Blackwell
+Crosse and Blackwell|cross and blackwell
 Ainsley's
-Glorious Soup
+Glorious Soup|Glorious
 Yorkshire Provender
 Cully and Sully
 Bachelors Soup
@@ -769,3 +769,7 @@ Koyo Ramen
 Lotus Foods Millet Ramen
 Dr. McDougall's Ramen
 Simple Truth Ramen
+Laila
+Mug Shot|mugshot
+Tideford
+Ambrosia

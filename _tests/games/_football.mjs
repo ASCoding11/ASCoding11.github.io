@@ -31,7 +31,7 @@ export const nightBreak = { name: 'midnight takes the day away', file: KIT, find
 export const tabs = (slug, start, win, first) => ({ spec: late(slug), test: async t => {
   await start(t); await t.run(5000); await t.page.evaluate(() => new Promise(ok => { const f = window.__tab = document.createElement('iframe'); f.onload = ok; f.src = location.pathname + '?day=20261221'; document.body.append(f); }));
   t.same(await t.eval(() => __tab.contentWindow.FBK.today()), '20261221', 'the day in the other tab'); if (first) await t.eval(() => { __tab.contentWindow.FBK.finish({ win: true, score: 1, tries: 1, dist: 1 }); }); await win(t); await t.needs(() => __game.S.done, 100, 'the puzzle was not finished');
-  t.same(await days(t, slug), first ? ['20261219 20261220 20261221', 3, '20261221'] : ['20261219 20261220', 5, '20261220'], 'the days in the record, the streak and the last day');   // (3: only the 19th is in this record, the days before it are not)
+  t.same(await days(t, slug), first ? ['20261219 20261220 20261221', 6, '20261221'] : ['20261219 20261220', 5, '20261220'], 'the days in the record, the streak and the last day');   // (6: only the 19th is in this record, but the other tab wrote down that it was the fourth in a row)
 } });
 
 const FAMOUS = ['Zinedine Zidane', 'Gianluigi Buffon', 'Wayne Rooney', 'Luka Modrić', 'Didier Drogba', 'Andrés Iniesta', 'Kylian Mbappé', 'Thierry Henry', 'Roberto Carlos', 'Manuel Neuer'];
@@ -60,8 +60,8 @@ export function guessGame(slug, { max, answer, hint, end, rules, breaks, known }
     },
     known,
     breaks: [
-      { name: 'the streak starts again every day', file: KIT, find: '(o.last === y || o.last === t ? o.streak : 0) + 1', put: '1', test: win },
-      { name: 'a loss keeps the streak', file: KIT, find: 'else o.streak = 0;', put: '', test: lost },
+      { name: 'the streak starts again every day', file: KIT, find: 'o.streak = res.win ? o.streak + 1 : 0;', put: 'o.streak = res.win ? 1 : 0;', test: win },
+      { name: 'a loss keeps the streak', file: KIT, find: 'o.streak = res.win ? o.streak + 1 : 0;', put: 'o.streak += res.win ? 1 : 0;', test: lost },
       { name: 'the same name counts twice', file: KIT, find: 'if (opts.used && opts.used(it)) {', put: 'if (false) {', test: lost },
       nightBreak,
       { name: 'the guesses of the day are not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },

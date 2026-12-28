@@ -337,3 +337,5 @@ Math Blaster
 Mavis Beacon
 JumpStart
 Prince of Persia Sands of Time
+Lego games|lego
+EA Sports FC|ea fc

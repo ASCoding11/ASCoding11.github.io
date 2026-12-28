@@ -286,9 +286,15 @@
     if (m == null && unlimited()) return '∞';            // a captain: no balance to show
     var e = inEmeralds(m);
     if (short) return e.emeralds.toLocaleString('en-US') + (e.mangos ? ' ' + e.mangos + '/' + MANGOS_PER_EMERALD : '');
-    var s = e.emeralds.toLocaleString('en-US') + (e.emeralds === 1 ? ' emerald' : ' emeralds');
-    return e.mangos ? s + ' ' + e.mangos + (e.mangos === 1 ? ' mango' : ' mangos') : s;
+    var em = words(e.emeralds, 'emerald'), ma = e.mangos ? words(e.mangos, 'mango') : '';
+    return !ma ? em : e.emeralds ? em + ' ' + ma : ma;   // "9 mangos", never "0 emeralds 9 mangos"
   }
+  // '12 emeralds', in the page's language when it has lang.js.
+  function words(n, coin) {
+    var t = '{n} ' + coin + (n === 1 ? '' : 's'), v = n.toLocaleString('en-US');
+    return window.BackRoomLang ? BackRoomLang.t(t, { n: v }) : t.replace('{n}', v);
+  }
+  if (window.BackRoomLang) BackRoomLang.add({ '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos' });
   function earn(mangos, reason) { if (server() || !int(mangos) || mangos < 1 || mangos > MAX_GRANT) return false; return change(mangos, reason || 'earned'); }
   function spend(mangos, reason) {
     if (server() || !int(mangos) || mangos < 1) return false;     // the server wallet: purchases go to the server

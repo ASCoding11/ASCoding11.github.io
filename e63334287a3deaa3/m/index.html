@@ -17,7 +17,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Games">
-<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty,[data-ping]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="manifest" href="/e63334287a3deaa3/m/manifest.webmanifest">
 <link rel="icon" href="/e63334287a3deaa3/m/icon-192.png">
@@ -64,6 +64,7 @@ header>div:first-child{flex:1 1 0;min-width:min(100%,264px)}
 header>.hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 header>.tkrow{flex:0 0 100%;order:1}
 header>[data-school]{flex:0 0 100%;order:2;max-width:none}
+header>[data-ping]{flex:0 0 100%;order:3}
 /* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
    size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
    (:has), and the script in the <head> takes out any whose script never came. See _docs/site/faster-opens.md */
@@ -78,6 +79,9 @@ header>[data-school]{flex:0 0 100%;order:2;max-width:none}
 @media (max-width:340px){.hold-fbk{height:85px}[data-school]:empty{height:286px}}
 @media (min-width:600px){.hold-news{height:606px}[data-school]:empty{height:197px}}
 .has-sch [data-school]:empty{height:50px}
+[data-ping]:empty{height:111px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+@media (max-width:340px){[data-ping]:empty{height:161px}}
+@media (min-width:700px){[data-ping]:empty{height:62px}}
 [data-theme-switch]:empty{width:34px;height:34px}
 h1{font:700 40px/.95 var(--head);letter-spacing:-.045em;margin:0}
 h1 span{color:var(--br-b-t)}
@@ -213,6 +217,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     <div class="tkrow"><button type="button" data-turkey-switch hidden></button></div>
     <!-- Your school (school.js fills it in; see README). Inside the header too, so the panels added under the header come after it. -->
     <div data-school></div>
+    <div data-ping></div> <!-- Check your ping (ping.js fills it in) -->
   </header>
   <div class="hold hold-news" aria-hidden="true"></div>
   <div class="tip" id="tip" hidden><span id="tipText"></span><button type="button" id="tipX" aria-label="Hide tip">×</button></div>
@@ -238,14 +243,16 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // puzzle tile what it is in plain words (shown under its cover, which carries the name), and 1 if that tile
   // is a game of its own (Deepword, Trivium) and so counts towards the number of games].
   // daily (Daily Puzzles), the last puzzle tile, is the dashboard for every daily puzzle and the streak.
-  var MODES={cars:['Cars','Racing, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey and golf, big and mini.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
+  var MODES={cars:['Cars','Racing, drifting, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey and golf, big and mini.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
   var GROUPS=[
     ['Racing and car games',[
       ['slipstream','Slipstream','22-car open-wheel races. Draft, brake late, pass.',1],
       ['boostball','Boostball','Rocket-car soccer with a giant ball.',1],
       ['rampline','Rampline','Stunt time trials, online boards and a track builder.',1],
       ['flipline','Flip Rider','Neon stunt bike, one button: hold to ride, hold in the air to flip.',1],
-      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1]
+      ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1],
+      ['keyed-up','Keyed Up','Type fast, drive fast: race your friends word for word.',0],
+      ['drift','Slide Squad','3D drift racing: ten cars, six places, medals and battles for up to 8.',1]
     ],'cars'],
     ['Shoot, build and outlast',[
       ['shell-crackers','Shell Crackers','First-person egg shooter. Crack the most shells before the clock runs out.',1],
@@ -600,7 +607,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf'};
+  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf',ku:'keyed-up'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
@@ -641,6 +648,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   var ht=document.createElement('script');ht.src=B+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
   // Your school (school.js): fills in the [data-school] box under the header.
   var sk=document.createElement('script');sk.src=B+'school.js';document.body.appendChild(sk);
+  var pg=document.createElement('script');pg.src=B+'ping.js';document.body.appendChild(pg); // Check your ping (ping.js): fills in the [data-ping] box
 
   // Links that leave the game (back to the main site, other pages) close the game instead of loading inside it.
   // The Daily Puzzles page (scope: the Back Room folder) may open its games in the frame; the Back Room page itself still closes it.

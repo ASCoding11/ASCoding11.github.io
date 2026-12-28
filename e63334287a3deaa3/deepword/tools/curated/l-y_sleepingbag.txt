@@ -45,3 +45,8 @@ Bullet ant
 Copperhead
 Gila monster
 Brown recluse
+
+[add]
+Midge
+Stoat
+Insect|insects|bug|creepy crawly

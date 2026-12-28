@@ -124,7 +124,7 @@
   const num = (x, d) => (typeof x === 'number' && isFinite(x) ? x : d), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, mix = (p, k) => p[0] + (p[1] - p[0]) * k;
   const glide = (a, b, k) => a * Math.pow(b / a, k), ease = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, rnd = (p) => p[0] + (p[1] - p[0]) * Math.random();
   let ac = null, B = {}, P = {}, buf = {}, str = [], held = false, holdT = 0, vol = { music: 0.7, sfx: 0.9 };
-  let place = 0, under = -1, fell = null, fellT = 0, gap0 = null, chase = 0, heat = 1, ends = [], last = {}, clock = 0, side = 1, hand0 = -1;
+  let place = 0, under = -1, sink = -1, skim = -1, fell = null, fellT = 0, gap0 = null, chase = 0, heat = 1, ends = [], last = {}, clock = 0, side = 1, hand0 = -1;
   let wait = { bird: 5, bell: 4, chop: 0.4, stroke: 0.1 };
   const wash = [{ p: 0.1, per: 8, size: 0.8 }, { p: 0.55, per: 9.5, size: 0.7 }];
   const safe = (f) => function () { try { return f.apply(null, arguments); } catch (e) { A.err = e; } };
@@ -248,6 +248,7 @@
   function bell(g) { prune(); if (ends.length > MIX.cap[0]) return; const f = BELL.f * vary(0.004), two = 0.7 + Math.random() * 0.9; for (const [r, k, l] of BELL.parts) { layer({ o: 'sine', f: f * r, len: l, g: g * k }, ac.currentTime + 0.01, 1, 1, BELL.pan); if (r !== 0.5) layer({ o: 'sine', f: f * r * 1.003, len: l * 0.8, g: g * k * 0.55 }, ac.currentTime + two, 1, 1, BELL.pan); } }
 
   // ---------- things that happen ----------
+  function dunk(k) { sink = -1; skim = 0; play('fall', { g: 0.7 + 0.35 * clamp(k, 0, 1.3), p: vary(0.05) }); } // the body hits the water: the heavy splash
   function happen(e, S) {
     if (e.t === 'next' && num(e.place, -1) >= 0) place = clamp(e.place | 0, 0, 4); else spot(S);
     const dir = S && S.W && S.W.dir < 0 ? -1 : 1, q = num(e.q, 1), m = num(e.m, S ? num(S.mult, 1) : 1), old = num(e.rep, 1) < 1, v = vary(0.05), into = clamp(num(e.into, 5) / (e.t === 'lip' ? MIX.into.lip : MIX.into.land), 0.2, 1.15);
@@ -267,7 +268,9 @@
       case 'sec': play('sec' + e.k); break;
       case 'end': play('end'); break;
       case 'next': play('next'); break;
-      case 'fall': play('fall', { p: v }); play(e.why === 'deep' ? 'falldeep' : e.why === 'lip' ? 'falllip' : 'fallslap'); under = 0; fell = S; fellT = S ? num(S.T, 0) : 0; break;
+      case 'fall': play(e.why === 'deep' ? 'falldeep' : e.why === 'lip' ? 'falllip' : 'fallslap'); sink = 0; under = skim = -1; fell = S; fellT = S ? num(S.T, 0) : 0; break; // the splash waits until the body gets to the water
+      case 'body': if (sink >= 0) dunk(num(e.into, 1)); else if (under >= 0 || skim >= 0) play('splash', { g: 0.3 + 0.3 * clamp(num(e.into, 1), 0, 1.3), p: 0.9 + 0.2 * Math.random() }); break;
+      case 'under': if (sink >= 0) dunk(1); if (skim >= 0) { skim = -1; under = 0; } break; // the sea closes over
       default:                                                                                         // a new kind of event is simply silent
     }
   }
@@ -278,7 +281,8 @@
     spot(S); clock += dt; const c = SEA[place], play1 = !!S && mode === 'play' && !S.over, amt = play1 ? 1 : S && mode === 'title' && !S.over ? MIX.title : 0, how = amt ? S.mode : '', dir = S && S.W && S.W.dir < 0 ? -1 : 1;
     const v = num(S && S.v, 0), fast = clamp((v - BOARD.v[0]) / (BOARD.v[1] - BOARD.v[0]), 0, 1.15), air = how === 'air', tube = amt ? clamp(num(S.tube, 0), 0, 1) : 0, danger = amt && how !== 'paddle' ? clamp(num(S.danger, 0), 0, 1) : 0;
 
-    // under water after a fall, until you come up or start again
+    // falling: in the air until the body hits (View says when, 2.2 s at the most), then skimming over the top until you sink, then under water until you come up or start again
+    if (sink >= 0 || skim >= 0) { if (mode === 'title' || (play1 && (S !== fell || num(S.T, 0) < fellT))) { sink = skim = -1; fell = null; } else if (sink >= 0) { if ((sink += dt) > 2.2) dunk(1); } else if ((skim += dt) > 1.6) { skim = -1; under = 0; } }
     if (under >= 0) {
       if (!fell && S) { fell = S; fellT = num(S.T, 0); }
       if (mode === 'title' || (play1 && (S !== fell || num(S.T, 0) < fellT))) { under = -1; fell = null; }

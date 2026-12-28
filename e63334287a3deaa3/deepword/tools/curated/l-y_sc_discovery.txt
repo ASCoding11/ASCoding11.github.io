@@ -45,3 +45,9 @@ exoplanets
 Rosetta Stone
 how magnets work
 circulation of the blood
+
+[add]
+Radiation
+human genome|genome
+King Tut's tomb|tutankhamun
+anesthesia|anaesthetic

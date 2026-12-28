@@ -47,6 +47,19 @@ first flash of a match adds one line to the feed. The tags are the same HTML lab
 fixed size on screen, so readable far away and not huge up close), so they add no draw calls. An older copy of the
 page in the room just never shows them.
 
+**How the Entity chooses (December 2026):** practice only; nothing online uses it. It knows what a player in its
+place could: someone in front of it (120°, or within 4 m) with a clear line, after its reaction time; shots within
+45 m, building within 20 m and running within 12 m, each as a rough spot; and the direction a hit came from. Before
+its reaction time is up it only turns towards the spot where you came into view. Walking while aiming is quiet. It
+remembers a clue for 12 seconds and knows your starting corner. Its choices, most urgent first (`BB` in `index.html`,
+the block `[BOT CHOICES`): break away when badly hurt and losing (Normal once a round, Hard twice), reload round a
+corner, fight, search where it last saw you, look into a sound, then sweep parts of the maze it hasn't seen. If nobody
+has met for 20 seconds it is told a rough spot, so a round always ends. It shoots builds only where it saw you go.
+Easy never retreats, takes cover to reload or shoots through builds. Aim, reaction time, damage and speed (`DIFF`) are as before; turning now takes
+time (`BB.TURN`). `node e63334287a3deaa3/backrooms-1v1/tests/bots-check.js` tests the rules: run it after any change.
+Measured with a scripted player, old to new: rounds won on Easy 90% to 93%, Normal 28% to about 38%, Hard about the
+same; rounds are 10–16% longer.
+
 **Maps:** every round is a new, randomly generated Level 0, in practice and online, on a grid of 4 m cells with
 walls on the cell edges and posts on the corners (`layoutV3`, map version 3). Every map is built the same way, so
 they all feel like the same place: a 3 × 3 room round each spawn, then rooms of 2 × 2 to 2 × 4 cells dropped at

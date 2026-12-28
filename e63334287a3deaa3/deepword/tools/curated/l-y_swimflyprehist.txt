@@ -31,6 +31,7 @@ Dimorphodon
 Sea scorpion
 Giant dragonfly
 Leedsichthys
+Shark
 
 [gem]
 Helicoprion
@@ -445,3 +446,9 @@ Cyclopyge
 Opipeuterella
 Carolinites
 Pricyclopyge
+Shark
+Crocodile
+Whale
+Giant dragonfly|dragonfly
+Sea turtle|turtle
+Pterosaur|flying dinosaur

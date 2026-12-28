@@ -173,7 +173,8 @@
   }
   // The streak as it counts today. One that ended shows as 0 but is never saved as 0: the last day's puzzle can still be open in another tab, and be won after midnight
   function liveStreak(o) { var t = today(); return o.last === t || o.last === addDays(t, -1) || o.last === addDays(t, 1) ? o.streak : 0; }   // (a day ahead: played in another time zone)
-  function inARow(o) { var n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; }   // days won in a row up to the newest one
+  // days won in a row up to the newest one. `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
+  function inARow(o) { var n = 0, all = 0, d = o.last, was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); }
   // res: {win, score, tries, time, dist (distribution key), best: function(BackRoomStats)}
   function finish(res) {
     var slug = cfg.slug, o = loadDaily(slug), t = day(), y = addDays(t, -1), late = o.last > t && o.last <= addDays(today(), 1);   // late: a newer day is in already, from another tab
@@ -181,7 +182,11 @@
     o.days[t] = { done: true, win: !!res.win, score: res.score == null ? null : res.score, tries: res.tries == null ? null : res.tries, time: res.time == null ? null : Math.round(res.time), dist: res.dist == null ? null : String(res.dist) };
     o.played++;
     if (res.win) o.wins++;
-    if (!late) { if (res.win) o.streak = (o.last === y || o.last === t ? o.streak : 0) + 1; else o.streak = 0; o.last = t; } else o.streak = Math.max(o.streak, inARow(o));
+    if (late) o.streak = Math.max(o.streak, inARow(o));
+    else {
+      if (res.win && o.streak && o.last !== y && o.last !== t) { o.was = { n: o.streak, last: o.last }; o.streak = 0; }
+      o.streak = res.win ? o.streak + 1 : 0; o.last = t;
+    }
     o.maxStreak = Math.max(o.maxStreak, o.streak);
     if (res.dist != null) o.dist[String(res.dist)] = (o.dist[String(res.dist)] || 0) + 1;
     var cut = addDays(t, -59);

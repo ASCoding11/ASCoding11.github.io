@@ -901,3 +901,6 @@ Graphite block
 Graphite crayon
 Woodless graphite
 Charcoal powder
+Marker|marker pen
+Spray paint|spray can
+Acrylic paint|acrylics

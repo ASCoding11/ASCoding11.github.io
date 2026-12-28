@@ -25,6 +25,11 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
   makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
   copy is its own, so a fix in one doesn't reach the other.
+- **The two houses on the yard are shut** (December 2026; `K.yardNav` in `js/scene.js`, `tests/shut.js`). Foes walk by 1 m squares
+  (`W.buildNav`) and a doorway is narrower than that, so whoever stood inside, or tight against the outside of a wall, could never be
+  reached: the long night has no clock, so it could be stood out for ever. Now each doorway has a door (ours, from the `plank` prop, with a
+  box for bodies and throws), no square under a house counts as open, and the long night only puts foes on open squares. If the houses move
+  in `tools/world/yard.py`, move them in `HOUSES` too. Not looked at: whether the houses in chapters 1, 2 and 5 can be stood in the same way.
 - **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
   best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
 - **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it). One press of jump (Space)
@@ -37,6 +42,10 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Jumping backwards** (`leapBack` in `hero.js`, numbers in `TW.TUNING.hero.back`) is its own move: 0.6 m up and 4 m back with the hammer,
   0.8 m and 5 m without, facing what is in front the whole way. The keys bend it in the air: forwards holds it back. Its two clips
   (`hopB`, `leapB`) are only in this game: `tools/anims/add.py` puts them after Agent 00X's 80. Already running that way, Space is the usual jump.
+- **Nothing jumps between two frames** (December 2026): the hammer poses fade in and out (`throwOut`, `caught`, `slamDown` and the
+  whole-body/upper-body split in `hero.js`), the hand's reach for the hammer ramps, and the shared parts of `chars.js` are the same as
+  Agent 00X's (see `blacktie.md`). The slam starts coming down 2 m above the ground so the hammer lands with his feet: he goes down on
+  one knee and its head is on the ground (`slamDown` in `poses.js`; it used to stop 30 cm above it).
 - **Rules worth keeping:** the hammer coming home bends through whoever is nearest its road, because chapter 1 tells
   players to use it that way; the joke in chapter 3 is Magni's appetite and temper, never the dress; every new start
   clears the fade (`TW.noFade`), or a fall leaves the screen black, so run `tests/falls.js` after touching fades or

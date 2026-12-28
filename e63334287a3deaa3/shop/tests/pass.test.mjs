@@ -10,6 +10,7 @@ import * as webhook from '../../../functions/api/stripe-webhook.js';
 import * as checkout from '../../../functions/api/checkout.js';
 import * as ownedApi from '../../../functions/api/owned.js';
 import { PASSES } from '../../../functions/_passes.js';
+import { CATALOG } from '../../../functions/_wallet.js';
 import { resetLimits } from '../../../functions/_lib.js';
 
 const SKU = 'deepword_unlimited', PASS = PASSES[SKU], GAME = 'https://ascoding11.com/e63334287a3deaa3/deepword/';
@@ -21,7 +22,7 @@ const shipped = PASS.open;
 let fs, st;
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, st)(u, o);
 const doc = (p) => { const d = fs.docs.get(p); return d ? plain(d.fields) : null; };
-const fresh = (isOpen) => { fs = fakeFirestore(); st = fakeStripe({}); resetLimits(); PASS.open = !!isOpen; };
+const fresh = (isOpen) => { fs = fakeFirestore(); st = fakeStripe({}); resetLimits(); PASS.open = !!isOpen; CATALOG.PUBLIC = false; };   // the emerald shop's own switch is off here, whichever way the repo has it
 
 async function ask(uid, e, body) {
   const request = new Request('https://ascoding11.com/api/checkout', { method: 'POST', headers: { Origin: 'https://ascoding11.com', ...(uid ? { Authorization: 'Bearer ' + await keys.token(uid) } : {}) }, body: JSON.stringify({ sku: SKU, back: GAME, ...body }) });
@@ -63,6 +64,16 @@ const tests = [
     // The rest of the shop stays shut while its own switch is off.
     assert.equal((await ask(ALICE, LIVE, { sku: 'emeralds_7' })).status, 403); assert.equal((await ask(ALICE, LIVE, { sku: 'boostball_flame' })).status, 403);
     assert.equal((await ask(ALICE, LIVE, { back: 'https://example.com/' })).status, 400);
+  }],
+  ['checkout in Spanish: Stripe\'s page is too, and changing language closes the page left open', async () => {
+    fresh(true);
+    const en = (await ask(ALICE, LIVE)).data.url, es = (await ask(ALICE, LIVE, { lang: 'es' })).data.url;
+    assert.notEqual(es, en); assert.equal(st.sessions[0].status, 'expired', 'never two pages to pay on'); assert.equal(st.sessions.length, 2);
+    const p = st.sessions[1].params;
+    assert.equal(p.locale, 'es-419'); assert.match(p['custom_text[submit][message]'], /^Un solo pago, no es una suscripción\. Todas las ventas son definitivas\. No hay reembolsos\./);
+    assert.equal(p['line_items[0][price_data][product_data][description]'], PASS.aboutEs); assert.equal(p['line_items[0][price_data][unit_amount]'], '399');
+    assert.equal((await ask(ALICE, LIVE, { lang: 'es' })).data.url, es, 'the same page while it is open');
+    assert.ok(!('locale' in st.sessions[0].params));
   }],
   ['webhook: gives the pass once, to the payer only; a full refund and a chargeback take it back', async () => {
     fresh(true);

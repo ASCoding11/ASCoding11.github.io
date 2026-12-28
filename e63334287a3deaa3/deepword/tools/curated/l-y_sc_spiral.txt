@@ -134,7 +134,7 @@ Spiral cactus
 Barrel cactus
 Spindle shell
 Tusk shell
-Ammonite fossil
+Ammonite fossil|fossil
 Snail fossil
 Gastropod
 DNA double helix|double helix
@@ -274,7 +274,7 @@ Spiral cable
 Coiled hose
 Garden hose reel
 Air hose
-Coiled rope
+Coiled rope|rope
 Lasso
 Rope coil on a ship
 Fishing line spool
@@ -686,3 +686,10 @@ Camellia
 Gardenia
 Ranunculus
 Peony
+Catherine wheel|catherine wheel firework
+Whipped cream swirl|squirty cream
+Curly Wurly
+Humbug|mint humbug
+drain|plughole|water going down the sink|plug hole
+lollipop|swirly lollipop
+soft-serve ice cream|whippy ice cream|mr whippy|whippy

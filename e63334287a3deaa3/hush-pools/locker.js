@@ -362,13 +362,13 @@
   LK.suit = function (o, k, c) {
     const fit = OUT[k.outfit], hd = HEAD[k.head]; if (!fit && !hd) return; if (fit) fit.set(o, c);
     if (hd && hd.hair) o.hair = { style: hd.hair, color: ['#2a1d16', '#4a2f1d', '#1a1412', '#7a5230'][c.skin.charCodeAt(3) % 4] };
-    o.extra = (add, J) => { const q = c.kitOf(add, J, c.det); if (!hd || hd.eyes) q.goggles(); if (hd) hd.more(q, J, o); if (fit) fit.more(q, J, c.det); else { q.strips(); q.belt(); } };
+    o.extra = (add, J) => { const q = c.kitOf(add, J, c.det); if (!hd || hd.eyes) q.goggles(); if (hd) hd.more(q, J, o); if (fit) fit.more(q, J, c.det); else { if (!J.real) q.strips(); q.belt(J.real); } };
     lit(o.mat);
   };
   let CMAT = null;
   LK.carry = function (S, k, c) {
     if (!k.torch && !k.charm) return null; const fit = OUT[k.outfit] || {}, h = fit.hip || [0, 0, 0, 0], hips = S.rig.B.hips, L = [], mat = CMAT || (CMAT = lit(c.wet({ rim: 0x3a3428 })));
-    const hang = (make, x, z, heavy) => { const q = thing(make, mat); q.g.position.set(x, 0.985 - (h[4] || 0) - S.rig.hipY, z); q.heavy = heavy; q.sw = q.sv = q.sz = 0; hips.add(q.g); L.push(q); };
+    const hang = (make, x, z, heavy) => { const q = thing(make, mat); q.g.position.set(x, (S.real ? 0.94 : 0.985) - (h[4] || 0) - S.rig.hipY, z); q.heavy = heavy; q.sw = q.sv = q.sz = 0; hips.add(q.g); L.push(q); };
     if (k.torch) hang(LIGHT[k.torch], -0.196 - h[0], -0.072 - h[1], 1); if (k.charm) hang(CHARM[k.charm], 0.078 + h[2], -0.146 - h[3], 0.6);
     let ph = 0;
     return {

@@ -492,7 +492,7 @@ const Daily = {
     return o;
   },
   // days solved in a row up to the newest one
-  row(o) { let n = 0, d = o.last; while (o.days[d] && o.days[d].win) { n++; d = addDays(d, -1); } return n; },
+  row(o) { let n = 0, all = 0, d = o.last; const was = o.was || {}; while (o.days[d] && o.days[d].win) { if (d === was.last) all = n + (+was.n || 0); n++; d = addDays(d, -1); } return Math.max(n, all); },   // `was`: a streak that ended, and its last day. Only 60 days are kept, so a longer one can't be counted again
   trim(o) { const cut = addDays(today(), -59); Object.keys(o.days).forEach((d) => { if (d < cut) delete o.days[d]; }); },
   begin(k) {
     const o = Daily.read();
@@ -514,7 +514,11 @@ const Daily = {
       d.done = true; d.win = true; o.wins++;
       const prev = o.days[addDays(k, -1)], late = o.last > k && o.last <= addDays(today(), 1); // late: a newer day is in already, from another tab
       if (late) o.streak = Math.max(o.streak, Daily.row(o));
-      else { o.streak = (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1; o.last = k; }
+      else {
+        if (prev && prev.win && o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) o.streak++;
+        else { if (o.streak > 0) o.was = { n: o.streak, last: o.last }; o.streak = 1; }
+        o.last = k;
+      }
       o.maxStreak = Math.max(o.maxStreak, o.streak);
     }
     if (before) o.dist[before] = Math.max(0, (o.dist[before] || 0) - 1);

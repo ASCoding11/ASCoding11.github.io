@@ -33,6 +33,8 @@ Avatar: The Way of Water
 Puss in Boots: The Last Wish
 Lightyear
 Five Nights at Freddy's
+Oppenheimer
+--- 30
 
 [gem]
 Wolfwalkers
@@ -41,3 +43,34 @@ Robot Dreams
 Enola Holmes
 Migration
 The Mitchells vs. the Machines
+
+[add]
+Oppenheimer
+Deadpool and Wolverine|deadpool & wolverine
+Sinners
+Weapons
+The Substance
+Anora
+The Brutalist
+Everything Everywhere All at Once
+The Holdovers
+Poor Things
+Killers of the Flower Moon
+Smile
+Talk to Me
+Gladiator II|gladiator 2
+Alien: Romulus|alien romulus
+No Time to Die
+Anyone but You
+Saltburn
+The Banshees of Inisherin|banshees of inisherin
+The Whale
+Frankenstein
+One Battle After Another
+Hamnet
+Avatar: Fire and Ash|avatar fire and ash
+Warfare
+28 Years Later
+The Super Mario Bros. Movie|mario
+Shang-Chi and the Legend of the Ten Rings|shang chi
+Zootopia 2|zootropolis 2

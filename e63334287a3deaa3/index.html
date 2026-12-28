@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty,[data-ping]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
@@ -36,6 +36,9 @@
 @media (min-width:900px){.hold-news{height:800px}[data-school]:empty{height:82px}}
 @media (min-width:1200px){.hold-news{height:852px}}
 .has-sch [data-school]:empty{height:50px}
+[data-ping]:empty{height:111px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+@media (max-width:340px){[data-ping]:empty{height:161px}}
+@media (min-width:700px){[data-ping]:empty{height:62px}}
 .topbar{min-height:67px}
 /* the header's spacing, as games.css has it: that sheet comes with the games section, after the header is on screen */
 header{padding-bottom:32px}
@@ -66,6 +69,7 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
 <script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
 <script src="/e63334287a3deaa3/gamesearch.js?v=20261224a" defer></script> <!-- the game search and the All tab -->
 <script src="/e63334287a3deaa3/school.js" defer></script>
+<script src="/e63334287a3deaa3/ping.js" defer></script> <!-- Check your ping (ping.js) -->
 </head>
 <body>
 <div class="wrap">
@@ -89,6 +93,8 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
     <div data-school></div>
     <!-- English / Español (lang.js fills it in). In the header so the home page's reveal() gets it too. -->
     <div class="br-lang" data-lang-toggle style="margin-top:12px"></div>
+    <!-- Check your ping (ping.js fills it in; see README). In the header so the home page's reveal() gets it too. -->
+    <div data-ping></div>
   </header>
   <div class="hold hold-news" aria-hidden="true"></div>
   <section aria-label="Games" class="br-games">
@@ -147,8 +153,8 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
     <section class="gs gs-cars" id="gs-cars-sec" role="tabpanel" aria-labelledby="gs-cars">
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg></span>
-        <div class="gs-tt"><h2 id="gs-cars">Cars</h2><p>Racing, car soccer, kart battles and stunt time trials.</p></div>
-        <span class="gs-n">5 games</span>
+        <div class="gs-tt"><h2 id="gs-cars">Cars</h2><p>Racing, drifting, car soccer, kart battles and stunt time trials.</p></div>
+        <span class="gs-n">7 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc">
@@ -309,6 +315,65 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/rumble-karts/" data-invite="">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/keyed-up/" aria-label="Open Keyed Up" tabindex="-1">
+          <img src="/e63334287a3deaa3/keyed-up/preview.jpg" srcset="/e63334287a3deaa3/keyed-up/preview-640.webp 640w, /e63334287a3deaa3/keyed-up/preview-1280.webp 1280w, /e63334287a3deaa3/keyed-up/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Keyed Up in play: four toy cars, each built from a keyboard key with its driver's initial on top, race along a green cutting mat on a wooden desk past a ruler marked 0 to 100. Below the track are the place, words per minute, accuracy and time, and the passage being typed, with the finished letters greyed out." width="1920" height="1200" loading="lazy">
+          <span class="gc-genre">Typing race</span>
+          <span class="gc-cover" aria-hidden="true">Keyed Up</span>
+        </a>
+        <div class="body">
+          <h3>Keyed Up</h3>
+          <p class="gc-blurb">Type fast, drive fast: race your friends word for word.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · 2 to 8</li><li>Bots</li><li>Typing test</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Keyed Up"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A typing race. Everyone gets the same passage, and every letter you type drives your little keycap car across the desk. First to finish wins, and you all see each other's words per minute.</p>
+              <ul class="feats">
+                <li>Race up to 7 friends with a room code or an invite link, or press Quick race for a public one</li>
+                <li>A one-minute typing test finds your speed, your slowest keys and your typing handicap</li>
+                <li>Handicap races give slower typists a head start, so anyone can win</li>
+                <li>Sentences, common words or numbers and symbols, in three lengths</li>
+                <li>Practice against 1 to 5 computer racers that match your speed, and against a ghost of your best run</li>
+              </ul>
+              <p class="note">Works with a keyboard or a phone's own keyboard. A wrong letter stops your car until you fix it.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/keyed-up/" data-invite="ku">▶ Play</a>
+          </div>
+        </div>
+      </article>
+      <article class="project gc">
+        <a class="shot" href="/e63334287a3deaa3/drift/" aria-label="Open Slide Squad" tabindex="-1">
+          <img src="/e63334287a3deaa3/drift/preview.jpg" srcset="/e63334287a3deaa3/drift/preview-640.webp 640w, /e63334287a3deaa3/drift/preview-1280.webp 1280w, /e63334287a3deaa3/drift/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Slide Squad in play at the Kettle Ring circuit: an orange sports car with a big black rear wing slides sideways through a bend, smoke pouring off its back tyres, with red and white kerbs, painted boards, trees, a packed stand and green hills behind. The chain score reads 1,759 with a times 3.9 multiplier." width="1920" height="1200" loading="lazy" style="object-position:50% 60%">
+          <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#d9663a;color:#fff;font-weight:700">New</b>Drifting</span>
+          <span class="gc-cover" aria-hidden="true">Slide Squad</span>
+        </a>
+        <div class="body">
+          <h3>Slide Squad</h3>
+          <p class="gc-blurb">Race five rivals, slide to fill your boost, then blast past them.</p>
+          <ul class="gc-chips" aria-label="At a glance"><li class="on">Online · up to 8</li><li>Bots</li><li>Solo</li></ul>
+          <details class="gc-more">
+            <summary aria-label="More about Slide Squad"><span aria-hidden="true"></span></summary>
+            <div class="gc-info">
+              <p class="gc-long">A 3D drift racing game. Throw the car sideways, hold it on the gas and link one corner into the next. Slides fill your boost in a race. In a score run they build a multiplier, and straightening up before you spin banks the points.</p>
+              <ul class="feats">
+                <li>Race five computer rivals on six circuits, on Rookie, Pro or Ace. They drive the same cars as you and are never sped up for being behind</li>
+                <li>Six places to slide: a car park, a dockyard, a racing circuit, a mountain pass, a neon city after the rain and a frozen lake</li>
+                <li>Two-minute score runs with medals and goals in every place, and a new daily slide with a car on loan</li>
+                <li>Online battles or relaxed rooms for up to 8, in public or with a room code. Bots fill the empty spots in a battle</li>
+                <li>Ten cars to earn, with engine, turbo, tyre and steering parts, tuning, paint, body kits and coloured smoke</li>
+                <li>A two-minute lesson that gets you sideways, and steering help you can turn down as you improve</li>
+              </ul>
+              <p class="note">Arrow keys or WASD to drive, Space for the handbrake, Shift or E to boost. A gamepad or a touch screen works too. Credits, cars and medals save in this browser.</p>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn primary" href="/e63334287a3deaa3/drift/" data-invite="df">▶ Play</a>
           </div>
         </div>
       </article>

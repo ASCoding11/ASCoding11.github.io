@@ -43,3 +43,11 @@ Chickadee
 Pack rat
 Fat-tailed dwarf lemur
 Gila monster
+
+[add]
+Frog
+Toad
+Field mouse
+Tortoise
+Termite
+Fat-tailed dwarf lemur|lemur|fat tailed lemur|dwarf lemur

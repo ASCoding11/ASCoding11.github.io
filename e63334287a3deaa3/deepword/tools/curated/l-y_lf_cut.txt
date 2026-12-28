@@ -694,3 +694,4 @@ seatbelt
 straps
 zip ties off a package
 cable ties
+Finger|your finger

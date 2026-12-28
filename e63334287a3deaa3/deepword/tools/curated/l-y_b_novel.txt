@@ -593,3 +593,6 @@ Where the Crawdads Sing
 Slaughterhouse-Five|slaughterhouse five|slaughterhouse 5
 The Bell Jar|bell jar
 Speak
+Bridget Jones's Diary|bridget jones
+The Thursday Murder Club
+Lady Chatterley's Lover

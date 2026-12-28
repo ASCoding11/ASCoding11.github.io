@@ -15,6 +15,9 @@ inherit: fruits vegetables berries
 # Then: node tools/curate.js check produce
 
 [add]
+Beefsteak tomato|beef tomato|beefsteak tomatoes
+Grape tomato|grape tomatoes
+Kiwiberry|kiwi berry
 # plural spellings that belong to the singular answer
 bunching onion|bunching onions
 champagne grape|champagne grapes
@@ -94,7 +97,7 @@ Pequin pepper|pequin|piquin|chile pequin
 Paprika pepper|paprika|pimenton pepper
 Pea eggplant|turkey berry|pea aubergine|sundakkai
 Pacaya|pacaya palm
-Marrowfat peas|marrowfat pea|mushy peas|marrowfats
+Marrowfat peas|marrowfat pea|mushy peas|marrowfats|marrowfat
 Mitsuba|japanese wild parsley|japanese honewort
 Cauliflower mushroom|sparassis|cauliflower fungus
 Milk cap|milkcap|milk cap mushroom
@@ -281,7 +284,7 @@ Charleston Gray
 Crimson Sweet
 Jubilee watermelon
 Black Diamond watermelon
-Golden kiwi|sungold kiwi
+Golden kiwi|sungold kiwi|gold kiwi
 Silver vine fruit
 Albion strawberry
 Musk strawberry
@@ -429,7 +432,7 @@ Fingerroot
 Peanut
 Boiling onion
 White cabbage
-January King cabbage
+January King cabbage|january king
 Lollo Bionda
 Brandywine tomato|brandywine
 Cherokee Purple
@@ -461,7 +464,7 @@ Blue Hokkaido
 Jarrahdale
 Long Island Cheese pumpkin
 Cinderella pumpkin|rouge vif detampes
-Jack o lantern pumpkin
+Jack o lantern pumpkin|halloween pumpkin|carving pumpkin
 Atlantic Giant
 Baby Boo
 Jack Be Little
@@ -478,7 +481,7 @@ Listada de Gandia
 Purple bell pepper
 Mulato
 Guajillo
-Chipotle
+Chipotle|chipotle pepper
 Trinidad Moruga Scorpion
 Pepper X
 Datil pepper|datil
@@ -2069,7 +2072,7 @@ soursop|corosol
 miners lettuce|cuban spinach
 endive|chicon
 coffee cherry|coffee fruit
-wood ear|cloud ear mushroom|cloud ear fungus
+wood ear|cloud ear mushroom|cloud ear fungus|wood ear mushroom|black fungus
 chardonnay grape|chardonnay
 cabernet sauvignon grape|cabernet sauvignon
 cabernet franc grape|cabernet franc
@@ -2338,7 +2341,7 @@ jersey royal|jersey royal potato|jersey royals
 juliet tomato|juliet
 stupice tomato|stupice
 habanada|habanada pepper
-fresno pepper|fresno chile
+fresno pepper|fresno chile|fresno chili|fresno
 scotch bonnet|scotch bonnet pepper
 friggitello|friggitello pepper
 shikuwasa|shequasar
@@ -2350,9 +2353,9 @@ oroblanco|oro blanco grapefruit
 breadnut|ramon
 pawpaw|papaw
 wax apple|jambu
-cacao|cocoa
+cacao|cocoa|cocoa pod|cocoa fruit|cacao pod|cacao fruit
 malanga|tania
-adzuki beans|azuki
+adzuki beans|azuki|aduki beans|azuki beans|adzuki
 mung beans|moong
 lupin beans|lupin
 jamun|duwet
@@ -2387,7 +2390,7 @@ spinach|palak
 black eyed peas|lobia
 kidney beans|rajma
 chickpeas|chana
-pigeon peas|arhar
+pigeon peas|arhar|pigeon pea
 Eddoe
 Laver
 Pamid grape|pamid
@@ -2540,7 +2543,7 @@ Purple kale
 Purple cabbage
 Purple asparagus
 Purple yam
-Purple potato
+Purple potato|blue potato
 Purple sprouting broccoli
 Pink grapefruit
 Pink oyster mushroom
@@ -2559,7 +2562,7 @@ Plum tomato
 Paste tomato
 Peppadew
 Pepperoncini
-Padron pepper
+Padron pepper|padron|padron peppers
 Poblano pepper
 Pasilla pepper
 Peach palm|pupunha
@@ -2680,7 +2683,7 @@ peach|pech|peche
 onion|unyun
 olive|oliv
 guava|quava
-berry|berrie|bery
+berry|berrie|bery|berries
 prune|prun
 dates|daits
 beets|bete|biet|beettes

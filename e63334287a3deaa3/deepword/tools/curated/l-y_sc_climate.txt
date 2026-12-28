@@ -100,3 +100,20 @@ cosmic energy
 monster energy
 pasta energy
 dark energy
+
+[add]
+Windmill
+Wildlife
+Eco|eco friendly
+Green
+Planet
+Melting ice
+Rewilding
+Nature
+Environment|the environment
+sustainability|sustainable
+solar power|solar
+hydropower|hydro
+tree planting|planting
+renewable energy|energy
+Greta Thunberg|greta

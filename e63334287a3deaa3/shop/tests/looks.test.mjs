@@ -4,7 +4,7 @@
 //   node e63334287a3deaa3/shop/tests/looks.test.mjs [game] [words of a test's name]
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { makeKeys, fakeFirestore, fakeStripe, fakeFetch } from './fakes.mjs';
+import { makeKeys, fakeFirestore, fakeStripe, fakeFetch, shopSwitch } from './fakes.mjs';
 import { CATALOG, encFields } from '../../../functions/_wallet.js';
 import { OWNERS } from '../../../functions/_captains.js';
 import * as wallet from '../../../functions/api/wallet/index.js';
@@ -32,7 +32,7 @@ async function open(game, o) {
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());
   await ctx.route('**/account/account.js', r => r.fulfill({ contentType: 'text/javascript', body: '' }));
   if (o.pay) await ctx.addInitScript(() => { window.__gameshopOpen = true; });
-  if (o.pay) await ctx.route('**/e63334287a3deaa3/wallet.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('enabled: false,', 'enabled: true,') }); });
+  await shopSwitch(ctx, o.pay);
   if (o.live) await ctx.route('**/shop/catalog/' + game + '.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("game: '" + game + "',", "game: '" + game + "', live: true,") }); });
   await ctx.route('https://ascoding11.com/api/**', async r => {
     const req = r.request(), url = new URL(req.url()), p = url.pathname.replace(/^\/api\//, '');

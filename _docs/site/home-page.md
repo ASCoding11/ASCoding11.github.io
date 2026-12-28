@@ -4,7 +4,7 @@
 
 the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
 large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button to `play/`, the "Install app" button with a line about
+`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
 offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
 applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
@@ -34,15 +34,19 @@ per second make up the rest). The shapes can be dragged with a mouse or a finger
 (Shift for bigger steps), and the air bends round them; a moving shape pushes the air. On wide screens the tunnel
 fills the hero behind the text, its lines dim behind the text, and a shape can't be dropped on the text; on
 screens up to 860 px wide, or taller than they are wide, it is a band under the text. **Where a shape may go**
-(`clamp()`; changed 25 December 2026): the text has one rectangle for each of its lines (`keeps`: the name, the line
-under it and the row of buttons, each as wide as what it shows, measured with a Range by `inked()`, because the
-paragraph's own box is as wide as the name), and a shape is held by its drawing (`ins`), not by its box. Until then
-there was a single box round the whole text block, as wide as the name, so the space to the right of the buttons and
-of the line under the name was closed to the shapes for no reason anyone could see, and the satellite stopped a
-fifth of its height short of everything. `keep`, that single box, is still what the starting layout goes by, so the
-shapes start where they did. A shape that lands on the text moves to the nearest free spot (`_tests` has no test
-for it; a quick check is to move the satellite with Shift and the arrow keys up the right-hand side: it should stop
-just under the name). The two small buttons put the
+(`clamp()`; changed 26 December 2026): anywhere in the tunnel, up to 6 px from its edges, measured by the shape's
+drawing (`ins`), not by its box. On wide screens that includes behind the name and the line under it, right up to
+the top: Arjun asked for the shapes to reach the top of the box, and chose this knowing that a shape slides behind
+the words and that a light shape blends into the light name. The text is above the shapes and lets the mouse
+through, so a shape behind the words can still be picked up. The one thing a shape stays out of is the row of
+buttons (`stops`: that row's box plus 8 px), because the row takes the mouse and a shape behind it could not be
+picked up again; a shape that lands there moves to the nearest free spot. With the arrow keys it hops to the far side
+of the row in the direction it was going, so the keys can cross the buttons as a drag can. The text still has one rectangle for each
+of its lines (`keeps`, measured with a Range by `inked()`, because the paragraph's own box is as wide as the name),
+but since this change they only dim the smoke lines behind the words, and `keep`, the single box round the whole
+text block, only sets the starting layout, so the shapes start where they always did. History: until 25 December
+one box round the whole text block kept the shapes out, then each line of text did. (`_tests` has no test for this;
+a quick check is to drag the satellite straight up over the name: it should reach the top edge.) The two small buttons put the
 shapes back and pause the wind. It starts once the hero text's fonts are in (or after 1.5 seconds with whatever font
 is showing; if a font arrives later and moves the text, the tunnel is laid out again), not when the whole page has
 loaded, so the pictures further down never hold it up on a slow connection. To stay smooth on slow computers the
@@ -93,6 +97,12 @@ so the land moves straight across as it turns; drag it sideways to turn it). Unt
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
 
+**The Play games button** (`#playGames`; changed 26 December 2026): a click opens the Back Room on the page (the phone
+version on a phone), like the Games band's button, but already scrolled down to the game search and types.
+`landOnGames()` holds that spot for 8 seconds while the panels above are still arriving, and lets go at the first touch,
+scroll or key. The link itself is still `play/`, for search engines, new tabs, and when the Back Room can't be fetched.
+For its first day the button went to `play/`, a list to read about the games that leaves some of them out.
+
 **The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
 picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
 four most played types, in the Back Room's own order (Slipstream for Cars, Shell Crackers for Shooters, Updraft for
@@ -103,7 +113,7 @@ in `play/` and that one person can play straight away, on a phone too (Long Hunt
 They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
 row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
-new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.jpg`, about 270 KB for the six, loaded
+new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
 
 **Invites** (`openInvite()` in the last script; December 2026): an invite link, the home page address and `#<room>`,

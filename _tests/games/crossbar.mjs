@@ -1,6 +1,6 @@
 // Crossbar: nine squares, a player for each who fits its row and its column, three lives
 import { football, name, mode, overOnPhone, KIT, NIGHT, midnight, nightBreak } from './_football.mjs';
-import { fourInARow, WON, LOST, counted, notCounted, untouched } from './_daily.mjs';
+import { seen, fourInARow, WON, LOST, counted, notCounted, untouched } from './_daily.mjs';
 // who fits square k, worked out here and not by the game; `both` false: fits the row and surely not the column
 const FITS = ([k, both]) => {
   const has = (p, id) => { const [c, v] = id.split(':'); return { c: () => p.clubs.includes(v), n: () => p.nat === v, l: () => p.leagues.includes(v), wc: () => p.wc.length > 0, wy: () => p.wc.includes(+v), bdo: () => p.bdo.length > 0, d: () => Math.floor(p.born / 10) * 10 === +v, y: () => p.born === +v, p: () => p.pos === v }[c](); };
@@ -19,6 +19,9 @@ const nine = async t => {
 const put = async (t, k, n) => { await t.press(cell(k)); await name(t, n); };
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const UNSURE = 'a player who may have been there, for all we know, costs no life', FULL = 'the ninth square ends it: a perfect grid', ANSWERS = 'when it is over every square tells who would have fitted', FREE = 'five squares are no win; Unlimited keeps its best run and a grid half done';
+const TAP = 'a name goes into the square you tap, or else into the next empty one', WRITE = 'a name without its accents or a pick with the arrow keys will do, and a name nobody knows costs nothing', STATS = 'a day missed starts the streak again, and the stats and the leaderboards get what you did', DAILY = 'everyone has the same grid on the same day, and another one the next';
+// a player who lost one of his six days, won the rest and has a day missing since
+const gap = { flags: { ...seen('crossbar'), 'daily:crossbar': JSON.stringify({ v: 1, days: { 20261218: { done: true, win: true, score: 8, tries: 1, dist: '8' } }, played: 6, wins: 5, streak: 4, maxStreak: 4, last: '20261218', dist: { 4: 1, 6: 3, 8: 2 } }) } };
 const hearts = t => t.eval(() => [...document.querySelector('#lives').textContent].filter(c => c === '❤').length);
 
 export default {
@@ -67,6 +70,38 @@ export default {
       await t.press('#nextB'); l = await nine(t); await put(t, 7, l[7]); await miss(t, 0, 0); const half = await t.eval(() => __game.S); await mode(t, 'daily'); t.same([await t.text('#score'), await hearts(t)], ['0 / 9 filled', 3], 'the grid of the day meanwhile'); await t.load(true); await mode(t, 'unl'); t.same(await t.eval(() => __game.S), half, 'the grid half done, after the daily one and opening the game again');
       for (const k of [0, 3, 4, 8]) await put(t, k, l[k]); t.same(await t.text('#score'), '5 / 9 filled', 'the squares filled'); await t.press('#giveUp'); t.same([await best(), await kept()], [1, [2, 1, 0]], 'the best run, and what was played, won and the run after five squares');
     }) },
+    [TAP]: async t => {
+      const asked = () => t.eval(() => [...document.querySelectorAll('#where b')].map(b => b.textContent)), want = k => t.eval(k => { const [r, c] = __game.G[__game.S.i]; return [FBCAT.long(r[Math.floor(k / 3)]), FBCAT.long(c[k % 3])]; }, k), l = await nine(t), names = () => t.eval(() => __game.S.c.map(id => id === null ? '' : FBK.PL[id].name)), full = (...ks) => l.map((n, k) => ks.includes(k) ? n : '');
+      t.same(await asked(), await want(0), 'the row and the column asked for at the start'); await t.press(cell(5)); t.same(await asked(), await want(5), 'the row and the column asked for after tapping square 6'); await name(t, l[5]); t.same([await names(), await asked()], [full(5), await want(0)], 'the squares after a name, and what is asked for next'); await name(t, l[0]); await name(t, l[1]); t.same(await names(), full(0, 1, 5), 'the squares after two more names without a tap');
+      await miss(t, 7, 0); t.same(await asked(), await want(7), 'the row and the column asked for after a wrong name for square 8'); await name(t, l[7]); t.same(await names(), full(0, 1, 5, 7), 'the squares after the right one'); await put(t, 5, l[2]); t.same(await names(), full(0, 1, 2, 5, 7), 'the squares after a name with a full square tapped');
+    },
+    [WRITE]: async t => {
+      // a square for somebody with an accent in the name and no other way to write it in the list
+      const at = await t.eval(() => { const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), has = p => { const q = plain(p.name); return q !== p.name.toLowerCase() && /^[a-z ]+$/.test(q) && !p.aliases.some(a => plain(a) === q); }, l = FBK.PL.filter(has); for (const i of [__game.S.i, ...__game.G.keys()]) for (let k = 0; k < 9; k++) for (const p of l) { const [r, c] = __game.G[i]; if (FBCAT.test(p, r[Math.floor(k / 3)]) && FBCAT.test(p, c[k % 3])) return [i, k, plain(p.name), p.name]; } }); t.need(at, 'no grid has room for a name with an accent any more');
+      const [i, k, q, who] = at, now = () => t.eval(() => [__game.S.c.filter(x => x !== null).length, __game.S.lives]); await t.eval(i => { __game.S.i = i; __game.select(0); }, i); await t.press(cell(k)); await name(t, 'Qqzx Nobody'); t.same(await now(), [0, 3], 'squares filled and lives after a name nobody has'); t.check(await t.text('#pick .pmsg'), 'nobody says that the name is not known'); await t.page.fill('#pick input', '');
+      await name(t, q); t.same(await t.text(cell(k) + ' .nm'), who, `square ${k + 1} after typing “${q}”`);
+      // the first letters of somebody who is not the first in the list for them, then down to the name and Enter
+      for (let o = 0; o < 9; o++) if (o !== k) {
+        await t.press(cell(o)); await t.run(400); for (const n of await fits(t, o)) {
+          await t.page.fill('#pick input', ''); await t.page.keyboard.type(n.split(' ').pop().slice(0, 2)); await t.run(50); const j = await t.eval(n => [...document.querySelectorAll('#pick .sugg li')].findIndex(e => e.firstChild.textContent === n), n); if (j < 1) continue;
+          for (let d = 0; d < j; d++) await t.key('ArrowDown'); await t.key('Enter'); await t.run(300); t.same([await t.text(cell(o) + ' .nm'), await now()], [n, [2, 3]], `square ${o + 1} after going ${j} down in the list, squares filled and lives`); return;
+        }
+      }
+      t.need(false, 'nobody for these squares is further down in a list');
+    },
+    [STATS]: { spec: gap, test: async t => {
+      const read = () => t.eval(() => [['fbP', 'fbW', 'fbS', 'fbM'].map(id => +document.getElementById(id).textContent), [...document.querySelectorAll('#fbD i')].map(e => +e.textContent), [...document.querySelectorAll('#fbD i')].flatMap((e, i) => e.className === 'me' ? [i] : [])]), P = 'played, won in a hundred, the streak and the best one; the days for 0 to 9 squares; today’s among them';
+      await t.press('#fbStats'); t.same(await read(), [[6, 83, 0, 4], [0, 0, 0, 0, 1, 0, 3, 0, 2, 0], []], `before the game: ${P}`); const left = () => t.eval(() => { const [h, m, s] = document.querySelector('#fbCd').textContent.split(':').map(Number), d = new Date(); return Math.abs(h * 3600 + m * 60 + s - (86400 - d.getHours() * 3600 - d.getMinutes() * 60 - d.getSeconds())); }); await t.run(5000); t.check(await left() <= 1, `the next grid comes in ${await t.text('#fbCd')}, says the clock at 3 in the afternoon`); await t.press('#fbSt .x');
+      await t.eval(() => { window.__sent = []; const S = BackRoomStats; for (const f of ['add', 'max']) { const was = S[f]; S[f] = (k, v) => { __sent.push([f, k, v]); return was(k, v); }; } }); const l = await nine(t); for (let k = 0; k < 8; k++) await put(t, k, l[k]); await t.press('#giveUp'); await t.needs(() => !document.querySelector('#fbSt').hidden, 4000, 'the stats do not open when the grid is over');
+      const want = [[7, 86, 1, 4], [0, 0, 0, 0, 1, 0, 3, 0, 3, 0], [8]]; t.same(await read(), want, `after eight squares: ${P}`); t.same(await t.eval(() => __sent), [['add', 'wins', 1], ['max', 'streak', 1], ['max', 'cells', 8]], 'what the leaderboards get'); await t.load(true); await t.press('#fbStats'); t.same(await read(), want, `after opening the game again: ${P}`);
+    } },
+    [DAILY]: async t => {
+      const grid = () => t.eval(() => JSON.stringify(__game.G[__game.S.i])), a = await grid(); await fill(t, 3);
+      // somebody else, whose random numbers are not the same
+      await t.page.addInitScript(() => { const was = Math.random; Math.random = () => (was() + 0.37) % 1; }); await t.eval(() => { localStorage.removeItem('crossbar:day:20261220'); }); await t.load(true); t.same([await grid(), await t.text('#score')], [a, '0 / 9 filled'], 'the grid of the day for somebody else, and the squares filled'); await fill(t, 3); await miss(t, 0, 0);
+      const url = t.url, day = async d => { t.url = `${url}?day=202612${d}`; await t.load(); return [await grid(), await t.text('#score'), await hearts(t)]; }, b = await day(21); t.check(b[0] !== a, 'the next day has the same grid'); t.same(b.slice(1), ['0 / 9 filled', 3], 'squares filled and lives the next day, after a grid half done'); t.same(await t.eval(() => localStorage['daily:crossbar'] || null), null, 'a grid half done in the record'); t.same(await day(20), [a, '1 / 9 filled', 2], 'the grid of the day before, squares filled and lives');
+      t.same(await t.eval(() => { const s = new Set(); for (let i = 0, d = FBK.today(); i < __game.G.length; i++, d = FBK.addDays(d, 1)) s.add(FBK.dailyIndex(__game.G.length, 'crossbar', d)); return s.size; }), await t.eval(() => __game.G.length), 'different grids in as many days as there are grids');
+    },
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await fill(t, 0); await t.press('#giveUp'); }),
   },
   breaks: [
@@ -84,6 +119,17 @@ export default {
     { name: 'five squares are enough', find: 'PASS=6', put: 'PASS=5', test: FREE },
     { name: 'the best run is the last one', file: KIT, find: 'u.best = Math.max(u.best, u.streak); } else u.streak = 0;', put: '} else u.streak = 0; u.best = u.streak;', test: FREE },
     { name: 'an unlimited grid half done is thrown away', find: 'S=sv&&!sv.done&&G[sv.i]?sv:newState', put: 'S=newState', test: FREE },
+    { name: 'a tap chooses nothing', find: "sel=+b.getAttribute('data-k');render()", put: 'render()', test: TAP },
+    { name: 'the column asked for is another one', find: "+'</b> and <b>'+esc(C.long(Cc[sel%3]))", put: "+'</b> and <b>'+esc(C.long(Cc[Math.floor(sel/3)]))", test: TAP },
+    { name: 'a wrong name moves you on', find: 'S.lives--;K.toast(', put: 'S.lives--;sel=S.c.indexOf(null);K.toast(', test: TAP },
+    { name: 'accents have to be typed', file: KIT, find: ".normalize('NFD')", put: '', test: WRITE },
+    { name: 'the arrow keys choose nothing', file: KIT, find: 'hi = (hi + 1) % list.length;', put: 'hi = 0;', test: WRITE },
+    { name: 'a name nobody has is somebody', file: KIT, find: 'if (list.length === 1) return choose(list[0]);', put: 'return choose(items[0]);', test: WRITE },
+    { name: 'a day missed keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0; }', put: 'true ? o.streak : 0; }', test: STATS },
+    { name: 'the stats light up another day', file: KIT, find: "(k === mine ? ' class=\"me\"' : '')", put: "(k === keys[0] ? ' class=\"me\"' : '')", test: STATS },
+    { name: 'the leaderboards do not hear of the squares', find: "best:B=>{if(n>0)B.max('cells',n)}", put: 'best:null', test: STATS },
+    { name: 'everyone has a grid of their own', file: KIT, find: "shuffle(a, mulberry32(hash('fb:' + salt)))", put: 'shuffle(a)', test: DAILY },
+    { name: 'every day has the same grid', file: KIT, find: 'var d = dayNo(k) - 1;', put: 'var d = 0;', test: DAILY },
     { name: 'the grid of the day is not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },
   ],

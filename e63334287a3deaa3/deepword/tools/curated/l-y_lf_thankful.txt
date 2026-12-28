@@ -220,7 +220,7 @@ Warm socks
 Slippers
 Boots
 Umbrella
-Roof over our heads|a roof over my head
+Roof over our heads|a roof over my head|a roof over their head|roof over their head|roof over your head|roof
 Shelter
 Apartment
 Home
@@ -623,3 +623,11 @@ Salt
 Sugar
 Butter
 Flour
+NHS|the nhs
+Warmth
+Each other
+The little things|little things
+Job|work
+Mom|mum
+Food|good food
+Good weather|Weather

@@ -92,7 +92,7 @@ Federle tomato
 Health Kick tomato
 Bush Early Girl tomato
 Patio Princess tomato
-Tumbler tomato
+Tumbler tomato|tumbler
 Window Box Roma tomato
 Siberia tomato
 Russian 117 tomato
@@ -285,6 +285,13 @@ Pink Oxheart tomato
 Gold Rush tomato
 Amish Gold tomato
 Black Ethiopian tomato
+Baby plum tomato|baby plum
+Marmande tomato|marmande
+plum tomato|plum
+beefsteak|beef
+hardneck garlic|hard neck|hard neck garlic
+spanish onion|spanish
+granulated garlic|garlic granules
 
 [drop]
 for the best and for the onion

@@ -45,3 +45,7 @@ Sardine
 Army ant
 Emperor penguin
 Musk ox
+
+[add]
+Shrimp|prawns|prawn
+Naked mole rat|mole rat

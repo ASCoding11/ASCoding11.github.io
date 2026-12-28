@@ -7,6 +7,9 @@ const answer = async (t, place) => { await asked(t); await send(t, await word(t,
 const next = async t => { await t.run(500); await t.press('#next'); };
 const rest = async (t, place) => { for (let i = await t.eval(() => __dw.D.i); i < 8; i++) { await answer(t, place); await next(t); } await t.needs(() => __dw.G.scene === 'results', 3000, 'no results after eight questions'); };
 
+const NIGHT = 'a dive finished after midnight counts for its own day, streak and all', TAB = 'finishing yesterday\'s dive in an old tab leaves today\'s half-done one alone';
+const late = { date: '2026-12-20T23:59:40-05:00', flags: { 'deepword:days': '{"20261218":600,"20261219":300}', 'deepword:best': '600', 'deepword:dives': '2' } }, midnight = t => t.needs(() => new Date().getDate() === 21, 40000, 'midnight never came');
+
 export default {
   ready: () => window.__dw && __dw.P.length > 900,
   start: async t => { await t.press('#practice'); await asked(t); },
@@ -41,6 +44,15 @@ export default {
       const s = Math.round((await t.eval(() => __clk.now) - t0) / 1000); t.check(s >= 29 && s <= 31, `the air lasted ${s} seconds, not 30`); await t.run(300);
       t.same([await t.text('#rAns'), await t.text('#rPts'), await t.eval(() => __dw.D.total)], ['Out of air', '+0', 0], 'after the air ran out'); await next(t); await asked(t); t.same(await t.text('#dProg'), '2 / 8', 'the next question');
     },
+    [NIGHT]: { spec: late, test: async t => {
+      await t.press('#daily'); await answer(t, 1); await midnight(t); await next(t); await rest(t, 1); t.same([await t.text('#rDepth'), await t.text('#rStreak')], ['1,200 m', '3'], 'the depth and the streak on the results');
+      t.same(await t.eval(() => JSON.parse(localStorage['deepword:days'])), { 20261218: 600, 20261219: 300, 20261220: 1200 }, 'the days in the save');
+    } },
+    // the other tab is three questions into the new day
+    [TAB]: { spec: late, test: async t => {
+      await t.press('#daily'); await answer(t, 1); await midnight(t); const newer = await t.eval(() => localStorage['deepword:today'] = JSON.stringify({ ...JSON.parse(localStorage['deepword:today']), day: '20261221', ans: ['a', 'b', 'c'], pts: [10, 10, 10] }));
+      await next(t); await rest(t, 1); t.same(await t.eval(() => localStorage['deepword:today']), newer, 'the half-done dive of the new day, once the old one is finished');
+    } },
     'a small slip in a well-known answer still counts': async t => {
       await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a country in Africa'); }); await next(t); await asked(t);
       await send(t, 'Nigerja'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“Nigerja” was refused'); t.same(await t.text('#rAns'), 'Nigeria', 'what “Nigerja” was read as'); t.check(await t.eval(() => __dw.D.pts[1]) >= 10, 'it gave no points');
@@ -89,7 +101,11 @@ export default {
       a.need(await both(9000, async () => await b.eval(() => __dw.G.scene === 'over')), 'the match did not end with one left'); a.same([await a.text('#oTitle'), await b.text('#oTitle')], ['You win!', 'tester01 wins!'], 'who won, in the two windows');
     },
   },
+  known: [
+    { test: TAB, has: 'the half-done dive of the new day', bug: 'finish yesterday\'s dive in an old tab while today\'s is half done in another: today\'s is taken out of the save, so close that tab and today\'s answers are gone' },
+  ],
   breaks: [
+    { name: 'after midnight the dive counts for the new day', find: 'if(!days[D.day]){days[D.day]=depth;', put: 'if(!days[dayKey()]){days[dayKey()]=depth;', test: NIGHT },
     { name: 'every answer is worth the same', find: 'function pointsFor(R){return Math.max(10,Math.round(R))}', put: 'function pointsFor(R){return 50}', test: 'the rarer the answer, the more it scores and the deeper you go' },
     { name: 'a point is 10 m', find: 'const M_PER_PT=15;', put: 'const M_PER_PT=10;', test: 'the rarer the answer, the more it scores and the deeper you go' },
     { name: 'the day is not saved', find: "store.set('days',days);", put: '', test: 'today’s dive counts once, with its streak and best depth' },

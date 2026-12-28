@@ -45,3 +45,17 @@ pig ears
 lamb shank
 cauliflower head
 tete de moine
+
+[add]
+Rump steak|rump
+Neck of lamb|lamb neck
+Pig's trotters|trotters
+pork knuckle|knuckle
+Back bacon
+Shin of beef|beef shin
+Gobstopper|gobstoppers
+Brains
+pork belly|belly pork
+hearts of palm|Heart of palm
+pork shoulder|Shoulder of pork
+beef cheeks|Ox cheek

@@ -117,6 +117,291 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
+     tags: ['Blitzline', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.2', title: 'Fastbreak shows your game loading', kind: 'fix',
+     tags: ['Fastbreak', 'Loading'], items: [
+      'On a slow connection, the wait after Tip off in Fastbreak now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246.1', title: 'Pitchside shows your match loading', kind: 'fix',
+     tags: ['Pitchside', 'Loading'], items: [
+      'On a slow connection, the wait after Kick off in Pitchside now says what is loading, with a bar, instead of sitting on the name.']},
+    {date: '2026-12-27', version: '2.246', title: 'Boostball: goal replays', kind: 'feature',
+     cover: 'Goal replays', tags: ['Boostball'], items: [
+      'Every goal in a match against bots is shown again from behind the shot, with slow motion as it goes in.',
+      'See who scored and how fast the shot was.',
+      'The clock and the kickoff wait for you. Press jump to skip it.']},
+    {date: '2026-12-27', version: '2.245.10', title: 'Sandspike: the player picker reads out in Spanish', kind: 'fix',
+     tags: ['Sandspike', 'Spanish'], items: [
+      'Using a screen reader in Spanish? The player picker in Sandspike\'s room lobby is now announced as "Tu jugador".']},
+    {date: '2026-12-27', version: '2.245.9', title: 'Showdown: practice tables call you "Tú" in Spanish', kind: 'fix',
+     tags: ['Showdown', 'Spanish'], items: [
+      'Play a practice game in Spanish without a saved name and your seat now says "Tú" instead of "You".']},
+    {date: '2026-12-27', version: '2.245.8', title: 'Battle Royale explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Spanish'], items: [
+      'If the game server can\'t be reached, the menu now tells you why, and what to try, in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.7', title: 'Backrooms explains connection trouble in Spanish', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4', 'Spanish'], items: [
+      'With the game in Spanish, the message you get when a school or work network blocks online rooms is now in Spanish.']},
+    {date: '2026-12-27', version: '2.245.6', title: 'Slither Snake calls you Tú in Spanish', kind: 'fix',
+     tags: ['Slither Snake', 'Spanish'], items: [
+      'Play Practice in Spanish without picking a name and your snake is now called Tú in the leaderboard.']},
+    {date: '2026-12-27', version: '2.245.5', title: 'Deepword\'s waiting line is in Spanish too', kind: 'fix',
+     tags: ['Deepword', 'Spanish'], items: [
+      'Playing in Spanish in a room? The line you see while the next prompt loads now matches: "Ya viene la ronda 2…".']},
+    {date: '2026-12-27', version: '2.245.4', title: 'The leaderboard\'s game menu is fully in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Leaderboard'], items: [
+      'With the site in Spanish, the menu\'s group headings and the Daily Puzzles board now show in Spanish too.']},
+    {date: '2026-12-27', version: '2.245.3', title: 'Showdown: every name and chip count fits', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'On smaller windows, opponents\' names and chip counts now fit on their plates.']},
+    {date: '2026-12-27', version: '2.245.2', title: 'Slide Squad: your first tap counts', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'Tap a button on the menu while Slide Squad is still loading and it opens as soon as the game is ready. On a slow connection that tap used to be lost.']},
+    {date: '2026-12-27', version: '2.245.1', title: 'Stringwatch\'s camera map in Spanish', kind: 'fix',
+     tags: ['Stringwatch', 'Español'], items: [
+      'The mark for where you sit on the camera map now says TÚ in Spanish, and screen readers say each camera\'s name in Spanish too.']},
+    {date: '2026-12-27', version: '2.245', title: 'Slide Squad: race for a cup', kind: 'feature',
+     cover: 'Race for a cup', games: ['Slide Squad'], tags: ['Slide Squad', 'Racing'], items: [
+      'Three cups to win: Street, Mountain and Squad, with three or six races each.',
+      'The same five rivals come back in every race, and every finish is worth points.',
+      'Standings after each race show who you have to beat next.',
+      'The top three win extra credits, and Pro and Ace pay more.']},
+    {date: '2026-12-27', version: '2.244.3', title: 'Game info in Spanish for nine more games', kind: 'fix',
+     tags: ['Back Room', 'Phone page', 'Español'], items: [
+      'With Spanish on, the info panels for Pitchside, Blitzline, Fastbreak, Bed Battles, Golf Tour, Stringwatch, Putt Putt, Rimshot and Sumo Duel are now in Spanish from top to bottom.',
+      'The phone page describes nine more games in Spanish too.']},
+    {date: '2026-12-27', version: '2.244.2', title: 'Slide Squad is easier to read at speed', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'All six places fit on a laptop screen, so there is no scrolling to pick one.',
+      'The gaps to the cars ahead and behind sit on dark plates, so you can read them over the neon.',
+      'The race list changes at the same moment as your place.']},
+    {date: '2026-12-27', version: '2.244.1', title: 'Handwriting reads real photos much better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The reader has now practised on 456 photos of real handwriting, not only on practice rows we made for it.',
+      'On photos it had never seen, it makes about 4 in 10 fewer letter mistakes.',
+      'It also keeps more of your letters for your handwriting, with fewer wrong ones among them.']},
+    {date: '2026-12-27', version: '2.244', title: 'Sculpted heads in the realistic 3D games', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers have real depth in their faces now: eye sockets, noses, lips and ears that catch the light, instead of a photo on a smooth head.',
+      'Skin, eyebrows, stubble and beards are painted fresh, and head and neck are one skin.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-26', version: '2.243', title: 'Slide Squad: throw it sideways and hold it', kind: 'game',
+     games: ['Slide Squad:drift'], img: 'm/thumbs/drift.jpg', tags: ['Slide Squad'], items: [
+      'Race five rivals on six circuits, and slide through the bends to fill your boost.',
+      'Chase points instead: link slides, build your multiplier and bank it before you spin.',
+      'Six places, from a neon city after the rain to a frozen lake, with medals in each and a new daily slide.',
+      'Battle or just cruise with up to 8 online, or take on bots.',
+      'Earn credits by driving, then pick from ten cars and add parts, paint and coloured smoke.',
+      'Open it by typing ascoding11.com/slide-squad.']},
+    {date: '2026-12-26', version: '2.242.11', title: 'Leaf Sweep: get right down to the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Grab a handful and you now squat down over the leaves, as you would in a real garden.',
+      'Your arm is a real arm\'s length and no longer stretches across the screen.']},
+    {date: '2026-12-26', version: '2.242.10', title: 'Keyed Up: see what you type', kind: 'fix',
+     tags: ['Keyed Up'], items: [
+      'A bar under the passage shows the word you\'re typing, with every wrong letter in red.']},
+    {date: '2026-12-26', version: '2.242.9', title: 'Stringwatch: a bang means it\'s clear', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'From Night 3, the Prompter no longer shares a doorway with Vell or Pirouette, so when one of them bangs on the shutter and leaves, nobody else is standing there.']},
+    {date: '2026-12-26', version: '2.242.8', title: 'Keyed Up: bigger typing text', kind: 'fix',
+     tags: ['Keyed Up'], items: [
+      'The passage you type is bigger and fills more of the screen, on computers and phones.']},
+    {date: '2026-12-26', version: '2.242.7', title: 'Chromaflage: the seeker bot moves on', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'In practice, the seeker no longer stares at a spot you have already left. It looks for a few seconds, then goes back to searching.']},
+    {date: '2026-12-26', version: '2.242.6', title: 'Props vs Hunters: in Hunt practice, props you hit now run right past you far less often.', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'On Normal, a prop you hit looks for an escape that keeps clear of you, so you\'ll have to chase it.']},
+    {date: '2026-12-26', version: '2.242.5', title: 'Tumble Trials: no more pile-ups on Springboard Skyway', kind: 'fix',
+     tags: ['Tumble Trials'], items: [
+      'Computer players now spread out along the ledge before the drifting platforms, so far fewer of them shove each other off.']},
+    {date: '2026-12-26', version: '2.242.4', title: 'Rumble Karts: computer drivers aim before they fire', kind: 'fix',
+     tags: ['Rumble Karts'], items: [
+      'Computer drivers no longer waste the Gandiva bow on the wall you\'re hiding behind. They hold it until they have a clear shot.']},
+    {date: '2026-12-26', version: '2.242.3', title: 'Sandspike: everyone goes for the ball in doubles', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Your partner now runs for balls it used to watch land, and jumps to spike the sets you give it.',
+      'The other pair wakes up too: expect a lot more spikes on Normal and up.']},
+    {date: '2026-12-26', version: '2.242.2', title: 'Fastbreak: the computer shoots at the buzzer', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'When a quarter is about to end, computer players now let the ball fly from anywhere instead of dribbling out the clock.',
+      'If they\'re ahead in the last quarter, they still hold on to it.']},
+    {date: '2026-12-26', version: '2.242.1', title: 'Handwriting now reads whole words from your photos', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Photograph a note you already wrote, and a new reader we trained ourselves looks at whole words instead of one letter at a time.',
+      'In our tests on real photos it found close to twice as many words as before.',
+      'It runs on your own device, so your photo stays with you.']},
+    {date: '2026-12-26', version: '2.242', title: 'Real-looking fans fill the stands', kind: 'feature',
+     items: [
+      'The crowds in Pitchside, Fastbreak and Blitzline are photo-real people now, not little dolls: they sit, clap and jump up with both arms in the air when you score.',
+      'Blitzline\'s sidelines have real-looking staff too.']},
+    {date: '2026-12-26', version: '2.241', title: 'Faces that blink, look around and breathe hard', kind: 'feature',
+     items: [
+      'Players, golfers and soldiers in the realistic 3D games are no longer frozen: they blink, their eyes move, and they breathe hard on a run.',
+      'New skin, eyes and hair up close, and no more line around the neck.',
+      'In Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-26', version: '2.240.6', title: 'Leaf Sweep: a proper arm', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your arm now bends at the elbow and the wrist when you grab leaves, instead of sticking out like a pipe.',
+      'Every Locker outfit bends with it.']},
+    {date: '2026-12-26', version: '2.240.5', title: 'Lokop: computer players that hit back', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Normal and Hard bots now make you pay for a missed strike, guard more often and choose when to run and when to fight.',
+      'Hard bots also throw in fake strikes and learn the moves you use most. Mix it up!',
+      'A cornered bot with no sword now rushes in to punch instead of standing still, and bots fall into pits less often.',
+      'Easy and Expert play just as they did.']},
+    {date: '2026-12-26', version: '2.240.4', title: 'Smash Dudes: computer players that pick their moments', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Normal and Hard computers now punish a missed grab or a big swing, follow up their hits and go for the knockout when you\'re nearly out.',
+      'They shield or dodge shots, geysers and charged Smashes, and Hard ones jump out after you at the edge.',
+      'Normal and Hard are tougher than before. Easy is still easy, and computers no longer all gang up on one person.']},
+    {date: '2026-12-26', version: '2.240.3', title: 'Backrooms practice: the Entity has to find you now', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'In practice, the Entity goes by what it sees and hears. Break its line of sight and it has to search for you.',
+      'Shots, building and running give you away. Walking while you aim is quiet.',
+      'On Normal and Hard it backs off when it\'s losing and steps round a corner to reload.']},
+    {date: '2026-12-26', version: '2.240.2', title: 'Home page: Play games goes straight to the games', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The Play games button at the top of the home page now opens every game right there, with the game search and the game types on screen.']},
+    {date: '2026-12-26', version: '2.240.1', title: 'Battle Royale: bots think before they shoot', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'In Solo and Zone Wars, bots now go by what they see and hear, so you can creep up behind one while aiming.',
+      'Break away from a fight and a bot will come looking where it last saw you.',
+      'A badly hurt bot puts up a wall or takes cover to heal.',
+      'They aim and react exactly as before.']},
+    {date: '2026-12-26', version: '2.240', title: 'Dark Splash: lifelike swimmers', kind: 'feature',
+     cover: 'Real-looking swimmers', tags: ['Dark Splash'], items: [
+      'Swimmers now have lifelike faces, hands and bare feet under their caps and goggles.',
+      'Each team colour has its own face, and the lamps catch every teammate like before.',
+      'Your Locker outfits, hats, lights and charms all come along.']},
+    {date: '2026-12-26', version: '2.239', title: 'Golf Tour: a real-looking golfer', kind: 'feature',
+     cover: 'A lifelike golfer', tags: ['Golf Tour'], items: [
+      'Your golfer is now a lifelike person, with a real face, hands and clothes.',
+      'Both hands wrap the grip through the whole swing, glove on the lead hand.',
+      'Wardrobe tops, hats, course colours and every Locker outfit still fit him.',
+      'Same swing, same shots: only the look has changed.']},
+    {date: '2026-12-26', version: '2.238.1', title: 'Handwriting Typewriter: see exactly which letter it\'s asking about', kind: 'fix',
+     items: [
+      'When you check your letters, a yellow box marks the one in question, in the close-up and on your photo.']},
+    {date: '2026-12-26', version: '2.238', title: 'Keyed Up: race your friends by typing', kind: 'game',
+     games: ['Keyed Up'], img: 'm/thumbs/keyed-up.jpg', items: [
+      'Everyone types the same passage, and every letter drives your little keycap car across the desk.',
+      'Race up to 7 friends with an invite link, jump into a Quick race, or practice against computer racers.',
+      'Take the one-minute typing test to find your speed, your slowest keys and your handicap.',
+      'Turn on Handicap race and slower typists get a head start, so anyone can win.']},
+    {date: '2026-12-25', version: '2.237.1', title: 'Handwriting Typewriter: far better at reading photos of your writing', kind: 'fix',
+     items: [
+      'A new letter reader finds and names your letters, even with shadows, ruled lines, a dim room or the desk in the picture.',
+      'Photograph a page of notes written in separate letters and it types out what it says, ready for you to correct.',
+      'Letters it isn\'t sure about show in red and stay out of your set until you fix them.',
+      'It all happens on your device, so your photo is never sent anywhere.']},
+    {date: '2026-12-25', version: '2.237', title: 'Blitzline: lifelike players', kind: 'feature',
+     cover: 'Lifelike players', tags: ['Blitzline'], items: [
+      'All twenty-two on the field are now real-looking athletes, with faces behind the masks and proper hands.',
+      'Linemen are built broad and heavy, receivers long and lean.',
+      'Jerseys fold like real cloth, over shoulder pads and tight game trousers.',
+      'Your Locker uniforms, helmets, cleats and touchdown celebrations all carry over.']},
+    {date: '2026-12-25', version: '2.236', title: 'Fastbreak: players who look like people', kind: 'feature',
+     cover: 'Lifelike players', tags: ['Fastbreak'], items: [
+      'All the players on both teams and benches now have true-to-life faces, hair, hands and bodies.',
+      'Sleeveless jerseys, shorts, socks and high-tops in every team\'s colours, with headbands, arm sleeves and wristbands.',
+      'Guards are slim and centers are broad, and the tallest still tower over everyone.',
+      'Locker jerseys, shoes and celebrations all carry over to the new players.']},
+    {date: '2026-12-25', version: '2.235', title: 'Pitchside: real-looking players', kind: 'feature',
+     cover: 'Real-looking players', tags: ['Pitchside'], items: [
+      'Every player, keeper and referee now has a lifelike face, hair, hands and build.',
+      'Fifteen different faces, so your eleven no longer look like brothers.',
+      'Shirts and shorts crease like cloth, and every club kit, name and number is still there.',
+      'Every Locker kit, pair of boots and goal celebration works on the new players.']},
+    {date: '2026-12-25', version: '2.234.2', title: 'Leaf Sweep: bend down and grab the leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'You now bend down for the leaves: your hand comes down with its fingers spread, rakes up a clump, lifts it and pushes it into the sack.',
+      'Keep clicking and you stay down, raking up a bigger handful before it goes in.',
+      'The gloves have proper separate fingers.']},
+    {date: '2026-12-25', version: '2.234.1', title: 'Sky Duel pilots know the mountains', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Hurt bots break off for a repair ring, and bots that run out of missiles or flares go and fetch more. Beat them to it!',
+      'Hide behind a mountain or a cloud: bots can\'t shoot or lock on through a hill, and they aim worse through cloud.',
+      'They climb over the peaks sooner and stop circling forever, so more dogfights end in the air.']},
+    {date: '2026-12-25', version: '2.234', title: 'Check your ping, and see it while you play', kind: 'feature',
+     tags: ['Ping'], items: [
+      'Press Check ping at the top of the Back Room to see how fast you reach our game server, and what the number means.',
+      'Switch on Show ping in games and it stays in a corner of the real-time online games while you play.']},
+    {date: '2026-12-25', version: '2.233.118', title: 'Home page: the wind tunnel shapes go all the way to the top', kind: 'fix',
+     items: [
+      'On a computer you can now drag the satellite, the car and the chart past the name, right up to the top of the wind tunnel. They slide behind the words. Only the row of buttons still stops them.']},
+    {date: '2026-12-25', version: '2.233.117', title: 'Deepword: every big question is checked', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'The last 332 of the 2,032 biggest questions are done: we typed 21,000 normal guesses, then added the fair ones they refused.',
+      'About 1,000 answers are new, like QR code for something invented in the last 100 years, dough balls at a pizza place and Gone Girl for a movie that was a book first.',
+      'Another 1,180 spellings and other names count too.']},
+    {date: '2026-12-25', version: '2.233.116', title: 'Asteroid Run, Spire and Flip Rider: only looks you can get now', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider'], items: [
+      'The runners, trails, hats and vehicles on show are the ones you own or can win by playing today.',
+      'Everything you own is still yours to wear or ride.']},
+    {date: '2026-12-25', version: '2.233.115', title: 'Golf Tour: a cleaner upgrade shop', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'The upgrade shop shows only what you can get right now, with the XP you earn by playing.']},
+    {date: '2026-12-25', version: '2.233.114', title: 'Marketplace: see it before you buy it', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Every new Marketplace listing now needs at least one photo.',
+      'Changing a listing no longer drops its photos if you open the photo picker and close it again.']},
+    {date: '2026-12-25', version: '2.233.113', title: 'Sharper storm chasers in Blockstorm', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'Bots go for the flag in capture the flag and run it home, so keep someone back to guard yours.',
+      'They turn on whoever is shooting them, look where they last saw you, and duck behind cover when they\'re hurt.',
+      'They race you to a ready storm core, and shove when you\'re standing near an edge.']},
+    {date: '2026-12-25', version: '2.233.112', title: 'Marketplace: sellers see that payouts need a US bank', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Setting up payouts now says up front that sellers have to be in the United States.']},
+    {date: '2026-12-25', version: '2.233.111', title: 'The Marketplace is in Spanish too', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'Listings, offers, paying, My deals and every message now follow your language. So does Stripe\'s payment page.',
+      'What people type themselves stays as they wrote it.']},
+    {date: '2026-12-25', version: '2.233.110', title: 'Marketplace: details you paid for stay on screen', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'On a slow connection, the seller\'s details could vanish for a few seconds after you opened something you had paid for. They stay put now.']},
+    {date: '2026-12-25', version: '2.233.109', title: 'Boostball: rivals can demolish you too', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Against bots, a rival that hits you at top speed now takes your car out for three seconds, just like you can do to them.',
+      'Meet head-on with both cars at top speed and both of you are out.']},
+    {date: '2026-12-25', version: '2.233.108', title: 'The Terms and Contact pages are in Spanish too', kind: 'fix',
+     tags: ['Site'], items: [
+      'Pick EN or ES at the top of either page. They start in the language you already use on the site.']},
+    {date: '2026-12-25', version: '2.233.107', title: 'Every gold disc in Geometry Run is in reach', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'The second gold disc in Kite Weather used to lead straight into a wall. The disc and the wall are both a block lower now, so you can grab it and still finish the level.']},
+    {date: '2026-12-25', version: '2.233.106', title: 'Deepword: 1,100 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 21,700 normal guesses, then added the fair ones they refused.',
+      'New ones include Oppenheimer for a movie based on a true story, In da Club for a hit from the 2000s and Dirty Harry for a 1970s movie.',
+      'Last names are enough for athletes with short ones, like Rose, Shaw and Wade.']},
+    {date: '2026-12-25', version: '2.233.105', title: 'Handwriting: tables line up', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'Paste a table and its columns line up in your handwriting.',
+      'Square and arrow bullets from Word show up instead of leaving a gap.',
+      'Drop a .txt file on the page and its words are written out for you.']},
+    {date: '2026-12-25', version: '2.233.104', title: 'Geometry Run: walls are walls', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Hopping into the side of a tall block now ends the run. Before, you could hit it high up and pop out on top.',
+      'Clockwork Curtain\'s finale has a clear way in, so you can fly straight into it from the floor.']},
+    {date: '2026-12-25', version: '2.233.103', title: 'Long essays print in full', kind: 'fix',
+     link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Printing a draft from Prompted in Firefox or an older Safari now prints every line and all your notes, instead of stopping after the first few.']},
+    {date: '2026-12-25', version: '2.233.102', title: 'Daily streaks: long ones hold too', kind: 'fix',
+     tags: ['Daily puzzles'], items: [
+      'A daily puzzle streak of more than 58 days no longer shrinks to 60 when you finish yesterday\'s puzzle in one tab after winning today\'s in another.']},
+    {date: '2026-12-25', version: '2.233.101', title: 'Web Apps loads faster on sharp screens', kind: 'fix',
+     tags: ['Web Apps'], items: [
+      'On a MacBook or other Retina screen, the Web Apps page is now about a third smaller to download, and looks the same.']},
+    {date: '2026-12-25', version: '2.233.100', title: 'Explore\'s list opens faster on sharp screens', kind: 'fix',
+     tags: ['Explore'], items: [
+      'On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.']},
+    {date: '2026-12-25', version: '2.233.99', title: 'Chromaflage: the practice seeker stops walking past you', kind: 'fix',
+     tags: ['Chromaflage', 'Practice'], items: [
+      'In practice, the seeker bot now comes to check when it catches one clear look at a hider with little or no paint. Before, it could glance at you and wander off.',
+      'Good paint still hides you just as well.']},
     {date: '2026-12-25', version: '2.233.98', title: '3D games get their sharp picture back', kind: 'fix',
      tags: ['3D games'], items: [
       'A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.',

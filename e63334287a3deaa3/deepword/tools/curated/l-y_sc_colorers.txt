@@ -467,7 +467,7 @@ Limewash
 Clay paint
 Eggshell paint
 Satin paint
-Gloss paint
+Gloss paint|gloss
 Matte paint
 Flat paint
 Exterior paint
@@ -552,7 +552,7 @@ Fresco
 Distemper paint
 Encaustic wax
 Pigment powder
-Dry pigment
+Dry pigment|pigment
 Natural pigments
 Earth pigments
 Mineral pigments
@@ -778,7 +778,7 @@ Multicolor pen
 Four color pen
 Click pen
 Rollerball pen
-Felt tip pen
+Felt tip pen|felt tip|felt tips|felt tip pens
 Fineliner
 Brush marker
 Calligraphy pen
@@ -794,3 +794,12 @@ Round brush
 Flat brush
 Airbrush makeup
 Ink roller
+Emulsion|emulsion paint
+Varnish
+wood stain|stain
+Beetroot
+Lacquer
+colored pencil|colouring pencils|colouring pencil
+nail polish|nail varnish
+ballpoint pen|biro
+blush|blusher

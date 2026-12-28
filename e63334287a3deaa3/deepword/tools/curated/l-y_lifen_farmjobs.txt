@@ -727,3 +727,7 @@ ranch manager assistant
 ranch accountant
 ranch mechanic
 ranch vet
+Sheepdog trainer
+Farm manager|manager
+Truck driver|Lorry driver
+Stall mucker|Mucker out|mucking out

@@ -82,7 +82,7 @@
       var s = site(), u0 = s ? google(s.user()) : null;
       return (u0 ? Promise.resolve(u0) : user().then(function (u) { return u || signIn(); })).then(function (u) {
         if (!u) throw new Error('Sign in with Google to buy items.');
-        return call('checkout', u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sku: sku, back: back }) });
+        return call('checkout', u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sku: sku, back: back, lang: window.BackRoomLang ? BackRoomLang.get() : undefined }) });   // lang: Stripe's page in Spanish too
       }).then(function (d) {
         if (tab) { tab.location.href = d.url; return d; }
         // A game open inside the Back Room page goes to Stripe in the whole tab, and comes back to the game's own page.

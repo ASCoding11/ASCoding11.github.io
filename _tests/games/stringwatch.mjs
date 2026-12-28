@@ -5,7 +5,7 @@ const lost = () => __sw.S.mode === 'lost' && !document.querySelector('#res').hid
 const atDoor = (t, id, wait = 1) => t.eval(([id, wait]) => { const h = __sw.TH[id]; h.i = h.route.length - 1; h.wait = wait; h.bell = 1; __sw.place(id); }, [id, wait]);
 // from the note before a night to its morning
 const toMorning = async t => { await t.press('#bClockIn'); await t.needs(() => __sw.S.mode === 'play', 3000, 'the night did not start'); await t.eval(() => { __sw.S.t = 269; }); await t.needs(won, 4000, 'no morning at six'); };
-const ENCORE = 'the fifth night opens the Encore, and an earlier night played again takes nothing away', BOX = 'when the box is empty the shutter on the side he drags himself to stops the Prompter, the other one does not', DAWN = 'six o’clock saves you in the dark too, though nothing works any more', HARDER = 'later nights and later hours are harder, and the crank makes everyone restless';
+const ALONE = 'only one puppet at a time comes to a doorway, so a bang means it is clear', ENCORE = 'the fifth night opens the Encore, and an earlier night played again takes nothing away', BOX = 'when the box is empty the shutter on the side he drags himself to stops the Prompter, the other one does not', DAWN = 'six o’clock saves you in the dark too, though nothing works any more', HARDER = 'later nights and later hours are harder, and the crank makes everyone restless';
 
 export default {
   ready: () => window.__sw && __sw.ready && !document.querySelector('#title').hidden,
@@ -53,6 +53,21 @@ export default {
       await begin(t, 3); const key = await off() < 0 ? 'q' : 'e', p = await t.eval(() => __sw.S.power); await t.key(key, 50); await t.run(4000); const [mode, st, q] = await t.eval(() => [__sw.S.mode, __sw.TH.prom.st, __sw.S.power]); t.same([mode, st], ['play', 0], 'the night, and the Prompter, after four seconds behind the right shutter'); t.check(p - q > 2 && p - q < 4, `his blows took ${(p - q).toFixed(1)}% of the battery`);
       await t.key(key, 50); await t.key(await off() < 0 ? 'e' : 'q', 50); await t.needs(lost, 9000, 'the wrong shutter was down and he never came in'); t.same(await t.eval(() => __sw.S.cause), 'prom', 'who caught you');
     } },
+    [ALONE]: async t => {
+      // the Prompter due ten times with somebody already waiting in one doorway: he always runs at the other
+      for (const [id, side] of [['vell', -1], ['pir', 1]]) {
+        await begin(t, 3); await atDoor(t, id, 60); const sides = [];
+        for (let i = 0; i < 10; i++) { await t.eval(() => { const p = __sw.TH.prom; p.run = 0; p.st = 3; p.m = 9; }); await t.run(50); sides.push(await t.eval(() => __sw.TH.prom.run > 0 && __sw.TH.prom.side)); }
+        t.same(sides, Array(10).fill(-side), `the sides he ran at with ${id} in a doorway`);
+      }
+      // somebody in both: he stays where he is
+      await begin(t, 3); await atDoor(t, 'vell', 60); await atDoor(t, 'pir', 60); await t.eval(() => { const p = __sw.TH.prom; p.st = 3; p.m = 9; }); await t.run(100); t.same(await t.eval(() => __sw.TH.prom.run), 0, 'his run with both doorways taken');
+      // he is on his way: the one in the near hall on that side waits until he has been
+      await begin(t, 3); await t.eval(() => { const p = __sw.TH.prom; p.st = 3; p.m = 9; }); await t.run(50); const side = await t.eval(() => __sw.TH.prom.side), id = side < 0 ? 'vell' : 'pir'; await t.key(side < 0 ? 'q' : 'e', 50);
+      await t.eval(id => { const h = __sw.TH[id]; h.i = h.route.length - 2; h.m = 9; __sw.place(id); }, id); const i = await t.eval(id => __sw.TH[id].i, id);
+      await t.run(1500); t.same(await t.eval(id => [__sw.TH.prom.run > 0, __sw.TH[id].i], id), [true, i], `${id} while the Prompter runs`);
+      await t.needs(() => !__sw.TH.prom.run, 4000, 'he never reached the shutter'); await t.eval(id => { __sw.TH[id].m = 9; }, id); await t.run(100); t.same(await t.eval(id => __sw.TH[id].i, id), i + 1, `${id} once he has gone`);
+    },
     [DAWN]: async t => {
       await begin(t, 2); await t.key('q', 50); await t.eval(() => { __sw.S.power = 0.05; __sw.S.t = 264; }); await t.needs(() => __sw.S.out, 1500, 'the power never ran out'); for (const k of ['q', 'e', 'w', 's']) await t.key(k, 50); await t.page.keyboard.down('a'); await t.run(50); t.same(await t.eval(() => { const S = __sw.S; return [S.doorL, S.doorR, S.vent, S.cams, S.lightL]; }), [false, false, false, false, false], 'shutters, vent, cameras and light without power'); await t.page.keyboard.up('a');
       await t.needs(won, 8000, 'six o’clock came in the dark and the night went on'); t.check(/\b0%/.test(await t.text('#resTip')), 'the results do not say the battery is empty: ' + await t.text('#resTip')); t.same(await t.eval(() => localStorage['stringwatch-night']), '3', 'nights open');
@@ -69,6 +84,8 @@ export default {
     { name: 'the Encore never opens', find: 'if (n < 6 && n + 1 > unlocked)', put: 'if (n < 5 && n + 1 > unlocked)', test: ENCORE },
     { name: 'an earlier night lowers the furthest', find: 'if (n > best) {', put: 'if (true) {', test: ENCORE },
     { name: 'the night picked is not the one played', find: 'pick = k; buildNights();', put: 'buildNights();', test: ENCORE },
+    { name: 'the Prompter runs at a doorway somebody is standing in', find: 'if (sideBusy(p.side = Math.random() < .5 ? -1 : 1) && sideBusy(p.side = -p.side)) p.need', put: 'if (sideBusy(p.side = Math.random() < .5 ? -1 : 1) && false) p.need', test: ALONE },
+    { name: 'somebody walks up while the Prompter runs at that door', find: 'if (TH.prom.run && TH.prom.side === th.side', put: 'if (false && TH.prom.side === th.side', test: ALONE },
     { name: 'any shutter stops the Prompter', find: 'if (p.side < 0 ? S.doorL : S.doorR) {', put: 'if (S.doorL || S.doorR) {', test: BOX },
     { name: 'no shutter stops the Prompter', find: 'if (p.side < 0 ? S.doorL : S.doorR) {', put: 'if (false) {', test: BOX },
     { name: 'the caption names the wrong side', find: "cue('Dragging', p.side, p.run)", put: "cue('Dragging', -p.side, p.run)", test: BOX },

@@ -186,7 +186,7 @@ PART.contrast = async () => {
     const person = (b, outfit) => { seed = 7; const ch = new HK.Char('p', { name: '', color: b.col, look: HK.lookOf(b.look) }); ch.reset(px, py, pz, 0.5); ch.worn = { outfit, pack: 0, bow: 0, victory: 0 }; for (let i = 0; i < 20; i++) ch.animate(1 / 30); return ch; };
     let bare = null;
     // (what the page still builds bit by bit after the match starts, done first, or the ground changes under the pictures)
-    for (let i = 0; i < 40; i++) { K.draw(); await new Promise(k => setTimeout(k, 100)); }
+    for (let i = 0; i < 40 || (!W.litterReady() && i < 600); i++) { K.draw(); await new Promise(k => setTimeout(k, 100)); }
     // (the page must get a breath between pictures, or it keeps every one of them in memory; and now and then it is told to clear up)
     let breaths = 0; const breath = () => new Promise(k => setTimeout(() => { if (window.gc && ++breaths % 6 === 0) gc(); k(); }, 0));
     const each = async (l, fn) => { const o = []; for (let i = 0; i < l.length; i++) { o.push(fn(l[i], i)); await breath(); } return o; };

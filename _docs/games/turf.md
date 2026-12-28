@@ -39,6 +39,9 @@ is in danger, and tumble away when snipped.
   can't be cut by a rival or by its owner; a white ring round the creature runs out with it. In someone's first
   three rounds against bots it lasts 9. Simulated careless beginners mostly died by crossing their own ribbon, not
   from bots, which is why it covers that too.
+  Bots know about their own ring (December 2026): they don't run home from a rival while it will outlast the way back
+  (`calm` in `think`). Before, they did that about 45 times in a 3-minute round, now about 15, and their first patch
+  is bigger. It makes them look smarter, not play stronger: mixed with the old ones they win their even share.
 - **Pace** (`PACES`, `S.pace`, December 2026): speed (184 units a second, was 152), turning (same circle, and the
   end of a turn eases out), bot reactions and boldness, waits and how near a rival people start are one set, so
   change them together. 11 bots offline instead of 9. Pace 0 is the old set and stays: every page says the fastest

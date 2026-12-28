@@ -45,3 +45,6 @@ Howler monkey
 Leaf insect
 Hyrax
 Marine iguana
+
+[add]
+Diplodocus

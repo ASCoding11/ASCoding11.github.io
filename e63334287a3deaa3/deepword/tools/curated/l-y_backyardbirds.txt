@@ -567,6 +567,9 @@ Red-rumped swallow
 Asian house martin
 Common house martin
 Crag martin
+Chicken|hen
+eurasian jay|Jay
+Eurasian siskin|Siskin
 
 [drop]
 beautiful nuthatch

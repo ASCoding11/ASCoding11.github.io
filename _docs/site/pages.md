@@ -74,3 +74,8 @@ The Marketplace doesn't have `<main>` yet.
 **Printing.** The `@media print` block at the end of `pages.css` prints every page that loads it in dark ink on white, in both
 themes, and leaves out the top bar, buttons and pop-up messages. It is print only. Boxed, Hype Cycle Exchange and the
 `play/` pages load this file too, so they print the same way. A page with its own colours needs its own print block.
+
+**Project pictures on Web Development Projects (December 2026):** each card crops its wide picture to a tall box
+(about 630 x 700), so the picture has to be about 1,200 px wide to fill it. That is why `sizes` says 1200px even though
+the card looks half that wide. A Retina screen therefore takes the 1920 px file: Princeton's is
+`explore/princeton/preview-1920.webp` (238 KB), and `preview.jpg` (526 KB) is only the fallback and the link picture.

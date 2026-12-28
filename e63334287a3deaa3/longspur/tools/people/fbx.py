@@ -121,6 +121,15 @@ class Scene:
                 W[bn] = dict(ix=np.asarray(ix.props[0]) if ix else np.zeros(0, int), w=np.asarray(wt.props[0]) if wt else np.zeros(0), link=tl, tr=tr); bones.append(bn)
         return dict(V=V, vert=vert, N=N, UV=UV, tris=np.array(tris), tmat=np.array(tm), mats=mats, bones=bones, W=W)
 
+    def shapes(self, names):
+        """blend shapes by name: {name: (vertex indices, how far each moves)}, in the mesh's own space (the ..._facial.fbx files have them)"""
+        out = {}
+        for i in self.obj:
+            if self.kind[i] == 'Geometry' and self.obj[i].props[2] == 'Shape' and self.name(i) in names:
+                ix = self.obj[i].get('Indexes'); v = self.obj[i].get('Vertices')
+                if ix is not None and len(ix.props[0]): out[self.name(i)] = (np.asarray(ix.props[0]), np.asarray(v.props[0], dtype=np.float64).reshape(-1, 3))
+        return out
+
     def local(self, i, T=None, R=None):
         """a model's local matrix (translation + PreRotation * Lcl Rotation * PostRotation^-1; pivots are not used by these files)"""
         p = self.props(i); t = np.array(p.get('Lcl Translation', [0, 0, 0]), float) if T is None else T; r = p.get('Lcl Rotation', [0, 0, 0]) if R is None else R

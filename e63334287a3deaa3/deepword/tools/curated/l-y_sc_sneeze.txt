@@ -51,14 +51,14 @@ Black pepper
 White pepper
 Cayenne pepper
 Paprika
-Chili peppers|chilli
+Chili peppers|chilli|chillies
 Habanero
 Carolina reaper
 Pepper spray
 Mace
 Mustard
 Hot mustard
-Spicy curry
+Spicy curry|curry
 Hot wings
 Buffalo sauce
 Sriracha
@@ -66,7 +66,7 @@ Kimchi
 Raw onion
 Shallots
 Leeks
-Chopping onions
+Chopping onions|onion cutting|cutting onions
 Smelling salts
 Ammonia
 Vinegar
@@ -176,7 +176,7 @@ Face powder
 Blush
 Glitter
 Body spray
-Deodorant spray
+Deodorant spray|deodorant
 Scented candles
 Potpourri
 Plug-in air freshener
@@ -429,7 +429,7 @@ Smoking
 Hookah
 Chewing gum going down wrong
 Water going down the wrong pipe
-Food going down the wrong pipe
+Food going down the wrong pipe|food going down wrong way
 Crumbs
 Breadcrumbs
 Cracker crumbs
@@ -842,3 +842,11 @@ Stage smoke
 Dry ice fog
 Theater smoke
 Concert
+Fumes
+Infection
+Grit in your eye|grit
+Something in your eye
+Water up your nose|water up nose|water up the nose
+mold|mould
+sad movie|sad film
+eyelash in your eye|eyelash

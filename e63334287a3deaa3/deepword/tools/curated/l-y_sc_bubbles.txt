@@ -569,7 +569,7 @@ Herbal Essences
 Suave shampoo
 Gillette shaving foam
 Barbasol
-Lush bath bomb
+Lush bath bomb|lush
 Mr Bubble bubble bath
 Radox bubble bath
 Matey bubble bath
@@ -714,3 +714,11 @@ Sherbet lemons
 Fizzy cola bottles
 Fizzy worms
 Warheads soda
+Lemonade
+Cuckoo spit
+tonic water|tonic
+gum|chewing gum
+Aero bar|aero chocolate
+tea kettle|kettle
+boiling water|pan of water
+bread dough|bread

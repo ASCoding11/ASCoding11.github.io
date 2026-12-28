@@ -34,3 +34,7 @@ Trelew
 Cafayate
 Puerto Iguazu
 Rio Gallegos
+
+[add]
+Puerto Iguazu|iguazu
+Villa Carlos Paz|carlos paz
