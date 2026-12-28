@@ -14,7 +14,7 @@
     pip: { dmg: 10, sp: 1.18, chain: ['jab', 'cross', 'hook', 'hopKick'], lunge: 8.5, col: '#fff3c0', dodge: 10.5, wrapN: 1, wrapT: 5, wcd: 3 }
   };
   // how near each blow wants to be, chest to chest, so that it gets there (tests/moves.js measures it), and what it is for: h the face, c the middle of him
-  var REACH = { right: 1.0, left: .90, haymaker: .92, uppercut: .92, jab: .86, cross: .92, hook: .84, kick: 1.04, whirl: .84, hopKick: .92 }, FACE = /^(right|left|haymaker|uppercut|jab|hook|whirl)$/;
+  var REACH = { right: 1.0, left: .90, haymaker: .92, uppercut: .74, jab: .86, cross: .92, hook: .84, kick: 1.04, whirl: .84, hopKick: .92 }, FACE = /^(right|left|haymaker|uppercut|jab|hook|whirl)$/;
   // off the ground each of them has their own four: Marlow winds up and hammers down, Dez is all legs, Pip is quick hands and one good kick
   var AIR = { marlow: ['right', 'left', 'uppercut', 'haymaker'], dez: ['jab', 'kick', 'cross', 'whirl'], pip: ['jab', 'cross', 'hook', 'kick'] }, traps = [];
   TL.Fight = function (H) {
@@ -100,7 +100,7 @@
     var fc = new V3(); H.drawFight = function (dt, c) {
       if (H.spinKick > 0) { H.spinKick -= dt; }
       // the fist goes to the face or the ribs it is meant for, not to where the capture's sparring partner stood
-      a.strikeAt = null; if (act && act.nm && act.f && act.f.a && act.f.alive) { var bn = act.f.a.bones, fc2 = FACE.test(act.nm), tb = fc2 ? bn.Head : bn.spine_03; if (tb) { act.f.a.root.updateMatrixWorld(true); tb.getWorldPosition(at0); v0.set(b.c.x - at0.x, 0, b.c.z - at0.z).normalize(); at0.addScaledVector(v0, fc2 ? .19 : .25); at0.y += fc2 ? .06 : -.08; if (/ick|whirl/.test(act.nm)) at0.y += .35 * a.hs + (fc2 ? -.12 : -.05); a.strikeAt = at0; } } if (lineTo && H.keepLine) { lineT += dt; a.root.updateMatrixWorld(true); a.bones.hand_r.getWorldPosition(v0); fc.copy(lineTo.p || lineTo.aim || lineTo.c || lineTo); H.lines[1].show(v0, fc, M.smooth(lineT / .09), .03, .8); }
+      a.strikeAt = null; if (act && act.nm && act.f && act.f.a && act.f.alive) { var bn = act.f.a.bones, fc2 = FACE.test(act.nm), tb = fc2 ? bn.Head : bn.spine_03; if (tb) { act.f.a.root.updateMatrixWorld(true); tb.getWorldPosition(at0); v0.set(b.c.x - at0.x, 0, b.c.z - at0.z).normalize(); at0.addScaledVector(v0, fc2 ? .19 : .25); at0.y += fc2 ? .06 : -.08; if (act.nm === 'uppercut') { at0.addScaledVector(v0, -.05); at0.y -= .17; } if (/ick|whirl/.test(act.nm)) at0.y += .35 * a.hs + (fc2 ? -.12 : -.05); a.strikeAt = at0; } } if (lineTo && H.keepLine) { lineT += dt; a.root.updateMatrixWorld(true); a.bones.hand_r.getWorldPosition(v0); fc.copy(lineTo.p || lineTo.aim || lineTo.c || lineTo); H.lines[1].show(v0, fc, M.smooth(lineT / .09), .03, .8); }
       // danger: the line round the forearm shivers where everybody can see it
       if (H.player && H.danger > .2 && !G.cine) { a.bones.hand_r.getWorldPosition(v0); a.bones.lowerarm_r.getWorldPosition(v1); for (var i = 0; i < 2; i++) { v2.lerpVectors(v0, v1, Math.random()); F.p({ x: v2.x, y: v2.y, z: v2.z, vx: M.rnd(-1, 1), vy: M.rnd(0, 1.4), vz: M.rnd(-1, 1), life: .22, s0: .07 + .06 * H.danger, s1: .01, r: 5, g: 1.4, b: .5, tile: F.TILE.GLOW }); } }
       kite(dt, c); if (H.who === 'dez') tail(dt); };
