@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: your character puts its arms into building": "Battle Royale: tu personaje mueve los brazos al construir",
+    "Battle Royale": "Battle Royale",
+    "Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.": "Al colocar una pieza ahora se mueven los dos brazos y el pecho: la pared se levanta, el suelo se empuja hacia abajo y la rampa se alza de abajo arriba.",
+    "Your hands flick out when you go into build mode or swap to another piece.": "Tus manos se abren de golpe al entrar en el modo de construcción o al cambiar de pieza.",
     "Battle Royale: leans into a run, debris stays on slopes": "Battle Royale: inclinación al correr y escombros que se quedan en las cuestas",
     "Battle Royale": "Battle Royale",
     "Characters lean into a start and rock back to a stop.": "Los personajes se inclinan al arrancar y se echan hacia atrás al frenar.",

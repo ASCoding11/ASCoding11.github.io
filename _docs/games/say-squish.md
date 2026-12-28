@@ -89,8 +89,12 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. With three or more players the best bots (0.7 and up) also go to the edge to meet ducklings still
-  walking on. The ordinary bots don't: giving it to them was tried, and with five players the best bot won less often. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
+  ones when time is short. With three or more players the better bots also go to the edge to meet ducklings still
+  walking on: `pro` in `core.js` rolls for it afresh for each photo, never at 0.55 and below, about one photo in five at 0.62, always from 0.9 (the same scale as the
+  stick in Selfie Stick, and as the best bots' tricks in Who Was It?). It used to be every photo from 0.7 and never below, so at a table of four, against three of 0.5, a
+  bot of 0.69 won 24% and one of 0.71 won 32%; now it is 33% and 33%. In Who Was It? at three players that was 35% and 54%, now 44% and 43% (240 to 400 games each). Bots in
+  a show reach 0.65 at most, so players see the trick now and then from the sharpest bot. Pile Up's bots still change all at once at 0.7: spreading that out showed up an
+  older fault in how a pile is taken over by another phone (`under` looks 0.6 around, `ride` lets people stand up to 0.66 off the middle), and that comes first. The ordinary bots don't: giving it to them was tried, and with five players the best bot won less often. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
   in the old one eight people knocked each other over so much that playing well lost.
 - **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
   your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time
@@ -336,6 +340,7 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 3 and with 6 to 8 is a little under it.
   Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot
   in a show reaches any more (next point), nor any bot in a solo job of those rounds. They are kept for measuring how a good player does.
+  Two of them have since been let in little by little from 0.55 up: the ducklings' and Who Was It?'s (`pro`, see Ducks in a Row).
 - **One bot to beat** (December 2026): the bots used to be nearly alike, so nobody at the table was good or bad. `SPREAD` in `show.js` gives each its own
   skill by the order they sit down: the first is the best (0.6 in a quick game, 0.65 online) and the rest go from 0.2 to 0.55. The first round's card says who
   to watch out for (`Sh.rival`). It was 0.2 sharper still at first (0.8 and 0.85), and that was too much. The

@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.9', title: 'Battle Royale: your character puts its arms into building', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.',
+      'Your hands flick out when you go into build mode or swap to another piece.']},
     {date: '2026-12-28', version: '2.250.8', title: 'Battle Royale: leans into a run, debris stays on slopes', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Characters lean into a start and rock back to a stop.',
