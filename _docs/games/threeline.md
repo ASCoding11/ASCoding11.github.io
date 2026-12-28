@@ -201,6 +201,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 
 **Halogen's blink** (`dash` in `js/machines.js`): he lands only on a clear spot on the roof, at least 2.2 m from the hero in the dark and 3.6 m in the light. A spot over the edge or inside a vent gets him pushed out in the same step, with his feet still on the old spot, and his hips and hands jump half a metre. Anything that moves an actor in one step also sets `pp` to `pos` and `_lk` to null.
 
+**A raised arm always comes down, and feet ease in and out by distance**: `m.drop()` in `js/machines.js` lowers a boss's raised arm whenever his blow is cut off (a daze, the end of a round, a rush that ends on a wall). Call it anywhere a new cut-off is added. `AP._near` in `js/chars.js` fades the feet and hips pass over a quarter second when the camera crosses the near distance (7 m on Low); switching it in one frame made hips jump. Checked by `tests/arms.js`.
+
 **How a beaten man comes to rest** (December 2026; `js/rag.js`): a joint only counts what is under its own feet as floor, so one that touches the side of a box is pushed out and not lifted onto it, and while his hips hang over a drop nothing holds his head or arms to the edge (`hang`), so he slides off. Before, 8 of 72 men thrown at a roof vent stayed hanging from it upright. `tests/falls.js` checks it.
 - **Rings along the ground** (December 2026; `X.wave` in `js/machines.js`, `F.surge` in `js/fx.js`, `tests/boss.js engine`): the machines of
   chapters 3 and 5 and the giant send one out. It is a low wall that covers what is behind it, so it is seen on snow. The line trembles for the
