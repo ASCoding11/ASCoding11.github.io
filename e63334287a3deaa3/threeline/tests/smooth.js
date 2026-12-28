@@ -2,7 +2,7 @@
 // Where a hero goes from the air to a wall, from creeping to running on it, or off a line, two poses are laid over each other. The jump is how much further a hand
 // or foot moves from the hips in one frame than in the frame before. No blows are thrown, so nothing is meant to be that sudden.
 //   node tests/smooth.js [heroes] [seconds]      needs a server on 8000 from the repo's root, or PORT=     SD= another flight     ALL=1 every jump over 25 cm
-// December 2026, 60 seconds: before, marlow had 13 over 40 cm (up to 71) and pip 6 (up to 101: the arm swapped sides). Since: see LIM.
+// December 2026, 60 seconds: before, marlow had 26 over 40 cm (up to 71), dez 23 (74) and pip 6 (101: the arm swapped sides). Since: 0, 3 and 0, see LIM.
 const { chromium } = require('playwright');
 const CH = { marlow: 1, dez: 2, pip: 3 }, LIM = { most: 45, over: 3 }, who = (process.argv[2] || 'marlow,dez,pip').split(','), secs = +(process.argv[3] || 60), SD = process.env.SD || 5555;
 (async () => {
