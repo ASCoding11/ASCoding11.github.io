@@ -43,7 +43,38 @@ function mine(id) {
 }
 // which frames a foot is down, from its ball's path over the ground: within 2.5 cm of its lowest, and slower than a third of the way of walking
 function down(L, speed, hz, loop) { const n = L.length - 1, lo = Math.min(...L.map(p => p[1])); return L.map((p, i) => { const i0 = Math.max(0, i - 1), i1 = Math.min(n, i + 1); return p[1] < lo + 0.025 && Math.hypot(L[i1][0] - L[i0][0], L[i1][2] - L[i0][2]) * hz / (i1 - i0) < speed / 3 + 0.1; }); }
-// recipe -> { n, dur, loop, Q [frame][joint], P, meta }.  o: fps, from, to (seconds of play), still (the ground it covers is taken out evenly), lunge (taken out as js/peds.js throws somebody aside: fast, slowing to nothing at this share of the time), zero (starts over the root), air (the height of a jump is taken out: the game throws the body), arms (a run to take the arms from)
+// somebody getting their breath back: any standing loop bent over with both hands on the knees.  knees: how far the back leans (degrees); breath: the captured
+// breathing, that many times as deep; wide, back, sink: how far (m) each foot moves out, the hips go back and down; gun=1: only the left hand, the right arm hangs.  The feet stay where the capture has them.
+function onKnees(Q, P, o) {
+  const A = { idx: Object.fromEntries(BONES.map((b, i) => [b, i])) }, N = Q.length - 1, sub = (a, b) => a.map((x, i) => x - b[i]), mad = (a, b, k) => a.map((x, i) => x + b[i] * k), nrm = v => { const l = Math.hypot(...v); return v.map(x => x / l); }, cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const ax = (v, a) => { const s = Math.sin(a / 2); return [v[0] * s, v[1] * s, v[2] * s, Math.cos(a / 2)]; }, arc = (a, b) => { const c = cr(a, b), w = 1 + dt(a, b); return m.qn([c[0], c[1], c[2], w]); }, flat = (v, n) => nrm(mad(v, n, -dt(v, n)));
+  const fk = i => joints(A, { q: [].concat(...Q[i]), p: P[i] }), par = b => rig.names[rig.parents[IDX[b]]], put = (i, b, G, q) => { Q[i][A.idx[b]] = m.qn(m.qm([], qi(G[par(b)]), q)); }, spin = (i, b, R) => { const G = fk(i).G; put(i, b, G, m.qm([], R, G[b])); };
+  // upper bone, lower bone and end bone to a point, the middle joint towards the pole
+  const reach = (i, u, l, e, to, pole) => {
+    let X = fk(i).X; const a = Math.hypot(...sub(X[l], X[u])), b = Math.hypot(...sub(X[e], X[l])), v = sub(to, X[u]), d = Math.min(Math.hypot(...v), (a + b) * 0.998), t = nrm(v), h = (a * a - b * b + d * d) / (2 * d), k = flat(sub(pole, X[u]), t), mid = mad(mad(X[u], t, h), k, Math.sqrt(Math.max(0, a * a - h * h)));
+    spin(i, u, arc(nrm(sub(X[l], X[u])), nrm(sub(mid, X[u])))); X = fk(i).X; spin(i, l, arc(nrm(sub(X[e], X[l])), nrm(sub(to, X[l]))));
+  };
+  const SP = ['spine_01', 'spine_02', 'spine_03', 'clavicle_l', 'clavicle_r', 'neck_01', 'Head'], deep = o.breath || 1;
+  SP.forEach(b => { const j = A.idx[b], mean = [0, 0, 0, 0]; for (let i = 0; i < N; i++) { const s = Math.sign(Q[i][j].reduce((t, x, c) => t + x * Q[0][j][c], 0)) || 1; Q[i][j].forEach((x, c) => { mean[c] += x * s; }); } m.qn(mean); for (let i = 0; i < N; i++) { let d = m.qn(m.qm([], qi(mean), Q[i][j])); if (d[3] < 0) d = d.map(x => -x); const w = Math.acos(Math.min(1, d[3])) * deep, l = Math.hypot(d[0], d[1], d[2]); if (l > 1e-6) Q[i][j] = m.qn(m.qm([], mean, [0, 1, 2].map(c => d[c] / l * Math.sin(w)).concat(Math.cos(w)))); } });
+  const g = o.knees * RAD, wide = o.wide === undefined ? 0.07 : o.wide, bk = o.back === undefined ? 0.2 : o.back, sink = o.sink === undefined ? 0.07 : o.sink;
+  for (let i = 0; i < N; i++) {
+    const X0 = fk(i).X, G0 = fk(i).G, foot = {}; for (const [s, e] of [['l', 1], ['r', -1]]) foot[s] = mad(X0['foot_' + s], [1, 0, 0], e * wide);
+    P[i] = m.qrot([], R0i, mad(X0.pelvis, [0, -sink, -bk], 1));
+    [['pelvis', 0.5], ['spine_01', 0.16], ['spine_02', 0.17], ['spine_03', 0.17], ['neck_01', o.head === undefined ? -0.12 : -o.head * 0.4], ['Head', o.head === undefined ? -0.18 : -o.head * 0.6]].forEach(x => spin(i, x[0], ax([1, 0, 0], g * x[1])));
+    for (const [s, e] of [['l', 1], ['r', -1]]) {
+      const kn = mad(foot[s], [e * 0.1, 0.5, 0.6], 1); reach(i, 'thigh_' + s, 'calf_' + s, 'foot_' + s, foot[s], kn); put(i, 'foot_' + s, fk(i).G, G0['foot_' + s]);
+      if (o.gun && s === 'r') { put(i, 'upperarm_r', fk(i).G, m.qn(m.qm([], ax([1, 0, 0], -2 * RAD), G0.upperarm_r))); continue; }   // something in this hand: the arm hangs
+      const X = fk(i).X, hip = X['thigh_' + s], knee = X['calf_' + s], f = nrm(sub(knee, hip)), top = flat(sub(knee, mad(hip, sub(foot[s], hip), 0.5)), f), palm = mad(mad(hip, sub(knee, hip), 0.9), top, 0.085), wrist = mad(mad(palm, f, -0.07), top, 0.02);
+      reach(i, 'upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, wrist, mad(X['upperarm_' + s], [e * 0.5, -0.1, -0.25], 1));
+      // the hand: its fingers down the thigh and a little inwards, its palm on it; half of the turn is the forearm's
+      let F = fk(i), H = F.X['hand_' + s]; const fi = nrm(sub(F.X['middle_01_' + s], H)), up = flat(cr(sub(F.X['index_01_' + s], F.X['pinky_01_' + s]).map(x => x * e), fi), fi), want = flat(mad(f, [-e, 0, 0], 0.25), top);
+      const R1 = arc(fi, want), u1 = m.qrot([], R1, up), an = Math.atan2(dt(cr(u1, top), want), dt(u1, top)), R = m.qm([], ax(want, an), R1), hand = m.qn(m.qm([], R, F.G['hand_' + s])), fo = nrm(sub(H, F.X['lowerarm_' + s])), rel = R[3] < 0 ? R.map(x => -x) : R, tw = 2 * Math.atan2(dt(rel, fo), rel[3]);
+      spin(i, 'lowerarm_' + s, ax(fo, tw * 0.5)); put(i, 'hand_' + s, fk(i).G, hand);
+    }
+  }
+  Q[N] = Q[0]; P[N] = P[0];
+}
+// recipe -> { n, dur, loop, Q [frame][joint], P, meta }.  o: fps, from, to (seconds of play), still (the ground it covers is taken out evenly), lunge (taken out as js/peds.js throws somebody aside: fast, slowing to nothing at this share of the time), zero (starts over the root), air (the height of a jump is taken out: the game throws the body), arms (a run to take the arms from), knees (bent over with the hands on the knees: see onKnees)
 function bake(rec, under, o) {
   o = o || {}; const r = typeof rec === 'string' ? MK.recipe.read(rec) : rec, c = (mine(r.move), MK.moves[r.move]); if (!c) throw new Error('no move ' + JSON.stringify(rec));
   const sl = Object.assign({}, under, r.sliders), p = new MK.Player(); p.looping = !!c.loop; if (!p.play(r.move, sl, { blend: 0 })) throw new Error(r.move + ' is not ready');
@@ -56,6 +87,7 @@ function bake(rec, under, o) {
     Q.push(Q[0]); P.push(P[0]);
     const tr = p.pose.travel, sp = Math.hypot(tr[0], tr[2]), meta = { speed: +sp.toFixed(3) };
     if (sp > 0.05) { meta.stride = [+(tr[0] * T).toFixed(3), +(tr[2] * T).toFixed(3)]; meta.contacts = {}; for (const [s, S] of [['l', 'L'], ['r', 'R']]) { const L = []; clip.contacts[S].forEach(I => { let a = I[0] - ph0, b = I[1] - ph0; while (a < -1e-6) { a++; b++; } if (b > 1.0001) { L.push([a, 1], [0, b - 1]); } else L.push([a, b]); }); L.sort((x, y) => x[0] - y[0]); const M = []; L.forEach(I => { const l = M[M.length - 1]; if (l && I[0] - l[1] < 0.02) l[1] = Math.max(l[1], I[1]); else M.push(I.slice()); }); meta.contacts[s] = M.map(I => I.map(x => +x.toFixed(3))); } }
+    if (o.knees) onKnees(Q, P, o);
     return { n, dur, loop: true, Q, P, meta: Object.assign(meta, { src: MK.recipe.write(r.move, sl) }), tol: 2e-3 };
   }
   dur = t1 - t0; const fps = o.fps || (clip.marks && clip.marks.hit !== undefined ? 60 : 30); n = Math.max(4, Math.round(dur * fps)) + 1; let t = 0; p._eval(0, true); const h = dur / (n - 1), sub = Math.max(1, Math.round(h * 120)); while (t < t0 - 1e-6) { const d = Math.min(1 / 60, t0 - t); t += d; p.t = t; p._eval(d, false); }

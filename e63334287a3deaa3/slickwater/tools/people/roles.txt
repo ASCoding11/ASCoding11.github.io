@@ -86,11 +86,14 @@ standing F: my_idleF stance=54 low=8 elbows=60
 walk: my_walk speed=46 stride=33 lift=36 armSwing=34 twist=34 elbows=62 stance=56 low=7 bounce=40
 walk F: my_walkF speed=48 stride=35 lift=36 armSwing=34 twist=34 elbows=62 stance=55 low=7 bounce=40
 character: young
-walk: my_cool bounce=62 armSwing=60 twist=60 hipSway=56 look=46 overlap=14 loose=6
-walk F: my_coolF bounce=62 armSwing=58 twist=58 look=46 overlap=14 loose=6
+walk: walkGame bounce=60 loose=8 overlap=14 armSwing=54
+walk F: walkGame bounce=56 hipSway=60 armsOut=42 stance=42 loose=8 overlap=14 armSwing=46
 
 # ---- new ones that everybody can use
 character: any
-breathe: idleBreathe lean=60 bend=90
+# out of breath after a sprint: bent over, the hands on the knees (knees and breath are options of the kit, not sliders)
+breathe: idleBreathe speed=60 [knees=62 breath=4]
+# the same with a pistol in the right hand, which hangs
+breatheGun: idleBreathe speed=60 [knees=54 breath=4 gun=1]
 # out of the way of a car: no fighter's roll, a lunge that nearly ends on the nose
 trip: stumble2 armSwing=54 [from=0.4 to=1.62 lunge=0.58]

@@ -20,6 +20,12 @@
   var NONE = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, down: function () { return false; }, pressed: function () { return false; } };
   function In() { var p = RP.G.player; return p && p.locked || RP.Switch && RP.Switch.busy ? NONE : RP.In; }
   // what they carry tells (p.load, kilos): from about 4 kg slower, over 10 no climbing. p.strong: 1, or more for Jonah
+  // out of breath, no more than a pistol in hand and nothing else to do for half a second: hands on the knees. Any step, act or scene ends it at once
+  function breathless(p, a, dt, free) {
+    if (!p.puffed || !free || p.state !== 'move' || p.speed > 0.15 || p.wantSpeed > 0 || p.stealth || p.locked || p.melee || a.held && !a.held.userData.oneHand || a.moves.length || a.fulls.length) { p.stillT = 0; return null; }
+    p.stillT = (p.stillT || 0) + dt; if (p.stillT < 0.5) return null;
+    a.feel('tired', 1.5); return a.held ? 'breatheGun' : 'breathe';
+  }
   function heavy(p) { return Math.max(0, (p.load || 0) / (p.strong || 1) - 4); }
   // a car isn't a crate: its bonnet and boot are lower than its roof, for feet, cover, bullets and the camera (`prof` in
   // world.js). Shares of its length and height, back to front; a type can bring its own (ty.prof); vans and buses stay boxes
@@ -97,7 +103,7 @@
   // another body for the same player (js/switch.js); gives back the one they had
   P.body = function (p, who) {
     var old = p.actor, a = RP.Chars.spawn(who); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a); old.hold(null); old.setBack(null); old.root.visible = true; if (old.bones.Head) old.bones.Head.scale.setScalar(1); old.strikeAt = null;
-    p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
+    p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.puffed = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
     RP.R.scene.add(a.root); a.root.position.copy(p.pos); a.root.rotation.y = p.yaw; p.actor = a; if (p.vehicle) a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); return old;
   };
   // put down somewhere else (Game.go: a ride by phone, the other lead, a jump in the story): nothing of the old place holds on. Cover, a ladder or a vault would pull them straight back
@@ -274,6 +280,8 @@
     p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina * (1 + heavy(p) * 0.1));
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
+    // run until there is little breath left, and they need a moment: standing still they bend over, hands on the knees (breathless)
+    if (p.sprinting && p.stamina < 0.35) p.puffed = true; else if (p.stamina > 0.75) p.puffed = false;
     var target;
     if (p.stealth) { target = wantSprint ? TU.stealthJog : TU.stealthWalk; target = pace(mag, target * 0.7, target); }
     else if (p.aiming) target = pace(mag, TU.aimWalk, TU.aimJog);
@@ -1183,7 +1191,7 @@
     var moving = p.speed > 3.2 && p.state === 'move';
     if (p._wasFast && p.state === 'move' && p.accel < -6 && p.speed < 3 && !a.moveOf('brake') && !p.melee) a.move('brake', { stack: true });
     p._wasFast = moving;
-    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
+    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : breathless(p, a, dt, (d.unarmed || pistol) && !fighting && !aimingPose), p.stillT > 0 ? 0.5 : 0.35);
     if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
     a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0, want: p.state === 'move' ? p.wantSpeed || 0 : 0 });

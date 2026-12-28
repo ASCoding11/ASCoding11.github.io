@@ -49,6 +49,11 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Any scene can be skipped** with Space (Skip on a phone): a plain slide with two or three lines, Space again goes on (`js/story/skip.js`; the lines with a `!` in `js/story/lines/*.js`; Settings > Story scenes > Short version
   shows the slide by itself). `tests/skip-check.js` compares each scene watched and skipped, `SKIP=1 node tests/story-play.js <mission> 0` plays a mission with all of them skipped.
 - **Moves:** joints that snapped are evened out when clips are unpacked (`js/anim.js`), people lean into a start (`st.want` in `js/chars.js`), Mara sprints. `tests/strip.js`, `moves.js` and `acts.js` make film strips. Nobody has seen them move on a real graphics card.
+- **Out of breath:** a sprint until the ring is empty leaves the player hands on knees after half a second of standing still,
+  with fists or a pistol (the pistol arm hangs), until the breath is back or they move (`breathless` in `js/player.js`, clips
+  `breathe` and `breatheGun`, `tests/puff-check.js`). Not with a long gun, while sneaking or in a scene.
+- **Young people's walk** is now the capture `walkGame`, springy with soft knees (`tools/people/roles.txt`, `character: young`).
+  The captured `diveRoll` was filmed beside the player's roll and left out: it ends sideways in a crouch, ours ends standing.
 - **Try again and Continue** give both thieves back what they had at the checkpoint (`cp.two`), and nobody is left standing there. `tests/pockets-check.js`.
 - **Nobody talks behind a black screen** while a room is still loading (`K.black` in `js/story/kit.js`).
 - **The far crowd** broke and was switched off for good when somebody pressed New game while it was still being prepared (`H.seen` in `js/through.js`).
