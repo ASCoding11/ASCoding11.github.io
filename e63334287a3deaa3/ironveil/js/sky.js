@@ -53,7 +53,7 @@
   // mission 3: 01:20, a town on fire behind the yard. A black night, the glow low on the horizon and on the underside of the smoke,
   // no moon and no disc of any kind (until 23 December 2026 the whole sky was orange with a pale round glow in it, and it read as a
   // sunset). What you play by is the ground's own light: enough of it, cold from above and warm from the fire's side, to see a man
-  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.9, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 1.35, fog: [0.034, 0.028, 0.034], fogD: 0.0115, env: 1.35,
+  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.9, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 3.4, fog: [0.034, 0.028, 0.034], fogD: 0.0115, env: 1.35,
     zen: [0.006, 0.008, 0.016], hor: [0.020, 0.017, 0.022], cloudA: [0.007, 0.008, 0.013], cloudB: [0.030, 0.017, 0.016], rim: [0.015, 0.006, 0.003], halo: [0, 0, 0], disc: 0, fire: 0.6, band: [0.035, 0.011, 0.003], below: [0.008, 0.006, 0.006], fig: [1.2, 0.9, 0.65], far: 4.7, cover: 0.1, ash: 1, dust: 0.75, wet: 0.2 });
   // mission 5: the hour before sunrise over the sea. No moon and no hard shadows: a pale green east, mist off the water
   MOODS.sea = like('clear', { sun: [0.8, 0.3, -0.5], light: [0.62, 0.86, 0.9], lightI: 0.85, hemiSky: [0.17, 0.27, 0.32], hemiGnd: [0.055, 0.065, 0.062], hemiI: 1.05, fog: [0.07, 0.104, 0.114], fogD: 0.0115, env: 1.3,
