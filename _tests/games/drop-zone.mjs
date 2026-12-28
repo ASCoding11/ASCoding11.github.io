@@ -1072,6 +1072,15 @@ export default {
         const back = await head(); t.check(Math.abs(Math.atan2(Math.sin(back[0] - yaw), Math.cos(back[0] - yaw))) < 0.15 && back[1] > -0.2, 'the head did not come back');
       }
     },
+    'a knocked-out bot’s things are drawn small under the body until it puffs away': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz, b = window.__b; b.inv = [{ t: 'ar', r: 2, n: 20 }, { t: 'bd', n: 3 }, null, null]; b.ammo = { L: 30, M: 0, S: 0, H: 0 }; D.die(b, D.player.id, 'ar'); });
+      // how big each thing on the ground is drawn
+      const sizes = () => t.eval(() => Object.values(__dz.itemIM).flatMap(m => [...Array(m.count)].map((_, i) => { const a = m.instanceMatrix.array, o = i * 16; return Math.hypot(a[o], a[o + 1], a[o + 2]); })).sort((x, y) => x - y));
+      await t.run(400); const low = await sizes(), held = await t.eval(() => __dz.itemList.length); await t.run(2200); const full = await sizes();
+      t.check(held >= 3 && low.length >= 3 && low.length === full.length, `the things were not all there and drawn at once: ${held} things, ${low.length} drawn, then ${full.length}`);
+      t.check(low.every((v, i) => v < full[i] * .5), `drawn over the body at ${low.map((v, i) => (v / full[i]).toFixed(2)).join(', ')} of their size`);
+    },
     'a Mac shortcut does not leave you walking by itself': async t => {
       await land(t); await t.run(300); const at = () => t.eval(() => [__dz.player.pos.x, __dz.player.pos.z]); await cmd(t, 'KeyS', 's'); await t.run(100); const a = await at(); await t.run(700); const b = await at(); t.check(Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2, 'you walk on by yourself after Cmd and S');
     },
@@ -1189,6 +1198,7 @@ export default {
     { name: 'broken pieces all land at the height they started over', find: 'g=groundAt(x,z,y0-b.off+.1);if', put: 'g=b.g0!=null?b.g0:(b.g0=groundAt(x,z,y0-b.off+.1));if', test: 'on a slope, what breaks off comes to rest on the ground under each piece' },
     { name: 'the chest does not lean into a start or a stop', find: 'u.bones[1].rotation.x-=u.ln;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
     { name: 'the hips drop at a stop and take the boots into the ground', find: 'L.quaternion.premultiply(_lq.setFromUnitVectors(_kd,_sv.normalize()));L.k=lo;', put: '', test: 'you lean into a start and rock back to a stop, and the chest comes to rest' },
+    { name: 'the loot covers the body that dropped it', find: 'sk=fell[j+1];', put: 'sk=1;', test: 'a knocked-out bot’s things are drawn small under the body until it puffs away' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
