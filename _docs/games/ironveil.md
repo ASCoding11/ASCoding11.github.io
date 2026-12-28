@@ -721,6 +721,9 @@ sandbags), the drive down an avenue of limes to the lodge at the main gate, and 
 to the east the terrace, and the stable yard behind its wall, with the stables along its north side (a hayloft over
 them), the coach house on its east side (its arch leads to the back gate), and on its south side the signals office
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
+The study's bookcases (`bookcase` and `shelf` in `js/maps/chateau.js`) hold single books, each with its own width, height, depth
+and colour, some in matching sets with gilt bands and some leaning. They were blocks half a metre wide before, which read as
+brickwork. The books take their sizes from the case's own random stream, so nothing else in the house moves.
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
 you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
