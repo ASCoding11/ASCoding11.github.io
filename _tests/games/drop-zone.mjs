@@ -571,7 +571,7 @@ export default {
         await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(300);
       }
     },
-    'a pickaxe swung at a wall stops at its face, not inside it, for you and another player': async t => {
+    'a crowbar swung at a wall stops at its face, not inside it, for you and another player': async t => {
       await field(t);
       await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); const D = __dz, p = D.player; p.mats = 999; p.pitch = 0; p.yaw = 0; D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec('wall'), p); D.mode = 'combat'; p.inv = [null, null, null, null]; D.selectSlot(p, -1); });
       await t.run(700); await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(600);
@@ -580,14 +580,19 @@ export default {
       await t.eval(() => { const D = __dz, p = D.player; p.cd = 0; D.playerShoot(); __b.kick = 1; __b.swAt = performance.now(); __b.swHit = true; });
       // the furthest any of the bar (head, middle, grip) gets past the wall's face over the swing, yours then the other's (negative: short of it)
       const far = [-9, -9];
+      // and how far out to the side the left hand gets once it has let go of the bar (metres from the middle of the body)
+      const wide = [0, 0];
       for (let i = 0; i < 14; i++) { await t.run(33);
+        const w = await t.eval(() => [__dz.player, __b].map(e => { const m = e.model, u = m.userData, V = e.pos.constructor; m.updateMatrixWorld(true); return -m.worldToLocal(u.bones[4].localToWorld(new V(.169, -.013, -.325))).x; }));
+        w.forEach((d, k) => { wide[k] = Math.max(wide[k], d); });
         const now = await t.eval(() => { const D = __dz, p = D.player; __b.local = true; D.animModel(__b, .033); __b.local = false;
           return [p, __b].map(e => { const g = e.model.userData.gun, V = p.pos.constructor, f = [-Math.sin(e.yaw), -Math.cos(e.yaw)]; e.model.updateMatrixWorld(true);
             return g.visible ? Math.max(...[[0, .1, -.8], [0, 0, -.5], [0, 0, 0]].map(q => { const v = new V(...q).applyMatrix4(g.matrixWorld); return (v.x - e.pos.x) * f[0] + (v.z - e.pos.z) * f[1] - __face; })) : null; }); });
-        now.forEach((d, k) => { t.need(d !== null, 'no pickaxe in the hand'); far[k] = Math.max(far[k], d); }); }
-      t.check(far[0] < .03, `your pickaxe goes ${(far[0] * 100).toFixed(0)} cm past the wall`);
-      t.check(far[1] < .03, `another player's pickaxe goes ${(far[1] * 100).toFixed(0)} cm past the wall`);
+        now.forEach((d, k) => { t.need(d !== null, 'no crowbar in the hand'); far[k] = Math.max(far[k], d); }); }
+      t.check(far[0] < .03, `your crowbar goes ${(far[0] * 100).toFixed(0)} cm past the wall`);
+      t.check(far[1] < .03, `another player's crowbar goes ${(far[1] * 100).toFixed(0)} cm past the wall`);
       t.check(far[0] > -.2 && far[1] > -.2, `the swing no longer reaches the wall (${far.map(d => (d * 100).toFixed(0))} cm)`);
+      t.check(wide[0] < .7 && wide[1] < .7, `the free arm sticks out ${wide.map(d => (d * 100).toFixed(0))} cm to the side`);
     },
     'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
       await field(t);
@@ -1165,7 +1170,8 @@ export default {
     { name: 'reduced motion tips the body on its side into the ground', find: 'fallPose(e,u,RM?9:t,Math.max(.001,sc));', put: 'if(RM){m.rotation.set(0,e.yaw,1.5);m.position.set(e.pos.x,e.pos.y+.25,e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));', test: 'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held' },
     { name: 'the flash of a tipped gun stays at the wall', find: 'if(tip&&gunUp(e))dir=barrelDir(e).clone();', put: 'if(tip&&gunUp(e))q=p;', test: 'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there' },
     { name: 'a gun sticks through the wall it is pressed to', find: 'if(out>room){', put: 'if(0){', test: 'pressed to a wall, a gun is drawn back and tipped up, not through it, and comes down again on stepping away' },
-    { name: 'a pickaxe goes into the wall it hits', find: 'if(v.z<z0){const w=', put: 'if(0){const w=', test: 'a pickaxe swung at a wall stops at its face, not inside it, for you and another player' },
+    { name: 'the free arm sticks out from a swing up close', find: 'if(fk_>.001){_pe', put: 'if(0){_pe', test: 'a crowbar swung at a wall stops at its face, not inside it, for you and another player' },
+    { name: 'a crowbar goes into the wall it hits', find: 'if(v.z<z0){const w=', put: 'if(0){const w=', test: 'a crowbar swung at a wall stops at its face, not inside it, for you and another player' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },

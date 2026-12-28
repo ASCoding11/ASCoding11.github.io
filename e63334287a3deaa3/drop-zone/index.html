@@ -4548,6 +4548,8 @@ const SWING_END=.45,SWING_HIT=140,HIT_STOP=.065,SWING_REL=.16;
 // Catmull-Rom through four values at t (0 to 1, between b and c)
 const crom=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
 const CB_POLE=new V3(1,-.7,.25);
+// the left arm once a swing close to something has to let go of the bar: low by the side, the elbow bent, as a counterbalance
+const CB_FREE=pose({L:[-1.3,.35,-.08,1.15]});
 function makeModel(hex,skinIx,fit,face){
   fit=fitOf(fit);face=faceOf(face);
   const g=new THREE.Group();g.scale.setScalar(BS);
@@ -8607,7 +8609,9 @@ function poseModel(e,dt){
     if(room<9){const v=_cbV.set(0,.1,-.8).applyQuaternion(g.quaternion),L=v.length(),z0=-room-g.position.z;
       if(v.z<z0){const w=_cbW.copy(v);w.z=Math.min(z0,L);const h=L*L-w.z*w.z;w.x=clamp(w.x,-Math.sqrt(h),Math.sqrt(h));w.y=Math.sqrt(Math.max(0,h-w.x*w.x));
         g.quaternion.premultiply(_cbQ.setFromUnitVectors(v.divideScalar(L),w.divideScalar(L)));_gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh)}}
-    if(pf[15]*(1-bk)>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15]*(1-bk),0,1))}   // the left hand joins on the bar for the swing
+    const fk_=u.cbk=(u.cbk||0)+(bk-(u.cbk||0))*(1-Math.exp(-dt*14));   // (eased, so the arm comes and goes without a pop)
+    if(fk_>.001){_pe.set(CB_FREE[2],CB_FREE[3],CB_FREE[4],'ZXY');b[2].quaternion.slerp(_cbQ.setFromEuler(_pe),fk_);b[4].quaternion.slerp(_cbQ.setFromAxisAngle(ARM_AX[0],CB_FREE[12]),fk_)}
+    if(pf[15]*(1-fk_)>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15]*(1-fk_),0,1))}   // the left hand joins on the bar for the swing
     // the strike leaves a pale streak behind the bar's head for a tenth of a second (a short arc about the shoulder each
     // frame, in the tracers' mesh, so no extra draw call), close to the camera only and not with reduced motion
     if(st>.095&&st<.3&&!RM&&g.visible&&camera.position.distanceToSquared(e.pos)<625){m.updateMatrix();

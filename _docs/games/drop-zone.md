@@ -501,7 +501,7 @@ barrel is long, the gun is first drawn back and then tipped up (`u.tb`, `u.tk`, 
 hand lets go and hangs at the side. While it is tipped up (`gunUp`), a shot's flash comes out of the raised muzzle and points along the
 barrel (`barrelDir`). A shot that lands within 1.5 m of where it starts draws no tracer, only its spark at
 the hit; a longer one (aimed past the thing) has its tracer from the muzzle. Other players' shots are
-drawn the same way. The pickaxe and items are drawn as before, and shots and what is sent are unchanged.
+drawn the same way. The crowbar and items are drawn as before, and shots and what is sent are unchanged.
 Other players are drawn this way from their position and aim, which are already sent.
 
 **Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
@@ -520,7 +520,8 @@ build mode and the pieces go away again.
 the chest and well ahead of it: over the shoulder in the wind-up, out in front of the right hip in the follow-through.
 The left hand only comes to the bar (`lw`) as the bar comes forward, or its arm has to reach through the chest.
 A swing at a wall, a tree or a rock stops at its face (`room`, from a short ray ahead of the chest): the hand stays
-short of it, the bar is tipped up so its head rests against it, and close in the swing goes one-handed out to the right.
+short of it, the bar is tipped up so its head rests against it, and close in the swing goes one-handed out to the right,
+the left arm low by the side with its elbow bent (`CB_FREE`, eased in and out by `u.cbk`).
 Drawing only: what a swing hits, its damage and its timing are unchanged.
 
 **Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
