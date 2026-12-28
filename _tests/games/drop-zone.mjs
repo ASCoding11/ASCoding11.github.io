@@ -507,6 +507,20 @@ export default {
       t.need(await t.eval(() => __dz.tryBuild(__dz.playerBuildSpec('wall'), __dz.player)), 'no wall went up'); await t.run(180); const up = await hands();
       t.check(up[1][0] > 0.4 && up[1][1] > 1.2 && up[1][1] > ready[1][1] + 0.25, `the right hand went ${up[1][0].toFixed(2)} out and ${up[1][1].toFixed(2)} up (from ${ready[1][1].toFixed(2)})`);
     },
+    'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
+      await field(t);
+      // both hands' heights, and how far the head is in front of the feet
+      const look = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true); const h = u.bones[7].localToWorld(new V(0, 1.87, 0)).sub(p.pos);
+        return [...[[0.169, 0], [-0.0325, 1]].map(([x, k]) => u.bones[4 + k].localToWorld(new V(x, -0.013, -0.325)).y - p.pos.y), -h.x * Math.sin(p.yaw) - h.z * Math.cos(p.yaw)]; });
+      await t.eval(() => { __dz.mode = 'build'; });
+      for (const [type, turn, up] of [['wall', 0, 1], ['ramp', Math.PI, 1], ['floor', Math.PI / 2, -1]]) {
+        await t.eval(([type, turn]) => { __dz.player.yaw += turn; __dz.buildType = type; if (type !== 'floor') for (const q of [...__dz.pieces.values()]) __dz.removePiece(q, false); }, [type, turn]); await t.run(900); if (type === 'floor') { await t.key(' '); await t.run(200); }   // (a floor goes down in mid-air)
+        const ready = await look();
+        const put = await t.eval(type => { const D = __dz, p = D.player, s = D.playerBuildSpec(type); return D.tryBuild(s, p) || JSON.stringify([s, p.pos.y, p.onGround, D.mode]); }, type); t.need(put === true, 'no ' + type + ' went up: ' + put); await t.run(100); const mid = await look(); await t.run(150); const end = await look();
+        for (const k of [0, 1]) t.check((end[k] - ready[k]) * up > 0.2, `${type}: ${k ? 'right' : 'left'} hand from ${ready[k].toFixed(2)} to ${end[k].toFixed(2)}`);
+        t.check(mid[2] > ready[2] + 0.04, `${type}: the head went from ${ready[2].toFixed(2)} to ${mid[2].toFixed(2)} forward`);
+      }
+    },
     'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up': async t => {
       await field(t); await t.run(600);
       // the head's height above the feet, and how far off the middle it is
@@ -1017,7 +1031,7 @@ export default {
     { name: 'aiming lifts the camera as much as the hip', find: 'liftFor(tgt,pivot,U,back,near,vp,ads&&w?', put: 'liftFor(tgt,pivot,U,back,near,vp,0?', test: 'aiming upward over the shoulder, your body stays in the picture' },
     { name: 'a crate leaves no sawdust', find: 'const box=R===DEBRIS.crate,', put: 'const box=false,', test: 'a breaking crate goes up in a cloud of sawdust you can see from across a yard' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
-    { name: 'building has no movement', find: 'if(owner&&owner.pos)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
+    { name: 'building has no movement', find: 'owner.builtAt=performance.now(),', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
@@ -1055,6 +1069,7 @@ export default {
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
+    { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
     { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
     { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },
