@@ -23,7 +23,8 @@ also keeps it on the player's own device in IndexedDB, database `backroom-replay
 `{id, game, at, dur, size, type, thumb}` with a small JPEG thumbnail; store `clips`: `{blob}` under the same id, or
 `{buf, type}` on old Safari that can't store a Blob). It keeps the newest `MAX_CLIPS` (10) clips and at most
 `MAX_BYTES` (100 MB) in all, dropping the oldest first; a full disk drops two more and tries once again; private
-browsing, a full disk or no IndexedDB just means nothing is kept (the panel works as before). When it has been kept,
+browsing, a full disk or no IndexedDB just means nothing is kept (the panel works as before), and the list says so
+instead of staying blank, also when the browser blocks site data and even reading `window.indexedDB` throws. When it has been kept,
 the panel says "Saved to My replays on this device" with a **My replays →** button that opens the list over the game
 (`BackRoomReplay.showList()`), so players stay in the game page and in the home and phone pages' full-screen layers.
 The list (`BackRoomReplay.mountList(el)`) shows each clip newest first, by game and date, with Play (a `<video>`
