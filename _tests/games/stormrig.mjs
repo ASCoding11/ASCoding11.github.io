@@ -132,9 +132,23 @@ export default {
       for (let i = 0; i < 30; i++) await t.run(1000 / 60);
       const S = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
       const out = S.findIndex(v => v[0] === 'air'); t.check(out > 0, 'he was not flying, or never came out of the flight');
-      const first = Math.max(...S.slice(out, out + 2).map(v => v[1])), half = S.slice(out).filter(v => v[2] > 25 && v[2] < 50), wide = half.length ? Math.min(...half.map(v => v[3])) : 0;
-      t.check(first < 13, 'in the first frame out of the flight an arm turns ' + first.toFixed(1) + ' degrees');
+      const fast = Math.max(...S.slice(out).map(v => v[1])), half = S.slice(out).filter(v => v[2] > 25 && v[2] < 50), wide = half.length ? Math.min(...half.map(v => v[3])) : 0;
+      t.check(fast < 13, 'coming out of the flight an arm turns ' + fast.toFixed(1) + ' degrees in a frame');
       t.check(half.length > 0 && wide > 1.05, 'half way upright his hands are ' + wide.toFixed(2) + ' m apart');
+    },
+    'out of a sink or a hover dip into fast flight his arms sweep back: neither turns more than 13 degrees in a drawn frame': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.player.god = true; });
+      for (const [held, what] of [[[.9, { crouch: 1 }], 'a sink'], [[.25, { crouch: 1 }], 'a dip']]) {
+        await t.eval(() => { const P = SR.G.player; P.S.lunge = null; P.vel.set(0, 0, 0); P.place(600, 40, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1800);
+        await t.eval(h => { SR.In.fake = h; }, held[1]); await t.run(held[0] * 1000);
+        // the upper arms, in the world, frame by drawn frame, as the flight takes over
+        await t.eval(() => { const a = SR.G.player.actor, was = [null, null]; window.__m = { most: 0, flew: 0 }; const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()); window.__off = SR.on('drawn', () => { a.root.updateMatrixWorld(true); ['l', 'r'].forEach((e, i) => { const now = at('lowerarm_' + e).sub(at('upperarm_' + e)).normalize(); if (was[i]) window.__m.most = Math.max(window.__m.most, was[i].angleTo(now) * 57.3); was[i] = now; }); if (SR.G.player.mode === 'fly') window.__m.flew++; }); });
+        await t.run(50); await t.eval(() => { SR.In.fake = { up: 1, sprint: 1 }; }); await t.run(900);
+        const m = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__m; });
+        t.check(m.flew > 0, 'he never flew out of ' + what);
+        t.check(m.most < 13, 'out of ' + what + ' an arm turns ' + m.most.toFixed(1) + ' degrees in a frame');
+      }
     },
     'a turn in fast flight is led by the chest: it curves into the turn, the legs only trail a touch, and he straightens after': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
@@ -1023,7 +1037,8 @@ export default {
     { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'armL: arm([.62, -.44, .65], [.46, .10, .88], [.42, .02, .91], [.05, -.99, .08], 7), armR: arm([-.80, -.40, -.45], [-.80, .12, -.59], [-.76, .14, -.63], [-.04, -.99, .10], 8)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
     { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, held out wide' },
     { name: 'the side dash rolls at one even speed', file: 'js/bird.js', find: 'S.dashS * rolled(1 - S.dashT / TF.dashT)', put: 'S.dashS * (1 - S.dashT / TF.dashT)', test: 'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next' },
-    { name: 'an arm starts at full speed out of a flight', file: 'js/bird.js', find: 'brA = M.damp(brA, brakeK, 18, dt);', put: 'brA = brakeK;', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
+    { name: 'an arm starts at full speed out of a flight', file: 'js/bird.js', find: 'easeArms(T1, who._snap);', put: '', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
+    { name: 'the flight whips his arms back', file: 'js/bird.js', find: 'easeArms(T1, who._snap);', put: '', test: 'out of a sink or a hover dip into fast flight his arms sweep back: neither turns more than 13 degrees in a drawn frame' },
     { name: 'out of a flight the arms hang', file: 'js/bird.js', find: 'if (openK > .01) AN.mix(T1, PO.flare, openK);', put: '', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
     { name: 'a turn is one rigid roll', file: 'js/bird.js', find: 'ld = swing(\'tn\', T1n, d), tf = swing(\'tf\', T1n, d);', put: 'ld = 0, tf = 0;', test: 'a turn in fast flight is led by the chest: it curves into the turn, the legs only trail a touch, and he straightens after' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
