@@ -78,6 +78,9 @@
       return { db: app.database(), uid: u.uid, an: u.isAnonymous ? 1 : 0, F: F };
     } catch (e) { return null; }
   }
+  // How long a match waits for the other players' ratings. A game on the relay has often closed its Firebase connection by then
+  // (netrelay.js, restful), so the read may have to open it again, which takes about six trips there and back on a slow line.
+  var READ_MS = 8000;
   function timeout(p, ms) { return new Promise(function (res) { var t = setTimeout(function () { res(null); }, ms); p.then(function (x) { clearTimeout(t); res(x); }, function () { clearTimeout(t); res(null); }); }); }
   function myName() {
     var n = ''; try { var el = document.getElementById('name'); n = el && el.value ? String(el.value) : ''; } catch (e) {}
@@ -144,7 +147,7 @@
   // tried again.
   (function waitSignIn(n) {
     if (n > 3000) return;
-    if (conn()) { sync().then(function (ok) { if (!ok) setTimeout(function () { waitSignIn(n + 20); }, 8000); }); return; }
+    if (conn()) { sync().then(function (ok) { if (ok) rateDue(); else setTimeout(function () { waitSignIn(n + 20); }, 8000); }); return; }
     setTimeout(function () { waitSignIn(n + 1); }, n < 120 ? 1000 : 3000);
   })(0);
 
@@ -242,7 +245,27 @@
 
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
-  var busy = false;
+  var busy = false, lateBusy = false;                                  // rating a match of this page, or one an earlier page left
+  // Rating a match means reading the others' ratings, which can take seconds, and a page closed or reloaded right after the
+  // result never gets that far. So a match is written down first (elo:due:<folder>, a list) and crossed off once it has
+  // counted. One that is still there after DUE_MS was left by a page that has gone, and the game's next page rates it.
+  var DUE = 'elo:due:' + GAME, DUE_MS = READ_MS + 2000, WEEK = 604800000, lateId = null;
+  function dues() {
+    var a = null; try { a = JSON.parse(localStorage.getItem(DUE) || 'null'); } catch (e) {}
+    return (Array.isArray(a) ? a : []).filter(function (d) { return d && d.o && Math.abs(Date.now() - d.t) < WEEK; }).slice(-5);
+  }
+  function setDues(a) { try { if (a.length) localStorage.setItem(DUE, JSON.stringify(a)); else localStorage.removeItem(DUE); return true; } catch (e) { return false; } }
+  function crossOff(d) {                                               // false: it was crossed off already
+    var a = dues(), b = a.filter(function (x) { return x.k !== d.k; });
+    return b.length < a.length && setDues(b);
+  }
+  function rateDue() {
+    var c = conn(), wait = 0; if (!c) return;
+    var mine = dues().filter(function (d) { return d.uid === c.uid; }), d = mine[0]; if (!d) return;
+    if (busy || lateBusy) wait = 3000; else wait = Math.max(0, Math.min(DUE_MS, d.t + DUE_MS - Date.now()));
+    if (!wait && crossOff(d)) { report(d.o, d); wait = 3000; }
+    if (wait) setTimeout(rateDue, wait);
+  }
   // An hour in one game never leaves a rating more than MAX_LOSS below where the hour began (wins in between count back
   // up). Whoever hosts a room announces its results, and a host can be anyone.
   var HOUR = 3600000, MAX_LOSS = 300, NET = 'elo:hour:' + GAME;
@@ -250,11 +273,13 @@
     var v = null; try { v = JSON.parse(sessionStorage.getItem(NET) || 'null'); } catch (e) {}
     return v && isFinite(+v.n) && Date.now() - v.t >= 0 && Date.now() - v.t < HOUR ? { t: +v.t, n: +v.n } : { t: Date.now(), n: 0 };
   }
-  function report(o) {
+  function report(o, late) {                                           // late: a match an earlier page wrote down
+    // A match that ends while a late one is being rated is rated right away as well: the game reports it only once.
+    var rating = function (on) { if (late) lateBusy = on; else busy = on; };
     try {
-      if (!o || !Array.isArray(o.opp) || busy) return Promise.resolve(null);
+      if (!o || !Array.isArray(o.opp) || (late ? lateBusy : busy)) return Promise.resolve(null);
       var id = o.id == null ? null : String(o.id).slice(0, 120);
-      if (id !== null && id === lastId) return Promise.resolve(null);   // this match was already rated here
+      if (!late && id !== null && (id === lastId || id === lateId)) return Promise.resolve(null);   // this match was already rated here
       var opp = o.opp.filter(function (x) { return x && isFinite(+x.s); }).slice(0, 40).map(function (x) {
         // a real player has a Firebase uid; anything else ('me', 'bot3', 'b2', an empty seat) or bot: 1 is a bot
         var u = !x.bot && typeof x.u === 'string' && /^[A-Za-z0-9]{20,128}$/.test(x.u) ? x.u : null;
@@ -266,21 +291,26 @@
       if (!humans.length) return Promise.resolve(null);                 // nobody real to be rated against
       // The player chose Unranked for this game: the match is still rated if someone else in it chose Ranked (Ranked wins).
       // A game that shares the choices itself has said so (ranked: true or false); otherwise the others' nodes say.
-      var rated = o.ranked === true || rankedNow(), ask = !rated && o.ranked == null && !!c, forced = false;
+      var rated = late ? !!late.rated : o.ranked === true || rankedNow(), ask = !rated && (late ? true : o.ranked == null) && !!c, forced = false;
       var unranked = function () {
+        if (late) return null;
         held(false);
         unrankedPill();
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: { game: GAME, unranked: true } })); } catch (e) {}
         return null;
       };
-      if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
+      if (late) lateId = id;
+      else if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
       if (!rated && !ask) return Promise.resolve(unranked());
-      busy = true;
+      rating(true);
+      var note = c && { k: Math.random(), uid: c.uid, t: Date.now(), rated: rated ? 1 : 0,
+        o: { id: id, won: !!o.won, mates: Array.isArray(o.mates) ? o.mates.slice(0, 40) : null, opp: opp.map(function (x) { return { u: x.u, s: x.s, r: x.r }; }) } };
+      if (note && !setDues(dues().filter(function (d) { return d.uid !== c.uid || id === null || d.o.id !== id; }).concat(note))) note = null;   // (the same match, left by a page before this one: it counts here)
       tell();
       var chose = function (s) { var n = s && s.val(); if (ask && n && n.u === 0) forced = true; return n; };   // their node says Ranked
       var reads = humans.map(function (x) {
         if (!c) { x.r = START; return Promise.resolve(); }
-        return timeout(c.db.ref(PATH + x.u).once('value'), 3000).then(function (s) {
+        return timeout(c.db.ref(PATH + x.u).once('value'), READ_MS).then(function (s) {
           var n = chose(s); x.r = n && isFinite(+n.r) && (+n.g || 0) > 0 ? clamp(+n.r, LO, HI) : START;
         });
       });
@@ -288,12 +318,13 @@
         var seen = {}; humans.forEach(function (x) { seen[x.u] = 1; });
         o.mates.slice(0, 40).forEach(function (u) {
           if (typeof u !== 'string' || !/^[A-Za-z0-9]{20,128}$/.test(u) || u === mine || seen[u]) return;
-          seen[u] = 1; reads.push(timeout(c.db.ref(PATH + u).once('value'), 3000).then(chose));
+          seen[u] = 1; reads.push(timeout(c.db.ref(PATH + u).once('value'), READ_MS).then(chose));
         });
       }
       return Promise.all([sync()].concat(reads)).then(function () {
-        if (!rated && !forced) { busy = false; return unranked(); }
-        if (!rated) held(true);                                        // the match's other stats count as ranked too
+        if (note && !crossOff(note)) { rating(false); return null; }    // this page was put away meanwhile, and another one has rated it
+        if (!rated && !forced) { rating(false); return unranked(); }
+        if (!rated && !late) held(true);                               // the match's other stats count as ranked too
         if (c && synced !== c.uid && !ownRank(c)) rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid, an: c.an, un: 1 };   // another account's rating is in this browser and ours can't be read yet
         var sum = 0;
         opp.forEach(function (x) { sum += x.s - 1 / (1 + Math.pow(10, (x.r - rank.r) / 400)); });
@@ -309,11 +340,11 @@
         show(res.before, res.after, res.delta, rated ? '' : tr('Ranked match: another player chose Ranked'));
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: res })); } catch (e) {}
         flex(res); day(res.delta);
-        busy = false; return res;
-      }).catch(function () { busy = false; return null; });
-    } catch (e) { busy = false; return Promise.resolve(null); }
+        rating(false); return res;
+      }).catch(function () { rating(false); return null; });
+    } catch (e) { rating(false); return Promise.resolve(null); }
   }
 
-  var api = { game: GAME, quiet: false, report: report, ranked: rankedNow, get: function () { return { r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }; }, START: START };
+  var api = { game: GAME, quiet: false, report: function (o) { return report(o); }, ranked: rankedNow, get: function () { return { r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }; }, START: START };
   window.BackRoomElo = api;
 })();

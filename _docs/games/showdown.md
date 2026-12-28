@@ -9,7 +9,13 @@ none yet, whoever has been in the room longest) runs the table and publishes it 
 player's hole cards to that player's key in `hc` (ECDH P-256 + AES-GCM via Web Crypto), so the database never holds
 readable hole cards; players write only their own action (`ac`), sit-out (`sit`), rebuy (`rb`) and chat (`ch`). The
 dealer's browser does see every card, so it isn't cheat-proof against a dealer with developer tools. If the dealer
-drops, the next player takes over from the last table it saw and refunds the hand in progress. Bots (Easy, Normal,
+drops, the next player takes over from the last table it saw and refunds the hand in progress. A page deals only while
+it is in touch with the database (`Net.inTouch`: something it sent was answered in the last 8 s); without that it can't
+tell who is really there. Somebody whose phone locks, drops or reloads keeps their seat, cards and time to act for 15 s
+(`gone`, `AWAY_MS`); **Leave** writes `bye: 1` just before the entry goes, which frees the seat at once. A player who
+reloads has a new key, so the dealer seals their cards again (`sealHoles`). Between changes the dealer sends only the
+time (`heartbeat`). A table from another page goes through `cleanTb` (known fields only, numbers clamped), so a new
+field in `pub()` must be added there too. Bots (Easy, Normal,
 Hard) fill empty seats and run in the dealer's browser. A party launch (party.js's room `p` + 6 characters,
 `isPartyRoom`) is people only: the room starts with `bots: 0` in the table settings whatever this browser's Fill
 seats says, a new dealer that finds bots in a party room turns them off and lets its bots go, and the menu shows

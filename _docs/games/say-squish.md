@@ -149,7 +149,8 @@ there were other rounds.
 - **Who Was It?** (`who`, preview only like the rest): one player, or the dog, has a tummy ache and lets out three little
   green puffs a photo. Only the culprit's own screen says so. A puff comes up 0.6 to 2 s after it is let out (`late`, `later`)
   and up to 1.65 away (`off`), so it is a clue and not a pointer. With two or three there is nobody else to suspect, so theirs
-  comes up further off (`from`, `off`: 0.6 to 2.7 with two, 0.4 to 2.1 with three). At the flash a big green cloud goes off round the culprit:
+  comes up further off (`from`, `off`: 0.6 to 2.7 with two, 0.4 to 2.1 with three), and
+  eight are packed so tight that it has to be close to mean anything (0.6 at most: at 1.65 the better player won 16% of rounds and the worse one 14%). At the flash a big green cloud goes off round the culprit:
   anybody within `cloud` (a dashed ring on the finished photo) is caught and scores little, anybody clear scores, and more for
   being beside somebody who isn't the culprit (`company`), which is why nobody can just sit in a corner. The culprit scores for
   each person caught, at a rate set by how many are playing (`head`), and should act normal and get close. It moves on every
