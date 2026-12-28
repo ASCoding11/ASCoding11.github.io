@@ -194,6 +194,10 @@ why) before changing it.
   Each blow has its own stopping distance (`near`), and he rears up out of lying flat (`rear`), or the fist would go into the
   ground. If the chase is called off the arm comes down at once.
 - **Someone thrown while still dizzy** (December 2026; `hurt` in `js/foe.js`; `tests/dizzy.js`): the staggered pose runs on `f.t`, and a throw sets `f.t` back to 0 without going through `set()`, so the pose was gone in one frame with the feet up to 0.68 m away. The throw now holds the last pose and fades it (`a.cut(L.brake, .24)`). Anything else that sets `f.st` and `f.t` itself needs the same, or should use `set()`.
+- **The sign at the end of the first flight** (December 2026; `flight` in `js/levels/c1.js`; `tests/goals.js`): it is built on a roof
+  that has 70 m of open air in front of it, because the last three marks are one straight run at it. Until then any roof would do:
+  the sign stood 34 m behind a tower, the last mark hung inside that tower, and the marks before it turned back on themselves. The test
+  bot lets go of him while a chapter is flying him (`P.auto` without `bot`), or he would never reach the sign.
 - **An arm with a long way to turn** (December 2026; `A.turn` in `js/anim.js`, a layer's `way`): when two poses of a joint are
   almost half a turn apart, the short way round can change sides while they are being mixed, and the hand jumps half a metre in
   one frame. The hero's blows keep to the side they set off on.
