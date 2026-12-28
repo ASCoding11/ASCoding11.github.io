@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: a missing message in Spanish",
+  "items": ["If the Grand Prix weekend or the Championship can't load, Slipstream now says so in Spanish too."],
+  "tags": ["Slipstream"],
+  "es": {
+    "Slipstream: a missing message in Spanish": "Slipstream: un mensaje que faltaba en español",
+    "If the Grand Prix weekend or the Championship can't load, Slipstream now says so in Spanish too.": "Si el fin de semana de Gran Premio o el Campeonato no se pueden cargar, Slipstream ahora también lo dice en español.",
+    "Slipstream": "Slipstream"
+  }
+}
