@@ -64,6 +64,8 @@ there were other rounds.
   counts as a knock (`ouch` 0.4): `mend` in `net.js` only takes a shove from the host when something says there was one, and without it a friend's
   screen showed them up to a step away from where the host had them for about a second. Hopping into
   somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
+  With 2 or 3 people pies come back in half the time, cream lasts 3.2 s and the bots hang on to a pie for less time (`few` in `PIE`): at two, nothing at all
+  used to happen in four photos out of ten.
 - **Beach Ball**: two teams, a towel each (Dots on the left, Stripes on the right), one big ball and five photos. Hop into the ball to boot it at the
   other towel, or walk into it to roll it. Running into a fast one lays you flat. At the flash, everyone standing on their own towel gets 100 if the ball
   is on the *other* one, and whichever of them is on their feet nearest the middle line gets 50 more (`front`, with a ring round them while the ball is
@@ -80,6 +82,7 @@ there were other rounds.
   ends. You get a new partner every photo until you've had everyone; the odd one out, and both people when there are only 2, have a coat
   stand on the other end. Standing there holding an end isn't enough: after 1.5 s without moving or hopping that end gets nothing for a catch, and
   the bots go for people who stand still. The numbers are in `SCARF`. Being good at it counts most with 2 to 4 players.
+  With 2 or 3 people a slower scarf is enough to bring somebody down, and they lie there for 7 s (about 4 s if they keep hopping) (`few` in `SCARF`).
 - **Ducks in a Row** (`ducks`): ducklings wander in from the sides, three more than there are people, and each one follows whoever it meets
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
@@ -120,7 +123,8 @@ there were other rounds.
   over the frame shows who is ahead now; it sits above the frame because inside it covered faces. The hats are only drawn: they hide nobody.
 - **Panorama** (`pano`): one long photo taken in four strips, left to right or right to left, three times over. The camera sweeps from one end of the
   floor to the other, and whoever keeps up is in the finished photo four times. Your first strip pays 25, your second 50,
-  then 75 and 100, so 250 for all four. Each of the three goes faster than the one before (`PANO.len`), and with fewer than four players all are quicker. Standing still gets one strip at most, and starting at the
+  then 75 and 100, so 250 for all four. Each of the three goes faster than the one before (`PANO.len`), and with 2 or 3 people all three are quicker still and each strip's frame is a fifth narrower than the strip (`few` and `slim` in `PANO`), because
+  two people used to manage all four strips nearly every time. Moving the strips closer together made it easier, not harder. Standing still gets one strip at most, and starting at the
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
