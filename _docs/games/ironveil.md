@@ -71,7 +71,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 
 **Officers, grenadiers and runners (23 December 2026):** `js/jobs.js`, campaign only (index.html does not load it
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
-officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
+officer has the only cap (his loadout `s[0]` in gear.js, `helm: 'peaked'`; pale on purpose, so it reads at 30 m at
+night), the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
 While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
 diamond, or waits if that would be under the mark. The compass still shows it.
@@ -887,7 +888,7 @@ daylight grey, as if floodlit, so a few days later the lift took its place), `co
 picture are (1 under a moon, 0.5 at dawn, dusk and on a grey day; `cool()` in `render.js` takes four fifths of it away
 under a roof (`MO.props.dry`, by where the camera is), eased over a doorway and at once on a cut: it was the same
 everywhere until December 2026 and turned black iron, pipes and the player's own gun navy indoors; the locker's gun
-pictures use 0.25), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
+pictures use 0.25. At half strength or less it also fades out on near-black, below 0.03: the tint is added, so on black steel it is all there is to see, and by day the held gun looked navy in the open. Under a moon it stays whole), how much rain falls and whether there is lightning; a mission picks one with `mood: 'dawn'`, night if it says nothing; `dusk`, for mission 4, has the sun
 just down behind the roofs in the north-west, the cloud breaking up red and the last of a shower blowing through),
 `ground.js` (the ground mask and wet-ground shader, the planar reflection on medium and high (its camera sees 260 m,
 so for that pass the sky dome, 400 m out, is drawn at half size and centred on it, from the `reflect` event in
@@ -1124,7 +1125,7 @@ carrier with magazine pouches, a flap pouch and a cummerbund with rows of webbin
 plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hydration carrier, an assault pack or
 a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
 pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
-round full-cut one, the old flared shape in a cover, a patrol cap or a boonie, over a balaclava with goggles, a gas
+round full-cut one, the old flared shape in a cover, an officer's peaked cap or a boonie, over a balaclava with goggles, a gas
 mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
 2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
 (`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
