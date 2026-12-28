@@ -6,6 +6,14 @@ const quiet = (t, tail = false) => t.eval(tail => {
   me.shield = 0; me.pos.y = Math.max(me.pos.y, 1100); me.p = me.aimP = 0; me.aimH = me.h; if (!tail) return;
   if (!b.alive) __skd.spawn(b); window.__pin = setInterval(() => { if (!b.alive) return; b.pos.copy(me.pos).addScaledVector(me.fwd, 260); b.h = b.aimH = me.h; b.p = b.aimP = me.p; b.speed = me.speed; b.vel.copy(me.vel); b.shield = b.grace = 0; b.rollT = 0; b.rolling = false; b.rollCd = 9; b.flares = 0; b.heat = 1; b.jam = true; }, 16);
 }, tail);
+// you stand still high over the middle, and one of them stays this far ahead of you (or behind, below 0), without a shot of its own. fresh: it leaves what protects a plane at the start alone
+const pin = (t, ahead, fresh = false) => t.eval(([ahead, fresh]) => {
+  const { G } = __skd, me = G.me, b = __b; clearInterval(window.__pin); b.alive = false; __skd.spawn(b);
+  window.__pin = setInterval(() => { me.pos.set(0, 850, 0); me.h = me.aimH = me.p = me.aimP = 0; if (!fresh) me.shield = me.grace = b.shield = b.grace = 0; if (!b.alive) return; b.pos.set(0, 850, ahead); b.h = b.aimH = b.p = b.aimP = 0; b.speed = me.speed; b.vel.copy(me.vel); b.rollT = 0; b.rolling = false; b.rollCd = 9; b.flares = 0; b.heat = 1; b.jam = true; b.lock.t = 0; }, 16);
+}, [ahead, fresh]);
+// a missile from the one behind you
+const missile = t => t.eval(() => { __b.msl = 2; __skd.fireMissile(__b, __skd.G.me); }), landed = t => t.needs(() => !__skd.G.missiles.length, 9000, 'the missile never went');
+const HOT = 'guns held too long jam and boost runs dry, and both come back', ROLL = 'a barrel roll shakes off a missile that is about to hit, but not one roll straight after another', FRESH = 'just after a start neither guns nor missiles do any harm, a few seconds later they do', LEVEL = 'level on kills when the clock runs out is a draw, and the table puts the one who lost fewer planes first';
 const DUEL = 'a duel is flown to the target and time you chose, a foe who crashes from your guns is your kill, and the choices are kept', TEAM = 'in 2v2 the kills of your wingman count too, your guns do not hurt him, and the team wins', EDGE = 'out of the arena you have eight seconds to turn back', FLARE = 'a missile on your tail takes more than half the hull, a flare throws it off';
 const fly = async t => { await t.press('#solo'); await t.needs(() => __skd.G.me && __skd.G.me.alive, 8000, 'your plane never took off'); };
 const ended = t => t.needs(() => !document.querySelector('#end').hidden, 3000, 'the match did not end');
@@ -75,6 +83,27 @@ export default {
       await shot(); await t.run(500); await t.eval(() => { window.__r = Math.random; Math.random = () => 0.1; }); await t.key('f'); await t.eval(() => { Math.random = __r; }); await gone(); await t.run(200); t.same(await me(), [hp, n - 1], 'the hull and the flares left after a flare'); t.same(await t.text('#flN'), String(n - 1), 'the flares on the screen');
       await t.needs(() => !__skd.G.flares.length, 4000, 'the flare never burns out'); await t.eval(() => { __skd.G.me.flares = 0; }); await t.key('f'); t.same(await t.eval(() => [__skd.G.me.flares, __skd.G.flares.length]), [0, 0], 'flares left and in the air after F with none'); await t.run(17000); t.same(await t.eval(() => __skd.G.me.flares), 1, 'flares after seventeen seconds');
     },
+    [HOT]: async t => {
+      const me = () => t.eval(() => { const { G, FX } = __skd, m = G.me; return { jam: m.jam, boost: m.boostM, speed: m.speed, shots: FX.bullets.filter(b => b.on && b.by === m.id).length }; }), hot = () => t.text('#heN'); await fly(t); await quiet(t); await pin(t, -900); await t.run(500);
+      await t.page.keyboard.down(' '); await t.run(2500); const a = await me(); t.check(!a.jam && a.shots > 5 && !await hot(), `two and a half seconds of guns: ${a.shots} bullets in the air, ${a.jam ? '' : 'not '}jammed, the gauge says “${await hot()}”`);
+      await t.run(2700); const b = await me(); t.same([b.jam, b.shots, !!await hot()], [true, 0, true], 'whether the guns jam when you hold them five seconds, the bullets in the air then, and whether the gauge says so'); await t.page.keyboard.up(' '); await t.run(900); await t.key(' ', 300); const c = await me(); t.check(!c.jam && c.shots > 1, `a second later: ${c.shots} bullets in the air, ${c.jam ? '' : 'not '}jammed`);
+      await t.page.keyboard.down('Shift'); await t.run(3000); const d = await me(); await t.run(5000); const e = await me(); await t.page.keyboard.up('Shift'); t.check(d.speed > c.speed + 40, `the speed went from ${c.speed.toFixed()} to ${d.speed.toFixed()} with three seconds of boost`); t.check(e.boost < 0.1 && e.speed < d.speed - 20, `after eight seconds of boost ${e.boost.toFixed(2)} of it is left, and the speed went from ${d.speed.toFixed()} to ${e.speed.toFixed()}`);
+      await t.run(10000); const f = await me(); t.check(f.boost > 0.95 && f.speed < c.speed + 10, `ten seconds later the boost is at ${f.boost.toFixed(2)}, and the speed at ${f.speed.toFixed()}`);
+    },
+    [ROLL]: async t => {
+      // (three rolls in four do it: these do)
+      await fly(t); await quiet(t); await pin(t, -500); await t.run(300); await t.eval(() => { Math.random = () => 0.1; }); const near = () => t.needs(() => { const m = __skd.G.missiles[0]; return m && m.pos.distanceTo(__skd.G.me.pos) < 170; }, 5000, 'the missile never came near'), rolls = () => t.eval(() => __skd.G.me.rolling), hp = () => t.eval(() => __skd.G.me.hp);
+      const rest = () => t.needs(() => !__skd.G.me.rolling, 1500, 'the roll never ends'); await missile(t); await near(); await t.key('q'); t.check(await rolls(), 'Q does not roll the plane'); await rest(); await t.key('e'); t.check(!await rolls(), 'you can roll again at once'); await landed(t); await t.run(50); t.same(await hp(), 100, 'the hull after a roll with a missile right behind');
+      await t.key('e'); t.check(await rolls(), 'you can not roll again some seconds later'); await pin(t, -250); await rest(); await missile(t); await near(); await t.key('q'); await landed(t); await t.run(50); t.check(await hp() < 60, `the hull is at ${await hp()} after a missile right after a roll`);
+    },
+    [FRESH]: async t => {
+      const hp = who => t.eval(who => (who === 'me' ? __skd.G.me : __b).hp, who); await fly(t); await quiet(t); await pin(t, -500, true); await missile(t); await landed(t); await t.run(50); t.same(await hp('me'), 100, 'your hull after a missile right after your start'); await t.run(5000); await missile(t); await landed(t); await t.run(50); t.check(await hp('me') < 60, `your hull is at ${await hp('me')} after a missile some seconds later`);
+      await pin(t, 260, true); await t.key(' ', 1500); t.same(await hp('b'), 100, 'the hull of a plane that has just come back after a second and a half of your guns'); await t.run(1500); await t.key(' ', 1500); t.check(await hp('b') < 60, `its hull is at ${await hp('b')} after as much some seconds later`);
+    },
+    [LEVEL]: async t => {
+      const over = async (me, foe) => { await quiet(t); await t.eval(([me, foe]) => { const { G } = __skd; [...G.ents.values()].forEach(e => { [e.kills, e.deaths] = e === G.me ? me : e === __b ? foe : [0, 1]; }); G.rs.t0 = Date.now() - G.rs.tl * 1000 + 700; }, [me, foe]); await ended(t); return [await t.text('#endTitle'), ...await t.eval(() => [...document.querySelectorAll('#endTable tr')].slice(1, 3).map(r => [r.classList.contains('me') ? 'you' : 'foe', ...[...r.querySelectorAll('.n')].map(e => +e.textContent)]))]; };
+      await fly(t); t.same(await over([3, 2], [3, 1]), ['Draw', ['foe', 3, 1], ['you', 3, 2]], 'the title, and the first two in the table with their kills and losses, at three kills each'); await t.press('#again'); await t.needs(() => __skd.G.phase === 'play' && __skd.G.me.alive, 8000, 'Fly again did not start a match'); t.same(await over([4, 5], [3, 0]), ['Victory', ['you', 4, 5], ['foe', 3, 0]], 'the same with one kill more, and five losses');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
@@ -104,6 +133,16 @@ export default {
     { name: 'a flare does nothing', find: "m.pos.distanceTo(by.pos)<FLARE_R&&Math.random()<.7", put: 'false', test: FLARE },
     { name: 'flares are never used up', find: 'e.flares--;dropFlareFx(e);', put: 'dropFlareFx(e);', test: FLARE },
     { name: 'the missiles of the bots do no harm', find: "emit({t:'h',by:m.by,to:tg.id,d:MSL_DMG,w:1})", put: '0', test: FLARE },
+    { name: 'guns never jam', find: 'e.heat=1;e.jam=true;e.firing=false;break', put: 'e.heat=1;break', test: HOT },
+    { name: 'jammed guns stay jammed', find: 'if(e.jam&&e.heat<.35)e.jam=false', put: '', test: HOT },
+    { name: 'boost never runs dry', find: 'Math.max(0,e.boostM-dt*.3)', put: 'e.boostM', test: HOT },
+    { name: 'a roll does not shake a missile off', find: 'if(tg.rolling&&d<180&&!m.rollChk)', put: 'if(false)', test: ROLL },
+    { name: 'you can roll all the time', find: 'c.roll&&e.rollT<=0&&e.rollCd<=0', put: 'c.roll&&e.rollT<=0', test: ROLL },
+    { name: 'missiles hit right after a start', find: 'e.grace=MSL_GRACE;', put: 'e.grace=0;', test: FRESH },
+    { name: 'guns hit right after a start', find: 'e.shield=SHIELD;', put: 'e.shield=0;', test: FRESH },
+    { name: 'missiles never do harm', find: 'e.grace=Math.max(0,e.grace-dt);', put: '', test: FRESH },
+    { name: 'one of two level pilots wins', find: '(s.length<2||s[0].kills>s[1].kills)', put: 'true', test: LEVEL },
+    { name: 'more losses come first', find: 'y.kills-x.kills||x.deaths-y.deaths', put: 'y.kills-x.kills||y.deaths-x.deaths', test: LEVEL },
     { name: 'the pause card does not stop the planes', find: 'const sim=!(G.paused&&!G.online);', put: 'const sim=true;', size: 'phone' },
     { name: 'the bots chosen are not kept', find: "store.set('slvl',v)", put: '0' },
   ],

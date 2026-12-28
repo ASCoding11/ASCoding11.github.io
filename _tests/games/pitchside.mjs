@@ -10,7 +10,10 @@ const score = t => t.eval(() => [+document.querySelector('#ptA').textContent, +d
 const time = async (t, a, b) => { await open(t); await t.eval(([a, b]) => { const G = __ps.G; Object.assign(G, { score: [a, b], half: 2, t: G.len, add: 0 }); Object.assign(G.ball, { x: 0, z: 0, vx: 0, vz: 0, shot: false }); }, [a, b]); await t.run(100); };
 // our penalty: aim at one side, hold the button to the middle of the sweet zone, and the keeper goes the wrong way
 const penalty = async t => { await t.needs(() => __ps.G.sp && __ps.G.sp.you && __ps.G.sp.ph === 'aim', 8000, 'our man never stood over the ball'); await t.key('d', 420); await t.key('k', 810); await t.needs(() => !__ps.G.sp || __ps.G.sp.ph === 'fly', 2000, 'the penalty was never taken'); await t.eval(() => { const S = __ps.G.sp; S.dz = -S.side; }); };
+// our striker plays it to the man 18 m ahead of him, with their last defender at `line`: what the referee says
+const pass = async (t, line) => { await open(t); await t.eval(line => { const { G } = __ps, me = G.pl[9], to = G.pl[10]; me.x = 10; me.z = 0; me.vx = me.vz = 0; me.face = Math.PI / 2; to.x = 28; to.z = 0; __ps.keeper(1).x = 51; __ps.keeper(1).z = 0; G.pl[13].x = line; G.user = 9; __ps.giveBall(me); G.ball.x = 10.4; G.ball.z = 0; }, line); await t.key('j'); await t.needs(() => __ps.G.mode !== 'live' || (__ps.holder() && __ps.holder().i === 10), 3500, 'the pass never got there'); await t.run(50); return t.eval(() => __ps.G.mode === 'live' ? 'play on' : __ps.G.next && __ps.G.next.kind); };
 const over = t => t.needs(() => !document.querySelector('#over').hidden, 6000, 'no results after the last whistle');
+const CHOICE = 'what you choose before a match is still chosen when the game is opened again, and counts in the match', HALF = 'a half has its stoppage time, then they kick off with the score as it was and your men have their breath back', THROW = 'nothing goes straight in from a throw or an indirect free kick, only when somebody else has touched it', POWER = 'the longer you hold the button the harder you shoot, and too long sends it over the bar';
 
 export default {
   ready: () => window.__ps && !document.querySelector('#title').hidden,
@@ -37,8 +40,7 @@ export default {
     },
     'over the side is a throw, off a defender behind the goal a corner': async t => { await start(t); await roll(t, 0, 10, 31, 0, 15); t.same(await next(t), ['throw', 1], 'after we put it over the side'); await roll(t, 1, 49, 12, 20, 0); t.same(await next(t), ['corner', 0], 'after they put it behind their own goal'); await roll(t, 1, -49, 12, -20, 0); t.same(await next(t), ['goalkick', 0], 'after they put it behind our goal'); },
     'a pass to a man behind the last defender is offside': async t => {
-      const pass = async line => { await open(t); await t.eval(line => { const { G } = __ps, me = G.pl[9], to = G.pl[10]; me.x = 10; me.z = 0; me.vx = me.vz = 0; me.face = Math.PI / 2; to.x = 28; to.z = 0; __ps.keeper(1).x = 51; __ps.keeper(1).z = 0; G.pl[13].x = line; G.user = 9; __ps.giveBall(me); G.ball.x = 10.4; G.ball.z = 0; }, line); await t.key('j'); await t.needs(() => __ps.G.mode !== 'live' || (__ps.holder() && __ps.holder().i === 10), 3500, 'the pass never got there'); await t.run(50); return t.eval(() => __ps.G.mode === 'live' ? 'play on' : __ps.G.next && __ps.G.next.kind); };
-      await start(t); t.same(await pass(20), 'fk', 'the whistle with the last defender 8 m behind him'); t.same(await pass(35), 'play on', 'the whistle with the last defender in front of him');
+      await start(t); t.same(await pass(t, 20), 'fk', 'the whistle with the last defender 8 m behind him'); t.same(await pass(t, 35), 'play on', 'the whistle with the last defender in front of him');
     },
     'the final whistle, and the record is kept': async t => {
       await start(t); await time(t, 2, 1); await over(t); t.same(await t.text('#oT'), 'YOU WIN', 'the results at 2–1'); await t.press('#oAgain'); await t.run(200); await time(t, 1, 1); await over(t); t.same(await t.text('#oT'), 'DRAW', 'the results at 1–1'); await t.press('#oAgain'); await t.run(200); await time(t, 0, 1); await over(t); t.same(await t.text('#oT'), 'FULL TIME', 'the results at 0–1');
@@ -70,6 +72,31 @@ export default {
       t.same(await t.eval(() => __ps.G.paused), false, 'whether the match still stands still'); await open(t); await t.run(200); const now = await onPitch(); t.check(now.includes(off) && !now.includes(on), 'he came on with the ball in play'); await roll(t, 0, 10, 31, 0, 15); const then = await onPitch(); t.same([then.includes(off), then.includes(on), then.length], [false, true, 11], `whether ${off} and ${on} are on the pitch after a stoppage, and how many we are`);
       await t.key('t'); t.same(await left(), was - 1, 'the changes left'); t.check(!(await names('#qBench')).some(n => n === on || n === off), `${on} or ${off} can come on again`);
     },
+    [CHOICE]: async t => {
+      const set = { tMine: 5, tOpp: 3, sDiff: 3, sLen: 1, sType: 2, sForm: 2, sMent: 3, sOff: 2, sFoul: 2, sRep: 2 }, chosen = () => t.eval(ids => ids.map(id => [...document.querySelectorAll(`#${id} button`)].findIndex(b => b.getAttribute('aria-pressed') === 'true') + 1), Object.keys(set)), short = id => t.eval(id => document.querySelector(`#${id} [aria-pressed=true] small`).textContent.split(' ')[0], id);
+      await t.press('#tPlay'); await t.press('#setup summary'); for (const id in set) await t.press(`#${id} button:nth-child(${set[id]})`); const teams = [await short('tMine'), await short('tOpp')]; await t.load(true); await t.press('#tPlay'); t.same(await chosen(), Object.values(set), 'what is chosen in the setup once the game is opened again'); await t.press('#sGo'); await t.needs(() => __ps.G.mode === 'live' && !__ps.G.title, 4000, 'nobody is on the pitch'); t.same([await t.text('#abA'), await t.text('#abB')], teams, 'the teams on the scoreboard');
+      t.same(await pass(t, 20), 'play on', 'the whistle for a pass to a man offside, with offside off'); await open(t); await t.eval(() => { const { G } = __ps, q = G.pl[20], p = G.pl[8]; Object.assign(q, { x: 10, z: 0, vx: 0, vz: 0, face: -Math.PI / 2 }); __ps.giveBall(q); q.think = 9; Object.assign(G.ball, { x: 9.5, z: 0 }); Object.assign(p, { x: 11.6, z: 0, vx: 0, vz: 0, stun: 0, slide: 0 }); G.user = p.i; });
+      await t.key('k'); await t.needs(() => __ps.G.pl[20].fall > 0, 1500, 'the slide from behind never got him'); await t.run(200); t.same(await t.eval(() => __ps.G.mode), 'live', 'the match after a slide from behind, with fouls off');
+      await open(t); await t.eval(() => { __ps.G.t = 119.5; Object.assign(__ps.G.ball, { x: 0, z: 0, vx: 0, vz: 0 }); }); await t.run(1000); t.check(await t.seen('#plus'), 'a half of two minutes is not over after two minutes'); await time(t, 2, 1); await over(t); t.same(await t.eval(() => __ps.SAVE.rec), { amateur: [0, 0, 0], pro: [0, 0, 0], world: [1, 0, 0] }, 'the record after a win on World Class');
+    },
+    [HALF]: async t => {
+      await start(t); await open(t); await t.eval(() => { const G = __ps.G; Object.assign(G, { score: [2, 1], t: G.len }); G.sq[0].forEach(e => { e.wind = 0.2; }); Object.assign(G.ball, { x: 0, z: 0, vx: 0, vz: 0, shot: false }); }); await t.run(200); const more = await t.eval(() => parseInt(document.querySelector('#plus').textContent.slice(1))); t.check(more >= 1 && await t.seen('#plus'), `the board says ${more} more minutes`); t.same(await t.eval(() => __ps.G.mode), 'live', 'the match when the 45 minutes are over');
+      await open(t); await t.eval(more => { const G = __ps.G; G.t = G.len + G.len / 45 * more - 0.3; Object.assign(G.ball, { x: 0, z: 0, vx: 0, vz: 0, shot: false }); }, more); await t.run(100); t.same(await t.eval(() => __ps.G.mode), 'live', 'the match just before the end of those minutes'); await t.needs(() => !document.querySelector('#brk').hidden, 6000, 'no half-time after them'); t.same((await t.text('#bScore')).match(/\d+/g), ['2', '1'], 'the score at half-time');
+      await t.press('#bGo'); t.same(await t.eval(() => { const G = __ps.G; return [G.mode, G.half, G.restart && G.restart.kind, G.restart && G.restart.team, document.querySelector('#clk').textContent, G.pl.every(p => p.team || p.e.wind === 1)]; }), ['live', 2, 'kickoff', 1, '45:00', true], 'the second half: the match, the half, how it starts and with whom, the clock, and whether everyone has his breath back'); t.same(await score(t), [2, 1], 'the score in the second half');
+    },
+    [THROW]: async t => {
+      await start(t); const again = async kind => { await t.needs(() => __ps.G.mode === 'live' && __ps.G.restart && __ps.holder(), 8000, `nobody took his place for the ${kind}`); await t.key('j'); await t.needs(() => __ps.G.ball.st === 'free', 1500, `the ${kind} was never taken`); };
+      // the ball on its way into their goal as it left his foot or hands, with nobody near it
+      const fly = async () => { await t.eval(() => { const { G } = __ps; G.pl.forEach(p => { p.z = p.team ? -31 : 31; p.x = (p.i % 11) * 3 - 30; p.stun = 2; }); Object.assign(G.ball, { x: 48, y: 0.11, z: 1, vx: 25, vy: 0, vz: 0 }); }); await t.needs(() => __ps.G.mode !== 'live', 2500, 'the ball is in the goal and they play on'); await t.run(50); return [await score(t), await next(t)]; };
+      await roll(t, 1, 45, 31, 0, 15); t.same(await next(t), ['throw', 0], 'after they put it over the side'); await again('throw'); t.same(await fly(), [[0, 0], ['goalkick', 1]], 'the score and the restart after a throw into their goal');
+      await open(t); await t.eval(() => { __ps.stopPlay('fk', 0, 30, 4, 1, { ind: true }); }); await again('free kick'); t.same(await fly(), [[0, 0], ['goalkick', 1]], 'the same after an indirect free kick');
+      await roll(t, 1, 45, 31, 0, 15); await again('throw'); await t.eval(() => { const { G } = __ps; __ps.giveBall(G.pl[10]); Object.assign(G.ball, { st: 'free', h: -1, kickT: 1 }); }); t.same(await fly(), [[1, 0], ['kickoff', 1]], 'the same after a throw that a second man had at his feet');
+    },
+    [POWER]: async t => {
+      // 14 m out, nobody near, a keeper who is on the floor, and a shot that goes where it is aimed
+      const shot = async ms => { await open(t); await t.eval(() => { const { G } = __ps, p = G.pl[9]; G.score = [0, 0]; Object.assign(p, { x: 38, z: 0, vx: 0, vz: 0, face: Math.PI / 2 }); Object.assign(__ps.keeper(1), { x: 51, z: -12, stun: 9 }); G.user = 9; __ps.giveBall(p); window.dice ||= Math.random; Math.random = () => 0.5; }); await t.key('k', ms); const v = await t.eval(() => { const b = __ps.G.ball; return b.st === 'free' ? Math.hypot(b.vx, b.vz) : 0; }); await t.needs(() => __ps.G.mode !== 'live', 3000, 'the shot never got there'); await t.run(50); await t.eval(() => { Math.random = dice; }); return [v, (await score(t))[0], (await next(t))[0]]; };
+      await start(t); const a = await shot(250), b = await shot(800), c = await shot(1100); t.same([a.slice(1), b.slice(1), c.slice(1)], [[1, 'kickoff'], [1, 'kickoff'], [0, 'goalkick']], 'goals and the restart after a short, a good and a much too long press'); t.check(a[0] > 5 && b[0] > a[0] * 1.2 && c[0] > b[0], `the speed of the three shots: ${[a, b, c].map(s => s[0].toFixed(1))} m/s`);
+    },
     'in Spanish every word you meet in a match is Spanish, and EN brings the English back': async t => {
       const words = (...q) => t.eval(q => q.map(s => document.querySelector(s).textContent.trim()), q);
       await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); t.same(await words('#tPlay', '#tHelp'), ['Jugar', 'Cómo jugar'], 'the title');
@@ -97,6 +124,19 @@ export default {
     { name: 'a match won on penalties is a draw', find: 'G.score[0] > G.score[1] || so === 0 ? 0', put: 'G.score[0] > G.score[1] ? 0', test: 'penalties: a kick your keeper saves decides it, and the win goes in the record' },
     { name: 'the bench never gets your changes', find: '{ doSub(p, bi); done++; } }\n', put: '{} }\n', test: 'the man you pick on the team sheet comes on at the next stoppage, and that is one change gone' },
     { name: 'changes cost nothing', find: 'G.subs[p.team]--;', put: '', test: 'the man you pick on the team sheet comes on at the next stoppage, and that is one change gone' },
+    { name: 'offside can not be switched off', find: 'off: SAVE.offside !== false', put: 'off: true', test: CHOICE },
+    { name: 'fouls can not be switched off', find: 'foul: SAVE.fouls !== false };', put: 'foul: true };', test: CHOICE },
+    { name: 'every half is four minutes', find: 'G.len = SAVE.len;', put: 'G.len = 240;', test: CHOICE },
+    { name: 'every match counts as Pro', find: 'const rec = SAVE.rec[G.diff];', put: 'const rec = SAVE.rec.pro;', test: CHOICE },
+    { name: 'the setup is not kept', find: "(v) => SAVE.replay = v);\n  persist();", put: '(v) => SAVE.replay = v);', test: CHOICE },
+    { name: 'no stoppage time', find: 'G.add = clamp(', put: 'G.add = 0 * clamp(', test: HALF },
+    { name: 'you kick off both halves', find: 'kickoff(G.half === 3 ? 0 : 1);', put: 'kickoff(0);', test: HALF },
+    { name: 'no breath back at half-time', find: '{ e.wind = 1; e.fit', put: '{ e.fit', test: HALF },
+    { name: 'a throw can go straight in', find: "b.nog = k === 'throw' || !!ind;", put: 'b.nog = !!ind;', test: THROW },
+    { name: 'an indirect free kick can go straight in', find: "b.nog = k === 'throw' || !!ind;", put: "b.nog = k === 'throw';", test: THROW },
+    { name: 'a throw never leads to a goal', find: 'b.off = null; b.nog = false; b.two = -1;\n  p.lock', put: 'b.off = null; b.two = -1;\n  p.lock', test: THROW },
+    { name: 'every shot is as hard', find: 'let v = 15 + power * 17,', put: 'let v = 25,', test: POWER },
+    { name: 'a shot never goes over', find: 'over = Math.max(0, power - 0.88) * 9;', put: 'over = 0;', test: POWER },
     { name: 'the pause does not stop the match', find: 'if (!G.paused && !G.freeze && !G.rep && !LKF.hold) {', put: 'if (!G.freeze && !G.rep && !LKF.hold) {' },
   ],
 };
