@@ -166,6 +166,68 @@ export default {
       }
       t.check(!bad.length, bad.join('; ') || 'every gun kicks');
     },
+    'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts': async t => {
+      await field(t); await t.run(600);
+      await t.eval(() => { clearInterval(window.__pin); const D = __dz, b = window.__b, at = b.pos.clone(); D.keys.clear(); window.__pitch = 0;
+        window.__pin = setInterval(() => { b.local = !window.__far; b.present = b.hittable = true; b.st = 'ground'; b.onGround = true; b.pos.copy(at); b.vel.set(0, 0, 0); b.ai = null; b.pitch = window.__pitch; D.player.pitch = window.__pitch; }, 16); });
+      const bad = [];
+      for (const gun of ['ar', 'pi', 'sr']) {
+        await t.eval(gun => { for (const e of [__dz.player, window.__b]) { e.inv = [{ t: gun, r: 0, n: 30 }, null, null, null]; e.sel = 0; e.reloadT = 0; e.switchT = 0; } window.__far = false; window.__pitch = 0; }, gun);
+        await t.run(1200); await t.eval(() => { window.__far = true; });   // (from here the bot is another window's player)
+        for (const pitch of [-1, 0, 1]) {
+          await t.eval(v => { window.__pitch = v; }, pitch); await t.run(900);
+          const o = await t.eval(() => [__dz.player, window.__b].map(e => { const m = e.model, u = m.userData, V = e.pos.constructor; m.updateMatrixWorld(true);
+            const d = new V(0, 0, -1).transformDirection(u.gun.matrixWorld), h = new V().setFromMatrixPosition(u.bones[7].matrixWorld);
+            return { up: Math.asin(d.y), head: Math.hypot(h.x - e.pos.x, h.z - e.pos.z) }; }));
+          o.forEach((r, i) => { if (!(Math.abs(r.up - pitch) < .2 && r.head < .2)) bad.push(`${gun} on ${i ? 'the other player' : 'you'}, looking ${pitch} rad: the gun points ${r.up.toFixed(2)}, the head is ${r.head.toFixed(2)} off`); });
+        }
+      }
+      t.check(!bad.length, bad.join('; ') || 'every gun points where you look');
+    },
+    'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was': async t => {
+      await field(t);
+      const found = await t.eval(() => {
+        const D = __dz, p = D.player;
+        for (const P of D.mpieces) { if (P.broken || P.mt !== 'crate') continue; const cx = (P.min[0] + P.max[0]) / 2, cz = (P.min[2] + P.max[2]) / 2;
+          for (const a of [0, 1.57, 3.14, 4.71]) for (const r of [1.2, 1.6, 2]) {
+            D.teleport(cx + Math.sin(a) * r, cz + Math.cos(a) * r); if (p.pos.y > Math.max(D.groundAt(cx, cz, P.min[1] + .6), P.min[1]) + .8) continue;
+            const o = [p.pos.x, p.pos.y + 1.2, p.pos.z], d = [-Math.sin(a), 0, -Math.cos(a)], h = D.raycast(o, d, 2.6, p, true);
+            if (h.hit && h.hit.s && D.mpAt(h.hit.s, [o[0] + d[0] * h.t, o[1], o[2] + d[2] * h.t]) === P) { p.yaw = a; p.pitch = -.12; D.selectSlot(p, -1); window.__P = P; window.__off = () => { let m = 0; for (const q of P.parts) { const A = q.B.pos.array, B = q.B.p0; for (let i = q.start * 3; i < (q.start + q.count) * 3; i += 3) m = Math.max(m, Math.hypot(A[i] - B[i], A[i + 2] - B[i + 2])); } return m; }; return true; }
+          } }
+        return false;
+      });
+      t.need(found, 'no crate to stand at'); await t.run(400);
+      const swing = async () => { await t.eval(() => __dz.fire()); let most = 0; for (let i = 0; i < 16; i++) { await t.run(40); most = Math.max(most, await t.eval(() => __off())); } await t.run(400); return [most, await t.eval(() => __off())]; };
+      const solids = () => t.eval(() => JSON.stringify(__P.solids.map(s => [s.min, s.max, s.x, s.y, s.z])));
+      const was = await solids(), [most, left] = await swing();
+      t.check(most > .04, 'the crate did not move when the pickaxe hit it: ' + most.toFixed(3)); t.check(left < .001, 'the crate did not go back to where it was: ' + left.toFixed(3)); t.same(await solids(), was, 'the solid crate, which must not move');
+      const built = await t.eval(() => {
+        const D = __dz, p = D.player, all = []; D.scene.traverse(o => { if (o.isInstancedMesh) all.push([o, o.count]); });
+        D.teleport(60, 72); p.yaw = .6; p.mats = 500; p.pitch = -.15; D.selectSlot(p, -1); D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec(), p, false); D.mode = 'combat';
+        const hit = all.find(([o, n]) => o.count === n + 1); if (!hit) return false;
+        const M = hit[0], ix = hit[1], at = () => M.instanceMatrix.array.slice(ix * 16 + 12, ix * 16 + 15); window.__at = at; return true;
+      });
+      t.need(built, 'no wall was built'); await t.run(600);
+      await t.eval(() => { const h = __at(); window.__off = () => Math.hypot(__at()[0] - h[0], __at()[2] - h[2]); });
+      const [m2, l2] = await swing();
+      t.check(m2 > .03, 'the built wall did not move when the pickaxe hit it: ' + m2.toFixed(3)); t.check(l2 < .001, 'the built wall did not go back to where it was: ' + l2.toFixed(3));
+    },
+    'a built wall that is broken comes apart into its boards, and they fall and lie on the ground': async t => {
+      await field(t);
+      t.need(await t.eval(() => {
+        const D = __dz, p = D.player; D.scene.traverse(o => { if (o.isInstancedMesh && o.instanceMatrix.count === 220 && o.geometry.parameters.width === 1) window.__bits = o; });
+        D.teleport(60, 72); p.yaw = .6; p.mats = 500; p.pitch = -.1; D.selectSlot(p, -1); D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(Object.assign(D.playerBuildSpec(), { kind: 'wall', o: 'H' }), p, false); D.mode = 'combat';
+        window.__pc = [...D.pieces.values()].pop();
+        // every loose bit longer than a metre: how high it is, and its thinnest side's upward lean
+        window.__boards = () => { const a = __bits.instanceMatrix.array, out = []; for (let i = 0; i < __bits.count; i++) { const m = a.slice(i * 16, i * 16 + 16), c = [0, 4, 8].map(k => [Math.hypot(m[k], m[k + 1], m[k + 2]), m[k + 1]]).sort((x, y) => x[0] - y[0]); if (c[2][0] > 1) out.push([m[13], Math.abs(c[0][1]) / c[0][0]]); } return out; };
+        return !!(window.__bits && window.__pc && __pc.kind === 'wall');
+      }), 'no wall was built');
+      await t.run(400); const ground = await t.eval(() => __dz.player.pos.y);
+      await t.eval(() => __dz.removePiece(__pc, true)); await t.run(60); const high = await t.eval(() => __boards()); await t.run(850); const low = await t.eval(() => __boards());
+      t.check(high.length >= 4, 'no boards came off the broken wall: ' + high.length);
+      t.check(high.length >= 4 && Math.max(...high.map(b => b[0])) > ground + 2.5, 'the boards did not start where the wall stood');
+      t.check(low.length >= 4 && low.every(b => b[0] < ground + 1 && b[1] > .9), 'the boards are not lying on the ground: ' + JSON.stringify(low.map(b => [+(b[0] - ground).toFixed(2), +b[1].toFixed(2)])));
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -897,6 +959,9 @@ export default {
     { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
     { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the arms do not paddle in the air', find: 'pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;', put: '', test: 'skydiving, the legs kick one after the other and the arms paddle' },
+    { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
+    { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
+    { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

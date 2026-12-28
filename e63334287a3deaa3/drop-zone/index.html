@@ -2469,6 +2469,24 @@ function mpShade(P){const f=MP_SHADE[P.stage];for(const pt of P.parts){const a=p
 function mpStage(P){const f=P.hp/P.mhp,st=f>.66?0:f>.33?1:2;if(st!==P.stage){P.stage=st;mpShade(P)}}
 // Breaking is final: a piece's health only ever goes down (the lowest anyone reports wins).
 function mpSetHp(P,hp,by){if(!P||P.broken||!(hp<P.hp)||arenaOn)return;P.hp=hp;if(hp<=0)mpBreak(P,true,by);else mpStage(P)}
+// The thing the crowbar lands on shudders: it is pushed along the swing and rings back to where it was, more at its top than
+// its foot. Only the drawing moves (its solids and hit boxes stay put). One entry per thing; none with less motion on.
+const jolts=new Map(),JOLT_T=.32;
+function jolt(o,d){if(RM||!o||o.broken)return;const l=Math.hypot(d.x,d.z)||1;jolts.set(o,{t:0,x:d.x/l,z:d.z/l})}
+function joltTick(dt){
+  for(const [o,j] of jolts){
+    j.t+=dt;const done=j.t>=JOLT_T,k=done?0:Math.sin(j.t*38)*(1-j.t/JOLT_T);
+    if(o.kind){   // a build: its instance (or edited tiles) moves as one
+      if(!pieces.has(o.key)||pieces.get(o.key)!==o){jolts.delete(o);continue}
+      o.jx=j.x*k*.09;o.jz=j.z*k*.09;redraw(o);
+    }else{   // a piece of the map: its own vertices move, from where they were made
+      if(o.broken){jolts.delete(o);continue}
+      const y0=o.min[1],h=Math.max(.5,o.max[1]-y0);
+      for(const pt of o.parts){const a=pt.B.pos.array,p0=pt.B.p0;for(let i=pt.start*3,e=(pt.start+pt.count)*3;i<e;i+=3){const s=k*.13*(.3+.7*clamp((p0[i+1]-y0)/h,0,1));a[i]=p0[i]+j.x*s;a[i+2]=p0[i+2]+j.z*s}mpMark(pt.B,'pos',pt.start,pt.count)}
+    }
+    if(done)jolts.delete(o);
+  }
+}
 const _mc=new V3();
 function mpBreak(P,fx,by,whole){
   if(P.broken)return;P.broken=true;P.hp=0;brokenN++;inTouch(P);
@@ -2815,7 +2833,7 @@ function partsOf(s,mask){
   return out;
 }
 // a piece's own frame, a little small while it pops in (see piecesTick), nothing at all while you are editing it (the grid stands in)
-function pieceFrame(pc){const m=pieceMatrix(pc.spec);return pc.hide?m.scale(_pv.setScalar(0)):pc.pop<1?m.scale(_pv.setScalar(.82+.18*pc.pop)):m}
+function pieceFrame(pc){const m=pieceMatrix(pc.spec);if(pc.jx||pc.jz){m.elements[12]+=pc.jx;m.elements[14]+=pc.jz}return pc.hide?m.scale(_pv.setScalar(0)):pc.pop<1?m.scale(_pv.setScalar(.82+.18*pc.pop)):m}
 function instSet(pc){const P=pieceInst[pc.kind];P.mesh.setMatrixAt(pc.ix,pieceFrame(pc));P.mesh.setColorAt(pc.ix,pieceTint(pc));if(LX)LX.bsk(P.mesh,pc.ix,pc.bs);P.mesh.instanceMatrix.needsUpdate=true;if(P.mesh.instanceColor)P.mesh.instanceColor.needsUpdate=true}
 function instIn(pc){const P=pieceInst[pc.kind];pc.ix=P.list.length;P.list.push(pc);P.mesh.count=P.list.length;instSet(pc)}
 function instOut(pc){if(pc.ix<0)return;const P=pieceInst[pc.kind],last=P.list.pop();if(last!==pc){P.list[pc.ix]=last;last.ix=pc.ix;instSet(last)}pc.ix=-1;P.mesh.count=P.list.length;P.mesh.instanceMatrix.needsUpdate=true}
@@ -2830,6 +2848,7 @@ const redraw=pc=>{if(pc.ix>=0)instSet(pc);else partDirty=true};
 // edited pieces' mesh is rewritten if any of them changed
 function piecesTick(dt){
   editGuard();
+  if(jolts.size)joltTick(dt);
   for(const pc of pops){pc.pop=Math.min(1,pc.pop+dt*9);redraw(pc);if(pc.pop>=1)pops.delete(pc)}
   if(partDirty)partFlush();
 }
@@ -2862,7 +2881,19 @@ function removePiece(pc,fx){
   pieces.delete(pc.key);skirtDrop(pc);dropShape(pc);pops.delete(pc);pieceInst[pc.kind].n--;
   if(pc.parts){partList.splice(partList.indexOf(pc),1);pc.parts=null;partDirty=true}else instOut(pc);
   bdGone.set(pc.key,performance.now());bdDirty=true;
-  if(fx){const c=pieceCentre(pc.spec);debris(c,LX&&pc.bs?LX.bsCol(pc.bs):0xc7955a,10);sndAt(c);sfxBreak(1/(1+camera.position.distanceTo(c)*.07));sndAt()}
+  if(fx){const c=pieceCentre(pc.spec);planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);sndAt(c);sfxBreak(1/(1+camera.position.distanceTo(c)*.07));sndAt()}
+}
+// a broken build comes apart into its own boards: they start where the piece stood, tip over, drop and lie a moment
+// (half as many on Fast and on phones; with reduced motion they drop straight, without spinning)
+function planks(pc,skin){
+  const s=pc.spec,M=pieceMatrix(s),wall=s.kind==='wall',len=s.kind==='ramp'?Math.SQRT2*4:4,lo=gfxPref==='fast'||touchUI,cols=lo?1:2,rows=lo?4:6,w=4/cols,h=len/rows;
+  const q=new THREE.Quaternion().setFromRotationMatrix(M),away=pieceCentre(s).sub(camera.position).setY(0).normalize();
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const u=(c+.5)*w-2,v=(r+.5)*h-len/2,flat=new THREE.Quaternion().setFromEuler(new THREE.Euler(wall?-Math.PI/2:0,Math.random()*6.28,0,'YXZ')),p=new V3(u,wall?v:0,wall?0:v).applyMatrix4(M);
+    bit(p,RM?new V3():away.clone().multiplyScalar(.6+Math.random()*1.4).add(rv(1.6,2.2)),skin||[0xc7955a,0xb07c44,0xd6a86c][(r+c)%3],1,1.1+Math.random()*.4,13);
+    const b=bits[bits.length-1];b.box=wall?new V3(w-.12,h-.12,.2):new V3(w-.12,.2,h-.12);b.q=q;b.a=0;b.flat=flat;
+    b.w=RM?0:(2+Math.random()*4)*(Math.random()<.5?-1:1);b.ax=new V3(Math.random()-.5,(Math.random()-.5)*.4,Math.random()-.5).normalize();
+    b.floor=groundAt(p.x,p.z,p.y)+.1+Math.random()*.08}
 }
 function pieceCentre(s){const b=pieceBox(s);return new V3((b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2)}
 function clearPieces(){closeEdit();for(const pc of [...pieces.values()])removePiece(pc,false);bdGone.clear();bdDirty=true}
@@ -4610,11 +4641,11 @@ function spark(p){flash(p,null,0xffe2a0,.5,.09);for(let i=0;i<3;i++)bit(p,rv(7,4
 // A crowbar landing (at the contact moment of the swing): what it hit decides the chips, the flash and the sound.
 // c: chip colours, n: how many, sp: how fast they fly back toward the swinger, sz: chip size, fl: the flash's colour and size
 // (metal throws hot sparks: small, fast, short-lived), du: a puff of dust. All from the shared bit and flash pools.
-const CB_FX={wood:{c:[0xb07a45,0xd9b07a,0x8a5a32],n:7,sp:4.5,sz:.07,fl:[0xfff0c8,.32],du:0xcdb89a},
-  stone:{c:[0x9a9ea3,0xc9c6bd,0x7d8288],n:6,sp:5.5,sz:.06,fl:[0xffffff,.42],du:0xd8d2c4},
+const CB_FX={wood:{c:[0xb07a45,0xd9b07a,0x8a5a32],n:7,sp:4.5,sz:.12,fl:[0xfff0c8,.32],du:0xcdb89a},
+  stone:{c:[0x9a9ea3,0xc9c6bd,0x7d8288],n:6,sp:5.5,sz:.11,fl:[0xffffff,.42],du:0xd8d2c4},
   metal:{c:[0xffe08a,0xfff6d0,0xffb347],n:10,sp:8,sz:.035,fl:[0xfff2b0,.75],hot:1},
-  crate:{c:[0xb98a52,0xe0c08a,0x8e6638],n:8,sp:4.5,sz:.075,fl:[0xfff0c8,.35],du:0xd2bc96},
-  hay:{c:[0xf0cf66,0xe2b84a],n:8,sp:3,sz:.06,fl:null,du:0xe8d48a},
+  crate:{c:[0xb98a52,0xe0c08a,0x8e6638],n:8,sp:4.5,sz:.12,fl:[0xfff0c8,.35],du:0xd2bc96},
+  hay:{c:[0xf0cf66,0xe2b84a],n:8,sp:3,sz:.09,fl:null,du:0xe8d48a},
   dirt:{c:[0x8a6a48,0xa98a62],n:5,sp:3.2,sz:.06,fl:null,du:0xb59d7a}};
 // what a ray hit is made of: a build is planks, the ground dirt, a map piece what it was built from (MATK)
 function hitMat(hit,pt){if(!hit)return null;if(hit.kind==='ent')return 'body';if(hit.kind==='piece'){const pc=hit.piece;return LX&&pc&&pc.bs?LX.bsMat(pc.bs):'wood'}if(hit.ground)return 'dirt';const P=mpAt(hit.s,pt);return P?P.mt:'stone'}
@@ -4651,9 +4682,9 @@ function updateFx(dt){
       if(f.d){_p.copy(f.p).sub(f.d);_o.lookAt(_p);_o.rotateZ(f.roll)}else{_o.quaternion.copy(camera.quaternion);_o.rotateZ(f.roll)}
       {const fs=f.size*(.55+.45*k);_o.scale.set(fs,fs,fs*f.len)}_o.updateMatrix();flIM.setMatrixAt(i,_o.matrix);flIM.setColorAt(i,_col.setHex(f.hex).multiplyScalar(.35+.65*k))}
     _o.scale.set(1,1,1);flIM.count=flashes.length;flIM.visible=flashes.length>0;flIM.instanceMatrix.needsUpdate=true;flIM.instanceColor.needsUpdate=true}
-  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt)}
+  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt);if(b.box){if(b.p.y<b.floor){b.p.y=b.floor;b.v.set(0,0,0);b.w=0;b.q=b.flat;b.a=0}b.a+=b.w*dt}}
   if(!bits.length&&!bitMesh.count)return;
-  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);_o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();bitMesh.setMatrixAt(i,_o.matrix);bitMesh.setColorAt(i,_col.setHex(b.hex))}
+  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);if(b.box){_o.quaternion.copy(b.q);_o.rotateOnWorldAxis(b.ax,b.a);_o.scale.copy(b.box).multiplyScalar(Math.min(1,k*3.5))}else _o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();bitMesh.setMatrixAt(i,_o.matrix);bitMesh.setColorAt(i,_col.setHex(b.hex))}
   bitMesh.count=bits.length;bitMesh.instanceMatrix.needsUpdate=true;if(bitMesh.instanceColor)bitMesh.instanceColor.needsUpdate=true;
 }
 // ---- Pretty-only effects (November 2026). Only how things look: they draw their random numbers from their own
@@ -5475,7 +5506,7 @@ function resolveShot(shooter,w,r,rays,color){
     else if(w.fall&&res.t>w.fall[0])dmg*=Math.max(w.fall[1],1-(res.t-w.fall[0])/(w.range-w.fall[0])*(1-w.fall[1]));
     const cv=w===CROW?(shooter===player?1:1/(1+camera.position.distanceTo(end)*.06)):0;
     if(res.hit.kind==='ent'){const hx=res.hit.ent.sh>0?0x5cc6ff:res.hit.ent.hex||0xffffff;if(w===CROW)setTimeout(()=>{hitPop(end,hx,false);sndAt(cv<1?end:null);sfxCb('body',cv);sndAt()},SWING_HIT);else hitPop(end,hx,res.hit.head);const a=entAcc.get(res.hit.ent)||{d:0,head:false,pt:end};a.d+=dmg*(res.hit.head&&w!==CROW?w.head:1);a.head=a.head||res.hit.head;entAcc.set(res.hit.ent,a)}
-    else{if(w===CROW){const mt=hitMat(res.hit,arr(end)),d=ry.d.clone();setTimeout(()=>cbImpact(end,mt,d,cv),SWING_HIT)}else spark(end);const sdm=w===CROW?CROW.build:w.sd*(1+.07*(r|0))*(dmg/wDmg(w,r));   // structure damage, with the same falloff
+    else{if(w===CROW){const mt=hitMat(res.hit,arr(end)),d=ry.d.clone(),th=res.hit.kind==='piece'?res.hit.piece:mpAt(res.hit.s,arr(end));setTimeout(()=>{cbImpact(end,mt,d,cv);jolt(th,d)},SWING_HIT)}else spark(end);const sdm=w===CROW?CROW.build:w.sd*(1+.07*(r|0))*(dmg/wDmg(w,r));   // structure damage, with the same falloff
       if(res.hit.kind==='piece')pcAcc.set(res.hit.piece,(pcAcc.get(res.hit.piece)||0)+sdm);
       else{const mp=mpAt(res.hit.s,arr(end));if(mp)mpAcc.set(mp,(mpAcc.get(mp)||0)+sdm)}
       if(res.hit.kind!=='piece'&&w===CROW&&res.hit.s&&res.hit.s.hv&&shooter.alive){shooter.mats=Math.min(MAX_MATS,shooter.mats+res.hit.s.hv);if(shooter===player)hint2(T('+{n} scrap',{n:res.hit.s.hv}),'#f2d29b')}}
@@ -6479,8 +6510,8 @@ function handleEvent(from,e){
       if(actor&&e.w==='cb'){actor.kick=1;actor.kj=0;actor.swAt=performance.now();actor.swHit=!!(e.pd||e.md||e.hs);
         // where their bar lands isn't sent, so it is worked out here from where they are and look (only for the effect)
         if(actor.alive&&actor.pos.distanceToSquared(camera.position)<1600){const d=fwdOf(actor.yaw,actor.pitch),mz=muzzleOf(actor),r=raycast(arr(mz),arr(d),CROW.range,actor,true);
-          if(r.hit){const p=mz.addScaledVector(d,r.t),mt=hitMat(r.hit,arr(p)),v=1/(1+camera.position.distanceTo(p)*.06);actor.swHit=true;
-            setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sndAt(p);sfxCb('body',v);sndAt()}else cbImpact(p,mt,d,v)},SWING_HIT)}}}
+          if(r.hit){const p=mz.addScaledVector(d,r.t),mt=hitMat(r.hit,arr(p)),th=r.hit.kind==='piece'?r.hit.piece:r.hit.kind==='ent'?null:mpAt(r.hit.s,arr(p)),v=1/(1+camera.position.distanceTo(p)*.06);actor.swHit=true;
+            setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sndAt(p);sfxCb('body',v);sndAt()}else{cbImpact(p,mt,d,v);jolt(th,d)}},SWING_HIT)}}}
       const tp=actor&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o;   // drawn from the end of their barrel when they are in view
       if(Array.isArray(e.e))for(const p of e.e.slice(0,12))if(Array.isArray(p)){const v=new V3(+p[0],+p[1],+p[2]);if([v.x,v.y,v.z].every(isFinite)){addTracer(vo,v,0xffb08a,String(e.w));spark(v);if(!fd){fd=v.clone().sub(o).normalize();muzzleFlash(actor,o,fd,String(e.w))}}}
       sndAt(o);sfxShot(String(e.w),1/(1+camera.position.distanceTo(o)*.05));sndAt();
@@ -8452,6 +8483,10 @@ function poseModel(e,dt){
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
   if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq;u.bones[7].quaternion.premultiply(_rchq.setFromAxisAngle(_rchy,.65*ra*rq))}   // (the eyes down on it, and round to it)
   if(u.hk>0&&!u.hd)u.bones[7].rotation.x-=.7*u.hk;   // the eyes down on the kit (the head bone turns about its middle, so it stays where a shot counts it)
+  // aiming up or down shows on the whole upper body: the chest leans a little (headKeep, next, still holds the drawn head over
+  // where you stand), the head looks the way, and the arms and gun swing about the shoulders (below). Drawing only.
+  u.aim=(u.aim||0)+((WEAP[u.gk]&&e.st==='ground'&&!lo&&!dn&&!(e.useT>0)?clamp(u.ep,-AIM_MAX,AIM_MAX):0)-(u.aim||0))*(1-Math.exp(-dt*14));
+  if(u.aim&&u.bones){u.bones[1].rotation.x+=.2*u.aim;u.bones[7].rotation.x+=.45*u.aim}
   if(lo||air||e.glide){u.hr=HEAD_FREE;   // (so it comes in over a moment on landing or getting up)
     u.sx=(u.sx||0)*(1-k8);u.sz=(u.sz||0)*(1-k8);m.position.x-=u.sx;m.position.z-=u.sz}   // (and going down, the figure eases back)
   else{u.hr=(u.hr||HEAD_RUN)+((u.swOn||u.relT<SWING_REL||u.lxEw>0?HEAD_FREE:HEAD_RUN)-(u.hr||HEAD_RUN))*k8;headKeep(e,u,m,u.hr)}
@@ -8495,7 +8530,8 @@ function poseModel(e,dt){
   // you, aiming: raised to the eye line (with the hands on it, a lift and a pull toward the middle; otherwise that weapon's own aiming pose)
   const aw=e===player&&isADS()?heldW(e):null;e.aimK=clamp((e.aimK||0)+(aw?dt*9:-dt*9),0,1);const ps=aw?(e.pose=aw.pose):e.pose,ak=ps&&wp?e.aimK*e.aimK*(3-2*e.aimK):0;
   if(ak&&H){y+=.07*ak;x-=.05*ak;z-=(H.one?.06:.03)*ak}else if(ak){x+=(ps[0]-x)*ak;y+=(ps[1]-y)*ak;z+=(ps[2]-z)*ak;ry*=1-ak}
-  if(wp&&e.st==='ground')rx+=clamp(u.ep,-.6,.6)*.55;
+  if(u.aim&&wp){   // the gun orbits the shoulders with the aim and its muzzle points where you look
+    const oy=y-AIM_PIV,oz=z+.12,c=Math.cos(u.aim*.7),s=Math.sin(u.aim*.7);y=AIM_PIV+oy*c-oz*s;z=oy*s+oz*c-.12-(u.aim>0?.16:-.1)*u.aim;rx+=u.aim}
   // a shot: shoved back, muzzle up, settling at that weapon's own speed (the crowbar: its swing)
   const kk=e.kick>0?(e.kick=e.kick<.012?0:e.kick*Math.exp(-dt*(K?K[2]:12))):0;
   if(kk&&K&&!RM){z+=kk*K[0]*(BODY_KICK[gk]?.3:1);   // (most of the shove is the body's, behind it)
@@ -8638,6 +8674,8 @@ function armIK(u,k,T,pole,w){
   _iQ.setFromRotationMatrix(_iN);b[2+k].quaternion.slerp(_iQ,w);_iQ.setFromAxisAngle(h0,bend);b[4+k].quaternion.slerp(_iQ,w)}
 // Where a weapon's own origin is held (the hand is 0.12 behind it): a little outside and above the hand's centre, so the
 // top of it shows over your shoulder from behind. RELOAD_ST: when in a reload (0 to 1) each sound comes.
+// AIM_MAX: how far up or down (radians) a held gun is drawn pointing; AIM_PIV: the shoulder height it swings about
+const AIM_MAX=1.15,AIM_PIV=1.62;
 const HOLD=[.37,1.44,-.07],_gh=new V3(),_sw1=new V3(),_sw2=new V3(),_sw3=new V3(),_sw4=new V3(),_sw5=new V3();
 // ---- both hands in a reload, in time with RELOAD_ST below. Each hand has a list of [when, where, x,y,z]: 'g' is a place on
 // the gun (the gun's own space: -z ahead, y up, the grip at 0,0,.12), 'b' a place on the body (it turns with the chest),
