@@ -16,6 +16,8 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 
 ## New since the evening of 25 December
 
+- **The Duchess reads from behind (28 December).** Her name runs across the black panel between the tail lamps (`tools/cars/kinds/hero.mjs`), and her rear plate stands 5 mm further out (`plates.off`), because the boot bulges 5.6 mm past the plate's middle and cut its top edge off. Changing a car file means bumping `C.version` in `js/cars.js`, or returning players keep the old one. `tests/cars.html` (the turntable) needs the loader's queue started with `RP.sys.rest()`.
+- **Street name and next turn (28 December).** They share one spot above the map, so the one that goes has no fade (`game.css`, `#way`/`#here`); `tests/turn-box.js` checks it.
 - **Tree trunks thin out like posts (28 December).** The camera lets thin things pass instead of jumping forward, so whatever stands between it and you must turn see-through by itself: `inTheWay` in `js/city/pool.js`. Leaves, benches and lamp posts did, bark did not, and a thick trunk hid you whole. People have their own rule in `js/through.js`.
 - **Wet streets at night (28 December).** What makes rain at night is the light lying on the road, not the drops. `js/night.js` draws a mirror streak under every street lamp, signal, car light and lit shop front (`shine(y, walk)`;
   shop fronts come from `S.mirror(t)` in `js/city/shopfront.js`, 16 numbers a shop: ground, ink, second colour, style), and `js/city/ground.js` mixes it in by how wet and how flat the ground is, at night only. Sidewalks get a
