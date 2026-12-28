@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Melon Merge: chains in Spanish",
+  "items": ["Melon Merge's \"Chain ×3\" pop-up now shows in Spanish when you play in Spanish."],
+  "tags": ["Spanish", "Melon Merge"],
+  "es": {
+    "Melon Merge: chains in Spanish": "Melon Merge: las cadenas en español",
+    "Melon Merge's \"Chain ×3\" pop-up now shows in Spanish when you play in Spanish.": "El aviso de cadena de Melon Merge ahora dice \"Cadena ×3\" cuando juegas en español.",
+    "Spanish": "Español",
+    "Melon Merge": "Melon Merge"
+  }
+}
