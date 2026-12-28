@@ -647,7 +647,7 @@ const isRank = l => /^DW_EXT\.rank(&&DW_EXT\.rank)?\(/.test(l);
 function apply(opts) {
   opts = opts || {};
   const bank = opts.bank || path.join(HERE, '..', 'bank'), dir = opts.curated || path.join(HERE, 'curated'), log = opts.log || (s => console.log(s));
-  const g = game.load({ bank, rank: false, html: opts.html }), C = readCurated(g, dir), RES = compileAll(g, C);
+  const g = game.load({ bank, rank: false, articles: false, html: opts.html }), C = readCurated(g, dir), RES = compileAll(g, C);
   const errors = C.errors.slice(); for (const R of RES.values()) errors.push(...R.errors);
   if (errors.length) { for (const e of errors) log('REFUSED ' + e); log('apply: the curated files do not pass `node curate.js check`; nothing was written.'); return { ok: false, errors, changed: [] }; }
   const changed = []; let recount = 0;
@@ -870,6 +870,6 @@ if (require.main === module) {
     process.exit(1);
   }
   if (cmd === 'apply') process.exit(apply({ bank, curated: dir, html, guard: argv.indexOf('--no-guard') < 0 }).ok ? 0 : 1);
-  const g = game.load({ bank, rank: false, html });
+  const g = game.load({ bank, rank: false, articles: false, html });
   process.exit(cmd === 'init' ? cmdInit(g, dir, argv) : cmd === 'show' ? cmdShow(g, dir, argv) : cmd === 'check' ? cmdCheck(g, dir, argv) : cmdDaily(g, dir, argv));
 }

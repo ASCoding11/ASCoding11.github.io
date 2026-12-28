@@ -153,3 +153,11 @@
 198 | mistak | button | mistake | a letter missing
 151 | bakery | nothing | - | a real word that does not fit the prompt
 151 | zzzzz | nothing | - | nonsense
+79 | a bat | exact | bat | an "a" in front says nothing about the answer
+59 | An Elephant | exact | elephant | an "an" in front
+663 | some cotton candy | exact | cotton candy | "some" in front
+59 | an elephamt | fix | elephant | an "an" in front of a slip
+652 | a tv | exact | TV | TV with an "a", not ATV with a gap
+543 | a star is born | exact | A Star Is Born | an answer that starts with "a" is tried whole first
+192 | a hat | exact | hat | a word prompt too
+805 | a mouse | no | - | the "a" doesn't make a word start with A
