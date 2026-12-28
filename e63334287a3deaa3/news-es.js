@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Docket's pages now say it works with Moodle and Schoology": "Las páginas de Docket ya dicen que funciona con Moodle y Schoology",
+    "Docket": "Docket",
+    "Docket's page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.": "La página de Docket, su guía y su texto en Productivity solo mencionaban Canvas. Ahora también nombran Moodle y Schoology.",
     "Dark Splash with friends keeps up on slow computers": "Dark Splash con amigos va al día en ordenadores lentos",
     "Dark Splash": "Dark Splash",
     "In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.": "En una sala, un ordenador lento ya no juega a cámara lenta: caminas, saltas y vadeas a la misma velocidad que los demás.",
