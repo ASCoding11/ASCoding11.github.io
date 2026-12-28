@@ -520,7 +520,7 @@ build mode and the pieces go away again.
 the chest and well ahead of it: over the shoulder in the wind-up, out in front of the right hip in the follow-through.
 The left hand only comes to the bar (`lw`) as the bar comes forward, or its arm has to reach through the chest.
 A swing at a wall, a tree or a rock stops at its face (`room`, from a short ray ahead of the chest): the hand stays
-short of it, the bar is tipped up so its head rests against it, and close in the swing goes one-handed out to the right,
+short of it, the bar is tipped up and its head held out to the right, past your own body, and close in the swing goes one-handed out to the right,
 the left arm low by the side with its elbow bent (`CB_FREE`, eased in and out by `u.cbk`).
 Drawing only: what a swing hits, its damage and its timing are unchanged.
 

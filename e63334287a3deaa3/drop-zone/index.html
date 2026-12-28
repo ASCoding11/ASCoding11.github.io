@@ -8607,7 +8607,8 @@ function poseModel(e,dt){
     _pe.set(bp,pf[11],0,'YXZ');g.quaternion.setFromEuler(_pe).premultiply(_cq);g.scale.set(1,1,1);
     _gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh);
     if(room<9){const v=_cbV.set(0,.1,-.8).applyQuaternion(g.quaternion),L=v.length(),z0=-room-g.position.z;
-      if(v.z<z0){const w=_cbW.copy(v);w.z=Math.min(z0,L);const h=L*L-w.z*w.z;w.x=clamp(w.x,-Math.sqrt(h),Math.sqrt(h));w.y=Math.sqrt(Math.max(0,h-w.x*w.x));
+      if(v.z<z0){const w=_cbW.copy(v);w.z=Math.min(z0,L);const h=L*L-w.z*w.z;w.x+=Math.max(0,.45*L-w.x)*clamp((z0-v.z)/.3,0,1);w.x=clamp(w.x,-Math.sqrt(h),Math.sqrt(h));   // (and its head out to the right, past your own body, where it can be seen)
+        w.y=Math.sqrt(Math.max(0,h-w.x*w.x));
         g.quaternion.premultiply(_cbQ.setFromUnitVectors(v.divideScalar(L),w.divideScalar(L)));_gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh)}}
     const fk_=u.cbk=(u.cbk||0)+(bk-(u.cbk||0))*(1-Math.exp(-dt*14));   // (eased, so the arm comes and goes without a pop)
     if(fk_>.001){_pe.set(CB_FREE[2],CB_FREE[3],CB_FREE[4],'ZXY');b[2].quaternion.slerp(_cbQ.setFromEuler(_pe),fk_);b[4].quaternion.slerp(_cbQ.setFromAxisAngle(ARM_AX[0],CB_FREE[12]),fk_)}
