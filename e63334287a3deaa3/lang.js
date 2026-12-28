@@ -271,7 +271,7 @@
   add({
     'Play': 'Jugar', 'Play again': 'Jugar de nuevo', 'Back': 'Volver', 'Close': 'Cerrar', 'Cancel': 'Cancelar', 'Done': 'Listo',
     'Save': 'Guardar', 'Reset': 'Restablecer', 'Settings': 'Configuración', 'Controls': 'Controles', 'Pause': 'Pausa', 'Resume': 'Seguir',
-    'Quit': 'Salir', 'Leave': 'Salir', 'Next': 'Siguiente', 'Start': 'Empezar', 'Ready': 'Listo', 'Loading…': 'Cargando…',
+    'Quit': 'Salir', 'Leave': 'Salir', 'Next': 'Siguiente', 'Start': 'Empezar', 'Ready': 'Listo', 'Loading…': 'Cargando…', 'Connecting…': 'Conectando…', 'Finding a room…': 'Buscando una sala…',
     'Practice': 'Práctica', 'Quick match': 'Partida rápida', 'Create room': 'Crear sala', 'Join room': 'Unirse a una sala',
     'Room code': 'Código de sala', 'Invite link': 'Enlace de invitación', 'Copy link': 'Copiar enlace', 'Copied!': '¡Copiado!',
     'Your name': 'Tu nombre', 'Name': 'Nombre', 'Score': 'Puntos', 'Time': 'Tiempo', 'Best': 'Récord', 'Round': 'Ronda',
