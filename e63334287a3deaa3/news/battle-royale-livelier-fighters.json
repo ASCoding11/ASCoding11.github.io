@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Battle Royale: fighters that look alive",
+  "cover": "Livelier fighters",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Jump and your fighter throws an arm out for balance",
+    "A hit now rocks the whole upper body, so you can see it land",
+    "Stand still and fighters breathe, shift their weight and look around",
+    "A picked-up fighter is back on their feet in half the time on screen"
+  ],
+  "es": {
+    "Battle Royale: fighters that look alive": "Battle Royale: luchadores con más vida",
+    "Livelier fighters": "Luchadores más vivos",
+    "Battle Royale": "Battle Royale",
+    "Jump and your fighter throws an arm out for balance": "Al saltar, tu luchador abre un brazo para mantener el equilibrio",
+    "A hit now rocks the whole upper body, so you can see it land": "Un impacto ahora sacude todo el torso, así que se ve cuándo acierta",
+    "Stand still and fighters breathe, shift their weight and look around": "Quietos, los luchadores respiran, cambian el peso de pierna y miran alrededor",
+    "A picked-up fighter is back on their feet in half the time on screen": "En pantalla, un luchador levantado se pone en pie en la mitad de tiempo"
+  }
+}
