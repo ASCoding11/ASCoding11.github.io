@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.1', title: 'Stackfall: your best score is always kept', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.']},
     {date: '2026-12-27', version: '2.248', title: 'Docket now reads Moodle and Schoology', kind: 'feature',
      items: [
       'Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.',

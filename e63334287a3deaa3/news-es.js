@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stackfall: your best score is always kept": "Stackfall: tu mejor puntuación siempre se guarda",
+    "Stackfall": "Stackfall",
+    "Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.": "Reinicia, vuelve a los modos o cierra el juego en plena partida récord y tu nueva mejor puntuación cuenta igual.",
     "Docket now reads Moodle and Schoology": "Docket ahora lee Moodle y Schoology",
     "Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.": "Suelta tu archivo de calendario de Moodle o Schoology y Docket convierte las fechas de entrega en tareas que puede planificar. Los cuestionarios de Moodle entran como cuestionarios, con la clase ya puesta.",
     "Choose several calendar files at once and Docket now adds all of them, not just the first.": "Elige varios archivos de calendario a la vez y Docket ahora los añade todos, no solo el primero.",
