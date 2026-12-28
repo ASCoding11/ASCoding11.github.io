@@ -590,6 +590,20 @@ export default {
       await t.run(900); const after = await out();
       t.check(wide > stood + 0.14 && Math.abs(after - stood) < 0.04, `the left elbow is ${(stood * 100).toFixed(0)} cm out standing, ${(wide * 100).toFixed(0)} cm in a jump and ${(after * 100).toFixed(0)} cm after it`);
     },
+    'a hit throws the free arm out, whichever side it lands on': async t => {
+      await field(t);
+      const move = [];
+      for (let n = 0; n < 2; n++) {   // hit twice: a hit dead on knocks each shoulder back in turn
+        await t.eval(() => { const d = __dz, p = d.player, b = __b; Object.assign(b, { ai: null, local: false, st: 'ground', onGround: true, hp: 100, sh: 0, walk: 0, yaw: Math.PI }); b.pos.set(p.pos.x, p.pos.y, p.pos.z - 6); b.vel.set(0, 0, 0); b.inv = [null, null, null, null]; });
+        await t.run(800);
+        const at = () => t.eval(() => { const b = __b, m = b.model, V = b.pos.constructor; m.updateMatrixWorld(true); return [4].map(i => m.userData.bones[i].getWorldPosition(new V()).toArray()); });
+        const was = await at(); let worst = 0;
+        await t.eval(() => { const d = __dz, b = __b; d.damageEntity(b, 20, false, d.player.id, b.pos.clone().setY(b.pos.y + 1.1), 'ar'); });
+        for (let i = 0; i < 10; i++) { await t.run(34); const now = await at(); worst = Math.max(worst, ...now.map((q, j) => Math.hypot(q[0] - was[j][0], q[1] - was[j][1], q[2] - was[j][2]))); }
+        move.push(worst);
+      }
+      t.check(Math.min(...move) > 0.25, `the free arm moved ${move.map(v => (v * 100).toFixed(0)).join(' and ')} cm when they were hit`);
+    },
     'jumping while sidestepping, the feet stay apart off the ground and back onto it': async t => {
       await field(t); await t.run(600);
       const set = keys => t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys);
@@ -763,6 +777,7 @@ export default {
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
     { name: 'the arms stay put through a jump', find: 'jw=u.jw=(u.jw||0)+((hop&&', put: 'jw=u.jw=(u.jw||0)+((0&&', test: 'a jump throws the free arm out, and it comes back after landing' },
+    { name: 'a hit leaves the free arm hanging', find: 'const o=a*u.cbw;pf[2]', put: 'const o=0;pf[2]', test: 'a hit throws the free arm out, whichever side it lands on' },
     { name: 'a kneeling head cannot be hit', find: 'if(!online&&e.model&&e.model.userData.rk>0){', put: 'if(0){', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a bot stays on its knee', find: 'if(e.revT>0&&u.rvA>0)return e.revId;', put: 'if(e.revT>0)return e.revId;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'nobody drinks', find: 'to=sm01(e.useT/.3);', put: 'to=0;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
@@ -794,7 +809,7 @@ export default {
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
     { name: 'a hit carries the head out of its box', find: 'headKeep(e,u,m,u.hr)}', put: '}', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
-    { name: 'a hit does not twist the shoulders', find: '-side*.4*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
+    { name: 'a hit does not twist the shoulders', find: '-side*.62*k*up', put: '0', test: 'whoever fired sees the hit, and the head stays where a shot at it counts' },
     { name: 'a runner leans out past the head box', find: 'HEAD_STAND=.03,', put: 'HEAD_STAND=9,', test: 'running, a shot anywhere on the drawn head from the side counts' },
     { name: 'a shot moves only the gun', find: 'const rc=still?0:bodyKick', put: 'const rc=1?0:bodyKick', test: 'a shot kicks the body behind the gun, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'an enemy being picked up rises out of the box', find: 'u.own=!!u.rp&&ownSide(e);', put: 'u.own=!!u.rp;', test: 'being picked up, a team-mate comes up as you work and sinks back if you let go, an enemy keeps his head where a shot counts, and both stand without a jump' },

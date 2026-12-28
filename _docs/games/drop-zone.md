@@ -527,7 +527,9 @@ pushed the way the shot went and comes back (`FLINCH`), further for a head shot,
 legs, which takes them from under it. Whoever fired looks along the push, where that tip can't be seen, so it also shows in
 ways that leave the head where it is (`hitboxes` doesn't move, so a shot at the drawn head must still count): the
 struck shoulder twists back and that arm is flung (with a weapon in both hands, the left lets go or the gun is
-kicked back), the head and hat tilt about their own middle (an eighth bone) and the knees give; somebody already
+kicked back), whichever side it lands on the free arm (the crowbar's left, or a one-handed pistol's) is thrown out to
+catch the balance, the head and hat tilt about their own middle (an eighth bone) and the knees give (all of it made
+bigger and a little slower in December 2026, because from the camera a hit hardly showed); somebody already
 down only tips. The head box is .225 m either way of where they stand, and the drawn head is about that deep,
 so its middle has to be nearly on the spot. On their feet `headKeep` turns the chest back under the head to within `HEAD_RUN`
 (.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and

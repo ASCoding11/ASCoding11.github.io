@@ -5410,10 +5410,10 @@ function hurtFx(e,from,amt,head,pt,w,by){
   const cb=w==='cb',H=u.hit||(u.hit={sum:0,at:-9e9}),now=performance.now();
   H.sum=now-H.at<250?H.sum+amt:amt;H.at=now;H.x=x;H.z=z;H.head=head;H.cb=cb;   // (a shotgun's or an SMG's hits close together count as one shove)
   if(RM)return;
-  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.3+H.sum/75,.35,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
+  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.55+H.sum/90,.65,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
   const lat=(pt.z-e.pos.z)*x-(pt.x-e.pos.x)*z,sg=Math.abs(lat)>.05?Math.sign(lat):(u.fn=-(u.fn||1)),f2=(z*sy-x*cy)*-sg,s2=(-z*cy-x*sy)*sg;
   const side=Math.abs(o)>.3?Math.sign(o):Math.abs(s2)>.3?Math.sign(s2):sg,up=e.dn?0:1;
-  u.fv=u.fv||[0,0,0,0,0,0,0];u.fp=[-f*(low?-.14:.13)*k,-(s*(low?-.08:.1)+s2*.09*up)*k,-side*.4*k*up,(head?.8:2)*k*up,-(s*.14+s2*.26*up)*k,-(f*.3)*k*(head?1.2:.6),side*Math.min(1,k)*up*(low?0:1)];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
+  u.fv=u.fv||[0,0,0,0,0,0,0];u.fp=[-f*(low?-.22:.24)*k,-(s*(low?-.13:.18)+s2*.14*up)*k,-side*.62*k*up,(head?.8:2.3)*k*up,-(s*.22+s2*.34*up)*k,-(f*.3)*k*(head?1.2:.6),side*Math.min(1,k)*up*(low?0:1)];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
 // Each browser is the authority on its own health: the shooter reports hits, the victim checks they're possible and applies them.
 function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(!e.alive||e.st==='bus')return;
@@ -8016,7 +8016,7 @@ function lowArms(e,u,flat){
     if(rv){F=mf+(k?.06:-.06);X=mx+(k?.13:-.13);Y=my}
     else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31-.28*under:-.31)+q*L.hx+(k?.14:-.14)*flat;F-=k?.2*under:0;Y=.07+_cw[1]*.15*L.am}
     Y-=L.o;_ht.set(X,Y*c-F*s,-Y*s-F*c);armIK(u,k,_ht,LOW_P[k],w)}}
-// Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
+// Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .062 s. A
 // fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
 // foot from its hip (lf, rf forward, lh, rh down, in lengths of the leg), and each arm's swing forward, out to the side and bend.
 const FLINCH=[1,.93,.73,.5,.27,.13,.03,0];
@@ -8372,11 +8372,12 @@ function poseModel(e,dt){
     pf[2]+=(-1.25-.2*fall-pf[2])*a;pf[4]+=(-1.75+.3*fall-pf[4])*a;pf[12]+=(.6-.25*fall-pf[12])*a;
     if(cb){pf[16]+=.1*jw;pf[17]+=(.16-.1*fall)*jw}}
   if(u.fp){   // just been hit (hurtFx)
-    u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
+    u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.062,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
     for(let i=0;i<7;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
     u.keep=clamp((7-q)/2,0,1);
     if(t>=.04&&q>=7)u.fp=null;else{pf[0]+=u.fv[0];pf[14]+=u.fv[1];pf[1]+=u.fv[2];
-      const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.7*a;pf[4+3*s]+=(s?.6:-.6)*a;if(s){pf[17]+=.08*a;pf[18]+=.16*a}}}   // (the struck side's arm, flung back)
+      const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.9*a;pf[4+3*s]+=(s?.9:-.9)*a;if(s){pf[17]+=.14*a;pf[18]+=.26*a}
+      const o=a*u.cbw;pf[2]+=(-1.15-pf[2])*o;pf[4]+=(-1.45-pf[4])*o;pf[12]+=(.55-pf[12])*o}}   // (the struck side's arm, flung back, and the free one thrown out to catch the balance)
   if(lt){pf[0]-=lt*.25;if(u.cbw>.01){pf[2]+=lt*.4*u.cbw;pf[12]+=lt*.5*u.cbw}}
   // the swing: from whatever was showing when it started (u.sf), through the keys on a smooth curve, held at contact for
   // HIT_STOP on a hit (e.swHit), and after it ends (or is cut short) blended back over SWING_REL from where it stopped (u.sr)
