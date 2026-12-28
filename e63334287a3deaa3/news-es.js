@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: tidier ramp knock-outs and drinking": "Battle Royale: mejores caídas en rampas y mejores tragos",
+    "Battle Royale": "Battle Royale",
+    "A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.": "Un jugador eliminado al pie o en lo alto de una rampa ahora queda tendido a un lado del cambio de pendiente, sin hundirse en él ni colgar del borde.",
+    "When you or a bot drinks a Shield Fizz or Shield Jug, the bottle now reaches the lips, masks and costume heads included.": "Cuando tú o un bot bebéis una Shield Fizz o una Shield Jug, la botella ahora llega a los labios, también con máscaras y cabezas de disfraz.",
     "Real fabric and softer skin in the realistic 3D games": "Telas reales y piel más suave en los juegos 3D realistas",
     "Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.": "Las camisetas, los uniformes y los bañadores muestran ahora su tejido y sus pliegues de cerca, y ya no brillan como el plástico.",
     "Light soaks into skin and glows through ears, and faces shine only where real faces do.": "La luz penetra en la piel y se ve a través de las orejas, y las caras brillan solo donde brillan las de verdad.",

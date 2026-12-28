@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.1', title: 'Battle Royale: tidier ramp knock-outs and drinking', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.',
+      'When you or a bot drinks a Shield Fizz or Shield Jug, the bottle now reaches the lips, masks and costume heads included.']},
     {date: '2026-12-28', version: '2.251', title: 'Real fabric and softer skin in the realistic 3D games', kind: 'feature',
      items: [
       'Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.',
