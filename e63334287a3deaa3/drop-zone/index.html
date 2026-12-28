@@ -4620,7 +4620,7 @@ const _hang=new THREE.Vector3(-.46,.98,-.04);
 // their gun is tipped up out of a wall's way: the flash then comes out of the raised barrel, pointing along it, not at the wall
 // where the shot starts; a shot that lands right there has no streak, and a longer one has its streak from the muzzle
 const gunUp=e=>!!(e&&e.model&&e.model.visible&&e.model.userData.tk>.35);
-const _bd=new V3(),barrelDir=e=>_bd.set(0,0,-1).applyQuaternion(e.model.userData.gun.quaternion).applyAxisAngle(Y_AX,e.yaw);
+const _cbV=new V3(),_cbW=new V3(),_cbQ=new THREE.Quaternion(),_bd=new V3(),barrelDir=e=>_bd.set(0,0,-1).applyQuaternion(e.model.userData.gun.quaternion).applyAxisAngle(Y_AX,e.yaw);
 // a spent case hops out of the right-hand side (shotgun shells are red); only near the camera, and not with reduced motion
 function shell(e,wid){if(RM)return;const p=gunPoint(e,.19,-.08,.07);if(!p||p.distanceToSquared(camera.position)>900)return;const r=rightOf(e.yaw);
   bit(p,new V3(r.x*(1.6+Math.random())+(Math.random()-.5),2.2+Math.random()*1.2,r.z*(1.6+Math.random())+(Math.random()-.5)),famOf(wid)==='sg'?0xe8483f:0xffc93c,famOf(wid)==='sg'?.075:.05,.55,13)}
@@ -8595,11 +8595,19 @@ function poseModel(e,dt){
     // the right hand reaches to where the pose holds the crowbar and the bar points the pose's way, both turning with the chest
     const b=u.bones;b[0].updateMatrix();b[1].updateMatrix();_cM.multiplyMatrices(b[0].matrix,b[1].matrix);_cq.multiplyQuaternions(b[0].quaternion,b[1].quaternion);
     let hy=pf[17],bp=pf[8];if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){hy-=swd*.4;bp-=swd*1.2}}   // swapped to: what was in the hand goes down, then this comes up
-    if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
+    // a swing at a wall, a tree or a rock stops at its face (drawing only; what a swing hits is unchanged): room is how far
+    // ahead it is, the hand stays short of it and the bar stays up, its head against it, instead of going inside; close in
+    // (bk) the hand stays out to the right and lets go with the left, so the bar isn't hidden behind your own chest
+    let room=9;if((u.swOn||u.relT<SWING_REL)&&e.st==='ground'){const d=fwdOf(ey,0),r=raycast([e.pos.x,e.pos.y+1.2*BS,e.pos.z],arr(d),1.8*BS,e,false);if(r.hit)room=r.t/BS-.04}
+    let bk=0;
+    if(pf[19]>.001){_ht.set(pf[16],hy-SPINE_Y,pf[18]).applyMatrix4(_cM);const s=Math.max(0,.1-room-_ht.z);bk=clamp(s/.2,0,1);_ht.z+=s;_ht.x+=Math.max(0,.4-_ht.x)*bk;armIK(u,1,_ht,CB_POLE,Math.min(1,pf[19]))}
     b[3].updateMatrix();b[5].updateMatrix();_cN.multiplyMatrices(_cM,b[3].matrix).multiply(b[5].matrix);_ht.set(ARM_H[1][0]-ARM_E[1][0],ARM_H[1][1]-ARM_E[1][1],ARM_H[1][2]-ARM_E[1][2]).applyMatrix4(_cN);   // the hand
     _pe.set(bp,pf[11],0,'YXZ');g.quaternion.setFromEuler(_pe).premultiply(_cq);g.scale.set(1,1,1);
     _gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh);
-    if(pf[15]>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15],0,1))}   // the left hand joins on the bar for the swing
+    if(room<9){const v=_cbV.set(0,.1,-.8).applyQuaternion(g.quaternion),L=v.length(),z0=-room-g.position.z;
+      if(v.z<z0){const w=_cbW.copy(v);w.z=Math.min(z0,L);const h=L*L-w.z*w.z;w.x=clamp(w.x,-Math.sqrt(h),Math.sqrt(h));w.y=Math.sqrt(Math.max(0,h-w.x*w.x));
+        g.quaternion.premultiply(_cbQ.setFromUnitVectors(v.divideScalar(L),w.divideScalar(L)));_gh.set(0,0,.06).applyQuaternion(g.quaternion);g.position.copy(_ht).sub(_gh)}}
+    if(pf[15]*(1-bk)>.01&&g.visible){_gh.set(0,0,-.14).applyQuaternion(g.quaternion);_ht.add(_gh);armIK(u,0,_ht,BAR_POLE,clamp(pf[15]*(1-bk),0,1))}   // the left hand joins on the bar for the swing
     // the strike leaves a pale streak behind the bar's head for a tenth of a second (a short arc about the shoulder each
     // frame, in the tracers' mesh, so no extra draw call), close to the camera only and not with reduced motion
     if(st>.095&&st<.3&&!RM&&g.visible&&camera.position.distanceToSquared(e.pos)<625){m.updateMatrix();
