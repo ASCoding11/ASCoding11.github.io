@@ -181,7 +181,7 @@
     else if (S.kind === 'ball') { S.len = 6.4 + rand() * 1.8; serve(S); }
     else if (S.kind === 'scarf') { S.len = 5.6 + rand() * 1.6; tie(S); }
     else if (S.kind === 'pile') {         // and everybody off, all over the place
-        S.len = 7 + rand() * 1.2; S.ps.forEach(function (p) { if (p.on >= 0) { p.on = -1; p.air = p.used = true; p.vy = 2 + rand() * 2; p.vx = (rand() * 2 - 1) * 3; p.vz = (rand() * 2 - 1) * 2; } });
+        S.len = 7 + rand() * 1.2; S.ps.forEach(function (p) { if (p.on >= 0) { p.on = -1; p.air = p.used = true; p.vy = 2 + rand() * 2; var u = rand() * 2 - 1; p.vx = (u < 0 ? -1 : 1) * (2.4 + Math.abs(u)); p.vz = (rand() * 2 - 1) * 2; } });      // always well to one side: straight up came down on the same head, and whoever was on top kept the place
       } else {
         S.len = 4.7 + rand() * 0.8; do S.order = ORDERS[Math.floor(rand() * ORDERS.length)]; while (S.said.indexOf(S.order) >= 0 || (/[>+]/.exec(S.order) || [''])[0] !== DRILL[S.shot % 7] || (n < 3 && /huddle|spread/.test(S.order))); S.said.push(S.order); if (S.said.length > 8) S.said.shift(); if (S.order.indexOf('star') === 0) S.star = { x: (rand() * 2 - 1) * (S.half - 0.8), z: 0.5 + rand() * (DEEP - 1) };
       }
@@ -1154,9 +1154,9 @@
     if (A.foe && (A.foe.sit || A.foe.duck)) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && !A.foe.duck && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.01 + 0.09 * skill * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
   }
   function climber(S, p, skill, A, left) {
-    if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; if (skill >= POND.pro) { A.base = false; A.wait = 0; } }      // a good one never stands about offering to carry
+    if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? S.shot < S.shots - 1 && (S.shot + S.seed + p.i) % 2 > 0 && S.rand() >= skill - 0.5 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.leap = 0; A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; if (skill >= POND.pro && S.n > 2) { A.base = false; A.wait = 0; } }      // a good one never stands about offering to carry, but with two of them they take turns, or the other never gets up at all
     if (S.ph !== 'go' || S.len - S.t < A.wait || p.air) return p.air && A.up ? go(p, A.up.x, A.up.z) : STAY; var me = slot(S, p.i), i, q, d, best = null, top = 9;
-    if (skill >= POND.pro && S.n === 2 && !me) for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q !== p && q.air && !q.off && left > 0.6 && Math.hypot(q.x - p.x, q.z - p.z) < 1.5) return go(p, 2 * p.x - q.x, 2 * p.z - q.z); }      // and, one against one, gets out from under
+    if (S.n === 2 && !me) { q = S.ps[1 - p.i]; if (!q.air || q.off) A.leap = 0; else { if (!A.leap) A.leap = S.rand() < skill - 0.3 ? 1 : -1; if (A.leap > 0 && !A.base && left > 0.6 && Math.hypot(q.x - p.x, q.z - p.z) < 1.5) return go(p, 2 * p.x - q.x, 2 * p.z - q.z); } }      // and, one against one, gets out from under now and then: the better, the oftener
     if (p.load) return left < A.quit && !me ? { mx: A.r, mz: 0, hop: false } : STAY; if (A.base && !me && (left > 2.5 || S.n === 2)) return Math.abs(p.x) > S.half - 0.8 ? go(p, 0, p.z) : STAY; if (left < 1 && (me || left < 0.75)) return STAY;
     if (A.t <= 0 || !A.up) { A.t = 0.5 + S.rand() * 0.5; for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off || q.air || q.down > 0 || q.on === p.i || Math.abs(q.y - p.y) > 0.4 || q.load) continue; d = Math.hypot(q.x - p.x, q.z - p.z) + S.rand() * (1 - skill) * 1.5; if (me && d > 1.5) continue; if (d < top) { top = d; best = q; } } A.up = best; }
     q = A.up; if (!q || q.off || q.down > 0 || q.load || Math.abs(q.y - p.y) > 0.4) { A.up = null; return STAY; } d = Math.hypot(q.x - p.x, q.z - p.z);

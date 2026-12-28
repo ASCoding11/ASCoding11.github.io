@@ -54,6 +54,10 @@ there were other rounds.
   short: at 0.5 s everybody can hop a second before the flash and nothing more can happen.
 - **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
+  After each photo everybody who was up is thrown well to one side (at least 2.4 a second sideways). They used to go nearly straight
+  up, came down on the same head, and whoever was on top first kept the place all round. With two players the bots take turns to
+  carry and now and then step out from under the other one (a better bot more often): before that the better bot of two won every
+  round and the other was never up in a photo.
 - **Pie Fight**: the frame is the whole stage and there are five quick photos. Each trolley holds one pie: touch it to pick the pie
   up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
   face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. A blocked pie still
