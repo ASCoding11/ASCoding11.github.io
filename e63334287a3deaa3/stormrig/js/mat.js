@@ -185,6 +185,7 @@
   // into the shadows goes a plainer version of everything: nobody sees the difference, and it is a third of the work
   function shade(b, map) { b.onBeforeShadow = function (r, o, c, sc, g, m) { var I = b._instanceInfo, i, k, n = I.length; for (i = 0; i < n; i++) { k = I[i].geometryIndex; if (map[k] != null) { I[i].was = k; I[i].geometryIndex = map[k]; } } T.BatchedMesh.prototype.onBeforeShadow.call(b, r, o, c, sc, g, m); for (i = 0; i < n; i++) if (I[i].was != null) { I[i].geometryIndex = I[i].was; I[i].was = null; } }; }
   function entry(b, p, at, n) { var c = p.max, r = new T.Box3(new T.Vector3(0, 0, 0), new T.Vector3(c[0], c[1], c[2])), s = r.getBoundingSphere(new T.Sphere()); b._geometryInfo.push({ vertexStart: p.v0, vertexCount: p.n, reservedVertexCount: p.n, indexStart: at, indexCount: n, reservedIndexCount: n, start: at, count: n, boundingBox: r, boundingSphere: s, active: true }); return b._geometryCount++; }
+  var COBBLES = 14;   // (their tile in tools/world/textures.py)
   Mt.coast = function (name, prog, out) {
     var u = url + name, t0; return Promise.all([Mt.load(), fetch(u + '.json' + VER).then(function (r) { return r.json(); }), fetch(u + '.glb.gz' + VER).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { return unzip(new Uint8Array(b)); }), SR.Chars.decoder(), Mt.pixels(u + '.hf.webp'), Mt.pixels(u + '.sea.webp'), Mt.pixels(u + '.vol.webp')]).then(function (a) {
       prog(.6); t0 = performance.now(); var d = out.data = a[1], b = a[2], dv = new DataView(b.buffer, b.byteOffset), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + jl))), bin = b.subarray(28 + jl), D = window.MeshoptDecoder, sh = R.q.shadow > 0;
@@ -224,6 +225,16 @@
       cells.forEach(function (p) { var in_ = p.e.room; if (p.ids[0] >= 0 || p.ids[1] >= 0) wb.setColorAt(stand(wb, p, 0, 0, 0, 0, 1, 1, 1, [p.ids[0], p.ids[1], p.ids[1]], in_ ? 60 : 95, 1500).i, PLAIN); if (p.fid >= 0) fb.setColorAt(stand(fb, p, 0, 0, 0, 0, 1, 1, 1, [p.fid, -1, -1], in_ ? 16 : 46, 1e9).i, PLAIN); });
       d.kits.forEach(function (q) { var p = by['k_' + q[0]]; own.set(q[8], q[9], q[10], q[11]); var c = own.clone(), far = q[0].length < 3 || q[0][0] === 'u' ? 2600 : q[0].slice(0, 5) === 'thorn' ? 800 : 420; if (p.ids[0] >= 0) wb.setColorAt(stand(wb, p, q[1], q[2], q[3], q[4], q[5], q[6], q[7], [p.ids[0], p.ids[1], p.ids[1]], far > 1e3 ? 85 : far > 420 ? 60 : 50, far).i, c); if (p.fid >= 0) fb.setColorAt(stand(fb, p, q[1], q[2], q[3], q[4], q[5], q[6], q[7], [p.fid, -1, -1], 40, 1e9).i, c); });
       [rb, wb, fb].forEach(function (b) { out.root.add(b); });
+      // the cobbled floors as they are drawn, for what stands on them (W.setFloors): every level face of the cobbles outdoors
+      var fl = [], XY = wg.attributes.position.array, MA = wg.attributes._mat.array, IX = wg.index.array, c3 = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      cells.forEach(function (p) { if (p.e.room) return; for (var i = p.i0; i < p.i0 + p.e.lods[0]; i += 3) { if (MA[IX[i] * 4] !== COBBLES) continue; for (var k = 0; k < 9; k++) c3[k] = p.o[k % 3] + XY[IX[i + (k / 3 | 0)] * 4 + k % 3] / 65535 * p.s;
+          var ux = c3[3] - c3[0], uy = c3[4] - c3[1], uz = c3[5] - c3[2], vx = c3[6] - c3[0], vy = c3[7] - c3[1], vz = c3[8] - c3[2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (ny > 0 && ny * ny > .81 * (nx * nx + ny * ny + nz * nz)) Array.prototype.push.apply(fl, c3); } });
+      out.floors = new Float32Array(fl);
+      // and the drawn land itself (the stretches of rock, not the loose pieces): the faces anybody could stand on
+      var rl = [], XR = rb.geometry.attributes.position.array, IR = rb.geometry.index.array;
+      single.forEach(function (p) { for (var i = p.i0; i < p.i0 + p.e.lods[0]; i += 3) { for (var k = 0; k < 9; k++) c3[k] = p.o[k % 3] + XR[IR[i + (k / 3 | 0)] * 4 + k % 3] / 65535 * p.s;
+          var ux = c3[3] - c3[0], uy = c3[4] - c3[1], uz = c3[5] - c3[2], vx = c3[6] - c3[0], vy = c3[7] - c3[1], vz = c3[8] - c3[2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (ny > 0 && ny * ny > .56 * (nx * nx + ny * ny + nz * nz)) rl.push(c3[0], c3[1], c3[2], c3[3], c3[4], c3[5], c3[6], c3[7], c3[8]); } });
+      out.land = new Float32Array(rl);
       // ---- parts that move, and templates to copy
       dy.forEach(function (p) {
         var g = heap([p], false), grp = new T.Group(), id = p.name.slice(4), at = 0; grp.name = id; g.boundingBox = new T.Box3(new T.Vector3(), new T.Vector3().fromArray(p.max)); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere());
@@ -359,7 +370,7 @@
   // put a loaded world's collision and light in place
   Mt.use = function (lv) {
     var d = lv.data; if (d.coast) {
-      var W = SR.W, vb = {}; W.skin = skinOf(lv); d.hf.sea = d.sea; d.sea.lamps = d.lamps.filter(function (l) { return l.show && l.p[1] < 26; }).map(function (l) { return { p: l.p, col: l.col, k: l.big ? 2.2 : 1 }; }); W.setTerrain(d.hf); d.vols.forEach(function (v) { vb[v.name] = v; if (v.model) return; var a = v.at || [0, 0, 0, 0, 1]; put(v, a[0], a[3], a[1], a[2], a[4]); }); d.inst.forEach(function (q) { put(vb[q[0]], q[1], q[2], q[3], q[4], q[5]); });
+      var W = SR.W, vb = {}; W.skin = skinOf(lv); d.hf.sea = d.sea; d.sea.lamps = d.lamps.filter(function (l) { return l.show && l.p[1] < 26; }).map(function (l) { return { p: l.p, col: l.col, k: l.big ? 2.2 : 1 }; }); W.setTerrain(d.hf); W.setFloors(lv.floors, lv.land); d.vols.forEach(function (v) { vb[v.name] = v; if (v.model) return; var a = v.at || [0, 0, 0, 0, 1]; put(v, a[0], a[3], a[1], a[2], a[4]); }); d.inst.forEach(function (q) { put(vb[q[0]], q[1], q[2], q[3], q[4], q[5]); });
       function put(v, x, y, z, yaw, s) { var c = v.cell * s, own = yaw || v.at; W.addVol({ x0: x + v.lo[0] * s, y0: y + v.lo[1] * s, z0: z + v.lo[2] * s, cell: c, nx: v.n[0], ny: v.n[1], nz: v.n[2], d: v.d, k: d.vk * s, yaw: yaw, cx: own ? x : x + v.lo[0] * s + v.n[0] * c / 2, cz: own ? z : z + v.lo[2] * s + v.n[2] * c / 2 }); }
       lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); }); (d.zones || []).forEach(function (z) { W.addZone(z); }); if (d.nav && lv.nav !== false) W.buildNav(1, d.nav); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); Mt.lod(lv, R.camera); return;
     }

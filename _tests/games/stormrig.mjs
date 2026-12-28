@@ -39,6 +39,14 @@ export default {
   saves: ['stormrig:save', 'stormrig:settings'], saved: () => [SR.save.ch, SR.save.cpc, SR.save.cp, SR.settings.difficulty],
 
   rules: {
+    'the suit comes down on the ground you see, cobbles and hillside alike, not into it': async t => {
+      await from(t, 4, 1); await skip(t, free, 15000, 'the scene cannot be skipped'); await t.eval(() => { SR.G.level.step = () => {}; SR.G.player.god = true; });
+      // the quay, the foot of a hill street, the street by the hill wall, and the hill behind the town: [x, the drawn ground there, z]
+      for (const [x, y, z] of [[471.25, 3.17, 748.25], [296.5, 20.05, 768.25], [302.5, 20.05, 784.3], [570, 33.9, 864]]) {
+        await t.eval(([x, y, z]) => { SR.G.player.place(x, y + 2.5, z, 0); }, [x, y, z]); await t.run(100); await t.key('c', 3500); await t.run(600);
+        const at = await t.eval(() => SR.G.player.pos.y); t.check(Math.abs(at - y) < 0.15, `at ${x}, ${z} it comes down to ${at.toFixed(2)} m and the ground is drawn at ${y}`);
+      }
+    },
     'the gate: too slow and you start again, in time and chapter 2 opens': async t => {
       const bench = () => skip(t, () => SR.G.level.siege && !SR.G.cine && SR.Use.list.some(u => u.on), 12000, 'the men at the gate do not come'), job = async (label, x, z, kind) => { await t.eval(([x, z]) => { SR.G.player.place(x, null, z, 0); }, [x, z]); await t.eval(() => { const u = SR.Use.list.find(u => u.on), P = SR.G.player; SR.Cam.snap(Math.atan2(u.pos.x - P.pos.x, u.pos.z - P.pos.z), -0.1); }); await t.run(150); t.same(await t.eval(() => SR.Use.near && SR.Use.near.label), label, 'what E would do here'); await t.key('e', 700); };
       await from(t, 1, 3); await bench(); await t.eval(() => { SR.G.level.siege.t = 0.4; }); await t.needs(() => SR.Menu.failing, 2000, 'the gate is up and nothing comes of it'); await back(t); t.same(await kept(t), [1, 3], 'the chapter and the save point after it');
@@ -713,6 +721,8 @@ export default {
   },
 
   breaks: [
+    { name: 'nothing drawn holds you, only the height map', file: 'js/mat.js', find: 'W.setFloors(lv.floors, lv.land);', put: '', test: 'the suit comes down on the ground you see, cobbles and hillside alike, not into it' },
+    { name: 'the hill is drawn over you', file: 'js/mat.js', find: 'W.setFloors(lv.floors, lv.land);', put: 'W.setFloors(lv.floors);', test: 'the suit comes down on the ground you see, cobbles and hillside alike, not into it' },
     { name: 'the elbow of the giant is no hinge', file: 'js/breakwater.js', find: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2, true);", put: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2);", test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the hips of the giant stay in the middle', file: 'js/breakwater.js', find: 'H.x + st * 2.4 * on', put: 'H.x', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the giant keeps its foot in the air when it is staggered', file: 'js/breakwater.js', find: 'this.legs[0].up = this.legs[1].up = 0;', put: '', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
