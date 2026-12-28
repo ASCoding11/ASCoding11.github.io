@@ -24,8 +24,8 @@
     lagL: { back: [2, 0, -9], head: [0, 0, 5], armL: arm([.30, -.94, .06], [.22, -.90, .36], [.2, -.5, .84], [.1, -.92, -.36], 2), armR: arm([-.86, -.46, .02], [-.72, -.58, .38], [-.62, -.30, .72], [-.35, -.90, -.24], 8), l: leg([-.20, -.96, .16], [-.22, -.92, -.30], [-.10, -.55, .83]), r: leg([-.36, -.90, .22], [-.30, -.88, -.36], [-.2, -.60, .77]) },
     lagR: { back: [2, 0, 9], head: [0, 0, -5], armL: arm([.86, -.46, .02], [.72, -.58, .38], [.62, -.30, .72], [.35, -.90, -.24], 8), armR: arm([-.30, -.94, .06], [-.22, -.90, .36], [-.2, -.5, .84], [-.1, -.92, -.36], 2), l: leg([.36, -.90, .22], [.30, -.88, -.36], [.2, -.60, .77]), r: leg([.20, -.96, .16], [.22, -.92, -.30], [.10, -.55, .83]) },
     // straight up: one long line, hung from the chest and pushed from the palms. The arms are straight, down and behind the hips, the legs
-    // together and all but straight, the soles down where the boots have to push, the eyes where it goes
-    rise: { back: [-12, 3, 0], head: [-30, -3, 0], arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4), l: leg([.045, -.995, -.09], [.015, -.98, -.19], [.03, -.68, .73]), r: leg([-.05, -.99, .10], [-.015, -.955, -.29], [-.04, -.64, .77]) },
+    // together and straight, the soles down where the boots have to push, the eyes where it goes
+    rise: { back: [-12, 3, 0], head: [-30, -3, 0], arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4), l: leg([.045, -.999, -.02], [.02, -.999, -.04], [.03, -.68, .73]), r: leg([-.045, -.999, .00], [-.02, -.999, -.04], [-.04, -.64, .77]) },
     // the tenth of a second before it: everything drawn in, ready to be pushed out
     gather: { back: [24, 0, 0], head: [-34, 0, 0], p: [0, -.16, -.03], arm: arm([.56, -.68, -.47], [.42, -.62, .66], [.40, -.40, .82], [.05, -.95, .30], 7), l: leg([.19, -.52, .83], [.05, -.90, -.43], [.10, -.70, .70]), r: leg([-.20, -.42, .88], [-.05, -.86, -.51], [-.10, -.70, .70]) },
     // about to go: knees and hips folded, arms back, eyes already up there
@@ -33,7 +33,7 @@
     // the push off the ground: one long line from the chest to the toes, arms driven down behind the hips; the knee comes up only after
     leap: { back: [-14, 0, 0], head: [-26, 0, 0], arm: arm([.40, -.88, -.26], [.30, -.93, -.20], [.26, -.94, -.22], [.10, -.45, -.88], -6), l: leg([.07, -.99, -.10], [.03, -.985, -.17], [.04, -.96, .28]), r: leg([-.07, -.99, .08], [-.03, -.975, -.22], [-.05, -.93, .36]) },
     // coming down: arms wide and lifted by the air going past, legs apart under him, looking for the ground; and the boots reaching for it
-    sink: { back: [13, 0, 0], head: [16, 0, 0], arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10), l: leg([.28, -.90, .33], [.14, -.95, -.27], [.12, -.55, .83]), r: leg([-.26, -.96, .04], [-.12, -.90, -.42], [-.10, -.66, .74]) },
+    sink: { back: [13, 0, 0], head: [16, 0, 0], armL: arm([.62, -.44, .65], [.46, .10, .88], [.42, .02, .91], [.05, -.99, .08], 7), armR: arm([-.80, -.40, -.45], [-.80, .12, -.59], [-.76, .14, -.63], [-.04, -.99, .10], 8), l: leg([.28, -.90, .33], [.14, -.95, -.27], [.12, -.55, .83]), r: leg([-.26, -.96, .04], [-.12, -.90, -.42], [-.10, -.66, .74]) },
     reach: { back: [9, 0, 0], head: [17, 0, 0], arm: arm([.88, -.36, -.30], [.84, -.14, .10], [.80, .10, .30], [.10, -.96, .10], 14), l: leg([.19, -.90, .40], [.05, -.985, .06], [.12, -.44, .89]), r: leg([-.19, -.96, .22], [-.05, -.98, -.10], [-.12, -.48, .87]) },
     // a blow in the chest folds the body round it; one in the back bends it like a bow; one in the side throws the shoulders over
     hitF: { back: [44, 8, 5], head: [26, 6, 0], arm: arm([.44, -.38, .82], [.20, -.18, .96], [.10, -.42, .90], [0, -.90, -.4], 16), l: leg([.17, -.55, .82], [.05, -.84, .10], [.08, -.50, .86]), r: leg([-.15, -.74, .66], [-.04, -.93, -.06], [-.08, -.60, .79]) },

@@ -224,11 +224,18 @@
     for (var i = 0; i < J.length; i++) { var k = J[i], up = W.rise(p[k].x, p[k].y - (rag.rad[k] || RAD[k] || .05), p[k].z); (q[k] || (q[k] = p[k].clone())).copy(p[k]).y += up; if (up) any = true; }
     return any ? q : p;
   }
+  function cullAt(a, at) {
+    var list = a.meshes || [];
+    for (var i = 0; i < list.length; i++) { var m = list[i]; if (!m.boundingSphere) continue; if (at) m.worldToLocal(m.boundingSphere.center.copy(at)); else m.boundingSphere.center.set(0, 0.9, 0); }
+  }
   function pose(rag, a) {
     var b = a.bones, p = walked(rag);
     // the root follows the pelvis on the ground so culling, LOD and the shadow stay with the body
     a.root.position.set(p.pelvis.x, W.ground(p.pelvis.x, p.pelvis.z, p.pelvis.y).y, p.pelvis.z);
     a.root.updateMatrixWorld(true);
+    // but over the sea, or anywhere high up, that ground is far below him, and three.js drops a skinned mesh whose
+    // sphere is out of the picture: men thrown off a sinking boat were never seen. The spheres go with his hips.
+    cullAt(a, p.pelvis);
     // pelvis: position + full rotation from the hip frame
     frame(p.pelvis, p.chest, _a.subVectors(p.hiL, p.hiR), _fP);
     _rotP.copy(_fP).multiply(_inv.copy(rag.fPel0).invert());
@@ -285,7 +292,7 @@
   Rg.release = function (actor) {
     var rag = actor.rag; if (!rag) return;
     var r = actor.fromRagdoll(rag);
-    actor.rag = null;
+    actor.rag = null; cullAt(actor, null);
     Rg.list = Rg.list.filter(function (x) { return x !== rag; });
     return r;
   };
