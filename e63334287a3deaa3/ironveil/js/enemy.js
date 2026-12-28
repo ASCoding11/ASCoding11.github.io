@@ -351,12 +351,16 @@
       const camp = smart();
       if (camp && !this.los) { px = this.seen.x; pz = this.seen.z; ey = MO.phys.floor(px, this.y, pz, 0.2) + 1.45; }
       const now = Math.hypot(this.x - px, this.z - pz); let best = null, bc = 1e9;
-      for (let k = 0; k < (back ? 120 : 12); k++) { const a = Math.random() * 6.283, r = 1.5 + Math.random() * (back ? 8.5 : 6.5), x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+      /* falling back, only the half that leads away from you is tried, and well: few spots will do, and a man who found none at his first look had walked on
+         towards you by the next, out of reach of them all */
+      const off = Math.atan2(this.x - px, this.z - pz);
+      for (let k = 0; k < (back ? 240 : 12); k++) { const a = back ? off + (Math.random() - 0.5) * 3 : Math.random() * 6.283, r = 1.5 + Math.random() * (back ? 8.5 : 6.5), x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
         if (!MO.phys.walkable(x, z)) continue; const dd = Math.hypot(x - px, z - pz); if (dd < 7 || dd > (back ? 45 : 34)) continue;
         if (back && dd < now + 1.5) continue;
         let c = r + (back ? 0 : Math.abs(dd - 16) * 0.3);
         if (camp) for (const o of EN.list) if (o !== this && o.alive && Math.hypot(x - (o.cover ? o.cover.x : o.x), z - (o.cover ? o.cover.z : o.z)) < 1.6) c += 5;
         if (c >= bc) continue;      // (the lines of sight cost the most, so only a spot that would win is tried)
+        if (camp && MO.phys.blocked(x, this.y, z, 0.3, 0.6)) continue;      // (the walking map is in squares, so the skin of a wall can count as ground: from in there nobody is seen, and he stood against your side of it)
         if (MO.phys.los(x, this.y + 0.62, z, px, ey, pz) || !back && !MO.phys.los(x, this.y + 1.5, z, px, ey, pz)) continue;
         if (back) { const ux = -(z - pz) / dd * 0.4, uz = (x - px) / dd * 0.4; if (MO.phys.los(x + ux, this.y + 0.62, z + uz, px, ey, pz) || MO.phys.los(x - ux, this.y + 0.62, z - uz, px, ey, pz)) continue; }      // (well behind it, not at its edge: he stops a little short or wide)
         if (back) { const way = MO.phys.path(this.x, this.z, x, z); if (!way) continue; let len = 0, ax = this.x, az = this.z; for (const w of way) { len += Math.hypot(w.x - ax, w.z - az); ax = w.x; az = w.z; } if (len > r * 1.5 + 3) continue; }      // (not a spot that looks near but is a long way round)

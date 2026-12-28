@@ -46,7 +46,7 @@ class Rider {
     this.setLook(look); S.scene.add(this.g);
   }
   setLook(l) {
-    const c = CG.CREW[l.crew] || CG.CREW[0], f = CG.FITS[l.fit] || CG.FITS[0], key = [c.id, f.id, l.deck].join(); if (key === this.key) return; this.key = key; this.goofy = !!c.goofy; if (this.rig) { this.g.remove(this.rig.g); this.rig.dispose(); this.boardG.clear(); }
+    const c = CG.CREW[l.crew] || CG.CREW[0], f = CG.FITS[l.fit] || CG.FITS[0], key = [c.id, f.id, l.deck, window.CurbHeads && window.CurbHeads.for(c.id)].join(); if (key === this.key) return; this.key = key; this.goofy = !!c.goofy; if (this.rig) { this.g.remove(this.rig.g); this.rig.dispose(); this.boardG.clear(); }
     const r = this.rig = CG.person(l, this.detail, this.S.low), H = r.H, J = r.J; this.g.add(r.g); this.board = CG.board(DECKS[l.deck] || DECKS[0]); this.boardG.add(this.board);
     this.k = H / 1.7; this.L = r.thigh + r.shin; this.A = J.ankle * H; this.arm1 = (J.sh - J.elbow) * H; this.arm2 = (J.elbow - J.wrist + 0.045) * H; this.AL = this.arm1 + this.arm2; for (const n in r.B) r.B[n].rotation.order = 'YXZ';
     // what the deck is like: how high its top is along its length, and where the trucks are, read off the model itself

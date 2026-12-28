@@ -261,18 +261,38 @@
     var q = P.q, i = PEL, z = Math.sin(a / 2), c = Math.cos(a / 2), x = q[i], y = q[i + 1], u = q[i + 2], w = q[i + 3];
     q[i] = c * x - z * y; q[i + 1] = c * y + z * x; q[i + 2] = c * u + z * w; q[i + 3] = c * w - z * u;
   }
+  // How far in the turn is, 0 to 1: up to speed over the first third, then even, easing a little as the blow lands.
+  function turnIn(u) {
+    if (u >= 1) return 1; if (u <= 0) return 0;
+    var a = 0.3, b = 0.7, c = 0.6, y = u < a ? u * u / (2 * a) : u < b ? a / 2 + u - a : a / 2 + u - a - c * (u - b) * (u - b) / (2 * (1 - b));
+    return y / (1 - a / 2 - c * (1 - b) / 2);
+  }
   function spinOf(m, ct, w, P) {
-    var h = A.turned(m.c, ct), s = m.spin, full = 2 * Math.PI;
+    var h = A.turned(m.c, ct), s = m.spin, full = 2 * Math.PI, d = m.def, t = m.t + m.laps * m.dur, T = d.hit ? contactT(d) : d.in || 0.13;
     if (!s) {
-      s = m.spin = { h: h, w: 0, base: M.clamp(poseHeading(P), -1, 1), dir: A.turned(m.c, m.c.dur) < h ? -1 : 1, on: 0, cut: false };
+      s = m.spin = { h: h, w: 0, v: 0, base: M.clamp(poseHeading(P), -1, 1), dir: A.turned(m.c, m.c.dur) < h ? -1 : 1, on: 0, end: 0, home: 0, off: 0, cut: false };
       s.on = h - s.base; s.on -= full * Math.round(s.on / full); if (s.on * s.dir < -2) s.on += full * s.dir;
+      s.end = s.on + A.turned(m.c, clipTime({ c: m.c, def: d, t: T, dur: m.dur, speed: m.speed, laps: 0 })) - h;
     }
-    s.on += h - s.h; s.h = h;
+    s.on += h - s.h; s.h = h; s.v = s.on;
+    // The clip starts facing somewhere else, as much as half a turn away. Brought in with the pose, all of that went by in five frames.
+    // It has its own way in, at an even speed, and is all there when the blow lands.
+    if (t < T) s.v = s.end * turnIn(t / T);
+    // Right round once and facing the front again after the blow: that is where it stops. Some clips turn on, and coming home from there took it round again.
+    else if (!s.home && d.hit && t > d.hit[1] && s.on * s.dir > full - 0.1) s.home = t;
+    if (s.home) s.v += (full * s.dir - s.v) * M.smooth((t - s.home) / 0.16);
     if (w < s.w - 1e-4 && !s.cut) {   // going out: home by the near way, or on round once it is past a third of a turn
-      var by = s.on * s.w, to = by - full * Math.round(by / full); if (to * s.dir > 2.1) to -= full * s.dir;
-      s.cut = true; s.on += (to - by) / s.w;
+      var by = s.v * s.w, to = by - full * Math.round(by / full); if (to * s.dir > 2.1) to -= full * s.dir;
+      s.cut = true; s.off = (to - by) / s.w;
     }
-    s.w = w; return s;
+    s.v += s.off; s.w = w; return s;
+  }
+  // The spinning clips step a metre to one side as they go round, and the hero doesn't: the foot landed beside whoever it was meant for
+  // and the body slid home along the floor. The hips stay over the hero's own spot, with at most SWAY of the step left as a lean.
+  var SWAY = 0.15;
+  function onSpot(S, P) {
+    var x = S.p[0] - P.p[0], y = S.p[1] - P.p[1], n = Math.sqrt(x * x + y * y); if (n < 1e-4) return;
+    var k = SWAY * Math.tanh(n / SWAY) / n; S.p[0] = P.p[0] + x * k; S.p[1] = P.p[1] + y * k;
   }
   // While a whole-body move fades in, the hips under it keep the angle they started at from the move's own. Left to turn on
   // (a roll cut into by a kick, upside down), they passed half a turn from it and the blend swapped to the other way round.
@@ -340,11 +360,11 @@
   // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
-    jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.14, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.09 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.09 },
     hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
     uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
-    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
+    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.09 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
@@ -511,8 +531,8 @@
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
     // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
-    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .16); spun = true; } if (!m.fadeOut || m.fadeOut - m.fadeT > out) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
-    var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: spun ? Math.max(def.in || .08, .11) : 0 };   // (a body coming out of a spin has further to go: it takes longer over it)
+    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .2); spun = true; } if (!m.def.turns && !m.keep) { /* one that doesn't spin stays whole under the new one until that is all there: fading at once, the two together let the arms drop to the guard and out again, in a frame */ m.w *= m.fadeOut ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1; m.keep = Math.max(.09, def.in || .08); m.fadeOut = m.keep + .07; m.fadeT = 0; } else if (!m.keep && (!m.fadeOut || m.fadeOut - m.fadeT > out)) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
+    var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: spun ? Math.max(def.in || .08, .13) : 0 };   // (a body coming out of a spin has further to go: it takes longer over it)
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
@@ -738,7 +758,7 @@
     var d = m.def, tin = m.tin || (d.in != null ? d.in : 0.08), tout = d.out != null ? d.out : 0.15, e = m.w;
     if (tin > 0) e *= M.smooth((m.t + m.laps * m.dur) / tin);
     if (!m.hold && tout > 0) e *= 1 - M.smooth((m.t - (m.dur - tout)) / tout);
-    if (m.fadeOut > 0) e *= Math.max(0, 1 - m.fadeT / m.fadeOut);
+    if (m.fadeOut > 0) e *= m.keep ? 1 - M.smooth((m.fadeT - m.keep) / (m.fadeOut - m.keep)) : Math.max(0, 1 - m.fadeT / m.fadeOut);
     return e;
   }
   // when a strike connects (move time): a frame after its hit window opens, which is when the game deals the blow
@@ -945,9 +965,9 @@
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
         var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1);
-        if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); }
+        if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); onSpot(T1, P); }
         if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
-        if (sp1) turn += sp1.on * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
+        if (sp1) turn += sp1.v * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
         if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
         else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w); }
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }

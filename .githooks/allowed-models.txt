@@ -58,3 +58,5 @@ e63334287a3deaa3/peoplekit/assets/h_sheriff.glb
 e63334287a3deaa3/peoplekit/assets/h_sheriff_s.glb
 e63334287a3deaa3/peoplekit/assets/h_leatherf.glb
 e63334287a3deaa3/peoplekit/assets/h_leatherf_s.glb
+e63334287a3deaa3/peoplekit/assets/h_bunf.glb
+e63334287a3deaa3/peoplekit/assets/h_bunf_s.glb

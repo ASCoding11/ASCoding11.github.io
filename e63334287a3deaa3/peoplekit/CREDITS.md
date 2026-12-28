@@ -38,6 +38,7 @@ characters, not real ones, and so is everyone in the games that use them.
 | `h_knit` | Adults/Female_Adult_02 |
 | `h_sheriff` | Adults/Female_Adult_04 |
 | `h_leatherf` | Adults/Female_Adult_07 |
+| `h_bunf` | Adults/Female_Adult_17 |
 
 Each `..._s` file is the same with half-size pictures. Bodies a game takes from `../longspur/assets/people/` are
 listed in `../longspur/CREDITS.md`. Kits, numbers, crests, special boots and shoes, headbands, helmets and flags are made in code for each game.
