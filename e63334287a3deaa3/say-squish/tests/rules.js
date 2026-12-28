@@ -132,6 +132,9 @@ if (want('kinds')) {
     ok(!odd, 'who: everybody has about as many turns, and the dog as often as set', odd);
     let lost = ''; for (let g = 0; g < 20; g++) { const n = 2 + g % 7, A = SQ.newRound({ kind: 'who', n, seed: 800 + g, shots: 6, bots: Array(n).fill(0.6) }); for (let k = 0; k < 200 + g * 71; k++) SQ.step(A, []); const B = SQ.unpack(SQ.pack(A)); B.bots = A.bots; if (SQ.culprit(B) !== SQ.culprit(A) || B.props.filter(b => b.k === 14).length !== A.props.filter(b => b.k === 14).length || A.props.some(b => b.k === 14 && !(b.down < SQ.WHO.puffs))) lost = lost || [g, SQ.culprit(A), SQ.culprit(B)]; }
     ok(!lost, 'who: a friend who takes the round over has the same culprit and puffs, and a puff only says which one it is', lost);
+    let far = ''; for (let g = 0; g < 70; g++) { const n = 2 + g % 7, U = SQ.newRound({ kind: 'who', n, seed: 900 + g * 7, shots: 6, bots: Array(n).fill(0.5) }); let had = 0, k = 0;
+      while (U.shot < 2 && U.ph !== 'over' && k++ < 3000) { SQ.step(U, []); const now = U.props.filter(b => b.k === 14); if (now.length > had) { const c = SQ.culprit(U), b = now[now.length - 1]; if (c < n) { const d = Math.hypot(b.x - U.ps[c].x, (b.z - U.ps[c].z) / 0.8); if (d > (SQ.WHO.off[n] || 1.65) + 0.15) far = far || [n, g, d]; } } had = now.length; } }
+    ok(!far, 'who: a puff never comes up further from the culprit than it should', far);
     /* one photo: the culprit on the left with one beside them, two well away together */
     let seed = 1; while (SQ.culprit(set(4, seed)) !== 0) seed++;
     const S = set(4, seed); [-1.3, -0.6, 0.8, 1.6].forEach((x, i) => Object.assign(S.ps[i], { x, z: 2 + (i % 2) * 0.1, y: 0 })); SQ.snap(S); const r = S.pics[0].rows;

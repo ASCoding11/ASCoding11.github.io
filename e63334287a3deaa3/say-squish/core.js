@@ -362,11 +362,11 @@
   // How much cake is left. A slice that was dropped or confiscated is back on the plate
   // ---- Who Was It? One of them, or the dog, has a tummy ache and keeps letting out little green puffs. Only they are told. The flash brings the big one: everybody near the
   // culprit is caught in it. Who it is comes from the seed and the photo number, so every phone knows without being sent it, and only shows it to the culprit.
-  // from, off: how near and how far from them a puff comes up, by how many are playing (0.2 and 1.65 where there is no entry). Two or three have nobody else to suspect, so theirs drift further.
+  // from, off: how near and how far from them a puff comes up, by how many are playing (0.2 and 1.65 where there is no entry, or a 0). Two or three have nobody else to suspect, so theirs drift further. Eight stand so close together that 1.65 could be any of four people, so theirs stay close.
   // head, most: what the culprit gets for each one caught, and the most. cloud: how near is caught. company: how near counts as being with somebody. late, later: seconds from a puff being let out to coming up, at least and on top.
   // hang: how long it can be seen. warn: how long before their next one the culprit feels it. puffs: a photo. dog: how often it was the dog, by how many are playing.
-  var WHO = { cloud: 1.35, company: 1.15, puffs: 3, late: 0.6, later: 1.4, from: [0, 0, 0.6, 0.4], off: [0, 0, 2.7, 2.1], hang: 1.8, warn: 0.9, dog: [0, 0, 0.36, 0.28, 0.22, 0.2, 0.18, 0.16, 0.15],
-    clear: 40, smiley: 40, friend: 90, stink: 20, head: [0, 0, 58, 47, 39, 40, 40, 38, 37], most: 170, calm: 30 };
+  var WHO = { cloud: 1.35, company: 1.15, puffs: 3, late: 0.6, later: 1.4, from: [0, 0, 0.6, 0.4], off: [0, 0, 2.7, 2.1, 0, 0, 0, 0, 0.6], hang: 1.8, warn: 0.9, dog: [0, 0, 0.36, 0.28, 0.22, 0.2, 0.18, 0.16, 0.15],
+    clear: 40, smiley: 40, friend: 90, stink: 20, head: [0, 0, 58, 47, 39, 40, 40, 38, 39], most: 170, calm: 30 };
   // whose tummy it is this photo: a seat, or n for the dog. Whoever has had it less is likelier, so turns come out about even without anybody being able to count them off
   function culprit(S) {
     var c = S.who; if (c && c.k === S.shot && c.seed === S.seed) return c.i;
