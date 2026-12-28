@@ -166,6 +166,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 - **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
   never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
   well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
+* **Up, hang and down are three shapes** (`rise`, `hover`, `sink` in poses.js): climbing, one long line with straight arms down and behind the hips
+  and the legs together; hanging, at rest; sinking, the arms spread high and wide and the legs apart. Let go of the climb and the knees ride up and the
+  arms float out for a moment (a push on the springs in `climb()`).
 * **Braking is a stop, not a lounge** (`brake` in poses.js, `brakeK` in bird.js): coming off fast flight one boot is driven out ahead, the other knee drawn up, the chest curled
   over them and both hands pushed forward below the chin. The whole body leans back only about 20 degrees; at 55 he lay as if in a chair and from behind put both hands up.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.

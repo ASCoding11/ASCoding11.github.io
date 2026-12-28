@@ -80,7 +80,7 @@
     // starts with the press; only the look has a windup. Not again within half a second, so tapping the button does not make a jumping jack of them
     var CL = { t: 9, on: false, rest: 0 };
     function climb(dt, gnd, fly) {
-      var want = !gnd && !fly && P.mode === 'air' && S.wantUp && !(S.leap > 0), k; CL.rest -= dt; if (want && !CL.on && CL.rest <= 0 && P.v.y < 5) { CL.t = 0; CL.rest = .5; } CL.on = want; var was = CL.t; CL.t += dt;
+      var want = !gnd && !fly && P.mode === 'air' && S.wantUp && !(S.leap > 0), k; CL.rest -= dt; if (CL.on && !want && !gnd && !fly && riseK > .5) { FX.kl.v += 2.6; FX.kr.v += 1.8; FX.ol.v += 1.8; FX.or.v -= 1.8; FX.bp.v += 1.1; }   /* let off the climb: the knees ride up, the arms float out */ if (want && !CL.on && CL.rest <= 0 && P.v.y < 5) { CL.t = 0; CL.rest = .5; } CL.on = want; var was = CL.t; CL.t += dt;
       if (gnd || fly) CL.t = 9; else if (was < .1 && CL.t >= .1) { S.flare = Math.max(S.flare || 0, .8); FX.bp.v -= 2.2; FX.kl.v -= 3; FX.kr.v -= 3; FX.ol.v -= 2; FX.or.v += 2; ht.p.v -= 1.1; }
       gathK = M.damp(gathK, CL.t < .1 ? 1 : 0, CL.t < .1 ? 26 : 15, dt); k = gnd ? 0 : M.sat((P.v.y - 2) / 6) * (1 - flyK); riseK = M.damp(riseK, k, k > riseK ? 9 : 4.5, dt);
     }

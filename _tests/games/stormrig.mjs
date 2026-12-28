@@ -97,6 +97,18 @@ export default {
       await hover(); let n = 0, low = false; for (let i = 0; i < 10; i++) for (let j = 0; j < 12; j++) { if (!j) await k.down('Space'); if (j === 3) await k.up('Space'); await t.run(17); const l = (await legs())[0]; if (l < rest[0] - .06 && !low) { n++; low = true; } else if (l > rest[0] - .04) low = false; }
       t.check(n && n <= 5, 'tapped ten times in two seconds, and it draws in ' + n + ' times');
     },
+    'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 40, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(1300);
+      // the hands from the shoulders (how high, how far ahead) and how far apart they are, and hip to ankle
+      const read = () => t.eval(() => { const a = SR.G.player.actor; a.root.updateMatrixWorld(true); const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()), y = a.root.rotation.y, h = s => at('hand_' + s).sub(at('upperarm_' + s)), l = h('l'), r = h('r');
+        return { high: (l.y + r.y) / 2, ahead: (l.x + r.x) / 2 * Math.sin(y) + (l.z + r.z) / 2 * Math.cos(y), wide: at('hand_l').distanceTo(at('hand_r')), leg: (at('thigh_l').distanceTo(at('foot_l')) + at('thigh_r').distanceTo(at('foot_r'))) / 2 }; });
+      const n = o => JSON.stringify(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(2)])));
+      const hang = await read(); await t.eval(() => { SR.In.fake = { jump: 1 }; }); await t.run(750); const up = await read(); await t.eval(() => { SR.In.fake = { crouch: 1 }; }); await t.run(850); const down = await read(); await t.eval(() => { SR.In.fake = null; });
+      const all = ' climbing ' + n(up) + ', hanging ' + n(hang) + ', sinking ' + n(down);
+      t.check(up.ahead < -.1 && up.leg > hang.leg + .02, 'the climb is no long push with the arms behind:' + all);
+      t.check(down.high > hang.high + .45 && down.wide > hang.wide + .2, 'sinking, the arms are not spread high and wide:' + all);
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -941,6 +953,8 @@ export default {
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
+    { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
+    { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
