@@ -37,20 +37,25 @@
     L.push({ v: v, e: e, dir: q[1], s: s, off: q[2], sp: 5, top: 5.6 + Math.random() * 2.4, on: null, link: null, u: 0, why: '', held: 0, side: 0, aim: 0, gone: 0 });
   }
   function drop(r) { var i = L.indexOf(r); if (i >= 0) L.splice(i, 1); r.v.owner = null; }
+  X.THROW = 2.4;
   // knocked off, or pulled off: the bike is anybody's now
   function off(r, how) {
     var v = r.v, P = RP.Peds, m = null, who = RP.Saddle && RP.Saddle.who ? RP.Saddle.who(v) : null; drop(r); v.rail = false; v.ctl = null; v.empty = true; if (P && P.add) { var c = Math.cos(v.yaw), s = Math.sin(v.yaw), d = -1, h = Math.hypot(v.vx, v.vz), f = h > 0.1 ? Math.min(7, Math.max(1.5, h)) / h : 0;
     if (how === 'hit') { d = (v.vx - s * r.sp) * c - (v.vz - c * r.sp) * s; d = Math.abs(d) < 0.2 ? (v.uid % 2 ? 1 : -1) : d < 0 ? -1 : 1; RP.Vehicles.topple(v, d); d = v.fallen || d; }   // (which side the knock came from: they go down away from it)
-    m = P.add({ x: v.pos.x + d * c * 0.7, z: v.pos.z - d * s * 0.7, yaw: v.yaw }, how === 'hit' ? { mood: 'stand', body: who } : { mood: 'angry', at: G.player && G.player.pos, robbed: true, body: who }); if (m && how === 'hit') { P.down(m, v.vx * f + d * c * 1.2, v.vz * f - d * s * 1.2); m.keep = false; } } return m;
+    var sit = how === 'hit' && RP.Saddle && RP.Saddle.sit, o = sit ? 0 : 0.7, sp = sit ? r.sp : 0, w = sit ? X.THROW : 1.2;   // (off the saddle, at the speed they rode)
+    m = P.add({ x: v.pos.x + d * c * o, z: v.pos.z - d * s * o, yaw: v.yaw }, how === 'hit' ? { mood: 'stand', body: who, asIs: true } : { mood: 'angry', at: G.player && G.player.pos, robbed: true, body: who, asIs: true }); if (m && how === 'hit') { m.speed = sp; P.down(m, v.vx * f - s * sp + d * c * w, v.vz * f - c * sp - d * s * w, 0, sit ? function (a) { sit(v, a); } : null); if (m.actor && m.actor.rag) m.actor.rag.skip = v.box; m.keep = false; } } return m;
   }
   function eject(v, pos) { for (var i = 0; i < L.length; i++) if (L[i].v === v) { var m = off(L[i], 'robbed'); v.empty = false; v.stolen = true; RP.emit('crime', { kind: 'carjack', pos: v.pos, by: G.player, victim: m, loud: 18, vehicle: v }); return; } }
 
   // free metres ahead: people, vehicles and other riders in a strip as wide as the bike
+  var _tr = {};
   function ahead(r, x, z, yaw, half) {
     var s = Math.sin(yaw), c = Math.cos(yaw), g = 99, V = RP.Vehicles.list, i, o; r.block = null;
     function see(px, pz, w, l, who) { var dx = px - x, dz = pz - z, f = dx * s + dz * c - l - 0.9, d = Math.abs(dx * c - dz * s); if (f > -0.6 - l && f < g && f < 16 && d < half + w) { g = Math.max(0, f); r.block = who; } }
     for (i = 0; i < V.length; i++) { o = V[i]; if (o === r.v || o.ty.water || o.ty.air || Math.abs(o.pos.x - x) > 28 || Math.abs(o.pos.z - z) > 28) continue; var al = Math.abs(Math.cos(o.yaw - yaw)), ac = Math.sqrt(Math.max(0, 1 - al * al)); see(o.pos.x, o.pos.z, o.ty.wid / 2 * al + o.ty.len / 2 * ac, o.ty.len / 2 * al + o.ty.wid / 2 * ac, o); }
-    for (i = 0; i < G.ents.length; i++) { o = G.ents[i]; if (o.pos && !o.vehicle && !o.inCar && Math.abs(o.pos.x - x) < 17 && Math.abs(o.pos.z - z) < 17) see(o.pos.x, o.pos.z, 0.3, 0.3, o); } return g;
+    for (i = 0; i < G.ents.length; i++) { o = G.ents[i]; if (o.pos && !o.vehicle && !o.inCar && Math.abs(o.pos.x - x) < 17 && Math.abs(o.pos.z - z) < 17) see(o.pos.x, o.pos.z, 0.3, 0.3, o); }
+    var P = RP.Parcels && RP.Parcels.list; if (P) for (i = 0; i < P.length; i++) if (!P[i].v && Math.abs(P[i].x - x) < 17 && Math.abs(P[i].z - z) < 17) { RP.Parcels.spot(P[i], _tr); see(_tr.x, _tr.z, 0.75, 0.75, P[i]); }
+    return g;
   }
   function ride(r, dt) {
     var v = r.v, e = r.e, top = r.top, end = e.L - room(e, r.dir, true), left = end - r.s, g, why = ''; if (!r.on && !r.link && left < 40) { r.on = onward(r); if (!r.on) r.on = { none: true }; }

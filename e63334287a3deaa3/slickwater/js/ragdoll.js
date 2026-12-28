@@ -159,6 +159,7 @@
     }
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
+    if (rag.skip) rag.skip.off = true;   // (the bike they came off: they start inside its box)
     rails(rag); _slip = rag.over > 0.4; rag.over = 0;
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
@@ -176,6 +177,7 @@
       for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); if (it === 5 && _deep > 0.7) rag.over += WT[k]; }
       for (i = 0; i < rag.rails.length; i++) rail(rag, rag.rails[i]);
     }
+    if (rag.skip) rag.skip.off = false;
     rag.slow = moving < 2e-4 * J.length ? rag.slow + dt : 0;
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
   }
@@ -187,7 +189,7 @@
   function pose(rag, a) {
     var b = a.bones, p = rag.r;
     // the root follows the pelvis on the ground so culling, LOD and the shadow stay with the body
-    a.root.position.set(p.pelvis.x, W.ground(p.pelvis.x, p.pelvis.z, p.pelvis.y).y, p.pelvis.z);
+    if (rag.skip) rag.skip.off = true; a.root.position.set(p.pelvis.x, W.ground(p.pelvis.x, p.pelvis.z, p.pelvis.y).y, p.pelvis.z); if (rag.skip) rag.skip.off = false;
     a.root.updateMatrixWorld(true);
     // pelvis: position + full rotation from the hip frame
     frame(p.pelvis, p.chest, _a.subVectors(p.hiL, p.hiR), _fP);
