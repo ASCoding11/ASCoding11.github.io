@@ -625,7 +625,7 @@
   PR.sandbags = (b, x1, z1, x2, z2, rows) => {
     rows = rows || 3; const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), n = Math.max(1, Math.round(len / 0.6));
     for (let r = 0; r < rows; r++) for (let i = 0; i < n - (r % 2); i++) { const u = (i + 0.5 + (r % 2) * 0.5) / n;
-      b.add(MO.chamferBox(0.36 + jit(0.04), 0.2, len / n * 1.02, 0.09), 'burlap', xf(x1 + (x2 - x1) * u + jit(0.04), 0.1 + r * 0.185, z1 + (z2 - z1) * u + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.75 + rnd() * 0.5); }
+      b.add(MO.sandbag(0.37 + jit(0.04), 0.205, len / n * 1.05, x1 * 3.1 + z1 * 7.3 + i + r * 17), 'burlap', xf(x1 + (x2 - x1) * u + jit(0.04), 0.1 + r * 0.185, z1 + (z2 - z1) * u + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.75 + rnd() * 0.5); }
     b.colSeg(x1, z1, x2, z2, 0.4, 0, rows * 0.185 + 0.03, 'dirt');
   };
   PR.sandbagRing = (b, x, z, r, gapA, rows) => {
@@ -991,7 +991,7 @@
     b.add(MO.chamferBox(0.95, h - 0.05, len + 0.5, 0.3), 'mud', xf(mx + ox * 0.5, (h - 0.05) / 2, mz + oz * 0.5, 0, a, 0), 0.8);
     b.add(MO.chamferBox(1.5, h * 0.5, len + 0.9, 0.35), 'grass', xf(mx + ox * 1.1, h * 0.25 - 0.05, mz + oz * 1.1, 0, a, 0), 0.6);
     const n = Math.max(1, Math.round(len / 0.6));
-    for (let i = 0; i < n; i++) { if (rnd() < 0.12) continue; const u = (i + 0.5) / n; b.add(MO.chamferBox(0.36 + jit(0.04), 0.2, len / n * 1.02, 0.09), 'burlap', xf(x1 + (x2 - x1) * u + ox * 0.14 + jit(0.04), h + 0.05, z1 + (z2 - z1) * u + oz * 0.14 + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.7 + rnd() * 0.5); }
+    for (let i = 0; i < n; i++) { if (rnd() < 0.12) continue; const u = (i + 0.5) / n; b.add(MO.sandbag(0.37 + jit(0.04), 0.205, len / n * 1.05, x1 * 3.1 + z1 * 7.3 + i), 'burlap', xf(x1 + (x2 - x1) * u + ox * 0.14 + jit(0.04), h + 0.05, z1 + (z2 - z1) * u + oz * 0.14 + jit(0.04), jit(0.07), a + jit(0.09), jit(0.07)), 0.7 + rnd() * 0.5); }
     b.colSeg(x1 + ox * 0.45, z1 + oz * 0.45, x2 + ox * 0.45, z2 + oz * 0.45, 1.0, 0, h + 0.2, 'dirt'); b.colSeg(x1 + ox * 1.35, z1 + oz * 1.35, x2 + ox * 1.35, z2 + oz * 1.35, 0.9, 0, h * 0.45, 'dirt');
   };
   PR.duckboards = (b, x1, z1, x2, z2) => {

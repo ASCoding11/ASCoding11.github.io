@@ -117,6 +117,41 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Only one countdown shows while you board the Drifter.',
+      'Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.']},
+    {date: '2026-12-28', version: '2.249.25', title: 'Storm timer stays on screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The storm timer under the map no longer runs off the screen if the game\'s font fails to load']},
+    {date: '2026-12-28', version: '2.249.24', title: 'Play again starts playing', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Play again drops you straight into the next match instead of opening on the pause screen']},
+    {date: '2026-12-28', version: '2.249.23', title: 'Tidier legs on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt']},
+    {date: '2026-12-28', version: '2.249.22', title: 'Feet stay put', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Turning on the spot, characters now keep their feet where they are, twist at the hips and then step round, and they plant a foot when they stop instead of sliding']},
+    {date: '2026-12-28', version: '2.249.21', title: 'Feet land on ramps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running up, down or across ramps, stairs and hills, characters now set their feet on the slope instead of running as if the ground were flat']},
+    {date: '2026-12-28', version: '2.249.20', title: 'Headshots on runners land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A side shot at a running player\'s face now counts, as on someone standing still, unless they are swinging the crowbar']},
+    {date: '2026-12-28', version: '2.249.19', title: 'Battle Royale: livelier jumps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight.']},
+    {date: '2026-12-28', version: '2.249.18', title: 'Battle Royale: see your hits land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Someone you shoot now twists round, flings an arm back and buckles at the knees, so you can see the hit from where you stand.']},
+    {date: '2026-12-28', version: '2.249.17', title: 'Battle Royale: cleaner sidesteps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stepping sideways, your feet now step past each other instead of going through each other.',
+      'No more gaps under the belt while running: the tops of the legs stay joined to the hips.']},
+    {date: '2026-12-28', version: '2.249.16', title: 'Battle Royale: you can see people build', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp.']},
     {date: '2026-12-28', version: '2.249.15', title: 'Games always start with their newest version', kind: 'fix',
      items: [
       'Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game']},

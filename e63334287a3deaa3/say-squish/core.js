@@ -260,7 +260,9 @@
     if (ahh(S, p.i)) { put(S, p.i, 5); put(S, by.i, slot(S, by.i) | 4); S.ev.push({ k: 'stifle', p: p.i, by: by.i }); }
     if (S.kind === 'pie') { if (slot(S, p.i) & 1 && !(slot(S, by.i) & 1)) { put(S, p.i, slot(S, p.i) & 6); put(S, by.i, slot(S, by.i) | 1); S.ev.push({ k: 'pinch', p: by.i, q: p.i }); } return; }
     if (S.kind === 'selfie') { if (S.hold === p.i && !S.held) give(S, by); }
-    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); } }
+    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); }
+      // the plate is empty: what is in a basket is fair game, one slice a knock, and it still has to be carried home
+      else if (v > 1 && !(w & 1) && w < 6 && !cakeLeft(S)) { put(S, p.i, v - 2); put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }, { k: 'nick', p: p.i }); } }
     else if (S.kind === 'stools' && p.sit) { off(S, p, 0.9); if (!by.sit) seat(S, by, p.seat); }       // whoever knocks you off is on your stool at once
   }
   // just sat down: for half a second whoever jumps at you only bounces off. Back from a dodge it is much shorter, or everybody would hop a second before the flash and nothing more could happen
@@ -1106,12 +1108,17 @@
     if ((act === 'grin' && left > 1.3 + 0.9 * A.r) || (act === 'freeze' && left > A.at + 0.3)) return { mx: Math.sin(S.tick * 0.09 + p.i * 2) * 0.7, mz: Math.cos(S.tick * 0.07 + p.i) * 0.5, hop: false };    // too early and the smile goes stale
     return STAY;
   }
+  var SNATCH = { pro: 0.7, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
   function selfie(S, p, skill, A, left) {
     var h = S.hold >= 0 ? S.ps[S.hold] : null, i, q, d, e, bx, bz; if (!h) return S.phone ? go(p, S.phone.x, S.phone.z) : STAY;
     if (h === p) {                            // run from whoever is closest, then stop in time to smile
       if (left < 0.75 + 0.3 * (1 - skill)) return STAY; if (A.t <= 0) { A.t = 0.3 + S.rand() * 0.2; var top = -9; for (i = 0; i < 10; i++) { bx = (S.rand() * 2 - 1) * (S.half - 0.5); bz = 0.2 + S.rand() * (DEEP - 0.4); e = 9; for (var k = 0; k < S.n; k++) { q = S.ps[k]; if (q !== p && !q.off) e = Math.min(e, Math.hypot(q.x - bx, q.z - bz)); } e -= Math.hypot(bx - p.x, bz - p.z) * 0.25 + S.rand() * (1 - skill); if (e > top) { top = e; A.x = bx; A.z = bz; } } } return go(p, A.x, A.z);
     }
-    d = Math.hypot(h.x - p.x, h.z - p.z); if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
+    d = Math.hypot(h.x - p.x, h.z - p.z);
+    if (skill >= SNATCH.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
+      if (left < SNATCH.go && d < SNATCH.near && !p.cd) return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); return d > SNATCH.by + 0.15 ? go(p, h.x, h.z) : d < SNATCH.by - 0.15 ? go(p, p.x * 2 - h.x, p.z * 2 - h.z) : STAY;
+    }
+    if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
     bx = h.x + (p.i % 2 ? 0.8 : -0.8) * (0.7 + 0.5 * (p.i % 3) / 2); bz = clamp(h.z + (p.i % 3 - 1) * 0.6, 0, DEEP); return left < 0.8 && d < 1.7 || Math.hypot(bx - p.x, bz - p.z) < 0.2 ? STAY : go(p, bx, bz);
   }
 
@@ -1121,7 +1128,17 @@
     var n = nap(S), v = slot(S, p.i), b, i, q, d; A.seen = n.eye > 0 ? A.seen + DT : 0; if (S.ph !== 'go' || A.seen > A.react || S.len - S.t < A.lazy || v >= 6) return STAY;
     if (v & 1) { b = S.props[gap(p, S.props[1]) + (A.side === 2 ? 0.8 : 0) < gap(p, S.props[2]) + (A.side === 1 ? 0.8 : 0) ? 1 : 2]; return go(p, b.x, b.z); }
     if (A.bold > 0.45 && !p.cd && !A.hop) for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && slot(S, i) & 1 && !q.off && !q.safe && d < 1.8 && d > 0.9 && S.rand() < 0.05 * A.bold) { A.hop = 2.5; return go(p, q.x + q.vx * 0.25, q.z + q.vz * 0.25, true); } }
-    if (!cakeLeft(S) && S.rand() < 0.97) return A.bold > 0.45 ? go(p, A.r * 1.5, 1.4) : STAY; b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+    if (!cakeLeft(S)) return nick(S, p, skill, A, v); b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+  }
+  // the plate is empty: go for the fullest basket near by, or keep out of the way with your own
+  function nick(S, p, skill, A, v) {
+    var i, q, d, w, best = null, top = 0, near = null, nd = 2.2;
+    if (A.nap !== S.shot) { A.nap = S.shot; A.keen = S.rand() < 0.35 + 0.6 * skill; A.wait = 0.2 + S.rand() * (1.1 - skill); }
+    if ((A.wait -= DT) > 0) return STAY;
+    for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off) continue; d = gap(p, q); if (d < nd && slot(S, i) < 6) { nd = d; near = q; } w = (slot(S, i) >> 1) + (slot(S, i) & 1) - d * (0.5 - 0.3 * skill); if (slot(S, i) && !q.safe && w > top - 9 * !best) { top = w; best = q; } }
+    if (v > 1 && near && S.rand() < skill) return go(p, clamp(p.x + (p.x - near.x) * 2, -WIDE / 2 + 0.6, WIDE / 2 - 0.6), clamp(p.z + (p.z - near.z) * 2, 0.6, DEEP - 0.6));
+    if (!best || !A.keen) return STAY; d = gap(p, best);
+    return go(p, best.x + best.vx * 0.25, best.z + best.vz * 0.25, !p.cd && d < 1.7 && d > 0.8 && S.rand() < 0.04 + 0.12 * skill);
   }
   function sitter(S, p, skill, A, left) {
     var best = 9, j, i, b, d, o;

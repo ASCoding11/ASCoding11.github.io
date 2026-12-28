@@ -136,8 +136,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
   only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
 - **One blow into the next** (December 2026; `tests/moves.js`, "blow after blow"): the old blow stays whole (`m.keep` in `AP.move`) until the new
-  one is all there, then goes. Fading both at once let the arms drop to the guard and shoot out again in one frame. Moves that spin (`turns`)
-  don't get this: held whole they throw the hips about. The jab, cross and kick come in over .09 s, not less, or the hand jumps on frame one.
+  one is all there, then goes over .10 s. Fading both at once let the arms drop to the guard and shoot out again in one frame. Moves that spin
+  (`turns`) don't get this: held whole they throw the hips about. They fade evenly over .165 s, measured: .15 and .18 both leave more jumps.
+  `tests/chain.js` throws blow after blow for a few minutes of play and counts the times a hand or a foot jumps. The jab, cross and kick come in over .09 s, not less, or the hand jumps on frame one.
   The two kicks that spin (`whirl`, `hopKick`) bring their turn in on its own (`turnIn`, `spinOf` in `js/chars.js`), not with the pose: at an
   even speed from the press until the blow lands. Their clips start facing up to half a turn away, and with the pose all of that went by in
   five frames. Once round and facing the front they stop, or one of them goes round again on the way out ("a kick that spins" in the test).
@@ -149,8 +150,10 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   ribs. Whoever joins a fight comes over the edge of the roof (`come` in `js/kit.js`, `leap` in `js/foes.js`) and can be hit on the way
   down but not before he is over it. In a fight the camera stands higher and, left alone, a little round to the side, so the hero's
   back does not hide who is being hit; it comes down when it has no room. Nothing hangs across the middle of a roof for the same reason.
-- **An enemy's blow ends at full speed** (December 2026; the `rec` state in `js/foes.js`, `spent` in `tests/moves.js`): the wind-up is played slowly so
-  that it can be read, and a near blow goes back to full speed the moment it has landed or missed. Throwers are left out on purpose: their
+- **An enemy's blow ends at full speed** (December 2026; `P.brain` and the `rec` state in `js/foes.js`, `tests/blows.js`, `spent` in `tests/moves.js`): a near blow A blow that is cut off (`endMove`, he was knocked out of it) eases out over .15 s, and `holdPel` in `js/chars.js` lets go of the hips as it fades: it used to hold them in full until the blow was gone, then the hips snapped round in one frame. `tests/blows.js` knocks each kind out of 48 wind-ups and checks both.
+  is thrown with the bosses' `AP.windUp`: the arm comes up slowly over the whole warning, then strikes in under .2 s and lands as the warning
+  ends. The whole blow used to be slowed to fill the warning, so the strike itself drifted in (.27 to .38 s). The warning is as long as it was,
+  so dodging is no harder. Throws are left out on purpose: a thrower's
   arm goes back to full speed when the thing leaves the hand (`loose`), .22 s after the wind-up, and sooner would throw an empty hand.
   Hit or tied inside that .22 s he throws nothing and his arm drops (December 2026; before, about one throw in fourteen came from a man who
   was already reeling). `me.due = 0` there matters: it gives back the moment he had booked for his blow, or the others would wait for it.
@@ -192,7 +195,7 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
   be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
   the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
-- **How a boss winds up** (December 2026; `AP.windUp(name, secs)` in `js/chars.js`): his arms come up slowly over the warning and wait at
+- **How a boss winds up** (December 2026; `AP.windUp(name, secs)` in `js/chars.js`, ordinary enemies use it too): his arms come up slowly over the warning and wait at
   the top, then the blow goes at its own full speed and lands as the warning ends (`m.snap` is where it lets go). Slowing the whole
   move to fit the warning flung the arms up in a few frames and then made every blow drift in. When he is put somewhere in one step
   (Halogen in the dark), copy `m.pos` to `m.pp` too, or he slides there. `tests/boss.js` holds his hands under 20 cm a frame. A daze leaves him .9 s to come round before he may swing (`m.wait`), and a rush that ends on a wall before the blow lets the raised arm drop (`m.mv.fadeOut`).
