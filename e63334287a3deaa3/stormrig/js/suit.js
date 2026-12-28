@@ -90,6 +90,10 @@
       set(by, 'shade' + e, st * (M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x))); set(by, 'sprat' + e, -.95 * s.hatch.x);
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
+      // the knee cap stands off the joint further than the leg under it: straight, the thigh and shin plates hide that, but on a folded knee
+      // it hangs in the air, so it is drawn in as the knee bends and stays on it
+      var b = this.a.bones, k = _a.setFromMatrixPosition(b['calf' + e].matrixWorld), bend = _b.setFromMatrixPosition(b['foot' + e].matrixWorld).sub(k).angleTo(_p1.copy(k).sub(_p2.setFromMatrixPosition(b['thigh' + e].matrixWorld)));
+      if (by['knee' + e]) by['knee' + e].pos.z = -.038 * M.sat((bend - .5) / 1.75);
     }
     // the helmet opens: the brow and its glass go up, the cheeks swing out and run back along the jaw till the whole face is free from the side too
     v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;

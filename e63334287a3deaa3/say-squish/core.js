@@ -303,7 +303,7 @@
   function gap(p, b) { return Math.hypot(p.x - b.x, p.z - b.z); }
   // ---- Too Many Hats: walk over a hat and it goes on top of the ones you wear. Run into somebody and their top one flies off (two for a hop into them), for anybody to grab. Every hat on your
   // head is slower going, and every one in the photo is points. `hold` is how many each has on. A hat on the floor is a prop: k 12, or 13 while it is in the air; `down` is which design
-  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 40, top: 60, lock: 1.3, safe: 1, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12, room: 0.14 };
+  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 30, top: 40, lock: 1.3, safe: 1, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12, room: 0.14 };
   // in a crowd somebody who has just lost a hat can put one on for this long before anyone can take it: with eight there is always somebody else about to walk into them
   function guard(S) { return S.n > 3 ? HATS.safe : 0; }
   function supply(S) { return S.n * 2 + 2 + Math.max(0, S.n - 5) * 2; }      // hats in the room altogether, on heads and off

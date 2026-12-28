@@ -52,8 +52,8 @@
     cruise: { back: [-14, 0, 0], head: [-60, 0, 0], arm: arm([.46, -.80, -.38], [.24, -.95, -.18], [.30, -.86, -.42], [.18, -.36, -.90], 0), l: leg([.05, -.995, -.03], [.01, -.985, -.17], [.02, -.975, -.20]), r: leg([-.06, -.99, .10], [-.01, -.97, -.24], [-.02, -.975, -.20]) },
     // flat out: everything tucked in, chin up, fists by the hips
     boost: { back: [-10, 0, 0], head: [-62, 0, 0], arm: arm([.30, -.92, -.25], [.02, -.985, -.16], [0, -.985, -.16], [-.95, 0, -.3], -3), l: leg([.035, -.999, -.02], [0, -.99, -.12], [.01, -.99, -.12]), r: leg([-.035, -.999, 0], [0, -.99, -.14], [-.01, -.99, -.12]) },
-    // stopping: feet swung ahead, palms thrown out at whatever is coming
-    brake: { back: [14, 0, 0], head: [-14, 0, 0], arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12), l: leg([.16, -.66, .73], [.04, -.99, .10], [.06, -.35, .93]), r: leg([-.18, -.50, .85], [-.05, -.99, -.05], [-.06, -.35, .93]) },
+    // stopping: one leg driven out ahead, the other knee drawn up, the chest curled over it and both palms thrust at whatever is coming
+    brake: { back: [24, 0, 0], head: [-16, 0, 0], arm: arm([.48, -.60, .64], [.20, -.34, .92], [.08, .72, .69], [0, -.55, .83], 12), l: leg([.14, -.50, .85], [.05, -.78, .62], [.08, -.02, 1]), r: leg([-.20, -.56, .80], [-.07, -.80, -.60], [-.07, -.66, .75]) },
     // the landing everyone does in front of a mirror: a fist, a knee and a boot on the ground, the other arm flung up behind. The
     // hips are low; the fist and boots are put on the real ground by the player's code. It is seen from behind, so it is wide: the
     // front boot out to the left, the knee and the fist out to the right. Narrow, it read as a man standing with one arm out

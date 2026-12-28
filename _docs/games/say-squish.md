@@ -169,7 +169,9 @@ there were other rounds.
   still has hats holds them on with both hands (`SQ.spared`; `p.clutch` and `p.cling` in `game.js`), so you can see who isn't worth
   jumping on yet. Looks only: each screen starts it from the hat it saw go, and nothing is sent. Somebody left with none doesn't do
   it, there is nothing to take, and with them in it half the room did it at once. Every hat slows you 5.5% and the
-  pile sways. At the flash each hat is 40 and the most of all gets 60 more. A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
+  pile sways. At the flash each hat is 30 and the most of all gets 40 more
+  (`HATS.per`, `HATS.top`). It was 40 and 60, and with eight that paid about twice what the other rounds do, so one tall pile could settle a whole
+  show: the gap from first to last was 566 points and is 414 now, and who wins is the same (400 games of bots a size). A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
   6 to 21 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 11 to 18% of people end a photo with none, and the
