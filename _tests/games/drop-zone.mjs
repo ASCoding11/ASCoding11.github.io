@@ -212,6 +212,22 @@ export default {
       const [m2, l2] = await swing();
       t.check(m2 > .03, 'the built wall did not move when the pickaxe hit it: ' + m2.toFixed(3)); t.check(l2 < .001, 'the built wall did not go back to where it was: ' + l2.toFixed(3));
     },
+    'a built wall that is broken comes apart into its boards, and they fall and lie on the ground': async t => {
+      await field(t);
+      t.need(await t.eval(() => {
+        const D = __dz, p = D.player; D.scene.traverse(o => { if (o.isInstancedMesh && o.instanceMatrix.count === 220 && o.geometry.parameters.width === 1) window.__bits = o; });
+        D.teleport(60, 72); p.yaw = .6; p.mats = 500; p.pitch = -.1; D.selectSlot(p, -1); D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(Object.assign(D.playerBuildSpec(), { kind: 'wall', o: 'H' }), p, false); D.mode = 'combat';
+        window.__pc = [...D.pieces.values()].pop();
+        // every loose bit longer than a metre: how high it is, and its thinnest side's upward lean
+        window.__boards = () => { const a = __bits.instanceMatrix.array, out = []; for (let i = 0; i < __bits.count; i++) { const m = a.slice(i * 16, i * 16 + 16), c = [0, 4, 8].map(k => [Math.hypot(m[k], m[k + 1], m[k + 2]), m[k + 1]]).sort((x, y) => x[0] - y[0]); if (c[2][0] > 1) out.push([m[13], Math.abs(c[0][1]) / c[0][0]]); } return out; };
+        return !!(window.__bits && window.__pc && __pc.kind === 'wall');
+      }), 'no wall was built');
+      await t.run(400); const ground = await t.eval(() => __dz.player.pos.y);
+      await t.eval(() => __dz.removePiece(__pc, true)); await t.run(60); const high = await t.eval(() => __boards()); await t.run(850); const low = await t.eval(() => __boards());
+      t.check(high.length >= 4, 'no boards came off the broken wall: ' + high.length);
+      t.check(high.length >= 4 && Math.max(...high.map(b => b[0])) > ground + 2.5, 'the boards did not start where the wall stood');
+      t.check(low.length >= 4 && low.every(b => b[0] < ground + 1 && b[1] > .9), 'the boards are not lying on the ground: ' + JSON.stringify(low.map(b => [+(b[0] - ground).toFixed(2), +b[1].toFixed(2)])));
+    },
     'a chest gives you a loaded gun': async t => {
       await land(t); t.same(await t.eval(() => [__dz.player.inv.filter(Boolean).length, __c.open]), [0, false], 'your things and the chest at the start'); t.check(await t.seen('#prompt'), 'nothing on screen says the chest can be opened'); await t.key('g', 60); t.check(await t.eval(() => __c.open), 'G did not open the chest beside you');
       await t.eval(() => { const i = [...__dz.items.values()].find(i => __dz.WEAP[i.t] && Math.hypot(i.x - __c.x, i.z - __c.z) < 3 && Math.abs(i.y - __c.y) < 2); if (i) __dz.teleport(i.x, i.z, i.y); }); await t.run(100); for (let i = 0; i < 4 && !await t.eval(() => __dz.player.inv.some(s => s && __dz.WEAP[s.t])); i++) { await t.key('g', 60); await t.run(400); }
@@ -945,6 +961,7 @@ export default {
     { name: 'the arms do not paddle in the air', find: 'pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;', put: '', test: 'skydiving, the legs kick one after the other and the arms paddle' },
     { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
+    { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

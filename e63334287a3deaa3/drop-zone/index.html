@@ -2881,7 +2881,19 @@ function removePiece(pc,fx){
   pieces.delete(pc.key);skirtDrop(pc);dropShape(pc);pops.delete(pc);pieceInst[pc.kind].n--;
   if(pc.parts){partList.splice(partList.indexOf(pc),1);pc.parts=null;partDirty=true}else instOut(pc);
   bdGone.set(pc.key,performance.now());bdDirty=true;
-  if(fx){const c=pieceCentre(pc.spec);debris(c,LX&&pc.bs?LX.bsCol(pc.bs):0xc7955a,10);sndAt(c);sfxBreak(1/(1+camera.position.distanceTo(c)*.07));sndAt()}
+  if(fx){const c=pieceCentre(pc.spec);planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);sndAt(c);sfxBreak(1/(1+camera.position.distanceTo(c)*.07));sndAt()}
+}
+// a broken build comes apart into its own boards: they start where the piece stood, tip over, drop and lie a moment
+// (half as many on Fast and on phones; with reduced motion they drop straight, without spinning)
+function planks(pc,skin){
+  const s=pc.spec,M=pieceMatrix(s),wall=s.kind==='wall',len=s.kind==='ramp'?Math.SQRT2*4:4,lo=gfxPref==='fast'||touchUI,cols=lo?1:2,rows=lo?4:6,w=4/cols,h=len/rows;
+  const q=new THREE.Quaternion().setFromRotationMatrix(M),away=pieceCentre(s).sub(camera.position).setY(0).normalize();
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const u=(c+.5)*w-2,v=(r+.5)*h-len/2,flat=new THREE.Quaternion().setFromEuler(new THREE.Euler(wall?-Math.PI/2:0,Math.random()*6.28,0,'YXZ')),p=new V3(u,wall?v:0,wall?0:v).applyMatrix4(M);
+    bit(p,RM?new V3():away.clone().multiplyScalar(.6+Math.random()*1.4).add(rv(1.6,2.2)),skin||[0xc7955a,0xb07c44,0xd6a86c][(r+c)%3],1,1.1+Math.random()*.4,13);
+    const b=bits[bits.length-1];b.box=wall?new V3(w-.12,h-.12,.2):new V3(w-.12,.2,h-.12);b.q=q;b.a=0;b.flat=flat;
+    b.w=RM?0:(2+Math.random()*4)*(Math.random()<.5?-1:1);b.ax=new V3(Math.random()-.5,(Math.random()-.5)*.4,Math.random()-.5).normalize();
+    b.floor=groundAt(p.x,p.z,p.y)+.1+Math.random()*.08}
 }
 function pieceCentre(s){const b=pieceBox(s);return new V3((b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2)}
 function clearPieces(){closeEdit();for(const pc of [...pieces.values()])removePiece(pc,false);bdGone.clear();bdDirty=true}
@@ -4670,9 +4682,9 @@ function updateFx(dt){
       if(f.d){_p.copy(f.p).sub(f.d);_o.lookAt(_p);_o.rotateZ(f.roll)}else{_o.quaternion.copy(camera.quaternion);_o.rotateZ(f.roll)}
       {const fs=f.size*(.55+.45*k);_o.scale.set(fs,fs,fs*f.len)}_o.updateMatrix();flIM.setMatrixAt(i,_o.matrix);flIM.setColorAt(i,_col.setHex(f.hex).multiplyScalar(.35+.65*k))}
     _o.scale.set(1,1,1);flIM.count=flashes.length;flIM.visible=flashes.length>0;flIM.instanceMatrix.needsUpdate=true;flIM.instanceColor.needsUpdate=true}
-  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt)}
+  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.life-=dt;if(b.life<=0){bits.splice(i,1);continue}b.v.y-=b.g*dt;b.p.addScaledVector(b.v,dt);if(b.box){if(b.p.y<b.floor){b.p.y=b.floor;b.v.set(0,0,0);b.w=0;b.q=b.flat;b.a=0}b.a+=b.w*dt}}
   if(!bits.length&&!bitMesh.count)return;
-  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);_o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();bitMesh.setMatrixAt(i,_o.matrix);bitMesh.setColorAt(i,_col.setHex(b.hex))}
+  for(let i=0;i<bits.length;i++){const b=bits[i],k=b.life/b.max;_o.position.copy(b.p);_o.rotation.set(b.life*3,b.life*2,0);if(b.box){_o.quaternion.copy(b.q);_o.rotateOnWorldAxis(b.ax,b.a);_o.scale.copy(b.box).multiplyScalar(Math.min(1,k*3.5))}else _o.scale.setScalar(b.size*(.4+.6*k));_o.updateMatrix();bitMesh.setMatrixAt(i,_o.matrix);bitMesh.setColorAt(i,_col.setHex(b.hex))}
   bitMesh.count=bits.length;bitMesh.instanceMatrix.needsUpdate=true;if(bitMesh.instanceColor)bitMesh.instanceColor.needsUpdate=true;
 }
 // ---- Pretty-only effects (November 2026). Only how things look: they draw their random numbers from their own
