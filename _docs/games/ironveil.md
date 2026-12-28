@@ -469,6 +469,13 @@ wagons' running gear leaves out the wheel flange on Low, where it is hidden behi
 heaviest map: about 577k triangles on Low (196k of them the copy the shadow pass draws) and about 1.0M on High (248k
 of them that copy), most of it the 64 parked wagons and the six of the fuel train.
 
+**Seeing in the yard** (28 December 2026). The night light of `fire` in `js/sky.js` (only this mission uses it) went
+from 1.35 to 3.4, because the dark side of a wagon was one black shape and the lanes between two rows could not be
+read; the sky stays black. It is a look only: guards do not read light. The one rule about dark places is a mission's
+own `shade`, and only the château has one. The goods wagons' boards (`boards` and `wagon_red` in `js/tex.js`) are a
+duller red with soot, chalky patches and dirty water marks; they had bright pale dashes all over that looked like snow.
+Each of the three charges has a hand lamp on the ground beside it; only the first had one before.
+
 **Mission 4, The Clocktower** (`js/maps/clocktower.js`; December 2026): the evening after the rail yard, at dusk, a
 market town inland. Marcel, the driver who got you out of the yard, has the plans of the coast batteries in his coat
 and has to walk across the town square, and you keep him alive from the clock tower with the scoped M1903

@@ -11,6 +11,8 @@ const replayed = async (t, end) => { await chance(t, end); await t.page.keyboard
 const tag = t => t.eval(() => document.querySelector('#rpTag').hidden ? '' : [...document.querySelector('#rpTag').children].map(e => e.textContent).join('|'));
 const one = async t => { await t.press('#sizeSeg [data-s="1"]'); await t.press('#practice'); await kickedOff(t); };
 
+// a Mac shortcut, such as Cmd and a letter: the letter's own keyup never comes
+const cmd = (t, code, key) => t.eval(([code, key]) => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', code, key, true); say('keyup', 'MetaLeft', 'Meta', false); }, [code, key]);
 export default {
   flags: { 'boostball-tour': 'no' },
   ready: () => window.__bb && __bb.SOLO,
@@ -119,6 +121,9 @@ export default {
       await season(4, [0, 9]); await match(-1); t.same(await now(), [0, false, false], 'cups, another match to play, and champions, after five lost matches'); await season(5, [4, 0]); t.same(await match(1), 'Victory!', 'the end of the semi-final'); t.same(await now(), [0, true, false], 'the same after it');
       t.same(await match(1), 'Champions!', 'the end of the final'); t.same(await now(), [1, false, true], 'the same after it'); await t.load(true); await t.press('#season'); t.same(await now(), [1, false, true], 'the same when the game is opened again'); await t.press('[data-a=setup]'); t.same(await t.eval(() => document.querySelector('[data-seg=league] [aria-pressed=true]').dataset.v), '1', 'the league a new season starts with');
     },
+    'a Mac shortcut does not leave the car driving by itself': async t => {
+      await one(t); await t.eval(() => { __bb.placeCar(__bb.me, 0, -70, 0); }); await t.run(300); await cmd(t, 'KeyW', 'w'); await t.run(700); t.check(await t.eval(() => Math.hypot(__bb.me.vel.x, __bb.me.vel.z)) < 2, 'the car drives on by itself after Cmd and W');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#sizeSeg [data-s="1"]'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __bb.mode === 'online' && __bb.state === 'playing' && __bb.me, 12000, 'could not get into the room'); },
@@ -132,6 +137,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave the car driving by itself' },
     { name: 'three buttons squeezed into one row', find: '.solo2 .btn{flex:1 1 auto;min-width:max-content;', put: '.split.solo2{flex-wrap:nowrap}.solo2 .btn{flex:1 1 auto;min-width:0;', test: 'the menu buttons hold their words, in English and Spanish', size: 'phone' },
     { name: 'half the free play hint left in English', file: 'es.js', find: "'Boost is unlimited in free play ·': 'En juego libre el turbo es ilimitado ·',", put: '', test: 'the free play hint for touch is all in Spanish' },
     { name: 'the scorer gets nothing', find: 'sc.stats.g++;', put: '', test: 'a goal is yours, and a lead when time is up wins' },

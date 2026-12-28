@@ -54,6 +54,10 @@ there were other rounds.
   short: at 0.5 s everybody can hop a second before the flash and nothing more can happen.
 - **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
+  After each photo everybody who was up is thrown well to one side (at least 2.4 a second sideways). They used to go nearly straight
+  up, came down on the same head, and whoever was on top first kept the place all round. With two players the bots take turns to
+  carry and now and then step out from under the other one (a better bot more often): before that the better bot of two won every
+  round and the other was never up in a photo.
 - **Pie Fight**: the frame is the whole stage and there are five quick photos. Each trolley holds one pie: touch it to pick the pie
   up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
   face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. A blocked pie still
@@ -127,11 +131,15 @@ there were other rounds.
   everybody else scores as in a class photo. With five players or fewer there is a little for trying: at least `least` for anybody else who is standing
   there (cut out or not) and `tried` for the photographer when nobody is cut out (20 with two or three, 15 with four, 10 with five).
   Without it, playing well paid 3 times as much as playing badly with 2, 2.7 with 3 and 2 with 4; it is now 1.7, 1.8 and 1.5.
-  It does not change who wins: with 2 players the better one still wins nearly every time.
+  **With two players** (December 2026) the better one won nearly every time, because a small difference decided every photo. Two things now apply to two
+  players only: a bot in front of the camera reacts and leads much the same however good it is (`chaser`), and cutting the other one out pays 56 and not 80,
+  because that bot is easier to cut out. In 500 games with bots, 0.6 against 0.4 won 90% and now wins 77%, and 0.9 against 0.5 won 98% and now wins 85%. It
+  still leans to the better one. Tried and dropped: more and shorter photos, less grip, a wider picture that pays more, and a wider picture for whoever is behind.
+  Either nothing changed or the photographer nearly always failed. The same softer bots with three or more made the camera pay far more than standing in front of it.
   **Everybody has the camera equally often**, so the number of photos goes by how many are playing (`CAM.shots`: 8, 6, 8, 5, 6, 7, 8 for 2 to 8), and so do the length of
   one (`len`) and the pay. `newRound` takes it from there whatever a plan says. The order is dealt from the seed (`whose`), so a friend who takes the
-  round over carries on with the same turns. Measured with bots, 2 to 8 players: the photographer makes 38, 39, 29, 28, 23, 23, 25 a photo and
-  everybody else 37, 37, 31, 30, 25, 23, 21, and 22 to 45% of people are cut out. Playing it well pays in both jobs with any number: behind the camera about two to
+  round over carries on with the same turns. Measured with bots, 2 to 8 players: the photographer makes 36, 39, 29, 28, 23, 23, 25 a photo and
+  everybody else 34, 37, 31, 30, 25, 23, 21, and 22 to 45% of people are cut out. Playing it well pays in both jobs with any number: behind the camera about two to
   five times as much as playing it badly, in front of it 1.4 to 4 times. Things that were tried and didn't work: a wide or slow picture (only 12 to 32% were cut out), and
   counting only people who can't be seen at all (somebody's hat in the corner cost the photographer their point).
 - **Too Many Hats** (`hats`): hats lie about a hat shop and more drop from above. Walk over one and it goes on top of your pile, up to seven. Run into

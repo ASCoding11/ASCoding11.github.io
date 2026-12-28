@@ -1124,7 +1124,9 @@ addEventListener('keydown',e=>{
   for(const a of acts){if(GAME_ACTS.indexOf(a)<0)continue;if(e.repeat&&a!=='soft')continue;act(a,true)}
 });
 addEventListener('keyup',e=>{const acts=KB.actionsFor(e.code);for(const a of acts)if(a==='left'||a==='right'||a==='soft')act(a,false)});
-addEventListener('blur',()=>{input.dir=0;input.l=input.r=input.soft=false;releaseTouch()});
+const letGo=()=>{input.dir=0;input.l=input.r=input.soft=false;releaseTouch()};
+addEventListener('blur',letGo);
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))letGo()},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // touch buttons
 const touchBtns=[...document.querySelectorAll('#touch button')];

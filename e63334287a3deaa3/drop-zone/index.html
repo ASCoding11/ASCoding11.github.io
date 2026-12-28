@@ -8924,6 +8924,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>releaseCode(e.code));
 addEventListener('blur',clearInput);
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))keys.clear()},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // Touch controls (Backrooms' layout): a move stick, drag-to-look, Fire/Place, Jump, Aim, Reload, Open/Take, and the
 // slots along the top as buttons. Only on touch screens.
