@@ -124,7 +124,7 @@ there were other rounds.
 - **Panorama** (`pano`): one long photo taken in four strips, left to right or right to left, three times over. The camera sweeps from one end of the
   floor to the other, and whoever keeps up is in the finished photo four times. Your first strip pays 25, your second 50,
   then 75 and 100, so 250 for all four. Each of the three goes faster than the one before (`PANO.len`), and with 2 or 3 people all three are quicker still and each strip's frame is a fifth narrower than the strip (`few` and `slim` in `PANO`), because
-  two people used to manage all four strips nearly every time. Moving the strips closer together made it easier, not harder. Standing still gets one strip at most, and starting at the
+  two people used to manage all four strips nearly every time. The finished strips along the top shrink to stay clear of the Photographer's bubble (`film` and `underSay` in `game.js`), never under 50 px high; with two players the bubble used to cover 7 to 29 px of them on most computer screens. Moving the strips closer together made it easier, not harder. Standing still gets one strip at most, and starting at the
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
@@ -153,7 +153,10 @@ there were other rounds.
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
   4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
-  good half wins 60 to 76% of games. Eight players knock about three a second, which may be more than anybody can follow.
+  good half wins 60 to 76% of games. Eight players knock about three a second, so a crowd gets help to
+  follow it. Past four players the room is wider (`HATS.room`, 0.14 a head each side), which at eight takes the share of people with somebody standing right in front
+  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it, words are smaller and start above the head, and hats in the
+  air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different.
 - **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
   in the air when they are. Roles swap every photo and pairs change (`cast`, from the seed and photo number only; with an odd number
