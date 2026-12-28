@@ -181,6 +181,9 @@ changes only how they look breaking, not health or sound. Pieces share the `BIT_
 get about half.
 A crate is small and was hard to see breaking from a few metres off, so it throws more and bigger boards, a little
 higher and for longer, in a puff of pale sawdust (small cubes from the same pool that drift up; none with reduced motion).
+Boards, lumps and a broken build's planks come to rest on whatever is under each one where it has got to (`bitRest`:
+`groundAt` from just above where it was a frame ago, so the land, a floor or a ramp), flat ones tipped to the slope.
+One height for the whole break used to leave them hanging in the air downhill and buried uphill.
 
 **Hits and broken builds you can see (December 2026):** what the pickaxe hits (yours, a bot's or another player's)
 shakes for `JOLT_T` (0.32 s) along the swing: `jolt(piece, direction)` and `joltTick`, run from `piecesTick`. A map

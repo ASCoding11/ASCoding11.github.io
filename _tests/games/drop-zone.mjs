@@ -179,6 +179,16 @@ export default {
         return { boards: D.bits.filter(b => b.box).length, dust: D.bits.filter(b => !b.box && !b.rock && b.g < 0 && b.size > .3 && b.life >= .6).length }; });
       t.check(g && g.boards >= 8 && g.dust >= 6, g ? `a broken crate threw ${g.boards} boards and ${g.dust} puffs of sawdust (8 and 6 wanted)` : 'no crate to break');
     },
+    'on a slope, what breaks off comes to rest on the ground under each piece': async t => {
+      await field(t);
+      const n = await t.eval(() => { const D = __dz, g = (x, z) => D.groundAt(x, z, 200), tilt = P => { const x = (P.min[0] + P.max[0]) / 2, z = (P.min[2] + P.max[2]) / 2; return Math.max(Math.abs(g(x + 3, z) - g(x - 3, z)), Math.abs(g(x, z + 3) - g(x, z - 3))); };
+        // (the three steepest places a fence, a rock or the like stands, on grass or sand)
+        const on = D.mpieces.filter(P => !P.broken && !P.bk && /wood|stone/.test(P.mt) && P.min[1] > 2 && P.min[1] - g((P.min[0] + P.max[0]) / 2, (P.min[2] + P.max[2]) / 2) < .6).sort((a, b) => tilt(b) - tilt(a)).slice(0, 3);
+        D.bits.length = 0; for (const P of on) D.mpBreak(P, true); window.__bx = D.bits.filter(b => b.box); return window.__bx.length; });
+      await t.run(1100);
+      const r = await t.eval(() => { const D = __dz, down = window.__bx.filter(b => b.w === 0), gap = down.map(b => b.p.y - b.off - D.groundAt(b.p.x, b.p.z, b.p.y + .3)); return { down: down.length, off: gap.filter(v => Math.abs(v) > .25).length, far: Math.max(0, ...gap.map(Math.abs)) }; });
+      t.check(n >= 12 && r.down >= 15 && r.off <= 2, `of ${n} pieces thrown down a slope ${r.down} had landed and ${r.off} of those hung over or sank into the ground (the worst by ${r.far.toFixed(2)} m)`);
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -1024,6 +1034,7 @@ export default {
     { name: 'the gun barely tips with the aim', find: 'rx+=u.aim}', put: 'rx+=u.aim*.35}', test: 'aiming up and down shows: the gun points where you look, on you and on another player, and the head stays where a shot at it counts' },
     { name: 'what you hit stands dead still', find: 'jolts.set(o,{t:0,', put: '0&&jolts.set(o,{t:0,', test: 'what the pickaxe hits shakes, a piece of the island and a built one, and goes back to where it was' },
     { name: 'a broken wall leaves no boards', find: 'planks(pc,LX&&pc.bs?LX.bsCol(pc.bs):0);', put: 'debris(c,0xc7955a,10);', test: 'a built wall that is broken comes apart into its boards, and they fall and lie on the ground' },
+    { name: 'broken pieces all land at the height they started over', find: 'g=groundAt(x,z,y0-b.off+.1);if', put: 'g=b.g0!=null?b.g0:(b.g0=groundAt(x,z,y0-b.off+.1));if', test: 'on a slope, what breaks off comes to rest on the ground under each piece' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
