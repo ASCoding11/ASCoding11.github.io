@@ -141,6 +141,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   The two kicks that spin (`whirl`, `hopKick`) bring their turn in on its own (`turnIn`, `spinOf` in `js/chars.js`), not with the pose: at an
   even speed from the press until the blow lands. Their clips start facing up to half a turn away, and with the pose all of that went by in
   five frames. Once round and facing the front they stop, or one of them goes round again on the way out ("a kick that spins" in the test).
+  Their clips also step a metre to one side. `onSpot` keeps the hips within about 0.2 m of the hero's own spot, or the foot lands beside the man
+  it was meant for and the body slides home along the floor afterwards.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
