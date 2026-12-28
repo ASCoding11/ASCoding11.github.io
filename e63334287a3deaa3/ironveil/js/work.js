@@ -153,7 +153,7 @@
     }
   };
 
-  const SETS = {};
+  const SETS = WK.sets = {};
   function make(kind) {
     const D = KINDS[kind], H = MO.gunModel.buildFists(D.wide, !!D.lwide), S = { D: D, root: new THREE.Group(), r: H.rhand, l: H.lhand, turn: 0.4 };
     S.root.add(S.r); S.root.add(S.l); D.build(S); S.root.visible = false; MO.R.camera.add(S.root); return S;
