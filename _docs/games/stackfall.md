@@ -38,7 +38,7 @@ or 5 or 6. Saved in this browser only: best scores in localStorage `stackfall:be
 the key bindings (`keybinds:stackfall`, via `keybinds.js`). At game over it reports
 `BackRoomStats.max('classic' | 'sand', score)` and `max('lines', lines)`; `stats.js` has no `READ` entry for it yet.
 A game left early (Restart, Back to modes, the tab hidden, the page closed) keeps and reports a new best the same way
-(`keepBest`).
+(`keepBest`). The saved best is read again before a new one is written, so a second open tab can't lower it.
 In an automated browser, `window.__sf` exposes both engines, the shape and kick tables, `state()`, `layout()` and
 `start(mode)` for the rule tests.
 

@@ -1026,6 +1026,7 @@ function onEvent(type,a){
 let hardJust=false;
 function finishScore(){
   const g=game;if(!g)return;
+  bestNow=Math.max(bestNow,readNum(bestKey)); // another tab may have saved a better one since this game began
   if(g.score>bestNow){bestNow=g.score;store.set(bestKey,String(Math.floor(g.score)))}
   try{if(window.BackRoomStats){BackRoomStats.max(g.mode==='classic'?'classic':'sand',Math.floor(g.score));if(g.mode==='classic')BackRoomStats.max('lines',g.lines)}}catch(e){}
 }
