@@ -48,7 +48,7 @@
     'Starting as soon as you’re both in… Ping {p} ms.': 'Empieza en cuanto estén los dos… Ping {p} ms.', 'Press Ready when you’re set. Ping {p} ms.': 'Pulsa Listo cuando estés preparado. Ping {p} ms.',
     'Two players are fencing; you’ll watch their next match. Ping {p} ms.': 'Hay dos jugadores en duelo; mirarás su próxima partida. Ping {p} ms.',
     'Waiting for {n}…': 'Esperando a {n}…', '{n} left the match.': '{n} dejó la partida.', 'Your opponent left the match.': 'Tu rival dejó la partida.',
-    'Joining the match…': 'Entrando a la partida…', 'Catching up…': 'Sincronizando…', 'The players left.': 'Los jugadores se fueron.', 'Joining gd-{r}…': 'Entrando a gd-{r}…',
+    'Joining the match…': 'Entrando a la partida…', 'Catching up…': 'Sincronizando…', 'The players left.': 'Los jugadores se fueron.', 'The match was called off.': 'La partida se canceló.', 'Your connection was lost.': 'Se perdió tu conexión.', 'Joining gd-{r}…': 'Entrando a gd-{r}…',
     'Invite link copied.': 'Invitación copiada.', 'Invite link: {u}': 'Invitación: {u}', 'You were invited to room gd-{c}. Press Play in room to join.': 'Te invitaron a la sala gd-{c}. Pulsa Jugar en sala para entrar.',
     // tournament
     'Knockout': 'Eliminación', '3 to 8 players': 'De 3 a 8 jugadores',

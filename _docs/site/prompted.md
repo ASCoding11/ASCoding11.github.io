@@ -46,8 +46,14 @@ anything is probably the page's menu or footer: it comes back with `on: false`, 
 without the group's limit. `on` and `likely` are only for the dialog and are never saved.
 
 **Typing a top 50 school by hand.** "Add any other school" checks the name against the library (`libMatch()`: short name,
-full name, id, or the start of only one full name) and, if it's there, offers its ready-made prompts. It never blocks the
-name, and it isn't shown when editing.
+full name, id, nickname, or the start of only one full name) and, if it's there, offers its ready-made prompts. It never
+blocks the name, and it isn't shown when editing.
+
+**Finding a school by its nickname.** `LIB_AKA` in `index.html` lists what students call a school ("UMich", "UW Madison",
+"WUSTL"); its id in `schools.js` counts too. The Add schools search (`libFind()`) puts an exact name or nickname first, then
+names holding what was typed, and only if nothing does, looks for each word on its own ("John Hopkins"). A nickname two
+schools share ("NU") lists both in the search, and typed by hand offers neither. A new school with a well-known nickname
+needs a line in `LIB_AKA`; it only affects finding a school, never what is saved.
 
 **Keyboard place.** `render()` rebuilds the lists, so it puts the focus back on the same button (`keepPlace()`), or that
 school's Edit button, or the overview heading. New buttons inside the lists need `data-act` and `data-id` for this.

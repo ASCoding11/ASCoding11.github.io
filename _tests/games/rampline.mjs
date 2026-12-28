@@ -113,6 +113,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the best it compares with is the saved one', find: 'G.pb=pb?{...pb}:null;', put: 'G.pb=pb;', test: 'beating your best shows by how much, and a medal it earned' },
+    { name: 'the ghost switch waits for a restart', find: "if(G.mode==='race'&&G.overlay==='pause')ghostsReset()", put: '', test: 'the ghost goes as soon as you switch it off in the pause' },
     { name: 'the best is not saved', find: 'save.pb[key]=e;saveNow();', put: 'save.pb[key]=e;', test: 'a clean finish gives its time and the medals it earned' },
     { name: 'every medal is given', find: "if(best<=tt)div.className='got'", put: "div.className='got'", test: 'a clean finish gives its time and the medals it earned' },
     { name: 'any run is the best', find: 'isPb=clean&&(!old||ms<old.t)', put: 'isPb=clean', test: 'a slower run keeps the best and shows the gap' },
@@ -143,8 +145,5 @@ export default {
     { name: 'the pause does not stop the car', find: 'if(!G.paused&&!G.overlay){', put: 'if(true){' },
     { name: 'the ghost of a best is not kept', find: "store.set(ghostKey(key),{v:car.pv,f:2,t:ms,g})", put: 'g', test: 'shared' },
   ],
-  known: [
-    { test: 'beating your best shows by how much, and a medal it earned', has: 'after beating your best', bug: 'beat your best on a track: the finish and the results say +0.000 against your best instead of how much faster you were, and a new medal is not in the title' },
-    { test: 'the ghost goes as soon as you switch it off in the pause', has: 'still driving after Off in the pause', bug: 'switch the ghost off in the pause: it drives on until you restart' },
-  ],
+  known: [],
 };

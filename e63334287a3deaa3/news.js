@@ -117,6 +117,34 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.1', title: 'Golf Tour: the wait before the first hole says what\'s happening', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game\'s name.']},
+    {date: '2026-12-27', version: '2.249', title: 'Online games hang on through bad signal', kind: 'feature',
+     tags: ['Online'], items: [
+      'Lose your connection in an online game and you now come back as yourself: same name, same color, same place in the room.',
+      'The game tells you when the connection is gone, and when it is back.',
+      'Typed the wrong room code? The game now tells you that nobody else is there.',
+      'A friend who closes the game leaves the room at once instead of standing there for 15 seconds.',
+      'Play together and Join now take you straight into Tower Defense rooms.',
+      'Glidepuck, Tank Duel, Sumo Duel, Sandspike and Rimshot wait up to 45 seconds for a player who lost the signal, then go on from the same score.',
+      'Reload in the middle of a duel, a match in the shooters or a round of golf and you keep your score.',
+      'Your detailed paint in Chromaflage now reaches everybody, and so does a base of hundreds of builds in Battle Royale.',
+      'Two friends going for the last seat in a room? The first one gets it, and the other hears that the room is full.',
+      'Golf Tour invite links keep you on the Join screen.']},
+    {date: '2026-12-27', version: '2.248.12', title: 'Prompted finds schools by their nicknames', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.',
+      'Small slips still work too: "St Louis" without the dot, "UNC Chapel Hill" and "John Hopkins" all find their school.']},
+    {date: '2026-12-27', version: '2.248.11', title: 'Harvest Steps opens on more computers', kind: 'fix',
+     tags: ['Harvest Steps'], items: [
+      'If a school network blocks the 3D library, the page now loads this site\'s own copy, so the model still shows.',
+      'If your browser can\'t show 3D, the energy calculator, parts list and build steps still work, and the page says why the model is missing.']},
+    {date: '2026-12-27', version: '2.248.10', title: 'Rampline shows how much you beat your best by', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Beat your best time and the finish now shows how much faster you were, not +0.000.',
+      'A new medal is named in the results when you earn it with a new best.',
+      'Turn the ghost off or on in the pause and it changes right away.']},
     {date: '2026-12-27', version: '2.248.9', title: 'Canvas Wrapped: a fairer look at your year', kind: 'fix',
      tags: ['Canvas Wrapped'], items: [
       'In January the story opens on the year you just finished, not a new year with one assignment in it.',

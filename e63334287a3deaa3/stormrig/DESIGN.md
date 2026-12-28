@@ -243,6 +243,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
 * **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
+* **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
+  wide like a frog. He pushes up on his hands (or sits up, from his back), brings one knee under him, plants the other foot and
+  rises with the feet about hip width, knees under .45 m apart. Same two moves and lengths, so the fight is unchanged; far off
+  (LOD 2) the capture still plays. The arms are reached from where they lay (a hand moves 6 m
+  a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+* **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
+  measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
+  ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
@@ -374,12 +382,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   back's), it read as a man standing up with one arm out. Drawing only: how long he is held is still `S.hardT`.
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
+  The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
   driven down behind the hips, and only then gathers a knee. From a run it takes a moment longer to lie flat.
   It leaves the ground on the same frame as before.
-* **Men stand on the paving.** The strip of paving raised round the harbour square is drawn but is not in
-  what stops you, so a man on it used to stand ankle-deep. He is now drawn up on it. Where he is, what he
-  runs into and how he shoots are as before.
+* **Everybody stands on the paving.** The strip of paving raised round the harbour square is drawn but is not in
+  what stops you, so whoever was on it stood ankle-deep, and a man knocked down lay half inside it. You, the men and
+  the fallen are now drawn up on it, easing over the kerb. Where everybody is, what they run into, the camera and
+  where a shot starts are as before.
 * **A burst of the jets is the jets' own flame** (`S.flare`), never a flash left behind in the air. After a dive the view comes up by itself (`SR.Cam.level(pitch, seconds)`), so the landing is
   seen; what the player turns is added, and more than a little of it ends the help.
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
