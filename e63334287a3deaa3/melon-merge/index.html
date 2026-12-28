@@ -1567,6 +1567,7 @@ addEventListener('keyup',e=>{
   keyAim();
 });
 addEventListener('blur',()=>{held.clear();keyAim();G.armed=false});
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code)){held.clear();keyAim()}},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // buttons (blur after click so Space doesn't re-press them)
 function btn(id,fn){$(id).addEventListener('click',e=>{ensureAudio();fn(e);try{e.currentTarget.blur()}catch(x){}})}
