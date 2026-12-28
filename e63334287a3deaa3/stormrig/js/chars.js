@@ -1371,13 +1371,13 @@
   var _gu = new T.Vector3(), _gv = new T.Vector3(), _gb = { pel: new T.Vector3(), ftl: new T.Vector3(), ftr: new T.Vector3(), hdl: new T.Vector3(), hdr: new T.Vector3() };
   var _gt = new T.Vector3(), _gk = new T.Vector3(), _gq = new T.Quaternion(), _gfq = [new T.Quaternion(), new T.Quaternion()], _ghq = new T.Quaternion(), _gm0 = new T.Matrix4(), _gm1 = new T.Matrix4();
   var _gx = new T.Vector3(), _gy = new T.Vector3(), _gz = new T.Vector3();
-  // a turn of the hand that lays it flat on the ground, fingers along `fwd`
-  function palmDown(b, s, fwd, w) {
+  // a turn of the hand that lays it flat on the ground, fingers along `fwd`; on a hill along the slope `pl`, not level
+  function palmDown(b, s, fwd, w, pl) {
     var hd = b['hand_' + s], mid = b['middle_01_' + s], ix = b['index_01_' + s], pk = b['pinky_01_' + s]; if (!mid || !ix || !pk) return;
     hd.getWorldPosition(_gk); mid.getWorldPosition(_gx).sub(_gk).normalize(); ix.getWorldPosition(_gy); _gy.sub(pk.getWorldPosition(_gz)).normalize();
     _gz.crossVectors(_gx, _gy).multiplyScalar(s === 'l' ? 1 : -1).normalize();   // the palm's side
     _gy.crossVectors(_gz, _gx).normalize(); _gm0.makeBasis(_gx, _gy, _gz);
-    _gx.copy(fwd).setY(0).normalize(); _gz.set(0, -1, 0); _gy.crossVectors(_gz, _gx); _gm1.makeBasis(_gx, _gy, _gz);
+    _gz.set(pl ? pl.x : 0, -1, pl ? pl.y : 0).normalize(); _gx.copy(fwd).setY(0).normalize(); _gx.addScaledVector(_gz, -_gx.dot(_gz)).normalize(); _gy.crossVectors(_gz, _gx); _gm1.makeBasis(_gx, _gy, _gz);
     _gq.setFromRotationMatrix(_gm1.multiply(_gm0.transpose()));
     hd.getWorldQuaternion(_ghq).premultiply(_gq); hd.getWorldQuaternion(_gq); setWorldQ(hd, _gq.slerp(_ghq, w));
   }
@@ -1418,7 +1418,8 @@
     for (i = 0; i < 2; i++) {
       s = i ? 'r' : 'l';
       var up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gun = i && this.held, on = track(g['on' + s], u, 0);
-      track(g['hd' + s], u, _gb['hd' + s], _gt); if (gun) _gt.y += 0.14 * on;   // (what he holds does not go into the ground)
+      var club = gun && this.held.userData.oneHandMelee;   // (a stick lies along the ground with the hand laid flat; a gun is held up off it)
+      track(g['hd' + s], u, _gb['hd' + s], _gt); if (gun && !club) _gt.y += 0.14 * on;   // (what he holds does not go into the ground)
       gw(_gt, _gt);
       up.getWorldPosition(_gk).addScaledVector(AXL, i ? -0.5 : 0.5).addScaledVector(AXF, -0.55 * (g.out > 0 ? 1 : 1.4)); _gk.y += 0.15;
       if (was && bu > 0) _gt.lerp(was[i][1], bu);
@@ -1440,7 +1441,7 @@
       }
       q.u.copy(_ru); _gk.copy(_gv).add(_ru);
       ikPole(up, lo, hd, _gt, _gk, 1);
-      if (on > 0.01 && !gun) palmDown(b, s, g.out < 0 ? _gv.copy(AXL).multiplyScalar(i ? -0.8 : 0.8).addScaledVector(AXF, -0.6) : AXF, on);
+      if (on > 0.01 && (!gun || club)) palmDown(b, s, g.out < 0 ? _gv.copy(AXL).multiplyScalar(i ? -0.8 : 0.8).addScaledVector(AXF, -0.6) : AXF, on, pl);
     }
     if (this.held) { var gr = gripOf(this), h = b.hand_r; h.getWorldQuaternion(_gqw); h.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(R.quaternion).invert()).multiply(_gqw); this.held.position.copy(R.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
   };
@@ -1459,7 +1460,7 @@
       ft.getWorldPosition(_gt); ball.getWorldPosition(_gv); var gy = P0.y + (pl ? pl.x * (_gt.x - P0.x) + pl.y * (_gt.z - P0.z) : 0), need = Math.max(gy + 0.095 * hs - _gt.y, gy + 0.038 * hs - _gv.y);
       if (need > 0.004) { _gt.y += need; cf.getWorldPosition(_gk); ft.getWorldQuaternion(_gq); ikPole(th, cf, ft, _gt, _gk, 1); setWorldQ(ft, _gq); }
       var up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], tip = b['middle_03_' + s]; if (!up || !hd || !tip) continue;
-      hd.getWorldPosition(_gt); tip.getWorldPosition(_gv); gy = P0.y + (pl ? pl.x * (_gt.x - P0.x) + pl.y * (_gt.z - P0.z) : 0); need = Math.max(gy + 0.06 * hs - _gt.y, gy + 0.035 * hs - _gv.y);
+      hd.getWorldPosition(_gt); tip.getWorldPosition(_gv); need = Math.max(on(_gt) + 0.06 * hs - _gt.y, on(_gv) + 0.035 * hs - _gv.y);   // (each against the ground under itself: on a slope the fingers may lie well below the wrist)
       if (need > 0.004) { _gt.y += need; lo.getWorldPosition(_gk); hd.getWorldQuaternion(_gq); ikPole(up, lo, hd, _gt, _gk, 1); setWorldQ(hd, _gq); }
     }
   };
@@ -1468,7 +1469,7 @@
   AP._palms = function () {
     for (var b = this.bones, y0 = this.root.position.y, hs = this.hs, i = 0; i < 2; i++) {
       var s = FS[i], up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], kn = b['middle_01_' + s]; if (!hd) return;
-      hd.getWorldPosition(_v2); var pl = this.plane, o = this.root.position, gy = y0 + (pl ? pl.x * (_v2.x - o.x) + pl.y * (_v2.z - o.z) : 0), n = gy + 0.045 * hs - _v2.y; if (kn) n = Math.max(n, gy + 0.025 * hs - kn.getWorldPosition(_v).y); if (n < 0.002) continue;
+      hd.getWorldPosition(_v2); var pl = this.plane, o = this.root.position, gy = y0 + (pl ? pl.x * (_v2.x - o.x) + pl.y * (_v2.z - o.z) : 0), n = gy + 0.045 * hs - _v2.y; if (kn) { kn.getWorldPosition(_v); n = Math.max(n, y0 + (pl ? pl.x * (_v.x - o.x) + pl.y * (_v.z - o.z) : 0) + 0.025 * hs - _v.y); } if (n < 0.002) continue;
       _v2.y += n; hd.getWorldQuaternion(_fdq); lo.getWorldPosition(_fk); _v.subVectors(_fk, up.getWorldPosition(_v)).normalize(); _fk.addScaledVector(_v, 0.3); _fk.y = Math.max(_fk.y, gy + 0.08); ikPole(up, lo, hd, _v2, _fk, 1); setWorldQ(hd, _fdq);
     }
   };
