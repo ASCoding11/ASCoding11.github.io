@@ -4464,7 +4464,7 @@ function legPut(geo,i,L){const A=geo.attributes.legA,Bt=geo.attributes.legB,a=A.
 for(const im of [legIM,fitLegIM,rarIM,...Object.values(gunIM)]){im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.count=0;im.visible=false;scene.add(im)}
 legIM.customDepthMaterial=fitLegIM.customDepthMaterial=LDEPTH;   // the shadow pass bends the knees too
 const _lm=new THREE.Matrix4(),_tm=new THREE.Matrix4(),_iq=new THREE.Quaternion();
-const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
+const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0,vmG=null;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
 function syncLimbs(){
   let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array,la=legIM.geometry.attributes.legF.array,fa=fitLegIM.geometry.attributes.legF.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
   for(const g of limbModels){
@@ -4483,9 +4483,12 @@ function syncLimbs(){
   // on screen: it is drawn in front of the camera instead, low and to the right and turned in toward the middle of the
   // view, raised as you aim and shoved back by each shot (drawing only, nothing about the shot changes; not the snipers,
   // whose scope covers the view). A swap (swapTo) shows here as on the body: a rifle drawn this way goes down out of the view,
-  // nothing is in front of you for a moment, and the new one comes up; anything else being put away was never in this view
+  // nothing is in front of you for a moment, and the new one comes up; anything else being put away was never in this view.
+  // Swapped for something that isn't aimed at the eye (br39), the rifle goes on down here (vmG: what was drawn last picture) until
+  // the camera has left your eye and your body, which is putting it away too, is seen again
   const vw=player.alive&&state==='playing'&&isADS()?heldW(player):null,vu=player.model.userData,vsp=vu.swp||0,vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),
-    vg=vk&&atEye(vw)&&atEye(WEAP[vk])?vk:null,vgs=vu.gs,vim=vg?(vgs&&LX?LX.gunIM(vg,vgs):gunIM[vg]):null;   // (with your gun skin, if you wear one)
+    vl=vmG&&gunLeaving(vu)&&!vu.swE&&!player.model.visible&&player.alive&&state==='playing',
+    vg=vmG=vl?vmG:vk&&atEye(vw)&&atEye(WEAP[vk])?vk:null,vgs=vu.gs,vim=vg?(vgs&&LX?LX.gunIM(vg,vgs):gunIM[vg]):null;   // (with your gun skin, if you wear one)
   if(vim&&vim.count<LIMB_N){const a=player.aimK||0,q=1-a*a*(3-2*a),kk=RM?0:player.kick||0;camera.updateMatrixWorld();
     const t=Math.tan(camera.fov*Math.PI/360)/.4245,V=VIEWM;   // (laid out for the AR's 46 degrees; a narrower view shrinks it to match)
     camera.getWorldDirection(_vd);const wr=raycast(arr(camera.position),arr(_vd),1.3,null,false),w=wr.hit?clamp((1.25-wr.t)/.7,0,1):0;   // up against a wall: the gun is pulled back and tipped down rather than poking through it
@@ -4590,6 +4593,7 @@ const SW_IN=.45,SW_HIDE=.08,SW_RATE=4;
 // how far down what is held has got at p of the way through a swap (0 none, 1 right down)
 const swDown=p=>!p?0:p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
 const atEye=w=>!!w&&w.fam==='ar'&&!w.ad;   // aimed with the camera at your eye and no scope: drawn in front of the view
+const gunLeaving=u=>u.swp>0&&u.swp<SW_IN&&u.gq===vmG;   // the gun drawn at the eye is the one being put away
 function swapTo(u,k){const p=u.sw>0?1-u.sw:1;
   if(p>=SW_IN){u.gq=u.gk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);
   u.gk=k;u.swNew=1}
@@ -7731,7 +7735,7 @@ function updateHud(dt){
   if(touchUI){const u=$('tUse');u.hidden=!tl;if(tl&&u.textContent!==tl)u.textContent=tl;const ed=mode==='edit';
     hudSet($('tFire'),'#tf',T(ed?'TILE':mode==='build'?'PLACE':(s&&HEALS[s.t]?'USE':!w?'HIT':'FIRE')));hudSet($('tEdit'),'#te',T(ed&&!editHold?'DONE':'EDIT'));{const h=ed||!w?T(ed?'RESET':'RELOAD'):`<b${s.n<=Math.max(1,w.mag*.25)?' class="low"':''}>${s.n}<i>/${GM==='cr'?'∞':p.ammo[w.am]}</i></b>${T('RELOAD')}`;if(hudLast.get('#tr')!==h){hudLast.set('#tr',h);$('tReload').innerHTML=h}}hudSet($('tAim'),'#ta',T(ed?'CANCEL':'AIM'));
     const te=$('tEdit'),sh=ed||(!!editAim&&mode==='combat');if(te.hidden===sh)te.hidden=!sh;$('tAim').classList.toggle('on',!!tAct.aim)}
-  const ads=isADS(),scoped=!!(ads&&w&&w.fam==='sr');
+  const ads=isADS(),scoped=!!(ads&&w&&w.fam==='sr'&&!gunLeaving(player.model.userData));   // (the rifle you had at your eye goes down first)
   if(hudLast.get('scp')!==scoped){hudLast.set('scp',scoped);hud.scope.hidden=!scoped;if(scoped)hud.scopeR.innerHTML=SNIPER_RET}
   if(scoped&&hudLast.get('scw')!==w.id){hudLast.set('scw',w.id);const c=SCOPE[w.id]||SCOPE.sr;hud.scope.style.setProperty('--r',c[0]);hud.scope.style.setProperty('--rim',c[1]);hud.scope.style.setProperty('--tint',c[2])}
   // the reticle: the held weapon's family style, sized to the real spread of its shot in pixels at the current zoom
@@ -8033,7 +8037,7 @@ function fitFeet(e,u,m,pit,more){m.updateMatrix();
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
 // It runs after headKeep and only moves legs (and lowers the hips as far as they must), from the gait's FEET.
-const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_APART=.25,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
+const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_APART=.25,PL_OUT=.12,PL_STEP=.34,_plx=[0,0],_plz=[0,0];
 function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   let P=u.pl;if(!on){if(!P||!(P.w>0))return false;if(!e.onGround||e.st!=='ground'){P.w=0;return false}P.w-=dt/PL_OUT;P.s=-1;if(P.w<=0)return false}
   m.updateMatrix();for(let j=0;j<2;j++){_sv.set(u.legs[j].position.x,LEG_U,0).applyMatrix4(m.matrix);_plx[j]=_sv.x;_plz[j]=_sv.z}
@@ -8052,12 +8056,13 @@ function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
       // (and never in beside the other foot: stopping from a sidestep, the one that steps keeps PL_APART out to its own side)
       const o=P.a[1-j],rx=Math.cos(ey),rz=-Math.sin(ey),n_=j?1:-1,in_=PL_APART-((a.x-o.x)*rx+(a.z-o.z)*rz)*n_;if(in_>0){const k=in_*Math.min(1,P.t*3)*n_;a.x+=rx*k;a.z+=rz*k}if(P.t>=1){a.up=0;P.s=-1}}
     for(let j=0;j<2;j++)if(j!==P.s){const a=P.a[j],d=wrapAng(ey-a.yaw);if(Math.abs(d)>PL_MOST){const by=d-Math.sign(d)*PL_MOST,c=Math.cos(by),n=Math.sin(by),x=a.x-e.pos.x,z=a.z-e.pos.z;a.x=e.pos.x+x*c+z*n;a.z=e.pos.z-x*n+z*c;a.yaw+=by}}}   // (a whip round: the foot left furthest behind is swung along)
-  const w=sm01(P.w),gy=ey-u.lt_,tn=u.tn||(u.tn=[0,0]);
+  const w=sm01(P.w),gy=ey-u.lt_,tn=u.tn||(u.tn=[0,0]),level=Math.abs(pit)<.08&&Math.abs(FEET[2]-stood-LEG_U)<.04&&Math.abs(FEET[5]-stood-LEG_U)<.04;
   for(let j=0;j<2;j++){const a=P.a[j],L=u.legs[j],yaw=gy+wrapAng(a.yaw-gy)*w,c=Math.cos(yaw),n=Math.sin(yaw),dx=(a.x-_plx[j])/BS,dz=(a.z-_plz[j])/BS,hg=FEET[3*j+2]-stood;
     const x=FEET[3*j]=FEET[3*j]*(1-w)+(dx*c-dz*n)*w,f=FEET[3*j+1]=FEET[3*j+1]*(1-w)+(-dx*n-dz*c)*w,h=FEET[3*j+2]=hg*(1-w)+((u.landT>0?hg:LEG_U)-a.up)*w;
     // as on a slope: where the leg cannot reach, its top comes down into the body and then it is drawn a little longer
-    const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-f*f)),down=clamp(h-reach,0,.12),long=clamp((h-down)/reach,1,1.14);
-    tn[j]=ey-yaw;L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,f,(h-down)/long,pit,tn[j])}
+    const lg=level&&u.lg||0,fs=f+((j?PL_STEP:-.6*PL_STEP)-f)*lg,hs=j&&lg?h-.07*Math.sin(Math.PI*lg):h;   // (a reach for the floor: see poseModel)
+    const reach=Math.sqrt(Math.max(.09,LEG_U*LEG_U-x*x-fs*fs)),down=clamp(hs-reach,0,.12),long=clamp((hs-down)/reach,1,1.14);
+    tn[j]=ey-yaw;L.position.y=LEG_U-down;L.scale.y=long;legTo(L,x,fs,(hs-down)/long,pit,tn[j])}
   m.updateMatrix();
   for(const L of u.legs){L.updateMatrix();const a=shoeAt(m,L,ANKLE,0),x=a.x,y=a.y,z=a.z,t=shoeAt(m,L,TOE,0);L.ank+=(clamp(-Math.atan2(t.y-y,Math.hypot(t.x-x,t.z-z)),-1.3,1.3)-L.ank)*w}   // (the shoe level: a bent knee must not dip its toe)
   return true}
@@ -8589,11 +8594,14 @@ function poseModel(e,dt){
   if(u.fp)dip=Math.max(dip,u.fv[3]);   // (hit: the knees give)
   // reaching for a chest or a thing on the floor (reach): leaning over it and turned to it, the knees giving; the hips go back
   // under the lean (u.rn below) so the head stays over the spot a shot counts it. The arm and the eyes follow further down.
-  let rq=0,ra=0;const rc_=e.rch;
+  let rq=0,ra=0,rf=0;const rc_=e.rch;u.lg=0;
   if(rc_){const t=(now-rc_.at)/1000;
     if(t>=REACH_END||RM||e.shotAt>=rc_.at||e.swAt>=rc_.at||e.reloadT>0||e.useT>0)e.rch=null;
     else if(e.st==='ground'&&e.onGround&&!lo&&!bld){rq=sm01(t/.16)*(1-sm01((t-.34)/(REACH_END-.34)))*(1-(e.aimK||0));
-      const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);ra=a;pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq)}}
+      const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);ra=a;pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq);
+      // for a thing on the floor the other foot steps out toward it (plantFeet: level ground, standing still); for one a stride
+      // or more off, the reaching shoulder comes round too
+      if(!rc_.lid){u.lg=rq;rf=rq*sm01((Math.hypot(rc_.x-e.pos.x,rc_.z-e.pos.z)-.6)/.6);pf[1]-=.32*rf}}}
   u.rq=rq;
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
@@ -8604,7 +8612,7 @@ function poseModel(e,dt){
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
   // a heal: turned so it shows past the body from behind; the head back to drink, or bent over a wound (healAt). Put away
   // part-way (another item taken out) the chest comes back round over a moment
-  if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else if(u.hk>0)u.hk=u.hk<.01?0:u.hk*(1-k8);
+  if(hh){const q=healAt(e,u,k8);if(u.hd)pf[0]+=(.2+.03*HL.b)*q;else if(u.hm)medWork(e,u,pf,q,sp);else{pf[0]-=.17*q;pf[1]+=.09*HL.s*q}}else if(u.hk>0){u.hk=u.hk<.01?0:u.hk*(1-k8);if(u.hm&&u.hk){HL.i=u.hi||0;HL.g=u.hg||0;HL.p=u.hp||0;medWork(e,u,pf,u.hk,sp)}}   // (a Medkit's lean and bent knee come back with it)
   if(u.hk>0)pf[1]-=(u.hd?.3:.5)*u.hk;
   if(u.rp){if(u.own)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);else pf[14]-=.1*sm01((u.rp-.55)/.3)*(dn?1:u.dk)}   // (being revived: your side's head and shoulders come up off the ground first; anyone else only shifts his weight)
   posePut(u,pf);if(lh)lowArms(e,u,0);
@@ -8619,7 +8627,8 @@ function poseModel(e,dt){
   if(R){const b1=u.bones[1];b1.updateMatrix();_rca.set(...ARM_P[1]);_rca.y-=SPINE_Y;_rcb.copy(_rca).applyMatrix4(b1.matrix);
     b1.rotation.y-=rc*R[0];b1.rotation.x+=rc*R[1];b1.updateMatrix();_rca.applyMatrix4(b1.matrix).sub(_rcb);u.bones[7].rotation.y+=rc*R[0]}
   u.rn=(u.rn||0)+((e.st==='ground'&&!lo?Math.min(1,Math.hypot(e.vel.x,e.vel.z)*2/SPEED):0)-(u.rn||0))*(1-Math.exp(-dt*20));
-  if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq;u.bones[7].quaternion.premultiply(_rchq.setFromAxisAngle(_rchy,.65*ra*rq))}   // (the eyes down on it, and round to it)
+  if(rq){u.rn=Math.max(u.rn,rq);u.bones[7].rotation.x-=.5*rq+.07*rf;u.bones[7].quaternion.premultiply(_rchq.setFromAxisAngle(_rchy,.65*ra*rq+.32*rf))}   // (the eyes down on it, and round to it)
+  if(u.hk>0&&u.hm)u.bones[7].rotation.y+=u.my||0;
   if(u.hk>0&&!u.hd)u.bones[7].rotation.x-=.7*u.hk;   // the eyes down on the kit (the head bone turns about its middle, so it stays where a shot counts it)
   // aiming up or down shows on the whole upper body: the chest leans a little (headKeep, next, still holds the drawn head over
   // where you stand), the head looks the way, and the arms and gun swing about the shoulders (below). Drawing only.
@@ -8731,7 +8740,7 @@ function poseModel(e,dt){
     // lower down, in the left hand
     let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);
     if(u.hd){th=(.95+.7*HL.p+.06*HL.b)*q;b1.updateMatrix();_ht.set(0,1.7-SPINE_Y,-.25).applyMatrix4(b1.matrix);_ht.y-=.26*Math.cos(th);_ht.z-=.26*Math.sin(th);_healC.lerp(_ht,q)}
-    else{th=.3*q;b1.updateMatrix();_ht.set(.08,1.36-SPINE_Y,-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
+    else{th=(.3+(u.hm?.55*HL.o:0))*q;b1.updateMatrix();_ht.set(.08,1.36-SPINE_Y,-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
     g.rotation.set(th,-(u.hd?.3:.5)*q,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
   if((!H&&!hh)||!g.visible){heldFollow(u);return}
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand
@@ -8742,7 +8751,8 @@ function poseModel(e,dt){
   if(hh&&u.hd&&u.hk>0){b[1].updateMatrix();b[7].updateMatrix();_ht.set(0,MOUTH_Y-HEAD_MID,mouthZ(u)+.006).applyMatrix4(b[7].matrix).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
     g.position.addScaledVector(_ht.sub(_healD.set(0,CAP_TOP[0],CAP_TOP[1]).applyMatrix4(g.matrix)),sm01(u.hk));g.updateMatrix()}
   if(hh){const w=hh.w[gk],q=u.hk;_ht.set(w,-.02,-.1).applyMatrix4(g.matrix);
-    if(!u.hd&&q>.01){   // the right hand: into the box, to the wound, two presses, and back
+    if(u.hm&&q>.01){medHand(u,g);_ht.lerp(_healD,q)}
+    else if(!u.hd&&q>.01){   // the right hand: into the box, to the wound, two presses, and back
       _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);b[1].updateMatrix();_healW.set(HL.s>0?-.22:.13,(HL.s>0?1.42:1.13)-SPINE_Y,-.29+.035*HL.b).applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
       _healD.lerp(_healW,HL.g);_healD.z-=.12*Math.sin(Math.PI*HL.g);_ht.lerp(_healD,q)}
     armIK(u,1,_ht,GH_POLE[1],1);_ht.set(-w,-.02,-.1).applyMatrix4(g.matrix);armIK(u,0,_ht,GH_POLE[0],u.hd===1?1-q:1);return}
@@ -8773,13 +8783,33 @@ function mouthZ(u){const geo=u.body.geometry;
   let z=MOUTH_Z.get(geo);
   if(z===undefined){const hit=new THREE.Raycaster(new V3(.001,MOUTH_Y,-2),new V3(0,0,1)).intersectObject(new THREE.Mesh(geo,BMAT))[0];z=hit?hit.point.z:-.24;MOUTH_Z.set(geo,z)}
   return z}
-const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1},_healC=new V3(),_healD=new V3(),_healW=new V3();
+const HHOLD={P:pose({lean:.03,L:[-1.42,.4,-.14,.35]}),h:[.08,1.2,-.36],w:{hp:.18,sh:.12}},HL={p:0,b:0,g:0,s:1,i:0,q:0,o:0},_healC=new V3(),_healD=new V3(),_healW=new V3();
 function healAt(e,u,k){const it=e.useT>0?e.inv[e.useSlot]:null,H=it&&HEALS[it.t];let to=0;HL.p=HL.b=0;
+  if(H)u.hm=it.t==='mk';
   if(H){const T=H.use,t=T-e.useT;u.hd=it.t==='sf'?1:it.t==='sj'?2:0;to=sm01(e.useT/.3);HL.p=t/T;
     if(u.hd){if(u.hd===2)to*=1-.6*(1-sm01(Math.abs(HL.p-.52)/.09));HL.b=RM||t<.35?0:.5-.5*Math.cos((t-.35)*12.6)}
-    else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
+    else{const n=Math.round(T/1.22),c=HL.p*n,i=Math.min(n-1,Math.floor(c)),q=c-i;HL.s=i%2?-1:1;HL.g=sm01((q-.24)/.24)*(1-sm01((q-.84)/.16));u.hi=i;u.hq=q;HL.b=RM?0:q<.24?Math.sin(Math.PI*q/.24):q<.48||q>.84?0:Math.sin(Math.PI*(q-.48)/.18)**2}u.hp=HL.p;u.hs=HL.s;u.hg=HL.g}
   else{HL.p=u.hp||0;HL.s=u.hs||1;HL.g=u.hg||0}
+  HL.i=u.hi||0;HL.q=u.hq||0;HL.o=HL.i?0:HL.g;
   return u.hk=(u.hk||0)+(to-(u.hk||0))*k}
+// The Medkit (br39; the Bandage keeps the plain dabbing above). Its five turns are: open it (the right hand draws the lid up and
+// out, the box tipped to show inside), then twice each a dressing wound round the left arm and a pad patted on the right side.
+// medWork: the chest breathes, turns and leans to the place being seen to, the hips give a little and the head turns to
+// it (about its own middle). medHand: where the right hand is, left in _healD. Drawing only; the times are the heal's own.
+const MED_AT=[[.52,1.56,-.38],[-.4,1.43,-.2],[.43,1.08,-.16]];   // lid up, left arm, right side (model units)
+const medSpot=i=>!i?0:i%2?1:2;
+function medWork(e,u,pf,q,sp){const a=medSpot(HL.i),s=a===1?1:a===2?-1:0,w=HL.g*q,br=RM?0:Math.sin(HL.p*21.5),sw=RM?0:Math.sin(HL.p*12.9);
+  pf[0]-=(.13+.06*w*(a===2?1:0)+.035*br)*q;pf[1]+=(.3*s*w)+.05*sw*q;pf[14]+=(.11*s*w+.045*sw*q);
+  u.my=(a?.5*s:-.35)*w;   // (the head's turn: put on once posePut has set the bones)
+  if(sp<.5&&e.onGround)e.model.position.y-=(.75*w+.3*(1-br))*q*.045*BS}   // (the hips give over the work and with each breath; the feet stay planted)
+function medHand(u,g){const b=u.bones,i=HL.i,q=HL.q,a=medSpot(i),P=MED_AT[a];
+  _healD.set(.04,.16-.07*HL.b,-.1).applyMatrix4(g.matrix);
+  b[1].updateMatrix();_healW.set(P[0],P[1]-SPINE_Y,P[2]);
+  const on=RM?0:sm01((q-.44)/.08)*(1-sm01((q-.78)/.08)),t=(q-.44)*Math.PI*11;
+  if(a===1){_healW.x+=.11*Math.cos(t)*on;_healW.y+=.12*Math.sin(t)*on}   // (winding it round, twice)
+  else if(a===2){const d=on*Math.abs(Math.sin(t*.75));_healW.x+=.13*d;_healW.z-=.07*d}   // (patting it down)
+  _healW.applyMatrix4(b[1].matrix).applyMatrix4(b[0].matrix);
+  _healD.lerp(_healW,HL.g);_healD.z-=(a?.12:0)*Math.sin(Math.PI*HL.g)}
 // The drawn head is kept over where you stand, since that is where a shot at the head counts (hitboxes, .225 either way, and
 // the head is about that deep itself, so its middle has to be nearly on the spot). On your feet the chest is turned back far
 // enough that the middle is within HEAD_RUN (within HEAD_OFF while a hit shows), and as you run the whole figure is drawn
