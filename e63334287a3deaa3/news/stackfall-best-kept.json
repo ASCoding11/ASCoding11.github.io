@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Stackfall: your best score is always kept",
+  "tags": ["Stackfall"],
+  "items": [
+    "Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts."
+  ],
+  "es": {
+    "Stackfall: your best score is always kept": "Stackfall: tu mejor puntuación siempre se guarda",
+    "Stackfall": "Stackfall",
+    "Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.": "Reinicia, vuelve a los modos o cierra el juego en plena partida récord y tu nueva mejor puntuación cuenta igual."
+  }
+}
