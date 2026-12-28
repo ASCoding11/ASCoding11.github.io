@@ -73,7 +73,8 @@ there were other rounds.
   first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
   second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
   the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
-  ones when time is short. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
+  ones when time is short. With three or more players the best bots (0.7 and up) also go to the edge to meet ducklings still
+  walking on. The ordinary bots don't: giving it to them was tried, and with five players the best bot won less often. The numbers are in `POND`. From five players up the pond is wider (`POND.room` for each one over four), because
   in the old one eight people knocked each other over so much that playing well lost.
 - **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
   your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time

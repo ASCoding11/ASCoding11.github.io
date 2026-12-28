@@ -543,13 +543,13 @@
     }
   }
   function brings(S, i) { return line(S, i).filter(function (b) { var q = project(b.x, 0.15, b.z); return inFrame(S.frame, q.x, q.y); }).length; }
-  // a good player in a crowd: picks no fights, goes only for a duckling there is time to bring back and nobody is nearer to, then waits in the picture with room round them
+  // a good player in a crowd: picks no fights, goes only for a duckling there is time to bring back and nobody is nearer to, goes to the edge to meet one still walking on, then waits in the picture with room round them
   function keeper(S, p, left) {
-    var l = line(S, p.i), f = S.to, k = project(0, 0, 2).s, cx = clamp(f.x / k, -S.half, S.half), w = f.w * 0.5 / k, i, q, b, d, t, v, best = null, bd = -9, x, z;
+    var c, e, l = line(S, p.i), f = S.to, k = project(0, 0, 2).s, cx = clamp(f.x / k, -S.half, S.half), w = f.w * 0.5 / k, i, q, b, d, t, v, best = null, bd = -9, x, z;
     if (!p.air) for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q !== p && q.air && !q.used && gap(p, q) < 2 && (p.x - q.x) * q.vx + (p.z - q.z) * q.vz > 0) return go(p, 2 * p.x - q.x + (cx - p.x) * 0.5, 2 * p.z - q.z + (2 - p.z) * 0.6, false); }
     if (left > Math.max(0, Math.abs(p.x - cx) - w * 0.5) / 3 + l.length * POND.gap * 0.27 + 0.3) S.props.forEach(function (b) {
-      if (b.down || Math.abs(b.x) > S.half + 0.2) return; d = gap(p, b); if (b.safe > 0 && b.safe > d / 3 || d / 3 + Math.max(0, Math.abs(b.x - cx) - w * 0.5) / 3 + 0.3 > left) return;
-      v = 1 / (0.4 + d); S.ps.forEach(function (o) { if (o !== p && !lying(o) && gap(o, b) < d - 0.1) v -= 0.3; }); if (v > bd) { bd = v; best = b; }
+      if (b.down) return; e = { x: clamp(b.x, -S.half, S.half), z: b.z }; d = gap(p, e); c = Math.max(d / 3, b.safe, (Math.abs(b.x) - S.half) / POND.walk - 0.2); if (c + Math.max(0, Math.abs(e.x - cx) - w * 0.5) / 3 + 0.3 > left) return;
+      v = 1 / (0.4 + c * 3); S.ps.forEach(function (o) { if (o !== p && !lying(o) && gap(o, e) < d - 0.1) v -= 0.3; }); if (v > bd) { bd = v; best = e; }
     });
     if (best) return go(p, best.x, best.z, false);
     for (i = -1, bd = -1e9; i <= 1; i++) for (z = 0.6; z < 4; z += 0.8) { x = cx + i * w * 0.5; d = 2; S.ps.forEach(function (o) { if (o !== p) d = Math.min(d, Math.hypot(o.x - x, o.z - z)); }); v = d - 0.3 * Math.hypot(x - p.x, z - p.z); if (v > bd) { bd = v; t = x; q = z; } }
