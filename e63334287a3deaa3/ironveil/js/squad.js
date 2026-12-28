@@ -82,7 +82,7 @@
      one, not another's, not under your nose; and a short walk away */
   const cover = (f, gx, gz, foes) => { const Ph = MO.phys, P = MO.player, p = P.pos; let best = null, bc = 1e9;
     for (let k = 0; k < 56; k++) { const a = Math.random() * 6.283, r = 0.6 + Math.random() * TS.reach, x = (k & 1 ? gx : f.x) + Math.sin(a) * r, z = (k & 1 ? gz : f.z) + Math.cos(a) * r, dp = Math.hypot(x - p.x, z - p.z);
-      if (Math.hypot(x - gx, z - gz) > TS.reach || dp < 1.3 || !Ph.walkable(x, z)) continue;
+      if (Math.hypot(x - gx, z - gz) > TS.reach || dp < 1.3 || !Ph.walkable(x, z) || Ph.blocked(x, f.y, z, 0.3, 0.6)) continue;      // (blocked: the walking map is in squares, so the skin of a wall can count as ground)
       let c = Math.hypot(x - f.x, z - f.z) + 0.4 * Math.hypot(x - gx, z - gz) + (dp < 4 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(x - p.x, z - p.z))) < 0.5 ? 3 : 0);
       for (const o of SQ.list) if (o !== f && o.alive && Math.hypot(x - (o.cov ? o.cov.x : o.x), z - (o.cov ? o.cov.z : o.z)) < 1.3) c += 4;
       // (the lines of sight cost the most, so only a spot that would win is tried; he must be well behind it, not at its edge)
@@ -138,8 +138,8 @@
         const goal = C || { x: gx, z: gz }, gd = C ? Math.hypot(C.x - f.x, C.z - f.z) : dg;
         if (!stay && gd > (C ? 0.5 : stop + 0.6) && (f.repathT <= 0 || !f.way && !f.noWay)) { f.repathT = 0.7 + Math.random() * 0.4; f.way = MO.phys.path(f.x, f.z, goal.x, goal.z); f.wi = 0; f.noWay = !f.way; }      // (noWay: no way to it: he asks again in a moment, not in every picture)
         if (dp < 1.2) { const ax = dp > 0.05 ? f.x - P.pos.x : cy, az = dp > 0.05 ? f.z - P.pos.z : -sy; tx = f.x + ax; tz = f.z + az; sp = 2; }        // you are standing in him: he steps aside (to your right if he is right where you are)
-        else if (!stay && f.way && f.wi < f.way.length && gd > (C ? 0.4 : stop)) { const w = f.way[f.wi]; tx = w.x; tz = w.z; if (Math.hypot(tx - f.x, tz - f.z) < (C && f.wi === f.way.length - 1 ? 0.15 : 0.45)) f.wi++; sp = C ? 5 : Q ? (dg > 9 ? 5.6 : 3.3) : dp > 9 ? 5.6 : P.speed > 4.5 ? 5 : 3.3; }
-        else if (C && gd > 0.4 && gd < 1.2) { tx = C.x; tz = C.z; sp = 2; }
+        else if (!stay && f.way && f.wi < f.way.length && gd > (C ? 0.2 : stop)) { const w = f.way[f.wi]; tx = w.x; tz = w.z; if (Math.hypot(tx - f.x, tz - f.z) < (C && f.wi === f.way.length - 1 ? 0.15 : 0.45)) f.wi++; sp = C ? 5 : Q ? (dg > 9 ? 5.6 : 3.3) : dp > 9 ? 5.6 : P.speed > 4.5 ? 5 : 3.3; }
+        else if (C && gd > 0.2 && gd < 1.2) { tx = C.x; tz = C.z; sp = 2; }      // (all the way: the spot is only 0.3 m in from the end of what hides him)
         else f.way = null; }
       let face = sp > 0.1 ? Math.atan2(tx - f.x, tz - f.z) : f.h, pitch = 0;
       if (t) { face = Math.atan2(t.x - f.x, t.z - f.z); pitch = Math.atan2((t.y + 1.2) - (f.y + 1.4), Math.max(1, Math.hypot(t.x - f.x, t.z - f.z))); }
