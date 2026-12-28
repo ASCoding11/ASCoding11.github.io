@@ -144,7 +144,12 @@
       var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
       // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
       var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
-      a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
+      // (a man who has fired his gun and stays where he is comes up out of the ready crouch and stands easy; the next time he aims he is
+      // back in it at once. Not where the crouch is meant: low cover, a hatch, a rope)
+      var ready = this.armed > .3 ? 1 : 0, aiming = this.aimT > 0 || this.burst > 0;
+      if (this.aimT > 0) this.fired = false; var waits = this.fired && !this.low && !(this.spot && this.spot.low) && !this.hatch && !this.line && !(this.speed > .25);
+      this.ease = aiming ? 0 : M.approach(this.ease || 0, waits ? 1 : 0, 1.4, dt); a.easy = M.smooth(this.ease); ready *= 1 - a.easy;
+      a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: ready, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
@@ -216,7 +221,7 @@
   function take(m) { if (tokens.indexOf(m) >= 0) return true; if (tokens.length >= (MAXSHOOT[SR.settings.difficulty] || 3)) return false; tokens.push(m); return true; } E.take = take; E.free = function (m) { drop(tokens, m); };
   function shoot(m, P, d) {
     var g = m.gun; if (!g || !g.userData.muzzle) return; m.a.root.updateMatrixWorld(true); g.userData.muzzle.getWorldPosition(v0); var fl2 = m.wn === 'flare', sp = fl2 ? 46 : 150, t = v0.distanceTo(P.cpos) / sp; v1.copy(P.cpos).addScaledVector(P.v, t * (fl2 ? .8 : .62)); if (fl2) v1.y += .5 * 5 * t * t; v1.sub(v0).normalize(); var e = m.D.acc / SR.diff().acc * (1 + Math.min(2.4, P.v.length() / 16)); v1.x += M.rnd(-e, e); v1.y += M.rnd(-e, e) * .7; v1.z += M.rnd(-e, e); v1.normalize();
-    C.shoot({ p: v0, d: v1, speed: sp, dmg: m.D.dmg, kind: fl2 ? 'flare' : 'bullet', mine: false, r: .1, life: 2.4, grav: fl2 ? 5 : 0, blast: fl2 ? 2.4 : 0 }); m.a.playUpper('fire'); F.glow(v0.x, v0.y, v0.z, .55, [5, 3, 1.1], .06); F.light(v0, 9, .07, [1, .7, .4], 8); F.puff(v0.x, v0.y, v0.z, 1, { s0: .1, s1: .7, a: .35, life: .6 }); snd(fl2 ? 'flare' : 'carbine', v0);
+    C.shoot({ p: v0, d: v1, speed: sp, dmg: m.D.dmg, kind: fl2 ? 'flare' : 'bullet', mine: false, r: .1, life: 2.4, grav: fl2 ? 5 : 0, blast: fl2 ? 2.4 : 0 }); m.a.playUpper('fire'); m.fired = true; F.glow(v0.x, v0.y, v0.z, .55, [5, 3, 1.1], .06); F.light(v0, 9, .07, [1, .7, .4], 8); F.puff(v0.x, v0.y, v0.z, 1, { s0: .1, s1: .7, a: .35, life: .6 }); snd(fl2 ? 'flare' : 'carbine', v0);
   } E.shoot = shoot;
   function lob(m, P, d, see, dt) { // a spanner is no use against something in the sky: throw a lit bottle
     if (!see || d > 34 || P.cpos.y - m.pos.y > 22 || m.fireT > 0 || !take(m)) return; m.fireT = M.rnd(3, 5.5) / SR.diff().acc; m.a.playUpper('throw', { speed: 1.2 }); SR.after(.42, function () { drop(tokens, m); if (!m.alive || m.rag) return; m.a.bones.hand_l.getWorldPosition(v0); var t = Math.max(.6, v0.distanceTo(P.cpos) / 24); v1.copy(P.cpos).addScaledVector(P.v, t * .7).sub(v0).divideScalar(t); v1.y += .5 * 12 * t; var sp = v1.length(); C.shoot({ p: v0, d: v1.normalize(), speed: sp, dmg: 12, kind: 'flare', mine: false, r: .15, life: 4, grav: 12, blast: 2.6 }); snd('whooshS', v0); });
