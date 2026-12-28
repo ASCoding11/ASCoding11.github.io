@@ -71,8 +71,8 @@
     // ---------------------------------------------------------------- the body's own weight
     // Each leg, each arm and the back hang on a spring of their own: they lag when the jets surge, swing on when they stop, are thrown about by a blow, and in a
     // hover they never quite keep still. Only the look: this turns the bones after the poses are mixed (a.flex in chars.js)
-    var FX = {}, LIMB = ['tl', 'tr', 'sl', 'sr', 'kl', 'kr', 'al', 'ar', 'ol', 'or', 'bp', 'br', 'hy'], bq = new T.Quaternion(), qf = new T.Quaternion(), fo = new V3(), XL = new V3(), YU = new V3(), ZF = new V3();
-    [[6.4, .30], [7.6, .34], [5.6, .36], [6.6, .36], [8.5, .42], [9.8, .42], [8.2, .38], [9.4, .38], [7.4, .4], [8.6, .4], [8.8, .5], [8, .5], [7, .8]].forEach(function (e, i) { FX[LIMB[i]] = { x: 0, v: 0, w: e[0], z: e[1] }; });
+    var FX = {}, LIMB = ['tl', 'tr', 'sl', 'sr', 'kl', 'kr', 'al', 'ar', 'ol', 'or', 'bp', 'br', 'hy', 'tn', 'tf'], bq = new T.Quaternion(), qf = new T.Quaternion(), fo = new V3(), XL = new V3(), YU = new V3(), ZF = new V3();
+    [[6.4, .30], [7.6, .34], [5.6, .36], [6.6, .36], [8.5, .42], [9.8, .42], [8.2, .38], [9.4, .38], [7.4, .4], [8.6, .4], [8.8, .5], [8, .5], [7, .8], [11, .75], [5.5, .42]].forEach(function (e, i) { FX[LIMB[i]] = { x: 0, v: 0, w: e[0], z: e[1] }; });
     function soft(x) { return x / (1 + Math.abs(x)); }
     // The air of fast flight is not even. It rocks and lifts the whole of them a little all the time, and every few seconds there is a hole in it: a shoulder drops, the legs go the other way and it is caught again.
     // Half as much while aiming, a third with Screen shake off. Only the drawn body: where the hero is, what is hit and where shots go stay the same
@@ -126,6 +126,10 @@
       var bp = swing('bp', g * fz * .24 + idle * .03 * Math.sin(t * .8) + aw * .035 * nz(t * 1.1, 21), d), br = swing('br', -g * fx * .22 + idle * .028 * Math.sin(t * .61 + 1) + aw * .045 * nz(t, 25), d); bend('spine_01', XL, bp * .45); bend('spine_01', ZF, br * .45); bend('spine_03', XL, bp * .55); bend('spine_03', ZF, br * .55); bend('Head', XL, -bp * .6); bend('Head', ZF, -br * .6);
       var br2 = HOV.k * Math.sin(t * 1.9); bend('spine_02', XL, -.028 * br2); bend('spine_03', XL, -.035 * br2); bend('Head', XL, .045 * br2); bend('upperarm_l', ZF, .045 * br2); bend('upperarm_r', ZF, -.045 * br2);   // breathing
       var hy = swing('hy', flyK > .1 ? flyK * (1 - .6 * M.sat(S.armW)) * M.clamp(-S.turn * .34, -.5, .5) : HOV.k * HOV.look, d); bend('neck_01', UP, hy * .4); bend('Head', UP, hy * .6); if (aw > .02) { bend('Head', YU, -(AIR.r + ht.r.x) * .7 * flyK); bend('Head', XL, -(AIR.p + ht.p.x) * .7 * flyK); }
+      // a turn in flight is led from the top: the chest rolls into it ahead of the hips and curves toward it, and the legs come after, late, and swing once past straight
+      var T1n = flyK > .1 ? flyK * (1 - .8 * M.sat(S.armW)) * M.clamp(-S.turn * .55, -1, 1) : 0, ld = swing('tn', T1n, d), tf = swing('tf', T1n, d);
+      bend('spine_02', YU, -ld * .16); bend('spine_03', YU, -ld * .20); bend('spine_02', ZF, -ld * .12); bend('spine_03', ZF, -ld * .14);
+      for (i = 0; i < 2; i++) { s = i ? 'r' : 'l'; var inner = M.sat(i ? -tf : tf); bend('thigh_' + s, ZF, tf * .24); bend('calf_' + s, XL, inner * .5); bend('upperarm_' + s, ZF, (i ? -1 : 1) * M.sat(i ? -ld : ld) * .42); }
     };
 
     // ================================================================ the simulation

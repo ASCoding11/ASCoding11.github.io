@@ -176,6 +176,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Out of fast flight the arms open before they come forward** (`flare` in poses.js; `openK`, `brA` in bird.js). The brake pose started at full
   speed, and for a tenth of a second the arms hung from a half upright body. Both weights are now eased in twice, and while the flight ends
   the arms swing out wide, high enough to read as open from behind. From a pure side view they still point partly down on the way round.
+* **A fast turn is led from the top** (`tn`, `tf` in `actor.flex`, bird.js). The chest rolls into it ahead of the hips and curves toward it; a
+  slower, looser spring keeps the legs close behind the line and swings them once past straight afterwards. Before, the whole body rolled as one block.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
   On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).
