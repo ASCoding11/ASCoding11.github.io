@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: guns stay out of walls",
+  "tags": ["Battle Royale"],
+  "items": [
+    "Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.",
+    "With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held."
+  ],
+  "es": {
+    "Battle Royale: guns stay out of walls": "Battle Royale: las armas ya no atraviesan las paredes",
+    "Battle Royale": "Battle Royale",
+    "Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.": "Pégate a una pared y el arma se recoge y apunta hacia arriba, en vez de atravesarla.",
+    "With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.": "Con el movimiento reducido, un cuerpo eliminado ahora queda tendido sobre el suelo y suelta lo que llevaba."
+  }
+}
