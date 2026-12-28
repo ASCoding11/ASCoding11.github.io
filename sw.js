@@ -7,9 +7,11 @@
  * again with no internet. Ahead of time it only saves the app shell (CORE below): a game works offline once it's
  * been opened on that device while online.
  *
- *   This site's own files   network first, exactly as without this worker (the browser's normal cache still applies),
- *                           and the saved copy only when the network fails. Online players always get the newest
- *                           version; nothing here needs bumping when a game changes.
+ *   This site's own files   network first, and the saved copy only when the network fails. Scripts, styles and JSON are
+ *                           checked with the server each time (CHECK below; unchanged ones cost a short 304), because
+ *                           ascoding11.com tells browsers to keep them for 4 hours and a new page with an old script
+ *                           can stop a game from starting. Online players always get the newest version; nothing here
+ *                           needs bumping when a game changes.
  *   Libraries from CDNs     cdnjs, jsDelivr, Firebase's SDK on gstatic and Google Fonts files: their addresses carry a
  *                           version, so the saved copy is used straight away (Google Fonts' CSS is refreshed behind).
  *   Everything else         never touched: the game relay (Colyseus Cloud, wss:// and its https:// matchmaking),
@@ -25,6 +27,7 @@
  */
 const VERSION = 2;
 const CACHE = 'site-v' + VERSION;
+const CHECK = /\.(m?js|css|json)$/i;
 // The app shell, saved on install so the installed app and the home page open offline straight away.
 // 404.html is what opens a game's own address (/slipstream), so a reload in a game works offline too (see own()).
 const CORE = ['/', '/404.html', '/offline.html', '/manifest.webmanifest', '/site.css', '/theme.js', '/offline.js', '/install.js',
@@ -168,7 +171,9 @@ async function own(e, nav) {
   const req = e.request, key = keyOf(req.url);
   let res;
   try {
-    res = await fetch(req);
+    // A request that already says how to use the browser's cache (a reload, 'no-store') is left as it is.
+    const check = req.cache === 'default' && CHECK.test(new URL(key).pathname);
+    res = await fetch(req, check ? { cache: 'no-cache' } : undefined);
   } catch (err) {
     const hit = (await saved(key)) || (await saved(req.url)) || (await saved(key, { ignoreSearch: true }));
     if (hit) return hit;

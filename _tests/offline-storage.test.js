@@ -18,22 +18,32 @@ class Cache {
 const file = (size, tag) => ({ status: 200, redirected: false, type: 'basic', size, headers: new Map([['etag', tag || 't']]), clone() { return this; }, blob: async () => ({ size }) });
 
 function browser() {
-  const on = {}, stores = {}, w = { now: 1e12, online: true, sizes: {}, fetched: [] };
+  const on = {}, stores = {}, w = { now: 1e12, online: true, sizes: {}, fetched: [], how: {} };
   const caches = { open: async n => stores[n] || (stores[n] = new Cache()), keys: async () => Object.keys(stores), delete: async n => delete stores[n] };
   const usage = () => Object.values(stores).reduce((s, c) => s + [...c.m.values()].reduce((a, r) => a + (r.size || 0), 0), 0);
   const D = class extends Date { static now() { return w.now; } };
   const env = { caches, URL, Response, Date: D, navigator: { storage: { estimate: async () => ({ usage: usage() }) } }, location: { origin: SITE },
     addEventListener: (n, f) => { on[n] = f; }, skipWaiting() {}, clients: { claim() {} },
-    fetch: async q => { const u = new URL(typeof q === 'string' ? q : q.url, SITE); w.fetched.push(u.href); if (!w.online) throw new TypeError('offline'); return file(w.sizes[u.pathname] || 1000, w.tag); } };
+    fetch: async (q, o) => { const u = new URL(typeof q === 'string' ? q : q.url, SITE); w.fetched.push(u.href); w.how[u.pathname] = (o && o.cache) || q.cache; if (!w.online) throw new TypeError('offline'); return file(w.sizes[u.pathname] || 1000, w.tag); } };
   env.self = env;
   vm.runInNewContext(SW, env);
   const settle = async ps => { for (let i = 0; i < ps.length; i++) await ps[i]; };
   return Object.assign(w, {
     stores, usage, files: () => [...(stores['site-v2'] ? stores['site-v2'].m.keys() : [])].map(u => u.replace(SITE, '')),
-    async open(u, mode) { const ps = []; let res; on.fetch({ request: { method: 'GET', url: SITE + u, mode: mode || 'no-cors', headers: new Map() }, respondWith(p) { res = p; }, waitUntil(p) { ps.push(p); } }); let r = null; try { r = await res; } catch (e) {} await settle(ps); return r; },
+    async open(u, mode, cache) { const ps = []; let res; on.fetch({ request: { method: 'GET', url: SITE + u, mode: mode || 'no-cors', cache: cache || 'default', headers: new Map() }, respondWith(p) { res = p; }, waitUntil(p) { ps.push(p); } }); let r = null; try { r = await res; } catch (e) {} await settle(ps); return r; },
     async visit(urls) { const ps = []; on.message({ data: { cache: urls.map(u => SITE + u) }, waitUntil(p) { ps.push(p); } }); await settle(ps); }
   });
 }
+
+test('scripts, styles and JSON are checked with the server before use, so a new page never meets an old script', async () => {
+  const b = browser();
+  for (const f of ['spire/game.js', 'spire/scene.mjs', 'spire/look.css', 'play/games.json', 'stats.js?v=1']) await b.open(BR + f);
+  for (const f of ['spire/game.js', 'spire/scene.mjs', 'spire/look.css', 'play/games.json', 'stats.js']) assert.equal(b.how[BR + f], 'no-cache', f);
+  await b.open(BR + 'spire/', 'navigate'); await b.open(BR + 'spire/cover.webp'); await b.open(BR + 'spire/reload.js', 'cors', 'no-store');
+  assert.equal(b.how[BR + 'spire/'], 'default'); assert.equal(b.how[BR + 'spire/cover.webp'], 'default'); assert.equal(b.how[BR + 'spire/reload.js'], 'no-store');
+  b.online = false;
+  assert.ok(await b.open(BR + 'spire/game.js'), 'the saved script still opens offline');
+});
 
 test('a script asked for with a new ?v= replaces the old copy', async () => {
   const b = browser();

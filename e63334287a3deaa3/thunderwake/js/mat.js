@@ -12,7 +12,7 @@
   'use strict';
   var T = THREE, M = TW.M, Mt = TW.Mat = {}, R = TW.R, COLS = 4, S = 512;
   Mt.N = ['ROCK', 'CLIFF', 'MUD', 'PEBBLE', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'BARK', 'BIRCH', 'STONE', 'THATCH', 'DAUB', 'SHAKE', 'SNOW', 'ICE', 'IRON', 'PLATE', 'WOOL', 'PAINT', 'LEATHER', 'FUR', 'SAND', 'CARVE']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
-  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 } }, url = 'assets/world/', got = null;
+  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uSeeP: { value: new T.Vector4() } }, url = 'assets/world/', got = null;
   function bitmap(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
   Mt.pixels = function (u, w, h) { return bitmap(u).then(function (im) { var c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; var g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return g.getImageData(0, 0, c.width, c.height); }); };
   Mt.load = function (prog) {
@@ -31,11 +31,16 @@
   var DIRT = ['float gw = 0.0;'].join('\n');
 
   // ---------------------------------------------------------------- buildings and props
+  // o.see: the same, but what stands between the view and the hero (uSeeP: his chest, and how far it has gone) dissolves in a grain, a little left of it.
+  // Only for what can be in the way (K.slim in kit.js): a surface that can have holes costs more to draw
+  var SEE = ['if ( uSeeP.w > 0.0 ) { vec3 sa = vWp - cameraPosition, sb = uSeeP.xyz - cameraPosition; float st = dot( sa, sb ) / dot( sb, sb ); vec3 so = sa - sb * st; so.y = max( 0.0, abs( so.y ) - 0.75 * st );',
+    ' float sk = smoothstep( 1.25, 0.6, length( so ) / max( st, 0.05 ) ) * smoothstep( 0.97, 0.88, st ) * smoothstep( uSeeP.y - 0.9, uSeeP.y - 0.6, vWp.y ) * uSeeP.w;',
+    ' if ( st > 0.0 && sk * 0.88 > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; }'].join('\n');
   Mt.world = function (o) {
-    o = o || {}; return wire(std(o.mat), 'world' + (o.held ? 2 : 1), function (sh) { if (o.glow) sh.uniforms.uGlowK = o.glow;   // (o.glow: a glow of its own; o.held: it moves, so its dirt goes by its own tiles, not by where it is)
+    o = o || {}; return wire(std(o.mat), 'world' + (o.held ? 2 : 1) + (o.see ? 's' : ''), function (sh) { if (o.glow) sh.uniforms.uGlowK = o.glow;   // (o.glow: a glow of its own; o.held: it moves, so its dirt goes by its own tiles, not by where it is)
       sh.vertexShader = 'attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vec3 nin = normal;\n #ifdef USE_INSTANCING\n nin = mat3( instanceMatrix ) * nin;\n #endif\n vNw = normalize( mat3( modelMatrix ) * nin );');
-      sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + HEAD + '\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', ['float lay = floor( vMat.x + 0.5 ), wAO = vTint.a; vec3 tx = lin( texture( tAlb, vec3( vTile, lay ) ).rgb ); vec3 nr = texture( tNR, vec3( vTile, lay ) ).rgb;',
+      sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + (o.see ? 'uniform vec4 uSeeP;\n' : '') + HEAD + '\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', [(o.see ? SEE + '\n' : '') + 'float lay = floor( vMat.x + 0.5 ), wAO = vTint.a; vec3 tx = lin( texture( tAlb, vec3( vTile, lay ) ).rgb ); vec3 nr = texture( tNR, vec3( vTile, lay ) ).rgb;',
           ' ' + (o.held ? 'vec4 nz = texture2D( tNoise, vTile * 0.21 ); vec4 nz2 = texture2D( tNoise, vTile * 0.47 + 0.3 );' : 'vec4 nz = texture2D( tNoise, vWp.xz * 0.045 + vWp.y * 0.031 ); vec4 nz2 = texture2D( tNoise, vWp.zy * 0.13 + vWp.x * 0.09 );'),
           ' vec3 tn = vTint.rgb * vTint.rgb * 4.0; tx *= tn; float grime = clamp( ( 1.0 - wAO ) * 1.1 + ( nz.r - 0.5 ) * 0.7, 0.0, 1.0 ); tx *= mix( vec3( 1.0 ), vec3( 0.50, 0.45, 0.40 ), grime * 0.75 ); tx *= 0.82 + 0.36 * nz2.g;',
           ' float wet = clamp( max( vMat.y / 255.0, uWetW * smoothstep( -0.4, 0.6, vNw.y ) ), 0.0, 1.0 ), pud = wet * smoothstep( 0.55, 0.75, nz.g + 0.14 * wet ) * smoothstep( 0.9, 0.99, vNw.y ); tx *= mix( 1.0, 0.52, wet * ( 0.6 + 0.4 * nz2.r ) );',
