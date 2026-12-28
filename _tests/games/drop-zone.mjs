@@ -456,6 +456,18 @@ export default {
       await circle(0, 150); await circle(1, 30); await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000);
       t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, well inside the next circle');
     } },
+    'with two team-mates down, a bot goes to the one on its level before one far over its head': { spec: mode('tr'), test: async t => {
+      await squad(t); const [me, other] = await t.eval(() => [__dz.roster[0], __mates[1].id]);
+      // you: 3 m along and 4 m up. The other: 8 m along, on the ground.
+      await t.eval(() => { const p = __dz.player, at = window.__at = p.pos.clone(), b = __mates[1]; __put(b, at.x, at.z - 1); window.__y = 4; window.__z = at.z + 4;
+        window.__up = setInterval(() => { p.pos.set(at.x, at.y + __y, __z); p.vel.set(0, 0, 0); p.hp = 100; }, 16); });
+      await down(t, other); await down(t, 'me'); await t.run(60); t.same(await goal(t), other, 'who it went for');
+      // both in reach, you a step up (1.5 m) and much nearer along the ground: it picks one of you up all the same
+      await t.eval(() => { const b = __mates[1]; __mate.pos.set(__at.x, __at.y, __at.z); __mate.vel.set(0, 0, 0); b.pos.set(__at.x, __at.y, __at.z - 1.6); b.hp = 100; window.__y = 1.5; window.__z = __at.z + 0.2; __mate.ai.goal = null; __mate.ai.path = []; __mate.ai.think = 0; });
+      // (your team-mate is held between you, so it cannot walk off to the far side of the one it is heading for)
+      await t.eval(() => { window.__hold = setInterval(() => { __mate.pos.set(__at.x, __at.y, __at.z - 0.2); __mate.vel.set(0, 0, 0); }, 16); });
+      await t.run(5000); t.check(await t.eval(() => { clearInterval(__up); clearInterval(__hold); return !__dz.player.dn || !__mates[1].dn; }), 'with both of you in reach, neither was picked up');
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -1409,6 +1421,8 @@ export default {
     { name: 'a bot waits under you for good', find: 'if((ai.under=(ai.under||0)+dt)<1.5)return;', put: 'return;', test: 'where there is no way up to you, your bot team-mate leaves, tries again, and picks you up once you are down' },
     { name: 'a bot sets off for a team-mate past the storm line', find: 'Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-5', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
     { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-3)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot picks between two down by the distance along the ground alone', find: '+(anyY?2*Math.abs(m.pos.y-e.pos.y):0)', put: '', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
+    { name: 'a bot only picks up the one it was heading for', find: 'if(m){b.vel.x*=.3;', put: 'if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },

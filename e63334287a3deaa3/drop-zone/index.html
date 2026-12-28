@@ -6405,7 +6405,7 @@ function updateBot(b,dt,t){
   if(b.st==='fall'||b.st==='glide'){const dx=ai.land.x-b.pos.x,dz=ai.land.z-b.pos.z,L=Math.hypot(dx,dz);const k=L>3?1:L/3;b.yaw=yawTo(dx,dz);stepAir(b,dt,L?dx/L*k:0,L?dz/L*k:0,false);stormDamage(b,dt,t);return}
   ai.think-=dt;if(ai.think<=0){ai.think=.4+Math.random()*.2;if(GM==='br')botThink(b,t);else botThinkM(b,t)}
   ai.hurt-=dt;ai.jumpCd-=dt;ai.buildCd-=dt;ai.healCd-=dt;
-  if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive)){const m=sqDownMate(b,1.9);if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;b.vel.z*=.3;b.yaw=yawTo(m.pos.x-b.pos.x,m.pos.z-b.pos.z);sqReviving(b,dt,true);moveEntity(b,dt);stormDamage(b,dt,t);return}b.revT=0}
+  if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive)){const m=sqDownMate(b,1.9);if(m){b.vel.x*=.3;b.vel.z*=.3;b.yaw=yawTo(m.pos.x-b.pos.x,m.pos.z-b.pos.z);sqReviving(b,dt,true);moveEntity(b,dt);stormDamage(b,dt,t);return}b.revT=0}
   if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive))sqUnder(b,dt);
   let mx=0,mz=0,spd=SPEED*.92*(wading(b)?.72:1);
   const tg=ai.target&&ai.target.alive?ai.target:null;
@@ -7445,7 +7445,7 @@ function mateUp(e){const me=sqId(e),t=teamOf(me);if(t==null)return false;
 // the nearest downed team-mate within r of e (on about the same level; anyY: on any level)
 function sqDownMate(e,r,anyY,ok){const me=sqId(e),tm=teamOf(me);if(tm==null)return null;let best=null,bd=r||REV_R;
   for(const id of roster){if(id===me||teamOf(id)!==tm)continue;const m=entById(id);if(!m||!m.alive||!m.dn||(m!==player&&!m.present))continue;
-    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z);if(d<bd&&(anyY||Math.abs(m.pos.y-e.pos.y)<2)&&(!ok||ok(m))){bd=d;best=m}}return best}
+    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z)+(anyY?2*Math.abs(m.pos.y-e.pos.y):0);if(d<bd&&(anyY||Math.abs(m.pos.y-e.pos.y)<2)&&(!ok||ok(m))){bd=d;best=m}}return best}
 function downFeed(by,v){const nm=u=>u===myId()?T('You'):esc(nameOf(u))+(isBotId(u)?'<span class="bt">BOT</span>':'');feed((by?nm(by)+' <b>⟶</b> ':'')+nm(v)+T(' · down'),by===myId()?'you':v===myId()?'them':'info')}
 // "You picked up Ana", "Ana picked up you", "Ana picked up Leo" (one sentence each, so it reads right in Spanish too)
 function pickedUp(meA,meB,a,b){return meA?T('You picked up {b}',{b}):meB?T('{a} picked up you',{a}):T('{a} picked up {b}',{a,b})}
