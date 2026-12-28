@@ -785,7 +785,7 @@ export default {
     { name: 'nobody can be picked up', find: 'if(e.revT>=REV_T){', put: 'if(e.revT>=99){', test: 'in Duos a knocked-down team-mate can be picked up, and you are out only when both are down' },
     { name: 'crawling, the hands slide', find: '_cw[0]=s*(.5-p/d);_cw[1]=0}', put: '_cw[0]=0;_cw[1]=0}', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'picking up is done standing', find: 'u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1)', put: 'u.rk=0', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
-    { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
+    { name: 'a fighter picked up takes a second to stand', find: '<.5?.55*(1+.75*gb):.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
     { name: 'the arms stay put through a jump', find: 'jw=u.jw=(u.jw||0)+((hop&&', put: 'jw=u.jw=(u.jw||0)+((0&&', test: 'a jump throws the free arm out, and it comes back after landing' },
     { name: 'a hit leaves the free arm hanging', find: 'const o=a*u.cbw;pf[2]', put: 'const o=0;pf[2]', test: 'a hit throws the free arm out, whichever side it lands on' },
     { name: 'a fighter standing about is a statue', find: 'u.still>3?1:0', put: '0', test: 'standing about, a fighter looks round and shifts their weight, and stops when they move off' },
