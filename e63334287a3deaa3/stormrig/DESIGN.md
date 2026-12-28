@@ -150,6 +150,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+* **At the lens he leans in** (`games.lens` in build.js): a step closer and bent from the hips over the lamp table, elbows bent, breathing, a little further in as
+  the rings come together. The lean is put on the body only while the job is on.
 * **Hanging still is not holding still** (`hang` in bird.js). In a hover with nothing else to do the suit breathes, looks about, and every few seconds the
   wind shoves it (harder where the level has a storm): a side gust swings the body and the arm and legs answer, a gust from in front is braced against,
   a down-draught drops it and it pushes back up. Only the drawn body moves; where the player is, aim and shots do not. Skipping a scene keeps it.
