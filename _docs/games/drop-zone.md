@@ -606,7 +606,8 @@ heaved up, a floor pressed down, a ramp scooped up, with a dip at the knees when
 before the next, so turbo building pumps rather than twitches. The piece appears when it always did.
 Everyone gets it from `tryBuild` noting `owner.builtAt` and `builtKind`: you, bots, and other players from their build events,
 who show the building pose for `BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build
-mode itself is not sent). It is drawing only. Reduced motion keeps the pose without the movement.
+mode itself is not sent). Going into build mode or swapping piece flicks both hands out wide, the right one higher, for
+`FLICK_MS` (`FLICK`; yours only). It is drawing only. Reduced motion keeps the pose without the movement.
 The hands are held wide of the body with the elbows out, because anything in front of the chest is hidden from the camera
 behind (December 2026).
 

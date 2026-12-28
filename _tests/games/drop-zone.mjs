@@ -521,6 +521,14 @@ export default {
         t.check(mid[2] > ready[2] + 0.04, `${type}: the head went from ${ready[2].toFixed(2)} to ${mid[2].toFixed(2)} forward`);
       }
     },
+    'going into build mode and swapping piece flick the hands out, the right one up': async t => {
+      await field(t);
+      const right = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true); return m.userData.bones[5].localToWorld(new V(-0.0325, -0.013, -0.325)).y - p.pos.y; });
+      await t.eval(() => { __dz.mode = 'build'; __dz.buildType = 'wall'; }); await t.run(120); const into = await right(); await t.run(900); const ready = await right();
+      t.check(into > ready + 0.2, `going into build mode the right hand was at ${into.toFixed(2)}, ${ready.toFixed(2)} at rest`);
+      await t.eval(() => { __dz.buildType = 'floor'; }); await t.run(120); const swap = await right(); await t.run(600); const after = await right();
+      t.check(swap > ready + 0.2 && Math.abs(after - ready) < 0.05, `swapping piece the right hand went ${ready.toFixed(2)} to ${swap.toFixed(2)}, then ${after.toFixed(2)}`);
+    },
     'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up': async t => {
       await field(t); await t.run(600);
       // the head's height above the feet, and how far off the middle it is
@@ -1070,6 +1078,7 @@ export default {
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
+    { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
     { name: 'a long fall lands like a hop', find: 'const h=clamp((-(u.vyA||0)-9)/5,0,1);', put: 'const h=0;', test: 'landing from a high drop goes down into a squat, deeper than after a jump, and comes back up' },
     { name: 'the legs do not ride the air', find: 'L0.k+=.38*q;L1.k-=.38*q}', put: '}', test: 'skydiving, the legs kick one after the other and the arms paddle' },

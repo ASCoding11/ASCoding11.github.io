@@ -4514,7 +4514,7 @@ const POSES={rest:pose({}),
 // Building (drawing only; nothing new is sent): you in build mode, or anyone for BUILD_HOLD ms after placing a piece
 // (tryBuild's owner.builtAt: yours, a bot's, or another player's build event) until they shoot or swing. As a piece goes up,
 // BUILD_ACT takes both hands for BUILD_MS, wide of the body so they show from behind, with a dip at the knees when standing still.
-const BUILD_HOLD=450,BUILD_MS=420;
+const BUILD_HOLD=450,BUILD_MS=420,FLICK_MS=320,FLICK=[[-.74,1.34,-.2],[.62,1.82,-.22]];
 // placing: where the hands are as the piece appears (a) and where they finish (b), each [out from the middle, height, forward],
 // and how far the chest bows at each. A wall is shoved and heaved up, a floor pressed down, a ramp scooped up.
 const BUILD_ACT={wall:{a:[.56,1.2,.58],b:[.7,1.84,.34],la:-.3,lb:-.1},floor:{a:[.68,1.56,.36],b:[.62,.84,.5],la:-.1,lb:-.42},
@@ -8442,6 +8442,9 @@ function poseModel(e,dt){
   u.bld=bld;if(bld)u.gun.visible=false;
   if(bld&&since<120&&now-(u.bT||-1e9)>=BUILD_MS){u.bT=now;u.bK=e.builtKind||'wall'}   // (one at a time, start to finish: turbo building pumps, never twitches)
   const bt=now-(u.bT||-1e9),bj=bld&&!RM&&bt<BUILD_MS?sm01(bt/70)*(1-sm01((bt-260)/160)):0;u.bj=bj;
+  // going into build mode or swapping piece (yours only: neither is sent): both hands flick out wide, the right one higher
+  if(e===player){const k=bld?buildType:null;if(k&&u.bk!==k)u.fT=now;u.bk=k}
+  const ft=now-(u.fT||-1e9),fk=bld&&!RM&&ft<FLICK_MS?sm01(ft/90)*(1-sm01((ft-150)/(FLICK_MS-150)))*(1-bj):0;
   // ---- arms and chest (see POSES): the pose for what you're doing, blended over about a fifth of a second (the skydive
   // over half a second, from the jump), then running, the crowbar's swing on the real clock from when it started (yours,
   // a bot's, or another player's shot event, so it agrees with the hit), and the hands put on the glider's handles or the
@@ -8524,6 +8527,7 @@ function poseModel(e,dt){
   if(dip&&e.onGround){m.position.y-=dip*.045*BS;L0.k+=dip*.22;L1.k+=dip*.3;L0.rotation.x+=dip*.1;L1.rotation.x+=dip*.12}
   u.po.set(pf);
   const BA=BUILD_ACT[u.bK],bm=sm01((bt-60)/100);
+  pf[1]+=.22*fk;pf[14]-=.08*fk;
   if(bj>.001){pf[0]+=(BA.la+(BA.lb-BA.la)*bm)*bj;
     if(e.onGround&&sp<.5){m.position.y-=u.bj*.04*BS;L0.k+=u.bj*.2;L1.k+=u.bj*.28;L0.rotation.x+=u.bj*.09;L1.rotation.x+=u.bj*.11}}
   if(LX&&(e.lxo||e.lxForce))LX.emote(e,u,pf,m,now);   // an emote or a victory pose from the Locker's extras (locker-extra.js)
@@ -8533,6 +8537,7 @@ function poseModel(e,dt){
   if(u.hk>0)pf[1]-=(u.hd?.3:.5)*u.hk;
   if(u.rp){if(u.own)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);else pf[14]-=.1*sm01((u.rp-.55)/.3)*(dn?1:u.dk)}   // (being revived: your side's head and shoulders come up off the ground first; anyone else only shifts his weight)
   posePut(u,pf);if(lh)lowArms(e,u,0);
+  if(fk>.001)for(let k=0;k<2;k++)armIK(u,k,_bh.set(FLICK[k][0],FLICK[k][1],FLICK[k][2]),BUILD_POLE[k],fk);
   if(bj>.001)for(let k=0;k<2;k++)armIK(u,k,_bh.set((k?1:-1)*(BA.a[0]+(BA.b[0]-BA.a[0])*bm),BA.a[1]+(BA.b[1]-BA.a[1])*bm,-(BA.a[2]+(BA.b[2]-BA.a[2])*bm)),BUILD_POLE[k],bj);
   if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
   if(iw>.005){const t=now*.001+u.iph;u.bones[7].rotation.y+=iw*.6*clamp(Math.sin(t*.55)*2.4,-1,1)*(.7+.3*Math.sin(t*.23))}   // (looking about: the head turns about its middle, so it stays where a shot counts it)
