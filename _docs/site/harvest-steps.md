@@ -4,7 +4,9 @@
 
 the Harvest Steps workbench (public, in the sitemap, with a card on the Engineering page and in the home page's
 Engineering card). Unlike the other two engineering projects it lives in this repo: one self-contained `index.html`
-(Three.js r128 from cdnjs, like the games) plus `preview.jpg` for the cards. Five tabs, kept in the address as
+(Three.js r128 from cdnjs, like the games; if cdnjs is blocked it loads the site's own `lib/three/r187/` copy
+instead) plus `preview.jpg` for the cards. When the browser can't start 3D graphics, `has3D` is false: a stand-in
+renderer draws nothing, a message (`#no3d`) sits where the model would be, and every tab, slider and list still works. Five tabs, kept in the address as
 `#sequence`, `#blueprint`, `#physics`, `#market` and `#prototype`: an animated footstep through the tile, an
 exploded parts view with a datasheet per part (click a part or pick it from the list), an energy calculator, a
 schematic market day, and a bench prototype build guide (how the circuit works, an SVG schematic, parts and tools,
