@@ -175,6 +175,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
   stood straight up over the head for a second after a roll or a hard landing. A swing up also dies sooner the slower he goes, or the ends came
   up past his neck out of a sideways roll; never a swing down, or they hang over his head after a hard landing.
+- **Leaving the ground** (December 2026; `tests/takeoff.js`): the jumping pose comes in at `rate = 12` for the first tenth of a second (`ps` in
+  `js/hero.js`), about four frames. At 24 it took a third of the way in every frame, and his hands went 25-40 cm in one. The jump itself doesn't wait
+  for the pose: he is off the ground on the second frame after the press.
 - **Touching the floor** (December 2026; `tests/land.js`): the falling pose goes over about a quarter of a second after he touches down (`lastLand` in `js/hero.js`), the crouch (`absorb`, `absorbRun`) comes in over the same time, and the standing pose follows (`_gnd` in `js/chars.js`), so his raised arms come down instead of being whipped down. He touches down a frame before his body is drawn on the floor, so a foot planted in that frame is brought down to standing height at once (`_legs`); left alone it stayed 30-40 cm up and folded his knees to his chest.
 - **Turns in the air have three parts** (December 2026; `TURNS` in `js/hero.js`, `tests/moves.js`): every flip, twist and layout is
   thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
