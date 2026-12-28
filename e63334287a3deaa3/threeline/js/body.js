@@ -23,7 +23,7 @@
   TL.Body = function (who) {
     var K = TL.HERO[who], b = { who: who, K: K, c: new V3(), p: new V3(), v: new V3(), pc: new V3(), yaw: 0, mode: 'air', ctl: { x: 0, z: 0, look: new V3(0, 0, 1), line: false, jump: false, dive: false, crawl: false, zip: false },
       piv: new V3(), grip: new V3(), gripN: new V3(), L: 0, want: 0, side: 1, line: null, n: new V3(), run: false, t: 0, airT: 0, wait: 0, coyote: 0, fallV: 0, floor: 0, zipTo: null, chain: 0, diving: false, plunge: 0, spin: 0, k: 1, ev: function () {} };
-    function set(m) { if (b.mode === m) return; var o = b.mode; b.mode = m; b.t = 0; b.plunge = 0; b.ev('mode', m, o); }
+    function set(m) { if (b.mode === m) return; var o = b.mode; b.mode = m; b.t = 0; b.plunge = 0; b.diving = false; b.ev('mode', m, o); }
     b.place = function (x, y, z, yaw) { b.c.set(x, y + HALF, z); b.pc.copy(b.c); b.v.set(0, 0, 0); b.yaw = yaw || 0; b.drop(); b.zipTo = b.hop = null; set('ground'); b.floor = y; b.p.set(x, y, z); };
     b.drop = function () { if (b.line) { b.ev('let', b.line); b.line = null; } };
     b.push = function (x, y, z) { b.drop(); b.hop = null; b.v.x += x; b.v.y += y; b.v.z += z; if (b.mode !== 'air') { set('air'); b.coyote = 0; } };
