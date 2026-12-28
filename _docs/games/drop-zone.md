@@ -619,6 +619,12 @@ instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothi
 before); one character costs about 0.001 ms more. On a slope (hills and ramps) the lying body is tipped to the ground under it (December 2026, `slopeQ` and
 `tiltAbout`, worked out from `groundAt` on each screen; nothing is sent): each way it takes the gentler of the two sides, so
 that a ledge or a crate beside the body does not tip it.
+**A knock-out at a ramp's ends (br36, `rampSettle`):** that tilt is nothing across a ramp's foot or top lip, so a body there
+sank into the bend or hung out over a drop. Now a body that would lie across one (reach `KO_HEAD`, `KO_FEET`, `KO_HALF` from
+the hips, along the way it falls) is carried on along the ramp as it falls, at most `KO_SLIDE` (1.5 m), to the side its hips
+are on, or the other if that side has no floor or a wall in the way; on the ramp it lies at the ramp's own tilt. Where another
+ramp carries straight on (stacked stairs) nothing moves. Drawing only, on each screen: the position, hits, dropped things and
+what is sent are unchanged. A body that was already knocked down on the ground (Duos) stays where it lay.
 
 **Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
 Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`). Each piece placed takes both hands
@@ -670,6 +676,10 @@ so other windows, including that of someone picked up by another player, see the
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
+**The bottle meets the mouth (br36):** while drinking, the held bottle is moved the last few centimetres so the top of its cap
+(`CAP_TOP`) is on the drawn face at the mouth's height (`MOUTH_Y`), found once for each look (`mouthZ`: a mask, a beard or a
+costume head stands further forward than a bare face), and the hands go with it. During the Jug's breath halfway it comes
+away as before. Drawing only.
 
 **Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
 and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
