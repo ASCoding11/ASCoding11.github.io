@@ -152,7 +152,9 @@ Regular with it and without.
 to fill a ring while the gun stayed up. `js/work.js`, campaign only (index.html leaves it out for Warzone), now
 lowers the gun (`W.stowK`) and shows both gloved hands on the job, posed from how far along the hold is, so letting
 go or walking off stops them there and the gun comes back. A target says which job with `work`: `charge` (none
-given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's two wires). A new kind
+given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's firing
+wires: three thin ones that leave the left fist, arch over and end at the charge, `ARCH` in `js/work.js`, so you can see
+what you are cutting and the charge itself. Straight rods there read as one painted pole across the view). A new kind
 is a new builder in `work.js`; the kinds a map needs are built on deploy, and one that fails to build goes to
 `MO.errors` and leaves the gun up. The hold still takes 2.4 s (`HOLD` in `js/mission.js`). You can't fire while the
 hands are busy; a reload or a throw already under way finishes first. The paper is the `paper` line in `js/tex.js`
