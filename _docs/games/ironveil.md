@@ -645,9 +645,10 @@ round by the fields to the north road, and set a charge on that one too; then th
 the north road (`L.relief`), and you go and meet them. Each tank's own checkpoint (`cp` on its target) is for after
 it blows.
 
-**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in the enemy's field grey, a
-shade darker and matte (`paint_armour` in `tex.js`, so its big flat plates don't mirror a bright dawn sky and read
-as cream), with a plain white chevron on the turret, sloped armour, road wheels that turn and track links that run
+**The tank** (`js/tank.js`, loaded after `squad.js`) is built in code: a medium tank in worn dark yellow
+with soft-edged green and red-brown bands, chips, dust and rain streaks (`paint_armour`, its own texture `armour` in
+`tex.js`; only this tank uses it, and it is matte so the big flat plates don't mirror the sky), with a plain
+chevron on the turret, spare track links hung on the hull, turret and glacis, a tow cable, stowage, sloped armour, road wheels that turn and track links that run
 round the sprocket and idler (each track at its own speed as it turns), a turret that turns at a limited rate, a gun
 that rises, recoils and fires high-explosive shells, and two machine guns, one in the hull and one beside the gun.
 It drives down its route (`route` on the target, a list of points) without steering round anything, so routes keep
@@ -662,7 +663,8 @@ both counted; now the first one is aimed as on Regular and keeps about 3.1 m awa
 the later ones are Veteran's), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
-of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
+of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. The links and the cable are drawn in `wreck` (rusty plate): `steel_dark` is
+near-black metal, and no tint makes it look like worn steel. None of the hung kit has a collider. Bullets spark off it and
 grenades do nothing: only a charge on its engine deck stops it (a target of kind `tank`, `PR.target.tank`, which can
 only be planted from the ground and only once it has parked, `t.locked`; its marker hides while it is away or
 wrecked, `t.hidden`, and follows it as it drives). The charge wrecks it: the turret lifted and knocked round, the
