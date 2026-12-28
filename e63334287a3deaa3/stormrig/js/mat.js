@@ -268,6 +268,46 @@
       x.needsUpdate = true;
     });
   }
+  /*
+   * The drawn rock's height, for standing figures (W.rise): the upward faces of the finest level, sorted into 2 m squares, a piece
+   * at a time when somebody first stands near it. skin(x, z, lo, hi): the highest of them between lo and hi there, or null.
+   */
+  function skinOf(lv) {
+    var rb = lv.rockBatch, geo = rb.geometry, P = geo.attributes.position.array, IX = geo.index.array, m4 = new T.Matrix4(), CELL = 2;
+    var parts = lv.sets.filter(function (s) { return s.b === rb; }).map(function (s) { var g = s.g.filter(function (i) { return i >= 0; })[0], info = rb._geometryInfo[g], m = rb.getMatrixAt(s.i, new T.Matrix4()); return { info: info, m: m, box: info.boundingBox.clone().applyMatrix4(m), at: null }; });
+    function build(q) {
+      var e = q.m.elements, i0 = q.info.start, n = q.info.count, B = q.box, nx = Math.floor((B.max.x - B.min.x) / CELL) + 1, nz = Math.floor((B.max.z - B.min.z) / CELL) + 1, tri = [], i, j, k, c;
+      for (i = i0; i < i0 + n; i += 3) {
+        var v = [];
+        for (k = 0; k < 3; k++) { var a = IX[i + k] * 4, x = P[a] / 65535, y = P[a + 1] / 65535, z = P[a + 2] / 65535; v.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); }
+        var ux = v[3] - v[0], uy = v[4] - v[1], uz = v[5] - v[2], wx = v[6] - v[0], wy = v[7] - v[1], wz = v[8] - v[2], ny = uz * wx - ux * wz, nX = uy * wz - uz * wy, nZ = ux * wy - uy * wx;
+        if (ny > 0 && ny * ny > .01 * (nX * nX + ny * ny + nZ * nZ)) tri.push.apply(tri, v);   // (only what faces up: nobody stands on the side of a thing)
+      }
+      var T3 = q.tri = new Float32Array(tri), count = new Int32Array(nx * nz + 1), span = [];
+      for (i = 0; i < T3.length; i += 9) {
+        var x0 = Math.floor((Math.min(T3[i], T3[i + 3], T3[i + 6]) - B.min.x) / CELL), x1 = Math.floor((Math.max(T3[i], T3[i + 3], T3[i + 6]) - B.min.x) / CELL), z0 = Math.floor((Math.min(T3[i + 2], T3[i + 5], T3[i + 8]) - B.min.z) / CELL), z1 = Math.floor((Math.max(T3[i + 2], T3[i + 5], T3[i + 8]) - B.min.z) / CELL);
+        span.push(x0, x1, z0, z1); for (j = z0; j <= z1; j++) for (k = x0; k <= x1; k++) count[j * nx + k + 1]++;
+      }
+      for (c = 1; c <= nx * nz; c++) count[c] += count[c - 1];
+      var list = new Int32Array(count[nx * nz]), put = count.slice(0, nx * nz);
+      for (i = 0, c = 0; i < span.length; i += 4, c += 9) for (j = span[i + 2]; j <= span[i + 3]; j++) for (k = span[i]; k <= span[i + 1]; k++) list[put[j * nx + k]++] = c;
+      q.nx = nx; q.at = count; q.list = list;
+    }
+    return function (x, z, lo, hi) {
+      var best = null;
+      for (var p = 0; p < parts.length; p++) {
+        var q = parts[p], B = q.box; if (x < B.min.x || x > B.max.x || z < B.min.z || z > B.max.z || lo > B.max.y || hi < B.min.y) continue;
+        if (!q.at) build(q);
+        var T3 = q.tri, c = Math.floor((z - B.min.z) / CELL) * q.nx + Math.floor((x - B.min.x) / CELL);
+        for (var i = q.at[c], end = q.at[c + 1]; i < end; i++) {
+          var o = q.list[i], ax = T3[o], az = T3[o + 2], ux = T3[o + 3] - ax, uz = T3[o + 5] - az, vx = T3[o + 6] - ax, vz = T3[o + 8] - az, d = ux * vz - vx * uz; if (!d) continue;
+          var px = x - ax, pz = z - az, a = (px * vz - vx * pz) / d, b = (ux * pz - px * uz) / d; if (a < -1e-4 || b < -1e-4 || a + b > 1.0001) continue;
+          var y = T3[o + 1] + a * (T3[o + 4] - T3[o + 1]) + b * (T3[o + 7] - T3[o + 1]); if (y >= lo && y <= hi && (best === null || y > best)) best = y;
+        }
+      }
+      return best;
+    };
+  }
   Mt.make = function (lv, id) { var g = lv.tpl[id].clone(); g.userData.lod = -1; lv.moving.push(g); return g; };
   var _mp = new T.Vector3(), LODK = { low: .62, medium: 1, high: 1.35 };
   function detail(g, d) { var l = d < (g.userData.near || 55) ? 0 : d < (g.userData.far || 190) ? 1 : 2; if (l === g.userData.lod) return; g.userData.lod = l; g.children.forEach(function (m) { var k = m.userData.lod; if (k === 0) m.visible = l < 2; else if (k === 1) m.visible = l === 0; else if (k === 2) m.visible = l === 2; }); }
@@ -296,7 +336,7 @@
   // put a loaded world's collision and light in place
   Mt.use = function (lv) {
     var d = lv.data; if (d.coast) {
-      var W = SR.W, vb = {}; d.hf.sea = d.sea; d.sea.lamps = d.lamps.filter(function (l) { return l.show && l.p[1] < 26; }).map(function (l) { return { p: l.p, col: l.col, k: l.big ? 2.2 : 1 }; }); W.setTerrain(d.hf); d.vols.forEach(function (v) { vb[v.name] = v; if (v.model) return; var a = v.at || [0, 0, 0, 0, 1]; put(v, a[0], a[3], a[1], a[2], a[4]); }); d.inst.forEach(function (q) { put(vb[q[0]], q[1], q[2], q[3], q[4], q[5]); });
+      var W = SR.W, vb = {}; W.skin = skinOf(lv); d.hf.sea = d.sea; d.sea.lamps = d.lamps.filter(function (l) { return l.show && l.p[1] < 26; }).map(function (l) { return { p: l.p, col: l.col, k: l.big ? 2.2 : 1 }; }); W.setTerrain(d.hf); d.vols.forEach(function (v) { vb[v.name] = v; if (v.model) return; var a = v.at || [0, 0, 0, 0, 1]; put(v, a[0], a[3], a[1], a[2], a[4]); }); d.inst.forEach(function (q) { put(vb[q[0]], q[1], q[2], q[3], q[4], q[5]); });
       function put(v, x, y, z, yaw, s) { var c = v.cell * s, own = yaw || v.at; W.addVol({ x0: x + v.lo[0] * s, y0: y + v.lo[1] * s, z0: z + v.lo[2] * s, cell: c, nx: v.n[0], ny: v.n[1], nz: v.n[2], d: v.d, k: d.vk * s, yaw: yaw, cx: own ? x : x + v.lo[0] * s + v.n[0] * c / 2, cz: own ? z : z + v.lo[2] * s + v.n[2] * c / 2 }); }
       lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); }); (d.zones || []).forEach(function (z) { W.addZone(z); }); if (d.nav && lv.nav !== false) W.buildNav(1, d.nav); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); Mt.lod(lv, R.camera); return;
     }
