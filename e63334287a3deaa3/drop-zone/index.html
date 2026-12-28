@@ -5410,10 +5410,10 @@ function hurtFx(e,from,amt,head,pt,w,by){
   const cb=w==='cb',H=u.hit||(u.hit={sum:0,at:-9e9}),now=performance.now();
   H.sum=now-H.at<250?H.sum+amt:amt;H.at=now;H.x=x;H.z=z;H.head=head;H.cb=cb;   // (a shotgun's or an SMG's hits close together count as one shove)
   if(RM)return;
-  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.3+H.sum/75,.35,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
+  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.55+H.sum/90,.65,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
   const lat=(pt.z-e.pos.z)*x-(pt.x-e.pos.x)*z,sg=Math.abs(lat)>.05?Math.sign(lat):(u.fn=-(u.fn||1)),f2=(z*sy-x*cy)*-sg,s2=(-z*cy-x*sy)*sg;
   const side=Math.abs(o)>.3?Math.sign(o):Math.abs(s2)>.3?Math.sign(s2):sg,up=e.dn?0:1;
-  u.fv=u.fv||[0,0,0,0,0,0,0];u.fp=[-f*(low?-.14:.13)*k,-(s*(low?-.08:.1)+s2*.09*up)*k,-side*.4*k*up,(head?.8:2)*k*up,-(s*.14+s2*.26*up)*k,-(f*.3)*k*(head?1.2:.6),side*Math.min(1,k)*up*(low?0:1)];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
+  u.fv=u.fv||[0,0,0,0,0,0,0];u.fp=[-f*(low?-.22:.24)*k,-(s*(low?-.13:.18)+s2*.14*up)*k,-side*.62*k*up,(head?.8:2.3)*k*up,-(s*.22+s2*.34*up)*k,-(f*.3)*k*(head?1.2:.6),side*Math.min(1,k)*up*(low?0:1)];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
 // Each browser is the authority on its own health: the shooter reports hits, the victim checks they're possible and applies them.
 function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(!e.alive||e.st==='bus')return;
@@ -8016,7 +8016,7 @@ function lowArms(e,u,flat){
     if(rv){F=mf+(k?.06:-.06);X=mx+(k?.13:-.13);Y=my}
     else{crawlAt(ph+k*.5,.6);const q=_cw[0]*L.am;F=sf+.07+q*(L.hf+(k?L.hw:-L.hw))+.3*flat;X=(k?.31-.28*under:-.31)+q*L.hx+(k?.14:-.14)*flat;F-=k?.2*under:0;Y=.07+_cw[1]*.15*L.am}
     Y-=L.o;_ht.set(X,Y*c-F*s,-Y*s-F*c);armIK(u,k,_ht,LOW_P[k],w)}}
-// Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
+// Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .062 s. A
 // fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
 // foot from its hip (lf, rf forward, lh, rh down, in lengths of the leg), and each arm's swing forward, out to the side and bend.
 const FLINCH=[1,.93,.73,.5,.27,.13,.03,0];
@@ -8234,7 +8234,8 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
-  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?1.1:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  const gb=Math.max(0,1-(((u.dk||0)-.61)/.3)**2);   // (getting up: eased through the middle, where the head travels farthest)
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?.55*(1+.75*gb):.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
   u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
   if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.own=!!u.rp&&ownSide(e);u.up=u.own?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
@@ -8363,12 +8364,31 @@ function poseModel(e,dt){
     if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
   else if(u.rk>0&&!(u.dk>0)){const a=u.rv?entById(u.rv):null,au=a&&a.model&&a.model.userData.up||0;u.pr=RM?0:pressAt(now)*(1-au*1.25);pf[0]-=sm01(u.rk)*(.4*(1-.6*au)+.08*u.pr)}   // (picking up: bent over them, pressing down, then coming up with them)
   else if(lo&&!RM){const k=u.lo.b*u.lo.am*Math.sin(e.walk);pf[1]+=k*.2;pf[0]+=u.lo.b*.02*Math.sin(now*.0036)}   // (crawling: the shoulders turn against the hips; and out of breath)
+  // a jump on foot, above the legs: the free arm is flung up and out as the feet leave and stays wide coming down (the bar's
+  // hand lifts with it), the chest rocks back on the way up and over the knees on the way down, turned with the leading leg.
+  // p as the legs have it (0 leaving, 1 coming down), kept for the moment it takes to ease out after landing
+  const jw=u.jw=(u.jw||0)+((hop&&u.hopT>.06&&!lo&&!bld&&!hh&&!RM?1:0)-(u.jw||0))*(1-Math.exp(-dt*(hop?16:11)));
+  if(jw>.005){if(hop)u.jp=clamp((8-e.vel.y)/16,0,1);const fall=sm01((u.jp-.35)/.5),a=jw*u.cbw*(1-(e.aimK||0));
+    pf[0]+=jw*(.12-.34*fall);pf[1]+=jw*(u.hj?.2:-.2)*(1-.5*fall);
+    pf[2]+=(-1.25-.2*fall-pf[2])*a;pf[4]+=(-1.75+.3*fall-pf[4])*a;pf[12]+=(.6-.25*fall-pf[12])*a;
+    if(cb){pf[16]+=.1*jw;pf[17]+=(.16-.1*fall)*jw}}
+  // standing about: after three seconds with nothing to do, the weight shifts and the chest comes round with it, they breathe,
+  // look to one side and the other, and now and then heft what's in their hand. Anything done puts it away at once.
+  const idle=!RM&&!far&&e.st==='ground'&&e.onGround&&sp<.2&&!dn&&!lo&&!bld&&!hh&&!lh&&!u.rp&&!u.fp&&!e.rch&&!(e.aimK>.01)&&!(e.reloadT>0)&&!(e.useT>0)&&
+    now-(e.shotAt||-1e9)>1500&&now-(e.swAt||-1e9)>1500;
+  u.still=idle?(u.still||0)+dt:0;const iw=u.iw=(u.iw||0)+((u.still>3?1:0)-(u.iw||0))*(1-Math.exp(-dt*(idle?2.5:14)));
+  if(u.iph==null)u.iph=Math.random()*6.283;
+  if(iw>.005){const t=now*.001+u.iph,w=Math.sin(t*.8),breath=Math.sin(t*2.2),heft=Math.max(0,Math.sin(t*.63+2))**6,free=iw*u.cbw;
+    pf[0]+=iw*.035*breath;pf[1]+=iw*.13*Math.sin(t*.8-.9);pf[14]+=iw*.05*w;
+    pf[4]-=free*(.13+.07*breath+.05*w);pf[2]+=free*.12*Math.sin(t*.8-1.6);pf[12]+=free*(.1+.1*breath);
+    if(cb){pf[5]+=iw*.3*heft;pf[13]+=iw*.25*heft;pf[17]+=iw*.12*heft}}
   if(u.fp){   // just been hit (hurtFx)
-    u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
+    u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.062,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
     for(let i=0;i<7;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
     u.keep=clamp((7-q)/2,0,1);
     if(t>=.04&&q>=7)u.fp=null;else{pf[0]+=u.fv[0];pf[14]+=u.fv[1];pf[1]+=u.fv[2];
-      const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.7*a;pf[4+3*s]+=(s?.6:-.6)*a;if(s){pf[17]+=.08*a;pf[18]+=.16*a}}}   // (the struck side's arm, flung back)
+      const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.9*a;pf[4+3*s]+=(s?.9:-.9)*a;if(s){pf[17]+=.14*a;pf[18]+=.26*a}
+      const o=a*u.cbw;pf[2]+=(-1.15-pf[2])*o;pf[4]+=(-1.45-pf[4])*o;pf[12]+=(.55-pf[12])*o}}   // (the struck side's arm, flung back, and the free one thrown out to catch the balance)
   if(lt){pf[0]-=lt*.25;if(u.cbw>.01){pf[2]+=lt*.4*u.cbw;pf[12]+=lt*.5*u.cbw}}
   // the swing: from whatever was showing when it started (u.sf), through the keys on a smooth curve, held at contact for
   // HIT_STOP on a hit (e.swHit), and after it ends (or is cut short) blended back over SWING_REL from where it stopped (u.sr)
@@ -8406,6 +8426,7 @@ function poseModel(e,dt){
   if(u.rp){if(u.own)pf[0]+=.17*sm01(u.rp/.3)*(1-u.up);else pf[14]-=.1*sm01((u.rp-.55)/.3)*(dn?1:u.dk)}   // (being revived: your side's head and shoulders come up off the ground first; anyone else only shifts his weight)
   posePut(u,pf);if(lh)lowArms(e,u,0);
   if(u.fp)u.bones[7].rotation.set(u.fv[5],0,u.fv[4]);
+  if(iw>.005){const t=now*.001+u.iph;u.bones[7].rotation.y+=iw*.6*clamp(Math.sin(t*.55)*2.4,-1,1)*(.7+.3*Math.sin(t*.23))}   // (looking about: the head turns about its middle, so it stays where a shot counts it)
   // a shot: the right shoulder goes back and the chest rocks with it; the gun goes exactly as far as the shoulder does
   // (rc, added to it below), so it stays in the hands and on its line; the head keeps facing where it was
   if(u.rp)u.bones[7].rotation.x+=(.5-.1*u.up)*sm01(u.rp/.2)*(1-u.up);   // (being revived: the head comes up first, to whoever it is)
@@ -8924,6 +8945,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>releaseCode(e.code));
 addEventListener('blur',clearInput);
+addEventListener('keyup',e=>{if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))keys.clear()},true); // a Mac never sends the keyup of a letter pressed with Cmd
 
 // Touch controls (Backrooms' layout): a move stick, drag-to-look, Fire/Place, Jump, Aim, Reload, Open/Take, and the
 // slots along the top as buttons. Only on touch screens.

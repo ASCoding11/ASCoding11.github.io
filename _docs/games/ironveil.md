@@ -1291,6 +1291,8 @@ every target, checkpoint, gate and way out that cannot be walked to by the path 
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
 
+**Top stones.** The stones on top of a `PR.wall` made of `stone` use a surface of their own, `coping` (`js/tex.js`): one plain cut stone each, with pits, lichen and a little moss. With the wall's own `stone` its joints ran across every top stone, and from close up they looked like cracked planks.
+
 **Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
 ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
 fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,

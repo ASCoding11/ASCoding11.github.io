@@ -498,7 +498,10 @@ falling (`T`, `R` in `animModel`): the knees gather over the top and the legs re
 legs splay out, never in under each other. While sidestepping the foot that was in front on the ground is the one that
 leads through the air, and at touchdown the lanes are open at once (nothing is planted yet), so the shoes stay apart from
 take-off to landing. Stopping from a sidestep, the foot that steps comes down at least `PL_APART` out to its own side of
-the other (`plantFeet`), so the two don't close up.
+the other (`plantFeet`), so the two don't close up. Above the legs
+(`u.jw` in `poseModel`, December 2026) the free arm (the crowbar's left, or a pistol held one-handed) is flung up and out
+to the side as the feet leave and stays wide on the way down, the crowbar's hand lifts with it, and the chest rocks back
+rising and forward falling, turned with the leading leg. A two-handed weapon stays in both hands: only the chest moves.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.
@@ -518,13 +521,19 @@ lifted less than going straight: with the lanes, a knee raised as high as runnin
 of the belt. A wider lane did the same, so the boots can still brush. The hips come down as far as the legs need
 to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the
 joint it turns on: with an open end, a leg swung or stepped aside showed a hole under the belt. A quick change of
-direction can still brush the boots for a moment. `hurtFx`
+direction can still brush the boots for a moment. A figure left standing
+with nothing to do for three seconds (`u.still`, `u.iw`, December 2026) shifts its weight and turns its chest a little, breathes,
+looks to one side and the other and now and then hefts what's in its hand; moving, aiming, firing, swinging, reaching, reloading,
+healing, building, crawling or being hit puts it away at once, it isn't worked out past 70 m, and reduced motion has none.
+The head only turns about its own middle, so it stays where a shot counts it. `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
 legs, which takes them from under it. Whoever fired looks along the push, where that tip can't be seen, so it also shows in
 ways that leave the head where it is (`hitboxes` doesn't move, so a shot at the drawn head must still count): the
 struck shoulder twists back and that arm is flung (with a weapon in both hands, the left lets go or the gun is
-kicked back), the head and hat tilt about their own middle (an eighth bone) and the knees give; somebody already
+kicked back), whichever side it lands on the free arm (the crowbar's left, or a one-handed pistol's) is thrown out to
+catch the balance, the head and hat tilt about their own middle (an eighth bone) and the knees give (all of it made
+bigger and a little slower in December 2026, because from the camera a hit hardly showed); somebody already
 down only tips. The head box is .225 m either way of where they stand, and the drawn head is about that deep,
 so its middle has to be nearly on the spot. On their feet `headKeep` turns the chest back under the head to within `HEAD_RUN`
 (.2 m) whatever leans them (running, speeding up, a jump on foot, building; within `HEAD_OFF`, .1 m, while a hit shows), and
@@ -593,10 +602,10 @@ whose figure nobody on this screen can shoot, the one on the ground lifts head a
 under the chest and comes up, most of it in the last 1.3 s (`u.rp` follows the reviver's `revT`, `revOf`; `u.up` = `liftAt` of it
 takes back that share of `u.dk` in the drawing only), so standing has no jump. Anyone else (another team, and everyone if you have
 none, as a spectator from outside a team) keeps the head inside the low hit box until it is done: looks up, plants the hand,
-shifts the weight, then gets up in about 1.1 s. Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
+shifts the weight, then gets up in about 0.7 s once picked up, eased through the middle so the head never leaps (it took 1.1 s, long after they could be hit standing). Let go and either sinks back. The helper presses (`pressAt`, no sine wave) and
 comes up with them. Drawn only where the progress is known: a revive by you or by a bot this machine runs. Nothing is sent for it,
 so other windows, including that of someone picked up by another player, see them lie until it is done and then get up (also about
-1.1 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
+0.7 s when the figure never rose). Hit boxes are untouched, so during that get-up the box is already standing.
   A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
   shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
   there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
@@ -931,3 +940,6 @@ the narrowest phone slots.
 
 **Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
 one for keys (`dl.keys.kbOnly`). When a control changes, change both.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`keys.clear()` in `index.html`), the same as leaving the window does.
