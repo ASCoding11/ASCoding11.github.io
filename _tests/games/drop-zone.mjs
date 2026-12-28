@@ -1077,6 +1077,26 @@ export default {
       t.check(nod < 14, `putting the bandage away, the eyes jumped ${nod.toFixed(1)} degrees in one picture`);
       t.check(most < .21, `putting the bandage away, the chest jumped ${most.toFixed(2)} rad in one picture`);
     },
+    'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('ar'); D.give('mk'); p.inv[1].n = 3; p.hp = 30; });
+      await t.key('2'); await t.run(600);
+      const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const h = new V(-.03, -.01, -.33).applyMatrix4(u.bones[5].matrixWorld).sub(p.pos);
+        return { x: h.x, y: h.y, z: h.z, turn: u.bones[1].rotation.y, roll: u.bones[1].rotation.z, hips: m.position.y - p.pos.y, head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
+      await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
+      const seen = []; for (let i = 0; i < 28; i++) { await t.run(200); seen.push(await at()); }
+      const span = f => Math.max(...seen.map(f)) - Math.min(...seen.map(f));
+      t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .4 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
+      t.check(span(a => a.turn) > .35 && span(a => a.roll) > .12 && span(a => a.hips) > .03, `the chest turns ${span(a => a.turn).toFixed(2)}, leans ${span(a => a.roll).toFixed(2)} and the hips give by ${span(a => a.hips).toFixed(2)}: the body stands like a post`);
+      t.check(seen.every(a => a.head < .2), `the head got ${Math.max(...seen.map(a => a.head)).toFixed(2)} off the spot a shot counts it`);
+      // put away half way round the arm: the lean, the twist and the hips come back over several pictures
+      await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; }); await t.run(2200);
+      await t.page.keyboard.down('1'); let was = await at(), most = 0;
+      for (let i = 0; i < 20; i++) { await t.run(1000 / 60); const b = await at(); most = Math.max(most, Math.abs(b.turn - was.turn), Math.abs(b.roll - was.roll), Math.abs(b.hips - was.hips) * 5); was = b; }
+      await t.page.keyboard.up('1');
+      t.check(most < .21, `putting the Medkit away, the body jumped ${most.toFixed(2)} in one picture`);
+    },
     'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap': async t => {
       await field(t);
       await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.pitch = -.15; p.vel.set(0, 0, 0); p.inv.fill(null); p.sel = -1; D.give('sg'); D.give('ar'); p.ammo.S = 60; p.ammo.M = 60; });
@@ -1242,6 +1262,7 @@ export default {
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
+    { name: 'the Medkit is held like a statue', find: 'else if(u.hm)medWork(e,u,pf,q,sp);else', put: 'else if(u.hm){}else', test: 'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts' },
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },

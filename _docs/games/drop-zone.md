@@ -218,7 +218,10 @@ both back every frame. Something farther off than the arm is long gets the hand 
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
-stays where a shot counts it) while the right hand works from it to the wound; a Fizz or Jug is drunk with the head back.
+stays where a shot counts it) while the right hand works from it to the wound. The Medkit does more (`medWork`, `medHand`):
+first the right hand draws the lid open, up and out to the side, then by turns winds a dressing round the left arm and pats a
+pad on the right side, twice each, while the chest breathes and leans to the place, the head turns to it and the hips give.
+The times are the heal's own (6 s) and nothing about the heal itself differs. A Fizz or Jug is drunk with the head back.
 Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
 seen: other players' heals aren't sent.
 
@@ -668,7 +671,8 @@ one knee, bent over them (`u.rk`, `kneelBy`). Nothing new is sent for it: online
 picking somebody up after standing still for half a second, facing them; other teams' bots online stay upright, because the area a
 shot can hit does too. In a match on one machine that area follows the kneeling body (`hitboxes`), so a shot at the head you see
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
-Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
+Shield Jug from both with a breath halfway, with a Bandage the right hand goes from the box to the chest and the belly by turns, and
+with a Medkit it opens the lid, then works on the left arm and the right side ("Healing", above).
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
   **Being picked up (December 2026):** what is drawn depends on who is looking (`ownSide`). On your own side (you, or your team),
 whose figure nobody on this screen can shoot, the one on the ground lifts head and shoulders as the revive fills, plants a hand
