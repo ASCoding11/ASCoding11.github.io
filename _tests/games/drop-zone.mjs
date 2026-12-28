@@ -95,9 +95,12 @@ const kickLeft = async ([who, how]) => { const D = __dz, e = who === 'me' ? D.pl
   let left = 0, n = 0; for (let i = 0; i < 90 && n < 6; i++) { await wait(16); if (!(u.dk > 0 || u.rk > 0) && !u.fall) { left = Math.max(left, back() - rest); n++; } }
   return { was, kept, left, n }; };
 // how close the two soles come over a second of holding one key (the knee is bent by the shader, so it is worked out here)
-const feetGap = t => async key => { await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await t.run(500); let least = 9;
-        for (let i = 0; i < 24; i++) { await t.run(34); least = Math.min(least, await t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
-          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); })); }
+// how near the two soles come while a key is held. spot: a place on a slope to step on; the player is put back there before
+// every frame, so it stays on that slope (running, it is off it in half a second, and the landing is what gets measured)
+const feetGap = t => async (key, spot) => { const run = async ms => { if (!spot) return t.run(ms); for (let i = 0; i < ms; i += 34) { await t.eval(([x, y, z]) => { __dz.player.pos.set(x, y, z); __dz.player.vel.y = 0; }, spot); await t.run(34); } };
+        await t.eval(key => { __dz.keys.clear(); __dz.keys.add(key); }, key); await run(500); let least = 9;
+        for (let i = 0; i < 24; i++) { await run(34); least = Math.min(least, await t.eval(spot => { const p = __dz.player, m = p.model, V = p.pos.constructor; if (spot && !p.onGround) return 0; m.updateMatrixWorld(true);
+          const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); }, spot)); }
         await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
@@ -339,8 +342,14 @@ export default {
       await field(t); await t.run(600);
       const gap = feetGap(t);
       for (const key of ['KeyA', 'KeyD']) { const d = await gap(key); t.check(d > 0.25, `the feet came within ${d} of each other stepping sideways (${key})`); }
-      // and from one fixed place, strafing onto the map's stairs (which foot is in front and where the stride is are left over from before: set them)
-      for (const key of ['KeyA', 'KeyD']) { await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(50, 50, 16); D.player.yaw = -.22; D.player.vel.set(0, 0, 0); }); await t.run(600); await t.eval(() => { __dz.player.walk = 0; Object.assign(__dz.player.model.userData, { stag: -1, lr: 0, la: 0 }); }); const d = await gap(key); t.check(d > 0.25, `by the map's stairs the feet came within ${d} of each other stepping sideways (${key})`); }
+      // and on the map's stairs and a built ramp (up, down and across it), with either foot leading (which is in front and where
+      // the stride is are left over from before: set them)
+      const slope = async (name, place) => { for (const stag of [-1, 1]) for (const key of ['KeyA', 'KeyD']) { await place(); await t.run(600); await t.eval(s => { __dz.player.walk = 0; Object.assign(__dz.player.model.userData, { stag: s, lr: 0, la: 0 }); }, stag);
+        const d = await gap(key, await t.eval(() => __dz.player.pos.toArray())); t.check(d > 0.25, `${name} the feet came within ${d} of each other stepping sideways (${key}, stag ${stag}; 0: not standing on it)`); } };
+      await slope("on the map's stairs", () => t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(44.9, 48.9, 15.3); D.player.yaw = -.22; D.player.vel.set(0, 0, 0); }));
+      await t.eval(() => { const D = __dz, p = D.player; D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; }); await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      for (const way of ['up', 'down', 'side']) await slope(`facing ${way} on a built ramp`, async () => { await t.eval(onRamp, ['__build', way]); await t.eval(() => { const D = __dz, r = window.__build; D.teleport(r.ax0 + 2, r.az0 + 2, r.base + 2.2); }); });
     },
     'a broad runner on a built ramp keeps thighs behind the belt, legs closed and shoes on it': { spec: { flags: { 'driftfall:col': '#f2f2f2' } }, test: async t => {
       await field(t); await t.run(600);
