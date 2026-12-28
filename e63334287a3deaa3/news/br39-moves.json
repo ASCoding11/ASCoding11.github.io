@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: better Medkit, swap and pickup moves",
+  "items": [
+    "Your character now opens the Medkit and works with it while healing, instead of holding it still.",
+    "Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.",
+    "Pick something off the floor while standing on level ground and your character steps toward it."
+  ],
+  "es": {
+    "Battle Royale: better Medkit, swap and pickup moves": "Battle Royale: mejores movimientos del botiquín, al cambiar y al recoger",
+    "Your character now opens the Medkit and works with it while healing, instead of holding it still.": "Tu personaje ahora abre el botiquín y lo usa mientras se cura, en vez de sostenerlo quieto.",
+    "Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.": "Si cambias de arma mientras apuntas con un rifle, ahora baja hasta salir de la vista en vez de desaparecer.",
+    "Pick something off the floor while standing on level ground and your character steps toward it.": "Al recoger algo del suelo parado en terreno llano, tu personaje da un paso hacia el objeto."
+  }
+}
