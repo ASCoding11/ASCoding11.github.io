@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), PORT = process.env.PORT || 8000;
 // the most a foot may slide in one of these moves, in cm, as an average (before: dez's kick 29, his whirl 124, pip's hop kick 37;
 // punches: dez's cross 53, pip's jab 80, cross 37, hook 46, marlow's right 76, left 39, uppercut 49)
-const MOST = { dez: { jab: 45, kick: 20, whirl: 55, cross: 40 }, pip: { hopKick: 22, jab: 30, cross: 25, hook: 30 }, marlow: { right: 18, left: 26, uppercut: 40 } };
+const MOST = { dez: { jab: 45, kick: 20, whirl: 55, cross: 40 }, pip: { hopKick: 22, jab: 30, cross: 25, hook: 30 }, marlow: { right: 18, left: 26, haymaker: 25, uppercut: 18 } };
 // the most a foot may lurch: how much further it goes in one frame than in the frames before and after it, in cm (before: pip 25, dez 30, marlow 27)
 const LURCH = 18;
 (async () => {
