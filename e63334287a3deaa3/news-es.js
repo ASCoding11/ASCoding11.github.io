@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: shots and swings look right up close": "Battle Royale: disparos y golpes se ven bien de cerca",
+    "Firing with your gun tipped up at a wall now flashes out of the muzzle.": "Al disparar con el arma levantada junto a una pared, el destello ahora sale de la boca del cañón.",
+    "A crowbar swing now stops at the face of a wall instead of sinking into it.": "Un golpe de palanca ahora se detiene en la superficie de la pared en vez de hundirse en ella.",
     "Handwriting has practised on more real writing": "Handwriting ha practicado con más escritura real",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",

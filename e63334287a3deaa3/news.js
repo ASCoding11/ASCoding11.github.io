@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.13', title: 'Battle Royale: shots and swings look right up close', kind: 'fix',
+     items: [
+      'Firing with your gun tipped up at a wall now flashes out of the muzzle.',
+      'A crowbar swing now stops at the face of a wall instead of sinking into it.']},
     {date: '2026-12-28', version: '2.250.12', title: 'Handwriting has practised on more real writing', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.',
