@@ -152,6 +152,8 @@ there were other rounds.
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
+  The lookout is bright on purpose, and the veil outside the frame is lighter than in other rounds (`game.js`, where
+  the photo frame is drawn): the frame is so narrow here that the usual veil left most of the screen dark.
 - **Bad Photographer** (`camera`): one person has the camera and steers the picture to cut everybody out of it, and everybody else runs after it.
   Whoever has it (`hold`) stands with their back to us in front of the stage: `off` is 1, so nobody can push them and they are in nobody's way. The
   stick swings the picture, which has weight (`CAM.top`, `grip`), and jump takes the photo once 42% of the time has gone (`wait`, `ready`).
