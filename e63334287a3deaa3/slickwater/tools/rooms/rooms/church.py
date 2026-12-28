@@ -130,7 +130,7 @@ def make():
     for i in range(13):   # rays of gold in the dome
         q = -PI / 2 + PI * (i + .5) / 13; e = t[1:-1]; cc = CRD - .015; ha = .035; f = lambda o: np.stack([np.sin(q + o * (1 - e / (PI / 2)) ) * np.cos(e) * cc, 5.6 + np.sin(e) * cc, Z1 + np.cos(q + o * (1 - e / (PI / 2))) * np.cos(e) * cc], -1); P = [f(-ha), f(ha)]; sheet(R, P, -np.stack([(p_ - (0, 5.6, Z1)) / cc for p_ in P]), *GOLD)
     R.poly([(-CRD, Z1 - .1), (CRD, Z1 - .1), (CRD, Z1 + CRD), (-CRD, Z1 + CRD)], Y, 'marble', '#c9bda6')
-    for s in (-1, 1): R.solid(s * (CRD + .7), 0, Z1 + .4, 1.6, 5, .8, 0, 'stone'); R.solid(s * 3.0, 0, Z1 + 2.6, 1.5, 5, 1.5, s * .7, 'stone')
+    for s in (-1, 1): R.solid(s * (CRD + .7), 0, Z1 + .4, 1.6, 5, .8, 0, 'stone'); R.solid(s * 3.0, 0, Z1 + 2.6, 1.5, 5, 1.5, s * .7, 'stone'); R.solid(s * 3.76, 0, Z1 + 1.37, .6, 5, 2, -s * .35, 'stone')
     R.solid(0, 0, Z1 + CRD + .1, 5, 5, .5, 0, 'stone')
     # the high altar: marble, a tabernacle, six tall candles, a plain gilt cross
     az = Z1 + 2.35; R.box(0, Y, az, 2.6, .95, .8, 'marble', '#ece6d8', bevel=.02, solid='stone'); R.box(0, Y + .95, az - .02, 2.9, .09, .95, 'marble', '#f4efe4', bevel=.02); [R.box(x, Y + .14, az - .41, .62, .66, .03, 'marble', '#8f4a3c', bevel=.012) for x in (-.82, 0, .82)]; [R.lathe([(.07, 0), (.05, .06), (.045, .75), (.075, .82)], x, Y + .06, az - .44, *GOLD, 10) for x in (-1.24, -.41, .41, 1.24)]
