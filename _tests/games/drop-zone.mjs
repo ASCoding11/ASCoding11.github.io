@@ -421,6 +421,12 @@ export default {
       await t.run(12000); const got = await t.eval(() => [__dz.player.alive, !!__dz.player.dn, +Math.hypot(__mate.pos.x - __dz.player.pos.x, __mate.pos.z - __dz.player.pos.z).toFixed(1)]);
       t.check(got[0] && !got[1], `you moved three metres and were not picked up: your team-mate waits ${got[2]} m away`);
     } },
+    'knocked down in mid-air, your bot team-mate heads for the height you come down at': { spec: mode('du'), test: async t => {
+      await squad(t); await t.eval(() => { const p = __dz.player; p.pos.y += 3.5; p.onGround = false; }); await down(t, 'me'); await t.run(40);
+      t.check(await t.eval(() => __mate.ai.goal.y - __dz.groundAt(__dz.player.pos.x, __dz.player.pos.z, __dz.player.pos.y) > 2), 'your team-mate never thought of you up in the air, so this shows nothing');
+      await t.run(1500); const off = await t.eval(() => __mate.ai.goal && __mate.ai.goal.rev ? +(__mate.ai.goal.y - __dz.player.pos.y).toFixed(1) : null);
+      t.check(off !== null && Math.abs(off) < 1, `you have landed, and your team-mate still heads for a spot ${off} m over you`);
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -1370,6 +1376,7 @@ export default {
     { name: 'a bot only notices a team-mate down close by', find: 'sqDownMate(b,1e4,true)', put: 'sqDownMate(b,45,true)', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
     { name: 'a bot only notices a team-mate down on its own level', find: 'sqDownMate(b,1e4,true)', put: 'sqDownMate(b,1e4)', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
     { name: 'a bot only looks again when you have crawled far', find: '(g.rev?.6:4)', put: '4', test: 'your bot team-mate still picks you up when you crawl a little way and stop' },
+    { name: 'a bot keeps the height it first saw you at', find: '||Math.abs((o.y||0)-(g.y||0))>1', put: '', test: 'knocked down in mid-air, your bot team-mate heads for the height you come down at' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
