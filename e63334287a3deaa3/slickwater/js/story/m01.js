@@ -81,7 +81,7 @@
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
-          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); K.bark('gate'); }; mm.go = go; bare(true);
+          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); RP.emit('scene', 'engine'); K.bark('gate'); }; mm.go = go; bare(true);
           K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; bare(false); RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
         check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },

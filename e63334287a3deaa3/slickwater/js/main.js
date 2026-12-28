@@ -130,10 +130,27 @@
   var CARE = [[1690, 1935], [1870, -1580], [-420, -210], [30, 2660], [1130, 5520], [3420, 5530], [2700, -1150], [3560, 2650]];   // (near where the city's hospitals are)
   RP.on('playerDead', function () { if (RP.Run.cur) RP.Run.fail('You were knocked out'); else RP.after(2.6, wasted); });
   function shut(x, z) { return !!RP.Roads.over && RP.Roads.over(x, z) > 0; }   // (over the river, where the bridges are closed: nobody wakes up there, there is no way back)
-  function wasted() {
+  // Let out of a cell or a hospital: stood by the kerb with the shops on the far side, and the first of a few places along the street
+// where nothing stands in the way of them or of the camera behind them. Only once the walls there are loaded, so from `then`.
+Game.putDown = function (p, s) {   // out on the sidewalk itself (not a bike lane or a tree bed), with nothing between you and the camera; the far side of the street when this one is full
+  if (!p || !s || !s.e) return;
+  var o = {}, best = null, few = 99, i, k, h, tries = [0, 2.5, -2.5, 5, -5, 7, -7];
+  for (h = 1; h >= -1; h -= 2) for (i = 0; i < tries.length; i++) {
+    var edge = h > 0 ? s.e.wr : s.e.wl, out = 1.3, bad = h > 0 ? 0 : 0.5;
+    for (k = 0.8; k < 7; k += 0.4) { RP.Roads.at(s.e, s.s + tries[i], h * (edge + k), o); if (RP.City.kind(o.x, o.z) === 1) { out = k + 0.6; break; } }
+    RP.Roads.at(s.e, s.s + tries[i], h * (edge + out), o); if (RP.City.kind(o.x, o.z) !== 1) bad += 3;
+    var yaw = h > 0 ? o.yaw + Math.PI : o.yaw, y = W.ground(o.x, o.z, p.pos.y, 1.2).y; if (y == null || Math.abs(y - p.pos.y) > 1.5) continue;
+    if (W.blocked(o.x, y, o.z, 0.45, 1.8)) bad += 4;
+    for (k = 0; k < 5; k++) { var a = yaw + Math.PI + (k - 2) * 0.22; if (W.ray(o.x, y + 1.6, o.z, Math.sin(a), 0.12, Math.cos(a), 4.5)) bad++; }
+    if (bad < few) { few = bad; best = { x: o.x, y: y, z: o.z, yaw: yaw }; if (!bad) { h = -1; break; } }
+  }
+  if (!best) return;
+  p.pos.set(best.x, best.y, best.z); if (p.rpos) p.rpos.copy(p.pos); p.yaw = best.yaw; if (p.face != null) p.face = best.yaw; RP.Cam.reset(p);
+};
+function wasted() {
     var p = G.player, b = null, bd = 1e9; CARE.forEach(function (c) { if (shut(c[0], c[1])) return; var d = Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z); if (d < bd) { bd = d; b = c; } });
     var s = RP.Roads.snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0, e: null }, bill = Math.min(500, Math.round(RP.Cash.n * 0.1 / 10) * 10), o = {}; if (s.e) RP.Roads.at(s.e, s.s, s.e.wr + 1.6, o); else o = s;
-    keepKit(p); Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function () { if (bill) RP.Cash.add(-bill, 'hospital'); RP.HUD.card('Knocked out', 'They patched you up', bill ? RP.t('It cost you ${n}', { n: bill }) : '', 5); RP.emit('wasted'); } });
+    keepKit(p); Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function (q) { Game.putDown(q, s); if (bill) RP.Cash.add(-bill, 'hospital'); RP.HUD.card('Knocked out', 'They patched you up', bill ? RP.t('It cost you ${n}', { n: bill }) : '', 5); RP.emit('wasted'); } });
   }
   function keepKit(p) { var y = you(); y.kit = { cur: p.cur, inv: {} }; for (var k in p.inv) y.kit.inv[k] = [p.inv[k].mag, p.inv[k].reserve, p.inv[k].mods || 0]; y.armour = 0; }
 

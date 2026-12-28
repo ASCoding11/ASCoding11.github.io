@@ -258,7 +258,7 @@
     P.aoA = new T.WebGLRenderTarget(4, 4, o); P.aoB = new T.WebGLRenderTarget(4, 4, o);
     P.aoU = { tD: { value: dt }, uV: { value: new T.Vector2(1, 1) }, uS: { value: new T.Vector2() }, uNF: { value: new T.Vector2(0.08, 650) } };
     P.ao = pass(DEPTH + [
-      'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK;',
+      'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK; uniform vec3 uT;',
       // (from the middle of a depth texel, or a wall seen edge-on speckles)
       'uniform vec2 uS; vec3 pos(vec2 uv){ uv = (floor(uv / uPx) + 0.5) * uPx; float z = dist(uv); return vec3((uv * 2.0 - 1.0 + uS) * uV * z, z); }',
       'void main(){',
@@ -266,17 +266,18 @@
       // the surface's own direction, from whichever neighbours lie on it
       '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
       '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
-      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      '  float R = uR.x + uR.y * p.z, near = 1.9 / R, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
       '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  for (int i = 0; i < AO_N; i++) {',
       '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
       '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
-      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0) * (1.0 - smoothstep(uT.x, uT.y, -v.z * near));',
       '  }',
+      '  if (min(min(abs(l.z), abs(r.z)), min(abs(d.z), abs(u.z))) * near > uT.z) sum = 0.0;',
       '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
       '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',
       '}'
-    ].join('\n'), Object.assign({ uPx: { value: new T.Vector2() }, uHp: { value: new T.Vector2() }, uR: { value: new T.Vector2(1.9, 0.016) }, uK: { value: 1.35 } }, P.aoU));
+    ].join('\n'), Object.assign({ uPx: { value: new T.Vector2() }, uHp: { value: new T.Vector2() }, uR: { value: new T.Vector2(1.9, 0.016) }, uK: { value: 1.35 }, uT: { value: new T.Vector3(0.3, 1.0, 0.35) } }, P.aoU));
     P.ao.defines = { AO_N: R.q.ao };
     P.aoBlur = pass([
       'uniform sampler2D tA; uniform vec2 uDir;',

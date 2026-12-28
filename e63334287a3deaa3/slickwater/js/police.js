@@ -410,7 +410,7 @@
   }
 
   // ------------------------------------------------------------------ arrested
-  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
+  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [880, 2860], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   // how far somebody is from the doors: beside the middle of a car, but a long truck's are up at its cab
   function atDoor(v, q) { var s = Math.sin(v.yaw), c = Math.cos(v.yaw), dx = q.x - v.pos.x, dz = q.z - v.pos.z, f = dx * s + dz * c, o = dx * c - dz * s, cab = Math.max(0, v.ty.len / 2 - 2); return Math.hypot(o, f - Math.max(0, Math.min(cab, f))); }
   function arrest(dt) {
@@ -429,7 +429,7 @@
     RP.after(1.8, function () {
       var q = P(); if (!q) { busy = false; return; } if (q.vehicle) RP.Vehicles.exit(q); var b = null, bd = 1e9; STATIONS.forEach(function (s) { var d = Math.hypot(s[0] - q.pos.x, s[1] - q.pos.z); if (d < bd) { bd = d; b = s; } }); var s = R().snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0 }, o = {}, fine = Math.min(1500, Math.round(RP.Cash.n * 0.15 / 10) * 10); if (s.e) R().at(s.e, s.s, s.e.wr + 1.6, o); else o = s; over(true); q.locked = false;
       var y = RP.part('you', {}); y.kit = { cur: q.cur, inv: {} }; for (var k in q.inv) y.kit.inv[k] = [q.inv[k].mag, q.inv[k].reserve, q.inv[k].mods || 0]; y.armour = 0; if (RP.Clock) RP.Clock.set(RP.Clock.h + 6);
-      RP.Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function () { busy = false; if (fine) RP.Cash.add(-fine, 'fine'); RP.HUD.card('Arrested', 'They let you out in the end', fine ? RP.t('The fine was ${n}', { n: fine }) : '', 5); } });
+      RP.Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function (q) { busy = false; RP.Game.putDown(q, s); if (fine) RP.Cash.add(-fine, 'fine'); RP.HUD.card('Arrested', 'They let you out in the end', fine ? RP.t('The fine was ${n}', { n: fine }) : '', 5); } });
     });
   }
 

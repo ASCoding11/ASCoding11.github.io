@@ -127,7 +127,7 @@
   }
   function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = Math.max(v.tough == null ? 0.6 : v.tough, lost.n ? Math.min(0.92, 0.68 + lost.n * 0.08) : 0); if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
   // parked cars nobody has touched make room for one of ours: otherwise it stands bumper to bumper and can't leave
-  function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); }
+  function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); if (RP.Parked && RP.Parked.clearAt) RP.Parked.clearAt(at.x, at.z, 8); }   // (nor anything parked: it would stand between you and the job's car)
   K.put = function (v, at) { at = K.at(at); room(at); var dk = at.y == null && RP.Roads && RP.Roads.deck && RP.Roads.deck(at.x, at.z, (v.pos.y || 0) + 3); if (dk != null && dk !== false) at = { x: at.x, y: dk, z: at.z, yaw: at.yaw }; v.pos.x = at.x; v.pos.z = at.z; if (at.y != null) v.pos.y = at.y; v.yaw = at.yaw || 0; v.v = 0; if (v.vel && v.vel.x != null) v.vel.x = v.vel.z = 0; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } };
   K.in = function (v) { return !!v && car() === v; };
   K.car0 = car;
@@ -143,6 +143,11 @@
   function ground(at) { return RP.W && RP.W.ground ? RP.W.ground(at.x, at.z, 1.6).y : 0; }
   // what was put there before the streets were in stands on them now
   function settle(mm) { var k, o; for (k in mm.cars) { o = mm.cars[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; if (o.g) o.g.position.y = o.pos.y; } for (k in mm.men) { o = mm.men[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; } }
+  // you and the view turn to what the job is about (a car at the curb behind you), when it stands near and you are on foot
+  K.toward = function (at) {
+    var p = G.player, dx = at.x - p.pos.x, dz = at.z - p.pos.z; if (car() || Math.hypot(dx, dz) > 45) return;
+    p.yaw = Math.atan2(dx, dz); if (p.face != null) p.face = p.yaw; if (RP.Cam && RP.Cam.reset) RP.Cam.reset(p);
+  };
   K.sit = function (v) { var p = G.player, was = car(); if (was === v && !K.going) return; trip({ x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }, function () { if (car() && car() !== v) RP.Vehicles.exit(p); if (was && was !== v && was.left && was.mission && was.mission === v.mission) RP.Vehicles.remove(was); p.st = 1; if (p.state && p.state !== 'move' && !car() && RP.Player.setState) RP.Player.setState(p, 'move'); if (car() !== v) RP.Vehicles.enter(p, v); p.st = 1; }); };
   K.paint = function (v, c) { v.color = c; if (RP.Vehicles.paint) RP.Vehicles.paint(v, c); };
   // Whoever drives a mission's car. The way there comes from RP.Roads.route, asked again as the goal moves; steering looks a few metres ahead

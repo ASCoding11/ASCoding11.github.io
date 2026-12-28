@@ -93,6 +93,12 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - **Hair and faces.** Dark hair takes light from the sun and the sky instead of going flat black, and the hairline ends in fine hairs (`OWNLIT`, `furOf`, `strandsOf`, `scalpOf` in `js/chars.js`). On all 77 people the head picture
   was smeared between cheek and ear on one side, often with pink, orange or green in it. `tools/people/cheeks.py` lays the clean side over it, in colour and relief, straight in the GLBs. It is the last step: run it after
   `build.py` and `pack.mjs`, or a rebuilt body has the smear back. A mended file is marked and skipped the next time. The same script clears the dark smudge past the brow ends (`temple`). `tools/people/tails.py` then seats the 9 ponytails and 2 buns, which hung 1 to 2 cm off the head (bobs and long hair are left as they are); run it last, after `cheeks.py`, on any body built anew. It measures the gap in the finished file and marks what it has done.
+  `tools/people/jacket.py` evens Mara's leather jacket (it had tan worn patches that read as dirt) to one brown; it comes after `tails.py`, once, and marks the file too. Raise `VERSION` in `js/chars.js` after any of these.
+- **The first hour, played by someone who had never seen the game** (28 December). What that found and what was done:
+  the pound's gate also shuts when you drive off before the scene says so (`go` in `js/story/m01.js`); a mission can turn you to what it is about with `K.toward(at)`, and a mission's car clears the parked
+  cars round it as well as the traffic (`room` in `js/story/kit.js`); after an arrest or a bad fall you are put on a pavement with nothing over or round you (`Game.putDown` in `js/main.js`; the 9th precinct lets you out on E 9th St);
+  a hint with `here: true` goes away about a second after what it is about has gone, and comes back later if it was hardly seen (`js/hints.js`); the Change over hint never shows while you are wanted;
+  the WANTED line is larger and dark-backed; the dark halo round people came from the contact shading reaching too far near the camera (`uT` and `near` in `js/render.js`).
 - **The site's own play test** (`_tests/games/slickwater.mjs`, `node _tests/run.mjs slickwater`) is written for this version. The one on `main` is for the first version and breaks once this goes in, so both go in together.
 
 ## Rules to keep
