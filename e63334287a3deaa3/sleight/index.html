@@ -169,7 +169,7 @@ function hintText(n) {
   const q = st.q, T = TYPE[q.t] || ['Wordplay', ''];
   if (n === 1) return q.d ? 'The <strong>definition</strong> is “' + esc(q.d) + '”, at the ' + (q.c.toLowerCase().startsWith(q.d.toLowerCase()) ? 'start' : 'end') + ' of the clue.' : 'This one is an <strong>&amp;lit</strong>: the whole clue is the definition.';
   if (n === 2) return 'The wordplay is a <strong>' + T[0] + '</strong>: ' + T[1] + '.' + (q.i ? ' The word' + (q.i.indexOf(' ') > 0 ? 's' : '') + ' “' + esc(q.i) + '” point' + (q.i.indexOf(' ') > 0 ? '' : 's') + ' to it.' : '');
-  if (n === 3) { const re = new RegExp('\\b(' + q.a + (q.a !== letters(q.a) ? '|' + letters(q.a) : '') + ')\\b', 'g'); return esc(q.p.replace(re, 'the answer')); }
+  if (n === 3) { const re = new RegExp('(?:\\b(?:[Aa]n?|[Tt]he) )?\\b(?:' + q.a + (q.a !== letters(q.a) ? '|' + letters(q.a) : '') + ')\\b', 'g'); return esc(q.p.replace(re, (m, at) => /(^|[.!?] )$/.test(q.p.slice(0, at)) ? 'The answer' : 'the answer')); }
   if (n === 4) return 'It starts with <strong>' + letters(q.a)[0] + '</strong>.';
   return 'The answer is <strong>' + q.a + '</strong>.';
 }
