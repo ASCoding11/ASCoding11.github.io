@@ -189,6 +189,13 @@ why) before changing it.
   On the street the weight goes from one foot to the other: the hips move and the legs are worked out so the feet stay put.
   Only how it looks: speed, aim and blows are the same. `tests/foes.js` fails if one shape is held for longer than .6 s flying
   or .9 s waiting, or if a foot slides more than 3 cm.
+- **Chasing a foe he knocked away** (December 2026; `CHASE`, `stepChase` in `js/hero.js`; `tests/chase.js`): the blow is picked
+  before he gets there, so the arm drawn back on the way is the arm that hits. It starts early enough to land as he arrives.
+  Each blow has its own stopping distance (`near`), and he rears up out of lying flat (`rear`), or the fist would go into the
+  ground. If the chase is called off the arm comes down at once.
+- **An arm with a long way to turn** (December 2026; `A.turn` in `js/anim.js`, a layer's `way`): when two poses of a joint are
+  almost half a turn apart, the short way round can change sides while they are being mixed, and the hand jumps half a metre in
+  one frame. The hero's blows keep to the side they set off on.
 - **Walls count for the Tally too** (December 2026; `look`, `route`, `follow` in `js/foe.js`): five times a second a foe who is
   coming at you checks whether he can see you. If not, he finds the shortest way to somewhere he can (round a corner, level
   with you, or up over the roofs) and goes there. He starts no blow until he sees you, and a palm, a stamp or the pulling line

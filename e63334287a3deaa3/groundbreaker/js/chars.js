@@ -874,10 +874,10 @@
     }
     // the poses of the air and the suits
     for (i = 0; i < this._ll.length; i++) {
-      var ly = this._ll[i]; if (ly.w < 0.001 || !ly.pose) continue;
+      var ly = this._ll[i]; if (ly.w < 0.001 || !ly.pose) { if (ly.way) ly.way.on = false; continue; }
       var src = ly.pose; if (typeof src === 'function') { src(T1, ly, this); src = T1; if (ly.cd) A.mix(T1, ly.from, 1 - M.smooth(ly.ct / ly.cd)); A.copy(ly.last || (ly.last = A.pose()), T1); } else if (src.n) src = A.sample(src, ly.t, T1);
       var lw2 = ly.smooth === false ? ly.w : M.smooth(ly.w);
-      if (ly.space === 'chest') mixUpper(P, src, lw2, T2); else A.mix(P, src, lw2, ly.mask);
+      if (ly.space === 'chest') mixUpper(P, src, lw2, T2); else if (ly.way) A.turn(P, src, lw2, ly.mask, ly.way); else A.mix(P, src, lw2, ly.mask);
     }
     // the stances' reference poses
     var rw = this._refW;
