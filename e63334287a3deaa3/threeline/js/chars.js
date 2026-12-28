@@ -340,11 +340,11 @@
   // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
-    jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.14, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.09 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.09 },
     hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
     uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
-    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
+    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.09 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
@@ -511,8 +511,8 @@
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
     // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
-    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .16); spun = true; } if (!m.fadeOut || m.fadeOut - m.fadeT > out) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
-    var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: spun ? Math.max(def.in || .08, .11) : 0 };   // (a body coming out of a spin has further to go: it takes longer over it)
+    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .2); spun = true; } if (!m.def.turns && !m.keep) { /* one that doesn't spin stays whole under the new one until that is all there: fading at once, the two together let the arms drop to the guard and out again, in a frame */ m.w *= m.fadeOut ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1; m.keep = Math.max(.09, def.in || .08); m.fadeOut = m.keep + .07; m.fadeT = 0; } else if (!m.keep && (!m.fadeOut || m.fadeOut - m.fadeT > out)) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
+    var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: spun ? Math.max(def.in || .08, .13) : 0 };   // (a body coming out of a spin has further to go: it takes longer over it)
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
@@ -738,7 +738,7 @@
     var d = m.def, tin = m.tin || (d.in != null ? d.in : 0.08), tout = d.out != null ? d.out : 0.15, e = m.w;
     if (tin > 0) e *= M.smooth((m.t + m.laps * m.dur) / tin);
     if (!m.hold && tout > 0) e *= 1 - M.smooth((m.t - (m.dur - tout)) / tout);
-    if (m.fadeOut > 0) e *= Math.max(0, 1 - m.fadeT / m.fadeOut);
+    if (m.fadeOut > 0) e *= m.keep ? 1 - M.smooth((m.fadeT - m.keep) / (m.fadeOut - m.keep)) : Math.max(0, 1 - m.fadeT / m.fadeOut);
     return e;
   }
   // when a strike connects (move time): a frame after its hit window opens, which is when the game deals the blow
