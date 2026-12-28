@@ -752,6 +752,18 @@ export default {
       t.check(r.low > -.97, 'the boots are off the bottom of the picture: ' + JSON.stringify(r));
       t.check(r.tall < .55, 'the suit fills the picture: ' + JSON.stringify(r));
     },
+    'the hop that ends three punches comes down into the knees, not onto straight legs': async t => {
+      await from(t, 4, 1);
+      await t.eval(() => { const G = SR.G, P = G.player; G.level.step = () => {}; P.god = true; G.foes.forEach(f => { f.ghost = true; }); G.foes.length = 0; P.place(428, 3.2, 734, -1.57); });
+      await t.run(1500);
+      const r = await t.eval(() => { const P = SR.G.player, A = P.actor, v = new THREE.Vector3(), hips = () => (A.root.updateMatrixWorld(true), A.bones.pelvis.getWorldPosition(v).y - P.pos.y);
+        const stand = hips(); let top = 0, low = 9, down = false;
+        for (let i = 0; i < 180; i++) { if (i === 0 || i === 27 || i === 54) P.melee(); SR.In.update(1 / 60); SR.Main.tick(1 / 60); top = Math.max(top, P.S.hop || 0); if (top > .5 && P.S.hop < .2) down = true; if (down) low = Math.min(low, hips()); }
+        return { top, give: stand - low, end: stand - hips() }; });
+      t.check(r.top > .5, 'the third punch does not hop: ' + JSON.stringify(r));
+      t.check(r.give > .07 && r.give < .3, 'the knees do not take the landing: ' + JSON.stringify(r));
+      t.check(Math.abs(r.end) < .03, 'he does not stand up again: ' + JSON.stringify(r));
+    },
   'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
     await from(t, 3, 1);
     await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
@@ -864,5 +876,6 @@ export default {
     { name: 'the camera stays where the gantry arms sweep', file: 'js/levels/coast.js', find: 'dr([.7, .25, -3.4], [.2, .55, -2.4], [0, 1.6, 3]', put: 'dr([.7, .8, -2.2], [0, 1.4, -1.0], [0, 1.45, 3]', test: 'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way' },
     { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
     { name: 'the camera for the big shot is nose to back again', file: 'js/cam.js', find: 'aim: { side: 1.05, up: .48, back: 4.1, fov: 53, h: 1.36 },', put: 'aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },', test: 'the camera draws in for the big shot and still has the whole suit in the picture, boots and all' },
+    { name: 'the hop lands on stiff legs again', file: 'js/bird.js', find: "actor.dip(3.4);", put: "", test: 'the hop that ends three punches comes down into the knees, not onto straight legs' },
   ],
 };

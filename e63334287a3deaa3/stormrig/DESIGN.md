@@ -262,6 +262,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
+* **He lands from the last punch's hop in his knees** (`actor.dip`, bird.js). The third punch carries him 60 cm up; he came down onto straight legs
+  and stood there. Now the hips go about 11 cm past standing and come back up within a third of a second. Drawing only.
 * **The big shot's camera stops short of the suit** (`aim` in cam.js). It still draws in while the charge builds, but from 4.1 m at 53°, so the whole
   suit stays in the picture, boots and all, at under half its height. It was 3.0 m at 47°, and the suit's back covered most of the view.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.

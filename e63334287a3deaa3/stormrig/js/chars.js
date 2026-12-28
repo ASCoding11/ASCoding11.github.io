@@ -1157,6 +1157,7 @@
     return null;
   }
   var _bo = new T.Vector2();
+  AP.dip = function (v) { this._give.v = Math.min(3.4, this._give.v + v); };   // (coming down off his feet: the knees take it, as in pulling up)
   AP._legs = function (dt, free, gfree) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
