@@ -1190,7 +1190,8 @@
     b.box('planks_dark', L, 0.09, W, 0, y0 - 0.03, 0, { ch: 0.01, col: 0.5 });
     for (const s of [-1, 1]) { b.box(o.mat || 'planks', L - 0.1, H, 0.09, 0, y0 + H / 2, s * (W / 2 - 0.05), { ch: 0.012, col: 0.6 * c }); b.box(o.mat || 'planks', 0.09, H, W - 0.1, s * (L / 2 - 0.1), y0 + H / 2, 0, { ch: 0.012, col: 0.55 * c });
       for (let i = 0; i <= 5; i++) b.box('steel_dark', 0.07, H + 0.04, 0.04, -L / 2 + 0.2 + i * (L - 0.4) / 5, y0 + H / 2, s * (W / 2 + 0.01), { ch: 0 }); }
-    if (o.load === 'coal') for (let i = 0; i < 6; i++) b.blob('coal', 0.95 + rnd() * 0.25, -L / 2 + 0.9 + i * (L - 1.8) / 5 + jit(0.3), y0 + H - 0.4, jit(0.35), { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 });
+    if (o.load === 'coal') { for (let i = 0; i < 6; i++) { rnd(); jit(1); jit(1); rnd(); }      // the shared stream stays where it was
+      coal(b, 0, y0 + H - 0.14, 0, L / 2 - 0.14, W / 2 - 0.09, 11, -0.09, (dx, dz) => 0.03 + 0.4 * (1 - Math.pow(Math.abs(dz) / 1.3, 1.6)) * Math.min(1, (L / 2 - Math.abs(dx)) / 1.1) * (0.8 + 0.2 * Math.sin(dx * 2.1 + x))); }
     b.col(0, (y0 + H + 0.1) / 2, 0, L + 1.0, y0 + H + 0.1, W + 0.1, 'wood');
     b.at();
   };
@@ -1281,7 +1282,8 @@
     b.box(BL, 7.6, 2.05, 2.9, TX, 2.42, 0, { ch: 0.08 });
     for (const s of [-1, 1]) b.box(BL, 4.6, 0.55, 0.06, TX + 1.3, 3.72, s * 1.42, { ch: 0.01 });
     b.box(BL, 0.06, 0.55, 2.9, TX - 0.95, 3.72, 0, { ch: 0.01 });
-    for (let i = 0; i < 5; i++) b.blob('coal', 0.92, TX + 3.1 - i * 0.92, 3.5, jit(0.3), { i: i + 2, sy: 0.5, col: 0.9 + rnd() * 0.3 });
+    for (let i = 0; i < 5; i++) { jit(1); rnd(); }      // the shared stream stays where it was
+    coal(b, TX + 1.33, 3.6, 0, 2.27, 1.39, 14, -0.09, (dx, dz) => (0.62 - 0.3 * Math.max(0, dx + 0.6) / 2.87) * (1 - 0.5 * Math.pow(Math.abs(dz) / 1.39, 1.8)));      // dug down towards the cab
     b.cyl('steel_dark', 0.32, 0.32, 0.2, TX - 2.6, 3.52, 0, { seg: 12 });
     b.box(RD, 0.22, 0.5, 2.9, TX - 3.95, 1.15, 0, { ch: 0.03 });
     for (const t of [-1, 1]) { b.cyl('steel_dark', 0.09, 0.12, 0.42, TX - 4.27, 1.08, t * 0.875, { rz: PI / 2, seg: 10 }); b.cyl('steel', 0.22, 0.22, 0.05, TX - 4.5, 1.08, t * 0.875, { rz: PI / 2, seg: 14, col: 0.7 }); }
@@ -1402,9 +1404,40 @@
     b.col(0, n * 0.075, 0, 2.75, n * 0.15, 1.1, 'wood');
     b.at();
   };
+  /* 28 December 2026: loose coal, for a heap, a wagon's load and the tender. It was a few big smooth balls with lumps
+     painted on, which close up looked like cracked boulders. Now it is a rough skin of small coal over the middle point
+     (x, y, z), hx and hz to each side, as high as h(dx, dz) says (under 0: no coal there), with broken lumps lying on it,
+     `per` to the square metre, and some rolled up to `foot` metres out. Its own random numbers, so nothing else moves */
+  const FACES = [[1, 3, 7, 5], [0, 4, 6, 2], [2, 6, 7, 3], [0, 1, 5, 4], [4, 5, 7, 6], [0, 2, 3, 1]];
+  const coal = (b, x, y, z, hx, hz, per, foot, h) => {
+    const e = b.base && b.base.elements, R = own(x + (e ? e[12] : 0), z + (e ? e[14] : 0), 0x3c0a1), nx = Math.ceil(hx / 0.11), nz = Math.ceil(hz / 0.11), G = [];
+    const put = (P, C, uv) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.computeVertexNormals();
+      b.add(g, 'coal', MO.xf(x, y, z), 1, { uv: uv }); };
+    let P = [], C = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const ex = i % nx === 0, ez = j % nz === 0, dx = -hx + 2 * hx * i / nx + (ex ? 0 : (R() - 0.5) * 0.13), dz = -hz + 2 * hz * j / nz + (ez ? 0 : (R() - 0.5) * 0.13), k = h(dx, dz);
+      G.push([dx, k < 0 ? -0.06 : k + (R() - 0.5) * 0.08, dz, 0.55 + R() * 0.45, k]); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = G[j * (nx + 1) + i], c = G[(j + 1) * (nx + 1) + i], d = G[j * (nx + 1) + i + 1], f = G[(j + 1) * (nx + 1) + i + 1];
+      for (const t of [[a, c, d], [d, c, f]]) if (Math.max(t[0][4], t[1][4], t[2][4]) > 0) for (const v of t) { P.push(v[0], v[1], v[2]); C.push(v[3], v[3], v[3]); } }
+    put(P, C, 1.6); P = []; C = [];
+    const M = new THREE.Matrix4(), E = new THREE.Euler(), q = new THREE.Vector3();
+    for (let n = Math.round(4 * (hx + foot) * (hz + foot) * per * (LOW ? 0.35 : 1)); n > 0; n--) {
+      const dx = (R() * 2 - 1) * (hx + foot), dz = (R() * 2 - 1) * (hz + foot), k = h(dx, dz), s = 0.035 + Math.pow(R(), 2.4) * 0.1, lit = 0.6 + R() * 0.8, keep = R();
+      M.makeRotationFromEuler(E.set(R() * 6.3, R() * 6.3, R() * 6.3));
+      const K = []; for (let i = 0; i < 8; i++) { q.set((i & 1 ? 1 : -1) * (0.7 + R() * 0.55), (i & 2 ? 1 : -1) * (0.5 + R() * 0.4), (i & 4 ? 1 : -1) * (0.6 + R() * 0.5)).multiplyScalar(s).applyMatrix4(M); K.push([q.x, q.y, q.z]); }
+      if (k < 0 && (!foot || Math.abs(dz) > hz + foot || dz < -hz || keep > 0.5 * (1 + k / (foot * 0.7)))) continue;
+      for (const F of FACES) { const a = K[F[0]], c = K[F[1]], d = K[F[2]], ny = (c[2] - a[2]) * (d[0] - a[0]) - (c[0] - a[0]) * (d[2] - a[2]);
+        if (ny < -s * s * 1.6) continue;                            // the side it lies on
+        for (const i of [0, 1, 2, 0, 2, 3]) { const v = K[F[i]]; P.push(dx + v[0], Math.max(0, k) + s * 0.4 + v[1], dz + v[2]); C.push(lit, lit, lit); } }
+    }
+    put(P, C, 0.35);
+  };
   /* a heap of coal by the coaling stage, r metres across, held back by a wall of old sleepers on its -z side */
   PR.coalHeap = (b, x, z, r) => {
-    for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2, d = i ? r * 0.45 : 0; b.blob('coal', r * (i ? 0.45 : 0.6), x + Math.cos(a) * d, 0.1, z + Math.sin(a) * d, { i: i, sy: 0.55, col: 0.8 + rnd() * 0.4 }); }
+    for (let i = 0; i < 7; i++) rnd();      // the shared stream stays where it was
+    const H = Math.min(1.25, r * 0.52);
+    coal(b, x, 0, z + 0.1, r + 0.1, r + 0.2, 26, 0.55, (dx, dz) => {
+      dz += 0.1; const d = Math.hypot(dx, Math.max(0, dz + r * 0.3) / 1.3), a = (r - 0.12 - d + 0.16 * Math.sin(dx * 2.3 + x) + 0.12 * Math.sin(dz * 3.1 + dx * 1.3 + z)) * 0.7;
+      return a < 0 ? a : H * (1 - Math.exp(-a / H)) * (1 - 0.28 * MO.clamp((-dz - r * 0.45) / (r * 0.55), 0, 1)); });
     for (let i = 0; i < 4; i++) b.box('planks_dark', 2 * r + 0.6, 0.24, 0.16, x, 0.12 + i * 0.24, z - r - 0.15, { ch: 0.01, col: 0.4 });
     b.col(x, 0.6, z, 2 * r, 1.2, 2 * r + 0.4, 'dirt');
   };
