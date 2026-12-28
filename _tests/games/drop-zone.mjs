@@ -529,6 +529,25 @@ export default {
         m.traverseVisible(o => { if (!o.isMesh) return; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); n++; if (v.y < D.groundAt(v.x, v.z, v.y + 1) - .05) u++; } }); return [m.visible && !__b.alive, u / n]; });
       t.need(shown, 'no body lying there'); t.check(under < .03, `${(under * 100).toFixed(0)}% of the body is under the ground`);
     },
+    'knocked out at the foot of a ramp or on its top lip, the body comes to rest on one side of the bend': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); const D = __dz, p = D.player; __b.local = false; p.mats = 999; p.yaw = 0; p.pitch = 0; D.tryBuild(D.playerBuildSpec('ramp'), p); window.__r = D.ramps[D.ramps.length - 1]; D.teleport(p.pos.x + 9, p.pos.z + 3, p.pos.y); });
+      await t.run(300);
+      // a bot each at the foot and at the top, facing up and down the ramp: how far it is from the foot along it, and whether it faces uphill
+      const cases = [[-.4, 0], [.3, 1], [.3, 0], [4.2, 1], [4.2, 0]];
+      await t.eval(cases => { const D = __dz, r = __r, [dx, dz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][r.dir], bots = [...D.bots.values()].filter(b => b.alive);
+        window.__dead = cases.map(([a, up], i) => { const b = bots[i]; b.st = 'ground'; b.present = true; b.local = false; b.ai = null; b.onGround = true; b.inv = [null, null, null, null]; b.vel.set(0, 0, 0);
+          b.yaw = Math.atan2(-dx, -dz) + (up ? 0 : Math.PI); const x = r.x0 + 2 + dx * (a - 2), z = r.z0 + 2 + dz * (a - 2); b.pos.set(x, D.groundAt(x, z, r.base + Math.max(0, Math.min(4, a)) + .5), z);
+          D.damageEntity(b, 999, false, null, b.pos.clone(), 'ar'); return b; }); }, cases);
+      await t.run(1200);
+      // for each body, the part of it (legs and all) that is more than 8 cm under the ground there or more than 80 cm over it
+      const off = await t.eval(() => { const D = __dz; return __dead.map(b => { const m = b.model, V = b.pos.constructor, v = new V(), M = m.matrix.constructor, P = D.LEG_GEO.attributes.position; let n = 0, bad = 0;
+        const see = () => { n++; const d = v.y - D.groundAt(v.x, v.z, v.y + .7); if (d < -.08 || d > .8) bad++; }; m.updateMatrixWorld(true);
+        m.traverseVisible(o => { if (!o.isMesh) return; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); see(); } });
+        for (const L of m.userData.legs) { L.updateMatrix(); const A = new M().multiplyMatrices(m.matrixWorld, L.matrix); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(A); see(); } }
+        return m.visible && !b.alive ? bad / n : 1; }); });
+      off.forEach((o, i) => t.check(o < .04, `knocked out ${cases[i][0]} m up the ramp facing ${cases[i][1] ? 'up' : 'down'} it, ${(o * 100).toFixed(0)}% of the body is sunk in or hanging in the air`));
+    },
     'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held': async t => {
       await t.page.emulateMedia({ reducedMotion: 'reduce' }); await t.load(true); await field(t);
       await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); });
@@ -1179,6 +1198,7 @@ export default {
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
+    { name: 'a body stays across the end of a ramp', find: 'if(!F.lie)rampSettle(e,F);', put: '', test: 'knocked out at the foot of a ramp or on its top lip, the body comes to rest on one side of the bend' },
     { name: 'a body on a slope stays level', find: 'F.nq,Math.sin(pit)**2*', put: 'F.nq,0*', test: 'knocked out on a slope, the body lies along the ground instead of half inside the hill' },
     { name: 'reduced motion tips the body on its side into the ground', find: 'fallPose(e,u,RM?9:t,Math.max(.001,sc));', put: 'if(RM){m.rotation.set(0,e.yaw,1.5);m.position.set(e.pos.x,e.pos.y+.25,e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));', test: 'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held' },
     { name: 'the flash of a tipped gun stays at the wall', find: 'if(tip&&gunUp(e))dir=barrelDir(e).clone();', put: 'if(tip&&gunUp(e))q=p;', test: 'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there' },

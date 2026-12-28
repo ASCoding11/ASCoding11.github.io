@@ -8142,6 +8142,31 @@ function slopeQ(x,z,y,q){const g0=groundAt(x,z,y+.6),at=(dx,dz)=>groundAt(x+dx,z
   return q.setFromUnitVectors(_sU,_sn.set(-s(.55,0),1,-s(0,.55)).normalize())}
 // turns the model by `w` of that tilt about the spot on the ground
 function tiltAbout(m,x,y,z,q,w){_sq.identity().slerp(q,w);_sn.set(x,y,z);m.position.sub(_sn).applyQuaternion(_sq).add(_sn);m.quaternion.premultiply(_sq)}
+// A body that would lie across a ramp's foot or its top lip (December 2026) sank into it or hung out over nothing. It is
+// carried on along the ramp as it falls, to the side its hips are on (the other if that side has no floor or no room), so
+// that all of it lies on one surface. KO_HEAD, KO_FEET, KO_HALF: how far a lying body reaches from its hips. Drawing only.
+const KO_HEAD=.95,KO_FEET=.8,KO_HALF=.3,KO_SLIDE=1.5,KO_D=[[1,0],[0,1],[-1,0],[0,-1]],NBK=[],_kn=new V3();
+function rampSettle(e,F){
+  const x=e.pos.x+F.x,z=e.pos.z+F.z,y=e.pos.y,yaw=e.yaw+F.turn,hx=-F.way*Math.sin(yaw),hz=-F.way*Math.cos(yaw);
+  near(rhash,x-1,z-1,x+1,z+1,NBK);
+  for(const r of NBK.slice()){
+    const [dx,dz]=KO_D[r.dir],a=rampT(r,x,z)*4,c=hx*dx+hz*dz,w=Math.sqrt(Math.max(0,1-c*c))*KO_HALF,lo=Math.min(c*KO_HEAD,-c*KO_FEET)-w,hi=Math.max(c*KO_HEAD,-c*KO_FEET)+w,
+      surf=t=>r.base+.15+clamp(t,r.t0*4,r.t1*4);
+    if((r.dir&1?x<r.ax0-.2||x>r.ax1+.2:z<r.az0-.2||z>r.az1+.2)||Math.abs(surf(a)-y)>1.1)continue;
+    for(const out of [-1,1]){
+      const E=(out<0?r.t0:r.t1)*4,hE=surf(E),flat=(a-E)*out>0;
+      const past=E+out*.4-a,gp=groundAt(x+dx*past,z+dz*past,hE+.5);
+      if(Math.min(E-a-lo,a+hi-E)<.12&&(flat?gp>hE-.5:Math.abs(a-E)>.6))continue;   // (hips out past a lip over a drop always move)
+      if(Math.abs(gp-hE-out*.4)<.12)continue;   // (another ramp goes on from here: no bend)
+      for(const f of [flat,!flat]){
+        const to=out<0?(f?Math.min(a,E-hi-.05):Math.max(a,E-lo+.05)):(f?Math.max(a,E-lo+.05):Math.min(a,E-hi-.05)),d=to-a;
+        if(Math.abs(d)>KO_SLIDE)continue;
+        const nx=x+dx*d,nz=z+dz*d;let ny=surf(to);
+        if(f){ny=groundAt(nx,nz,hE+.45);if(ny<hE-.5||[lo,hi].some(q=>Math.abs(groundAt(nx+dx*q,nz+dz*q,ny+.6)-ny)>.6))continue}
+        if(d){const s=Math.sign(d);if(raycast([x,Math.max(hE,ny)+.55,z],[dx*s,0,dz*s],Math.abs(d)+.4,e,false).t<Math.abs(d)+.4)continue}
+        F.x=nx-e.pos.x;F.z=nz-e.pos.z;F.dy=ny-y;
+        if(f)slopeQ(nx,nz,ny,F.nq);else F.nq.setFromUnitVectors(_sU,_kn.set(-dx,1,-dz).normalize());
+        return}}}}
 function fallPose(e,u,t,sc){
   const m=e.model;let F=u.fall;
   if(!F||t<F.t){
@@ -8154,6 +8179,7 @@ function fallPose(e,u,t,sc){
     if(D>.01){X/=D;Z/=D;const r=raycast([e.pos.x,y+.6,e.pos.z],[X,0,Z],D+.9,e,false),go=Math.min(D,Math.max(0,r.t-.9));F.x=X*go;F.z=Z*go}
     F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
     F.nq=slopeQ(e.pos.x+F.x,e.pos.z+F.z,e.pos.y+F.dy,new THREE.Quaternion());
+    if(!F.lie)rampSettle(e,F);
     u.hit=null;u.fp=null}
   F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
   u.gun.visible=false;if(F.lie){const q=sm01(t/.4);m.position.copy(e.pos);u.up=u.rp=0;kickClear(u);u.dk=Math.min(1,F.dk+t/.25);lowBody(e,u,.016,e.yaw,0,0,0,q);const pf=u.pf;pf.fill(0);posePut(u,pf);lowArms(e,u,q);m.scale.setScalar(BS*sc);return}   // (was down already: the arms and knees give way)
