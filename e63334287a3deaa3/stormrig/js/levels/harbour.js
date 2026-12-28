@@ -210,7 +210,7 @@
       var every = first.concat(second, wisps); yield until(reserve(every), 0, 'Clear the square'); more = null; K.unmark(); SR.slow(.25, .7); goal(null); heat(0); yield 1.6; SR.Menu.checkpoint(2);   // (one count for both of them: nobody is counted anew)
     }
     // while Kit is down three more come running up from the quay (as many as are out of it, at most)
-    function reserve(l) { more = function () { var n = Math.min(3, l.filter(function (m) { return !m.alive; }).length); for (var i = 0; i < n; i++) l.push(man(['hand', 'lampman', 'hand'][i], [404 + i * 3, null, 700.5, .6])); }; return function () { return l; }; }
+    function reserve(l) { more = function () { var n = Math.min(3, l.filter(function (m) { return !m.alive; }).length); for (var i = 0; i < n; i++) l.push(man(['hand', 'lampman', 'hand'][i], [404 + i * 3, null, 703, .6])); }; return function () { return l; }; }
     // wisps, down out of the cloud
     function swarm(n, r) { var a = Math.random() * 6; for (var i = 0; i < n; i++) { a += 6.28 / n; wisps.push(SR.Foes.wisp(P.pos.x + Math.sin(a) * r * 1.6, Math.max(24, P.pos.y) + M.rnd(75, 100), P.pos.z + Math.cos(a) * r * 1.6, {})); } }
 

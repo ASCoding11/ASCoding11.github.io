@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.4', title: 'Trivium: your streak and bests are always kept', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Start the daily ten just before midnight and finish after it: your streak carries on.',
+      'Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.',
+      'The menu no longer shows a streak you have already lost.']},
+    {date: '2026-12-27', version: '2.248.3', title: 'Docket\'s pages now say it works with Moodle and Schoology', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Docket\'s page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.']},
     {date: '2026-12-27', version: '2.248.2', title: 'Dark Splash with friends keeps up on slow computers', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.',

@@ -70,3 +70,5 @@ in Survival or Blitz. Test hooks: `__tv` (a solo game, and a contest that never 
 **Loading:** the question files and Firebase are at the end of the `<body>`, right before the game's script, so a slow phone
 shows the menu first (they were in the `<head>`, and the page stayed blank until all of them had arrived). A new category's
 file goes there too. `earlytap.js` keeps a tap made on the menu in the meantime.
+
+**What a solo game saves, and when.** The daily ten count at the tenth answer (`countDay`), not at See results, and they count for the day they belong to (`solo.date`): ten begun before midnight and finished after it keep the streak. Survival and Blitz keep a new best at the answer that makes it (`keepBest`), so closing the page loses nothing. The menu shows a streak only while it is alive, that is when the last day played is today or yesterday (or tomorrow, for a player who has flown west). Keys: `trivium.daily.<date>`, `trivium.streak`, `trivium.best.survival`, `trivium.best.blitz`.
