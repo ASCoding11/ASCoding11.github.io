@@ -304,7 +304,7 @@
     a = m.held[0]; b = m.held[1]; c = m.held[2]; d = m.held[3];
     q[i] = d * x + a * u + b * z - c * y; q[i + 1] = d * y + b * u + c * x - a * z; q[i + 2] = d * z + c * u + a * y - b * x; q[i + 3] = d * u - a * x - b * y - c * z;
   }
-  function mixUpper(P, S, w, tmp, yaw) { if (w > 0.001) A.mix(P, meshSpace(P, tmp ? A.copy(tmp, S) : S, yaw), w, MASK.upper); }
+  function mixUpper(P, S, w, tmp, yaw, was) { if (w > 0.001) A.mix(P, meshSpace(P, tmp ? A.copy(tmp, S) : S, yaw), w, MASK.upper, was); }
 
   // ------------------------------------------------------------------ locomotion sets
   // Three sets of legs: at ease (0), weapon up or fists up (1: knees bent, the body quiet over them) and crouched (2);
@@ -975,15 +975,15 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
-        var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1);
+        var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1); if (!m.was) { m.was = {}; m.was2 = {}; }
         if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); onSpot(T1, P); }
         if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
         if (sp1) turn += sp1.v * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
-        if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
-        else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w); }
-        else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2); A.mix(P, T1, w * nb * still); }
-        else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D); }
-        else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
+        if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower, m.was2); A.mix(P, T1, w, MASK.upper, m.was); }
+        else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w, null, m.was); }
+        else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2, 0, m.was); A.mix(P, T1, w * nb * still, null, m.was2); }
+        else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D, m.was); }
+        else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D, m.was);
         if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, markOf(m))) * d.hips * w * (1 - still);
       } else if (d.proc === 'getUp') {
         A.sample(m.c, Math.min(m.t * m.g.speed, m.g.end), T1); A.mix(P, T1, w);
