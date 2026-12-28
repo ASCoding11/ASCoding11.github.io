@@ -102,6 +102,8 @@ const feetGap = t => async (key, spot) => { const run = async ms => { if (!spot)
         for (let i = 0; i < 24; i++) { await run(34); least = Math.min(least, await t.eval(spot => { const p = __dz.player, m = p.model, V = p.pos.constructor; if (spot && !p.onGround) return 0; m.updateMatrixWorld(true);
           const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); }, spot)); }
         await t.eval(() => { __dz.keys.clear(); }); return +least.toFixed(2); };
+// a Mac shortcut, such as Cmd and a letter: the letter's own keyup never comes
+const cmd = (t, code, key) => t.eval(([code, key]) => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', code, key, true); say('keyup', 'MetaLeft', 'Meta', false); }, [code, key]);
 export default {
   ready: () => window.__dz && !document.querySelector('#menu').hidden,
   start: async t => { await t.press('#play'); await t.needs(() => __dz.inMatch && __dz.matchT() > __dz.busLine.tIn, 15000, 'the plane never set off'); },
@@ -724,6 +726,9 @@ export default {
         const back = await head(); t.check(Math.abs(Math.atan2(Math.sin(back[0] - yaw), Math.cos(back[0] - yaw))) < 0.15 && back[1] > -0.2, 'the head did not come back');
       }
     },
+    'a Mac shortcut does not leave you walking by itself': async t => {
+      await land(t); await t.run(300); const at = () => t.eval(() => [__dz.player.pos.x, __dz.player.pos.z]); await cmd(t, 'KeyS', 's'); await t.run(100); const a = await at(); await t.run(700); const b = await at(); t.check(Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2, 'you walk on by yourself after Cmd and S');
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -736,6 +741,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },
     { name: 'a late replay is left on the screen', find: 'new MutationObserver(shutReplay).observe(document.body,{childList:true});', put: '', test: 'the replay of the last match is not over the next one' },
