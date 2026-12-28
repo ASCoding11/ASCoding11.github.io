@@ -58,5 +58,12 @@ const DB = require('./fakedb.js')(), ONLINE = HOME.replace(/ironveil.*/, 'warzon
       const w = document.getElementById('h-msg'); MO.hud.msg('Your team has taken the strongpoint'); frames(1); const b = words(w), g = world((b.left + b.right) / 2, (b.top + b.bottom) / 2, 40); g.label = 'A'; g.col = '#5aa0e0'; g.cls = 'us'; H.setMarks([g]); frames(60); if (seen(document.querySelector('.h-mark'))) bad.push('the letter through a notice'); MO.time += 9; frames(60); if (!seen(document.querySelector('.h-mark'))) bad.push('the letter did not come back');
       return { bad: bad, tried: tried }; });
     check(!r.bad.length, 'Warzone: a letter is not on the name of a man of yours, and both stay (' + r.tried + ' tried)', r.bad); }
+  // the grenade warning and the "hold E" words, both up at once: neither may cover the other, the crosshair or the arrow
+  const over = []; for (const [w, h] of [[1280, 640], [1440, 789], [1728, 990], [1920, 1080]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400);   // (the HUD is scaled again a moment after the window changes)
+    over.push(...await p.evaluate(([w, h]) => { const $ = (i) => document.getElementById(i), n = $('h-nade'), box = (e) => e.getBoundingClientRect(), hit = (a, c) => a.width && c.width && a.top < c.bottom && c.top < a.bottom && a.left < c.right && c.left < a.right;
+      MO.hud.prompt('Hold to plant the charge', 0.4); n.classList.add('on'); n.lastElementChild.textContent = 'Grenade! Get away'; n.firstElementChild.style.transform = '';
+      const words = box(n.lastElementChild), mid = { top: innerHeight / 2 - 20, bottom: innerHeight / 2 + 20, left: innerWidth / 2 - 20, right: innerWidth / 2 + 20, width: 40 }, with_ = { prompt: box($('h-prompt')), crosshair: mid, arrow: box(n.firstElementChild) };
+      const bad = words.width ? Object.keys(with_).filter((k) => hit(words, with_[k])).map((k) => w + 'x' + h + ' ' + k) : [w + 'x' + h + ' no warning']; MO.hud.prompt('', 0); n.classList.remove('on'); return bad; }, [w, h])); }
+  check(!over.length, 'the grenade warning covers neither the prompt, the crosshair nor its own arrow', over);
   check(!errs.length, 'no errors on the page', errs); await b.close(); console.log(failed ? failed + ' FAILED' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
