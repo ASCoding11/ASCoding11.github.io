@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.6', title: 'Connecting to a game, now all in Spanish', kind: 'fix',
+     tags: ['Spanish', 'Online play'], items: [
+      '“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.',
+      'So does Lokop\'s “Finding a room…” when you press Quick match.']},
+    {date: '2026-12-28', version: '2.249.5', title: 'Pitchside: matches start with a much smaller download', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On computers, a match now needs about half the download it did, and about a third less memory.',
+      'Players look the same on the pitch.']},
     {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
      tags: ['Showdown'], items: [
       'Screen readers now read each Showdown card by its name, in English or Spanish.',

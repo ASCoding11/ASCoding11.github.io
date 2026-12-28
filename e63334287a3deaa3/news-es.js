@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Connecting to a game, now all in Spanish": "Conectarse a una partida, ahora todo en español",
+    "“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.": "El mensaje «Conectando…» de Boostball, Slither Snake, Tower Defense y Showdown ahora sale en español cuando el sitio está en español.",
+    "So does Lokop's “Finding a room…” when you press Quick match.": "También el «Buscando una sala…» de Lokop cuando eliges Partida rápida.",
+    "Spanish": "Español",
+    "Online play": "Juego en línea",
+    "Pitchside: matches start with a much smaller download": "Pitchside: los partidos empiezan con una descarga mucho menor",
+    "Pitchside": "Pitchside",
+    "On computers, a match now needs about half the download it did, and about a third less memory.": "En ordenadores, un partido necesita ahora más o menos la mitad de la descarga y un tercio menos de memoria.",
+    "Players look the same on the pitch.": "Los jugadores se ven igual en el campo.",
     "Showdown: cards read out loud": "Showdown: las cartas se leen en voz alta",
     "Screen readers now read each Showdown card by its name, in English or Spanish.": "Los lectores de pantalla ahora leen cada carta de Showdown por su nombre, en inglés o en español.",
     "Showdown": "Showdown",
