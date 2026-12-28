@@ -123,6 +123,17 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'looking steeply up, your body drops under the crosshair and the view still points where the shot goes': async t => {
+      await field(t);
+      for (const pitch of [1, 1.45]) {
+        await t.eval(pitch => { const p = __dz.player; p.yaw = 0; p.pitch = pitch; }, pitch); await t.run(900);
+        const [off, top] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera, V = p.pos.constructor; c.updateMatrixWorld(true);
+          const f = new V(-Math.sin(p.yaw) * Math.cos(p.pitch), Math.sin(p.pitch), -Math.cos(p.yaw) * Math.cos(p.pitch)), q = new V(p.pos.x, p.pos.y + 1.25, p.pos.z);
+          const seen = q.clone().applyMatrix4(c.matrixWorldInverse).z < 0; return [c.getWorldDirection(new V()).angleTo(f), seen ? q.project(c).y : -9]; });
+        t.check(off < .02, `looking up ${pitch}: the view points ${(off * 57.3).toFixed(1)} degrees off the shot line`);
+        t.check(top < -.45, `looking up ${pitch}: your chest is at ${top.toFixed(2)} of the way up the view (under -0.45 wanted)`);
+      }
+    },
     'one countdown at the start of a match': async t => {
       await t.press('#play'); await t.needs(() => __dz.inMatch, 9000, 'the match never began');
       const seen = [];
@@ -880,6 +891,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'the view does not lift when you look up', find: 'const h=1.4*sm01((vp-.1)/.7)', put: 'const h=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },

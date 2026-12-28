@@ -8722,7 +8722,14 @@ function looseOf(k){let im=looseIM[k];if(!im){let geo;if(GUN_MAG[k])geo=rlCut(GU
 function emptyOf(src,k){let im=emptyIM.get(src);if(!im)emptyIM.set(src,im=rlMesh(rlCut(src.geometry,k,false),src.material));return im}
 const RELOAD_ST={mag:[[.2,'out'],[.58,'in'],[.85,'rack']],hc:[[.12,'open'],[.3,'shell'],[.42,'shell'],[.54,'shell'],[.82,'shut']],
   sg:[[.14,'shell'],[.28,'shell'],[.42,'shell'],[.56,'shell'],[.7,'shell'],[.88,'rack']],sr:[[.14,'open'],[.5,'in'],[.86,'shut']]};
-const _kc=new V3();let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
+// The camera's lift (December 2026): the whole view moves up its own screen-up, never turning, so the crosshair line is still the
+// shot line. It lifts as you look steeply up: your body drops under the crosshair instead of filling the view.
+const _kc=new V3(),_cu=new V3();let camLift=0;
+function liftFor(pivot,U,vp){
+  const h=1.4*sm01((vp-.1)/.7);if(h<.01)return 0;
+  const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h;   // not up through a ceiling
+}
+let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
 function updateCamera(dt){
   const tgt=camTarget();
   if(!tgt){
@@ -8762,13 +8769,15 @@ function updateCamera(dt){
   const so=(1-camAir)*(side&&side.hit?Math.max(0,side.t-.25):camSide);
   const pivot=_cp.copy(head).addScaledVector(r,so);
   const near=ads&&w?w.ad:4,want=near+(7-near)*camAir,back=_cb.copy(f).negate();
+  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(pivot,U,vp);
+    camLift=airy?0:camLift+(to-camLift)*(1-Math.exp(-dt*(to>camLift?12:5)));pivot.addScaledVector(U,camLift)}
   const res=raycast(arr(pivot),arr(back),want,null,false);
   const d=res.hit?Math.min(want,Math.max(.3,res.t-.25)):want;
   camDist=d<camDist?d:camDist+(d-camDist)*Math.min(1,dt*8);
   setNear(airy?.5:camDist<1.2?.08:.15);   // pulled in against a wall: a nearer plane so the wall isn't cut open
   camera.position.copy(pivot).addScaledVector(back,camDist);
   {const gy=terrainH(camera.position.x,camera.position.z)+.25;if(camera.position.y<gy)camera.position.y=gy}   // never under the land
-  camera.lookAt(_cl.copy(pivot).addScaledVector(f,20));
+  camera.lookAt(_cl.copy(camera.position).addScaledVector(f,20));   // the view's own direction: the shot line is the crosshair's
   // a crowbar hit of yours: a small shake for about a sixth of a second (not with reduced motion)
   // a crowbar hit of yours: the view is nudged the way the blow went (in and down, with a slight roll) in 30 ms and settles
   // over about a fifth of a second, with a little jolt (not with reduced motion; the aim itself doesn't move)

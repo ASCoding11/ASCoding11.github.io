@@ -661,6 +661,12 @@ is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerb
 from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
 picture. Shots still go from the camera through the crosshair, so they land where you see it.
 
+**Looking steeply up (`liftFor`, `camLift`, December 2026):** the camera and its shoulder pivot move up the view's own
+screen-up (nothing turns), from a pitch of about 0.1 to 1.4 m at 0.8 and over, so your body drops under the crosshair
+instead of filling the view. A ray up from the pivot keeps it under ceilings. The view direction is always the yaw and
+pitch (`lookAt` from the camera, not from the pivot), so the shot line is the crosshair's, also when the ground has
+pushed the camera up.
+
 **Jump (`wantsJump`):** a press up to 0.13 s before the feet touch down jumps as they do, and one up to 0.1 s after walking
 off an edge still jumps. Not while sliding down a cliff, and never a second jump in the air.
 `jumpClock` runs both times down every frame, before any early return of `updatePlayer`, so no press is left over from a
