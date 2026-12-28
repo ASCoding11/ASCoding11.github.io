@@ -407,7 +407,7 @@
     // Marlow's hands: all of him behind each one
     right: { plant: true, dur: 0.56, hit: [0.14, 0.22], go: 0.08, clip: 'cross2', c0: 0.03, c1: 0.95, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.07, out: 0.22, soft: 0.26 },
     left: { plant: true, dur: 0.6, hit: [0.17, 0.26], go: 0.09, clip: 'hook2', c0: 0.02, c1: 0.9, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.08, out: 0.22, soft: 0.28 },
-    haymaker: { plant: true, dur: 0.72, hit: [0.17, 0.26], go: 0.1, step: true, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.13, out: 0.26, soft: 0.34 },
+    haymaker: { plant: true, dur: 0.72, hit: [0.17, 0.26], go: 0.1, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.13, out: 0.26, soft: 0.34 },
     // how the other two finish: Dez all the way round, Pip off the ground
     whirl: { plant: true, dur: 0.84, hit: [0.26, 0.38], go: 0.1, clip: 'whirl', c0: 0.04, c1: 1.32, mark: 0.35, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.2 },
     hopKick: { plant: true, dur: 0.78, hit: [0.26, 0.38], go: 0.14, clip: 'hopKick', c0: 0, c1: 1.1, mark: 0.39, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.18 },
@@ -826,7 +826,7 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var PW = 0, PL = null, MF = 0, KF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var PW = 0, PL = null, MF = 0, KF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
@@ -844,14 +844,13 @@
         rw *= m.w * (m.fadeOut > 0 ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1);
         if (rw > reachW) { reachW = rw; reach = d.reach; }
       }
-      if (d.step) SW = Math.max(SW, m.env);
       if (d.pose === 'guard') guardW = Math.max(guardW, m.env);
       if (d.fist) fist = Math.max(fist, m.env > 0.01 ? 1 : 0);
       if (d.clip && (d.mask === 'upper' || d.mask === 'strike')) strikeW = Math.max(strikeW, m.env);
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._KF = KF; this._plantW = PW; if (PL) this._plantF = PL; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._KF = KF; this._plantW = PW; if (PL) this._plantF = PL; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
@@ -1216,7 +1215,7 @@
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     // (a blow that cuts a kick short doesn't cut the feet loose: the hold lets go over a sixth of a second)
-    var pw = this._plantK = Math.max(this._plantW || 0, (this._plantK || 0) - dt / .16), lockW = Math.max(1 - M.smooth(mW / 0.3), pw) * free * (1 - this._stepW);
+    var pw = this._plantK = Math.max(this._plantW || 0, (this._plantK || 0) - dt / .16), lockW = Math.max(1 - M.smooth(mW / 0.3), pw) * free;
     // a blow that throws him across a gap: he springs off the floor and comes down as he gets there, never dragging both feet along it
     var gv = Math.hypot(gx, gz) / Math.max(dt, .001), gl = this._glide = snap ? 0 : M.clamp((this._glide || 0) + (pw > 0 && gv > GLIDE.at && gv < 60 ? dt / GLIDE.up : -dt / GLIDE.down), 0, 1), gf = (_ft.l.x - _ft.r.x) * gx + (_ft.l.z - _ft.r.z) * gz > 0 ? 'l' : 'r';
     if (gl > 0) for (i = 0; i < 2; i++) { s = FS[i]; _gh[s] = M.smooth(gl) * (s === gf ? GLIDE.front : GLIDE.back) * this.hs * free; _ft[s].y += _gh[s]; } else _gh.l = _gh.r = 0;
