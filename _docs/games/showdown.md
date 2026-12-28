@@ -32,7 +32,8 @@ and gives the table the space to the left. The moving parts are the deal, the ca
 slow halo on whoever's turn it is; all of them are switched off under `prefers-reduced-motion`. None of this is sent
 to other players. It has Spanish: its words are in `showdown/es.js` (lang.js), with a Language switch on the menu;
 the hand log and table messages still travel between players in English, and each page shows them in its own
-language (`SD_TR()` in es.js).
+language (`SD_TR()` in es.js). Every face-up card is `role="img"` with its name for screen readers ("Ace of spades");
+es.js builds the 52 Spanish names from the ranks and suits.
 
 **Wardrobe (hidden: captains only for now).** `SD_PUBLIC = false` and `wardOn()` (captains.js's
 `may(false, 'wardrobe', 'sd-wardrobe')`; `?wardrobe=1` for tests on localhost or in an automated browser) decide
