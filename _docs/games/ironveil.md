@@ -657,7 +657,9 @@ or prone), over its own hull too (its own colliders don't count in `look()`; unt
 stood within about 35 m in front of its gun), remembers where it saw you for 11 s and hears your shots up to 60 m. Its first shell comes 3.2 s after it
 sees you, then one every 7.5 to 9.5 s, and shells at the same place land closer each time (5.5 m off, then 3, 1.6
 and 1: the first is a warning to run, and never bursts within `warn`, 2.6 m, of you unless walls all round leave no
-other spot), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
+other spot. On Veteran it took 55 of 100 health as a rule, twice Regular's, because his better aim and the harder hits
+both counted; now the first one is aimed as on Regular and keeps about 3.1 m away, so it costs you the same, about 30, and only
+the later ones are Veteran's), starting again from the first when you move 3 m (test: `tests/tank.js`); a shell hurts you within 7.5
 m (150 right at it, falling off with the square of the distance) and soldiers within 8 m. Its machine guns fire
 bursts that walk onto you, each round hitting by the same odds as an enemy machine gunner's, and standing in front
 of it while it drives costs 45 health a second. All its numbers are `MO.TUNE.tank`. Bullets spark off it and
