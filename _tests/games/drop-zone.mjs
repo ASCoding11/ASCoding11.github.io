@@ -138,7 +138,8 @@ export default {
     'a shot kicks the body behind the gun, on you and on another player, and the head stays where a shot at it counts': async t => {
       await field(t); await t.run(600);
       await t.eval(() => { clearInterval(window.__pin); const D = __dz, b = window.__b, at = b.pos.clone(); window.__at = at; window.__aty = 0;
-        window.__pin = setInterval(() => { const a = window.__at; b.local = !window.__far; b.present = b.hittable = true; b.st = 'ground'; b.onGround = true; b.pos.copy(a); b.vel.set(0, 0, 0); b.ai = null; b.yaw = window.__aty; b.pitch = 0; }, 16); });
+        window.__pin = setInterval(() => { const a = window.__at; b.local = !window.__far; b.present = b.hittable = true; b.st = 'ground'; b.onGround = true; b.pos.copy(a); b.vel.set(0, 0, 0); b.ai = null; b.yaw = window.__aty; b.pitch = 0;
+          for (const e of [b, D.player]) if (e.model) e.model.userData.still = 0; }, 16); });   // (no standing-about sway under the measurements: what is left 1.2 s on is then the kick's own)
       const bad = [], least = { pi: 3, hc: 8, sm: 2.5, ds: 2.5, sg: 10, as: 5.5, ar: 4.5, hr: 5, sr: 11, ss: 7 };
       for (const ground of ['flat', 'slope']) {
         if (ground === 'slope') await t.eval(() => { const D = __dz, p = D.player, r = D.ramps.find(r => r.piece == null); D.keys.clear(); D.teleport(r.ax0 + 2, r.az0 + 2, D.rampH(r, r.ax0 + 2, r.az0 + 2)); window.__at.set(r.ax0 + 1, D.rampH(r, r.ax0 + 1, r.az0 + 2), r.az0 + 2); window.__aty = p.yaw = 0; });
@@ -787,7 +788,7 @@ export default {
     { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
     { name: 'the arms stay put through a jump', find: 'jw=u.jw=(u.jw||0)+((hop&&', put: 'jw=u.jw=(u.jw||0)+((0&&', test: 'a jump throws the free arm out, and it comes back after landing' },
     { name: 'a hit leaves the free arm hanging', find: 'const o=a*u.cbw;pf[2]', put: 'const o=0;pf[2]', test: 'a hit throws the free arm out, whichever side it lands on' },
-    { name: 'a fighter standing about is a statue', find: 'u.still>1?1:0', put: '0', test: 'standing about, a fighter looks round and shifts their weight, and stops when they move off' },
+    { name: 'a fighter standing about is a statue', find: 'u.still>3?1:0', put: '0', test: 'standing about, a fighter looks round and shifts their weight, and stops when they move off' },
     { name: 'a kneeling head cannot be hit', find: 'if(!online&&e.model&&e.model.userData.rk>0){', put: 'if(0){', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a bot stays on its knee', find: 'if(e.revT>0&&u.rvA>0)return e.revId;', put: 'if(e.revT>0)return e.revId;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'nobody drinks', find: 'to=sm01(e.useT/.3);', put: 'to=0;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },

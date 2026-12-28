@@ -8234,7 +8234,8 @@ function poseModel(e,dt){
   const yr=dt>0?wrapAng(ey-(u.py==null?ey:u.py))/dt:0;u.py=ey;
   const sy=Math.sin(ey),cy=Math.cos(ey),lat=e.vel.x*cy-e.vel.z*sy,fwd=-e.vel.x*sy-e.vel.z*cy;
   const sp=e.onGround?Math.hypot(e.vel.x,e.vel.z):0,rk=Math.min(1,sp/SPEED);
-  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?.55:.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
+  const gb=Math.max(0,1-(((u.dk||0)-.61)/.3)**2);   // (getting up: eased through the middle, where the head travels farthest)
+  u.dk=clamp((u.dk||0)+(dn?dt/.55:-dt/((u.up||0)<.5?.55*(1+.75*gb):.45)),0,1);const by=SQ&&!dn&&e.st==='ground'&&sp<2?kneelBy(e,sp,dt):null;if(by)u.rv=by;
   u.rk=clamp((u.rk||0)+(by?dt:-dt)/.3,0,1);const lo=u.dk>0||u.rk>0,lh=dn||!!by||u.dk>.45||u.rk>.5;u.lh=dn||by?1:0;
   if(!u.dk)u.rp=0;else if(dn){const q=revOf(e),v=u.rp||0;u.rp=q>v?Math.min(q,v+dt/1.2):Math.max(q,v-dt/.6)}u.own=!!u.rp&&ownSide(e);u.up=u.own?.72*liftAt(u.rp):0;   // (lh: the hands are busy with it; getting up they take the weapon again halfway) down, or on one knee by somebody who is (lowBody)
   // diving (looking well down) tips the skydive head-first with the arms swept back; looking ahead it is the spread-out
@@ -8371,11 +8372,11 @@ function poseModel(e,dt){
     pf[0]+=jw*(.12-.34*fall);pf[1]+=jw*(u.hj?.2:-.2)*(1-.5*fall);
     pf[2]+=(-1.25-.2*fall-pf[2])*a;pf[4]+=(-1.75+.3*fall-pf[4])*a;pf[12]+=(.6-.25*fall-pf[12])*a;
     if(cb){pf[16]+=.1*jw;pf[17]+=(.16-.1*fall)*jw}}
-  // standing about: after a second with nothing to do, the weight shifts and the chest comes round with it, they breathe,
+  // standing about: after three seconds with nothing to do, the weight shifts and the chest comes round with it, they breathe,
   // look to one side and the other, and now and then heft what's in their hand. Anything done puts it away at once.
-  const idle=!RM&&!far&&e.st==='ground'&&e.onGround&&sp<.2&&!dn&&!lo&&!bld&&!hh&&!lh&&!u.rp&&!u.fp&&!(e.aimK>.01)&&!(e.reloadT>0)&&!(e.useT>0)&&
+  const idle=!RM&&!far&&e.st==='ground'&&e.onGround&&sp<.2&&!dn&&!lo&&!bld&&!hh&&!lh&&!u.rp&&!u.fp&&!e.rch&&!(e.aimK>.01)&&!(e.reloadT>0)&&!(e.useT>0)&&
     now-(e.shotAt||-1e9)>1500&&now-(e.swAt||-1e9)>1500;
-  u.still=idle?(u.still||0)+dt:0;const iw=u.iw=(u.iw||0)+((u.still>1?1:0)-(u.iw||0))*(1-Math.exp(-dt*(idle?2.5:14)));
+  u.still=idle?(u.still||0)+dt:0;const iw=u.iw=(u.iw||0)+((u.still>3?1:0)-(u.iw||0))*(1-Math.exp(-dt*(idle?2.5:14)));
   if(u.iph==null)u.iph=Math.random()*6.283;
   if(iw>.005){const t=now*.001+u.iph,w=Math.sin(t*.8),breath=Math.sin(t*2.2),heft=Math.max(0,Math.sin(t*.63+2))**6,free=iw*u.cbw;
     pf[0]+=iw*.035*breath;pf[1]+=iw*.13*Math.sin(t*.8-.9);pf[14]+=iw*.05*w;
