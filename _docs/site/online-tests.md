@@ -8,7 +8,8 @@ phones, hosts who leave, full rooms, players who cheat.
 
 **Nothing live is ever touched.** Each browser's only way out is a proxy in `lab.mjs`, and it only knows stand-ins on this machine: the site from
 a folder, Google's own emulators for the Realtime Database and Firestore, the real game relay code from the `game-server` repo, and a fake
-sign-in. Anything else gets a 404, and the run lists it as blocked.
+sign-in. Anything else gets a 404, and the run lists it as blocked. The kept copy of the relay (`~/.cache/ascoding-online/game-server`) is brought
+up to that repo's main branch at the start of each run; `GAME_SERVER=<folder>` tests with another copy, which is left as it is.
 
 ```
 node .claude/scripts/online/run.mjs                    every online game through the same bad days (45 minutes with SLOTS=3)
