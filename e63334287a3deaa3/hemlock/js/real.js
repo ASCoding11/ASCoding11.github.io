@@ -136,10 +136,11 @@
     const s0 = i => Math.abs(X(i)) - 0.185;
     round(i => arm[i] > 0.7 && hand[i] < 0.5, null, s0, i => Math.atan2(Zz(i), Yy(i) - 1.44), i => Math.hypot(Zz(i), Yy(i) - 1.44),
       (an, s) => line(ARM, s) * (build ? 0.9 : 1), 0.025, 0.6, (i, s) => smooth(0.0, 0.08, s) * smooth(0.55, 0.5, s), (i, k) => { out[i * 3 + 1] = 1.44 + (Yy(i) - 1.44) * k; out[i * 3 + 2] = Zz(i) * k; });
-    return (made[id] = cuts({ P: out, N, U, W, skin, arm, leg, hand, I: Array.from({ length: ix.count }, (_, i) => ix.getX(i)) }));
+    return (made[id] = cuts({ P: out, N, U, W, skin, arm, leg, hand, I: Array.from({ length: ix.count }, (_, i) => ix.getX(i)) }, lod > 0));
   }
   // cut the triangles where the colour changes, so each edge between two colours is a clean line
-  function cuts(m) {
+  // (`far`: not at the shoulder, where a far body's edge can't be seen and only costs triangles)
+  function cuts(m, far) {
     const P = Array.from(m.P), N = Array.from(m.N), U = Array.from(m.U), W = m.W, one = { skin: Array.from(m.skin), arm: Array.from(m.arm), leg: Array.from(m.leg), hand: Array.from(m.hand) };
     let I = m.I;
     const mix = (a, b, t) => {
@@ -161,7 +162,7 @@
       }
       I = out;
     };
-    split(0, i => P[i * 3 + 1] > 1.25, i => armhole(P[i * 3], P[i * 3 + 1]));
+    if (!far) split(0, i => P[i * 3 + 1] > 1.25, i => armhole(P[i * 3], P[i * 3 + 1]));
     for (const s of ARM_CUTS) split(s, i => one.arm[i] > 0.5, i => Math.abs(P[i * 3]) - 0.185);
     for (const y of BODY_CUTS) split(y, i => one.arm[i] < 0.5, i => P[i * 3 + 1]);
     return Object.assign({ P, N, U, W, I }, one);
