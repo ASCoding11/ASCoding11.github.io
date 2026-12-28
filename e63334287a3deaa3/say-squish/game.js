@@ -128,7 +128,7 @@
   function jobs() { var s = saved(), tot = 0, shut = 0; $('jobs').replaceChildren.apply($('jobs'), Sh.JOBS.map(function (j, i) { var v = s[i] | 0, li = el('li'), b = el('button'), d = el('div'), t = el('span', 'tk'), k; tot += bits(v); b.type = 'button'; b.disabled = shut > 2; for (k = 0; k < 3; k++) t.append(el('i', v >> k & 1 ? 'on' : '')); d.append(el('strong', '', j.n), el('small', '', Sh.title({ kind: j.kind, tw: j.tw || '' }))); b.append(el('b', '', i + 1), d, t); b.onclick = function () { Snd.play('card'); doJob(i); }; li.append(b); if (!v) shut++; return li; })); $('tot').textContent = tot + ' / ' + Sh.JOBS.length * 3; }
   function solo() { kinds(); jobs(); go('solo'); }
   function aims(j) { return ['Finish in the top ' + Math.ceil(j.seats / 2), j.own, 'Come first']; }
-  function doJob(i) { var j = Sh.JOBS[i]; mode = 'solo'; job = i; one = ''; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], j.seats), skill: j.skill, plan: [{ kind: j.kind, tw: j.tw || '', dbl: false }] })); }
+  function doJob(i) { var j = Sh.JOBS[i]; mode = 'solo'; job = i; one = ''; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], j.seats), skill: j.skill, even: true, plan: [{ kind: j.kind, tw: j.tw || '', dbl: false }] })); }
   $('quick').onclick = function () { Snd.play('card'); mode = 'solo'; job = null; one = ''; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], 6), rounds: 5, had: had(), skill: 0.4 })); };
   function begin(m) { M = m; used = {}; seen = ''; over = tapped = false; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); $('endAims').hidden = true; }
 
@@ -147,7 +147,8 @@
   }
   // Secret dares (Sh.dare): on the card, a little sign in the round, and who did theirs afterwards. Only ever your own until the round is over
   function seat() { return mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); }
-  function dareCard() { var i = seat(), d = Sh.dare(M, M.at, i), t = d && Sh.dareText(M, d, i); $('inDare').hidden = !d; if (d) $('inDare').replaceChildren(el('b', '', 'Secret dare, +' + d.pts), el('span', '', t.charAt(0).toUpperCase() + t.slice(1) + '.' + (M.seats.some(function (q, j) { return j !== i && (q.uid || !q.bot); }) ? ' Don\'t tell!' : ''))); }
+  function rivalCard() { var r = M.at ? -1 : Sh.rival(M); $('inRival').hidden = r < 0; if (r >= 0) $('inRival').textContent = 'Watch out for ' + M.seats[r].name + '. They\'re the one to beat.'; }
+  function dareCard() { rivalCard(); var i = seat(), d = Sh.dare(M, M.at, i), t = d && Sh.dareText(M, d, i); $('inDare').hidden = !d; if (d) $('inDare').replaceChildren(el('b', '', 'Secret dare, +' + d.pts), el('span', '', t.charAt(0).toUpperCase() + t.slice(1) + '.' + (M.seats.some(function (q, j) { return j !== i && (q.uid || !q.bot); }) ? ' Don\'t tell!' : ''))); }
   function dareSign() {
     var d = me >= 0 ? Sh.dare(M, M.at, me) : null, got = d ? Sh.dared(M, M.at, me) : 0, done = !!d && got >= d.n, e = $('dare'); e.hidden = !d; if (!d) return;
     put(e, done ? 'Dare done! +' + d.pts : Sh.dareText(M, d, me, true) + ' ' + got + '/' + d.n); e.classList.toggle('on', done); if (done && !V.dared) { V.dared = true; again(e, 'hit'); Snd.play('good'); }
