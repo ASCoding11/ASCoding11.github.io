@@ -191,7 +191,9 @@
   function scores(S) { if (!V || !V.chips || !S) return; var top = Math.max.apply(null, S.ps.map(function (p) { return p.sum; })); V.chips.forEach(function (q, i) { put(q.b, String(S.ps[i].sum)); q.e.classList.toggle('top', top > 0 && S.ps[i].sum === top); }); dareSign(); }
   // the last second before a flash in a crowd of six or more: only words about you, so the picture can be seen
   function hush(S) { return S.n > 5 && S.ph === 'go' && S.t < 1.2; }
-  function word(t, p, col, dx) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x + (dx || 0), y: p.y + 1.5, z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); if (M && M.S && M.S.n > 5) { fx[fx.length - 1].y += 0.75; fx[fx.length - 1].small = 0.7; } }
+  // How high a word starts: over its own person's head and any face right behind it, but never so high that nobody can tell whose it is.
+  function clear(p, x) { var y = p.y + 1.5, S = M && M.S, k = SQ.scaleAt(p.z); if (S) S.ps.forEach(function (q) { if (Math.abs(SQ.project(q.x, 0, q.z).x - x * k) < 1) y = Math.max(y, SQ.project(q.x, q.y + (q.flat > 0 ? 0.8 : 1.9), q.z).y / k - p.z * SQ.RISE); }); return Math.min(y, p.y + (S && S.kind === 'pile' ? 2.2 : 2.8)); }
+  function word(t, p, col, dx) { if (fx.filter(function (q) { return q.k === 'w'; }).length > 1) return; fx.push({ k: 'w', t: t, x: p.x + (dx || 0), y: clear(p, p.x + (dx || 0)), z: p.z, a: 0, life: 0.7, r: (Math.random() - 0.5) * 0.4, c: col || C.paper }); if (M && M.S && M.S.n > 5) { fx[fx.length - 1].small = 0.7; } }
   function puff(p, n, col) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.28; fx.push({ k: 'p', x: p.x, y: p.y + 0.06, z: p.z, vx: Math.cos(a) * 1.6, vy: 0.6 + Math.random(), vz: Math.sin(a) * 0.8, a: 0, life: 0.35 + Math.random() * 0.25, c: col || C.paper, r: 0.06 + Math.random() * 0.08 }); } }
   function event(e) {
     if (!V || !M || !M.S || V.S !== M.S) return;

@@ -140,6 +140,8 @@ there were other rounds.
   keeps room below the stage for whoever holds the camera, so its people sit a little higher, and its status box (`#me`) sits under
   the scores instead of at the bottom, where it covered the holder. The keys
   hint sits 12 px off the bottom there, not 34, so it stays clear of the corner of Bad Mirror's wide photo. The countdown is a big number at the right on every wide screen, whichever layout the round has, so it's on nobody's face.
+  A pop-up word (SQUISH, BONK, WAAAH) starts above its own person's head and above any face right behind it (`clear` in `game.js`), at most 2.8 up, or
+  2.2 in Pile Up, where higher would put it in the dimmed part above the photo.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
