@@ -17,7 +17,7 @@
   var v0 = new V3(), v1 = new V3(), v2 = new V3(), tp = new V3(), mI = new T.Matrix4(), q0 = new T.Quaternion(), tq = new T.Quaternion(), e0 = new T.Euler(0, 0, 0, 'YXZ'), GRIP = null;
 
   function Hatch(m) {
-    this.m = m; this.o = SR.Props.make('hatch'); this.hold = HOLD; this.open = 0; this.press = 0; this.rec = 0; this.heat = 0; this.rung = 0; this.push = new V3(); this.p = new V3(.1, 1.15, .4); this.q = new T.Quaternion(); m.a.root.add(this.o); m.hatch = this;
+    this.m = m; this.o = SR.Props.make('hatch'); this.hold = HOLD; this.open = 0; this.press = 0; this.rec = 0; this.heat = 0; this.rung = 0; this.took = 9; this.push = new V3(); this.p = new V3(.1, 1.15, .4); this.q = new T.Quaternion(); m.a.root.add(this.o); m.hatch = this;
     this.hand = { l: { p: new V3(), w: 1, q: new T.Quaternion(), qw: .9, pole: new V3(.8, -.6, -.1) }, r: { p: new V3(), w: 0, tool: new T.Quaternion(), pole: new V3(-.7, -.7, -.3) } };
   }
   X.give = function (m) { return new Hatch(m); };
@@ -42,7 +42,7 @@
   };
   // a heavy one that it holds: he goes back half a pace, and it hangs a little lower
   HP.dent = function (h) {
-    var m = this.m, p = h.at || m.aim, d = h.dir; this.rec = 1; this.push.x += d.x * (h.force > 11 ? 3.8 : 2); this.push.z += d.z * (h.force > 11 ? 3.8 : 2); m.stag = .35; m.hitT = 0; m.wait = Math.max(m.wait, .5); X.sore(p, .45, .7);
+    var m = this.m, p = h.at || m.aim, d = h.dir; this.rec = 1; this.took = 0; this.push.x += d.x * (h.force > 11 ? 3.8 : 2); this.push.z += d.z * (h.force > 11 ? 3.8 : 2); m.stag = .35; m.hitT = 0; m.wait = Math.max(m.wait, .5); X.sore(p, .45, .7);
     F.sparks(p.x, p.y, p.z, -d.x, .5, -d.z, 14, { speed: 11 }); F.puff(p.x, p.y, p.z, 2, { s0: .2, s1: 1, a: .35 }); snd('heavyHit', p, { vol: .7, rate: 1.25 }); snd('clank', p, { rate: .5 }); m.a.flinch(d.x, d.z, .8);
   };
   // the Big Light: red, then gone
@@ -53,7 +53,7 @@
     var p = d.m.position; if (d.took > 2 || d.v.lengthSq() < 45) return; for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (f === d.owner || !f.throwBy || !f.alive || f.rag || f.ghost || f.line || f.hatch) continue; if (v0.subVectors(f.c, p).lengthSq() > .95) continue; d.took++; v1.copy(d.v).normalize(); SR.Combat.hit(f, 22, { kind: 'debris', from: p.clone(), dir: v1.clone(), at: p.clone(), force: 9 }); d.v.multiplyScalar(.7); snd('thud', p); snd('clank', p, { rate: .55 }); }
   }
   HP.lose = function (v, h) {
-    var m = this.m, o = this.o; if (m.hatch !== this) return null; m.hatch = null; if (m.a.handAt === this.hand) m.a.handAt = null; m.a.fists = null; if (o.parent) SR.R.scene.attach(o); else SR.R.scene.add(o);
+    var m = this.m, o = this.o; if (m.hatch !== this) return null; m.hatch = null; m.a.brace = 0; if (m.a.handAt === this.hand) m.a.handAt = null; m.a.fists = null; if (o.parent) SR.R.scene.attach(o); else SR.R.scene.add(o);
     v2.crossVectors(v1.set(0, 1, 0), v); if (v2.lengthSq() < .01) v2.set(1, 0, 0); E.toss(o, v, 14, { r: .05, flat: new V3(0, 0, 1), len: .57, w: v2.clone().normalize().add(v1.set(M.rnd(-.4, .4), M.rnd(-.4, .4), M.rnd(-.4, .4))).normalize(), ws: M.rnd(5, 9), each: h ? bowl : null, owner: m, took: 0 });
     m.hitT = 0; if (h) { var p = o.position; F.sparks(p.x, p.y, p.z, v.x, 4, v.z, 24, { speed: 14, size: 1.2 }); F.puff(p.x, p.y, p.z, 4, { s0: .3, s1: 1.7, speed: 2, a: .4 }); snd('heavyHit', p, { rate: .85 }); snd('cellBurst', p, { vol: .5, rate: 1.4 }); X.sore(p, .3, 1.2); SR.emit('hatch', m, h); } return o;
   };
@@ -74,10 +74,10 @@
 
   // ------------------------------------------------------------------ drawn: it hangs on his chest, a little late, and swings out of the way when he strikes
   HP.draw = function (al, dt) {
-    var m = this.m, a = m.a, o = this.o, r = a.root, back = !!m.line || m.letGo > 0, hit = m.hitT > 0 && m.hitT < m.hitAt + .32, k = 1 - Math.exp(-(back ? 60 : 15) * dt), e, w = 1 - this.hold / HOLD; this.open = M.damp(this.open, hit ? 1 : 0, hit ? 13 : 7, dt); this.rec = M.damp(this.rec, 0, 9, dt); e = M.smooth(this.open);
+    var m = this.m, a = m.a, o = this.o, r = a.root, back = !!m.line || m.letGo > 0, hit = m.hitT > 0 && m.hitT < m.hitAt + .32, k = 1 - Math.exp(-(back ? 60 : 15) * dt), e, w = 1 - this.hold / HOLD; var t = this.took += dt, b = a.brace = back || t > .8 ? 0 : M.smooth(M.sat(t / .09)) * (1 - M.smooth(M.sat((t - .32) / .45))); this.open = M.damp(this.open, hit ? 1 : 0, hit ? 13 : 7, dt); this.rec = M.damp(this.rec, 0, 9, dt); e = M.smooth(this.open);
     v0.setFromMatrixPosition(a.bones.spine_03.matrixWorld).applyMatrix4(mI.copy(r.matrixWorld).invert());     // his chest in his own frame, both as they were last drawn
     if (back) { tp.set(0, v0.y - .14, v0.z - .21); tq.setFromEuler(e0.set(.06, Math.PI, 0)); }
-    else { tp.set(v0.x * .7 + .10 + .30 * e, v0.y - .20 - .05 * w, v0.z * .7 + .44 - .16 * e - .09 * this.rec); tq.setFromEuler(e0.set(-M.clamp(m.aimP, -.5, .9) * .9 + .16 * this.rec, 1.05 * e + .05, -.20 * w + .25 * e)); }
+    else { tp.set(v0.x * .7 + .10 + .30 * e, v0.y - .20 - .05 * w - .03 * b, v0.z * .7 + .44 - .16 * e - .09 * this.rec - .06 * b); tq.setFromEuler(e0.set(-M.clamp(m.aimP, -.5, .9) * .9 + .16 * this.rec - .2 * b, 1.05 * e + .05, -.20 * w + .25 * e)); }
     this.p.lerp(tp, k); this.q.slerp(tq, k); o.position.copy(this.p); o.quaternion.copy(this.q); if (back) return;
     // his fist on the bar behind it, the arm across
     var h = this.hand.l; a.handAt = this.hand; a.fists = a.fists || { l: 1, r: 0 }; a.fists.l = 1; GRIP = GRIP || o.userData.gripL.position; r.updateWorldMatrix(false, false);
