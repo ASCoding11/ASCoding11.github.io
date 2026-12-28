@@ -123,6 +123,13 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'a low wall at your back does not hide your body': async t => {
+      await land(t);
+      // on the motel roof, your back to the parapet
+      await t.eval(() => { __dz.teleport(24.9, 145.8, 12); const p = __dz.player; p.yaw = 4.712; p.pitch = .25; }); await t.run(1200);
+      const [high, seen] = await t.eval(() => { const D = __dz, p = D.player, c = D.camera.position; return [c.y - p.pos.y, D.lineClear(c, p.pos.clone().setY(p.pos.y + .85))]; });
+      t.check(high > 1 && seen, `behind a low wall the camera is ${high.toFixed(2)} m above your feet (over 1 wanted) and ${seen ? 'sees' : 'does not see'} your hips`);
+    },
     'looking steeply up, your body drops under the crosshair and the view still points where the shot goes': async t => {
       await field(t);
       for (const pitch of [1, 1.45]) {
@@ -891,7 +898,8 @@ export default {
     },
   },
   breaks: [
-    { name: 'the view does not lift when you look up', find: 'const h=1.4*sm01((vp-.1)/.7)', put: 'const h=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
+    { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
+    { name: 'the view does not lift when you look up', find: 'const base=1.4*sm01((vp-.1)/.7)', put: 'const base=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
     { name: 'two countdowns before the plane sets off', find: "else if(t<0)stx=T('Boarding');", put: "else if(t<0)stx=T('Boarding')+' '+Math.ceil(-t);", test: 'one countdown at the start of a match' },
     { name: 'the last replay stays up into the next match', find: "lastHud='';shutReplay()}", put: "lastHud=''}", test: 'the replay of the last match is not over the next one' },

@@ -8723,11 +8723,16 @@ function emptyOf(src,k){let im=emptyIM.get(src);if(!im)emptyIM.set(src,im=rlMesh
 const RELOAD_ST={mag:[[.2,'out'],[.58,'in'],[.85,'rack']],hc:[[.12,'open'],[.3,'shell'],[.42,'shell'],[.54,'shell'],[.82,'shut']],
   sg:[[.14,'shell'],[.28,'shell'],[.42,'shell'],[.56,'shell'],[.7,'shell'],[.88,'rack']],sr:[[.14,'open'],[.5,'in'],[.86,'shut']]};
 // The camera's lift (December 2026): the whole view moves up its own screen-up, never turning, so the crosshair line is still the
-// shot line. It lifts as you look steeply up: your body drops under the crosshair instead of filling the view.
-const _kc=new V3(),_cu=new V3();let camLift=0;
-function liftFor(pivot,U,vp){
-  const h=1.4*sm01((vp-.1)/.7);if(h<.01)return 0;
-  const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h;   // not up through a ceiling
+// shot line. It lifts as you look steeply up (your body drops under the crosshair instead of filling the view), and by as much
+// again as it takes to see your chest when a low wall or rock behind you would hide it.
+const _kc=new V3(),_cu=new V3(),_cv=new V3(),_cz=new V3();let camLift=0;
+function liftFor(tgt,pivot,U,back,near,vp){
+  const base=1.4*sm01((vp-.1)/.7),top=2.4,feet=tgt.pos.y+(tgt.sy||0),head=(h)=>{if(h<.01)return 0;const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h};
+  for(const at of tgt.dn?[.45]:[.85,1.35])for(let i=0;i<6;i++){const h=head(base+(top-base)*i/5),q=_cv.copy(pivot).addScaledVector(U,h),t=raycast(arr(q),arr(back),near,null,false);
+    q.addScaledVector(back,t.hit?Math.min(near,Math.max(.3,t.t-.25)):near);q.y=Math.max(q.y,terrainH(q.x,q.z)+.25);
+    const to=_cz.set(tgt.pos.x,feet+at,tgt.pos.z).sub(q),L=to.length();
+    if(L<.6||!raycast(arr(q),arr(to.divideScalar(L)),L-.45,null,false).hit)return h}
+  return head(base);   // nothing this high clears it (a whole wall): only the lift for looking up
 }
 let attractYaw=0,shakeAt=0;const _bp=new V3(),_ch=new V3(),_cp=new V3(),_cb=new V3(),_cl=new V3();
 function updateCamera(dt){
@@ -8769,7 +8774,7 @@ function updateCamera(dt){
   const so=(1-camAir)*(side&&side.hit?Math.max(0,side.t-.25):camSide);
   const pivot=_cp.copy(head).addScaledVector(r,so);
   const near=ads&&w?w.ad:4,want=near+(7-near)*camAir,back=_cb.copy(f).negate();
-  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(pivot,U,vp);
+  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(tgt,pivot,U,back,near,vp);
     camLift=airy?0:camLift+(to-camLift)*(1-Math.exp(-dt*(to>camLift?12:5)));pivot.addScaledVector(U,camLift)}
   const res=raycast(arr(pivot),arr(back),want,null,false);
   const d=res.hit?Math.min(want,Math.max(.3,res.t-.25)):want;

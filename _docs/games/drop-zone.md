@@ -666,6 +666,8 @@ screen-up (nothing turns), from a pitch of about 0.1 to 1.4 m at 0.8 and over, s
 instead of filling the view. A ray up from the pivot keeps it under ceilings. The view direction is always the yaw and
 pitch (`lookAt` from the camera, not from the pivot), so the shot line is the crosshair's, also when the ground has
 pushed the camera up.
+When a low wall or rock behind you would hide your body (no line from the camera to your hips, then your chest), it
+lifts further, up to 2.4 m, to the first height that sees you; a whole wall can't be cleared, so it comes in closer as before.
 
 **Jump (`wantsJump`):** a press up to 0.13 s before the feet touch down jumps as they do, and one up to 0.1 s after walking
 off an edge still jumps. Not while sliding down a cliff, and never a second jump in the air.
