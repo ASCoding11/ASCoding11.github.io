@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.29', title: 'Stackfall: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself']},
     {date: '2026-12-28', version: '2.249.28', title: 'Melon Merge: a Mac shortcut no longer leaves a key held down', kind: 'fix',
      tags: ['Controls'], items: [
       'Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself']},
