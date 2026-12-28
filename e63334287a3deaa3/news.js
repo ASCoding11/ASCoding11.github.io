@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.3', title: 'Docket\'s pages now say it works with Moodle and Schoology', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Docket\'s page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.']},
+    {date: '2026-12-27', version: '2.248.2', title: 'Dark Splash with friends keeps up on slow computers', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.',
+      'In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.',
+      'If the player running the room has a slow computer, the monster and the clock no longer slow down for the whole room.']},
+    {date: '2026-12-27', version: '2.248.1', title: 'Stackfall: your best score is always kept', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.']},
+    {date: '2026-12-27', version: '2.248', title: 'Docket now reads Moodle and Schoology', kind: 'feature',
+     items: [
+      'Drop in your Moodle or Schoology calendar file and Docket turns the due dates into homework it can plan. Moodle quizzes come in as quizzes, with the class filled in.',
+      'Choose several calendar files at once and Docket now adds all of them, not just the first.']},
+    {date: '2026-12-27', version: '2.247', title: 'Real skin on every face in the realistic 3D games', kind: 'feature',
+     items: [
+      'Footballers, golfers, soldiers, swimmers and skaters now have real skin, with pores, freckles and stubble, lit by each game\'s own sun and lamps.',
+      'Faces are much sharper up close, with calmer eyes and a clean join at the neck.']},
+    {date: '2026-12-27', version: '2.246.4', title: 'Geometry Run: your best percent is always kept', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.']},
     {date: '2026-12-27', version: '2.246.3', title: 'Blitzline shows your game loading', kind: 'fix',
      tags: ['Blitzline', 'Loading'], items: [
       'On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.']},

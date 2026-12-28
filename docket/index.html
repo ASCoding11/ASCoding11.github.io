@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B1D21">
-<title>Docket – Free Study Planner for Canvas Students</title>
-<meta name="description" content="Free study planner for Canvas students. Docket reads your assignments and calendar, estimates how long each will take, and plans your week around it all.">
+<title>Docket – Free Study Planner for Canvas, Moodle and Schoology</title>
+<meta name="description" content="Free study planner for Canvas, Moodle and Schoology. Docket reads your assignments and calendar, estimates how long each will take, and plans your week.">
 <link rel="canonical" href="https://ascoding11.github.io/docket/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
-<meta property="og:title" content="Docket – Free Study Planner for Canvas Students">
-<meta property="og:description" content="Pull in your Canvas assignments and calendar. Docket estimates difficulty and time for each one and plans your week around everything else you do.">
+<meta property="og:title" content="Docket – Free Study Planner for Canvas, Moodle and Schoology">
+<meta property="og:description" content="Bring in your assignments from Canvas, Moodle or Schoology, and your calendar. Docket estimates difficulty and time for each one and plans your week around everything else you do.">
 <meta property="og:url" content="https://ascoding11.github.io/docket/">
 <meta property="og:image" content="https://ascoding11.github.io/docket/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
  "applicationCategory": "EducationalApplication",
  "operatingSystem": "Any (web browser)",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
- "description": "A study planner for Canvas students: imports assignments and calendars, estimates difficulty and time, and schedules study sessions around classes and activities.",
+ "description": "A study planner for students on Canvas, Moodle or Schoology: imports assignments and calendars, estimates difficulty and time, and schedules study sessions around classes and activities.",
  "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
 }
 </script>
@@ -311,9 +311,9 @@ button.chip{cursor:pointer;min-height:32px}
   </div>
   <main>
   <header>
-    <p class="kicker">Study planner for Canvas</p>
+    <p class="kicker">Study planner for Canvas, Moodle and Schoology</p>
     <h1>Docket</h1>
-    <p class="intro">Pull in your Canvas assignments and your calendar. Docket sizes up how hard each assignment is and how long it'll take, then fits the work around your classes, practices and everything else you do.</p>
+    <p class="intro">Bring in your assignments from Canvas, Moodle or Schoology, and your calendar. Docket sizes up how hard each assignment is and how long it'll take, then fits the work around your classes, practices and everything else you do.</p>
     <div class="actions hide" id="heroActs"><a class="btn primary" href="#secAdd">Get started</a><button class="btn" type="button" data-act="sample">Try it with sample data</button></div>
   </header>
 
@@ -382,6 +382,8 @@ button.chip{cursor:pointer;min-height:32px}
                 <li><b>Apple Calendar:</b> select the calendar, then File → Export → Export….</li>
                 <li><b>Outlook:</b> Settings → Calendar → Shared calendars → Publish, then open the ICS link to download it.</li>
                 <li><b>Canvas:</b> the Calendar Feed link (see the Canvas tab) also downloads as an .ics file.</li>
+                <li><b>Moodle:</b> Calendar → Import or export calendars → Export calendar. Choose all events and the longest time range, then Export. Due dates and quiz deadlines come in as assignments.</li>
+                <li><b>Schoology:</b> Settings → Share Your Schoology Calendar → Enable, then open the link it gives you to download the .ics file. It doesn't say which class each assignment is for, so you add that.</li>
               </ol>
               <ul class="list" id="calList"></ul>
             </div>
@@ -752,6 +754,21 @@ function parseICS(text, fileName){
   if (!out.name) out.name = (fileName || 'Calendar').replace(/\.ics$/i, '');
   return out;
 }
+// Moodle and Schoology put due dates in their calendar files as plain events. These read one back as homework, or return null.
+// Moodle: "Lab report is due" is work to hand in and "Chapter 4 check closes" is a quiz's deadline, each a moment, not a block
+// of time, with the course as its category. "opens" and "is due to be graded" aren't the student's work, so they stay events.
+function moodleTask(e, title, uidv, st, end){
+  if (st.allDay || end !== st.t || !e.CATEGORIES || !/^\d+@/.test(uidv)) return null;
+  const m = /^(.+) (is due|closes)$/.exec(title); if (!m) return null;
+  return {title:m[1], course:icsUnescape(e.CATEGORIES), due:st.t, quiz:m[2] === 'closes'};
+}
+// Schoology: an event an hour long that starts when the work is due and links to the assignment. The file doesn't name the class.
+function schoologyTask(title, url, st){
+  if (!/^https?:\/\/([\w-]+\.)*schoology\.com\/assignment\/\d+/i.test(url)) return null;
+  return {title, course:'', due:st.allDay ? st.t + DAY - MIN : st.t};
+}
+/* "Canvas" only on work that came from Canvas: Moodle and Schoology calendar files are saved the same way */
+const fromCanvas = t => t.src === 'canvas' || (t.src === 'ics' && !/^ics-\d+@/.test(t.id) && !/^https?:\/\/([\w-]+\.)*schoology\.com\//i.test(t.url || ''));
 function finishEvent(e, out){
   const off = (e.STATUS || '').toUpperCase() === 'CANCELLED';
   if (off && !e['RECURRENCE-ID']) return;   // one cancelled date of a repeating event is kept, as free time (below)
@@ -769,6 +786,12 @@ function finishEvent(e, out){
     const link = /^https?:/i.test(url) ? url : '';
     const desc = icsUnescape(e.DESCRIPTION || '').replace(/\s+/g, ' ').trim();
     out.tasks.push({ext:'ics-' + uidv, title:t, course, due, desc:desc.slice(0, 2500), words:desc ? desc.split(' ').length : 0, url:link});
+    return;
+  }
+  const other = !off && !e.RRULE && (moodleTask(e, title, uidv, st, end) || schoologyTask(title, url, st));
+  if (other) {
+    const desc = icsUnescape(e.DESCRIPTION || '').replace(/\s+/g, ' ').trim();
+    out.tasks.push(Object.assign({ext:'ics-' + uidv, desc:desc.slice(0, 2500), words:desc ? desc.split(' ').length : 0, url}, other));
     return;
   }
   const ev = {id:'e' + hash(uidv + (e['RECURRENCE-ID'] || '')), uid:uidv, title, s:st.t, e:Math.max(end, st.t), allDay:st.allDay,
@@ -1362,9 +1385,9 @@ function taskRow(t, now){
       <label class="f">Due<input type="datetime-local" data-act="due" data-id="${esc(t.id)}" value="${isoDate(t.due)}T${new Date(t.due).toTimeString().slice(0, 5)}"></label>
       <label class="f">Class<input type="text" list="courseList" data-act="course" data-id="${esc(t.id)}" value="${esc(t.course)}"></label>
     </div>
-    ${t.desc ? `<details class="fold" style="margin:0" data-fold="desc-${esc(t.id)}" ${folds['desc-' + t.id] ? 'open' : ''}><summary>${t.src === 'canvas' || t.src === 'ics' ? 'Instructions from Canvas' : 'Instructions'}</summary><p style="white-space:pre-wrap;max-height:220px;overflow:auto">${esc(t.desc.slice(0, 2500))}</p></details>` : ''}
+    ${t.desc ? `<details class="fold" style="margin:0" data-fold="desc-${esc(t.id)}" ${folds['desc-' + t.id] ? 'open' : ''}><summary>${fromCanvas(t) ? 'Instructions from Canvas' : 'Instructions'}</summary><p style="white-space:pre-wrap;max-height:220px;overflow:auto">${esc(t.desc.slice(0, 2500))}</p></details>` : ''}
     <div class="actions" style="margin:0">
-      ${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">Open in Canvas ↗</a>` : ''}
+      ${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">${fromCanvas(t) ? 'Open in Canvas' : 'Open assignment'} ↗</a>` : ''}
       ${t.estOverride || t.diffOverride || t.typeOverride ? `<button class="btn sm" type="button" data-act="resetEst" data-id="${esc(t.id)}">Use Docket's estimate</button>` : ''}
       <button class="btn sm ghost" type="button" data-act="del" data-id="${esc(t.id)}">Remove</button>
     </div>`;
@@ -1636,6 +1659,7 @@ function pasteCount(){ const b = $('#pasteAdd'); if (!b) return; const n = $$('#
 
 // calendar files
 async function handleFiles(files){
+  files = [...files];   // a copy: the picker's own list empties when the box is cleared, before the second file is read
   const msg = $('#icsMsg'); msg.className = 'msg'; msg.textContent = 'Reading…';
   const out = [];
   try {

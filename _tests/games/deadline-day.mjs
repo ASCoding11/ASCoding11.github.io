@@ -3,6 +3,8 @@ import { guessGame, name, mode, KIT } from './_football.mjs';
 import { seen, notCounted, TODAY } from './_daily.mjs';
 const NIGHT = 'a puzzle finished after midnight counts for the day it was started';
 const HINTS = 'the card and the hints are true, one more after every miss, and all of them at the end', UNL = 'Unlimited keeps its own streak and the transfer you were on', TYPED = 'a name can be typed any way, and one nobody knows costs nothing', STATS = 'a missed day ends the streak, and the stats and the result you share tell the day as it was';
+const DAYS = 'every day has another transfer, the same for everybody, and none comes back before all of them have been', FIRST = 'How to play opens by itself the first time only', TWICE = 'a day finished in another tab as well counts once', LOST = 'a lost day is shared as lost, from Unlimited too';
+const WRONG = ['Zinedine Zidane', 'Gianluigi Buffon', 'Didier Drogba', 'Roberto Carlos', 'Manuel Neuer', 'Luka Modrić', 'Thierry Henry'], copied = async (t, button) => { await t.eval(() => { window.__copied = null; navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => __copied); };
 const other = async t => (await t.eval(() => __game.cur().p.name)) === 'Wayne Rooney' ? 'Thierry Henry' : 'Wayne Rooney', win = async t => { await name(t, await t.eval(() => __game.cur().p.name)); t.need(await t.eval(() => __game.S.win), 'the right name did not win'); };
 export default guessGame('deadline-day', {
   max: 6, answer: () => __game.cur().p.name, end: ['Got him', 'Out of guesses'],
@@ -40,7 +42,24 @@ export default guessGame('deadline-day', {
     t.same(await stats(), [[7, 86, 0, 5], [0, 1, 2, 3, 0, 0, 1], -1], 'played, won in a hundred, streak and best streak; how often in 1 to 6 guesses and not at all; today’s bar: after a day missed'); await t.press('#fbSt .x'); const a = await t.eval(() => __game.cur().p.name); await name(t, await other(t)); await win(t); await t.run(2000); const want = [[8, 88, 1, 5], [0, 2, 2, 3, 0, 0, 1], 1]; t.same(await stats(), want, 'the same after a win in two');
     const shared = async button => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => __copied); }, text = await shared('#fbShare2'); t.check(/ 2\/6\n🟥🟩⬜⬜⬜⬜\n/.test(text), 'the result to share after a miss and a hit is ' + JSON.stringify(text)); t.check(!a.split(' ').some(w => text.includes(w)), 'the result to share gives the name away: ' + JSON.stringify(text));
     await t.load(true); t.same(await stats(), want, 'the same after opening the game again'); await t.press('#fbSt .x'); t.same(await shared('#shareB'), text, 'the result to share after opening the game again');
-  } } },
+  } }, [DAYS]: async t => {
+    const from = n => t.eval(n => { const l = []; for (let i = 0; i < n; i++) { __fb.setToday(__fb.api.addDays('20261220', i)); __game.load(); l.push([__game.S.i, +document.querySelector('#meta').textContent.match(/#(\d+)/)[1]]); } __fb.setToday(''); __game.load(); return l; }, n), all = await t.eval(() => __game.T.length), l = await from(all);
+    t.need(all > 50, 'transfers in the list: ' + all); t.same(new Set(l.map(d => d[0])).size, all, `different transfers in ${all} days`); t.same(l.findIndex((d, i) => d[1] !== l[0][1] + i), -1, 'the day on which the number of the puzzle does not go up by one');
+    await t.press('#fbStats'); const left = async () => { const [h, m, s] = (await t.text('#fbCd')).split(':').map(Number); return h * 3600 + m * 60 + s; }, a = await left(); t.check(a > 9 * 3600 - 60 && a <= 9 * 3600, `at three in the afternoon the next puzzle is ${a} seconds away`); await t.run(20000); const b = a - await left(); t.check(b >= 19 && b <= 21, `in 20 seconds ${b} went off the time to the next puzzle`);
+    // somebody else, whose dice fall otherwise
+    await t.page.addInitScript(() => { const r = Math.random; Math.random = () => (r() * 977) % 1; }); await t.load(true); t.same(await from(10), l.slice(0, 10), 'ten days of transfers for another player');
+  }, [FIRST]: { spec: { flags: {} }, test: async t => {
+    const open = () => t.seen('#fbHow'); t.same(await open(), true, 'How to play open the first time'); t.check((await t.text('#fbHow li')).length > 20, 'How to play says nothing'); await t.key('Escape'); t.same(await open(), false, 'How to play open after Escape'); await name(t, await other(t)); t.same(await t.eval(() => __game.S.g.length), 1, 'guesses after it was closed');
+    await t.load(true); t.same(await open(), false, 'How to play open the second time'); await t.press('#fbHelp'); t.same(await open(), true, 'How to play open after a click on the question mark'); await t.press('#fbHow .cta'); t.same(await open(), false, 'How to play open after its button');
+  } }, [TWICE]: async t => {
+    const rec = () => t.eval(() => { const o = JSON.parse(localStorage['daily:deadline-day']); return [o.played, o.wins, o.streak, o.days['20261220'].tries, o.dist]; }); await name(t, await other(t));
+    await t.page.evaluate(() => new Promise(ok => { const f = window.__tab = document.createElement('iframe'); f.onload = ok; f.src = location.pathname; document.body.append(f); })); await t.eval(() => { const g = __tab.contentWindow.__game; g.guess(g.cur().p); }); const want = [1, 1, 1, 2, { 2: 1 }]; t.same(await rec(), want, 'played, won, streak, guesses and how often in how many, after the win in the other tab');
+    await win(t); t.same(await rec(), want, 'the same after the win in this one'); await t.run(2000); t.same([await t.text('#fbP'), await t.text('#fbS')], ['1', '1'], 'played and streak in the stats');
+  }, [LOST]: async t => {
+    await t.press('#fbStats'); t.same(await t.seen('#fbShare2'), false, 'Share in the stats with nothing to share'); await t.press('#fbSt .x'); const a = await t.eval(() => __game.cur().p.name), day = (await t.text('#meta')).match(/#\d+/)[0];
+    for (const n of WRONG.filter(n => n !== a).slice(0, 6)) await name(t, n); await t.run(2000); const text = await copied(t, '#fbShare2'); t.check(text && text.includes(day + ' X/6\n' + '🟥'.repeat(6) + '\n') && !/🟩|⬜/.test(text), `the result of puzzle ${day} to share after six misses is ` + JSON.stringify(text)); await t.press('#fbSt .x'); t.same(await copied(t, '#shareB'), text, 'the result to share from the puzzle');
+    await mode(t, 'unl'); await win(t); await t.press('#fbStats'); t.same(await copied(t, '#fbShare2'), text, 'the result to share after an unlimited transfer was won');
+  } },
   breaks: [
     { name: 'a late win counts for the new day', file: '../football-data/kit.js', find: 'return puzzleDay || today();', put: 'return today();', test: NIGHT },
     { name: 'a miss opens no hint', find: 'S.done||miss>i', put: 'S.done', test: 'a wrong name helps, the right one wins' },
@@ -56,5 +75,13 @@ export default guessGame('deadline-day', {
     { name: 'a missed day keeps the streak', file: KIT, find: 'o.last === addDays(t, 1) ? o.streak : 0; }', put: 'true ? o.streak : 0; }', test: STATS },
     { name: 'the shared result gives the name away', find: "' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", put: "' '+t.p.name+' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", test: STATS },
     { name: 'the stats forget how many guesses it took', file: KIT, find: "if (res.dist != null) o.dist[", put: "if (0) o.dist[", test: STATS },
+    { name: 'everybody gets a transfer of their own', file: KIT, find: "shuffle(a, mulberry32(hash('fb:' + salt)))", put: 'shuffle(a)', test: DAYS },
+    { name: 'only every second transfer is ever used', file: KIT, find: 'return permCache[ck][((d % n) + n) % n];', put: 'return permCache[ck][((d % n) + n) % n >> 1];', test: DAYS },
+    { name: 'the time to the next puzzle is to the day after', file: KIT, find: 'now.getDate() + 1), s =', put: 'now.getDate() + 2), s =', test: DAYS },
+    { name: 'How to play opens every time', file: KIT, find: "store.set(c.slug + ':seen', true);", put: '', test: FIRST },
+    { name: 'Escape does not close How to play', file: KIT, find: 'if (!how.hidden) closeModal(how);', put: '', test: FIRST },
+    { name: 'the day counts in both tabs', file: KIT, find: 'if (o.days[t] && o.days[t].done) return o;', put: '', test: TWICE },
+    { name: 'the unlimited transfer is shared as the day\'s', find: 'const st=K.store.get(dayKeyS(),null)||S,', put: 'const st=S,', test: LOST },
+    { name: 'a lost day is shared as won in six', find: "(st.win?st.g.length:'X')+'/'", put: "st.g.length+'/'", test: LOST },
   ],
 });

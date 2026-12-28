@@ -238,7 +238,7 @@ What each part of the site is, in the order it was written.
 - **Faster opens** [notes](_docs/site/faster-opens.md): `prefetch.js`, the card pictures and `.github/scripts/previews.py`
 - **Game addresses** [notes](_docs/site/typed-game-addresses.md): every game's own address, ascoding11.com/<name> (`404.html`)
 - `404.html` [notes](_docs/site/404.md): the "Page not found" page
-- `docket/` [notes](_docs/site/docket.md): Docket, a study planner for Canvas students
+- `docket/` [notes](_docs/site/docket.md): Docket, a study planner for students on Canvas, Moodle or Schoology
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it

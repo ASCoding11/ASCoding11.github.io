@@ -107,7 +107,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
 * Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{ chapter: { t } }, best:{ open, paint, patrol }, livery, cpc, cp, at }` (`cpc`/`cp`: the
   chapter and save point "Continue" goes to; `at:{ chapter: save point }`: how far one has got in each chapter begun and not finished, so opening another one
-  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
+  loses nothing: the list then asks whether to carry on or begin anew, and only beginning anew can lower it; a best time counts only if played from the chapter's start, and holds every stretch of it: what was played before a restart, a knock-out or a way out to the title is added by `bank()` in menu.js, once; carrying on from another save point than the one this run stands at begins a new run, without a best time), settings in `stormrig:settings`, the preview flag in `stormrig:preview`. `tests/saves.js`
   checks it, with old saves put in first.
 * `?ch=1..5|patrol&cp=n` opens a chapter at a save point, `?q=low|medium|high` a quality, `?touch` the phone buttons. `?test` stops the
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
@@ -150,6 +150,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+- **Standing is alive** (`AP._atRest` in chars.js, for the flying suit only: `actor.atRest`, set in bird.js). After about a second of real stillness the weight goes slowly from one boot to the other (about 5 cm each way, an 11-second round), the loaded hip up and the shoulders tipped the other way, the chest breathes, and the head takes a slow look about, on top of the library idle and its habits. The leg solver holds the boots where they are. It goes out within a quarter of a second for walking, aiming, a move, a crouch or the air, its clock is the game's (so the pause screen is still), and with the device's reduced-motion setting only the breathing is left. The heavy suit keeps its own springs.
+- **A man who has fired a gun does not stay crouched** (the draw step in foes.js; lampmen, the foreman's flare gun, anyone else handed a gun). If he
+  stays where he is, he takes the kick and then comes up over about three quarters of a second into an upright stance with the gun low, feet about a
+  shoulder's width apart, the left a little forward, soft knees (`a.easy`, `_legs` in chars.js; the places are fixed from his own middle, not taken
+  from the idle clip, whose boots wander). The moment he aims again he is back in the ready stance, so the warning is as long as before. Not where the
+  crouch is meant (low cover, a hatch, a rope), and not the stoker, whose lance never lets up. Past the near distance the feet are only placed like
+  this for a man standing easy. Drawing only: aim, shot and damage timing are not touched.
+  A blow or a start takes the stance away over about a fifth of a second (never in one picture, or the feet jump), and on Low a man who has been out of it for a second has his legs handed back to the clip and costs nothing more.
 - **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
   never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
   well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
@@ -531,6 +539,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   time until a dive hits: the legs swing through in the last fifth of a second.
   No arm turns faster than 40 degrees in a sixtieth of a second (`_quickest`), and an elbow or a forearm that would change sides swings round (`elbow`, `m.f` in `setHandWorld`). Men hold their guns properly
   out to 45 m on every quality. A test: load a script with `HOOK=` that compares each bone with the picture before.
+* **Pulling up has weight** (`_give` in chars.js): when anybody on the ground brakes at 8 m/s² or more, the knees give, the back rounds forward and the pack and limbs carry on, then it stands again in about
+  half a second. Picture only, the stop is as quick as before. A sprint gives the suit about 15 cm, a walking pace next to nothing. Not the heavy suit, which has springs of its own, and not while the flying suit gathers to take off or lands hard (`actor.noGive`, set in bird.js), which have crouches of their own.
 * **A blow has a wind-up you can see, and lands when the arm is out**: `at` in `MOVES` is the moment in the clip when the fist is furthest, for a clip whose own mark is late. The Kettle's shoulders draw back
   first (`actor.flex`). The Hermit's claws gather speed (`a.go`), and `stepTo()` makes its feet step to where they belong; `stepTo(true)` puts them there at once, only behind a cut.
 * **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.

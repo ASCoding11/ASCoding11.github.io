@@ -242,7 +242,7 @@
       if (man) { const u = MO.sat(man.t / man.dur), b = Math.sin(Math.PI * u);
         if (man.vault) { tp = -0.16 * b; tr = 0.2 * b * man.side; te = -0.22 * b; } else { tp = -0.34 * Math.sin(Math.PI * Math.pow(u, 0.8)); tr = 0.07 * Math.sin(Math.PI * 2 * u) * man.side; te = -0.38 * Math.sin(Math.PI * MO.sat(u * 1.25)); } }
       const snap = man || rollT > 0 ? 26 : 9; mPitch = MO.damp(mPitch, tp * (0.45 + 0.55 * sk), snap, dt); mRoll = MO.damp(mRoll, tr * (0.3 + 0.7 * sk), snap, dt); mEye = MO.damp(mEye, te, snap, dt);
-      P.mantling = !!man; P.rolling = rollT > 0; P.handsK = MO.damp(P.handsK, man || rollT > 0 ? 1 : 0, man || rollT > 0 ? 20 : 9, dt); }
+      P.mantling = !!man; P.man = man; P.rolling = rollT > 0; P.handsK = MO.damp(P.handsK, man || rollT > 0 ? 1 : 0, man || rollT > 0 ? 20 : 9, dt); }
     const ru = rollT > 0 ? 1 - rollT / ROLL.dur : 0, rb = rollT > 0 ? Math.sin(Math.PI * ru) : 0;
     const spin = rollT > 0 ? (sk >= 1 ? -Math.PI * 2 * MO.smoother(ru) : -0.5 * rb * sk) : 0;
     P.eye = MO.lerp(MO.lerp(1.66, 1.02, P.crouchK), 0.42, P.proneK) - dead * MO.lerp(1.1, 0.25, P.proneK) - (P.slideT > 0 ? 0.18 : 0) + mEye - 0.42 * rb;
