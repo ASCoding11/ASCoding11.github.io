@@ -16,6 +16,13 @@ const hold = async (t, g) => { const n = await t.eval(g => __ew.bar.indexOf(g) +
 const other = async t => { await t.page.mouse.down({ button: 'right' }); await t.run(60); await t.page.mouse.up({ button: 'right' }); await t.run(500); };
 const BETTER = 'what makes a tool better needs the tool first, and then does what it says', SACK = 'the debris sack takes leaves away for good, until it is full', GEN = 'a generator runs the pump where there is no socket, as long as it stays dry', LEFT = 'a job left or started over pays nothing and is full of water again, and none is done while water comes in';
 
+const TRENCH = 'a trench through the bank empties Tanners Field, and the soil put back shuts it again', ICE = 'a frozen gully takes nothing until the ice bar breaks it, and then its own ice jams it for a while', FLAP = 'a jammed flap lets the sea up into Harbour Steps until the boat hook frees it, and the job is not done before', COVER = 'the cover off the manhole empties Arches Road, back on it stops, and the job waits for the rain';
+// how much water a job loses in so many seconds (less than nothing: it gained some); and stand and look at heights of your own, on top of a wall
+const gone = (t, secs) => t.eval(secs => { const l = __ew.world.left; __ew.ff(secs); return +(l - __ew.world.left).toFixed(3); }, secs), stand = (t, ...at) => t.eval(([x, y, z, tx, ty, tz]) => { const { pl } = __ew; pl.x = x; pl.y = y; pl.z = z; pl.vy = 0; pl.ground = true; pl.yaw = Math.atan2(-(tx - x), -(tz - z)); pl.pitch = Math.atan2(ty - y - 1.62, Math.hypot(tx - x, tz - z)); }, at);
+const works = (t, id) => t.eval(id => __ew.world.fixtureById(id).state, id), dry = t => t.eval(() => { __ew.world.S.d.fill(0.0005); }), away = t => t.eval(() => { __ew.world.debris.forEach(p => { p.x = 21; p.z = p.z > 9 ? 12 : 6; }); });
+// the same job once more, for someone who has done it: without the guide, whose steps have to be done as well
+const repeat = async (t, id) => { await t.eval(id => { __ew.save.jobs[id] = { stars: 1, best: 500, n: 1, seen: 1 }; __ew.start(id); }, id); await t.run(500); };
+
 export default {
   ready: () => window.__ew,
   start: t => t.press('#bStart'),
@@ -119,6 +126,28 @@ export default {
       await dry(); await t.run(1000); await t.key('p'); await t.press('#bQuit'); t.same([await t.eval(() => __ew.def.id), await now()], ['depot', [0, 0, 0, 0]], 'after leaving: where you are, and coins and times done'); await t.eval(() => __ew.open('board')); await t.run(100); const open = () => t.eval(() => [...document.querySelectorAll('#jobList .job')].map(b => !b.disabled).slice(0, 3)); t.same(await open(), [true, true, false], 'jobs that can be taken after leaving the second');
       await t.press('#jobList .job:nth-child(2)'); await t.press('#bTake'); t.same(await full(), asNew, 'the job taken again'); await dry(); await t.eval(() => __ew.world.leaks.forEach(l => { l.on = false; l.fixed = true; })); await t.needs(() => __ew.state === 'result', 9000, 'dry with nothing coming in, and the job is not done'); t.check((await now())[0] > 0, 'the job done, and no pay'); await t.press('#bBack'); await t.eval(() => __ew.open('board')); await t.run(100); t.same(await open(), [true, true, true], 'jobs that can be taken once it is done');
     },
+    [TRENCH]: { spec: { limit: 180 }, test: async t => {
+      await go(t, 'field', ['shovel']); await hold(t, 'shovel'); await t.eval(() => { __ew.world.leaks.forEach(l => { l.on = false; l.fixed = true; }); }); const at = async x => { await face(t, x, 13.8, x, 12.25); }, high = () => t.eval(() => __ew.world.S.g[__ew.world.cell(28.75, 12.25)]), top = await high(); const before = await gone(t, 20); await at(28.75); await other(t); t.same(await high(), top, 'how high the bank is after putting soil down before any was dug');
+      for (const x of [30.25, 29.75, 29.25, 28.75, 28.25, 27.75]) { await at(x); await click(t); await click(t); } const low = await high(); t.check(low < top - 0.4, `two strokes of the shovel took the bank from ${top.toFixed(2)} to ${low.toFixed(2)} m`); const open = await gone(t, 20); t.check(open > 1 && open > before * 5, `twenty seconds took ${before} cubic metres away before the trench and ${open} with it`);
+      for (const x of [28.75, 29.25, 28.25]) for (let i = 0; i < 4; i++) { await at(x); await other(t); } t.check(await high() > low + 0.4, `the soil put back took the trench from ${low.toFixed(2)} to ${(await high()).toFixed(2)} m`); const shut = await gone(t, 20); t.check(shut < open * 0.45, `twenty seconds took ${open} cubic metres away with the trench open and ${shut} with soil in it again`);
+    } },
+    [ICE]: async t => {
+      await go(t, 'chapel', []); const chunks = () => t.eval(() => __ew.world.debris.filter(p => p.k === 5).length), clear = () => t.eval(() => __ew.world.drains.find(d => d.id === 'gB').clear), try1 = async (tool, ms) => { await hold(t, tool); await face(t, 8.25, 19.9, 8.25, 21.25); await click(t, ms); return works(t, 'gB'); };
+      const a = await gone(t, 8); t.check(a < 0.1, `with both gullies frozen ${a} cubic metres of water got away in eight seconds`); t.same([await try1('rake', 2700), await try1('thaw_icebar', 1000), await try1('thaw_icebar', 2700)], [0, 0, 1], 'the ice broken: with the rake, with a short go of the ice bar, and with a long one');
+      const n = await chunks(); t.check(n > 2, `${n} lumps of ice came off the gully`); const b = await gone(t, 6); t.check(b > 0.3, `with the ice off ${b} cubic metres got away in six seconds`); await t.eval(() => __ew.ff(8)); const jam = await clear(); t.check(jam < 0.4, `some seconds later the lumps are on the grate, and it is ${jam.toFixed(2)} clear`);
+      await hold(t, 'rake'); for (let i = 0; i < 12 && await clear() < 0.85; i++) { await face(t, 8.25 + 0.9 * Math.cos(i * 2.4), 21.25 + 0.9 * Math.sin(i * 2.4), 8.25, 21.25); await click(t); } t.check(await clear() > 0.85, 'a dozen strokes of the rake left the ice on the grate'); await t.eval(() => __ew.ff(90)); t.same(await chunks(), 0, 'lumps of ice left a minute and a half later');
+    },
+    // (from the walk on top of the harbour wall, looking down over it; the tide is highest thirty seconds in)
+    [FLAP]: async t => {
+      const free = async tool => { await hold(t, tool); await stand(t, 13.25, 1.1, 5.4, 13.25, -0.32, 3); await click(t, 1700); return works(t, 'flapA'); }, state = () => t.eval(() => __ew.state); await go(t, 'quay', []); await t.eval(() => __ew.ff(12)); const up = -await gone(t, 8); t.check(up > 0.4, `near high water ${up} cubic metres came up in eight seconds`);
+      t.same([await free('rake'), await free('tide_hook')], [0, 1], 'the flap freed: with the rake, and with the boat hook'); const still = -await gone(t, 8); t.check(still < up * 0.2, `with the flap free ${still} cubic metres came up in eight seconds at high water, ${up} before`);
+      await repeat(t, 'quay'); await away(t); await t.eval(() => { __ew.world.t = 176; }); await dry(t); await t.run(6000); t.same(await state(), 'play', 'the job, at low water with the lane dry and the flap still jammed'); t.same(await free('tide_hook'), 1, 'the flap freed the second time'); await dry(t); await t.needs(() => __ew.state === 'result', 9000, 'the flap is free and the lane dry, and the job is not done');
+    },
+    [COVER]: async t => {
+      await go(t, 'arches', []); await away(t); const lift = async tool => { await hold(t, tool); await face(t, 11.75, 8.6, 11.75, 10.25); await click(t, 1700); return gone(t, 6); }, before = await gone(t, 6), rake = await lift('rake'), open = await lift('night_lifter'); t.check(rake < before * 1.5, `the rake on the cover: ${rake} cubic metres got away in six seconds, ${before} without`);
+      t.check(open > 2 && open > before * 2.5, `with the cover off ${open} cubic metres got away in six seconds, ${before} with it on`); const shut = await lift('night_lifter'); t.check(shut < open * 0.3, `with the cover back on ${shut} cubic metres got away in six seconds, ${open} with it off`);
+      await repeat(t, 'arches'); await away(t); await t.eval(() => __ew.ff(45)); await dry(t); await t.run(3500); t.same(await t.eval(() => [__ew.state, __ew.world.rain > 0]), ['play', true], 'the job, with the road dry in the rain, and whether it rains'); await t.eval(() => __ew.ff(110 - __ew.world.t)); await dry(t); await t.needs(() => __ew.state === 'result', 9000, 'the rain is over and the road dry, and the job is not done');
+    },
   },
   breaks: [
     { file: 'game.js', name: 'a bad look speed in the save is kept', find: 'if(!ok(save.set.sens))save.set.sens=1;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
@@ -153,5 +182,16 @@ export default {
     { name: 'a job is done while water still comes in', file: 'core.js', find: 'this.fraction()<=World.DONE&&!this.incoming()&&', put: 'this.fraction()<=World.DONE&&', test: LEFT },
     { name: 'a job you leave counts as done', file: 'game.js', find: 'function toDepot(){', put: "function toDepot(){if(state==='pause'&&!def.depot){save.jobs[def.id].stars=1;persist()}", test: LEFT },
     { name: 'start over goes on with the same water', file: 'game.js', find: "$('bRestart').onclick=function(){enter(def)}", put: "$('bRestart').onclick=resume", test: LEFT },
+    { name: 'the shovel digs nothing away', find: 'S.g[i]=Math.max(w.digLow(i),S.g[i]-0.24);w.type[i]', put: 'w.type[i]', file: 'core.js', test: TRENCH },
+    { name: 'soil put back stays soft and low', find: 'w.S.g[i]+=0.24;', put: '', file: 'core.js', test: TRENCH },
+    { name: 'a frozen gully drains', find: 'b.drains.pop();\n', put: '\n', file: 'stories/thaw.js', test: ICE },
+    { name: 'the rake breaks the ice', find: "reach:2.7,tool:'thaw_icebar',need:'Frozen solid.", put: "reach:2.7,tool:'rake',need:'Frozen solid.", file: 'stories/thaw.js', test: ICE },
+    { name: 'the lumps of ice never melt', find: 'if(p.ice<=0){', put: 'if(false){', file: 'stories/thaw.js', test: ICE },
+    { name: 'the sea still comes up with the flap free', find: 'flapOf(w,drain).jam=false;', put: '', file: 'stories/tide.js', test: FLAP },
+    { name: 'the sea does not come up', find: 'if(f.jam&&sea>surf+0.004){', put: 'if(false){', file: 'stories/tide.js', test: FLAP },
+    { name: 'the job is done with the flap still jammed', find: "tick:function(w,dt){seaStep(w,dt)},\n  incoming:seaIncoming,\n  done:function(w){return !!w.fixtureById('flapA').state},\n  hud:tideHud,\n  tasks:function(w,api){return[flapTask(w,api,'flapA','At high water", put: "tick:function(w,dt){seaStep(w,dt)},\n  incoming:seaIncoming,\n  hud:tideHud,\n  tasks:function(w,api){return[flapTask(w,api,'flapA','At high water", file: 'stories/tide.js', test: FLAP },
+    { name: 'the cover comes off and no water goes in', find: 'if(g.bung||(g.man&&!g.open)){', put: 'if(g.bung||g.man){', file: 'stories/night.js', test: COVER },
+    { name: 'the cover can not be put back', find: 'g.open=!g.open', put: 'g.open=true', file: 'stories/night.js', test: COVER },
+    { name: 'Arches Road is done in the rain', find: 'this.fraction()<=World.DONE&&!this.incoming()', put: 'this.fraction()<=World.DONE', file: 'core.js', test: COVER },
   ],
 };
