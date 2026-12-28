@@ -651,10 +651,12 @@ modes with rounds have no such end screen, so they say the weapon and the distan
 Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
 result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
 
-**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
-round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
-shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
-shows none. It is worked out on your own screen from the hit you already receive; nothing is sent.
+**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red arrowhead on a
+wide ring round the crosshair, clear of your body (up is ahead, down is behind you), wider for a harder hit, gone after
+1.5 s. The red edge of the view (`#hurt`) is heavier on the side of the latest hit for its first 0.9 s. It points at the
+spot the shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track
+somebody. The storm shows none (its red edge stays even). It is worked out on your own screen from the hit you already
+receive; nothing is sent.
 
 **Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
 is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down

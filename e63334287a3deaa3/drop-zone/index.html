@@ -155,9 +155,10 @@ body:not(.touch) .bar .num{width:66px}   /* (100 is wider than 58 and ran into t
   background:radial-gradient(circle at center,var(--tint) 0 calc(var(--r)*.72),rgba(0,6,12,.34) calc(var(--r) - 7px),var(--rim) calc(var(--r) - 5px) var(--r),rgba(2,5,8,.985) calc(var(--r) + 2px))}
 #scopeR{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);overflow:visible}
 #hurt{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,30,20,.7) 100%);opacity:0}
-/* where a shot came from: a curved mark round the crosshair, on the side it came from (hitFrom) */
+/* where a shot came from: a red arrowhead on a ring round the crosshair, on the side it came from, and the red edge of the
+   view heavier on that side (hitFrom) */
 #from{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
-#from svg{position:absolute;--s:clamp(210px,38vmin,330px);left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity}
+#from svg{position:absolute;--s:clamp(280px,62vmin,520px);left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);opacity:0;will-change:transform,opacity}
 /* out in the storm: the edges of the view go a cold violet that breathes (updateWorldFx) */
 #stormv{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(96,70,190,.55) 100%);opacity:0}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -7574,13 +7575,19 @@ hudStatic();
 // turns as you turn, and fades over FROM_T; another hit from the same one lights it again, wider for a harder hit.
 const FROM_T=1.5,froms=[];
 function hitFrom(id,pos,amt){
-  if(!froms.length)for(let i=0;i<4;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('viewBox','-50 -50 100 100');d.innerHTML='<path fill="none" stroke="rgba(20,4,2,.55)" stroke-width="5.4" stroke-linecap="round"/><path fill="none" stroke="#ff5a45" stroke-width="3.2" stroke-linecap="round"/>';$('from').appendChild(d);froms.push({d,t:0,id:'',x:0,z:0})}
-  const f=froms.find(f=>f.t>0&&f.id===id)||froms.reduce((a,b)=>b.t<a.t?b:a),w=clamp(.2+amt/220,.24,.55),x=(46*Math.sin(w)).toFixed(1),y=(-46*Math.cos(w)).toFixed(1);
-  f.t=FROM_T;f.id=id;f.x=pos.x;f.z=pos.z;for(const q of f.d.children)q.setAttribute('d','M-'+x+' '+y+'A46 46 0 0 1 '+x+' '+y)}
+  if(!froms.length)for(let i=0;i<4;i++){const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('viewBox','-50 -50 100 100');d.innerHTML='<path fill="none" stroke="rgba(20,4,2,.8)" stroke-width="3" stroke-linejoin="round"/><path fill="#ff3b28" stroke="#ffe3dc" stroke-width=".8" stroke-linejoin="round"/>';$('from').appendChild(d);froms.push({d,t:0,id:'',x:0,z:0})}
+  const f=froms.find(f=>f.t>0&&f.id===id)||froms.reduce((a,b)=>b.t<a.t?b:a),w=clamp(.3+amt/200,.34,.62),P=(r,a)=>(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1);
+  const path='M'+P(40,-w)+'L'+P(45.5,-w)+'A45.5 45.5 0 0 1 '+P(45.5,-.13)+'L'+P(50,0)+'L'+P(45.5,.13)+'A45.5 45.5 0 0 1 '+P(45.5,w)+'L'+P(40,w)+'A40 40 0 0 0 '+P(40,-w)+'Z';
+  f.t=FROM_T;f.id=id;f.x=pos.x;f.z=pos.z;for(const q of f.d.children)q.setAttribute('d',path);glowAt=f}
+// the red edge of the view leans to the side of the latest shot for as long as its mark is fresh (the storm's stays even)
+let glowAt=null,glowBg='';
 function drawFrom(dt){
+  let bg='';
   for(const f of froms){if(f.t<=0)continue;f.t=player.alive&&inMatch?Math.max(0,f.t-dt):0;
-    const x=f.x-player.pos.x,z=f.z-player.pos.z,sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
-    f.d.style.opacity=Math.min(1,f.t/.7).toFixed(2);if(f.t>0)f.d.style.transform='rotate('+Math.atan2(x*cy-z*sy,-x*sy-z*cy).toFixed(3)+'rad)'}}
+    const x=f.x-player.pos.x,z=f.z-player.pos.z,sy=Math.sin(player.yaw),cy=Math.cos(player.yaw),a=Math.atan2(x*cy-z*sy,-x*sy-z*cy),pop=RM?1:1+.14*Math.max(0,f.t-FROM_T+.16)/.16;
+    f.d.style.opacity=Math.min(1,f.t/.7).toFixed(2);if(f.t>0)f.d.style.transform='rotate('+a.toFixed(3)+'rad) scale('+pop.toFixed(3)+')';
+    if(f===glowAt&&f.t>FROM_T-.9)bg='radial-gradient(ellipse at '+Math.round(50+34*Math.sin(a))+'% '+Math.round(50-34*Math.cos(a))+'%,transparent 42%,rgba(215,28,16,.9) 100%)'}
+  if(bg!==glowBg)hud.hurt.style.background=glowBg=bg}
 let hurtA=0,hitT=0,lastHud='',bannerTimer=0,placeT=0,stormSeen='';
 // The hit marker pops in a little large and settles (bigger and gold for a headshot); a knockout of yours gets a big red
 // one that holds a moment, with its own sound. Web Animations, so restarting it costs no layout; reduced motion: no pop.

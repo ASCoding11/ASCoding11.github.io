@@ -123,6 +123,20 @@ export default {
   saves: ['driftfall:mode', 'driftfall:name', 'driftfall:col'], saved: () => [document.querySelector('#name').value, document.querySelector('#modePick [aria-checked=true]').textContent, __dz.modePref],
 
   rules: {
+    'a hit shows a big mark and a red edge on the side it came from': async t => {
+      await field(t);
+      for (const [name, side, turn, at] of [['left', -1, -Math.PI / 2, '16% 50%'], ['right', 1, Math.PI / 2, '84% 50%']]) {
+        await t.eval(side => { const D = __dz, p = D.player; p.yaw = 0; p.pitch = 0; p.hp = 100; const from = p.pos.clone(); from.x += side * 12;
+          const b = [...D.bots.values()].find(b => b.alive); b.pos.copy(from); b.present = true; const q = p.pos.clone(); q.y += 1.1; D.damageEntity(p, 24, false, b.id, q, 'ar'); }, side);
+        await t.run(120);
+        const [a, wide, bg] = await t.eval(() => { const m = [...document.querySelectorAll('#from svg')].reduce((a, b) => +b.style.opacity > +(a.style.opacity || 0) ? b : a);
+          return [parseFloat(m.style.transform.slice(7)), m.clientWidth * m.querySelector('path').getBBox().width / 100, document.getElementById('hurt').style.background]; });
+        t.check(Math.abs(a - turn) < .2, `hit from the ${name}: the mark is turned ${a.toFixed(2)} (wanted ${turn.toFixed(2)})`);
+        t.check(wide > 90, `the mark is only ${wide.toFixed(0)} px wide (over 90 wanted)`);
+        t.check(bg.includes('at ' + at), `hit from the ${name}: the red edge is "${bg.slice(0, 50)}", not heavier at ${at}`);
+        await t.run(3000);
+      }
+    },
     'a low wall at your back does not hide your body': async t => {
       await land(t);
       // on the motel roof, your back to the parapet
@@ -898,6 +912,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'the red edge does not lean to the side of the hit', find: 'if(f===glowAt&&f.t>FROM_T-.9)', put: 'if(f===null)', test: 'a hit shows a big mark and a red edge on the side it came from' },
     { name: 'the camera does not rise over a low wall behind you', find: 'const base=1.4*sm01((vp-.1)/.7),top=2.4', put: 'const base=1.4*sm01((vp-.1)/.7),top=base', test: 'a low wall at your back does not hide your body' },
     { name: 'the view does not lift when you look up', find: 'const base=1.4*sm01((vp-.1)/.7)', put: 'const base=0*sm01((vp-.1)/.7)', test: 'looking steeply up, your body drops under the crosshair and the view still points where the shot goes' },
     { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave you walking by itself' },
