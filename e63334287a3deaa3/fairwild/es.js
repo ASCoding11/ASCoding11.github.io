@@ -2,6 +2,7 @@
    English. Golf words match Putt Putt's (putterby/es.js). */
 if (window.BackRoomLang) BackRoomLang.add({
   // title and screens
+  'Getting the course ready…': 'Preparando el campo…',
   'Golf course': 'Campo de golf',
   'Five wild courses. Real distances. Par is earned.': 'Cinco campos salvajes. Distancias reales. El par se gana.',
   'Resume round': 'Seguir la ronda', 'New round': 'Nueva ronda', 'Tournament': 'Torneo', 'Play online': 'Jugar en línea',
