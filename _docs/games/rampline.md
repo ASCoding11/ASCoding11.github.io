@@ -126,7 +126,8 @@ and trees take the look's colours), its dust colour, and recolouring of trees, r
 
 **Ghosts:** a ghost is a recording of inputs driven through the same physics once (`GTrack`, every step's pose kept,
 built a little ahead of where it's needed), so up to 10 race at once with almost no cost and never collide: your
-best (the Ghost setting) plus any you tick on a board.
+best (the Ghost setting) plus any you tick on a board. Switching the setting in the pause takes your
+best's ghost away, or brings it back, at once.
 
 **Online** (signed in anonymously only when first used; the shared rules only let a player write their own node,
 which needs n, c, x, z, h, ts): `rooms/rl-b2-<key>/players/<uid>` is a player's board entry for a track (`t` best
