@@ -322,8 +322,8 @@
     lunge: { dur: 0.9, hit: [0.05, 0.16], go: 0.001, step: true, clip: 'lunge', c0: 0.28, c1: 1.3, mask: 'strike', hand: 'r', fist: true, hips: 0.3, in: 0.001, out: 0.34, soft: 0.36, thru: 'hay' },
     hitChest: { dur: 0.36, clip: 'hitChest', mask: 'strike', in: 0.03, out: 0.2 },
     hitHead: { dur: 0.42, clip: 'hitHead', mask: 'strike', in: 0.03, out: 0.22 },
-    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
-    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 },
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.1, out: 0.36, soft: 0.1 },
+    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.1, out: 0.24 },
     halt: { dur: 0.62, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.08, out: 0.3, soft: 0.16 }
   };
   C.MOVES = MOVES;
@@ -1098,6 +1098,7 @@
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
         }
+        else if (f.p.y > _ft[s].y) f.p.y = _ft[s].y;                                     // planted, never higher than the clip has it: the lock was made in the air, and kept that foot 29 cm over the floor after a landing until its next step
         var fw = lockW * (1 - uw); _ft[s].x += (f.p.x - _ft[s].x) * fw; _ft[s].z += (f.p.z - _ft[s].z) * fw; _ft[s].y += (f.p.y - _ft[s].y) * lockW * (1 - up); _fq[s].slerp(f.q, lockW * (1 - up));
       }
       // and the weight stays over them: the hips go most of the way with feet that are not yet where the pose has them
