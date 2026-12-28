@@ -8610,7 +8610,7 @@ function poseModel(e,dt){
     if(t>=REACH_END||RM||e.shotAt>=rc_.at||e.swAt>=rc_.at||e.reloadT>0||e.useT>0)e.rch=null;
     else if(e.st==='ground'&&e.onGround&&!lo&&!bld){rq=sm01(t/.16)*(1-sm01((t-.34)/(REACH_END-.34)))*(1-(e.aimK||0));
       const a=clamp(wrapAng(Math.atan2(e.pos.x-rc_.x,e.pos.z-rc_.z)-ey),-1,1);ra=a;pf[0]-=.34*rq;pf[1]+=a*.3*rq;dip=Math.max(dip,.9*rq);
-      // for a thing on the floor the other foot steps out toward it (plantFeet: level ground, standing still); for one a stride
+      // for a thing on the floor the other foot steps out toward it (plantFeet: standing still, on level ground, or for a thing below your feet on a slope or ramp, where the knees give too: u.rdn); for one a stride
       // or more off, the reaching shoulder comes round too
       if(!rc_.lid){u.lg=rq;rf=rq*sm01((Math.hypot(rc_.x-e.pos.x,rc_.z-e.pos.z)-.6)/.6);pf[1]-=.32*rf;
         // (br40: a thing lower than your feet, down a slope or a ramp: u.rdn, 0 to 1 by how far down; rc_.y is .2 above the thing)
