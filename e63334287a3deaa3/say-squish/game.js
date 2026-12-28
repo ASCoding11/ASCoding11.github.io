@@ -454,7 +454,7 @@
     }
     // the viewfinder
     if (f && S.ph !== 'over') {
-      var x0 = m.X(f.x - f.w / 2), x1 = m.X(f.x + f.w / 2), y0 = m.Y(f.y + f.h / 2), y1 = m.Y(f.y - f.h / 2), late = S.kind === 'pano' && (S.shot % SQ.PANO.n || S.ph === 'show') ? 1 : S.ph !== 'go' ? 0 : S.kind === 'cake' ? (V.woke ? 1 : 0) : S.kind === 'mirror' ? 0 : clamp((3.2 - S.t) / 2, 0, 1), b = Math.min(26, (x1 - x0) * 0.2); c.fillStyle = 'rgba(43,33,64,' + (0.26 + 0.3 * late) + ')'; c.beginPath(); c.rect(0, 0, view.W, view.H); c.rect(x0, y1, x1 - x0, y0 - y1); c.fill('evenodd');
+      var x0 = m.X(f.x - f.w / 2), x1 = m.X(f.x + f.w / 2), y0 = m.Y(f.y + f.h / 2), y1 = m.Y(f.y - f.h / 2), late = S.kind === 'pano' && (S.shot % SQ.PANO.n || S.ph === 'show') ? 1 : S.ph !== 'go' ? 0 : S.kind === 'cake' ? (V.woke ? 1 : 0) : S.kind === 'mirror' ? 0 : clamp((3.2 - S.t) / 2, 0, 1), b = Math.min(26, (x1 - x0) * 0.2); c.fillStyle = 'rgba(43,33,64,' + (S.kind === 'pano' ? 0.14 + 0.12 * late : 0.26 + 0.3 * late) + ')'; c.beginPath(); c.rect(0, 0, view.W, view.H); c.rect(x0, y1, x1 - x0, y0 - y1); c.fill('evenodd');
       c.lineCap = c.lineJoin = 'round'; for (i = 0; i < 2; i++) { c.lineWidth = i ? 5 : 10; c.strokeStyle = i ? '#fff' : C.ink; c.beginPath(); [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (k) { c.moveTo(k[0] + k[2] * b, k[1]); c.lineTo(k[0], k[1]); c.lineTo(k[0], k[1] + k[3] * b); }); c.stroke(); }
     if (S.kind === 'pano') film(c, S, m, f, x0, x1, y0, y1);
     if (S.kind === 'camera' && S.ph !== 'show') shooter(S, m, f, dt);
