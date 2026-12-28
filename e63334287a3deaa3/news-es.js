@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: a Mac shortcut no longer leaves a key held down": "Boostball: un atajo en un Mac ya no deja una tecla pulsada",
+    "Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y tu coche ya no sale andando solo",
+    "Controls": "Controles",
     "Stackfall: a Mac shortcut no longer leaves a key held down": "Stackfall: un atajo en un Mac ya no deja una tecla pulsada",
     "Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself": "Usa un atajo como Cmd y una letra mientras juegas en un Mac y la pieza que cae ya no se desliza sola",
     "Controls": "Controles",
