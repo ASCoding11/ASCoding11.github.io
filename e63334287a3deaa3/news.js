@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.2', title: 'Turbo Trail: your ghost keeps the right pace', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level\'s best time.']},
     {date: '2026-12-28', version: '2.251.1', title: 'Battle Royale: tidier ramp knock-outs and drinking', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.',
