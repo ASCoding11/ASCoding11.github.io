@@ -3124,7 +3124,7 @@ function* warming() {
   yield* levelSteps(G.W, true); G.Wk = '1:0';
   yield;
   while (!wanted && FIG.real.loading()) yield WAIT;   // (somebody waiting to play gets the built swimmer at once)
-  for (const t of FIG.real.textures()) { renderer.initTexture(t); yield; }
+  for (const t of FIG.real.textures(colorOf(myUid()))) { renderer.initTexture(t); yield; }      // (your own face; a friend's goes to the card when they turn up)
   const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
   spare = { c, w, S: makeSwimmer(c, true, w) }; spare.S.g.visible = spare.S.blob.visible = false;
   yield;
@@ -3162,7 +3162,7 @@ function* firstDraw(what) {
 // the photo-real files came after somebody was already in: their swimmers are made and sent to the card a step at a time, then swapped in
 let swapped = false;
 function* upgrade() {
-  for (const t of FIG.real.textures()) { renderer.initTexture(t); yield WAIT; }      // (one picture a frame: the card does the work later)
+  for (const t of FIG.real.textures(colorOf(myUid()))) { renderer.initTexture(t); yield WAIT; }      // (one picture a frame: the card does the work later)
   const S = makeSwimmer(colorOf(myUid()), true, (LK.wire && LK.wire()) || ''); S.g.visible = S.blob.visible = false;
   yield WAIT;
   yield* firstDraw(S.g);
@@ -3504,7 +3504,7 @@ function drawWorld(dt, it) {
   const now = Net.now();
   for (const [u, o] of G.others) {
     if (!Net.live(u)) { if (o.view) { dropSwimmer(o.view); o.view = null; } continue; }
-    if (!o.view) o.view = makeSwimmer(o.c, false, o.lk);
+    if (!o.view) { for (const t of FIG.real.ready ? FIG.real.textures(o.c) : []) renderer.initTexture(t); o.view = makeSwimmer(o.c, false, o.lk); }      // (their face goes to the card now, not when they first swim into view)
     const P = V.pl && V.pl[u], s = o.smp || (o.smp = { x: o.x, y: o.y, z: o.z, h: o.h });
     NetSmooth.sample(o.snaps, o.lag.time(now), s, ['x', 'y', 'z'], ['h']);
     const vy = (s.y - (o.py == null ? s.y : o.py)) / Math.max(dt, 1e-3); o.py = s.y;

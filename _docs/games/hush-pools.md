@@ -47,7 +47,8 @@ pools…") it runs 45 ms at a time by `MessageChannel`, not once a frame, and do
 lobby has no monster, so the player goes in as soon as the rest stands (`playable`) and the monster follows (`tail`:
 2 ms a frame, 6 on a slow one, from one second after going in; if a run needs it sooner it is made at once).
 `ensureWorld` finishes whatever is left of the level, so nothing can meet half of one. Only one thing of each kind is
-sent ahead on purpose: sending everything added 18 MB of memory. The monster is made once and put back to its start
+sent ahead on purpose: sending everything added 18 MB of memory. Of the eight faces only your own goes ahead (`R.textures(colour)`);
+a friend's goes when they turn up, and faces nobody wears never do. The monster is made once and put back to its start
 pose (`newPose`) for every new world, and the last level's materials are let go after the new one has been drawn
 (`oldMats`), so their shaders aren't made again.
 `__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
