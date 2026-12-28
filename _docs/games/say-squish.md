@@ -131,7 +131,9 @@ there were other rounds.
   (`k` 10): its `x` is the tilt, -1 to 1, with the right end up above 0, not a place. The cat is the second (`k` 11): `down` is 0 for a nap, 1 for
   walking right, 2 for left. A player's `y` is how high they are above the plank, so jumping and standing on heads work as on any stage; `height` and `raised`
   give the real height, and `lift` in `game.js` uses it only while drawing. All the numbers are in `SEE`. A jump just before the flash
-  pays even from only barely on the high side; standing still and hopping all the time both lose.
+  pays even from only barely on the high side; standing still and hopping all the time both lose. On a wide screen (900 or more
+  across and wider than tall) `size()` in `game.js` gives `#hud` the class `side`: the photographer's bubble goes to the left and
+  the hint to the bottom edge, so everybody is about a third bigger. Only See-Saw does this; every other round takes the class off again.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
