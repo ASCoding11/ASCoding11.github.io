@@ -229,7 +229,12 @@ real ones in the public domain (`CREDITS.md`).
     there); measure again, 300 rounds or more, after changing a number. `tests/twists.js` checks what each one does
     and that nothing of it is left afterwards.
   - **Nothing in the player's way** (December 2026, `tests/player.js`): walking on into a plinth, a pot or a stand
-    leads round it (`rounded()` in `js/museum.js`; never along a wall, nor away from a picture they walk up to). The
+    leads round it, and so does the gap between two that is too narrow for a body. `rounded()` in `js/museum.js`
+    looks over the floor around them for the shortest way on, at most `ROUND` (3.2 m) long and `BACK` steps (0.6 m)
+    back; `heading()` then follows it to its end, or drops it after half a second if somebody stands in it. Never
+    along a wall, nor away from the rope of a picture they walk up to (`ROPE`: closer than 1.95 m. Further off, what
+    stops them is a bench or table in front of the picture, and they go round that). The view does not swing while
+    they go round. The
     guard's arrest prompt only names somebody they face (`FACED` in `js/heist.js`), except for whoever has a !, runs
     or is already held. On the levels without a radio another guard shouts instead. The test also compares the boxes
     of the message, the prompt, the label, the warning, the card, the pictures, the map and the clock at ten sizes

@@ -27,6 +27,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Lobby': 'Sala', 'Start': 'Empezar', 'Fill to 4 with bots': 'Completar hasta 4 con bots', 'Copy invite link': 'Copiar invitación', 'Leave': 'Salir',
   'Public room': 'Sala pública', 'Room {r}': 'Sala {r}', 'Finding a room…': 'Buscando una sala…', 'Joining pf-{r}…': 'Entrando a pf-{r}…',
   'Starting in {n}…': 'Empieza en {n}…', 'Starting soon…': 'Empieza pronto…', 'Waiting for another player, or press Start to play the bots now.': 'Esperando a otro jugador, o pulsa Empezar para jugar ya con bots.',
+  'Nobody else is in this room yet. Press Start to play the bots, or send friends the invite link.': 'Todavía no hay nadie más en esta sala. Pulsa Empezar para jugar con bots, o manda la invitación a tus amigos.',
   'Press Start when everyone is in.': 'Pulsa Empezar cuando estén todos.', 'Press Start when everyone is in. Bots fill the ring to 4.': 'Pulsa Empezar cuando estén todos. Los bots completan hasta 4.',
   'Waiting for a friend, or tick the bots box.': 'Esperando a un amigo, o marca la casilla de bots.', 'Waiting for your party to join.': 'Esperando a que entre tu grupo.', 'No bots in party games': 'Sin bots en partidas de grupo', 'Waiting for the host to start.': 'Esperando a que empiece el anfitrión.',
   "You're the host now": 'Ahora eres el anfitrión', 'You': 'Tú', '{n} (you)': '{n} (tú)', '{n} (bot)': '{n} (bot)', '{n} (host)': '{n} (anfitrión)',

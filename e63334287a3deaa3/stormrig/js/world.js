@@ -117,6 +117,17 @@
   var _gRing = [], _gI = 0;
   for (var _gk = 0; _gk < 64; _gk++) _gRing.push(new GroundHit());
   var _nb = [], _l = { x: 0, z: 0 }, _w = { x: 0, z: 0 }; _nb._raw = true;
+  // the raised paving round the harbour square is drawn but is not in what stops you: a man there is drawn that much higher (foes.js, chars.js);
+  // where he is, what he collides with and how he aims are as before. [x0, x1, z0, z1, rise]
+  var PAVED = [[414.92, 416.3, 730.52, 752.1, .13], [455.72, 457.1, 730.02, 752.1, .13], [414.92, 430.2, 750.72, 752.1, .13], [435.82, 457.1, 750.72, 752.1, .13], [377, 415, 717.05, 718.6, .1], [457, 486, 717.05, 718.6, .1]];
+  W.paved = function (x, z, y) { if (y < 3.1 || y > 3.32) return 0; for (var i = 0; i < PAVED.length; i++) { var q = PAVED[i]; if (x >= q[0] && x <= q[1] && z >= q[2] && z <= q[3]) return q[4]; } return 0; };
+  // how far up to draw something whose soles are at (x, y, z), so that it does not sink into that paving: all of the step on it and just
+  // over it, easing to nothing a hand's width outside the kerb and 60 cm up, so it is never seen to jump, and nothing coming down goes through
+  W.rise = function (x, y, z) {
+    if (y < 3.1 || y > 3.85) return 0;
+    var k = M.sat(1 - (y - 3.25) / .6), r = 0; for (var i = 0; i < PAVED.length; i++) { var q = PAVED[i], d = Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - z, 0, z - q[3])); if (d < .2) r = Math.max(r, q[4] * (1 - d / .2)); }
+    return r * k;
+  };
   W.ground = function (x, z, yRef, step, out) {
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;

@@ -5,13 +5,23 @@
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 
+**The best length** is kept at a crash, and also when a snake is left before it crashes: Leave, the tab hidden or the page
+closed (`keepEarly`). The saved best is read again before a new one is written, so a second open tab can't lower it. "New best!" on the end card compares with the best from before the run (`run.was`).
+
 Slither Snake (formerly Coil; Back Room), a snake arena (one canvas, rooms under `rooms/cl-…`, which since 20 Nov
 2026 go through the game relay (`../netrelay.js`, see below) and fall back to the Firebase Realtime Database if its
 address is blanked, public arenas `cl-pub-1…6`, same project and rules as Rumble Karts; invite links `#cl-<code>`).
 Rooms hold 10 people and the host (whoever has been in the room longest) runs bots to fill the arena to 12, sending
 them in its own node (`bh` positions, `bs` skins, names and bodies). A party launch (party.js's room `p` + 6
 characters, `isPartyRoom`) is people only: there the host runs no bots (`wantBots` gives 0), so a party of one has
-the arena to itself. Each browser judges only its own snakes' deaths. The game loop runs from animation frames; when
+the arena to itself. Each browser judges only its own snakes' deaths, and a `die` event counts only from the page that
+plays that snake. The body strings (`s`, `bs`) are most of a node and only matter to somebody who hasn't watched the
+snake come past, so they go out twice a second and whenever a snake is new, dies or changes; heads go out 10 times a
+second. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, and after more than 8 s away it comes back as the
+newest one (a new `j`), so the bots stay with whoever runs them now. The host also clears events that are over 20 s
+old, left by somebody who closed the page. The game loop runs from animation frames; when
 they stall (the tab is hidden) a 250 ms timer steps the world in 50 ms slices so a hidden host's bots keep moving
 for everyone (its own snake stays put, as before; browsers run the timer about once a second in a hidden tab, so the
 bots then reach others once a second, smoothed by netsmooth.js).

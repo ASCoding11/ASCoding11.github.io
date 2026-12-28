@@ -183,7 +183,7 @@ const qOf = m => m && m.size ? [...m.keys()].sort().join(';') : '';
 if (require.main === module) {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   const bank = opt('--bank') || path.join(__dirname, '..', 'bank');
-  const g = game.load({ bank }), t0 = Date.now(), out = compute(g);
+  const g = game.load({ bank, articles: false }), t0 = Date.now(), out = compute(g);
   let n = 0, bytes = 0; for (const m of out.values()) { n += m.size; bytes += qOf(m).length; }
   console.log('guard: ' + n + ' names in ' + out.size + ' lists, ' + bytes + ' bytes of rank lines (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
   const rep = opt('--report');

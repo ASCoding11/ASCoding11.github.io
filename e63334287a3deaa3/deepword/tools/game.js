@@ -14,6 +14,7 @@
  *       files   'all' (default), 'none', or an array of list names: which lists' files to run
  *       rank    false: leave out the curated part (the DW_EXT.rank lines), as curate.js needs before it writes them
  *       html    another index.html to cut the region from
+ *       articles false: don't skip a leading a, an or some in what is checked, for comparing the lists' own answers
  *       plan    false: leave plan.js out, so picksFor() picks as it does on a day with no plan
  *
  * Besides the game's names (NAMES below) a loaded copy has:
@@ -54,6 +55,9 @@ function load(opts) {
   if (fs.existsSync(ixf)) run(fs.readFileSync(ixf, 'utf8'), 'bank/index.js');
   run("'use strict';" + region + '\n;globalThis.__g={' + NAMES.map(n => n + ':typeof ' + n + "!=='undefined'?" + n + ':undefined').join(',') + '};', 'index.html (answers and scoring)');
   const g = ctx.__g; delete ctx.__g;
+  // articles: false reads answers as written: "a flat" isn't "flat" here. For the tools that compare the lists' own
+  // answers with each other (curate.js); a player's "a cat" still counts as "cat"
+  if (opts.articles === false) run("if(typeof noArticle!=='undefined')noArticle=()=>'';", 'game.js (articles: false)');
   for (const n of ['P', 'norm', 'check', 'rankInfo', 'said', 'entriesOf', 'mapOf', 'picksFor', 'fullEntries']) if (g[n] === undefined) throw new Error('game.js: the region in index.html no longer defines ' + n);
   g.ctx = ctx; g.bank = bank; g.fileOf = fileOf;
   g.index = (ctx.DW_EXT && ctx.DW_EXT.index) || {};

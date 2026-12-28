@@ -83,7 +83,7 @@ if (on(1)) {
   report('1 six values', n, fails);
 }
 // ---- 2 curated files and the bank agree; 3 nothing under 70 unless a curated line put it there
-const needs = on(2) || on(4), h = needs && game.load({ bank: BANKDIR, rank: false, html: HTML }), C = needs && curate.readCurated(h, CUR), RES = needs && curate.compileAll(h, C);
+const needs = on(2) || on(4), h = needs && game.load({ bank: BANKDIR, rank: false, articles: false, html: HTML }), C = needs && curate.readCurated(h, CUR), RES = needs && curate.compileAll(h, C);
 if (on(2)) {
   const fails = C.errors.slice(); for (const R of RES.values()) fails.push(...R.errors);
   let n = C.files;

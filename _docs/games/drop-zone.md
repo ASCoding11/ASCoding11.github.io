@@ -244,8 +244,15 @@ before (about 28% of series, from 11%); in Solo a little more (19%, from 16%). M
 **Hits:** the shooter's browser decides what its shots hit (`resolveShot`) and lists hits in the shot event; the
 victim's browser applies them only after a sanity check (`acceptHit`: a real weapon, no more than one shot of it can
 do, from within 16 m of where the shooter really is, within the weapon's range, and not faster than it fires), and
-reports its own knockout, which credits the shooter; hits on bots go to the host. If the host leaves, the next in
-line carries on the same match from the last `ms` it saw, with the broken pieces it already has. Someone who joins
+reports its own knockout, which credits the shooter; hits on bots go to the host. A hit sent more than 3 s ago no
+longer counts. If the host leaves, the next in line carries on the same match from the last `ms` it saw, with the
+broken pieces it already has. A page the server has stopped answering, or that has just woken up, takes a new join time
+(`stepBack`), so it goes to the back of the line for host and follows the others' match, and it goes by nobody's
+silence until 1.5 s after it is answered again. A player who has only gone quiet (`e.gone`) is in the match again as
+soon as their page says so. Where you are, what you carry and your knockouts are kept for the tab (`dropzone:here` in
+sessionStorage, once a second), so a reload carries on from there; someone already knocked out stays out. Whoever goes without `q` (written on leaving from
+the menu) may only be reloading, and counts as still in for 10 seconds (`e.goneT`). The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Someone who joins
 mid-match waits in the lobby panel or watches (Watch the match), and drops in at the next one; a room holds 30
 (`MAX_ROOM`). Other players and bots are drawn with `netsmooth.js`. Results: placing, knockouts, damage and time,
 with the room's final order when the match ends. Leaderboards hooks (online matches only, which always start with at
@@ -280,6 +287,17 @@ another player's update costs about a fifth of what it did with 30 in a room. Wr
 the changed fields, about 50 bytes each, 10–12 a second while moving), so it plays with pages from before the audit.
 Each browser is trusted for its own health and hits, so it isn't cheat-proof. A test hook (`window.__dz`) exists
 only when `navigator.webdriver` is set.
+
+**Loading and pausing (December 2026):** the longest freeze while loading was the page making the island and its
+surfaces in one go. It makes the same ones with less work: noise reads its grid of random values from a table kept for
+each seed (`latOf`, used by `pnoise`, `detailPx` and `KIT_TEX`), the shapes of a building are added in plain numbers
+instead of a new object for each corner (`bagAdd`), and the island's meshes are collected in growing number arrays
+(`Nums`, `bagPacked`) instead of long lists. Any change here must leave the textures and the island exactly as they are,
+to the last number: every map, cover spot and bot path comes from them. A solo match that is paused stops working and
+drawing after a second, once any banner has gone (`holdStill`), so the sea and the storm stand still behind the pause
+menu. A key, a click, a setting, a new window size, the language or a graphics card that comes back draws it again for
+a while. Anything new that changes the picture while paused has to set `stillT` back too. An online match never stops.
+`check.mjs drop-zone` (`_docs/site/computer-speed.md`) fails if it draws while paused again.
 
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): every player's cap is a pilgrim hat, built into the same
 body geometry (`bodyGeo`), so no extra draw calls; the game reads the one Turkey Week switch on the Back Room page
@@ -342,7 +360,8 @@ told to reload. To add a weapon: a row in `WEAP` (with `fam` and `col`), its id 
 `GUN_GEO` (with the end of its barrel, which goes into `GUN_TIP`), a rarity-band position in `RTAG`, a sound in
 `sfxShot`, and optionally `TR_W`, `FLASH`, `KICK`, `PUNCH`, `RECOIL` and `RELOAD_ST`; then raise `MAPV`. Bots pick
 and use weapons by family. `ICONS` holds a small picture of every weapon, the crowbar, the two heal models and the
-three build pieces, drawn once at load from the same geometry the game uses (`makeIcons`).
+three build pieces, drawn from the same geometry the game uses (`makeIcons`). Each one is drawn the first time something
+asks for it, so read them through `iconUrl(k)`, never `ICONS[k]`; `iconsRest` draws the others one at a time after load.
 
 **Aiming (November 2026):** holding Aim is different for every weapon, set by four fields in its `WEAP` row: `fov`
 (the zoom; the normal view is 72), `ad` and `as` (how far behind and to the side the camera sits; the normal view is
@@ -422,7 +441,7 @@ Floor loot is the same model, turning about its own middle (`GUN_MID`) and nearl
 glow in the rarity colour with a clearer ring; past 75 m a weapon is only its glow. The rarity band on a held weapon
 is a cut-edged sleeve to match the bodies (`RTAG`, drawn by `rarIM` as before).
 
-**Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `ICONS` (so it is the item's
+**Hotbar (November 2026):** every slot shows a picture of what is in it, taken from `iconUrl` (so it is the item's
 real model: the ten weapons, the crowbar, a first-aid box for Bandage and Medkit, a bottle for the two shields, and
 the three build pieces), with the rounds loaded or the count in the top right corner, the name underneath (a
 weapon's whole name, or just its type where the slot is too narrow) and the rarity as a bar along the bottom
@@ -771,8 +790,9 @@ only on your screen.
 **Online:** an edit travels as the build event for that spot again with `ed` and `n` added (`n` counts the piece's
 edits, so an older shape never replaces a newer one), and is taken only from the player who built the piece. The
 host's node also carries `bd: {m, s}`, the builds standing, nine characters a piece (kind and direction, x, z,
-level, `ed`, `n`, and the builder as a place in the roster; `buildList`), written again at most every two seconds: a
-late joiner gets every piece in its shape from it, and a page that missed a build or an edit catches up
+level, `ed`, `n`, and the builder as a place in the roster; `buildList`), written again at most every two seconds. The
+game relay takes 4 KB in one message, so after 370 pieces the list goes on in `bd2`, `bd3`… (`BD_PART`, put together
+by `buildParts`; a page from before the parts reads only the first 370). A late joiner gets every piece in its shape from it, and a page that missed a build or an edit catches up
 (`applyBuilds`). A page never removes a piece because of the list (a build the host itself missed stays missing for
 the host), and doesn't put back one it saw break in the last 8 s. A page from before this would keep the whole piece
 where a door was cut, and the two would disagree about what is solid, so the map version went to 6: older pages are

@@ -57,6 +57,10 @@ export default {
       await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a country in Africa'); }); await next(t); await asked(t);
       await send(t, 'Nigerja'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“Nigerja” was refused'); t.same(await t.text('#rAns'), 'Nigeria', 'what “Nigerja” was read as'); t.check(await t.eval(() => __dw.D.pts[1]) >= 10, 'it gave no points');
     },
+    '“a cat” counts as “cat”, and the reveal doesn’t say it was read as something else': async t => {
+      await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a nocturnal animal'); }); await next(t); await asked(t);
+      await send(t, 'A Bat'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“A Bat” was refused'); t.same((await t.text('#rAns')).toLowerCase(), 'bat', 'what “A Bat” was read as'); t.check(await t.eval(() => __dw.D.pts[1]) >= 10, 'it gave no points'); t.check(!/read as/.test(await t.eval(() => document.body.innerText)), 'the reveal says what it was read as')
+    },
     'a past dive asks that day’s questions and counts for nothing, and a missed day ends the streak': { spec: { flags: { 'deepword:days': '{"20261216":900,"20261217":600,"20261219":300}', 'deepword:best': '900', 'deepword:dives': '3' } }, test: async t => {
       const menu = async () => [await t.text('#mStreak'), await t.text('#mBest'), await t.text('#mDives'), await t.text('#daily')], kept = () => t.eval(() => ['days', 'best', 'dives', 'last', 'today'].map(k => localStorage.getItem('deepword:' + k)));
       const was = await menu(), had = await kept(); t.same(was, ['1', '900 m', '3', 'Daily Dive'], 'the menu, with the 18th missed'); await t.press('#pastBox summary'); await t.press('#pastList li:nth-child(1) button'); await asked(t);

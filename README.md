@@ -202,6 +202,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/replay.js` [notes](_docs/site/replay.md): replay clips
 - `e63334287a3deaa3/flex.js` [notes](_docs/site/flex.md): the rank-up share card
 - `e63334287a3deaa3/netrelay.js` [notes](_docs/site/netrelay.md): the game relay for online games (with `colyseus.js` and `netrelay-config.js`)
+- `e63334287a3deaa3/netkeep.js` [notes](_docs/site/netkeep.md): keeps players in online rooms through lost connections, and the "Connection lost" notice
 - `e63334287a3deaa3/ping.js` [notes](_docs/site/ping.md): Check your ping, and the ping label in online games
 - `e63334287a3deaa3/netsmooth.js` [notes](_docs/site/netsmooth.md): smooth movement for other players in the online games
 - `e63334287a3deaa3/soundback.js` [notes](_docs/site/soundback.md): game sound that comes back after a player leaves the app and returns
@@ -277,6 +278,8 @@ Too short to need a file of their own:
 **Agent notes** [notes](_docs/site/agent-notes.md): how Arjun's and Nico's Claude sessions leave each other word, on pull requests and in issues labelled `agent-note`
 
 **Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
+
+**Online tests** [notes](_docs/site/online-tests.md): `.claude/scripts/online/`: several browsers in one room with bad signal, drops, locked phones and cheats, on local stand-ins only
 
 **Tests** [notes](_docs/site/tests.md): `_tests/`: every game opened, played, paused and restarted at computer and phone size plus its own rules, the small checks of single functions, and the [list of faults they found](_docs/site/test-bugs.md)
 

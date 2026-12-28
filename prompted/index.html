@@ -880,12 +880,34 @@ function openSchool(id){
   dsHint(); $('#dlgSchool').showModal(); $('#dsName').focus();
 }
 /* A top 50 school typed in by hand would start with no prompts, so point to the ready-made one. */
+// what students call a school, on top of its short name, full name and id ("ucsd", "bc" and "cmu" are ids already)
+const LIB_AKA = {
+  penn: ['upenn'], washu: ['wustl', 'wash u'], ucb: ['cal'], ucla: ['uc los angeles'], notredame: ['nd'],
+  michigan: ['umich', 'u of m'], unc: ['unc chapel hill'], gatech: ['ga tech', 'gt'], uiuc: ['u of i'], utaustin: ['ut'],
+  wisc: ['uw madison', 'uwisc'], northwestern: ['nu'], northeastern: ['nu', 'neu'], cwru: ['case'], uf: ['uflorida'],
+  osu: ['tosu'], rochester: ['u of r'], uw: ['udub', 'u dub'], vanderbilt: ['vandy'], georgetown: ['gtown'],
+};
+const libFlat = s => s.toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+const libTight = s => libFlat(s).replace(/ /g, '');   // "Wash U", "washu" and "U.C.L.A." all compare the same
+const libNames = x => [x.name, x.full, x.id].concat(LIB_AKA[x.id] || []);
+const libExact = q => LIB.schools.filter(x => libNames(x).some(n => libTight(n) === libTight(q)));
+// the search box: a school called exactly that comes first, then names holding what was typed, in rank order.
+// Only when nothing holds it does it look for each word on its own ("univ of michigan", "john hopkins").
+function libFind(text){
+  if (!text.trim()) return LIB.schools;
+  const q = libFlat(text); if (!q) return [];
+  const exact = libExact(q), hay = x => ' ' + libNames(x).map(libFlat).join(' | ');
+  const rest = LIB.schools.filter(x => !exact.includes(x) && hay(x).includes(exact.length ? ' ' + q : q));   // "uf" is Florida, not Tufts
+  if (exact.length || rest.length) return exact.concat(rest);
+  const words = q.split(' ').filter(w => !/^(of|the|at|in|and)$/.test(w));
+  return words.length ? LIB.schools.filter(x => words.every(w => hay(x).includes(' ' + w))) : [];
+}
 function libMatch(name){
-  const flat = s => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
-  const q = flat(name); if (!LIB || q.length < 2) return null;
-  const same = LIB.schools.find(x => [x.name, x.full, x.id].some(n => flat(n) === q));
-  if (same || !q.includes(' ')) return same || null;
-  const l = LIB.schools.filter(x => flat(x.full).startsWith(q + ' '));   // "Rutgers University" is enough, "University of" isn't
+  if (!LIB) return null;
+  const q = libFlat(name); if (q.length < 2) return null;
+  const same = libExact(q);
+  if (same.length || !q.includes(' ')) return same.length === 1 ? same[0] : null;   // "NU" could be two schools, so it offers neither
+  const l = LIB.schools.filter(x => libFlat(x.full).startsWith(q + ' '));   // "Rutgers University" is enough, "University of" isn't
   return l.length === 1 ? l[0] : null;
 }
 let hintT = 0;
@@ -1245,9 +1267,8 @@ function openLibrary(){
   (S.major ? $('#libQ') : $('#libField')).focus();
 }
 function renderLib(){
-  const q = $('#libQ').value.trim().toLowerCase();
   const body = $('#dlBody'), top = body.scrollTop;
-  const rows = LIB.schools.filter(x => !q || (x.name + ' ' + x.full).toLowerCase().includes(q));
+  const rows = libFind($('#libQ').value);
   $('#libList').innerHTML = rows.map(x => {
     const added = libAdded(x), sel = libSel.get(x.id), spec = libSpec(x);
     const college = sel ? sel.college : defaultCollege(x, S.major);
