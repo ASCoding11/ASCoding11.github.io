@@ -540,7 +540,17 @@
     if (name === 'getUp') { var gu = GETUP[this._getUp] ? this._getUp : 'getUpB'; m.c = A.clips[gu]; m.g = GETUP[gu]; m.dur = m.g.end / m.g.speed; this._getUp = null; }
     this.moves.push(m);
     return m;
+  };  /* A blow with a warning. The arms come up slowly and wait at the top, then the blow goes at full speed and lands
+     as the warning ends. Slowing the whole move to fit the warning made every blow drift in. After it the arms come
+     down over all that is left of the move. */
+  AP.windUp = function (name, secs) {
+    var m = this.move(name), h = m && m.def.hit;
+    if (!h) return m;
+    var top = h[0] * .5, blow = h[0] + .02 - top;
+    m.snap = top; m.tin = top * .75; m.tout = m.dur - h[1] - .03; m.speed = top / Math.max(.06, secs - blow);
+    return m;
   };
+
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
@@ -755,7 +765,7 @@
 
   // ---- 1: times and weights
   function envOf(m) {
-    var d = m.def, tin = m.tin || (d.in != null ? d.in : 0.08), tout = d.out != null ? d.out : 0.15, e = m.w;
+    var d = m.def, tin = m.tin || (d.in != null ? d.in : 0.08), tout = m.tout || (d.out != null ? d.out : 0.15), e = m.w;
     if (tin > 0) e *= M.smooth((m.t + m.laps * m.dur) / tin);
     if (!m.hold && tout > 0) e *= 1 - M.smooth((m.t - (m.dur - tout)) / tout);
     if (m.fadeOut > 0) e *= m.keep ? 1 - M.smooth((m.fadeT - m.keep) / (m.fadeOut - m.keep)) : Math.max(0, 1 - m.fadeT / m.fadeOut);
@@ -794,6 +804,7 @@
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
+      if (m.snap && m.t >= m.snap) { m.t = m.snap + (m.t - m.snap) / m.speed; m.speed = 1; m.snap = 0; }
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
