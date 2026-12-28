@@ -6,6 +6,9 @@ const atDoor = (t, id, wait = 1) => t.eval(([id, wait]) => { const h = __sw.TH[i
 // from the note before a night to its morning
 const toMorning = async t => { await t.press('#bClockIn'); await t.needs(() => __sw.S.mode === 'play', 3000, 'the night did not start'); await t.eval(() => { __sw.S.t = 269; }); await t.needs(won, 4000, 'no morning at six'); };
 const ALONE = 'only one puppet at a time comes to a doorway, so a bang means it is clear', ENCORE = 'the fifth night opens the Encore, and an earlier night played again takes nothing away', BOX = 'when the box is empty the shutter on the side he drags himself to stops the Prompter, the other one does not', DAWN = 'six o’clock saves you in the dark too, though nothing works any more', HARDER = 'later nights and later hours are harder, and the crank makes everyone restless';
+const STEPS = 'you hear whoever comes to a doorway or the vent and have a few seconds to shut it, fewer on a later night', LATE = 'Lights up works on camera 8 only, not twice in a row, and not once the box is empty', AGAIN = 'the night started again from the pause is a fresh one, even after a power cut, and leaving it keeps nothing', KEPT = 'captions, calm mode and the sound stay as they were set, and with the sound off the captions show by themselves';
+// this one a step away from the doorway (or the vent) and about to take it
+const oneStep = async (t, id) => { await t.eval(id => { const h = __sw.TH[id]; h.i = h.route.length - 2; h.m = 9; __sw.place(id); }, id); await t.run(50); };
 
 export default {
   ready: () => window.__sw && __sw.ready && !document.querySelector('#title').hidden,
@@ -79,8 +82,46 @@ export default {
       t.check(all.every((a, i) => !i || a[0].every((m, k) => m > all[i - 1][0][k] || (!m && i < 3))), 'a later night is not livelier than the one before: ' + list); t.check(all.every((a, i) => !i || a[1] > all[i - 1][1]), 'a later night does not take more from the battery, in % a second: ' + all.map(a => a[1].toFixed(3)));
       const [late] = await night(3, 5), [loud] = await night(3, 0, 'c'), calm = all[2][0]; t.check(late.every((m, k) => m > calm[k] * 1.2), `at five they are as restless as at midnight: ${late}, ${calm}`); t.check(loud.every((m, k) => m > calm[k] * 1.4), `the crank makes nobody restless: ${loud}, ${calm}`);
     },
+    [STEPS]: { spec: { flags: { 'stringwatch-captions': '1' } }, test: async t => {
+      // where the caption points when they arrive, and how long they stand there before they come in
+      const wait = async (n, id) => { await begin(t, n); await oneStep(t, id); t.same(await t.eval(id => [__sw.TH[id].i - __sw.TH[id].route.length, document.querySelector('#cue').className], id), [-1, 'on ' + { vell: 'l', pir: 'r', gully: 'm' }[id]], `${id} on night ${n}: at the door or not (-1), and the side in the caption`); const a = await t.eval(() => __sw.S.t); await t.needs(() => __sw.S.mode !== 'play', 12000, `${id} stood there for twelve seconds on night ${n}`); return await t.eval(() => __sw.S.t) - a; };
+      for (const id of ['vell', 'pir', 'gully']) { const a = await wait(2, id), b = await wait(6, id); t.check(b > 3 && b < 5.4, `${id} gives you ${b.toFixed(1)} seconds in the Encore`); t.check(a > b, `${id} waits ${a.toFixed(1)} seconds on night 2 and ${b.toFixed(1)} in the Encore`); }
+    } },
+    [LATE]: async t => {
+      // how far out he is after a press of L, and whether it cost anything
+      const press = async () => { const p = await t.eval(() => __sw.S.power); await t.key('l', 50); return [await t.eval(() => __sw.TH.prom.st), p - await t.eval(() => __sw.S.power) > 2]; }, set = st => t.eval(st => { const p = __sw.TH.prom; p.st = st; p.m = 0; __sw.place('prom'); }, st);
+      await begin(t, 3); await set(1); t.same(await press(), [1, false], 'how far out he is, and the cost, with the cameras down'); await t.key('s', 50); await t.key('4', 50); t.same([await t.seen('#lightsUp'), ...await press()], [false, 1, false], 'the button, how far out he is, and the cost on camera 4'); await t.key('8', 50); t.same([await t.seen('#lightsUp'), ...await press()], [true, 0, true], 'the same on camera 8');
+      await set(1); await t.run(3000); t.same(await press(), [1, false], 'how far out he is, and the cost, three seconds later'); await t.run(3000); t.same(await press(), [0, true], 'the same six seconds later'); await set(3); await t.run(6000); t.same(await press(), [3, true], 'the same with the box already empty');
+    },
+    [AGAIN]: { spec: { flags: { 'stringwatch-night': '2', 'stringwatch-best': '1' } }, test: async t => {
+      const now = () => t.eval(() => { const S = __sw.S; return [S.mode, S.night, S.t < 1, S.power > 99, S.out, S.doorL, S.doorR, S.vent, S.cams, __sw.TH.vell.i, __sw.TH.pir.i]; }), fresh = ['play', 2, true, true, false, false, false, false, false, 0, 0], again = async () => { await t.key('Escape'); await t.press('#bRestart'); await t.press('#bClockIn'); await t.run(100); };
+      await t.press('#bStart'); await t.press('#bClockIn'); await t.key('q', 50); await t.key('w', 50); await t.eval(() => { __sw.S.t = 200; __sw.S.power = 30; for (const id of ['vell', 'pir']) { __sw.TH[id].i = 3; __sw.place(id); } }); await t.key('s', 50); await again(); t.same(await now(), fresh, 'the night started again: on or not, which one, early, full battery, no power, shutters, vent, cameras, and where Vell and Pirouette are');
+      await t.eval(() => { __sw.S.power = 0.05; }); await t.needs(() => __sw.S.out, 1500, 'the power never ran out'); await t.run(1000); await again(); t.same(await now(), fresh, 'the same after a power cut'); await t.key('q', 50); await t.key('s', 50); t.same(await t.eval(() => [__sw.S.doorL, __sw.S.cams]), [true, true], 'the left shutter and the cameras after it');
+      await t.eval(() => { __sw.S.t = 260; }); await t.key('Escape'); await t.press('#bQuit'); await t.run(12000); t.same([await t.eval(() => __sw.S.mode), await t.seen('#title'), (await t.text('#bStart')).replace(/\D/g, ''), await t.eval(() => [localStorage['stringwatch-night'], localStorage['stringwatch-best']])], ['menu', true, '2', ['2', '1']], 'twelve seconds after leaving at a quarter to six: where you are, the menu, the night on its button, and what is kept');
+    } },
+    [KEPT]: async t => {
+      // the title's two boxes and whether the sound is off; then whether a caption shows, and whether the picture shakes when he gets you
+      const set = () => t.eval(() => [document.querySelector('#optCues').checked, document.querySelector('#optMotion').checked, document.querySelector('#snd').style.display === 'none']), night = async () => { await begin(t); await oneStep(t, 'vell'); const on = await t.eval(() => document.querySelector('#cue').classList.contains('on')); await t.eval(() => { __sw.TH.vell.wait = 0.01; }); await t.needs(() => __sw.S.mode === 'scare', 500, 'Vell never came in'); return [on, await t.eval(() => __sw.S.shake > 0)]; };
+      t.same([await set(), await night()], [[false, false, false], [false, true]], 'at first: captions, calm mode and sound off, then a caption and a shake in the night'); await t.load(true); await t.key('m'); await t.load(true); t.same([await set(), await night()], [[false, false, true], [true, true]], 'the same with the sound off, the game opened again');
+      await t.load(true); await t.key('m'); await t.press('#optCues'); await t.press('#optMotion'); await t.load(true); t.same([await set(), await night()], [[true, true, false], [true, false]], 'the same with the sound on, captions and calm mode, the game opened again'); await t.load(true); await t.press('#optCues'); await t.press('#optMotion'); await t.load(true); t.same(await set(), [false, false, false], 'all three switched back, the game opened again');
+    },
   },
   breaks: [
+    { name: 'nobody is heard coming to a doorway', find: "cue('Footsteps, close', th.side, 2.4);", put: '', test: STEPS },
+    { name: 'no bells from the vent', find: "SFX.bells(); cue('Little bells above', 0, 2); th.bell = 1.6;", put: 'th.bell = 99;', test: STEPS },
+    { name: 'they come straight in', find: 'th.wait = Math.max(3.2, 6 - .45 * (S.night - 1)) + rnd(0, 1.5);', put: 'th.wait = 1;', test: STEPS },
+    { name: 'Gully waits as long on every night', find: 'Math.max(3.6, 6.5 - .4 * (S.night - 2))', put: '5', test: STEPS },
+    { name: 'Lights up from any camera', find: 'S.cam !== 8 || S.flashCd > 0', put: 'S.flashCd > 0', test: LATE },
+    { name: 'Lights up as often as you like', find: 'S.cam !== 8 || S.flashCd > 0', put: 'S.cam !== 8', test: LATE },
+    { name: 'Lights up calls him back into the empty box', find: 'if (p.st === 1 || p.st === 2) {', put: 'if (p.st > 0) {', test: LATE },
+    { name: 'started again without a full battery', find: 'S.t = 0; S.power = 100;', put: 'S.t = 0;', test: AGAIN },
+    { name: 'started again with the power still out', find: 'S.crank = false; S.out = false; S.outT = 0; S.scare = null;', put: 'S.crank = false;', test: AGAIN },
+    { name: 'the puppets stay where they were', find: 'resetThreats(); curtains();', put: 'if (!TH.vell) resetThreats(); curtains();', test: AGAIN },
+    { name: 'the night goes on behind the menu', find: "S.mode = 'menu'; cams(false);", put: 'cams(false);', test: AGAIN },
+    { name: 'no captions with the sound off', find: 'if (!cues && !AU.muted) return;', put: 'if (!cues) return;', test: KEPT },
+    { name: 'the captions are not kept', find: "store.set('stringwatch-captions', cues ? '1' : '0');", put: '', test: KEPT },
+    { name: 'calm mode is not kept', find: "store.set('stringwatch-calm', reduce ? '1' : '0');", put: '', test: KEPT },
+    { name: 'the sound is not kept', find: "store.set('stringwatch-mute', m ? '1' : '0');", put: '', test: KEPT },
     { name: 'the Encore never opens', find: 'if (n < 6 && n + 1 > unlocked)', put: 'if (n < 5 && n + 1 > unlocked)', test: ENCORE },
     { name: 'an earlier night lowers the furthest', find: 'if (n > best) {', put: 'if (true) {', test: ENCORE },
     { name: 'the night picked is not the one played', find: 'pick = k; buildNights();', put: 'buildNights();', test: ENCORE },
