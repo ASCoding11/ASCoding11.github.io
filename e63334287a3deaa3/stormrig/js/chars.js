@@ -1133,6 +1133,30 @@
     }
     return false;
   }
+  // A boot at a step (not a slope): how far to draw it in, so that neither its toe nor its heel is inside the face or out over the
+  // empty side. at: the ankle, (dx, dz): the way the toe points, toe and heel: how far they reach, g: the level the boot stands at.
+  // Back, forward or in toward him, the least that will do and no more than 32 cm; nothing where nothing will
+  var _bh = [0, 0, 0, 0], _bk2 = [-0.07, 0, 0.5, 1];
+  function bootClear(a, at, dx, dz, toe, heel, g, ry, rise) {
+    var R = a.root.position, rx = R.x - at.x, rz = R.z - at.z, rl = Math.hypot(rx, rz) || 1;
+    function bad(ox, oz) {
+      var worst = 0, step = false, i;
+      for (i = 0; i < 4; i++) {
+        var d = i === 0 ? -heel : _bk2[i] * toe, x = at.x + ox + dx * d, z = at.z + oz + dz * d, h = SR.W.ground(x, z, ry + 0.55, 0.05, _fg).y;
+        if (rise) h += SR.W.rise(x, h, z, true);
+        _bh[i] = h; if (i && Math.abs(h - _bh[i - 1]) > 0.12) step = true;
+        worst = Math.max(worst, h - g - 0.05, g - h - 0.11);
+      }
+      return (step || Math.abs(_bh[1] - g) > 0.12) && worst > 0;
+    }
+    if (!bad(0, 0)) return null;
+    for (var k = 0.04; k < 0.33; k += 0.04) for (var j = 0; j < 3; j++) {
+      var ox = (j === 0 ? -dx : j === 1 ? dx : rx / rl) * k, oz = (j === 0 ? -dz : j === 1 ? dz : rz / rl) * k;
+      if (!bad(ox, oz)) return _bo.set(ox, oz);
+    }
+    return null;
+  }
+  var _bo = new T.Vector2();
   AP._legs = function (dt, free, gfree) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
@@ -1240,7 +1264,16 @@
       var lv = ry - (this.sole || 0);   // (at a kerb or a stair the foot goes to it; a ledge or a face further off is not stretched up or down to)
       var off = Math.abs(g - lv);
       if (off > 0.3 || off > 0.22 && stepBetween(R.position.x, R.position.z, _ft[s].x, _ft[s].z, lv, this.up != null)) g = lv;
-      var gs = g; g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
+      var gs = g;
+      var bo = this._bo || (this._bo = { l: new T.Vector2(), r: new T.Vector2() }), o = bo[s], want = null;
+      if (lift < 0.13 * this.hs) {
+        b['ball_' + s].getWorldPosition(_v2).sub(b['foot_' + s].getWorldPosition(_v)); var tl2 = Math.hypot(_v2.x, _v2.z);
+        if (tl2 > 0.02) want = bootClear(this, _ft[s], _v2.x / tl2, _v2.z / tl2, tl2 + 0.07 * this.hs, 0.07 * this.hs, gs, ry, this.up != null);
+      }
+      if (snap) o.set(want ? want.x : 0, want ? want.y : 0);
+      else { var ex = (want ? want.x : 0) - o.x, ez2 = (want ? want.y : 0) - o.y, el = Math.hypot(ex, ez2), most = 0.9 * dt; if (el > most) { ex *= most / el; ez2 *= most / el; } o.x += ex; o.y += ez2; }
+      if (o.x * o.x + o.y * o.y > 1e-6) { _ft[s].x += o.x * free; _ft[s].z += o.y * free; changed = true; }
+      g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
       if (lift > 0.25) dd *= 0.4;                          // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * (Math.abs(dd - fd[s]) > 0.12 ? kg : kg + (1 - kg) * down);   // (a boot that is down on a hill is on it now, not a moment behind him; over an edge it takes a few frames)
       if (!hill) continue;

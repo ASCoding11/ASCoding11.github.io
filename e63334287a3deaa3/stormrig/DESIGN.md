@@ -421,8 +421,13 @@ of them needs. Within half a centimetre on flat ground now, for both suits. Draw
 
 **At a ledge.** Each foot used to go to whatever was under it, up to half a metre down or up, so beside a ledge one knee folded or a leg
 reached into the drop. Now a foot more than 30 cm from the level the body stands on, or more than 22 cm with a sharp break in the ground
-between, stays on that level (it may then hang in the air over the drop, or sit in the face of the step up). Kerbs, stairs and hills are
+between, stays on that level (see the next paragraph for the boot itself). Kerbs, stairs and hills are
 followed as before. Walking over eight ledges and nine hills, a foot is moved 30 cm at most (was 50, on up to a third of the frames).
+
+**Boots at the edge of a step.** Walked off a step, you stop with your middle right on the edge, and one boot stood wholly out over the
+drop at the height of the step. Now a low foot whose heel or toe is inside a step face or out over an empty side is drawn in (back,
+forward or toward him, the least that will do, 32 cm at most, at no more than 0.9 m a second, so it does not jump). Slopes are left
+alone. Drawing only; he stands where he stood. About 0.07 ms a frame.
 
 **Out of a dash.** A dash moves him at 34 m/s for under half a second. The legs were told that speed, and when it ended they took
 the loss as the hardest of stops: the hips fell from 90 cm to 40 and the back folded over, on every dash along the ground. The

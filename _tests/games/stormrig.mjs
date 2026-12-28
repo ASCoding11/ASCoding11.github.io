@@ -328,6 +328,31 @@ export default {
       }
     },
 
+    'walked off the edge of a step, you stop with both boots on it: neither hangs over the drop, and no foot jumps there': async t => {
+      await from(t, 1, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; });
+        const v = new THREE.Vector3(), w = new THREE.Vector3();
+        SR.on('drawn', () => { const q = window.__step; if (!q) return; const a = SR.G.player.actor, W = SR.W; a.root.updateMatrixWorld(true);
+          for (const s of ['l', 'r']) {
+            const f = a.bones['foot_' + s].getWorldPosition(new THREE.Vector3()), b = a.bones['ball_' + s].getWorldPosition(new THREE.Vector3());
+            const pts = [f.clone().setY(f.y - .085 * a.hs), b.clone().setY(b.y - .035), b.clone().addScaledVector(w.copy(b).sub(f).setY(0).normalize(), .07).setY(b.y - .035)];
+            const low = Math.min(...pts.map(p => p.y)), down = pts.filter(p => p.y < low + .05);
+            const off = down.filter(p => p.y - W.ground(p.x, p.z, f.y + .45, .03, {}).y > .12).length;
+            if (low - W.ground(f.x, f.z, f.y + .45, .03, {}).y < .06 || off) { q.n++; if (off / down.length >= .3) q.hang++; }
+            if (q[s]) q.pop = Math.max(q.pop, q[s].distanceTo(f)); q[s] = f;
+          } }); });
+      // two steps of the cave, each walked off towards the drop: [x, z, the way up it, the low floor, its height]
+      for (const [x, z, yaw, y, j] of [[-22.84, 30.97, 3.14, 0, .55], [30.52, -27.79, 1.57, -.01, .56]]) {
+        await t.eval(([x, z, yaw, y, j]) => { const P = SR.G.player, W = SR.W, px = x + Math.sin(yaw) * 1.3, pz = z + Math.cos(yaw) * 1.3; window.__step = null; P.god = true; P.vel.set(0, 0, 0); P.auto = { x: 0, y: 0 };
+          P.place(px, W.ground(px, pz, y + j + .3, .05).y, pz, yaw + Math.PI); SR.Cam.snap(yaw + Math.PI, 0); }, [x, z, yaw, y, j]);
+        await t.run(400); await t.eval(() => { SR.G.player.auto = { x: 0, y: 1, speed: 1 }; }); await t.run(900);
+        await t.eval(() => { SR.G.player.auto = { x: 0, y: 0 }; }); await t.run(400);
+        await t.eval(() => { window.__step = { n: 0, hang: 0, pop: 0 }; }); await t.run(800);
+        const q = await t.eval(() => ({ n: window.__step.n, hang: window.__step.hang, pop: window.__step.pop })), say = 'at ' + x + ',' + z + ': ' + JSON.stringify(q);
+        t.check(q.n > 30, 'the boots were not watched ' + say); t.check(q.hang === 0, 'a boot hangs over the drop ' + say); t.check(q.pop < .03, 'a foot jumps while you stand ' + say);
+      }
+    },
+
     'a dash on the ground is run out of: you do not fold down into a crouch when it ends': async t => {
       await from(t, 4, 1);
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.foes.forEach(f => { f.ghost = true; }); const P = SR.G.player; P.god = true; P.can.dash = true;
@@ -705,6 +730,7 @@ export default {
     { name: 'the hard landing holds one arm out like a signpost', file: 'js/poses.js', find: 'arm([.56, -.64, -.53], [.38, -.66, -.65], [.30, -.62, -.72]', put: 'arm([.74, .30, -.60], [.60, .52, -.61], [.5, .4, -.76]', test: 'a hard landing reads from behind: down low, the fist at the ground, no arm stuck out' },
     { name: 'a hard landing stands level in a hillside', file: 'js/bird.js', find: 'var gx = side(LIE, 0), gz = side(0, LIE),', put: 'var gx = 0, gz = 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
     { name: 'a foot reaches for whatever is under it', file: 'js/chars.js', find: 'off > 0.3 || off > 0.22 &&', put: 'off > 9 || off > 9 &&', test: 'at a ledge a foot stays on the level you stand on, standing and walking over it' },
+    { name: 'a boot stays out over the drop', file: 'js/chars.js', find: 'want = bootClear(this,', put: 'want = null && bootClear(this,', test: 'walked off the edge of a step, you stop with both boots on it: neither hangs over the drop, and no foot jumps there' },
     { name: 'the legs are told the speed of a dash', file: 'js/bird.js', find: 'speed: Math.min(hs2, TF.sprint),', put: 'speed: hs2,', test: 'a dash on the ground is run out of: you do not fold down into a crouch when it ends' },
     { name: 'the legs do not know how big the boots are', file: 'js/suit.js', find: 'actor.boots = boots(this); ', put: '', test: 'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch' },
     { name: 'the broken stone of a landing stays level in a hillside', file: 'js/bird.js', find: 'lieX(p, 1, 0), 1, lieX(p, 0, 1),', put: '0, 1, 0,', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
