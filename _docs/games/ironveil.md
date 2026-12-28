@@ -868,7 +868,9 @@ gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading 
 workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
 while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
 second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
-(`Q=high` or `medium` for the other presets), which names whatever was built late. **The shadows' shaders come in two sets**
+(`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for what a wound needs: `MO.wounds.prime`
+lists the triangles of every outfit, and an arm band has its own listed when it is put on (`MO.wounds.ready`), so the first
+round to hit a squadmate finds them there. Anything new that is worn over the clothes must call it too. **The shadows' shaders come in two sets**
 (26 December 2026; test: `tests/shadows.js`, computer size): three gives them one for each number of lights in the drawing, and with the gun out of
 sight (behind the scope, in a film, shot down in Warzone) the scene has one light fewer. That second set was built in the middle of play, two or three
 of them on Clock Tower at the first look down the scope. `R.warm` now draws the world twice more by itself, very small (`bare`), and has every object

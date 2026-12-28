@@ -371,7 +371,8 @@
     for (const zone of ['chest', 'lTh', 'head']) mark(s, zone, k.x, zone === 'head' ? s.y + 1.65 : zone === 'lTh' ? s.y + 0.8 : k.y, k.z, 0, 0, 0, -1); rebuild(s); Wd.forget(s);
     const r = MO.rag.make(s, k); for (let i = 0; i < 45; i++) MO.rag.update(r, s, 0.033);
   };
-  Wd.made = () => TRI.size;      // (tests: how many figures' triangles are ready)
+  Wd.ready = (g) => { part(g); };      // (a surface put on him later, such as an arm band: its triangles are listed now, not at the first hit)
+  Wd.made = (g) => g ? TRI.has(g) : TRI.size;      // (tests: how many figures' triangles are ready)
   Wd.forget = (s) => { const D = s.wd; if (!D) return; if (D.mesh) { D.mesh.parent && D.mesh.parent.remove(D.mesh); D.mesh.geometry.dispose(); } s.wd = null; };
 
   /* made once the renderer and the scene are up. The overlay's shader is built with everything else before play (R.warm draws
