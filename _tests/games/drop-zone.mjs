@@ -529,6 +529,31 @@ export default {
         m.traverseVisible(o => { if (!o.isMesh) return; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); n++; if (v.y < D.groundAt(v.x, v.z, v.y + 1) - .05) u++; } }); return [m.visible && !__b.alive, u / n]; });
       t.need(shown, 'no body lying there'); t.check(under < .03, `${(under * 100).toFixed(0)}% of the body is under the ground`);
     },
+    'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held': async t => {
+      await t.page.emulateMedia({ reducedMotion: 'reduce' }); await t.load(true); await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); });
+      await t.run(400); await t.eval(() => __dz.damageEntity(__b, 999, false, null, __b.pos.clone(), 'ar')); await t.run(900);
+      // the lowest point of the body over the ground under it, how tall it lies, and whether anything is still in the hand
+      const [out, low, high, held] = await t.eval(() => { const D = __dz, m = __b.model, V = __b.pos.constructor, v = new V(); m.updateMatrixWorld(true); let low = 9, high = -9;
+        m.traverseVisible(o => { if (!o.isMesh) return; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); const d = v.y - D.groundAt(v.x, v.z, v.y + 1); low = Math.min(low, d); high = Math.max(high, d); } }); return [m.visible && !__b.alive, low, high, m.userData.gun.visible]; });
+      t.need(out, 'no body lying there'); t.check(high < 1, `the body is still ${high.toFixed(2)} high`); t.check(low > -.06, `the body is ${(-low * 100).toFixed(0)} cm into the ground`); t.check(!held, 'it is still holding something');
+    },
+    'pressed to a wall, a gun is drawn back and tipped up, not through it, and comes down again on stepping away': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); const D = __dz, p = D.player; p.mats = 999; p.pitch = 0; p.yaw = 0; D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec('wall'), p); D.mode = 'combat'; });
+      // how far the muzzle of the held gun is past the wall's face, for you or another figure standing where you do (negative: short of it)
+      const past = (who, w) => t.eval(([who, w]) => { const D = __dz, p = D.player, e = who ? __b : p, f = [-Math.sin(p.yaw), 0, -Math.cos(p.yaw)], hit = D.raycast([p.pos.x, p.pos.y + 1, p.pos.z], f, 9, p, false), tip = D.gunTip(e, w);
+        return tip && hit.hit ? (tip.x - e.pos.x) * f[0] + (tip.z - e.pos.z) * f[2] - hit.t : null; }, [who, w]);
+      for (const w of ['ar', 'sr', 'sg', 'pi']) {
+        await t.eval(w => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; D.give(w, 2); D.selectSlot(p, 0); }, w); await t.run(700);
+        await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(500);
+        const at = await past(0, w); t.need(at !== null, w + ': no gun or no wall'); t.check(at < .03, `${w}: the gun is ${(at * 100).toFixed(0)} cm past the wall`);
+        await t.eval(() => { const p = __dz.player; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos).x += Math.cos(p.yaw) * 1.1; __b.pos.z -= Math.sin(p.yaw) * 1.1; __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; }); await t.run(700);
+        const other = await past(1, w); t.need(other !== null, w + ': no gun on the other player'); t.check(other < .03, `${w}: another player's gun is ${(other * 100).toFixed(0)} cm past the wall`);
+        await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(700);
+        const tip = await t.eval(() => __dz.player.model.userData.gun.rotation.x); t.check(Math.abs(tip) < .12, `${w}: stepped back, the gun is still tipped ${tip.toFixed(2)}`);
+      }
+    },
     'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
       await field(t);
       // both hands' heights, and how far the head is in front of the feet
@@ -1102,6 +1127,8 @@ export default {
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'a body on a slope stays level', find: 'F.nq,Math.sin(pit)**2*', put: 'F.nq,0*', test: 'knocked out on a slope, the body lies along the ground instead of half inside the hill' },
+    { name: 'reduced motion tips the body on its side into the ground', find: 'fallPose(e,u,RM?9:t,Math.max(.001,sc));', put: 'if(RM){m.rotation.set(0,e.yaw,1.5);m.position.set(e.pos.x,e.pos.y+.25,e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));', test: 'with reduced motion, a knocked-out body lies on the ground, not in it, and lets go of what it held' },
+    { name: 'a gun sticks through the wall it is pressed to', find: 'if(out>room){', put: 'if(0){', test: 'pressed to a wall, a gun is drawn back and tipped up, not through it, and comes down again on stepping away' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
