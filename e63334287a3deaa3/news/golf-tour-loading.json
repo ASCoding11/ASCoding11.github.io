@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Golf Tour: the wait before the first hole says what's happening",
+  "tags": [
+    "Golf Tour"
+  ],
+  "items": [
+    "While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game's name."
+  ],
+  "es": {
+    "Golf Tour: the wait before the first hole says what's happening": "Golf Tour: la espera antes del primer hoyo dice qué pasa",
+    "While a hole is being laid out, the screen now says the course is getting ready, instead of showing only the game's name.": "Mientras se prepara un hoyo, la pantalla ahora dice que se está preparando el campo, en vez de mostrar solo el nombre del juego.",
+    "Golf Tour": "Golf Tour"
+  }
+}

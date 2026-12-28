@@ -296,7 +296,8 @@ aren't about to play. `layHole` is a generator that builds a whole hole in 400 t
 one on the screen. `layAhead` (first thing in every frame) does some milliseconds of it: `wanted()` says which hole comes
 next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
 nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
-behind the loading screen if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
+behind the loading screen ("Getting the course ready…", put in Spanish by a small script right after it, because lang.js starts
+only once the page is in) if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
 spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there.
 When the first hole is ready it only refreshes the title if the title is still up: someone who has opened another screen by
 then, or came by an invite link, stays where they are. Rules for
