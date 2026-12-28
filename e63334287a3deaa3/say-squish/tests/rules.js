@@ -380,9 +380,9 @@ if (want('moves')) {
 if (want('shows')) {  // one bot in a show is sharp, the first to sit down; a friend who leaves is played at the plain skill and moves nobody else; solo jobs keep the narrow spread
   const near = (a, b) => a.length === b.length && a.every((v, i) => v === b[i] || Math.abs(v - b[i]) < 1e-9), mk = o => Sh.make({ seed: 9, rounds: 5, ...o });
   const quick = mk({ seats: seats(6, 1), skill: .4 }), net = mk({ seats: seats(8, 3), skill: .45 }), job = mk({ seats: seats(6, 1), skill: .4, even: true });
-  ok(near(Sh.skills(quick), [null, .75, .4, .2, .45, .3]) && Sh.rival(quick) === 1, 'one bot in a show is the one to beat', Sh.skills(quick));
-  ok(near(Sh.skills(net), [null, null, null, .8, .45, .25, .5, .35]) && Sh.rival(net) === 3, 'online too, whichever seat the first bot has', Sh.skills(net));
-  net.seats[1].bot = true; ok(near(Sh.skills(net), [null, .45, null, .8, .45, .25, .5, .35]) && Sh.rival(net) === 3, 'a friend who leaves plays at the plain skill and moves nobody else', Sh.skills(net));
+  ok(near(Sh.skills(quick), [null, .8, .35, .2, .45, .25]) && Sh.rival(quick) === 1, 'one bot in a show is the one to beat', Sh.skills(quick));
+  ok(near(Sh.skills(net), [null, null, null, .85, .4, .25, .5, .3]) && Sh.rival(net) === 3, 'online too, whichever seat the first bot has', Sh.skills(net));
+  net.seats[1].bot = true; ok(near(Sh.skills(net), [null, .45, null, .85, .4, .25, .5, .3]) && Sh.rival(net) === 3, 'a friend who leaves plays at the plain skill and moves nobody else', Sh.skills(net));
   ok(near(Sh.skills(job), [null, .4, .52, .28, .4, .52]) && Sh.rival(job) === -1, 'solo jobs keep the spread they were measured with', Sh.skills(job));
   ok(Sh.rival(mk({ seats: seats(4, 4), skill: .45 })) === -1, 'and with no bots there is nobody to watch out for');
 }

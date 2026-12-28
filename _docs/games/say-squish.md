@@ -32,7 +32,9 @@ there were other rounds.
   counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
   No hug or spread orders with two players.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The best bots (0.7 and up) stay at the holder's
-  shoulder and jump in during the last three seconds; the rest chase it all round. The numbers are in `SNATCH`.
+  shoulder and jump in during the last three seconds; the rest chase it all round. The numbers are in `SNATCH`. The solo job
+  The influencer convention has bots of 0.77 that do it: over 150 tries a row an ordinary player passes about as often (skill 0.6: 41% then 43%), a strong one more
+  (0.8: 61% then 78%), so its target stays at 8.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
@@ -302,8 +304,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which only the one
   sharp bot in a show reaches (next point), and no bot in a solo job of those rounds.
 - **One bot to beat** (December 2026): the bots used to be nearly alike, so nobody at the table was good or bad. `SPREAD` in `show.js` gives each its own
-  skill by the order they sit down: the first is sharp (0.75 in a quick game, 0.8 online) and the rest go from 0.2 to 0.55. The first round's card says who
-  to watch out for (`Sh.rival`). Measured over 300 shows a row at 4, 6 and 8 players: @@ Solo jobs pass `even` and keep the old narrow spread,
+  skill by the order they sit down: the first is sharp (0.8 in a quick game, 0.85 online) and the rest go from 0.2 to 0.55. The first round's card says who
+  to watch out for (`Sh.rival`). Measured for a middling player (skill 0.5), old spread then new, over 300 shows at 4 and 6 players and 900 at 8: they win 25% then 25%, 17% then 16%, 16% then 15%; they come last 20% then 17%, 14% then 11%, 11% then 9%; and the bot in that seat wins 24% then 55%, 15% then 43%, 11% then 34%. Solo jobs pass `even` and keep the old narrow spread,
   because their targets were measured with it. A friend who leaves is played at the plain skill, and nobody else's changes. Nothing about it is sent.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
