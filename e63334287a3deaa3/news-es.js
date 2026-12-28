@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline shows how much you beat your best by": "Rampline muestra por cuánto superaste tu récord",
+    "Rampline": "Rampline",
+    "Beat your best time and the finish now shows how much faster you were, not +0.000.": "Supera tu mejor tiempo y la meta ahora muestra cuánto más rápido fuiste, no +0.000.",
+    "A new medal is named in the results when you earn it with a new best.": "Si ganas una medalla nueva al superar tu récord, los resultados dicen cuál es.",
+    "Turn the ghost off or on in the pause and it changes right away.": "Activa o desactiva el fantasma en la pausa y cambia al instante.",
     "Canvas Wrapped: a fairer look at your year": "Canvas Wrapped: una mirada más justa a tu año",
     "In January the story opens on the year you just finished, not a new year with one assignment in it.": "En enero la historia se abre en el año que acabas de terminar, no en un año nuevo con una sola tarea.",
     "Your greatest hits now favor the big ones: a 99 on a final beats full marks on a one-point exit ticket.": "Tus grandes éxitos ahora dan prioridad a lo importante: un 99 en un examen final vale más que la nota máxima en una tarea de un punto.",

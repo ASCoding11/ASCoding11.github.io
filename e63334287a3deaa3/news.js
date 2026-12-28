@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.10', title: 'Rampline shows how much you beat your best by', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Beat your best time and the finish now shows how much faster you were, not +0.000.',
+      'A new medal is named in the results when you earn it with a new best.',
+      'Turn the ghost off or on in the pause and it changes right away.']},
     {date: '2026-12-27', version: '2.248.9', title: 'Canvas Wrapped: a fairer look at your year', kind: 'fix',
      tags: ['Canvas Wrapped'], items: [
       'In January the story opens on the year you just finished, not a new year with one assignment in it.',
