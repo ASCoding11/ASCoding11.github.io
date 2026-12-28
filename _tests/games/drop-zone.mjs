@@ -706,6 +706,23 @@ export default {
         t.check(least > 0.22, `stopping from ${key}, the feet came within ${least.toFixed(2)} of each other`);
       }
     },
+    'taking a thing off to one side, the head turns down and round to it, about its own middle': async t => {
+      await field(t); await t.run(600);
+      const head = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const f = new V(0, 0, -1).transformDirection(u.bones[7].matrixWorld), h = u.bones[7].getWorldPosition(new V()).sub(p.pos);
+        return [Math.atan2(-f.x, -f.z), Math.asin(f.y), Math.hypot(h.x, h.z)]; });
+      for (const side of [1, -1]) {
+        await t.eval(side => { const D = __dz, p = D.player; D.keys.clear(); D.items.clear(); D.itemList.length = 0; D.chests.forEach(o => { o.present = false; }); p.inv.fill(null); p.sel = -1; D.give('pi');
+          p.yaw = 0; p.pitch = -.15; }, side); await t.run(900);
+        const yaw = (await head())[0];
+        await t.eval(side => { const D = __dz, p = D.player, a = p.yaw + side * 1.1; D.addItem({ id: 'zz' + side, t: 'ar', r: 0, n: 30, x: p.pos.x - Math.sin(a) * 1.3, y: p.pos.y, z: p.pos.z - Math.cos(a) * 1.3 }); }, side);
+        await t.page.keyboard.down('g'); await t.run(34); await t.page.keyboard.up('g'); await t.run(200);
+        const at = await head(), round = Math.atan2(Math.sin(at[0] - yaw), Math.cos(at[0] - yaw)) * side;
+        t.check(round > 0.6 && at[1] < -0.7 && at[2] < 0.12, `a gun 63 degrees ${side > 0 ? 'left' : 'right'}: the head turned ${(round * 57.3).toFixed(0)} degrees toward it and ${(-at[1] * 57.3).toFixed(0)} down, ${(at[2] * 100).toFixed(0)} cm off the middle`);
+        await t.run(700);
+        const back = await head(); t.check(Math.abs(Math.atan2(Math.sin(back[0] - yaw), Math.cos(back[0] - yaw))) < 0.15 && back[1] > -0.2, 'the head did not come back');
+      }
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -787,6 +804,7 @@ export default {
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
+    { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };

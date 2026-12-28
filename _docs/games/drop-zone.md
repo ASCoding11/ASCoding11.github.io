@@ -187,7 +187,7 @@ room, and G (or the touch Open/Take/Swap button) opens chests and swaps the item
 everything.
 
 **Reaching** (drawing only): opening a chest or taking something with G, or walking over a gun or a heal, shows the
-free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure leans and looks at it and the gun drops
+free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure leans, tips its head down and turns it toward the thing (the head bone turns about its middle), and the gun drops
 out of the way; over a chest the hand then lifts the lid, otherwise it brings the thing in to the chest. The chest opens and
 the item is taken at once, as before. Ammo and scrap walked over show nothing. Others' reaches come from the `o` and `u`
 events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept

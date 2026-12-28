@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "tags": ["Battle Royale"],
+  "title": "Battle Royale: eyes on the loot",
+  "items": ["Grab something off to one side and your fighter now turns their head toward it."],
+  "es": {
+    "Battle Royale": "Battle Royale",
+    "Battle Royale: eyes on the loot": "Battle Royale: la vista en el botín",
+    "Grab something off to one side and your fighter now turns their head toward it.": "Recoge algo que esté a un lado y tu luchador ahora gira la cabeza hacia ello."
+  }
+}
