@@ -24,7 +24,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Easy · reach the gold zone': 'Fácil · llega a la zona dorada', 'Normal · reach the gold zone': 'Normal · llega a la zona dorada', 'Hard · reach the gold zone': 'Difícil · llega a la zona dorada',
   '{n} sections · {m} minutes · checkpoints': '{n} secciones · {m} minutos · puntos de control', '{n} sections · {m} minutes': '{n} secciones · {m} minutos',
   'Joined {t} · climb!': 'Entraste a {t} · ¡a escalar!', 'Clock at double speed!': '¡El reloj va al doble!', '{n} made it to the top': '{n} llegó a la cima',
-  'reached the top · {p}': 'llegó a la cima · {p}', 'You made it!': '¡Lo lograste!', 'New best!': '¡Récord!', 'Cleared!': '¡Superado!',
+  'reached the top · {p}': 'llegó a la cima · {p}', 'You made it!': '¡Lo lograste!', '{t} · the clock now runs twice as fast': '{t} · el reloj ahora corre el doble de rápido', 'New best!': '¡Récord!', 'Cleared!': '¡Superado!',
   '{t} · best {b}': '{t} · récord {b}', 'GO!': '¡YA!',
   '+{n} coins': '+{n} monedas', '· Stage {n} cleared': '· Etapa {n} superada', '· {w} done': '· {w} completado', '· {p} to the top': '· {p} en llegar a la cima',
   'New hat to wear:': 'Nuevo sombrero para usar:', 'You': 'Tú', 'Someone': 'Alguien', 'Climber': 'Escalador',

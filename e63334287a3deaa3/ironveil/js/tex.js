@@ -375,6 +375,7 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       s.alb = mix(vec3(0.09, 0.085, 0.075) * (0.6 + 0.6 * n), mix(stone, brick, step(0.55, v.z)) * (0.75 + 0.35 * v2.z), e * (0.6 + 0.4 * e2));
       s.h = e * (0.45 + 0.35 * v.z) + e2 * 0.15 + n * 0.1; s.r = 0.93; s.ao = 0.4 + 0.6 * e;` }
   };
+  FAM.rubble_stone = { tile: 2, bump: 3.0, src: FAM.rubble.src.replace('step(0.55, v.z)', '0.0') };      // the same with no brick in it, for stone walls
   const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const fragFor = (src) => LIB + `
 S surf(vec2 uv){ S s; s.alb = vec3(0.5); s.tint = 0.0; s.ao = 1.0; s.r = 0.8; s.m = 0.0; s.h = 0.5; ${src}
@@ -652,7 +653,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     tin: { f: 'tin', c: 0x5a5d56, wet: 0.8, wall: 5 }, tin_red: { f: 'tin', c: 0x6a3428, wet: 0.8, wall: 5 },
     wreck: { f: 'wreck', c: 0x4a4d42, wet: 0.5, env: 0.6 }, wreck_olive: { f: 'wreck', c: 0x4a5230, wet: 0.5, env: 0.6 },
     charcoal: { f: 'char', wet: 0.3, dust: 0.2, env: 0.4 }, earth: { f: 'mud', wet: 1, snow: 0.55, dust: 0.6 },      // earth thrown up (a crater's rim): snow lies on it only in patches
-    snow: { f: 'snow', c: 0xa6b3cc, wet: 0, dust: 0, grime: 0, snow: 0, env: 0.7 }, rubble: { f: 'rubble', wet: 0.6, env: 0.6, wall: 2 },
+    snow: { f: 'snow', c: 0xa6b3cc, wet: 0, dust: 0, grime: 0, snow: 0, env: 0.7 }, rubble: { f: 'rubble', wet: 0.6, env: 0.6, wall: 2 }, rubble_stone: { f: 'rubble_stone', wet: 0.6, env: 0.6, wall: 2 },
     ice: { f: 'snow', c: 0x9fb2c8, wet: 0, dust: 0, grime: 0, snow: 0, r: 0.3, env: 1.3, spec: 0, noCast: true }      // icicles (second pass: the winter map)
   };
   const mats = {};

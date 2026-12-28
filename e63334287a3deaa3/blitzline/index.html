@@ -1020,7 +1020,7 @@ function buildMesh(t, num, role, fine) { // fine: one man close up, for the Lock
     o.helmet = [0.006, 0.008, HX * 0.92, HYT * 0.92, HZF * 0.92]; o.pads = line ? 1.15 : big ? 1 : role === 'QB' || role === 'K' ? 0.8 : 0.85; o.girth = line ? [0.012, 0.038, 0.013] : big ? [0.007, 0.012, 0.007] : back ? [-0.004, -0.004, -0.002] : [0, 0, 0];
     o.trousers = { stripe: D && D.stripe || stripe, belt: o.bottom.belt, glow: D && D.leg ? D.leg.e : 0 }; o.armSleeves = o.sleeve; o.sleeve = null;
   }
-  const rig = photo ? RealPeople.human(o) : MK.human(o); rig.kit = t0.ab + num + (D ? D.key : ''); if (D) D.done(rig); if (fine) return rig;
+  const rig = photo ? RealPeople.human(o) : MK.human(o); rig.kit = t0.ab + num + (D ? D.key : ''); if (D) D.done(rig); if (fine) return rig.sharpen ? rig.sharpen() : rig;
   if (photo) rig.shadow(HIGH); else { rig.mesh.castShadow = HIGH; rig.mesh.receiveShadow = HIGH; } rig.P = {}; rig.line = line;
   // where the ball sits when it is tucked away: along the right forearm, against the ribs
   const sock = new THREE.Object3D(), turned = new THREE.Quaternion(); sock.position.set(0.012 * h, -0.115 * h, 0.040 * h); sock.rotation.x = Math.PI / 2 - 0.12; rig.B.elR.add(sock); rig.sock = sock;
