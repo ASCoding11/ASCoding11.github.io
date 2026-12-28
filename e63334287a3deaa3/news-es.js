@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Real skin on every face in the realistic 3D games": "Piel real en todas las caras de los juegos 3D realistas",
+    "Footballers, golfers, soldiers, swimmers and skaters now have real skin, with pores, freckles and stubble, lit by each game's own sun and lamps.": "Futbolistas, golfistas, soldados, nadadores y patinadores tienen ahora piel real, con poros, pecas y barba corta, iluminada por el sol y las luces de cada juego.",
+    "Faces are much sharper up close, with calmer eyes and a clean join at the neck.": "Las caras se ven mucho más nítidas de cerca, con ojos más naturales y una unión limpia en el cuello.",
+    "Geometry Run: your best percent is always kept": "Geometry Run: tu mejor porcentaje siempre se guarda",
+    "Geometry Run": "Geometry Run",
+    "If you pass your best and then go back to the levels, restart, switch to practice or close the page, the new best percent is saved. Before, only a crash or a finish saved it.": "Si superas tu récord y luego vuelves a los niveles, reinicias, pasas a práctica o cierras la página, el nuevo mejor porcentaje se guarda. Antes solo se guardaba al chocar o al terminar.",
     "Blitzline shows your game loading": "Blitzline muestra cómo se carga tu partido",
     "On a slow connection, the wait after Kick off in Blitzline now says what is loading, with a bar, instead of sitting on the name.": "Con una conexión lenta, la espera después de tocar Empezar en Blitzline ahora dice qué se está cargando, con una barra, en vez de quedarse solo con el nombre.",
     "Loading": "Carga",

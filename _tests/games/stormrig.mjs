@@ -142,6 +142,14 @@ export default {
     },
 
     // How far each plate of its arms turns from one picture to the next, and where the hips are while a foot is in the air
+    'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter': async t => {
+      const ready = async name => { await opens(t, name); await skip(t, free, 20000, 'the scene cannot be skipped'); }, stop = secs => t.eval(s => { SR.G.time = s; SR.Menu.pause(); }, secs), out = async () => { await tap(t, 'Quit to title'); await t.needs(() => SR.Menu.at === 'title', 9000, 'the title does not come'); };
+      const end = async secs => { await t.eval(s => { SR.G.time = s; SR.Menu.done([]); }, secs); await t.run(200); return t.eval(() => document.querySelector('.end .rows b').textContent); };
+      await story(t, [1, 2], { cpc: 3, cp: 2, at: { 3: 2 } }); await tap(t, 'Chapters'); await tap(t, '2'); await ready('Chapter 2'); await t.eval(() => SR.Menu.checkpoint(1)); await stop(300); await tap(t, 'Restart from the last save point'); await ready('Chapter 2 from its save point');
+      await stop(100); await out(); await t.run(3000); await tap(t, 'Continue'); await ready('Chapter 2 after the title'); t.same(await t.eval(() => [SR.Menu.id, SR.Menu.cp]), [2, 1], 'where it carries on'); t.same(await end(50), '7:30', 'the time on the last card: 5:00, 1:40 and 0:50'); t.same(await t.eval(() => SR.save.done[2].t), 400, 'the best time after it');
+      await out(); await tap(t, 'Chapters'); await tap(t, '3'); await tap(t, 'From the beginning'); await ready('Chapter 3'); await stop(20); await out(); await tap(t, 'Chapters'); await tap(t, '3'); await tap(t, 'Carry on'); await ready('Chapter 3 from its save point'); t.same(await t.eval(() => SR.Menu.cp), 2, 'the save point of the long run');
+      await end(30); t.same(await t.eval(() => SR.save.done[3].t === undefined), true, 'no best time for a chapter that was begun, left and carried on further along');
+    },
     'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm': async t => {
       await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
       await t.eval(() => { const b = SR.G.level.peek().b, P = SR.G.player, q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), m = new THREE.Matrix4(), last = {}; let sd = 7, a = 0;
@@ -173,6 +181,9 @@ export default {
   },
 
   breaks: [
+    { name: 'the time before a restart is lost', file: 'js/menu.js', find: 'show(null); bank(); if (!cp', put: 'show(null); if (!cp', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
+    { name: 'the clock of the title counts for the chapter', file: 'js/menu.js', find: 'G.time; N.on = false; }', put: 'G.time; }', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
+    { name: 'a later save point counts as played from the start', file: 'js/menu.js', find: 'N.id !== id || N.cp !== cp)', put: 'N.id !== id)', test: 'a best time holds the whole chapter: a restart from pause, a way out to the title and a later save point do not make it shorter' },
     { name: 'the elbow of the giant is no hinge', file: 'js/breakwater.js', find: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2, true);", put: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2);", test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the hips of the giant stay in the middle', file: 'js/breakwater.js', find: 'H.x + st * 2.4 * on', put: 'H.x', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the giant keeps its foot in the air when it is staggered', file: 'js/breakwater.js', find: 'this.legs[0].up = this.legs[1].up = 0;', put: '', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },

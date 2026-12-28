@@ -1,15 +1,15 @@
-"""Sculpts and paints a head in code. The avatars' heads are smooth, soft shapes that lean on a photograph for every feature, and a
-photograph brings its own light with it, so in a game they look like a face pasted on a ball. Here the photograph goes:
+"""Sculpts the avatars' heads and takes the light out of their skin. The avatars' heads are smooth, soft shapes that lean on a photograph for
+every feature, and a photograph brings its own light with it, so in a game they look like a face pasted on a ball. Here the two are parted:
 
   relief()   the avatars' fine surface (sockets, lids, nostrils, lips, folds, ear) is turned from a tilt into real height, in metres
   shape()    the mesh is cut finer where that height needs it and moved there, so features catch the light and show in outline
   ao()       how much of the sky each point of the shaped head can see: the only shading that is kept in a picture, and on its own
-  paint()    skin laid down by where a point is on the head (blood in cheeks, nose and ears, thin lids, beard shadow, lips), and
-             brows, stubble and beards drawn hair by hair. The photograph is only asked where hair grows and where the lips end
+  delight()  the avatar's real skin with the light and shade of its photograph taken out: pores, freckles, brows, lashes, stubble and lips stay
+  warp()     where a point of the avatar's picture goes in ours: the face gets about 2.5 times the room, the scalp and neck less
 
 people.py calls these for a head whose cast entry has `sculpt` (see cast.py). Everything is worked out on a square picture N texels wide."""
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy import ndimage
 from scipy.fft import dctn, idctn
 G = ndimage.gaussian_filter
@@ -39,7 +39,7 @@ def relief(H, nm):
     gx = -n[..., 0] / nz * np.minimum(du, lim) * w; gy = n[..., 1] / nz * np.minimum(dv, lim) * w
     f = np.zeros((N, N)); f[:, :-1] += gx[:, :-1]; f[:, 1:] -= gx[:, :-1]; f[:-1] += gy[:-1]; f[1:] -= gy[:-1]
     k = np.cos(np.pi * np.arange(N) / N); d = 2 * (k[None] + k[:, None]) - 4; d[0, 0] = 1; F = dctn(f, norm='ortho') / d; F[0, 0] = 0; h = idctn(F, norm='ortho')
-    m = H.skin.astype(np.float32); s = 70; h = h - G(h * m, s) / (G(m, s) + 1e-3); b = G(h, 14); h = b + 0.0015 * np.tanh((h - b) / 0.0015); return (h * w).astype(np.float32)      # (no single groove deeper than a face has)
+    m = H.skin.astype(np.float32); s = 70; h = h - G(h * m, s) / (G(m, s) + 1e-3); b = G(h, 14); h = b + 0.0015 * np.tanh((h - b) / 0.0015); return (h * w * 0.8).astype(np.float32)      # (no single groove deeper than a face has)
 
 def ao(H, h):
     """how open each point is to the sky (0 shut in, 1 open), looked for along the skin in 12 directions out to about 3 cm"""
@@ -52,8 +52,23 @@ def ao(H, h):
             dx, dy = int(round(np.cos(t) * r)), int(round(np.sin(t) * r)); q = np.roll(P, (-dy, -dx), (0, 1)) - P; L = np.linalg.norm(q, axis=-1) + 1e-6; s = (q * n).sum(-1) / L
             s = np.where(np.roll(ok, (-dy, -dx), (0, 1)), s, 0) * np.clip(1.35 - L / 0.032, 0, 1); top = np.maximum(top, s)
         tot += np.clip(top - 0.06, 0, 1)
-    o = 1 - np.clip(tot / D * 1.6, 0, 0.85); o = fit(G(np.where(ok, o, 1), 1.0), N); fine = G(h, 1.0) - G(h, 4)
+    o = 1 - np.clip(tot / D * 1.35, 0, 0.8); o = fit(G(np.where(ok, o, 1), 1.0), N); fine = G(h, 1.0) - G(h, 4)
     return (o * np.where(H.skin, np.clip(1.04 + fine / 0.0008, 0.6, 1.0), 1)).astype(np.float32)      # (and the narrow creases, which are too small to be looked for)
+
+# the face is a quarter of the avatars' picture and the back of the head most of it: before the picture is made small, both ways of it are stretched so the face gets the room
+WARP = {}
+def _warp(knots, dens):
+    t = np.linspace(0, 1, 4097); d = np.interp(t, knots, dens); d = ndimage.gaussian_filter1d(d, 60, mode='nearest'); c = np.r_[0, np.cumsum((d[1:] + d[:-1]) / 2)]; return t, c / c[-1]
+WARP['u'] = _warp([0, 0.15, 0.20, 0.31, 0.35, 0.65, 0.69, 0.80, 0.85, 1], [0.5, 0.5, 0.95, 0.95, 1.6, 1.6, 0.95, 0.95, 0.5, 0.5]); WARP['v'] = _warp([0, 0.13, 0.19, 0.47, 0.52, 1], [0.7, 0.7, 1.7, 1.7, 0.72, 0.72])
+def warp(uv):
+    """where a place in the avatar's picture (u across, v down) is in the one that is saved"""
+    return np.stack([np.interp(uv[..., 0], *WARP['u']), np.interp(uv[..., 1], *WARP['v'])], -1)
+def stretch(a, n):
+    """the picture a, n texels wide, with the face given its room"""
+    A = a.shape[0]; q = (np.arange(4 * n) + .5) / (4 * n); u, v = np.interp(q, WARP['u'][1], WARP['u'][0]), np.interp(q, WARP['v'][1], WARP['v'][0]); a = np.asarray(a, np.float32); three = a.ndim == 3
+    if not three: a = a[..., None]
+    y = np.clip(v * A - .5, 0, A - 1.001); i = y.astype(int); f = (y - i)[:, None, None]; r = (a[i] * (1 - f) + a[i + 1] * f).reshape(n, 4, A, -1).mean(1); x = np.clip(u * A - .5, 0, A - 1.001); i = x.astype(int); f = (x - i)[None, :, None]; r = (r[:, i] * (1 - f) + r[:, i + 1] * f).reshape(n, n, 4, -1).mean(2)
+    return r if three else r[..., 0]
 
 def look(a, uv):
     """a picture's value at places in it (u across, v down, 0-1)"""
@@ -149,44 +164,18 @@ def zones(H, pic, tone):
     scalp = np.maximum(scalp, np.maximum(G(H.hair, 2), crown) * (1 - ear)); beard = beard * (1 - ss(0.3, 0.7, scalp))
     return {k: G(np.asarray(q, np.float32), 0.6) * f for k, q in dict(scalp=scalp, brow=brow, beard=beard, lash=lash, lips=lips, ear=ear, jaw=jaw, nostril=nostril, eye=1 - ss(0.70, 0.92, eye), rim=np.exp(-((eye - 0.98) / np.where(eye < 0.98, 0.20, 0.09)) ** 2) * (0.22 + 0.78 * (1 - ss(0.277, 0.287, v))) * (1 - 0.85 * ss(0.017, 0.026, au - 0.0715) - 0.6 * ss(0.022, 0.029, 0.0715 - au)), face=face).items()} | {'near': near, 'r': r}
 
-def strands(H, dens, count, length, flow, R, wide=2, n=4 * N):
-    """hairs drawn one by one where dens (0-1) says: length in metres, flow(x, y) -> the way they lie on the face (right, up). Gives a 2N picture of how much hair covers each point"""
-    im = Image.new('L', (n, n)); d = ImageDraw.Draw(im); p = np.clip(dens, 0, 1).reshape(-1).astype(np.float64) ** 1.3; tot = p.sum()
-    if tot < 40: return np.zeros((2 * N, 2 * N), np.float32)
-    ids = R.choice(N * N, int(count), p=p / tot); g1, g0 = np.gradient(H.P, axis=1), np.gradient(H.P, axis=0); px = g1.reshape(-1, 3)[ids]; py = g0.reshape(-1, 3)[ids]; P = H.P.reshape(-1, 3)[ids]
-    fx, fy = flow(P[:, 0], P[:, 1]); s = np.hypot(fx, fy) + 1e-6; an = np.arctan2(fy, fx) + R.normal(0, 0.20, len(ids)); L = length * R.uniform(0.55, 1.2, len(ids)) * (0.5 + 0.5 * np.clip(dens.reshape(-1)[ids], 0, 1)); k = n / N
-    du = np.clip(np.cos(an) * L / np.maximum(np.abs(px[:, 0]), 1.6e-4) * np.sign(px[:, 0] + 1e-9), -20, 20) * k; dv = np.clip(np.sin(an) * L / np.minimum(py[:, 1], -1.6e-4), -20, 20) * k; X = (ids % N + R.random(len(ids))) * k; Y = (ids // N + R.random(len(ids))) * k; tone = R.integers(110, 256, len(ids)); bend = R.normal(0, 0.13, len(ids))
-    for a, b, c, e, t, q in zip(X, Y, du, dv, tone, bend): d.line([(a, b), (a + c * 0.33 - e * q, b + e * 0.33 + c * q), (a + c * 0.67 - e * q, b + e * 0.67 + c * q), (a + c, b + e)], fill=int(t), width=wide)
-    return np.asarray(im.resize((2 * N, 2 * N), Image.BOX)).astype(np.float32) / 255
-
-def paint(H, h, o, pic, tone, beard=1.0):
-    """the head's colour (2N square), from nothing but the places on it. pic: the photograph, for zones() and the hair of the scalp"""
-    tone = np.asarray(tone, np.float32); p1 = fit(pic); Z = zones(H, p1, tone); R = H.R; x, y, z = H.P[..., 0], H.P[..., 1], H.P[..., 2]; ax = np.abs(x); u, v = H.u, H.v; au = np.abs(u - 0.5); Lt = float(tone @ [0.299, 0.587, 0.114]) / 255; pale = float(ss(0.35, 0.62, Lt)); up = lambda a: ndimage.zoom(a, (2, 2) + (1,) * (a.ndim - 2), order=1)
-    clean = (Z['face'] > 0.8) & (Z['brow'] + Z['beard'] + Z['lips'] + Z['scalp'] + Z['lash'] + Z['eye'] < 0.05) & (np.abs(Z['r'] - 1) < 0.1); mean = np.clip(np.median(p1[clean], 0) / tone, 0.85, 1.2) if clean.sum() > 500 else np.ones(3); c = np.ones((N, N, 3), np.float32) * mean.astype(np.float32)
-    def tint(w, rgb):
-        nonlocal c; c = c * (1 + np.clip(w, 0, 1)[..., None] * (np.array(rgb, np.float32) - 1))
-    spot = lambda cu, cv, ru, rv: np.exp(-((au - cu) / ru) ** 2 - ((v - cv) / rv) ** 2)
-    blotch = noise(R, N, 34) * 0.5 + noise(R, N, 13) * 0.3 + noise(R, N, 5) * 0.2; k = 0.5 + 0.5 * pale; warm = R.uniform(0.7, 1.15)
-    tint(spot(0, 0.19, 0.10, 0.05), (1.0, 1.02, 1.0)); tint(spot(0.085, 0.345, 0.045, 0.035) * 0.75 * k * warm + np.clip(blotch, 0, 2) * 0.08 * Z['face'], (1.01, 0.89, 0.87)); tint(spot(0, 0.338, 0.022, 0.016) * 0.7 * k * warm, (1.01, 0.87, 0.85)); tint(Z['ear'] * 0.45 * k, (1.01, 0.87, 0.86))
-    tint(spot(0, 0.452, 0.03, 0.014) * 0.3 * k, (1.0, 0.92, 0.90)); tint(spot(0.069, 0.272, 0.036, 0.020) * 0.8, (0.95, 0.90, 0.90)); tint(spot(0.060, 0.303, 0.030, 0.009) * 0.5, (0.93, 0.89, 0.92))
-    if not H.woman: tint(Z['jaw'] * (1 - Z['lips']) * (0.30 + 0.45 * min(1, beard)) , (0.90, 0.92, 0.94))
-    c *= (1 + blotch * 0.03)[..., None];
-    for _ in range(int(R.integers(2, 7))):      # a few moles
-        a, b, q = R.uniform(-0.15, 0.15), R.uniform(0.17, 0.47), R.uniform(0.0014, 0.0026); tint(np.exp(-(((u - 0.5 - a) ** 2 + (v - b) ** 2) / q ** 2) ** 1.5) * 0.5, (0.66, 0.52, 0.46))
-    if pale > 0.6 and R.random() < 0.4: tint(np.clip(noise(R, N, 2.4) - 1.2, 0, 1) * spot(0.05, 0.335, 0.055, 0.03) * 0.6, (0.84, 0.72, 0.64))      # freckles
-    hol = np.clip(1 - o, 0, 1); tint(hol * 0.35, (0.82, 0.64, 0.60)); hh = h - G(h, 5); tint(np.clip(-hh / 0.00025, 0, 1) * 0.22 * Z['face'], (0.86, 0.75, 0.73))      # creases hold blood
-    lw = Z['lips']; q = lw > 0.8; lc = np.clip(np.median(p1[q], 0) / tone, (0.72, 0.64, 0.66), (0.98, 0.86, 0.92)) * (1 if H.woman else 0.6) + (0 if H.woman else 0.4) * np.array((0.93, 0.80, 0.82)) if q.sum() > 200 else np.array((0.90, 0.72, 0.75)); lc = np.array((max(lc[0], 0.84 if pale > 0.5 else 0.74), lc[1], max(lc[1] * 1.02, min(lc[2], lc[1] * 1.12))), np.float32) / mean ** 0.5 * np.array((0.99, 0.97, 0.98), np.float32); fold = 1 + 0.05 * noise(R, N, 1.8) - 0.10 * (v < 0.4035) * 1.0; tint(lw, lc); c *= (1 + lw * (fold - 1))[..., None]; tint(lw * np.exp(-((v - 0.4035) / 0.0022) ** 2) * (h < 1), (0.55, 0.42, 0.42))
-    tint(Z['nostril'] * 0.75, (0.30, 0.17, 0.14)); tint(Z['eye'], (0.70, 0.60, 0.58))
-    tint(Z['rim'] * 0.78, (0.34, 0.29, 0.29))
-    col = up(np.clip(tone * c, 0, 255)); shade = lambda w, dflt, q=25: np.percentile(p1[w > 0.8], q, axis=0) if (w > 0.8).sum() > 60 else dflt      # hair's colour: the darkest there is of it in the photograph
-    base = shade(Z['scalp'], tone * 0.35); hb = np.minimum(shade(Z['brow'], (base + tone * 0.5) / 2, 12), tone * 0.60) * np.array((1.03, 0.98, 0.93), np.float32); hd = np.minimum(shade(Z['beard'], hb), tone * 0.66)
-    lay = lambda col, a, rgb: col * (1 - np.clip(a, 0, 1)[..., None]) + np.asarray(rgb, np.float32) * np.clip(a, 0, 1)[..., None]
-    b = Z['brow']; area = float(b.sum())
-    if area > 100: s = strands(H, b, area * 2.4, 0.0062, lambda X, Y: (np.sign(X) * (0.35 + ss(0.010, 0.026, np.abs(X))), 0.75 - 1.15 * ss(0.012, 0.045, np.abs(X))), R); thick = up(G(b, 1.2)); col = lay(col, thick * 0.38, hb * 1.1); col = lay(col, G(s, 0.6) * (0.25 + 0.75 * np.clip(thick * 1.3, 0, 1)) * 0.9, hb * 0.85)      # (fine hairs over their own shade, both thinning out towards its edges)
-    if not H.woman:
-        d = Z['beard']; area = float(d.sum())
-        if area > 400: s = strands(H, d, min(area * 1.1, 60000), 0.0032, lambda X, Y: (np.sign(X) * 0.3, -np.ones_like(X)), R); col = lay(col, up(G(d, 1.6)) * 0.42, hd * 1.2); col = lay(col, s * 0.9, hd * 0.95)
-        j = Z['jaw'] * (1 - Z['lips']) * (0.35 + 0.65 * (1 - ss(0.80, 1.02, G(Z['r'], 3)))) * (1 - 0.7 * spot(0.09, 0.37, 0.05, 0.03)); s = strands(H, j, 16000, 0.0007, lambda X, Y: (np.zeros_like(X), -np.ones_like(X)), R); col = lay(col, s * (0.22 + 0.25 * min(1, beard)), hd)
-    l = Z['lash']; col = lay(col, up(l) * 0.85, np.minimum(hb, 60) * 0.55)
-    big = fit(pic, 2 * N) if pic.shape[0] != 2 * N else pic; sc = up(np.maximum(Z['scalp'], H.hair)); sc = np.maximum(sc, 1 - up(H.skin.astype(np.float32))); col = col * (1 - sc[..., None]) + big * sc[..., None]      # (and what is not skin: teeth, tongue)
-    return np.clip(col, 0, 255).astype(np.float32), Z
+def delight(H, h, o, pic, tone, Z, beard=0.5):
+    """the avatar's own skin (2N square) with the light taken out of it. A photograph has its lamps in it: every socket, nostril and jaw is already
+    shaded, and shaded again in a game that is what looks pasted on. What of its brightness follows from the way the shaped surface faces, and from how shut in it is,
+    is worked out on clean skin and divided out; what is left of slow light and dark is halved. Pores, hairs, freckles, brows and lips are too fine for either, and stay"""
+    p = fit(pic); v, au = H.v, np.abs(H.u - 0.5); Lg = np.log(lum(p) + 4); P = G(H.P, (3, 3, 0)) + H.Q * G(h, 1.5)[..., None]; n = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); n /= np.maximum(1e-9, np.linalg.norm(n, axis=-1, keepdims=True)); n *= np.where((n * H.Q).sum(-1, keepdims=True) < 0, -1, 1)
+    odd = Z['brow'] + Z['beard'] + Z['lips'] + Z['scalp'] + Z['lash'] + Z['eye'] + Z['nostril']; clean = (H.skin & (odd < 0.12) & (v < 0.56) & (Lg > np.log(float(lum(tone)) * 0.42))).astype(np.float32); clean = ndimage.binary_erosion(clean > 0.5, iterations=2).astype(np.float32)
+    x, y, z = np.moveaxis(n, -1, 0); B = np.stack([np.ones_like(x), x, y, z, x * x, y * y, x * y, y * z, np.log(np.clip(o, 0.15, 1)), np.log(np.clip(o, 0.15, 1)) ** 2], -1); q = clean > 0.5; w = (0.35 + Z['face'][q])[:, None]
+    c = np.linalg.lstsq(B[q] * w, Lg[q] * w[:, 0], rcond=None)[0]; S = B @ c; mid = q & (Z['face'] > 0.8); S = np.clip(S - np.median(S[mid]), -0.8, 0.3); R = Lg - S
+    broad = lambda a, k: G(a * clean, k) / (G(clean, k) + 0.02); one = float(np.median(R[mid])); low = np.clip((broad(R - one, 20)) * 0.74, -0.5, 0.4); S = (G(S, 1.5) + low) * (1 - H.seam)
+    near = broad(Lg, 5) - float(np.median(Lg[mid])); S = np.where(S < 0, -np.minimum(-S, np.clip(0.04 - near, 0, 1)), np.minimum(S, np.clip(near + 0.06, 0, 1))); S = G(S, 1.2)      # (never past the skin round it: what is a crease on the shape need not have been dark in the photograph)
+    S = S + G(np.clip(broad(Lg - S, 4) - float(np.median((Lg - S)[mid])) - 0.05, 0, 1), 1)
+    S = np.where(S < 0, S * (1 - 0.92 * ss(0.55, 0.8, beard) * np.clip(G(np.maximum(Z['beard'], Z['jaw'] * np.clip((one - 0.08 - Lg) * 4, 0, 1)), 9) * 2.6, 0, 1)), S)      # (a beard is dark because it is hair)
+    ch = np.log(p + 4) - Lg[..., None]; cm = np.median(ch[mid], 0); hue = np.stack([broad(ch[..., i] - cm[i], 34) for i in range(3)], -1) * 0.45; hue = hue + (G(ch - cm, (2, 2, 0)) - hue) * np.clip(-S * 1.6, 0, 0.85)[..., None] * (1 - np.clip(Z['lips'] + Z['brow'] + Z['beard'], 0, 1))[..., None]      # (skin in shade is redder: lifted out of it, it would glow)
+    k = np.exp(-S[..., None] - hue) * np.exp(float(np.log(lum(tone) + 4)) - one); k = 1 + (np.clip(k, 0.6, 2.4) - 1) * (H.skin * (1 - Z['scalp']) * (1 - H.hair) * (1 - Z['eye']))[..., None]; k = ndimage.zoom(G(k.astype(np.float32), (0.7, 0.7, 0)), (2, 2, 1), order=1)
+    big = fit(pic, 2 * N) if pic.shape[0] != 2 * N else pic; return np.clip(big * k, 0, 255).astype(np.float32)
