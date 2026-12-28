@@ -1,0 +1,18 @@
+{
+  "kind": "fix",
+  "title": "Slide Squad and Keyed Up: online races survive a bad signal",
+  "tags": ["Slide Squad", "Keyed Up"],
+  "items": [
+    "Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.",
+    "Slide Squad: the next battle starts on time even when the first driver is looking at another tab.",
+    "Keyed Up: a racer who drops out for a moment comes back to the same race, and whoever stayed keeps running it."
+  ],
+  "es": {
+    "Slide Squad and Keyed Up: online races survive a bad signal": "Slide Squad y Keyed Up: las carreras en línea aguantan una mala señal",
+    "Slide Squad": "Slide Squad",
+    "Keyed Up": "Keyed Up",
+    "Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.": "Slide Squad: si pierdes la señal cuando acaba una batalla, vuelves a la batalla en la que están tus amigos en vez de sacarlos de ella.",
+    "Slide Squad: the next battle starts on time even when the first driver is looking at another tab.": "Slide Squad: la siguiente batalla empieza a tiempo aunque el primer piloto esté mirando otra pestaña.",
+    "Keyed Up: a racer who drops out for a moment comes back to the same race, and whoever stayed keeps running it.": "Keyed Up: quien se desconecta un momento vuelve a la misma carrera, y quien se quedó la sigue dirigiendo."
+  }
+}

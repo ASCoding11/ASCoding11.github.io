@@ -42,7 +42,7 @@ Handicap races don't change the Elo rating.
 **Online:** each player writes only their own node `rooms/ku-<code>/players/<uid>`: `n c x z h ts` (the shared rules need them),
 `j` join time, `p` progress `<race>|<right letters>|<wrong now>|<finish ms>|<right presses>|<all presses>` (at most five a
 second), `hc` their three speeds, `rm` a rematch request, and for the host `rs` (the race as JSON) with host number `he`: the same
-election as Puffer Party. Guests rebuild `rs` with `cleanRS`, so a new field must be added there too. Computer racers' progress is worked out from `rs` and the
+election as Puffer Party. Who is still here is judged by `Net.asOf()` (`NetRelay.keepUp`), so a page that lost its own signal doesn't take the race over and come back as its host. Guests rebuild `rs` with `cleanRS`, so a new field must be added there too. Computer racers' progress is worked out from `rs` and the
 clock, so every screen shows the same and a new host needs nothing. Finish times come from each player's own browser, like
 every Back Room score, so they aren't cheat-proof. The deadline is 60 s after the first person finishes, and ten minutes after GO at most. **What is saved
 comes only from this page's own typing and clock** (`KU.keep`), never from the host's `rs.res`, which is just shown. The heartbeat goes out every 3 to 4 s from a

@@ -18,6 +18,9 @@
   const N = {
     ready: false, uid: null, db: null, relay: false, off: 0, room: '', j: 0, others: new Map(), rd: null, refs: null, node: null, MAX,
     now() { return Date.now() + N.off; },
+    // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+    ok: Infinity, heard() {}, asOf() { return N.now(); },
+    get lost() { return N.now() > N.asOf(); },
     cleanName(n) { n = String(n || '').replace(/[^\p{L}\p{N} \-.'!?]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(n) : n; },
     cleanRoom(s) { return String(s || '').toLowerCase().replace(/^.*#/, '').replace(/^df-/, '').replace(/[^a-z0-9-]/g, '').replace(/^-+/, '').slice(0, 17); },
     init() {
@@ -29,21 +32,21 @@
           return new Promise((r) => { setTimeout(r, 3000); N.db.ref('.info/serverTimeOffset').once('value', (s) => { N.off = s.val() || 0; r(); }); }); })
         .then(() => { N.ready = true; N.db.ref('.info/serverTimeOffset').on('value', (s) => { N.off = s.val() || 0; }); }).finally(() => { N.wait = null; }));
     },
-    fresh(v) { return !!v && N.now() - (+v.ts || 0) < FRESH; },
-    peek(code) { return limit(N.db.ref('rooms/df-' + code + '/players').once('value'), 10000).then((s) => { const l = {}; s.forEach((c) => { if (c.key !== N.uid && N.fresh(c.val())) l[c.key] = c.val(); }); return l; }); },
+    fresh(v, t) { return !!v && (t || N.asOf()) - (+v.ts || 0) < FRESH; },
+    peek(code) { return limit(N.db.ref('rooms/df-' + code + '/players').once('value'), 10000).then((s) => { const l = {}; s.forEach((c) => { if (c.key !== N.uid && N.fresh(c.val(), N.now())) l[c.key] = c.val(); }); return l; }); },
     // the fullest open room that still has a seat, or an empty one
     async quick(kind) { await N.init(); const base = kind === 'battle' ? 'clash-' : 'cruise-', L = await Promise.all([1, 2, 3, 4, 5].map((i) => N.peek(base + i).then((l) => ({ c: base + i, n: Object.keys(l).length, l })))); L.sort((a, b) => b.n - a.n); const q = L.find((r) => r.n > 0 && r.n < MAX) || L.find((r) => r.n === 0); if (!q) throw new Error('Every open room is full right now. Try again in a minute, or make your own.'); return N.join(q.c, q.l); },
     async join(code, seen) {
       await N.init(); N.leave(); const l = seen || await N.peek(code); if (Object.keys(l).length >= MAX) throw new Error('That room is full. Try another code.');
-      N.room = 'df-' + code; N.others = new Map(); N.rd = null; N.j = Math.round(N.now()); for (const k in l) N.take(k, l[k]);
+      N.room = 'df-' + code; N.others = new Map(); N.rd = null; N.j = Math.round(N.now()); if (window.NetRelay && NetRelay.keepUp) NetRelay.keepUp(N); for (const k in l) N.take(k, l[k]);
       const p = N.db.ref('rooms/' + N.room + '/players'), me = p.child(N.uid); N.refs = { p, me };
       try { await limit(me.set(N.node()), 10000); } catch (e) { N.refs = null; N.room = ''; throw e.message === BLOCKED ? e : new Error('The game server turned the room down.'); }
-      me.onDisconnect().remove(); const up = (s) => { if (s.key !== N.uid) N.take(s.key, s.val()); }; p.on('child_added', up); p.on('child_changed', up); p.on('child_removed', (s) => { N.others.delete(s.key); });
+      me.onDisconnect().remove(); const up = (s) => { if (s.key !== N.uid) N.take(s.key, s.val()); }; p.on('child_added', up); p.on('child_changed', up); p.on('child_removed', (s) => { if (s.key === N.uid) N.dirty = true; else N.others.delete(s.key); });
       N.full = 0; N.timer = setInterval(N.pulse, N.relay ? 66 : 110); return code;
     },
     leave() { clearInterval(N.timer); const r = N.refs; N.refs = null; if (r) { try { r.p.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) { } } N.room = ''; N.others = new Map(); N.rd = null; },
     // the whole node now and then, and in between only what moves
-    pulse() { if (!N.refs) return; const o = N.node(), t = N.now(); if (t - N.full > 2500 || N.dirty) { N.full = t; N.dirty = false; N.refs.me.set(o).catch(() => {}); return; } const m = {}; for (const k of ['x', 'y', 'z', 'h', 'vx', 'vz', 'w', 'st', 's', 'p', 'ch', 'ml', 'r', 'ts']) m[k] = o[k]; N.refs.me.update(m).catch(() => {}); },
+    pulse() { if (!N.refs) return; if (document.hidden && N.hid) N.hid(); const o = N.node(), t = N.now(), ok = () => N.heard(t); if (t - N.full > 2500 || N.dirty) { N.full = t; N.dirty = false; N.refs.me.set(o).then(ok).catch(() => {}); return; } const m = {}; for (const k of ['x', 'y', 'z', 'h', 'vx', 'vz', 'w', 'st', 's', 'p', 'ch', 'ml', 'r', 'ts']) m[k] = o[k]; N.refs.me.update(m).then(ok).catch(() => {}); },
     // another player's node: checked, kept, and turned into where the car is heading
     take(id, v) {
       if (!v || typeof v !== 'object') return; const w = +v.ts || 0; let o = N.others.get(id); if (o && w < o.ts) return; if (!o) N.others.set(id, o = { id, x: num(v.x, -900, 900), y: num(v.y, -50, 90), z: num(v.z, -900, 900), h: num(v.h, -9, 9), fresh: true });

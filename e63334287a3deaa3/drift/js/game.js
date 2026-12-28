@@ -390,11 +390,18 @@
   const note = (t, bad) => { const m = $('netMsg'); m.textContent = t; m.classList.toggle('err', !!bad); };
   async function netDrive() { const rd = Net.rd; await drive('net', rd.p, {}); if (!G) return; G.rid = rd.id; G.np = ''; G.joinAt = Net.now(); }
   const netClock = () => { const r = Net.rd; if (!r || r.k !== 'battle') return null; const t = (Net.now() - r.t0) / 1000; return t < 0 ? -t : t < BATTLE ? BATTLE - t : Math.max(0, BATTLE + SHOWN - t); };
+  // a battle is over once its results have been up; whose round comes next
+  const overBy = (r) => r.k === 'battle' && Net.now() - r.t0 > (BATTLE + SHOWN) * 1000;
+  // the next battle, from the host: one that somebody here is already in (this page lost its signal and they went on), else a new one
+  function nextRound(ppl) { const o = ppl.find((p) => !p.me && p.rd && p.rd.k === 'battle' && !overBy(p.rd)); if (!o && Net.lost) return false; Net.rd = o ? o.rd : newRound('battle', PL[(PL.indexOf(Net.rd.p) + 1) % 6]); Net.dirty = true; return true; }
+  // a hidden tab draws nothing, so its loop stands still: the others still need their next battle
+  Net.hid = () => { if (busy || !G || !G.net || !Net.rd || !overBy(Net.rd)) return; const ppl = Net.people(); if (ppl[0].me) nextRound(ppl); };
   function netRound() {
     if (busy) return; const ppl = Net.people(), host = ppl[0]; if (!Net.refs) { menu('home'); return toast(X('You left the room.')); }
-    if (!host.me && host.rd && host.rd.id !== Net.rd.id) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
+    if (G.rid !== Net.rd.id) return swapRound();
+    if (!host.me && host.rd && host.rd.id !== Net.rd.id && !(overBy(host.rd) && !overBy(Net.rd))) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
     const r = Net.rd, t = (Net.now() - r.t0) / 1000; if (r.k !== 'battle') { if (G.np !== 'free') { G.np = 'free'; $('clock').hidden = true; } return; }
-    if (host.me && t > BATTLE + SHOWN) { Net.rd = newRound('battle', PL[(PL.indexOf(r.p) + 1) % 6]); Net.dirty = true; return swapRound(); }
+    if (host.me && overBy(r) && nextRound(ppl)) return swapRound();
     const ph = t < -3.2 ? 'warm' : t < 0 ? 'count' : t < BATTLE ? 'go' : 'over';
     if (ph !== G.np) { const was = G.np; G.np = ph; $('clock').hidden = false; if (ph === 'warm') { G.phase = 'go'; pop(X('Warm up: the battle starts soon'), 'wall'); }
       if (ph === 'count') { DR.bank(G.S); G.S = DR.newScore(); G.phase = 'count'; G.t = t; G.said = 0; const slot = ppl.findIndex((p) => p.me); fade(); grid(Math.max(0, slot)); snapCam(); marks.clear(); fill(ppl.length); }
