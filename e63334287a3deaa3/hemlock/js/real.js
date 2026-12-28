@@ -58,7 +58,12 @@
   const LEG = [[-0.07, 0.07, 0.085, 0], [0, 0.088, 0.1, 0], [0.1, 0.088, 0.097, 0.004], [0.25, 0.079, 0.087, 0.008], [0.38, 0.063, 0.067, 0.004], [0.445, 0.058, 0.063, 0.008], [0.5, 0.059, 0.066, -0.006], [0.545, 0.062, 0.071, -0.013], [0.63, 0.06, 0.069, -0.013], [0.72, 0.05, 0.056, -0.008], [0.82, 0.044, 0.05, -0.002], [0.9, 0.046, 0.054, 0]];
   const legAt = t => { let i = 0; while (i < LEG.length - 2 && t > LEG[i + 1][0]) i++; const a = LEG[i], b = LEG[i + 1], k = clamp((t - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; };
   // where the colour changes: up the arm from the shoulder joint, and up the body
+  // (where the sleeve is set in: a line from the top of the shoulder down to the armpit and under it; above 0 is the arm)
+  const armhole = (x, y) => Math.abs(x) - 0.176 - 0.2 * (y - 1.44) - 3 * Math.max(0, 1.345 - y);
   const ARM_CUTS = [0.105, 0.132, 0.158, 0.181, 0.358, 0.5], BODY_CUTS = [0.33, 0.985];
+
+  // how far the skirt stands off the hips at each height
+  const SKIRT = [[0.842, 0.03], [0.9, 0.021], [0.925, 0.0165], [0.95, 0.012], [0.975, 0.008], [1.0, 0.006], [1.035, 0.008], [1.07, 0.02]];
 
   const made = {};
   // the avatar `key` at detail `lod`, fitted to the figure of `build` (0 broad, 1 slight): { P, N, U, W (per corner its
@@ -131,10 +136,11 @@
     const s0 = i => Math.abs(X(i)) - 0.185;
     round(i => arm[i] > 0.7 && hand[i] < 0.5, null, s0, i => Math.atan2(Zz(i), Yy(i) - 1.44), i => Math.hypot(Zz(i), Yy(i) - 1.44),
       (an, s) => line(ARM, s) * (build ? 0.9 : 1), 0.025, 0.6, (i, s) => smooth(0.0, 0.08, s) * smooth(0.55, 0.5, s), (i, k) => { out[i * 3 + 1] = 1.44 + (Yy(i) - 1.44) * k; out[i * 3 + 2] = Zz(i) * k; });
-    return (made[id] = cuts({ P: out, N, U, W, skin, arm, leg, hand, I: Array.from({ length: ix.count }, (_, i) => ix.getX(i)) }));
+    return (made[id] = cuts({ P: out, N, U, W, skin, arm, leg, hand, I: Array.from({ length: ix.count }, (_, i) => ix.getX(i)) }, lod > 0));
   }
   // cut the triangles where the colour changes, so each edge between two colours is a clean line
-  function cuts(m) {
+  // (`far`: not at the shoulder, where a far body's edge can't be seen and only costs triangles)
+  function cuts(m, far) {
     const P = Array.from(m.P), N = Array.from(m.N), U = Array.from(m.U), W = m.W, one = { skin: Array.from(m.skin), arm: Array.from(m.arm), leg: Array.from(m.leg), hand: Array.from(m.hand) };
     let I = m.I;
     const mix = (a, b, t) => {
@@ -156,6 +162,7 @@
       }
       I = out;
     };
+    if (!far) split(0, i => P[i * 3 + 1] > 1.25, i => armhole(P[i * 3], P[i * 3 + 1]));
     for (const s of ARM_CUTS) split(s, i => one.arm[i] > 0.5, i => Math.abs(P[i * 3]) - 0.185);
     for (const y of BODY_CUTS) split(y, i => one.arm[i] < 0.5, i => P[i * 3 + 1]);
     return Object.assign({ P, N, U, W, I }, one);
@@ -205,21 +212,26 @@
       const m = part(src, src === LONG ? 0 : build, lod), seen = new Map(), P = m.P;
       for (let i = 0; i < m.I.length; i += 3) {
         const tri = [m.I[i], m.I[i + 1], m.I[i + 2]], cy = (P[tri[0] * 3 + 1] + P[tri[1] * 3 + 1] + P[tri[2] * 3 + 1]) / 3, cx = (Math.abs(P[tri[0] * 3]) + Math.abs(P[tri[1] * 3]) + Math.abs(P[tri[2] * 3])) / 3;
-        const am = (m.arm[tri[0]] + m.arm[tri[1]] + m.arm[tri[2]]) / 3, hd = (m.hand[tri[0]] + m.hand[tri[1]] + m.hand[tri[2]]) / 3, isArm = am > 0.5;
+        const am = (m.arm[tri[0]] + m.arm[tri[1]] + m.arm[tri[2]]) / 3, hd = (m.hand[tri[0]] + m.hand[tri[1]] + m.hand[tri[2]]) / 3, isArm = am > 0.5 && cy < 1.25 || armhole(cx, cy) > 0, own = m.skin[tri[0]] + m.skin[tri[1]] + m.skin[tri[2]] > 1.5, cuff = isArm && !own && cx > 0.66;
         if (!keep(isArm, cy)) continue;
-        const reg = isArm ? (hd > 0.5 ? C.SKIN : armReg(cx - 0.185)) : cy < 0.33 ? C.BOOTS : cy < 0.985 ? C.PANTS : top;
+        const reg = isArm ? (cuff ? br : hd > 0.5 ? C.SKIN : armReg(cx - 0.185)) : cy < 0.33 ? C.BOOTS : cy < 0.985 ? C.PANTS : top;
         const gar = isArm ? (reg === C.SKIN && cx > 0.73 ? 0 : C.G_ARM) : cy < 0.075 ? C.G_FOOT : cy < 0.93 ? C.G_LEG : C.G_TORSO;
         const ids = tri.map(j => {
-          const real = m.skin[j] > 0.5, flag = reg === C.SKIN ? (real ? 1 : 2) : real && reg !== C.BOOTS ? 2 : 0, k = j * 64 + reg * 2 + (gar ? 1 : 0);
+          const flag = reg === C.SKIN ? (own ? 1 : 2) : own && reg !== C.BOOTS ? 2 : 0, k = (j * 64 + reg * 2 + (gar ? 1 : 0)) * 4 + flag;
           let id = seen.get(k); if (id != null) return id;
           let x = P[j * 3], y = P[j * 3 + 1], z = P[j * 3 + 2];
           const hw = m.hand[j], lw = m.leg[j], aw = m.arm[j];
+          // (an avatar's shirt cuff stands off its wrist: drawn in to it, the end of the bracer or the wraps)
+          if (!own && Math.abs(x) > 0.62 && isArm) { const r = Math.hypot(y - 1.44, z), max = lerp(0.044, 0.037, smooth(0.62, 0.7, Math.abs(x))); if (r > max) { y = 1.44 + (y - 1.44) * max / r; z *= max / r; } }
           if (hw > 0.5) { const e = x < 0 ? -0.735 : 0.735; x = e + (x - e) * hs; y = 1.44 + (y - 1.44) * hs; z *= hs; }
           else if (aw > 0.5) { const k2 = lerp(1, A, smooth(0.2, 0.3, Math.abs(x))); y = 1.44 + (y - 1.44) * k2; z *= k2; }
           else if (lw > 0.6 && y < 0.86) { const cx2 = x < 0 ? -0.095 : 0.095, k2 = lerp(1, G, smooth(0.86, 0.75, y)); x = cx2 + (x - cx2) * k2; z *= k2; }
           else { x *= g; z *= g; }
+          // (inside the tunic's skirt and the belt: their rings as body.js has them)
+          const sk = isArm ? 0 : smooth(0.82, 0.88, y) * smooth(1.07, 1.04, y);
+          if (sk > 0) { const tt = HK.Body.fit.torsoAt(Math.max(y, 0.93), g), o = line(SKIRT, y), f = Math.pow(Math.pow(Math.abs(x) / (tt[0] + o), 2.4) + Math.pow(Math.abs(z) / (tt[1] + o), 2.4), 1 / 2.4); if (f > 0.955) { const k3 = lerp(1, 0.955 / f, sk); x *= k3; z *= k3; } }
           b.gm = gar; id = b.vert(x, y, z, reg, bones(m.W[j], x, y), 1);
-          put(b, id, m.U[j * 2], m.U[j * 2 + 1], kind, flag, [m.N[j * 3], m.N[j * 3 + 1], m.N[j * 3 + 2]], flag === 1 ? skin : flag === 2 ? flat : null);
+          put(b, id, m.U[j * 2], m.U[j * 2 + 1], kind, flag || (isArm ? 0 : 0.45 * smooth(1.12, 1.07, y) * smooth(0.98, 0.99, y)), [m.N[j * 3], m.N[j * 3 + 1], m.N[j * 3 + 2]], flag === 1 ? skin : flag === 2 ? flat : null);
           seen.set(k, id); return id;
         });
         b.idx.push(ids[0], ids[1], ids[2]);
@@ -231,6 +243,8 @@
     if (key === SLIM) add(LONG, (arm, y) => !arm && y < 0.33, 4);
   };
 
+  // how far back a head and neck go behind the head's joint, at each height over it (the men's, who have no hair there)
+  const NAPE = [[-0.1, -0.082], [-0.04, -0.078], [-0.02, -0.068], [0, -0.062], [0.02, -0.068], [0.04, -0.077], [0.08, -0.09], [0.12, -0.094], [0.16, -0.085], [0.24, -0.06]];
   // the head, neck and ears, into the head's own builder h (in the head's units, as buildHead works): F the head's shape,
   // s how big it is, C as above
   R.head = function (h, L, q, C) {
@@ -250,6 +264,9 @@
         let px = a.position.getX(j), py = a.position.getY(j), pz = a.position.getZ(j), wh = 0, wn = 0;
         for (let c = 0; c < 4; c++) { const w = a.skinWeight.getComponent(j, c); if (w <= 0) continue; const n = t.joints[a.skinIndex.getComponent(j, c)].name; if (n === 'head') wh += w; else if (n === 'neck') wn += w; }
         const hw = clamp(wh + wn * 0.5, 0, 1);
+        // (a woman's own hair, tied or hanging at the nape, is part of her head: brought in to the neck, or it stands out behind
+        // whatever hair she has here)
+        if (info.woman) pz = Math.max(pz, hj.z + line(NAPE, py - hj.y));
         // on the head: the avatar's own shape, sized to the figure's, as wide at each height as the head shape picked
         let x = px * K, y = EY + (py - eyeY) * K, z = z0 + (pz - hj.z - ey[2]) * K;
         x *= headW(Math.max(-0.12, y), F) / headW(Math.max(-0.12, y), oval);
@@ -285,7 +302,7 @@
 
   // ------------------------------------------------------------------ the shading
   // (aR: x which picture a corner is in: 0 none, 1 the body's, 2 the head's, 3 the hair body.js makes, 4 the boots';
-  // y on a body 0 cloth, 1 its own skin, 2 skin painted over cloth; on a head 0 skin, 1 the eyes, 2 the throat)
+  // y on a body 0 cloth (to 0.45: plainer), 1 its own skin, 2 skin painted over cloth; on a head 0 skin, 1 the eyes, 2 the throat)
   const PRE = (window.RealPeople ? window.RealPeople.face.fpars.replace(/varying (vec3|float)/g, '$1') : '') + `
 uniform vec3 uBallL, uBallR; uniform float uBallR0, uAcross; uniform sampler2D uBC, uBN, uHC, uHN, uFC, uFN; uniform vec4 uHead, uBeardOn; uniform vec3 uHairC, uIrisC, uMarkC, uSkinC; uniform float uTone, uThroat, uBlink, uMarks, uPaint, uBald;
 varying vec2 vRU, vAR; vec3 rlN = vec3(0.0); float rlSkin = 0.0;
@@ -302,7 +319,9 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
     else if (vAR.y > 0.5) diffuseColor.rgb *= tx.rgb;
     else {
       float cl = max(tx.a, tn.a), sh = rlL(tx.rgb) / 0.617, other = sqrt(rlL(tx.rgb) / 0.07);
-      diffuseColor.rgb *= clamp(mix(other, sh, smoothstep(0.2, 0.6, cl)), 0.35, 1.3) * (0.9 + 0.2 * texture(uDirtN, vBP * 23.0).g);
+      // (its hem, over the belt, is plainer: the picture has a dark gap there, between a jacket and trousers it is not worn with here)
+      diffuseColor.rgb *= mix(clamp(mix(other, sh, smoothstep(0.2, 0.6, cl)), 0.35, 1.3), 0.9, min(vAR.y / 0.45, 1.0)) * (0.9 + 0.2 * texture(uDirtN, vBP * 23.0).g);
+      if (vAR.y > 0.02) rlN = mix(rlN, vec3(0.5, 0.5, 1.0), min(vAR.y / 0.45, 1.0));
     }
   } else {
     vec4 tx = textureGrad(uHC, ru, dx, dy); rlN = textureGrad(uHN, ru, dx, dy).xyz;
@@ -320,6 +339,8 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
       col = mix(col, uBald > 0.5 ? uSkinC * (0.9 + 0.15 * grain) : hc, hairy * (uBald > 0.5 ? 0.92 : 1.0));
       // (no collar or shirt left over from the avatar round the foot of the neck)
       col = mix(col, uSkinC * (0.8 + 0.14 * grain), max(smoothstep(-0.092, -0.105, q.y) * smoothstep(0.055, 0.035, q.z), smoothstep(-0.128, -0.14, q.y)));
+      // (nor its hair hanging down the neck, below where hair grows)
+      col = mix(col, uSkinC * (0.8 + 0.14 * grain), smoothstep(-0.03, -0.05, q.y) * smoothstep(0.0, -0.022, q.z) * (1.0 - smoothstep(0.35, 0.75, lum)));
       // the brows
       float brow = smoothstep(0.02, 0.027, q.y) * smoothstep(0.047, 0.04, q.y) * step(0.05, q.z) * smoothstep(0.062, 0.05, abs(q.x)) * (1.0 - smoothstep(0.4, 0.75, lum));
       col = mix(col, uHairC * (0.6 + 0.5 * grain), brow * 0.7);
@@ -360,8 +381,9 @@ if (vAR.x > 0.5 && vAR.x < 2.5 || vAR.x > 3.5) {
   }
 } else if (vAR.x > 2.5) {
   // the hair: fine strands running down it
-  float a = texture(uDirtN, vec3(vBP.x * 46.0, vBP.y * 7.0, vBP.z * 46.0)).r, b = texture(uDirtN, vec3(vBP.x * 120.0, vBP.y * 17.0, vBP.z * 120.0)).g;
-  diffuseColor.rgb *= 0.3 + 0.9 * smoothstep(0.2, 0.8, a) + 0.7 * smoothstep(0.3, 0.75, b);
+  // (light hair shows them far less than dark hair: at the same strength it looks spotted)
+  float a = texture(uDirtN, vec3(vBP.x * 46.0, vBP.y * 2.6, vBP.z * 46.0)).r, b = texture(uDirtN, vec3(vBP.x * 120.0, vBP.y * 6.0, vBP.z * 120.0)).g;
+  diffuseColor.rgb *= mix(1.08, 0.3 + 0.9 * smoothstep(0.2, 0.8, a) + 0.7 * smoothstep(0.3, 0.75, b), mix(1.0, 0.42, smoothstep(0.04, 0.3, rlL(diffuseColor.rgb))));
 }`;
   const BUMP = `
 if (dot(rlN, rlN) > 0.0) {
