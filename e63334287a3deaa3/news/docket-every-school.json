@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Docket's pages now say it works with Moodle and Schoology",
+  "tags": ["Docket"],
+  "items": [
+    "Docket's page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too."
+  ],
+  "es": {
+    "Docket's pages now say it works with Moodle and Schoology": "Las páginas de Docket ya dicen que funciona con Moodle y Schoology",
+    "Docket": "Docket",
+    "Docket's page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.": "La página de Docket, su guía y su texto en Productivity solo mencionaban Canvas. Ahora también nombran Moodle y Schoology."
+  }
+}
