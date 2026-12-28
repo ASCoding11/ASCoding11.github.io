@@ -133,7 +133,7 @@
   // Bad Photographer: one of you steers the picture, and is paid for everybody who isn't in it. The others run after it. Everybody gets the camera the same number of times,
   // so how many photos there are, and how long each one is, goes by how many of you there are. The picture has weight: how fast it is going is in S.to (where it will be if it keeps going
   // for another CAM.see of a second), so that is what a bot looks at and what another phone is sent
-  var CAM = { feint: 0.3, a: 0.45, b: 0.6, wide: 1.5, more: 0.14, top: 6.5, grip: 2.4, over: 0.8, out: 0.35, see: 0.4, wait: 0.42, shots: [0, 0, 8, 6, 8, 5, 6, 7, 8], len: [0, 0, 4.5, 7, 4.5, 8.5, 7, 5.5, 4.5], pay: [0, 0, 80, 60, 22, 20, 13, 9, 8], least: [0, 0, 20, 20, 15, 10, 0, 0, 0], tried: [0, 0, 20, 20, 15, 10, 0, 0, 0] };
+  var CAM = { feint: 0.3, a: 0.45, b: 0.6, wide: 1.5, more: 0.14, top: 6.5, grip: 2.4, over: 0.8, out: 0.35, see: 0.4, wait: 0.42, shots: [0, 0, 8, 6, 8, 5, 6, 7, 8], len: [0, 0, 4.5, 7, 4.5, 8.5, 7, 5.5, 4.5], pay: [0, 0, 56, 60, 22, 20, 13, 9, 8], least: [0, 0, 20, 20, 15, 10, 0, 0, 0], tried: [0, 0, 20, 20, 15, 10, 0, 0, 0] };
   function whose(S, k) { var r = rng(S.seed + 83), l = [], i, j, q; for (i = 0; i < S.n; i++) l.push(i); for (i = S.n - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); q = l[i]; l[i] = l[j]; l[j] = q; } return l[k % S.n]; }     // the order is drawn once a round
   function behind(S, i) { return S.kind === 'camera' && S.hold === i; }
   function speed(S) { return (S.to.x - S.frame.x) / CAM.see; }
@@ -819,7 +819,7 @@
   function chaser(S, p, skill, A, left) {
     var f = S.frame, w = f.w / 2 - 0.3, r = reel(S), i, k, q, x, z, v, d, pr, px, foe = null, bd = 9, best = -99;
     if (A.shot !== S.shot) { A.shot = S.shot; A.wild = S.rand() < 0.2 + skill * 0.4; A.t = S.rand() * (1 - skill) * 0.8; }
-    if (A.t <= 0) { A.t = 0.08 + S.rand() * 0.1 + (1 - skill) * 0.45; A.fx = clamp(f.x + speed(S) * 0.45 * skill, -r, r); A.go = true; }
+    if (A.t <= 0) { A.t = S.n === 2 ? 0.14 + S.rand() * 0.3 + (1 - skill) * 0.2 : 0.08 + S.rand() * 0.1 + (1 - skill) * 0.45; A.fx = clamp(f.x + speed(S) * (S.n === 2 ? 0.12 + 0.2 * skill : 0.45 * skill), -r, r); A.go = true; }
     px = project(p.x, 0, p.z).x;
     if (A.wild && p.cd <= 0 && !p.air && !lying(p) && left < 3 && left > 0.2) {
       for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off || lying(q) || q.safe || q.z > p.z + 0.2 || Math.abs(project(q.x, 0, q.z).x - A.fx) > w) continue; d = gap(p, q); if (d < bd) { bd = d; foe = q; } }
