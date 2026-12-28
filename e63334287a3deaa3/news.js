@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.6', title: 'Slither Snake: your longest snake is always kept', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Press Leave, switch apps or close the page in the middle of a record run and your new longest snake still counts.']},
     {date: '2026-12-27', version: '2.248.5', title: 'Deepword: “a cat” counts as “cat”', kind: 'fix',
      tags: ['Deepword'], items: [
       'Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.']},

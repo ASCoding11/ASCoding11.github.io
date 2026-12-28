@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: opens sooner and rests while paused",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.",
+    "Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too."
+  ],
+  "es": {
+    "Battle Royale: opens sooner and rests while paused": "Battle Royale: se abre antes y descansa en pausa",
+    "Battle Royale": "Battle Royale",
+    "The menu opens sooner, with a shorter freeze while the island is built. The island and everything on it look the same.": "El menú se abre antes, con un parón más corto mientras se crea la isla. La isla y todo lo que hay en ella se ven igual.",
+    "Pausing a solo match now stops the drawing behind the menu, so your computer or phone gets a rest too.": "Al pausar una partida en solitario, el juego deja de dibujar detrás del menú, así que tu ordenador o tu móvil también descansan."
+  }
+}

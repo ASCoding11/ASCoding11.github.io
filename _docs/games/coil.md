@@ -5,6 +5,9 @@
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses.
 
+**The best length** is kept at a crash, and also when a snake is left before it crashes: Leave, the tab hidden or the page
+closed (`keepEarly`). The saved best is read again before a new one is written, so a second open tab can't lower it. "New best!" on the end card compares with the best from before the run (`run.was`).
+
 Slither Snake (formerly Coil; Back Room), a snake arena (one canvas, rooms under `rooms/cl-…`, which since 20 Nov
 2026 go through the game relay (`../netrelay.js`, see below) and fall back to the Firebase Realtime Database if its
 address is blanked, public arenas `cl-pub-1…6`, same project and rules as Rumble Karts; invite links `#cl-<code>`).
