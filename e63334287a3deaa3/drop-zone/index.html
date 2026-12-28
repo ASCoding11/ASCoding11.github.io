@@ -4478,11 +4478,11 @@ const POSES={rest:pose({}),
   glide:pose({L:[1.25,.3,-.3,1],R:[1.25,0,.3,1]}),                    // reaching up (armIK then puts the hands on the handles)
   jump:pose({lean:.1,L:[2.05,.3,-.35,.5],R:[2.05,0,.35,.5]}),        // leaving the Drifter: arms up
   dive:pose({L:[-2.2,.25,-.22,.2],R:[-2.2,-.25,.22,.2]}),             // diving head first: the arms swept back along the body
-  build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})};   // building: the gun away, both hands out in front (a placed piece: BUILD_JAB)
+  build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})};   // building: the gun away, both hands out in front and wide of the body, so they show from behind (a placed piece: BUILD_JAB)
 // Building (drawing only; nothing new is sent): you in build mode, or anyone for BUILD_HOLD ms after placing a piece
 // (tryBuild's owner.builtAt: yours, a bot's, or another player's build event) until they shoot or swing. BUILD_JAB is added
-// as a piece goes up: the right hand thrown up and out, the chest turning into it, a dip at the knees when standing still.
-const BUILD_HOLD=450,BUILD_JAB=[[0,-.14],[1,.3],[14,.07],[5,1.4],[6,-.6],[7,.3],[13,-.3],[2,-.2],[3,.25],[12,.3]];
+// as a piece goes up: the right hand thrown up and out to the side, well clear of the head from behind, the chest turning into it, a dip at the knees when standing still.
+const BUILD_HOLD=450,BUILD_JAB=[[0,-.14],[1,.28],[14,.09],[5,1.05],[6,-.55],[7,.22],[13,-.3],[2,-.15],[3,.1],[12,.25]];
 // The crowbar's swing (November 2026, remade for weight), keyed in seconds from the press, with how each stretch eases (0 in
 // and out, 1 speeding up, 2 slowing down); null is the pose it starts from (whatever was showing, so swings chain without a
 // jump) and goes back to. The keys are joined by a smooth curve (Catmull-Rom through them), so the bar's head travels in
@@ -8162,6 +8162,10 @@ function killCam(){const g=gotMe;if(!g||!g.on||player.alive)return 0;const s=cla
 function reloadTurn(u,q){if(!u.bones)return;u.bones[1].rotateY(-.6*q);u.bones[7].rotation.y+=.35*q;u.bones[7].rotation.x-=.4*q}
 // A swap to or from the crowbar or a heal: for the first part the figure is posed still holding the old thing, which goes
 // down, and only then takes the new one (from one weapon to another the gun goes over the shoulder instead: GSTOW)
+const LAND_HARD=.55;
+// the dust a hard landing on foot throws up round the feet (seen only; off the glider touchDown has its own)
+function landDust(e,h){if(RM||camera.position.distanceToSquared(e.pos)>2025)return;
+  for(let i=0;i<8;i++){const a=i*.785+Math.random()*.5;bit(_p.set(e.pos.x+Math.cos(a)*.3,e.pos.y+.08,e.pos.z+Math.sin(a)*.3),new V3(Math.cos(a)*(1+h),.5+Math.random()*.7,Math.sin(a)*(1+h)),0xd8cfae,.1+Math.random()*.06,.45,-3)}}
 function animModel(e,dt){if(e.local)setHeldModel(e.model,heldKey(e),heldItem(e)?heldItem(e).r:-1);
   const u=e.model.userData,k=u.gk;
   if(u.sw>0&&!RM&&1-Math.max(0,u.sw-dt*4.5)<SW_IN&&gunIM[u.gq]&&!(WEAP[k]&&WEAP[u.gq])){u.gk=u.gq;u.held=true}
@@ -8218,13 +8222,13 @@ function poseModel(e,dt){
   const GS=LX&&e.lxo&&e.lxo.g?LX.gstyle(e.lxo.g):null;   // a Locker glider's own way of being held (locker-extra.js); null: the standard glider
   // just out of the Drifter: start from the jump (upright, arms up, knees tucked) and spread into the skydive (fT)
   if(air&&u.lst!==e.st){u.fT=u.lst==='bus'||u.lst==='out'||u.lst==null?0:.6;if(!u.fT){u.pb.set(POSES.jump);u.pit=-.25;u.roll=0}}
-  if(e.st!==u.lst&&e.onGround&&(u.lst==='glide'||u.lst==='fall')){u.landT=u.landD=.36;u.landA=1;touchDown(e,u.lst==='fall')}   // touching down: a crouch, a puff of dust and a thump
+  if(e.st!==u.lst&&e.onGround&&(u.lst==='glide'||u.lst==='fall')){u.landT=u.landD=.36;u.landA=1;u.hdT=0;u.hdA=u.lst==='fall'?1:.55;touchDown(e,u.lst==='fall')}   // touching down: a crouch, a puff of dust and a thump
   // on foot: off the ground (a jump or a drop) and back down: the knees take it, more the harder the landing (u.vyA, the
   // fastest fall since leaving the ground)
   // (others' height is smoothed, so for them only a real jump counts)
   const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=Math.abs(u.lf||0)>.08?+(u.lf>0):+(x(1)>x(0))}   // (sidestepping, the foot in front stays in front, or the two pass through each other leaving the ground and coming back)
     u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
-  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.01-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
+  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;const h=clamp((-(u.vyA||0)-9)/5,0,1);if(h){u.hdT=0;u.hdA=h;landDust(e,h)}if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.01-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
   if(e.glide&&u.lst==='fall'&&!u.gO)gliderOut(e);                                                        // the glider snaps open with a whoosh
   u.lst=e.st;u.fT=(u.fT||0)+dt;
   const jk=air?clamp(u.fT/.55,0,1):1,jumpK=1-jk*jk*(3-2*jk);
@@ -8287,11 +8291,15 @@ function poseModel(e,dt){
   am=Math.min(1,Math.sqrt(u.gv/1.4))*short;
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
+  // a hard landing (a fall faster than a jump's, or off the glider): down into a squat quickly, over LAND_HARD seconds back up
+  // more slowly (hd: how deep now; less deep running through it). Off again, it is over
+  if(!e.onGround||e.st!=='ground')u.hdA=0;
+  let hd=0;if(u.hdA){const q=(u.hdT+=dt)/LAND_HARD;if(q>=1)u.hdA=0;else if(!RM&&!lo)hd=u.hdA*(q<.2?sm01(q/.2):1-sm01((q-.2)/.8))*(1-.6*rk)}
   u.lk=u.dk>0?6:lo?8:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
   let stood=-1;   // (how far the hips came down, when the legs are the standing or running ones)
   if(lo)lowBody(e,u,dt,ey,yr,fwd,lat,0);
   else if(e.onGround){
-    const p0=((ph/(2*Math.PI))%1+1)%1,fF=gF,fX=gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
+    const p0=((ph/(2*Math.PI))%1+1)%1,fF=gF,fX=gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13+hd*.2;
     // stepping sideways both feet would go along one line and through each other, so each has its own lane, LANE apart
     // across the way it goes (going at a slant the hips already give some of that). The passing foot is lifted less than
     // going straight: with the lanes, a knee raised as high as running forward brought the thigh up in front of the belt.
@@ -8320,7 +8328,10 @@ function poseModel(e,dt){
   else if(air){const f=Math.sin(now*.017)*.07*fl,g=Math.sin(now*.021+1)*.07*fl;
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
-    L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g}
+    L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g;
+    // and they ride the air, slow enough and big enough to see from the drop camera: the shins kick one after the other
+    if(u.aph==null)u.aph=Math.random()*6.283;const w=fl*(1-jumpK)*(1-.65*u.dv),a=now*.0065+u.aph,k=Math.sin(a)*w,q=Math.sin(a*.73+1.9)*w;
+    L0.rotation.x+=.17*k;L1.rotation.x-=.17*k;L0.k+=.38*q;L1.k-=.38*q}
   else if(hop){u.hopped=1;   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
     // the other knee driving up, both knees gathered over the top, then the legs reaching down for the ground.
     // Running, it is a stride through the air: the leading leg reaches ahead, the other trails with its knee bent, and they
@@ -8354,7 +8365,10 @@ function poseModel(e,dt){
   if(air&&jumpK>0)for(let i=0;i<POSE_N;i++)pf[i]+=(POSES.jump[i]-pf[i])*jumpK;
   // the clothes flutter in the air (flutVS): hardest in a dive, gently under the glider
   u.fa=(u.fa||0)+((RM?0:air?.75+.5*u.dv:e.glide?.4*ge:0)-(u.fa||0))*k8;u.bones[6].position.x=u.fa<.01?0:u.fa;
-  if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03}   // the air shaking the arms
+  if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03;   // the air shaking the arms
+    // and the slow part of it (u.aph, as the legs): the arms paddle, one up as the other goes down, and the chest rocks with them
+    const w=(1-jumpK)*(1-.75*u.dv),a=now*.0065+(u.aph||0),k=Math.sin(a*.87)*w,q=Math.sin(a*1.13+2.4)*w;
+    pf[4]+=.3*k;pf[7]+=.3*k;pf[2]+=.2*q;pf[5]-=.2*q;pf[12]+=.3*q;pf[13]-=.3*k;pf[14]+=.1*k;pf[1]+=.1*q}
   if(!lo)u.hipT=0;
   if(e.onGround&&!lo&&sp>.05){
     // running (GAIT): the chest turns against the hips, a rifle's less than a free one, and leans in more the faster; with the
@@ -8390,6 +8404,8 @@ function poseModel(e,dt){
       const a=Math.abs(u.fv[6]),s=u.fv[6]>0?1:0;pf[2+3*s]-=.9*a;pf[4+3*s]+=(s?.9:-.9)*a;if(s){pf[17]+=.14*a;pf[18]+=.26*a}
       const o=a*u.cbw;pf[2]+=(-1.15-pf[2])*o;pf[4]+=(-1.45-pf[4])*o;pf[12]+=(.55-pf[12])*o}}   // (the struck side's arm, flung back, and the free one thrown out to catch the balance)
   if(lt){pf[0]-=lt*.25;if(u.cbw>.01){pf[2]+=lt*.4*u.cbw;pf[12]+=lt*.5*u.cbw}}
+  if(hd){pf[0]-=hd*.4;const a=hd*u.cbw*(1-(e.aimK||0));   // (the chest over the knees, the free arm thrown out to the side for balance)
+    pf[2]+=(-.5-pf[2])*a;pf[3]+=(1.35-pf[3])*a;pf[4]+=(-.3-pf[4])*a;pf[12]+=(.45-pf[12])*a;if(cb){pf[16]+=.16*hd;pf[17]-=.12*hd}}
   // the swing: from whatever was showing when it started (u.sf), through the keys on a smooth curve, held at contact for
   // HIT_STOP on a hit (e.swHit), and after it ends (or is cut short) blended back over SWING_REL from where it stopped (u.sr)
   if(!u.sf){u.sf=new Float32Array(POSE_N);u.sr=new Float32Array(POSE_N);u.po=new Float32Array(POSE_N);u.pq=new Float32Array(POSE_N);u.relT=9}
