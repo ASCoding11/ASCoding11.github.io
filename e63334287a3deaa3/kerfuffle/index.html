@@ -3032,7 +3032,7 @@ const Net={
 function onPlayerNode(uid,v){
   if(!v||typeof v!=='object')return;
   const ts=+v.ts||0;
-  Net.others.set(uid,{n:cleanName(v.n)||'Guest',ch:clamp(v.ch|0,0,CHARS.length-1),j:+v.j||ts,ts,lk:typeof v.lk==='string'?v.lk.slice(0,24):'',hs:v.hs&&typeof v.hs==='object'?v.hs:null});
+  Net.others.set(uid,{n:cleanName(v.n)||'Guest',ch:clamp(v.ch|0,0,CHARS.length-1),j:+v.j||ts,ts,lk:typeof v.lk==='string'?v.lk.slice(0,24):'',hs:v.hs&&typeof v.hs==='object'?v.hs:null,fm:v.fm,f:v.f});
   Net.heardAt.set(uid,v.bye?0:ts);if(v.hs&&typeof v.hs==='object')Net.heard=v.hs;
   if(!matchId||v.fm!==matchId||!v.f)return;
   const list=Array.isArray(v.f)?v.f:Object.values(v.f);
@@ -3137,6 +3137,18 @@ function recallMine(hs){
   f.stocks=clamp(a[2]|0,0,f.stocks);f.dmg=clamp(+a[3]||0,0,999);f.kos=a[4]|0;f.falls=a[5]|0;f.dealt=+a[6]||0;
   if(!f.stocks){setState(f,'dead');f.outT=+a[7]||0}
 }
+// The others, as their last message has them: someone standing still sends the next one only a second later, and until
+// then a player who comes back to a match would see them with all their lives.
+function recallOthers(){
+  for(const [uid,o] of Net.others){
+    if(o.fm!==matchId||!o.f)continue;
+    for(const a of (Array.isArray(o.f)?o.f:Object.values(o.f)).slice(0,4)){
+      const f=a&&typeof a[0]==='string'?fById(a[0]):null;if(!f||!f.remote||f.owner!==uid)continue;
+      f.x=+a[1]||0;f.y=+a[2]||0;f.dmg=+a[9]||0;f.stocks=clamp(a[10]|0,0,f.stocks);f.kos=a[14]|0;f.falls=a[15]|0;f.dealt=+a[18]||0;
+      if(!f.stocks){setState(f,'dead');f.outT=+a[16]||0}
+    }
+  }
+}
 function beginOnlineMatch(hs){
   const ro=Array.isArray(hs.ro)?hs.ro:Object.values(hs.ro||{}),list=[];
   for(const r of ro.slice(0,4)){
@@ -3147,7 +3159,7 @@ function beginOnlineMatch(hs){
   if(!list.length)return;
   matchId=hs.mid;began=Net.now();mode='online';spectating=!list.some(o=>o.me);
   setupMatch({stage:clamp(hs.st|0,0,STAGES.length-1),stocks:clamp(hs.sk|0,1,9),time:hs.tl||240,list,t0:+hs.t0||Net.now()});
-  matchT=(Net.now()-t0)/1000;recallMine(hs);
+  matchT=(Net.now()-t0)/1000;recallMine(hs);recallOthers();
   showGame();
   if(spectating)hint(LT('A match is on. You\'re in the next one.'),60000);
   Net.publish(true);

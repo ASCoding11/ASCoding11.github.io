@@ -135,7 +135,8 @@ returns everyone to the room. If the host leaves, the next longest-standing play
 A page runs the room only while it is in touch with the database (`Net.inTouch`: something it sent was answered in the
 last 4 s), and a host who comes back carries on from the state the others are in, not its own (`lost`, `heard`). **Leave**
 writes `bye: 1` just before the entry goes, so nobody waits for that player. Your own lives, damage and score in the match
-are kept in `sessionStorage` (`kerfuffle:mine`), so a reload comes back to the same fight. A page the browser puts aside
+are kept in `sessionStorage` (`kerfuffle:mine`), so a reload comes back to the same fight. The others' lives and damage
+come from their last message (`recallOthers`), so nobody is shown with full lives until they next send. A page the browser puts aside
 (`pagehide`) leaves its room; shown again (`pageshow`), it reloads and joins the same room by itself (`kerfuffle:back`,
 `goBack`).
 Someone who joins during a match watches it and is in the next one. In a party room (`p` + 6 characters, from
