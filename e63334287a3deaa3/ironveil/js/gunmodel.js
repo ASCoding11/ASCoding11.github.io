@@ -763,6 +763,20 @@
     return doneHand(B, grp);
   }
 
+  // a hand laid flat on top of something, fingers ahead: its pads are at the origin, on y = 0. For climbing (climb.js)
+  function buildPalm(grp, m) {
+    const B = newB(), M = new THREE.Matrix4(), mx = (x, y, z) => v(x * m, y, z), Wr = mx(0, 0.022, 0.135), d = mx(0.18, -0.42, 0.89).normalize(), fw = [0, 0.008, 0.004, -0.010];
+    glove(B, M, 'palm' + m, {
+      pts: [mx(0, 0.029, 0.040), mx(0, 0.030, 0.058), mx(0, 0.029, 0.080), mx(0, 0.027, 0.105), Wr], S0: v(m, 0, 0), hw: HW, ht: HT, Wr: Wr, d: d, mid: v(0, -0.02, 0.04),
+      fingers: [0, 1, 2, 3].map((i) => {
+        const x = -0.029 + i * 0.0195, f = fw[i];
+        return [[mx(x, 0.030, 0.045), mx(x * 1.05, 0.033, 0.004 - f), mx(x * 1.1, 0.022, -0.024 - f), mx(x * 1.12, 0.011, -0.046 - f)], FR(i === 3 ? 0.88 : 1)];
+      }).concat([[[mx(-0.026, 0.022, 0.100), mx(-0.043, 0.018, 0.072), mx(-0.052, 0.014, 0.044), mx(-0.055, 0.011, 0.018)], TH]]),
+      balls: [[mx(-0.022, 0.022, 0.098), mx(-0.032, 0.019, 0.082), 0.0185, 0.0165]]
+    });
+    return doneHand(B, grp);
+  }
+
   function buildLeftHand(grp) {
     const B = newB(), A = v(0, 0, -1), L = wrap(v(0, FEY, 0), A, X, NY, 0.0245, FEB);
     const O = L(0.2685, 0, 0.013), M = new THREE.Matrix4().makeTranslation(-O.x, -O.y, -O.z); grp.position.copy(O);
@@ -784,6 +798,7 @@
     /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
        patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
     buildNadeHands() { return this.buildFists(true, false); },
+    buildPalms() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildPalm(r, 1); buildPalm(l, -1); return { rhand: r, lhand: l }; },      // both laid flat
     buildFists(rw, lw) { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, rw); buildFist(l, -1, lw); return { rhand: r, lhand: l, builder: newB, done: done }; },      // each closed on something wide or on something thin
     build() {
       prep();
