@@ -552,7 +552,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // sound painted colour: wBump answered with nothing at all, or the colour came out thousands of times too bright, and the glow then spread
       // that over a third of the picture while the roof went black (until December 2026). so: no slope, no bump; and the paint stays within reach
       const vc = o.vtint ? 'mix(vec3(dot(vCol, vec3(0.3333))), vCol, gTint * 0.75)' : 'vCol';
-      f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  vec3 vCol = clamp(vColor.rgb, 0.0, 4.0); diffuseColor.rgb *= ' + vc + ';' + (o.vtint ? '' : ' diffuseColor.a *= vColor.a;') + '\n#endif');
+      f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  vec3 vCol = clamp(vColor.rgb, 0.0, 4.0); diffuseColor.rgb *= ' + vc + ';' + (o.vtint ? '' : ' diffuseColor.a *= vColor.a;') + '\n#endif\n  /* painted */');      // (painted: Warzone's daylight puts its own colour after this line, mp.js)
       // own: the material works out its colour, roughness and normal itself from its own reads of the maps (the ground), so
       // three's reads of the same three maps, and the frame it builds for a normal map, would only be thrown away: leave them out
       if (o.own) f = f.replace('#include <map_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;')
