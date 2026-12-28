@@ -135,6 +135,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   his whole body twitches as he stops. `tests/foes.js` holds both, and only that file: the short run doesn't.
 - **An enemy sent to a place inside a wall goes to the spot beside it** (`wayRound` in `js/foes.js`, December 2026): the place itself is moved, not
   only the look for a way there, or he turns back at the last corner and runs to and fro for ever.
+- **One blow into the next** (December 2026; `tests/moves.js`, "blow after blow"): the old blow stays whole (`m.keep` in `AP.move`) until the new
+  one is all there, then goes. Fading both at once let the arms drop to the guard and shoot out again in one frame. Moves that spin (`turns`)
+  don't get this: held whole they throw the hips about. The jab, cross and kick come in over .09 s, not less, or the hand jumps on frame one.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
@@ -168,6 +171,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   thrown (`flipSet`, `layoutSet`, `twistSet` in `js/poses.js`), pulled in tight and opened out again with one leg reaching for the
   ground, and the three run into each other. One shape held all the way round looked like a statue being spun. The test does each turn
   off a running jump: no shape may be held for more than 0.2 s (it was up to 0.63 s), and no limb may jerk.
+- **Setting off and stopping short** (December 2026; `speedBlend`, `MIX` in `js/chars.js`, `tests/moves.js`): the band of speed
+  between a walk and a run is narrow, and anyone braking crossed it in one frame, so the arms jumped from one to the other. The
+  mix now moves at most `MIX` of a change a second. The furthest a hand or a foot jumps in one frame went from 45 cm to 4 cm.
+- **Two blows from two sides** (December 2026; `AP.flinch` and `AP._legs` in `js/chars.js`, `tests/moves.js`): a blow pushes the
+  hips on two springs, one sideways and one forward. It used to be one spring and a stored direction, so a second blow from the
+  other side turned the hips round in one frame and the feet jumped up to 53 cm.
 - **Pulls and tie-ups are hauled** (December 2026; `heave` in `js/poses.js` and `js/fight.js`, `tests/moves.js`): on the ground the
   line is thrown, then he sits back over the back leg, turns away and draws both fists to his hip, and stands up out of it as
   the foe arrives. He used to stand in one small shape while the foe flew in by itself. In the air it is still the plain `pull`.
@@ -194,6 +203,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
   short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
+- **Keeping the hero in the picture** (December 2026; `js/cam.js`): when a crate or a wall hides him (`hid`), the camera goes up over it
+  (`lift`), and if up does not help it goes round (`slip`, `quick`). `round` keeps it going the same way for a moment and holds the framing of a
+  fight off meanwhile: without it the framing turns back as fast as the camera goes round, and he stays hidden. The offset to the side and
+  up shrinks when there is no room behind him, and `keep` turns the view when he is about to leave it, as in the fight with the giant.
+  `tests/camera.js` plays by a fixed seed, so a fault comes back the same: `SEEDS=1-20 node tests/camera.js 4 bot` plays twenty, and
+  `MORE` holds the plays that once failed. A new failing seed goes in there; the limits stay as they are.
 - **Shots in scenes** (December 2026; `tests/camera.js 1,2,3,4,5 scenes` plays every scene to its end): no shot stands inside a wall, and
   whoever speaks is in their own shot, facing it. `K.lead` works in the middle of a scene, where `Team.swap` alone is refused: the
   last scenes of the story used to sit the wrong hero down with each family. `K.meet` finds level ground for the second person.

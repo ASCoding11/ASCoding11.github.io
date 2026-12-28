@@ -61,6 +61,31 @@ export default {
       await t.press('#tourFight'); await live(t); await t.press('#pauseBtn'); await t.press('#pMenu'); await t.load(true); await t.press('#tourPlay'); t.same([...await at(), await t.eval(() => [...__ro.car.tour.opp])], ['w', '1,0', foes], 'the tournament once the game is opened again, the second bout left half way');
       await t.eval(() => { __ro.car.rank = 2; __ro.car.tour.res = 'wwwwllllllllll'; }); await fight(); await done(false); await t.load(true); t.same(await t.eval(() => [__ro.car.rank, __ro.car.tour]), [1, null], 'rank and tournament after four wins and eleven losses from the third rank');
     },
+    'a sidestep in time lets a shove go past, and the one who missed is open and off balance': async t => {
+      // a shove from two metres away, which gets there in about a third of a second: standing still, and stepping aside just before
+      const shove = async aside => { await put(t, [-1, 0], [1, 0]); await t.key(' '); await t.run(150); if (aside) { await t.page.keyboard.down('ArrowUp'); await t.key(','); await t.page.keyboard.up('ArrowUp'); } await t.run(260); return t.eval(() => { const [a, b] = __ro.G.S.P; return { st: a.st, blc: a.blc, other: b.blc, x: b.x, y: b.y, dodges: b.dodges }; }); };
+      await start(t, '#twoPlay'); const hit = await shove(false), miss = await shove(true); t.check(hit.other < 0.95 && hit.x > 1.2 && hit.st !== 'whiff', `a shove at someone who stands still: they are at ${hit.x.toFixed(2)} with ${hit.other.toFixed(2)} of their balance`); t.check(miss.other > 0.99 && miss.y < -0.6, `after a sidestep upwards they are ${(-miss.y).toFixed(2)} m up, with ${miss.other.toFixed(2)} of their balance`);
+      t.same([miss.st, miss.dodges - hit.dodges], ['whiff', 1], 'the one who missed, and sidesteps counted'); t.check(miss.blc < hit.blc - 0.1, `the one who missed has ${miss.blc.toFixed(2)} of their balance left, after a hit it was ${hit.blc.toFixed(2)}`); await t.key(' '); await t.run(30); t.same((await S(t)).st[0], 'whiff', 'what they do when they shove again at once');
+    },
+    'on the edge you can still push back into the ring, or you tip over': async t => {
+      const edge = async () => { await put(t, [-1, 0], [3.8, 0]); await t.page.keyboard.down('ArrowRight'); await t.needs(() => __ro.G.S.P[1].st === 'teeter', 2000, 'they walked to the edge and never teetered'); await t.page.keyboard.up('ArrowRight'); };
+      await start(t, '#twoPlay'); await edge(); await t.page.keyboard.down('ArrowLeft'); const back = await t.until(() => __ro.G.S.P[1].st === 'idle' || __ro.G.S.phase !== 'live', 3000); await t.run(300); await t.page.keyboard.up('ArrowLeft'); const s = await S(t); t.same([back, s.phase, s.score], [true, 'live', [0, 0]], 'after pushing back from the edge'); t.check(s.x < 4.1, `they pushed back and are at ${s.x.toFixed(2)}, still on the edge`);
+      await edge(); await point(t); await t.run(100); t.same((await S(t)).score, [1, 0], 'the score after doing nothing on the edge');
+    },
+    'a long bout closes the ring in, and the next one has it whole again': async t => {
+      const ring = () => t.eval(() => __ro.G.S.R), late = s => t.eval(s => { __ro.G.S.live = s; }, s); await start(t, '#twoPlay'); const whole = await ring(); await put(t, [0, 0], [1.6, 0]); await late(10); await t.run(1500); t.same(await ring(), whole, 'the ring in the middle of a bout'); await late(20); await t.run(200); const a = await ring(); await t.run(3000); const b = await ring(); t.check(a < whole && b < a - 0.2, `the ring was ${whole} m, late in the bout ${a.toFixed(2)} and three seconds later ${b.toFixed(2)}`);
+      await put(t, [0, 0], [whole - 0.7, 0]); await t.run(300); t.same((await S(t)).score, [0, 0], 'the score, standing there in the whole ring'); await put(t, [0, 0], [whole - 0.7, 0]); await late(30); await point(t); t.same((await S(t)).score, [1, 0], 'the score, standing there when the ring has closed in'); await live(t); t.same(await ring(), whole, 'the ring in the next bout');
+    },
+    'wins in a row count from Normal up, a loss ends them, and the best stays on the menu': async t => {
+      const match = async (lvl, won) => { await t.press(`#lvlSeg [data-v="${lvl}"]`); await start(t, '#botPlay'); await last(t, won); await over(t); await t.load(true); return [...await t.eval(() => [__ro.save.streak, __ro.save.best]), +((await t.text('#botRec')).split('·')[1] || '').replace(/\D/g, '')]; };
+      t.same(await match('normal', true), [1, 1, 0], 'wins in a row, the best, and what the menu says, after a win'); t.same(await match('normal', true), [2, 2, 2], 'the same after a second win'); t.same([await match('easy', false), await match('easy', true)], [[2, 2, 2], [2, 2, 2]], 'the same after a loss and a win on Easy'); t.same(await match('hard', false), [0, 2, 2], 'the same after a loss on Hard'); t.same(await match('normal', true), [1, 2, 2], 'the same after another win');
+    },
+    'the techniques you win by are named and collected, not those of the bot or of two players': async t => {
+      const list = async () => { const n = +(await t.text('#techBtn')).match(/\d+/)[0]; await t.press('#techBtn'); const got = await t.eval(() => [...document.querySelectorAll('#techL li')].map(li => li.className === 'got' ? +li.querySelector('u').textContent.replace(/\D/g, '') : 0).filter(Boolean)); await t.press('#techGo'); return [n, got.sort((a, b) => b - a)]; }, ends = () => t.eval(() => document.querySelectorAll('#overEnds li').length);
+      t.same(await list(), [0, []], 'techniques at first'); await start(t, '#twoPlay'); await last(t, true); await over(t); await t.load(true); t.same(await list(), [0, []], 'techniques after a win with two players');
+      // the same win twice, one by the bot, and one with them on the floor
+      await start(t, '#botPlay'); await put(t, [0, 0], [4.45, 0]); await point(t); await live(t); await put(t, [0, 0], [4.45, 0]); await point(t); await live(t); await put(t, [-4.45, 0], [0, 0]); await point(t); await live(t); await put(t, [-0.5, 0], [0.6, 0], { blc: 0.03 }); await t.key(' '); await point(t); await over(t); t.same(await ends(), 4, 'techniques named on the results of four bouts'); await t.load(true); t.same(await list(), [2, [2, 1]], 'techniques, and how often each, once the game is opened again');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#onGo'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 15000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -88,6 +113,18 @@ export default {
     { name: 'the tournament is not saved', find: 'car.best = Math.max(car.best, car.rank);\n  }\n  storeC();', put: 'car.best = Math.max(car.best, car.rank);\n  }', test: 'a tournament goes on at the next bout, one left half way does not count, and four wins drop a rank' },
     { name: 'a tournament under way is forgotten', find: '/^[wl]{0,14}$/.test(rt.res)', put: '/^$/.test(rt.res)', test: 'a tournament goes on at the next bout, one left half way does not count, and four wins drop a rank' },
     { name: 'nobody ever drops a rank', find: 'else if (w <= 4) car.rank = Math.max(0, car.rank - 1);', put: '', test: 'a tournament goes on at the next bout, one left half way does not count, and four wins drop a rank' },
+    { name: 'a sidestep goes nowhere', find: 'p.vx = p.hopX; p.vy = p.hopY; k = 0;', put: 'k = 0;', test: 'a sidestep in time lets a shove go past, and the one who missed is open and off balance' },
+    { name: 'missing a shove costs no balance', find: 'if (S.rules > 1) missed(S, p, 0.42);', put: '', test: 'a sidestep in time lets a shove go past, and the one who missed is open and off balance' },
+    { name: 'pushing back from the edge does nothing', find: 'p.bal -= 2.1 * p.inw * staF(p) * DT;', put: '', test: 'on the edge you can still push back into the ring, or you tip over' },
+    { name: 'nobody ever tips over', find: 'p.bal += (p.tbr ? 0.3 : 0.62) * DT;', put: '', test: 'on the edge you can still push back into the ring, or you tip over' },
+    { name: 'the ring never closes in', find: 'S.R = R1;', put: '', test: 'a long bout closes the ring in, and the next one has it whole again' },
+    { name: 'the ring stays small', find: 'S.live = 0; S.R = S.ring.R;', put: 'S.live = 0;', test: 'a long bout closes the ring in, and the next one has it whole again' },
+    { name: 'Easy counts for wins in a row', find: "if (cfg.lvl !== 'easy') { if (won) {", put: 'if (true) { if (won) {', test: 'wins in a row count from Normal up, a loss ends them, and the best stays on the menu' },
+    { name: 'a loss does not end wins in a row', find: 'else save.streak = 0; }', put: '}', test: 'wins in a row count from Normal up, a loss ends them, and the best stays on the menu' },
+    { name: 'the best run is not kept', find: 'if (save.streak > save.best) save.best = save.streak;', put: 'save.best = save.streak;', test: 'wins in a row count from Normal up, a loss ends them, and the best stays on the menu' },
+    { name: 'techniques of two players count', find: "if (human(e.w) && G.cfg.mode !== '2p') { fresh", put: 'if (human(e.w)) { fresh', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
+    { name: 'a technique counts only once', find: 'car.t[T.id] = (car.t[T.id] | 0) + 1; G.ends', put: 'car.t[T.id] = 1; G.ends', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
+    { name: 'techniques are not saved', find: '.fresh = fresh; storeC(); }', put: '.fresh = fresh; }', test: 'the techniques you win by are named and collected, not those of the bot or of two players' },
     { name: 'the pause does not stop the bout', find: "(onl && G.mode === 'pause'));", put: "G.mode === 'pause');" },
   ],
 };

@@ -211,6 +211,27 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
         float u = d.x / 0.46, w = 0.25 * (1.0 - u * u) * (1.0 - 0.35 * u), lf = step(abs(u), 1.0) * step(abs(d.y), w);
         if (lf > 0.5) { cov = 1.0; float ab = abs(d.y) / max(w, 0.001); rib = smoothstep(0.0, 0.12, ab); shade = (0.5 + 0.17 * fl) * (0.72 + 0.28 * rib) * (0.86 + 0.14 * step(0.0, d.y)); idd = id; } }
       s.tint = cov; s.alb = mix(vec3(0.013, 0.029, 0.009), vec3(0.052, 0.078, 0.021), idd) * shade * (0.75 + 0.5 * fbm(uv, vec2(5.0), 3)); s.r = 0.8 + 0.1 * idd; s.h = cov * shade; s.ao = 0.55 + 0.45 * shade;` },
+    twigcard: { tile: 1, bump: 0.6, src: `
+      // the end of one bare branch along u, from the wood it grows on (u 0) to its tip (u 1), on v 0.5: a crooked stem and
+      // side twigs turn about on each side, angled forward, each with finer ones of its own, all thinning to nothing. The
+      // card is 0.7 as wide as it is long, so q puts back the same scale both ways
+      vec2 q = vec2(uv.x, (uv.y - 0.5) * 0.7); q.y -= (0.02 * sin(q.x * 8.0) + 0.009 * sin(q.x * 21.0 + 1.0)) * smoothstep(0.0, 0.25, q.x); float cov = 0.0, rd = 0.0, fine = 0.0;
+      { float w = mix(0.013, 0.003, sqrt(q.x)); cov = smoothstep(w, w * 0.5, abs(q.y)) * step(q.x, 0.97); rd = cov * (0.5 + 0.5 * q.y / w); }
+      for (int k = 0; k < 13; k++) {
+        float fk = float(k), h1 = hash(vec2(fk * 1.7, 5.1)), h2 = hash(vec2(fk, 2.3)), uk = 0.05 + fk * 0.069 + (h2 - 0.5) * 0.03, sd = mod(fk, 2.0) < 0.5 ? 1.0 : -1.0;
+        float ang = 0.6 + 0.4 * h1, len = min((0.42 - 0.3 * uk) * (0.7 + 0.5 * h2), min(0.32 / sin(ang), (0.97 - uk) / cos(ang)));
+        vec2 dir = vec2(cos(ang), sd * sin(ang)), d = q - vec2(uk, 0.0); float al = dot(d, dir), ac = dot(d, vec2(-dir.y, dir.x));
+        if (al < -0.1 * len || al > 1.35 * len) continue;
+        ac += sd * (0.22 * len * pow(max(al, 0.0) / len, 2.0) + 0.006 * sin(al * 34.0 + fk));      // it curves forward, and is not straight
+        float tt = al / len, w = 0.0075 * (1.0 - 0.6 * clamp(tt, 0.0, 1.0)), a = smoothstep(w, w * 0.4, abs(ac)) * step(0.0, tt) * step(tt, 1.0); if (a > cov) { cov = a; rd = 0.5 + 0.5 * ac / w; fine = 0.5; }
+        for (int m = 0; m < 5; m++) {
+          float fm = float(m), h3 = hash(vec2(fk * 3.1 + fm, 7.7)), s2 = mod(fm + fk, 2.0) < 0.5 ? 1.0 : -1.0, b2 = 0.5 + 0.5 * h3, l2 = len * (0.42 - 0.05 * fm) * (0.7 + 0.6 * h3);
+          vec2 d2 = vec2(al - len * (0.2 + 0.17 * fm + 0.05 * h3), ac), e2 = vec2(cos(b2), s2 * sin(b2)); float al2 = dot(d2, e2), ac2 = dot(d2, vec2(-e2.y, e2.x)) + s2 * 0.2 * al2 * al2 / l2, t2 = al2 / l2;
+          float w2 = 0.0048 * (1.0 - 0.45 * clamp(t2, 0.0, 1.0)), a2 = smoothstep(w2, w2 * 0.35, abs(ac2)) * step(0.0, t2) * step(t2, 1.0); if (a2 > cov) { cov = a2; rd = 0.5 + 0.5 * ac2 / w2; fine = 1.0; }
+        }
+      }
+      cov *= smoothstep(1.0, 0.98, uv.x) * smoothstep(0.0, 0.02, uv.y) * smoothstep(1.0, 0.98, uv.y);
+      s.tint = cov; s.alb = mix(vec3(0.075, 0.062, 0.05), vec3(0.058, 0.043, 0.034), fine) * (0.7 + 0.6 * fbm(uv, vec2(24.0), 3)); s.r = 0.9; s.h = cov * rd; s.ao = 1.0;` },
     needlecard: { tile: 1, bump: 1.5, src: `
       // one spruce branch along u, from the trunk (u 0) to its tip (u 1), on v 0.5: a stem, bare near the trunk, and two
       // rows of shoots angled forward, turn about on each side, every one a bottle brush of needles, reaching out to a
@@ -252,8 +273,10 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       // spalled patches with the stones in it showing, rust running from the steel inside, cracks (December 2026)
       float sp = smoothstep(0.66, 0.7, fbm(uv + 0.45, vec2(8.0), 5)), cr = smoothstep(0.94, 0.99, ridge(uv + 0.31, vec2(6.0), 4));
       float rs = smoothstep(0.6, 0.9, fbm(uv + 0.2, vec2(20.0, 2.0), 4)) * smoothstep(0.55, 0.7, fbm(uv + 0.9, vec2(5.0), 3));
-      s.alb = mix(s.alb, mix(vec3(0.07, 0.065, 0.06), vec3(0.24, 0.22, 0.2), v.z) * (0.7 + 0.6 * f), sp);
-      s.alb = mix(s.alb, vec3(0.16, 0.075, 0.03), rs * 0.55) * (1.0 - 0.65 * cr); s.h -= sp * 0.3 * (1.0 - 0.5 * v.z) + cr * 0.25; s.ao *= 1.0 - 0.3 * sp - 0.4 * cr;` },
+      // (fine gravel, 1.5-2 cm, set in cement: with bigger stones and more contrast it looked like camouflage paint)
+      vec3 g = voro(uv + 0.07, vec2(170.0)); float st = smoothstep(0.03, 0.14, g.y - g.x) * step(0.3, g.z);
+      s.alb = mix(s.alb, mix(vec3(0.15, 0.142, 0.128) * (0.7 + 0.6 * f), mix(vec3(0.115, 0.11, 0.104), vec3(0.215, 0.2, 0.178), fract(g.z * 7.3)), st * 0.85), sp);
+      s.alb = mix(s.alb, vec3(0.16, 0.075, 0.03), rs * 0.55) * (1.0 - 0.65 * cr); s.h -= sp * (0.3 - 0.14 * st) + cr * 0.25; s.ao *= 1.0 - 0.3 * sp - 0.4 * cr;` },
     leather: { tile: 0.25, bump: 1.4, src: `
       vec3 v = voro(uv, vec2(46.0)); float n = fbm(uv, vec2(8.0), 4), cr = smoothstep(0.02, 0.1, v.y - v.x);
       s.tint = 1.0; s.alb = vec3(0.62) * (0.6 + 0.4 * cr) * (0.7 + 0.5 * n); s.r = 0.5 + 0.3 * n; s.h = cr * 0.5 + n * 0.3; s.ao = 0.7 + 0.3 * cr;` },
@@ -389,7 +412,7 @@ float vn2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(vh2(i), vh2(i + vec2(1.0, 0.0)), f.x), mix(vh2(i + vec2(0.0, 1.0)), vh2(i + vec2(1.0, 1.0)), f.x), f.y); }
 /* a bump from a height (metres) worked out per pixel, from how it changes across the screen (as three's bump map does) */
 vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); float hx = dFdx(h), hy = dFdy(h);
-  vec3 r1 = cross(py, n), r2 = cross(n, px); float det = dot(px, r1); return normalize(abs(det) * n - sign(det) * (hx * r1 + hy * r2)); }
+  vec3 r1 = cross(py, n), r2 = cross(n, px); float det = dot(px, r1); if (!(abs(det) > 0.0)) return n; return normalize(abs(det) * n - sign(det) * (hx * r1 + hy * r2)); }
 `;
   /* the vertex side: where the point is (vWP; vOP in the object's own space, so a pattern sticks to a thing that moves),
      whether this is a figure (skinned) or the gun's own camera (its near plane is 0.01 m, the world's 0.08), and whether
@@ -525,7 +548,11 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n float wWet = 0.0, wDust = 0.0, wSnow = 0.0, wSoot = 0.0, wH = 0.0, gTint = 1.0;');      // (what the weathering found, for the lighting after it; wH a height for the walls' bump; gTint the map's tint mask)
       // vtint: the vertex colour tints only what the map lets the material's colour tint (painted wood: the paint takes
       // the colour, the bare wood under it only its brightness), so one material draws shutters and doors of every colour
-      if (o.vtint) f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  diffuseColor.rgb *= mix(vec3(dot(vColor.rgb, vec3(0.3333))), vColor.rgb, gTint * 0.75);\n#endif');
+      // a wall or roof with a corner exactly level with your eye (in the plane the camera looks out from) has no slope to read there and no
+      // sound painted colour: wBump answered with nothing at all, or the colour came out thousands of times too bright, and the glow then spread
+      // that over a third of the picture while the roof went black (until December 2026). so: no slope, no bump; and the paint stays within reach
+      const vc = o.vtint ? 'mix(vec3(dot(vCol, vec3(0.3333))), vCol, gTint * 0.75)' : 'vCol';
+      f = f.replace('#include <color_fragment>', '#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )\n  vec3 vCol = clamp(vColor.rgb, 0.0, 4.0); diffuseColor.rgb *= ' + vc + ';' + (o.vtint ? '' : ' diffuseColor.a *= vColor.a;') + '\n#endif\n  /* painted */');      // (painted: Warzone's daylight puts its own colour after this line, mp.js)
       // own: the material works out its colour, roughness and normal itself from its own reads of the maps (the ground), so
       // three's reads of the same three maps, and the frame it builds for a normal map, would only be thrown away: leave them out
       if (o.own) f = f.replace('#include <map_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;')
@@ -599,11 +626,12 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
-    brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
+    brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 }, paper: { f: 'leather', c: 0xcfc3a2, wet: 0.2, r: 1.5, flat: 0.22 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2, grime: 0, dust: 0.3 },
     wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
     chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
+    twigcard: { f: 'twigcard', shine: 0.2, wet: 0.0, alpha: true, cut: 0.16, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },      // (cut low: thin twigs still pass the alpha test seen small)
     needlecard: { f: 'needlecard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'glovehide', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 },
@@ -625,7 +653,8 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normal, aoMap: t.orm, roughnessMap: t.orm, metalnessMap: t.orm,
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
-    if (p.alpha) m.alphaTest = 0.4;
+    if (p.flat) m.normalScale.setScalar(p.flat);
+    if (p.alpha) m.alphaTest = p.cut || 0.4;
     MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, shine: p.shine, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
     return (mats[name] = m);
   };

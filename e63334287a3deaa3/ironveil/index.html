@@ -99,9 +99,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* ---- HUD ---- */
 /* the words have a dark rim (--shadow), and the quieter ones are a solid grey here: as a see-through white over their own shadow they were lost on snow, a dusk sky or pale concrete */
 #hud{--dim:#b9b5a9;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
-body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
-/* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
-@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
+body:not(.touch) #hud,body:not(.touch) #radio,body:not(.touch) #intro{zoom:var(--ui,1)}
+body:not(.touch) #intro{padding:0 var(--gr) calc(var(--gb) + var(--rs) + 7px) var(--gl)}body:not(.touch) #intro span{line-height:20px}      /* the date (Warzone: the rules) stands between the map and the tip box, clear of the radio line */
+/* a small window on a computer: the radio stays between the radar and the ammunition */
+@media (max-width:1100px),(max-height:700px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}
@@ -605,7 +606,7 @@ else {
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
-  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
+  else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js', 'js/work.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

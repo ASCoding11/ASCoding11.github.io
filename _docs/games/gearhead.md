@@ -77,8 +77,11 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
       trees, hedges, flower beds, benches and picnic tables, and by the old garage tires, drums and pallets. `PLOTS`
       are the buildings still to come: bare earth, four stakes, a rope and a board with the pad's name, so a new player
       sees what the lot will be. `lot.sync` (from `W.sync`) takes a plot away when its building comes, and lays a
-      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. All of it is looks: nothing is saved
-      or pays. It costs about 8 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
+      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. `CREST` is the company's badge, painted
+      on the asphalt in front of bay 1: a gear with the company's number between two wings. The first company has
+      none, the second starts with three short pairs of feathers and each one after adds a pair. At ten pairs they turn
+      gold one at a time, then ice blue; it is read from `S.cycleN`, so old saves get theirs at once. All of it is looks:
+      nothing is saved or pays. It costs about 9 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
       that nothing in `lot.js` stands in the way. The flat sheets lie by depth offset, over the paving and under `M.blob`.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
@@ -630,6 +633,11 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
 - **Layout notes.**
   - In a window 701 to 1000 px wide (half a Mac screen) the job line and its arrow chip may take two rows (`#jRow`
     wraps), because beside each other the job was squeezed to a word a line. `_tests/games/gearhead.mjs` checks it.
+  - **Half a computer's screen (27 December 2026).** With a mouse, in a window 701 to 1099 px wide and over 500 tall, the
+    goals sit under the menu buttons on the right (390 px wide, 16 px text), not between the money and the buttons, where
+    they had 230 px and broke into five lines of 12 px. The buttons take the whole line beside the money, so they stay on one
+    row. Two cases keep the old place: a race (its distance and clock are at the top middle) and a laptop's touch screen in
+    use (`body.touch`). `_tests/games/gearhead.mjs` checks six window sizes.
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).
   - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it. A car called

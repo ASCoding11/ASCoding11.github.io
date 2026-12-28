@@ -61,7 +61,7 @@
 
   /* ---------- the page before a race: where, what, and which buttons ---------- */
   const keyRows = (dev) => { const S = save.set; if (dev === 'touch') return [['Steer', 'Slide your left thumb'], S.agas ? ['Gas', 'By itself'] : ['Gas', 'Right thumb, GAS'], ['Brake', 'Right thumb, BRAKE'], !S.auto && ['Gears', '+ and −'], ['Back on the road', 'Round arrow'], ['Camera', 'Camera button']].filter(Boolean); if (dev === 'pad') return [['Steer', 'Left stick'], ['Gas', 'Right trigger'], ['Brake', 'Left trigger'], !S.auto && ['Gears', 'Shoulder buttons'], ['Camera', 'Top button'], ['Back on the road', 'Back or View']].filter(Boolean);
-    const k = (id) => noT(h('kbd', {}, KB.short(id))); return [['Steer', [k('left'), ' ', k('right')]], ['Gas', k('gas')], ['Brake', k('brake')], !S.auto && ['Gears', [k('down'), ' ', k('up')]], ['Handbrake', k('hb')], ['Camera', k('cam')], ['Racing line', k('line')], ['Back on the road', k('reset')], ['Pause', 'Esc']].filter(Boolean); };
+    const k = (id) => noT(h('kbd', {}, KB.short(id))); return [['Steer', [k('left'), ' ', k('right')]], ['Gas', k('gas')], ['Brake', k('brake')], !S.auto && ['Gears', [k('down'), ' ', k('up')]], ['Handbrake', k('hb')], ['Camera', k('cam')], ['Racing line', k('line')], ['Back on the road', k('reset')], ['Pause', noT(h('kbd', {}, 'Esc'))]].filter(Boolean); };
   const keyTable = (dev) => h('table', { class: 'keys' }, h('tbody', {}, keyRows(dev).map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b)))));
   let cfgNow = null, ready = false;
   async function pre(cfg) {
