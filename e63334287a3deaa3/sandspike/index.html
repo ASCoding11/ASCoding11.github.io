@@ -3299,7 +3299,7 @@ function nodeOf() {
   if (N.amHost && N.hs) o.hs = N.hs;
   if (G.online && G.S && N.mid) {
     if (N.seat === 0) o.s = snapOf();
-    else if (N.got) o.g = { m: N.mid, rn: G.S.rallyN, p: pk(G.S.P[1]) };
+    else o.g = N.got ? { m: N.mid, rn: G.S.rallyN, p: pk(G.S.P[1]) } : { w: N.mid };      // (w: in this match, but with no picture of it yet: a tab in the background)
   }
   return JSON.parse(JSON.stringify(o));
 }
@@ -3329,7 +3329,7 @@ function onNode(uid, v) {
   var ts = +v.ts || 0;
   if (v.bye) { delete N.others[uid]; if (G.online && uid === N.mate) { toLobby(); toast(TX('{n} left the room.', { n: N.oppName || 'Guest' }), 3000); } return; }
   N.others[uid] = { n: cleanName(v.n) || 'Guest', ch: clamp(v.ch | 0, 0, CH.length - 1), j: +v.j || ts, ts: ts, hs: v.hs && typeof v.hs === 'object' ? v.hs : null, lk: typeof v.lk === 'string' && v.lk.length <= 24 ? v.lk : '',
-    m: v.g ? +v.g.m || 0 : v.s ? +v.s.m || 0 : 0 };
+    m: v.g ? +v.g.m || 0 : v.s ? +v.s.m || 0 : 0, w: v.g ? +v.g.w || 0 : 0 };
   if (!G.online || !N.mid || uid !== N.mate) return;        // a match is between two: somebody else in the room can't touch it
   if (N.seat === 0 && v.g && v.g.m === N.mid) remoteSnap(v.g.p, ts, v.g.rn);
   else if (N.seat === 1 && v.s && v.s.m === N.mid && (!N.snap || ts >= N.snapTs)) { N.snap = v.s; N.snapTs = ts; }
@@ -3380,7 +3380,7 @@ function matchTick() {
     }
     if (N.seat === 1 && t - N.hereAt > 1500) { toLobby(); toast(TX('This match can’t go on. You can start a new one here.'), 3200); return; }      // the host is back, but without the match
     // the guest is here, but gave the match up (one who reloaded is back in it within a second or two)
-    if (N.seat === 0 && !N.outAt) N.outAt = t;
+    if (N.seat === 0 && (!N.outAt || o.w === N.mid)) N.outAt = t;
     if (N.seat === 0 && t - N.outAt > OUT_MS) { toLobby(); toast(TX('This match can’t go on. You can start a new one here.'), 3200); return; }
   } else N.outAt = 0;
   if (!N.wait && o && t - N.hereAt < AWAY_MS) return;

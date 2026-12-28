@@ -174,6 +174,15 @@ for (const game of Object.keys(GAVE)) test(`${game}: a guest who gave up while t
   ok(await until(() => inLobby(a), 9000, 200), 'the host still stands in the match: ' + await both(a, b));
   await begin(a, b).then(() => ok(true), e => ok(false, 'no new match: ' + e.message));
 });
+// A guest whose tab is in the background when the match starts hasn't given up: they may take longer than those 5 s to look.
+for (const game of ['rimshot', 'sandspike']) test(`${game}: a guest who is looking at another tab when the match starts still gets it`, { game, players: 2 }, async ({ ps: [a, b], ok }) => {
+  const D = DUEL[game]; await sleep(1200);
+  if (D.ready) { await press(b, D.ready); await sleep(400); } await b.eval(() => __lab.hide(true)); await press(a, D.ready || D.go);
+  if (!ok(await until(async () => (await look(a)).on, 15000), 'the match never began for the host')) return;
+  await sleep(12000); const x = await look(a); await b.eval(() => __lab.hide(false)); await sleep(3000);
+  const [y, z] = [await look(a), await look(b)];
+  ok(x.on && y.on && z.on && y.mid === x.mid && z.mid === x.mid, 'the match is over: ' + JSON.stringify([x, y, z]));
+});
 // The last point is in, but the game hasn't called the match yet (it stands still here until the reload).
 const LAST = {
   rimshot: S => { S.score = [9, 4]; S.clock = 0; S.buzz = true; S.phase = 'dead'; S.pt = -60; S.next = 1; },
