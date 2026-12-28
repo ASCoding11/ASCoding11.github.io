@@ -110,7 +110,9 @@ the system asks for reduced motion), and hit boxes in practice.
 **Saved in the browser only**: `beatvault:save` (`{v: 1, lv: {<level id>: {b: best %, pb: practice best %, c:
 clears, k: key bits, a: attempts, t: best clear seconds}}}`), `beatvault:set` (`{v: 1, mv, sv, lat, fx, hb}`),
 `beatvault:edit` (`{v: 1, lv: [{id, name, track, start, o, vf, by, at}]}`, the levels made or pasted here; `vf` is a
-hash of the level as it was verified, so any edit unverifies it) and keys under `keybinds:beatvault`. Stats hooks
+hash of the level as it was verified, so any edit unverifies it) and keys under `keybinds:beatvault`. The best percent and the attempt are saved at a crash, at the finish and when a run
+is left early from the pause card (`keepRun`: Back to levels, Restart or Practice; leaving at 0% counts no attempt). Hiding or closing the page saves the best
+but counts no attempt, because the same run can carry on afterwards. Stats hooks
 (built-in levels only, real clears only): `max('levels', levels cleared)`, `max('keys', vault keys held)` and
 `add('clears', 1)`, shown on its Leaderboards entry. Controls: Space, Up or W (or a click, or a tap anywhere) to
 act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all rebindable under Controls. Controllers go
