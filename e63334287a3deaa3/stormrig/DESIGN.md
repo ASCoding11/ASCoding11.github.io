@@ -365,6 +365,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   without control are the same as before. Looking away from the wall with the flight key still held turns the push into a start at 44 m/s that way. `onWall` moves the drawn body so that the boots stand
   on the stone, and lets go of that little by little (`S.wo`): dropped at once, somebody who dies there jumps by 37 cm. `S.wl` has to be gone as soon as the flight is, or a hero who brakes just before
   a wall hangs in the air with the boots out. A push from something that moves (`P.bump`) does none of this.
+* **Every shot throws its arm** (`arm` in bird.js, `S.kick`): the hand goes back, up past the shoulder and out, the elbow lifts and the chest turns with it, then settles before that hand's next
+  turn. Most of a recoil straight back along the aim is away from the camera and could not be seen: from behind he fired with both arms held still. Drawing only; the shot still leaves the fist as
+  it is raised and flies at what you aim at.
 * **Speed goes on after a landing** (`touchdown`, `grind`, `hold`; pose `skid`): down softly at more than 12.5 m/s it is a slide with one boot out in front, slower and with a direction held the run simply goes on,
   and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing.
 * **In level flight the eyes are on the horizon**: `cruise` and `boost` bend neck and head back about 60 degrees. With 40 the helmet looked down at the water.

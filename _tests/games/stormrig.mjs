@@ -104,6 +104,13 @@ export default {
       const a = await blow(0), b = await blow(1); t.same([a[0], b[0]], [false, true], 'whether the first and the third are the big one'); t.check(a[1] > 0 && b[1] > a[1] * 1.3, `the third takes no more off than the first: ${a[1]} and ${b[1]}`);
       await t.eval(() => { __m.dispose(); });
     },
+    'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); P.mode = 'air'; SR.Cam.snap(0, 0); });
+      const read = () => t.eval(() => { const a = SR.G.player.actor; a.root.updateMatrixWorld(true); const y = n => a.bones[n].getWorldPosition(new THREE.Vector3()).y; return ['l', 'r'].map(s => y('hand_' + s) - y('upperarm_' + s)); });
+      await t.page.mouse.move(600, 380); await t.page.mouse.down(); await t.run(600); const S = []; for (let i = 0; i < 40; i++) { await t.run(30); S.push(await read()); } await t.page.mouse.up();
+      const rise = [0, 1].map(n => Math.max(...S.map(v => v[n])) - Math.min(...S.map(v => v[n]))); t.check(Math.min(...rise) > 0.13, `from one shot to the next his hands go up and down ${rise.map(v => v.toFixed(2)).join(' and ')} m`);
+    },
     'a run pulls up with weight: the knees give, the chest goes on, then it stands up again': async t => {
       await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player, v = new THREE.Vector3(), w = new THREE.Vector3(); P.god = true; P.vel.set(0, 0, 0); P.place(436, SR.W.ground(436, 720, 8, .5).y, 720, 0); SR.Cam.snap(0, 0); P.mode = 'ground';
@@ -767,6 +774,7 @@ export default {
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
     { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
+    { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a run stops without weight', file: 'js/chars.js', find: 'drop -= this._give.x * free;', put: '', test: 'a run pulls up with weight: the knees give, the chest goes on, then it stands up again' },
