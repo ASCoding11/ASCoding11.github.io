@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250', title: 'Battle Royale: fighters that look alive', kind: 'feature',
+     cover: 'Livelier fighters', tags: ['Battle Royale'], items: [
+      'Jump and your fighter throws an arm out for balance',
+      'A hit now rocks the whole upper body, so you can see it land',
+      'Stand still and fighters breathe, shift their weight and look around',
+      'A picked-up fighter now gets back on their feet much sooner on screen']},
     {date: '2026-12-28', version: '2.249.31', title: 'Battle Royale: a Mac shortcut no longer leaves a key held down', kind: 'fix',
      tags: ['Controls'], items: [
       'Press a shortcut such as Cmd and a letter while you play on a Mac and you no longer walk off by yourself']},

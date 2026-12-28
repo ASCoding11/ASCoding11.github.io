@@ -54,9 +54,9 @@
     h = h || 1.25; t = t || 0.5; mat = mat || 'stone';
     const len = hyp(x2 - x1, z2 - z1), a = Math.atan2(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
     b.add(MO.chamferBox(t, h, len, 0.05), mat, xf(mx, h / 2, mz, 0, a, 0));
-    const n = Math.max(1, Math.round(len / 0.6));
+    const n = Math.max(1, Math.round(len / 0.6)), top = mat === 'stone' ? 'coping' : mat;      // (each top stone is one cut stone: the wall's own surface would draw joints across it)
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, gone = rnd() < 0.06;
-      if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), mat, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
+      if (!gone) b.add(LOW ? new THREE.BoxGeometry(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93) : MO.chamferBox(t + 0.08 + jit(0.06), 0.13 + rnd() * 0.07, len / n * 0.93, 0.04), top, xf(x1 + (x2 - x1) * u, h + 0.06, z1 + (z2 - z1) * u, jit(0.06), a + jit(0.05), jit(0.09)), 0.8 + rnd() * 0.4); }
     b.colSeg(x1, z1, x2, z2, t, 0, h + 0.13, 'stone');
     { const q = own(mx, mz, 0x3f84d5b5); PR.wear.push({ seg: [x1, z1, x2, z2], t: t, wear: 0.45 + 0.5 * q(), burnt: 0, top: h + 0.2, seed: q() }); }      // (worn: tex.js)
   };
