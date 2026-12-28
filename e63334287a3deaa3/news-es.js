@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: uses less memory": "Dark Splash: usa menos memoria",
+    "Dark Splash": "Dark Splash",
+    "The game only keeps the faces of swimmers who are in the water, not all eight.": "El juego solo guarda las caras de los nadadores que están en el agua, no las ocho.",
     "Golf Tour: a smaller download before the first hole": "Golf Tour: menos descarga antes del primer hoyo",
     "Golf Tour": "Golf Tour",
     "Your golfer's full-size face now waits until you open the Wardrobe, so the first hole needs less.": "La cara a tamaño completo de tu golfista espera ahora a que abras el vestuario, así que el primer hoyo necesita menos.",

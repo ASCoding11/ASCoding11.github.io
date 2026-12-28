@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.11', title: 'Dark Splash: uses less memory', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The game only keeps the faces of swimmers who are in the water, not all eight.']},
     {date: '2026-12-28', version: '2.249.10', title: 'Golf Tour: a smaller download before the first hole', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Your golfer\'s full-size face now waits until you open the Wardrobe, so the first hole needs less.']},
