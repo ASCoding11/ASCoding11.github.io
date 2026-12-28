@@ -1723,6 +1723,19 @@ page's `window.__mo` and a script that stands in front of every plain box with a
 Jump (41 tried on mission 1: 33 climbed, 7 of the thin ones vaulted with forward held, the rest had a wall or a
 hedge on top), then `tests/play.js nightdrop` (reach, paths and the walk all still pass).
 
+**Your hands on the wall (December 2026).** The view used to rise over a wall by itself, with the gun dipped and no
+hand touching anything. `js/climb.js`, campaign only like `work.js` (index.html leaves it out for Warzone), now puts
+them there. A climb: both hands go flat on the edge and stay on it while you rise past them, and the gun is down. A
+vault: your left hand leaves the gun, goes down on top of the wall and pushes off, while your right keeps the gun
+up, muzzle high (`MO.climb.gun`, read by `weapon.js`). The hands are `MO.gunModel`'s `buildPalms()`, made as a
+mission starts so the first wall doesn't stutter. They hold a point in the world, taken once from the move
+(`P.man`, which `player.js` now shows), and only their way there and back is in front of the camera. `atGun()`
+finds the middle of the gun's own left hand, so the hand comes home to where that one appears; with a fixed point
+it was 20 cm off and you saw it pop. Nothing about how far, how fast or where you climb changed, and the gun still
+can't fire until the move is over. `tests/climb.js` climbs and vaults a box of its own at 60 and 30 frames a second
+and with two guns: hands on the edge and still there, never two left hands or none, home within 3 cm, and nothing
+left behind when a mission restarts or you fall half way over.
+
 **The glider's wings (mission 1's start):** the raised wing's collider was one block 9 m long and 1.8 m tall with
 the wing well above most of it (an invisible wall beside the wreck you wake up next to), and the other wing had no
 collider at all; each is now a run of short turned boxes that follow the slab (`wing()` in `PR.glider`, `props.js`):

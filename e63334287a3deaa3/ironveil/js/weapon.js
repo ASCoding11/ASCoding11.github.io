@@ -580,6 +580,11 @@
     root.rotation.set(MO.lerp(HIP.r[0], 0, aim) + kp * 0.022 * (1 - 0.5 * aim) + sy * -0.004 - run * 0.38 + tiltP + br2 + rcp + bPitch - hk * 0.75,
       MO.lerp(HIP.r[1], 0, aim) + tiltY + ky * 0.012 + sx * 0.006 + run * 0.62 + rcy + bYaw + hk * 0.55,
       MO.lerp(HIP.r[2], 0, aim) + kr * 0.012 + sx * 0.01 * (1 - aim) + tiltR + run * 0.12 - I.mx * 0.02 * (1 - aim) + rcr + bRoll + hk * 0.3, 'YXZ');
+    if (MO.climb && MO.climb.gun > 0) {      // a vault in the campaign: the gun stays up in your right hand, muzzle high, while the left one is on the wall (climb.js)
+      const v = hk * MO.climb.gun;
+      root.position.x += 0.115 * v; root.position.y += 0.135 * v; root.position.z += 0.02 * v;
+      root.rotation.x += 1.12 * v; root.rotation.y -= 0.47 * v; root.rotation.z -= 0.62 * v;
+    }
     if (meleeT > 0) {      // the butt stroke: drawn back (aw), driven to the strike pose (w, speeding up into the blow), then back to the ready
       const t = MEL.dur - meleeT, E = MO.smoother, a = E(t / 0.1), sx = MO.sat((t - 0.1) / (MEL.land - 0.1)), s = sx * sx;
       const r = E((t - (melHit === 1 ? 0.27 : 0.23)) / (MEL.dur - 0.27)), aw = a * (1 - s), w = s * (1 - r);
