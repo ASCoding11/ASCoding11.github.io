@@ -792,7 +792,7 @@
     this.lhW = snap ? lt : M.approach(this.lhW, lt, 7, dt);
     // recoil: a quick kick back and up, settling over a tenth of a second
     this._kickT += dt; var kt = this._kickT;
-    this._kick = (kt < 0.025 ? kt / 0.025 : Math.exp(-(kt - 0.025) / 0.06)) * this._kickK * (kt < 0.5 ? 1 : 0);
+    this._kick = (kt < 0.025 ? kt / 0.025 : Math.exp(-(kt - 0.025) / (this.recoil ? 0.12 : 0.06))) * this._kickK * (this.recoil || 1) * (kt < 0.5 ? 1 : 0);   // (a.recoil: seen from twenty metres off)
     if (this._bolt >= 0) { this._bolt += dt * this._boltSp; if (this._bolt >= BOLT_DUR) this._bolt = -1; }
     // ---- locomotion
     var s = Math.max(0, st.speed || 0), sc = this.sc;
