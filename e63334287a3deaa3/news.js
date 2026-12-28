@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.1', title: 'Battle Royale: moves you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now shows from behind: elbows out, and a hand flies up for each piece',
+      'Drop from high up or touch down off the glider and your fighter lands in a deep squat',
+      'Skydivers kick and paddle in the wind instead of hanging stiff']},
     {date: '2026-12-28', version: '2.250', title: 'Battle Royale: fighters that look alive', kind: 'feature',
      cover: 'Livelier fighters', tags: ['Battle Royale'], items: [
       'Jump and your fighter throws an arm out for balance',

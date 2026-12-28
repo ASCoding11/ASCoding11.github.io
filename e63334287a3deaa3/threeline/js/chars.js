@@ -417,8 +417,8 @@
     reel: { dur: 0.62, clip: 'stagger', mask: 'upper', keepWeapon: true, in: 0.04, out: 0.24 },
     // pulling up from a run: the feet out in front, the weight back over the heels
     halt: { dur: 0.6, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.07, out: 0.28, soft: 0.12 },
-    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.08, out: 0.36, soft: 0.1 },
-    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 }
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.15, out: 0.36, soft: 0.1 },
+    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.13, out: 0.24 }
   };
   C.MOVES = MOVES;
   // where the right hand goes to draw or put away (character frame for a 1.8 m body [x left, y up, z forward]) and
@@ -917,7 +917,7 @@
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
       this._vb = vb;
     }
-    this._mW = snap ? mW : M.approach(this._mW, mW, 6, dt);
+    this._mW = snap ? mW : M.approach(this._mW, mW, 6, dt); this._gnd = snap || this._gnd == null ? (this.airborne ? 0 : 1) : M.approach(this._gnd, this.airborne ? 0 : 1, 8, dt); /* how much of him stands: it comes in over an eighth of a second, or both arms went from the fall to the guard in the frame he touched down */
     this._warp = snap ? warpT * D : M.dampAngle(this._warp, warpT * D, 10, dt);
     // aim offset
     var ka = snap ? 1 : 1 - Math.exp(-dt * 16);
@@ -984,7 +984,7 @@
     if (REF.pistolAim) { mixUpper(P, REF.pistolAim, rw.pU, T2); if (rw.pA > 0.001) A.mix(P, REF.pistolAim, rw.pA, MASK.arms); }
     // moves (a fighter standing still takes the whole stance and throws the whole body into a blow; on the move only the
     // upper body does)
-    var nb = 1 - this._Fb, sp = this.st.speed || 0, still = this.airborne ? 0 : (1 - mW) * (1 - this._cw);   // (in the air there is no stance to take: the legs are as the layers have them)
+    var nb = 1 - this._Fb, sp = this.st.speed || 0, still = M.smooth(this._gnd) * (1 - mW) * (1 - this._cw);   // (in the air there is no stance to take: the legs are as the layers have them)
     if (REF.guard && rw.gU > 0.001) { mixUpper(P, REF.guard, rw.gU, T2); A.mix(P, REF.guard, rw.gU * still); }
     this._hipYaw = 0; this._swimW = 0; this._stand = still; var turn = 0;
     for (i = 0; i < this.moves.length; i++) {
@@ -1170,6 +1170,8 @@
       L.cool -= dt;
       for (i = 0; i < 2; i++) {
         s = FS[i]; var fk = L[s]; if (fk.s >= 0) continue;
+        // never hanging over the floor: he touches down a frame before the body is drawn there, and a foot taken then stayed 20-40 cm up and folded his knees to his chest
+        if (fk.p.y > ry + 0.14 * this.hs && fk.p.y > _ft[s].y) fk.p.y = Math.max(_ft[s].y, ry + 0.14 * this.hs);
         // left far behind (taken as he touched down, still coming out of the fall): a quick step from where it is, never a jump
         if (_ft[s].distanceToSquared(fk.p) > 0.16) { fk.s = 0; fk.d = 0.16; fk.p0.copy(fk.p); fk.q0.copy(fk.q); }
         else fk.p.y += (_ft[s].y - fk.p.y) * Math.min(1, dt * 14);   // and a foot taken in the air comes down with him

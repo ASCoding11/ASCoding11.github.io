@@ -17,9 +17,11 @@ const nine = async t => {
   l.forEach((_, k) => give(k, new Set())); return l.map((_, k) => Object.keys(seen).find(n => seen[n] === k));
 };
 const put = async (t, k, n) => { await t.press(cell(k)); await name(t, n); };
+const write = async (t, n) => { await t.press('#pick input'); await t.run(400); await t.page.fill('#pick input', ''); await t.page.keyboard.type(n); await t.run(50); };      // types a name and leaves it there
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const UNSURE = 'a player who may have been there, for all we know, costs no life', FULL = 'the ninth square ends it: a perfect grid', ANSWERS = 'when it is over every square tells who would have fitted', FREE = 'five squares are no win; Unlimited keeps its best run and a grid half done';
 const TAP = 'a name goes into the square you tap, or else into the next empty one', WRITE = 'a name without its accents or a pick with the arrow keys will do, and a name nobody knows costs nothing', STATS = 'a day missed starts the streak again, and the stats and the leaderboards get what you did', DAILY = 'everyone has the same grid on the same day, and another one the next';
+const LIST = 'every grid in the list can be filled with nine different players, and all it asks for has a name', FIRST = 'How to play opens on the first visit, and after that only when you ask for it', SHUT = 'the grid of the day is over for good, and what you share is that one, also with an unlimited grid open', MOUSE = 'a name can be picked with the mouse, and one already used is marked in the list and costs nothing', GREY = 'a name already used is greyed in the list, also at the top of it';
 // a player who lost one of his six days, won the rest and has a day missing since
 const gap = { flags: { ...seen('crossbar'), 'daily:crossbar': JSON.stringify({ v: 1, days: { 20261218: { done: true, win: true, score: 8, tries: 1, dist: '8' } }, played: 6, wins: 5, streak: 4, maxStreak: 4, last: '20261218', dist: { 4: 1, 6: 3, 8: 2 } }) } };
 const hearts = t => t.eval(() => [...document.querySelector('#lives').textContent].filter(c => c === '❤').length);
@@ -102,6 +104,35 @@ export default {
       const url = t.url, day = async d => { t.url = `${url}?day=202612${d}`; await t.load(); return [await grid(), await t.text('#score'), await hearts(t)]; }, b = await day(21); t.check(b[0] !== a, 'the next day has the same grid'); t.same(b.slice(1), ['0 / 9 filled', 3], 'squares filled and lives the next day, after a grid half done'); t.same(await t.eval(() => localStorage['daily:crossbar'] || null), null, 'a grid half done in the record'); t.same(await day(20), [a, '1 / 9 filled', 2], 'the grid of the day before, squares filled and lives');
       t.same(await t.eval(() => { const s = new Set(); for (let i = 0, d = FBK.today(); i < __game.G.length; i++, d = FBK.addDays(d, 1)) s.add(FBK.dailyIndex(__game.G.length, 'crossbar', d)); return s.size; }), await t.eval(() => __game.G.length), 'different grids in as many days as there are grids');
     },
+    [LIST]: async t => {
+      const bad = await t.eval(on => {
+        const fit = (0, eval)('(' + on + ')'), S = __game.S, F = window.FOOTBALL, known = { c: F.CLUBS, n: F.NATIONS, l: F.LEAGUES }, few = [], stuck = [], unnamed = []; S.c = [];
+        __game.G.forEach(([rows, cols], i) => {
+          S.i = i; const l = []; for (let k = 0; k < 9; k++) l.push(fit([k, true])); if (l.some(a => a.length < 3)) few.push(i); const at = {};
+          const give = (k, tried) => l[k].some(n => { if (tried.has(n)) return false; tried.add(n); if (at[n] != null && !give(at[n], tried)) return false; at[n] = k; return true; }); if (!l.every((_, k) => give(k, new Set()))) stuck.push(i);
+          for (const id of [...rows, ...cols]) { const [c, v] = id.split(':'); if (known[c] && !known[c][v] || new Set([...rows, ...cols]).size < 6) unnamed.push(i + ' ' + id); }
+        }); return { grids: __game.G.length > 50, few, stuck, unnamed, twice: __game.G.length - new Set(__game.G.map(g => JSON.stringify(g))).size };
+      }, String(FITS)); t.same(bad, { grids: true, few: [], stuck: [], unnamed: [], twice: 0 }, 'more than fifty grids; those with fewer than three players for a square, those that can’t be filled, what has no name or is asked for twice, and grids there are two of');
+    },
+    [FIRST]: { spec: { flags: {} }, test: async t => {
+      const open = () => t.seen('#fbHow .box'); t.same(await open(), true, 'open on the first visit'); await t.press('#fbHow .cta'); t.same(await open(), false, 'open after closing it'); const n = await fill(t, 0); await t.load(true); t.same([await open(), await t.text(cell(0) + ' .nm')], [false, n], 'open on the second visit, and the square that was filled');
+      await t.press('#fbHelp'); t.same(await open(), true, 'open after asking for it'); await t.key('Escape'); t.same(await open(), false, 'open after Esc'); await t.press('#fbHelp'); await t.tapAt(6, 380); t.same(await open(), false, 'open after a click beside it'); await fill(t, 1);
+    } },
+    [SHUT]: async t => {
+      const shut = async when => t.same([await t.text('#res .big'), await t.seen('#pick input'), await t.seen('#giveUp'), await t.eval(() => __game.S.lives)], ['3 / 9', false, false, 2], `${when}: squares filled, a box to name somebody, a button to finish, and lives`), close = () => t.press('#fbSt .x');
+      await t.press('#fbStats'); t.same(await t.seen('#fbShare2'), false, 'something to share before the grid is over'); await close(); let l = await nine(t); for (const k of [0, 1, 2]) await put(t, k, l[k]); await miss(t, 3, 0); await t.press('#giveUp'); await t.run(2000); await close(); await shut('when it is over');
+      await t.press('#unlB'); t.same([await t.text('#score'), await hearts(t)], ['0 / 9 filled', 3], 'the unlimited grid after it'); l = await nine(t); await put(t, 4, l[4]); await t.press('#fbStats'); const text = (await share(t, '#fbShare2')).split('\n'); t.same([text[0].match(/\d+/g), text.slice(1, 5)], [['50', '3', '9'], ['🟩🟩🟩', '⬛⬛⬛', '⬛⬛⬛', '❤️❤️🖤']], 'the number of the grid, the score, the squares and the lives in what is shared meanwhile'); await close();
+      await t.press('#giveUp'); await t.press('#dailyB'); await shut('back from the unlimited one'); await t.load(true); await shut('after opening the game again'); await t.press(cell(5)); await shut('after a tap on an empty square');
+    },
+    [MOUSE]: async t => {
+      const l = await nine(t), now = () => t.eval(() => [__game.S.c.map(id => id === null ? '' : FBK.PL[id].name).filter(Boolean), __game.S.lives]), at = n => t.eval(n => { const e = [...document.querySelectorAll('#pick .sugg li')], i = e.findIndex(x => x.firstChild.textContent === n); return i < 0 ? null : [i + 1, !!e[i].querySelector('small')]; }, n);
+      await t.press(cell(0)); await write(t, l[0]); const a = await at(l[0]); t.need(a, `${l[0]} is not in the list after typing the name`); t.same(a[1], false, 'marked as used before it is'); await t.press(`#pick .sugg li:nth-child(${a[0]})`); await t.run(300); t.same([await now(), await t.page.inputValue('#pick input')], [[[l[0]], 3], ''], 'the squares and lives after a click on the name, and what is left in the box');
+      await t.press(cell(1)); await write(t, l[0]); const b = await at(l[0]); t.need(b, `${l[0]} is not in the list any more`); t.same(b[1], true, 'marked as used'); await t.press(`#pick .sugg li:nth-child(${b[0]})`); await t.run(300); t.same(await now(), [[l[0]], 3], 'the squares and lives after a click on somebody already used'); t.check(await t.text('#pick .pmsg'), 'nobody says that the name was used already');
+      await write(t, l[1]); await t.press('#pick form button'); await t.run(300); t.same(await now(), [[l[0], l[1]], 3], 'the squares and lives after a name and the button beside the box');
+    },
+    [GREY]: async t => {
+      const n = await fill(t, 0); await t.press(cell(1)); await write(t, n); const o = await t.eval(n => { const e = document.querySelector('#pick .sugg li'); return e.firstChild.textContent === n ? [+getComputedStyle(e).opacity, getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'] : null; }, n); t.need(o, `${n} is not at the top of the list`); t.check(o[0] < 0.9, `${n} is used already and not greyed at the top of the list (opacity ${o[0]})`); t.check(o[1], 'the name Enter would take is not marked as the one chosen');
+    },
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await fill(t, 0); await t.press('#giveUp'); }),
   },
   breaks: [
@@ -130,6 +161,16 @@ export default {
     { name: 'the leaderboards do not hear of the squares', find: "best:B=>{if(n>0)B.max('cells',n)}", put: 'best:null', test: STATS },
     { name: 'everyone has a grid of their own', file: KIT, find: "shuffle(a, mulberry32(hash('fb:' + salt)))", put: 'shuffle(a)', test: DAILY },
     { name: 'every day has the same grid', file: KIT, find: 'var d = dayNo(k) - 1;', put: 'var d = 0;', test: DAILY },
+    { name: 'a grid nobody can fill', file: 'grids.js', find: '[["l:BRA","c:FCB","c:LIV"],["c:JUV","l:NED","l:MLS"]]', put: '[["n:BRA","c:FCB","c:LIV"],["n:FRA","l:NED","l:MLS"]]', test: LIST },
+    { name: 'a grid asks for a club nobody knows', file: 'grids.js', find: '[["l:BRA","c:FCB","c:LIV"],["c:JUV","l:NED","l:MLS"]]', put: '[["l:BRA","c:FCB","c:LVP"],["c:JUV","l:NED","l:MLS"]]', test: LIST },
+    { name: 'How to play opens every time', file: KIT, find: "store.set(c.slug + ':seen', true);", put: '', test: FIRST },
+    { name: 'How to play never opens by itself', file: KIT, find: "store.set(c.slug + ':seen', true); openModal(how);", put: "store.set(c.slug + ':seen', true);", test: FIRST },
+    { name: 'the grid that is open is the one shared', find: 'const st=K.store.get(dayKeyS(),null)||S;', put: 'const st=S;', test: SHUT },
+    { name: 'a grid that is over begins again', find: 'S=sv&&sv.i===i?sv:newState(i)', put: 'S=sv&&!sv.done&&sv.i===i?sv:newState(i)', test: SHUT },
+    { name: 'a click in the list does nothing', file: KIT, find: "if (li) choose(list[+li.getAttribute('data-i')]);", put: '', test: MOUSE },
+    { name: 'a used name is only greyed further down', file: KIT, find: "(used ? 'used' : '')", put: "(used && i !== hi ? 'used' : '')", test: GREY },
+    { name: 'the chosen name is not marked', file: KIT, find: "(i === hi ? 'on ' : '')", put: "''", test: GREY },
+    { name: 'the list does not say who is used', file: KIT, find: 'var used = opts.used && opts.used(it);', put: 'var used = false;', test: MOUSE },
     { name: 'the grid of the day is not kept', find: "K.store.set(mode==='daily'?dayKeyS():SLUG+':unlcur',S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },
   ],
