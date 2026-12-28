@@ -66,6 +66,7 @@ and nothing else did:
 | Game | KB before you can play | Limit | MB held after three minutes | Limit |
 |---|---|---|---|---|
 | Pitchside | 6423 → 3309 | 1995 → 3589 | 401 → 274 | 250 → 323 |
+| Fastbreak | 5364 → 2802 | 1604 → 3042 | 277 → 190 | 166 → 227 |
 
 ## Before and after
 

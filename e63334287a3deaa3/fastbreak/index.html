@@ -1830,7 +1830,7 @@ function kitTex(t, num, own, later) { // own: a copy that keeps its canvas, for 
 // than a pale one tinted), and the files: asked for as the page opens. small: phones get half-size pictures
 const FACE_POOL = { dark: ['h_curly', 'afro', 'suit'], brown: ['locs', 'vest', 'suit', 'afro'], light: ['fair', 'stubble', 'crop', 'blond', 'short', 'goatee', 'quiff'] };
 const toneOf = (skin) => skin === '#5e3a26' || skin === '#6e452c' ? 'dark' : skin === '#8d5a3b' || skin === '#a86f4a' ? 'brown' : 'light';
-const people = window.RealPeople ? RealPeople.load({ bodies: ['hoops'], heads: [...new Set(Object.values(FACE_POOL).flat())], small: !HIGH }).catch((e) => console.warn(e)) : null;
+const people = window.RealPeople ? RealPeople.load({ bodies: ['hoops'], heads: [...new Set(Object.values(FACE_POOL).flat())], small: HIGH ? 'heads' : true }).catch((e) => console.warn(e)) : null;
 let photo = null; const real = () => photo == null ? (photo = !!people && RealPeople.ready) : photo; // decided with the first man, so nobody is half and half
 // a team's eight faces, shared out so that hardly anyone has a twin (the skin drawn as figure() draws it)
 const faces = {}; function faceOf(mem) {
