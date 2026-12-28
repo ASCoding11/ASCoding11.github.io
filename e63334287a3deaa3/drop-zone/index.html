@@ -4464,7 +4464,7 @@ function legPut(geo,i,L){const A=geo.attributes.legA,Bt=geo.attributes.legB,a=A.
 for(const im of [legIM,fitLegIM,rarIM,...Object.values(gunIM)]){im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.count=0;im.visible=false;scene.add(im)}
 legIM.customDepthMaterial=fitLegIM.customDepthMaterial=LDEPTH;   // the shadow pass bends the knees too
 const _lm=new THREE.Matrix4(),_tm=new THREE.Matrix4(),_iq=new THREE.Quaternion();
-const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
+const _vm=new THREE.Matrix4(),_vq=new THREE.Quaternion(),_ve=new THREE.Euler(),VIEWM={x:.17,y:-.2,z:-.48,s:.62,p:.06,yaw:.09,r:-.05},VMW=new THREE.Matrix4(),_vd=new V3();let vmAt=0,vmW=0,vmG=null;   // VMW: where it was last drawn (gunPoint: the flash, tracer and case come from it)
 function syncLimbs(){
   let nl=0,nr=0,nf=0;const lk=legIM.geometry.attributes.legK.array,fk=fitLegIM.geometry.attributes.legK.array,la=legIM.geometry.attributes.legF.array,fa=fitLegIM.geometry.attributes.legF.array;for(const k in gunIM)gunIM[k].count=0;for(const k in looseIM)looseIM[k].count=0;for(const im of emptyIM.values())im.count=0;if(LX)LX.gunReset();
   for(const g of limbModels){
@@ -4483,9 +4483,12 @@ function syncLimbs(){
   // on screen: it is drawn in front of the camera instead, low and to the right and turned in toward the middle of the
   // view, raised as you aim and shoved back by each shot (drawing only, nothing about the shot changes; not the snipers,
   // whose scope covers the view). A swap (swapTo) shows here as on the body: a rifle drawn this way goes down out of the view,
-  // nothing is in front of you for a moment, and the new one comes up; anything else being put away was never in this view
+  // nothing is in front of you for a moment, and the new one comes up; anything else being put away was never in this view.
+  // Swapped for something that isn't aimed at the eye (br39), the rifle goes on down here (vmG: what was drawn last picture) until
+  // the camera has left your eye and your body, which is putting it away too, is seen again
   const vw=player.alive&&state==='playing'&&isADS()?heldW(player):null,vu=player.model.userData,vsp=vu.swp||0,vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),
-    vg=vk&&atEye(vw)&&atEye(WEAP[vk])?vk:null,vgs=vu.gs,vim=vg?(vgs&&LX?LX.gunIM(vg,vgs):gunIM[vg]):null;   // (with your gun skin, if you wear one)
+    vl=vmG&&gunLeaving(vu)&&!vu.swE&&!player.model.visible&&player.alive&&state==='playing',
+    vg=vmG=vl?vmG:vk&&atEye(vw)&&atEye(WEAP[vk])?vk:null,vgs=vu.gs,vim=vg?(vgs&&LX?LX.gunIM(vg,vgs):gunIM[vg]):null;   // (with your gun skin, if you wear one)
   if(vim&&vim.count<LIMB_N){const a=player.aimK||0,q=1-a*a*(3-2*a),kk=RM?0:player.kick||0;camera.updateMatrixWorld();
     const t=Math.tan(camera.fov*Math.PI/360)/.4245,V=VIEWM;   // (laid out for the AR's 46 degrees; a narrower view shrinks it to match)
     camera.getWorldDirection(_vd);const wr=raycast(arr(camera.position),arr(_vd),1.3,null,false),w=wr.hit?clamp((1.25-wr.t)/.7,0,1):0;   // up against a wall: the gun is pulled back and tipped down rather than poking through it
@@ -4590,6 +4593,7 @@ const SW_IN=.45,SW_HIDE=.08,SW_RATE=4;
 // how far down what is held has got at p of the way through a swap (0 none, 1 right down)
 const swDown=p=>!p?0:p<SW_IN?sm01(p/SW_IN):1-sm01((p-SW_IN)/(1-SW_IN));
 const atEye=w=>!!w&&w.fam==='ar'&&!w.ad;   // aimed with the camera at your eye and no scope: drawn in front of the view
+const gunLeaving=u=>u.swp>0&&u.swp<SW_IN&&u.gq===vmG;   // the gun drawn at the eye is the one being put away
 function swapTo(u,k){const p=u.sw>0?1-u.sw:1;
   if(p>=SW_IN){u.gq=u.gk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);
   u.gk=k;u.swNew=1}
@@ -7731,7 +7735,7 @@ function updateHud(dt){
   if(touchUI){const u=$('tUse');u.hidden=!tl;if(tl&&u.textContent!==tl)u.textContent=tl;const ed=mode==='edit';
     hudSet($('tFire'),'#tf',T(ed?'TILE':mode==='build'?'PLACE':(s&&HEALS[s.t]?'USE':!w?'HIT':'FIRE')));hudSet($('tEdit'),'#te',T(ed&&!editHold?'DONE':'EDIT'));{const h=ed||!w?T(ed?'RESET':'RELOAD'):`<b${s.n<=Math.max(1,w.mag*.25)?' class="low"':''}>${s.n}<i>/${GM==='cr'?'∞':p.ammo[w.am]}</i></b>${T('RELOAD')}`;if(hudLast.get('#tr')!==h){hudLast.set('#tr',h);$('tReload').innerHTML=h}}hudSet($('tAim'),'#ta',T(ed?'CANCEL':'AIM'));
     const te=$('tEdit'),sh=ed||(!!editAim&&mode==='combat');if(te.hidden===sh)te.hidden=!sh;$('tAim').classList.toggle('on',!!tAct.aim)}
-  const ads=isADS(),scoped=!!(ads&&w&&w.fam==='sr');
+  const ads=isADS(),scoped=!!(ads&&w&&w.fam==='sr'&&!gunLeaving(player.model.userData));   // (the rifle you had at your eye goes down first)
   if(hudLast.get('scp')!==scoped){hudLast.set('scp',scoped);hud.scope.hidden=!scoped;if(scoped)hud.scopeR.innerHTML=SNIPER_RET}
   if(scoped&&hudLast.get('scw')!==w.id){hudLast.set('scw',w.id);const c=SCOPE[w.id]||SCOPE.sr;hud.scope.style.setProperty('--r',c[0]);hud.scope.style.setProperty('--rim',c[1]);hud.scope.style.setProperty('--tint',c[2])}
   // the reticle: the held weapon's family style, sized to the real spread of its shot in pixels at the current zoom
