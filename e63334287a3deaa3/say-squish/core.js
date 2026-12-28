@@ -27,9 +27,10 @@
  *           too long first and you are caught, and get nothing. Somebody has picked you too, and getting away from them pays as well.
  *   sneeze  one of you (two with six or more) is about to sneeze and only they know. A second or so before the photo their nose gives them away.
  *           It blows over everybody close by: the sneezer is paid for each, the others for staying up, and more for jumping on the sneezer in time.
+ *           With two, stopping it pays less, and a sneeze that catches nobody still pays the sneezer a little (AH.stop, AH.miss).
  *   seesaw  everybody is on one plank and the picture only takes in whoever is up high. Weight tips it, and so does a cat that keeps walking up and down.
  *           It pays more for each person who isn't up there with you.
- *   camera  one of you is behind the camera, off the stage (off stays at 1), and steers the picture with the stick. They are paid for everybody who isn't in it, and the button
+ *   camera  one of you is behind the camera, off the stage (off stays at 1), and steers the picture with the stick. They are paid for everybody who isn't in it (with five or fewer, a little even when that is nobody, and being cut out still pays a little: CAM.tried, CAM.least), and the button
  *           takes the photo before the clock does. The others run after the picture. Everybody gets the camera the same number of times.
  *   hats    hats lie about and more drop from above. Walk over one and it goes on top of the ones you wear, up to seven. Run into somebody fast and their top one
  *           flies off; hop onto them and two do. More hats, slower feet. Every hat on your head at the flash is points, and the most of all gets a bonus.
@@ -129,7 +130,7 @@
   // Bad Photographer: one of you steers the picture, and is paid for everybody who isn't in it. The others run after it. Everybody gets the camera the same number of times,
   // so how many photos there are, and how long each one is, goes by how many of you there are. The picture has weight: how fast it is going is in S.to (where it will be if it keeps going
   // for another CAM.see of a second), so that is what a bot looks at and what another phone is sent
-  var CAM = { feint: 0.3, a: 0.45, b: 0.6, wide: 1.5, more: 0.14, top: 6.5, grip: 2.4, over: 0.8, out: 0.35, see: 0.4, wait: 0.42, shots: [0, 0, 8, 6, 8, 5, 6, 7, 8], len: [0, 0, 4.5, 7, 4.5, 8.5, 7, 5.5, 4.5], pay: [0, 0, 80, 60, 22, 20, 13, 9, 8] };
+  var CAM = { feint: 0.3, a: 0.45, b: 0.6, wide: 1.5, more: 0.14, top: 6.5, grip: 2.4, over: 0.8, out: 0.35, see: 0.4, wait: 0.42, shots: [0, 0, 8, 6, 8, 5, 6, 7, 8], len: [0, 0, 4.5, 7, 4.5, 8.5, 7, 5.5, 4.5], pay: [0, 0, 80, 60, 22, 20, 13, 9, 8], least: [0, 0, 20, 20, 15, 10, 0, 0, 0], tried: [0, 0, 20, 20, 15, 10, 0, 0, 0] };
   function whose(S, k) { var r = rng(S.seed + 83), l = [], i, j, q; for (i = 0; i < S.n; i++) l.push(i); for (i = S.n - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); q = l[i]; l[i] = l[j]; l[j] = q; } return l[k % S.n]; }     // the order is drawn once a round
   function behind(S, i) { return S.kind === 'camera' && S.hold === i; }
   function speed(S) { return (S.to.x - S.frame.x) / CAM.see; }
@@ -714,7 +715,7 @@
   }
   // ---- Ah-Choo!: one player (two of six or more) is about to sneeze, and only their own screen says who. Everybody can see it coming for the last
   // second and a bit. `hold`: 1 = the one with the sneeze, 2 = it has gone off (them) or it got you (anybody else), 4 = it was squashed out of them, or you did that
-  var AH = { wide: 0.48, len: 5, warn: 1.15, bang: 0.2, near: 1.7, pack: 1.45, slow: 0.7, dry: 100, stop: 75, each: [0, 0, 100, 150, 80, 80, 50, 50, 50] };
+  var AH = { wide: 0.48, len: 5, warn: 1.15, bang: 0.2, near: 1.7, pack: 1.45, slow: 0.7, dry: 100, stop: [0, 0, 20, 75, 75, 75, 100, 125, 125], miss: [0, 0, 60, 0, 0, 0, 0, 0, 0], each: [0, 0, 100, 150, 80, 80, 50, 50, 50] };
   function reach(S) { return S.n > 5 ? AH.pack : AH.near; }
   function tickle(S) {        // everybody gets a turn before anybody gets a second one
     var n = S.n, m = n > 5 ? 2 : 1, r = rng(S.seed + 77), o = [], i, k, a; for (i = 0; i < n; i++) o.push(i); for (i = n - 1; i > 0; i--) { k = Math.floor(r() * (i + 1)); a = o[i]; o[i] = o[k]; o[k] = a; }
@@ -900,9 +901,9 @@
       else if (S.kind === 'scarf') { n = tripped(S, i); q = n; j[i].by = mate(S, i); st = n > 0 && n === tall; pts = (upright(p) && v > 0.1 ? SCARF.up : 0) + n * SCARF.per; }     // by: who they were tied to
       else if (S.kind === 'ducks') { n = brings(S, i); q = n; j[i].by = n; st = n > 0 && n === tall; pts = (upright(p) && v > 0.1 ? POND.up : 0) + n * POND.per; }     // by: how many they brought
       else if (S.kind === 'seesaw') { q = v; pts = p.off || v < SEE.seen ? 0 : Math.round(v * (SEE.all + SEE.few * (S.n - up) / (S.n - 1))); st = pts > 0 && up === 1; j[i].by = up; }       // by: how many were up there
-      else if (S.kind === 'sneeze') { var hs = slot(S, i); q = v; if (hs & 1) { n = blown(S); pts = n * AH.each[S.n]; st = n > 1 || n > 0 && S.n < 3; } else { n = v > 0.1 && !p.off && !(hs & 2) ? 1 : 0; pts = n * AH.dry + (hs & 4 ? AH.stop : 0); st = !!(hs & 4); } j[i].by = -1; }
+      else if (S.kind === 'sneeze') { var hs = slot(S, i); q = v; if (hs & 1) { n = blown(S); pts = n ? n * AH.each[S.n] : hs & 2 && !p.off ? AH.miss[S.n] : 0; st = n > 1 || n > 0 && S.n < 3; } else { n = v > 0.1 && !p.off && !(hs & 2) ? 1 : 0; pts = n * AH.dry + (hs & 4 ? AH.stop[S.n] : 0); st = !!(hs & 4); } j[i].by = -1; }
       else if (S.kind === 'wedding') { var tn = turnout(S, j), wn = won(tn); j[i].by = team(S, i); q = !p.off && v >= WED.face; st = q && wn === j[i].by; pts = wn === j[i].by ? WED.win + (q ? WED.own : 0) : wn < 0 && q ? WED.draw : 0; }     // by: which family
-      else if (S.kind === 'camera' && S.hold === i) { n = j.filter(function (o, k) { return k !== i && o.see < CAM.out; }).length; q = n; j[i].by = -1; st = n === S.n - 1; pts = n * CAM.pay[S.n]; }
+      else if (S.kind === 'camera' && S.hold === i) { n = j.filter(function (o, k) { return k !== i && o.see < CAM.out; }).length; q = n; j[i].by = -1; st = n === S.n - 1; pts = n ? n * CAM.pay[S.n] : CAM.tried[S.n]; }
       else if (S.kind === 'pano') { n = copies(S, i); q = !p.off && v >= PANO.face; if (q) n++; j[i].by = n; pts = q ? PANO.win * n : 0; st = q && n === PANO.n; }     // by: how many of you so far
       else if (S.kind === 'fans') { n = got(S, i, j) ? 1 : 0; var fn = fanOf(S, i), sf = v > 0.1 && !p.off && fn >= 0 && !got(S, fn, j); q = v; j[i].by = fn; st = n > 0 && (sf || fn < 0); pts = n * FANS.got + (sf ? FANS.safe : 0); }     // by: whose idol they were
       else if (S.kind === 'pile') { q = slot(S, i); st = q > 0 && q === tall; j[i].by = p.load; pts = q * 60 + p.load * 25 + (st ? 40 : 0); }                                            // by: how many they carry
@@ -911,7 +912,7 @@
         if (me === i) { n = S.ps.filter(function (o) { return o !== p && fumed(S, o, p); }).length; st = n > 0 && n >= Math.ceil((S.n - 1) / 2); pts = Math.round(Math.min(WHO.most, WHO.head[S.n] * n) + WHO.calm * v * (0.5 + 0.5 * p.smile)); }
         else if (fumed(S, p, at0)) pts = Math.round(WHO.stink * v); else { n = company(S, p); pts = Math.round(v * (WHO.clear + WHO.smiley * p.smile) + (n && v > 0.1 ? WHO.friend : 0)); st = n && v > 0.6 && p.smile > 0.8; } }
       else if (S.kind === 'mirror') { var of = cast(S), c = 0, m = 0; n = of[i]; if (n >= 0) { q = likeness(S, i); pts = Math.round(MIRROR.pay * q); } else { S.ps.forEach(function (o, k) { if (of[k] === i) { c += likeness(S, k); m++; } }); q = m ? 1 - c / m : 0; pts = Math.round(MIRROR.pay * q); } j[i].by = n; st = pts >= MIRROR.pay * 0.75; }     // by: whose reflection they were, -1 for a real one
-      else { st = i === star && v > 0; pts = S.kind === 'camera' && v < CAM.out ? 0 : Math.round(100 * q) * (st ? 2 : 1); }
+      else { st = i === star && v > 0; pts = S.kind === 'camera' && v < CAM.out ? 0 : Math.round(100 * q) * (st ? 2 : 1); if (S.kind === 'camera' && !p.off) pts = Math.max(pts, CAM.least[S.n]); }
       pts *= S.dbl; p.sum += pts; p.st.best = Math.max(p.st.best, pts); if (!pts) p.st.none++; if (st) p.st.star++; return { see: v, out: j[i].out, by: j[i].by, smile: p.smile, star: st, pts: pts };
     });
     if (S.kind === 'who') { var hound = dog(S, S.len); S.props = S.props.filter(function (b) { return b.k !== 15; }).concat([{ x: hound.x, z: hound.z, k: 15, down: hound.face }]); }     // the dog is in the photo too

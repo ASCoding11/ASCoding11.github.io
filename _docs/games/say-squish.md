@@ -55,7 +55,9 @@ there were other rounds.
   is on the *other* one, and whoever touched it last gets 50 more. With odd numbers the team that is one short gets the smaller towel, so it has less to
   look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
   reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Being good at it counts for a lot with 2
-  or 3 players and for little from 4 up.
+  or 3 players and for little from 4 up (playing well pays 1.85 times playing badly with 2, 1.2 with 4, 1.08 with 8). Paying more for the last touch
+  can't fix that: sharp and dull bots get it about as often (0.15 and 0.11 a photo with 8), and even 200 for it only made 8 players 1.1 times.
+  It would take a change to the round itself, so it was left as it is.
 - **One Scarf** (`scarf`): two people are tied together by one long scarf and trip everybody else with it. It has to be tight (over 1.15 between
   the two) and moving across somebody's shins, or them into it; hopping gets you over. Whoever is caught lies wound up for 3.4 s, less if they
   keep pressing hop. The photo pays 60 for being on your own feet and 80 more for each person your scarf has on the floor, the same to both
@@ -81,8 +83,10 @@ there were other rounds.
   before the photo you sneeze: everybody within `reach` (1.7, or 1.45 with six or more players) is blown over. The sneezer is paid for each
   one (100 with two players, 150 with three, 80 with four or five, 50 from six up: `each`) and gets the star for two or more, or for
   the only other player. Everybody else gets 100 for a face in the photo without being blown over. Landing on the sneezer's head while the
-  nose is going stops it (`stifle`): they get nothing, and whoever did it gets 75 more and the star. The numbers are in `AH`. It was 50
-  until December 2026: in a crowd that didn't make up for the risk of being blown over while trying, so playing well barely paid.
+  nose is going stops it (`stifle`): they get nothing, and whoever did it gets the star and more on top (`stop`: 20 with two players,
+  75 with three to five, 100 with six, 125 with seven or eight). With two, a sneeze that catches nobody still pays the sneezer 60 (`miss`);
+  from three up it pays nothing. The numbers are in `AH`. They changed in December 2026 because playing well paid about 2.5 times as much
+  as playing badly with 2, and only 1.18 times with 8; it is now 1.7 and 1.36, and 1.4 to 1.6 in between.
   Standing still loses with any number.
 - **See-Saw** (`seesaw`): five photos of five seconds. Everybody stands on one long plank and the picture only takes in whoever is up high, so
   run to the light end; but everybody runs there and it stops being the light end. A fat cat walks along the plank, naps, and turns back
@@ -107,11 +111,14 @@ there were other rounds.
   Whoever has it (`hold`) stands with their back to us in front of the stage: `off` is 1, so nobody can push them and they are in nobody's way. The
   stick swings the picture, which has weight (`CAM.top`, `grip`), and jump takes the photo once 42% of the time has gone (`wait`, `ready`).
   Otherwise the clock does. They get `pay` for each person who shows less than 35% (`out`, `missed`), and somebody cut out gets nothing;
-  everybody else scores as in a class photo.
+  everybody else scores as in a class photo. With five players or fewer there is a little for trying: at least `least` for anybody else who is standing
+  there (cut out or not) and `tried` for the photographer when nobody is cut out (20 with two or three, 15 with four, 10 with five).
+  Without it, playing well paid 3 times as much as playing badly with 2, 2.7 with 3 and 2 with 4; it is now 1.7, 1.8 and 1.5.
+  It does not change who wins: with 2 players the better one still wins nearly every time.
   **Everybody has the camera equally often**, so the number of photos goes by how many are playing (`CAM.shots`: 8, 6, 8, 5, 6, 7, 8 for 2 to 8), and so do the length of
   one (`len`) and the pay. `newRound` takes it from there whatever a plan says. The order is dealt from the seed (`whose`), so a friend who takes the
-  round over carries on with the same turns. Measured with bots over 200 rounds, 2 to 8 players: the photographer makes 28, 31, 25, 27, 24, 24, 24 a photo and
-  everybody else 28, 31, 25, 26, 24, 22, 22, and 25 to 44% of people are cut out. Playing it well pays in both jobs with any number: behind the camera about two to
+  round over carries on with the same turns. Measured with bots, 2 to 8 players: the photographer makes 38, 39, 29, 28, 23, 23, 25 a photo and
+  everybody else 37, 37, 31, 30, 25, 23, 21, and 22 to 45% of people are cut out. Playing it well pays in both jobs with any number: behind the camera about two to
   five times as much as playing it badly, in front of it 1.4 to 4 times. Things that were tried and didn't work: a wide or slow picture (only 12 to 32% were cut out), and
   counting only people who can't be seen at all (somebody's hat in the corner cost the photographer their point).
 - **Too Many Hats** (`hats`): hats lie about a hat shop and more drop from above. Walk over one and it goes on top of your pile, up to seven. Run into
@@ -282,7 +289,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 
 - **Does playing well pay?** (December 2026) Measured by giving one seat a sharp bot (0.9) or a dull one (0.2) with everybody
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
-  See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond) and Ah-Choo! (75) changed the round itself.
+  See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo! and Bad Photographer (their pay, above)
+  changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 4 or more is under it.
   Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot in a show or a solo
   job reaches in those rounds, so they change what is measured and nothing a player sees.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
@@ -291,7 +299,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans', the sneeze's, the see-saw's, the hats', the mirror's and Who Was It?'s rules one by one. `fair` has
   Bad Photographer's: turns, pay, who can steer and snap, the length of a round, both jobs at 2 to 8 players, and that skill pays in each.
   `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan and Pie Fight, where 14 were mostly luck, 40 of Who Was It? and 400 of Bad Mirror).
-  `pay` checks that playing well pays with eight in Ducks and Ah-Choo!, and that Bad Mirror and Who Was It? stay fair at every table size.
+  `pay` checks that playing well pays with eight in Ducks and Ah-Choo!, that it pays neither too much nor too little in Ah-Choo! with 2 and 8
+  and Bad Photographer with 2 to 4, and that Bad Mirror and Who Was It? stay fair at every table size.
   `shows` also checks the secret dares: `SAY=1` prints how often each one is done by accident and by somebody who tries.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
   real touches, saving, every screen at nine sizes, a round with only the keyboard, the camera in your hands and in somebody else's) and `tests/online.js play|kinds|hand|camera|pie|ball|scarf|ducks|fans|sneeze|seesaw|dodge|late|away|again|full|direct|pick|down` (real

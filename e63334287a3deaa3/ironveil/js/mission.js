@@ -56,7 +56,7 @@
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
     st = cp ? Object.assign({}, cp.st) : {};
     if (!fromCp) { M.time = 0; M.retries = 0; P.reset(L.spawn); } else { P.reset(cp ? cp.pos : L.spawn); M.retries++; }
-    MO.weapon.reset(); MO.actions.reset(); MO.work && MO.work.reset(); MO.hud.clock(''); MO.hud.escort('');
+    MO.weapon.reset(); MO.actions.reset(); MO.work && MO.work.reset(); MO.climb && MO.climb.reset(); MO.hud.clock(''); MO.hud.escort('');
     for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; downs.delete(p.x + ',' + p.z); MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
     if (fromCp) for (const p of L.posts) if (downs.has(p.x + ',' + p.z) && !(def.skipPost && def.skipPost(p, st))) { sure++; before[0]++; } downs.clear();      // (he fell after the checkpoint and nobody takes his post again: he counts)
     if (def.onBegin) def.onBegin(M, st, !!cp);

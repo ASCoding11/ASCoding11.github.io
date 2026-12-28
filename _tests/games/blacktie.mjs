@@ -31,6 +31,14 @@ const fall = async t => { await t.eval(() => { const p = RP.G.player; p.godT = 0
 // a pickup at the agent's feet, and a moment to take it
 const drop = async (t, kind) => { await t.eval(k => { const p = RP.G.player.pos; window.__it = RP.Run.pickup(k, p.x, p.z, p.y); }, kind); await t.run(300); };
 const taken = t => t.eval(() => !RP.Items.list.includes(__it));
+const FILMS = 'an opening film is shown to its slide and past it with Space, only the first time, and the mission is drawn after it';
+const FILMS2 = 'the same for the films of Coast Road and The Blue Door';
+// a mission's film with Space, as at the first visit; were there pictures all along, and is the loading screen gone?
+const watch = async (t, id) => {
+  const seen = async what => { const a = await t.eval(() => RP.R.frame); await t.run(1000); const n = await t.eval(a => RP.R.frame - a, a); t.check(n > 20, `${id}: ${n} pictures in a second of ${what}`); };
+  await menu(t); await t.press('#btnPlay'); await t.press(`#missionList [data-m=${id}]`); await t.needs(() => RP.Cine.on, 8000, `${id}: no film before the mission`); await t.run(500); await seen('the film'); t.check(await t.eval(() => !document.querySelector('#ls')), `${id}: the loading screen stays`);
+  await t.key(' '); await t.run(1000); await t.key(' '); await t.needs(() => !RP.Cine.on, 3000, `${id}: Space did not go past the film`); const x = await t.eval(() => RP.G.player.pos.x + RP.G.player.pos.z); await t.key('w', 1000); t.check(await t.eval(x => Math.abs(RP.G.player.pos.x + RP.G.player.pos.z - x) > 0.5, x), `${id}: W does nothing after the film`); await seen('the mission');
+};
 
 export default {
   limit: 600, // (without a graphics card its first picture takes half a minute, more on a busy machine)
@@ -122,6 +130,10 @@ export default {
       t.same([...await now(), await quiet()], [2, '011', true], 'the step, the cases and the suppressor after the fall'); const b = await clock(); t.check(b >= a, `the clock says ${b.toFixed(1)} s after the fall, before it ${a.toFixed(1)}`); await safe(t); await at(0); t.same(await now(), [3, '111'], 'the step and the cases after the first one');
       await t.eval(() => { const v = RP.Vehicles.list.find(v => v.ty.water && !v.dead), x = v.pos.x + 2.2, z = v.pos.z; RP.G.player.pos.set(x, RP.W.ground(x, z, 3).y, z); }); await t.run(400); await t.key('e'); await ends(t); t.same(await t.eval(title), 'Job done', 'the title after leaving on the launch'); const best = await t.eval(() => RP.save.done['job-cases'].best); t.check(best >= a, `the time of the job is ${best} s, and ${a.toFixed(1)} had gone at the fall`);
     },
+    [FILMS]: async t => {
+      for (const id of ['piazza', 'tail']) { await watch(t, id); await t.load(true); } await menu(t); await t.press('#btnPlay'); await t.press('#missionList [data-m=piazza]'); await t.needs(() => RP.G.running && !RP.G.paused, 8000, 'the mission did not open again'); t.check(!await t.until(() => RP.Cine.on, 1500), 'the film is shown a second time');
+    },
+    [FILMS2]: async t => { await watch(t, 'chase'); await t.load(true); await watch(t, 'door'); },
   },
   breaks: [
     { name: 'a won mission is not kept', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(RP.save));', put: '', test: 'out with the ledger: the mission is won, and stays won' },
@@ -154,6 +166,11 @@ export default {
     { name: 'a fall gives the time back', file: 'js/main.js', find: 'Run.cpS.time = G.time; keep();', put: '', test: CASES },
     { name: 'a fall loses the suppressor', file: 'js/main.js', find: 'Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);', put: '{}', test: CASES },
     { name: 'two cases are enough', file: 'js/jobs.js', find: 'return m.got >= n;', put: 'return m.got >= Math.min(n, 2);', test: CASES },
+    { name: 'a film is not drawn', file: 'js/main.js', find: 'if (!RP._noDraw) R.draw(dt);', put: 'if (!RP._noDraw && !film) R.draw(dt);', test: FILMS },
+    { name: 'Space does not go past a film', file: 'js/cine.js', find: 'if (F.done) results(); return; } F.out = 0.001; };', put: 'if (F.done) results(); return; } };', test: FILMS },
+    { name: 'every film is shown every time', file: 'js/cine.js', find: '(asked || !seen(id))', put: 'true', test: FILMS },
+    { name: 'a film asks for a mood the music does not know', file: 'js/story.js', find: 'mid: [-14, 4, 24], mood: 1,', put: 'mid: [-14, 4, 24], mood: 1.4,', test: FILMS2 },
+    { name: 'a film looks at men who are not there yet', file: 'js/story.js', find: 'return v.men ? on(v.men[0])() : 12;', put: 'return on(v.men[0])();', test: FILMS2 },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'G.paused = on; sound();', put: 'G.paused = false; sound();' },
     { name: 'settings are not kept', file: 'js/core.js', find: 'try { localStorage.setItem(SKEY, JSON.stringify(RP.settings)); } catch (e) {}', put: '' },
   ],

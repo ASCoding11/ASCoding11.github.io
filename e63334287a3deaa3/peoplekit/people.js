@@ -21,7 +21,7 @@
 'use strict';
 const T = window.THREE, MK = window.MK || { clamp: (v, a, b) => Math.min(b, Math.max(a, v)), rgb: (c) => (T ? new T.Color(c).convertSRGBToLinear().toArray() : null), linear: true };      // (rgb: for a game that does not load modelkit.js)
 if (!T || window.RealPeople || parseInt(T.REVISION, 10) < 152) return;
-const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '7', TAU = Math.PI * 2, { clamp } = MK;
+const RP = window.RealPeople = { ready: false, body: {}, head: {} }, VERSION = '8', TAU = Math.PI * 2, { clamp } = MK;
 const HERE = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '../peoplekit/', SHARED = HERE + '../longspur/assets/people/';
 
 // ---------- the cast ----------
@@ -64,6 +64,13 @@ function template(g) {
   t.map.anisotropy = 8; if (t.nrm) t.nrm.anisotropy = 4;
   return t;
 }
+// The heads' pictures are pulled about so the face has more of them (tools/sculpt.py, warp()). Longspur's bodies know nothing of that, so the skin in their collars is
+// looked up in the new place here: across and down, where each of AT is now
+const AT = [0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.65, 0.7, 0.8, 0.9, 1], ACROSS = [0, 0.0197, 0.0395, 0.0592, 0.0802, 0.1102, 0.1566, 0.2038, 0.2641, 0.3421, 0.5, 0.6579, 0.7359, 0.7962, 0.8898, 0.9507, 1], DOWN = [0, 0.0268, 0.0536, 0.0806, 0.116, 0.1725, 0.2536, 0.3349, 0.4162, 0.4976, 0.6498, 0.7244, 0.7589, 0.7933, 0.8622, 0.9311, 1];
+function pull(t) {
+  const uv = t.geo.Collar && t.geo.Collar.attributes.uv, to = (v, k) => { let i = 1; while (i < AT.length - 1 && v > AT[i]) i++; return k[i - 1] + (k[i] - k[i - 1]) * clamp((v - AT[i - 1]) / (AT[i] - AT[i - 1]), 0, 1); };
+  if (uv) for (let i = 0; i < uv.count; i++) uv.setXY(i, to(uv.getX(i), ACROSS), to(uv.getY(i), DOWN)); return t;
+}
 const asked = {};
 // Heads a game asks for by name. They are in no list, so RP.pick never deals them and a load without `heads` does not fetch them
 const EXTRA = { bunf: 1 };
@@ -71,8 +78,8 @@ const EXTRA = { bunf: 1 };
 RP.load = function (o) {
   o = o || {}; const lite = o.small === true, bodies = o.bodies || ['kit'], heads = o.heads || Object.keys(HEADS), jobs = [];
   const tools = RP.tools || (RP.tools = (T.GLTFLoader ? Promise.resolve() : script('/lib/three/r187/three-addons.min.js')).then(() => (window.MeshoptDecoder ? null : script(HERE + '../motionkit/meshopt_decoder.js'))).then(() => window.MeshoptDecoder.ready));
-  const get = (k, into, url) => { if (into[k]) return; const id = url; jobs.push(asked[id] || (asked[id] = tools.then(() => new Promise((ok, no) => { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(url + '?v=' + VERSION, ok, undefined, () => no(new Error('could not load ' + url))); })).then((g) => { into[k] = template(g); }))); asked[id].catch(() => { delete asked[id]; }); };
-  for (const k of bodies) get(k, RP.body, (OWN[k] ? HERE + 'assets/' : SHARED) + 'b_' + k + (lite ? '_s' : '') + '.glb');
+  const get = (k, into, url, far) => { if (into[k]) return; const id = url; jobs.push(asked[id] || (asked[id] = tools.then(() => new Promise((ok, no) => { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(url + '?v=' + VERSION, ok, undefined, () => no(new Error('could not load ' + url))); })).then((g) => { into[k] = far ? pull(template(g)) : template(g); }))); asked[id].catch(() => { delete asked[id]; }); };
+  for (const k of bodies) get(k, RP.body, (OWN[k] ? HERE + 'assets/' : SHARED) + 'b_' + k + (lite ? '_s' : '') + '.glb', !OWN[k]);
   for (const k of heads) get(k, RP.head, ((HEADS[k] && HEADS[k].own) || WOMEN[k] || EXTRA[k] ? HERE + 'assets/' : SHARED) + 'h_' + k + (lite || o.small === 'heads' ? '_s' : '') + '.glb');
   return Promise.all(jobs).then(() => { RP.ready = true; return RP; });
 };
@@ -101,7 +108,7 @@ const SHELLS = 6;
 function shells(hk, h, base, P, M) {
   const none = { n: 0, layers: 0, verts: [], tris: [] }; if (((HEADS[hk] || {}).fuzz === 0)) return none;
   const ix = h.geo.Head.index, uv = h.geo.Head.attributes.uv, eye = h.info.ball ? h.info.ball[0] : null, map = new Map(), verts = [], tris = []; if (!eye) return none; const up = P[base * 3 + 1] - h.geo.Head.attributes.position.getY(0) + eye[1];
-  const ok = (i) => { const q = (i + base) * 3, y = P[q + 1] - up, z = P[q + 2]; return (M[(i + base) * 4] < 150 || y > 0.075) && M[(i + base) * 4 + 2] < 100 && uv.getY(i) < 0.55 && (y > 0.045 || z < 0.055 && y > -0.05); };
+  const ok = (i) => { const q = (i + base) * 3, y = P[q + 1] - up, z = P[q + 2]; return (M[(i + base) * 4] < 150 || y > 0.075) && M[(i + base) * 4 + 2] < 100 && uv.getY(i) < 0.690 && (y > 0.045 || z < 0.055 && y > -0.05); };
   for (let t = 0; t < ix.count; t += 3) { const a = ix.getX(t), b = ix.getX(t + 1), c = ix.getX(t + 2); if (!ok(a) || !ok(b) || !ok(c)) continue; for (const i of [a, b, c]) { if (!map.has(i)) { map.set(i, verts.length); verts.push(i + base); } tris.push(map.get(i)); } }
   return { n: verts.length * SHELLS, layers: verts.length ? SHELLS : 0, verts, tris };
 }
@@ -134,6 +141,10 @@ function join(bk, hk, fingers, tight) {
   }
   if (tight) tighten(P, N, M, S, W, b.geo.Body);
   const hems = [], hb = base.get(h.geo.Head), neckY = (h.info.neckY || 1.54) + lift, hem = skirt(h, neckY + 0.045, (i) => P[(i + hb) * 3 + 1], (i) => hems.push(i + hb) - 1 + n), n0 = n;
+  // the body's bit of neck is lit as the head's own neck is where the two lie together: it takes the slant of the head's skin next to it, or one saw where one ended and the other began
+  if (b.geo.Collar) { const c0 = base.get(b.geo.Collar), c = b.geo.Collar.attributes.position.count, near = []; for (let i = hb, e = hb + h.geo.Head.attributes.position.count; i < e; i++) if (P[i * 3 + 1] < neckY + 0.1 && M[i * 4 + 2] < 100) near.push(i);
+    for (let i = c0; i < c0 + c; i++) { let s = 0, x = 0, y = 0, z = 0; for (const k of near) { const d = (P[k * 3] - P[i * 3]) ** 2 + (P[k * 3 + 1] - P[i * 3 + 1]) ** 2 + (P[k * 3 + 2] - P[i * 3 + 2]) ** 2; if (d > 0.0009) continue; const w = Math.exp(-d / 0.00005); s += w; x += N[k * 4] * w; y += N[k * 4 + 1] * w; z += N[k * 4 + 2] * w; }
+      if (s < 0.004) continue; const t = Math.min(1, s * 8), l = Math.hypot(x, y, z) || 1, v = [x / l * 127, y / l * 127, z / l * 127], r = [0, 1, 2].map((k) => N[i * 4 + k] * (1 - t) + v[k] * t), m = Math.hypot(...r) || 1; for (let k = 0; k < 3; k++) N[i * 4 + k] = r[k] / m * 127; } }
   // two necks lie in the same place there and would show through each other in patches: the head's goes a hair's breadth inside the body's
   { const c = h.geo.Head.attributes.position.count, ny = (h.info.neckY || 1.54) + lift; for (let i = hb; i < hb + c; i++) { const k = 1 - clamp((P[i * 3 + 1] - ny - 0.006) / 0.02, 0, 1); if (k > 0) for (const a of [0, 2]) P[i * 3 + a] -= N[i * 4 + a] / 127 * 0.0028 * k; } }
   if (hems.length) { const more = (A, k) => { const q = new A.constructor((n0 + hems.length) * k); q.set(A); hems.forEach((i, w) => { for (let c = 0; c < k; c++) q[(n0 + w) * k + c] = A[i * k + c]; }); return q; }; P = more(P, 3); N = more(N, 4); U = more(U, 2); M = more(M, 4); K = more(K, 4); S = more(S, 4); W = more(W, 4); if (F) F = F.map((a) => more(a, 4)); hems.forEach((i, w) => { P[(n0 + w) * 3 + 1] -= 0.045; if (N[i * 4 + 2] > 0) P[(n0 + w) * 3 + 2] -= N[i * 4 + 2] / 127 * 0.02; M[(n0 + w) * 4 + 1] = 255; }); n += hems.length; }
@@ -142,7 +153,7 @@ function join(bk, hk, fingers, tight) {
   const I = [], ranges = [], put = (g, own) => { if (!g) return; const o = base.get(own || g), ix = g.index; for (let i = 0; i < ix.count; i++) I.push(ix.getX(i) + o); };
   for (let l = 0; l < 3; l++) { const s = I.length; put(l ? b.geo['LOD' + l] : b.geo.Body, b.geo.Body); put(b.geo.Collar); put(l ? h.geo['LOD' + l] : h.geo.Head, h.geo.Head); const e = I.length; for (const i of hem[l]) I.push(i >= n0 ? i : i + hb); put(h.geo.Hair); if (!l) for (let k = 0; k < fur.layers; k++) for (const i of fur.tris) I.push(n + k * fur.verts.length + i); ranges.push([s, I.length - s, e - s]); }
   { // what casts his shadow: the smallest size, without the hair and the head's own neck: the two necks lie so close that they threw jagged shadows on each other
-    const s = I.length, L = h.geo.LOD2 || h.geo.Head, ix = L.index, ny = neckY + 0.03; put(b.geo.LOD2 || b.geo.Body, b.geo.Body); for (let t = 0; t < ix.count; t += 3) { const q = [0, 1, 2].map((k) => ix.getX(t + k) + hb); if (q.some((i) => P[i * 3 + 1] > ny)) I.push(...q); } ranges.push([s, I.length - s, I.length - s]); }
+    const s = I.length, L = h.geo.LOD2 || h.geo.Head, ix = L.index, ny = neckY + 0.018; put(b.geo.LOD2 || b.geo.Body, b.geo.Body); for (let t = 0; t < ix.count; t += 3) { const q = [0, 1, 2].map((k) => ix.getX(t + k) + hb); if (q.some((i) => P[i * 3 + 1] > ny)) I.push(...q); } ranges.push([s, I.length - s, I.length - s]); }
   const g = new T.BufferGeometry(), at = (nm, a, k, z) => g.setAttribute(nm, new T.BufferAttribute(a, k, z));
   at('position', P, 3); at('normal', N, 4, true); at('uv', U, 2, true); at('aMat', M, 4, true); at('aPart', K, 4); at('skinIndex', S, 4); at('skinWeight', W, 4, true); if (F) F.forEach((a, k) => at('aMv' + k, a, 4, true)); g.setIndex(new T.BufferAttribute(n + fur.n > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1)); g.boundingSphere = new T.Sphere(new T.Vector3(0, 0.95, 0), 2);
   return (joined[key] = { g, ranges, keep });
@@ -190,15 +201,15 @@ float rpFib(float a, float r) { float x = a * 14.0, i = floor(x), f = fract(x); 
 vec3 rpEyeball() {
   vec2 fl = vBall.xy * min(1.0, 0.97 / max(length(vBall.xy), 0.001)); vec3 d = vec3(fl, sqrt(1.0 - dot(fl, fl))), g = normalize(vec3(sin(uGaze.x) * cos(uGaze.y), sin(uGaze.y), cos(uGaze.x) * cos(uGaze.y))); vec3 sx = normalize(vec3(g.z, 0.0, -g.x)), sy = cross(g, sx);
   vec2 q = vec2(dot(d, sx), dot(d, sy)); float R = 0.318, r = length(q) / R, aa = max(fwidth(r), 0.02); if (dot(d, g) < 0.0) r = 9.0;
-  float an = atan(q.y, q.x) + 3.14159265; vec3 white = mix(vec3(0.47, 0.435, 0.40), vec3(0.42, 0.22, 0.18), smoothstep(0.3, 0.8, abs(d.x)) * 0.75); { float vn = rpFib(an * 0.7 + r * 0.25, 0.9); white *= mix(vec3(1.0), vec3(1.0, 0.8, 0.76), smoothstep(0.72, 0.95, vn) * smoothstep(1.1, 2.0, r) * 0.6); }
+  float an = atan(q.y, q.x) + 3.14159265; vec3 white = mix(vec3(0.42, 0.375, 0.33), vec3(0.36, 0.19, 0.15), smoothstep(0.28, 0.78, abs(d.x)) * 0.8); { float vn = rpFib(an * 0.7 + r * 0.25, 0.9); white *= mix(vec3(1.0), vec3(1.0, 0.8, 0.76), smoothstep(0.72, 0.95, vn) * smoothstep(1.1, 2.0, r) * 0.6); }
   rpCornea = (1.0 - smoothstep(0.85, 1.15, r)) * 1.5;
   vec3 ir = uIris * (0.62 + 0.75 * rpFib(an, 0.4) * (1.0 - 0.4 * r)) * (0.8 - 0.55 * q.y / R); ir = mix(ir, ir * vec3(1.25, 1.02, 0.72), (1.0 - smoothstep(0.42, 0.66, r)) * 0.6); ir *= 1.0 - 0.72 * smoothstep(0.74, 1.0, r);
   ir = mix(vec3(0.004), ir, smoothstep(0.36 - aa, 0.36 + aa, r)); vec3 c = mix(ir, white, smoothstep(0.96 - aa, 1.04 + aa, r));
-  float top = mix(0.30, -0.24, uFace.x), y = d.y; rpLid = mix(0.46, 1.0, 1.0 - smoothstep(top - 0.34, top + 0.02, y)) * mix(0.62, 1.0, smoothstep(-0.36, -0.2, y)) * (1.0 - 0.32 * smoothstep(0.45, 0.8, abs(d.x)));
+  float top = mix(0.30, -0.24, uFace.x), y = d.y; rpLid = mix(0.46, 1.0, 1.0 - smoothstep(top - 0.34, top + 0.02, y)) * mix(0.58, 1.0, smoothstep(-0.38, -0.14, y)) * (1.0 - 0.45 * smoothstep(0.34, 0.8, abs(d.x)));
   return c * rpLid;
 }
 // inside the mouth: how far a point of the head is in it (up: metres above the neck's edge; across: how much of the picture's width the skin takes)
-float rpMouth(vec2 uv, float up, float across) { return step(0.04, up) * step(0.6, uv.y) * step(uv.x, 0.26 * across); }
+float rpMouth(vec2 uv, float up, float across) { return step(0.04, up) * step(0.724, uv.y) * step(uv.x, 0.166 * across); }
 vec3 rpPores(vec2 uv) { return texture2D(uPore, uv).xyz * 2.0 - 1.0; }
 `,
   // light on skin goes a little past the edge of the shadow, red furthest; its shine is two layers, a broad dull one and a tight oily one. Hair: two bands across the strands
@@ -304,9 +315,9 @@ const MAP = `
   else if (vPart > 50.0 && vPart < 150.0 && rpMouth(vMapUv, vRest.y - uNeck, uAcross) > 0.5) { col *= 0.28 + 0.4 * uFace.y; rpSkin = 0.0; }      // inside the mouth it is dark
   else if (vPart > 50.0 || vMat.x > 0.02) {
    // where the head meets the body: two people's necks, so both sides run into one plain skin colour, with their own fine detail kept
-   rpSeam = (1.0 - smoothstep(0.004, 0.055, vRest.y - uNeck)) * step(abs(vRest.x), 0.14) * mix(vMat.x, 1.0, (1.0 - smoothstep(0.004, 0.03, vRest.y - uNeck)) * smoothstep(-0.03, 0.0, vRest.z)); if (rpSeam > 0.0) { vec3 soft = textureLod(uHeadC, vMapUv, 5.0).rgb; col = mix(col, uFlat * uSkinH * mix(clamp(rc.rgb / max(soft, vec3(0.02)), 0.93, 1.06), vec3(1.0), vMat.y), vPart > 50.0 ? rpSeam : 0.0); rpN.xy = mix(rpN.xy, vec2(0.5), rpSeam); rpSky = mix(rpSky, 1.0, rpSeam); }
-   if (vPart > 50.0 && vPart < 150.0) { float ld = smoothstep(0.12, 0.45, vLidOn); col = mix(col, uFlat * uSkinH * vec3(0.95, 0.90, 0.89), ld * 0.95); rpSky = mix(rpSky, 0.8, ld); rpN.xy = mix(rpN.xy, vec2(0.5), ld); }      // (a lid that is down shows skin that was folded away, and the picture has only the crease)
-   vec3 po = rpPores(vMapUv * (vPart > 50.0 ? 30.0 : 24.0)); rpCav = max(po.z, 0.0) * vMat.x; rpN.xy += po.xy * 0.17 * vMat.x; col *= 1.0 - 0.13 * po.z * vMat.x;
+   rpSeam = (1.0 - smoothstep(0.035, 0.085, vRest.y - uNeck)) * step(abs(vRest.x), 0.14) * mix(vMat.x, 1.0, (1.0 - smoothstep(0.004, 0.03, vRest.y - uNeck)) * smoothstep(-0.03, 0.0, vRest.z)); if (rpSeam > 0.0) { vec3 soft = textureLod(uHeadC, vMapUv, 5.0).rgb; col = mix(col, uFlat * uSkinH * mix(clamp(rc.rgb / max(soft, vec3(0.02)), 0.93, 1.06), vec3(1.0), vMat.y), vPart > 50.0 ? rpSeam : 0.0); rpN.xy = mix(rpN.xy, vec2(0.5), rpSeam); rpSky = mix(rpSky, 1.0, rpSeam); }
+   if (vPart > 50.0 && vPart < 150.0) { float ld = smoothstep(0.12, 0.45, vLidOn); col = mix(col, uFlat * uSkinH * vec3(1.16, 1.06, 1.03), ld * 0.95); rpSky = mix(rpSky, 0.9, ld); rpN.xy = mix(rpN.xy, vec2(0.5), ld); }      // (a lid that is down shows skin that was folded away, and the picture has only the crease)
+   vec3 po = rpPores(vMapUv * (vPart > 50.0 ? 18.0 : 24.0)); rpCav = max(po.z, 0.0) * vMat.x; rpN.xy += po.xy * 0.17 * vMat.x; col *= 1.0 - 0.13 * po.z * vMat.x;
    if (vPart > 50.0 && vPart < 150.0) { float hr = smoothstep(0.0, 0.05, vRest.y - uNeck - 0.09) * (1.0 - smoothstep(0.30, 0.62, dot(rc.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333)))) * (1.0 - vMat.x * 0.6); rpHair = hr * 0.85; rpShift = rpStrands(rc.rgb); rpSkin *= 1.0 - 0.85 * hr; }
   }
   if (vPart < 50.0) {
