@@ -275,8 +275,9 @@
       if (up.vy > 0) return;
     }
     if (d < 0.001) { dx = 0.01; dz = 0; d = 0.01; } var nx = dx / d, nz = dz / d, o = min - d, ma = mass(a), mb = mass(b), wa = mb / (ma + mb), wb = 1 - wa;
+    if (S.kind === 'mirror' && !a.air && !b.air) o *= MIRROR.squeeze;     // on your feet you squeeze past: only a hop is a barge
     a.x -= nx * o * wa * 0.8; a.z -= nz * o * wa * 0.8; b.x += nx * o * wb * 0.8; b.z += nz * o * wb * 0.8;
-    var rv = (a.vx - b.vx) * nx + (a.vz - b.vz) * nz; if (rv <= 0) return;
+    var rv = (a.vx - b.vx) * nx + (a.vz - b.vz) * nz; if (rv <= 0 || S.kind === 'mirror' && !a.air && !b.air) return;
     // a hop into somebody is a barge: it knocks them, and a quick one knocks them over
     var ba = a.air && !b.air && !a.used, bb = b.air && !a.air && !b.used, j;
     if ((ba || bb) && !again && rv > 1.8) {
@@ -334,7 +335,7 @@
   // depth, in the air when they are. A real one is paid for every bit of the copy that is wrong. Who is which, and whose, comes from the seed and the photo's number alone, so nothing is
   // sent. Only the instant of the flash counts, and nobody is told when that is (no 3, 2, 1: the real one must not be able to time a dodge). A copy within near of the spot is
   // whole, one further than far is nothing; up is how much height counts; wall is how close to the glass anybody may go; drag slows the real one a touch, for reflections on a slow line
-  var MIRROR = { pay: 160, near: 0.15, far: 0.98, up: 0.8, wall: 0.5, drag: 0.95 };
+  var MIRROR = { pay: 160, near: 0.15, far: 0.98, up: 0.8, wall: 0.5, drag: 0.95, squeeze: 0.3 };
   // of[i]: whose reflection i is, or -1 for a real one. With an odd number one real one has two, and twins pass through each other
   function cast(S) {
     var c = S.cast; if (c && c.k === S.shot && c.n === S.n) return c.of;
@@ -360,9 +361,10 @@
   // How much cake is left. A slice that was dropped or confiscated is back on the plate
   // ---- Who Was It? One of them, or the dog, has a tummy ache and keeps letting out little green puffs. Only they are told. The flash brings the big one: everybody near the
   // culprit is caught in it. Who it is comes from the seed and the photo number, so every phone knows without being sent it, and only shows it to the culprit.
-  // head, most: what the culprit gets for each one caught, and the most. cloud: how near is caught. company: how near counts as being with somebody. late, later: seconds from a puff being let out to coming up, at least and on top. off: how far from them it comes up.
+  // from, off: how near and how far from them a puff comes up, by how many are playing (0.2 and 1.65 where there is no entry). Two or three have nobody else to suspect, so theirs drift further.
+  // head, most: what the culprit gets for each one caught, and the most. cloud: how near is caught. company: how near counts as being with somebody. late, later: seconds from a puff being let out to coming up, at least and on top.
   // hang: how long it can be seen. warn: how long before their next one the culprit feels it. puffs: a photo. dog: how often it was the dog, by how many are playing.
-  var WHO = { cloud: 1.35, company: 1.15, puffs: 3, late: 0.6, later: 1.4, off: 1.65, hang: 1.8, warn: 0.9, dog: [0, 0, 0.36, 0.28, 0.22, 0.2, 0.18, 0.16, 0.15],
+  var WHO = { cloud: 1.35, company: 1.15, puffs: 3, late: 0.6, later: 1.4, from: [0, 0, 0.6, 0.4], off: [0, 0, 2.7, 2.1], hang: 1.8, warn: 0.9, dog: [0, 0, 0.36, 0.28, 0.22, 0.2, 0.18, 0.16, 0.15],
     clear: 40, smiley: 40, friend: 90, stink: 20, head: [0, 0, 58, 47, 39, 40, 40, 38, 37], most: 170, calm: 30 };
   // whose tummy it is this photo: a seat, or n for the dog. Whoever has had it less is likelier, so turns come out about even without anybody being able to count them off
   function culprit(S) {
@@ -396,7 +398,7 @@
   // the puffs are let out. Only the phone running the match does this; everybody else is told where
   function puffs(S) {
     var t = since(S), j = S.props.length; if (j >= WHO.puffs || t < puffAt(S, j)) return;
-    var c = culprit(S), at = culpritAt(S), r = rng(S.seed + S.shot * 317 + j * 41 + 5), a, d; r(); a = r() * TAU; d = 0.2 + r() * (WHO.off - 0.2);
+    var c = culprit(S), at = culpritAt(S), r = rng(S.seed + S.shot * 317 + j * 41 + 5), a, d; r(); a = r() * TAU; var lo = WHO.from[S.n] || 0.2; d = lo + r() * ((WHO.off[S.n] || 1.65) - lo);
     S.props.push({ x: clamp(at.x + Math.cos(a) * d, -S.half + 0.1, S.half - 0.1), z: clamp(at.z + Math.sin(a) * d * 0.8, 0, DEEP), k: 14, down: j });
   }
   function fumed(S, p, at) { return !p.off && Math.hypot(p.x - at.x, p.z - at.z) < WHO.cloud; }
@@ -1242,7 +1244,7 @@
     for (k = 0; k < S.n; k++) {
       q = S.ps[k]; if (q === p || q.off) continue; if (S.kind === 'mirror' && twins(S, p, q)) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.duck || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
       if (p.air && !q.air && p.y > 0.45 && S.kind !== 'pile') { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;
-      var nx = dx / d, nz = dz / d, w = mass(q) / (mass(p) + mass(q)), rv = p.vx * nx + p.vz * nz - q.vx * nx - q.vz * nz; p.x -= nx * (min - d) * w * 0.8; p.z -= nz * (min - d) * w * 0.8; if (rv <= 0) continue;
+      var nx = dx / d, nz = dz / d, w = mass(q) / (mass(p) + mass(q)), rv = p.vx * nx + p.vz * nz - q.vx * nx - q.vz * nz, past = S.kind === 'mirror' && !p.air && !q.air, o = (min - d) * (past ? MIRROR.squeeze : 1); p.x -= nx * o * w * 0.8; p.z -= nz * o * w * 0.8; if (rv <= 0 || past) continue;
       if (p.air && !p.used && rv > 1.8) { p.used = true; p.vx *= 0.35; p.vz *= 0.35; } else { p.vx -= nx * rv * F.push * w * 1.2; p.vz -= nz * rv * F.push * w * 1.2; }
     }
     for (k = 0; k < S.props.length; k++) { b = S.props[k]; dx = p.x - b.x; dz = p.z - b.z; d = Math.hypot(dx, dz) || 0.01; min = R + ROOM[b.k]; if (b.k < 5 && (!b.down || b.k === 4) && d < min && !(b.k < 3 && p.air && p.y > 0.3)) { p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
