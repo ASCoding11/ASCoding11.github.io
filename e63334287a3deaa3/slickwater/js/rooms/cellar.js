@@ -28,6 +28,7 @@
 
   RP.Rooms.add({
     id: 'cellar', at: { x: -7.161, z: 2790.84, yaw: OUT - PI }, lift: 70, noWall: true, a: 1, b: 0.6,
+    flights: [{ line: [[0, 5.2], [0, 0.85]], y: [0, 2.72] }],   // the fifteen red stairs: without them nobody finds the way down to the club
     rob: {
       clerk: { kind: 'guest', name: 'Bartender' }, till: { cash: [240, 460] }, safe: { cash: [1100, 1900] }, snack: 6, heal: 35, meal: 'Drink a ginger ale', enjoy: 'It comes with a cherry. You did not ask for a cherry.', bell: 8, hey: 'The show is on the other side!', plea: 'Take it! Just let them finish the song!',
       staff: function (q) { return q.z > 5.3 && q.z < 6.5 && q.x > 1.2 || q.z < 5.1 && q.x < -0.8; }, things: { tips: { cash: [18, 44], sec: 0.7, label: 'Take the tip jar' } }

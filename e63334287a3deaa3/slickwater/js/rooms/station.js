@@ -15,7 +15,9 @@
   // where people can't step: over the platform's edge and the side of its steps (the player may jump)
   function nav(x, z) { var p = polar({ x: x, z: z }); return !(p.t < 24.7 && Math.abs(p.r - 58.3) < 0.36); }
 
-  room = RP.Rooms.add({ id: 'station', at: { x: 921.99, z: 5230.58, yaw: 3.0607 }, lift: 70, noWall: true, nav: nav, lazy: function () { return !RP.Story || !!mission(); },
+  room = RP.Rooms.add({ id: 'station', at: { x: 921.99, z: 5230.58, yaw: 3.0607 }, lift: 70, noWall: true, nav: nav,
+    flights: [{ line: [[-23.4, 16.4], [-25.02, 20.55]], y: [0, 1.87] }, { line: [[26.43, 12.12], [23.6, 13.38]], y: [-1.1, 0] }],   // the way in, and the steps at the platform's end down to the track
+    lazy: function () { return !RP.Story || !!mission(); },
     use: function (r) {
       var c = r.parts.car; S.cars = [0, 1, 2].map(function (i) {
         var g = i ? c.g.clone() : c.g, b = RP.W.addBox({ x: r.x, z: r.z, y0: r.fl - 1.05, y1: r.fl + 2.35, hx: 7.3, hz: 1.32, yaw: 0, mat: 'metal', kind: 'train', room: 'station', live: true }); r.boxes.push(b); b.off = true; if (i) r.root.add(g); g.matrixAutoUpdate = false; g.visible = false; return { g: g, b: b, t: 0 };
