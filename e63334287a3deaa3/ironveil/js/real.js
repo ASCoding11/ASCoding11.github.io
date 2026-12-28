@@ -78,15 +78,17 @@
   const finish = (m, rough) => { const was = m.onBeforeCompile; m.onBeforeCompile = (sh) => { was(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', NM).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = ' + rough + ';'); }; };      // (their normal map keeps only x and y: the rest of it is the gloss and a mask)
   R.mats = (list) => { if (!R.on) return; const t = window.RealPeople.body.soldier;
     for (const q of list) { const c = MO.bake(q.fam), F = q.frost || {}, m = new T.MeshStandardMaterial({ map: t.map, normalMap: t.nrm, roughness: 1, metalness: 0, vertexColors: true });
-      MO.patchStd(m, Object.assign({}, F, { wet: 0.4, macro: 0.2, key: 'real' + (q.frost ? 'snow' : ''), uniforms: Object.assign({ uCl: { value: c.map } }, F.uniforms), vpars: 'varying vec3 vRP, vRN;\n' + (F.vpars || ''), vmain: 'vRP = position; vRN = normal;\n' + (F.vmain || ''),
-        fpars: 'varying vec3 vRP, vRN; uniform sampler2D uCl; vec4 rlN; float rlC;\n' + (F.fpars || ''),
+      MO.patchStd(m, Object.assign({}, F, { wet: 0.4, macro: 0.2, key: 'real' + (q.frost ? 'snow' : ''), uniforms: Object.assign({ uCl: { value: c.map }, uPore: { value: window.RealPeople.face.pores() } }, F.uniforms), vpars: 'varying vec3 vRP, vRN;\n' + (F.vpars || ''), vmain: 'vRP = position; vRN = normal;\n' + (F.vmain || ''),
+        fpars: 'varying vec3 vRP, vRN; uniform sampler2D uCl; uniform mediump sampler2DArray uPore; vec4 rlN; float rlC, rlW;\n' + (F.fpars || ''),
         fmap: `
   { rlN = texture2D(normalMap, vNormalMapUv); rlC = smoothstep(0.3, 0.6, tx.a); float gr = dot(tx.rgb, vec3(0.3333));
     vec3 rw = pow(abs(vRN), vec3(5.0)); rw /= rw.x + rw.y + rw.z; vec3 rp = vRP / 1.2;
     vec3 cl = texture2D(uCl, rp.zy).rgb * rw.x + texture2D(uCl, rp.xy + 0.37).rgb * rw.z + texture2D(uCl, rp.xz + 0.71).rgb * rw.y; cl *= cl * (1.0 + uMacro * (mac - 0.5));
     float bt = smoothstep(0.35, 0.65, rlN.a), sk = clamp(pow(gr / 0.06, 0.4), 0.6, 1.25);
-    diffuseColor.rgb = mix(vec3(mix(sk, clamp(gr / 0.617, 0.0, 1.6), bt)), cl * clamp(0.3 + 0.85 * gr / 0.617, 0.0, 1.5), rlC); }` }));
-      finish(m, 'mix(0.7, 0.92, rlC)');
+    diffuseColor.rgb = mix(vec3(mix(sk, clamp(gr / 0.617, 0.0, 1.6), bt)), cl * clamp(0.3 + 0.85 * gr / 0.617, 0.0, 1.5), rlC);
+    // close up (the pictures peoplekit/people.js makes): the twill of the uniform, and the pores of his hands
+    vec4 th = texture(uPore, vec3(vNormalMapUv * mix(24.0, 40.0, step(0.5, rlC)), 2.0 * step(0.5, rlC))) * 2.0 - 1.0; float on = max(rlC, 1.0 - bt); rlN.xy += th.xy * mix(0.17, 0.32, rlC) * on; diffuseColor.rgb *= 1.0 - mix(0.13, 0.30, rlC) * th.z * on; rlW = th.w * on; }` }));
+      finish(m, 'mix(0.7, 0.92, rlC) + 0.1 * rlW');
       MO.addMat(q.name, m, {}); } };
 
   /* ---- a face for a man whose face shows (the squad, a sergeant in a cap): an avatar's head, brought to the size of the skull in
@@ -110,11 +112,11 @@
     if (vMat.z > 0.5) { c = rpEyeball(); rlN = vec4(0.5, 0.5, 1.0, 0.0); rpSkin = 0.0; }
     else if (rpMouth(vMapUv, up, uAcross) > 0.5) { c *= 0.3; rpSkin = 0.0; }
     else { rpSky = mix(tx.a, 0.8, smoothstep(0.12, 0.45, vLidOn)); c *= mix(1.0, rpSky, 0.5);      // (a head's alpha: how much sky each point sees)
-      float dark = 1.0 - smoothstep(0.30, 0.62, dot(tx.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333))); { float ld = smoothstep(0.12, 0.45, vLidOn); c = mix(c, uFlat * 0.88, ld * 0.95); rlN.xy = mix(rlN.xy, vec2(0.5), ld); } vec3 po = rpPores(vMapUv * 18.0); rpCav = max(po.z, 0.0) * vMat.x; rlN.xy += po.xy * 0.17 * vMat.x; c *= 1.0 - 0.13 * po.z * vMat.x; rpSkin *= 1.0 - 0.7 * dark; }
+      float dark = 1.0 - smoothstep(0.30, 0.62, dot(tx.rgb, vec3(0.333)) / dot(uFlat, vec3(0.333))); { float ld = smoothstep(0.12, 0.45, vLidOn); c = mix(c, uFlat * 0.88, ld * 0.95); rlN.xy = mix(rlN.xy, vec2(0.5), ld); } vec4 po = rpMicro(vMapUv * 18.0, 0.0); rpFine = po.w; rpFace(vec3(abs(vRest.x), vBall.yz * 0.02), tx.rgb / max(uFlat, vec3(0.02)), rpSkin); rpCav = max(po.z, 0.0) * vMat.x; rlN.xy += po.xy * 0.17 * vMat.x; c *= 1.0 - 0.13 * po.z * vMat.x; rpSkin *= 1.0 - 0.7 * dark; }
     diffuseColor.rgb = mix(vec3(dot(c, vec3(0.3, 0.55, 0.15))), c, rpEye > 0.5 ? 1.0 : 0.74) * vec3(0.62, 0.6, 0.6); }`,
       // (the light every figure gives off so he can be seen at night (tex.js) is meant for dark cloth: on a pale face it glowed like a lamp)
       fend: '{ vec3 own = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2 * 0.12; reflectedLight.directDiffuse -= uFig * own * (rpEye > 0.5 ? 0.5 : 0.62); }\n' + F.wet });
-    finish(mat, 'mix(mix(0.66, 0.44, rlN.b), 0.08, rpEye)'); { const b4 = mat.onBeforeCompile; mat.onBeforeCompile = (sh) => { b4(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + F.direct); }; }
+    finish(mat, 'clamp(mix(mix(0.66, 0.50, rlN.b) + 0.03 - 0.16 * rpOily + 0.13 * rpFine, 0.08, rpEye), 0.08, 1.0)'); { const b4 = mat.onBeforeCompile; mat.onBeforeCompile = (sh) => { b4(sh); sh.fragmentShader = sh.fragmentShader.replace('#ifdef USE_NORMALMAP_TANGENTSPACE', 'rpSoft = normal;\n#ifdef USE_NORMALMAP_TANGENTSPACE').replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + F.direct); }; }
     mat.userData.live = () => { const t = performance.now() / 1000; if (t - was.t > 0.004) { was.t = t; life.tick(t, 0); } }; MO.addMat(k, mat, {});
     const lod = ['Head', 'LOD1', 'LOD2'].map((q) => geo(at, null, new T.BufferAttribute(Uint16Array.from({ length: t.geo[q].index.count }, (_, i) => t.geo[q].index.getX(i)), 1)));
     return (faces[id] = { mat: k, lod }); };
