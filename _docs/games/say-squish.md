@@ -142,6 +142,9 @@ there were other rounds.
   hint sits 12 px off the bottom there, not 34, so it stays clear of the corner of Bad Mirror's wide photo. The countdown is a big number at the right on every wide screen, whichever layout the round has, so it's on nobody's face.
   A pop-up word (SQUISH, BONK, WAAAH) starts above its own person's head and above any face right behind it (`clear` in `game.js`), at most 2.8 up, or
   2.2 in Pile Up, where higher would put it in the dimmed part above the photo.
+- **The round card on a computer** (900 px wide or more and over 520 high): the words are on the left and the Yes and No pictures are about twice the size on the
+  right, so people can read it from the sofa. It is all in `squish.css` (`#intro .sheet`), and `card()` in `game.js` draws the pictures at 640 px there. It has to fit without
+  scrolling in a 1366×650 window with a rival, a dare and a solo job's three goals showing; stacked in one column it doesn't. Screens from 1600×880 show it 1.3 times larger. Phones keep the narrow card.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is

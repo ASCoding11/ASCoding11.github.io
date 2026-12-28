@@ -475,11 +475,13 @@ crowbar has its own swing, `SWING`, see Body and animation), the pump of the Pum
 Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the case hopping out, `gunAct`; other
 players' too, from their shot events), a reload motion for each kind (`RELOAD_ST`: magazine out, magazine in, rack;
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
-and a swap when another item is taken out (`userData.sw`, 1 to 0 in 0.22 s, over before `switchT` lets you fire): for its
-first part (`SW_IN`) the old gun still shows (`gq`; `gd` is the one drawn) and goes over the right shoulder, a one-handed gun to the hip (`GSTOW`),
-the new one comes from its own place, and the left hand lets go and lands last. Swapping to or from a heal or the crowbar
-works the same in two halves (`animModel`): for the first `SW_IN` the figure is posed still holding the old thing, which is
-lowered, and only then takes the new one, which comes up. Reloads show for you and for bots only, since a
+and a swap when another item is taken out (`userData.sw`, counted in `animModel`: 1/`SW_RATE` s, the same as `switchT`, so
+it is over when you can fire). For its first part (`SW_IN`) the figure is posed still holding the old thing (`gq`; `gd` is the
+one drawn), which is lowered: a long gun to the front of the right thigh, a pistol to the hip, muzzle down (`GSTOW`). Around
+the change over (`SW_HIDE` either side, `swE`) nothing is drawn in the hand, then the new thing comes up and the left hand
+joins last. The same for guns, heals and the crowbar. Another swap part way (`swapTo`) carries on from where the hands are:
+while the old thing is still going down it keeps going (back to it, it comes straight back up), and once the new one is
+coming up that one goes down again from as low as it is. Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a

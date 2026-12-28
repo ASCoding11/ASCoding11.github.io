@@ -467,6 +467,22 @@ export default {
       t.same([[...new Set(part(0.05, 0.38).map(x => x[1]))], [...new Set(part(0.45, 1).map(x => x[1]))]], [['ar'], ['hr']], 'the gun that shows: early in the swap, and later');
       const far = Math.max(...part(0.2, 0.7).map(off)); t.check(far > 0.25, `the left hand went only ${far.toFixed(2)} from its place on the gun`);
       t.same(L[L.length - 1][2], 0, 'how much of the swap is left after it'); },
+    'a swapped gun is lowered, never swung up, the hands are empty for a moment, and swapping again on the way carries on from there': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('pi', 0);
+        const V = p.pos.constructor, M = m.matrix.clone(), I = m.matrix.clone();
+        // how many guns are drawn where the figure's own is
+        const drawn = () => { m.updateMatrix(); u.gun.updateMatrix(); M.multiplyMatrices(m.matrix, u.gun.matrix); let n = 0; m.parent.children.forEach(o => { if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, I); if (I.elements.every((v, j) => Math.abs(v - M.elements[j]) < 1e-3)) n++; } }); return n; };
+        window.__sw = () => { const L = window.__sl = []; let q = null; clearInterval(window.__si); window.__si = setInterval(() => { const T = D.GUN_TIP[u.gd], a = [2, 3].map(i => u.bones[i].quaternion.clone()); u.gun.updateMatrix();
+          L.push([u.gk, u.gd, u.swp || 0, drawn(), new V(0, T[0], T[1]).applyMatrix4(u.gun.matrix).y, q ? Math.max(...a.map((x, i) => x.angleTo(q[i]))) : 0]); q = a; }, 16); }; });
+      const read = () => t.eval(() => { clearInterval(__si); return __sl; }), top = L => Math.max(...L.map(x => x[4])), press = async (...keys) => { await t.eval(() => __sw()); for (const [k, ms] of keys) { await t.key(k); await t.run(ms); } return read(); };
+      await t.key('1'); await t.run(700); const rifle = await press(['1', 100]); await t.key('2'); await t.run(700); const pistol = await press(['2', 100]); await t.key('1'); await t.run(700);
+      const held = Math.max(top(rifle), top(pistol)), L = await press(['2', 600]);
+      t.check(top(L) < held + 0.1, `the muzzle went up to ${top(L).toFixed(2)} in the swap: held, it is at ${held.toFixed(2)}`);
+      t.check(L.some(x => x[3] === 0 && x[2] > 0.2 && x[2] < 0.8), 'the hands were never empty between the two guns'); t.same([...new Set(L.map(x => x[3]))].sort(), [0, 1], 'how many guns were drawn in the hand, through the swap');
+      const turn = Math.max(...L.map(x => x[5])); t.check(turn < 1, `an arm turned ${turn.toFixed(2)} rad from one picture to the next`);
+      await t.key('1'); await t.run(700); const back = await press(['2', 17], ['1', 600]); t.same([...new Set(back.map(x => x[1]))], ['ar'], 'what shows when you change your mind before the rifle is away');
+      for (const gaps of [[17, 17, 17], [100, 34, 51], [150, 120, 34]]) { const Q = await press(['2', gaps[0]], ['1', gaps[1]], ['2', gaps[2]], ['1', 600]), end = Q[Q.length - 1]; t.same([end[0], end[1], end[2], end[3]], ['ar', 'ar', 0, 1], `held, shown, swap left and guns drawn after swapping ${gaps.join(', ')} ms apart`); }
+    },
     'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player, m = p.model, u = m.userData, v = p.pos; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('sg'); p.ammo.M = 60; p.ammo.S = 10; p.inv[0].n = 1; p.inv[1].n = 1;
         // looks at the gun and the left hand all through a reload: how far it is along, whether the gun has its magazine, what the hand holds, and how far the hand is from where it holds the gun and how high it is
@@ -1152,6 +1168,9 @@ export default {
     { name: 'a series never ends', find: 'fin=s[+w]>=fn}', put: '}', test: 'in Box Fights the side left standing takes the round, everyone starts the next one whole, and three rounds win' },
     { name: 'the shield is no use', find: 'sd=Math.min(e.sh,amt);e.sh-=sd}', put: '}', test: 'a shield takes the hit first, a Bandage heals after its time, and a reload uses what you carry' },
     { name: 'the magazine never leaves the gun', find: 'u.rlE=!!D.off&&p>=D.off[0]&&p<D.off[1];', put: 'u.rlE=false;', test: 'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one' },
+    { name: 'a swapped gun is swung over the shoulder', find: 'const GSTOW=[[.43,1.08,-.2,-.95]', put: 'const GSTOW=[[.36,1.62,.2,2.4]', test: 'a swapped gun is lowered, never swung up, the hands are empty for a moment, and swapping again on the way carries on from there' },
+    { name: 'the hands are never empty in a swap', find: '!u.swE&&im&&', put: 'im&&', test: 'a swapped gun is lowered, never swung up, the hands are empty for a moment, and swapping again on the way carries on from there' },
+    { name: 'a second swap starts the whole thing again', find: 'if(p>=SW_IN){u.gq=u.gk;u.sw=1-SW_IN*(1-(p-SW_IN)/(1-SW_IN))}else if(k===u.gq)u.sw=1-SW_IN-(1-SW_IN)*(1-p/SW_IN);', put: 'u.gq=u.gk;u.sw=1;', test: 'a swapped gun is lowered, never swung up, the hands are empty for a moment, and swapping again on the way carries on from there' },
     { name: 'the new gun pops into the hand at once', find: 'dk=u.gd=old?u.gq:u.gk;', put: 'dk=u.gd=u.gk;', test: 'a swap puts the old gun away before the new one comes out, and the left hand is back on it at the end' },
     { name: 'the left hand stays on the gun in a reload', find: 'if(rlp>=0)rlHands(u,g,gk,rlp,H);', put: 'if(rlp>=0);', test: 'the left hand does the reloading: the magazine leaves the gun, a new one comes up from the belt, and shells go in one by one' },
     { name: 'a reload fills the gun from nothing', find: 'const k=Math.min(w.mag-s.n,e.ammo[w.am]);', put: 'const k=w.mag-s.n;', test: 'a shield takes the hit first, a Bandage heals after its time, and a reload uses what you carry' },

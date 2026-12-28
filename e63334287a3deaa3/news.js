@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.3', title: 'Battle Royale: cleaner weapon swaps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Changing weapons now reads properly: the old one is lowered, your hands come free for a moment and the new one is brought up.',
+      'Long guns no longer swing up over your shoulder when you put them away.']},
     {date: '2026-12-28', version: '2.251.2', title: 'Turbo Trail: your ghost keeps the right pace', kind: 'fix',
      tags: ['Turbo Trail'], items: [
       'The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level\'s best time.']},

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: cleaner weapon swaps": "Battle Royale: cambios de arma más limpios",
+    "Battle Royale": "Battle Royale",
+    "Changing weapons now reads properly: the old one is lowered, your hands come free for a moment and the new one is brought up.": "Cambiar de arma ahora se entiende bien: bajas la anterior, las manos quedan libres un momento y subes la nueva.",
+    "Long guns no longer swing up over your shoulder when you put them away.": "Las armas largas ya no suben por encima del hombro al guardarlas.",
     "Turbo Trail: your ghost keeps the right pace": "Turbo Trail: tu fantasma va al ritmo correcto",
     "Turbo Trail": "Turbo Trail",
     "The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level's best time.": "El fantasma de tu mejor carrera llega ahora al portal cuando llegaste tú. Antes llegaba hasta un segundo antes. Un fantasma que ya tengas se corrige la próxima vez que superes el mejor tiempo de ese nivel.",
