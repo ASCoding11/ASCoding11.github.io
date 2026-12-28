@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: missed holes, now in Spanish too": "Putt Putt: los hoyos perdidos, ahora también en español",
+    "If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.": "Si tus amigos terminan un hoyo sin ti, el aviso del hoyo que te perdiste ahora sale en español cuando juegas en español.",
+    "Spanish": "Español",
+    "Putt Putt": "Putt Putt",
+    "Blitzline: a sharper face in the Locker": "Blitzline: una cara más nítida en el vestuario",
+    "Blitzline": "Blitzline",
+    "On computers, your player's face in the Locker now shows in full detail.": "En ordenadores, la cara de tu jugador en el vestuario se ve ahora con todo detalle.",
     "Fastbreak: games start with a much smaller download": "Fastbreak: los partidos empiezan con una descarga mucho menor",
     "Fastbreak": "Fastbreak",
     "On computers, a game now needs about half the download it did, and about a third less memory.": "En ordenadores, un partido necesita ahora más o menos la mitad de la descarga y un tercio menos de memoria.",

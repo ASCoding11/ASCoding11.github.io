@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.9', title: 'Putt Putt: missed holes, now in Spanish too', kind: 'fix',
+     tags: ['Spanish', 'Putt Putt'], items: [
+      'If your friends finish a hole without you, the message about the hole you missed now shows in Spanish when you play in Spanish.']},
+    {date: '2026-12-28', version: '2.249.8', title: 'Blitzline: a sharper face in the Locker', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'On computers, your player\'s face in the Locker now shows in full detail.']},
     {date: '2026-12-28', version: '2.249.7', title: 'Fastbreak: games start with a much smaller download', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'On computers, a game now needs about half the download it did, and about a third less memory.',
