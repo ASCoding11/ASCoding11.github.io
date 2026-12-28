@@ -477,6 +477,10 @@ starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0
 Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
 for a man past the near distance on Low, or the knees would not give there.
 
+**A bolt is seen from the glove** (`muzzles` in `js/bird.js`, drawing only). The step that fires knows the hand only as it was drawn
+last, a metre behind it in fast flight, so the flash and its lamp are put down after the picture has posed the hand, and the line of the
+bolt hangs from a point that travels with the body (`muz`, read by `js/combat.js`). Where the bolt really goes and what it hits are as before.
+
 ## Rules the game plays by
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last

@@ -778,6 +778,23 @@ export default {
       t.check(r.rise > 8, 'the shot hardly moves the gun: ' + JSON.stringify(r));
       t.check(r.up > .35, 'the gun drops as soon as he has fired: ' + JSON.stringify(r));
     },
+    'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand': async t => {
+      await from(t, 5, 0);
+      const r = await t.eval(() => { const G = SR.G, P = G.player, V = THREE.Vector3; SR.stopScripts(); G.cine = null; SR.Cam.cine = null; SR.scene = null; SR.fade(0, .01); G.level.step = () => {}; P.god = true; P.frozen = false; P.auto = P.push = null; for (const k in P.can) P.can[k] = true; G.foes.length = 0; G.actors = [];
+        const tip = s => { const b = P.actor.bones, h = b['hand_' + s].getWorldPosition(new V()); return h.add(h.clone().sub(b['lowerarm_' + s].getWorldPosition(new V())).normalize().multiplyScalar(.24)); };
+        const fresh = [], spark = SR.FX.p; SR.FX.p = o => { if (o.tile === SR.FX.TILE.FLASH && o.b === 9.5) fresh.push(new V(o.x, o.y, o.z)); spark(o); };
+        const flash = [], line = [], seen = new Map(); const off = SR.on('drawn', () => { P.actor.root.updateMatrixWorld(true); const at = ['l', 'r'].map(tip);
+          for (const p of fresh.splice(0)) flash.push(Math.min(...at.map(h => h.distanceTo(p))));
+          for (const q of SR.Combat.shots) if (q.mine !== false) { if (!seen.has(q)) seen.set(q, 0); const n = seen.get(q); seen.set(q, n + 1); if (n < 6) { const o = q.muz ? q.muz.ref.clone().add(q.muz.off) : q.o; const d = Math.min(...at.map(h => h.distanceTo(o))); line.push(d); } } });
+        const out = {};
+        for (const [name, keys] of [['hover', { fire: 1 }], ['fly', { fire: 1, up: 1, sprint: 1 }]]) {
+          P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); P.mode = 'air'; SR.Cam.snap(0, 0); SR.In.fake = {}; const step = () => { SR.In.update(1 / 60); SR.Main.tick(1 / 60); };
+          for (let i = 0; i < 30; i++) step(); SR.In.fake = keys; for (let i = 0; i < 90; i++) step(); flash.length = line.length = 0; for (let i = 0; i < 90; i++) step();
+          out[name] = { shots: flash.length, flash: Math.max(...flash), line: Math.max(...line), speed: P.vel.length() }; }
+        SR.In.fake = null; SR.FX.p = spark; off(); return out; });
+      t.check(r.fly.speed > 30 && r.hover.shots > 5 && r.fly.shots > 5, 'he never got to firing flat out: ' + JSON.stringify(r));
+      for (const n of ['hover', 'fly']) { t.check(r[n].flash < .25, n + ': the flash is in the air beside the hand: ' + JSON.stringify(r)); t.check(r[n].line < .6, n + ': the line of the bolt starts away from the hand: ' + JSON.stringify(r)); }
+    },
   'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
     await from(t, 3, 1);
     await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
@@ -891,6 +908,8 @@ export default {
     { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
     { name: 'the camera for the big shot is nose to back again', file: 'js/cam.js', find: 'aim: { side: 1.05, up: .48, back: 4.1, fov: 53, h: 1.36 },', put: 'aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },', test: 'the camera draws in for the big shot and still has the whole suit in the picture, boots and all' },
     { name: 'the hop lands on stiff legs again', file: 'js/bird.js', find: "actor.dip(3.4);", put: "", test: 'the hop that ends three punches comes down into the knees, not onto straight legs' },
+    { name: 'the flash is put where the hand was', file: 'js/bird.js', find: 'p = m.p || suit.fist[m.s];', put: 'p = m.p || suit.fist[m.s].clone().addScaledVector(P.v, -1 / 60);', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
+    { name: 'the line of a bolt is left behind in flight', file: 'js/bird.js', find: 'm.shot.muz = {', put: 'm.shot.no = {', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
     { name: 'their guns barely kick again', file: 'js/foes.js', find: " a.recoil = 2.8;", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
     { name: 'they lower the gun as they fire', file: 'js/foes.js', find: " || this.fired && a._kickT < .45", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
   ],
