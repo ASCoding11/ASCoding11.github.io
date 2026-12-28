@@ -1,4 +1,5 @@
 // Putt Putt: mini golf, nine or eighteen holes, a daily hole, pass and play and rooms
+import { onlineTest } from '../lib/online.mjs';
 // puts the ball on the floor at this spot, looking at (lx, lz)
 const put = async (t, x, z, lx, lz) => { await t.eval(([x, z, lx, lz]) => { const g = __qg, b = g.ball; Object.assign(b, { x, z, y: 9, vx: 0, vy: 0, vz: 0, ground: true, mode: 'roll', rest: true, restT: 1 }); const f = g.floorAt(g.hole, b) || { top: g.surfAt(g.hole, x, z), p: g.hole.P.find(p => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1) }; b.y = f.top + 0.1; b.piece = f.p; g.cam.yaw = g.cam.tyaw = g.cam.cy = Math.atan2(lx - x, lz - z); g.cam.userTurned = true; }, [x, z, lx, lz]); await t.run(900); };
 // a real putt: press on the ball, drag back, let go. power: 0 to 1
@@ -10,6 +11,14 @@ const lastHole = (t, card) => t.eval(card => { const g = __qg; g.G.card = card.c
 const over = t => t.needs(() => !document.querySelector('#cardScreen').hidden, 7000, 'no card after the last hole');
 
 const CARD = 'pass and play: the next player can putt after a look at the card', LEAVE = 'a full round is kept when you leave right after the last putt', ASK = 'on touch, Menu asks before it drops a round, but not once the last putt is in';
+const LOOP = 'the loop needs a firm putt: a soft one rolls back out of it', FULL = 'all eighteen goes on after the ninth hole, and its best is kept apart', AIMS = 'the aim line says what the putt will do, and stays off once you turn it off', BACK = 'online, opening the page again in the middle of a hole brings back your card and your putts';
+// pulls back from the ball and holds it there: what the words say after the power (or null), and where the mark for the hole is on the bar (0 to 1, or null). The caller lets go
+const pull = async (t, power) => { const [x, y, m] = await t.eval(() => { const s = __qg.ballScreen(), r = document.querySelector('#view').getBoundingClientRect(); return [s.x, s.y, Math.min(r.width, r.height) * 0.38]; }); await t.page.mouse.move(x, y); await t.page.mouse.down(); await t.page.mouse.move(x, y + power * m, { steps: 5 }); await t.run(50); return t.eval(() => { const c = document.querySelector('#cupMark'); return [document.querySelector('#aimTxt').textContent.split(' · ')[2] || null, c.hidden ? null : parseFloat(c.style.left) / 100]; }); };
+const hole = (t, i) => t.eval(i => { const g = __qg; g.G.holeIdx = i; g.loadHole(g.prepHole(g.COURSE[g.G.from + i])); }, i);
+const ROOM = {
+  join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
+  players: () => (__qg.Net.refs ? 1 + [...__qg.Net.others.keys()].filter(k => __qg.Net.live(k)).length : 0),
+};
 
 export default {
   ready: () => window.__qg && __qg.ready, start: t => t.press('#solo'),
@@ -71,10 +80,34 @@ export default {
       await sink(t); await menu(); t.same([await asked(), await t.eval(() => __qg.G.mode)], [0, 'menu'], 'questions after the last putt, and where Menu goes');
     },
     [LEAVE]: async t => { await t.press('#solo'); await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await t.run(1000); t.same(await t.eval(() => __qg.G.card), [2, 3, 3, 3, 3, 3, 3, 3, 1], 'the card with all nine holes on it'); await t.press('#bMenu'); await t.load(true); t.same(await t.text('#courseSeg .on'), 'Front ninePar 27 · best 24', 'the best on the menu after'); },
+    [LOOP]: async t => {
+      // two metres in front of the first loop of the course: where a putt ends up, seen from the loop (below 0 is this side), and how high it went
+      await t.press('#solo'); await hole(t, await t.eval(() => __qg.COURSE.findIndex(h => h.L))); const [x, z] = await t.eval(() => { const L = __qg.COURSE.find(h => h.L).L[0]; return [L.x, L.z]; });
+      const go = async p => { await put(t, x, z - 2, x, z); await putt(t, p); let high = 0, in_ = false; for (let i = 0; i < 240; i++) { const [y, m, s] = await t.eval(() => [__qg.ball.y, __qg.ball.mode, __qg.G.state]); high = Math.max(high, y); in_ ||= m === 'loop'; if (s !== 'roll') break; await t.run(50); } return [await t.eval(z => __qg.ball.z - z, z), high, in_]; };
+      const soft = await go(0.42), firm = await go(0.8); t.same([soft[2], firm[2]], [true, true], 'did the soft and the firm putt go into the loop'); t.check(soft[0] < 0 && soft[1] < 1, `the soft putt went ${soft[1].toFixed(1)} m up and came to rest ${soft[0].toFixed(1)} m past the loop, not back on this side`); t.check(firm[1] > 1.2 && firm[0] > 0.5, `the firm putt went ${firm[1].toFixed(1)} m up and came to rest ${firm[0].toFixed(1)} m past the loop`);
+    },
+    [FULL]: { spec: { flags: { 'putterby:best': '22', 'putterby:bestBack': '30' } }, test: async t => {
+      await t.press('#courseSeg [data-k="full"]'); t.check(/18/.test(await t.text('#solo')), 'the button does not say eighteen holes: ' + await t.text('#solo')); await t.press('#solo'); await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await t.needs(() => __qg.G.holeIdx === 9 && __qg.G.state === 'aim', 7000, 'the tenth hole never came after the ninth'); t.same([(await t.text('#hInfo')).slice(0, 7), await t.seen('#cardScreen')], ['Hole 10', false], 'the hole after the ninth, and the card');
+      await t.eval(() => { __qg.G.card = Array(17).fill(3).concat(null); }); await hole(t, 17); await sink(t); await over(t); t.check((await t.text('#cardTitle')).startsWith('Round complete: 52 ('), 'the card after 51 and a hole in one says: ' + await t.text('#cardTitle'));
+      await t.load(true); t.same(await t.eval(() => [...document.querySelectorAll('#courseSeg button')].map(b => +(/best (\d+)/.exec(b.textContent) || [])[1] || 0)), [22, 30, 52], 'the best on the front nine, the back nine and all eighteen, after opening the game again'); t.same(await t.eval(() => document.querySelector('#courseSeg .on').dataset.k), 'full', 'the course picked');
+    } },
+    [AIMS]: async t => {
+      // how far it says a tap will roll, and how far it rolls
+      await t.press('#solo'); await put(t, 0, 0, 0, 5); const [says] = await pull(t, 0.2); await t.page.mouse.up(); await t.run(50); await still(t); const far = await t.eval(() => __qg.ball.z); t.check(/^rolls \d\.\d m$/.test(says) && Math.abs(parseFloat(says.slice(6)) - far) < 0.25, `the aim line said “${says}” and the ball rolled ${far.toFixed(1)} m`);
+      // two and a half metres from the hole: a putt just past the mark on the bar drops
+      const [x, z] = await t.eval(() => __qg.hole.cup), here = () => put(t, x, z - 2.5, x, z); await here(); const [, mark] = await pull(t, 0.1); await t.page.mouse.up(); await still(t); t.need(mark > 0.1 && mark < 0.6, 'the mark for the hole is at ' + mark); await here(); t.same((await pull(t, mark + 0.02))[0], 'cup pace', 'the words just past the mark'); await t.page.mouse.up(); await t.run(50); await t.needs(() => __qg.G.state === 'done', 7000, 'a putt just past the mark did not drop');
+      await t.needs(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim', 7000, 'the next hole never came'); await t.key('l'); t.same(await pull(t, 0.2), [null, null], 'the words after the power and the mark, with the aim line off'); await t.page.mouse.up(); await t.load(true); const box = () => t.eval(() => document.querySelector('#menu [data-aim]').checked); t.same(await box(), false, 'the box for it on the menu, after opening the game again'); await t.press('#solo'); await t.run(300); t.same(await pull(t, 0.2), [null, null], 'the words and the mark then'); await t.page.mouse.up();
+      await t.press('#bMenu'); await t.press('#menu [data-aim]'); await t.load(true); t.same(await box(), true, 'the box switched on again, after opening the game again');
+    },
+    [BACK]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      const hole2 = () => __qg.G.holeIdx === 1 && __qg.G.state === 'aim'; await a.press('#startRound'); a.need(await both(4000, async () => await a.eval(() => __qg.G.state === 'aim') && await b.eval(() => __qg.G.state === 'aim')), 'the round did not start in both windows'); await putt(b, 0.1); await both(1500); await sink(b); await sink(a); a.need(await both(15000, async () => await a.eval(hole2) && await b.eval(hole2)), 'the second hole did not start in both windows');
+      for (let i = 0; i < 2; i++) { await putt(b, 0.1); await both(2500); } const mine = () => b.eval(() => [__qg.G.holeIdx, __qg.G.strokes, __qg.G.card.slice(0, 2)]), was = await mine(); a.same(was, [1, 2, [2, null]], 'the hole, the putts on it and the card before');
+      await b.load(true); await b.run(await a.eval(() => __clk.now) - await b.eval(() => __clk.now)); await b.page.fill('#room', 'testroom'); await b.press('#joinRoom'); a.need(await both(12000, () => b.eval(() => __qg.G.mode === 'online' && __qg.G.state === 'aim')), 'the player who opened the page again is not back on the hole: ' + await b.text('#netMsg')); a.same(await mine(), was, 'the same after opening the page again');
+      await sink(b); await both(600); a.check(/^tester02✓ 3$/.test(await a.text('#players')), 'the other window does not show that the hole took three: ' + await a.text('#players')); a.same(await b.eval(() => __qg.G.card.slice(0, 2)), [2, 3], 'the card after it');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
-    players: () => (__qg.Net.refs ? 1 + [...__qg.Net.others.keys()].filter(k => __qg.Net.live(k)).length : 0),
+    ...ROOM,
     // both play the first hole, see each other's ball and score, and go on to the second together
     then: async (a, b, both) => {
       await a.press('#startRound'); a.need(await both(4000, async () => await a.eval(() => __qg.G.state === 'aim') && await b.eval(() => __qg.G.state === 'aim')), 'the round did not start in both windows');
@@ -85,6 +118,15 @@ export default {
     },
   },
   breaks: [
+    { name: 'the ball rolls through the loop', find: 'Math.abs(lat)<=L.win&&va>0.3){', put: 'false){', test: LOOP },
+    { name: 'any putt gets round the loop', find: 'b.lv+=(-GRAV*Math.sin(th)-Math.sign(b.lv)*0.05*GRAV)*dt;', put: '', test: LOOP },
+    { name: 'all eighteen stops after nine', find: 'if(G.holeIdx<G.len-1){G.holeIdx++;', put: 'if(G.holeIdx<HOLES-1){G.holeIdx++;', test: FULL },
+    { name: 'all eighteen writes over the front nine', find: "from:0,len:18,best:'best18'", put: "from:0,len:18,best:'best'", test: FULL },
+    { name: 'the aim line is wrong about the distance', find: 'v=VMAX*p,H=aimHole', put: 'v=VMAX*p*0.8,H=aimHole', test: AIMS },
+    { name: 'the aim line comes back', find: "store.set('aim',aimLine);", put: '', test: AIMS },
+    { name: 'the aim line can’t be turned off', find: 'if(aimLine&&p>=0.04){', put: 'if(p>=0.04){', test: AIMS },
+    { name: 'the card is gone after opening the page again', find: "sessionStorage.setItem('putterby:round',keptRound=s)", put: 'keptRound=s', test: BACK },
+    { name: 'the hole starts again after opening the page again', find: 'else if(k&&k.ho===rs.ho&&k.s>0){', put: 'else if(false){', test: BACK },
     { name: 'putts are not counted', find: 'ball.lip=false;G.strokes++;', put: 'ball.lip=false;', test: 'every putt counts, and the hole goes on the card' },
     { name: 'the fewest putts are not kept', find: "store.set('holeBest',a);", put: '', test: 'every putt counts, and the hole goes on the card' },
     { name: 'water is free', find: 'function penalty(kind){\n  G.strokes++;', put: 'function penalty(kind){\n  ', test: 'water costs a stroke, and the sixth putt is the last' },
