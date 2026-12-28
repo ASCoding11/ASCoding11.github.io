@@ -460,8 +460,13 @@
     hats: { a: '#cfe8dc', b: '#93c7b4', c: '#4f8a7c', paint: 'milliner', sky: ['#7fb8a8', '#dcefe2'], how: 'mirror', tall: 4.4, hi: '#3f6f64', f: ['#a86f4a', '#c08a60', '#d6a474'], l: 'rgba(80,40,20,.2)' },
     mirror: { a: '#c9c4f0', b: '#9d93d6', c: '#655a9e', paint: 'funhouse', sky: ['#7d74b8', '#d9d3f4'], how: 'mirror', hi: '#4a4178', f: ['#a98bbd', '#bda2cc', '#d3bedd'], l: 'rgba(60,30,100,.16)' },
     who: { a: '#d8eec6', b: '#b4d99b', c: '#6f9a58', paint: 'garden', sky: ['#a8d8ee', '#eef7d8'], how: 'mirror', hi: '#557a42', f: ['#86b866', '#9bc97a', '#b3da94'], l: 'rgba(40,90,30,.14)' },
-    sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' }
+    sea: { a: '#d9a066', b: '#c08349', c: '#9c6436', paint: 'cabin', f: ['#8a5a33', '#b98350', '#d3a06b'], l: 'rgba(80,44,20,.28)' },
+    deck: { ship: 1, bare: 1, deck: 1, hi: '#8fd6f2', f: ['#a8743f', '#d3a266', '#ecc994'], l: 'rgba(96,56,24,.3)' },
+    hold: { ship: 1, bare: 1, hold: 1, hi: '#6f4a2e', f: ['#6d4527', '#8d5f3a', '#a87850'], l: 'rgba(50,26,12,.34)' }
   };
+  // At Sea is one twist but three parts of the ship, so two rounds at sea don't look alike
+  var SHIP = { ball: 'deck', selfie: 'deck', scarf: 'deck', stools: 'hold', cake: 'hold' };
+  function place(p) { var k = SQ.place(p); return k === 'sea' ? SHIP[p.kind] || k : k; }
   function paint(g, k, x, y, w, h, U, rnd) {
     var i, j, a, b; if (k === 'sea') { g.fillStyle = '#fff3c9'; ell(g, x + w * 0.24, y + h * 0.36, U * 0.62, U * 0.62); g.fill(); g.fillStyle = '#4aa6b5'; g.fillRect(x - w, y + h * 0.66, w * 2, h); g.fillStyle = 'rgba(255,255,255,.35)'; for (i = 0; i < 26; i++) { a = x + (rnd() * 2 - 1) * w; g.fillRect(a, y + h * (0.69 + rnd() * 0.3), U * (0.2 + rnd() * 0.4), U * 0.035); } g.strokeStyle = g.fillStyle = '#5a4467'; g.lineWidth = U * 0.14; g.lineCap = 'round'; for (i = -1; i < 2; i += 2) { a = x + i * w * 0.84; b = y + h * 0.3; g.beginPath(); g.moveTo(a, y + h); g.quadraticCurveTo(a + i * U * 0.1, y + h * 0.6, a - i * U * 0.3, b); g.stroke(); for (j = 0; j < 6; j++) { g.save(); g.translate(a - i * U * 0.3, b); g.rotate(j * 1.05 + 0.2); ell(g, U * 0.42, 0, U * 0.44, U * 0.1, 0.25); g.fill(); g.restore(); } } }
     else if (k === 'funhouse') {
@@ -665,7 +670,7 @@
   }
   function room(U, half, kind, wide) {
     var T = SETS[kind] || SETS.class, fc = T.f || [C.floorD, C.floor, C.floorL], W = Math.ceil(Math.max(half * 2 + 6, wide || 0) * U), H = Math.ceil(9 * U), base = H - Math.ceil(2.4 * U), c = document.createElement('canvas'), g = c.getContext('2d'), i, rnd = SQ.rng(7), mid = W / 2, back = SQ.project(0, 0, SQ.DEEP + 0.35), by = base - back.y * U, x, y, r; c.width = W; c.height = H;
-    var ship = kind === 'sea', bw = (half + 0.75) * back.s * U; if (T.wall) walls(g, T.wall, mid, bw, by, U, W); else if (!T.sky) { g.fillStyle = ship ? '#b57a42' : C.wall; g.fillRect(0, 0, W, by); g.fillStyle = ship ? '#6d4322' : C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
+    var ship = kind === 'sea' || !!T.ship, bw = (half + 0.75) * back.s * U; if (T.deck) sky(g, mid, by, U, W); else if (T.hold) hold(g, mid, bw, by, U, W); else if (T.wall) walls(g, T.wall, mid, bw, by, U, W); else if (!T.sky) { g.fillStyle = ship ? '#b57a42' : C.wall; g.fillRect(0, 0, W, by); g.fillStyle = ship ? '#6d4322' : C.wallD; g.fillRect(0, by - U * 0.16, W, U * 0.16);
     g.fillStyle = ship ? 'rgba(80,44,20,.16)' : 'rgba(43,33,64,.07)'; for (i = 0; i < W; i += U * 0.5) g.fillRect(i, 0, U * 0.25, by - U * 0.16); }
     // floor: boards running away from the camera
     var fl = g.createLinearGradient(0, by, 0, H); fl.addColorStop(0, fc[0]); fl.addColorStop(0.35, fc[1]); fl.addColorStop(1, fc[2]); g.fillStyle = fl; g.fillRect(0, by, W, H - by); g.strokeStyle = T.l || 'rgba(110,62,24,.28)'; g.lineWidth = Math.max(1, U * 0.015);
@@ -848,8 +853,49 @@
       c.lineWidth = r * 0.26; c.strokeStyle = '#8f5f1e'; ell(c, 0, r * 0.05, r * 1.06, r * 1.06); c.stroke(); c.strokeStyle = '#d9a84c'; ell(c, 0, 0, r * 1.06, r * 1.06); c.stroke(); c.lineWidth = r * 0.05; c.strokeStyle = '#ffe3a1'; c.beginPath(); c.arc(0, 0, r * 1.13, 3.5, 5.2); c.stroke();
       c.fillStyle = '#8f5f1e'; for (j = 0; j < 8; j++) { ell(c, Math.cos(j * Math.PI / 4 + 0.4) * r * 1.06, Math.sin(j * Math.PI / 4 + 0.4) * r * 1.06, r * 0.05, r * 0.05); c.fill(); } c.restore();
     }
+    lamps(c, V, X, Y, U, tip, t);
+  }
+  function lamps(c, V, X, Y, U, tip, t) {
+    var i, q, r, z = SQ.DEEP + 0.35;
     for (i = -1; i <= 1; i += 2) { q = SQ.project(i * Math.min(3, V.half * 1.02), 5.4, z * 0.7); c.save(); c.translate(X(q.x), Y(q.y)); c.rotate(-tip * 0.3 + Math.sin(t * 2.3 + i) * 0.02); r = U * q.s; c.strokeStyle = '#5b3a1e'; c.lineWidth = r * 0.05; c.beginPath(); c.moveTo(0, -r * 2); c.lineTo(0, r * 1.75); c.stroke(); c.translate(0, r * 0.7);
     c.fillStyle = 'rgba(255,232,150,.22)'; ell(c, 0, r * 1.34, r * 0.62, r * 0.62); c.fill(); c.fillStyle = '#ffe9a8'; ell(c, 0, r * 1.32, r * 0.17, r * 0.2); c.fill(); c.fillStyle = '#c98f35'; c.beginPath(); c.moveTo(-r * 0.12, r * 1.02); c.lineTo(r * 0.12, r * 1.02); c.lineTo(r * 0.36, r * 1.26); c.lineTo(-r * 0.36, r * 1.26); c.fill(); c.restore(); }
+  }
+  // the open deck: what doesn't move (the room picture) and what does
+  function sky(g, mid, by, U, W) {
+    var b = g.createLinearGradient(0, 0, 0, by); b.addColorStop(0, '#8fd6f2'); b.addColorStop(0.25, '#8fd6f2'); b.addColorStop(1, '#f1f8e6'); g.fillStyle = b; g.fillRect(0, 0, W, by);
+    [[-2.3, 4.3, 0.8], [2.2, 3.5, 0.62], [0.5, 5.2, 0.55]].forEach(function (q) {
+      g.fillStyle = 'rgba(255,255,255,.8)'; [[-0.8, 0.1, 0.5, 0.3], [0, -0.12, 0.62, 0.48], [0.75, 0.08, 0.55, 0.34], [0, 0.2, 1.25, 0.24]].forEach(function (e) { ell(g, mid + (q[0] + e[0] * q[2]) * U, by - (q[1] - e[1] * q[2]) * U, e[2] * q[2] * U, e[3] * q[2] * U); g.fill(); });
+    });
+  }
+  function deck(c, V, X, Y, U, tip, t) {
+    var q = SQ.project(0, 0, SQ.DEEP + 0.35), k = U * q.s, x = X(q.x), y = Y(q.y), e = V.half + 0.75, w = 20 * k, i, j, a, b;
+    c.save(); c.beginPath(); c.rect(x - w, y - 9 * k, w * 2, 9 * k); c.clip(); c.translate(x, y - (2 + 0.07 * Math.sin(t * 1.9)) * k); c.rotate(-tip * 0.1);
+    c.fillStyle = '#8fc3a4'; ell(c, -1.7 * k, 0.06 * k, 1.1 * k, 0.42 * k); c.fill(); c.fillStyle = '#7ab292'; ell(c, -2.4 * k, 0.06 * k, 0.8 * k, 0.28 * k); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(1.9 * k, -0.62 * k); c.lineTo(1.9 * k, -0.08 * k); c.lineTo(2.3 * k, -0.08 * k); c.fill(); c.fillStyle = '#f3a65a'; c.beginPath(); c.moveTo(1.84 * k, -0.5 * k); c.lineTo(1.84 * k, -0.08 * k); c.lineTo(1.6 * k, -0.08 * k); c.fill(); c.fillStyle = '#7d4c28'; c.fillRect(1.58 * k, -0.06 * k, 0.72 * k, 0.12 * k);
+    for (j = 0; j < 4; j++) { c.fillStyle = ['#83cbe3', '#5fb8da', '#439fcb', '#2f8abb'][j]; c.beginPath(); c.moveTo(-w, 6 * k); for (i = 0; i <= 90; i++) c.lineTo((i / 45 - 1) * w, (j * (0.2 + j * 0.08) + (0.015 + 0.03 * j) * Math.sin(i * (1.5 - j * 0.2) + t * (j % 2 ? -1.3 : 1.5) + j * 2)) * k); c.lineTo(w, 6 * k); c.fill(); }
+    c.restore(); c.save(); c.translate(x, y);
+    c.strokeStyle = '#6d4322'; c.lineWidth = 0.035 * k; c.beginPath(); c.moveTo(-e * k, -5.3 * k); c.quadraticCurveTo(tip * 0.7 * k, -3.9 * k, e * k, -5.3 * k); c.stroke();
+    for (i = 1; i < 12; i++) { a = i / 12; b = (-5.3 + 2.8 * a * (1 - a)) * k; j = ((a * 2 - 1) * e + 1.4 * a * (1 - a) * tip) * k; c.fillStyle = ['#ff5a5f', '#ffd23f', '#3ec1d3', '#fff'][i % 4]; c.beginPath(); c.moveTo(j - 0.15 * k, b); c.lineTo(j + 0.15 * k, b); c.lineTo(j + (0.05 * Math.sin(t * 3 + i) - tip * 0.12) * k, b + 0.36 * k); c.fill(); }
+    for (i = -1; i < 2; i += 2) { c.fillStyle = '#7d4c28'; c.fillRect((i * e - 0.15) * k, -9 * k, 0.3 * k, 9 * k); c.fillStyle = 'rgba(255,220,170,.35)'; c.fillRect((i * e - 0.1) * k, -9 * k, 0.07 * k, 9 * k); }
+    c.fillStyle = '#d9c7a2'; for (i = -26; i <= 26; i++) c.fillRect((i * 0.72 - 0.05) * k, -1.15 * k, 0.1 * k, 0.8 * k); c.fillStyle = '#fff6e2'; for (i = -26; i <= 26; i++) c.fillRect((i * 0.72 - 0.05) * k, -1.15 * k, 0.05 * k, 0.8 * k);
+    c.fillStyle = '#f3e7cd'; c.fillRect(-w, -0.42 * k, w * 2, 0.42 * k); c.fillStyle = '#cfb98f'; c.fillRect(-w, -0.09 * k, w * 2, 0.09 * k);
+    c.fillStyle = '#8a5a33'; c.fillRect(-w, -0.47 * k, w * 2, 0.07 * k); c.fillRect(-w, -1.24 * k, w * 2, 0.15 * k); c.fillStyle = '#c98d57'; c.fillRect(-w, -1.24 * k, w * 2, 0.05 * k);
+    c.translate(-Math.min(2.1, e * 0.7) * k, -0.78 * k); c.rotate(-tip * 0.12); c.lineWidth = 0.21 * k; c.strokeStyle = '#fff'; ell(c, 0, 0, 0.36 * k, 0.36 * k); c.stroke(); c.strokeStyle = '#ff5a5f'; for (i = 0; i < 4; i++) { c.beginPath(); c.arc(0, 0, 0.36 * k, i * Math.PI / 2 + 0.42, i * Math.PI / 2 + 1.15); c.stroke(); }
+    c.restore();
+  }
+  // the hold: timbers, crates and barrels at the back, and a net of oranges that swings with the lamps
+  function hold(g, mid, bw, by, U, W) {
+    var i, j, x, y, a, h = U * 0.44; for (i = 0; i * h < by; i++) { y = by - (i + 1) * h; g.fillStyle = i % 2 ? '#8b5e3c' : '#825636'; g.fillRect(0, y, W, h); g.fillStyle = 'rgba(48,24,10,.4)'; g.fillRect(0, y, W, U * 0.03); g.fillStyle = 'rgba(255,214,160,.08)'; g.fillRect(0, y + U * 0.03, W, U * 0.05); }
+    for (i = -2; i <= 2; i++) { x = mid + i * bw * 0.46; g.fillStyle = '#5d3b22'; g.fillRect(x - U * 0.15, 0, U * 0.3, by); g.fillStyle = 'rgba(255,214,160,.16)'; g.fillRect(x - U * 0.15, 0, U * 0.06, by); g.fillStyle = '#4a2d18'; for (j = 1; j < 6; j++) { ell(g, x, by - j * U * 1.1, U * 0.045, U * 0.045); g.fill(); } }
+    a = g.createLinearGradient(0, 0, 0, by); a.addColorStop(0, 'rgba(255,238,190,.34)'); a.addColorStop(1, 'rgba(255,238,190,.06)'); g.fillStyle = a; g.beginPath(); g.moveTo(mid - U * 0.8, 0); g.lineTo(mid + U * 0.8, 0); g.lineTo(mid + U * 2, by); g.lineTo(mid - U * 2, by); g.fill();
+    function crate(x, y, w) { g.fillStyle = '#b98a54'; g.fillRect(x, y - w, w, w); g.fillStyle = 'rgba(70,38,14,.35)'; for (var n = 1; n < 4; n++) g.fillRect(x, y - w + n * w / 4, w, w * 0.025); g.strokeStyle = '#96683a'; g.lineWidth = w * 0.12; g.beginPath(); g.moveTo(x + w * 0.1, y - w * 0.1); g.lineTo(x + w * 0.9, y - w * 0.9); g.stroke(); g.strokeRect(x + w * 0.06, y - w * 0.94, w * 0.88, w * 0.88); g.strokeStyle = 'rgba(60,32,12,.6)'; g.lineWidth = w * 0.025; g.strokeRect(x, y - w, w, w); }
+    function barrel(x, y, w) { var h = w * 1.25; g.fillStyle = '#9a6538'; g.beginPath(); g.moveTo(x - w * 0.38, y); g.quadraticCurveTo(x - w * 0.62, y - h / 2, x - w * 0.38, y - h); g.lineTo(x + w * 0.38, y - h); g.quadraticCurveTo(x + w * 0.62, y - h / 2, x + w * 0.38, y); g.fill(); g.strokeStyle = 'rgba(60,32,12,.5)'; g.lineWidth = w * 0.03; for (var n = -1; n < 2; n++) { g.beginPath(); g.moveTo(x + n * w * 0.18, y); g.quadraticCurveTo(x + n * w * 0.3, y - h / 2, x + n * w * 0.18, y - h); g.stroke(); } g.fillStyle = '#6f7480'; g.fillRect(x - w * 0.46, y - h * 0.86, w * 0.92, h * 0.08); g.fillRect(x - w * 0.46, y - h * 0.22, w * 0.92, h * 0.08); g.fillStyle = '#7c4f2a'; ell(g, x, y - h, w * 0.38, w * 0.08); g.fill(); }
+    crate(mid - bw * 0.98, by, U * 0.95); crate(mid - bw * 0.98 + U * 1.02, by, U * 0.72); crate(mid - bw * 0.98 + U * 0.12, by - U * 0.95, U * 0.7); barrel(mid + bw * 0.98 - U * 0.45, by, U * 0.85); barrel(mid + bw * 0.98 - U * 1.35, by, U * 0.7); crate(mid + bw * 0.98 - U * 0.85, by - U * 1.06, U * 0.6);
+  }
+  function below(c, V, X, Y, U, tip, t) {
+    var q = SQ.project(Math.min(1.3, V.half * 0.45), 5.4, SQ.DEEP + 0.35), r = U * q.s, i; c.save(); c.translate(X(q.x), Y(q.y)); c.rotate(-tip * 0.26 + Math.sin(t * 2 + 1) * 0.02); c.strokeStyle = '#d8c08c'; c.lineWidth = r * 0.045; c.beginPath(); c.moveTo(0, -r * 2); c.lineTo(0, r * 1.45); c.stroke(); c.translate(0, r * 1.95);
+    [[-0.2, 0.16], [0.2, 0.18], [0, 0.3], [-0.12, -0.1], [0.14, -0.08], [0, 0.06]].forEach(function (o, n) { c.fillStyle = n % 2 ? '#f79a3a' : '#ffb14e'; ell(c, o[0] * r, o[1] * r, r * 0.19, r * 0.19); c.fill(); });
+    c.lineWidth = r * 0.03; for (i = -1; i < 2; i++) { c.beginPath(); c.moveTo(0, -r * 0.5); c.quadraticCurveTo(i * r * 0.85 + r * 0.06, 0, 0, r * 0.52); c.stroke(); c.beginPath(); c.moveTo(-r * 0.36, i * r * 0.2); c.quadraticCurveTo(0, i * r * 0.2 + r * 0.14, r * 0.36, i * r * 0.2); c.stroke(); } c.restore(); lamps(c, V, X, Y, U, tip, t);
   }
   function wave(c, r, y, a) { c.beginPath(); c.moveTo(-r * 1.6, r * 2); for (var i = 0; i <= 12; i++) c.lineTo(r * (i / 12 * 3.2 - 1.6), r * (y + 0.07 * Math.sin(i * 1.3 + a))); c.lineTo(r * 1.6, r * 2); c.fill(); }
   /* Bad Mirror. of[i] is whose reflection i is, -1 for a real one. A pair wears the real one's colour: a ring round both pairs of feet. */
@@ -870,9 +916,19 @@
     }
     c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = U * 0.035; c.beginPath(); c.moveTo.apply(c, at(-w * 0.45, H * 0.62, 0)); c.lineTo.apply(c, at(w * 0.35, H * 0.88, 0)); c.moveTo.apply(c, at(-w * 0.45, H * 0.42, 0)); c.lineTo.apply(c, at(w * 0.45, H * 0.74, 0)); c.stroke();
   }
+  // is i in my pair? (With an odd number of people one real one has two copying, and all three count.)
+  function ours(of, me, i) { var real = of[i] < 0 ? i : of[i]; return me >= 0 && (real === me || real === of[me]); }
+  // a spare sheet as big as the picture. People drawn on it are laid down as one see-through layer, so no arm shows through a body
+  var spare = null, QUIET = 0.42;
+  function sheet(c) {
+    var a = c.canvas, g; if (!spare) spare = document.createElement('canvas'); if (spare.width !== a.width || spare.height !== a.height) { spare.width = a.width; spare.height = a.height; }
+    g = spare.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, a.width, a.height); g.setTransform(c.getTransform()); return g;
+  }
+  function lay(c, a) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.drawImage(spare, 0, 0); c.restore(); }
   function rings(c, V, of, me, X, Y, U, t) {
     V.ps.forEach(function (p, i) {
-      if (p.off) return; var real = of[i] < 0 ? i : of[i], mine = me >= 0 && (real === me || real === of[me]), q = SQ.project(p.x, 0, p.z), r = U * q.s * (mine && !V.photo ? 0.6 + 0.04 * Math.sin(t * 7) : 0.54), k;
+      if (p.off) return; var real = of[i] < 0 ? i : of[i], mine = ours(of, me, i), q = SQ.project(p.x, 0, p.z), r = U * q.s * (mine && !V.photo ? 0.6 + 0.04 * Math.sin(t * 7) : 0.54), k;
+      if (me >= 0 && !mine) return;
       for (k = 0; k < 2; k++) { c.strokeStyle = k ? look(V, real).c : mine ? C.paper : C.ink; c.lineWidth = U * q.s * (k ? 0.11 : mine ? 0.21 : 0.16); ell(c, X(q.x), Y(q.y), r, r * 0.38); c.stroke(); }
     });
   }
@@ -901,11 +957,11 @@
   }
   function scene(c, V, o) {
     seen = V.tw === 'dark' && !V.photo && V.S ? [] : null;
-    var U = o.U, cx = o.W / 2, pr = o.pr || 1, r = roomFor(U, V.half, SQ.place(V), V.photo || o.soft, V.photo ? 0 : 2 * Math.max(cx - o.x * U, (o.all || o.W) - cx + o.x * U) / U + 0.4, pr), rs = U / r.U, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, Math.round((X(0) - r.mid * rs) * pr) / pr, Math.round((o.y - r.base * rs) * pr) / pr, r.c.width * rs, r.c.height * rs);
+    var U = o.U, cx = o.W / 2, pr = o.pr || 1, r = roomFor(U, V.half, place(V), V.photo || o.soft, V.photo ? 0 : 2 * Math.max(cx - o.x * U, (o.all || o.W) - cx + o.x * U) / U + 0.4, pr), rs = U / r.U, X = function (v) { return cx + (v - o.x) * U; }, Y = function (v) { return o.y - v * U; }, p, q, k; if (Math.abs(rs - 1) < 0.001) c.drawImage(r.c, Math.round(X(0) - r.mid), Math.round(o.y - r.base)); else c.drawImage(r.c, Math.round((X(0) - r.mid * rs) * pr) / pr, Math.round((o.y - r.base * rs) * pr) / pr, r.c.width * rs, r.c.height * rs);
     // a wide screen shows more than the painting: its outermost bit goes on to the edge
     k = X(0) - r.mid * rs; q = k + r.c.width * rs; if (k > 0) c.drawImage(r.c, 0, 0, 2, r.c.height, 0, o.y - r.base * rs, k + 1, r.c.height * rs); if (q < (o.all || o.W)) c.drawImage(r.c, r.c.width - 2, 0, 2, r.c.height, q - 1, o.y - r.base * rs, (o.all || o.W) - q + 2, r.c.height * rs);
     if (V.photo && V.tw === 'dark') { c.fillStyle = 'rgba(20,18,60,.5)'; c.fillRect(-20, -20, (o.all || o.W) + 40, o.H + 40); }
-    var tip = V.tw !== 'sea' ? 0 : V.photo ? SQ.fan(V) : V.S ? SQ.heel(V.S) : 0; if (V.tw === 'sea') cabin(c, V, X, Y, U, tip, o.t);
+    var tip = V.tw !== 'sea' ? 0 : V.photo ? SQ.fan(V) : V.S ? SQ.heel(V.S) : 0; if (V.tw === 'sea' || (SETS[place(V)] || {}).ship) ({ deck: deck, hold: below }[place(V)] || cabin)(c, V, X, Y, U, tip, o.t);
     var wind = 0; if (V.tw === 'wind') { wind = gale(V, o.t); k = SQ.fan(V.photo ? V : V.S || V); q = SQ.project(-k * (V.half + 0.15), 0, SQ.DEEP + 0.35); blower(c, X(q.x), Y(q.y), U * q.s * 1.15, k, V.air.a, V.air.s, Math.abs(wind), o.t); gusts(c, V, X, Y, U, o.t, wind, 0); }
     if (V.order) zone(c, V, X, Y, U, o.t); poses(V); var pile = V.kind === 'pile', left = 0; if (V.kind === 'ball') towels(c, V, X, Y, U, o.t); if (V.kind === 'cake' && V.props && V.props[0] && V.props[0].k === 3) { q = SQ.project(0, 0, SQ.DEEP + 0.3); granny(c, X(q.x), Y(q.y), U * q.s, V.eye || 0, o.t, V.photo); left = SQ.cakeLeft({ n: V.ps.length, hold: V.bits }) / SQ.cakeLeft({ n: V.ps.length, hold: 0 }); }
     // where the next stool lands
@@ -922,14 +978,18 @@
     var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off || V.S && SQ.behind(V.S, i)]; }).filter(function (q) { return !q[2]; }).concat(props.map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 16 ? 97 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && b.k < 12 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
     order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = props[e[1] - 100]; if (p.k === 10 || p.k === 11 || p.k === 14 || p.k === 16) return; if (p.k === 15) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.42 * q.s, U * 0.11 * q.s); c.fill(); return; } if (p.k >= 12) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.3 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
-    order.forEach(function (e) {
+    function one(e) {
       if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t);
       if (e[1] >= 100) { p = props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; }
         if (p.k === 14) return; if (p.k === 15) { q = SQ.project(p.x, 0, p.z); pup(c, X(q.x), Y(q.y), U * q.s * 1.15, p.down, p.walk ? o.t * 16 : 0, bad === V.ps.length ? 'oops' : p.walk ? 'pant' : ''); return; } if (p.k === 16) { q = SQ.project(p.x, 0, p.z); k = U * q.s; fluff(c, X(q.x), Y(q.y) - k * 0.95, k * 0.78, BIG, k * 0.05); return; }
-        if (p.k >= 12) { k = p.k === 13 ? clamp((p.age || 0) / SQ.HATS.fly, 0, 1) : -1; q = SQ.project(p.x, k < 0 ? 0 : (1 - k) * 1.1 + Math.sin(k * Math.PI) * 0.6, p.z); c.save(); c.translate(X(q.x), Y(q.y)); if (k >= 0) { c.translate(0, -U * q.s * 0.12); c.rotate(o.t * 14 + e[1]); c.translate(0, U * q.s * 0.12); } topper(c, p.down | 0, U * q.s * 1.15); c.restore(); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
+        if (p.k >= 12) { k = p.k === 13 ? clamp((p.age || 0) / SQ.HATS.fly, 0, 1) : -1; q = SQ.project(p.x, k < 0 ? 0 : (1 - k) * 1.1 + Math.sin(k * Math.PI) * (V.ps.length > 5 ? 1.2 : 0.6), p.z); c.save(); c.translate(X(q.x), Y(q.y)); if (k >= 0) { c.translate(0, -U * q.s * 0.12); c.rotate(o.t * 14 + e[1]); c.translate(0, U * q.s * 0.12); } topper(c, p.down | 0, U * q.s * (k >= 0 && V.ps.length > 5 ? 0.85 : 1.15)); c.restore(); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
       var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; p.heel = tip; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
-    });
+    }
+    // Bad Mirror while it is on: everybody outside your pair is pale and behind it, or you can't find your partner in a crowd
+    var all = c, pale = of && me >= 0 ? order.filter(function (e) { return e[1] < 100 && !ours(of, me, e[1]); }) : [];
+    if (pale.length) { c = sheet(all); pale.forEach(one); c = all; lay(c, QUIET); order = order.filter(function (e) { return pale.indexOf(e) < 0; }); }
+    order.forEach(one);
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
     // puffs go over everybody, so that where one came up is never hidden behind somebody
     if (V.kind === 'who' && !at) props.forEach(function (b) { if (b.k !== 14) return; var age = b.show ? 0.5 : V.S && !V.photo ? SQ.puffAge(V.S, b) : -1; if (age >= 0 && age < SQ.WHO.hang) puffed(c, b, age, X, Y, U); });
@@ -1008,5 +1068,5 @@
     return sc;
   }
 
-  G.SQDraw = { poses: poses, around: around, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, snapper: snapper, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
+  G.SQDraw = { poses: poses, around: around, place: place, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, snapper: snapper, spray: spray, crest: crest, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
 })(window);

@@ -32,7 +32,7 @@ there were other rounds.
   counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
   No hug or spread orders with two players.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it. The best bots (0.7 and up) stay at the holder's
-  shoulder and jump in during the last three seconds; the rest chase it all round. The numbers are in `SNATCH`. The solo job
+  shoulder and jump in during the last three seconds; the rest chase it all round. No bot in a show is that good, only those in the solo job. The numbers are in `SNATCH`. The solo job
   The influencer convention has bots of 0.77 that do it: over 150 tries a row an ordinary player passes about as often (skill 0.6: 41% then 43%), a strong one more
   (0.8: 61% then 78%), so its target stays at 8.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
@@ -124,7 +124,7 @@ there were other rounds.
 - **Panorama** (`pano`): one long photo taken in four strips, left to right or right to left, three times over. The camera sweeps from one end of the
   floor to the other, and whoever keeps up is in the finished photo four times. Your first strip pays 25, your second 50,
   then 75 and 100, so 250 for all four. Each of the three goes faster than the one before (`PANO.len`), and with 2 or 3 people all three are quicker still and each strip's frame is a fifth narrower than the strip (`few` and `slim` in `PANO`), because
-  two people used to manage all four strips nearly every time. Moving the strips closer together made it easier, not harder. Standing still gets one strip at most, and starting at the
+  two people used to manage all four strips nearly every time. The finished strips along the top shrink to stay clear of the Photographer's bubble (`film` and `underSay` in `game.js`), never under 50 px high; with two players the bubble used to cover 7 to 29 px of them on most computer screens. Moving the strips closer together made it easier, not harder. Standing still gets one strip at most, and starting at the
   wrong end gets nothing at first. Each strip is an ordinary photo in `S.pics`, so nothing new is sent; `by` is how many strips you are in so far.
   `SQShow.photos(M)` joins the strips for the album, the poster and the end page (`wide` is the four, `sum` everybody's points): use it, not `M.pics`,
   wherever people look at photos. `film()` in `game.js` fills the strip along the bottom while the camera is still going.
@@ -153,7 +153,10 @@ there were other rounds.
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
   4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
-  good half wins 60 to 76% of games. Eight players knock about three a second, which may be more than anybody can follow.
+  good half wins 60 to 76% of games. Eight players knock about three a second, so a crowd gets help to
+  follow it. Past four players the room is wider (`HATS.room`, 0.14 a head each side), which at eight takes the share of people with somebody standing right in front
+  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it (and so is SQUISH, here and in the ball round, where eight players make it pop up about 2 and 8 times a photo), words are smaller and start above the head, and hats in the
+  air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different.
 - **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
   in the air when they are. Roles swap every photo and pairs change (`cast`, from the seed and photo number only; with an odd number
@@ -164,6 +167,10 @@ there were other rounds.
   one simply turned round at the last moment and a reflection with any delay lost. A photo is worth 160 between a pair: the
   reflection gets its share by how good the copy is and the real one the rest, so standing still as the real one pays nothing. The
   numbers are `MIRROR` in `core.js`. No twists (wind and sea would push the two sides differently) and no secret state is sent.
+  **While you play, everybody outside your pair is pale, behind your pair and has no ring** (`ours`, `sheet` and `lay` in `draw.js`): at
+  eight there are four people a side and your own partner got lost. The pale ones are drawn on a spare canvas and laid down in one go,
+  because parts of a person set their own see-throughness. In the photo, and for anyone only watching, everybody is drawn in full. When
+  two are copying you and stand together, one name goes above the other.
   Measured with bots of skill 0.42 over 400 matches at 2, 4, 6 and 8: the real one wins 42 to 44% of pairs with no delay, 50 to 54%
   when every reflection sees them 0.1 s late (`S.lag`) and 58 to 60% at 0.2 s. `rules.js pay` holds both ends between 38 and 62%.
   **Don't tune this with no delay only**: making the real one's life easier (`far`, `up`, `squeeze`) lifts all three together, so
@@ -207,7 +214,10 @@ there were other rounds.
   sent, and the room is level again for the photo. It goes with the rounds in `ROLL` in `show.js`; Pie Fight is left out
   because it turned into a lottery. From the third show on, between a third and half of the shows have one round at sea. The picture tilts
   a couple of degrees, only during play and never with reduced motion. More people fall off the edge than on land, about
-  as many as in a gale, most of all in the cake round.
+  as many as in a gale, most of all in the cake round. The sea rounds are in three parts of the ship, so two
+  of them don't look alike: `SHIP` in `draw.js` puts the beach ball, selfie and scarf rounds on the open deck, the stools
+  and cake rounds down in the cargo hold, and the rest in the cabin (Hide and Seek stays there on purpose: crates would
+  look like places to hide). `place(V)` gives the part, on every phone alike, and it is only a picture: nothing is sent.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
@@ -317,11 +327,16 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   else at 0.5, same seeds. The sharp one now makes more and wins more often in every round that was tuned (Ducks, Ah-Choo!, Who,
   See-Saw, Fans, Pie, Pile Up, Beach Ball), at 2, 4, 6 and 8. Only Ducks (the wider pond), Ah-Choo!, Bad Photographer and Beach Ball (their pay, above)
   changed the round itself. The aim for how much more the sharp one makes is about 1.3 to 1.8 times; Beach Ball with 3 and with 6 to 8 is a little under it.
-  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which only the one
-  sharp bot in a show reaches (next point), and no bot in a solo job of those rounds.
+  Everything else was the bot playing badly: its new habits sit behind `skill >= POND.pro` (0.7), which no bot
+  in a show reaches any more (next point), nor any bot in a solo job of those rounds. They are kept for measuring how a good player does.
 - **One bot to beat** (December 2026): the bots used to be nearly alike, so nobody at the table was good or bad. `SPREAD` in `show.js` gives each its own
-  skill by the order they sit down: the first is sharp (0.8 in a quick game, 0.85 online) and the rest go from 0.2 to 0.55. The first round's card says who
-  to watch out for (`Sh.rival`). Measured for a middling player (skill 0.5), old spread then new, over 300 shows at 4 and 6 players and 900 at 8: they win 25% then 25%, 17% then 16%, 16% then 15%; they come last 20% then 17%, 14% then 11%, 11% then 9%; and the bot in that seat wins 24% then 55%, 15% then 43%, 11% then 34%. Solo jobs pass `even` and keep the old narrow spread,
+  skill by the order they sit down: the first is the best (0.6 in a quick game, 0.65 online) and the rest go from 0.2 to 0.55. The first round's card says who
+  to watch out for (`Sh.rival`). It was 0.2 sharper still at first (0.8 and 0.85), and that was too much. The
+  first measurement counted each round's points more than once (`p.sum` is the running total of the whole show, so a script sets its totals from it and
+  never adds it on) and said a middling player won as often as before. They didn't. Counted properly, over 300 quick games of five rounds, a middling player
+  (skill 0.5) and that bot win, at the first setting then this one: 2 players 15% and 85%, then 35% and 65%; 4 players 16% and 67%, then 30% and 46%; 6 players
+  16% and 49%, then 24% and 29%; 8 players 14% and 41%, then 15% and 25%. With no bot like it they won 30% at 4 and 14% at 8. A good player (0.7) now wins 52% at 4,
+  42% at 6 and 35% at 8, more than the bot does each time. Solo jobs pass `even` and keep the old narrow spread,
   because their targets were measured with it. A friend who leaves is played at the plain skill, and nobody else's changes. Nothing about it is sent.
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds|pay`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the

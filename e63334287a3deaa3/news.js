@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.2', title: 'Battle Royale: aiming and breaking things look better', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aim up or down and the whole upper body tips with it, so the gun points where you look.',
+      'Rocks, trees, crates, walls and builds shake when your pickaxe hits them.',
+      'A broken build comes apart into boards that fall and land on the ground.']},
     {date: '2026-12-28', version: '2.250.1', title: 'Battle Royale: moves you can see', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Building now shows from behind: elbows out, and a hand flies up for each piece',

@@ -101,7 +101,7 @@
   var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star',
     'left>right', 'right>left', 'front>back', 'back>front', 'huddle>spread', 'grin>nosmile', 'left+jump', 'right+jump', 'back+jump', 'huddle+jump', 'left+grin', 'right+grin', 'front+nosmile', 'back+nosmile'],
     CHANGE = 2.2, DRILL = ['', '', '>', '', '+', '>', '+'], TWISTS = ['', 'ice', 'moon', 'wind', 'dark', 'sea'], PHASES = ['ready', 'go', 'show', 'over'];
-  function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n + (kind === 'ducks' ? POND.room * Math.max(0, n - 4) : 0); }      // Bad Mirror has a stage each side of the glass, and a crowd after ducklings gets a bigger pond
+  function halfFor(n, kind) { return kind === 'mirror' ? 2.2 + 0.12 * n : 1.45 + 0.11 * n + (kind === 'ducks' ? POND.room * Math.max(0, n - 4) : kind === 'hats' ? HATS.room * Math.max(0, n - 4) : 0); }      // Bad Mirror has a stage each side of the glass, and a crowd after ducklings or hats gets more room
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0, duck: 0, goo: 0, by: -1, arm: 0 }; }
   function feel(tw, kind) { var f = {}; for (var k in F) f[k] = F[k]; f.glide = f.run; if (kind === 'pile') { f.hop = 8.3; f.lunge = 1.6; f.glide = 2; f.wait = 0.35; } if (kind === 'seesaw') { f.hop = SEE.hop; f.lunge = 3.4; } if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
@@ -303,7 +303,7 @@
   function gap(p, b) { return Math.hypot(p.x - b.x, p.z - b.z); }
   // ---- Too Many Hats: walk over a hat and it goes on top of the ones you wear. Run into somebody and their top one flies off (two for a hop into them), for anybody to grab. Every hat on your
   // head is slower going, and every one in the photo is points. `hold` is how many each has on. A hat on the floor is a prop: k 12, or 13 while it is in the air; `down` is which design
-  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 40, top: 60, lock: 1.3, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12 };
+  var HATS = { max: 7, get: 0.62, slow: 0.055, bump: 1.6, barge: 2, per: 40, top: 60, lock: 1.3, fly: 0.45, throw: 2.6, loose: 12, drop: 0.6, last: 1.6, high: 4.4, styles: 12, room: 0.14 };
   function supply(S) { return Math.min(18, S.n * 2 + 2); }      // hats in the room altogether, on heads and off
   function worn(S) { for (var i = 0, n = 0; i < S.n; i++) n += slot(S, i); return n; }
   function toss2(S, x, z, style, vx, vz) { if (S.props.length < HATS.loose) S.props.push({ x: x, z: z, k: 13, down: style, vx: vx, vz: vz, age: 0 }); }

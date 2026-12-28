@@ -1293,6 +1293,8 @@ not notice an objective walled off or a checkpoint inside something added later)
 
 **Top stones.** The stones on top of a `PR.wall` made of `stone` use a surface of their own, `coping` (`js/tex.js`): one plain cut stone each, with pits, lichen and a little moss. With the wall's own `stone` its joints ran across every top stone, and from close up they looked like cracked planks.
 
+**Coal.** Rail Yard's heaps, open wagons and engine tender all use one helper, `coal` in `js/props.js`: a rough skin of small coal over the shape of the load, with broken lumps set into it and, round a heap, a few rolled out on the ground. It has its own random stream, so nothing else in the yard moves when it changes, and Low draws about a third of the lumps. The heaps' board wall and what you bump into are unchanged. Before this (28 December 2026) each load was five to seven smooth boulders as big as a person.
+
 **Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
 ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
 fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,

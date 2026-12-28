@@ -83,7 +83,7 @@
   }
   // The bots are not all alike. In the order they sit down the first is sharp and the rest go from poor to fair, so there is one to beat.
   // A friend who left has a uid and plays at the plain skill, so the others stay as they were. Solo jobs ('even') keep the narrow spread their targets were measured with.
-  var SPREAD = [0.4, -0.05, -0.2, 0.05, -0.15, 0.1, -0.25];
+  var SPREAD = [0.2, -0.05, -0.2, 0.05, -0.15, 0.1, -0.25];
   function skills(M) {
     var k = 0; return M.seats.map(function (q, i) { if (!q.bot) return null; return Math.max(0, Math.min(1, M.skill + (M.even ? (i % 3 - 1) * 0.12 : q.uid ? 0 : SPREAD[k++] || 0))); });
   }
