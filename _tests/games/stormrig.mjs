@@ -171,6 +171,30 @@ export default {
         t.check(b.aim > 0 && b.muzzle > 1.36, `the ${kind}'s warning comes late: a quarter of a second into the aim his gun is at ${b.muzzle.toFixed(2)} m`);
       }
     },
+    'a gunman waiting between bursts is not a statue, and his gun is back where it was when he shoots': async t => {
+      await from(t, 2, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.god = true; P.place(10, null, 56, Math.PI / 2); SR.G.foes.slice().forEach(f => f.dispose && f.dispose()); SR.G.foes.length = 0;
+        const men = window.__men = [54.5, 57.5].map(z => { const m = SR.Foes.man('lampman', 19, null, z, { yaw: -Math.PI / 2, hp: 999, weapon: 'carbine' }); m.fireT = 99; return m; }), v = new THREE.Vector3();
+        SR.on('drawn', () => { men.forEach(m => { m.spot = { x: m.pos.x, z: m.pos.z, low: false }; m.spotT = 99; });
+          window.__now = men.map(m => { const at = n => { const p = m.a.bones[n].getWorldPosition(v); return [p.x - m.pos.x, p.z - m.pos.z]; }; return { l: at('foot_l'), r: at('foot_r'), hip: at('pelvis'), still: m.speed < .05, ease: m.ease, reload: m.a.reloadU != null, sway: m.a.sway || 0, muzzle: m.gun.userData.muzzle.getWorldPosition(v).y - m.pos.y, aim: m.aimT, burst: m.burst }; }); }); });
+      const now = () => t.eval(() => __now), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      await t.run(1500);
+      let reloads = 0, apart = 0, slide = 0, moved = 0;
+      for (let wait = 0; wait < 4; wait++) {
+        await t.eval(() => { __men.forEach(m => { m.fireT = 0; }); });
+        for (let i = 0; i < 100; i++) { await t.run(50); const n = await now(); n.forEach(m => { if (m.aim > 0 && m.aim < .2) t.check(!m.reload && Math.abs(m.sway) < .01 && m.muzzle > 1.36, `he is still fidgeting as he takes aim: reload ${m.reload}, ${(m.sway * 100).toFixed(1)} cm off centre, gun at ${m.muzzle.toFixed(2)} m`); }); if (n.every(m => !(m.aim > 0) && !m.burst) && i > 20) break; }
+        await t.eval(() => { __men.forEach(m => { m.fireT = 8; }); });
+        let was = [false, false], first = null;
+        for (let i = 0; i < 50; i++) {
+          await t.run(100); const n = await now(); n.forEach((m, k) => { if (m.reload && !was[k]) reloads++; was[k] = m.reload; });
+          if (i < 20) continue; first = first || n;   // (the first two seconds are him settling into standing easy)
+          n.forEach((m, k) => { if (!m.still || !first[k].still) return; slide = Math.max(slide, far(m.l, first[k].l), far(m.r, first[k].r)); moved = Math.max(moved, far(m.hip, first[k].hip)); });
+          apart = Math.max(apart, Math.abs(n[0].sway - n[1].sway));
+        }
+      }
+      t.check(moved > .05, `waiting, he stands like a statue: his hips move ${(moved * 100).toFixed(1)} cm`); t.check(slide < .012, `and his feet slide ${(slide * 100).toFixed(1)} cm under him`);
+      t.check(reloads > 0, 'in four waits neither of them ever changes a magazine'); t.check(apart > .04, `the two of them move as one, never more than ${(apart * 100).toFixed(1)} cm out of step`);
+    },
     'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = SR.Kettle({}); P.can.hop = true; P.god = true; P.steam = 1; P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0);
@@ -924,6 +948,7 @@ export default {
     { name: 'the hop lands on stiff legs again', file: 'js/bird.js', find: "actor.dip(3.4);", put: "", test: 'the hop that ends three punches comes down into the knees, not onto straight legs' },
     { name: 'the flash is put where the hand was', file: 'js/bird.js', find: 'p = m.p || suit.fist[m.s];', put: 'p = m.p || suit.fist[m.s].clone().addScaledVector(P.v, -1 / 60);', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
     { name: 'the line of a bolt is left behind in flight', file: 'js/bird.js', find: 'm.shot.muz = {', put: 'm.shot.no = {', test: 'the bolt is seen to leave the glove, at a hover and flat out, and its line stays with the hand' },
+    { name: 'a waiting gunman is a statue again', file: 'js/foes.js', find: 'if (this.ranged) fidget(this, dt,', put: 'if (0) fidget(this, dt,', test: 'a gunman waiting between bursts is not a statue, and his gun is back where it was when he shoots' },
     { name: 'a throw is only the arm again', file: 'js/foot.js', find: 'actor.coil = M.damp(actor.coil || 0, wind,', put: 'actor.coil = M.damp(actor.coil || 0, 0,', test: 'a thrown bolt is thrown with the whole of him: wound back onto the rear foot, through onto the front one' },
     { name: 'their guns barely kick again', file: 'js/foes.js', find: " a.recoil = 2.8;", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },
     { name: 'they lower the gun as they fire', file: 'js/foes.js', find: " || this.fired && a._kickT < .45", put: "", test: 'a man who shoots is kicked by it, and holds the gun up long enough to be seen' },

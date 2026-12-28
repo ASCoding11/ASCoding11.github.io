@@ -1040,6 +1040,7 @@
       var bk = (this.brace || 0) * free; if (bk > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, -bk * 0.14)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, bk * 0.3)); }   // (braced: rocked back, chin down behind the iron)
       var co = (this.coil || 0) * free; if (Math.abs(co) > 0.004) {   // a throw: the chest turns the arm back and through, the eyes stay on the mark (foot.js)
         rotWorld(b.spine_01, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, co > 0 ? -co * 0.09 : -co * 0.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, -co * 0.42)); }
+      var gl = (this.glance || 0) * free; if (Math.abs(gl) > 0.004) { if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, gl * 0.45)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(UP, gl * 0.55)); }   // (a look to one side, the gun staying put: foes.js)
       var gb = this._give.x * free; if (Math.abs(gb) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, gb * 1.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -gb * 0.7)); }   // (pulling up: the back gives over the knees, the face stays up)
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
