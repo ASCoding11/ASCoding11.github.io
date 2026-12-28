@@ -4671,14 +4671,16 @@ const DEBRIS={wood:[[4,1.3,.1,.26,0],[6,.7,.05,.08,0xd9b07a]],crate:[[6,.95,.14,
 const shade=(hex,k)=>_col.setHex(hex).multiplyScalar(k).getHex();
 function debris(P){
   const lo=gfxPref==='fast'||touchUI,mn=P.min,mx=P.max,ex=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],big=Math.max(...ex),R=DEBRIS[P.bk||P.mt]||DEBRIS.stone,rock=R===DEBRIS.stone;
-  const sz=clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
+  const box=R===DEBRIS.crate,sz=box?1.3:clamp(big/3,.7,1.35),n=Math.round((big>2.5?22:box?18:12)*(R===DEBRIS.hay?2:1)*(lo?.55:1)),floor=groundAt(_mc.x,_mc.z,mn[1]+.3),q=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
   const throwIt=(p,box,hex,life,grav,isRock,lift)=>{const out=new V3(p.x-_mc.x,0,p.z-_mc.z).normalize().multiplyScalar(1+Math.random()*2.2);
     bit(p,RM?new V3():out.add(rv(2,0)).setY(Math.random()*lift),hex,1,life,grav);const b=bits[bits.length-1];b.rock=isRock;b.box=box;b.q=q();b.a=0;
     b.flat=isRock?q():new THREE.Quaternion().setFromAxisAngle(_cl.set(0,1,0),Math.random()*6.28);b.w=RM?0:(3+Math.random()*7)*(Math.random()<.5?-1:1);
     b.ax=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();b.floor=floor+(isRock?box.y*.4:.04)+Math.random()*.05};
   const at=i=>(mn[i]+mx[i])/2+(Math.random()-.5)*Math.min(ex[i],4.5)*.85;
   for(let i=0;i<n;i++){const r=R[i*7%10<R[0][0]?0:1],j=()=>sz*(.65+Math.random()*.7);
-    throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),1.2+Math.random()*.6,rock?16:13,rock,rock?4:5)}
+    throwIt(new V3(at(0),at(1),at(2)),new V3(r[1]*j(),r[2]*(rock?j():1),r[3]*j()),shade(r[4]||P.hex,.8+Math.random()*.35),(box?1.7:1.2)+Math.random()*.6,rock?16:13,rock,rock?4:box?6.5:5)}
+  // a crate is small, so it also goes up in a cloud of its own sawdust: what you see of it from across a yard
+  if(box&&!RM)for(let i=0;i<(lo?6:11);i++)bit(new V3(at(0),at(1),at(2)),new V3((Math.random()-.5)*2.4,.5+Math.random()*1.6,(Math.random()-.5)*2.4),i%3?0xe3cfa4:shade(P.hex,1.25),.34+Math.random()*.3,.6+Math.random()*.5,-.4);
   if(P.leaf!=null)for(let i=0;i<(lo?8:16);i++)throwIt(new V3(at(0),mx[1]-Math.random()*Math.min(ex[1]*.45,2.5),at(2)),new V3(.26,.025,.17),shade(P.leaf,.85+Math.random()*.4),1.5+Math.random()*.8,3.5,false,2);
 }
 // a knockout: a burst of stars, confetti in the player's colour and a few pale puffs that drift up (no mess)
@@ -8753,10 +8755,11 @@ const RELOAD_ST={mag:[[.2,'out'],[.58,'in'],[.85,'rack']],hc:[[.12,'open'],[.3,'
   sg:[[.14,'shell'],[.28,'shell'],[.42,'shell'],[.56,'shell'],[.7,'shell'],[.88,'rack']],sr:[[.14,'open'],[.5,'in'],[.86,'shut']]};
 // The camera's lift (December 2026): the whole view moves up its own screen-up, never turning, so the crosshair line is still the
 // shot line. It lifts as you look steeply up (your body drops under the crosshair instead of filling the view), and by as much
-// again as it takes to see your chest when a low wall or rock behind you would hide it.
+// again as it takes to see your chest when a low wall or rock behind you would hide it. Aiming over the shoulder brings the
+// camera closer and narrows its view, so there the first lift is smaller (size): your body sits where it does from the hip.
 const _kc=new V3(),_cu=new V3(),_cv=new V3(),_cz=new V3();let camLift=0;
-function liftFor(tgt,pivot,U,back,near,vp){
-  const base=1.4*sm01((vp-.1)/.7),top=2.4,feet=tgt.pos.y+(tgt.sy||0),head=(h)=>{if(h<.01)return 0;const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h};
+function liftFor(tgt,pivot,U,back,near,vp,size){
+  const base=1.4*size*sm01((vp-.1)/.7),top=2.4,feet=tgt.pos.y+(tgt.sy||0),head=(h)=>{if(h<.01)return 0;const t=raycast(arr(pivot),arr(U),h+.25,null,false);return t.hit?Math.max(0,Math.min(h,t.t-.25)):h};
   for(const at of tgt.dn?[.45]:[.85,1.35])for(let i=0;i<6;i++){const h=head(base+(top-base)*i/5),q=_cv.copy(pivot).addScaledVector(U,h),t=raycast(arr(q),arr(back),near,null,false);
     q.addScaledVector(back,t.hit?Math.min(near,Math.max(.3,t.t-.25)):near);q.y=Math.max(q.y,terrainH(q.x,q.z)+.25);
     const to=_cz.set(tgt.pos.x,feet+at,tgt.pos.z).sub(q),L=to.length();
@@ -8803,7 +8806,7 @@ function updateCamera(dt){
   const so=(1-camAir)*(side&&side.hit?Math.max(0,side.t-.25):camSide);
   const pivot=_cp.copy(head).addScaledVector(r,so);
   const near=ads&&w?w.ad:4,want=near+(7-near)*camAir,back=_cb.copy(f).negate();
-  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(tgt,pivot,U,back,near,vp);
+  {const U=_cu.copy(r).cross(f),to=airy||camAir>.01||(ads&&w&&!w.ad)?0:liftFor(tgt,pivot,U,back,near,vp,ads&&w?near*Math.tan(w.fov*Math.PI/360)/(4*Math.tan(Math.PI/5)):1);
     camLift=airy?0:camLift+(to-camLift)*(1-Math.exp(-dt*(to>camLift?12:5)));pivot.addScaledVector(U,camLift)}
   const res=raycast(arr(pivot),arr(back),want,null,false);
   const d=res.hit?Math.min(want,Math.max(.3,res.t-.25)):want;
