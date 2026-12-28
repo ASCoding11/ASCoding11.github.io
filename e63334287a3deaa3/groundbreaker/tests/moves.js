@@ -1,11 +1,14 @@
 // How the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a
 // landing, nothing that jumps from one frame to the next, and enemies whose wind-ups can be told apart.
-//   node tests/moves.js        PORT=... for another copy of the site, to compare before and after. To look at them: tests/film.js
+//   node tests/moves.js        SEED=... for another run of chance (1 if left out). PORT=... for another copy of the site, to compare before and after. To look at them: tests/film.js
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }), p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); let bad = 0; p.on('pageerror', e => { bad++; console.log('BAD  page error', e.message); });
+  // chance is dealt from a number (SEED=...), so that a run can be had again. It is dealt afresh once the page is up: how many frames that took is up to the machine. No sound: it draws on a clock of its own
+  await p.addInitScript(() => { let s = 1; window.__seed = n => { s = n; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; window.AudioContext = window.webkitAudioContext = undefined; });
   await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/groundbreaker/?test&ch=yard&q=low`, { waitUntil: 'load' }); await p.waitForFunction('window.GB&&GB.G&&GB.G.running&&GB.G.player', null, { timeout: 90000 });
-  const r = await p.evaluate(() => {
+  const r = await p.evaluate(seed => {
+    window.__seed(seed);
     const G = GB.G, P = G.player, dt = 1 / 60, V = THREE.Vector3, Q = THREE.Quaternion, out = {}, A = P.auto = {}; GB.R.draw = d => GB.emit('drawn', d); GB.stopScripts(); G.cine = false; P.frozen = false; P.god = true; P.skill = 1; G.foes.slice().forEach(f => { f.alive = false; f.gone = true; }); G.foes.length = 0;
     const X = P.pos.x, Z = P.pos.z, floor = GB.W.floor(X, 50, Z).y, keys = o => { for (const k in A) delete A[k]; Object.assign(A, o || {}); }, can = o => ['fly', 'boost', 'leap', 'punch', 'hay', 'chase', 'clap', 'dodge', 'slam', 'grab'].forEach(k => P.can[k] = !o || o[k] !== false);
     const at = (h, mode) => { can(); keys(); P.place(X, floor + h, Z, 0); P.S.stun = P.S.hard = 0; P.S.atk = null; if (P.S.show) P.S.show.on = false; GB.Cam.snap(0, 0); P.vel.set(0, 0, 0); if (mode && P.mode !== mode) P.setMode(mode); step(45); };
@@ -115,7 +118,7 @@ const { chromium } = require('playwright');
       for (const k in H) { const h = H[k], d = (i, j) => h[i][j].distanceTo(h[i - 1][j]), o = out[k]; for (let i = 3; i < h.length - 1; i++) for (let j = 0; j < 4; j++) { const x = d(i, j) - Math.max(d(i - 1, j), d(i + 1, j)); if (x > .15) o.n++; if (x > o.m) { o.m = x; o.w = `${kind}, every ${every}, frame ${i}, ${['left hand', 'right hand', 'left foot', 'right foot'][j]}`; } } } }
     Math.random = rnd; keys(); alone();
     return out;
-  });
+  }, +process.env.SEED || 1);
   const ok = (v, lo, hi, s, u) => { const t = v >= lo && v <= hi; if (!t) bad++; console.log(`${t ? 'ok  ' : 'BAD '} ${s}: ${(+v).toFixed(2)} ${u || ''} (${lo} to ${hi})`); };
   for (const [k, s] of [['jab', 'the right'], ['left', 'the left'], ['end', 'the third']]) { const o = r[k]; ok(o.up, -.05, .17, s + ', standing: the lower foot off the ground by', 'm'); ok(o.other, -1, .47, s + ': the other hand, before it lands, is out by', 'm'); ok(o.far, k === 'end' ? .42 : .5, 1, s + (k === 'end' ? ', which swings round' : '') + ': the fist goes out', 'm'); ok(o.late, -3, 7, s + ': it is furthest out this long after the blow lands', 'frames'); }
   ok(r.clap.up, -.05, .17, 'the clap, standing: the lower foot off the ground by', 'm'); ok(r.hay.sunk, .4, .84, 'holding the big one: hips at', 'm'); ok(r.hay.stride, .75, 1.6, 'and it lands with a stride of', 'm'); ok(r.hay.far, .5, 1, 'and the fist out', 'm'); ok(r.loose.low, 1.1, 1.6, 'let go, the fist goes straight in, never lower than', 'm'); ok(r.loose.jump, 0, .65, 'and it or the back foot moves at most, in a frame,', 'm');
