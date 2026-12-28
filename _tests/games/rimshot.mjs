@@ -130,7 +130,7 @@ export default {
     { name: 'layups count in the streak', find: "if (S.prac && (e.kind === 'swish' ||", put: "if (S.prac && (e.kind === 'layup' || e.kind === 'swish' ||", test: STREAK },
     { name: 'the best streak is not saved', find: 'save.best = G.pr.streak; store();', put: 'save.best = G.pr.streak;', test: STREAK },
     { name: 'any streak is the best', find: 'if (G.pr.streak > save.best) {', put: 'if (true) {', test: STREAK },
-    { name: 'the pause does not stop the match', find: "(net && G.mode === 'pause'));", put: "G.mode === 'pause');" },
+    { name: 'the pause does not stop the match', find: "(net && (G.mode === 'pause' || G.mode === 'help')));", put: "G.mode === 'pause');" },
     { name: 'the guest’s keys are not sent', find: 'function guestKeys(dt) {', put: 'function guestKeys(dt) { return;', test: 'online' },
   ],
 };

@@ -48,6 +48,6 @@ export default {
     { name: 'your own shells never hit you', find: 'if (s.o === k && s.b === 0 && s.age < GRACE) continue;', put: 'if (s.o === k) continue;', test: 'your own shell can come back and hit you' },
     { name: 'a shield never wears out', find: "if (p.shield) { p.shield = false; ev(S, 'shieldpop'", put: "if (p.shield) { ev(S, 'shieldpop'", test: 'a crate and a shield each stop one shell' },
     { name: 'the record is not saved', find: "store();\n    G.res = { won: won, first: first };", put: 'G.res = { won: won, first: first };', test: 'the set number of rounds wins the match, and the record is kept' },
-    { name: 'the pause does not stop the match', find: "(G.mode === 'play' || G.mode === 'over' || G.demo || net);", put: "(G.mode === 'play' || G.mode === 'pause' || G.mode === 'over' || G.demo || net);" },
+    { name: 'the pause does not stop the match', find: "(G.mode === 'play' || G.mode === 'over' || G.demo || net) &&", put: "(G.mode === 'play' || G.mode === 'pause' || G.mode === 'over' || G.demo || net) &&" },
   ],
 };
