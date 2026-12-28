@@ -170,6 +170,7 @@
     // the Grand Prix weekend and the Championship (weekend.js)
     'Grand Prix weekend': 'Fin de semana de Gran Premio', 'Championship': 'Campeonato', 'Season': 'Temporada', 'Qualifying': 'Clasificación',
     'Couldn\'t load it. Check your connection and try again.': 'No se pudo cargar. Revisa tu conexión y prueba otra vez.',
+    'Could not load that. Check your connection and try again.': 'No se pudo cargar. Revisa tu conexión y prueba otra vez.',
     'tyre: Hard': 'Duro', 'tyre: Medium': 'Medio', 'tyre: Soft': 'Blando', 'tyre: H': 'D', 'tyre: M': 'M', 'tyre: S': 'B',   // 'Hard' alone is the bots' level, 'S' alone a key
     'PIT LANE': 'CALLE DE BOXES', 'Your crew has the car until the pit exit': 'Tu equipo lleva el auto hasta la salida de boxes',
     'Pit stop {t} s · {c} tyres on': 'Parada de {t} s · neumático {c} puesto', 'Back on the track: the car is yours': 'De vuelta en la pista: el auto es tuyo',

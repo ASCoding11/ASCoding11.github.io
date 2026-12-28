@@ -55,6 +55,18 @@ clock that stands still (the player fell before the timing began, say) fails too
 If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the new weight is worth it, write new limits with
 `check.mjs --set <game>` and say so in the pull request.
 
+### The photo-real people (December 2026)
+
+The new players (`peoplekit.md`) arrived after these games were fixed, and the check failed on download and memory. Two causes were
+waste and are fixed: computers fetched every player's full-size face though nobody is seen that close in a match (now half-size, and
+only the person in the Locker or Wardrobe gets the full-size one), and Dark Splash put all eight faces on the graphics card (now only
+the swimmers in the water). The rest is the new people themselves (half-size heads, one body, the fans' picture), so these limits went up,
+and nothing else did:
+
+| Game | KB before you can play | Limit | MB held after three minutes | Limit |
+|---|---|---|---|---|
+| Pitchside | 6423 → 3309 | 1995 → 3589 | 401 → 274 | 250 → 323 |
+
 ## Before and after
 
 Old and new version timed in turns on the same machine, so both met it equally busy.

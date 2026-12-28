@@ -89,8 +89,8 @@
     _d0.set(d.x / h * .93, .3, d.z / h * .93).multiplyScalar(l).add(P.pelvis).sub(P.chest).multiplyScalar(.042); ['chest', 'shL', 'shR'].forEach(function (j) { rag.o[j].sub(_d0); }); rag.o.pelvis.add(_d0);
   };
   var _nb = [];
-  function collide(p, o, rad) {
-    var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = TL.Water ? TL.Water.height(p.x, p.z) - 0.12 : -1e9;
+  function collide(p, o, rad, hang) {
+    var g = W.ground(p.x, p.z, Math.max(p.y, o.y) + 0.05, 0.1), sea = TL.Water ? TL.Water.height(p.x, p.z) - 0.12 : -1e9;
     if (g.y < sea && p.y < sea) { p.y += (sea - p.y) * 0.12; o.x += (p.x - o.x) * 0.06; o.z += (p.z - o.z) * 0.06; o.y += (p.y - o.y) * 0.2; return; }   // afloat
     var floor = g.y + rad;
     if (p.y < floor + 0.005) {
@@ -98,7 +98,8 @@
       // on the ground: a joint that has moved less than 3 mm this step stays where it was (static friction; without
       // it the solver walks a body that rests on a few joints slowly across the floor and it never comes to rest),
       // and one that is sliding loses most of its motion along the ground
-      if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
+      if (floor > hang) ;   // his hips hang lower than this, over nothing: his head or an arm on the edge slides off and he comes down
+      else if (dx * dx + dz * dz < 9e-6) { p.x = o.x; p.z = o.z; }
       else if (p.y < floor) { o.x = p.x - dx * 0.55; o.z = p.z - dz * 0.55; }
       if (p.y < floor) { p.y = floor; if (o.y < p.y) o.y = p.y + (p.y - o.y) * 0.2; }
     }
@@ -128,6 +129,7 @@
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
     // lying down, the legs and the middle slacken and slide out straight: nobody comes to rest folded up with their knees in the air
+    var hang = P.pelvis.y - W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y, 0.1).y > 0.35 ? P.pelvis.y - 0.1 : 1e9;
     var low = P.pelvis.y - W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y + 0.3, 0.6).y < 0.3; rag.lie = low ? (rag.lie || 0) + dt : 0; var give = Math.min(1, rag.lie * 2.5) * Math.max(0, 1 - Math.max(0, rag.lie - 0.75) * 5);
     if (give > 0) for (i = 0; i < SLACK.length; i++) { p = P[SLACK[i][0]]; o = P[SLACK[i][1]]; _v.subVectors(o, p); vx = _v.length() || 1e-4; if (vx < SLACK[i][2]) { vy = Math.min(0.012, SLACK[i][2] - vx) * give * 0.5 / vx; p.addScaledVector(_v, -vy); o.addScaledVector(_v, vy); } }
     if (!low && W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y, .7).y < P.pelvis.y - .6) for (i = 0; i < LIMP.length; i++) { p = P[LIMP[i][0]]; o = P[LIMP[i][1]]; _v.subVectors(o, p); vx = _v.length() || 1e-4; vy = M.clamp((LIMP[i][2] - vx) * .05, -.008, .008) * .5 / vx; p.addScaledVector(_v, -vy); o.addScaledVector(_v, vy); }
@@ -143,7 +145,7 @@
         _v.subVectors(b, a); L = _v.length() || 1e-4;
         if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
-      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k], hang); }
     }
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
     rag.calm = moving < 9e-6 * J.length ? (rag.calm || 0) + dt : 0;   // (near enough at rest for somebody who is only getting his breath: a foot still sliding does not keep him down)

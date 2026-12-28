@@ -269,35 +269,57 @@
     });
   }
   /*
-   * The drawn rock's height, for standing figures (W.rise): the upward faces of the finest level, sorted into 2 m squares, a piece
-   * at a time when somebody first stands near it. skin(x, z, lo, hi): the highest of them between lo and hi there, or null.
+   * The drawn rock's height, for standing figures (W.rise): the upward faces of the finest level, sorted into 4 m squares, a piece
+   * at a time, when the camera comes near it or somebody stands on it. A big piece takes 70 ms to sort, so it is done a little each
+   * frame (skin.work, from Mt.lod): until every piece under a spot is ready skin() says null there. skin(x, z, lo, hi): the highest of them between lo
+   * and hi there, or null.
    */
   function skinOf(lv) {
-    var rb = lv.rockBatch, geo = rb.geometry, P = geo.attributes.position.array, IX = geo.index.array, m4 = new T.Matrix4(), CELL = 2;
-    var parts = lv.sets.filter(function (s) { return s.b === rb; }).map(function (s) { var g = s.g.filter(function (i) { return i >= 0; })[0], info = rb._geometryInfo[g], m = rb.getMatrixAt(s.i, new T.Matrix4()); return { info: info, m: m, box: info.boundingBox.clone().applyMatrix4(m), at: null }; });
-    function build(q) {
-      var e = q.m.elements, i0 = q.info.start, n = q.info.count, B = q.box, nx = Math.floor((B.max.x - B.min.x) / CELL) + 1, nz = Math.floor((B.max.z - B.min.z) / CELL) + 1, tri = [], i, j, k, c;
-      for (i = i0; i < i0 + n; i += 3) {
-        var v = [];
-        for (k = 0; k < 3; k++) { var a = IX[i + k] * 4, x = P[a] / 65535, y = P[a + 1] / 65535, z = P[a + 2] / 65535; v.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); }
-        var ux = v[3] - v[0], uy = v[4] - v[1], uz = v[5] - v[2], wx = v[6] - v[0], wy = v[7] - v[1], wz = v[8] - v[2], ny = uz * wx - ux * wz, nX = uy * wz - uz * wy, nZ = ux * wy - uy * wx;
-        if (ny > 0 && ny * ny > .01 * (nX * nX + ny * ny + nZ * nZ)) tri.push.apply(tri, v);   // (only what faces up: nobody stands on the side of a thing)
-      }
-      var T3 = q.tri = new Float32Array(tri), count = new Int32Array(nx * nz + 1), span = [];
-      for (i = 0; i < T3.length; i += 9) {
-        var x0 = Math.floor((Math.min(T3[i], T3[i + 3], T3[i + 6]) - B.min.x) / CELL), x1 = Math.floor((Math.max(T3[i], T3[i + 3], T3[i + 6]) - B.min.x) / CELL), z0 = Math.floor((Math.min(T3[i + 2], T3[i + 5], T3[i + 8]) - B.min.z) / CELL), z1 = Math.floor((Math.max(T3[i + 2], T3[i + 5], T3[i + 8]) - B.min.z) / CELL);
-        span.push(x0, x1, z0, z1); for (j = z0; j <= z1; j++) for (k = x0; k <= x1; k++) count[j * nx + k + 1]++;
-      }
-      for (c = 1; c <= nx * nz; c++) count[c] += count[c - 1];
-      var list = new Int32Array(count[nx * nz]), put = count.slice(0, nx * nz);
-      for (i = 0, c = 0; i < span.length; i += 4, c += 9) for (j = span[i + 2]; j <= span[i + 3]; j++) for (k = span[i]; k <= span[i + 1]; k++) list[put[j * nx + k]++] = c;
-      q.nx = nx; q.at = count; q.list = list;
+    var rb = lv.rockBatch, geo = rb.geometry, P = geo.attributes.position.array, IX = geo.index.array, CELL = 4, queue = [];
+    var parts = lv.sets.filter(function (s) { return s.b === rb; }).map(function (s) { var g = s.g.filter(function (i) { return i >= 0; })[0], info = rb._geometryInfo[g], m = rb.getMatrixAt(s.i, new T.Matrix4()); return { info: info, m: m, box: info.boundingBox.clone().applyMatrix4(m), at: null, job: null }; });
+    var scratch = null, spans = null;   // (kept from piece to piece: arrays thrown away by the thousand are what stalls a frame)
+    // the three steps of the sorting, each over a run of faces. (Plain functions: inside a generator every number is a new object)
+    function face(q, i, w) {   // one face into the world at scratch[w]: kept only if it faces up (nobody stands on the side of a thing)
+      var e = q.m.elements, T = scratch, k, a, x, y, z;
+      for (k = 0; k < 3; k++) { a = IX[i + k] * 4; x = P[a] / 65535; y = P[a + 1] / 65535; z = P[a + 2] / 65535; T[w + k * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; T[w + k * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; T[w + k * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
+      var ux = T[w + 3] - T[w], uy = T[w + 4] - T[w + 1], uz = T[w + 5] - T[w + 2], wx = T[w + 6] - T[w], wy = T[w + 7] - T[w + 1], wz = T[w + 8] - T[w + 2], ny = uz * wx - ux * wz, nX = uy * wz - uz * wy, nZ = ux * wy - uy * wx;
+      return ny > 0 && ny * ny > .01 * (nX * nX + ny * ny + nZ * nZ) ? w + 9 : w;
     }
-    return function (x, z, lo, hi) {
+    function faces(q, i, end, w) { for (; i < end; i += 3) w = face(q, i, w); return w; }
+    function span(T3, o, B, nx, count, m) {
+      var x0 = Math.floor((Math.min(T3[o], T3[o + 3], T3[o + 6]) - B.min.x) / CELL), x1 = Math.floor((Math.max(T3[o], T3[o + 3], T3[o + 6]) - B.min.x) / CELL), z0 = Math.floor((Math.min(T3[o + 2], T3[o + 5], T3[o + 8]) - B.min.z) / CELL), z1 = Math.floor((Math.max(T3[o + 2], T3[o + 5], T3[o + 8]) - B.min.z) / CELL), j, k;
+      spans[m] = x0; spans[m + 1] = x1; spans[m + 2] = z0; spans[m + 3] = z1; for (j = z0; j <= z1; j++) for (k = x0; k <= x1; k++) count[j * nx + k + 1]++;
+      return (x1 - x0 + 1) * (z1 - z0 + 1);
+    }
+    // (a step is over after 128 faces, or sooner if they are big ones lying over thousands of squares)
+    function spread(T3, o, end, B, nx, count) { for (var put = 0, t = 0; o < end && t < 128 && put < 2000; o += 9, t++) put += span(T3, o, B, nx, count, o / 9 * 4); return o; }
+    function fill(list, put, nx, t, end) { var j, k, i, done = 0, n = 0; for (; t < end && n < 128 && done < 2000; t++, n++) { i = t * 4; done += (spans[i + 1] - spans[i] + 1) * (spans[i + 3] - spans[i + 2] + 1); for (j = spans[i + 2]; j <= spans[i + 3]; j++) for (k = spans[i]; k <= spans[i + 1]; k++) list[put[j * nx + k]++] = t * 9; } return t; }
+    function* build(q) {   // (stops every few hundred faces, to be taken up again next frame)
+      var i0 = q.info.start, n = q.info.count, B = q.box, nx = Math.floor((B.max.x - B.min.x) / CELL) + 1, nz = Math.floor((B.max.z - B.min.z) / CELL) + 1, i, c, w = 0, STEP = 128;
+      if (!scratch) { var most = parts.reduce(function (t, p) { return Math.max(t, p.info.count); }, 0); scratch = new Float32Array(most * 3); spans = new Int32Array(most / 3 * 4); yield; }
+      for (i = 0; i < n; i += STEP * 3) { w = faces(q, i0 + i, i0 + Math.min(n, i + STEP * 3), w); yield; }
+      var T3 = scratch.slice(0, w); yield;
+      var count = new Int32Array(nx * nz + 1), tris = w / 9;
+      for (i = 0; i < w;) { i = spread(T3, i, w, B, nx, count); yield; }
+      for (c = 1; c <= nx * nz; c++) { count[c] += count[c - 1]; if (!(c & 16383)) yield; }
+      yield; var list = new Int32Array(count[nx * nz]); yield; var put = count.slice(0, nx * nz); yield;
+      for (i = 0; i < tris;) { i = fill(list, put, nx, i, tris); yield; }
+      q.tri = T3; q.nx = nx; q.at = count; q.list = list;
+    }
+    function skin(x, z, lo, hi) {
+      var p, q, B, wait = false;
+      for (p = 0; p < parts.length; p++) { q = parts[p]; if (q.at) continue; B = q.box; if (x < B.min.x || x > B.max.x || z < B.min.z || z > B.max.z || lo > B.max.y || hi < B.min.y) continue; want(q); if (!q.asked && queue.indexOf(q) > 1) { queue.splice(queue.indexOf(q), 1); queue.splice(1, 0, q); } q.asked = true; wait = true; }
+      if (wait) return null;
+      return look(x, z, lo, hi);
+    }
+    function want(q) { if (!q.at && !q.job) { q.job = build(q); queue.push(q); } }
+    // a slice of the sorting: about ms of it. Pieces near `near` (the camera) are lined up before anybody is on them
+    skin.work = function (ms, near) { if (near) for (var p = 0; p < parts.length; p++) { var B = parts[p].box; if (near.x > B.min.x - 14 && near.x < B.max.x + 14 && near.z > B.min.z - 14 && near.z < B.max.z + 14 && near.y > B.min.y - 8 && near.y < B.max.y + 8) want(parts[p]); } var end = performance.now() + ms; while (queue.length && performance.now() < end) if (queue[0].job.next().done) queue.shift().job = null; return queue.length; };
+    return skin;
+    function look(x, z, lo, hi) {
       var best = null;
       for (var p = 0; p < parts.length; p++) {
         var q = parts[p], B = q.box; if (x < B.min.x || x > B.max.x || z < B.min.z || z > B.max.z || lo > B.max.y || hi < B.min.y) continue;
-        if (!q.at) build(q);
         var T3 = q.tri, c = Math.floor((z - B.min.z) / CELL) * q.nx + Math.floor((x - B.min.x) / CELL);
         for (var i = q.at[c], end = q.at[c + 1]; i < end; i++) {
           var o = q.list[i], ax = T3[o], az = T3[o + 2], ux = T3[o + 3] - ax, uz = T3[o + 5] - az, vx = T3[o + 6] - ax, vz = T3[o + 8] - az, d = ux * vz - vx * uz; if (!d) continue;
@@ -306,12 +328,13 @@
         }
       }
       return best;
-    };
+    }
   }
   Mt.make = function (lv, id) { var g = lv.tpl[id].clone(); g.userData.lod = -1; lv.moving.push(g); return g; };
   var _mp = new T.Vector3(), LODK = { low: .62, medium: 1, high: 1.35 };
   function detail(g, d) { var l = d < (g.userData.near || 55) ? 0 : d < (g.userData.far || 190) ? 1 : 2; if (l === g.userData.lod) return; g.userData.lod = l; g.children.forEach(function (m) { var k = m.userData.lod; if (k === 0) m.visible = l < 2; else if (k === 1) m.visible = l === 0; else if (k === 2) m.visible = l === 2; }); }
   Mt.lod = function (lv, cam) {
+    if (SR.W.skin) SR.W.skin.work(1, cam.position);
     var S = lv.sets, p = cam.position; if (!S || !(p.x * p.y * p.z * 0 === 0)) return; var k = LODK[R.qname] || 1, i, n = S.length, z = lv.data.zones && lv.data.zones[0], room = z && p.x > z.x0 && p.x < z.x1 && p.z > z.z0 && p.z < z.z1 && p.y > z.y0 && p.y < z.y1 ? .3 : 1;   // from indoors the rocks are only seen through a window
     var inn = room !== 1, dl = lv.dyn.doorL, shut = inn && dl && Math.abs(dl.rotation.y) + Math.abs(lv.dyn.doorR.rotation.y) < .06;   // and nothing far off is: not behind the back wall, and with the doors shut not to seaward either
     for (i = 0; i < n; i++) {

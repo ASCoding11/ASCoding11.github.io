@@ -27,7 +27,10 @@ there were other rounds.
 - **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
 - **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
   fall when you hop into them.
-- **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
+- **Do As I Say**: the photographer shouts an order and you have a moment to do it. Of the seven photos, three have one plain order, two have the photographer changing
+  their mind 2.2 seconds before the flash (`left>right`), and two want two things at once (`left+jump`). `DRILL` in `core.js` says which photo gets which, `asks(S)` gives what
+  counts right now, and the picture on the wall, the words and the bots all go by that. Freeze means stopping within the last second: standing still from the start doesn't count.
+  No hug or spread orders with two players.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
 - **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
   countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
@@ -165,7 +168,7 @@ there were other rounds.
   can see that phone knows.
 - **on Ice**, **on the Moon**, **in a Gale**, **in the Dark** and **at Sea** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
   go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
-  could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
+  could stay up, nor Do As I Say, where too many went over the edge. From the second show on, one round in the middle has it too.
   Bad Photographer goes with the fan and the Dark. Not with Ice (nobody can turn round in time: the photographer made 61 a photo against 10 with two players, 34 against
   16 with eight) and not at Sea (everybody slides out of the picture: 44 against 27 with three, 36 against 22 with five).
 - **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo

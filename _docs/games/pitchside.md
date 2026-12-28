@@ -118,7 +118,8 @@ in the gaps between the stands (its clouds are painted three times, one picture-
 where the picture's ends meet), a mowed pitch with worn goalmouths, contact shadows and a close camera on the scorer
 (`G.cele`). In play it draws about 35 calls and 40,000 triangles on computers, shadows included (46 and 62,000 in the busiest
 moments), and about 30 and 30,000 on phones; before the photo-real people it was 36 and 90,000 on computers. What they cost
-is the download: 1.8 MB before you can play instead of 0.5 (the limit in `budgets-computer.json` was raised for it); a simulated second costs about 2 ms.
+is the download (the limit in `budgets-computer.json` was raised for it); a simulated second costs about 2 ms. Computers load the heads
+half-size (`small: 'heads'`), and only the player in the Locker gets the full-size face (`rig.sharpen()` in `buildMesh`).
 Two functions keep it there. A photo-real player has three sizes of his own (`m.size()`). `slim()` gives every `MK.human` body a second, coarser list of triangles over the same points,
 used for every shadow and for anyone under `SMALL` drawn pixels tall, so a player is still one shape and one draw
 call. `lighten()` runs after the camera moves and picks who gets it, and leaves out any stand, and the shadow of any

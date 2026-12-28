@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Showdown: cards read out loud": "Showdown: las cartas se leen en voz alta",
+    "Screen readers now read each Showdown card by its name, in English or Spanish.": "Los lectores de pantalla ahora leen cada carta de Showdown por su nombre, en inglés o en español.",
+    "Showdown": "Showdown",
+    "The message while it finds you a table is now in Spanish too.": "El mensaje mientras te busca una mesa ahora también está en español.",
+    "Slipstream: a missing message in Spanish": "Slipstream: un mensaje que faltaba en español",
+    "If the Grand Prix weekend or the Championship can't load, Slipstream now says so in Spanish too.": "Si el fin de semana de Gran Premio o el Campeonato no se pueden cargar, Slipstream ahora también lo dice en español.",
+    "Slipstream": "Slipstream",
     "Dark Splash explains connection trouble in Spanish": "Dark Splash explica los problemas de conexión en español",
     "When Dark Splash can't reach the game server, or a room is full, the message now shows in Spanish too, with what to try next.": "Cuando Dark Splash no puede llegar al servidor del juego, o una sala está llena, el mensaje ahora también sale en español y dice qué probar.",
     "Dark Splash": "Dark Splash",
