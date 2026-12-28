@@ -585,6 +585,10 @@ export default {
                 for (const [n, h] of [['foot_l', .14], ['foot_r', .14], ['hand_l', .1], ['hand_r', .1]]) { const down = q[n].y < h && Math.abs(q[n].y - last[n].y) < .006; if (!down) held[n] = null; else { held[n] = held[n] || q[n].clone(); out.slide = Math.max(out.slide, Math.hypot(q[n].x - held[n].x, q[n].z - held[n].z)); } }
                 for (const [k, f] of [['calf_l', 'foot_r'], ['calf_r', 'foot_l']]) if (q[k].y < .2 && q[f].y < .15 && q[f === 'foot_r' ? 'calf_r' : 'calf_l'].y > .25) out.kneel = true;
               }
+              if (i > 22 && a.held && a.held.userData.oneHandMelee && q.hand_r.y < .4) a.held.traverse(o => {   // (the stick in the hand that is on the ground)
+                if (!o.isMesh) return; o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox;
+                for (let c = 0; c < 8; c++) { const p = new T.Vector3(c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld), h = hill ? W.skin(p.x, p.z, a.root.position.y - 1.5, a.root.position.y + 1.5) : null; out.stick = Math.max(out.stick || 0, (h === null ? a.root.position.y : h) - p.y); }
+              });
               out.end = { apart: side('foot_l', 'foot_r'), hips: q.pelvis.y }; last = q; run();
             }
             return out;
@@ -598,6 +602,7 @@ export default {
         t.check(r.slide < .02, 'a planted hand or foot slides, ' + how);
         t.check(r.sunk < (x === 428 ? .02 : .09), 'he goes into the ground, ' + how);
         t.check(r.jump < .12, 'he jumps as the fall hands over, ' + how);
+        t.check(!(r.stick > .12), 'the stick in his hand goes into the ground while he leans on that hand, ' + how);
         t.check(r.end.apart > .12 && r.end.apart < .55 && r.end.hips > .74, 'he does not end on his feet, ' + how);
       }
     },
@@ -798,6 +803,7 @@ export default {
     { name: 'the last time is the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'the place in a chapter is not kept', file: 'js/menu.js', find: 'if (at) part(c, at); else N.play(c);', put: 'N.play(c);', test: 'the chapter list opens what you have reached, keeps your place in each, and a slower time is not the best' },
     { name: 'every body is as thin as the bare joints', file: 'js/rag.js', find: 'rag.girth = girth(actor); rag.rad = {};', put: 'rag.girth = { b: {}, f: {} }; rag.rad = {};', test: 'every body knocked down lies on the ground, face up and face down, on flat quay and on the raised paving: the thick ones are not sunk in it' },
+    { name: 'the stick in a planted hand digs into the ground', file: 'js/chars.js', find: 'var club = gun && this.held.userData.oneHandMelee;', put: 'var club = false;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a far man gets up by the old squat', file: 'js/chars.js', find: "var gu = this.moveOf('getUp');", put: "var gu = lod < 2 && this.moveOf('getUp');", test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },

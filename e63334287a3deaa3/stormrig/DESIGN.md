@@ -254,6 +254,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (LOD 2) it is the same pose (about 0.1 ms more for each far man while he is getting up). A stepping foot leaves the ground,
   goes, and is set down, so it does not skate. On a hill he gets up off the slope he is on. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+  A man with a stick in his hand plants that hand like the other: the hand lies along the slope (`palmDown` takes it), which
+  lays the stick on the ground. A gun is still held up off it. Before, the wrist was held
+  14 cm up and the stick ran up to 41 cm into the ground. Each finger is measured against the ground under itself, not under
+  the wrist, or a hill lifts the whole hand.
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
