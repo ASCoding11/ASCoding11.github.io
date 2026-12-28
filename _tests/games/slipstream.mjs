@@ -1,4 +1,5 @@
 // Slipstream
+import { onlineTest } from '../lib/online.mjs';
 const monza = t => t.eval(() => { __ss.prefs.track = __ss.TRACKS.findIndex(q => q.id === 'it-1922'); });
 const race = async (t, alone) => { await monza(t); await t.press(alone ? '#solo' : '#practice'); await t.press('#ready'); await t.needs(() => __ss.state === 'race', 5000, 'the race never began'); await t.run(400); };
 // a bot drives your car to the flag, without drawing the way there
@@ -12,6 +13,17 @@ const gas = (t, ms) => (t.touch ? t.run(ms) : t.key('ArrowUp', ms));     // on a
 const drive = async (t, btn = '#practice') => { await t.press(btn); await t.press('#ready'); await t.needs(() => __ss.state === 'race' && __ss.clock > __ss.race.go, 9000, 'the lights never went out'); };
 const over = async t => { await t.needs(() => !document.querySelector('#results').hidden, 20000, 'no results after the last lap'); await t.run(300); };
 const mine = t => t.eval(() => { const r = document.querySelector('#resTable tr.me'); return [...r.children].map(x => x.textContent.trim()); });
+const CHAMP = 'a championship adds up the points of every race, for drivers and teams, and goes on where you left it', TYRES = 'a long Grand Prix wants one stop for other tyres: 30 s without it, nothing with it', DRS = 'DRS opens close behind another car from the second lap on, never on the first or far behind, and makes you faster', RESULT = 'online, both windows show the same result, with the penalty in it';
+// in the weekend's screens: wait for a button of theirs, and press it
+const wk = async (t, a, ms = 15000) => { await t.needs(a => !!document.querySelector(`#wkCard [data-a="${a}"]:not([disabled])`), ms, `no “${a}” button in the weekend’s screens`, a); await t.press(`#wkCard [data-a="${a}"]`); };
+const go = t => t.needs(() => __ss.state === 'race' && __ss.clock > __ss.race.go, 14000, 'the lights never went out');
+// the weekend's results: a row for each car, in order, as [driver, team, penalty, points]
+const list = async t => { await t.needs(() => !!document.querySelector('#wkCard td.pen'), 20000, 'no results after the last lap'); return t.eval(() => [...document.querySelectorAll('#wkCard tbody tr')].map(r => [r.querySelector('.d').textContent.trim(), r.querySelector('.tm').textContent, r.querySelector('.pen').textContent, +r.lastElementChild.textContent || 0])); };
+const ROOM = {
+  join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ss.state === 'lobby' && __ss.mode === 'online' && !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
+  players: () => __ss.Net.liveHumans().length,
+};
+
 export default {
   limit: 240,
   ready: () => window.__ss && __ss.race && __ss.world,
@@ -83,10 +95,43 @@ export default {
     'the number of laps is kept': async t => {
       await t.press('#practice'); await t.press('#lbLaps [data-v="3"]'); await t.run(200); await t.load(true); t.same(await t.eval(() => [__ss.prefs.laps, document.querySelector('#lapsSeg [aria-checked=true]').textContent]), [3, '3'], 'the laps after opening the game again');
     },
+    [CHAMP]: async t => {
+      // the standings: drivers (0) or teams (1), as name and points; and the same added up from the results of the races
+      const table = n => t.eval(n => [...document.querySelectorAll('#wkCard table')[n].querySelectorAll('tbody tr')].map(r => r.querySelector('.d').textContent.replace(/ ?[▲▼]\d+/, '').trim() + ' ' + r.lastElementChild.textContent).sort(), n), races = [], sum = k => { const s = {}; for (const r of races.flat()) s[r[k]] = (s[r[k]] || 0) + r[3]; return Object.entries(s).map(e => e.join(' ')).sort(); }, round = () => t.text('#wkCard .cal .now');
+      const start = async () => { await wk(t, 'skipq'); await wk(t, 'race'); await go(t); }, check = async when => { t.same(await table(0), sum(0), 'the drivers’ points ' + when); t.same(await table(1), sum(1), 'the teams’ points ' + when); };
+      await t.press('#chBtn'); await t.needs(() => !!document.querySelector('#wkCard [data-k="n"]'), 9000, 'the championship never opened'); await t.press('#wkCard [data-k="n"][data-v="5"]'); await t.press('#wkCard [data-k="laps"][data-v="3"]'); await wk(t, 'go'); await start(); await lastLap(t, 40, 14, 220); await gas(t, 2500); races.push(await list(t));
+      const p = races[0].map(r => r[3]); t.check(p.length === 22 && p.slice(0, 10).every((n, i) => n > (p[i + 1] || 0)) && p.slice(10).every(n => !n), 'the points down the results: ' + p); await wk(t, 'hub'); await check('after the first race'); t.check(/^2 /.test(await round()), 'the next race is not the second: ' + await round());
+      await t.load(true); await t.press('#chBtn'); await t.needs(() => !!document.querySelector('#wkCard .cal'), 9000, 'the season is gone after opening the game again'); await check('after opening the game again'); t.check(/^2 /.test(await round()), 'the next race then is not the second: ' + await round());
+      await start(); await finish(t); await t.eval(() => { __ss.auto = false; }); races.push(await list(t)); await wk(t, 'hub'); await check('after the second race'); t.check(/^3 /.test(await round()), 'the next race is not the third: ' + await round());
+    },
+    [TYRES]: async t => {
+      // to the last lap with everybody else's stop done; your line in the results
+      const end = async () => { await t.eval(() => { for (const c of __ss.race.cars) if (c !== __ss.race.me) c.ty.used = [1, 2]; }); await lastLap(t, 60, 14, 220); await gas(t, 2500); const l = await list(t), me = await t.eval(() => [...document.querySelectorAll('#wkCard tbody tr')].findIndex(r => r.className === 'me')); return [me + 1, l[me][2]]; };
+      await monza(t); await t.press('#gpBtn'); await t.needs(() => !!document.querySelector('#wkCard [data-k="ty"]'), 9000, 'the weekend never opened'); for (const [k, v] of [['laps', 10], ['q', 0], ['ty', 1]]) await t.press(`#wkCard [data-k="${k}"][data-v="${v}"]`); await wk(t, 'go'); await wk(t, 'race'); await go(t); const [p, pen] = await end(); t.same(pen, '+30s', 'the penalty for a race without a stop'); t.check(p > 1, 'first over the line without a stop is still first');
+      // a stop at the end of the seventh lap: a bot drives there, you call it with P
+      await wk(t, 'again'); await wk(t, 'race'); await go(t); await t.eval(() => { const S = __ss, c = S.race.me, L = S.track.L, a = S.posAt(7 * L - 900, 0); Object.assign(c, { x: a.x, z: a.z, h: a.h, idx: a.i, P: 7 * L - 900, s: L - 900, lat: 0, k: 6, v: 60, ex: null }); c.ty.w = 0.6; S.auto = true; }); const kinds = () => t.eval(() => new Set(__ss.race.me.ty.used).size); t.same(await kinds(), 1, 'kinds of tyre before the stop'); await t.key('p', 60); await t.needs(() => !!__ss.race.me.pit, 25000, 'P does not bring you into the pit lane at the end of the lap'); await t.needs(() => !__ss.race.me.pit, 60000, 'the car never came out of the pit lane');
+      await t.eval(() => { __ss.auto = false; }); t.same([await kinds(), await t.eval(() => __ss.race.me.ty.w < 0.1)], [2, true], 'kinds of tyre after the stop, and are they new'); t.same(await end(), [1, ''], 'your place and penalty after a race with a stop');
+    },
+    [DRS]: async t => {
+      // on the way to the first DRS zone in this lap (0 is the first), one car so many metres in front of you, the rest far behind; in the zone you press E, or not. Is it open, and how fast are you two seconds later, from 75 m/s at the start of the zone and nobody near
+      const chase = async (lap, gap, press = true) => {
+        await t.eval(([lap, gap]) => { const S = __ss, R = S.race, L = S.track.L, D = S.track.drs; R.go = S.clock - 200000; R.drsLog = D.map(() => []); let n = 0; for (const c of [R.me, ...R.cars.filter(c => c !== R.me)]) { const P = lap * L + D[0].det - 200 + (n === 1 ? gap : -n * 100), a = S.posAt(P, 0); Object.assign(c, { x: a.x, z: a.z, h: a.h, idx: a.i, P, s: ((P % L) + L) % L, lat: 0, k: Math.floor(P / L), v: 60, ex: null, dirty: false, lastB: Math.floor(P / 20) + 20, drsPrevP: P, drsOk: null, drsOpen: false, drsZone: -1, slip: 0 }); n++; } }, [lap, gap]);
+        await t.needs(() => __ss.race.me.drsZone === 0, 9000, 'you never got to the DRS zone'); await (press ? t.key('e', 50) : t.run(67)); const open = await t.eval(() => !!__ss.race.me.drsOpen);
+        await t.eval(lap => { const S = __ss, R = S.race, L = S.track.L; let n = 0; for (const c of [R.me, ...R.cars.filter(c => c !== R.me)]) { const P = lap * L + S.track.drs[0].a + 30 - n++ * 100, a = S.posAt(P, 0); Object.assign(c, { x: a.x, z: a.z, h: a.h, idx: a.i, P, s: ((P % L) + L) % L, lat: 0, v: 75, drsPrevP: P, slip: 0 }); } }, lap); await t.run(2000); return [open, await t.eval(() => __ss.race.me.v)];
+      };
+      await drive(t); await t.eval(() => { __ss.aid.st = __ss.aid.brk = 1; }); await t.page.keyboard.down('ArrowUp'); const near = await chase(1, 40), shut = await chase(1, 40, false), far = await chase(1, 160), first = await chase(0, 40);
+      t.same([near[0], shut[0], far[0], first[0]], [true, false, false, false], 'is it open: with E 40 m behind a car, without E, with E 160 m behind it, with E 40 m behind it on the first lap'); t.check(near[1] > shut[1] + 0.5, `two seconds with DRS take you to ${near[1].toFixed(1)} m/s, without it ${shut[1].toFixed(1)}`);
+    },
+    [RESULT]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      await a.press('#ready'); await b.press('#ready'); a.need(await both(20000, async () => await a.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go) && await b.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go)), 'both are ready and the race never starts'); await both(500);
+      // the last lap: the first player 60 m in front of the second, but with 5 s to add; the computers far behind (the host drives those)
+      const now = await a.eval(() => __ss.Net.now()), set = (t, left, pen) => t.eval(([go, left, pen]) => { const S = __ss, R = S.race, L = S.track.L; R.go = go; let n = 0; for (const c of R.cars) { if (c.ctrl === 'remote') continue; const P = R.laps * L - left - (c === R.me ? 0 : 700 + 14 * n++), lat = n % 2 ? -3 : 3, p = S.posAt(P, lat); Object.assign(c, { x: p.x, z: p.z, h: p.h, idx: p.i, P, s: P % L, lat, k: R.laps - 1, v: 70, lastCross: 110, best: 90 + n, ex: null, dirty: false, lastB: Math.floor(P / 20) + 20 }); } R.me.pen = pen; }, [now - 200000, left, pen]);
+      await set(a, 200, 5); await set(b, 260, 0); for (const t of [a, b]) await t.page.keyboard.down('ArrowUp'); a.need(await both(40000, async () => await a.seen('#results') && await b.seen('#results')), 'everybody is over the line and there are no results in both windows'); for (const t of [a, b]) await t.page.keyboard.up('ArrowUp'); await both(500);
+      const top = t => t.eval(() => [...document.querySelectorAll('#resTable tbody tr')].slice(0, 2).map(r => [r.cells[2].textContent.trim().split(' ')[0], r.cells[4].textContent, r.cells[5].textContent])), x = await top(a), y = await top(b); a.same([x.map(r => r[0]), x.map(r => r[2])], [['tester02', 'tester01'], ['', '+5s']], 'the first two in the results, and their penalties'); a.same(y, x, 'the same two lines in the other window'); a.same([await a.text('#resTitle'), await b.text('#resTitle')], ['You finished P2', 'You won!'], 'the words above in the two windows');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ss.state === 'lobby' && __ss.mode === 'online' && !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
-    players: () => __ss.Net.liveHumans().length,
+    ...ROOM,
     then: async (a, b, both) => {
       await a.press('#ready'); await b.press('#ready'); a.need(await both(20000, async () => await a.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go) && await b.eval(() => __ss.state === 'race' && __ss.Net.now() > __ss.race.go)), 'both are ready and the race never starts');
       const from = await a.eval(() => __ss.race.me.P);
@@ -95,6 +140,15 @@ export default {
     },
   },
   breaks: [
+    { name: 'the season is not saved', file: 'weekend.js', find: "store.set('season',season)", put: '0', test: CHAMP },
+    { name: 'only the last race counts', file: 'weekend.js', find: 'x.p+=p;', put: 'x.p=p;', test: CHAMP },
+    { name: 'nobody has to stop', file: 'weekend.js', find: 'c.pen=(c.pen||0)+STOP_PEN;', put: '', test: TYRES },
+    { name: 'a stop does not count', file: 'weekend.js', find: 'const stopped=c=>new Set(c.ty.used).size>1;', put: 'const stopped=c=>false;', test: TYRES },
+    { name: 'P does nothing in the race', file: 'weekend.js', find: "if(KB.is('pit',code)){act('pit');return true}", put: '', test: TYRES },
+    { name: 'DRS on the first lap too', find: 't-ahead<=DRS_GAP&&c.P>=L&&!race.attract', put: 't-ahead<=DRS_GAP&&!race.attract', test: DRS },
+    { name: 'DRS however far behind', find: 't-ahead<=DRS_GAP&&c.P>=L&&!race.attract', put: 'c.P>=L&&!race.attract', test: DRS },
+    { name: 'DRS makes nobody faster', find: '*(c.drsOpen?DRS_V:1)', put: '', test: DRS },
+    { name: 'the others never hear of a penalty', find: ':0),pn:c.pen||0})}', put: ':0),pn:0})}', test: RESULT },
     { name: 'the brake light never turns red', find: 'if(c.v>at(.2)*(brakeCue===2?.99:1.03))q=2;else ', put: '', test: 'braking when the button turns red gets you round, with slow thumbs', size: 'phone' },
     { name: 'the old narrow view', find: "const tallView=()=>touchUI&&!QUIZ_ON?", put: 'const tallView=()=>false?', test: 'an upright phone sees round every corner, and the whole of your car', size: 'phone' },
     { name: 'notes in the middle again', find: "toggle('own',!QUIZ_ON)", put: "toggle('own',false)", test: 'notes stay off your car', size: 'phone' },
