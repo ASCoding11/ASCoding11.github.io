@@ -221,7 +221,7 @@
     NB = A.NB;
     MASK.upper = A.mask(function (n) { return /^(spine_0[123]|neck_01|Head)$/.test(n) || ARMRE.test(n) ? 1 : 0; });
     MASK.lower = A.mask(function (n) { return MASK.upper[A.idx[n]] ? 0 : 1; });
-    MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; });
+    MASK.arms = A.mask(function (n) { return ARMRE.test(n) ? 1 : 0; }); MASK.body = A.mask(function (n) { return ARMRE.test(n) ? 0 : 1; });
     PEL = A.idx.pelvis * 4; SP1 = A.idx.spine_01 * 4;
     // the hips' forward in the pelvis joint's own frame (from the standing idle, which faces straight ahead)
     var c0 = A.clips.idle.q, q0 = [-c0[PEL], -c0[PEL + 1], -c0[PEL + 2], c0[PEL + 3]], v = [0, -1, 0];
@@ -560,7 +560,8 @@
     return m;
   };
 
-  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) { m.fadeOut = 0.15; m.eased = true; } } }); };
+  // knock: seconds, for a blow that a hit breaks off. The swing stops where it is, the body lets go in the usual .15 s and the arms take this long to fall. Let go in .15 s with the swing still running, they whipped half a metre in a frame
+  AP.endMove = function (name, knock) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) { m.fadeOut = knock || 0.15; m.eased = true; if (knock) { m.speed = 0; m.snap = 0; m.knock = true; } } } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
@@ -995,6 +996,7 @@
         if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
         if (sp1) turn += sp1.v * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
         if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower, m.was2); A.mix(P, T1, w, MASK.upper, m.was); }
+        else if (d.mask === 'full' && m.knock) { var bw = w * (1 - M.smooth(M.clamp(m.fadeT / 0.15, 0, 1))) / Math.max(leftOf(m), 0.001); holdPel(m, bw, P, T1); A.mix(P, T1, bw, MASK.body, m.was); A.mix(P, T1, w, MASK.arms, m.was); }
         else if (d.mask === 'full') { holdPel(m, w, P, T1); A.mix(P, T1, w, null, m.was); }
         else if (d.mask === 'strike') { mixUpper(P, T1, w * nb, T2, 0, m.was); A.mix(P, T1, w * nb * still, null, m.was2); }
         else if (d.mask === 'pickup') { var lw = w * nb * (1 - M.smooth(sp / 0.8)); A.mix(P, T1, lw, MASK.lower); mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D, m.was); }
