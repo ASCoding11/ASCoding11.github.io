@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Trivium: your streak and bests are always kept": "Trivium: tu racha y tus récords siempre se guardan",
+    "Trivium": "Trivium",
+    "Start the daily ten just before midnight and finish after it: your streak carries on.": "Empieza las diez del día justo antes de la medianoche y termínalas después: tu racha sigue.",
+    "Close the page right after an answer and it still counts: the daily ten at the tenth, a Survival or Blitz best at the answer that beats it.": "Cierra la página justo después de responder y cuenta igual: las diez del día con la décima respuesta, y un récord de Supervivencia o Blitz con la respuesta que lo supera.",
+    "The menu no longer shows a streak you have already lost.": "El menú ya no muestra una racha que ya perdiste.",
     "Docket's pages now say it works with Moodle and Schoology": "Las páginas de Docket ya dicen que funciona con Moodle y Schoology",
     "Docket": "Docket",
     "Docket's page, its guide and its Productivity write-up used to mention only Canvas. Now they name Moodle and Schoology too.": "La página de Docket, su guía y su texto en Productivity solo mencionaban Canvas. Ahora también nombran Moodle y Schoology.",
