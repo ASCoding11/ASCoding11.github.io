@@ -1,5 +1,5 @@
 """Second-hand books: shelves to the ceiling with a ladder on a rail, tables of what nobody has read twice, and the cat, who owns the place."""
-from kit import *; from stuff import *; from corner import *; from homes import bookwall, shade, rug
+from kit import *; from stuff import *; from corner import *; from homes import bookwall, shade, rug; from dress import corkboard, umbrellas, fan, mat, bell, flowers, newspaper, stamps
 def pile(R, x, y, z, n, seed, yaw=0):   # books lying on each other
     r = np.random.default_rng(seed); C = '#5a2a26 #2c3e50 #46513c #7d6a4a #2b2723 #7a4030 #b5ab8c #3f3a50 #28413e #94804e'.split()
     for i in range(n):   # two boards, a spine, and the block of pages set in between them
@@ -7,7 +7,7 @@ def pile(R, x, y, z, n, seed, yaw=0):   # books lying on each other
         with R.frame(x + r.uniform(-.012, .012), y, z + r.uniform(-.012, .012), yaw + r.uniform(-.25, .25) + (PI if r.random() < .4 else 0)): R.box(0, 0, 0, w, .003, d, 'paper', c, bevel=0); R.box(.004, .003, 0, w - .014, h - .006, d - .012, 'paper', '#d9cfb2', bevel=0); R.box(-w / 2 + .003, .002, 0, .006, h - .004, d, 'paper', c, bevel=0, skip='bn'); R.box(0, h - .003, 0, w, .003, d, 'paper', c, bevel=0)
         y += h
 def make():
-    ZP, ZE = 7.6, 9.8; R = shell('books', 5.0, ZP, ZE, ('oldplanks', '#8f6f4c'), ('plaster', '#e0d3b4'), '#23402f', '#ecd9a8', ['BOOKS', 'DOG-EARED BOOKS', 'ONCE READ', 'THE LAST CHAPTER'], ['food', 'home'], dside=-1, stone=('out:paint', '#23402f'), base='#1b3024', bd=-1.6, title='Second-hand books', font='PlayfairDisplay', metal='#23402f', ceil='#e2d8c0', trim='#a5813e', dress=[('#23402f', '#ecd9a8'), ('#5a2320', '#f0dcb0'), ('#1f2f4a', '#e9dfc4'), ('#33241a', '#e8cf94')])
+    ZP, ZE = 7.6, 9.8; R = shell('books', 5.0, ZP, ZE, ('oldplanks', '#8f6f4c'), ('plaster', '#e0d3b4'), '#23402f', '#ecd9a8', ['BOOKS', 'DOG-EARED BOOKS', 'ONCE READ', 'THE LAST CHAPTER'], ['food', 'home'], dside=-1, stone=('out:paint', '#23402f'), base='#1b3024', bd=-1.6, title='Second-hand books', font='PlayfairDisplay', metal='#23402f', ceil='#e2d8c0', trim='#a5813e', dress=[('#23402f', '#ecd9a8'), ('#5a2320', '#f0dcb0'), ('#1f2f4a', '#e9dfc4'), ('#33241a', '#e8cf94')], skirt=(.17, '#5a3b26'), crown=(.09, '#cdbf9c'))
     a, b = R.a, R.b; bookwall(R, b, 3.95, -PI / 2, 5.6, 2.55, 7); bookwall(R, a, 4.2, PI / 2, 4.6, 2.35, 6)
     R.tube([(b - .4, 2.42, 1.25), (b - .4, 2.42, 6.65)], .014, 'brass', '#a5813e', n=8); [R.tube([(b - .42, 2.5, z + s * .2), (b - 1.0, .02, z + s * .2)], .02, 'walnut', '#7a5232', n=8) for z in (5.75,) for s in (-1, 1)]; [R.box(b - .42 - .58 * k / 8, 2.5 - 2.48 * k / 8, 5.75, .07, .022, .4, 'walnut', '#7a5232', bevel=.003) for k in range(1, 8)]; R.solid(b - .72, 0, 5.75, .5, 1.2, .45, 0, 'wood')
     for i, (l, z) in enumerate((('CRIME', 2.1), ('TRAVEL', 3.6), ('LOVE', 5.1))): im = sign(400, 104, '#1b3024', [(l, 'PlayfairDisplay', '#f0dfb0', .5, .6)], '#a5813e'); wallpic(R, im, b - .375, 2.58, z, .5, .13, -PI / 2, size=(170, 44))
@@ -24,4 +24,11 @@ def make():
     [pile(R, a + .3, 0, 6.75, 9, 81), pile(R, a + .33, 0, 7.05, 6, 82), pile(R, b - .3, 0, 7.0, 11, 83)]; rug(R, .1, 3.4, 1.7, 3.9, '#4d2b28')
     [pendant(R, x, C, z, .7, .17, '#23402f', 2.6) for x, z in ((.15, 2.5), (.15, 4.35), (cx, 6.3))]; [downlight(R, x, C, z, 2.0) for x, z in ((b - .95, 2.4), (b - .95, 4.2), (a + .95, 3.2), (a + .95, 5.2), (a + .8, 1.3))]; downlight(R, 0, C, 5.4, 1.1, group='B'); downlight(R, .8, C, 1.0, 1.4, group='B'); camera(R, 'cam0', a, 2.85, 7.2, PI / 2 + .8)
     for n, x, z, y in (('clerk', cx + .1, 6.98, PI), ('counter', cx - .1, 5.72, 0), ('till', cx - .3, 7.0, PI), ('tips', cx - .72, 5.72, 0), ('table', -.75, 4.0, PI / 2)): R.point(n, x, 0, z, y, kind='stand')
+    # by the door: what is going on around here, and what people came in with; a fan over the tables, a box nobody has to pay for
+    corkboard(R, a, 1.58, 1.02, PI / 2, .96, .74, [('READING ALOUD', ['Thursdays at seven', 'bring a chair'], '#f3e7c4', '#8a2a20'), ('LOST: GREY CAT', ['answers to nothing', 'last seen in POETRY'], '#ffffff', '#23211c'), ('CHESS', ['Sundays, back room', 'beginners lose too'], '#cfe0d6', '#23402f'), ('ROOM TO LET', ['fourth floor, quiet', 'no drums, no brothers'], '#f6f2e6', '#1f4f7a'), ('PIANO LESSONS', ['patience included', 'ask at the desk'], '#f0d9d2', '#7a2d16'), ('WANTED', ['volume two of', 'anything'], '#f3efe2', '#23211c')], 5)
+    umbrellas(R, a + .19, 1.68); mat(R, R.dx, .95, 1.0, .62); fan(R, .15, C, 3.42, drop=.34, r=.58)
+    with R.frame(1.56, 0, 6.42, .22):
+        for s in (-1, 1): R.box(s * .2, 0, 0, .012, .27, .34, 'paper', '#a8845a', bevel=0); R.box(0, 0, s * .17, .4, .27, .012, 'paper', '#a8845a', bevel=0); R.box(s * .29, .235, 0, .19, .006, .33, 'paper', '#b08d62', bevel=0, tilt=0)
+        R.box(0, .01, 0, .39, .01, .33, 'paper', '#8a6a44', bevel=0); [pile(R, (-.1, .09)[i], .02, (-.02, .03)[i], (7, 5)[i], 60 + i, (.1, 1.5)[i]) for i in range(2)]; im = sign(200, 90, '#f4ead0', [('FREE. REALLY.', 'PermanentMarker', '#8a2a20', .5, .42)]); wallpic(R, im, 0, .13, -.178, .3, .135, PI, size=(200, 90)); R.solid(0, 0, 0, .44, .3, .38, 0, 'wood')
+    bell(R, cx - .06, .99, 6.12); newspaper(R, cx - .62, .99, 6.5, .35, 'RAIN AGAIN'); flowers(R, 1.72, .47, .6, .9, '#e6c25a', seed=3)
     return R

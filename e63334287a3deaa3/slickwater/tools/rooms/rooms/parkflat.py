@@ -1,6 +1,6 @@
 """An apartment on the ninth floor of Fifth Avenue, over the park: a gallery with a black and white floor, a drawing room along the avenue, a study, a bedroom, a dressing room, a kitchen with the
 service door. Hale pays the rent and calls it storage: the one who lives in it buys his paintings for him. Downstairs: parklobby.py. What happens: js/rooms/home.js."""
-from kit import *; from stuff import *; from grand import *; from art import hang, urn, mantelclock; from homes import *
+from kit import *; from stuff import *; from grand import *; from art import hang, urn, mantelclock; from homes import *; import dress as D
 X0, X1 = -8.6, 8.6; A, B = -4.25, 3.65; ZF, ZM, ZG, ZK = .32, 6.2, 8.75, 11.2; H = 3.0; FL = 25.89
 CRM = '#ebe6da'; BR = '#c0a060'; WAL = '#3e2a1e'; OAK = '#b08a5a'; T = .07
 def make():
@@ -36,13 +36,14 @@ def make():
     bird(R, 3.05, 6.9)
     # ---- the drawing room: two sofas, a low table, a mantel, the picture that matters over it, a piano
     rug(R, -.3, 3.2, 4.4, 3.3, '#9a9484'); sofa(R, -.3, 5.15, PI, 2.5, '#6f7d78'); sofa(R, 1.95, 3.0, -PI / 2, 1.9, '#6f7d78'); R.prop('modern_arm_chair_01', -2.55, 0, 2.2, 1.1, solid='wood', cover=True); R.prop('modern_coffee_table_01', -.3, 0, 3.3, PI / 2, solid='wood')
-    books(R, -.55, .42, 3.1, .3, .22, 7, .22); R.lathe([(0, .012), (.12, .01), (.17, .05), (.175, .05), (.12, .002), (0, .002)], -.1, .43, 3.6, 'enamel', '#24465a', 20)
+    books(R, -.52, .391, 3.12, .3, .22, 7, .22); R.lathe([(0, .012), (.12, .01), (.17, .05), (.175, .05), (.12, .002), (0, .002)], -.12, .39, 3.36, 'enamel', '#24465a', 20)
     with R.frame(A + .001, 1.0, 1.72), R.part('loot.painting', (0, 0, 0), kind='thing'):
         hang(R, 'veil', 0, .6, 0, 1.35, 1.0, PI / 2, 47, 'gilt', label=False)
     R.box(A + .0005, 1.12, 1.72, .001, .95, 1.3, 'paint', '#e9e4d8', bevel=0); R.spot((A + 1.0, H - .06, 1.72), (-.62, -.78, 0), 7, '#fff0d6', 40, .5, r=.05); R.spot((A + 1.0, H - .06, 1.72), (-.62, -.78, 0), 2.6, '#fff0d6', 40, .5, r=.05, group='B')
     R.box(A + .24, .3, 1.72, .44, .5, 1.7, 'walnut', WAL, bevel=.01); [R.box(A + .466, .33, 1.72 + o, .012, .44, .54, 'walnut', '#573b29', bevel=.006) for o in (-.56, 0, .56)]; [R.box(A + .24, 0, 1.72 + o, .3, .3, .04, 'chrome', None, bevel=.003) for o in (-.7, .7)]; R.solid(A + .24, 0, 1.72, .44, .82, 1.7, 0, 'wood'); shade(R, A + .24, .8, 1.1, .15, .22, 2.6, foot=.3); urn(R, A + .24, .8, 2.35, .7, kind=2)
     piano(R, 2.35, 1.35, -.5); shade(R, 2.9, 0, 5.6, .2, .28, 4.0, foot=1.45); R.spot((2.9, 1.4, 5.6), (0, -1, 0), 1.6, '#ffdca6', 150, .8, r=.1, group='B'); shade(R, -2.2, 0, 5.6, .2, .28, 4.0, foot=1.45); hang(R, 'sea', B, 1.7, 4.8, .9, .7, -PI / 2, 12, 'thin', label=False); R.prop('potted_plant_04', -3.8, 0, 5.75, .4, s=1.3)
     [downlight(R, x, H, z, 5.1) for x in (-2.6, -.3, 2.0) for z in (1.9, 4.4)]
+    dressing(R)
     # ---- the study: books, a glass desk, a safe behind a row of books that aren't
     bookwall(R, X0, 3.2, PI / 2, 4.6, 2.5); [R.spot((X0 + 1.3, H - .06, z), (-.7, -.7, 0), 6, '#ffe6bd', 55, .6, r=.06) for z in (1.6, 3.2, 4.8)]; [downlight(R, X0 + 1.3, H, z, .01) for z in (1.6, 3.2, 4.8)]; rug(R, -6.3, 3.0, 2.6, 2.6, '#6d6a5c'); R.box(-6.1, .72, 2.6, .8, .03, 1.7, 'walnut', OAK, bevel=.006); [R.box(-6.1, 0, 2.6 + s * .74, .7, .72, .04, 'chrome', None, bevel=.003) for s in (-1, 1)]; R.solid(-6.1, 0, 2.6, .8, .76, 1.7, 0, 'wood', cover=True); desk_lamp(R, -6.2, .75, 3.25, 3.0); R.spot((-6.2, 1.08, 3.25), (0, -1, 0), 2.4, '#ffd9a0', 130, .8, r=.08, group='B'); R.prop('dining_chair_02', -7.0, 0, 2.5, PI / 2 + .2, solid='wood')
     with R.frame(-6.05, .752, 2.45), R.part('loot.laptop', (0, 0, 0), kind='thing'): R.prop('classic_laptop', 0, 0, 0, -PI / 2, s=.72)
@@ -73,6 +74,30 @@ def make():
     for n, x, z, q in (('step', e, VZ + .7, PI), ('vestibule', e, VZ + 1.25, PI), ('home', e, VZ + 1.1, PI), ('gallery', e, 7.6, PI), ('hall', e, 7.6, PI), ('living', -.3, 4.15, PI), ('painting', A + 1.0, 1.75, -PI / 2), ('studydoor', A + .6, 3.475, -PI / 2), ('laptop', -5.35, 2.5, -PI / 2), ('safe', X0 + .9, ZM - .95, 0), ('kitchen', -5.15, 7.6, 0), ('servicedoor', sv, LZ + .6, PI), ('landing', sv, LZ + .95, PI), ('bedside', 5.6, 3.0, PI / 2), ('getup', 6.4, 4.85, -1.2), ('dressing', 4.9, 7.4, 0), ('watches', 6.1, 6.85, 0), ('sofa', -.3, 4.62, PI), ('pet', 3.05, 6.9, 0)): R.point(n, x, 0, z, q, kind='stand')
     R.point('bed', bx - .02 + .1, .56, bz - .45, -PI / 2, kind='lie')
     return R
+def dressing(R):   # the drawing room's walls and what a year of living with somebody else's pictures leaves about
+    Z = ZM; y = (.98, 2.62); lo = (.24, .82)
+    for x, z, q, w in ((-3.02, Z, PI, 1.95), (2.2, Z, PI, 2.3), (B, 5.02, -PI / 2, 1.9), (B, 1.75, -PI / 2, 1.8), (A, 5.22, PI / 2, 1.5)): D.panel(R, x, z, q, w, *y); D.panel(R, x, z, q, w, *lo)
+    D.panel(R, A, 1.85, PI / 2, 2.5, *y)
+    for x, z, q, w in (((A - 1.77) / 2, Z, PI, -1.77 - A), ((B + .77) / 2, Z, PI, B - .77), (B, (3.94 + Z) / 2, -PI / 2, Z - 3.94), (B, (ZF + 2.76) / 2, -PI / 2, 2.76 - ZF), (A, (4.42 + Z) / 2, PI / 2, Z - 4.42), (A, (ZF + 3.18) / 2, PI / 2, 3.18 - ZF)): D.rail(R, x, z, q, w, .88, CRM)
+    m = .55   # a moulding round the ceiling, a rose in the middle of it
+    for a, b, w, d in (((A + B) / 2, ZF + m, B - A - 2 * m, .05), ((A + B) / 2, Z - m, B - A - 2 * m, .05), (A + m, (ZF + Z) / 2, .05, Z - ZF - 2 * m), (B - m, (ZF + Z) / 2, .05, Z - ZF - 2 * m)): R.box(a, H - .022, b, w, .022, d, 'plaster', '#f2eee4', bevel=.008, skip='t')
+    # left of the doorway: a console, a big picture over it, a lamp, a jar, his post
+    x, z = -2.95, Z - .2; R.box(x, .76, z, 1.3, .035, .36, 'marble', '#2b302d', bevel=.006); R.box(x, .69, z, 1.22, .07, .3, 'walnut', WAL, bevel=.004); [R.box(x + s * .57, 0, z + o * .12, .04, .69, .04, 'brass', BR, bevel=.006) for s in (-1, 1) for o in (-1, 1)]; R.box(x, .16, z, 1.18, .025, .28, 'walnut', WAL, bevel=.004); R.solid(x, 0, z, 1.3, .8, .36, 0, 'wood', cover=True)
+    hang(R, 'fields', x, 1.68, Z, 1.25, .95, PI, 63, 'gilt', label=False, light=1); R.spot((x, H - .06, Z - .95), (0, -.8, .6), 5, '#fff0d6', 46, .6, r=.05)
+    urn(R, x + .42, .795, z, 1.05, kind=1); D.flowers(R, x - .4, .795, z + .02, 1.1, '#efe6da', seed=5); R.box(x + .02, .795, z - .04, .24, .012, .17, 'paper', '#e9e2d0', yaw=.2, bevel=0); R.box(x + .05, .807, z - .03, .22, .006, .11, 'paper', '#f5f2ea', yaw=-.25, bevel=0); books(R, x - .1, .185, z, PI, .7, 31, .26)
+    # right of it: a low bookcase, a clock that is wound by nobody, two small pictures
+    x, z = 2.15, Z - .16; W = 1.55; [R.box(x, h, z, W, .03, .3, 'walnut', WAL, bevel=.003) for h in (.06, .42, .8)]; [R.box(x + s * (W / 2 - .015), .0, z, .03, .8, .3, 'walnut', WAL, bevel=.003) for s in (-1, 1)]; R.box(x, .06, Z - .02, W - .04, .74, .015, 'walnut', '#2c1d15', bevel=0); R.box(x, .06, z, .025, .74, .28, 'walnut', WAL, bevel=0); R.solid(x, 0, z, W, .83, .3, 0, 'wood', cover=True)
+    for i, h in enumerate((.09, .45)): [books(R, x + s * (.37 + .03 * i), h, z, PI, .58 - .08 * ((i + s) % 2), 41 + i * 3 + s, .27) for s in (-1, 1)]
+    with R.frame(x + .1, .83, z, PI): mantelclock(R)
+    D.flowers(R, x - .5, .83, z, .8, '#c98a86', glass='#e7e2d6', seed=9); R.lathe([(0, 0), (.06, 0), (.065, .012), (.012, .03), (.01, .06), (.05, .1), (.062, .15), (.04, .2), (.015, .235), (0, .24)], x + .56, .83, z, 'brass', BR, 18)
+    for i, (k, u, h) in enumerate((('rings', 1.62, 1.7), ('stripes', 2.55, 1.62))): hang(R, k, u, h, Z, .62, .8, PI, 71 + i, ('thin', 'black')[i], label=False)
+    # on the low table and the floor by it: what he was reading
+    D.magazine(R, -.64, .391, 3.43, .35, 'VERSO', '#7a2a26', 3); D.magazine(R, -.61, .3985, 3.42, .12, 'LOTS', '#23394a', 4); D.magazine(R, .13, .391, 3.17, -.3, 'PLINTH', '#40523f', 6); mug(R, .2, .391, 3.47, '#e9e4d8', True); D.newspaper(R, -2.02, .024, 2.95, .5, 'PARK VIEW: FULL')
+    # a throw over the arm of the long sofa, crooked
+    with R.frame(.87, 0, 5.02, .05):
+        for a, b, w, h, dx in ((0, .592, .2, .018, 0), (.093, .27, .016, .33, 0), (-.093, .5, .016, .1, 0)):
+            R.box(a, b, 0, w, h, .56, 'wool', '#b98d5c', bevel=.007); e = .0012; [R.box(a, b - (0 if w < .1 else e), q, w + (2 * e if w < .1 else 0), h + (0 if w < .1 else 2 * e), .035, 'wool', '#e6dcc6', bevel=.006) for q in (-.2, -.13, .13, .2)]
+        for i in range(19): q = -.27 + i * .03; R.tube([(.093, .272, q), (.095 + .006 * (i % 3), .222 + .006 * (i % 2), q + .004 * (i % 3 - 1))], .0035, 'wool', '#cfae80', n=4, caps=False)
 def sofa(R, x, z, yaw, L, tint):   # long, low, on a steel sledge
     with R.frame(x, 0, z, yaw):
         R.box(0, .14, 0, L, .2, .92, 'wool', tint, bevel=.04); n = round(L / .8); [R.box(-L / 2 + .16 + (i + .5) * (L - .32) / n, .33, .07, (L - .32) / n - .02, .16, .72, 'wool', tint, bevel=.05) for i in range(n)]; R.box(0, .3, -.36, L, .46, .2, 'wool', tint, bevel=.06); [R.box(s * (L / 2 - .08), .3, .02, .16, .3, .88, 'wool', tint, bevel=.05) for s in (-1, 1)]; [R.box(-L / 2 + .42 + i * (L - .84), .47, -.14, .46, .4, .15, 'velvet', c, yaw=.2 - .4 * i, bevel=.06) for i, c in enumerate(('#b98f45', '#24465a'))]; [R.box(s * (L / 2 - .2), 0, 0, .03, .14, .8, 'chrome', None, bevel=.003) for s in (-1, 1)]; R.solid(0, 0, 0, L, .78, .92, 0, 'cloth', cover=True)

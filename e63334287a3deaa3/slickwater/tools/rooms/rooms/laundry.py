@@ -1,12 +1,12 @@
 """A laundromat: washers down one side, dryers two high down the other, a table to fold on, and one sock that has been there since spring."""
-from kit import *; from stuff import *; from corner import *
+from kit import *; from stuff import *; from corner import *; from dress import heap, corkboard, bottles, cart, magazine, newspaper, mat, flowers
 def drum(R, x, y, z, yaw, r, tint='#d3d6d6', cloth=None):   # the round door of a machine, facing yaw
     with R.frame(x, y, z, yaw):
         ring = [(math.cos(t) * r, math.sin(t) * r, .02) for t in np.linspace(0, 2 * PI, 19)]; R.tube(ring, .024, 'chrome', tint, n=7, caps=False); R.tube([(0, 0, -.004), (0, 0, .006)], r, 'plastic', '#1b1f23', n=20)
-        if cloth: [R.tube([(math.cos(t) * r * .45 - .06, math.sin(t) * r * .3 - r * .32, .007), (math.cos(t) * r * .45 + .07, math.sin(t) * r * .3 - r * .3, .009)], .05, 'wool', c, n=7) for t, c in zip((.4, 2.4, 4.4), cloth)]
+        for i, c in enumerate(cloth or ()): u = (-.34, .33, -.02)[i] * r; heap(R, u, -math.sqrt(r * r * .74 - u * u) + (0, 0, .3)[i] * r, .004, r * (.9, .92, 1.05)[i], r * (.6, .55, .6)[i], .075, c, int(abs(x * 97 + z * 31 + y * 53)) + i, nu=16, nv=5)
         R.box(r * .98, -.05, .03, .035, .1, .03, 'chrome', tint, bevel=.004)
 def make():
-    ZP, ZE = 8.2, 10.7; R = shell('laundry', 5.0, ZP, ZE, ('lino', '#b9c4c4'), ('paint', '#dfe8e6'), '#1f6f9a', '#ffffff', ['LAUNDROMAT', 'SPIN CITY LAUNDRY', 'WASH · DRY · FOLD', 'SUDS & CO.'], ['food', 'garage'], dside=1, stone=('out:paint', '#dfe3e0'), base='#355a6b', bd=-1.6, font='Anton', dado=None, title='Laundromat', dress=[('#1f6f9a', '#ffffff'), ('#1d3f73', '#f0f4f2'), ('#2a8a7a', '#ffffff'), ('#d8628a', '#ffffff')])
+    ZP, ZE = 8.2, 10.7; R = shell('laundry', 5.0, ZP, ZE, ('lino', '#b9c4c4'), ('paint', '#dfe8e6'), '#1f6f9a', '#ffffff', ['LAUNDROMAT', 'SPIN CITY LAUNDRY', 'WASH · DRY · FOLD', 'SUDS & CO.'], ['food', 'garage'], dside=1, stone=('out:paint', '#dfe3e0'), base='#355a6b', bd=-1.6, font='Anton', dado=None, title='Laundromat', dress=[('#1f6f9a', '#ffffff'), ('#1d3f73', '#f0f4f2'), ('#2a8a7a', '#ffffff'), ('#d8628a', '#ffffff')], skirt=(.12, '#4d6570', 'rubber'), crown=(.06, '#c6d2d0'))
     a, b = R.a, R.b; K = ('#c0392b', '#e9e4d6', '#2f5f8f', '#d8a53a', '#4a6b4a', '#6a4a6a')
     for i in range(7):
         z = 1.75 + i * .72; R.box(a + .36, .1, z, .68, .92, .69, 'paint', '#e9ecea', bevel=.012); R.box(a + .705, .82, z, .01, .16, .62, 'plastic', '#2a5f7f', bevel=.002); drum(R, a + .705, .5, z, PI / 2, .2, cloth=(K[i % 6], K[(i + 2) % 6], K[(i + 3) % 6]) if i % 3 != 1 else None); R.box(a + .712, .87, z + .2, .008, .05, .1, 'plastic', '#7ff0a0' if i % 3 != 1 else '#33403a', glow=2 if i % 3 != 1 else 0, bevel=0); R.tube([(a + .705, .9, z - .18), (a + .73, .9, z - .18)], .03, 'chrome', n=10)
@@ -26,4 +26,11 @@ def make():
     im = sign(520, 330, '#ffffff', [('LOST SOCKS', 'Anton', '#c0392b', .24, .2), ('are held for one year,', 'BebasNeue', '#1c1c1c', .52, .13), ('then they are ours', 'BebasNeue', '#1c1c1c', .74, .13)]); picture(R, im, a, 2.2, 4.9, .85, .55, PI / 2, frame='#8f9698', mat=0, surf='steel')
     clk = [strip(R, x, C, z, PI / 2, 1.2, 9) for x, z in ((-.6, 1.9), (-.6, 4.2), (.7, 3.0), (.7, 5.6), (-.6, 6.6))]; strip(R, .6, C, 7.6, 0, .6, 2.4, group='B'); camera(R, 'cam0', a, 2.75, 7.7, PI / 2 + .8)
     for n, x, z, y in (('clerk', .85, 7.65, PI), ('counter', .85, 6.25, 0), ('till', .6, 7.65, PI), ('tips', 1.35, 6.3, 0), ('fold', -.95, 4.4, PI / 2)): R.point(n, x, 0, z, y, kind='stand')
+    # a stripe somebody painted in a good year, what the neighbours want, a shelf of powder people left, a basket on wheels
+    for x, q in ((a, PI / 2), (b, -PI / 2)):
+        with R.frame(x, 0, (ZP + .3) / 2, q): R.box(0, 2.7, .001, ZP - .3, .13, .002, 'paint', '#1f6f9a', bevel=0, skip='n'); R.box(0, 2.63, .001, ZP - .3, .045, .002, 'paint', '#d8a53a', bevel=0, skip='n')
+    corkboard(R, a, 1.62, 1.12, PI / 2, .98, .76, [('ROOM TO LET', ['third floor, hot water', 'most days'], '#f3e7c4', '#1f4f7a'), ('DOG WALKER', ['big, small, rude', 'ask for Ines'], '#ffffff', '#8a2a20'), ('DRUMS FOR SALE', ['neighbours', 'will help you carry'], '#f0d9d2', '#23211c'), ('FOUND', ['one blue mitten', 'left hand'], '#cfe0d6', '#23402f'), ('MOVERS', ['two men, one van', 'no pianos'], '#f6f2e6', '#7a2d16'), ('GUITAR LESSONS', ['three songs', 'guaranteed'], '#e6e0f0', '#3a2f5a')], 9)
+    sz = 4.75; R.box(a + .13, 1.45, sz, .24, .024, 2.1, 'laminate', '#d9d6cb', bevel=.004); [R.box(a + .1, 1.33, sz + s * .85, .17, .12, .02, 'steel', '#8f9698', bevel=.002) for s in (-1, 1)]; bottles(R, a + .13, 1.474, sz, PI / 2, 2.0, 4)
+    R.cyl(-.95, .001, 6.55, .085, .004, 'steel', '#8f9698', n=20); [R.box(-.95 + i * .026, .0052, 6.55, .009, .001, .12, 'rubber', '#17191b', bevel=0) for i in (-2, -1, 0, 1, 2)]; stain(R, blob(256, 256, 8, .3, col=(44, 58, 64)), -1.05, 5.6, 1.5, 2.6); stain(R, tracks(200, 512, 14, .28), 1.05, 2.4, 1.3, 3.6)
+    cart(R, .02, 2.72, .22); mat(R, R.dx, .95, 1.0, .62); magazine(R, tx - .2, .9, 5.3, .5, 'YACHTS', '#2f5f8f', 3); magazine(R, tx - .14, .908, 5.27, .1, 'DOGS', '#c0392b', 5); newspaper(R, 1.62, 1.02, 7.0, .2, 'RAIN AGAIN'); flowers(R, .22, 1.02, 7.08, .8, '#e9e4d6', seed=6)
     return R

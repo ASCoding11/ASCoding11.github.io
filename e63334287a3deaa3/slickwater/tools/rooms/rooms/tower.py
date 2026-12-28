@@ -2,6 +2,7 @@
 window cleaners' cradle, a broom closet, the service stairs. 'the-viewing' (js/story/m15.js) finds its places here as tower.<name>: seven things worth seeing while Hale looks away."""
 from kit import *; from stuff import *; from grand import *; from art import hang, _mix
 from front import *
+import dress as D
 X0, X1 = -14.5, 14.5; H = 8.55; C0 = 8.2; ZB = 16.6; ZP = 16.75; ZC = 19.0; ZD = 21.2; ZR = 21.35; ZE = 25.7; C1 = 3.4; XL = 8.2; SD = 11.5
 PALE, GREEN, INK, BLOCK = '#c4bba8', '#2c3a34', '#1c2320', '#c3c5bd'; LIFTS = (-6.5, -4.3, 4.3, 6.5)
 def onwall(R, x, z, yaw): return R.frame(x, 0, z, yaw)   # +z looks into the room
@@ -41,7 +42,7 @@ def lobby(R):
     # the floor: pale terrazzo in a dark border, and the meridian itself, a line of brass with its degrees, from the door to the globe
     R.poly([(X0, .02), (X1, .02), (X1, ZB), (X0, ZB)], 0, 'terrazzo', '#8f8778'); [R.box(s * (X1 - .5), .0005, 8.4, .4, .003, 15.4, 'marble', INK, bevel=0) for s in (-1, 1)]; [R.box(0, .0005, z, 28.6, .003, .4, 'marble', INK, bevel=0) for z in (.9, ZB - .5)]
     R.box(0, .001, 8.4, .07, .005, 15.6, 'brass', '#c79a4e', bevel=0); [R.box(0, .001, 1.6 + i * .5, 1.5 if i % 5 == 0 else .6, .0045, .025, 'brass', '#c79a4e', bevel=0) for i in range(28)]
-    for i in range(6): im, d = pic(150, 70, '#8f8778'); text(d, (75, 36), f'{40 + i} N', font('Oswald', 46), '#e0b868'); R.decal(im, (1.28, .005, 1.5 + i * 2.5), (.82, .005, 1.5 + i * 2.5), (.82, .005, 1.7 + i * 2.5), (1.28, .005, 1.7 + i * 2.5), size=(75, 35))
+    for i in range(6): im, d = pic(150, 70, '#2f2a22'); d.rectangle([4, 4, 145, 65], outline='#c79a4e', width=4); text(d, (75, 35), f'{40 + i} N', font('Oswald', 40), '#e0b868'); R.decal(im, (1.28, .005, 1.5 + i * 2.5), (.82, .005, 1.5 + i * 2.5), (.82, .005, 1.7 + i * 2.5), (1.28, .005, 1.7 + i * 2.5), size=(75, 35))
     # the ceiling: three deep troughs of light
     xs = [X0, -9.4, -5.6, -1.9, 1.9, 5.6, 9.4, X1]; R.poly([(X0, .3), (X1, .3), (X1, ZB), (X0, ZB)], C0, 'plaster', '#d8d0bf', up=False)
     for x in (-7.5, 0, 7.5):
@@ -91,6 +92,56 @@ def model(R):   # the tower among its neighbours, on a plinth: everything else i
     for p, q in (((-a, a), (a, a)), ((a, a), (a, -a)), ((a, -a), (-a, -a)), ((-a, -a), (-a, a))): R.glass((x + p[0], g, z + p[1]), (x + q[0], g, z + q[1]), (x + q[0], g + 1.6, z + q[1]), (x + p[0], g + 1.6, z + p[1]))
     [R.box(x + p * a, g, z + q * a, .025, 1.6, .025, 'brass', BRONZE, bevel=0) for p in (-1, 1) for q in (-1, 1)]; [R.box(x, g + 1.6, z + q * a, 2.18, .025, .025, 'brass', BRONZE, bevel=0) for q in (-1, 1)]; [R.box(x + q * a, g + 1.6, z, .025, .025, 2.18, 'brass', BRONZE, bevel=0) for q in (-1, 1)]
     im = sign(420, 80, INK, [('HALE MERIDIAN, 1:900. DO NOT LEAN.', 'Oswald', '#d8b06a', .52, .36)]); wallpic(R, im, x, .5, z - 1.1, 1.1, .21, PI, glow=.2); R.spot((x, C0 - .4, z), (0, -1, 0), 26, '#fff0d8', 24, .4, .05)
+def dressing(R):   # what the money bought for the walls and the floor, and what the staff have left lying about under it
+    # the floor: brass strips between the pours, a ring of dark marble, and the wind rose the meridian runs through
+    for x in (-12, -9.6, -7.2, -4.8, -2.4, 2.4, 4.8, 7.2, 9.6, 12): R.box(x, .001, 8.4, .012, .0035, 14.6, 'brass', '#a98a4a', bevel=0)
+    for z in (3.5, 5.9, 10.9, 13.3): R.box(0, .001, z, 27.6, .0034, .012, 'brass', '#a98a4a', bevel=0)
+    c, y = 8.35, .0048; ring = lambda r0, r1, y, surf, tint, n=64: [R.quad((r1 * math.sin(a), y, c + r1 * math.cos(a)), (r1 * math.sin(b), y, c + r1 * math.cos(b)), (r0 * math.sin(b), y, c + r0 * math.cos(b)), (r0 * math.sin(a), y, c + r0 * math.cos(a)), surf, tint) for a, b in ((2 * PI * k / n, 2 * PI * (k + 1) / n) for k in range(n))]
+    ring(0.02, 3.3, y, 'marble', '#cdbfa4'); ring(2.86, 3.22, y + .0006, 'marble', INK); ring(3.22, 3.27, y + .0009, 'brass', '#c79a4e'); ring(2.8, 2.86, y + .0009, 'brass', '#c79a4e'); ring(1.5, 1.53, y + .0009, 'brass', '#c79a4e')
+    for k in list(range(1, 16, 2)) + list(range(2, 16, 4)) + list(range(0, 16, 4)):   # sixteen points, the four great ones last and on top
+        a = k * PI / 8; L = 2.74 if k % 4 == 0 else 2.2 if k % 2 == 0 else 1.45; q = .34 if k % 4 == 0 else .27 if k % 2 == 0 else .16; yy = y + (.0024 if k % 4 == 0 else .0018 if k % 2 == 0 else .0012)
+        p = lambda r, b: (r * math.sin(b), yy, c + r * math.cos(b)); w = PI / 4 if k % 2 == 0 else PI / 8
+        for sg, col in ((-1, INK if k % 4 else GREEN), (1, '#e6dcc4' if k % 4 else '#c79a4e')): t = [p(0, 0), p(q, a + sg * w), p(L, a)]; t = t if sg < 0 else [t[0], t[2], t[1]]; tri(R, t, 'marble' if k % 4 or sg < 0 else 'brass', col)
+    for k, n in enumerate('NESW'): im, d = pic(120, 120, INK); text(d, (60, 62), n, font('PlayfairDisplay', 96), '#e0b868'); a = k * PI / 2; r = 3.04; u, v = -r * math.sin(a), c + r * math.cos(a); h = .15; R.decal(im, (u + h, y + .0016, v - h), (u - h, y + .0016, v - h), (u - h, y + .0016, v + h), (u + h, y + .0016, v + h), size=None, key='rose' + n)
+    # the back wall: two bronze panels of the city as Hale sees it, six clocks for places he has never been to, and fins up the ends
+    with onwall(R, 0, ZB, PI):
+        for s in (-1, 1):
+            im = skyline(5 + s); R.box(s * 5.5, 3.25, .03, 5.0, 4.1, .06, 'brass', BRONZE, bevel=.015); wallpic(R, im, s * 5.5, 5.3, .062, 4.7, 3.8, 0); [R.box(s * 5.5, yy, .07, 5.1, .09, .1, 'brass', '#a9834a', bevel=.015) for yy in (3.2, 7.31)]
+            [R.spot((s * 5.5 + q, 7.6, .75), (0, -.8, -.5), 14, '#ffe0b0', 95, .7, .3) for q in (-1.3, 1.3)]; R.tube([(s * 5.5 - 2.2, 7.62, .5), (s * 5.5 + 2.2, 7.62, .5)], .035, 'brass', BRONZE, n=8); [R.tube([(s * 5.5 + q, 7.62, .5), (s * 5.5 + q, 7.7, .0)], .018, 'brass', BRONZE, n=6) for q in (-1.9, 0, 1.9)]
+            for x in (8.75, 14.2): R.box(s * x, 1.02, .07, .16, C0 - 1.02, .14, 'brass', BRONZE, bevel=.01, skip='b')
+            R.box(s * SD, 3.3, .03, 4.4, 1.55, .06, 'marble', INK, bevel=.012); [R.box(s * SD, yy, .05, 4.5, .05, .1, 'brass', '#a9834a', bevel=.01) for yy in (3.27, 4.85)]
+            for i, (n, hh, mm) in enumerate((('NEW YORK', 7, 52), ('LONDON', 12, 52), ('GENEVA', 1, 52)) if s > 0 else (('DUBAI', 4, 52), ('HONG KONG', 8, 52), ('TOKYO', 9, 47))):
+                x = s * SD + (1 - i) * 1.42
+                f, d = pic(300, 300, '#efe6cf'); d.ellipse([6, 6, 293, 293], outline='#2a241a', width=6)
+                for k in range(12): a = k * PI / 6; d.line([150 + 118 * math.sin(a), 150 - 118 * math.cos(a), 150 + 136 * math.sin(a), 150 - 136 * math.cos(a)], fill='#2a241a', width=10 if k % 3 == 0 else 5)
+                for a, l, w in (((hh % 12 + mm / 60) * PI / 6, 72, 13), (mm * PI / 30, 112, 8)): d.line([150 - 18 * math.sin(a), 150 + 18 * math.cos(a), 150 + l * math.sin(a), 150 - l * math.cos(a)], fill='#1b1712', width=w)
+                d.ellipse([138, 138, 162, 162], fill='#8a6a3a'); N = 28; rr = .4; R.tube([(x + (rr + .02) * math.cos(a), 4.18 + (rr + .02) * math.sin(a), .085) for a in np.linspace(0, 2 * PI, N + 1)], .032, 'brass', '#c79a4e', n=8)
+                R.decal(disc(f), (x - rr, 4.18 - rr, .075), (x + rr, 4.18 - rr, .075), (x + rr, 4.18 + rr, .075), (x - rr, 4.18 + rr, .075), size=None, key='tz' + n)
+                im = sign(300, 60, INK, [(n, 'Oswald', '#d8b06a', .52, .6)]); wallpic(R, im, x, 3.5, .062, .9, .18, 0)
+    # by the door: a mat, umbrellas nobody came back for; by the desk: the day's papers, a visitors' book, somebody's hat
+    D.mat(R, 0, 1.55, 2.6, 1.5); D.umbrellas(R, -2.0, .95, ('#1c2320', '#5a2a28', '#26384a'), 4)
+    D.newspaper(R, 9.62, 1.171, 7.55, PI / 2 + .1, 'HALE BUYS THE SKY'); D.fedora(R, 9.7, 1.171, 9.55, .5, '#3a3a36'); D.bell(R, 9.4, 1.171, 8.6)
+    # bronze posts and rope round the model, two urns of green by the globe, a low bench against each long wall
+    ropes(R, [(-6.5, 6.8), (-6.5, 9.8)], '#5a1f22')
+    for s in (-1, 1): R.lathe([(0, 0), (.3, 0), (.3, .06), (.14, .12), (.12, .3), (.3, .42), (.44, .7), (.46, .95), (.52, 1.0), (.5, 1.04), (.42, 1.0)], s * 2.5, 0, 16.15, 'brass', '#8a6a3a', 24); R.solid(s * 2.5, 0, 16.15, .9, 1.1, .9, 0, 'metal', cover=True); R.prop('potted_plant_01', s * 2.5, .62, 16.15, 1.1 * s, s=1.15)
+def tri(R, t, surf, tint): a, b, c = t; R.quad(a, b, c, c, surf, tint)
+def disc(im):   # a round picture: what is outside the rim is clear
+    from PIL import Image, ImageDraw
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).ellipse([3, 3, im.size[0] - 4, im.size[1] - 4], fill=255); im = im.convert('RGBA'); im.putalpha(m); return im
+def skyline(seed):   # beaten bronze: towers in five depths under a sun with rays, and the one in the middle taller than it is
+    W, H_ = 1410, 1140; im, d = pic(W, H_, '#6e5228'); r = np.random.default_rng(seed); cx, cy = W * (.32 if seed > 5 else .68), 330
+    for k in range(48): a = k * PI / 24; b = a + PI / 48; d.polygon([(cx, cy), (cx + 1900 * math.cos(a), cy + 1900 * math.sin(a)), (cx + 1900 * math.cos(b), cy + 1900 * math.sin(b))], fill='#7d5f30')
+    for q, c in ((190, '#a9834a'), (168, '#d8b26a'), (120, '#e6c684')): d.ellipse([cx - q, cy - q, cx + q, cy + q], fill=c)
+    for j, (c, e, base) in enumerate((('#8a6a38', '#9c7a44', 640), ('#785a2c', '#a9834a', 740), ('#644a22', '#b48e52', 850), ('#4e3818', '#c79a4e', 960), ('#362610', '#d8b06a', 1060))):
+        x = -40
+        while x < W:
+            w = int(r.integers(60, 150)); h = int(r.integers(110, 420) * (1 - j * .1)); top = base - h; d.rectangle([x, top, x + w, H_], fill=c, outline=e, width=4)
+            if r.random() < .6: q = w // 4; d.rectangle([x + q, top - 46, x + w - q, top], fill=c, outline=e, width=4); d.line([x + w // 2, top - 46, x + w // 2, top - 46 - int(r.integers(20, 90))], fill=e, width=4)
+            for u in range(x + 16, x + w - 8, 18): d.line([u, top + 16, u, min(H_, top + h)], fill=e, width=2)
+            x += w - 6
+    x = W // 2
+    for k in range(6): w = 190 - k * 28; d.rectangle([x - w // 2, 470 - k * 74, x + w // 2, H_], fill='#4a3414', outline='#ecc878', width=6)
+    d.line([x, 100, x, 20], fill='#ecc878', width=7); [d.line([x + u, 500, x + u, H_], fill='#c79a4e', width=3) for u in range(-80, 81, 20)]; d.rectangle([4, 4, W - 5, H_ - 5], outline='#3a2a12', width=10); return im
 def back(R):
     B = ('paintbrick', BLOCK); k = dict(dado=(1.2, 'paintbrick', '#6f8478', '#4d5c54')); J = ('steel', '#8a8f8c'); F = ('smoothfloor', '#8d8a82')
     R.poly([(X0, ZB), (X1, ZB), (X1, ZE), (X0, ZE)], 0, *F)
@@ -160,5 +211,5 @@ def make():
     front(R, X0, X1, H, C0, wins, (-1.25, 1.25), ('marble', PALE), ('out:marble', '#cfc6b4'), INK, (.3, 7.2), namesign('HALE   MERIDIAN', 1500, 130, '#2a241a', '#e6c07a', 'PlayfairDisplay', .72), '#2a241a', BRONZE, n=2, rows=3, dh=2.9, edge=(-15.2, 15.2))
     R.solid(0, 0, 43.6, 30.4, 9, 35.0, 0, 'stone'); [R.solid(s * 15.08, 0, 13, .3, 9, 26, 0, 'stone') for s in (-1, 1)]   # the rest of the tower: its own solid block stands aside while the room is in
     chandelier(R, 0, C0 - .06, 8.35, 2.5, 1.5, 14, 14); chandelier(R, 0, C0 - .06, 8.35, 1.75, .85, 8, 0.01)   # Hale is proud of it
-    lobby(R); lifts(R); globe(R); desk(R); lounge(R); model(R); back(R); points(R); [camera(R, n, x, 3.6, z, y) for n, x, z, y in (('cam0', X0 + .1, 1.0, PI / 2 - .5), ('cam1', X1 - .1, 15.9, -PI / 2 - .5))]
+    lobby(R); lifts(R); globe(R); desk(R); lounge(R); model(R); dressing(R); back(R); points(R); [camera(R, n, x, 3.6, z, y) for n, x, z, y in (('cam0', X0 + .1, 1.0, PI / 2 - .5), ('cam1', X1 - .1, 15.9, -PI / 2 - .5))]
     return R

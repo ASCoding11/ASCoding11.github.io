@@ -34,6 +34,8 @@ To find a front for a room: the wall must be at least as wide as the hole and st
 Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" /tmp/a_ "in:0,1.6,1,0,-5"` (the room's own metres and degrees; `a`, `b`: the lamps, `open=street,roll0`). Check it: `node tests/rooms-check.js garage`.
 
 **Two streets.** `R.side(x, z, yaw, w, h)` opens a second front (the corner shop's side street); `yaw` as the way you'd walk in there. Everything after `R.shell` can use both.
+**Signs of use** (`dress.py`): what makes a room look worked in, all made here: door mats, notice boards, pigeonholes, typewriters, paper stacks, hats, umbrella stands, fans, blinds, bottles, a laundry basket on wheels, and `heap`, clothes dropped in a pile. `shell` in `corner.py` takes `skirt` and `crown` (height, colour) for boards along the floor and the ceiling.
+
 **Things to sell** (`goods.py`): `row` fills a shelf, `gondola` a double shelf with its ends, `cooler` lit glass doors, `fruitbox` a heaped crate; brands are made up in its table `P`.
 
 ## Robbing one
