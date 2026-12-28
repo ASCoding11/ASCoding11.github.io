@@ -641,7 +641,7 @@
       for (i = 0; i < DEAD_PTS.length; i++) {
         var bn = b[DEAD_PTS[i][0]]; if (!bn) continue;
         bn.getWorldPosition(_dv);
-        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y;
+        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y; g += W.paved(_dv.x, _dv.z, g);
         gap = Math.min(gap, _dv.y - DEAD_PTS[i][1] - g);
       }
       var lw = gap < 0 ? -gap : -Math.min(gap, 0.6);
