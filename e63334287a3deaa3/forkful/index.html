@@ -447,12 +447,12 @@ function replyLater() {
 // The player tries a move. Right: it stays, and the reply plays itself. Wrong: it shows, then goes back.
 function tryMove(m) {
   if (G.busy || G.done) return;
-  clearSel(); G.hintSq = [];
+  clearSel();
   const want = G.pz.moves[G.ply], next = C.make(G.pos, m);
   const mates = C.status(next) === 'mate';
   if (C.uci(m) === want || mates) {
     sanPush(G.pos, m); G.ply++; G.last = m;
-    G.marks.push(G.markNow || 'g'); G.markNow = ''; G.hintLvl = 0;
+    G.marks.push(G.markNow || 'g'); G.markNow = ''; G.hintLvl = 0; G.hintSq = [];
     G.busy = true;
     animate(m, next, () => {
       G.busy = false; flash(m.to, 'good', 650);

@@ -1109,14 +1109,15 @@
     if ((act === 'grin' && left > 1.3 + 0.9 * A.r) || (act === 'freeze' && left > A.at + 0.3)) return { mx: Math.sin(S.tick * 0.09 + p.i * 2) * 0.7, mz: Math.cos(S.tick * 0.07 + p.i) * 0.5, hop: false };    // too early and the smile goes stale
     return STAY;
   }
-  var SNATCH = { pro: 0.7, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
+  var SNATCH = { from: 0.55, all: 0.9, go: 3, stop: 0.5, near: 2.4, by: 0.7 };
   function selfie(S, p, skill, A, left) {
     var h = S.hold >= 0 ? S.ps[S.hold] : null, i, q, d, e, bx, bz; if (!h) return S.phone ? go(p, S.phone.x, S.phone.z) : STAY;
     if (h === p) {                            // run from whoever is closest, then stop in time to smile
       if (left < 0.75 + 0.3 * (1 - skill)) return STAY; if (A.t <= 0) { A.t = 0.3 + S.rand() * 0.2; var top = -9; for (i = 0; i < 10; i++) { bx = (S.rand() * 2 - 1) * (S.half - 0.5); bz = 0.2 + S.rand() * (DEEP - 0.4); e = 9; for (var k = 0; k < S.n; k++) { q = S.ps[k]; if (q !== p && !q.off) e = Math.min(e, Math.hypot(q.x - bx, q.z - bz)); } e -= Math.hypot(bx - p.x, bz - p.z) * 0.25 + S.rand() * (1 - skill); if (e > top) { top = e; A.x = bx; A.z = bz; } } } return go(p, A.x, A.z);
     }
     d = Math.hypot(h.x - p.x, h.z - p.z);
-    if (skill >= SNATCH.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
+    if (A.snap !== S.shot) { A.snap = S.shot; A.pro = S.rand() < (skill - SNATCH.from) / (SNATCH.all - SNATCH.from); }   // decided afresh for every photo: the better they are, the more often they do it
+    if (A.pro && left > SNATCH.stop) {   // the good ones hang on the holder's shoulder and jump in the last three seconds, when there is little time to take it back
       if (left < SNATCH.go && d < SNATCH.near && !p.cd) return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); return d > SNATCH.by + 0.15 ? go(p, h.x, h.z) : d < SNATCH.by - 0.15 ? go(p, p.x * 2 - h.x, p.z * 2 - h.z) : STAY;
     }
     if (left > 0.9 || A.bold > 0.7 && left > 0.3) { if (d < 2 && d > 0.6 && !A.hop && !p.cd && S.rand() < (0.012 + 0.05 * A.bold) * (0.3 + skill)) { A.hop = 3.4 - 1.4 * A.bold; return go(p, h.x + h.vx * 0.25, h.z + h.vz * 0.25, true); } if (A.bold > 0.35) return d > 1.25 ? go(p, h.x, h.z) : go(p, h.x + (p.i % 2 ? 1 : -1), h.z + 0.3); }
