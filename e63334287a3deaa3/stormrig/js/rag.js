@@ -168,8 +168,14 @@
     bone.quaternion.copy(pq.invert().multiply(q));
     bone.updateMatrixWorld(true);
   }
+  // the joints as they are drawn: up out of the raised paving where they are on it (the body itself falls onto the floor under it, as before)
+  function walked(rag) {
+    var p = rag.r, q = rag.d || (rag.d = {}), any = false;
+    for (var i = 0; i < J.length; i++) { var k = J[i], up = W.rise(p[k].x, p[k].y - (RAD[k] || .05), p[k].z); (q[k] || (q[k] = p[k].clone())).copy(p[k]).y += up; if (up > 0) any = true; }
+    return any ? q : p;
+  }
   function pose(rag, a) {
-    var b = a.bones, p = rag.r;
+    var b = a.bones, p = walked(rag);
     // the root follows the pelvis on the ground so culling, LOD and the shadow stay with the body
     a.root.position.set(p.pelvis.x, W.ground(p.pelvis.x, p.pelvis.z, p.pelvis.y).y, p.pelvis.z);
     a.root.updateMatrixWorld(true);
