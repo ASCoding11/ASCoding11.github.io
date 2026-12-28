@@ -1034,7 +1034,7 @@ function step(tr,s,hold,lean){
     s.air=0;if(!s.pend)s.rot=0;
   }else{
     s.air+=dt;s.rot+=s.w*dt;
-    if(!s.jump&&s.air>=P.AIRBORNE){s.jump=true;s.jt=s.air;s.fz=0;for(const z of tr.fzs)if(s.x>=z.x0-2&&s.x<=z.x1+2)s.fz=1;if(s.pend){s.rot+=s.pend.rot;s.jt+=s.pend.air;s.pend=null}else s.toSl=s.gslope;s.ev.push({k:'air'})}
+    if(!s.jump&&s.air>=P.AIRBORNE){s.jump=true;s.jt=s.air;if(!s.pend)s.fz=0;for(const z of tr.fzs)if(s.x>=z.x0-2&&s.x<=z.x1+2)s.fz=1;if(s.pend){s.rot+=s.pend.rot;s.jt+=s.pend.air;s.pend=null}else s.toSl=s.gslope;s.ev.push({k:'air'})}
     else if(s.jump)s.jt+=dt;
   }
   if(!s.hold)s.st.rel=true;
