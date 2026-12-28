@@ -87,6 +87,11 @@
       root.position.set(c.x, c.y - .95, c.z); if (md === 'wall') { root.position.addScaledVector(b.n, b.run ? .30 : -.06 - .14 * M.smooth(holds.k)); }   // (creeping, the chest is close in to the bricks: at arm's length nobody could hold on)
       root.rotation.y = rootY;
       var push = Math.hypot(b.ctl.x, b.ctl.z) > .1; if (md !== 'ground' || push || H.strike || H.pose || b.stun > 0 || b.rollT > 0) H.ran = md === 'ground' && push && hs > 6; else if (H.ran && hs > 3) { H.ran = false; actor.move('halt', { fade: .07 }); if (hs > 8 && TL.FX) TL.FX.puff(c.x + Math.sin(yaw) * .4, c.y - .9, c.z + Math.cos(yaw) * .4, 3, { s0: .15, s1: .7, speed: 1.2, a: .22 }); }
+      // turning back at a run: the hero brakes with a foot out in front, and once going the other way turns over that foot
+      var back = md === 'ground' && push && !H.strike && !H.pose && !(b.stun > 0) && !(b.rollT > 0) ? b.ctl.x * b.v.x + b.ctl.z * b.v.z : 0, turning = actor.moveOf('about');
+      if (H.ran && back < 0 && hs > 4 && !turning && -back > .7 * hs * Math.hypot(b.ctl.x, b.ctl.z)) { actor.endMove('halt'); actor.move('about'); H.abt = true; }
+      else if (H.abt && back > .2) { H.abt = false; if (turning) { actor.endMove('about'); actor.pivot(); } }
+      else if (H.abt && (!back || !turning)) { H.abt = false; actor.endMove('about'); }
       var skid = !push && md === 'ground' && !!actor.moveOf('halt'), gs = md === 'ground' ? hs : md === 'wall' && b.run ? sp : 0, dirA = md === 'ground' && hs > .3 ? M.wrap(Math.atan2(b.v.x, b.v.z) - rootY) : 0; actor.drive({ speed: skid ? 0 : Math.min(gs, 10.5), dir: dirA, strafe: H.guard || H.reel > 0 ? 1 : 0, ready: H.guard ? 1 : 0, stealth: 0, sprint: gs > 6 && !(H.reel > 0) ? 1 : 0, turnRate: 0, accel: 0 });
       if (H.player && md === 'ground' && !G.cine) { var rel = M.wrap(Cam.yaw - rootY); actor.setAim(M.clamp(Cam.pitch * .4, -.4, .4), Math.abs(rel) < 1.6 ? rel * .4 : 0); } else actor.setAim(H.lookP || 0, H.lookY || 0);
       // hands: on the line, or free
