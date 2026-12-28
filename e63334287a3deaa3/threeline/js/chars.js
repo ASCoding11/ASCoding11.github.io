@@ -287,6 +287,13 @@
     }
     s.v += s.off; s.w = w; return s;
   }
+  // The spinning clips step a metre to one side as they go round, and the hero doesn't: the foot landed beside whoever it was meant for
+  // and the body slid home along the floor. The hips stay over the hero's own spot, with at most SWAY of the step left as a lean.
+  var SWAY = 0.15;
+  function onSpot(S, P) {
+    var x = S.p[0] - P.p[0], y = S.p[1] - P.p[1], n = Math.sqrt(x * x + y * y); if (n < 1e-4) return;
+    var k = SWAY * Math.tanh(n / SWAY) / n; S.p[0] = P.p[0] + x * k; S.p[1] = P.p[1] + y * k;
+  }
   // While a whole-body move fades in, the hips under it keep the angle they started at from the move's own. Left to turn on
   // (a roll cut into by a kick, upside down), they passed half a turn from it and the blend swapped to the other way round.
   function holdPel(m, w, P, S) {
@@ -958,7 +965,7 @@
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.001) continue;
       if (m.c && d.clip && !d.proc) {
         var ct = clipTime(m), sp1 = null; A.sample(m.c, ct, T1);
-        if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); }
+        if (d.turns) { sp1 = spinOf(m, ct, w, P); yawPel(T1, sp1.base - sp1.h); onSpot(T1, P); }
         if (turn) turn *= 1 - Math.min(1, d.mask === 'full' ? w : d.mask === 'strike' ? w * nb * still : 0);
         if (sp1) turn += sp1.v * w * (m.legs < 1 ? M.smooth(m.legs) : 1);
         if (d.mask === 'full' && m.legs < 1) { A.mix(P, T1, w * M.smooth(m.legs), MASK.lower); A.mix(P, T1, w, MASK.upper); }
