@@ -302,7 +302,13 @@
     var i = PEL, q = P.q, r = S.q, x = r[i], y = r[i + 1], z = r[i + 2], u = r[i + 3], a, b, c, d;
     if (!m.held) { a = q[i]; b = q[i + 1]; c = q[i + 2]; d = q[i + 3]; m.held = [d * -x + a * u + b * -z + c * y, d * -y + b * u + c * -x + a * z, d * -z + c * u + a * -y + b * x, d * u + a * x + b * y + c * z]; return; }
     a = m.held[0]; b = m.held[1]; c = m.held[2]; d = m.held[3];
-    q[i] = d * x + a * u + b * z - c * y; q[i + 1] = d * y + b * u + c * x - a * z; q[i + 2] = d * z + c * u + a * y - b * x; q[i + 3] = d * u - a * x - b * y - c * z;
+    var X = d * x + a * u + b * z - c * y, Y = d * y + b * u + c * x - a * z, Z = d * z + c * u + a * y - b * x, W = d * u - a * x - b * y - c * z, k = leftOf(m);
+    if (k < 1) {   // cut off before it was fully in: let go of the hips as it fades, not all at once when it is gone (33 degrees in a frame)
+      var g = q[i] * X + q[i + 1] * Y + q[i + 2] * Z + q[i + 3] * W < 0 ? k - 1 : 1 - k, n;
+      X = X * k + q[i] * g; Y = Y * k + q[i + 1] * g; Z = Z * k + q[i + 2] * g; W = W * k + q[i + 3] * g;
+      n = Math.sqrt(X * X + Y * Y + Z * Z + W * W) || 1; X /= n; Y /= n; Z /= n; W /= n;
+    }
+    q[i] = X; q[i + 1] = Y; q[i + 2] = Z; q[i + 3] = W;
   }
   function mixUpper(P, S, w, tmp, yaw, was) { if (w > 0.001) A.mix(P, meshSpace(P, tmp ? A.copy(tmp, S) : S, yaw), w, MASK.upper, was); }
 
@@ -531,7 +537,7 @@
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
     // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
-    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .2); spun = true; } if (!m.def.turns && !m.keep) { /* one that doesn't spin stays whole under the new one until that is all there: fading at once, the two together let the arms drop to the guard and out again, in a frame */ m.w *= m.fadeOut ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1; m.keep = Math.max(.09, def.in || .08); m.fadeOut = m.keep + .07; m.fadeT = 0; } else if (!m.keep && (!m.fadeOut || m.fadeOut - m.fadeT > out)) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
+    var spun = false; if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; var out = over; if (m.def.turns && m.t > .1) { out = Math.max(over, .165); spun = true; } if (!m.def.turns && !m.keep) { /* one that doesn't spin stays whole under the new one until that is all there: fading at once, the two together let the arms drop to the guard and out again, in a frame */ m.w *= leftOf(m); m.eased = false; m.keep = Math.max(.09, def.in || .08); m.fadeOut = m.keep + .10; m.fadeT = 0; } else if (!m.keep && (!m.fadeOut || m.fadeOut - m.fadeT > out)) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = out; m.fadeT = 0; } return true; }); }
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: spun ? Math.max(def.in || .08, .13) : 0 };   // (a body coming out of a spin has further to go: it takes longer over it)
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
@@ -554,7 +560,7 @@
     return m;
   };
 
-  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
+  AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) { m.fadeOut = 0.15; m.eased = true; } } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
@@ -767,11 +773,17 @@
   };
 
   // ---- 1: times and weights
+  // how much of a move that is fading out is left. One that is cut off (endMove) eases to a stop: some blows are mixed in twice, over the arms and over
+  // everything, so an even fade moves the arm fastest in its very last frame
+  function leftOf(m) {
+    if (!(m.fadeOut > 0)) return 1; var k = m.keep || 0, u = M.clamp((m.fadeT - k) / (m.fadeOut - k), 0, 1);
+    return k || m.eased ? 1 - M.smooth(u) : 1 - u;
+  }
   function envOf(m) {
     var d = m.def, tin = m.tin || (d.in != null ? d.in : 0.08), tout = m.tout || (d.out != null ? d.out : 0.15), e = m.w;
     if (tin > 0) e *= M.smooth((m.t + m.laps * m.dur) / tin);
     if (!m.hold && tout > 0) e *= 1 - M.smooth((m.t - (m.dur - tout)) / tout);
-    if (m.fadeOut > 0) e *= m.keep ? 1 - M.smooth((m.fadeT - m.keep) / (m.fadeOut - m.keep)) : Math.max(0, 1 - m.fadeT / m.fadeOut);
+    e *= leftOf(m);
     return e;
   }
   // when a strike connects (move time): a frame after its hit window opens, which is when the game deals the blow
