@@ -7927,7 +7927,7 @@ function fitFeet(e,u,m,pit,more){m.updateMatrix();
 // hips twisting over it (PL_TWIST), and steps round to under its hip one after the other when the body has left it behind.
 // P: u.pl, the two spots (world x, z and yaw); w: how much they count, fading out in PL_OUT seconds as a run takes over.
 // It runs after headKeep and only moves legs (and lowers the hips as far as they must), from the gait's FEET.
-const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
+const PL_TWIST=.87,PL_MOST=1.15,PL_UP=.09,PL_APART=.25,PL_OUT=.12,_plx=[0,0],_plz=[0,0];
 function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
   let P=u.pl;if(!on){if(!P||!(P.w>0))return false;if(!e.onGround||e.st!=='ground'){P.w=0;return false}P.w-=dt/PL_OUT;P.s=-1;if(P.w<=0)return false}
   m.updateMatrix();for(let j=0;j<2;j++){_sv.set(u.legs[j].position.x,LEG_U,0).applyMatrix4(m.matrix);_plx[j]=_sv.x;_plz[j]=_sv.z}
@@ -7942,7 +7942,9 @@ function plantFeet(e,u,m,dt,pit,yr,sp,stood,ey,on){
       let best=-1,most=1;for(const j of yr>0?[0,1]:[1,0]){const r=Math.max(off(j)/(still?.12:PL_TWIST),gap(j)/(still?.05:.17));if(r>most*1.02){most=r;best=j}}
       if(best>=0){P.s=best;P.t=0;P.T=clamp(.45/Math.max(Math.abs(yr),.1),.075,sp>.1?.1:.16);Object.assign(P.from,P.a[best],{up:0})}}
     if(P.s>=0){const j=P.s,a=P.a[j],F=P.from;P.t=Math.min(1,P.t+dt/P.T);const q=sm01((P.t-.15)/.7),to=ey+clamp(yr*P.T*.7,-.5,.5),lead=(1-q)*P.T;
-      a.x=F.x+(_plx[j]-rwx+e.vel.x*lead-F.x)*q;a.z=F.z+(_plz[j]-rwz+e.vel.z*lead-F.z)*q;a.yaw=F.yaw+wrapAng(to-F.yaw)*q;a.up=Math.max(F.up*(1-q),Math.sqrt(Math.max(0,Math.sin(Math.PI*P.t)))*PL_UP);if(P.t>=1){a.up=0;P.s=-1}}
+      a.x=F.x+(_plx[j]-rwx+e.vel.x*lead-F.x)*q;a.z=F.z+(_plz[j]-rwz+e.vel.z*lead-F.z)*q;a.yaw=F.yaw+wrapAng(to-F.yaw)*q;a.up=Math.max(F.up*(1-q),Math.sqrt(Math.max(0,Math.sin(Math.PI*P.t)))*PL_UP);
+      // (and never in beside the other foot: stopping from a sidestep, the one that steps keeps PL_APART out to its own side)
+      const o=P.a[1-j],rx=Math.cos(ey),rz=-Math.sin(ey),n_=j?1:-1,in_=PL_APART-((a.x-o.x)*rx+(a.z-o.z)*rz)*n_;if(in_>0){const k=in_*Math.min(1,P.t*3)*n_;a.x+=rx*k;a.z+=rz*k}if(P.t>=1){a.up=0;P.s=-1}}
     for(let j=0;j<2;j++)if(j!==P.s){const a=P.a[j],d=wrapAng(ey-a.yaw);if(Math.abs(d)>PL_MOST){const by=d-Math.sign(d)*PL_MOST,c=Math.cos(by),n=Math.sin(by),x=a.x-e.pos.x,z=a.z-e.pos.z;a.x=e.pos.x+x*c+z*n;a.z=e.pos.z-x*n+z*c;a.yaw+=by}}}   // (a whip round: the foot left furthest behind is swung along)
   const w=sm01(P.w),gy=ey-u.lt_,tn=u.tn||(u.tn=[0,0]);
   for(let j=0;j<2;j++){const a=P.a[j],L=u.legs[j],yaw=gy+wrapAng(a.yaw-gy)*w,c=Math.cos(yaw),n=Math.sin(yaw),dx=(a.x-_plx[j])/BS,dz=(a.z-_plz[j])/BS,hg=FEET[3*j+2]-stood;

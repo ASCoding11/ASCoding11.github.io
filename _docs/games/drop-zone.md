@@ -497,7 +497,8 @@ the leading leg) that comes down on the leading foot. The legs of a jump on foot
 falling (`T`, `R` in `animModel`): the knees gather over the top and the legs reach down on the way to the ground. The
 legs splay out, never in under each other. While sidestepping the foot that was in front on the ground is the one that
 leads through the air, and at touchdown the lanes are open at once (nothing is planted yet), so the shoes stay apart from
-take-off to landing. (Stopping from a sidestep still brings them close for a moment.)
+take-off to landing. Stopping from a sidestep, the foot that steps comes down at least `PL_APART` out to its own side of
+the other (`plantFeet`), so the two don't close up.
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.

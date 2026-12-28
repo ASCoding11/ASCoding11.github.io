@@ -1,0 +1,15 @@
+{
+ "kind": "fix",
+ "title": "Battle Royale: tidier stops",
+ "tags": [
+  "Battle Royale"
+ ],
+ "items": [
+  "Stopping after stepping sideways keeps your feet a little further apart, so they no longer bunch up."
+ ],
+ "es": {
+  "Battle Royale: tidier stops": "Battle Royale: paradas más limpias",
+  "Battle Royale": "Battle Royale",
+  "Stopping after stepping sideways keeps your feet a little further apart, so they no longer bunch up.": "Al frenar después de un paso lateral, los pies quedan un poco más separados y ya no se amontonan."
+ }
+}

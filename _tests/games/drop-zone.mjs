@@ -692,6 +692,20 @@ export default {
         t.check(early.gd === old && late.gd === now, `${old} to ${now}: just after the press the figure holds ${early.gd}, then ${late.gd}`);
       }
     },
+    'stopping from a sidestep, the feet do not close up on each other': async t => {
+      await field(t); await t.run(600);
+      const feet = () => t.eval(() => { const m = __dz.player.model, V = __dz.player.pos.constructor; m.updateMatrixWorld(true);
+        const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); });
+      for (const key of ['KeyA', 'KeyD']) {
+        let least = 9;
+        for (let hold = 500; hold < 900; hold += 34) {
+          await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(40, 80); D.player.yaw = 0; D.player.vel.set(0, 0, 0); }); await t.run(700);
+          await t.eval(k => { __dz.keys.add(k); }, key); await t.run(hold); await t.eval(() => { __dz.keys.clear(); });
+          for (let i = 0; i < 16; i++) { await t.run(34); least = Math.min(least, await feet()); }
+        }
+        t.check(least > 0.22, `stopping from ${key}, the feet came within ${least.toFixed(2)} of each other`);
+      }
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __dz.lobbyShown, 12000, 'could not get into the room'); },
@@ -772,6 +786,7 @@ export default {
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },
+    { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the name is not kept', find: "||'Glider';store.set('name',myName)", put: "||'Glider'" },
   ],
 };
