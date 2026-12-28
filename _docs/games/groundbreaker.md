@@ -45,11 +45,13 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
-- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last He is hidden while the camera is within about a metre of his head or his middle (looking steeply up from the ground puts it by his feet). `tests/camera.js` plays each chapter from a seed, so a failure can be played again exactly: `SEEDS=11 node tests/camera.js 1 bot`. The seeds in `MORE` once failed and are always played too.
-- **Walking inside a broken-open building**: once a building has a hole in it, `W.move` (`js/world.js`) asks the building which cells still stand (`BP.wall` in `js/city.js`), as flying already did. Before, it was one solid block to anyone on foot, so smashing down into one flung the hero up to 6 m sideways into its outer wall. Checked in `tests/fight.js`.
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last
   word on where it is every frame: off every wall, nothing between it and him (a lamp post may pass), under a bridge and not
   on top of it. With a wall at his back there is no room behind him, so it goes to where his head is and he is not drawn
   (`P.actor.root.visible`; a scene that hides him must use `actor.setVisible`, which the camera respects).
+  He is hidden while the camera is within about a metre of his head or his middle (looking steeply up from the ground puts it by his feet). `tests/camera.js` plays each chapter from a seed, so a failure can be played again exactly: `SEEDS=11 node tests/camera.js 1 bot`. The seeds in `MORE` once failed and are always played too.
+  **It checks him, not only the place it looks from**: a hard blow leaves that place (his body plus the lag plus the shoulder) up to 2 m to his side, and a wall's edge can stand between the camera and him while the way to that place is clear. When his middle and his head are both hidden (`hid`), `tight` draws that place in to him, and it stays in for as long as the place further out would lose him again. Checked by chapter 3, seed 30.
+- **Walking inside a broken-open building**: once a building has a hole in it, `W.move` (`js/world.js`) asks the building which cells still stand (`BP.wall` in `js/city.js`), as flying already did. Before, it was one solid block to anyone on foot, so smashing down into one flung the hero up to 6 m sideways into its outer wall. Checked in `tests/fight.js`.
 - **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
   quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
   stop from cruise. Jump, Dodge and Punch pressed while he is still landing or finishing a blow are kept until he can.

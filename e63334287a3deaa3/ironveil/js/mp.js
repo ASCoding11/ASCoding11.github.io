@@ -620,15 +620,19 @@
   /* ------------------------------------------------------------------ what you see: the score, who got whom, the wait to come back, the table */
   let say = (t) => MO.hud.msg(t), tapT = 0; const flip = () => { tapT = performance.now() < tapT ? 0 : performance.now() + 4000; };      // the table by touch: its button, or the score itself
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-  let late = false;
+  let late = false; const near = [false, false], NEAR_END = 0.1;
   function hud(left) {
     const lt = !!round && !prac.on && left <= 60;      // the last minute: said once, as it begins, and the clock is red until the end
     if (lt !== late) { late = lt; $('hud').classList.toggle('late', lt); if (lt && left > 55) say(T('One minute left')); }
+    for (const t of [0, 1]) {      // a side with a tenth of the limit or less to go: said once, and its number is underlined until the end
+      const n = !!round && !prac.on && sc[t] < limit() && limit() - sc[t] <= Math.max(2, limit() * NEAR_END); if (n === near[t]) continue;
+      near[t] = n; hudKey = ''; if (n) say(T(t === me.tm ? 'You are close to winning' : 'They are close to winning'));
+    }
     const P = MO.player, L = Math.max(0, Math.ceil(left)), ck = Math.floor(L / 60) + ':' + String(L % 60).padStart(2, '0'); MO.hud.clock(ck);
     while (feed.length && feed[0].t < MO.time) { feed.shift(); hudKey = ''; }
     const key = sc[0] + ':' + sc[1] + ':' + feed.length + ':' + (feed.length ? feed[feed.length - 1].t : 0) + ':' + me.tm;
     if (key !== hudKey) { hudKey = key; const s = $('mp-score'); s.textContent = '';
-      s.appendChild(el('b', 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', 'e', sc[1 - me.tm] + ' ' + T('Them')));
+      s.appendChild(el('b', near[me.tm] ? 'f nr' : 'f', T('You') + ' ' + sc[me.tm])); s.appendChild(el('i', '', String(limit()))); s.appendChild(el('b', near[1 - me.tm] ? 'e nr' : 'e', sc[1 - me.tm] + ' ' + T('Them')));
       const fd = $('mp-feed'); fd.textContent = ''; for (const f of feed) { const r = el('div');
         if (f.a) { badge(r, f.a); r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(HOW[f.how] || 'rifle'))); }
         badge(r, f.b); r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
@@ -745,7 +749,7 @@
 #mp-oh{margin-bottom:4px}#mp-ol{font-family:var(--f-num);font-size:26px;letter-spacing:.06em;color:var(--ink)}
 body.mp .h-obj b{white-space:nowrap}body.mp .h-alert,body.mp #h-status,body.mp #h-objs{display:none}
 #mp-score{position:absolute;left:var(--gl);top:calc(var(--gt) + 30px);display:flex;align-items:baseline;gap:10px;font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.05em;font-variant-numeric:tabular-nums}
-#mp-score b{font-weight:600}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
+#mp-score b{font-weight:600}#mp-score .nr{text-decoration:underline 2px;text-underline-offset:5px}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
 body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 body.mp #hud.late .h-clock{color:var(--danger)}
 #mp-feed{position:absolute;right:var(--gr);top:var(--gt);display:flex;flex-direction:column;align-items:flex-end;gap:3px}

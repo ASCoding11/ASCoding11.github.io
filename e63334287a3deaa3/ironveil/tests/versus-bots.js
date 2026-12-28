@@ -35,11 +35,14 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const s0 = await a.evaluate(() => ({ n: [...MO.mp._.bots.values()].map((o) => o.tm), foes: MO.enemies.list.filter((s) => s.net).length, mates: MO.squad.list.length, prac: MO.mp.prac.on, lim: MO.mp._.round().lim, at: MO.mp.bots.list.map((b) => [b.x, b.z]) }));
   check(s0.n.filter((t) => t === 0).length === 3 && s0.n.filter((t) => t === 1).length === 4 && s0.foes === 4 && s0.mates === 3 && !s0.prac && s0.lim === 30, 'one player: three bots beside him, four against him, first to 30, and no practice soldiers');
   const h0 = await a.evaluate(async () => { for (let i = 0; i < 40; i++) { const e = document.getElementById('h-hint'); if (e.classList.contains('on')) return e.textContent; await new Promise((r) => setTimeout(r, 100)); } return ''; }); check(/Move/.test(h0), 'the first hint is how to move: ' + h0);
-  await sleep(5000); const s1 = await a.evaluate(() => ({ at: MO.mp.bots.list.map((b) => [b.x, b.z]), ok: MO.mp.bots.list.every((b) => !b.up || MO.phys.walkable(b.x, b.z)) }));
-  check(s1.ok && s1.at.filter((q, i) => Math.hypot(q[0] - s0.at[i][0], q[1] - s0.at[i][1]) > 8).length >= 6, 'they set off, and stay on ground a man can walk on');
-  await a.evaluate(() => { window.__god = setInterval(() => { MO.player.hp = 100; }, 30); }); let sc = [0, 0], ok = true;
-  for (let i = 0; i < 60 && sc[0] + sc[1] < 5; i++) { await sleep(2000); sc = await a.evaluate(() => MO.mp._.sc().slice()); ok = ok && await a.evaluate(() => MO.mp.bots.list.every((b) => !b.up || MO.phys.walkable(b.x, b.z))); }
-  check(sc[0] + sc[1] >= 5 && ok, 'left to themselves they fight and score: ' + sc.join('-')); await a.evaluate(() => clearInterval(window.__god));
+  // a start is moved up to half a metre each way, so a man who comes in beside a wall can stand a step off the walking grid (he isn't stuck: he walks
+  // back on): only a man off it anywhere else has gone through something
+  const off = () => a.evaluate(() => { const A = [].concat(...MO.mp._.SP, ...MO.mp._.NEAR); return MO.mp.bots.list.filter((b) => b.up && !MO.phys.walkable(b.x, b.z) && !A.some((p) => Math.hypot(p.x - b.x, p.z - b.z) < 1)).map((b) => b.x.toFixed(1) + '/' + b.z.toFixed(1)); });
+  await sleep(5000); const s1 = await a.evaluate(() => ({ at: MO.mp.bots.list.map((b) => [b.x, b.z]) })); s1.off = await off();
+  check(!s1.off.length && s1.at.filter((q, i) => Math.hypot(q[0] - s0.at[i][0], q[1] - s0.at[i][1]) > 8).length >= 6, 'they set off, and stay on ground a man can walk on');
+  await a.evaluate(() => { window.__god = setInterval(() => { MO.player.hp = 100; }, 30); }); let sc = [0, 0]; const bad = [];
+  for (let i = 0; i < 60 && sc[0] + sc[1] < 5; i++) { await sleep(2000); sc = await a.evaluate(() => MO.mp._.sc().slice()); bad.push(...await off()); }
+  check(sc[0] + sc[1] >= 5, 'left to themselves they fight and score: ' + sc.join('-')); check(!bad.length, 'and nobody walks through a wall ' + bad.join(' ')); await a.evaluate(() => clearInterval(window.__god));
 
   // --- his rounds, his butt and his grenade
   const hit = async (gun, head, kind, n) => { await a.waitForFunction(() => MO.player.alive, null, { timeout: 20000 }); await still(a); return a.evaluate(async ([gun, head, kind, n]) => { const B = MO.mp.bots, b = B.list.find((q) => q.tm !== MO.mp.me.tm), P = MO.player; b.up = true; b.hp = 100; b.life++; b.x = P.pos.x; b.z = P.pos.z - 3; b.y = 0; b.path = [{ x: b.x, z: b.z }]; await new Promise((r) => setTimeout(r, 900));
@@ -79,6 +82,13 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   await a.close(); await sleep(9000); const s3 = await c.evaluate(() => ({ sc: MO.mp._.sc().join('-'), n: MO.mp.bots.list.length, j: MO.mp.net.judge(), st: MO.mp.state, up: MO.enemies.list.filter((s) => s.net && s.net.bot).length + MO.squad.list.length }));
   const was = sa.split('-').map(Number), is = s3.sc.split('-').map(Number); check(s3.j && s3.st === 'match' && s3.n === 7 && s3.up > 0 && is[0] >= was[0] && is[1] >= was[1], 'the first player goes: the other\'s page runs them, seven now, and the score stands (' + sa + ', then ' + s3.sc + ')');
   const finish = async (L) => { for (const p of L) await p.evaluate(() => { clearInterval(window.__h); MO.mp._.TV.time = 0.001; }); for (const p of L) await p.waitForFunction(() => MO.mp.state === 'over', null, { timeout: 30000 }); };
+  /* a side with a tenth of the limit to go is said once, its number is underlined, and both go again with the score */
+  const nearly = await c.evaluate(async () => {
+    const sc = MO.mp._.sc(), was = sc.slice(), L = +MO.mp._.round().lim, me = MO.mp.me.tm, msg = document.getElementById('h-msg'), nap = (ms) => new Promise((r) => setTimeout(r, ms)), out = [];
+    const put = async (t, v) => { sc[0] = sc[1] = 0; sc[t] = v; msg.textContent = ''; await nap(500); const o = [msg.textContent, document.querySelectorAll('#mp-score .f.nr').length, document.querySelectorAll('#mp-score .e.nr').length]; msg.textContent = ''; await nap(300); o.push(msg.textContent); out.push(o.join('|')); };
+    await put(me, L - 5); await put(me, L - 3); await put(1 - me, L - 3); sc[0] = was[0]; sc[1] = was[1]; await nap(300); out.push(document.querySelectorAll('#mp-score .nr').length); return { L, out };
+  });
+  check(nearly.L === 30 && nearly.out.join(', ') === '|0|0|, You are close to winning|1|0|, They are close to winning|0|1|, 0', 'a side close to winning is said once, and its number is underlined', nearly);
   /* the last minute is said once as it begins, with the clock red until the end, and the result says that time ran out */
   const clock = () => c.evaluate(() => { const k = document.getElementById('h-clock'); return { t: k.textContent, col: getComputedStyle(k).color, say: document.getElementById('h-msg').textContent }; }), end = (n) => c.evaluate((n) => { MO.mp._.TV.time = (Date.now() - MO.mp._.round().t0) / 1000 + n; }, n);
   await end(75); await sleep(400); const early = await clock(); await end(61.5); await c.waitForFunction(() => /^0:5/.test(document.getElementById('h-clock').textContent), null, { timeout: 30000 }).catch(() => {}); const last = await clock();
