@@ -148,14 +148,22 @@
     var th = Math.acos(d), s = Math.sin(th), a = Math.sin((1 - u) * th) / s, b = Math.sin(u * th) / s;
     return q.set(q.x * a + f.x * b, q.y * a + f.y * b, q.z * a + f.z * b, q.w * a + f.w * b);
   };
-  // dst moves toward src by w (per joint times mask[j] when given; the hips by w times mask of the pelvis)
-  A.mix = function (d, s, w, mask) {
+  // dst moves toward src by w (per joint times mask[j] when given; the hips by w times mask of the pelvis).
+  // was, an empty {} kept from frame to frame, makes each joint go round the same side all through a blend. Picked afresh every
+  // frame, the side swaps when the two poses come half a turn apart, and the arm jumps. Past 240 degrees it lets go: the short way is far shorter
+  A.mix = function (d, s, w, mask, was) {
     if (w <= 0) return d;
-    var q = d.q, r = s.q, j, k;
+    var q = d.q, r = s.q, j, k, a, b;
+    if (was) { if (!was.q) { was.q = new Float32Array(NB * 4); was.r = new Float32Array(NB * 4); was.on = new Uint8Array(NB); } a = was.q; b = was.r; }
     for (j = 0, k = 0; j < NB; j++, k += 4) {
       var u = mask ? w * mask[j] : w; if (u <= 0) continue; if (u > 1) u = 1;
       var x1 = r[k], y1 = r[k + 1], z1 = r[k + 2], w1 = r[k + 3];
-      if (q[k] * x1 + q[k + 1] * y1 + q[k + 2] * z1 + q[k + 3] * w1 < 0) { x1 = -x1; y1 = -y1; z1 = -z1; w1 = -w1; }
+      var dot = q[k] * x1 + q[k + 1] * y1 + q[k + 2] * z1 + q[k + 3] * w1, far = dot < 0;
+      if (was) {
+        if (was.on[j] && Math.abs(dot) < 0.5) far = (was.on[j] === 2) !== ((q[k] * a[k] + q[k + 1] * a[k + 1] + q[k + 2] * a[k + 2] + q[k + 3] * a[k + 3] < 0) !== (x1 * b[k] + y1 * b[k + 1] + z1 * b[k + 2] + w1 * b[k + 3] < 0));
+        was.on[j] = u > 0.999 ? 0 : far ? 2 : 1; a[k] = q[k]; a[k + 1] = q[k + 1]; a[k + 2] = q[k + 2]; a[k + 3] = q[k + 3]; b[k] = x1; b[k + 1] = y1; b[k + 2] = z1; b[k + 3] = w1;
+      }
+      if (far) { x1 = -x1; y1 = -y1; z1 = -z1; w1 = -w1; }
       var qx = q[k] + (x1 - q[k]) * u, qy = q[k + 1] + (y1 - q[k + 1]) * u, qz = q[k + 2] + (z1 - q[k + 2]) * u, qw = q[k + 3] + (w1 - q[k + 3]) * u, l = 1 / (Math.sqrt(qx * qx + qy * qy + qz * qz + qw * qw) || 1);
       q[k] = qx * l; q[k + 1] = qy * l; q[k + 2] = qz * l; q[k + 3] = qw * l;
     }

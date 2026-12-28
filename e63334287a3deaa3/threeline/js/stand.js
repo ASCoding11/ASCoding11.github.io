@@ -67,7 +67,7 @@
       rot('spine_02', 2, turn * k); rot('neck_01', 2, (S.yaw - turn) * .4 * k); rot('Head', 2, (S.yaw - turn) * .6 * k); rot('neck_01', 0, -S.up * .4 * k); rot('Head', 0, -S.up * .6 * k); rot('Head', 1, S.yaw * -.1 * k);
     };
     // the hips over the leg, tipped down on the free side, the back bent the other way to keep the head over the feet
-    S.hips = function (rot) { var t = S.tilt * S.w; if (Math.abs(t) < .0005) return; rot('pelvis', 1, t); rot('spine_01', 1, -t * .9); rot('spine_02', 1, -t * .7); rot('neck_01', 1, t * .45); };
+    S.hips = function (rot, near) { var t = S.tilt * S.w * near; if (Math.abs(t) < .0005) return; rot('pelvis', 1, t); rot('spine_01', 1, -t * .9); rot('spine_02', 1, -t * .7); rot('neck_01', 1, t * .45); };
     return S;
   };
 })();
