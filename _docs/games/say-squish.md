@@ -150,14 +150,17 @@ there were other rounds.
   counting only people who can't be seen at all (somebody's hat in the corner cost the photographer their point).
 - **Too Many Hats** (`hats`): hats lie about a hat shop and more drop from above. Walk over one and it goes on top of your pile, up to seven. Run into
   somebody at speed (`HATS.bump`) and their top hat flies off, but only the one who came in slower loses it; a hop onto a head takes two, and falling off the
-  stage takes them all. After losing one you can't pick up for 1.3 s (`lock`), so a theft can't be undone on the spot. Every hat slows you 5.5% and the
+  stage takes them all. After losing one you can't pick up for 1.3 s (`lock`), so a theft can't be undone on the spot. From four players
+  there is one more second (`safe`) in which you can pick up but nobody can take another off you, because in a crowd the next person was on you before you had one back
+  on; and past five, more hats lie about and they drop faster (`supply`, `drop`). Every hat slows you 5.5% and the
   pile sways. At the flash each hat is 40 and the most of all gets 60 more. A hat's design goes by whose head it is on and how high (`SQ.hatOn`), so a
   stolen hat changes look when it is put on; that is what keeps heads in step on every screen with three bits a seat. Nobody plays it on Ice or the
   Moon or at sea or in the gale or the Dark. Measured with 500 matches a size, half the bots good and half poor: somebody has a hat within half a second,
-  4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
-  good half wins 60 to 76% of games. Eight players knock about three a second, so a crowd gets help to
+  6 to 21 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 11 to 18% of people end a photo with none, and the
+  good half wins 60 to 76% of games. (Before the safe second and the extra hats, 26% ended with none at eight and 21% at four, and 12 hats were on
+  heads at eight at the flash, not 18.6; 300 games of bots a size.) Eight players still knock more than two a second, so a crowd gets help to
   follow it. Past four players the room is wider (`HATS.room`, 0.14 a head each side), which at eight takes the share of people with somebody standing right in front
-  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it (and so is SQUISH, here and in the ball round, where eight players make it pop up about 2 and 8 times a photo), words are smaller and start above the head, and hats in the
+  of them at the flash from 26% to 23%, and the extra hats bring it back to 25%. Past five, BONK is only written for whoever is in it (and so is SQUISH, here and in the ball round, where eight players make it pop up about 2 and 8 times a photo), words are smaller and start above the head, and hats in the
   air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different. In
   every round with six or more, SQUISH, WAAAH, BLESS YOU! and LOOSE! about other people are held back for the last 1.2 s before the flash
   (`hush` in `game.js`; the sounds and puffs stay), because in Biggest Fan they covered the picture just as people lined up.
