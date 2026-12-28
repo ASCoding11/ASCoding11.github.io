@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire: the top-of-the-tower message is all in Spanish": "Spire: el mensaje de la cima, todo en español",
+    "Reach the top of an online climb and the line that says the clock now runs twice as fast shows in Spanish when you play in Spanish.": "Llega a la cima en una escalada en línea y la línea que avisa que el reloj ahora corre el doble de rápido sale en español cuando juegas en español.",
+    "Spanish": "Español",
+    "Spire": "Spire",
     "Dark Splash: uses less memory": "Dark Splash: usa menos memoria",
     "Dark Splash": "Dark Splash",
     "The game only keeps the faces of swimmers who are in the water, not all eight.": "El juego solo guarda las caras de los nadadores que están en el agua, no las ocho.",
