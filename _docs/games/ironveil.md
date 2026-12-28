@@ -98,6 +98,12 @@ poor as any first one. An officer stays back while there is somebody to send. Me
 left alone. A mission file may have `press()`: while it says true they all run in as before. Rail Yard has one at the truck, which waits while
 men are about: hanging back let it drive off, so a straight sprint to it on Regular worked 12 times in 12 (`tests/yard.js`; 1 in 12 without the roles, 12 in 30 now).
 
+**Nobody appears in front of your eyes (28 December 2026; test: `tests/arrive.js`).** Reinforcements come in by one of the map's gates (`L.gates`).
+The gate only had to be 38 m away, so on open ground men popped up in plain sight: 21 of 24 at one spot on Radio Mast, 12 of 24 on the bridge.
+`feed` in `enemy.js` now leaves out every gate you could see (a clear line to a man's head or chest, no farther than `1.5 / fog density`, about where
+the fog hides him) while another is left, and picks the nearest two of the rest. On a 6 m grid over all eight maps every spot has a hidden gate. A
+wave with gates of its own still always comes, even if you are looking at them all. Campaign only (`!MO.mp`).
+
 **Nobody hangs back to shoot at your squad (25 December 2026; test: the end of `tests/flank.js`).** A man on his way to you stopped as soon as he saw one
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
 for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with

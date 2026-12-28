@@ -884,13 +884,17 @@
   /* help that a man has to run for (jobs.js); without that file it comes at once */
   EN.fetch = (gates, then) => { if (MO.jobs) MO.jobs.run(gates, then); else then(); };
   let spawnT = 0;
+  /* would you see a man standing there? a clear line from your eye to his head or his chest, and no farther than the fog lets you make one out */
+  const inSight = (x, z) => { const e = MO.R.camera.position, f = MO.R.scene.fog; if (f && Math.hypot(x - e.x, z - e.z) > 1.5 / f.density) return false; return MO.phys.los(e.x, e.y, e.z, x, 1.65, z) || MO.phys.los(e.x, e.y, e.z, x, 1.0, z); };
   function feed(dt) {
     spawnT -= dt; if (!EN.queue.length || spawnT > 0 || (EN.inCombat || 0) >= 8 || EN.alive() >= 16) return; spawnT = 0.9;
     const P = MO.player, q = EN.queue[0], all = q.g || MO.level.gates, far = (g) => Math.hypot(g.x - P.pos.x, g.z - P.pos.z);
     let gs = all.filter((g) => far(g) > 38).sort((a, c) => far(a) - far(c));
     if (!gs.length && q.g) gs = all.slice().sort((a, c) => far(c) - far(a)).slice(0, 1);      // a wave with its own gates always arrives: by the farthest one
+    if (!MO.mp) { const hid = gs.filter((g) => !inSight(g.x, g.z)); if (hid.length) gs = hid; }                                  // nobody appears in front of your eyes while there is another way in
     const g = gs[Math.min(gs.length - 1, (Math.random() * 2) | 0)]; if (!g) return;
-    EN.queue.shift(); const w = g.r === undefined ? 3 : g.r * 2, s = EN.spawn(q.k, g.x + (Math.random() - 0.5) * w, g.z + (Math.random() - 0.5) * w, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;      // (a gate in a narrow place, a trench, gives its own spread r)
+    EN.queue.shift(); const w = g.r === undefined ? 3 : g.r * 2; let x, z, n = MO.mp ? 1 : 6; do { x = g.x + (Math.random() - 0.5) * w; z = g.z + (Math.random() - 0.5) * w; } while (--n && inSight(x, z));
+    const s = EN.spawn(q.k, x, z, { state: 'combat' }); s.seen.x = P.pos.x; s.seen.z = P.pos.z; s.seen.t = MO.time;      // (a gate in a narrow place, a trench, gives its own spread r)
   }
   function segRay(ox, oy, oz, dx, dy, dz, x, y0, y1, z, r, max) {       // ray against an upright capsule; returns distance or -1
     const wx = ox - x, wz = oz - z, a = dx * dx + dz * dz; let t;
