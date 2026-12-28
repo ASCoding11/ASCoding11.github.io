@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Deepword: “a cat” counts as “cat”",
+  "tags": [
+    "Deepword"
+  ],
+  "items": [
+    "Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself."
+  ],
+  "es": {
+    "Deepword: “a cat” counts as “cat”": "Deepword: «a cat» cuenta como «cat»",
+    "Deepword": "Deepword",
+    "Type “a cat”, “an apple” or “some bread” and it counts, the same as the word by itself.": "Escribe «a cat», «an apple» o «some bread» y cuenta igual que la palabra sola."
+  }
+}
