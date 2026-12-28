@@ -366,10 +366,10 @@
   // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
-    jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.14, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.09 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.09 },
-    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
+    jab: { plant: true, dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.14, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.09 },
+    cross: { plant: true, dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.09 },
+    hook: { plant: true, dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
+    uppercut: { plant: true, dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { plant: true, dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.09 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
@@ -405,9 +405,9 @@
     // From the site's animation engine (../groundbreaker/tools/moves/bake.js threeline). go: when the wind-up ends and the blow itself starts, so it is quick
     // however long it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it.
     // Marlow's hands: all of him behind each one
-    right: { dur: 0.56, hit: [0.14, 0.22], go: 0.08, clip: 'cross2', c0: 0.03, c1: 0.95, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.07, out: 0.22, soft: 0.26 },
-    left: { dur: 0.6, hit: [0.17, 0.26], go: 0.09, clip: 'hook2', c0: 0.02, c1: 0.9, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.08, out: 0.22, soft: 0.28 },
-    haymaker: { dur: 0.72, hit: [0.17, 0.26], go: 0.1, step: true, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.13, out: 0.26, soft: 0.34 },
+    right: { plant: true, dur: 0.56, hit: [0.14, 0.22], go: 0.08, clip: 'cross2', c0: 0.03, c1: 0.95, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.07, out: 0.22, soft: 0.26 },
+    left: { plant: true, dur: 0.6, hit: [0.17, 0.26], go: 0.09, clip: 'hook2', c0: 0.02, c1: 0.9, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.08, out: 0.22, soft: 0.28 },
+    haymaker: { plant: true, dur: 0.72, hit: [0.17, 0.26], go: 0.1, step: true, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.13, out: 0.26, soft: 0.34 },
     // how the other two finish: Dez all the way round, Pip off the ground
     whirl: { plant: true, dur: 0.84, hit: [0.26, 0.38], go: 0.1, clip: 'whirl', c0: 0.04, c1: 1.32, mark: 0.35, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.2 },
     hopKick: { plant: true, dur: 0.78, hit: [0.26, 0.38], go: 0.14, clip: 'hopKick', c0: 0, c1: 1.1, mark: 0.39, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.18 },
@@ -579,7 +579,7 @@
   //   back, head: bent away (rad) · turn, look: the chest and the face knocked round, + to their left · tip: the head on its side · give: the knees (m) · hips: pushed back (m)
   var HITS = {
     any: { back: .50, head: .55, turn: 0, look: 0, tip: 0, give: .07, hips: .09 },
-    jab: { back: .34, head: .70, turn: -.10, look: .12, tip: 0, give: .03, hips: .05 }, right: { back: .56, head: .30, turn: -.42, look: -.60, tip: -.30, give: .08, hips: .10 }, left: { back: .36, head: .15, turn: .46, look: .70, tip: .40, give: .09, hips: .07 },
+    jab: { plant: true, back: .34, head: .70, turn: -.10, look: .12, tip: 0, give: .03, hips: .05 }, right: { back: .56, head: .30, turn: -.42, look: -.60, tip: -.30, give: .08, hips: .10 }, left: { back: .36, head: .15, turn: .46, look: .70, tip: .40, give: .09, hips: .07 },
     kick: { back: -.62, head: -.55, turn: 0, look: 0, tip: 0, give: .10, hips: .26 }, haymaker: { back: .60, head: .50, turn: -.6, look: -.7, tip: -.4, give: .14, hips: .16 }, uppercut: { back: .50, head: 1.0, turn: 0, look: 0, tip: 0, give: -.05, hips: .10 },
     whirl: { back: .20, head: .15, turn: .6, look: .7, tip: .5, give: .12, hips: .16 }
   };
@@ -836,7 +836,8 @@
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
-      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { if (m.step) m.legs = Math.max(0, (m.legs === undefined ? 1 : m.legs) - dt / m.step); MF = Math.max(MF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (d.plant) { if (m.env > PW) { PW = m.env; PL = d.foot === 'r' ? 'l' : 'r'; } } else KF = Math.max(KF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
+      if (d.plant && m.env > PW) { PW = m.env; PL = d.foot === 'r' ? 'l' : 'r'; this._plantH = d.mask === 'full' ? .35 : .08; }
+      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { if (m.step) m.legs = Math.max(0, (m.legs === undefined ? 1 : m.legs) - dt / m.step); MF = Math.max(MF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.plant) KF = Math.max(KF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
         var u = Math.min(1, m.t / m.dur), rw = d.draw ? 1 - M.smooth(u / 0.85) : d.bell ? M.smooth(u / 0.35) * (1 - M.smooth((u - 0.7) / 0.3)) : M.smooth(u / 0.7);
@@ -1140,6 +1141,36 @@
     var w = this._lgW == null || this._snap ? (on ? 1 : 0) : M.clamp(this._lgW + (on ? dt : -dt) * 4, 0, 1);
     this._lgW = w;
     if (w > 0) this._legs(dt, free, M.smooth(w)); else this._fd = this._lk = this._pv = this._lf = null;
+    this._footEase(dt);
+  };
+  /* A foot never jumps in a blow. When one move takes over from another, both feet step in a lunge, or he goes off a roof's edge
+     in the middle of a punch, the pose can move a foot 40 cm in one frame. Here a foot (seen from the hips) goes at most FZ further
+     in a frame than in the one before; what is left over is carried as an offset and faded out over a tenth of a second. It may stop
+     as short as it likes, and the foot that is doing the kicking is left alone. */
+  var FZ = .085, _zq = new T.Quaternion(), _zi = new T.Quaternion(), _zp = new T.Vector3(), _zf = new T.Vector3(), _zn = new T.Vector3(), _zt = new T.Vector3(), _zk = new T.Vector3();
+  AP._footEase = function (dt) {
+    var b = this.bones, R = this.root, ms = this.moves || [], kick = null, i;
+    this._zT = this._plantW > 0 ? .3 : Math.max(0, (this._zT || 0) - dt);
+    if (!this._zT || this._snap || !b.foot_l || dt <= 0) { this._zz = null; return; }
+    for (i = 0; i < ms.length; i++) if (!ms[i].old && !ms[i].done && ms[i].def && ms[i].def.foot) kick = ms[i].def.foot;
+    var z = this._zz || (this._zz = {}), k = Math.exp(-dt / .055), top = FZ * Math.min(2, dt * 60);
+    R.updateWorldMatrix(true, true); b.pelvis.getWorldPosition(_zp);
+    for (i = 0; i < 2; i++) {
+      var s = FS[i], ft = b['foot_' + s], f = z[s];
+      R.getWorldQuaternion(_zi).invert(); ft.getWorldPosition(_zf); _zn.subVectors(_zf, _zp).applyQuaternion(_zi);
+      if (!f) { z[s] = { p: _zn.clone(), o: new T.Vector3(), s: 1 }; continue; }
+      _zt.copy(_zn).addScaledVector(f.o, k).sub(f.p);            /* how far it would go in this frame */
+      var e = _zt.length();
+      var most = f.s + top * (s === kick ? 1.4 : 1); if (e > most) { _zt.multiplyScalar(most / e); e = most; }   /* a kick may whip a little more */
+      f.s = e; f.p.add(_zt); f.o.subVectors(f.p, _zn);
+      if (f.o.lengthSq() < 4e-6) continue;
+      _zi.invert(); _zt.copy(f.o).applyQuaternion(_zi).add(_zf);
+      _zt.y = Math.max(_zt.y, Math.min(_zf.y, R.position.y + .1));   /* not into the ground */
+      var th = b['thigh_' + s], cf = b['calf_' + s]; ft.getWorldQuaternion(_zq);
+      th.getWorldPosition(_v); _v.add(_zf).multiplyScalar(.5); cf.getWorldPosition(_zk); _v2.subVectors(_zk, _v); if (_v2.lengthSq() < 1e-6) _v2.set(0, 0, 0);
+      _v2.normalize().addScaledVector(AXF.set(0, 0, 1).applyQuaternion(_zi), .35).normalize(); _zk.addScaledVector(_v2, .5);
+      ikPole(th, cf, ft, _zt, _zk, 1); setWorldQ(ft, _zq);
+    }
   };
   AP._legs = function (dt, free, near) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
@@ -1235,7 +1266,8 @@
         var fy = M.lerp(_ft[s].y, f.p.y, lockW * (1 - up)); _ft[s].lerp(f.p, lockW * (1 - ua)).y = fy; _fq[s].slerp(f.q, lockW * (1 - up));
       }
       // and the weight stays over them: the hips go most of the way with feet that are not yet where the pose has them
-      hx = (_ft.l.x - _fe[0].x + _ft.r.x - _fe[1].x) * 0.35; hz = (_ft.l.z - _fe[0].z + _ft.r.z - _fe[1].z) * 0.35;
+      const hk = this._hipK = M.damp(this._hipK == null ? .35 : this._hipK, pw > .1 ? this._plantH : .35, 14, dt);   // how far the hips give toward feet that trail: less in a punch, or the fist falls short
+      hx = (_ft.l.x - _fe[0].x + _ft.r.x - _fe[1].x) * hk; hz = (_ft.l.z - _fe[0].z + _ft.r.z - _fe[1].z) * hk;
       changed = true;
     } else this._lk = null;
     // the ground under each foot (stairs, kerbs, slopes): the hips come down at most 26 cm, so on ground falling away
