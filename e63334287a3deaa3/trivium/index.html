@@ -719,13 +719,14 @@ function dailyItems(s){
     return {id: q.id, order: shuffled(4, r)};
   });
 }
+const dayBefore = s => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 function dailyRec(s){ return getJSON("trivium.daily." + s, null); }
 function streakInfo(){ return getJSON("trivium.streak", {cur: 0, best: 0, last: null}); }
 function renderLanding(){
   const s = todayStr(), rec = dailyRec(s), st = streakInfo();
-  const done = rec && rec.done;
+  const done = rec && rec.done, run = st.last === s || st.last === dayBefore(s) || (st.last && dayBefore(st.last) === s) ? st.cur : 0;   // a missed day has ended the streak; a last day of tomorrow means the player flew west
   $("dailyGo").textContent = done ? "See today's results" : rec && rec.results && rec.results.length ? "▶ Finish today's ten" : "▶ Play today's ten";
-  $("dailyStatus").textContent = TR("Daily #{n}", {n: dayNum(s)}) + (s === TG_DAY && CBY.tgv ? " · " + TR("Thanksgiving special") : "") + " · " + TR("same ten for everyone today") + (st.cur ? " · " + TR("streak {n}", {n: st.cur}) : "") + (done ? " · " + TR("you scored {n}", {n: fmt(rec.pts)}) : "");
+  $("dailyStatus").textContent = TR("Daily #{n}", {n: dayNum(s)}) + (s === TG_DAY && CBY.tgv ? " · " + TR("Thanksgiving special") : "") + " · " + TR("same ten for everyone today") + (run ? " · " + TR("streak {n}", {n: run}) : "") + (done ? " · " + TR("you scored {n}", {n: fmt(rec.pts)}) : "");
   const sb = getJSON("trivium.best.survival", 0), bb = getJSON("trivium.best.blitz", 0);
   $("survBest").textContent = sb ? "Your best: " + sb + " right" : "";
   $("blitzBest").textContent = bb ? "Your best: " + bb + " right" : "";
@@ -755,9 +756,9 @@ function startSolo(mode){
     if (!items.length){ $("quickMsg").textContent = "No questions match those choices."; $("quickMsg").className = "msg err"; return; }
     solo = {mode, items, i: 0, results: [], score: 0, streak: 0, secs: +quickTime, speed: +quickTime > 0};
   } else if (mode === "survival"){
-    solo = {mode, i: 0, results: [], score: 0, streak: 0, lives: 3, right: 0, secs: 20, speed: false, used: new Set()};
+    solo = {mode, was: getJSON("trivium.best.survival", 0), i: 0, results: [], score: 0, streak: 0, lives: 3, right: 0, secs: 20, speed: false, used: new Set()};
   } else if (mode === "blitz"){
-    solo = {mode, i: 0, results: [], score: 0, streak: 0, right: 0, secs: 0, used: new Set(), endsAt: 0};
+    solo = {mode, was: getJSON("trivium.best.blitz", 0), i: 0, results: [], score: 0, streak: 0, right: 0, secs: 0, used: new Set(), endsAt: 0};
   }
   show("solo");
   $("soloMode").textContent = TR(MODE_NAME[mode]) + (mode === "daily" ? " #" + dayNum(solo.date) : "");
@@ -846,7 +847,8 @@ function answerSolo(v){
   solo.results.push({id: cur.q.id, pick: v >= 0 ? cur.order[v] : -1, ok, pts, ms: el});
   solo.i++;
   markSeen(cur.q.id);
-  if (m === "daily"){ store.set("trivium.daily." + solo.date, JSON.stringify({results: solo.results, done: false, pts: solo.score})); }
+  if (m === "daily"){ if (solo.i >= solo.items.length) countDay(); else store.set("trivium.daily." + solo.date, JSON.stringify({results: solo.results, done: false, pts: solo.score})); }
+  if (m === "survival" || m === "blitz") keepBest();
   const wait = v >= 0 && LOOK.buzz ? LOOK.buzz() : 0, snd = ok ? SFX.right : SFX.wrong;
   if (wait) setTimeout(snd, wait); else snd();
   const box = $("soloAns");
@@ -891,25 +893,21 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && sol
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };
 
+// the daily ten counts at the tenth answer, for the day the ten belong to, even if midnight has passed since
+function countDay(){
+  const st = streakInfo(), s = solo.date;
+  store.set("trivium.daily." + s, JSON.stringify({results: solo.results, done: true, pts: solo.score}));
+  if (st.last === s || (st.last && dayBefore(st.last) === s)) return;   // counted already, or the day after it was
+  st.cur = st.last === dayBefore(s) ? st.cur + 1 : 1; st.best = Math.max(st.best || 0, st.cur); st.last = s;
+  store.set("trivium.streak", JSON.stringify(st));
+}
+// Survival and Blitz: a best is kept at the answer that makes it, so closing the page loses nothing
+function keepBest(){ const k = "trivium.best." + solo.mode; if (solo.right > getJSON(k, 0)) store.set(k, JSON.stringify(solo.right)); }
 function finishSolo(){
   clearInterval(soloTimer);
   const m = solo.mode;
-  if (m === "daily"){
-    const st = streakInfo(), s = solo.date;
-    store.set("trivium.daily." + s, JSON.stringify({results: solo.results, done: true, pts: solo.score}));
-    if (st.last !== s){
-      const y = new Date(); y.setDate(y.getDate() - 1);
-      const ys = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
-      st.cur = st.last === ys ? st.cur + 1 : 1; st.best = Math.max(st.best || 0, st.cur); st.last = s;
-      store.set("trivium.streak", JSON.stringify(st));
-    }
-  }
-  if (m === "survival" || m === "blitz"){
-    const k = "trivium.best." + m, prev = getJSON(k, 0);
-    solo.newBest = solo.right > prev;
-    if (solo.newBest) store.set(k, JSON.stringify(solo.right));
-    solo.prevBest = prev;
-  }
+  if (m === "daily") countDay();
+  if (m === "survival" || m === "blitz"){ keepBest(); solo.newBest = solo.right > solo.was; solo.prevBest = solo.was; }
   SFX.win();
   showResults();
   // a game that went well: seven in ten, a new best, or ten right in Survival or Blitz (window.PageWin: a win effect, locker.js)

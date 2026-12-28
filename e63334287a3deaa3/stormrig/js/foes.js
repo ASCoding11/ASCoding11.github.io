@@ -20,6 +20,7 @@
 
   function Man(kind, x, y, z, o) {
     o = o || {}; var D = this.D = KINDS[kind]; this.kind = kind; this.o = o; this.hpMax = this.hp = (o.hp || D.hp) * SR.diff().hp; this.r = .42; this.half = .45; this.bound = .95; this.alive = true; this.team = 'wreckers';
+    this.lift = o.lift || 0; this.post = this.lift ? [x, z] : null;
     this.pos = new V3(x, y, z); this.pp = this.pos.clone(); this.c = new V3(x, y + .95, z); this.aim = new V3(x, y + 1.25, z); this.vel = new V3(); this.yaw = this.face0 = o.yaw || 0; this.want = this.yaw; this.spd = 0; this.mood = 'idle'; this.t = Math.random() * 9; this.id = Math.random();
     var a = this.a = SR.Chars.spawn(kind); a.man = this; SR.R.scene.add(a.root); a.root.position.copy(this.pos); a.root.rotation.y = this.yaw; a.quick = D.stout ? .85 : 1; this.wn = o.weapon === undefined ? D.w : o.weapon; if (this.wn) { this.gun = SR.Props.make(this.wn); a.hold(this.gun); } this.ranged = this.wn && this.wn !== 'wrench'; var me = this; a.onLod = function (l) { if (me.gun) SR.Props.far(me.gun, l > 0); if (me.hatch) SR.Props.far(me.hatch.o, l > 0); }; if (o.hatch) SR.Hatch.give(this);
     this.path = null; this.pi = 0; this.moveS = 0; this.down = 0; this.stag = 0; this.wait = Math.random(); this.fireT = M.rnd(.6, 2.2); this.aimT = 0; this.burst = 0; this.brain = o.brain || E.FIGHT; this.aimYaw = 0; this.aimP = 0; this.armed = 0; this.crouch = 0; this.floorT = 0;
@@ -58,7 +59,9 @@
     var was = this.spd; this.spd = M.approach(this.spd, sp, sp > this.spd ? 9 : 13, dt); this.gain = M.damp(this.gain || 0, (this.spd - was) / dt, 12, dt); if (sp > 0) { this.mx = M.damp(this.mx || 0, v0.x, 9, dt); this.mz = M.damp(this.mz || 0, v0.z, 9, dt); } var L = Math.hypot(this.mx || 0, this.mz || 0) || 1, x = (this.mx || 0) / L * this.spd + ox, z = (this.mz || 0) / L * this.spd + oz, bx = this.pos.x, bz = this.pos.z;
     if (Math.abs(x) + Math.abs(z) > .01) { W.move(this.pos, x * dt, z * dt, .3, 1.7); if (this.path && Math.hypot(this.pos.x - bx, this.pos.z - bz) < this.spd * dt * .25) { this.stuck += dt; if (this.stuck > .8) { this.path = null; this.dest = null; } } else this.stuck = 0; }
     // the floor under the feet: step up and down, or fall
-    var g = W.ground(this.pos.x, this.pos.z, this.pos.y, .5); if (this.pos.y > g.y + .55 || this.fall) { this.fall = (this.fall || 0) - 22 * dt; this.pos.y += this.fall * dt; if (this.pos.y <= g.y) { this.pos.y = g.y; if (this.fall < -9) this.throwBy(v1.set(0, 0, 0)); this.fall = 0; } } else this.pos.y = this.pos.y < g.y ? M.damp(this.pos.y, g.y, 18, dt) : Math.max(g.y, this.pos.y - 5 * dt);
+    // (o.lift: how far the ground that is drawn stands above the ground that stops you, where he is posted. It is his only there:
+    // gone by 2.5 m from the post, and for good once he has fallen or been thrown)
+    var g = W.ground(this.pos.x, this.pos.z, this.pos.y, .5), lf = this.lift && this.lift * M.sat(2.5 - Math.hypot(this.pos.x - this.post[0], this.pos.z - this.post[1])), gy = g.y + lf; if (this.pos.y > gy + .55 || this.fall) { this.lift = 0; gy = g.y; this.fall = (this.fall || 0) - 22 * dt; this.pos.y += this.fall * dt; if (this.pos.y <= gy) { this.pos.y = gy; if (this.fall < -9) this.throwBy(v1.set(0, 0, 0)); this.fall = 0; } } else this.pos.y = this.pos.y < gy ? M.damp(this.pos.y, gy, 18, dt) : Math.max(gy, this.pos.y - 5 * dt);
     this.vel.set((this.pos.x - this.pp.x) / dt, 0, (this.pos.z - this.pp.z) / dt); this.speed = Math.hypot(this.vel.x, this.vel.z);
     if (this.speed > .5 && !this.strafe) this.want = Math.atan2(this.vel.x, this.vel.z); this.yaw = M.approachAngle(this.yaw, M.dampAngle(this.yaw, this.want, 9, dt), this.hatch ? 2.5 : 9, dt);     // (behind a door nobody turns fast: go round him)
   };
@@ -118,7 +121,7 @@
   });
   // thrown: v (m/s) added to how it was moving
   MP.throwBy = function (v, at) {
-    if (this.line) { this.fell = this.pos.y - this.line.y0; this.offRope(); this.letGo = 0; this.a.handAt = null; } if (this.hatch) this.hatch.lose(v2.copy(v).multiplyScalar(.6).setY(3)); this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
+    this.lift = 0; if (this.line) { this.fell = this.pos.y - this.line.y0; this.offRope(); this.letGo = 0; this.a.handAt = null; } if (this.hatch) this.hatch.lose(v2.copy(v).multiplyScalar(.6).setY(3)); this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
   };
   function drop(l, x) { var i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
   // how hard each kind of blow throws people (m/s), and how much of it goes up
@@ -144,7 +147,12 @@
       var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
       // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
       var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
-      a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
+      // (a man who has fired his gun and stays where he is comes up out of the ready crouch and stands easy; the next time he aims he is
+      // back in it at once. Not where the crouch is meant: low cover, a hatch, a rope)
+      var ready = this.armed > .3 ? 1 : 0, aiming = this.aimT > 0 || this.burst > 0;
+      if (this.aimT > 0) this.fired = false; var waits = this.fired && !this.low && !(this.spot && this.spot.low) && !this.hatch && !this.line && !(this.speed > .25);
+      this.ease = aiming ? 0 : M.approach(this.ease || 0, waits ? 1 : 0, 1.4, dt); a.easy = M.smooth(this.ease); ready *= 1 - a.easy;
+      a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: ready, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
@@ -182,8 +190,8 @@
   function spot(m, P) { // somewhere to shoot from: in range, in sight, near, behind something, not on top of a friend
     var best = null, bs = -1e9, R = m.D.range, cov = W.coverPts && W.coverPts.length ? W.coverNear(m.pos.x, m.pos.z, 16, _cv) : [], a0 = Math.atan2(m.pos.x - P.pos.x, m.pos.z - P.pos.z);
     for (var i = 0; i < 12; i++) {
-      var x, z, cv = null; if (cov.length && i < 6) { cv = cov[Math.floor(Math.random() * cov.length)]; x = cv.x; z = cv.z; } else { var a = Math.random() * 6.283, r = M.rnd(3, 13); x = m.pos.x + Math.sin(a) * r; z = m.pos.z + Math.cos(a) * r; }
-      if (W.nav && !W.navOk(x, z)) continue; var y = W.nav ? W.nav.h[W.navCell(x, z)] : W.terrainH(x, z); if (SR.Water && SR.Water.on && y < SR.Water.level + .3) continue; if (m.o.area && (x < m.o.area.x0 || x > m.o.area.x1 || z < m.o.area.z0 || z > m.o.area.z1)) continue;
+      var x, z, cv = null, deck = m.o.area && m.o.area.deck; if (cov.length && i < 6) { cv = cov[Math.floor(Math.random() * cov.length)]; x = cv.x; z = cv.z; } else if (deck) { x = M.rnd(m.o.area.x0, m.o.area.x1); z = M.rnd(m.o.area.z0, m.o.area.z1); } else { var a = Math.random() * 6.283, r = M.rnd(3, 13); x = m.pos.x + Math.sin(a) * r; z = m.pos.z + Math.cos(a) * r; }
+      if (W.nav && !W.navOk(x, z)) continue; var y = deck ? m.pos.y : W.nav ? W.nav.h[W.navCell(x, z)] : W.terrainH(x, z); /* (up a mast the ground map is the sea bed: he stands on the deck he is on) */ if (SR.Water && SR.Water.on && y < SR.Water.level + .3) continue; if (m.o.area && (x < m.o.area.x0 || x > m.o.area.x1 || z < m.o.area.z0 || z > m.o.area.z1)) continue;
       var dx = P.pos.x - x, dz = P.pos.z - z, d = Math.hypot(dx, dz), s = -Math.abs(d - R * .7) / 7 - Math.hypot(x - m.pos.x, z - m.pos.z) / 11; if (d < 6) s -= 2; if (W.los(x, y + 1.4, z, P.cpos.x, P.cpos.y + .3, P.cpos.z)) s += 3; if (cv) s += (cv.dx * dx + cv.dz * dz) / (d || 1) > .4 ? 1.7 : -.6;
       for (var j = 0; j < G.actors.length; j++) { var b = G.actors[j]; if (b !== m && b.spot && b.alive && Math.hypot(b.spot.x - x, b.spot.z - z) < 2.2) s -= 2.5; } s += Math.random() * .6; if (s > bs) { bs = s; best = { x: x, z: z, y: y, low: cv && cv.low, cv: cv }; }
     } return best;
@@ -216,7 +224,7 @@
   function take(m) { if (tokens.indexOf(m) >= 0) return true; if (tokens.length >= (MAXSHOOT[SR.settings.difficulty] || 3)) return false; tokens.push(m); return true; } E.take = take; E.free = function (m) { drop(tokens, m); };
   function shoot(m, P, d) {
     var g = m.gun; if (!g || !g.userData.muzzle) return; m.a.root.updateMatrixWorld(true); g.userData.muzzle.getWorldPosition(v0); var fl2 = m.wn === 'flare', sp = fl2 ? 46 : 150, t = v0.distanceTo(P.cpos) / sp; v1.copy(P.cpos).addScaledVector(P.v, t * (fl2 ? .8 : .62)); if (fl2) v1.y += .5 * 5 * t * t; v1.sub(v0).normalize(); var e = m.D.acc / SR.diff().acc * (1 + Math.min(2.4, P.v.length() / 16)); v1.x += M.rnd(-e, e); v1.y += M.rnd(-e, e) * .7; v1.z += M.rnd(-e, e); v1.normalize();
-    C.shoot({ p: v0, d: v1, speed: sp, dmg: m.D.dmg, kind: fl2 ? 'flare' : 'bullet', mine: false, r: .1, life: 2.4, grav: fl2 ? 5 : 0, blast: fl2 ? 2.4 : 0 }); m.a.playUpper('fire'); F.glow(v0.x, v0.y, v0.z, .55, [5, 3, 1.1], .06); F.light(v0, 9, .07, [1, .7, .4], 8); F.puff(v0.x, v0.y, v0.z, 1, { s0: .1, s1: .7, a: .35, life: .6 }); snd(fl2 ? 'flare' : 'carbine', v0);
+    C.shoot({ p: v0, d: v1, speed: sp, dmg: m.D.dmg, kind: fl2 ? 'flare' : 'bullet', mine: false, r: .1, life: 2.4, grav: fl2 ? 5 : 0, blast: fl2 ? 2.4 : 0 }); m.a.playUpper('fire'); m.fired = true; F.glow(v0.x, v0.y, v0.z, .55, [5, 3, 1.1], .06); F.light(v0, 9, .07, [1, .7, .4], 8); F.puff(v0.x, v0.y, v0.z, 1, { s0: .1, s1: .7, a: .35, life: .6 }); snd(fl2 ? 'flare' : 'carbine', v0);
   } E.shoot = shoot;
   function lob(m, P, d, see, dt) { // a spanner is no use against something in the sky: throw a lit bottle
     if (!see || d > 34 || P.cpos.y - m.pos.y > 22 || m.fireT > 0 || !take(m)) return; m.fireT = M.rnd(3, 5.5) / SR.diff().acc; m.a.playUpper('throw', { speed: 1.2 }); SR.after(.42, function () { drop(tokens, m); if (!m.alive || m.rag) return; m.a.bones.hand_l.getWorldPosition(v0); var t = Math.max(.6, v0.distanceTo(P.cpos) / 24); v1.copy(P.cpos).addScaledVector(P.v, t * .7).sub(v0).divideScalar(t); v1.y += .5 * 12 * t; var sp = v1.length(); C.shoot({ p: v0, d: v1.normalize(), speed: sp, dmg: 12, kind: 'flare', mine: false, r: .15, life: 4, grav: 12, blast: 2.6 }); snd('whooshS', v0); });

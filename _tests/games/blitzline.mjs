@@ -1,7 +1,8 @@
 // Blitzline: American football
 // (other teams than those behind the menu are made first, behind the loading screen)
 const toss = t => t.needs(() => __bl.G.mode === 'choice', 5000, 'no coin toss');
-const start = async t => { await t.press('#tPlay'); await t.press('#sGo'); await toss(t); await t.press('#askB button'); await t.needs(() => document.querySelector('#askB button'), 3000, 'the coin never landed'); await t.press('#askB button'); await t.needs(() => __bl.G.mode === 'live', 6000, 'nobody kicked off'); };
+const coin = async t => { await toss(t); await t.press('#askB button'); await t.needs(() => document.querySelector('#askB button'), 3000, 'the coin never landed'); await t.press('#askB button'); await t.needs(() => __bl.G.mode === 'live', 6000, 'nobody kicked off'); };
+const start = async t => { await t.press('#tPlay'); await t.press('#sGo'); await coin(t); };
 // our ball on this yard line (theirs is 100), this down, and the line to reach
 const ball = async (t, los, down = 1, fd = Math.min(100, los + 10), more = {}) => { await t.eval(([los, down, fd, more]) => { const G = __bl.G; Object.assign(G, { ev: [], kind: 'scrim', poss: 0, los, bx: 0, down, fd, tryFor: false, flag: null, res: null, clkOn: false, clkReady: false, pc: 40 }, more); __bl.SAVE.pen = false; __bl.openCaller(); }, [los, down, fd, more]); await t.needs(() => !document.querySelector('#caller').hidden, 2000, 'the play screen did not open'); };
 const card = async (t, pass) => { await t.eval(pass => { __bl.choosePlay(__bl.PLAYS.find(p => pass ? p.pass && !p.screen : p.run)); }, pass); await t.needs(() => __bl.G.mode === 'presnap', 2000, 'they never lined up'); };
@@ -13,6 +14,17 @@ const runIn = async t => { await card(t, false); await snap(t); await t.page.key
 const score = t => t.eval(() => [+document.querySelector('#ptA').textContent, +document.querySelector('#ptB').textContent]);
 // the clock runs out with this score
 const time = async (t, a, b) => { await ball(t, 40); await t.eval(([a, b]) => { Object.assign(__bl.G, { score: [a, b], q: 4, clk: 0.3, clkOn: true }); }, [a, b]); await t.run(600); };
+const over = async t => { await t.needs(() => !document.querySelector('#over').hidden, 5000, 'no results at the end'); };
+// their ball on this yard line (they go towards 0), a pass; and he who has the ball is put down here
+const theirs = async (t, los, down = 1, more = {}) => { await ball(t, los, down, Math.max(0, los - 10), { poss: 1, ...more }); await t.eval(() => { __bl.G.play = __bl.PLAYS.find(p => p.pass && !p.screen); __bl.chooseD(__bl.DPLAYS[0]); }); await t.needs(() => __bl.G.mode === 'live', 9000, 'they never snapped the ball'); };
+const put = (t, x, z) => t.eval(([x, z]) => { const c = __bl.carrier(); c.x = x; c.z = z; }, [x, z]);
+// one of ours is there before the man they throw to
+const pickOff = async t => {
+  await t.eval(() => { __bl.G.pl.forEach((p, i) => { if (!p.team) { p.x = (i % 11) * 4 - 20; p.z = 98; p.eng = -1; } }); }); await t.needs(() => __bl.G.ball.st === 'air' && __bl.G.ball.tgt >= 0 && __bl.G.ball.T - __bl.G.ball.tt < 0.1, 8000, 'they never threw the ball');
+  await t.eval(() => { const G = __bl.G, b = G.ball, us = __bl.byRole(0, 'FS'); b.tx = Math.max(-20, Math.min(20, b.tx)); G.pl.forEach(p => { if (p.team) { p.x = b.tx > 0 ? -20 : 20; p.z = 5; } }); us.x = b.tx; us.z = b.tz; window.__dice = Math.random; Math.random = () => 0.001; });
+  const got = await t.until(() => __bl.G.intercepted, 500); await t.eval(() => { Math.random = __dice; }); t.need(got, 'ours was there first, and the ball is not his');
+};
+const BOX = 'the table at the end tells what was played, and the next match starts from nothing', PICK = 'a pass of theirs caught is our ball, and run all the way back it is our touchdown and our kick', FLAGS = 'a foul of ours takes the touchdown back, one of theirs does not, and waiting too long costs five yards', OT = 'in overtime both sides get the ball before a score decides it';
 
 export default {
   ready: () => window.__bl && !document.querySelector('#title').hidden,
@@ -71,6 +83,31 @@ export default {
       await start(t); const first = await t.eval(() => __bl.G.poss); await ball(t, 40, 1, 50, { q: 2, clk: 90 }); t.same([await stop(), await stop(), await stop(), await stop()], [[2, false], [1, false], [0, false], [0, true]], 'timeouts left, and whether the clock still ran, after each of four');
       await t.eval(() => { __bl.G.clk = 0.3; }); await t.press('#hGo'); await t.needs(() => __bl.G.kind === 'kickoff' && __bl.G.mode === 'kick', 3000, 'nobody kicks off after the break'); t.same(await t.eval(() => [__bl.G.q, __bl.G.poss, __bl.G.to[0]]), [3, 1 - first, 3], 'the quarter, who kicks off, and timeouts left');
     },
+    [BOX]: async t => {
+      const gone = async z => { await put(t, 25.8, z); await t.key('a', 500); await t.needs(() => __bl.G.mode === 'dead', 2000, 'he ran out of bounds and the play goes on'); return t.eval(() => __bl.G.res.gain); }, table = () => t.eval(() => [...document.querySelectorAll('#fStats tr')].slice(1).map(r => r.children[0].textContent));
+      await start(t); await ball(t, 50, 3); await card(t, true); await snap(t); const run = await gone(62);
+      await ball(t, 30, 1); await card(t, true); await snap(t); await t.eval(() => { window.__dice = Math.random; Math.random = () => 0.5; }); await t.key('1'); await t.needs(() => __bl.G.caught, 4000, 'nobody caught the ball, with nobody near'); await t.eval(() => { Math.random = __dice; }); const pass = await gone(37);
+      await ball(t, 50, 3); await card(t, true); await snap(t); await t.key('x'); await t.needs(() => __bl.G.mode === 'dead', 6000, 'thrown away, and the play goes on'); t.check(run > 10 && pass > 5 && pass < 10, `a run of ${run} and a pass of ${pass} yards`);
+      await time(t, 14, 10); await over(t); const [all, passing, rushing, firsts, thirds, lost] = await table(), n = s => s.match(/\d+/g).map(Number); t.same([n(passing), n(rushing), n(firsts), n(thirds), n(lost)], [[1, 2, pass], [1, run], [1], [1, 2], [0]], 'caught, thrown and yards; runs and yards; first downs; third downs made and tried; balls lost'); t.check(Math.abs(+all - run - pass) <= 1, `${all} yards in all, with ${run} on foot and ${pass} in the air`);
+      await t.press('#oAgain'); await toss(t); await time(t, 14, 10); await over(t); t.same((await table()).slice(0, 6).map(s => n(s).reduce((a, b) => a + b)), [0, 0, 0, 0, 0, 0], 'the same six at the end of a match without a play');
+    },
+    [PICK]: async t => {
+      await start(t); await theirs(t, 70); await pickOff(t); await put(t, 27, 60); await t.needs(() => __bl.G.mode === 'call', 5000, 'the next play never came'); t.same(await t.eval(() => [__bl.G.poss, Math.round(__bl.G.los), __bl.G.down, __bl.G.score.join()]), [0, 60, 1, '0,0'], 'whose ball it is, where, which down, and the score, after a pass caught and carried out of bounds'); t.check(/^1ST & 10/.test(await t.text('#dd')), 'and it says “' + await t.text('#dd') + '”');
+      await theirs(t, 70); await pickOff(t); await put(t, 0, 92); await t.page.keyboard.down('w'); const there = await t.until(() => __bl.G.mode === 'dead', 4000); await t.page.keyboard.up('w'); t.need(there, 'he ran for the end zone and nothing happened'); await t.run(50); t.same(await score(t), [6, 0], 'the score after it was run back');
+      await t.needs(() => !document.querySelector('#ask').hidden, 6000, 'nobody asked us: kick, or go for two?'); await t.press('#askB button'); await kick(t, true); t.same(await score(t), [7, 0], 'the score after the kick'); await t.needs(() => __bl.G.kind === 'kickoff', 6000, 'nobody kicks off after it'); t.same(await t.eval(() => __bl.G.poss), 0, 'who kicks off');
+    },
+    [FLAGS]: async t => {
+      const on = () => t.eval(() => document.querySelector('#sPen').getAttribute('aria-pressed')), pens = v => t.eval(v => { __bl.SAVE.pen = v; }, v), foul = async (k, team, los) => { await ball(t, los, 2); await card(t, false); await pens(true); await snap(t); await t.eval(([k, team]) => { __bl.throwFlag(k, team, __bl.G.los); }, [k, team]); await t.page.keyboard.down('w'); const there = await t.until(() => __bl.G.mode === 'dead', 4000); await t.page.keyboard.up('w'); t.need(there, 'he ran for the end zone and nothing happened'); };
+      await t.press('#tPlay'); const was = await on(); await t.press('#sPen'); await t.load(true); await t.press('#tPlay'); t.same(await on(), was === 'true' ? 'false' : 'true', 'the switch for penalties, turned over, once the game is opened again'); await t.press('#sGo'); await t.load(true);
+      await start(t); await foul('hold', 0, 90); await t.run(50); t.same(await score(t), [0, 0], 'the score after a touchdown for which we held somebody'); await t.needs(() => __bl.G.mode === 'call', 8000, 'the next play never came'); t.same(await t.eval(() => [__bl.G.los, __bl.G.down, __bl.G.poss]), [80, 2, 0], 'where it goes on, which down and whose ball it is, after we held somebody');
+      await foul('offside', 1, 97); await t.needs(() => !__bl.G.flag, 6000, 'nothing comes of the flag'); await t.run(300); t.same(await score(t), [6, 0], 'the score after a touchdown for which they were offside'); await t.needs(() => !document.querySelector('#ask').hidden, 6000, 'nobody asked us: kick, or go for two?');
+      for (const [pen, want] of [[true, ['call', 45, 2]], [false, ['live', 50, 2]]]) { await ball(t, 50, 2); await card(t, false); await pens(pen); await t.needs(() => __bl.G.mode !== 'presnap', 45000, 'the time for a play ran out and nothing happened'); await t.needs(m => __bl.G.mode === m, 5000, `with penalties ${pen ? 'on' : 'off'} it never came to “${want[0]}”`, want[0]); t.same(await t.eval(() => [__bl.G.mode, __bl.G.los, __bl.G.down]), want, `what comes, where, and which down, when nobody snaps the ball, with penalties ${pen ? 'on' : 'off'}`); }
+    },
+    [OT]: async t => {
+      const three = async () => { await time(t, 10, 10); t.same(await t.eval(() => __bl.G.q), 5, 'the quarter'); await ball(t, 80, 4); await t.press('#cards .kick'); await kick(t, true); await t.needs(() => __bl.G.over || __bl.G.kind === 'kickoff', 6000, 'nobody kicks off after our three points'); t.same([await score(t), await t.eval(() => [__bl.G.over, __bl.G.poss])], [[13, 10], [false, 0]], 'the score, and whether it is over and who kicks off, after our three points'); };
+      await start(t); await three(); await theirs(t, 60, 3); await t.eval(() => { __bl.G.down = 4; }); await put(t, 27, 60); await over(t); t.same(await t.text('#oT'), 'YOU WIN', 'the results after they got nowhere'); t.same(await t.eval(() => JSON.parse(localStorage['blitzline:save']).rec.pro), [1, 0], 'the record');
+      await t.press('#oAgain'); await coin(t); await three(); await theirs(t, 60); await put(t, 0, -0.5); await over(t); t.same([await t.text('#oT'), await t.eval(() => __bl.G.score)], ['FINAL', [13, 16]], 'the results after their touchdown'); t.same(await t.eval(() => JSON.parse(localStorage['blitzline:save']).rec.pro), [1, 1], 'the record');
+    },
   },
   breaks: [
     { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
@@ -92,6 +129,19 @@ export default {
     { name: 'timeouts never run out', find: 'G.to[team]--; G.clkOn', put: 'G.clkOn', test: 'three timeouts a half stop the clock, and whoever kicked off gets the ball after the break' },
     { name: 'a timeout does not stop the clock', find: 'G.to[team]--; G.clkOn = G.clkReady = false;', put: 'G.to[team]--;', test: 'three timeouts a half stop the clock, and whoever kicked off gets the ball after the break' },
     { name: 'the same side gets the ball twice', find: 'G.tryFor = false; kickoff(G.openRecv); };', put: 'G.tryFor = false; kickoff(1 - G.openRecv); };', test: 'three timeouts a half stop the clock, and whoever kicked off gets the ball after the break' },
+    { name: 'a pass caught counts as a run', find: 'else if (G.thrown) { s.att++; if (G.caught) { s.comp++; s.pass += y; } }', put: 'else if (G.thrown && !G.caught) s.att++;', test: BOX },
+    { name: 'the last match stays in the table', find: 'G.score = [0, 0]; G.st = [freshStats(), freshStats()];', put: 'G.score = [0, 0]; G.st = G.st || [freshStats(), freshStats()];', test: BOX },
+    { name: 'a third down not made is not counted', find: "if (third && pl.t !== 'kneel') { s.third++;", put: "if (third && first) { s.third++;", test: BOX },
+    { name: 'they keep a ball we caught', find: "if (kick || r.team !== o && r.kind !== 'inc') {", put: 'if (kick) {', test: PICK },
+    { name: 'a ball run back is their touchdown', find: 'const team = c.team, o = G.poss, dir = dirOf(o); if (G.mode', put: 'const team = G.poss, o = G.poss, dir = dirOf(o); if (G.mode', test: PICK },
+    { name: 'they get the try after our touchdown', find: 'return tryNow(r.team);', put: 'return tryNow(o);', test: PICK },
+    { name: 'a touchdown with a foul of ours counts', find: 'const off = G.flag && (FOUL[G.flag.k].off ? G.flag.team === team : false);', put: 'const off = false; G.flag = null;', test: FLAGS },
+    { name: 'their foul takes our touchdown back', find: "if (r.kind === 'td' && r.team === G.poss) return false;", put: '', test: FLAGS },
+    { name: 'waiting too long costs nothing', find: "return SAVE.pen ? deadFoul('delay', 0) : snap();", put: 'return snap();', test: FLAGS },
+    { name: 'the switch for penalties is forgotten', find: 'SAVE.pen = !SAVE.pen; buildSetup();', put: "SAVE.pen = !SAVE.pen; $('sPen').setAttribute('aria-pressed', String(SAVE.pen));", test: FLAGS },
+    { name: 'the first score in overtime wins', find: 'return G.ot && G.ot.had[0] && G.ot.had[1] &&', put: 'return G.ot &&', test: OT },
+    { name: 'overtime goes on after both had the ball', find: 'G.ot.had[G.poss] = true; if (otOver()) return endGame(); }', put: 'G.ot.had[G.poss] = true; }', test: OT },
+    { name: 'their touchdown does not end overtime', find: 'if (G.ot && G.ot.had[1 - team] && L > 0) return endGame();', put: '', test: OT },
     { name: 'the pause does not stop the match', find: 'if (!G.paused && !G.freeze) {', put: 'if (!G.freeze) {' },
     { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a game is Spanish, and EN brings the English back' },
   ],

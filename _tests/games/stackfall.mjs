@@ -73,8 +73,16 @@ export default {
       const n = async () => +(await t.text('#bestC')).replace(/\D/g, ''), at = async s => { await go(t); await t.eval(s => { __sf.game().score = s; }, s); await t.run(200); };
       await at(5000); await t.key('p'); await t.press('#restartP'); await t.run(200); await t.key('p'); await t.press('#modesP'); t.same(await n(), 5000, 'the best on the menu after Restart at 5000 points'); await at(6000); await t.key('p'); await t.press('#modesP'); t.same(await n(), 6000, 'the best on the menu after Back to modes at 6000 points'); await at(7000); await t.load(true); t.same(await n(), 7000, 'the best on the menu after leaving the page at 7000 points');
     },
+    'a better best saved in another tab is not lost when you leave a game': async t => {
+      const kept = () => t.eval(() => localStorage.getItem('stackfall:best:classic')); await go(t); await t.eval(() => { __sf.game().score = 120; localStorage.setItem('stackfall:best:classic', '500'); }); await t.run(200);
+      await t.key('p'); await t.press('#modesP'); t.same([await kept(), await t.text('#bestC')], ['500', '500'], 'the saved best and the menu after leaving at 120 points, with 500 saved in another tab');
+    },
   },
   breaks: [
+    { name: 'a better best from another tab is lost', find: 'bestNow=Math.max(bestNow,readNum(bestKey));', put: '', test: 'a better best saved in another tab is not lost when you leave a game' },
+    { name: 'Restart loses the best', find: 'if(!game)return;keepBest();', put: 'if(!game)return;', test: 'a best score is kept when you leave a game before it ends' },
+    { name: 'Back to modes loses the best', find: 'function toModes(){\n  keepBest();', put: 'function toModes(){', test: 'a best score is kept when you leave a game before it ends' },
+    { name: 'closing the page loses the best', find: "if(screen==='game'&&game&&game.score>0)finishScore()", put: "if(screen==='game'&&game&&game.score>0&&!document.hidden&&paused)finishScore()", test: 'a best score is kept when you leave a game before it ends' },
     { name: 'four rows give what three give', find: '[0,100,300,500,800][n]', put: '[0,100,300,500,500][n]', test: 'four rows at once go away and score 800, and again half as much more' },
     { name: 'full rows stay', find: 'if(g.rowFlag[y])continue;', put: '', test: 'four rows at once go away and score 800, and again half as much more' },
     { name: 'no kicks off the wall', find: 'for(let k=0;k<5;k++){\n      const nx', put: 'for(let k=0;k<1;k++){\n      const nx', test: 'a piece turns away from the wall, and hold swaps it once' },
@@ -98,5 +106,4 @@ export default {
     { name: 'the number of colours is forgotten', find: "store.set('stackfall:sandColours',sandCols);", put: '', test: 'Sand with five colours is remembered, and has a best of its own' },
     { name: 'five colours write the best of four', find: "bestKey=BEST_KEY['sand'+sandCols]", put: 'bestKey=BEST_KEY.sand4', test: 'Sand with five colours is remembered, and has a best of its own' },
   ],
-  known: [{ test: 'a best score is kept when you leave a game before it ends', has: 'the best on the menu after', bug: 'a best score is lost when you press Restart or Back to modes, or close the page, before the game ends' }],
 };

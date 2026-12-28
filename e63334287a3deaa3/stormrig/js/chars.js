@@ -422,7 +422,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._give = { x: 0, v: 0 }; this._pace = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -856,6 +856,11 @@
     var pitchT = M.clamp((st.accel || 0) * 0.025 + this._spw * 0.03, -0.18, 0.25);
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     this._breath += dt;
+    // pulling up: the weight goes on after the feet have stopped, down into the knees and forward through the chest, and comes back
+    // (only real braking, 8 m/s² and more; not the heavy suit, which has springs of its own in kettle.js)
+    var lost = (this._pace || 0) - s, gv = this._give; this._pace = s;
+    if (dt > 0 && lost > 8 * dt && lost < 6 && !snap && !this.airborne && !this.noGive && !this.noFootIK && this.sink == null && !this.dead) { gv.v = Math.min(3.4, gv.v + lost * 0.48); this._jz.v = Math.min(12, this._jz.v + lost * 0.9); this._fl = 1; }
+    for (var gn = Math.ceil(dt * 60), gk = 0; gk < gn; gk++) M.spring(gv, 0, 9, 0.7, dt / gn);
   };
 
   // the idle's stand-ins: fades, and the small habits of someone standing with nothing to do
@@ -958,6 +963,31 @@
     if (this._blendT <= 0) { this._blendFrom = null; this._blendPelW = null; }
   };
 
+  // ---- standing alive (a.atRest, the flying suit): breath, the weight going slowly from one boot to the other with the hips up
+  // on the loaded side and the shoulders answering, and a slow look about. It comes in over a second of real stillness and
+  // goes as soon as anything else wants the body; less motion asked for (the device's setting): the breath alone.
+  var LESS = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  AP._atRest = function (dt, free) {
+    var h = this._hf; this._hipX = this._hipRoll = 0;
+    if (!this.atRest) return;
+    var b = this.bones, st = this.st, i, busy = 0;
+    for (i = 0; i < this._ll.length; i++) busy += this._ll[i].w;
+    var quiet = free > 0.99 && !this.airborne && !this.noFootIK && !this.noGive && !this.dead && this.sink == null && (st.speed || 0) < 0.15 && this._mW < 0.05 && !this.moves.length && this._F < 0.001 && this._rw < 0.05 && this._cw < 0.05 && busy < 0.05;
+    if (!h) h = this._hf = { w: 0, t: 0 };
+    h.w = this._snap ? 0 : M.approach(h.w, quiet ? 1 : 0, quiet ? 0.9 : 4, dt);
+    if (h.w <= 0) { h.t = 0; return; }
+    h.t += dt;
+    var w = M.smooth(h.w), move = LESS && LESS.matches ? 0 : w, t = h.t;
+    var side = Math.tanh(2.5 * Math.sin(t * 0.57)) / 0.987, br = Math.sin(t * 1.65) * w;
+    this._hipX = side * 0.05 * move; this._hipRoll = side * 0.055 * move; this._hipDrop = (0.008 + 0.006 * Math.abs(side)) * move;
+    var roll = this._hipRoll, look = (Math.sin(t * 0.31) * 0.6 + Math.sin(t * 0.83 + 2) * 0.4) * 0.17 * move, nod = Math.sin(t * 0.47 + 1) * 0.035 * move;
+    rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, -roll * 0.9)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, -roll * 0.7));
+    rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -0.02 * br)); rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -0.02 * br));
+    if (b.clavicle_l && b.clavicle_r) { rotWorld(b.clavicle_l, _q.setFromAxisAngle(AXF, 0.035 * br)); rotWorld(b.clavicle_r, _q.setFromAxisAngle(AXF, -0.035 * br)); }
+    rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, roll * 0.6)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.03 * br + nod * 0.5));
+    if (b.Head) { rotWorld(b.Head, _q.setFromAxisAngle(UP, look)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, nod * 0.5)); }
+  };
+
   // ---- 3: on the bones
   var _pv = new T.Vector3(), _hv = new T.Vector3(), _wv = new T.Vector3(), _pq = new T.Quaternion(), _rq = new T.Quaternion();
   var AXL = new T.Vector3(), AXF = new T.Vector3();
@@ -1003,9 +1033,11 @@
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
       if (this._limp > 0.01) { var lm = this._limp * free, lq = this._limpC; rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, (-0.07 * lq + 0.01) * lm)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, (-0.15 * lq - 0.05) * lm)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, (0.06 + 0.08 * lq) * lm)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXF, 0.13 * lq * lm)); }
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
+      var gb = this._give.x * free; if (Math.abs(gb) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, gb * 1.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -gb * 0.7)); }   // (pulling up: the back gives over the knees, the face stays up)
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
+    this._atRest(dt, free * (1 - Math.min(1, aimNow * 20)));
     // a blow still going through him: the whole back takes it, and the head, which weighs what it does, comes after
     if (this._fl > 0) {
       var jx = this._jx, jz = this._jz, nx = this._nx, nz = this._nz, jn = Math.max(1, Math.ceil(dt * 60)), jd = dt / jn;
@@ -1025,7 +1057,8 @@
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
     // is turned; behind a rifle the neck comes forward and the cheek down onto the stock. At ease the clips' own looking
     // about is left alone, unless there is somebody to attend to (a.attend, 0..1)
-    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0) * (1 - this._strikeW * 0.5);
+    // (nor is a man standing easy between shots: the gun is down but he is still watching whoever he shot at)
+    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0, 0.9 * (this._easyW || 0)) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
@@ -1044,7 +1077,12 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && SR.R && SR.R.q && SR.R.q.shadow)) this._legs(dt, free);
+    // (a man standing easy has his feet placed further off too, where the quality would leave them to the clip. A second after he is out of
+    // the stance they are handed back to the clip, too slowly to see, and nothing more is worked out for him)
+    var far = lod === 1 && !(SR.R && SR.R.q && SR.R.q.shadow);
+    this._offT = this.easy || this._easyW ? 0 : (this._offT || 0) + dt; this._letLegs = far && !!this._eased && this._offT > 1;
+    if (lod === 0 || (lod === 1 && (!far || this.easy || this._eased))) this._legs(dt, free);
+    if (this._eased && this._letLegs && !this._ikw) this._eased = false;
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
     if (this.handAt && lod < 2) this._reachOut(dt);
@@ -1064,9 +1102,10 @@
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
-    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
-    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
+    var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle') || this._letLegs), kd = this._ikd;
+    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, this._letLegs ? 2 : this._easyW > 0.5 ? 4 : 9, dt); var iw = M.smooth(this._ikw);
     if (!on) {
+      this._easeF = 0;
       var lies = !this.tread && !!b.foot_l && !!this.moveOf('getUp');
       this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!(this.tread || lies) || !b.foot_l) return; iw = 0; }
       for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
@@ -1078,6 +1117,25 @@
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
+    // standing easy (a.easy, a man who is waiting): left foot a little forward, both turned out, a shoulder's width apart
+    var ez = this._easyW = snap || !this.easy && !this._easyW ? this.easy || 0 : M.approach(this._easyW || 0, this.easy || 0, 5, dt), eas;
+    // (a blow or a start takes the stance away over a fifth of a second, never from one picture to the next: the feet would jump)
+    var ef = free * (1 - M.smooth(mW / 0.3)); ef = this._easeF = snap || this._easeF == null ? ef : M.approach(this._easeF, ef, 5, dt); eas = this.dead ? 0 : ez * ef;
+    if (eas > 0.001) {
+      this._eased = true;
+      // (the places are his own, not the idle clip's: its boots wander and go up on a toe, and a locked foot would keep
+      // stepping after them or stay on tiptoe. How his boots sat when he began to stand up is how they stay)
+      var F0 = this._flat || (this._flat = {});
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var side = i ? -1 : 1; b['ball_' + s].getWorldPosition(_v2).sub(_f0[s]);
+        var tip = Math.atan2(_v2.y, Math.hypot(_v2.x, _v2.z)), f = F0[s] || (F0[s] = { tip: tip, y: _f0[s].y - ry });
+        _v.copy(R.position).addScaledVector(AXL, side * 0.15).addScaledVector(AXF, i ? -0.07 : 0.09);
+        _ft[s].x += (_v.x - _ft[s].x) * eas; _ft[s].z += (_v.z - _ft[s].z) * eas; _ft[s].y += (ry + f.y - _ft[s].y) * eas;
+        _fdq.setFromAxisAngle(UP, side * 0.1 * eas); _fq[s].premultiply(_fdq); _v2.applyQuaternion(_fdq);
+        _v2.y = 0; _v.crossVectors(_v2.normalize(), UP); _fq[s].premultiply(_fdq.setFromAxisAngle(_v, (f.tip - tip) * eas));
+      }
+      changed = true;
+    } else if (!ez) this._flat = null;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
     if (Math.abs(sk) > 0.01) {
@@ -1104,7 +1162,7 @@
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     var lockW = (1 - M.smooth(mW / 0.3)) * free;
     if (lockW > 0.01 && !this.dead) {
-      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
+      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW) * (1 - 0.6 * ez);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
       if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 0.4)) L = null;
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };
@@ -1114,7 +1172,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : ez > 0.9 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1148,13 +1206,17 @@
     if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
+    drop -= this._give.x * free;   // (pulling up, above)
     if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
     if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
+    if (this._hipX || this._hipRoll) { hx += AXL.x * this._hipX; hz += AXL.z * this._hipX; drop -= this._hipDrop; }   // (standing at ease, above)
+    if (eas > 0.001) { hx -= AXL.x * 0.035 * eas; hz -= AXL.z * 0.035 * eas; drop -= 0.008 * eas; }   // (soft knees, the weight mostly on the back leg)
     drop *= free; drop = Math.max(-0.45, drop);
     if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
     kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (this._hipRoll) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, this._hipRoll)); changed = true; }
     if (this._above()) changed = true;
     if (changed) this._legsTo();
   };

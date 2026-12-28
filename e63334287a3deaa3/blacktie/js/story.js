@@ -118,7 +118,7 @@
       'Take the Brezza Spider on the waterfront, and drive east to the launch at the next town.'],
     open: function (S) {
       var p = S.p, v = S.v;
-      return { mid: [-14, 4, 24], mood: 1.4, shots: [
+      return { mid: [-14, 4, 24], mood: 1, shots: [
         // along the cliffs, towards the far town
         { t: 4.8, title: true, dark: [0.9, 0], fov: 38, mid: [880, 30, 0], cam: [[712, 58, 134], [790, 54, 122]], look: [[846, 28, 6], [904, 31, 6]] },
         // the villa's road: two of Halcyon's saloons, flat out
@@ -204,10 +204,10 @@
       'She is behind the blue door on the seafront. Get her out.'],
     open: function (S) {
       var p = S.p, v = S.v;
-      return { mid: [6, 4, 12], mood: 0.7, shots: [
+      return { mid: [6, 4, 12], mood: 1, shots: [
         { t: 4.8, title: true, dark: [0.9, 0], fov: [36, 34], cam: [[-12, 15, 178], [2, 12.5, 160]], look: [[6, 17, -10], [8, 16, -10]] },
         // the seafront: two men who look at every door
-        { t: 5.2, fov: 31, sharp: [function (S) { return on(v.men[0])(); }, 1], cam: [[21, 3.75, 17.9], [20.6, 3.75, 17.6]], look: [[8.5, 4.1, 13.4], [9.6, 4.1, 13.5]],
+        { t: 5.2, fov: 31, sharp: [function () { return v.men ? on(v.men[0])() : 12; }, 1], cam: [[21, 3.75, 17.9], [20.6, 3.75, 17.6]], look: [[8.5, 4.1, 13.4], [9.6, 4.1, 13.5]],
           on: function () {
             v.men = v.men || [S.man('sentry', 2, 13.6, PI / 2), S.man('enforcer', 0.4, 14.8, PI / 2)]; S.at(v.men[0], 6.6, 13, PI / 2); S.at(v.men[1], 4.8, 14.6, PI / 2);
             S.walk(v.men[0], [[12, 13.4], [20, 14.6]], 1.35, { end: false }); S.walk(v.men[1], [[11, 14.9], [19, 16.2]], 1.35, { end: false });
