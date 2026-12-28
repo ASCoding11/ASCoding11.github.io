@@ -1131,7 +1131,7 @@
     this._near(dt, (1 - Fb) * (1 - this._KF), lod === 0 || !!(lod === 1 && TL.R && TL.R.q && TL.R.q.shadow));
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
-    if (this.handAt && lod < 2) this._reachOut();
+    if (this.handAt && lod < 2) this._reachOut(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
@@ -1709,7 +1709,7 @@
   // the hands reach for points in the world (a.handAt): { l: { p: Vector3, w: 0..1, pole: Vector3 or null (elbow hint, character
   // frame), q: the hand's world rotation or null } , r: ... }
   var _rp = new T.Vector3(), _rq2 = new T.Quaternion();
-  AP._reachOut = function () {
+  AP._reachOut = function (dt) {
     for (var i = 0; i < 2; i++) {
       var s = i ? 'r' : 'l', h = this.handAt[s]; if (!h || h.w < 0.003) continue;
       var b = this.bones, up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gr = i && this.held && h.tool ? gripOf(this) : null;
@@ -1720,6 +1720,15 @@
         var tg = h.p; if (h.w < 0.995) { up.getWorldPosition(_hp); hd.getWorldPosition(_v).sub(_hp); lo.getWorldPosition(_v2); _rp.lerpVectors(_v2, _rp, h.w); _v2.subVectors(h.p, _hp); var l0 = _v.length(), l1 = Math.min(_v2.length(), l0 * 4); _v.normalize().lerp(_v2.normalize(), h.w); b.upperarm_l.getWorldPosition(_hx).sub(b.upperarm_r.getWorldPosition(_hy)); b.neck_01.getWorldPosition(_hy).sub(b.pelvis.getWorldPosition(_hz)); _v.addScaledVector(_hx.cross(_hy).normalize(), 2.4 * h.w * (1 - h.w)).normalize(); tg = _hp.addScaledVector(_v, l0 + (l1 - l0) * h.w); }
         ikPole(up, lo, hd, tg, _rp, 1); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
+    }
+    /* an arm that lets go (its w falls) turns no faster than any other joint, until it has caught up with the pose: from a line overhead to a
+       roll's hand by the floor is half a turn, and half-way there it went over in a single frame */
+    for (i = 0; i < 2; i++) {
+      s = i ? 'r' : 'l'; h = this.handAt[s]; if (!h) continue; up = this.bones['upperarm_' + s]; lo = this.bones['lowerarm_' + s];
+      var c = h.was || (h.was = { u: up.quaternion.clone(), f: lo.quaternion.clone(), w: 0, on: false }), far = false;
+      c.on = !this._snap && (h.w < c.w - 1e-4 || c.on && h.w < c.w + 1e-4); c.w = h.w;
+      if (c.on) { far = c.u.angleTo(up.quaternion) > TURN * dt || c.f.angleTo(lo.quaternion) > TURN * dt; if (far) { up.quaternion.copy(c.u.rotateTowards(up.quaternion, TURN * dt)); lo.quaternion.copy(c.f.rotateTowards(lo.quaternion, TURN * dt)); up.updateMatrixWorld(true); } else if (h.w < .003) c.on = false; }
+      c.u.copy(up.quaternion); c.f.copy(lo.quaternion);
     }
   };
   // world-space points for gameplay
