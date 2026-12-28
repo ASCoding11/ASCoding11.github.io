@@ -155,7 +155,7 @@ there were other rounds.
   4.5 to 23 hats are knocked off a photo (2 to 8 players), the lead changes late in 42 to 74% of photos, 16 to 28% of people end a photo with none, and the
   good half wins 60 to 76% of games. Eight players knock about three a second, so a crowd gets help to
   follow it. Past four players the room is wider (`HATS.room`, 0.14 a head each side), which at eight takes the share of people with somebody standing right in front
-  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it, words are smaller and start above the head, and hats in the
+  of them at the flash from 26% to 23%. Past five, BONK is only written for whoever is in it (and so is SQUISH, here and in the ball round, where eight players make it pop up about 2 and 8 times a photo), words are smaller and start above the head, and hats in the
   air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different.
 - **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
