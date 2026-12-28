@@ -1,4 +1,4 @@
-# Grand Burglary: next session starts here (27 December 2026)
+# Grand Burglary: next session starts here (28 December 2026)
 
 For a session that has only this repository. The longer notes are `_docs/games/slickwater-handoff.md` (what is left in the
 city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules). The game lies in
@@ -12,14 +12,16 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
   ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
   6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
 
-- `main` was last merged in on the evening of 27 December (UTC). Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
+- `main` was last merged in on 28 December, 01:00 (UTC). Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
 
 ## New since the evening of 25 December
 
 - **Rooms, looked at one by one (27 December).** Museum and cathedral did not build on High (a picture named 2048 was 1024). The light baked into every room had blotches on narrow faces and wide panels: `tools/rooms/even.py` took them
   out of all 53 packs, once; **never run it on a packed room again** (a room baked anew has it done by `bake.py`). Chrome, brass, paint and the shiny floors showed a mosaic, which was the relief pictures' own packing: they are kept
-  without loss now (`relief` in `surfs.py`, `smooth.py`). The veil on a shop's front window goes while you are inside (`uVeil` in `js/rooms.js`). Still plain: the bare floors and walls of the precinct, the records office and the
-  tower's lobby, the walls of the apartment on the park, the bookshop's right front wall, the laundry's right wall. Changing those means building the room again (see the next line).
+  without loss now (`relief` in `surfs.py`, `smooth.py`). The veil on a shop's front window goes while you are inside (`uVeil` in `js/rooms.js`). The plainest nine were built again with more
+  in them (28 December): precinct, records, tower, the flat on the park, bookshop, laundry, the law firm's lobby, gallery and seaport; the pieces are in `tools/rooms/dress.py` (portraits, notice boards, flags,
+  typewriters, papers, umbrellas, wall panels, rails). `tests/rooms-check.js` ends with code 0 even when it prints BAD: read its lines. Some BAD lines on `tower`, `parkflat`, `books0`, `laundry0`, `gallery` and `seaport` are limits of that
+  test (rooms inside a landmark have no front of their own, points on the pavement); the packs from before the rebuild give the same ones.
 - **The Oculus' floor** is slabs of pale marble now, not a white speckle. **Signs whose words ran over their border** (about a dozen, in eight rooms) are drawn again: `sign()` in `stuff.py` keeps words inside the border, and
   `tools/rooms/repaint.py` swaps a sign in a packed room without lighting it again.
 - **Baking a room in a cloud session works.** `python3 -m venv` somewhere outside the repo, then pip: numpy scipy shapely mapbox_earcut trimesh embreex meshoptimizer pillow fonttools brotli. The fonts for signs come from npm
