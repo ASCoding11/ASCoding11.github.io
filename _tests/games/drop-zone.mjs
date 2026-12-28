@@ -559,7 +559,7 @@ export default {
       // both hands' heights, and how far the head is in front of the feet
       const look = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true); const h = u.bones[7].localToWorld(new V(0, 1.87, 0)).sub(p.pos);
         return [...[[0.169, 0], [-0.0325, 1]].map(([x, k]) => u.bones[4 + k].localToWorld(new V(x, -0.013, -0.325)).y - p.pos.y), -h.x * Math.sin(p.yaw) - h.z * Math.cos(p.yaw)]; });
-      await t.eval(() => { __dz.mode = 'build'; });
+      await t.eval(() => { __dz.mode = 'build'; __dz.player.yaw = Math.PI; });   // (always the same way round: on some sides a roof is in the way of the floor)
       for (const [type, turn, up] of [['wall', 0, 1], ['ramp', Math.PI, 1], ['floor', Math.PI / 2, -1]]) {
         await t.eval(([type, turn]) => { __dz.player.yaw += turn; __dz.buildType = type; if (type !== 'floor') for (const q of [...__dz.pieces.values()]) __dz.removePiece(q, false); }, [type, turn]); await t.run(900); if (type === 'floor') { await t.key(' '); await t.run(200); }   // (a floor goes down in mid-air)
         const ready = await look();

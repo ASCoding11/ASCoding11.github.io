@@ -401,6 +401,7 @@ export default {
       await from(t, 4, 1);
       await t.eval(() => { const P = SR.G.player; P.god = true; SR.G.foes.forEach(f => { f.ghost = true; }); });
       // places where the drawn rock is 20 to 30 cm over what stops you, and under it: centimetres of the balls of the feet over the rock straight under them
+      const lows = [];
       for (const [x, z] of [[308, 784], [183, 767], [268, 744], [585, 965]]) {
         await t.eval(([x, z]) => { const P = SR.G.player, W = SR.W; P.place(x, W.floor(x, 80, z).y, z, Math.PI / 2);
           const m = window.__m || (window.__m = SR.Foes.man('hand', x, null, z, {})); if (!m.a.root.parent) SR.R.scene.add(m.a.root); if (m.a.rag) SR.Rag.release(m.a); m.rag = false; m.upT = 0;
@@ -408,16 +409,20 @@ export default {
         await t.run(1500);
         const look = () => t.eval(() => { const P = SR.G.player, m = window.__m, V = THREE.Vector3, ray = new THREE.Raycaster(), lv = SR.G.level.lv;
           const over = (a, names) => { a.root.updateMatrixWorld(true); return names.map(n => { const q = a.bones[n].getWorldPosition(new V()); ray.set(new V(q.x, q.y + 3, q.z), new V(0, -1, 0)); const h = ray.intersectObject(lv.rockBatch, false); return h.length ? Math.round((q.y - h[0].point.y) * 100) : null; }); };
-          return { you: over(P.actor, ['ball_l', 'ball_r']), man: over(m.a, m.rag ? ['pelvis', 'spine_03', 'Head', 'foot_l', 'foot_r'] : ['ball_l', 'ball_r']), at: [P.pos.y - SR.W.floor(P.pos.x, P.pos.y + 1, P.pos.z).y, m.pos.y - SR.W.floor(m.pos.x, m.pos.y + .5, m.pos.z).y] }; });
+          return { you: over(P.actor, ['ball_l', 'ball_r']), man: over(m.a, m.rag ? ['pelvis', 'spine_03', 'Head', 'foot_l', 'foot_r'] : ['ball_l', 'ball_r']), stop: m.rag ? Math.min(...['pelvis', 'spine_03', 'Head', 'foot_l', 'foot_r'].map(n => { const q = m.a.bones[n].getWorldPosition(new V()); return Math.round((q.y - SR.W.floor(q.x, q.y + .5, q.z).y) * 100); })) : null, at: [P.pos.y - SR.W.floor(P.pos.x, P.pos.y + 1, P.pos.z).y, m.pos.y - SR.W.floor(m.pos.x, m.pos.y + .5, m.pos.z).y] }; });
         const up = await look(), how = x + ',' + z + ' ' + JSON.stringify(up);
         // (a ball of a foot is a few centimetres over its sole; on a side slope the downhill foot of a man cannot always reach)
         for (const n of up.you) t.check(n !== null && n > -6 && n < 20, 'your boots are not on the hill you see: ' + how);
         t.check(Math.min(...up.man) > -13 && Math.min(...up.man) < 14, 'his are not: ' + how);
         await t.eval(() => { const m = window.__m; m.ghost = false; m.hp = m.hpMax = 1e6; m.throwBy(new THREE.Vector3(0, 1, 0)); });
-        await t.run(1100);
-        const down = await look(), say = x + ',' + z + ' ' + JSON.stringify(down);
-        t.check(Math.min(...down.man) > -4 && down.man[0] < 45, 'fallen, he is in the hill or clear of it: ' + say);
+        // (on a steep hill he rolls and slides for a while, and may stop bent double: the last look before he gets up is the one that counts)
+        let down = null; for (let i = 0; i < 60; i++) { await t.run(200); const q = await look(); if (q.man.length === 5) down = q; else if (down) break; }
+        t.need(down, 'he was thrown up and never lay down: ' + x + ',' + z); const say = x + ',' + z + ' ' + JSON.stringify(down);
+        const low = Math.min(...down.man); lows.push([low, down.stop]); t.check(low > -22 && low < 22, 'fallen, he is in the hill or clear of it: ' + say);
       }
+      // (one fall lies a hand higher or lower than the next, so all four together: his lowest bone lies some 6 cm over what he lies on. Is that the hill you see, or what stops him?)
+      const nearer = lows.reduce((sum, [hill, stop]) => sum + Math.abs(stop - 6) - Math.abs(hill - 6), 0);
+      t.check(nearer > 20, `fallen, he does not lie on the hill you see but on what stops him (${nearer} cm nearer to the hill, his lowest bone over the hill and over what stops him: ${JSON.stringify(lows)})`);
     },
 
     'the boots of both suits stand on flat ground and never go through it: standing, walking, running and in a punch': async t => {
@@ -469,7 +474,7 @@ export default {
         SR.on('drawn', () => { const q = window.__step; if (!q) return; const a = SR.G.player.actor, W = SR.W; a.root.updateMatrixWorld(true);
           for (const s of ['l', 'r']) {
             const f = a.bones['foot_' + s].getWorldPosition(new THREE.Vector3()), b = a.bones['ball_' + s].getWorldPosition(new THREE.Vector3());
-            const pts = [f.clone().setY(f.y - .085 * a.hs), b.clone().setY(b.y - .035), b.clone().addScaledVector(w.copy(b).sub(f).setY(0).normalize(), .07).setY(b.y - .035)];
+            const pts = [f.clone().setY(f.y - .085 * a.hs), b.clone().setY(b.y - .035), b.clone().addScaledVector(w.copy(b).sub(f).setY(0).normalize(), .06).setY(b.y - .035)];   // (a centimetre short of the tip: the game draws a boot in until the tip is just on the step)
             const low = Math.min(...pts.map(p => p.y)), down = pts.filter(p => p.y < low + .05);
             const off = down.filter(p => p.y - W.ground(p.x, p.z, f.y + .45, .03, {}).y > .12).length;
             if (low - W.ground(f.x, f.z, f.y + .45, .03, {}).y < .06 || off) { q.n++; if (off / down.length >= .3) q.hang++; }
@@ -983,6 +988,7 @@ export default {
     { name: 'braking, he lies back as if in a chair', file: 'js/bird.js', find: 'M.clamp(sz.x * .36, -.5, .5) * (1 - brakeK) - brakeK * .38', put: 'M.clamp(sz.x * .36, -.5, .5) - brakeK * .5', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },
     { name: 'braking, a hand is flung up over his head', file: 'js/poses.js', find: 'arm: arm([.48, -.60, .64], [.20, -.34, .92], [.08, .72, .69], [0, -.55, .83], 12)', put: 'arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12)', test: 'braking out of a fast flight he stops himself: boots driven out ahead, sat up over them, both hands pushed forward and below his head' },
     { name: 'a hard landing puts a leg through the wall', file: 'js/bird.js', find: 'actor.nudgeZ = push(-s, -c) * lieK;', put: 'actor.nudgeZ = 0;', test: 'a hard landing lies with what it landed on: along a slope, and clear of a wall behind him' },
+    { name: 'a fallen man lies in the hill', file: 'js/rag.js', find: 'up = W.rise(p[k].x, p[k].y - (rag.rad[k] || RAD[k] || .05), p[k].z);', put: 'up = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'boots go into the hills', file: 'js/world.js', find: 'd = t - (stands ? y : gy);', put: 'd = 0;', test: 'on the hills you, a man and a fallen man are drawn on the ground you can see, which is not quite the ground that stops you' },
     { name: 'the shade under a fallen man stays level in a hillside', file: 'js/fx.js', find: 'q.gx = side(.3, 0); q.gz = side(0, .3);', put: 'q.gx = 0; q.gz = 0;', test: 'a fallen man has a soft shade under him that lies along the hill, comes as he comes to rest and goes as he gets up' },
     { name: 'a blow on the door leaves him as he stood', file: 'js/hatch.js', find: 'a.brace = back || t > .8', put: 'a.brace = true || t > .8', test: 'a heavy blow on a door shield is taken: the knees give, a foot goes back, the door comes in to him, and he sets himself again' },
