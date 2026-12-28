@@ -119,6 +119,20 @@ export default {
       t.check(turned > 300, 'there was no roll: the hips turned ' + Math.round(turned) + ' degrees');
       t.check(jump < 9, 'from one frame to the next the turn of the hips changes by ' + jump.toFixed(1) + ' degrees');
     },
+    'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body': async t => {
+      await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
+      await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; SR.In.fake = {}; }); await t.run(400);
+      await t.eval(() => { SR.In.fake = { up: 1, sprint: 1 }; }); await t.run(1600);
+      // each drawn frame: how far an upper arm turned, how far the body leans from upright, and how far apart the hands are
+      await t.eval(() => { const P = SR.G.player, a = P.actor, q = window.__r = []; let was = null; const at = n => a.bones[n].getWorldPosition(new THREE.Vector3()); window.__off = SR.on('drawn', () => { a.root.updateMatrixWorld(true); const u = at('neck_01').sub(at('pelvis')), now = at('lowerarm_l').sub(at('upperarm_l')).normalize(); q.push([P.mode, was ? was.angleTo(now) * 57.3 : 0, Math.atan2(Math.hypot(u.x, u.z), u.y) * 57.3, at('hand_l').distanceTo(at('hand_r'))]); was = now; }); });
+      await t.run(100); await t.eval(() => { SR.In.fake = {}; });
+      for (let i = 0; i < 30; i++) await t.run(1000 / 60);
+      const S = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__r; });
+      const out = S.findIndex(v => v[0] === 'air'); t.check(out > 0, 'he was not flying, or never came out of the flight');
+      const first = Math.max(...S.slice(out, out + 2).map(v => v[1])), half = S.slice(out).filter(v => v[2] > 25 && v[2] < 50), wide = half.length ? Math.min(...half.map(v => v[3])) : 0;
+      t.check(first < 13, 'in the first frame out of the flight an arm turns ' + first.toFixed(1) + ' degrees');
+      t.check(half.length > 0 && wide > 1.05, 'half way upright his hands are ' + wide.toFixed(2) + ' m apart');
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -966,6 +980,8 @@ export default {
     { name: 'sinking, he sits with his arms in front', file: 'js/poses.js', find: 'arm: arm([.92, -.10, -.38], [.90, .32, -.28], [.88, .46, -.12], [.04, -.99, .10], 10)', put: 'arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
     { name: 'climbing, the arms stay at his sides as in a hover', file: 'js/poses.js', find: 'arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4)', put: 'arm: arm([.45, -.89, .05], [.35, -.87, .35], [.25, -.90, .36], [.05, -.45, -.89], -4)', test: 'climbing, hanging and sinking straight down in the suit are three poses: arms driven down and back, at rest, spread high and wide' },
     { name: 'the side dash rolls at one even speed', file: 'js/bird.js', find: 'S.dashS * rolled(1 - S.dashT / TF.dashT)', put: 'S.dashS * (1 - S.dashT / TF.dashT)', test: 'the roll of a side dash is wound up and comes to rest: the hips never start or stop turning from one frame to the next' },
+    { name: 'an arm starts at full speed out of a flight', file: 'js/bird.js', find: 'brA = M.damp(brA, brakeK, 18, dt);', put: 'brA = brakeK;', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
+    { name: 'out of a flight the arms hang', file: 'js/bird.js', find: 'if (openK > .01) AN.mix(T1, PO.flare, openK);', put: '', test: 'coming out of fast flight the arms open wide to the wind: none starts at full speed, none hangs from a half upright body' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },

@@ -53,6 +53,8 @@
     // flat out: everything tucked in, chin up, fists by the hips
     boost: { back: [-10, 0, 0], head: [-62, 0, 0], arm: arm([.30, -.92, -.25], [.02, -.985, -.16], [0, -.985, -.16], [-.95, 0, -.3], -3), l: leg([.035, -.999, -.02], [0, -.99, -.12], [.01, -.99, -.12]), r: leg([-.035, -.999, 0], [0, -.99, -.14], [-.01, -.99, -.12]) },
     // stopping: one leg driven out ahead, the other knee drawn up, the chest curled over it and both palms thrust at whatever is coming
+    // out of fast flight: the arms swing wide into the wind on their way round to the front, or they hang from a body that is half upright
+    flare: { back: [4, 0, 0], head: [-24, 0, 0], arm: arm([.90, .34, .26], [.80, .44, .40], [.70, .55, .45], [0, -.35, .94], 6), l: leg([.10, -.92, .38], [.04, -.90, -.43], [.08, -.40, .92]), r: leg([-.13, -.97, .20], [-.05, -.82, -.57], [-.06, -.58, .81]) },
     brake: { back: [24, 0, 0], head: [-16, 0, 0], arm: arm([.48, -.60, .64], [.20, -.34, .92], [.08, .72, .69], [0, -.55, .83], 12), l: leg([.14, -.50, .85], [.05, -.78, .62], [.08, -.02, 1]), r: leg([-.20, -.56, .80], [-.07, -.80, -.60], [-.07, -.66, .75]) },
     // the landing everyone does in front of a mirror: a fist, a knee and a boot on the ground, the other arm flung up behind. The
     // hips are low; the fist and boots are put on the real ground by the player's code. It is seen from behind, so it is wide: the
