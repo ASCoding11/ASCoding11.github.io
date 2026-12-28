@@ -8345,13 +8345,15 @@ function posedModel(e,dt){
 }
 // The left hand (the free one) goes to what is being opened or taken; after it gets there it lifts the lid, or brings the
 // thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
-const REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
+const REACH_DROP=.2,REACH_LONG=.6,REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
 const _rchq=new THREE.Quaternion(),_rchy=new THREE.Vector3(0,1,0);   // (the head round to a thing: turned about the chest's upright, so the tip down stays as it is)
 function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
   const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
-  _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,Math.min(z,-.55));
+  _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,clamp(z,R.lid?-9:-.9,-.55));
   if(R.lid){_rcT.y+=.55*f;_rcT.z+=.12*f}else _rcT.lerp(_ht.set(-.14,1.12,-.3),f);
-  armIK(u,0,_rcT,REACH_POLE,q)}
+  // the head can't go lower (its hit box stays put), so for something low the shoulder slides down and the upper arm draws out
+  const low=q*clamp((.85-_rcT.y)/.55,0,1),b=u.bones;b[2].position.y-=REACH_DROP*low;b[4].position.multiplyScalar(1+REACH_LONG*low);
+  armIK(u,0,_rcT,REACH_POLE,q,1+REACH_LONG*low)}
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;u.dk=u.rk=0;kickClear(u);return}
@@ -8810,7 +8812,8 @@ function bodyKick(e,u,gk,dt){const K=!RM&&e.shotW===gk&&BODY_KICK[gk];
   u.rcb=(u.rcb||0)*Math.exp(-dt*4.5);u.rcs=(u.rcs||0)+(u.rcb-(u.rcs||0))*(1-Math.exp(-dt*14));
   const k=u.rcx+u.rcs*.6;return k<.004?0:Math.min(1.5,k)}
 function posePut(u,P){const b=u.bones;b[0].rotation.y=u.hipT||0;if(b[7])b[7].rotation.set(0,0,0);b[1].rotation.set(P[0],P[1],P[14]);
-  for(let k=0;k<2;k++){_pe.set(P[2+3*k],P[3+3*k],P[4+3*k],'ZXY');b[2+k].quaternion.setFromEuler(_pe);b[2+k].position.x=ARM_P[k][0]+P[9+k];b[4+k].quaternion.setFromAxisAngle(ARM_AX[k],P[12+k])}}
+  for(let k=0;k<2;k++){_pe.set(P[2+3*k],P[3+3*k],P[4+3*k],'ZXY');b[2+k].quaternion.setFromEuler(_pe);b[2+k].position.x=ARM_P[k][0]+P[9+k];b[4+k].quaternion.setFromAxisAngle(ARM_AX[k],P[12+k])}
+  b[2].position.y=ARM_P[0][1]-SPINE_Y;b[4].position.set(ARM_E[0][0]-ARM_P[0][0],ARM_E[0][1]-ARM_P[0][1],ARM_E[0][2]-ARM_P[0][2])}   // (the reach for something low moves these two)
 // carries the held item along with the right hand (hips x chest x upper arm x forearm, the elbow's rest place undone); at
 // rest that is nothing, so a weapon is where it always was
 const _hm=new THREE.Matrix4(),_hn=new THREE.Matrix4(),_h1=new V3(1,1,1),_pe=new THREE.Euler(),_ht=new V3(),_cq=new THREE.Quaternion(),_cM=new THREE.Matrix4(),_cN=new THREE.Matrix4();
@@ -8825,8 +8828,8 @@ function heldFollow(u){const b=u.bones,g=u.gun;if(!b||!g.visible)return;
 const _iS=new V3(),_iD=new V3(),_iE=new V3(),_iV=new V3(),_iA=new V3(),_iR=new V3(),_iW=new V3(),_iX=new V3(),_iY=new V3(),_iM=new THREE.Matrix4(),_iN=new THREE.Matrix4(),_iQ=new THREE.Quaternion(),_iC=new THREE.Quaternion();
 const ARM_R1=ARM_E.map((e,k)=>new V3(e[0]-ARM_P[k][0],e[1]-ARM_P[k][1],e[2]-ARM_P[k][2]).normalize());
 const GLIDE_POLE=[new V3(-1,-.25,.9),new V3(1,-.25,.9)],BAR_POLE=new V3(-.7,-1,.15);
-function armIK(u,k,T,pole,w){
-  if(!(w>0))return;const b=u.bones,L1=ARM_L1[k],L2=ARM_L2[k];
+function armIK(u,k,T,pole,w,long=1){
+  if(!(w>0))return;const b=u.bones,L1=ARM_L1[k]*long,L2=ARM_L2[k];
   b[0].updateMatrix();b[1].updateMatrix();_iM.multiplyMatrices(b[0].matrix,b[1].matrix);_iS.copy(b[2+k].position).applyMatrix4(_iM);
   _iD.subVectors(T,_iS);let d=_iD.length();if(d<1e-4){_iD.set(0,1,0);d=1e-4}else _iD.divideScalar(d);d=clamp(d,Math.abs(L1-L2)+.01,L1+L2-.002);
   const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a));

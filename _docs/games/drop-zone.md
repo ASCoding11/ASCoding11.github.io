@@ -212,7 +212,9 @@ free hand going to it (`reach`, `reachArm`): for `REACH_END` seconds the figure 
 out of the way; over a chest the hand then lifts the lid, otherwise it brings the thing in to the chest. The chest opens and
 the item is taken at once, as before. Ammo and scrap walked over show nothing. Others' reaches come from the `o` and `u`
 events already sent. Shooting, swinging, reloading or healing cuts it off; reduced motion has none. The head is kept
-where a shot counts it.
+where a shot counts it. So the figure can't crouch: for something low the shoulder slides down (`REACH_DROP`) and the
+upper arm draws out (`REACH_LONG`, `armIK`'s last argument) until the hand is about at the ground, and `posePut` puts
+both back every frame. Something farther off than the arm is long gets the hand down toward it, short of it.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
