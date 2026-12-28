@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
+     items: [
+      'Your character now works with the Medkit while healing, instead of holding it still.',
+      'Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.',
+      'Pick something off the floor while standing on level ground and your character steps toward it.']},
     {date: '2026-12-28', version: '2.251.4', title: 'Battle Royale: better pickups and rifle swaps', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Pick something up off the floor and your character\'s hand now goes down toward it.',

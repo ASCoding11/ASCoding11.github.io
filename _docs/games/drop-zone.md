@@ -215,10 +215,16 @@ events already sent. Shooting, swinging, reloading or healing cuts it off; reduc
 where a shot counts it. So the figure can't crouch: for something low the shoulder slides down (`REACH_DROP`) and the
 upper arm draws out (`REACH_LONG`, `armIK`'s last argument) until the hand is about at the ground, and `posePut` puts
 both back every frame. Something farther off than the arm is long gets the hand down toward it, short of it.
+For a thing on the floor (not a chest) the right foot also steps out toward it and the left goes back (`PL_STEP`, in
+`plantFeet`; only standing still on level ground, so not on ramps), and for one a stride or more off the chest turns the
+reaching shoulder forward. Looks only: the head stays where it was, so a far item is still out of the hand's reach.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
-stays where a shot counts it) while the right hand works from it to the wound; a Fizz or Jug is drunk with the head back.
+stays where a shot counts it) while the right hand works from it to the wound. The Medkit does more (`medWork`, `medHand`):
+first the right hand draws the lid open, up and out to the side, then by turns winds a dressing round the left arm and pats a
+pad on the right side, twice each, while the chest breathes and leans to the place, the head turns to it and the hips give.
+The times are the heal's own (6 s) and nothing about the heal itself differs. A Fizz or Jug is drunk with the head back.
 Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
 seen: other players' heals aren't sent.
 
@@ -485,7 +491,9 @@ joins last. The same for guns, heals and the crowbar. Another swap part way (`sw
 while the old thing is still going down it keeps going (back to it, it comes straight back up), and once the new one is
 coming up that one goes down again from as low as it is. A rifle aimed with the camera at your eye (`atEye`: the two ARs) is drawn in front of the view instead of on the
 body, and swaps there the same way (`swDown`, in `syncLimbs`): down out of the view, nothing for a moment, the new one up; a
-thing that was not in that view (a pistol, the crowbar) is not shown going down there. Reloads show for you and for bots only, since a
+thing that was not in that view (a pistol, the crowbar) is not shown going down there. Swapped for one of those, or for a sniper,
+the rifle carries on down in the view (`vmG`) until your body, putting it away too, is seen again; the scope waits for it
+(`gunLeaving`; you cannot fire during a swap anyway). Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
@@ -668,7 +676,8 @@ one knee, bent over them (`u.rk`, `kneelBy`). Nothing new is sent for it: online
 picking somebody up after standing still for half a second, facing them; other teams' bots online stay upright, because the area a
 shot can hit does too. In a match on one machine that area follows the kneeling body (`hitboxes`), so a shot at the head you see
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
-Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
+Shield Jug from both with a breath halfway, with a Bandage the right hand goes from the box to the chest and the belly by turns, and
+with a Medkit it opens the lid, then works on the left arm and the right side ("Healing", above).
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
   **Being picked up (December 2026):** what is drawn depends on who is looking (`ownSide`). On your own side (you, or your team),
 whose figure nobody on this screen can shoot, the one on the ground lifts head and shoulders as the revive fills, plants a hand
