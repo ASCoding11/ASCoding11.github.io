@@ -8674,7 +8674,7 @@ function armIK(u,k,T,pole,w){
   _iQ.setFromRotationMatrix(_iN);b[2+k].quaternion.slerp(_iQ,w);_iQ.setFromAxisAngle(h0,bend);b[4+k].quaternion.slerp(_iQ,w)}
 // Where a weapon's own origin is held (the hand is 0.12 behind it): a little outside and above the hand's centre, so the
 // top of it shows over your shoulder from behind. RELOAD_ST: when in a reload (0 to 1) each sound comes.
-// AIM_MAX: how far up or down (radians) a held gun is drawn pointing; AIM_Y: the shoulder height it swings about
+// AIM_MAX: how far up or down (radians) a held gun is drawn pointing; AIM_PIV: the shoulder height it swings about
 const AIM_MAX=1.15,AIM_PIV=1.62;
 const HOLD=[.37,1.44,-.07],_gh=new V3(),_sw1=new V3(),_sw2=new V3(),_sw3=new V3(),_sw4=new V3(),_sw5=new V3();
 // ---- both hands in a reload, in time with RELOAD_ST below. Each hand has a list of [when, where, x,y,z]: 'g' is a place on
