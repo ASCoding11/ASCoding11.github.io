@@ -521,7 +521,11 @@ lifted less than going straight: with the lanes, a knee raised as high as runnin
 of the belt. A wider lane did the same, so the boots can still brush. The hips come down as far as the legs need
 to reach their lanes, so planted feet don't slide. The thigh is closed and rounded at the top (`fitLegGeo`), about the
 joint it turns on: with an open end, a leg swung or stepped aside showed a hole under the belt. A quick change of
-direction can still brush the boots for a moment. `hurtFx`
+direction can still brush the boots for a moment. A figure left standing
+with nothing to do for a second (`u.still`, `u.iw`, December 2026) shifts its weight and turns its chest a little, breathes,
+looks to one side and the other and now and then hefts what's in its hand; moving, aiming, firing, swinging, reloading,
+healing, building, crawling or being hit puts it away at once, it isn't worked out past 70 m, and reduced motion has none.
+The head only turns about its own middle, so it stays where a shot counts it. `hurtFx`
 is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
 pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
 legs, which takes them from under it. Whoever fired looks along the push, where that tip can't be seen, so it also shows in

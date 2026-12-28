@@ -604,6 +604,15 @@ export default {
       }
       t.check(Math.min(...move) > 0.25, `the free arm moved ${move.map(v => (v * 100).toFixed(0)).join(' and ')} cm when they were hit`);
     },
+    'standing about, a fighter looks round and shifts their weight, and stops when they move off': async t => {
+      await field(t); await t.run(1500);
+      const at = () => t.eval(() => { const p = __dz.player, m = p.model, b = m.userData.bones, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const h = b[7].getWorldPosition(new V()), a = b[4].getWorldPosition(new V()); return [b[7].rotation.y, a.x, a.y, a.z, Math.hypot(h.x - p.pos.x, h.z - p.pos.z)]; });
+      const seen = []; for (let i = 0; i < 40; i++) { await t.run(300); seen.push(await at()); }
+      const span = j => Math.max(...seen.map(q => q[j])) - Math.min(...seen.map(q => q[j])), look = span(0), sway = Math.hypot(span(1), span(2), span(3)), off = Math.max(...seen.map(q => q[4]));
+      await t.eval(() => { __dz.keys.add('KeyW'); }); await t.run(500); const moving = Math.abs((await at())[0]); await t.eval(() => { __dz.keys.clear(); });
+      t.check(look > 0.4 && sway > 0.04 && off < 0.1 && moving < 0.02, `the head turned through ${look.toFixed(2)}, an elbow moved ${(sway * 100).toFixed(0)} cm, the head was up to ${(off * 100).toFixed(0)} cm off your spot, and walking it was still turned ${moving.toFixed(2)}`);
+    },
     'jumping while sidestepping, the feet stay apart off the ground and back onto it': async t => {
       await field(t); await t.run(600);
       const set = keys => t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys);
@@ -778,6 +787,7 @@ export default {
     { name: 'a fighter picked up takes a second to stand', find: '<.5?.55:.45)', put: '<.5?1.1:.45)', test: 'a fighter picked up is on their feet on screen within two thirds of a second' },
     { name: 'the arms stay put through a jump', find: 'jw=u.jw=(u.jw||0)+((hop&&', put: 'jw=u.jw=(u.jw||0)+((0&&', test: 'a jump throws the free arm out, and it comes back after landing' },
     { name: 'a hit leaves the free arm hanging', find: 'const o=a*u.cbw;pf[2]', put: 'const o=0;pf[2]', test: 'a hit throws the free arm out, whichever side it lands on' },
+    { name: 'a fighter standing about is a statue', find: 'u.still>1?1:0', put: '0', test: 'standing about, a fighter looks round and shifts their weight, and stops when they move off' },
     { name: 'a kneeling head cannot be hit', find: 'if(!online&&e.model&&e.model.userData.rk>0){', put: 'if(0){', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'a bot stays on its knee', find: 'if(e.revT>0&&u.rvA>0)return e.revId;', put: 'if(e.revT>0)return e.revId;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
     { name: 'nobody drinks', find: 'to=sm01(e.useT/.3);', put: 'to=0;', test: 'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth' },
