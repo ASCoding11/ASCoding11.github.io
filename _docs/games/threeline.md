@@ -114,6 +114,10 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   A man getting up out of a fall had the same fault: his limbs are blended from how he landed into the get-up move, both ends move, and
   a leg could swap to the other way round halfway (up to 1.03 m in one frame). `A.toward` remembers which way round it started and keeps
   to it (`_blendWas` in `_ragBlend`). The test throws 24 men every way round and lets each get up (at most .15 m).
+- **Up first, then the next blow** (December 2026; the get-up line in `js/foes.js`, `tests/arms.js`): the pause after a fall ran out while
+  he was still getting up, so the next warning started one frame after he stood, with his guard at 17% and still coming up on top of the
+  rising arm. Now at least .25 s of his pause is left when he stands: 16 frames, guard all the way up. It covers every enemy and boss
+  that falls (the giant doesn't).
 - **Enemies square up too** (December 2026; `WAY` in `js/foes.js`, `tests/foes.js`, strips `foeRound`, `foeRoundThrower`, `foeRoundHeavy`): once
   one has seen you he has a guard of his own kind, on the same `actor.stand` as the heroes: the cutter low behind his tool (`guardHand`), the
   thrower side-on with the next one ready (`guardThrower`), the big man with his hammer across him (`guardHeavy`). It stays up as he walks
