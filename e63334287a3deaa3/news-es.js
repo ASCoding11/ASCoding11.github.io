@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: your ghost keeps the right pace": "Turbo Trail: tu fantasma va al ritmo correcto",
+    "Turbo Trail": "Turbo Trail",
+    "The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level's best time.": "El fantasma de tu mejor carrera llega ahora al portal cuando llegaste tú. Antes llegaba hasta un segundo antes. Un fantasma que ya tengas se corrige la próxima vez que superes el mejor tiempo de ese nivel.",
     "Battle Royale: tidier ramp knock-outs and drinking": "Battle Royale: mejores caídas en rampas y mejores tragos",
     "Battle Royale": "Battle Royale",
     "A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.": "Un jugador eliminado al pie o en lo alto de una rampa ahora queda tendido a un lado del cambio de pendiente, sin hundirse en él ni colgar del borde.",
