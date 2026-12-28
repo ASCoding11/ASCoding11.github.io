@@ -752,6 +752,7 @@
 
   // ------------------------------------------------------------------ per frame
   var TURN = 20;   // radians a second: the most a hero's joint turns by itself
+  var LEG = ['thigh_', 'calf_', 'foot_'], _lq = new T.Quaternion();
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; if (this.held) this._handsFar(); } return; }   // (what they hold goes down with them)
     // ---- LOD by camera distance
@@ -779,16 +780,33 @@
     // the hero's poses of the air and the wall lie up to half a turn apart (an arm up on the line, an arm down on the brick), and
     // the short way between two such poses swaps sides: the arm was somewhere else in one frame. A joint only turns so fast. A blow,
     // a body thrown by one and a hard landing (`jolt`) are as fast as they were made
-    if (this._ll.length) A.cap(P, this._last || (this._last = {}), TURN * dt, this._snap || this.moves.some(function (m) { return m.env > 0.02 && (m.knock || m.def.hit || m.def.jolt); }));
+    var quick = this._snap || this.moves.some(function (m) { return m.env > 0.02 && (m.knock || m.def.hit || m.def.jolt); });
+    if (this._ll.length) A.cap(P, this._last || (this._last = {}), TURN * dt, quick);
     this._apply(P);
     // the body turns about its middle in the air
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     if (this.before) this.before(dt);
-    this._post(dt);
+    this._ikd = false; this._post(dt);
+    if (this._ll.length) this._letLegs(dt, quick);
     if (this.dead) this._deadFit(dt);
     if (fresh) this._snap = false;
+  };
+
+  // A foot that stays where it came down pulls its leg out straight behind a sprint, and the moment it is let go (it lifts, or the
+  // ground ends under it) the knee folded in one frame. From there the leg catches up with its pose no faster than a joint turns
+  AP._letLegs = function (dt, quick) {
+    var L = this._ld || (this._ld = { l: { on: false }, r: { on: false } }), b = this.bones, FP = this._fp, runs = (this.st.speed || 0) >= 2;
+    for (var i = 0; i < 2; i++) {
+      var s = i ? 'r' : 'l', c = L[s], late = false, down = this._ikd && (!FP || FP[s].on || !runs);
+      for (var j = 0; j < 3; j++) {
+        var n = LEG[j], q = b[n + s] && b[n + s].quaternion; if (!q) continue;
+        if (!c[n]) c[n] = q.clone();
+        else { if (c.on && !down && !quick && c[n].angleTo(q) > TURN * dt) { q.copy(_lq.copy(c[n]).rotateTowards(q, TURN * dt)); late = true; } c[n].copy(q); }
+      }
+      c.on = !quick && ((this._ikd && runs) || late);   // from standing there is nothing to catch up with
+    }
   };
 
   // ---- 1: times and weights
@@ -1307,6 +1325,7 @@
     if (sd && sd.w > .002) sd.hips(this._turn, near);
     var lf = this._lf || (this._lf = { l: new T.Vector3(), r: new T.Vector3() }); lf.l.copy(_ft.l); lf.r.copy(_ft.r);   // (where the feet were left, for pivot)
     if (!changed) return;
+    this._ikd = true;
     if (near < 1) for (i = 0; i < 2; i++) { s = i ? 'r' : 'l'; _ft[s].lerp(_gt[s], 1 - near); _fq[s].slerp(_gq[s], 1 - near); }
     for (i = 0; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
