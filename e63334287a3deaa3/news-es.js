@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: better pickups and rifle swaps": "Battle Royale: mejor al recoger y al cambiar de fusil",
+    "Battle Royale": "Battle Royale",
+    "Pick something up off the floor and your character's hand now goes down toward it.": "Al recoger algo del suelo, la mano de tu personaje ahora baja hacia ello.",
+    "Switching to or from the rifle while aiming now shows the swap: one gun goes down before the next comes up.": "Al cambiar desde o hacia el fusil mientras apuntas, ahora se ve el cambio: un arma baja antes de que suba la otra.",
     "Battle Royale: cleaner weapon swaps": "Battle Royale: cambios de arma más limpios",
     "Battle Royale": "Battle Royale",
     "Changing weapons now reads properly: the old one is lowered, your hands come free for a moment and the new one is brought up.": "Cambiar de arma ahora se entiende bien: bajas la anterior, las manos quedan libres un momento y subes la nueva.",
