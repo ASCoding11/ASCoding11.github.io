@@ -1,0 +1,132 @@
+diff --git a/_docs/games/deepword.md b/_docs/games/deepword.md
+index cd7c06bc31..ee1ce48cd9 100644
+--- a/_docs/games/deepword.md
++++ b/_docs/games/deepword.md
+@@ -249,7 +249,8 @@ Daily prompts as practice (no streak, no database). 30 seconds of air per prompt
+ in progress, so a reload resumes it), `last` (the finished dive, for reopening today's results; both carry `pts` and
+ `rs`, each prompt's points and rarity, older saves without `rs` show tiers worked out from the points; both carry
+ `picks`, the prompts that dive asked, so a bank update during the day can't change them; older saves without `picks`
+-fall back to `picksFor`), `mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
++fall back to `picksFor`; a dive finished after midnight in an old tab leaves the newer day's `today` and `last` alone),
++`mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
+ there). The best depth shown is the deepest Daily dated on or after `RULES_FROM` once there is one, else the stored
+ `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
+ `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
+diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
+index 0afb6514c6..54a6d82e7f 100644
+--- a/_docs/site/test-bugs.md
++++ b/_docs/site/test-bugs.md
+@@ -15,7 +15,6 @@ progress is written.
+ | Starhop (secret) | Close the page in a run and a new best is lost, though the game has already announced it. | `finalizeRun` in `starhop/index.html` only runs at the end and with Quit (**fix ready**) |
+ | Spire | Finishing the whole obby for the first time pays 10 coins and 40 XP, as on any later finish, not the 100 and 300 it should. And the last stage of a world pays its 20 coins again every time you clear it, as long as you go no further. | `onCheckpoint` in `spire/index.html` raises `obbyBest` before the world prize and `onFinish` look whether this is new (#1343 is open for this game) |
+ | Rimshot | Pass your best Shootout and leave before the minute is over (Menu or Restart in the pause card, or close the page): the new best is lost. | `sbest` is only saved in `shootoutOver` in `rimshot/index.html` (#1343 is open for this game) |
+-| Deepword | Finish yesterday's dive in an old tab while today's is half done in another: today's is taken out of the save. Close that tab, and today's answers are gone. | `finishDive` in `deepword/index.html` deletes `deepword:today` whatever day it is from, and `answer` writes over it (#1343 is open for this game) |
+ | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (#1743 is open for this game) (**fix ready**) |
+ | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (#1343 is open for this game) |
+ | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
+diff --git a/_tests/games/deepword.mjs b/_tests/games/deepword.mjs
+index bfc1d09ae9..bae3917614 100644
+--- a/_tests/games/deepword.mjs
++++ b/_tests/games/deepword.mjs
+@@ -7,7 +7,8 @@ const answer = async (t, place) => { await asked(t); await send(t, await word(t,
+ const next = async t => { await t.run(500); await t.press('#next'); };
+ const rest = async (t, place) => { for (let i = await t.eval(() => __dw.D.i); i < 8; i++) { await answer(t, place); await next(t); } await t.needs(() => __dw.G.scene === 'results', 3000, 'no results after eight questions'); };
+ 
+-const NIGHT = 'a dive finished after midnight counts for its own day, streak and all', TAB = 'finishing yesterday\'s dive in an old tab leaves today\'s half-done one alone';
++const NIGHT = 'a dive finished after midnight counts for its own day, streak and all', TAB = 'finishing yesterday\'s dive in an old tab leaves today\'s half-done one alone',
++  AHEAD = 'a dive saved while the clock was wrong does not stop today\'s from being kept', DONE = 'finishing yesterday\'s dive in an old tab leaves the answers of today\'s finished one alone';
+ const late = { date: '2026-12-20T23:59:40-05:00', flags: { 'deepword:days': '{"20261218":600,"20261219":300}', 'deepword:best': '600', 'deepword:dives': '2' } }, midnight = t => t.needs(() => new Date().getDate() === 21, 40000, 'midnight never came');
+ 
+ export default {
+@@ -53,6 +54,13 @@ export default {
+       await t.press('#daily'); await answer(t, 1); await midnight(t); const newer = await t.eval(() => localStorage['deepword:today'] = JSON.stringify({ ...JSON.parse(localStorage['deepword:today']), day: '20261221', ans: ['a', 'b', 'c'], pts: [10, 10, 10] }));
+       await next(t); await rest(t, 1); t.same(await t.eval(() => localStorage['deepword:today']), newer, 'the half-done dive of the new day, once the old one is finished');
+     } },
++    [DONE]: { spec: late, test: async t => {
++      await t.press('#daily'); await answer(t, 1); await midnight(t); await next(t); const newer = await t.eval(() => { localStorage.removeItem('deepword:today'); return localStorage['deepword:last'] = JSON.stringify({ day: '20261221', picks: __dw.D.picks, ans: Array(8).fill('a'), pts: Array(8).fill(10), rs: Array(8).fill(10), ks: [], ns: [] }); });
++      await rest(t, 1); t.same(await t.eval(() => localStorage['deepword:last']), newer, 'the answers of today, once the old dive is finished'); t.same(await t.eval(() => Object.keys(JSON.parse(localStorage['deepword:days'])).sort()), ['20261218', '20261219', '20261220'], 'days with a dive');
++    } },
++    [AHEAD]: { spec: { flags: { 'deepword:today': '{"day":"20270105","picks":[],"ans":[],"pts":[]}' } }, test: async t => {
++      await t.press('#daily'); await answer(t, 1); await t.load(true); t.same(await t.eval(() => { const s = JSON.parse(localStorage['deepword:today']); return [s.day, s.ans.length]; }), ['20261220', 1], 'the day of the dive that is kept, and its answers');
++    } },
+     'a small slip in a well-known answer still counts': async t => {
+       await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a country in Africa'); }); await next(t); await asked(t);
+       await send(t, 'Nigerja'); await t.needs(() => __dw.D.state === 'reveal', 6000, '“Nigerja” was refused'); t.same(await t.text('#rAns'), 'Nigeria', 'what “Nigerja” was read as'); t.check(await t.eval(() => __dw.D.pts[1]) >= 10, 'it gave no points');
+@@ -105,10 +113,11 @@ export default {
+       a.need(await both(9000, async () => await b.eval(() => __dw.G.scene === 'over')), 'the match did not end with one left'); a.same([await a.text('#oTitle'), await b.text('#oTitle')], ['You win!', 'tester01 wins!'], 'who won, in the two windows');
+     },
+   },
+-  known: [
+-    { test: TAB, has: 'the half-done dive of the new day', bug: 'finish yesterday\'s dive in an old tab while today\'s is half done in another: today\'s is taken out of the save, so close that tab and today\'s answers are gone' },
+-  ],
+   breaks: [
++    { name: 'an older dive deletes the one of today', find: "if(!newer('today'))store.del('today');", put: "store.del('today');", test: TAB },
++    { name: 'an older dive writes over the one of today', find: "if(D.daily&&!newer('today'))store.set(", put: "if(D.daily)store.set(", test: TAB },
++    { name: 'a dive from a day to come blocks the one of today', find: '&&s.day<=dayKey()}', put: '}', test: AHEAD },
++    { name: 'an older dive takes the place of the finished one', find: "if(!newer('last'))store.set(", put: "store.set(", test: DONE },
+     { name: 'after midnight the dive counts for the new day', find: 'if(!days[D.day]){days[D.day]=depth;', put: 'if(!days[dayKey()]){days[dayKey()]=depth;', test: NIGHT },
+     { name: 'every answer is worth the same', find: 'function pointsFor(R){return Math.max(10,Math.round(R))}', put: 'function pointsFor(R){return 50}', test: 'the rarer the answer, the more it scores and the deeper you go' },
+     { name: 'a point is 10 m', find: 'const M_PER_PT=15;', put: 'const M_PER_PT=10;', test: 'the rarer the answer, the more it scores and the deeper you go' },
+@@ -124,7 +133,7 @@ export default {
+     { name: 'a suggestion you press is only typed in', find: "$('ans').value=e.raw;submitDive(false,e)", put: "$('ans').value=e.raw", test: 'a near miss offers what you may have meant, and pressing it gives the full points' },
+     { name: 'everyone can pop at once', find: 'if(popped.length===alive.length&&alive.length>1)', put: 'if(false)', test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
+     { name: 'silence costs nothing', find: "if(res[u].w!=='ok'){pf[u]", put: "if(res[u].w!=='ok'&&res[u].w!=='none'){pf[u]", test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
+-    { name: 'the dive in progress is not kept', find: "if(D.daily)store.set('today',", put: "if(D.daily)store.set('todayy'," },
++    { name: 'the dive in progress is not kept', find: "if(D.daily&&!newer('today'))store.set('today',", put: "if(D.daily)store.set('todayy'," },
+     { name: 'the pause does not stop the air', find: 'D.deadline=performance.now()+D.left;', put: '' },
+     { name: 'the Pause button does nothing', find: "$('pauseBtn').addEventListener('click',pauseDive);", put: '', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+     { name: 'the Daily gets a Pause button', find: "name!=='dive'||G.mode!=='practice';", put: "name!=='dive';", test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
+diff --git a/e63334287a3deaa3/deepword/index.html b/e63334287a3deaa3/deepword/index.html
+index f05a8a2149..a115342252 100644
+--- a/e63334287a3deaa3/deepword/index.html
++++ b/e63334287a3deaa3/deepword/index.html
+@@ -2432,7 +2432,7 @@ function submitDive(timeout,picked){
+   const typed=e&&how&&how!=='exact'?check.typed.slice(0,30):''; // "(read as X, from "Y")" for anything but the exact spelling
+   const done=(k,n)=>{
+     D.ks.push(k);D.ns.push(n);
+-    if(D.daily)store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
++    if(D.daily&&!newer('today'))store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+     reveal(e,raw,pts,ri,k,n,typed);
+   };
+   // other divers' answers are only counted to show "N other divers said this"; they never change the points
+@@ -2591,6 +2591,9 @@ function shareText(){
+   const head=D.daily?'Deepword '+D.day.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):D.past?'Deepword '+D.past.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3')+' '+TR('(replay)'):TR('Deepword practice');
+   return head+'\n'+D.pts.map((p,i)=>SQ(p,D.rs[i])).join('')+'\n'+TR('{m} down',{m:fmtM(depth)})+' · '+TR('{z} zone',{z:TR(zoneOf(depth).n)})+(D.pts.some(p=>p>0)?' · '+TR('deepest find: {t}',{t:TR(tierOf(best).n)}):'')+'\n'+location.origin+location.pathname;
+ }
++// Another tab may be a day ahead: a dive started before midnight never writes over the newer day's `today` or `last`.
++// (A day that is still to come was saved while the clock was wrong, and doesn't count.)
++function newer(k){const s=store.get(k,null);return !!s&&s.day>D.day&&s.day<=dayKey()}
+ function finishDive(){
+   D.state='done';D.on=false;
+   const depth=depthOf(D.total),z=zoneOf(depth);
+@@ -2598,7 +2601,8 @@ function finishDive(){
+   if(D.daily){
+     const days=store.get('days',{})||{},was=shownBest(days,stored); // the best the menu showed before this dive
+     if(!days[D.day]){days[D.day]=depth;store.set('days',days);store.set('dives',(+store.get('dives',0)||0)+1)}
+-    store.del('today');store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
++    if(!newer('today'))store.del('today');
++    if(!newer('last'))store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+     if(depth>stored)store.set('best',depth);
+     newBest=depth>was;
+     if(window.BackRoomStats){try{BackRoomStats.max('depth',Math.round(depth));BackRoomStats.add('dives',1)}catch(e){}}
+diff --git a/e63334287a3deaa3/news/deepword-two-days.json b/e63334287a3deaa3/news/deepword-two-days.json
+new file mode 100644
+index 0000000000..6fb3391a5b
+--- /dev/null
++++ b/e63334287a3deaa3/news/deepword-two-days.json
+@@ -0,0 +1,15 @@
++{
++  "kind": "fix",
++  "title": "Deepword: finishing yesterday's dive leaves today's alone",
++  "tags": [
++    "Deepword"
++  ],
++  "items": [
++    "Finish yesterday's dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished."
++  ],
++  "es": {
++    "Deepword: finishing yesterday's dive leaves today's alone": "Deepword: terminar la inmersión de ayer no toca la de hoy",
++    "Deepword": "Deepword",
++    "Finish yesterday's dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.": "Si terminas la inmersión de ayer en una pestaña vieja después de medianoche, la que empezaste hoy se conserva, y también sus respuestas cuando ya está terminada."
++  }
++}

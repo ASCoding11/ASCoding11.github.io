@@ -1,0 +1,4 @@
+- **Rumble Karts** (secret game): a hit that lands after the time is up counts for nothing any more: not the score, not the K/D of the round, and no "+1". The results said that nobody scored, then that you won, while no win was counted. Gun Game already worked this way for the score.
+- **This changes online rounds too:** a shot still in the air at the end of a round scores for nobody there either.
+- Page: Rumble Karts only. Its row comes off the list of faults, and its test has a proof for this.
+- No What's new entry: a secret game. Label: `no-news`.

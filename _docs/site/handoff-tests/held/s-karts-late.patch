@@ -1,0 +1,72 @@
+diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
+index 0afb6514c6..e9115143af 100644
+--- a/_docs/site/test-bugs.md
++++ b/_docs/site/test-bugs.md
+@@ -17,7 +17,6 @@ progress is written.
+ | Rimshot | Pass your best Shootout and leave before the minute is over (Menu or Restart in the pause card, or close the page): the new best is lost. | `sbest` is only saved in `shootoutOver` in `rimshot/index.html` (#1343 is open for this game) |
+ | Deepword | Finish yesterday's dive in an old tab while today's is half done in another: today's is taken out of the save. Close that tab, and today's answers are gone. | `finishDive` in `deepword/index.html` deletes `deepword:today` whatever day it is from, and `answer` writes over it (#1343 is open for this game) |
+ | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (#1743 is open for this game) (**fix ready**) |
+-| Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (#1343 is open for this game) |
+ | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
+ | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` (**fix ready**) |
+ | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending (**fix ready**) |
+diff --git a/_tests/games/rumble-karts.mjs b/_tests/games/rumble-karts.mjs
+index e8679d0e03..a19b6fa99a 100644
+--- a/_tests/games/rumble-karts.mjs
++++ b/_tests/games/rumble-karts.mjs
+@@ -72,6 +72,7 @@ export default {
+     [LATE]: async t => {
+       await go(t); await duel(t, 'rocket'); await t.eval(() => { __rumble.S.round.ends = __rumble.Net.now() + 90; }); await t.key(' ', 50); await t.needs(() => __rumble.S.phase === 'results', 1000, 'the round did not end'); await t.needs(() => __bot.dead, 2000, 'the rocket missed'); await t.run(1000);
+       const won = await t.eval(() => +(/wins\\?":(\d+)/.exec(JSON.stringify(localStorage['lbs:v2'] || '')) || [])[1] || 0); t.same((await t.text('#rWinner')).startsWith('You win'), won === 1, `the card says “${await t.text('#rWinner')}” and ${won} wins were counted: does that agree`);
++      t.same(await t.eval(() => [document.querySelector('#results .kd').textContent.match(/[\d.]+$/)[0], document.querySelector('#bSub').textContent.includes('+1')]), ['0.00', false], 'your K/D for the round, and whether the banner still says +1');
+     },
+   },
+   online: {
+@@ -86,8 +87,9 @@ export default {
+       a.same([await a.eval(() => __rumble.S.me.score), await b.eval(() => [...__rumble.karts.values()].find(k => !k.local).score)], [1, 1], 'the wreck in both windows');
+     },
+   },
+-  known: [{ test: LATE, has: 'does that agree', bug: 'a shot that lands after the time is up still counts: the results change, but the win was counted before' }],
+   breaks: [
++    { name: 'a hit after the time is up counts for the K/D and gets a +1', find: "const live = S.phase === 'play';", put: 'const live = true;', test: LATE },
++    { name: 'a hit after the time is up still counts', find: "if (S.phase !== 'play') return;                      // the time", put: "if (S.gm === 'gun' && S.phase !== 'play') return;    // the time", test: LATE },
+     { name: 'wrecks do not count', find: "if (S.gm !== 'gun') { k.score++; return; }", put: "if (S.gm !== 'gun') return;", test: 'a rocket wrecks, the wreck counts, and most wrecks win' },
+     { name: 'back at once after a wreck', find: 'this.respawnT = RESPAWN_S', put: 'this.respawnT = .2', test: 'being wrecked puts you back three seconds later' },
+     { name: 'boxes cannot be picked up', find: 'if (b.up && Math.hypot(this.x - b.x, this.z - b.z) < 2.8) {', put: 'if (false) {', test: 'driving through a ? box gives a weapon' },
+diff --git a/e63334287a3deaa3/rumble-karts/index.html b/e63334287a3deaa3/rumble-karts/index.html
+index 0caa588d94..0f5d4ab6c7 100644
+--- a/e63334287a3deaa3/rumble-karts/index.html
++++ b/e63334287a3deaa3/rumble-karts/index.html
+@@ -2889,17 +2889,18 @@ function handleEvent(e) {
+       break;
+     }
+     case 'kill': {
++      const live = S.phase === 'play';   // after the time is up a hit counts for nothing: not the score, not this round's K/D
+       if (!(GARAGE && GARAGE.wreck(e))) explodeFX(e.x, e.z, 1.35);
+       if (GARAGE) GARAGE.onKill(e);
+       addFeed(e);
+       if (S.me && e.v === S.me.id && window.BackRoomStats) BackRoomStats.add('deaths', 1);
+-      if (S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
++      if (live && S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
+       const killer = karts.get(e.o);
+       if (killer && killer.local && e.o !== e.v) creditKill(killer, e);
+       if (S.me && e.o === S.me.id && e.o !== e.v && window.BackRoomStats) { BackRoomStats.add('wrecks', 1); BackRoomStats.add('kdkills', 1); }
+-      if (S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
++      if (live && S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
+       if (S.me && e.v === S.me.id) showBanner('Wrecked!', e.on ? (e.w === 'lava' ? 'knocked into the lava by ' : e.w === 'cream' ? 'creamed by ' : e.w === 'whip' ? 'whipped by ' : 'by ') + e.on : (e.w === 'lava' ? 'you drove into the lava' : ''), 0, true);
+-      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' ? '' : '+1', 1300); Snd.play('ko'); }
++      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' || !live ? '' : '+1', 1300); Snd.play('ko'); }
+       break;
+     }
+   }
+@@ -2942,9 +2943,9 @@ const GG_CD = { rocket: 1, blaster: 1.4, boomerang: 1.9, freeze: .9, cream: 1.6,
+ const GG_TAGS = { shrink: ['shrink', 'squash'] };
+ function ggCounts(weapon, tag, lavaBy) { if (tag === 'lava') tag = lavaBy; return tag === weapon || (GG_TAGS[weapon] || []).includes(tag); }
+ function creditKill(k, e) {
++  if (S.phase !== 'play') return;                      // the time is up: the results and the win are out already
+   if (S.gm === 'zone') return;                         // Zone: only zone time scores
+   if (S.gm !== 'gun') { k.score++; return; }
+-  if (S.phase !== 'play') return;
+   const w = GG_LADDER[k.gg]; if (!w) return;
+   if (!ggCounts(w, e.w, e.lw)) { if (k.isMe) showNote("Doesn't count", `Wreck someone with your ${ITEMS[w].full || ITEMS[w].name} to level up`); return; }
+   k.gg++; k.score = k.gg; k.item = null; k.blast = 0; k.ggCd = 0;

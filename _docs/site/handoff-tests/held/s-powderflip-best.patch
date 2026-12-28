@@ -1,0 +1,184 @@
+diff --git a/_docs/games/ski.md b/_docs/games/ski.md
+index 53b8915ffa..3a944db8f7 100644
+--- a/_docs/games/ski.md
++++ b/_docs/games/ski.md
+@@ -37,7 +37,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
+   best trick, `p` its points. `sj` has no invite links. The score is worked out in the player's browser, so a
+   cheater could send a false one. Automated browsers and localhost never write to it.
+ - **Saved in this browser:** `powderflip:v1` (bests, runs, goals done, what you wear, lessons seen, settings, daily
+-  bests). While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
++  bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
++  put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no
++  answer: `rank`); a run counts only when it ends. Both go on
++  from the save as it is stored at that moment (`newest`), so what another tab saved stays. While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
+   ski, and a start in any part of the mountain, played on a copy of the save so bests, goals, stats and the daily
+   ranking aren't touched; it disappears when the game opens. With Graphics on Auto, a slow machine steps itself down
+   on the title screen, or to Low behind a short fade in the middle of a run (`slow` in the save, `pace()` and
+diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
+index fbc7eb2575..392c4563bf 100644
+--- a/_docs/site/test-bugs.md
++++ b/_docs/site/test-bugs.md
+@@ -24,7 +24,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
+ | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` |
+ | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending |
+ | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best |
+-| Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall |
+ | Thunderwake (admin preview) | Leave in the middle of a chapter, come back with Continue and finish it: the end page and the best time count only the part since you came back. Open an older chapter, and the save point of the newest one is gone: Continue starts it from the beginning. | `N.play` and `N.checkpoint` in `thunderwake/js/menu.js`: the save has one place for all chapters and no time played (Groundbreaker and Threeline: #1632) |
+ | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |
+ | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |
+diff --git a/_tests/games/ski.mjs b/_tests/games/ski.mjs
+index 2e8f88ce08..557b6c7f21 100644
+--- a/_tests/games/ski.mjs
++++ b/_tests/games/ski.mjs
+@@ -21,7 +21,7 @@ const MOUNTAIN = { query: '?seed=2' }, on = (t, o) => t.eval(o => { __pf.jump(o.
+ // in the air just before the far edge of the crevasse, or over its middle, with this multiplier; what comes of it
+ const crevasse = async (t, o) => { const a = await t.eval(o => { __pf.M.ensure(3000); const g = __pf.M.feats.find(f => f.t === 'g'); g.done = 0; __pf.jump(g.d + g.L + 1); const S = __pf.S; Object.assign(S, { x: g.x, d: o.into ? g.d + g.L / 2 : g.d + g.L - 1, y: S.y + 1, g: false, rail: null, air: .1, hi: 0, vx: 0, vd: o.into ? 3 : 12, vh: o.into ? 3 : 12, vy: -4, va: 0, h: 0, flip: 0, spin: 0, ws: 0, wf: 0, grab: null, grabs: {}, wob: 0, mult: o.mult, mT: 5 }); return [S.score, S.dist]; }, o); await t.needs(() => __pf.S.g || __pf.S.over, 3000, 'the skier never came down'); return t.eval(([s, d]) => ({ over: __pf.S.over, why: __pf.S.why, extra: __pf.S.score - s - Math.max(0, Math.floor(__pf.S.dist) - Math.floor(d)) }), a); };
+ const RAMP = 'a ramp throws you into the air when you just ride over it', FAR = 'a long jump over a crevasse pays like a short one';
+-const LAND = 'a landing a little off scores less, one well off costs the next multiplier, one far off ends the run', RAIL = 'a log is ridden by coming down on it: the longer the slide the more it pays, and letting go of Space hops off', GAP = 'jumping a crevasse pays, falling in ends the run', ICE = 'seven places come round in order, and the ice of the lake turns slowly', LEAVE = 'a new best is kept when you leave a run in the pause';
++const LAND = 'a landing a little off scores less, one well off costs the next multiplier, one far off ends the run', RAIL = 'a log is ridden by coming down on it: the longer the slide the more it pays, and letting go of Space hops off', GAP = 'jumping a crevasse pays, falling in ends the run', ICE = 'seven places come round in order, and the ice of the lake turns slowly', RANKED = 'a best of today reaches the ranking also when the page was put away while it was being sent', LEAVE = 'the bests of a run you leave are kept', TAB = 'what another tab saved stays when a run here ends or is left', DAYS = 'a run begun before midnight is for its own day, and days from a clock that ran ahead do not push today out';
+ 
+ export default {
+   ready: () => window.__pf && __pf.mode === 'title',
+@@ -106,15 +106,59 @@ export default {
+       await ride(t); const near = await crevasse(t, { mult: 1 }), from = await t.eval(() => { const g = __pf.M.feats.find(f => f.t === 'g'); g.done = 0; return { x: g.k.x, d: g.k.d - 20, v: 26 }; }); await t.page.keyboard.down(' '); await on(t, from); const [s, d] = await t.eval(() => [__pf.S.score, __pf.S.dist]); await t.needs(d => __pf.S.d > d + 18.6, 4000, 'the lip never came', from.d); await t.page.keyboard.up(' ');
+       await t.needs(() => !__pf.S.g, 500, 'letting go at the lip does not jump'); await t.needs(() => __pf.S.g || __pf.S.over, 6000, 'the jump never came down'); const o = await t.eval(([s, d]) => { const S = __pf.S, g = __pf.M.feats.find(f => f.t === 'g'); return { over: S.over, extra: S.score - s - Math.max(0, Math.floor(S.dist) - Math.floor(d)), past: S.d - g.d - g.L, done: g.done }; }, [s, d]); t.same(o.over, false, 'the run over after a jump from the lip'); t.check(o.done && o.extra >= near.extra, `a jump that lands ${o.past.toFixed(0)} metres past the crevasse pays nothing for clearing it, a short one ${near.extra}`);
+     } },
+-    [LEAVE]: async t => { await ride(t); await t.eval(() => { __pf.S.score = 2500; }); await t.run(100); await t.key('Escape'); await go(t, 'Menu'); await t.load(true); await ride(t); await t.run(100); const b = digits(await t.text('#bst')); t.check(b >= 2500, `left a run in the pause at 2500 points, and the best on the next run is ${b}`); },
++    [RANKED]: async t => {
++      // a run on today's mountain that stays at this score, put away in the middle and ended after that: the scores sent, with a ranking that answers or doesn't
++      const sent = async (score, answers) => { await t.eval(ok => { window.__sent = []; PF.Board.send = (day, r) => { __sent.push(r.s); return ok ? Promise.resolve() : new Promise(() => {}); }; }, answers); await go(t, 'Daily mountain'); await ride(t, 'Ride today'); await t.eval(n => { Object.defineProperty(__pf.S, 'score', { get: () => n, set() {} }); }, score); await t.eval(() => __clk.away(true)); await t.eval(() => __clk.away(false)); await go(t, 'Keep riding'); await fall(t); const l = await t.eval(() => __sent); await go(t, 'Menu'); return l; };
++      t.same(await sent(1500, false), [1500, 1500], 'the scores sent when the ranking never answered while the page was away'); t.same(await sent(1800, true), [1800], 'the scores sent when it did'); t.same(await sent(1700, true), [], 'the scores sent after a run that was no best');
++    },
++    [LEAVE]: async t => {
++      // a run with this much so far; what it has, and what is saved: best score, metres, trick and its points, the runs that ended and the best on today's mountain
++      const at = () => t.eval(() => { const S = __pf.S; return [Math.round(S.score), Math.round(S.dist), S.best.n, S.best.p]; }), good = (score, dist, p) => t.eval(([score, dist, p]) => { Object.assign(__pf.S, { score, dist, best: { n: 'Backflip', p } }); }, [score, dist, p]), riding = () => t.needs(() => __pf.mode === 'play' && __pf.S.t > .4, 5000, 'the run never started');
++      const kept = async (want, words) => t.same(await t.eval(() => { const o = JSON.parse(localStorage['powderflip:v1'] || '{}'), b = o.best || {}; return [b.s, b.d, b.n, b.p, o.runs, ...Object.values(o.day || {})]; }), want, 'best score, metres and trick, runs that ended and today’s best after ' + words);
++      let a; await ride(t); await good(2500, 700, 500); await t.key('Escape'); a = await at(); await go(t, 'Menu'); await kept([...a, 0], 'Menu'); await ride(t); await good(2600, 710, 510); await t.key('Escape'); a = await at(); await go(t, 'Start again'); await kept([...a, 0], 'Start again');
++      await riding(); await good(2700, 720, 520); a = await at(); await t.key('r'); await kept([...a, 0], 'R'); await riding(); await good(2800, 730, 530); await t.key('Escape'); a = await at(); await t.load(true); await kept([...a, 0], 'closing the page');
++      await ride(t); await good(2900, 740, 540); await t.eval(() => __clk.away(true)); a = await at(); await kept([...a, 0], 'putting the page away'); await t.eval(() => __clk.away(false)); await go(t, 'Keep riding'); await fall(t); a = await at(); await kept([...a, 1], 'coming back and falling'); t.same(await t.text('#ui .new'), 'New best', 'what the end of that run says');
++      await ride(t, 'Ride again'); await t.run(400); await t.key('Escape'); await go(t, 'Menu'); await kept([...a, 1], 'leaving with less'); await t.eval(() => { window.__sent = []; PF.Board.send = async (day, r) => { __sent.push(r.s); }; });
++      await go(t, 'Daily mountain'); await ride(t, 'Ride today'); await good(1500, 300, 100); await t.key('Escape'); const [day] = await at(); await go(t, 'Menu'); await kept([...a, 1, day], 'leaving today’s mountain'); t.same(await t.eval(() => __sent), [day], 'the scores sent to today’s ranking');
++      await t.eval(() => { __pf.testing(true); }); await ride(t); await good(9000, 2000, 900); await fall(t); await kept([...a, 1, day], 'a run with everything unlocked');
++    },
++    [TAB]: async t => {
++      // another tab saves: a better score, a goal, an outfit, a best of today and this many runs; then what is there, with this score, metres, trick and runs
++      const goal = await t.eval(() => PF.GOALS[0].id), other = runs => t.eval(([runs, goal]) => { localStorage['powderflip:v1'] = JSON.stringify({ v: 1, best: { s: 9000, d: 400, n: 'Cork', p: 50 }, runs, done: { [goal]: 1 }, kit: { r: 1, o: 1, s: 1 }, day: { 20261219: 700 } }); }, [runs, goal]);
++      const kept = async (want, words) => t.same(await t.eval(() => { const { best: b, runs, done, kit, day } = JSON.parse(localStorage['powderflip:v1']); return [[b.s, b.d, b.n, b.p, runs], Object.keys(done), kit, day]; }), [want, [goal], { r: 1, o: 1, s: 1 }, { 20261219: 700 }], 'best score, metres and trick, runs, goals, outfit and daily bests after ' + words), good = (score, dist, p) => t.eval(([score, dist, p]) => { Object.assign(__pf.S, { score, dist, best: { n: 'Backflip', p } }); }, [score, dist, p]);
++      await ride(t); await good(2500, 700, 500); await t.key('Escape'); await other(30); await t.load(true); await kept([9000, 700, 'Backflip', 500, 30], 'closing a page that was open all along');
++      await ride(t); await good(9100, 710, 510); await t.key('Escape'); await t.eval(() => __clk.away(true)); await kept([9100, 710, 'Backflip', 510, 30], 'putting the page away'); await t.load(true); await kept([9100, 710, 'Backflip', 510, 30], 'closing it after that');
++      await ride(t); await other(40); await good(100, 20, 10); await fall(t); const d = await t.eval(() => Math.round(__pf.S.dist)); await kept([9000, Math.max(400, d), 'Cork', 50, 41], 'a fall');
++      await ride(t, 'Ride again'); await good(100, 20, 10); await t.eval(() => { window.__wrote = 0; const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { if (k === 'powderflip:v1') __wrote++; return set.apply(this, arguments); }; }); await t.key('Escape'); await go(t, 'Menu'); t.same(await t.eval(() => __wrote), 0, 'how often it saved for a run with nothing new');
++    },
++    [DAYS]: { spec: { date: '2026-12-20T23:59:30-05:00' }, test: async t => {
++      const today = async score => { await go(t, 'Daily mountain'); await ride(t, 'Ride today'); await t.eval(score => { __pf.S.score = score; }, score); await t.key('Escape'); }, days = () => t.eval(() => JSON.parse(localStorage['powderflip:v1']).day), tag = () => t.eval(() => [...document.querySelectorAll('#ui .act button')].find(b => b.textContent.startsWith('Daily mountain')).textContent.replace(/\D/g, ''));
++      await today(1500); await t.run(40000); t.same(await t.eval(() => PF.Board.today()), '20261221', 'the day after the pause'); await go(t, 'Menu'); t.same([Object.keys(await days()), await tag()], [['20261220'], ''], 'the days with a best, and the best of today on the menu, after a run begun before midnight');
++      await t.eval(() => { const o = JSON.parse(localStorage['powderflip:v1']); for (let d = 10; d < 20; d++) o.day['202701' + d] = 100; localStorage['powderflip:v1'] = JSON.stringify(o); }); await t.load(true); await today(1800); const [best, day] = await t.eval(() => [Math.round(__pf.S.score), PF.Board.today()]); await go(t, 'Menu'); t.same([(await days())[day], await tag()], [best, String(best)], 'the best of today, with ten days still to come in the save');
++    } },
+   },
+-  known: [{ test: LEAVE, has: 'left a run in the pause', bug: 'press Menu or Start again in the pause, press R, or close the page, in a run that has passed your best score or distance: the new best is not kept' }],
+   breaks: [
++    { name: 'Menu loses the bests', file: 'js/game.js', find: 'function home() { leave();', put: 'function home() {', test: LEAVE },
++    { name: 'Start again loses the bests', file: 'js/game.js', find: '() => { leave(); mode =', put: '() => { mode =', test: LEAVE },
++    { name: 'R loses the bests', file: 'js/game.js', find: 'return; leave(); A.start();', put: 'return; A.start();', test: LEAVE },
++    { name: 'closing the page loses the bests', file: 'js/game.js', find: "addEventListener('pagehide', () => leave());", put: '', test: LEAVE },
++    { name: 'putting the page away loses the bests', file: 'js/game.js', find: 'pause(); leave(); }', put: 'pause(); }', test: LEAVE },
++    { name: 'leaving only keeps the score', file: 'js/game.js', find: 'if (S.dist > save.best.d)', put: 'if (S.over && S.dist > save.best.d)', test: LEAVE },
++    { name: 'leaving today\'s mountain loses its best', file: 'js/game.js', find: 'if (run.daily) { if (s >', put: 'if (S.over && run.daily) { if (s >', test: LEAVE },
++    { name: 'a best that was put away is not new at the end', file: 'js/game.js', find: 'run.newS = s > run.bestS && s >= save.best.s;', put: 'run.newS = s > save.best.s;', test: LEAVE },
++    { name: 'leaving writes an old save over that of another tab', file: 'js/game.js', find: '&& !kept) { newest();', put: '&& !kept) {', test: TAB },
++    { name: 'a fall writes an old save over that of another tab', file: 'js/game.js', find: 'newest(); keepBests(true); const s', put: 'keepBests(true); const s', test: TAB },
++    { name: 'a run with nothing new is saved', file: 'js/game.js', find: 'if (keepBests()) store();', put: 'keepBests(); store();', test: TAB },
++    { name: 'a send that got no answer is not tried again', file: 'js/game.js', find: '(ended ? r.sent : r.sending) === s', put: 'r.sending === s', test: RANKED },
++    { name: 'every score goes to the ranking', file: 'js/game.js', find: 's <= r.bestT || s < save.day[r.daily] ||', put: '', test: RANKED },
++    { name: 'a run is for the day it ends on', file: 'js/game.js', find: 'function keepBests(ended) {', put: 'function keepBests(ended) { if (run.daily) run.daily = PF.Board.today();', test: DAYS },
++    { name: 'days still to come push today out', file: 'js/game.js', find: '.filter((k) => k !== run.daily)', put: '', test: DAYS },
++    { name: 'a run with everything unlocked counts', file: 'js/game.js', find: 'JSON.stringify(kept || save)', put: 'JSON.stringify(save)', test: LEAVE },
+     { name: 'a ramp throws you down behind its edge', file: 'js/core.js', find: 'f = M.sfK ? 0 : e;', put: 'f = e;', test: RAMP },
+     { name: 'a crevasse only pays right behind it', file: 'js/core.js', find: 'if (S.gap && !S.ghost && !S.gap.done) {', put: 'if (S.gap && !S.ghost && !S.gap.done && S.d < S.gap.d + 28) {', test: FAR },
+     { name: 'the same trick is worth as much every time', file: 'js/core.js', find: '[1, 0.7, 0.5, 0.35, 0.25]', put: '[1, 1, 1, 1, 1]', test: 'a trick landed straight scores and raises the multiplier; the same again is worth less' },
+     { name: 'landing on your head is fine', file: 'js/core.js', find: 'if (big && (fe > P.CRASH_F', put: 'if (big && (false', test: 'a fall ends the run, and the best is kept' },
+-    { name: 'any run is the best', file: 'js/game.js', find: 'if (run.newS) save.best.s = s;', put: 'save.best.s = s;', test: 'a fall ends the run, and the best is kept' },
++    { name: 'any run is the best', file: 'js/game.js', find: 'if (s > save.best.s) save.best.s = s;', put: 'save.best.s = s;', test: 'a fall ends the run, and the best is kept' },
+     { name: 'goals are not kept', file: 'js/game.js', find: 'save.done[g.id] = 1; run.did.push(g.id);', put: 'run.did.push(g.id);', test: 'three goals unlock new skis, for good' },
+     { name: 'the Daily mountain is a new one every time', file: 'js/game.js', find: 'daily ? PF.Board.seed(daily) :', put: '', test: 'the Daily mountain is the same all day, with its own best' },
+     { name: 'letting go does not jump', file: 'js/core.js', find: 'up = !j && S.held;', put: 'up = false;', test: HOP },
+diff --git a/e63334287a3deaa3/ski/js/game.js b/e63334287a3deaa3/ski/js/game.js
+index 4d1b714723..f23ccc278b 100644
+--- a/e63334287a3deaa3/ski/js/game.js
++++ b/e63334287a3deaa3/ski/js/game.js
+@@ -12,11 +12,14 @@
+ 
+   // ---------- the save ----------
+   const KEY = 'powderflip:v1', S0 = { v: 1, slow: 0, best: { s: 0, d: 0, n: '', p: 0 }, runs: 0, done: {}, kit: { r: 0, o: 0, s: 0 }, told: {}, day: {}, set: { gfx: 'auto', music: 0.7, sfx: 0.9, calm: REDUCE } };
+-  let save = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1) for (const k in S0) if (o[k] != null) save[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {}
++  const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, made = (s) => { const v = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(s); if (o && o.v === 1) for (const k in S0) if (o[k] != null) v[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {} return v; };
++  let seen = saved(), save = made(seen);   // seen: the save as this page last read or wrote it
+   // While the game is a preview, testers get "Unlock everything" in Settings (powderflip:test = { on, at, kit }): every skier, outfit and ski, and a start
+   // in any part of the mountain. It plays on a copy of the save, so only settings are written back: no bests, goals, stats or daily scores.
+   const PRE = window.SKI_PREVIEW === true, TK = 'powderflip:test'; let test = { on: false, at: 0, kit: null }, kept = null; if (PRE) try { Object.assign(test, JSON.parse(localStorage.getItem(TK)) || {}); } catch (e) {}
+-  const store = () => { try { if (kept) { kept.set = save.set; kept.slow = save.slow; test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } localStorage.setItem(KEY, JSON.stringify(kept || save)); } catch (e) {} };
++  const store = () => { try { if (kept) { kept.set = save.set; kept.slow = save.slow; test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } const s = JSON.stringify(kept || save); localStorage.setItem(KEY, s); if (saved() === s) seen = s; } catch (e) {} };
++  // another tab may have saved since: go on from that one, so only what this run adds is written over it
++  const newest = () => { const s = saved(); if (s === seen) return; seen = s; if (kept) kept = made(s); else save = made(s); };
+   const testing = (on) => { test.on = on; if (on && !kept) { kept = save; save = JSON.parse(JSON.stringify(save)); if (test.kit) save.kit = Object.assign({}, S0.kit, test.kit); } else if (!on && kept) { try { test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } catch (e) {} kept.set = save.set; save = kept; kept = null; } store(); };
+   if (PRE && test.on === true) testing(true);
+   const stat = (f, k, v) => { if (kept) return; try { if (window.BackRoomStats) BackRoomStats[f](k, v); } catch (e) {} };
+@@ -49,7 +52,7 @@
+     if (KB.busy() || /^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName) && e.target.type !== 'range') return; const act = KB.actionsFor(e.code); if (mode === 'play' && act.length) e.preventDefault(); if (e.repeat) return; keys[e.code] = true; A.start();
+     if (mode === 'play') { if (KB.is('pause', e.code)) pause(); else if (KB.is('again', e.code)) begin(run.daily); } else if (mode === 'pause' && KB.is('pause', e.code)) resume(); else if (mode === 'over') { if (KB.is('again', e.code) || (KB.is('jump', e.code) && over > 0.45)) { e.preventDefault(); begin(run.daily); } else if (KB.is('pause', e.code)) home(); } else if (mode === 'title' && KB.is('jump', e.code) && (document.activeElement === document.body || !document.activeElement)) { e.preventDefault(); begin(''); }
+   });
+-  addEventListener('keyup', (e) => { delete keys[e.code]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; if (mode === 'play' && !TEST) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); }); addEventListener('contextmenu', (e) => { if (mode === 'play') e.preventDefault(); });
++  addEventListener('keyup', (e) => { delete keys[e.code]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; if (mode === 'play' && !TEST) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') pause(); leave(); } }); addEventListener('pagehide', () => leave()); addEventListener('contextmenu', (e) => { if (mode === 'play') e.preventDefault(); });
+   const nub = document.querySelector('#stick i'), tj = $('t-jump');
+   function touchOn() { tch.on = true; document.body.classList.add('touch'); $('touch').hidden = mode !== 'play'; } if (COARSE) document.body.classList.add('touch');
+   // the left half steers from wherever the thumb lands, the right half is the button
+@@ -68,23 +71,34 @@
+   function mountain(seed, o) { if (W) W.dispose(); M = new PF.Mountain(seed, o); W = new PF.World(M, scene, q, KIT); S = PF.newRun(M, { gentle: o && o.first }); trail.clear(); skier.reset(); W.update(S.d, 1e9); W.la = -1; px = S.x; py = S.y; pd = S.d; light(S.d); peaks.userData.u.forEach((u) => { u.uLift.value = 0; }); }
+   function startAt(i) { let d = 0, p; while (!(p = M.places.find((q2) => q2.i === i)) && d < 9000) M.ensure(d += 400); if (!p) return; S.d = S.dist = p.d0 + 8; M.ensure(S.d + 700); S.x = M.at(M.L, S.d); S.y = M.surface(S.x, S.d); S.v = 12; px = S.x; py = S.y; pd = S.d; W.update(S.d, 1e9); W.update(S.d, 1e9); trail.clear(); light(S.d); }
+   function begin(daily) {
+-    if (mode === 'play' && S && S.t < 0.3) return; A.start(); A.hold(false); $('fade').classList.add('on'); const first = !daily && save.runs === 0, seed = Q.has('seed') && TEST ? +Q.get('seed') : daily ? PF.Board.seed(daily) : first ? 20261 : (Math.random() * 4294967296) >>> 0;
++    if (mode === 'play' && S && S.t < 0.3) return; leave(); A.start(); A.hold(false); $('fade').classList.add('on'); const first = !daily && save.runs === 0, seed = Q.has('seed') && TEST ? +Q.get('seed') : daily ? PF.Board.seed(daily) : first ? 20261 : (Math.random() * 4294967296) >>> 0;
+     const from = mode; mode = 'load'; setTimeout(() => {
+-      mountain(seed, { first }); if (kept && test.at > 0) startAt(test.at); skier.wear(save.kit); run = { daily: daily || '', first, lip: 0, grabs: {}, close: 0, stomp: 0, roof: 0, row: 0, did: [], lv0: PF.level(save.done), bestS: save.best.s, bestD: save.best.d, pastD: false }; mode = 'play'; bot = null; over = 0; acc = 0; slow = 1; c.k = from === 'title' ? 0 : 1; c.yaw = 0; shake = 0; place(1); show(null); $('hud').hidden = false; $('pauseb').hidden = false; $('touch').hidden = !tch.on; $('trick').textContent = ''; $('toast').textContent = ''; hint(''); hs = {}; hud(true); $('fade').classList.remove('on'); stat('add', 'runs', 1); last = 0;
++      mountain(seed, { first }); if (kept && test.at > 0) startAt(test.at); skier.wear(save.kit); run = { daily: daily || '', first, lip: 0, grabs: {}, close: 0, stomp: 0, roof: 0, row: 0, did: [], lv0: PF.level(save.done), bestS: save.best.s, bestD: save.best.d, bestT: save.day[daily] || 0, pastD: false }; mode = 'play'; bot = null; over = 0; acc = 0; slow = 1; c.k = from === 'title' ? 0 : 1; c.yaw = 0; shake = 0; place(1); show(null); $('hud').hidden = false; $('pauseb').hidden = false; $('touch').hidden = !tch.on; $('trick').textContent = ''; $('toast').textContent = ''; hint(''); hs = {}; hud(true); $('fade').classList.remove('on'); stat('add', 'runs', 1); last = 0;
+       for (const k in keys) delete keys[k];
+     }, from === 'title' ? 90 : 40);
+   }
+   function pause() { if (mode !== 'play' || S.over) return; mode = 'pause'; A.hold(true); $('touch').hidden = true; $('pauseb').hidden = true; tch.id = tch.j = null; tj.classList.remove('on'); show('pause'); }
+   function resume() { mode = 'play'; A.hold(false); show(null); $('touch').hidden = !tch.on; $('pauseb').hidden = false; last = 0; }
+   $('pauseb').onclick = pause;
+-  function home() { mode = 'title'; A.hold(false); $('hud').hidden = true; $('pauseb').hidden = true; $('touch').hidden = true; mountain(4242, { first: true }); skier.wear(save.kit); idle = 0; show('title'); }
++  function home() { leave(); mode = 'title'; A.hold(false); $('hud').hidden = true; $('pauseb').hidden = true; $('touch').hidden = true; mountain(4242, { first: true }); skier.wear(save.kit); idle = 0; show('title'); }
+ 
+   const WHY = { under: ['Not enough flip', 'You came down before the flip was finished.'], over: ['Too much flip', 'You came down with the flip still turning. Let go a little sooner.'], side: ['Landed sideways', 'Your skis weren\'t pointing down the hill. Let go of the spin and they line up.'], tree: ['Hit a tree', 'Look past the jump, and carve early.'], rock: ['Hit a rock', 'Look past the jump, and carve early.'], ice: ['Hit the ice', 'Ice turns slowly. Start carving sooner.'], house: ['Hit a cabin', 'Go over the roof from the snowy end, or go round.'], gap: ['Into the crevasse', 'Take the jump in the middle, fast, or go round.'] };
++  // the bests of this run so far, kept when it ends and when it is left before that: Menu, Start again, R, or the page closed or put away
++  // a best of the day goes to its ranking as well. ended: the run is over, so send it again unless the ranking has answered (a page put away can stop a send half way)
++  function rank(s, ended) {
++    const r = run; if (kept || s <= r.bestT || s < save.day[r.daily] || (ended ? r.sent : r.sending) === s) return; r.sending = s;
++    PF.Board.send(r.daily, { s, m: S.dist, k: S.best.n, p: S.best.p }).then(() => { r.sent = s; }, () => { if (r.sending === s) r.sending = 0; });
++  }
++  function keepBests(ended) {
++    const s = Math.round(S.score), was = JSON.stringify([save.best, save.day]); if (s > save.best.s) save.best.s = s; if (S.dist > save.best.d) save.best.d = Math.round(S.dist); if (S.best.p > save.best.p) { save.best.p = S.best.p; save.best.n = S.best.n; }
++    if (run.daily) { if (s > (save.day[run.daily] || 0)) save.day[run.daily] = s; rank(s, ended); const ks = Object.keys(save.day).filter((k) => k !== run.daily).sort(); while (ks.length > 9) delete save.day[ks.shift()]; }   // (never the one just ridden: a clock that ran ahead leaves days that are still to come)
++    stat('max', 'score', s); stat('max', 'dist', Math.round(S.dist)); if (S.best.p) stat('max', 'trick', S.best.p); return JSON.stringify([save.best, save.day]) !== was;
++  }
++  function leave() { if ((mode === 'play' || mode === 'pause') && !S.over && !kept) { newest(); if (keepBests()) store(); } }
+   function finished() {
+-    const s = Math.round(S.score); save.runs++; run.newS = s > save.best.s; if (run.newS) save.best.s = s; if (S.dist > save.best.d) save.best.d = Math.round(S.dist); if (S.best.p > save.best.p) { save.best.p = S.best.p; save.best.n = S.best.n; }
+-    if (run.daily) { const b = save.day[run.daily] || 0; run.newD = s > b; if (run.newD) { save.day[run.daily] = s; if (!kept) PF.Board.send(run.daily, { s, m: S.dist, k: S.best.n, p: S.best.p }).catch(() => {}); } const ks = Object.keys(save.day).sort(); while (ks.length > 10) delete save.day[ks.shift()]; }
++    newest(); keepBests(true); const s = Math.round(S.score); save.runs++; run.newS = s > run.bestS && s >= save.best.s; run.newD = !!run.daily && s > run.bestT && s >= save.day[run.daily];
+     if (window.AutoRes && AutoRes.scale <= 0.6 && save.set.gfx === 'auto' && S.t > 15 && (save.slow || 0) < 2 && !TEST) { save.slow = (save.slow || 0) + 1; }
+-    store(); stat('max', 'score', s); stat('max', 'dist', Math.round(S.dist)); if (S.best.p) stat('max', 'trick', S.best.p); if (S.flips) stat('add', 'flips', Math.min(100, S.flips)); stat('max', 'goals', PF.GOALS.filter((g) => save.done[g.id]).length);
++    store(); if (S.flips) stat('add', 'flips', Math.min(100, S.flips)); stat('max', 'goals', PF.GOALS.filter((g) => save.done[g.id]).length);
+   }
+ 
+   // ---------- what the core says happened ----------
+@@ -226,7 +240,7 @@
+       const r = el('div', 'row'); for (const [t, v] of [['Best trick', S.best.n ? trickName(S.best.n) + '  ' + num(S.best.p) : '–'], ['Distance', num(S.dist) + ' m'], ['Top speed', num(S.top * 3.6) + ' km/h'], ['Best multiplier', '×' + S.maxMult]]) { const d = el('div'); d.append(el('b', '', v), el('span', '', tr(t))); r.append(d); } p.append(r); if (!run.newS) p.append(el('p', 'note', tr(w[1])));
+       const lv = PF.level(save.done); for (let i = run.lv0; i < lv; i++) p.append(el('p', 'new', tr('Unlocked: {n}', { n: tr(itemName(PF.LEVELS[i])) }))); p.append(goalList(run.did)); if (lv < PF.LEVELS.length) p.append(el('p', 'lv', lvText()));
+       const a = acts(btn('go', tr('Ride again'), () => begin(run.daily)), run.daily ? btn('b2', tr('Today\'s ranking'), () => show('daily')) : btn('b2', tr('Skier'), () => { back = 'over'; home(); show('gear'); }), btn('b2', tr('Menu'), home)); a.style.marginTop = '14px';
+-    } else if (n === 'pause') { H(tr('Paused')); p.append(goalList(run.did)); if (run.daily) p.append(el('p', 'note', tr('Daily mountain'))); acts(btn('go', tr('Keep riding'), resume), btn('b2', tr('Start again'), () => { mode = 'over'; begin(run.daily); }), btn('b2', tr('Menu'), home)); }
++    } else if (n === 'pause') { H(tr('Paused')); p.append(goalList(run.did)); if (run.daily) p.append(el('p', 'note', tr('Daily mountain'))); acts(btn('go', tr('Keep riding'), resume), btn('b2', tr('Start again'), () => { leave(); mode = 'over'; begin(run.daily); }), btn('b2', tr('Menu'), home)); }
+     else if (n === 'how') {
+       H(tr('How to play')); const u = el('ul', 'how'), L = tch.on ? [['Left thumb', 'Carve on the snow. In the air: sideways spins, up is a frontflip, down is a backflip. Hold a corner for both at once.'], ['Button', 'Hold it to tuck and go faster, let go at the lip to jump. Hold it in the air to grab your skis.']] : [[KB.label(['left', 'right'], ' / ', ' ', 1), 'Carve on the snow, spin in the air'], [KB.label('jump', ' / ', ' ', 1), 'Hold to tuck and go faster, let go at the lip to jump. Hold in the air to grab'], [KB.label('up', ' / ', ' ', 1), 'Tuck, or a frontflip in the air'], [KB.label('down', ' / ', ' ', 1), 'Brake, or a backflip in the air']];
+       for (const [k, t] of L) { const l = el('li'); l.append(el('b', '', tr(k)), el('span', '', tr(t))); u.append(l); } p.append(u); for (const t of ['The ring on the snow is where you\'ll land. A whole teal ring means you\'re lined up. A broken one means keep turning, or let go.', 'More turns, both kinds of turn at once, and long grabs score more. The same trick again scores less.', 'Land the next trick before the bar runs out and the multiplier climbs. One fall ends the run.']) p.append(el('p', '', tr(t))); [...p.querySelectorAll('p')].forEach((e) => { e.style.marginBottom = '10px'; }); acts(btn('go', tr('Ride'), () => begin('')), btn('b2', tr('Back'), () => show('title')));

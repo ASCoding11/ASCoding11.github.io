@@ -1,0 +1,7 @@
+- Stat Duel (archived): a call in the daily run counts the moment you make it. Before, opening the page again within about a second of a miss undid it, and the same call was asked again. What you see, and how long the answer stays, is the same.
+- A best streak in Unlimited is kept when you leave before a miss: with Daily run, by going back or closing the page, or when the page is put away. A streak that is only left does not count as a run that ended.
+- It never writes over a better streak saved in another tab, and leaving writes nothing when there is no new best.
+- **This changes when saved progress is written** (the run of the day, the daily record and the Unlimited best). The names and formats of the saves stay the same and nothing is deleted. The best streak goes to the player's stats when it is left too, as it does at a miss.
+- Page: Stat Duel only. Its row comes off the list of faults, and its test has three rules for this with six breaks on purpose.
+- Tested at computer size: 15 tests, 10 times each, the 14 rules with five sets of random numbers, and 22 breaks.
+- No What's new entry: the game is archived. Label: `no-news`.

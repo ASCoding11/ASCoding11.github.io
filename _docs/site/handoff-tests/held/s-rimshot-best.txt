@@ -1,0 +1,4 @@
+- **Rimshot:** your best Shootout is saved with the basket that passes it. Before, it was only saved when the minute was over, so leaving through the pause, starting again or closing the page lost it.
+- **This changes when saved progress is written.** The key and format of the save stay the same.
+- Page: Rimshot only, with its notes, its test, the list of known faults and a What's new line.
+- The test now fixes the luck of a shot, because a perfect release still misses now and then.

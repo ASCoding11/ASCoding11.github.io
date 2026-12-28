@@ -1,0 +1,35 @@
+# Plays the games a pull request touches (all of them when it changes a script games share), so a change can't quietly break an old game.
+# What the tests do and how to add one: _docs/site/tests.md. They use a made-up database and can't reach the live one or a real player.
+# This only tells: nothing here stops a merge. A run that isn't needed any more (a newer push) is cancelled.
+name: Game tests
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['_docs/**', '**.md', '.claude/**', '.githooks/**']
+permissions: { contents: read }
+concurrency: { group: 'game-tests-${{ github.event.pull_request.number }}', cancel-in-progress: true }
+jobs:
+  which:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { parts: '${{ steps.plan.outputs.parts }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: plan
+        env: { BASE: '${{ github.event.pull_request.base.sha }}' }
+        run: node _tests/run.mjs "--changed=$BASE" --plan >> "$GITHUB_OUTPUT"
+  play:
+    needs: which
+    if: needs.which.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { part: '${{ fromJSON(needs.which.outputs.parts) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 && npx playwright install --with-deps --only-shell chromium
+      - env: { BASE: '${{ github.event.pull_request.base.sha }}', PART: '${{ matrix.part }}' }
+        run: node _tests/run.mjs "--changed=$BASE" "--part=$PART"

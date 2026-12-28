@@ -1,0 +1,5 @@
+- Road Rascals (still a preview): your best row on the daily course is now kept when you leave through the pause menu or close the page. Before, only a run played to its end counted. The overall best is kept too.
+- A best of today that never reached today's ranking (the page was closed, or there was no connection) is sent again when the game opens or the next daily run starts.
+- A tab left open no longer writes its older best over a better one from another tab, and a lower row no longer replaces a better one of the same player on the ranking.
+- **Risky part: this changes how saved progress and the daily ranking work:** when a best is saved, when it is sent, and that the player's own row is read before it is written. The saved data and the ranking keep the same shape and the same paths, and old saves work as before.
+- Its row comes off the list of faults in `_docs/site/test-bugs.md`. Players can't open the game yet, so there is no What's new line.

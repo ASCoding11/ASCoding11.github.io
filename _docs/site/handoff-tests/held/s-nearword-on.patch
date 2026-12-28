@@ -1,0 +1,80 @@
+diff --git a/_docs/games/nearword.md b/_docs/games/nearword.md
+index 58fac62d9c..ea31931c58 100644
+--- a/_docs/games/nearword.md
++++ b/_docs/games/nearword.md
+@@ -5,7 +5,8 @@
+ Nearword (Back Room), a daily "find the secret word" game like Contexto: every guess shows its rank among all the
+ words by closeness in meaning to the secret (the secret is #1), with a bar that is green in the top 300, yellow to
+ 1,500 and red beyond. Unlimited guesses, hints and give up. Hooks: `add('wins')`, `max('streak')`, `min('guesses')`
+-on a daily win.
++on a daily win. Play unlimited, on the end card of the day, goes on with the Unlimited word that was begun; Next word
++and New word start another.
+ 
+ **Spanish:** the page around the game is in Spanish (`sem-data/es.js` for the shared parts, `nearword/es.js` for its
+ own); the words are English by design, kept out of translation (`data-noi18n`) and tagged "En inglés".
+diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
+index d0d5eb25f7..924643e69c 100644
+--- a/_docs/site/test-bugs.md
++++ b/_docs/site/test-bugs.md
+@@ -20,7 +20,6 @@ progress is written or how online play scores.
+ | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (**fix ready**) |
+ | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
+ | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` (**fix ready**) |
+-| Nearword and Warmer | Begin an Unlimited word, go and find the word of the day, then press Play unlimited on its end card: a new word opens, and the one you had begun is gone with all its guesses. The Unlimited button at the top keeps it. | The last button of the end card in `sem-data/sem.js` starts a new word (`start('free', null, true)`) whatever you come from (**fix ready**) |
+ | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending (**fix ready**) |
+ | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best (**fix ready**) |
+ | Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall (**fix ready**) |
+diff --git a/_tests/games/nearword.mjs b/_tests/games/nearword.mjs
+index 8c96cb47b4..34c3ec876b 100644
+--- a/_tests/games/nearword.mjs
++++ b/_tests/games/nearword.mjs
+@@ -105,7 +105,6 @@ G.rules[ON] = async t => {
+   await mode(t, 2); await guess(t, await word(t, 90)); await guess(t, await word(t, 300)); const look = () => t.eval(() => [__nw.st.mode, __nw.st.file, [...document.querySelectorAll('#list .nm')].map(e => e.textContent)]), mine = await look(); await mode(t, 1); await guess(t, await secret(t)); await shut(t); await t.press('.end .row button:nth-child(3)'); await t.needs(() => __nw.P, 3000, 'Play unlimited loaded no word'); await t.run(100);
+   t.same(await look(), mine, 'the unlimited word and its guesses after Play unlimited');
+ };
+-G.known = [{ test: ON, has: 'its guesses after Play unlimited', bug: 'begin an unlimited word, then find the word of the day and press Play unlimited: the word you had begun and its guesses are gone' }];
+ G.breaks.push(
+   { name: 'the furthest is on top', find: 'return a.info.rank - b.info.rank;', put: 'return b.info.rank - a.info.rank;', test: 'the nearest word is on top, with its rank and its colour' },
+   { name: 'every word is green', find: "r <= 300 ? 'near'", put: "r <= 30000 ? 'near'", test: 'the nearest word is on top, with its rank and its colour' },
+@@ -121,5 +120,7 @@ G.breaks.push(
+   { name: 'hints are guesses after opening the game again', file: '../sem-data/sem.js', find: 'x.hint ? 1 : 0', put: '0', test: SHARE },
+   { name: 'the end is not kept', file: '../sem-data/sem.js', find: 'S.close(); finish(false); save(); render();', put: 'S.close(); finish(false); render();', test: SHARE },
+   { name: 'hidden words are in the list', file: '../sem-data/sem.js', find: 'if (P.words.hidden[wn]) continue; shown++;', put: 'shown++;', test: CLOSEST },
++  { name: 'Play unlimited throws your word away', file: '../sem-data/sem.js', find: "start('free', null, st.mode === 'free')", put: "start('free', null, true)", test: ON },
++  { name: 'Next word gives the old one', file: '../sem-data/sem.js', find: "start('free', null, st.mode === 'free')", put: "start('free', st.file)", test: UNLIMITED },
+   { name: 'your words are not lit', file: '../sem-data/sem.js', find: "(used(wn) ? ' had' : '')", put: "''", test: CLOSEST });
+ export default G;
+diff --git a/e63334287a3deaa3/news/nearword-unlimited-waits.json b/e63334287a3deaa3/news/nearword-unlimited-waits.json
+new file mode 100644
+index 0000000000..28ec9b21eb
+--- /dev/null
++++ b/e63334287a3deaa3/news/nearword-unlimited-waits.json
+@@ -0,0 +1,15 @@
++{
++  "kind": "fix",
++  "title": "Nearword: your Unlimited word waits for you",
++  "tags": [
++    "Nearword"
++  ],
++  "items": [
++    "Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one."
++  ],
++  "es": {
++    "Nearword: your Unlimited word waits for you": "Nearword: tu palabra ilimitada te espera",
++    "Nearword": "Nearword",
++    "Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.": "Jugar ilimitado, después de la palabra del día, ahora sigue con la palabra que ya habías empezado, con todos tus intentos. Antes empezaba una nueva."
++  }
++}
+diff --git a/e63334287a3deaa3/sem-data/sem.js b/e63334287a3deaa3/sem-data/sem.js
+index efddaaf2b4..70da77a3b2 100644
+--- a/e63334287a3deaa3/sem-data/sem.js
++++ b/e63334287a3deaa3/sem-data/sem.js
+@@ -543,7 +543,7 @@
+           h('div', { class: 'row' }, [
+             h('button', { type: 'button', class: 'cta', text: 'Share', onclick: function () { S.share(); } }),
+             h('button', { type: 'button', class: 'ghost', text: 'Closest words', onclick: showClosest }),
+-            h('button', { type: 'button', class: 'ghost', text: st.mode === 'daily' ? 'Play unlimited' : 'Next word', onclick: function () { start('free', null, true); } })]),
++            h('button', { type: 'button', class: 'ghost', text: st.mode === 'daily' ? 'Play unlimited' : 'Next word', onclick: function () { start('free', null, st.mode === 'free'); } })]), // Play unlimited goes on with the word you had begun
+           st.mode === 'daily' ? h('div', { class: 'next', id: 'nextIn', text: 'Next word in ' + countdown() }) : null);
+         listEl.scrollTop = 0;
+       }

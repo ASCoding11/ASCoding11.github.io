@@ -1,0 +1,4 @@
+- WWII: Frontline (still a preview, `e63334287a3deaa3/ironveil/`): fall after a checkpoint, press Quit and then Continue, and the fall never happened: no retry, no time, no rounds fired, so the top grade was still there to be had. Now a fall counts at once, however you come back in, also when your own charge gets you. Try again already counted it.
+- If another tab has reached a later checkpoint or finished the mission meanwhile, a fall in the old tab leaves that alone.
+- **Risky part: this changes how saved progress works:** the kept checkpoint (`cp` in `ironveil:save`) gets the new retry, time and rounds at the moment you fall. Its format stays the same, old saves open as before and nothing is deleted. Warzone isn't affected.
+- Takes the fault off the list in `_docs/site/test-bugs.md`; the notes are updated. Players can't open the game yet, so there is no What's new line.

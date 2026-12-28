@@ -1,0 +1,2 @@
+import { readFileSync, existsSync } from 'node:fs'; import path from 'node:path'; const W = process.argv[2], B = W + '/e63334287a3deaa3/';
+for (const g of process.argv.slice(3)) { const m = (await import(W + '/_tests/games/' + g + '.mjs')).default; for (const b of m.breaks || []) { const f = path.join(B, g, b.file || 'index.html'); if (!existsSync(f)) { console.log(g, 'no file', f); continue; } const n = readFileSync(f, 'utf8').split(b.find).length - 1; if (n !== 1) console.log(g, '|', b.name, '|', b.file || 'index.html', '|', n, '|', b.find, '=>', b.put); } }
