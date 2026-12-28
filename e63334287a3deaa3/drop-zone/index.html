@@ -8198,7 +8198,8 @@ function poseModel(e,dt){
   // on foot: off the ground (a jump or a drop) and back down: the knees take it, more the harder the landing (u.vyA, the
   // fastest fall since leaving the ground)
   // (others' height is smoothed, so for them only a real jump counts)
-  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=x(1)>x(0)?1:0}u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
+  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=Math.abs(u.lf||0)>.08?+(u.lf>0):+(x(1)>x(0))}   // (sidestepping, the foot in front stays in front, or the two pass through each other leaving the ground and coming back)
+    u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
   else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.01-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
   if(e.glide&&u.lst==='fall'&&!u.gO)gliderOut(e);                                                        // the glider snaps open with a whoosh
   u.lst=e.st;u.fT=(u.fT||0)+dt;
@@ -8272,8 +8273,11 @@ function poseModel(e,dt){
     // (lx, lf: how far the right foot's lane is moved out and forward, the left one's the other way. u.stag: which of the
     // two is in front; only going at a slant picks it, so going left and right again never swaps them over. It all stays
     // put under a planted foot and eases when the direction changes)
-    const xl=cf/gn,sl=cl/gn;if(Math.abs(xl)>.3&&Math.abs(sl)>.3)u.stag=-Math.sign(xl*sl);
-    const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=1-Math.exp(-dt*14);
+    const xl=cf/gn,sl=cl/gn;// coming down from a jump nothing is planted yet: the lanes are where they belong at once, and if they weren't open before,
+    // the foot that was in front in the air stays in front
+    const down=u.hopped;u.hopped=0;if(down&&(u.lr||0)<.08)u.stag=u.hj?1:-1;
+    if(Math.abs(xl)>.3&&Math.abs(sl)>.3)u.stag=-Math.sign(xl*sl);
+    const o=Math.max(0,LANE/2-.17*Math.abs(xl))*Math.min(1,u.gv/1.4)*Math.min(1,Math.abs(sl)*2),eo=down?1:1-Math.exp(-dt*14);
     // eased as how far apart (lr) and which way (la), never straight across: when the other foot has to lead, the lanes
     // swing round through a wider stance (wr), or half way the two feet would be on one spot
     const tx=o*Math.abs(xl),tf=o*Math.abs(sl)*(u.stag||-1),tr=Math.hypot(tx,tf),ta=tr>.001?Math.atan2(tf,tx):u.la||0;
@@ -8292,7 +8296,7 @@ function poseModel(e,dt){
     const dv=u.dv*(1-jumpK),sf=1-dv;
     L0.rotation.set(((1-jumpK)*-.18+jumpK*.32)*sf+f*(1+dv),0,(-.32*(1-jumpK)-.08*jumpK)*sf-.05*dv,'XYZ');L1.rotation.set(((1-jumpK)*-.18-jumpK*.12)*sf+g*(1+dv),0,(.32*(1-jumpK)+.08*jumpK)*sf+.05*dv,'XYZ');
     L0.k=(1.25*(1-jumpK)+.95*jumpK)*sf+.1*dv+f;L1.k=(1.15*(1-jumpK)+.5*jumpK)*sf+.1*dv-g}
-  else if(hop){   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
+  else if(hop){u.hopped=1;   // a jump on foot, in the order a body does it, read from how fast it is rising or falling: off one foot with
     // the other knee driving up, both knees gathered over the top, then the legs reaching down for the ground.
     // Running, it is a stride through the air: the leading leg reaches ahead, the other trails with its knee bent, and they
     // close as the ground comes up (hs: how fast, as a part of a run; f, s: forward and sideways parts of it)
@@ -8300,7 +8304,7 @@ function poseModel(e,dt){
     u.hf=(u.hf||0)+((v>.2?fwd/v*hs:0)-(u.hf||0))*kh;u.hs=(u.hs||0)+((v>.2?lat/v*hs:0)-(u.hs||0))*kh;const f=u.hf,s=u.hs;
     // (p: 0 leaving the ground, .5 at the top, 1 coming down; T: how far the knees are gathered; R: reaching for the ground)
     const p=clamp((8-e.vel.y)/16,0,1),T=Math.sin(Math.PI*clamp(p/.85,0,1)),r0=clamp((p-.55)/.4,0,1),R=r0*r0*(3-2*r0),o=.07*R;
-    a.rotation.set(.12+.5*T+.2*R+.32*f-u.pit,0,.22*s,'XYZ');b.rotation.set(-.18+.25*T-.08*R-.5*f*(1-.5*R)-u.pit,0,-.22*s,'XYZ');L0.rotation.z-=o;L1.rotation.z+=o;
+    a.rotation.set(.12+.5*T+.2*R+.32*f-u.pit,0,.22*s,'XYZ');b.rotation.set(-.18+.25*T-.08*R-.5*f*(1-.5*R)-u.pit,0,-.22*s,'XYZ');L0.rotation.z=Math.min(0,L0.rotation.z)-o;L1.rotation.z=Math.max(0,L1.rotation.z)+o;   // (a leg splays out, never in under the other)
     a.k=.3+1.1*T+.15*R;b.k=.2+1.05*T+.45*R+.55*Math.abs(f)*(1-.4*R)}
   else if(GS&&u.glk>.01)GS.legs(L0,L1,u,now,fl,e.glide);
   else{const gw=e.glide?Math.sin(now*.005)*.06*fl:0,h=Math.min(dt,.033);

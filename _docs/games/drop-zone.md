@@ -475,6 +475,9 @@ arms are left alone during a crowbar swing. A new way of moving needs its own `u
 and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
 the leading leg) that comes down on the leading foot. The legs of a jump on foot follow how fast the body is rising or
 falling (`T`, `R` in `animModel`): the knees gather over the top and the legs reach down on the way to the ground. The
+legs splay out, never in under each other. While sidestepping the foot that was in front on the ground is the one that
+leads through the air, and at touchdown the lanes are open at once (nothing is planted yet), so the shoes stay apart from
+take-off to landing. (Stopping from a sidestep still brings them close for a moment.)
 thighs stay low in front, so they don't come up over the belt; most of the gather is in the knee. It is drawing only, the same for you, bots and other players;
 hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
 take-off, landing or glider opening went from 50 to 80 degrees to about 25.

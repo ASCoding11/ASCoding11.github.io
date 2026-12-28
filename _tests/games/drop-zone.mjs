@@ -571,6 +571,27 @@ export default {
       const air = rows.filter(r => !r[0]), top = Math.max(0, ...air.filter(r => Math.abs(r[1]) < 2).map(r => r[2])), low = Math.min(9, ...air.filter(r => r[1] < -6).map(r => r[2]));
       t.check(top > 0.15 && low < 0.1, `over the top of a jump the lower foot was drawn up ${(top * 100).toFixed(0)} cm, and coming down it reached to ${(low * 100).toFixed(0)} cm`);
     },
+    'jumping while sidestepping, the feet stay apart off the ground and back onto it': async t => {
+      await field(t); await t.run(600);
+      const set = keys => t.eval(keys => { __dz.keys.clear(); keys.forEach(k => __dz.keys.add(k)); }, keys);
+      const gap = () => t.eval(() => { const p = __dz.player, m = p.model, V = p.pos.constructor; m.updateMatrixWorld(true);
+        const f = m.userData.legs.map(L => { const a = .0831 - .1625 - L.k; L.updateMatrix(); return new V(0, -.4215 * Math.cos(.0831) - .4414 * Math.cos(a), -.4215 * Math.sin(.0831) - .4414 * Math.sin(a)).applyMatrix4(L.matrix).applyMatrix4(m.matrixWorld); }); return f[0].distanceTo(f[1]); });
+      // the keys held at take-off and the ones held from a few frames into the air, with either foot leading and five
+      // different moments of the stride to leave the ground on; measured every frame from take-off until the landing
+      // has been eased in (10 frames after touchdown)
+      for (const [from, to] of [[['KeyA'], ['KeyA']], [['KeyD'], ['KeyD']], [['KeyA'], ['KeyD']], [['KeyD'], ['KeyA']], [[], ['KeyA']], [['KeyS', 'KeyD'], ['KeyS', 'KeyD']], [['KeyW'], ['KeyD']]]) for (const stag of [-1, 1]) {
+        let least = 9, air = 0;
+        for (let n = 0; n < 5; n++) {
+          await t.eval(() => { const D = __dz; D.keys.clear(); D.teleport(40, 80); D.player.yaw = 0; D.player.vel.set(0, 0, 0); }); await t.run(600);
+          await t.eval(s => { __dz.player.walk = 0; Object.assign(__dz.player.model.userData, { stag: s, lr: 0, la: 0 }); }, stag);
+          await set(from); await t.run(400 + 68 * n); await set([...from, 'Space']); await t.run(34); await set(from);
+          let down = 0;
+          for (let i = 0; i < 36 && down < 10; i++) { if (i === 4 + n) await set(to); await t.run(34); least = Math.min(least, await gap()); if (await t.eval(() => __dz.player.onGround)) down++; else air++; }
+        }
+        await set([]);
+        t.check(air > 60 && least > 0.245, `jumping with ${from.join(' ')} then ${to.join(' ') || 'nothing'} (stag ${stag}), the feet came within ${least.toFixed(2)} of each other (${air} frames off the ground)`);
+      }
+    },
     'running any way, no open trouser leg shows under the belt': async t => {
       await field(t); await t.run(600);
       // the belt's lower edge is .826 up the hips. In eight directions round each leg, its highest point must still be above that however the leg tilts, or you look into an open end
@@ -636,6 +657,10 @@ export default {
     { name: 'the one being picked up lies still', find: 'u.up=u.own?.72*liftAt(u.rp):0', put: 'u.up=0', test: 'being picked up, a team-mate comes up as you work and sinks back if you let go, an enemy keeps his head where a shot counts, and both stand without a jump' },
     { name: 'the legs run a flat stride on slopes', find: '(slope||u.rm&&u.go>.05)&&stood>=0', put: '0&&stood>=0', test: 'running up, down and across a slope, the feet are planted on it' },
     { name: 'the feet swivel with the view', find: 'on=pl&&e.onGround', put: 'on=0&&e.onGround', test: 'turning on the spot, the feet stay where they are and step round, and the view is not held back' },
+    { name: 'a jump leads with whichever foot the stride had', find: 'u.hj=Math.abs(u.lf||0)>.08?+(u.lf>0):', put: 'u.hj=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
+    { name: 'the legs splay in under each other in the air', find: 'L0.rotation.z=Math.min(0,L0.rotation.z)-o;L1.rotation.z=Math.max(0,L1.rotation.z)+o;', put: 'L0.rotation.z-=o;L1.rotation.z+=o;', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
+    { name: 'the lanes ease open again after a jump', find: 'eo=down?1:', put: 'eo=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
+    { name: 'the foot in front in the air is not kept in front on landing', find: 'if(down&&(u.lr||0)<.08)u.stag=', put: 'if(0)u.stag=', test: 'jumping while sidestepping, the feet stay apart off the ground and back onto it' },
     { name: 'the legs hang stiff through a jump', find: 'T=Math.sin(Math.PI*clamp(p/.85,0,1))', put: 'T=0', test: 'a jump gathers the knees over the top and reaches down to land' },
     { name: 'two requests for the mouse in one go', find: 'if(performance.now()-lockAsked<1000){', put: 'if(0){', test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
     { name: 'no word that a click is needed for the mouse', find: "&&!toolsOpen)netTxt=T('Click to play')", put: "&&!toolsOpen)netTxt=''", test: 'Play again asks for the mouse once, and says Click to play when the browser does not give it' },
