@@ -81,8 +81,9 @@
       this.refs = { players: roomRef.child('players'), me: roomRef.child('players/' + this.uid) };
       this.j = Math.round(this.now());
       if (window.NetRelay && NetRelay.keepUp) NetRelay.keepUp(this);
-      try { await withTimeout(this.refs.me.set(this.base()), 10000, BLOCKED); }
-      catch (e) { this.refs = null; this.room = null; throw new Error(e.message === BLOCKED ? BLOCKED : 'The game server refused to open the room.'); }
+      // The check for the last seat is shared (netkeep.js): two people can press Join for it at the same moment.
+      try { await withTimeout(window.NetKeep && NetKeep.enter ? NetKeep.enter(this.refs, this.uid, this.base(), MAX, this.now(), LIVE_MS) : this.refs.me.set(this.base()), 10000, BLOCKED); }
+      catch (e) { this.refs = null; this.room = null; throw new Error(e.message === BLOCKED ? BLOCKED : e.full ? 'That room is full (8 racers). Try another code.' : 'The game server refused to open the room.'); }
       this.joinedAt = performance.now();
       this.refs.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) self.on.node(s.key, s.val()); };

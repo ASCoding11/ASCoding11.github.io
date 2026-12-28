@@ -40,7 +40,8 @@
       await N.init(); N.leave(); const l = seen || await N.peek(code); if (Object.keys(l).length >= MAX) throw new Error('That room is full. Try another code.');
       N.room = 'df-' + code; N.others = new Map(); N.rd = null; N.j = Math.round(N.now()); if (window.NetRelay && NetRelay.keepUp) NetRelay.keepUp(N); for (const k in l) N.take(k, l[k]);
       const p = N.db.ref('rooms/' + N.room + '/players'), me = p.child(N.uid); N.refs = { p, me };
-      try { await limit(me.set(N.node()), 10000); } catch (e) { N.refs = null; N.room = ''; throw e.message === BLOCKED ? e : new Error('The game server turned the room down.'); }
+      // The check for the last seat is shared (netkeep.js): two people can press Join for it at the same moment.
+      try { await limit(window.NetKeep && NetKeep.enter ? NetKeep.enter({ players: p, me }, N.uid, N.node(), MAX, N.now(), FRESH) : me.set(N.node()), 10000); } catch (e) { N.refs = null; N.room = ''; throw e.message === BLOCKED ? e : new Error(e.full ? 'That room is full. Try another code.' : 'The game server turned the room down.'); }
       me.onDisconnect().remove(); const up = (s) => { if (s.key !== N.uid) N.take(s.key, s.val()); }; p.on('child_added', up); p.on('child_changed', up); p.on('child_removed', (s) => { if (s.key === N.uid) N.dirty = true; else N.others.delete(s.key); });
       N.full = 0; N.timer = setInterval(N.pulse, N.relay ? 66 : 110); return code;
     },
