@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.2', title: 'Dark Splash with friends keeps up on slow computers', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Moving tiles and turning planks now carry you along, alone and with friends. Before, standing still on one slid you into the water in a second or two.',
+      'In a room, a slow computer no longer plays in slow motion: you walk, jump and wade at the same speed as everyone else.',
+      'If the player running the room has a slow computer, the monster and the clock no longer slow down for the whole room.']},
     {date: '2026-12-27', version: '2.248.1', title: 'Stackfall: your best score is always kept', kind: 'fix',
      tags: ['Stackfall'], items: [
       'Press Restart, go back to the modes or close the game in the middle of a record run and your new best score still counts.']},
