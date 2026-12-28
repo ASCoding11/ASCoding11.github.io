@@ -1132,7 +1132,9 @@ plates, a collar and a groin flap, or a chest rig; a radio with its aerial, a hy
 a radio set with a tall whip aerial (the leader's outline); a battle belt with pouches and a pistol on the thigh;
 pads at the knees and elbows; and the head: a high-cut helmet with rails, a headset and night-vision flipped up, a
 round full-cut one, the old flared shape in a cover, an officer's peaked cap or a boonie, over a balaclava with goggles, a gas
-mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. Winter (December
+mask, a half-mask respirator, a plain hard face mask with one visor slit, or a scarf and glasses. The officer's scarf is
+pulled up over his mouth; it keeps its close weave of points on Low (until 28 December 2026 his mouth and chin came
+through it there). Winter (December
 2026): on a mission whose mood has snow (The Radio Mast) each loadout is worn in its winter version
 (`MO.gear.WINTER`, laid over `KITS` by `MO.gear.kit`, so Hale is still Hale): the enemy in dirty off-white
 overwhites with a smock that swings with the thighs, white and grey helmet covers, grey kit and boots, knit gaiters,
