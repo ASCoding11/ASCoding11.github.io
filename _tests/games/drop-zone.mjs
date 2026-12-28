@@ -520,6 +520,15 @@ export default {
       await t.eval(() => __dz.fire()); const worst = [0, 0]; for (let i = 0; i < 30; i++) { await t.run(17); (await t.eval(() => __deep())).forEach((d, k) => worst[k] = Math.max(worst[k], d)); }
       t.check(worst[0] < .07 && worst[1] < .04, `in the swing the left arm went ${(worst[0] * 100).toFixed(0)} cm into the chest and the right ${(worst[1] * 100).toFixed(0)} cm`);
     },
+    'knocked out on a slope, the body lies along the ground instead of half inside the hill': async t => {
+      await field(t);
+      await t.eval(() => { const D = __dz, b = __b; clearInterval(__pin); D.teleport(121, 163); b.st = 'ground'; b.local = false; b.onGround = true; b.yaw = 0; b.vel.set(0, 0, 0); b.pos.set(121, D.groundAt(121, 169, 80), 169); });
+      await t.run(400); await t.eval(() => __dz.damageEntity(__b, 999, false, null, __b.pos.clone(), 'ar')); await t.run(1100);
+      // the part of everything you see of the body that is more than 5 cm under the ground there
+      const [shown, under] = await t.eval(() => { const D = __dz, m = __b.model, V = __b.pos.constructor, v = new V(); m.updateMatrixWorld(true); let n = 0, u = 0;
+        m.traverseVisible(o => { if (!o.isMesh) return; for (let i = 0; i < o.geometry.attributes.position.count; i++) { o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); n++; if (v.y < D.groundAt(v.x, v.z, v.y + 1) - .05) u++; } }); return [m.visible && !__b.alive, u / n]; });
+      t.need(shown, 'no body lying there'); t.check(under < .03, `${(under * 100).toFixed(0)}% of the body is under the ground`);
+    },
     'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up': async t => {
       await field(t);
       // both hands' heights, and how far the head is in front of the feet
@@ -1092,6 +1101,7 @@ export default {
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },
     { name: 'the follow-through drags the arm through the chest', find: 'h:[.14,1.05,-.56],', put: 'h:[-.1,1.02,-.38],', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
     { name: 'the left hand reaches across the chest in the wind-up', find: 'by:.35,lw:.25,', put: 'by:.35,lw:1,', test: 'the pickaxe swing goes round the chest: neither arm passes through it' },
+    { name: 'a body on a slope stays level', find: 'F.nq,Math.sin(pit)**2*', put: 'F.nq,0*', test: 'knocked out on a slope, the body lies along the ground instead of half inside the hill' },
     { name: 'placing leaves the arms where they were', find: 'BUILD_POLE[k],bj)', put: 'BUILD_POLE[k],0)', test: 'placing takes both hands and the chest: a wall heaved up, a floor pressed down, a ramp scooped up' },
     { name: 'a swap of piece moves nothing', find: 'if(k&&u.bk!==k)u.fT=now;', put: '', test: 'going into build mode and swapping piece flick the hands out, the right one up' },
     { name: 'the building hands are held in front of the body', find: 'build:pose({lean:-.04,L:[-1.14,1.16,-.2,1.36],R:[-.84,-.82,.17,1.07]})', put: 'build:pose({lean:-.04,L:[-.55,.55,-.12,.35],R:[-.75,-.55,.3,.7]})', test: 'building is seen from behind: both elbows out past the body, and one goes up beside the head for each piece' },
