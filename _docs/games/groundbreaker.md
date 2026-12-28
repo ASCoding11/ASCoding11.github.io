@@ -85,6 +85,8 @@ why) before changing it.
 - **Touching the floor.** The landing's own move (`absorb`, `absorbRun` in `js/chars.js`) comes in over a tenth of a second, and a planted foot is
   never left hanging over the floor (only above standing height: a foot that stands is left where it is): a foot is often planted a frame or two before the body arrives, still in the air, and used to
   hang there until the next step (`tests/land.js` checks both).
+- **Leaving the ground:** the jump's pose takes over in .13 s (`in` on `jump` and `jumpUp` in `js/chars.js`). At .06 s a hand and the
+  trailing foot snapped 40-47 cm in one frame at the end of a run. The jump itself starts just as soon (`tests/takeoff.js` checks both).
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
   out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
   up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
