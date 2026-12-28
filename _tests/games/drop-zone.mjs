@@ -657,9 +657,10 @@ export default {
       t.check(a.y > 1.2 && a.x > .18, `the kit is at ${a.y.toFixed(2)} up and ${a.x.toFixed(2)} to the right: hidden behind the body`);
       t.check(a.head < .2, `the head is ${a.head.toFixed(2)} off the spot a shot counts it`);
       // put away part-way: the chest comes back round over several pictures
-      await t.page.keyboard.down('1'); let was = a.chest, most = 0;
-      for (let i = 0; i < 20; i++) { await t.run(1000 / 60); const b = await at(); most = Math.max(most, Math.abs(b.chest - was)); was = b.chest; }
+      await t.page.keyboard.down('1'); let was = a.chest, most = 0, eyes = a.down, nod = 0;
+      for (let i = 0; i < 20; i++) { await t.run(1000 / 60); const b = await at(); most = Math.max(most, Math.abs(b.chest - was)); was = b.chest; nod = Math.max(nod, Math.abs(b.down - eyes)); eyes = b.down; }
       await t.page.keyboard.up('1');
+      t.check(nod < 14, `putting the bandage away, the eyes jumped ${nod.toFixed(1)} degrees in one picture`);
       t.check(most < .21, `putting the bandage away, the chest jumped ${most.toFixed(2)} rad in one picture`);
     },
     'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap': async t => {
@@ -767,7 +768,7 @@ export default {
     { name: 'the view stays where it was after a knockout', find: 'kc=self?killCam():0;', put: 'kc=0;', test: 'knocked out, the view turns to whoever did it, and you read how far off they were and what they had left' },
     { name: 'the match goes on with one left', find: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=1){', put: 'if(t>6&&curMatch===MS.id){const al=aliveIds();if(al.length<=0){', test: 'the last one standing wins' },
     { name: 'the storm does nothing', find: 'if(!outsideStorm(e,S)){e.stormAcc=0;return}', put: 'return;', test: 'the storm hurts outside the circle, not inside, and can put you out' },
-    { name: 'building has no movement', find: 'if(!quiet&&owner)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
+    { name: 'building has no movement', find: 'if(owner&&owner.pos)owner.builtAt=performance.now();', put: '', test: 'building puts the gun away and throws a hand up for each piece, yours and a bot\'s' },
     { name: 'the feet are drawn together stepping sideways on a ramp', find: 'x*=(1-STEP_IN*q*(1-side))*(1+.3*q*side);lim+=(2.2-lim)*.05*side;', put: 'x*=1-STEP_IN*q;if(f>0)f*=1-.65*q*(1-dn);', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'feet share one lane', find: 'const o=Math.max(0,LANE/2', put: 'const o=0*Math.max(0,LANE/2', test: 'stepping sideways, the two feet keep their own lanes' },
     { name: 'the passing knee comes up as high sideways', find: '(1-.6*Math.min(1,Math.abs(sl)*1.4))', put: '', test: 'stepping sideways, no thigh comes up in front of the belt' },
@@ -799,7 +800,7 @@ export default {
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
-    { name: 'the chest snaps back when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
+    { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'a reload hidden in front of the chest', find: 'u.bones[1].rotateY(-.6*q)', put: 'u.bones[1].rotateY(0*q)', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the chest snaps back when a reload is cut off', find: 'u.rt=Math.max(0,u.rt-dt*6)', put: 'u.rt=0', test: 'a shotgun reload is seen from behind: the gun out to the right, the free hand going to it shell by shell, and cutting it off does not snap' },
     { name: 'the new thing is in the hand at once', find: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]', put: 'old=u.swp>0&&u.swp<SW_IN&&!!gunIM[u.gq]&&!!WEAP[u.gk]', test: 'swapping between a gun, a heal and the crowbar puts the old thing down before the new one comes up' },

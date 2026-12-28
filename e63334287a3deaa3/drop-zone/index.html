@@ -2929,10 +2929,9 @@ function tryBuild(s,owner,quiet,oid){
   if(owner&&owner.local){const sh=pieceShape(s,0);if(wouldTrap(sh.boxes,sh.rps))return false}
   const pc=makePiece(s,oid||(owner?(owner===player?myId():owner.id):null));if(!pc)return false;
   clearBodies(pc);
-  if(!quiet&&owner)owner.builtAt=performance.now();   // (drawing only: poseModel's building arms)
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
   if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
-  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building)
+  if(owner&&owner.pos)owner.builtAt=performance.now();   // (bots can hear building, and poseModel's building arms go by it)
   return true;
 }
 // Change a piece's shape to ed (0: whole again). Refused if no tile would be left. Tiles that come back can land on a
