@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.249.4', title: 'Showdown: cards read out loud', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Screen readers now read each Showdown card by its name, in English or Spanish.',
+      'The message while it finds you a table is now in Spanish too.']},
     {date: '2026-12-28', version: '2.249.3', title: 'Slipstream: a missing message in Spanish', kind: 'fix',
      tags: ['Slipstream'], items: [
       'If the Grand Prix weekend or the Championship can\'t load, Slipstream now says so in Spanish too.']},
