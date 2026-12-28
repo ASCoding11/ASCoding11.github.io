@@ -4,6 +4,8 @@ const answer = t => t.eval(() => __sl.st.q.a.replace(/[^A-Z]/g, ''));
 const write = async (t, w, key) => { if (await t.eval(() => __sl.st.typed.join(''))) await t.press('#clearBtn'); await letters(t, w, 1); if (key) await t.key(key); else await t.press('#goBtn'); await t.run(300); };
 const other = w => (w[0] === 'Q' ? 'Z' : 'Q') + w.slice(1);
 
+const SECRET = 'no clue gives its answer away before the last hint, and none of its hints reads “a the answer”';
+
 export default {
   still: true, flags: seen('sleight'),
   ready: () => window.__sl,
@@ -34,8 +36,14 @@ export default {
       await t.load(true); await mode(t, 'free'); const q = await t.eval(() => __sl.st.idx); await write(t, await answer(t), 'Enter'); t.check(await t.eval(q => __sl.st.idx === q && __sl.st.win, q), 'after a click on Unlimited, Enter throws the clue away and starts another');
     },
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { await write(t, await answer(t)); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
+    [SECRET]: async t => {
+      const [told, odd] = await t.eval(() => { const S = __sl.st, was = S.q, out = [[], []]; __sl.C.forEach(q => { S.q = q; const p = document.createElement('p'); p.innerHTML = [1, 2, 3].map(__sl.hintText).join(' '); if (new RegExp('\\b' + q.a + '\\b', 'i').test(p.textContent)) out[0].push(q.a); if (/\b(an?|the|your|you) the answer|[.!?] the answer/i.test(p.textContent.replace(/ The answer/g, ' It'))) out[1].push(q.a); }); S.q = was; return out; });
+      t.same(told, [], 'answers that are in one of the first three hints'); t.same(odd, [], 'answers whose hints have a word too many before “the answer”, or no capital');
+    },
   },
   breaks: [
+    { name: 'a clue names its answer in its explanation', file: 'clues.js', find: 'is a game (of football, say)', put: 'is a game (as in a football match)', test: SECRET },
+    { name: 'the article stays before “the answer”', find: '(?:[Aa]n?|[Tt]he) )?', put: '(?:xx) )?', test: SECRET },
     ...ownBreaks('K.Daily.due(st.day, st.done, ', 'st.t0', 'K.Daily.put(SLUG, '),
     { name: 'hints are not scored', find: 'score: win ? st.hints : null', put: 'score: win ? 0 : null', test: 'the right answer wins, scored by the hints used' },
     { name: 'the first hint underlines nothing', find: 'if (showDef && q.d) {', put: 'if (false) {', test: 'the right answer wins, scored by the hints used' },

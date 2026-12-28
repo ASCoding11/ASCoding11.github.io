@@ -9,7 +9,7 @@ const sink = async t => { await near(t); await putt(t, 0.24); await t.needs(() =
 const lastHole = (t, card) => t.eval(card => { const g = __qg; g.G.card = card.concat(null); g.G.holeIdx = 8; g.loadHole(g.prepHole(g.COURSE[g.G.from + 8])); }, card);
 const over = t => t.needs(() => !document.querySelector('#cardScreen').hidden, 7000, 'no card after the last hole');
 
-const CARD = 'pass and play: the next player can putt after a look at the card', LEAVE = 'a full round is kept when you leave right after the last putt';
+const CARD = 'pass and play: the next player can putt after a look at the card', LEAVE = 'a full round is kept when you leave right after the last putt', ASK = 'on touch, Menu asks before it drops a round, but not once the last putt is in';
 
 export default {
   ready: () => window.__qg && __qg.ready, start: t => t.press('#solo'),
@@ -64,6 +64,12 @@ export default {
       await t.press('#localBtn'); await t.press('#localGo'); await t.press('#turnGo'); await sink(t); await t.run(400); await t.key('Tab'); t.need(await t.seen('#cardScreen'), 'Tab did not open the card'); await t.needs(() => !document.querySelector('#turnScreen').hidden, 6000, 'it never handed over');
       await t.press('#turnGo'); await putt(t, 0.3); await t.run(300); t.same(await t.eval(() => __qg.G.strokes), 1, 'putts of the second player after putting once');
     },
+    [ASK]: async t => {
+      await t.press('#solo'); await t.eval(() => { document.body.classList.add('touch'); window.asked = []; window.confirm = q => { window.asked.push(q); return false; }; });
+      const asked = () => t.eval(() => window.asked.splice(0).length), menu = () => t.eval(() => document.querySelector('#bMenu').click());
+      await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await menu(); t.same([await asked(), await t.eval(() => __qg.G.state)], [1, 'aim'], 'questions before the last putt, and where No leaves you');
+      await sink(t); await menu(); t.same([await asked(), await t.eval(() => __qg.G.mode)], [0, 'menu'], 'questions after the last putt, and where Menu goes');
+    },
     [LEAVE]: async t => { await t.press('#solo'); await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await t.run(1000); t.same(await t.eval(() => __qg.G.card), [2, 3, 3, 3, 3, 3, 3, 3, 1], 'the card with all nine holes on it'); await t.press('#bMenu'); await t.load(true); t.same(await t.text('#courseSeg .on'), 'Front ninePar 27 · best 24', 'the best on the menu after'); },
   },
   online: {
@@ -78,13 +84,13 @@ export default {
       a.need(await both(9000, async () => await a.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim') && await b.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim')), 'the second hole did not start in both windows');
     },
   },
-  known: [
-    { test: LEAVE, has: 'the best on the menu after', bug: 'leave within two seconds of the last putt of a round (four and a half after a hole in one), and the round is not kept' },
-  ],
   breaks: [
     { name: 'putts are not counted', find: 'ball.lip=false;G.strokes++;', put: 'ball.lip=false;', test: 'every putt counts, and the hole goes on the card' },
     { name: 'the fewest putts are not kept', find: "store.set('holeBest',a);", put: '', test: 'every putt counts, and the hole goes on the card' },
     { name: 'water is free', find: 'function penalty(kind){\n  G.strokes++;', put: 'function penalty(kind){\n  ', test: 'water costs a stroke, and the sixth putt is the last' },
+    { name: 'Menu still warns after the last putt', find: "&&!(G.state==='done'&&G.holeIdx>=G.len-1)", put: '', test: ASK },
+    { name: 'Menu never warns', find: "!(G.state==='done'&&G.holeIdx>=G.len-1)", put: 'false', test: ASK },
+    { name: 'the round is kept only when the card comes up', find: "if(G.mode==='solo'&&G.holeIdx>=G.len-1)keepSolo();", put: '', test: LEAVE },
     { name: 'any round is the best', find: 'G.newBest=!best||tot<best;', put: 'G.newBest=true;', test: 'the lowest round stays the best' },
     { name: 'a second try changes the day’s score', find: 'if(d.k!==k){first=true;', put: 'if(true){first=true;', test: 'the daily hole counts once, with its streak' },
     { name: 'the highest total wins', find: 'const low=Math.min(...rows.map(r=>r.s))', put: 'const low=Math.max(...rows.map(r=>r.s))', test: 'pass and play: each finishes the hole, and the lowest total wins' },
