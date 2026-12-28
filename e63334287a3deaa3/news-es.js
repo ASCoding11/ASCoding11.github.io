@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: games start with a much smaller download": "Fastbreak: los partidos empiezan con una descarga mucho menor",
+    "Fastbreak": "Fastbreak",
+    "On computers, a game now needs about half the download it did, and about a third less memory.": "En ordenadores, un partido necesita ahora más o menos la mitad de la descarga y un tercio menos de memoria.",
+    "Players look the same on the court.": "Los jugadores se ven igual en la pista.",
     "Connecting to a game, now all in Spanish": "Conectarse a una partida, ahora todo en español",
     "“Connecting…” in Boostball, Slither Snake, Tower Defense and Showdown now shows in Spanish when the site is in Spanish.": "El mensaje «Conectando…» de Boostball, Slither Snake, Tower Defense y Showdown ahora sale en español cuando el sitio está en español.",
     "So does Lokop's “Finding a room…” when you press Quick match.": "También el «Buscando una sala…» de Lokop cuando eliges Partida rápida.",
