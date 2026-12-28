@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: better view aiming up, clearer crate breaks": "Battle Royale: mejor vista al apuntar arriba y cajas que se ven romper",
+    "Battle Royale": "Battle Royale",
+    "Aiming upward with a gun held over the shoulder now shows more of your character.": "Al apuntar hacia arriba con un arma al hombro, ahora se ve más de tu personaje.",
+    "Breaking a crate now throws bigger boards and a puff of sawdust you can see from further away.": "Al romper una caja ahora saltan tablas más grandes y una nube de serrín que se ve desde más lejos.",
     "Flip Rider: lit ramps pay in full": "Flip Rider: las rampas iluminadas pagan completo",
     "Flip Rider": "Flip Rider",
     "A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.": "Una voltereta limpia desde una rampa FLIP ZONE ahora siempre da su triple impulso al multiplicador. Antes, un pequeño rebote al aterrizar te quitaba casi todo.",
