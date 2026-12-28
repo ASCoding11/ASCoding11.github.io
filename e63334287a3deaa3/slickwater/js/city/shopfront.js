@@ -281,9 +281,16 @@
   S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)
   S.of = function (t) { return t.fronts || []; };
   S.at = function (t, i) { return t.shopWall && t.shopWall[i] >= 0 ? t.fronts[t.shopWall[i]] : null; };
+  // every lit shop of a tile: fn(front, shop, its left end x, z, its right end x, z, how white its light is, how strong)
+  function lit(t, fn) {
+    S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; fn(o, s, x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); });
+  }
   // every shop's light on the sidewalk, for night.js: eight numbers each, in world metres
-  S.lights = function (t) {
-    var l = []; S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; l.push(x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.hours[0], s.hours[1], s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); }); return l;
+  S.lights = function (t) { var l = []; lit(t, function (o, s, x, z, u, v, w, k) { l.push(x, z, u, v, s.hours[0], s.hours[1], w, k); }); return l; };
+  // and what a wet street mirrors of it (night.js): the same eight, then how high the glass begins and ends and the sign ends, a number of its own, and the colour of the sign
+  S.mirror = function (t) {
+    var l = [], q = {}, f = function (g, i, k) { return Math.pow((g + (i - g) * k) / 255, 2.2); };
+    lit(t, function (o, s, x, z, u, v, w, k) { S.lay(o, s, q); var g = s.ground || s.ink, i = s.ink || g, m = s.style === 4 ? 0.85 : 0.35; l.push(x, z, u, v, s.hours[0], s.hours[1], w, k, q.kick || 0.3, q.sy0, q.sy1, s.r || 0, f(g[0], i[0], m), f(g[1], i[1], m), f(g[2], i[2], m), 0); }); return l;
   };
   S.open = function (s) { var h = RP.Clock ? RP.Clock.h : 15, o = s.hours[0], c = s.hours[1]; return h >= o && h < c || h + 24 >= o && h + 24 < c; };
   // the height of a shop's sign. Times Square's (o.tall; to the shader: half a cell more in aShop.x): street floors 5 to 9 m high, with big signs that are lit by day too

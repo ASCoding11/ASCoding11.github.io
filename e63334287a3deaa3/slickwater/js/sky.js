@@ -376,7 +376,7 @@
     // the eye gets used to the colour of the light as well, but only half way: an evening stays warm without everything turning red
     var wl = lum(airUp) * X + lum(sunT) * sk * 0.35 + 1e-6; for (c = 0; c < 3; c++) WB[c] = Math.min(1.6, Math.pow(wl / (airUp[c] * X + sunT[c] * sk * 0.35 + 1e-6), 0.36)); k = 1 / Math.max(1e-3, lum(WB)); for (c = 0; c < 3; c++) { WB[c] *= k; sunT[c] *= WB[c]; clT[c] *= WB[c]; }
     var moonK = ss(-el, 6, 10) * (1 - thick) * ss(S.moon.y, 0.05, 0.25) * 0.065, useMoon = el < -2.5;
-    var glow = S.lampK; S.glow = [0.022 * glow * (1 + 0.45 * thick), 0.019 * glow * (1 + 0.4 * thick), 0.018 * glow * (1 + 0.3 * thick)]; var dark = S.dark = [0.0030 * glow, 0.0046 * glow, 0.0095 * glow];   // (a clear night over the city is nearly black in photographs; clouds hang there lit from below)
+    var glow = S.lampK; S.glow = [0.022 * glow * (1 + 0.15 * thick), 0.019 * glow * (1 + 0.35 * thick), 0.018 * glow * (1 + 0.75 * thick)]; var dark = S.dark = [0.0030 * glow, 0.0046 * glow, 0.0095 * glow];   // (a clear night over the city is nearly black in photographs; clouds hang there lit from below)
     // the directional light moves in steps too small to see: shadows keep still between them (and the trees need not be sorted again)
     var D = useMoon ? S.moon : S.true, held = R.sunDir;
     if (first || held.dot(D) < 0.9999985 || S.wasMoon !== useMoon) { held.copy(D); if (held.y < 0.035) { held.y = 0.035; held.normalize(); } R.sunMoved = true; } S.wasMoon = useMoon;

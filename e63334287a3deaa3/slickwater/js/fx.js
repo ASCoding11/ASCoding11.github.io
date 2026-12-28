@@ -206,6 +206,14 @@
     for (var i = 0; i < n; i++) emit(F.alpha, { x: x, y: y, z: z, vx: nx * speed * rnd(0.3, 1) + rnd(-1, 1) * speed * 0.4, vy: ny * speed * rnd(0.3, 1) + rnd(0, 0.6), vz: nz * speed * rnd(0.3, 1) + rnd(-1, 1) * speed * 0.4,
       max: rnd(0.6, 1.4), size0: size * 0.5, size1: size * rnd(1.6, 2.8), r: c.r, g: c.g, b: c.b, a0: 0.6, a1: 0, drag: 3, grav: -0.15, tile: 2, spin: rnd(-0.8, 0.8) });
   };
+  // the mist a wheel throws up from a wet road. By day it is grey like the sky; at night there is no light in the air but the lamps and the car's own
+  // tail lights, so it is a faint glow added to what is behind it (lit like dust it would be a black smudge). vx, vz: how fast the car goes; k: 0 to 1
+  F.mist = function (x, y, z, vx, vz, k) {
+    var n = RP.night > 0.5, keep = rnd(0.50, 0.82), p = { x: x + rnd(-0.12, 0.12), y: y + rnd(0.10, 0.34), z: z + rnd(-0.12, 0.12), vx: vx * keep + rnd(-0.5, 0.5), vy: rnd(0.15, 0.95) * (0.5 + 0.5 * k), vz: vz * keep + rnd(-0.5, 0.5),
+      max: rnd(0.40, 0.85), size0: 0.45, size1: rnd(1.2, 2.1) * (0.55 + 0.45 * k), r: 0.80, g: 0.84, b: 0.88, a0: 0.31 * k, a1: 0, drag: 1.1, grav: 0.5, tile: 0, soft: y, fadeIn: 0.05 };
+    if (n) { p.r = 0.115; p.g = 0.082; p.b = 0.070; p.a0 = k; }
+    emit(n ? F.add : F.alpha, p);
+  };
   // a spark is a thin streak: about two dots of the screen wide wherever it flies, 13 cm long (it was 3 cm wide, a lozenge from close by)
   function thin(x, y, z, most) { return Math.max(0.007, Math.min(most, 0.0032 * Math.sqrt(R.camera.position.distanceToSquared(_at.set(x, y, z))))); }
   F.sparks = function (x, y, z, nx, ny, nz, n) {

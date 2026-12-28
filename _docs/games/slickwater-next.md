@@ -16,6 +16,12 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 
 ## New since the evening of 25 December
 
+- **Wet streets at night (28 December).** What makes rain at night is the light lying on the road, not the drops. `js/night.js` draws a mirror streak under every street lamp, signal, car light and lit shop front (`shine(y, walk)`;
+  shop fronts come from `S.mirror(t)` in `js/city/shopfront.js`, 16 numbers a shop: ground, ink, second colour, style), and `js/city/ground.js` mixes it in by how wet and how flat the ground is, at night only. Sidewalks get a
+  weaker one, and none on Low. Rain drops are bright only near a lamp (`js/weather.js`), and the sky under thick cloud is a blue grey, never black. Cars throw mist from the back wheels above 12 mph (`mist` in `js/skids.js`,
+  `RP.FX.mist`: soft round blobs, tile 0, lit by day and adding at night; the smoke puff, tile 2, looked like cotton balls) and their tyres hiss (`o.wet` in `js/motor.js`, which also turns the dry tyre sound down). All of it goes by `RP.Weather.wet`, so it stops as the road dries. Nobody has
+  heard the hiss: the numbers are right, the sound is not judged. What it costs, drawn by software at Medium in the rain at night: at Times Square
+  the shine takes 90 ms of 833 (37 of 731 before the shops were in it), on a street with few shops 29 of 838 (32 before); on a dry night nothing. In a test, set `RP.CityLight.now = true` around a drawn step, or the lamps are only filled in every 30th picture.
 - **Rooms, looked at one by one (27 December).** Museum and cathedral did not build on High (a picture named 2048 was 1024). The light baked into every room had blotches on narrow faces and wide panels: `tools/rooms/even.py` took them
   out of all 53 packs, once; **never run it on a packed room again** (a room baked anew has it done by `bake.py`). Chrome, brass, paint and the shiny floors showed a mosaic, which was the relief pictures' own packing: they are kept
   without loss now (`relief` in `surfs.py`, `smooth.py`). The veil on a shop's front window goes while you are inside (`uVeil` in `js/rooms.js`). The plainest nine were built again with more

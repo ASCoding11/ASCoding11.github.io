@@ -62,7 +62,7 @@
   // black: down there the curve lets green through before red, and the many faint streaks on the river added up to a teal cloud)
   var ADDED = '#if defined( TONE_MAPPING )\ngl_FragColor.rgb = max(toneMapping(gl_FragColor.rgb + vec3(0.03)) - toneMapping(vec3(0.03)), 0.0);\n#endif\n#include <colorspace_fragment>\n';
   // ------------------------------------------------------------------ the picture
-  var NS, ND, SP, DP = 176, STRIPS = 20, back, front, sc, cam, lampM, shopM, lampG, shopG, lampO, shopO, copyM, quad, qs, dynS, dynO, dynG, dynB, nDyn = 0, MAXD = 96, step = -1, dirty = true, cx = 1e9, cz = 1e9, doneT = -9, pend = [0, 0], H, quadG, add, glow, glowG, wet, wetW, seaG, sea, movSea, mov, movWet, movG, movB, nMov = 0, MAXG = 256, tilesN = 0, glowDirty = true;
+  var NS, ND, SP, DP = 176, STRIPS = 20, back, front, sc, cam, lampM, shopM, frontG, panes, lampG, shopG, lampO, shopO, copyM, quad, qs, dynS, dynO, dynG, dynB, nDyn = 0, MAXD = 96, step = -1, dirty = true, cx = 1e9, cz = 1e9, doneT = -9, pend = [0, 0], H, quadG, add, glow, glowG, wet, wetW, seaG, sea, movSea, mov, movWet, movWalk, movG, movB, nMov = 0, MAXG = 320, tilesN = 0, glowDirty = true;
   N.init = function () {
     var q = R.qname, r = R.renderer; NS = q === 'high' ? 1536 : q === 'low' ? 512 : 1024; ND = q === 'low' ? 256 : 512; SP = q === 'low' ? 448 : 640;
     var o = { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false };
@@ -99,20 +99,35 @@
     glow.material.customProgramCacheKey = function () { return 'gb-glow'; }; glow.frustumCulled = false; glow.renderOrder = 8; glow.visible = false; R.scene.add(glow);
     // what a wet street mirrors of a lamp: a strip on the ground between you and it, where the shine is worked out for every pixel. Rough
     // asphalt draws it out into a streak, a puddle shows the lamp itself
+    var KERB = 'vec2 cu = (vP.xz - uCurb.xy) * uCurb.z; if (uCurb.w < 0.5 || max(abs(cu.x - 0.5), abs(cu.y - 0.5)) > 0.49) discard; float on = smoothstep(0.35, 0.65, textureLod(tCurb, cu, 0.0).g) * smoothstep(0.49, 0.42, max(abs(cu.x - 0.5), abs(cu.y - 0.5))); if (on <= 0.0) discard; ';
     var shine = function (y, walk) { return new T.Mesh(glowG, new T.ShaderMaterial({   // y: how high the ground lies; walk: only where it is a sidewalk or other paving that high (the green of ground.js's picture of the kerbs)
       uniforms: Object.assign({ tCurb: RP.Ground.curb, uCurb: RP.Ground.curbAt, uK: glow.material.uniforms.uK, uWet: RP.wetU, uRain: RP.Facade.U.uRain, uT: RP.windU }, RP.Weather.coverU, RP.Sky.share(), L.U), transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
       vertexShader: H + 'attribute vec4 aA; attribute vec4 aB; uniform vec3 uK; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ; void main(){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vL = aA.xyz; vP = vec3(0.0); vC = aB.rgb * uK.x * aB.w; vec3 c = cameraPosition; vec2 v = aA.xz - c.xz; float D = length(v), hc = c.y - ' + y + ', hl = aA.y - ' + y + '; if (aA.w > uK.y || D > 170.0 || D < 0.5 || hc < 0.05 || hl < 0.05 || dot(vec3(v.x, 0.0, v.y), -vec3(viewMatrix[0].z, 0.0, viewMatrix[2].z)) < -8.0) return;' +
         ' float s = hc / (hc + hl); vec2 g = c.xz + v * s; for (int i = 1; i < 6; i++) { float f = float(i) / 6.5; if (roof(mix(g, aA.xz, f)) > hl * f + 1.0) return; } vC *= smoothstep(170.0, 110.0, D);' +
         ' float a = s * 0.30, b = 1.0 - (1.0 - s) * 0.25, t = mix(a, b, position.y), w = 0.25 + 0.085 * D * t; vec2 q = c.xz + v * t + vec2(v.y, -v.x) / D * (position.x * 2.0 - 1.0) * w; vP = vec3(q.x, ' + y + ', q.y); gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); vQ = position.xy * 2.0 - 1.0; }',
-      fragmentShader: RP.Sky.HAZE_GLSL + '\n' + RP.Ground.NOISE + '\n' + RP.Ground.COVER + '\nuniform float uWet; uniform float uRain; uniform float uT; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ;' + (walk ? ' uniform sampler2D tCurb; uniform vec4 uCurb;' : '') + ' void main(){ ' + (walk ? 'vec2 cu = (vP.xz - uCurb.xy) * uCurb.z; if (uCurb.w < 0.5 || max(abs(cu.x - 0.5), abs(cu.y - 0.5)) > 0.49) discard; float on = smoothstep(0.35, 0.65, textureLod(tCurb, cu, 0.0).g) * smoothstep(0.49, 0.42, max(abs(cu.x - 0.5), abs(cu.y - 0.5))); if (on <= 0.0) discard; ' : '') + 'vec3 V = normalize(cameraPosition - vP), Q = vL - vP; float d2 = dot(Q, Q); vec3 l = Q / sqrt(d2), h = normalize(V + l); float w = length(fwidth(vP.xz)), pud = puddle(vP, 0.5) * uWet' + (walk ? ' * 0.4' : '') + ';' +
+      fragmentShader: RP.Sky.HAZE_GLSL + '\n' + RP.Ground.NOISE + '\n' + RP.Ground.COVER + '\nuniform float uWet; uniform float uRain; uniform float uT; flat varying vec3 vL; flat varying vec3 vC; varying vec3 vP; varying vec2 vQ;' + (walk ? ' uniform sampler2D tCurb; uniform vec4 uCurb;' : '') + ' void main(){ ' + (walk ? KERB : '') + 'vec3 V = normalize(cameraPosition - vP), Q = vL - vP; float d2 = dot(Q, Q); vec3 l = Q / sqrt(d2), h = normalize(V + l); float w = length(fwidth(vP.xz)), pud = puddle(vP, 0.5) * uWet' + (walk ? ' * 0.4' : '') + ';' +
         ' vec2 j = (vec2(vn(vP.xz * 57.0) - vn(vP.xz * 57.0 + 5.3), vn(vP.xz * 51.0 + 31.0) - vn(vP.xz * 51.0 + 8.7)) * 0.12 * smoothstep(0.03, 0.006, w) + vec2(vn(vP.xz * mat2(17.0, 6.0, -6.0, 17.0)) - vn(vP.xz * 15.0 + 5.3), vn(vP.xz * 13.0 + 31.0) - vn(vP.xz * mat2(15.0, -5.0, 5.0, 15.0) + 8.7)) * 0.055 * smoothstep(0.12, 0.02, w)) + vec2(vn(vP.xz * 1.9) - 0.5, vn(vP.xz * 1.9 + 7.0) - 0.5) * 0.05; j *= 1.0 - 0.85 * pud; vec3 n = normalize(vec3(j.x, 1.0, j.y)); float r = mix(' + (walk ? '0.36' : '0.30') + ', 0.075 + 0.05 * uRain, pud), a = r * r, x = max(dot(n, h), 0.0), k = x * x * (a * a - 1.0) + 1.0;' +
         ' float D = a * a / (3.1416 * k * k), F = 0.03 + 0.97 * pow(1.0 - max(dot(V, h), 0.0), 5.0), nl = max(l.y, 0.02), nv = max(V.y, 0.02), G = 0.5 / (nl * sqrt(nv * nv * (1.0 - a * a) + a * a) + nv * sqrt(nl * nl * (1.0 - a * a) + a * a));' +
         ' vec3 c = min(vC * 110.0 / d2 * D * F * G * nl, vec3(' + (RP.R.qname === 'low' ? '0.11' : '2.4') + ') * vC) * uWet * smoothstep(1.0, 0.6, abs(vQ.x)) * smoothstep(1.0, 0.8, abs(vQ.y)) * (1.0 - hazeOver(vP - cameraPosition)); if (uCov.z > 0.5) c *= 1.0 - 0.95 * shelter(vP);' + (walk ? ' c *= on;' : '') + ' gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' })); };
     wet = shine('0.02'); wetW = shine('0.17', true); wetW.material.customProgramCacheKey = function () { return 'gb-shine-walk'; }; wetW.frustumCulled = false; wetW.renderOrder = 4; wetW.visible = false; wetW.name = 'shine on the sidewalk'; R.scene.add(wetW);
     wet.material.customProgramCacheKey = function () { return 'gb-shine'; }; wet.frustumCulled = false; wet.renderOrder = 4; wet.visible = false; wet.name = 'shine'; R.scene.add(wet);
+    // and of a shop: its lit window and its sign, turned over in the ground before it. Rough asphalt smears them out toward you, a puddle shows them
+    // as they are. (Every pixel asks where the wall is that it mirrors, and how much of what it takes in there is window)
+    var mirror = function (y, walk) { var m = new T.Mesh(frontG, new T.ShaderMaterial({
+      uniforms: Object.assign({ tCurb: RP.Ground.curb, uCurb: RP.Ground.curbAt, uK: glow.material.uniforms.uK, uHr: U.uHr, uWet: RP.wetU, uRain: RP.Facade.U.uRain, uT: RP.windU }, RP.Weather.coverU, RP.Sky.share(), L.U), transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
+      vertexShader: H + RP.Shopfront.HOURS + '\nattribute vec4 aA; attribute vec4 aB; attribute vec4 aC; attribute vec4 aD; uniform vec3 uK; uniform vec4 uHr; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec3 vD; varying vec3 vP; varying vec2 vQ; void main(){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vP = vec3(0.0); vQ = vec2(0.0); vC = aC; vec2 d = aA.zw - aA.xy, c = cameraPosition.xz; float l = max(length(d), 0.1), hc = cameraPosition.y - ' + y + '; d /= l; vec2 n = vec2(-d.y, d.x), m = (aA.xy + aA.zw) * 0.5 + n; vA = vec4(aA.xy, d); vB = vec4(n, l, aB.z); float D = length(m - c); vD = aD.rgb; vP.x = 0.0;' +
+        ' if (uK.x < 0.02 || hc < 0.05 || D > 90.0 || dot(c - aA.xy, n) < 0.4 || shopHours(uHr.x, aB.x, aB.y) < 0.5 || dot(vec3(m.x - c.x, 0.0, m.y - c.y), -vec3(viewMatrix[0].z, 0.0, viewMatrix[2].z)) < -l - 4.0) return; float s = hc / (hc + aC.z * 1.7), p = 0.5 + 0.03 * D; vec2 g = mix(c, m, s); for (int i = 1; i < 5; i++) if (roof(mix(g, m, float(i) * 0.24)) > 3.5) return;' +
+        ' vD *= smoothstep(90.0, 60.0, D) * aB.w; vC.w = smoothstep(90.0, 60.0, D) * aB.w; vec2 q = mix(c, aA.xy + d * mix(-p, l + p, position.x), mix(s, 1.0, position.y)); vP = vec3(q.x, ' + y + ', q.y); vQ = position.xy; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }',
+      fragmentShader: RP.Sky.HAZE_GLSL + '\n' + RP.Ground.NOISE + '\n' + RP.Ground.COVER + '\nuniform vec3 uK; uniform float uWet; uniform float uRain; uniform float uT; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec3 vD; varying vec3 vP; varying vec2 vQ; float part(float x, float a, float b, float s){ return smoothstep(a - s, a + s, x) - smoothstep(b - s, b + s, x); }' + (walk ? ' uniform sampler2D tCurb; uniform vec4 uCurb;' : '') + ' void main(){ ' + (walk ? KERB : '') +
+        'vec3 V = normalize(cameraPosition - vP); float w = length(fwidth(vP.xz)), pud = puddle(vP, 0.5) * uWet' + (walk ? ' * 0.6' : '') + '; vec2 j = vec2(vn(vP.xz * mat2(17.0, 6.0, -6.0, 17.0)) - vn(vP.xz * 15.0 + 5.3), vn(vP.xz * 13.0 + 31.0) - vn(vP.xz * mat2(15.0, -5.0, 5.0, 15.0) + 8.7)) * 0.06 * smoothstep(0.12, 0.02, w) + vec2(vn(vP.xz * 1.9) - 0.5, vn(vP.xz * 1.9 + 7.0) - 0.5) * 0.05; j *= 1.0 - 0.88 * pud; vec3 n = normalize(vec3(j.x, 1.0, j.y)), R = reflect(-V, n); float k = -dot(R.xz, vB.xy); if (k < 0.02) discard; float t = max(dot(vP.xz - vA.xy, vB.xy), 0.0) / k, y = vP.y + abs(R.y) * t, u = dot(vP.xz + R.xz * t - vA.xy, vA.zw);' +
+        ' float m = mix(' + (walk ? '0.105' : '0.085') + ', 0.010 + 0.015 * uRain, pud), sy = 0.05 + t * m * 2.0, su = 0.10 + 0.010 * length(cameraPosition - vP) + t * m * (0.8 + 1.5 * V.y), along = part(u, 0.35, vB.z - 0.35, su), F = (0.03 + 0.97 * pow(1.0 - max(dot(V, n), 0.12), 5.0)) * mix(0.55, 1.0, pud);' +
+        ' float goods = mix(0.72, 0.45 + 0.75 * vn(vec2(u * 1.7 + vC.x * 91.0 + vA.x, y * 1.9)), smoothstep(0.7, 0.15, sy)); vec3 c = mix(vec3(1.0, 0.76, 0.48), vec3(0.95, 0.97, 1.0), vB.w) * vC.w * goods * part(y, vC.x, vC.y, sy) + vD * 1.3 * part(y, vC.y, vC.z, sy);' +
+        ' c *= along * F * 0.62 * min(uK.x, 1.5) * uWet * smoothstep(0.0, 0.12, vQ.y) * (1.0 - hazeOver(vP - cameraPosition)); if (uCov.z > 0.5) c *= 1.0 - 0.8 * shelter(vP);' + (walk ? ' c *= on;' : '') + ' gl_FragColor = vec4(c, 1.0);\n' + ADDED + '}' }));
+      m.material.customProgramCacheKey = function () { return 'gb-shopshine' + (walk ? '-walk' : ''); }; m.frustumCulled = false; m.renderOrder = 4; m.visible = false; m.name = walk ? 'shops in the wet sidewalk' : 'shops in the wet road'; R.scene.add(m); return m; };
+    if (RP.R.qname !== 'low') { frontG = quadG(); panes = [mirror('0.02'), mirror('0.17', true)]; }
     // the same for what moves, filled every frame
     movB = new T.InstancedInterleavedBuffer(new Float32Array(MAXG * 8), 8); movB.setUsage(T.DynamicDrawUsage); movG = quadG(); movG.setAttribute('aA', new T.InterleavedBufferAttribute(movB, 4, 0)); movG.setAttribute('aB', new T.InterleavedBufferAttribute(movB, 4, 4));
-    mov = new T.Mesh(movG, glow.material); movWet = new T.Mesh(movG, wet.material); [mov, movWet].forEach(function (o) { o.frustumCulled = false; o.visible = false; R.scene.add(o); }); mov.renderOrder = 8; movWet.renderOrder = 4;
+    mov = new T.Mesh(movG, glow.material); movWet = new T.Mesh(movG, wet.material); movWalk = RP.R.qname === 'low' ? null : new T.Mesh(movG, wetW.material); [mov, movWet].concat(movWalk || []).forEach(function (o) { o.frustumCulled = false; o.visible = false; R.scene.add(o); }); mov.renderOrder = 8; movWet.renderOrder = 4; if (movWalk) movWalk.renderOrder = 4;
     if (RP.City && RP.City.on) { var ch = function () { dirty = glowDirty = true; }; RP.City.on('tile', ch); RP.City.on('drop', ch); N.stale = ch; }   // (N.stale(): somebody added lamps to a tile's t.night after it came)
   };
   // and what a river mirrors of one: long and broken up, because every wave shows you the lamp from another place. The sums are those of the
@@ -150,7 +165,7 @@
       I = sd > 0.985 ? 0 : [1.0, 0.9, 0.75, 1.25][v] * (0.85 + 0.3 * ((sd * 13.7) % 1)); N.color(sd, v > 2 ? 1 : 0, c); l.push(X, Z, dx, dz, 0, q4[i + 1] - 0.15, [22, 18, 13, 36][v], 0, c[0] * I, c[1] * I, c[2] * I, sd);
     }
     s = RP.Shopfront.lights(t);
-    t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; return t.night;
+    t.night = { lamps: hw ? new Float32Array(l) : l, shops: new Float32Array(s) }; if (frontG && RP.Shopfront && RP.Shopfront.mirror) t.night.fronts = new Float32Array(RP.Shopfront.mirror(t)); return t.night;
   }
   // the lamps of the bridges and the raised highways, where bridges.js puts them: both sides every 36 m, and the pairs along the Brooklyn Bridge's walk
   var over = null;   // (W.lamps: only between these; W.more: lamps of their own, [[x, y, z], height, wide or not, how far, how strong])
@@ -192,14 +207,19 @@
   // new tiles' lists are read one a frame; true when all are ready (one that hasn't put up its lamps yet holds nobody up: it says so when it has, N.stale)
   function ready() { var C = RP.City.tiles, k; for (k in C) if (!C[k].night && C[k].told !== false) { of(C[k]); if (!L.now) return false; } return true; }
   function gather() {
-    var k, t, nl = 0, ns = 0, l = [], s = [], r = SP * 0.5 + 40, C = RP.City.tiles, mx = cx + SP / 2, mz = cz + SP / 2;
-    for (k in C) { t = C[k]; if (Math.abs(t.x0 + 128 - mx) > r + 128 || Math.abs(t.z0 + 128 - mz) > r + 128) continue; var o = of(t); l.push(o.lamps); s.push(o.shops); nl += o.lamps.length; ns += o.shops.length; }
+    var k, t, nl = 0, ns = 0, nf = 0, l = [], s = [], f = [], r = SP * 0.5 + 40, C = RP.City.tiles, mx = cx + SP / 2, mz = cz + SP / 2;
+    for (k in C) { t = C[k]; if (Math.abs(t.x0 + 128 - mx) > r + 128 || Math.abs(t.z0 + 128 - mz) > r + 128) continue; var o = of(t); l.push(o.lamps); s.push(o.shops); if (o.fronts && o.fronts.length) { f.push(o.fronts); nf += o.fronts.length; } nl += o.lamps.length; ns += o.shops.length; }
     if (bridges()) { l.push(over.lamps); nl += over.lamps.length; }
     var A = new Float32Array(nl), B = new Float32Array(ns), i = 0; l.forEach(function (a) { A.set(a, i); i += a.length; }); i = 0; s.forEach(function (a) { B.set(a, i); i += a.length; });
     var a = new T.InstancedInterleavedBuffer(A, 12), b = new T.InstancedInterleavedBuffer(B, 8); lampG.dispose(); shopG.dispose();
     lampG.setAttribute('aA', new T.InterleavedBufferAttribute(a, 4, 0)); lampG.setAttribute('aB', new T.InterleavedBufferAttribute(a, 4, 4)); lampG.setAttribute('aC', new T.InterleavedBufferAttribute(a, 3, 8)); lampG.instanceCount = nl / 12;
     shopG.setAttribute('aA', new T.InterleavedBufferAttribute(b, 4, 0)); shopG.setAttribute('aB', new T.InterleavedBufferAttribute(b, 4, 4)); shopG.setAttribute('aC', new T.InterleavedBufferAttribute(b, 4, 4)); shopG.instanceCount = ns / 8;
+    if (frontG) fronts(f, nf);
     lampM.uniforms.uW.value.set(cx, cz, 1 / SP, 0); shopM.uniforms.uW.value.set(cx, cz, 1 / SP, 0); lampO.visible = nl > 0; shopO.visible = ns > 0;
+  }
+  function fronts(f, n) {
+    var A = new Float32Array(n), i = 0; f.forEach(function (a) { A.set(a, i); i += a.length; }); var b = new T.InstancedInterleavedBuffer(A, 16); frontG.dispose();
+    ['aA', 'aB', 'aC', 'aD'].forEach(function (k, j) { frontG.setAttribute(k, new T.InterleavedBufferAttribute(b, 4, j * 4)); }); frontG.instanceCount = n / 16;
   }
   function shore(x, z) { for (var r = 24; r < 100; r += 24) for (var i = 0; i < 8; i++) if (!RP.Sea.land(x + Math.cos(i * 0.785) * r, z + Math.sin(i * 0.785) * r)) return true; return false; }   // a river within 100 m
   function lampHeads() {   // of every tile that is in
@@ -224,6 +244,26 @@
   N.beam = function (x, y, z, dx, dz, reach, spread, r, g, b) { push(x, z, dx, dz, reach || 34, spread || 0.36, y, r == null ? 1 : r, g == null ? 0.92 : g, b == null ? 0.78 : b); };
   N.spot = function (x, y, z, radius, r, g, b) { push(x, z, 0, 0, radius, 0, y, r, g, b); };
 
+  // the traffic lights near you, for the haze around them and their streaks in a wet road. Which ones stand there is looked up twice a second, which
+  // lens burns every frame (the rules of sigOn in city/pool.js; the lenses sit as in city/furniture.js)
+  var sig = [], sigN = 0, sigX = 0, sigZ = 0, sigF = -99, SIGC = [[0.50, 0.03, 0.017], [0.46, 0.20, 0.012], [0.02, 0.27, 0.14]];
+  function lens(slot, now) {   // 0 red, 1 amber, 2 green, -1 no traffic light
+    if (slot < 50 || slot > 1000) return -1; var g = Math.floor((slot + 0.05) / 100), k = (((now - (slot - g * 100)) % 90) + 90) % 90;
+    return g === 1 ? (k < 45 ? 2 : k < 48 ? 1 : 0) : g === 2 ? (k < 50 ? 0 : k < 85 ? 2 : k < 88 ? 1 : 0) : g === 3 ? (k < 62 ? 2 : k < 65 ? 1 : 0) : (k < 67 ? 0 : k < 85 ? 2 : k < 88 ? 1 : 0);
+  }
+  N.lens = lens;
+  function signals(c) {
+    var P = RP.Pool, i, o, k, q, fx, fz, p = c.position; if (!P || !P.near || !P.id) return;
+    if (!sigN || Math.abs(R.frame - sigF) > 30 || Math.abs(p.x - sigX) + Math.abs(p.z - sigZ) > 15) {
+      sigF = R.frame; sigX = p.x; sigZ = p.z; sigN = 0; var A = P.id.sighead, B = P.id.sigheadg, W = P.N;
+      P.near(p.x, p.z, 130, function (s, i) { var a = s.a, j = i * W; if ((a[j + 7] !== A && a[j + 7] !== B) || a[j + 5] <= 0 || a[j + 8] < 50 || sigN >= 96) return; o = sig[sigN] || (sig[sigN] = [0, 0, 0, 0, 0, 0]); o[0] = a[j]; o[1] = a[j + 1]; o[2] = a[j + 2]; o[3] = a[j + 3]; o[4] = a[j + 4]; o[5] = a[j + 8]; sigN++; });
+      sigN = sigN || 0.5;   // (none here: ask again in half a second, not every frame)
+    }
+    for (i = 0; i + 1 <= sigN; i++) {
+      o = sig[i]; fx = Math.sin(o[3]); fz = Math.cos(o[3]); if (fx * (p.x - o[0]) + fz * (p.z - o[2]) < 0.5) continue; k = lens(o[5], RP.G.time || 0); if (k < 0) continue; q = SIGC[k];
+      N.glow(o[0] + fx * 0.13, o[1] + (0.36 - k * 0.36) * o[4], o[2] + fz * 0.13, 0.27, q[0], q[1], q[2]);
+    }
+  }
   N.glow = function (x, y, z, size, r, g, b) { if (nMov >= MAXG) return; var a = movB.array, o = nMov++ * 8; a[o] = x; a[o + 1] = y; a[o + 2] = z; a[o + 3] = -1; a[o + 4] = r; a[o + 5] = g; a[o + 6] = b; a[o + 7] = size; };
 
   // (R.warm, behind the loading screen: one dot of each picture drawn for good, for the card builds a shader only at its first real drawing: at dusk that was a long hitch)
@@ -246,7 +286,8 @@
       if (step >= 0) paint(L.now ? 99 : !U.uNW.value[3] && S.lampK > 0.3 ? 4 : 1);   // (the first picture of an evening in five frames, not in one: that was a hitch just as the lamps came on)
       if (glowDirty && (L.now || R.frame % 30 === 0)) lampHeads();
     }
-    glow.visible = N.k > 0.02 && glowG.instanceCount > 0; wet.visible = wetW.visible = glow.visible && RP.wetU.value > 0.03; mov.visible = nMov > 0; movWet.visible = nMov > 0 && RP.wetU.value > 0.03 && S.lampK > 0.02;
+    if (S.lampK > 0.02) signals(c); else sigN = 0;
+    glow.visible = N.k > 0.02 && glowG.instanceCount > 0; wet.visible = wetW.visible = glow.visible && RP.wetU.value > 0.03; mov.visible = nMov > 0; movWet.visible = nMov > 0 && RP.wetU.value > 0.03 && S.lampK > 0.02; if (movWalk) movWalk.visible = movWet.visible; if (panes) panes[0].visible = panes[1].visible = N.k > 0.02 && frontG.instanceCount > 0 && RP.wetU.value > 0.03;
     if (S.lampK > 0.03) { if (!red) redInit(); if (!redDone) { var t0 = performance.now(); do redFind(); while (todo && (L.now || performance.now() - t0 < 1)); } redM.uniforms.uK.value.set(Math.min(1, S.lampK * 1.6), 2, 0.75); redM.uniforms.uPx.value = 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(200, R.renderer.domElement.height); }
     if (red) red.visible = redDone && S.lampK > 0.03;
     if (sea) { sea.visible = N.k > 0.02 && seaG.instanceCount > 0; movSea.visible = nMov > 0 && S.lampK > 0.02 && shore(c.position.x, c.position.z); }
