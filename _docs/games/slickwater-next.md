@@ -1,5 +1,7 @@
 # Grand Burglary: next session starts here (28 December 2026)
 
+**Work stopped on 28 December 2026: read [slickwater-stopped.md](slickwater-stopped.md) first.**
+
 For a session that has only this repository. The longer notes are `_docs/games/slickwater-handoff.md` (what is left in the
 city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules). The game lies in
 `e63334287a3deaa3/slickwater/`; paths below start there.

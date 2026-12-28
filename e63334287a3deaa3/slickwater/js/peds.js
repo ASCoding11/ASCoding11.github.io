@@ -215,6 +215,15 @@
   }
   var SLIDE = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.1, -2.1];
   // a step towards (tx, tz): round others, and for those near you round what stands in the way
+  // Posts, bike racks and other small things on the sidewalk: nobody walks through one, they slip past it (whoever stands in one already comes out, a little each step)
+  function post(m, x, z, y, s, dt) {
+    var W = RP.W, b = W.blocked(x, y + 0.25, z, 0.26, 1.3); _ps.x = x; _ps.z = z; if (!b || b === true || !small(b)) return false;
+    var dx = x - b.x, dz = z - b.z, lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, ex = b.hx + 0.28 - Math.abs(lx), ez = b.hz + 0.28 - Math.abs(lz); if (ex <= 0 || ez <= 0) return false;
+    var side = ex < ez, nx = side ? (lx < 0 ? -1 : 1) : 0, nz = side ? 0 : (lz < 0 ? -1 : 1), k = Math.min(side ? ex : ez, Math.max(s * 1.6, dt * 1.4)), wx = nx * b.c + nz * b.s, wz = -nx * b.s + nz * b.c;
+    var hx = Math.sin(m.yaw), hz = Math.cos(m.yaw), f = hx * wx + hz * wz, a = hx * wz - hz * wx, g = Math.abs(a) > 0.25 ? (a > 0 ? 1 : -1) : m.go || (m.go = m.id & 1 ? 1 : -1); if (f < 0) { _ps.x += wz * g * s * -f; _ps.z -= wx * g * s * -f; }
+    _ps.x += wx * k; _ps.z += wz * k; return true;
+  }
+  var _ps = { x: 0, z: 0 }; function small(b) { return b.kind === 'street' && b.hx < 1.3 && b.hz < 1.3 && b.y1 - b.y0 > 0.3; }
   function go(m, tx, tz, want, dt) {
     if (!m.door) getOn(m, tx, tz, want, dt); if (m.way && want > 0.1) { tx = m.way[0].x; tz = m.way[0].z; want = Math.min(want, 1.5); m.dg = false; } else if (want > 0.1 && m.near < 65) { if ((m.av = (m.av || 0) - dt) < 0) { m.av = m.near < 30 ? 0.22 : 0.45; dodge(m, tx, tz); } if (m.dg) { tx = m.dx; tz = m.dz; } } else m.dg = false;
     var p = m.pos; if (m.state === 'go' && !m.door && !(m.fear > 0) && !m.way && want > 0.1) { if ((m.offT = (m.offT || 0) - dt) < 0) { m.offT = 0.4; m.home = kindAt(p.x, p.z) === 0 && off(p.x, p.z) && !(m.w && range(m.w, m.s)[4]) ? ashore(p) : null; } if (m.home) { tx = m.home.x; tz = m.home.z; } }
@@ -226,6 +235,7 @@
       var ty = Math.atan2(dx, dz), hit = false; for (var o = 0; o < SLIDE.length && !hit; o++) { var g1 = ty + SLIDE[o] * (m.slide || 1), x1 = p.x + Math.sin(g1) * 0.35, z1 = p.z + Math.cos(g1) * 0.35; if (WALK[kindAt(x1, z1)] || !off(p.x + (x1 - p.x) / 0.35 * s, p.z + (z1 - p.z) / 0.35 * s)) { hit = true; x = p.x + (x1 - p.x) / 0.35 * s; z = p.z + (z1 - p.z) / 0.35 * s; if (SLIDE[o]) { m.slide = SLIDE[o] * (m.slide || 1) > 0 ? 1 : -1; turn(m, g1, dt, 6); } } }
       if (!hit) { x = p.x; z = p.z; } m.edge = G.time; m.stuck += dt * (hit ? 0.35 : 1); if (m.stuck > 4) { m.stuck = 0; m.slide = -(m.slide || 1); if (m.w && !m.q.length) { m.dir = -m.dir; aim(m); } else if (m.q.length) { m.q.length = 0; join(m); } }
     }
+    if (m.near < 45 && !m.door && !(m.state === 'to' && d < 1) && post(m, x, z, m.y, s, dt)) { if (RP.City.kind(_ps.x, _ps.z) || !RP.City.kind(p.x, p.z)) { x = _ps.x; z = _ps.z; } }
     if ((m.actor || m.dg || m.near < 65 && m.px * m.px + m.pz * m.pz > 0.02) && !m.door && wall(x, z, m.y)) {
       if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.lost = (m.lost || 0) + 1; m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
     } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
@@ -466,7 +476,7 @@
   // everybody keeps out of everybody's way: a push to the side, to the right when they come straight at each other
   var row = []; function west(a, b) { return a.pos.x - b.pos.x; }   // (from west to east: whoever is more than 1.6 m further on needn't be looked at)
   function crowd() {
-    var P = G.player, n = L.length, i, j; row.length = n; for (i = 0; i < n; i++) { L[i].px = 0; L[i].pz = 0; row[i] = L[i]; } row.sort(west); for (i = 0; i < n; i++) { var a = row[i]; if (a.near > 60 && (a.id + tick) % 3) continue; for (j = i + 1; j < n; j++) { var b = row[j], dx = b.pos.x - a.pos.x; if (dx > 1.6) break; var dz = b.pos.z - a.pos.z; if (dz > 1.6 || dz < -1.6) continue; var d2 = dx * dx + dz * dz; if (d2 > 2.2 || a.lead === b || b.lead === a) continue; var d = Math.sqrt(d2) || 0.1, k = Math.max(0, 1.45 - d) * 0.8; if (a.speed > 0.1) shove(a, -dx / d, -dz / d, k); if (b.speed > 0.1) shove(b, dx / d, dz / d, k); } }
+    var P = G.player, n = L.length, i, j; row.length = n; for (i = 0; i < n; i++) { L[i].px = 0; L[i].pz = 0; row[i] = L[i]; } row.sort(west); for (i = 0; i < n; i++) { var a = row[i]; if (a.near > 60 && (a.id + tick) % 3) continue; for (j = i + 1; j < n; j++) { var b = row[j], dx = b.pos.x - a.pos.x; if (dx > 1.6) break; var dz = b.pos.z - a.pos.z; if (dz > 1.6 || dz < -1.6) continue; var d2 = dx * dx + dz * dz; if (d2 > ((a.lead === b || b.lead === a) ? 0.2 : 2.2)) continue; if (d2 < 0.0025) { dx = Math.sin(a.id * 2.4); dz = Math.cos(a.id * 2.4); d2 = 1; } var d = Math.sqrt(d2), k = Math.max(0, 1.45 - d) * 0.8; if (a.speed > 0.1) shove(a, -dx / d, -dz / d, k); if (b.speed > 0.1) shove(b, dx / d, dz / d, k); } }
     if (P && P.pos && !P.vehicle) X.near(P.pos.x, P.pos.z, 1.7, function (m, d) { var dx = (m.pos.x - P.pos.x) / (d || 1), dz = (m.pos.z - P.pos.z) / (d || 1); if (m.speed > 0.1) shove(m, dx, dz, (1.7 - d) * 1.1); if (d < 0.75 && m.state !== 'down' && !m.keep && (P.speed || 0) > 4.4 && !(m.bumpT > G.time)) { m.bumpT = G.time + 4; if (m.actor) m.actor.move('stumble'); X.say(m, one(BUMP)); if (!alarmed(m)) { m.from = { x: P.pos.x, y: 0, z: P.pos.z }; X.act(m, 'idle', 1.6, P.pos); } } });
   }
   function shove(m, x, z, k) { var s = Math.sin(m.yaw), c = Math.cos(m.yaw), f = x * s + z * c, r = -x * c + z * s; if (f < -0.2 && Math.abs(r) < 0.5) r = r < 0 ? -0.8 : 0.8; r *= k; m.px += -c * r + s * Math.min(0, f) * k * 0.25; m.pz += s * r + c * Math.min(0, f) * k * 0.25; }
