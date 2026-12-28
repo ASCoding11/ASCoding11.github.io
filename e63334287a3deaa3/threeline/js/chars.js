@@ -370,7 +370,7 @@
     cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.09 },
     hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
     uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
-    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.09 },
+    kick: { plant: true, dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.09 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
@@ -409,8 +409,8 @@
     left: { dur: 0.6, hit: [0.17, 0.26], go: 0.09, clip: 'hook2', c0: 0.02, c1: 0.9, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.08, out: 0.22, soft: 0.28 },
     haymaker: { dur: 0.72, hit: [0.17, 0.26], go: 0.1, step: true, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.13, out: 0.26, soft: 0.34 },
     // how the other two finish: Dez all the way round, Pip off the ground
-    whirl: { dur: 0.84, hit: [0.26, 0.38], go: 0.1, clip: 'whirl', c0: 0.04, c1: 1.32, mark: 0.35, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.2 },
-    hopKick: { dur: 0.78, hit: [0.26, 0.38], go: 0.14, clip: 'hopKick', c0: 0, c1: 1.1, mark: 0.39, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.18 },
+    whirl: { plant: true, dur: 0.84, hit: [0.26, 0.38], go: 0.1, clip: 'whirl', c0: 0.04, c1: 1.32, mark: 0.35, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.2 },
+    hopKick: { plant: true, dur: 0.78, hit: [0.26, 0.38], go: 0.14, clip: 'hopKick', c0: 0, c1: 1.1, mark: 0.39, mask: 'full', foot: 'r', turns: true, in: 0.13, out: 0.18 },
     // thrown: the arm goes back and waits, and then it is all quick
     hurl: { dur: 1.1, hit: [0.6, 0.7], go: 0.46, clip: 'hurl', c0: 0.02, c1: 0.98, mask: 'strike', hand: 'r', hips: 0.3, in: 0.16, out: 0.3 },
     // knocked back or yanked off the feet: the arms and back show it while the legs try to keep up
@@ -826,7 +826,7 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var PW = 0, PL = null, MF = 0, KF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
@@ -836,7 +836,7 @@
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
-      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { if (m.step) m.legs = Math.max(0, (m.legs === undefined ? 1 : m.legs) - dt / m.step); MF = Math.max(MF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
+      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { if (m.step) m.legs = Math.max(0, (m.legs === undefined ? 1 : m.legs) - dt / m.step); MF = Math.max(MF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (d.plant) { if (m.env > PW) { PW = m.env; PL = d.foot === 'r' ? 'l' : 'r'; } } else KF = Math.max(KF, m.legs < 1 ? m.env * M.smooth(m.legs) : m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
         var u = Math.min(1, m.t / m.dur), rw = d.draw ? 1 - M.smooth(u / 0.85) : d.bell ? M.smooth(u / 0.35) * (1 - M.smooth((u - 0.7) / 0.3)) : M.smooth(u / 0.7);
@@ -850,7 +850,7 @@
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._KF = KF; this._plantW = PW; if (PL) this._plantF = PL; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
@@ -1120,7 +1120,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    this._near(dt, free, lod === 0 || !!(lod === 1 && TL.R && TL.R.q && TL.R.q.shadow));
+    this._near(dt, (1 - Fb) * (1 - this._KF), lod === 0 || !!(lod === 1 && TL.R && TL.R.q && TL.R.q.shadow));
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     if (this.handAt && lod < 2) this._reachOut();
@@ -1135,6 +1135,7 @@
   var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _gt = { l: new T.Vector3(), r: new T.Vector3() }, _gq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
   var FS = ['l', 'r'];
   /* The feet pass is only for people near enough to see it. It comes and goes over a quarter of a second: dropped in one frame, his hips jump by as much as it had moved them. */
+  var _bw = new T.Vector3(), _bv = new T.Vector3(), _bq = new T.Quaternion();
   AP._near = function (dt, free, on) {
     var w = this._lgW == null || this._snap ? (on ? 1 : 0) : M.clamp(this._lgW + (on ? dt : -dt) * 4, 0, 1);
     this._lgW = w;
@@ -1181,11 +1182,19 @@
       }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
-    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
+    // (a blow that cuts a kick short doesn't cut the feet loose: the hold lets go over a sixth of a second)
+    var pw = this._plantK = Math.max(this._plantW || 0, (this._plantK || 0) - dt / .16), lockW = Math.max(1 - M.smooth(mW / 0.3), pw) * free * (1 - this._stepW);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door): take new ground at once
-      if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 1.5)) L = null;
+      if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > (pw > 0 ? 9 : 1.5))) L = null;
+      // a punch out of a kick throws him forward faster than a foot can step: it trails 60 cm at most, no further than a leg reaches, and falls behind no faster than 9 m/s
+      if (L && pw > 0) for (i = 0; i < 2; i++) {
+        s = FS[i]; var fb = L[s], fd = _ft[s].distanceTo(fb.p), fm = Math.min(.6, (fb.m == null ? .6 : fb.m) + dt * 9);
+        if (fd > fm) fb.p.lerp(_ft[s], 1 - fm / fd);
+        fb.m = Math.min(fd, fm);
+        if (fb.s >= 0 && (fd = _ft[s].distanceTo(fb.p0)) > .6) fb.p0.lerp(_ft[s], 1 - .6 / fd);
+      } else if (L) L.l.m = L.r.m = null;
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };
       L.cool -= dt;
       for (i = 0; i < 2; i++) {
@@ -1194,26 +1203,36 @@
         if (fk.p.y > ry + 0.14 * this.hs && fk.p.y > _ft[s].y) fk.p.y = Math.max(_ft[s].y, ry + 0.14 * this.hs);
         // left far behind (taken as he touched down, still coming out of the fall): a quick step from where it is, never a jump
         if (_ft[s].distanceToSquared(fk.p) > 0.16) { fk.s = 0; fk.d = 0.16; fk.p0.copy(fk.p); fk.q0.copy(fk.q); }
-        else fk.p.y += (_ft[s].y - fk.p.y) * Math.min(1, dt * 14);   // and a foot taken in the air comes down with him
+        else fk.p.y += (_ft[s].y - fk.p.y) * Math.min(1, Math.max(dt * 14, pw));   // and a foot taken in the air comes down with him
+        // a kick turns on the ball of the foot: the heel goes round it with the body
+        if (pw > 0) {
+          b['ball_' + s].getWorldPosition(_bw).sub(_gt[s]).applyQuaternion(_bq.copy(_gq[s]).invert());
+          fk.p.add(_bv.copy(_bw).applyQuaternion(fk.q).setY(0)); fk.q.slerp(_fq[s], pw); fk.p.sub(_bv.copy(_bw).applyQuaternion(fk.q).setY(0));
+        }
       }
       var stepping = L.l.s >= 0 || L.r.s >= 0;
       var both = stepping && Math.max(L.l.s, L.r.s) > 0.6;
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
+        if (pw > .5) { if (this._plantF === 'l') dl *= .3; else dr *= .3; }   // (the foot he kicks from gives with the hips before it steps)
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
         var far = Math.max(dl, dr), go = far > (both ? 0.22 : this.stand && this.stand.w > .5 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
-        if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
+        if (go) { L[go].s = 0; L[go].d = pw > .5 ? .14 : M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
         s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08);
+        // in a kick the foot is let go by the height of its ball, over 15 cm; one coming down is taken where it lands
+        if (pw > 0) { var bh = b['ball_' + s].getWorldPosition(_bw).y - ry; up = M.lerp(up, M.smooth((bh - .05 * this.hs) / .15), pw); if (up > 0 && bh < f.h) f.p.lerp(_ft[s], Math.min(1, dt * 25)); f.h = bh; }
+        /* and a foot that lifts while it is still behind catches up in the air: up at once, along over a sixth of a second */
+        var ua = f.u = pw > 0 ? Math.min(up, (f.u || 0) + dt / .16) : up;
         _fe[i].copy(_ft[s]);
-        if (up > 0.99) { f.s = -1; f.p.copy(_ft[s]); f.q.copy(_fq[s]); }                // the clip has this foot well off the ground (a kick, a stamp): it is free
+        if (ua > 0.99) { f.s = -1; f.p.copy(_ft[s]); f.q.copy(_fq[s]); }                // the clip has this foot well off the ground (a kick, a stamp): it is free
         else if (f.s >= 0) {
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
         }
-        _ft[s].lerp(f.p, lockW * (1 - up)); _fq[s].slerp(f.q, lockW * (1 - up));
+        var fy = M.lerp(_ft[s].y, f.p.y, lockW * (1 - up)); _ft[s].lerp(f.p, lockW * (1 - ua)).y = fy; _fq[s].slerp(f.q, lockW * (1 - up));
       }
       // and the weight stays over them: the hips go most of the way with feet that are not yet where the pose has them
       hx = (_ft.l.x - _fe[0].x + _ft.r.x - _fe[1].x) * 0.35; hz = (_ft.l.z - _fe[0].z + _ft.r.z - _fe[1].z) * 0.35;
