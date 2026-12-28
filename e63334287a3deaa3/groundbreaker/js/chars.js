@@ -1098,7 +1098,7 @@
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
         }
-        else if (f.p.y > _ft[s].y) f.p.y = _ft[s].y;                                     // planted, never higher than the clip has it: the lock was made in the air, and kept that foot 29 cm over the floor after a landing until its next step
+        else if (f.p.y > ry + 0.14 * this.hs && f.p.y > _ft[s].y) f.p.y = Math.max(_ft[s].y, ry + 0.14 * this.hs);                                     // planted, never hanging over the floor (a foot that stands is left alone): the lock was made in the air, and kept that foot 29 cm over the floor after a landing until its next step
         var fw = lockW * (1 - uw); _ft[s].x += (f.p.x - _ft[s].x) * fw; _ft[s].z += (f.p.z - _ft[s].z) * fw; _ft[s].y += (f.p.y - _ft[s].y) * lockW * (1 - up); _fq[s].slerp(f.q, lockW * (1 - up));
       }
       // and the weight stays over them: the hips go most of the way with feet that are not yet where the pose has them
