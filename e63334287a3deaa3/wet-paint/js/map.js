@@ -226,5 +226,5 @@
   }
 
   WP.MAP = { seats: [], looks: [], stands: [], CELL: CELL, BUILDING: BUILDING, ROOF: ROOF, PAL: PAL, ROOMS: ROOMS, DOORS: DOORS, SCREENS: SCREENS, screen: screen, room: byId, x0: x0, z0: z0, x1: x1, z1: z1, W: W, D: D, kind: kind, door: door, prop: prop, high: high,
-    ci: ci, cj: cj, at: at, blocked: blocked, blockedCell: blockedCell, block: block, blockDisc: blockDisc, move: move, check: check };
+    ci: ci, cj: cj, at: at, blocked: blocked, blockedCell: blockedCell, block: block, blockDisc: blockDisc, tight: tight, move: move, check: check };
 })();
