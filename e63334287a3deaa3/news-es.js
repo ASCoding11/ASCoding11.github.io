@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Prompted finds schools by their nicknames": "Prompted encuentra universidades por su apodo",
+    "Prompted": "Prompted",
+    "Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.": "Escribe UMich, UCSD, CMU o WUSTL en Prompted y la universidad correcta sale primero.",
+    "Small slips still work too: \"St Louis\" without the dot, \"UNC Chapel Hill\" and \"John Hopkins\" all find their school.": "Los pequeños descuidos también valen: \"St Louis\" sin el punto, \"UNC Chapel Hill\" y \"John Hopkins\" encuentran su universidad.",
     "Harvest Steps opens on more computers": "Harvest Steps se abre en más computadoras",
     "Harvest Steps": "Harvest Steps",
     "If a school network blocks the 3D library, the page now loads this site's own copy, so the model still shows.": "Si la red de la escuela bloquea la biblioteca 3D, la página ahora carga la copia de este sitio y el modelo se sigue viendo.",

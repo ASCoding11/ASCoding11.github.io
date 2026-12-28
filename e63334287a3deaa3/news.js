@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-27', version: '2.248.12', title: 'Prompted finds schools by their nicknames', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'Type UMich, UCSD, CMU or WUSTL in Prompted and the right school comes up first.',
+      'Small slips still work too: "St Louis" without the dot, "UNC Chapel Hill" and "John Hopkins" all find their school.']},
     {date: '2026-12-27', version: '2.248.11', title: 'Harvest Steps opens on more computers', kind: 'fix',
      tags: ['Harvest Steps'], items: [
       'If a school network blocks the 3D library, the page now loads this site\'s own copy, so the model still shows.',
