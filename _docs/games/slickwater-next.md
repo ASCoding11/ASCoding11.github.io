@@ -85,6 +85,7 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
 - `cabs-check` stays just under its limits (cabs in packs on Seventh and Eighth). `flinch-check` is all good.
   `scars-check`: only its time on a busy machine. Run it again on a quiet one.
 - Hits and falls: `node tests/rag-check.js` (seconds, no browser: joints bend one way, bodies come to rest on flat ground, a roof, stairs and a hill) and `node tests/play.js tests/hurt-check.js` (a hit in every state, and which way head, body and leg give; `PICS=1` draws a fall in the street, on a stoop and off a roof edge).
+- Faces: people who are hit wince (`AP.wince` in `js/faces.js`), people who run from a shot look afraid and people in a fight look angry (`AP.feel` in `js/motion.js`; it wears off by itself, and an actor handed to somebody else starts calm). `node tests/play.js tests/face-check.js` draws each face close up. Anybody within a metre of the camera is see-through, so a close-up needs `RP.Through.off()`.
 - Later the same day also: cars-bridges, harbor-escape, harbor-police, helis, helis-phone, highline-people,
   hung-check, idlers-check, inside-check, jobs-check, jump-check, kinds-check, landings-check, landmarks-drive,
   landmarks-hudson, landmarks-local, landmarks-plaza, landmarks-un, landmarks-walks, lanes-check, ledge-check,

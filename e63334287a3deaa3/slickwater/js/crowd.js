@@ -239,7 +239,7 @@
   function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (a.act) { a.act(null, { fade: 0 }); a.carry(null, null, true); a._speak = a._spW = 0; a._to = null; if (a.lookAt) a.lookAt(null); } if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
   function fetchActor(h) {
     var k = h.body + '/' + h.tint, a = pool[k] && pool[k].pop(); if (a) slots.splice(slots.indexOf(k), 1); else a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true });
-    a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
+    a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); if (a.feel) a.feel(null); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
   }
   // what they have in the hand: an umbrella when it rains, if they have one
   function wet(h) { return h.brolly && RP.Weather && RP.Weather.rain > 0.08 && h.act !== 'sit'; }

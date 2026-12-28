@@ -13,6 +13,7 @@
  *   actor.reach(point, w)      the right hand goes to a point of the world, w 0..1 of the way (each frame; null: no more): a chess piece, a cup
  *   actor.startle(from, k, wait)   a flinch, on the move or not, turned away from `from` ({x, z}, or nothing), as strong as k (0 to 1), after `wait` seconds; then a
  *                              frightened face for a while. Those near a shot, a blast or a crash do it by themselves (K.fright)
+ *   actor.feel(mood, secs)      the face alone, for so many seconds and then calm again; feel(null): calm at once
  *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot), 'stroller' (pushed, for walking only), 'cake' (four tiers, on both hands); null: nothing. Stays while
  *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
  *   actor.role                 'mara', 'jonah', 'guard', 'patrol', 'robber', 'office', 'tourist', 'old', 'young' or null: their own way of standing, walking,
@@ -58,6 +59,8 @@
   AP.speak = function (secs) { this._speak = secs || 0; if (this.say) this.say(this._speak); };
   AP.reach = function (p, w) { if (!p || !(w > 0)) { this._to = null; return; } var r = this._to || (this._to = { p: new T.Vector3(), w: 0 }); r.p.copy(p); r.w = Math.min(1, w); };
   // nobody flinches twice at once, and each time in a row a little less
+  // how the face feels for so many seconds; asked for again it only goes on for longer, and then it is calm again (nothing: calm at once, for a body that goes to somebody else)
+  AP.feel = function (m, secs) { if (!m) { this._felt = null; this._fear = 0; if (this._face) this._face.ow = 0; if (this.mood) this.mood('calm'); return; } if (this.mood && (this._felt !== m || !(this._fear > 0))) this.mood(m); this._felt = m; this._fear = Math.max(this._fear || 0, secs); };
   AP.startle = function (from, k, wait) {
     if (this.dead || this.rag || this._flinch && this._flinch.t < 0.45) return; var side = Math.random() < 0.5 ? 1 : -1; k = k == null ? 1 : k; this._used = Math.min(0.6, (this._used || 0) + 0.2);
     if (from) { var y = M.wrap(Math.atan2(from.x - this.root.position.x, from.z - this.root.position.z) - this.root.rotation.y); if (Math.abs(y) > 0.25) side = y > 0 ? 1 : -1; }
@@ -197,7 +200,7 @@
     step(a, dt); var c = a._carry, k;
     if (a._speak > 0) a._speak -= dt; if (a._speak > 0 || a._spW > 0) { a._spW = M.approach(a._spW || 0, a._speak > 0 && !a.dead ? 1 : 0, 2.5, dt); a._spT = (a._spT || Math.random() * 6) + dt; }
     if (a._used > 0) a._used = Math.max(0, a._used - dt * 0.05); var F = a._flinch;
-    if (F) { F.t += dt; if (a.dead || a.rag || F.t > F.long) a._flinch = null; else if (F.t >= 0 && !F.on) { F.on = true; if (a._mass) a._mass.dv += 1.5 * F.k; a._fear = 6; if (a.mood) a.mood('afraid'); } }
+    if (F) { F.t += dt; if (a.dead || a.rag || F.t > F.long) a._flinch = null; else if (F.t >= 0 && !F.on) { F.on = true; if (a._mass) a._mass.dv += 1.5 * F.k; a.feel('afraid', 6); } }
     k = !a.dead && !a.rag && (a._act && a._act.name === 'handsUp' && !a._act.over || a._idleAsk === 'handsUp'); a._huw = a._snap ? k ? 1 : 0 : M.approach(a._huw || 0, k ? 1 : 0, 3, dt); if (a._huw > 0) { a._hut = (a._hut || Math.random() * 20) + dt; if (!a._hup) a._hup = manner(); }
     if (a._fear > 0 && (a._fear -= dt) <= 0 && a.mood) a.mood('calm');
     if (c) { k = c.next || a.dead || a._act && a._act.def.busy || c.def.swing && a._act && a._act.name === 'sit' && !a._act.over || a._MF > 0.5 || a.held && (c.def.side === 'l' && !c.def.two ? !a.held.userData.oneHand : true) ? 0 : 1; c.w = a._snap ? k : M.approach(c.w, k, 4, dt); c.t += dt; c.sip -= dt; if (c.sip < -5.8) c.sip = 10 + Math.random() * 18; if (c.next && c.w <= 0.02) a.carry(c.next[0], c.next[1], true); }

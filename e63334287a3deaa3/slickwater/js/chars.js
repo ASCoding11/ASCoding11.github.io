@@ -795,7 +795,7 @@
     var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), x = (fx * c - fz * s) / l, z = (fx * s + fz * c) / l, side = 0;   // (from the left +x, from the front +z)
     if (point) { side = (point.x - this.root.position.x) * c - (point.z - this.root.position.z) * s; if (Math.abs(side) < 0.03) side = 0; }
     side = Math.sign(side) || (Math.abs(x) > 0.3 ? Math.sign(x) : Math.random() < 0.5 ? 1 : -1);
-    k = 0.35 + 0.65 * Math.min(1.2, k);
+    k = 0.35 + 0.65 * Math.min(1.2, k); if (this.wince) this.wince(0.3 + 0.7 * k);
     function hit(ch, much) { var top = HIT_MAX[ch] * HIT_W[ch] * 1.83; H.v[ch] = M.clamp(H.v[ch] + much * k * HIT_W[ch] * 1.83, -top, top); }   // (1.83: the speed that takes this spring just that far)
     if (part === 'head') { hit(3, -z * 0.5); hit(4, x * 0.4); hit(5, side * z * 0.3); hit(0, -z * 0.12); hit(1, x * 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }
     else if (part === 'leg') { hit(8, 0.07); hit(1, -side * 0.16); hit(0, 0.15); hit(3, 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }

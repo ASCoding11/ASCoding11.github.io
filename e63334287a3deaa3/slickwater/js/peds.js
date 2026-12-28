@@ -139,6 +139,7 @@
   function stepOne(m, dt) {
     m.t += dt; var p = m.pos, want = 0, tx = m.tx, tz = m.tz, st = m.state, dx, dz, d;
     if (m.react > 0 && (m.react -= dt) <= 0) { m.react = 0; decide(m); st = m.state; }
+    if (m.actor && (st === 'flee' || st === 'cower' || st === 'angry')) m.actor.feel(st === 'angry' ? 'angry' : 'afraid', 2.5);
     if (st === 'down') { down(m); return; } if (st === 'getup') { m.speed = 0; if (m.t > 1.25) up(m); return; }
     if ((m.think -= dt) < 0) { m.think = 0.25; think(m); st = m.state; }
     if (m.fear > 0 && st !== 'cower') m.fear = Math.max(0, m.fear - dt * 0.18);
@@ -304,7 +305,7 @@
   function dress(m, now) {
     if (m.actor) return true; if (!m.h) look(m); var C = RP.Crowd, h = m.h, a = null, i; if (!h) return false; var k = h.body + '/' + h.tint; for (i = 0; i < pool.length; i++) if (pool[i]._k === k) { a = pool.splice(i, 1)[0]; break; }
     if (!a) { if (!now && madeT > G.time) return false; madeT = G.time + 0.06; a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true }); a._k = k; RP.R.scene.add(a.root); }
-    h.own = true; h.actor = a; a.resetAnim(); a._idleAsk = undefined; a.root.scale.setScalar(m.scale); a.root.visible = true; a.phase = h.phase; a._fresh = 3; a.root.position.copy(m.pos); a.root.rotation.y = m.yaw; m.actor = a; lent++; G.ents.push(m); m.ppos = null; m.did = null; return true;
+    h.own = true; h.actor = a; a.resetAnim(); if (a.feel) a.feel(null); a._idleAsk = undefined; a.root.scale.setScalar(m.scale); a.root.visible = true; a.phase = h.phase; a._fresh = 3; a.root.position.copy(m.pos); a.root.rotation.y = m.yaw; m.actor = a; lent++; G.ents.push(m); m.ppos = null; m.did = null; return true;
   }
   var madeT = 0;
   function undress(m) { var a = m.actor; if (!a) return; if (a.rag && RP.Rag) { RP.Rag.release(a); a.resetAnim(); } m.actor = null; lent--; var i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); a.root.visible = false; if (m.h) { m.h.phase = a.phase || 0; m.h.own = false; m.h.actor = null; } pool.push(a); if (pool.length > 16) pool.shift().dispose(); }
