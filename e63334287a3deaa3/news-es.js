@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting has practised on more real writing": "Handwriting ha practicado con más escritura real",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.": "El lector de fotos también ha practicado con 575 páginas manuscritas más y unas 3000 palabras sueltas.",
+    "It reads new photos slightly better, and fewer wrong letters get saved as your handwriting.": "Lee un poco mejor las fotos nuevas y guarda menos letras equivocadas como tu escritura.",
     "Battle Royale: guns stay out of walls": "Battle Royale: las armas ya no atraviesan las paredes",
     "Battle Royale": "Battle Royale",
     "Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.": "Pégate a una pared y el arma se recoge y apunta hacia arriba, en vez de atravesarla.",
