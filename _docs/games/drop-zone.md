@@ -600,13 +600,16 @@ instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothi
 before); one character costs about 0.001 ms more.
 
 **Building (December 2026):** building used to have no movement at all (the rifle stayed up as walls appeared).
-Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`); each piece placed throws the right
-hand up and out with a turn of the chest and, standing, a dip at the knees (`BUILD_JAB`), eased so turbo building holds it up.
-Everyone gets it from `tryBuild` noting `owner.builtAt`: you, bots, and other players from their build events, who show it for
-`BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build mode itself is not sent). It is
-drawing only. Reduced motion keeps the pose without the throw.
-The hands are held wide of the body with the elbows out, and the throw goes up beside the head, because anything in front of
-the chest is hidden from the camera behind (December 2026).
+Now, in build mode, the gun is put away and both hands come out in front (`POSES.build`). Each piece placed takes both hands
+and the chest for `BUILD_MS` (420 ms), set by the kind of piece (`BUILD_ACT`, hands placed with `armIK`): a wall is shoved and
+heaved up, a floor pressed down, a ramp scooped up, with a dip at the knees when standing. One movement runs start to finish
+before the next, so turbo building pumps rather than twitches. The piece appears when it always did.
+Everyone gets it from `tryBuild` noting `owner.builtAt` and `builtKind`: you, bots, and other players from their build events,
+who show the building pose for `BUILD_HOLD` (450 ms) after a piece and drop it at once when they shoot or swing (their build
+mode itself is not sent). Going into build mode or swapping piece flicks both hands out wide, the right one higher, for
+`FLICK_MS` (`FLICK`; yours only). It is drawing only. Reduced motion keeps the pose without the movement.
+The hands are held wide of the body with the elbows out, because anything in front of the chest is hidden from the camera
+behind (December 2026).
 
 **Landing hard (December 2026):** off the glider, or coming down faster than a jump does (from 9 m/s, fully at 14), a
 fighter drops into a squat quickly and rises more slowly over `LAND_HARD` (0.55 s): hips down, chest over the knees, the free
