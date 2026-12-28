@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-28', version: '2.250.3', title: 'Battle Royale: clearer view and better breaking', kind: 'fix',
+     items: [
+      'Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.']},
     {date: '2026-12-28', version: '2.250.2', title: 'Battle Royale: aiming and breaking things look better', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Aim up or down and the whole upper body tips with it, so the gun points where you look.',

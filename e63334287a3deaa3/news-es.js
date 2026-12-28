@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: clearer view and better breaking": "Battle Royale: mejor vista y mejores roturas",
+    "Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.": "Battle Royale: al mirar arriba tu cuerpo ya no llena la pantalla, un muro bajo detrás de ti ya no te tapa, unas flechas rojas grandes muestran de qué lado vino el golpe y lo que se rompe salta en tablas, piedra, metal o paja.",
     "Battle Royale: aiming and breaking things look better": "Battle Royale: apuntar y romper cosas se ve mejor",
     "Battle Royale": "Battle Royale",
     "Aim up or down and the whole upper body tips with it, so the gun points where you look.": "Apunta arriba o abajo y todo el torso se inclina, así el arma señala donde miras.",
