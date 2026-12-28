@@ -442,6 +442,20 @@ export default {
       await t.eval(() => { clearInterval(__up); const p = __dz.player; p.pos.copy(__at); p.hp = 100; }); await t.run(25000);
       t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, after you came down');
     } },
+    'your bot team-mate does not go to and fro at the storm edge for you': { spec: mode('du'), test: async t => {
+      // a circle whose middle is 20 m beyond you: you are inside it, the bot's storm rule keeps it 6 m in from the line
+      const circle = (i, r) => t.eval(([i, r]) => { const c = __dz.storm[i], p = window.__at; c.x = p.x; c.z = p.z + 20; c.r = r; }, [i, r]);
+      const watch = async () => { const seen = new Set(); for (let i = 0; i < 25; i++) { await t.run(200); seen.add(await goal(t)); } return [seen.has(await t.eval(() => __dz.roster[0])), seen.has('storm')]; };
+      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 24); await circle(1, 24); await down(t, 'me');
+      t.same(await watch(), [false, false], 'did it set off for you, past the line; was it turned back by the storm');
+      // the same with the storm about to move: inside the circle now, outside the next one
+      await circle(0, 150); await circle(1, 22); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; __dz.player.hp = 100; });
+      t.need(await t.eval(() => { const S = __dz.stormAt(__dz.matchT()); return S.showNext && S.left < 35; }), 'the next circle is not showing, so this shows nothing');
+      t.same(await watch(), [false, false], 'with the storm about to move: did it set off for you; was it turned back');
+      // and well inside both, it comes as ever
+      await circle(0, 150); await circle(1, 30); await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000);
+      t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, well inside the next circle');
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -1393,6 +1407,8 @@ export default {
     { name: 'a bot only looks again when you have crawled far', find: '(g.rev?.6:4)', put: '4', test: 'your bot team-mate still picks you up when you crawl a little way and stop' },
     { name: 'a bot keeps the height it first saw you at', find: '||Math.abs((o.y||0)-(g.y||0))>1', put: '', test: 'knocked down in mid-air, your bot team-mate heads for the height you come down at' },
     { name: 'a bot waits under you for good', find: 'if((ai.under=(ai.under||0)+dt)<1.5)return;', put: 'return;', test: 'where there is no way up to you, your bot team-mate leaves, tries again, and picks you up once you are down' },
+    { name: 'a bot sets off for a team-mate past the storm line', find: 'Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-5', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-3)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
