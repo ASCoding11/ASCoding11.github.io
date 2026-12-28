@@ -48,7 +48,7 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
    **Hermit** (a crane-crab living in a shipping container), then the sea comes in: one shot of steam up the shaft into the
    storm. Lightning finds the rig, and the rig drinks it.
 3. **The Penny Light.** Home. Build Kittiwake (press the shell, wind the coil, seat the lens), the long suit-up, then learn
-   to fly over the islands and catch a bolt on purpose.
+   to fly over the islands and catch a bolt on purpose. When the suit is on, the camera watches from low and well back while the gantry opens, so no arm crosses the lens.
 4. **False Light.** The Wreckers raid Porthveor under a storm. Land hard on the quay, clear it, sink the gunboats, push the
    ferry *Marigold* off the rocks, chase the false light home. It answers in a voice Kit knows.
 5. **The Eye.** Through the storm wall to the Storm Engine. Break its three masts, then Vane stands up inside the

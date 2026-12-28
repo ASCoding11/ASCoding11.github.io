@@ -635,6 +635,24 @@ export default {
       await t.needs(() => __b.hit1, 8000, 'its slam never lands');
       t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
     },
+  'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way': async t => {
+    await from(t, 3, 1);
+    await t.eval(() => { SR.G.player.place(-300, 4.6, 73.7, 0); }); await t.run(300);
+    await t.page.keyboard.down('KeyE'); await t.run(120); await t.page.keyboard.up('KeyE');
+    let worst = 0, seen = 0;
+    for (let i = 0; i < 700 && seen < 26; i++) {
+      await t.run(200);
+      const f = await t.eval(() => {
+        if (SR.G.player.kind !== 'bird' || !SR.G.cine) return null;
+        const L = SR.G.level, cam = SR.R.camera, R = new THREE.Raycaster(); L.root.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+        let near = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 7; j++) { R.setFromCamera({ x: (i + .5) / 6 - 1, y: (j + .5) / 3.5 - 1 }, cam); const h = R.intersectObjects([L.dyn.gantryL, L.dyn.gantryR], true)[0]; if (h && h.distance < 1.6) near++; }
+        return near / 84;
+      });
+      if (f !== null) { seen++; worst = Math.max(worst, f); }
+    }
+    t.check(seen >= 20, `the gantry did not open with the suit on (${seen} looks at it)`);
+    t.check(worst < .2, `the arms of the gantry cross right in front of the camera: ${Math.round(worst * 100)}% of the view`);
+  },
   'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top': async t => {
     await from(t, 3, 1); await t.run(1000);
     await t.eval(() => { const G = SR.G, L = G.level, a = L.X.jobs.press, s = L.spots.press; G.player.place(s[0], s[1], s[2], s[3]); L.dyn.press.visible = false; SR.Build.play('press', { at: new THREE.Vector3(a.at[0], a.at[1], a.at[2]), yaw: a.yaw }); });
@@ -711,6 +729,7 @@ export default {
     { name: 'a man on a hill gets up off a level floor', file: 'js/chars.js', find: 'this.plane = gu.pl || null;', put: 'this.plane = null;', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a stepping foot skates in as he gets up', file: 'js/chars.js', find: '- 0.15) / 0.65, 0, 1)', put: ') / 1, 0, 1)', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
     { name: 'a man gets up with his knees spread', file: 'js/chars.js', find: '_gk.set(AXL.x * _gk.x', put: '_gk.x += i ? -2 : 2; _gk.set(AXL.x * _gk.x', test: 'a man knocked down gets up on his hands, puts a knee under him and a foot out, and stands: knees together, nothing slid, sunk or jumping, near, far off and on a hill' },
+    { name: 'the camera stays where the gantry arms sweep', file: 'js/levels/coast.js', find: 'dr([.7, .25, -3.4], [.2, .55, -2.4], [0, 1.6, 3]', put: 'dr([.7, .8, -2.2], [0, 1.4, -1.0], [0, 1.45, 3]', test: 'the gantry opens without its arms sweeping across the camera: the suit can be seen all the way' },
     { name: 'the hands stay under the press', file: 'js/build.js', find: 'g.rod.position.y = y + .9; this.hands(g, dt);', put: 'g.rod.position.y = y + .9;', test: 'on the press Kit holds the table clear of the head: his hands are never under it, and never sunk in the top' },
   ],
 };
