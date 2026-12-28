@@ -308,6 +308,36 @@
       kinds.forEach(function (k) { c = c.then(function () { return geo(p, k[0], k[2] || kinds[0][2], k[1], on).then(function (g) { on(); r.g[k[0]] = g; }); }); }); return c;
     }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; setTimeout(function () { if (r.st === 'broken' && r.token === token) go(r); }, 20000); r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
   }
+  // The slats of a shut shutter, and the two leaves of a shut lift, stand still in one row: then they are drawn as one thing instead of one by one (every part that can move is a drawing of its own, for each kind of surface).
+  // As soon as one of them moves, or is taken away, each is drawn by itself again. Both ways look the same: it is the same geometry.
+  function rest(j) {
+    var on = j.parts.every(function (p) { return p.g.visible && !p.a && !p.tl && !p.o[0] && !p.o[1] && !p.o[2]; });
+    if (on !== j.on) { j.on = on; j.whole.forEach(function (m) { m.visible = on; }); j.own.forEach(function (m) { m.visible = !on; }); }
+  }
+  function joined(r) {
+    var rows = {};
+    r.partL.forEach(function (p) { var q = p.q, a = q.at; if (q.kind === 'roll' || q.kind === 'slide') { var k = [q.kind, q.yaw, q.kind === 'roll' ? a[0] : a[1], a[2]].join(' '); (rows[k] = rows[k] || []).push(p); } });
+    Object.keys(rows).forEach(function (key) {
+      var L = rows[key], q0 = L[0].q, c = Math.cos(q0.yaw), n = Math.sin(q0.yaw), kinds = {}, j = { parts: L, whole: [], own: [], on: null }, base; if (L.length < 2) return;
+      base = new T.Group(); base.name = 'room ' + r.id + ' row ' + L[0].name; base.matrixAutoUpdate = false; base.matrix.copy(L[0].g.matrix); r.root.add(base);
+      L.forEach(function (p) { p.m.forEach(function (m) { if (m.kind !== 'G') { (kinds[m.kind] = kinds[m.kind] || []).push([p, m]); j.own.push(m); } }); });
+      Object.keys(kinds).forEach(function (k) {
+        var g = r.g[k], I = g.idx.array, from = [], off = [], idx = [], attr = {}, m0 = kinds[k][0][1], m;
+        kinds[k].forEach(function (pm) {
+          var a = pm[0].q.at, dx = a[0] - q0.at[0], dz = a[2] - q0.at[2], o = [dx * c - dz * n, a[1] - q0.at[1], dx * n + dz * c].map(function (v) { return v * 512; }), D = pm[1].geometry.drawRange, was = {}, i, v;
+          for (i = D.start; i < D.start + D.count; i++) { v = I[i]; if (was[v] === undefined) { was[v] = from.length; from.push(v); off.push(o); } idx.push(was[v]); }
+        });
+        Object.keys(g.attr).forEach(function (name) {
+          var A = g.attr[name], w = A.itemSize, B = new (name === 'aP' ? Float32Array : A.array.constructor)(from.length * w), i, e;     // (places in full: rounded to the 2 mm of the packs, the joints between slats show)
+          for (i = 0; i < from.length; i++) for (e = 0; e < w; e++) B[i * w + e] = A.array[from[i] * w + e] + (name === 'aP' && e < 3 ? off[i][e] : 0);
+          attr[name] = new T.BufferAttribute(B, w, A.normalized);
+        });
+        g = { attr: attr, idx: new T.BufferAttribute(new Uint16Array(idx), 1) }; m = mesh(r, g, [0, idx.length], m0.material, k + ' row ' + L[0].name); ball(m.geometry, g, [0, idx.length]); m.frustumCulled = true;
+        m.matrix.copy(m0.matrix); m.casts = m0.casts; m.castShadow = m0.castShadow; m.receiveShadow = m0.receiveShadow; m.renderOrder = m0.renderOrder; m.kind = k; base.add(m); r.meshes.push(m); j.whole.push(m);
+      });
+      L.forEach(function (p) { p.join = j; }); rest(j);
+    });
+  }
   function build(r, p) {
     var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, r.fl + 0.01, r.z);
     var lo = H.box[0], hi = H.box[1]; r.bbox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); r.sphere = r.bbox.getBoundingSphere(new T.Sphere());
@@ -338,6 +368,7 @@
     }
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
+    joined(r);
     places(r, H.points); r.out = false; r.shell = r.meshes.filter(function (m) { return m.parent === G && m.onAfterRender === seen; });
     G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null; if (letGo(r)) p.buf = null;
   }
@@ -464,8 +495,9 @@
     lay: function () {
       var q = this.q, g = this.g, a = this.a, r = this.r, self = this; g.matrix.makeRotationY(q.yaw + a); if (this.tl) g.matrix.multiply(_m1.makeRotationX(this.tl)); g.matrix.setPosition(q.at[0] + this.o[0], q.at[1] + this.o[1], q.at[2] + this.o[2]); g.updateMatrixWorld(true); g.children.forEach(function (c) { c.matrixWorldNeedsUpdate = true; });
       this.boxes.forEach(function (b) { var s = b[1], dx = s.x - q.at[0], dz = s.z - q.at[2], c = Math.cos(a), n = Math.sin(a), w = r.at(q.at[0] + dx * c + dz * n + self.o[0], 0, q.at[2] - dx * n + dz * c + self.o[2]); RP.W.shift(b[0], w.x, w.z, s.yaw + a + r.yaw, Math.max(b[0].y0, -0.5), b[0].y1); });
+      if (this.join) rest(this.join);
     },
-    turn: function (a) { this.a = a; this.lay(); }, tilt: function (a) { this.tl = a; this.lay(); }, move: function (x, y, z) { this.o = [x, y, z]; this.lay(); }, show: function (v) { this.g.visible = v; this.boxes.forEach(function (b) { b[0].off = !v; }); },
+    turn: function (a) { this.a = a; this.lay(); }, tilt: function (a) { this.tl = a; this.lay(); }, move: function (x, y, z) { this.o = [x, y, z]; this.lay(); }, show: function (v) { this.g.visible = v; if (this.join) rest(this.join); this.boxes.forEach(function (b) { b[0].off = !v; }); },
     lock: function (v) { if (this.locked === v) return; this.locked = v; if (RP.Inside) RP.Inside.stale(this.r); },   // (people's way through the room changes with it)
     unlock: function () { this.lock(false); this.dir = 1; this.want = 1; },
     open: function (to, by) {
