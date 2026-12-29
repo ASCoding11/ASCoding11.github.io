@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
     {date: '2026-12-29', version: '2.251.8', title: 'Sumo Duel: bots catch on to the sidestep', kind: 'fix',
      tags: ['Sumo Duel'], items: [
       'Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: bots answer like people": "Deepword: los bots responden como la gente",
+    "Deepword": "Deepword",
+    "In Blowfish Brawl, bots no longer give obscure spellings like \"krung thep\". They say Bangkok.": "En Blowfish Brawl, los bots ya no dan grafías raras como «krung thep». Dicen Bangkok.",
     "Sumo Duel: bots catch on to the sidestep": "Sumo Duel: los bots ya captan el paso lateral",
     "Sumo Duel": "Sumo Duel",
     "Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.": "Si esquivas una y otra vez la carga inicial, los bots de nivel Normal, Difícil y Experto dejan de caer. Si paras, pronto vuelven a cargar.",
