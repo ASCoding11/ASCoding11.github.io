@@ -452,6 +452,7 @@ const TUNING = {
   // splash into the water makes no noise of its own (one noise per mistake; going into the water is always heard)
   hardLandVy: -9.5, edgeMargin: 0.2, oneNoise: 0.3, sprintStep: 0.36, struggleEvery: 2.6,
   // the monster (there's one): it freezes for \`react\` seconds when it hears something close, then rushes there at monHunt
+  stillFor: 1, stillMove: 0.5,   // seconds without moving this many metres or making a noise before a drifting monster passes you by
   memory: 8, huntRange: 14, grabRange: 2.0, grabHigh: 3.8, warnRange: 4.5, noisyGrab: 1.0, dashReach: 3,
   monIdle: 1.3, monInvestigate: 4.2, monHunt: 14, react: 0.6, grabTime: 1.6, monCooldown: 4.5, linger: 2.6,
   // when nobody's left in its room it goes down the drains (travel s) and comes up where the party is (rise s)
@@ -1171,6 +1172,10 @@ function hostSense(S, W, u, rep, dt) {
   if (!inW && sup && !sup.type && !sup.cur && sup.k !== 'mover' && dt > 0 && hd / Math.max(dt, 0.03) > TUNING.walk * 1.2) {
     P.spr += dt; if (P.spr >= TUNING.sprintStep) { P.spr = 0; emit(S, W, rep.x, sup.y1, rep.z, TUNING.loud.sprint, 'sprint', u); }
   }
+  // when they last moved themselves: half a metre from where they stood, or onto or off a floating tile (being carried
+  // by one doesn't count, and a far player's reports lag behind the tile, so moving about on it can't be told apart)
+  const on = sup && sup.k === 'mover' ? sup : null;
+  if (P.movT == null || P.on !== on || (!on && Math.hypot(rep.x - P.ax, rep.z - P.az) > TUNING.stillMove)) { P.on = on; P.ax = rep.x; P.az = rep.z; P.movT = S.t; }
   P.x = rep.x; P.y = rep.y; P.z = rep.z; P.has = true; P.room = roomAt(W, rep.z).i;
 }
 // The monster's mind. States: 0 drifting, 1 going to look, 2 rushing, 3 holding someone, 4 stunned, 5 under the water
@@ -1281,6 +1286,8 @@ function monStep(S, W, m, dt) {
   }
   if (m.bumpT <= 0) for (const u in S.pl) {
     const P = S.pl[u]; if (P.gone || P.st !== 0 || P.room !== m.room) continue;
+    // drifting past someone who is standing still and quiet isn't a bump: they have to walk into it
+    if (m.st === 0 && S.t - P.movT >= T.stillFor && S.t - P.lastNoise >= T.stillFor) continue;
     if (Math.hypot(P.x - m.x, P.z - m.z) < 0.8 && P.y < 3) { m.bumpT = 2; emit(S, W, P.x, P.y, P.z, T.loud.bump, 'bump', u); break; }
   }
 }

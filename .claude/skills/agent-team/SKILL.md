@@ -127,7 +127,8 @@ The owner watches the team on a private page, the "Agent team board" (find it wi
 data changes, so never publish the page again just to update it: write one document per project with `db_write`, path `projects/<project>`.
 Update it when someone starts, delivers, is scored or is cut, and at every new stage. The document: `name`, `goal`, `stage`, `updated` (UTC, ISO),
 `agents` (each `id`, `level` upper/middle/lower, `boss`, `name`, `task`, `files`, `status`, and once scored `score` with the five numbers, and `why`)
-and `log` (each `when`, `what`). Leave `score` out until a lead has really given one. If the page can't be reached, show the same as a table in the chat.
+and `log` (each `when`, `what`). The page groups teams by plain status words, so start each `status` with one: working, waiting,
+done, ready or cut. When a job ends, set every agent on it to done, or the board keeps showing it as working. Leave `score` out until a lead has really given one. If the page can't be reached, show the same as a table in the chat.
 
 ## Rules for everyone
 

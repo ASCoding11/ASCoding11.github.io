@@ -84,7 +84,9 @@
     function painted() { return head.filter(function (t) { var i = t[0], y = P.getY(i), z = P.getZ(i); return y > B.y + (z > B.z - .035 ? .055 : .02) || z < B.z - .07 && y > B.y - .035; }); }
     // a lock hanging loose in front of an ear: too thin to have anything under its strands
     function lock(p) { return locks && Math.abs(p.x) > .070 && p.z > B.z - .10 && p.y < B.y + .040; }
-    function under(tri) { var seen = {}; tri = tri.filter(function (t) { return !lock(p0.fromBufferAttribute(P, t[0])) || p0.y < B.y - .06; }); tri.forEach(function (t) { t.forEach(function (i) { if (seen[i] == null) { seen[i] = out.p.length / 3; va.fromBufferAttribute(P, i); vb.fromBufferAttribute(N, i); va.addScaledVector(vb, -.0042); out.p.push(va.x, va.y, va.z); out.n.push(vb.x, vb.y, vb.z); out.t.push(0, -1, 0, 0); out.q.push(0, 0, 0, 0); var c = col(i); out.c.push(c.r * .75, c.g * .75, c.b * .75); weigh(i); } out.ix.push(seen[i]); }); }); }
+    function across(t) { var x = 0, y = 0, z = 0; t.forEach(function (i) { x += P.getX(i) / 3; y += (P.getY(i) - mouth.y) / 3; z += P.getZ(i) / 3; }); return Math.abs(x) < .028 && y > -.012 && y < .012 && z > B.z - .03; }
+    function under(tri) { var seen = {}; tri = tri.filter(function (t) { return !t.some(function (i) { var y = P.getY(i) - mouth.y; return Math.abs(P.getX(i)) < .032 && y > -.0095 && y < .015 && P.getZ(i) > B.z - .03; }) && !across(t); });      // (nothing of it lies over the mouth, which opens)
+      tri = tri.filter(function (t) { return !lock(p0.fromBufferAttribute(P, t[0])) || p0.y < B.y - .06; }); tri.forEach(function (t) { t.forEach(function (i) { if (seen[i] == null) { seen[i] = out.p.length / 3; va.fromBufferAttribute(P, i); vb.fromBufferAttribute(N, i); va.addScaledVector(vb, -.0042); out.p.push(va.x, va.y, va.z); out.n.push(vb.x, vb.y, vb.z); out.t.push(0, -1, 0, 0); out.q.push(0, 0, 0, 0); var c = col(i); out.c.push(c.r * .75, c.g * .75, c.b * .75); weigh(i); } out.ix.push(seen[i]); }); }); }
     function weigh(i, s) { s = s || body; for (var k = 0; k < 4; k++) { out.j.push(s.SI.getComponent(i, k)); out.w.push(s.SW.getComponent(i, k)); } }
     // which way hair is combed at p, where the surface faces n (not yet along the surface)
     function way(kind, o, p, n, d) {
@@ -150,9 +152,10 @@
   X.material = material; function material(st) {
     if (!tex) tex = U.uHairT.value = wisps(); var m = new T.MeshStandardMaterial({ roughness: .7, metalness: 0, side: T.DoubleSide, vertexColors: true, alphaTest: .4 }), wet = (st.hair || st.beard || {}).wet ? 1 : 0; m.alphaToCoverage = !!(TW.R.q && TW.R.q.msaa); m.envMapIntensity = .3; m.userData.keep = true;
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, U); TW.R.light(sh);
-      sh.vertexShader = 'attribute vec4 aTan, aHair; uniform float uTime; uniform vec3 uWind; varying vec4 vHair; varying vec3 vTan; varying float vAcross; varying vec3 vRp;\n' + sh.vertexShader
+      Object.assign(sh.uniforms, U, m.userData.face || {}); TW.R.light(sh); var goes = m.userData.face ? 1 : 0;      // (a beard goes with the mouth of whoever wears it: mouth.js)
+      sh.vertexShader = (goes ? TW.Mouth.VERT : '') + 'attribute vec4 aTan, aHair; uniform float uTime; uniform vec3 uWind; varying vec4 vHair; varying vec3 vTan; varying float vAcross; varying vec3 vRp;\n' + sh.vertexShader
         .replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb *= vColor.rgb;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>' + (goes ? '\n transformed += twMouth();' : ''))
         .replace('#include <project_vertex>', ['#include <project_vertex>',
           '{ mat3 hk = mat3(modelViewMatrix)\n#ifdef USE_SKINNING\n * mat3(skinMatrix)\n#endif\n; vec3 tv = hk * aTan.xyz; float big = length(tv), far = -mvPosition.z / big, share = clamp(1.3 / far, 0.14, 1.0); tv /= big; vTan = tv; vHair = aHair; vAcross = aTan.w; vRp = position;',
           // each lies on the head, but turned a good way to whoever looks, or it would vanish seen from its edge
@@ -175,11 +178,12 @@
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.indirectDiffuse *= hAo; reflectedLight.indirectSpecular *= hAo;');
       sh.fragmentShader = '#define HAIR_WET ' + wet + '\n' + sh.fragmentShader;
     };
-    m.customProgramCacheKey = function () { return 'tw-strands' + wet; }; return m;
+    m.customProgramCacheKey = function () { return 'tw-strands' + wet + (m.userData.face ? '-face' : ''); }; return m;
   }
   // for each person's own mesh: only as many strands as can be told apart from here
   X.share = function (p, big) { return M.clamp(1.3 * big / Math.max(.1, p.distanceTo(TW.R.camera.position) - .12 * big), .14, 1); };
-  var w0 = new V3(); X.wear = function (mesh, head, big) {
+  var w0 = new V3(); X.wear = function (mesh, head, big, name, face) {
+    if (face) { var m = mesh.material = material(STYLE[name] || {}); m.userData.face = { uMouth: face.uMouth, uTongue: face.uTongue, uBrow: face.uBrow }; mesh.userData.own = m; }      // (their own mouth)
     mesh.onBeforeRender = function () { var a = mesh.userData.solid; mesh.geometry.setDrawRange(0, a + Math.ceil((mesh.userData.all - a) * X.share(w0.setFromMatrixPosition(head.matrixWorld), big) / 3) * 3); };
   };
   TW.on('ribbons', function () { U.uTime.value = TW.R.time; var w = TW.FX && TW.FX.wind; if (w) U.uWind.value.set(w.x || 0, 0, w.z || 0); });

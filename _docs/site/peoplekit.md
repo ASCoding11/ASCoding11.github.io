@@ -79,7 +79,8 @@ material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of th
 writes colours straight to the screen, so the eye is converted; its suits are knitted and matt), Hunger Trials the eyes, pores and weave. The heads now have the inside of a
 mouth in them: a material that leaves out `rpMouth` shows it as skin.
 Thunderwake (`thunderwake/js/skin.js`) uses only `fpars`, `direct`, `wet`, `pores` and `life`, on people whose files have no `_MOVE` data: it lays the pictures
-on by place on the body, and shuts the lids by turning them round the eyeball.
+on by place on the body, and shuts the lids by turning them round the eyeball. Its mouths are its own too (`thunderwake/js/mouth.js`): a mouth built behind the lips when a person
+is loaded, moved by the recorded voice (`speech.js`).
 
 **Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
 cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices

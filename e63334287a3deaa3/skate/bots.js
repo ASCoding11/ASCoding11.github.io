@@ -15,14 +15,14 @@ class Bot {
   nearest() { let b = 1e9; this.B.bots.forEach((q, i) => { const d = (q[0] - this.s.p[0]) ** 2 + (q[1] - this.s.p[2]) ** 2; if (d < b) { b = d; this.i = i; } }); this.i = (this.i + 1) % this.B.bots.length; }
   pick(tab) { const k = Object.keys(tab); return k[Math.floor(this.r() * k.length)]; }
   think() {
-    const s = this.s, I = this.I, w = this.w, r = this.r; this.t += CC.DT; I.flip = I.special = false; I.x = I.y = 0; if (s.st !== 'air') { I.grab = false; this.plan = null; }
+    const s = this.s, I = this.I, w = this.w, r = this.r; this.t += CC.DT; const tk = this.task ? this.task.join() : ''; if (tk !== this.tk) { this.tk = tk; this.sharp = !!tk && r() < this.skill * 1.4; } I.flip = I.special = false; I.x = I.y = 0; if (s.st !== 'air') { I.grab = false; this.plan = null; }
     if (s.st === 'bail') { I.ollie = I.grind = I.manual = false; this.pop = null; return I; }
     if (s.st === 'grind' || s.st === 'lip') return this.hold(I);
     if (s.st === 'air') return this.air(I);
     // ---- rolling ----
     I.grind = false; const sp = s.speed(), p = s.p, steep = s.T && s.T.kind === 1 && s.n[1] < 0.85;
     if (s.man) { const lean = s.bal + s.bv * 0.35; I.manual = true; I.y = clamp(-lean * 4, -1, 1); if (r() < 0.004 * (1 - this.skill)) I.y = -I.y; this.mt -= CC.DT; if (Math.abs(s.bal) > 0.72 || this.mt <= 0 || sp < 2.5) { I.manual = false; I.ollie = false; } }
-    else if (s.landT > 0.3 && !s.link) I.manual = false; else if (s.link > 0 && this.wantMan) I.manual = true; else I.manual = false;
+    else if (s.landT > 0.3 && !s.link) I.manual = false; else if (s.link > 0 && this.wantMan) { I.manual = true; if (this.sharp && this.task && this.task.includes('Nose Manual')) I.y = 1; } else I.manual = false;
     if (sp < 1.2) { this.stuck += CC.DT; if (this.stuck > 3) { this.stuck = 0; const q = this.B.bots[this.i], a = Math.atan2(q[0] - p[0], q[1] - p[2]); s.f = [Math.sin(a), 0, Math.cos(a)]; s.orth(); } } else this.stuck = Math.max(0, this.stuck - CC.DT);
     let q = this.B.bots[this.i]; if ((q[0] - p[0]) ** 2 + (q[1] - p[2]) ** 2 < 14 || this.t > 9) { this.i = r() < 0.75 ? (this.i + 1) % this.B.bots.length : Math.floor(r() * this.B.bots.length); this.t = 0; q = this.B.bots[this.i]; }
     const h = s.heading(); let e = wrap(Math.atan2(q[0] - p[0], q[1] - p[2]) - h); if (this.line) { const L = this.line; e = wrap(Math.atan2(L[0] - p[0], L[1] - p[2]) - h); }
@@ -49,7 +49,7 @@ class Bot {
   }
   air(I) {
     const s = this.s, r = this.r, sk = this.skill; I.manual = false; this.lipT = 0.4;
-    if (this.toRail && s.air < 1.1) { I.grind = true; if (!this.gk || s.air < 0.02) { const tl = this.task && CC.trickInfo(this.task[0]); this.gk = DIR[tl && tl.b === 'grind' ? tl.k : r() < 0.35 ? 'n' : this.pick(CC.GRINDS)]; } if (s.v[1] < 2) { I.y = this.gk[1]; } this.grindX = this.gk[0]; if (s.v[1] < 0.5) I.x = this.gk[0] * 0.5; I.ollie = false; return I; }
+    if (this.toRail && s.air < 1.1) { I.grind = true; if (!this.gk || s.air < 0.02) { const tl = this.task && CC.trickInfo(this.task[0]); this.gk = DIR[tl && tl.b === 'grind' ? tl.k : r() < 0.35 ? 'n' : this.pick(CC.GRINDS)]; this.early = tl && tl.b === 'grind' && this.sharp; } if (s.v[1] < 2 || this.early) { I.y = this.gk[1]; } this.grindX = this.gk[0]; if (s.v[1] < 0.5 || this.early) I.x = this.gk[0] * 0.5; I.ollie = false; return I; }
     if (!this.plan) { // how long have I got? choose what fits
       const tt = s.vert >= 0 ? 2 * Math.max(0, s.v[1]) / PH.g : 2 * Math.max(0.4, s.v[1]) / PH.g, P = this.plan = { l: [], T: tt, spin: 0, sd: r() < 0.5 ? -1 : 1 }; let left = tt - 0.16;
       if (this.task) { for (const n of this.task) { const q = CC.trickInfo(n); if (q && (q.b === 'flip' || q.b === 'grab') && left > q.t) { P.l.push(q); left -= q.t + 0.06; } } if (this.taskSpin && s.vert >= 0) P.spin = this.taskSpin; }
@@ -59,7 +59,7 @@ class Bot {
     const P = this.plan, q = P.l[P.n]; I.grab = false;
     if (q && s.air > P.at) { const d = DIR[q.k] || [0, 0]; if (s.air < P.at + 0.05) { I.x = d[0]; I.y = d[1]; if (q.b === 'flip') I.flip = s.air < P.at + 0.03; if (q.b === 'special') I.special = s.air < P.at + 0.03; } if (q.twice && s.air > P.at + 0.1 && s.air < P.at + 0.13 || q.twice > 1 && s.air > P.at + 0.17 && s.air < P.at + 0.2) I.flip = true; if (q.b === 'grab') { I.grab = true; } if (s.air > P.at + q.t + (P.n === P.l.length - 1 ? P.slip : 0)) { I.grab = false; P.n++; P.at = s.air + 0.05; } }
     const need = P.spin * PI; if (P.spin && Math.abs(s.spin) < need - 0.7 && s.air > 0.1 && (!q || s.air > P.at + 0.06 || q.b === 'grab')) I.x = P.sd;
-    if (this.wantMan && s.v[1] < -2) { const u = this.w.under(s.p[0], s.p[1], s.p[2], 2.2); if (u || s.vert >= 0) I.manual = !!s.combo; } I.ollie = false; return I;
+    if (this.wantMan && s.v[1] < -2) { const u = this.w.under(s.p[0], s.p[1], s.p[2], 2.2); if (u || s.vert >= 0) I.manual = !!s.combo; if (this.sharp && this.task && this.task.includes('Nose Manual')) I.y = 1; } I.ollie = false; return I;
   }
   hold(I) { // on a rail or stalled on a lip: keep level, then hop off
     const s = this.s, r = this.r; I.manual = false; const lean = s.bal + s.bv * (0.2 + this.skill * 0.2); I.x = clamp(-lean * 4, -1, 1); if (Math.abs(I.x) < 0.15) I.x = 0; if (r() < 0.01 * (1 - this.skill)) I.x = -I.x; this.toRail = false; this.gk = null; this.plan = null;
