@@ -1378,7 +1378,12 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
     if (G2) {
       if (p.st === 'grip') return S.cl ? botGrip(S, p, o, L, m, I, ux, uy, pd, od) : I;
       if (S.chg && S.live < CHG_W) {                                 // the opening charge, or a sidestep or a brace against theirs
-        if (m.go === -1) { var gr = rnd(S); m.go = gr < G2.chg ? G2.go * (0.7 + 0.6 * rnd(S)) : 9; m.goAlt = gr >= G2.chg && rnd(S) < L.read * 0.8 ? (rnd(S) < 0.7 ? 'hop' : 'brace') : ''; m.goT = null; }
+        if (iq && o.st === 'hop') m.duk = 1;                         // they sidestepped the start: remembered for the next bout
+        if (m.go === -1) {                                           // charge less at someone who keeps sidestepping it
+          m.ducks = m.duk ? Math.min(3, (m.ducks || 0) + 1) : (m.ducks || 0) * 0.25; m.duk = 0;
+          var gr = rnd(S), cw = G2.chg * (1 - iq + iq / (1 + 2 * m.ducks));
+          m.go = gr < cw ? G2.go * (0.7 + 0.6 * rnd(S)) : 9; m.goAlt = gr >= cw && rnd(S) < L.read * 0.8 ? (rnd(S) < 0.7 ? 'hop' : 'brace') : ''; m.goT = null;
+        }
         if (S.live >= m.go && free(p)) { m.go = 9; I.shP = 1; return I; }
         if (os === 'charge' && m.goAlt && free(p)) { if (m.goAlt === 'hop') { m.goAlt = ''; if (canHop) I.ssP = 1; return I; } I.br = 1; return I; }
         if (p.st === 'charge' || m.go < 9) return I;
