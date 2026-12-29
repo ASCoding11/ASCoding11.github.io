@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: standing still really is safe": "Dark Splash: quedarte quieto ahora sí es seguro",
+    "Dark Splash": "Dark Splash",
+    "Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.": "Quédate quieto y en silencio un segundo y el monstruo pasará de largo, aunque llegue a rozarte.",
     "Deepword: bots answer like people": "Deepword: los bots responden como la gente",
     "Deepword": "Deepword",
     "In Blowfish Brawl, bots no longer give obscure spellings like \"krung thep\". They say Bangkok.": "En Blowfish Brawl, los bots ya no dan grafías raras como «krung thep». Dicen Bangkok.",

@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
     {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
      tags: ['Deepword'], items: [
       'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
