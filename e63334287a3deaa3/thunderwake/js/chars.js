@@ -88,7 +88,7 @@
       if (hair) shadeHair(m);
     });
     u.skin = TW.Skin.measure(root);         // (how a person is shaded: skin.js. Each one has a material of their own, for their eyes)
-    if (TW.Strands) { var bd = null; root.traverse(function (o) { if (o.isSkinnedMesh && o.name === 'Body') bd = o; }); TW.Strands.grow(name, root, bd, u.skin); }     // (hair and beards: strands.js)
+    if (TW.Strands) { var bd = null; root.traverse(function (o) { if (o.isSkinnedMesh && o.name === 'Body') bd = o; }); TW.Strands.grow(name, root, bd, u.skin); TW.Mouth.build(root, bd, u.skin); }     // (hair and beards: strands.js; the mouth: mouth.js)
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
   }
@@ -362,7 +362,7 @@
       meshes.push(o); o.visible = !!o.userData.lods[0];
       if (o.name !== 'Strands' && o.name !== 'Hair') { if (!own) { own = o.material.clone(); me0.eyes = TW.Skin.dress(own, tpl.userData.skin, 1 + Math.random() * 50); me0.eyes.mat = own; } o.material = own; }
     });
-    if (TW.Strands) meshes.forEach(function (o) { if (o.name === 'Strands') TW.Strands.wear(o, bones.Head, def.big || 1); });
+    if (TW.Strands) meshes.forEach(function (o) { if (o.name === 'Strands') TW.Strands.wear(o, bones.Head, def.big || 1, name, me0.eyes && me0.eyes.u); });
     this.lodLevel = 0;
     // near people cast the shadow of their simplest model: half the triangles of a fight were in the shadow map
     var far = meshes.filter(function (m) { return m.userData.lods[2]; }), all = meshes, me = this; if (far.length) C.casters.push({ a: me, far: far, all: all });
@@ -628,9 +628,9 @@
     var cam = TW.R && TW.R.camera;
     if (cam) {
       var d = cam.position.distanceTo(this.root.position), L = TW.R.q ? TW.R.q.lod : C.lod;
-      var lvl = d < L[0] * (TW.G.cine ? 1 : .62) || this.isPlayer ? 0 :   // (scenes come closer and hold longer)
+      var lvl = d < L[0] * (TW.G.cine ? 1 : .62) * (this.speaks > TW.G.time ? .9 * this.big / Math.tan(cam.fov / 114.6) : 1) || this.isPlayer ? 0 :   // (scenes come closer and hold longer; whoever speaks keeps a face that can, by how large they are in the picture)
         d < L[1] ? 1 : 2;
-      if (lvl === 0 && !this.isPlayer && this.rank >= (TW.R.q && TW.R.q.faces || 9)) lvl = 1;
+      if (lvl === 0 && !this.isPlayer && !(this.speaks > TW.G.time) && this.rank >= (TW.R.q && TW.R.q.faces || 9)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
@@ -1510,7 +1510,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.eyes) this.eyes.mat.dispose(); if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.eyes) this.eyes.mat.dispose(); this.meshes.forEach(function (o) { if (o.userData.own) o.userData.own.dispose(); }); if (this.root.parent) this.root.parent.remove(this.root); };
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {
