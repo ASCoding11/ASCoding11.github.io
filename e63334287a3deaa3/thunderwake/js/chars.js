@@ -88,6 +88,7 @@
       if (hair) shadeHair(m);
     });
     u.skin = TW.Skin.measure(root);         // (how a person is shaded: skin.js. Each one has a material of their own, for their eyes)
+    if (TW.Strands) { var bd = null; root.traverse(function (o) { if (o.isSkinnedMesh && o.name === 'Body') bd = o; }); TW.Strands.grow(name, root, bd, u.skin); }     // (hair and beards: strands.js)
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
   }
@@ -359,8 +360,9 @@
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
       meshes.push(o); o.visible = !!o.userData.lods[0];
-      if (o.name !== 'Hair') { if (!own) { own = o.material.clone(); me0.eyes = TW.Skin.dress(own, tpl.userData.skin, 1 + Math.random() * 50); me0.eyes.mat = own; } o.material = own; }
+      if (o.name !== 'Strands' && o.name !== 'Hair') { if (!own) { own = o.material.clone(); me0.eyes = TW.Skin.dress(own, tpl.userData.skin, 1 + Math.random() * 50); me0.eyes.mat = own; } o.material = own; }
     });
+    if (TW.Strands) meshes.forEach(function (o) { if (o.name === 'Strands') TW.Strands.wear(o, bones.Head, def.big || 1); });
     this.lodLevel = 0;
     // near people cast the shadow of their simplest model: half the triangles of a fight were in the shadow map
     var far = meshes.filter(function (m) { return m.userData.lods[2]; }), all = meshes, me = this; if (far.length) C.casters.push({ a: me, far: far, all: all });

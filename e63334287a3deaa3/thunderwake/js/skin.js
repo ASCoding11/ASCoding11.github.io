@@ -40,6 +40,7 @@
     for (i = 0; i < ix.count; i += 3) { join(ix.getX(i), ix.getX(i + 1)); join(ix.getX(i), ix.getX(i + 2)); }
     for (i = 0; i < n; i++) if (M.getX(i) > .85 && P.getY(i) > B.y - .06 && P.getY(i) < B.y + .06) face[top(i)] = 1;
     var set = []; for (i = 0; i < n; i++) if (M.getX(i) < .5 && M.getZ(i) < .5 && P.getY(i) > B.y - .13 && Math.abs(P.getX(i)) < .13 && face[top(i)]) set.push(i, P.getY(i) > B.y + .045 || P.getZ(i) < B.z - .05 ? .22 : .16);
+    var mark = g.userData.scalp = {}; for (i = 0; i < set.length; i += 2) mark[set[i]] = 1;
     root.traverse(function (m) { var A = m.isSkinnedMesh && m.geometry.attributes._mat; if (!A || A.count !== n || done.indexOf(A.data || A) >= 0) return; done.push(A.data || A); for (var j = 0; j < set.length; j += 2) A.setY(set[j], set[j + 1]); (A.data || A).needsUpdate = true; });
   }
 
