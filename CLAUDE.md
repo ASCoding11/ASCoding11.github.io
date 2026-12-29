@@ -49,6 +49,10 @@ When adding a game, or restyling one, use the `new-game` skill (`.claude/skills/
 
 When renaming a game, keep its folder and saved data as they are, and add its previous name to `OLD_NAMES` in `e63334287a3deaa3/gamesearch.js` (so searching the old name still finds it) and the old address to `GO` or `OLD` in `404.html` (so ascoding11.com/<old-name> still opens it).
 
+## Finding code without reading whole files
+
+From Arjun (December 2026), to save tokens: many pages here are hundreds of kilobytes, so don't read one from top to bottom to understand it. Ask the code map first, then read only the lines it points to: `python3 .claude/skills/graphify/codemap.py outline <game folder>` (its functions and line numbers), `def <name>`, `callers <name>`, `callees <name>` or `chain <from> <to>`. `<folder>.page.js:120` means line 120 of that folder's `index.html`. It builds itself (about 2 minutes the first time in a session, seconds after that), uses no model and writes nothing to the repo. Use `grep` for text, settings and styles. Put this command in the brief of any agent that has to find code. Don't run a full `/graphify` on this repo: it would send thousands of notes and pictures through a model.
+
 ## Skills
 
 `.claude/skills/` has this repo's own skills (new-game, agent-team, character-animation, game-graphics, game-models, game-performance, engine-tools, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
