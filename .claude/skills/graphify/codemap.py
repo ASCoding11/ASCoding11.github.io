@@ -2,8 +2,8 @@
 """Code map of this site, so code can be found without reading whole files.
 
   codemap.py outline <game folder or file>   functions and their line numbers
-  codemap.py def <name>                      where it is defined
-  codemap.py callers <name> | callees <name>
+  codemap.py def <name> [game folder]        where it is defined
+  codemap.py callers <name> [game folder] | callees <name> [game folder]
   codemap.py chain <from> <to>
 
 Graphify doesn't read scripts inside HTML, so each page's inline scripts are
@@ -106,6 +106,18 @@ def build():
             sys.exit("codemap: build failed\n" + done.stderr[-2000:])
 
 
+def show(out, only):
+    """Print lookup results, limited to one game and short enough to be worth reading."""
+    lines = out.splitlines()
+    if only:
+        lines = [l for l in lines if l.lstrip().startswith(only)] or [
+            "codemap: nothing for that name in " + only.rstrip(".:/")]
+    for line in lines[:40]:
+        print(line[:200])
+    if len(lines) > 40:
+        print(f"codemap: {len(lines) - 40} more lines not shown; add a game folder to narrow it")
+
+
 def main():
     args = sys.argv[1:]
     if len(args) < 2 or args[0] not in ("outline", "def", "callers", "callees", "chain"):
@@ -128,7 +140,20 @@ def main():
             args[1] = target.removeprefix(BACK).replace("/", "_") + ".page.js"
         if not (TREE / args[1]).is_file():
             sys.exit("codemap: no code found for " + sys.argv[2])
-    sys.exit(subprocess.run([str(BIN)] + args, cwd=TREE).returncode)
+    only = None
+    if args[0] in ("def", "callers", "callees") and len(args) > 2:
+        game = args.pop().strip("/").removeprefix(BACK).removesuffix("/index.html")
+        flat = game.replace("/", "_") + ".page.js"
+        only = flat + ":" if (TREE / flat).is_file() else game + ("" if "." in game else "/")
+        if args[0] != "def" and only.endswith(":"):
+            args[1] = only + args[1]  # graphify's FILE:NAME, for names used in many games
+    done = subprocess.run([str(BIN)] + args, cwd=TREE, capture_output=True, text=True)
+    if args[0] == "outline":
+        print(done.stdout, end="")
+    else:
+        # "ambiguous" lists arrive on stderr and can be just as long
+        show(done.stdout or done.stderr, only)
+    sys.exit(done.returncode)
 
 
 if __name__ == "__main__":
