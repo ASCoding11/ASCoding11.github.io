@@ -5,6 +5,8 @@ description: "Build or query a knowledge graph of a folder (code, docs, images) 
 
 # /graphify
 
+> **In this repo, to find or understand code, run `python3 .claude/skills/graphify/codemap.py outline <game folder>` (or `def`, `callers`, `callees`, `chain`) instead of the steps below.** It reads the code inside HTML pages and costs no tokens. A full `/graphify .` here would send thousands of notes and pictures through a model.
+
 > Copied from [Graphify](https://github.com/Graphify-Labs/graphify) 0.9.137 (Apache 2.0, see `LICENSE` and `NOTICE`). Changed for this repo: a narrower description and a pinned package version. Its hooks and `CLAUDE.md` section are not installed; don't add them unless an owner asks. `graphify-out/` is ignored by git.
 
 Turn any folder of files into a navigable knowledge graph with community detection, an honest audit trail, and three outputs: interactive HTML, GraphRAG-ready JSON, and a plain-language GRAPH_REPORT.md.
