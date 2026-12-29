@@ -7,8 +7,8 @@
   const W = CW.World || (CW.World = {}), V2 = THREE.Vector2, V3 = THREE.Vector3, V4 = THREE.Vector4, C = THREE.Color, { clamp, lerp, smooth } = CW;
   const T = () => CW.Terrain;
   W.QUALITY = [
-    { name: 'low', pr: 0.9, msaa: 0, shadow: 0, bloom: 4, cloud: { res: 0.25, steps: 28, light: 2, grow: 0.14 }, rings: 56, seg: 96, noise: 48, weather: 256 },
-    { name: 'medium', pr: 1, msaa: 2, shadow: 1024, bloom: 5, cloud: { res: 1 / 3, steps: 44, light: 3, grow: 0.095 }, rings: 72, seg: 128, noise: 64, weather: 512 },
+    { name: 'low', pr: CW.isTouch ? 1.25 : 1, msaa: 0, shadow: 0, bloom: 4, cloud: { res: 0.25, steps: 28, light: 2, grow: 0.14 }, rings: 56, seg: 96, noise: 48, weather: 256 },
+    { name: 'medium', pr: 1.25, msaa: 2, shadow: 1024, bloom: 5, cloud: { res: 1 / 3, steps: 44, light: 3, grow: 0.095 }, rings: 72, seg: 128, noise: 64, weather: 512 },
     { name: 'high', pr: 1.5, msaa: 4, shadow: 2048, bloom: 5, cloud: { res: 0.5, steps: 60, light: 4, grow: 0.07 }, rings: 88, seg: 160, noise: 64, weather: 512 }
   ];
   W.time = 0; W.sunDir = new V3(0, 1, 0); W.hash = (i, j, s) => T().hash(i, j, s);
@@ -76,7 +76,7 @@
               float id = bh(c + floor(n * 7.0) * 13.0);
               vec3 pane = glass ? diffuseColor.rgb * 0.35 + vec3(0.02, 0.035, 0.05) : vec3(0.025, 0.035, 0.05) * (0.7 + 0.9 * bh(c + 3.1));
               diffuseColor.rgb = mix(diffuseColor.rgb * (0.9 + 0.2 * bh(floor(uv / 7.0))), pane, win); bRough = mix(0.85, glass ? 0.12 : 0.2, win);
-              float lit = mix(step(id, glass ? 0.28 : 0.35), 0.3, far);
+              float lit = mix(step(id, glass ? 0.28 : 0.35), step(bh(floor(uv / vec2(4.0, 3.0)) + 5.3), 0.3) * 0.9 + 0.03, far);   // from afar: whole groups of windows, not an even glow
               bGlow = (bh(c + 9.7) < 0.65 ? vec3(1.0, 0.66, 0.3) : vec3(0.72, 0.85, 1.0)) * (lit * win * uNight * 1.5);
             }
             if (mt == 3.0) diffuseColor.rgb *= 0.88 + 0.24 * bh(floor(vBp.xz * 1.6));
@@ -287,28 +287,32 @@
     for (const o of hid) o.visible = false;
     W.render(0, cam, inner);
   };
-  W.resize = function (w, h) { const r = W.renderer; r.setPixelRatio(Math.min(devicePixelRatio || 1, W.Q.pr)); r.setSize(w, h, false); CW.Render.bright = CW.S.bright; };
+  W.resize = function (w, h) { const r = W.renderer; r.setPixelRatio(Math.min(devicePixelRatio || 1, W.QUALITY[CW.S.quality | 0].pr)); r.setSize(w, h, false); CW.Render.bright = CW.S.bright; };
   const sum = { calls: 0, triangles: 0, geometries: 0, textures: 0, programs: 0 };
   W.info = () => { const r = W.renderer, s = CW.Render.sceneInfo; sum.calls = s.calls; sum.triangles = s.triangles; sum.geometries = r.info.memory.geometries; sum.textures = r.info.memory.textures; sum.programs = r.info.programs.length; return sum; };
   W.lightAt = out => { out = out || { sun: new C(), sky: new C() }; out.sun.copy(W.U.uSunCol.value); out.sky.copy(W.U.uAmb.value); return out; };
 
   // ---------------------------------------------------------------- the chart: the whole square, north up
-  W.mapImage = function (px) {
-    const c = document.createElement('canvas'); c.width = c.height = px; const g = c.getContext('2d'), L = CW.LAND, S = L.size, img = g.createImageData(px, px), d = img.data, K = CW.COL;
+  // One copy for every screen. It is worked out a few rows at a time while the title is up (W.mapWork), and what is left at once when a screen asks for it (W.mapImage)
+  let map = null;
+  W.mapImage = function () { while (!W.mapWork(1000)); return map.c; };
+  W.mapWork = function (ms) {      // true once it is done
+    if (map && map.done) return true; if (!map) { const px = CW.isTouch ? 1024 : 2048, c = document.createElement('canvas'); c.width = c.height = px; const g = c.getContext('2d'); map = { c, g, px, j: 0, img: g.createImageData(px, px), up: new Float32Array(px + 1), row: new Float32Array(px + 1) }; }
+    const end = performance.now() + ms, { g, px, img } = map, L = CW.LAND, S = L.size, d = img.data, K = CW.COL;
     const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), cols = [K.water, K.land1, K.land2, K.land3, K.land4].map(rgb);
-    const at = (i, j) => CW.Terrain.at((i / px - 0.5) * S, (j / px - 0.5) * S);
-    for (let j = 0; j < px; j++) for (let i = 0; i < px; i++) {
-      const x = ((i + 0.5) / px - 0.5) * S, z = ((j + 0.5) / px - 0.5) * S, h = CW.Terrain.at(x, z), o = (j * px + i) * 4;
+    if (!map.j) for (let i = 0; i <= px; i++) map.up[i] = CW.Terrain.at(((i - 0.5) / px - 0.5) * S, (-0.5 / px - 0.5) * S);
+    for (; map.j < px; map.j++) { if (performance.now() > end) return false; const j = map.j, up = map.up, row = map.row; row[0] = CW.Terrain.at((-0.5 / px - 0.5) * S, ((j + 0.5) / px - 0.5) * S); for (let i = 0; i < px; i++) {
+      const x = ((i + 0.5) / px - 0.5) * S, z = ((j + 0.5) / px - 0.5) * S, h = row[i + 1] = CW.Terrain.at(x, z), o = (j * px + i) * 4;
       const wet = CW.waterAt(x, z, h) > h, k = wet ? 0 : h < 150 ? 1 : h < 500 ? 2 : h < 1000 ? 3 : 4;
-      const sh = wet ? 1 : clamp(1 + (h - at(i - 1, j - 1)) / (S / px) * 0.55, 0.78, 1.12);      // light from the north-west
+      const sh = wet ? 1 : clamp(1 + (h - up[i]) / (S / px) * 0.82, 0.78, 1.12);      // light from the north-west
       for (let n = 0; n < 3; n++) d[o + n] = clamp(cols[k][n] * sh, 0, 255); d[o + 3] = 255;
-    }
+    } map.up = row; map.row = up; }
     g.putImageData(img, 0, 0);
     const P = (x, z) => [(x / S + 0.5) * px, (z / S + 0.5) * px], line = (pts, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...P(p[0], p[1]))); g.stroke(); };
     line(L.river, K.water, Math.max(1, px / 500));
     for (const r of L.roads) line(r.pts, 'rgba(74,91,120,.6)', Math.max(0.7, px / 800 * (r.w > 20 ? 2 : 1)));
     g.fillStyle = 'rgba(74,91,120,.45)'; for (const t of L.towns) { const p = P(t.x, t.z); g.beginPath(); g.arc(p[0], p[1], t.r / S * px * 0.8, 0, CW.TAU); g.fill(); }
     line([L.bridge.a, L.bridge.b], K.ink2, Math.max(1, px / 500));
-    return c;
+    map.img = map.up = map.row = null; return map.done = true;
   };
 })();

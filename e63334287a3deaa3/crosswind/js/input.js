@@ -8,14 +8,14 @@
   const down = new Set(), padHeld = new Set(), padStick = { x: 0, y: 0 }, mouse = { x: 0, y: 0, on: false };
   const HOLD = {}; for (const a of CW.ACTIONS) HOLD[a.id] = !!a.hold;
   const { clamp } = CW;
-  let kp = 0, kr = 0, ky = 0, wheels = 0, brakeWas = false;
+  let kp = 0, kr = 0, ky = 0, wheels = 0, brakeWas = false, spoiled = false;
 
   I.held = id => padHeld.has(id) || (!!I.binds && I.binds.held(id, down));
   I.clear = () => {
     down.clear(); padHeld.clear(); padStick.x = padStick.y = 0; mouse.on = false; kp = kr = ky = 0;
     const t = I.touch; t.x = t.y = t.rudder = t.trim = 0; t.throttle = null; t.brake = false;
   };
-  I.reset = () => { I.clear(); I.look.dx = I.look.dy = I.look.wheel = 0; I.look.zoom = false; I.stick.x = I.stick.y = 0; wheels = 0; brakeWas = false; };
+  I.reset = () => { I.clear(); I.look.dx = I.look.dy = I.look.wheel = 0; I.look.zoom = false; I.stick.x = I.stick.y = 0; wheels = 0; brakeWas = false; spoiled = false; };
 
   // toward a target: slower away from the middle, quicker back to it
   function ramp(v, to, dt) { const rate = v * to < 0 ? 6 : Math.abs(to) > Math.abs(v) ? 2.2 : 4.5; return v < to ? Math.min(to, v + rate * dt) : Math.max(to, v - rate * dt); }
@@ -53,7 +53,8 @@
     brakeWas = brake; k.brake = brake ? 1 : 0;
     // on a phone there is no reverse or spoiler button: braking an airliner fast uses both
     const all = s.jet && t.brake && o.onGround && o.gs > 35;
-    k.reverse = I.held('reverse') || all; if (all) k.spoilers = 1;
+    k.reverse = I.held('reverse') || all;
+    if (all) { k.spoilers = 1; spoiled = true; } else if (spoiled && (o.gs < 5 || !o.onGround || k.throttle > 0.3)) { k.spoilers = 0; spoiled = false; }      // and they fold away again
     if (forced) Object.assign(k, forced);
   };
 
@@ -66,14 +67,16 @@
     else if (id === 'gear') { if (s.retract && !o.onGround) k.gear = k.gear ? 0 : 1; }
     else if (id === 'parkBrake') k.parkBrake = !k.parkBrake;
     else if (id === 'spoilers') k.spoilers = k.spoilers > 0.5 ? 0 : 1;
-    else if (id === 'engine') c.setEngine(!o.engines.some(Boolean));
+    else if (id === 'engine') { if (!c.setEngine(!o.engines.some(Boolean))) CW.hud.say(CW.t('The engine will not start.'), { kind: 'caution', hold: 3 }); }
     else if (id === 'lights') o.lights.landing = !o.lights.landing;
     else if (id === 'autopilot') autopilot(sim, c);
   }
+  const LOW = 'Below 1,000 feet you fly this landing yourself.';
   function autopilot(sim, c) {
     if (sim.ap.on) { sim.ap.off(); return; }
     const o = c.out, e = sim.tuned;
-    if (c.spec.jet && !o.onGround && e && e.ils) {
+    if (CW.flights.apLow(sim)) { CW.hud.say(CW.t(LOW), { kind: 'caution', hold: 4 }); return; }
+    if (!CW.flights.set() && c.spec.jet && !o.onGround && e && e.ils) {
       const a = CW.nav.approach(c.pos, e, {});
       if (a.ok && a.dist < 15 * CW.NM && Math.abs(CW.wrap(o.hdg - e.hdg)) < 1.2) { sim.ap.engage({ nav: 'ils', end: e }); return; }
     }

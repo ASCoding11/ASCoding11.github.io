@@ -4,7 +4,7 @@
   'use strict';
   const F = CW.flights = {}, { KT, FT, FPM, DEG, clamp, wrap } = CW;
   const LIMIT = 600, STARS = [60, 75, 90];
-  let sim = null, def = null, m = {}, index = 0, held = 0, over = false, coach = null, coachT = 0, crashT = -1, started = 0;
+  let sim = null, def = null, m = {}, index = 0, held = 0, over = false, coach = null, coachT = 0, crashT = -1, unlogged = 0;
   const phaseOut = { id: '', index: 0, count: 0, text: '', progress: 0, keys: null, mark: null, to: null, name: '' };
 
   const find = (mode, id) => (mode === 'lesson' ? CW.LESSONS : mode === 'challenge' ? CW.CHALLENGES : []).find(d => d.id === id) || null;
@@ -37,18 +37,25 @@
   }
   function begin(i) { index = i; held = 0; const s = def.steps[i]; say(s.id, i, def.steps.length, s.text, s.keys, s.mark, s.to, def.name); }
 
+  // the hours flown go into the logbook whenever the clock stops: a pause, a report, a new start, the menu
+  function logHours() { if (unlogged > 0) { CW.save.log.hours += unlogged / 3600; unlogged = 0; CW.persist(); } }
+  // what a lesson or challenge does not allow: tuning another runway, the automatic landing, and in an airliner challenge any autopilot low down
+  F.set = () => !!def;
+  F.apLow = s => !!def && s.opts.mode === 'challenge' && s.spec.jet && s.craft.out.agl < 1000 * CW.FT;
+
   F.init = () => {
+    CW.on('state', e => { if (e.to !== 'play') logHours(); });
     CW.on('touchdown', touchdown);
     CW.on('liftoff', () => { if (m) m.lifted = true; });
     CW.on('crash', e => { if (sim && crashT < 0) { crashT = sim.t; m.why = e.why; } });
   };
   F.begin = s => {
-    sim = s; const op = s.opts; def = find(op.mode, op.id); m = {}; index = 0; held = 0; over = false; crashT = -1; coach = null; started = 1;
+    logHours(); sim = s; const op = s.opts; def = find(op.mode, op.id); m = {}; index = 0; held = 0; over = false; crashT = -1; coach = null;
     CW.save.log.flights++; CW.persist();
     if (def) { if (def.goal) { s.tuned = CW.end(def.goal[0], def.goal[1]); CW.emit('tuned', { field: def.goal[0], end: def.goal[1] }); } begin(0); }
     else setCoach(op.start === 'park' ? 'park' : op.start === 'final' ? 'final' : op.start === 'air' ? 'air' : 'power');
   };
-  F.end = () => { if (started && sim) { CW.save.log.hours += sim.t / 3600; CW.persist(); } started = 0; def = null; coach = null; over = true; };
+  F.end = () => { logHours(); def = null; coach = null; over = true; };
   F.phase = () => def ? (over ? null : phaseOut) : coach ? phaseOut : null;
   F.data = () => m;                       // (the HUD reads the hold timer and the report)
 
@@ -86,6 +93,7 @@
   };
   const FAIL = {
     time: 'Time ran out. Try again and follow the step at the top.', low: 'Too low to carry on safely. Keep more height in hand.', offrunway: 'You touched down off the runway. Go around when it does not look right.',
+    field: 'You landed at the wrong airfield. Follow the arrow to the right one.',
     missed: 'You flew past the runway. Start down earlier next time.'
   };
   F.why = why => CRASH[why] || FAIL[why] || '';
@@ -123,7 +131,8 @@
 
   // ---------------------------------------------------------------- 120 times a second
   F.step = (dt, s) => {
-    sim = s; const c = s.craft; if (!c || over) return;
+    sim = s; unlogged += dt; const c = s.craft; if (!c || over) return;
+    if (s.ap && s.ap.on && F.apLow(s)) s.ap.off('low');
     if (crashT >= 0) { if (s.t - crashT >= 3) finish('', m.why); return; }
     const out = c.out;
     if (out.agl > 6) { m.high = true; m.air = (m.air || 0) + dt; } else m.air = 0;
@@ -141,8 +150,8 @@
     if (def) {
       if (def.failAt && !m.failed && s.t >= def.failAt) { m.failed = true; c.failEngine(0); }
       let st = def.steps[index];
-      if (m.report && !st.land && !st.stop) { const i = def.steps.findIndex(q => q.land); if (i > index) { begin(i); st = def.steps[i]; } }
-      const why = st.fail && st.fail(s, m); if (why) return finish(why);
+      if (m.report && !st.land && !st.stop && (!def.goal || m.report.field === def.goal[0])) { const i = def.steps.findIndex(q => q.land); if (i > index) { begin(i); st = def.steps[i]; } }
+      const why = (def.goal && st.stop && m.report && m.report.field !== def.goal[0] ? 'field' : '') || (st.fail && st.fail(s, m)); if (why) return finish(why);
       if (s.t > (def.limit || LIMIT)) return finish('time');
       if (st.until(s, m)) held += dt; else held = 0;
       phaseOut.progress = st.hold ? clamp(held / st.hold, 0, 1) : 0;

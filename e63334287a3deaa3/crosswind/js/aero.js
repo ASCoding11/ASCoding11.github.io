@@ -99,8 +99,9 @@
     let line = null, lastTouch = -100, bounces = 0, pend = null, wasFlaps = 0, wasGear = 1, wasPark = false, wasLight = false, wasEng = [true, true], lifted = true;
 
     c.crash = why => { if (c.crashed) return; c.crashed = why; CW.emit('crash', { why, x: pos.x, y: pos.y, z: pos.z }); };
-    c.failEngine = n => { n = n || 0; if (out.engines[n]) { out.engines[n] = false; wasEng[n] = false; CW.emit('engine', { n, on: false }); } };
-    c.setEngine = on => { for (let i = 0; i < ne; i++) out.engines[i] = !!on; };
+    const broken = [];      // a failed engine stays failed until the next reset
+    c.failEngine = n => { n = n || 0; broken[n] = true; if (out.engines[n]) { out.engines[n] = false; wasEng[n] = false; CW.emit('engine', { n, on: false }); } };
+    c.setEngine = on => { let any = false; for (let i = 0; i < ne; i++) { out.engines[i] = !!on && !broken[i]; any = any || out.engines[i]; } return any || !on; };
     const running = () => { let n = 0; for (let i = 0; i < ne; i++) if (out.engines[i]) n++; return n / ne; };
 
     const groundAt = (env, x, z) => { env.ground(x, z, g0); return g0; };
@@ -119,7 +120,7 @@
       controls.pitch = controls.roll = controls.yaw = controls.brake = controls.trim = controls.spoilers = 0; controls.reverse = false;
       controls.flaps = p.flaps || 0; controls.gear = p.gear === 0 && s.retract ? 0 : 1; controls.throttle = p.throttle || 0;
       const park = p.ground && p.field && Math.hypot(p.x - p.field.park.x, p.z - p.field.park.z) < 1; controls.parkBrake = !!park; if (p.ground) controls.throttle = 0;
-      out.flapDeg = s.flaps[controls.flaps]; out.gearPos = controls.gear; out.spoiler = 0; out.engines.fill(true); out.oilT = p.ground ? 45 : 85;
+      out.flapDeg = s.flaps[controls.flaps]; out.gearPos = controls.gear; out.spoiler = 0; out.engines.fill(true); broken.length = 0; out.oilT = p.ground ? 45 : 85;
       stallOn = false; out.stalled = out.warn = false; out.buffet = out.shake = 0; out.ball = out.turn = 0; gustHold = 0; overG = 0; line = null; lastTouch = -100; bounces = 0; pend = null;
       wasFlaps = controls.flaps; wasGear = controls.gear; wasPark = controls.parkBrake; wasLight = out.lights.landing; wasEng = [true, true];
       for (const w of wheels) { w.on = !!p.ground; w.comp = p.ground ? w.d0 : 0; }
@@ -521,7 +522,7 @@
       const low = o.agl, gsSpeed = Math.max(o.gs, 15), f = CW.FIELDS[end.field], up = (end.i ? -1 : 1) * f.rise / f.len, want = end.aimElev + nq.dist * Math.tan(end.gs) + s.cgH;
       // an uphill strip rises to meet you: flare sooner and fly its slope
       // (the airliner starts sooner when it is coming down fast, as it does with the wind behind)
-      const flare = s.flareH * (1 + up * 12) * (jet ? clamp(gsSpeed * Math.tan(end.gs) / 3.5, 1, 1.3) : 1);
+      const flare = s.flareH * (1 + up * 12) * (jet ? clamp(gsSpeed * Math.tan(end.gs) / 3.5, 1, 1.3) * 0.86 : 1);
       if (low > flare || nq.toThr > 120) {
         phase = 'approach';
         const vs = -gsSpeed * Math.tan(end.gs) + clamp((want - c.pos.y) * (jet ? 0.16 : 0.22), -3, 3.5);
@@ -535,13 +536,13 @@
       } else {
         phase = 'flare';
         // hold the sink to what is left of the height, the power coming off
-        const sink = gsSpeed * up - (jet ? clamp(0.7 + low * 0.18, 0.7, 3.4) : clamp(0.25 + low * 0.33, 0.3, 2.4));
+        const sink = gsSpeed * up - (jet ? clamp(0.42 + low * 0.28, 0.42, 3.4) : clamp(0.25 + low * 0.33, 0.3, 2.4));
         // a heavy aircraft answers late: judge by where the sink will be in a moment, not where it is
-        const V = Math.max(o.tas, 20), lead = jet ? clamp((o.g * Math.cos(o.bank) - 1) * G, -2, 2) * 1.2 : 0, e = sink - o.vs - lead;
-        iTh = clamp(iTh + e / V * 2.2 * dt, -0.1, 0.3);
-        const th = clamp(iTh + e / V * 3.2 + up, -3 * DEG, s.pitchFlare + Math.atan(up));
-        pitchC += clamp(Math.max(th, pitchC - 0.02) - pitchC, (jet ? -0.015 : -0.05) * dt, 0.14 * dt); pitchTo(pitchC, dt);
-        k.throttle = thrC = Math.max(0, thrC - dt * (low < flare * 0.6 ? 0.9 : 0.25) * (up > 0.02 && low > 1.5 ? 0.3 : 1));
+        const V = Math.max(o.tas, 20), lead = jet ? clamp((o.g * Math.cos(o.bank) - 1) * G, -2, 2) * 0.3 : 0, e = sink - o.vs - lead;
+        iTh = clamp(iTh + e / V * (jet ? 2 : 2.2) * dt, -0.1, 0.3);
+        const th = clamp(iTh + e / V * (jet ? 5.6 : 3.2) + up, -3 * DEG, s.pitchFlare + Math.atan(up));
+        pitchC += clamp(Math.max(th, pitchC - 0.02) - pitchC, (jet ? -0.045 : -0.05) * dt, (jet ? 0.19 : 0.14) * dt); pitchTo(pitchC, dt);
+        k.throttle = thrC = Math.max(0, thrC - dt * (jet ? (low < flare * 0.17 ? 0.9 : 0) : low < flare * 0.6 ? 0.9 : 0.25) * (up > 0.02 && low > 1.5 ? 0.3 : 1));
         // nose along the runway with the feet, the low wing holds it against the wind
         const k2 = smooth(flare, flare * 0.3, low), bmax = (jet ? 5 : 8) * DEG;
         iHdg = clamp(iHdg - (vr * 0.02 + across * 0.002) * dt, -0.08, 0.08);

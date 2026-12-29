@@ -88,7 +88,7 @@
     { id: 'view3', label: 'Wing view', keys: ['Digit3'] }, { id: 'view4', label: 'Tower view', keys: ['Digit4'] }, { id: 'view5', label: 'Fly-by view', keys: ['Digit5'] },
     { id: 'lookReset', label: 'Look straight ahead', keys: ['Backspace'] },
     { id: 'map', label: 'Map', keys: ['KeyM'] }, { id: 'hud', label: 'Show or hide the readouts', keys: ['KeyH'] }, { id: 'checklist', label: 'Checklist', keys: ['KeyK'] },
-    { id: 'rate', label: 'Speed up time', keys: ['KeyN'] }, { id: 'next', label: 'Continue the lesson', keys: ['Enter'] },
+    { id: 'rate', label: 'Speed up time', keys: ['KeyN'] },
     { id: 'mute', label: 'Sound on or off', keys: ['KeyU'] }, { id: 'pause', label: 'Pause', keys: ['Escape', 'KeyP'] }
   ];
   CW.VIEWS = ['cockpit', 'chase', 'wing', 'tower', 'flyby'];

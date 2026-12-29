@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const M = CW.menus = { cur: null }, T = (s, v) => CW.t(s, v), $ = CW.$, { KT, DEG } = CW;
-  let data = null, stack = [], pick = null, tab = 'aircraft', chartImg = null, confirmReset = false, chart = null, previewT = 0;
+  let data = null, stack = [], pick = null, tab = 'aircraft', confirmReset = false, chart = null, previewT = 0;
   const side = {}, SPAN = 50000;
 
   function h(tag, attrs, ...kids) {
@@ -66,6 +66,7 @@
     // capture, so Esc on a deeper screen is not also taken as "resume" by the game
     addEventListener('keydown', e => {
       if (!M.cur || (CW.input.binds && CW.input.binds.busy && CW.input.binds.busy())) return;
+      const lb = document.querySelector('.lbd-modal'); if (lb && !lb.hidden) return;   // the Leaderboards are open over the title: the keys are theirs
       const esc = e.code === 'Escape' || e.code === 'KeyP' || (e.code === 'KeyM' && M.cur === 'map');
       if (esc) { if (M.cur === 'pause' || e.repeat) return; e.preventDefault(); e.stopImmediatePropagation(); M.back(); return; }
       const dir = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.code];
@@ -144,7 +145,7 @@
   function sizeChart(c) {
     const box = c.parentElement.getBoundingClientRect(), n = Math.max(180, Math.floor(Math.min(box.width, box.height))), r = Math.min(2, devicePixelRatio || 1);
     c.width = c.height = n * r; c.style.width = c.style.height = n + 'px';
-    const x = c.getContext('2d'), N = n * r; if (!chartImg) chartImg = CW.World.mapImage(2048);
+    const x = c.getContext('2d'), N = n * r, chartImg = CW.World.mapImage();
     const m = chartImg.width / CW.LAND.size, at = (CW.LAND.size - SPAN) / 2 * m;
     x.fillStyle = CW.COL.water; x.fillRect(0, 0, N, N); x.drawImage(chartImg, at, at, SPAN * m, SPAN * m, 0, 0, N, N);
     return { x, N, r, px: v => (v + SPAN / 2) * N / SPAN };
@@ -230,7 +231,7 @@
       const slide = (label, key, min, max, stp) => { const i = h('input', { type: 'range', min, max, step: stp, 'aria-label': T(label), 'data-k': key }), v = h('b'); i.value = S[key]; const say = () => { v.textContent = key === 'fov' ? Math.round(S[key]) + '°' : Math.round(S[key] * 100) + '%'; }; say(); i.addEventListener('input', () => { CW.set(key, +i.value); say(); }); return h('label', { class: 'row slide' }, h('span', { class: 'lab', text: T(label) }), i, v); };
       const onoff = (label, key) => pickRow(label, key, [[false, 'Off'], [true, 'On']]);
       b.append(h('h3', { text: T('Flying') }), pickRow('Help', 'assist', ASSIST), pickRow('First view', 'view', [['cockpit', 'Cockpit'], ['chase', 'Chase']]), pickRow('Readouts', 'hud', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']]), onoff('Mouse flies', 'mouseFly'), onoff('Invert up and down', 'invert'), slide('Stick feel', 'sens', 0.3, 2.5, 0.1), slide('Look speed', 'lookSens', 0.3, 2.5, 0.1),
-        h('h3', { text: T('Picture') }), pickRow('Graphics', 'quality', [[0, 'Low'], [1, 'Medium'], [2, 'High']]), slide('Brightness', 'bright', 0.7, 1.4, 0.05), slide('Field of view', 'fov', 45, 80, 1), onoff('No camera shake', 'calm'),
+        h('h3', { text: T('Picture') }), pickRow('Graphics', 'quality', [[0, 'Low'], [1, 'Medium'], [2, 'High']]), h('p', { class: 'note', text: T('Sharpness changes now. Shadows and clouds change the next time you open the game.') }), slide('Brightness', 'bright', 0.7, 1.4, 0.05), slide('Field of view', 'fov', 45, 80, 1), onoff('No camera shake', 'calm'),
         h('h3', { text: T('Sound') }), onoff('Mute', 'mute'), slide('Volume', 'vol', 0, 1, 0.05), slide('Engine volume', 'engineVol', 0, 1, 0.05),
         h('h3', { text: T('Language') }), langRow(),
         h('h3', { text: T('More') }), btn(T('Controls'), () => M.show('controls'), '', { 'data-k': 'controls' }),

@@ -15,7 +15,7 @@ const variant = process.argv[2] || 'good', assist = process.argv[4] || 'easy', s
     for (let j; (j = jobs.shift());) { const t0 = Date.now(); let s;
       try { s = await w.page.evaluate(([mode, id, assist, seed, v]) => PILOT.begin({ mode, id, assist, seed }, v), [j[0], j[1], assist, seed, variant]);
         const limit = (j[1] === 'island' ? 900 : 600) + 30;
-        while (s.state === 'play' && s.t < limit && !s.err) s = await w.page.evaluate(() => PILOT.advance(20));
+        while (s.state === 'play' && s.t < limit && !s.err) { s = await w.page.evaluate(n => PILOT.advance(n), +(process.env.CHUNK || 20)); if (process.env.TRACE) console.log(j[1], Math.round(s.t), s.phase, s.ias + 'kt', s.altFt + 'ft', 'agl ' + s.agl, s.note || ''); }
         if (s.state === 'play' && variant !== 'good') s = await w.page.evaluate(() => { CW.test.release(); CW.test.step(5); return PILOT.status(); });
       } catch (e) { s = { state: 'threw', err: e.message.split('\n')[0], t: 0 }; }
       res.push({ j, s, wall: Date.now() - t0, bad: w.page.bad.splice(0) }); } }

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/ui.css"> <!-- menus and HUD (js/menus.js, js/hud.js) -->
 <link rel="stylesheet" href="css/touch.css"> <!-- on-screen controls (js/touch.js) -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="crosswind" data-name="Crosswind" data-after="#title [data-go=settings]" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/stats.js" data-game="crosswind" data-board-in="#board" defer></script> <!-- play time and bests for the Leaderboards, and their button -->
 <style>
 /* Crosswind: a flight simulator. The page's shell; the game is in js/, one file for each part.
    Style brief (keep to it when adding anything):
@@ -50,6 +51,7 @@ button{cursor:pointer}
 #hud,#touch,#screens{position:absolute;inset:0;pointer-events:none}     /* what is in them turns pointer-events back on for itself */
 #rotate{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:var(--paper);text-align:center;padding:24px;font:500 24px/1.25 var(--f-title)}
 #rotate svg{width:120px;height:120px;stroke:var(--ink);fill:none;stroke-width:2}
+#gfx{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;max-width:90vw;padding:12px 18px;background:var(--ink);color:#fff;font:500 16px/1.3 var(--f-text);border-radius:3px}
 #err{position:absolute;left:8px;bottom:8px;z-index:50;max-width:70vw;max-height:40vh;overflow:auto;margin:0;padding:8px;background:var(--warning);color:#fff;font:14px/1.35 monospace;white-space:pre-wrap;pointer-events:auto;user-select:text}
 @media (pointer:coarse){input,select,textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#fade{transition:none}}
@@ -60,6 +62,8 @@ button{cursor:pointer}
 <script>
 LoadScreen.open({
   game: 'crosswind', name: 'Crosswind', line: 'Learn to fly. Then learn to land.',
+  art: 'load.webp', spot: '35% 55%',
+  tiny: 'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoADDSBUYiP4kYibAAD3rhN5wEnVmsTVxBZYzNca3kFXyPOQTCN/r3UEM2uOB8P6uqfnV3QabVyfmgymwPCY8/0dke/8zoWKu4aszxAA',
   kb: 900, say: 'Fetching the aircraft', steps: 3, look: 'card',
   keys: [['← →', 'Bank'], ['↑ ↓', 'Nose down, nose up'], ['W S', 'Power'], ['A D', 'Rudder'], ['F R', 'Flaps down, up'], ['Space', 'Brakes'], ['C', 'Change view']],
   touch: [['Left thumb', 'Bank and pitch'], ['Right slider', 'Power'], ['Drag', 'Look around']],
@@ -75,7 +79,9 @@ LoadScreen.open({
   <div id="touch" hidden></div>
   <div id="fade"></div>
   <div id="screens"></div>
+  <div id="board" hidden></div>   <!-- the Leaderboard button's place; main.js keeps it at the end of the title -->
   <div id="rotate" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="34" y="12" width="32" height="58" rx="4"/><rect x="21" y="60" width="58" height="32" rx="4" stroke-dasharray="4 4"/><path d="M76 24a26 26 0 0 1 8 24M84 48l-6-5M84 48l5-7"/></svg><div id="rotateTx"></div></div>
+  <div id="gfx" role="status" hidden></div>
   <pre id="err" hidden></pre>
 </div>
 <script>
@@ -86,7 +92,7 @@ LoadScreen.open({
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); parts = parts.filter(function (p) { return only.indexOf(p) >= 0; }); }
   ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../scenery.js', '../controls.js', '../keybinds.js', 'js/core.js', 'js/layout.js']
-    .concat(parts.map(function (p) { return 'js/' + p + '.js'; }), ['js/standin.js', 'js/main.js'])
+    .concat(parts.map(function (p) { return 'js/' + p + '.js'; }), new URLSearchParams(location.search).has('test') ? ['js/standin.js'] : [], ['js/main.js'])
     .forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 })();
 </script>

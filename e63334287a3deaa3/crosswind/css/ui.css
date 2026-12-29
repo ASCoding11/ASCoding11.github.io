@@ -91,7 +91,7 @@ kbd{display:inline-block;min-width:24px;padding:0 6px;border:1px solid var(--ink
 .route .next i{border-color:var(--magenta);background:var(--magenta);color:#fff}
 .route span:not(.stars),.list button>span:first-child{flex:1;min-width:0}
 .route b,.list b{display:block;font:600 18px/1.2 var(--f-title)}
-.route small,.list small{display:block;font-size:13px;line-height:1.35;color:var(--ink2)}
+.route small,.list small{display:block;font-size:14px;line-height:1.35;color:var(--ink2)}
 .route em{font:600 14px var(--f-title);font-style:normal;color:var(--magenta)}
 .list{list-style:none;margin:0;padding:0}
 .list .best{text-align:right;flex:none}
@@ -277,4 +277,9 @@ kbd{display:inline-block;min-width:24px;padding:0 6px;border:1px solid var(--ink
   .grp.aircraft .row{margin:2px 0 0}
   .grp.aircraft .btn.chipb{min-height:40px}
   .flybar{padding-top:4px;padding-bottom:calc(4px + var(--sb))}
+}
+/* fingers: nothing to press under 48 px and no words under 14 px, on every phone; the free flight form scrolls where that does not fit */
+@media (pointer:coarse){
+  #title .foot>button,.tabs .btn,.craft,.grp.aircraft .btn.chipb{min-height:48px}
+  .craft small,.craft .pic small,.route small,.list small,.verdict small{font-size:14px;line-height:1.2}
 }

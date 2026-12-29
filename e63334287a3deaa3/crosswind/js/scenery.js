@@ -21,23 +21,34 @@
       for (let i = 0; i < p.count; i++) { const k = 0.8 + 0.45 * H(Math.round(p.getX(i) * 50), Math.round(p.getY(i) * 50 + p.getZ(i) * 90), seed); p.setXYZ(i, p.getX(i) * 4.6 * k, Math.max(0.4, p.getY(i) * 5.2 * k + 4.3), p.getZ(i) * 4.6 * k); }
     }
     if (g.index) g = g.toNonIndexed();
-    // near broadleaf: two lumps of crown up on a trunk, with a patch of shade on the ground under them (flat at y = 0: the shader sets its height)
-    let crown = g.attributes.position.count, trunk = crown;
-    if (!fir && !far) {
-      g.translate(0, 0.9, 0);
-      const two = join([g, g.clone().scale(0.68, 0.68, 0.68).translate(2.4, 4.4, 1.0)]); crown = two.attributes.position.count;
-      const stem = new THREE.CylinderGeometry(0.4, 0.65, 3.6, 5, 1, true).translate(0, 1.82, 0).toNonIndexed(); trunk = crown + stem.attributes.position.count;
-      g = join([two, stem, new THREE.CircleGeometry(5.0, 7).rotateX(-Math.PI / 2).translate(0.9, 0, 0.7).toNonIndexed()]);
-    } else crown = trunk = Infinity;
+    if (!fir && !far) return leafTree(seed);
     // normals that round the whole crown off, and shade under it
     const p = g.attributes.position, n = g.attributes.normal, col = new Float32Array(p.count * 3), v = new V3(), base = CW.lin(fir ? '#40593a' : '#5a6f38');
-    const bark = CW.lin('#4b3c2c'), shade = CW.lin('#3c4a26');
     for (let i = 0; i < p.count; i++) {
-      if (i >= crown) { const c = i < trunk ? bark : shade; if (i >= trunk) n.setXYZ(i, 0, 1, 0); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; continue; }
       const y = p.getY(i); v.set(p.getX(i), (y - (fir ? 7 : 5)) * (fir ? 0.5 : 1) + 1.2, p.getZ(i)).normalize(); n.setXYZ(i, v.x, v.y, v.z);
       const k = 0.62 + 0.58 * smooth(0, fir ? 15 : 10, y); col[i * 3] = base.r * k; col[i * 3 + 1] = base.g * k; col[i * 3 + 2] = base.b * k;
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return g;
+  }
+  // a broadleaf close to: a trunk, a crown of five overlapping clumps, and a patch of shade on the ground under it
+  // (flat at y = 0: the shader sets its height). aLeaf marks the crown, whose outline the shader frays into leaves
+  const BLOBS = [[0, 6.8, 0, 3.8], [2.5, 5.3, 1.0, 2.7], [-2.6, 5.9, -0.8, 2.7], [0.5, 9.5, -0.7, 2.7], [-0.5, 5.5, 2.5, 2.4]];
+  function leafTree(seed) {
+    const pos = [], nor = [], col = [], leaf = [], v = new V3(), w = new V3(), base = CW.lin('#5a6f38'), bark = CW.lin('#54432f'), shade = CW.lin('#3c4a26');
+    BLOBS.forEach(([cx, cy, cz, r], b) => {
+      const s = new THREE.IcosahedronGeometry(1, 0).rotateY(b * 1.3).rotateX(b * 0.7), g = s.index ? s.toNonIndexed() : s, p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).normalize(); const k = r * (0.85 + 0.35 * H(Math.round(v.x * 50) + b * 131, Math.round(v.y * 50 + v.z * 90), seed));
+        const x = cx + v.x * k, y = cy + v.y * k * 0.95, z = cz + v.z * k; pos.push(x, y, z);
+        w.set(x, y - 6.4, z).normalize().add(v).normalize(); nor.push(w.x, w.y, w.z);      // half the clump's own roundness, half the whole crown's
+        const t = 0.5 + 0.85 * smooth(2.8, 11.5, y); col.push(base.r * t, base.g * t, base.b * t); leaf.push(1);
+      }
+    });
+    const stem = new THREE.CylinderGeometry(0.35, 0.6, 4.6, 5, 1, true).translate(0, 2.32, 0).toNonIndexed(), disc = new THREE.CircleGeometry(4.8, 7).rotateX(-Math.PI / 2).translate(0.9, 0, 0.7).toNonIndexed();
+    for (const [g, c] of [[stem, bark], [disc, shade]]) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), g === disc ? 0 : p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b); leaf.push(0); } }
+    const g = new THREE.BufferGeometry(), A = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k));
+    A('position', pos, 3); A('normal', nor, 3); A('color', col, 3); A('aLeaf', leaf, 1);
     return g;
   }
   function join(list) {
@@ -50,19 +61,26 @@
     const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }); m.envMapIntensity = 0.8;
     m.onBeforeCompile = function (sh) {
       THREE.Material.prototype.onBeforeCompile.call(this, sh);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aTree; varying vec3 vLeaf;')
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aTree; attribute float aLeaf; varying vec3 vLeaf; varying float vCrown;')
         .replace('#include <begin_vertex>', `float th = fract(aTree.x * 0.1371 + aTree.z * 0.0893), th2 = fract(aTree.x * 0.0517 - aTree.z * 0.1931);
           float ca = cos(th * 6.283), sa = sin(th * 6.283);
-          vec3 transformed = vec3(ca * position.x - sa * position.z, position.y * (0.8 + 0.45 * th2), sa * position.x + ca * position.z) * aTree.w + aTree.xyz;
+          // no two crowns alike: drawn out one way or the other, and leaning its own way
+          vec3 tp = position; tp.x *= 1.0 + aLeaf * (th2 - 0.5) * 0.5; tp.z *= 1.0 - aLeaf * (th2 - 0.5) * 0.4;
+          tp.xz += aLeaf * (vec2(fract(th * 7.3), fract(th * 13.1)) - 0.5) * max(tp.y - 6.0, 0.0) * 0.6;
+          vec3 transformed = vec3(ca * tp.x - sa * tp.z, tp.y * (0.8 + 0.45 * th2), sa * tp.x + ca * tp.z) * aTree.w + aTree.xyz;
+          vCrown = aLeaf;
           if (abs(position.y) < 0.01) transformed.y = aTree.y + 0.75;
           vLeaf = position * 1.0 + th * 17.0;
           #ifdef USE_COLOR
             vColor.rgb *= (0.72 + 0.6 * th2) * mix(vec3(1.0), vec3(1.18, 1.07, 0.75), step(0.86, th) * th2);
           #endif`);
       // clumps of leaves: light and dark patches over each crown
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLeaf;').replace('#include <color_fragment>', `#include <color_fragment>
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLeaf; varying float vCrown;').replace('#include <color_fragment>', `#include <color_fragment>
           { vec3 q = vLeaf * 1.25; float n = sin(q.x * 1.7 + sin(q.y * 1.3)) * sin(q.y * 1.9 + sin(q.z * 1.6)) * sin(q.z * 1.5 + sin(q.x * 1.1));
-            float fade = clamp(1.3 - fwidth(vLeaf.x) * 0.9, 0.0, 1.0); diffuseColor.rgb *= 1.0 + n * 0.75 * fade; }`);
+            float fade = clamp(1.3 - fwidth(vLeaf.x) * 0.9, 0.0, 1.0); diffuseColor.rgb *= 1.0 + n * 0.75 * fade;
+            // close to: sprays of leaves, lit at their tips and dark between, and tilted so the crown is not one smooth skin
+            if (vCrown > 0.5 && fade > 0.0) { vec3 g = floor(vLeaf * 5.0 + 0.6 * sin(vLeaf.yzx * 9.0)); float r = fract(sin(dot(g, vec3(12.99, 78.23, 37.72))) * 43758.5);
+              diffuseColor.rgb *= mix(1.0, 0.5 + r * 1.05, clamp(1.4 - fwidth(vLeaf.x) * 7.0, 0.0, 1.0)); } }`);
     };
     m.customProgramCacheKey = () => 'cw-tree';
     const caps = [[9000, 9000, 9000][q], 6000, [9000, 20000, 34000][q], [5000, 10000, 16000][q]];

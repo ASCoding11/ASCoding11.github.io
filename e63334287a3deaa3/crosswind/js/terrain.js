@@ -18,7 +18,10 @@
   // ---------------------------------------------------------------- the height
   const ends = []; for (const id of CW.FIELD_IDS) for (const e of CW.FIELDS[id].ends) ends.push(e);
   const lakeNear = (x, z) => { let k = 1; for (const q of L.lakes) { const c = Math.cos(q.rot), s = Math.sin(q.rot), a = ((x - q.x) * c + (z - q.z) * s) / q.rx, b = (-(x - q.x) * s + (z - q.z) * c) / q.rz; k *= smooth(1.0, 1.7, Math.sqrt(a * a + b * b)); } return k; };
+  const pq = {};
   T.height = function (x, z) {
+    // a pad's plane is carried one grid cell past its edge: the mesh's triangles that reach over the edge then lie in it too
+    for (let i = 0; i < 4; i++) { const f = CW.FIELDS[CW.FIELD_IDS[i]]; if (Math.abs(x - f.x) > 2100 || Math.abs(z - f.z) > 2100) continue; f.uv(x, z, pq); if (Math.abs(pq.u) < f.pad.u + 46 && Math.abs(pq.v) < f.pad.v + 46) return f.elev + (f.rise ? f.rise * pq.u / f.len : 0); }
     let h = CW.roughHeight(x, z);
     const s = CW.shore(x, z); if (s < 0) return h;
     if (s < 45) return lerp(-0.6, h, s / 45);
@@ -231,7 +234,7 @@
     uni = {
       tHeight: W.U.tHeight, uDom: W.U.uDom, tNorm: { value: nTex }, tLand: { value: lTex }, tNz: { value: noiseTex() }, tCrown: { value: crownTex() }, tTab: { value: tabTex }, tSeg: { value: road.seg }, tCell: { value: road.cell },
       uLod: { value: new THREE.Vector4() }, uPad: { value: pads }, uPadH: { value: padH }, uTown: { value: towns }, uWet: W.U.uWet, uNight: W.U.uNight, uEmis: W.U.uEmis,
-      cPasture: C('#68773f'), cMeadow: C('#767f46'), cWheat: C('#768647'), cBarley: C('#a0985e'), cPlough: C('#6B5440'), cRape: C('#b3a53e'), cHedge: C('#31421f'), cLane: C('#9a8a6b'),
+      cPasture: C('#68773f'), cMeadow: C('#767f46'), cWheat: C('#768647'), cBarley: C('#a0985e'), cPlough: C('#6B5440'), cRape: C('#b3a53e'), cHedge: C('#3f5429'), cLane: C('#9a8a6b'),
       cLeaf: C('#4b602f'), cFir: C('#354b33'), cMoor: C('#7A7048'), cRock: C('#77736C'), cRock2: C('#5c554d'), cScree: C('#8E887D'), cSnow: C('#E9EEF3'), cSand: C('#C9B78F'), cWetSand: C('#8C7B5E'),
       cRoad: C('#56585a'), cPaint: C('#cfd0c6'), cStreet: C('#6c6c6a'), cYard: C('#8c8578'), cGarden: C('#66753f'), cRiver: C('#4b4a3a')
     };
@@ -289,7 +292,7 @@
       // the margin: hedge on most edges, a paler headland on the rest, a lane along some block edges
       float hasH = step(rnd(ivec2(ex < ez ? k : m + 3, ex < ez ? kb + 9 : mb + 9)).x, 0.62);
       col = mix(col, cPasture * 0.9, line(e, 7.0, fw) * 0.5);
-      hedge = line(e, 2.6, fw) * max(hasH, step(eb, min(ex, ez)));
+      hedge = line(e, 1.4, fw) * max(hasH, step(eb, min(ex, ez)));
       if (rnd(b + ivec2(31, 7)).w > 0.55) col = mix(col, cLane, line(eb, 2.2, fw));
     }
     vec3 road(vec2 p, float fw, vec3 col, inout float rough){
@@ -331,9 +334,11 @@
       // farmland
       float farm = smoothstep(0.35, 0.65, lnd.r), hedge = 0.0;
       if (farm > 0.001) { vec3 fc; float hg; field(p, fw, farm, fc, hg); col = mix(col, fc * (0.9 + 0.2 * n1.r), farm); hedge = hg * farm; }
-      col = mix(col, cHedge * (0.7 + 0.7 * n0.b), hedge);
+      col = mix(col, cHedge * (0.7 + 0.7 * n0.b), hedge * (0.35 + 0.65 * smoothstep(0.3, 0.6, n0.r * 0.5 + n1.g * 0.5)));      // thick here, thin there
       // the towns: streets, yards, gardens
-      float urban = smoothstep(0.3, 0.6, lnd.b);
+      // the edge of a town is frayed: streets run out into the fields and fields reach in
+      float fray = ((n1.r - 0.5) * 0.8 + (n2.g - 0.5) * 0.9) * step(0.02, lnd.b) * (1.0 - smoothstep(0.7, 0.98, lnd.b));
+      float urban = smoothstep(0.3, 0.6, lnd.b + fray);
       if (urban > 0.001) {
         for (int i = 0; i < 5; i++) {
           vec4 t = uTown[i]; vec2 r = p - t.xy; if (dot(r, r) > t.z * t.z * 1.9) continue;

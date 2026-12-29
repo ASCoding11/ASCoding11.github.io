@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const A = CW.audio = {}, { clamp, KT } = CW;
-  let ac = null, master, engine, world, ui, noise, loops = null, live = 0, gearT = 0, hornT = 0, thunderT = 12, onApron = false, rnd = CW.rand(7);
+  let ac = null, master, engine, world, ui, boom, noise, loops = null, live = 0, gearT = 0, hornT = 0, thunderT = 12, onApron = false, rnd = CW.rand(7);
 
   const gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); live++; return g; };
   const filter = (type, f, to, q) => { const n = ac.createBiquadFilter(); n.type = type; n.frequency.value = f; if (q) n.Q.value = q; n.connect(to); live++; return n; };
@@ -15,7 +15,7 @@
     if (ac) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     try { ac = new C(); } catch (e) { return; }
     master = ac.createGain(); const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination); live += 2;
-    engine = gain(0, master); world = gain(0, master); ui = gain(0.7, master);
+    engine = gain(0, master); world = gain(0, master); ui = gain(0.7, master); boom = gain(1, master);
     noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noise.getChannelData(0), r = CW.rand(3); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1;
     const layer = (to, type, f, q) => { const g = gain(0, to), fl = filter(type, f, g, q); return { g, fl }; };
     const L = loops = {};
@@ -55,7 +55,7 @@
     flaps: () => { const o = tone(230, 0, 1.6, 0.06, 'sawtooth', world); o.frequency.linearRampToValueAtTime(250, ac.currentTime + 1.5); burst('lowpass', 500, 0, 1.6, 0.12); },
     gear: () => { burst('lowpass', 250, 0, 0.3, 0.9); burst('bandpass', 700, 0.1, 2.6, 0.12); burst('lowpass', 200, 2.7, 0.35, 0.9); },
     chirp: v => { burst('bandpass', 1700, 0, 0.12 + v * 0.2, 0.25 + v * 0.5, 6); burst('lowpass', 140, 0, 0.3, 0.3 + v * 0.8); },
-    crash: () => { burst('lowpass', 400, 0, 1.8, 1.2); burst('bandpass', 1200, 0.05, 0.9, 0.5, 1); },
+    crash: () => { burst('lowpass', 400, 0, 1.8, 1.2, 0.7, boom); burst('bandpass', 1200, 0.05, 0.9, 0.5, 1, boom); },
     thunder: () => { burst('lowpass', 120, 0, 3.5, 0.9); burst('lowpass', 70, 0.6, 3, 0.9); },
     gull: () => { for (let i = 0; i < 3; i++) { const o = tone(1500, i * 0.28, 0.2, 0.025, 'triangle', world); o.frequency.exponentialRampToValueAtTime(900, ac.currentTime + i * 0.28 + 0.2); } },
     bell: () => { tone(1180, 0, 0.5, 0.02, 'sine', world); tone(1490, 0.33, 0.4, 0.015, 'sine', world); }
@@ -68,7 +68,7 @@
   A.reset = () => { gearT = 0; hornT = 0; thunderT = 12; };
 
   A.init = () => {
-    const start = () => { build(); if (ac && ac.state === 'suspended') ac.resume(); };
+    const start = () => { build(); if (ac && ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => 0); };      // 'suspended', or 'interrupted' after a call on an iPhone
     for (const n of ['pointerdown', 'keydown', 'touchend']) addEventListener(n, start, true);
     document.addEventListener('click', e => { if (ac && e.target.closest && e.target.closest('#screens button')) A.play('paper'); });
     CW.on('touchdown', e => A.play('chirp', clamp(-e.vs / 3, 0, 1)));

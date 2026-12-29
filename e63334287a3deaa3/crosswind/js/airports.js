@@ -11,19 +11,20 @@
   function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
   function speckle(g, w, h, n, cols, size) { for (let i = 0; i < n; i++) { g.fillStyle = cols[rnd() * cols.length | 0]; g.fillRect(rnd() * w, rnd() * h, size * (0.5 + rnd()), size * (0.5 + rnd())); } }
   // the paved surface's grain, patched in the shader from the ground's own metres so it holds up from 2 m
-  function surfaceMat(tex, o) {
+  // grain: [cells per metre of the finest grain, strength of the two finer grains]
+  function surfaceMat(tex, o, grain) {
     const m = new THREE.MeshStandardMaterial(Object.assign({ map: tex, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }, o || {}));
     m.envMapIntensity = 0.7;
     m.onBeforeCompile = function (sh) {
-      THREE.Material.prototype.onBeforeCompile.call(this, sh); sh.uniforms.uWet = W.U.uWet;
+      THREE.Material.prototype.onBeforeCompile.call(this, sh); sh.uniforms.uWet = W.U.uWet; sh.uniforms.uGrain = { value: new THREE.Vector2(...(grain || [9, 1])) };
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vGp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGp = position.xz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-          varying vec2 vGp; uniform float uWet;
+          varying vec2 vGp; uniform float uWet; uniform vec2 uGrain;
           float gh(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
           float gn(vec2 p){ vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), u.x), mix(gh(i + vec2(0, 1)), gh(i + 1.0), u.x), u.y); }`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           { float fw = length(fwidth(vGp));
-            float grain = (gn(vGp * 9.0) - 0.5) * clamp(1.0 - fw * 7.0, 0.0, 1.0) * 0.4 + (gn(vGp * 1.7) - 0.5) * clamp(1.3 - fw, 0.0, 1.0) * 0.18 + (gn(vGp / 7.0) - 0.5) * 0.16 + (gn(vGp / 41.0) - 0.5) * 0.14;
+            float grain = (gn(vGp * uGrain.x) - 0.5) * clamp(1.0 - fw * uGrain.x * 0.78, 0.0, 1.0) * 0.4 + (gn(vGp * 1.7) - 0.5) * clamp(1.3 - fw, 0.0, 1.0) * 0.18 * uGrain.y + (gn(vGp / 7.0) - 0.5) * 0.16 + (gn(vGp / 41.0) - 0.5) * 0.14;
             diffuseColor.rgb *= (1.0 + grain) * (1.0 - 0.4 * uWet); }`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, 0.28 + 0.5 * smoothstep(0.35, 0.65, gn(vGp / 5.0)), uWet);');
     };
@@ -91,16 +92,23 @@
   }
   function gravel(f) {
     const [c, g] = canvas(2048, 128), L = f.len + 30, hw = f.wid / 2 + 2;
-    g.fillStyle = '#978c7b'; g.fillRect(0, 0, 2048, 128); speckle(g, 2048, 128, 14000, ['#a79c8a', '#827868', '#b7ad9b', '#6f6658'], 2);
-    for (const y of [64 - 9, 64 + 9]) { g.fillStyle = 'rgba(190,178,156,.55)'; g.fillRect(0, y - 3, 2048, 6); g.fillStyle = 'rgba(80,70,56,.35)'; for (let x = 0; x < 2048; x += 14) g.fillRect(x, y - 2 + (rnd() - 0.5) * 3, 12, 2 + rnd() * 2); }
-    for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(96,106,60,.6)'; g.beginPath(); g.ellipse(rnd() * 2048, 64 + (rnd() - 0.5) * 8, 2 + rnd() * 9, 1 + rnd() * 3, 0, 0, 7); g.fill(); }
+    // fine stones seen from a metre or two up are nearly smooth: broad soft patches, two paler wheel tracks 1.9 m
+    // apart that wander and fade, and tufts of grass up the middle
+    const mpv = hw * 2 / 128, wav = (step) => { const t = []; let a = rnd(), b = rnd(); for (let x = 0; x < 2048; x++) { if (x % step === 0) { a = b; b = rnd(); } const u = (x % step) / step; t.push(a + (b - a) * u * u * (3 - 2 * u)); } return t; };
+    g.fillStyle = '#978c7b'; g.fillRect(0, 0, 2048, 128); speckle(g, 2048, 128, 9000, ['rgba(180,170,152,.22)', 'rgba(110,100,84,.2)'], 1.5);
+    for (let i = 0; i < 260; i++) { const x = rnd() * 2048, y = rnd() * 128, r = 6 + rnd() * 26, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rnd() < 0.5 ? 'rgba(118,106,86,.22)' : 'rgba(172,162,142,.2)'); gr.addColorStop(1, 'rgba(150,140,120,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    for (const side of [-1, 1]) {
+      const off = wav(70), wide = wav(31), str = wav(47);
+      for (let x = 0; x < 2048; x++) { const y = 64 + (side * 0.95 + (off[x] - 0.5) * 0.3) / mpv, r = (0.28 + 0.22 * wide[x]) / mpv, gr = g.createLinearGradient(0, y - r, 0, y + r), a = 0.25 + 0.4 * str[x]; gr.addColorStop(0, 'rgba(190,178,154,0)'); gr.addColorStop(0.5, 'rgba(190,178,154,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(190,178,154,0)'); g.fillStyle = gr; g.fillRect(x, y - r, 1, r * 2); }
+    }
+    { const grow = wav(23); for (let i = 0; i < 9000; i++) { const x = rnd() * 2048 | 0; if (grow[x] < 0.45) continue; g.fillStyle = ['rgba(96,110,58,.5)', 'rgba(122,128,70,.45)', 'rgba(78,92,48,.5)'][rnd() * 3 | 0]; g.fillRect(x, 64 + (rnd() - 0.5) * (rnd() + 0.2) * 1.0 / mpv, 1 + rnd() * 2, 1 + rnd() * 2); } }
     // ragged edges: bites out of both sides
     const im = g.getImageData(0, 0, 2048, 128), edge = [new Float32Array(2048), new Float32Array(2048)];
     for (const e of edge) { let a = 8, b = 8; for (let x = 0; x < 2048; x++) { if (x % 9 === 0) { a = b; b = 2 + rnd() * 12; } e[x] = a + (b - a) * (x % 9) / 9; } }
     for (let x = 0; x < 2048; x++) for (let k = 0; k < 2; k++) for (let y = 0; y < 26; y++) {      // a soft, broken fade into the grass over a metre or two
       const t = CW.clamp((y - edge[k][x] + 5 + (rnd() - 0.5) * 7) / 10, 0, 1); im.data[((k ? 127 - y : y) * 2048 + x) * 4 + 3] = 255 * t * t * (3 - 2 * t); }
     g.putImageData(im, 0, 0);
-    strip(f, -L / 2, L / 2, -hw, hw, 0.05, surfaceMat(tex(c), { transparent: true, depthWrite: false, roughness: 1 }));
+    strip(f, -L / 2, L / 2, -hw, hw, 0.05, surfaceMat(tex(c), { transparent: true, depthWrite: false, roughness: 1 }, [24, 0.5]));
   }
   function paved(f) {
     const [c, g] = canvas(64, 128); g.fillStyle = '#595b5d'; g.fillRect(0, 0, 64, 128); speckle(g, 64, 128, 900, ['#585a5c', '#404244', '#626058'], 1.5);

@@ -260,6 +260,23 @@ if (IDS.includes('isobar')) {
     yes(id, `${assist}: autopilot lands on one engine`, !l.crashed && l.controls.parkBrake && off < 15, l.crashed || `max ${off.toFixed(1)} m`);
   }
 }
+// ---- the airliner's autopilot flare in the made air, on Merrin's own ground: calm to a 10 kt tailwind, gusts, and across
+if (IDS.includes('isobar')) {
+  const real = { ground: (x, z, o) => { o.h = CW.roughHeight(x, z); o.nx = 0; o.ny = 1; o.nz = 0; o.surface = CW.fieldSurface(x, z) || 'grass'; return o; }, wind: CW.Air.wind, obstacle: () => null };
+  let worst = 0, where = '', tail = 0;
+  for (const assist of ['realistic', 'easy']) for (const [id, back] of [['09', 270], ['27', 90]]) for (const [dir, k, gust] of [[0, 0, 0], [back, 5, 0], [back, 10, 0], [back, 10, 3], [back - 20, 9, 3], [back + 180, 10, 3], [180, 10, 3]]) for (let seed = 1; seed <= 5; seed++) {
+    CW.setWeather({ weather: 'scattered', wind: { dir: (dir + 360) % 360, kt: k, gust }, seed });
+    const c = CW.Craft('isobar', { assist, seed }); c.reset(CW.place({ craft: 'isobar', field: 'merrin', runway: id, start: 'final' }), real);
+    const end = CW.end('merrin', id), a = CW.Auto(c); a.engage({ nav: 'land', end }); events.length = 0; let td = null;
+    for (let i = 0; i < 500 / DT && !c.crashed && !td; i++) { a.step(DT); c.step(DT, real); td = events.find(e => e.name === 'touchdown'); }
+    const fpm = td && !c.crashed ? -td.vs / FPM : 9999;
+    if (fpm > worst) { worst = fpm; where = `${assist} ${id} wind ${dir}/${k}g${gust} seed ${seed}`; }
+    if (td) tail = Math.max(tail, -CW.nav.approach(td, end, {}).toThr);
+  }
+  CW.setWeather({ weather: 'clear', wind: { dir: 0, kt: 0 }, turb: 0 });
+  check('isobar', `autopilot touchdown, worst of 280 (${where})`, worst, 0, 350, 'fpm');
+  check('isobar', 'autopilot touchdown, furthest past the threshold', tail, 150, 900, 'm');
+}
 // ---- no energy from nowhere: engine off, still air, random controls
 {
   const r = CW.rand(7); let worst = 0;

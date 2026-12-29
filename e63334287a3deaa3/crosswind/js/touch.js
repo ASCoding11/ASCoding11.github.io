@@ -65,7 +65,7 @@
     let down = false;
     lets.push(drag(el.brake, () => {
       if (down) return; down = true; t.brake = true; const now = performance.now();
-      if (now - brakeAt < 350) { CW.emit('action', { id: 'parkBrake' }); brakeAt = 0; } else brakeAt = now;
+      if (now - brakeAt < 350) { CW.emit('action', { id: 'parkBrake' }); brakeAt = 0; t.brake = false; } else brakeAt = now;      // (still braking would let the parking brake straight off again)
     }, () => { down = false; t.brake = false; }));
     words();
     document.addEventListener('backroom:lang', words);

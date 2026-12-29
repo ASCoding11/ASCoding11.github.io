@@ -11,30 +11,31 @@
 
   // ---- inner loops: each writes c (the controls sent)
   function path(gT, dt) {                                   // hold a flight path angle with the elevator
-    const o = O(), gam = Math.asin(clamp(o.vs / Math.max(o.tas, 8), -1, 1)), e = gT - gam; m.gi = clamp(m.gi + e * dt * 1.2, -0.5, 0.5);
-    c.pitch = clamp(3.2 * e + m.gi - 0.7 * sim().craft.omega.x, -1, 1); }
+    const o = O(), jet = S().jet, gam = Math.asin(clamp(o.vs / Math.max(o.tas, 8), -1, 1)), e = gT - gam; m.gi = clamp(m.gi + e * dt * (jet ? 0.9 : 1.2), -0.5, 0.5);
+    c.pitch = clamp((jet ? 2.6 : 3.2) * e + m.gi - (jet ? 2.2 : 0.7) * sim().craft.omega.x, -1, 1); }
   function vsHold(vs, dt) { path(Math.asin(clamp(vs / Math.max(O().tas, 12), -0.4, 0.4)), dt); }
   function altHold(alt, dt, lim) { lim = lim || 3; vsHold(clamp(0.12 * (alt - O().alt), -lim, lim), dt); }
-  function climbAt(ias, dt) { const o = O(), e = o.ias - ias; m.ci = clamp(m.ci + e * dt * 0.004, -0.05, 0.2); path(clamp(0.025 * e + m.ci, -0.12, 0.22), dt); }
+  function climbAt(ias, dt) { const o = O(), e = o.ias - ias; m.ci = clamp(m.ci + e * dt * 0.004, -0.05, 0.2); path(clamp(0.025 * e + m.ci, -0.3, 0.22), dt); }
   function bank(b, dt) { const o = O(); c.roll = clamp(2.2 * (b - o.bank) + 0.5 * sim().craft.omega.z, -1, 1); }
   function head(h, dt, max, useTrack) { const o = O(); bank(clamp(1.3 * wrap(h - (useTrack ? o.track : o.hdg)), -(max || 25 * DEG), max || 25 * DEG), dt); }
   function speed(ias, dt) { const o = O(), a = (o.ias - m.lastIas) / dt; m.thr = clamp(m.thr + dt * (0.035 * (ias - o.ias) - 0.09 * a) * (S().jet ? 0.5 : 1), 0, 1); c.throttle = m.thr; }
   function steerGround(h) { c.yaw = clamp(2.5 * wrap(h - O().hdg) + 0.6 * sim().craft.omega.y, -1, 1); }
   function goTo(p, dt, alt, ias) { const pos = sim().craft.pos; head(Math.atan2(p.x - pos.x, -(p.z - pos.z)), dt, 25 * DEG, true); if (alt != null) altHold(alt, dt, 4); if (ias != null) speed(ias, dt); }
-  function taxiTo(p, dt, fast) { const pos = sim().craft.pos, o = O(), h = Math.atan2(p.x - pos.x, -(p.z - pos.z)), off = Math.abs(wrap(h - o.hdg)), gsT = off > 0.35 ? 3 : (fast || 7);
-    steerGround(h); c.parkBrake = false; c.throttle = clamp(0.22 + 0.12 * (gsT - o.gs), 0, 0.6); c.brake = o.gs > gsT + 1.5 ? 1 : 0; c.pitch = 0; c.roll = 0; }
+  function taxiTo(p, dt, fast) { const pos = sim().craft.pos, o = O(), h = Math.atan2(p.x - pos.x, -(p.z - pos.z)), off = Math.abs(wrap(h - o.hdg)), gsT = off > 0.35 ? 2.5 : (fast || 6);
+    steerGround(h); if (o.gs > 4) c.yaw = clamp(c.yaw, -0.3, 0.3); c.parkBrake = false; c.throttle = clamp(0.22 + 0.12 * (gsT - o.gs), 0, 0.6); c.brake = o.gs > gsT + 1.5 && off < 0.1 ? 1 : 0; c.pitch = 0; c.roll = 0; }
   function takeoff(end, dt, climbIas) { const o = O(), s = S(), a = CW.nav.approach(sim().craft.pos, end, {}); c.parkBrake = false; c.brake = 0; c.throttle = m.thr = 1;
     if (o.onGround) { steerGround(end.hdg - clamp(a.across * 0.02, -0.15, 0.15)); c.roll = 0; c.pitch = o.ias >= s.v.r ? 0.4 : 0; }
-    else { c.yaw = 0; head(end.hdg, dt, 12 * DEG); climbAt(climbIas || s.v.y, dt); } }
+    else { c.yaw = 0; head(end.hdg, dt, 12 * DEG); if (o.agl < 12) c.pitch = clamp(3 * ((s.jet ? 10 : 7) * DEG - o.pitch) - 0.6 * sim().craft.omega.x, -0.5, 0.6); else climbAt(climbIas || s.v.y, dt); } }
   // down the approach to a stop. o: { ias, flare (m), bad }
   function land(dt, q) { const o = O(), s = S(), e = sim().tuned, a = appr(), f = CW.FIELDS[e.field], bad = v === 'bad';
     const ias = (q && q.ias) || s.v.app, side = bad ? 0.3 * f.wid : 0, flareH = bad ? -1 : (q && q.flare) || (s.jet ? 8 : 4);
-    if (m.down || (o.onGround && m.flown)) { m.down = true; c.throttle = m.thr = 0; c.pitch = s.tail ? 0.6 : 0; c.roll = 0; c.brake = 1; c.yaw = 0; if (s.jet) { c.reverse = o.gs > 25; c.spoilers = 1; }
-      steerGround(e.hdg - clamp((a.across - side) * 0.03, -0.2, 0.2)); return; }
+    if (m.down || (o.onGround && m.flown)) { m.down = true; c.throttle = m.thr = 0; c.pitch = s.tail && o.gs < 11 ? 0.6 : 0; c.roll = 0; c.brake = s.tail && o.gs > 8 ? 0 : 1; c.yaw = 0; if (s.jet) { c.reverse = o.gs > 25; c.spoilers = 1; }
+      steerGround(e.hdg - clamp((a.across - side) * (s.tail ? 0.01 : 0.03), -0.2, 0.2)); if (s.tail) c.yaw = clamp(3.5 * wrap(e.hdg - clamp((a.across - side) * 0.01, -0.2, 0.2) - o.hdg) + 1.2 * sim().craft.omega.y, -1, 1); return; }
     m.flown = true; c.flaps = (q && q.flaps != null) ? q.flaps : s.ldFlap; c.gear = 1; c.brake = 0; c.yaw = 0;
     const hT = e.hdg - clamp(Math.atan((a.across - side) / Math.max(150, Math.min(900, a.toThr * 0.35 + 150))), -0.6, 0.6); head(hT, dt, 22 * DEG, o.gs > 15);
-    if (o.agl < flareH) { c.throttle = m.thr = 0; vsHold(o.agl > 1 ? -0.9 : -0.35, dt); if (o.agl < 2) bank(0, dt); }
-    else { const long = bad ? 250 : 0, high = a.high - long * Math.tan(e.gs); vsHold(clamp(-o.gs * Math.sin(e.gs) - 0.3 * high, -(s.jet ? 7.5 : 5.5), 1.5) - (bad && o.agl < 15 ? 1.6 : 0), dt); speed(ias, dt); } }
+    const rise = clamp(o.vs - (o.agl - (m.lastAgl == null ? o.agl : m.lastAgl)) / dt, -4, 4); m.rise = m.rise == null ? 0 : m.rise + (rise - m.rise) * 0.1; m.lastAgl = o.agl;   // how fast the ground itself climbs under him
+    if (o.agl < Math.max(flareH, s.jet && !bad ? -o.vs * 2.4 : 0)) { c.throttle = m.thr = 0; vsHold(m.rise + (o.agl > 1.2 ? -0.9 : -0.35), dt); if (o.agl < 2) bank(0, dt); if (sim().craft.assist !== 'easy' && o.agl < (s.jet ? 6 : 2.5)) { m.feet = true; c.yaw = clamp(0.9 * wrap(e.hdg - o.hdg) + 0.5 * sim().craft.omega.y, -0.6, 0.6); bank(clamp(-0.02 * (a.across - side), -0.07, 0.07), dt); } }
+    else { const long = bad ? 250 : 0, high = a.high - long * Math.tan(e.gs); vsHold(clamp(-o.gs * Math.sin(e.gs) - 0.3 * high, -(s.jet ? Math.min(7.5, 4.2 + o.agl * 0.02) : 5.5), 1.5) - (bad && o.agl < 15 ? 1.6 : 0), dt); speed(ias, dt); } }
 
   // ---- what each flight's steps ask for
   const F = {
@@ -58,12 +59,13 @@
     glide(ph, dt) { const o = O(), e = sim().tuned;
       if (ph === 'cruise') { bank(0, dt); altHold(3500 * FT, dt); return; }
       c.throttle = 0; const a = appr();
-      if (o.agl < 4 || m.down || (o.onGround && m.flown)) { land(dt); return; }
-      m.flown = true; const out = clamp(a.toThr, 0, 1700), tx = e.x - Math.sin(e.hdg) * out, tz = e.z + Math.cos(e.hdg) * out, pos = sim().craft.pos, far = Math.hypot(tx - pos.x, tz - pos.z);
+      if (o.agl < 9 || m.down || (o.onGround && m.flown)) { land(dt, { flare: 9 }); return; }
+      m.flown = true; const out = 2600, tx = e.x - Math.sin(e.hdg) * out, tz = e.z + Math.cos(e.hdg) * out, pos = sim().craft.pos, far = Math.hypot(tx - pos.x, tz - pos.z);
       if (!m.final && (far < 250 || (Math.abs(a.across) < 120 && a.toThr > 0))) m.final = true;
       if (m.final) head(e.hdg - clamp(Math.atan(a.across / 300), -0.6, 0.6), dt, 25 * DEG, true); else head(Math.atan2(tx - pos.x, -(tz - pos.z)), dt, 25 * DEG, true);
-      const high = m.final ? a.high : 0; c.flaps = !m.final ? 0 : high > 45 ? 3 : high > 20 ? Math.max(c.flaps || 0, 2) : high > 5 ? Math.max(c.flaps || 0, 1) : (c.flaps || 0);
-      climbAt((c.flaps >= 2 ? 63 : 68) * KT + (high > 80 ? 8 * KT : 0), dt); },
+      const need = Math.atan2(sim().craft.pos.y - e.aimElev, Math.max(50, a.dist)) / DEG;     // how steep the way down to the aiming mark is: clean he manages about 6.5 degrees, full flap 10
+      c.flaps = !m.final ? 0 : need > 10.5 ? 3 : need > 9 ? Math.max(c.flaps || 0, 2) : need > 7.8 ? Math.max(c.flaps || 0, 1) : need < 6.6 ? 0 : (c.flaps || 0);
+      climbAt((c.flaps >= 2 ? 63 : 68) * KT + (need > 12 ? 8 * KT : 0), dt); },
     island(ph, dt) { const d = stepDef(), o = O();
       if (ph === 'away') { takeoff(CW.FIELDS.alder.ends[0], dt, 75 * KT); return; }
       const goal = CW.FIELDS.gannet.ends[0], a = CW.nav.approach(sim().craft.pos, goal, {});
@@ -78,12 +80,13 @@
     CW.test.release(); CW.test.freeze(true); const o2 = opts.mode === 'free' ? opts : Object.assign({}, CW.flights.options(opts.mode, opts.id), opts);
     await CW.test.start(o2); CW.test.events(); const k = sim().craft.controls; m.thr = k.throttle; m.lastIas = O().ias; c.flaps = k.flaps; c.gear = k.gear; return P.status(); };
   P.status = function () { const st = CW.test.state(), ph = CW.flights.phase(); return { state: st.state, t: st.time, phase: ph ? ph.id : null, index: ph ? ph.index : -1, crashed: st.crashed, result: st.result, err: m.err || null,
-    ias: st.craft ? +(st.craft.out.ias / KT).toFixed(1) : 0, altFt: st.craft ? Math.round(st.craft.out.alt / FT) : 0, agl: st.craft ? +st.craft.out.agl.toFixed(1) : 0, log }; };
+    ias: st.craft ? +(st.craft.out.ias / KT).toFixed(1) : 0, altFt: st.craft ? Math.round(st.craft.out.alt / FT) : 0, agl: st.craft ? +st.craft.out.agl.toFixed(1) : 0, log, note: st.craft ? (() => { const a = appr(), o = O(); return 'toThr ' + Math.round(a.toThr) + ' across ' + Math.round(a.across) + ' high ' + Math.round(a.high) + ' vs ' + o.vs.toFixed(1) + ' thr ' + sim().craft.controls.throttle.toFixed(2) + ' flaps ' + sim().craft.controls.flaps + ' pitch ' + (o.pitch / DEG).toFixed(1) + ' stick ' + sim().craft.controls.pitch.toFixed(2) + ' ' + o.surface + ' bank ' + (o.bank / DEG).toFixed(1) + ' hdg ' + (o.hdg / DEG).toFixed(1) + ' brake ' + sim().craft.controls.brake + ' yaw ' + sim().craft.controls.yaw.toFixed(2); })() : '' }; };
   P.advance = function (seconds, dt) { dt = dt || 0.05; const key = sim().opts.mode === 'free' ? 'free' : sim().opts.id;
     for (let n = Math.round(seconds / dt); n > 0 && CW.state() === 'play'; n--) { const ph = CW.flights.phase(), id = ph ? ph.id : null;
       if (v === 'idle') c = {}; else if (v === 'throttle') c = { throttle: 1, parkBrake: false };
       else if (v === 'random') { if (rnd() < 0.1) c = { pitch: rnd() * 2 - 1, roll: rnd() * 2 - 1, yaw: rnd() * 2 - 1, throttle: rnd(), brake: rnd() < 0.3 ? 1 : 0, flaps: Math.floor(rnd() * S().flaps.length), parkBrake: rnd() < 0.2 }; }
       else F[key](id, dt);
+      if (v === 'good' || v === 'bad') { const o = O(); if (!o.onGround && sim().craft.assist !== 'easy' && !m.feet) c.yaw = clamp(0.18 * o.ball + 0.3 * sim().craft.omega.y, -0.25, 0.25); m.feet = false; }
       m.lastIas = O().ias; if (v !== 'idle') CW.test.input(c); CW.test.step(dt);
       for (const e of CW.test.events()) if (/touchdown|crash|liftoff|landed|modeEnd|stall/.test(e.name || e.type || e[0] || '')) log.push(e); }
     return P.status(); };

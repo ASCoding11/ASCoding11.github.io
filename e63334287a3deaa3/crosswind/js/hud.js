@@ -5,7 +5,7 @@
   'use strict';
   const H = CW.hud = {}, { KT, FT, FPM, DEG, clamp } = CW;
   const $ = CW.$, T = (s, v) => CW.t(s, v), lang = () => window.BackRoomLang ? BackRoomLang.get() : 'en';
-  let root, el = {}, shown = true, W = 1280, Hh = 720, mapImg = null, mapT = 0, sayT = 0, sheetT = 0, wide = false, lastAgl = 0, hidden = null, checklist = false, hintT = 0, big = false, markKey = '';
+  let root, el = {}, shown = true, W = 1280, Hh = 720, mapT = 0, sayT = 0, sheetT = 0, wide = false, lastAgl = 0, hidden = null, checklist = false, hintT = 0, big = false, markKey = '';
   const cache = new Map();
 
   function make(cls, parent, tag) { const e = document.createElement(tag || 'div'); e.className = cls; (parent || root).append(e); return e; }
@@ -75,7 +75,7 @@
     CW.on('view', e => { text(el.view, T(VIEW[e.view])); el.view.classList.add('on'); clearTimeout(el.viewT); el.viewT = setTimeout(() => el.view.classList.remove('on'), 2000); });
     CW.on('rate', () => { show(el.rate, CW.sim.rate > 1); text(el.rate, T('Time x{n}', { n: CW.sim.rate })); });
     CW.on('edge', e => { if (e.out) H.say(T('Turn back toward land.'), { kind: 'caution', hold: 8 }); });
-    CW.on('autopilot', e => H.say(T(e.on ? 'Autopilot on' : 'Autopilot off'), { kind: e.on ? 'info' : 'caution' }));
+    CW.on('autopilot', e => H.say(T(e.on ? 'Autopilot on' : e.why === 'low' ? 'Autopilot off. This landing is yours.' : 'Autopilot off'), { kind: e.on ? 'info' : 'caution', hold: e.why === 'low' ? 5 : 2.5 }));
     CW.on('flaps', () => { const c = CW.sim.craft; if (c) H.say(T('Flaps {f}', { f: c.spec.flapNames[c.controls.flaps] === 'UP' ? T('up') : c.spec.flapNames[c.controls.flaps] })); });
     CW.on('gear', e => H.say(T(e.down ? 'Gear down' : 'Gear up')));
     CW.on('tuned', e => H.say(T('Landing guide: {r}', { r: CW.FIELDS[e.field].code + ' ' + e.end })));
@@ -156,7 +156,7 @@
   // the map round the aircraft: 12 km across, north up
   function drawMap(s, goal) {
     const x = el.mapC.getContext('2d'), P = s.craft.pos, size = CW.LAND.size, N = 400, span = 12000, k = N / span;
-    if (!mapImg) mapImg = CW.World.mapImage(2048);
+    const mapImg = CW.World.mapImage();
     const m = mapImg.width / size, sx = (P.x - span / 2 + size / 2) * m, sz = (P.z - span / 2 + size / 2) * m;
     x.fillStyle = CW.COL.water; x.fillRect(0, 0, N, N); x.drawImage(mapImg, sx, sz, span * m, span * m, 0, 0, N, N);
     const px = a => (a - P.x) * k + N / 2, pz = a => (a - P.z) * k + N / 2;

@@ -41,6 +41,8 @@
 /crossbar/  /go/crossbar  200
 /crosslet  /go/crosslet  200
 /crosslet/  /go/crosslet  200
+/crosswind  /go/crosswind  200
+/crosswind/  /go/crosswind  200
 /daily  /go/daily  200
 /daily/  /go/daily  200
 /dark-splash  /go/dark-splash  200

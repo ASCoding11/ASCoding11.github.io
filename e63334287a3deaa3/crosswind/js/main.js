@@ -109,7 +109,7 @@
     if (n !== starting) return;
     CW.setWeather({ weather: o.weather, time: o.time, wind: o.wind, turb: o.turb, base: o.base, vis: o.vis, cover: o.cover, rain: o.rain, seed: o.seed });
     build(o.craft, true); const at = CW.place(o); await CW.World.ready(at);
-    place(o, at); (sim.warm || (sim.warm = {}))[o.craft] = 1;
+    CW.World.mapImage(); place(o, at); (sim.warm || (sim.warm = {}))[o.craft] = 1;
     frameOnce(1 / 60); if (CW.World.warm) await CW.World.warm(cam, inner);
     // the picture is clear before the clock starts
     $('fade').classList.remove('on'); await L.done(); await new Promise(r => setTimeout(r, 170)); if (n === starting) play();
@@ -121,9 +121,10 @@
     sim.chock = at.ground && !!at.field.rise; if (sim.chock) c.controls.parkBrake = true;      // on a sloping strip the brake holds it until there is power
     sim.ap = CW.Auto(c); sim.tuned = at.end.oneWay ? CW.FIELDS[at.field.id].ends[0] : at.end;
     now.pos.copy(c.pos); now.quat.copy(c.quat); prev.pos.copy(now.pos); prev.quat.copy(now.quat); sim.pose.pos.copy(now.pos); sim.pose.quat.copy(now.quat);
-    CW.input.reset(c); setView(o.view || CW.S.view); CW.flights.begin(sim); CW.hud.reset(); CW.audio.reset && CW.audio.reset(sim); CW.emit('begin', { mode: o.mode, id: o.id || null, craft: o.craft, field: o.field });
+    CW.input.reset(c); setView(o.view || CW.S.view); CW.flights.begin(sim); CW.hud.reset(); app.rate(1); CW.audio.reset && CW.audio.reset(sim); CW.emit('begin', { mode: o.mode, id: o.id || null, craft: o.craft, field: o.field });
   }
-  function play() { go('play'); last = 0; acc = 0; CW.input.clear(); CW.hud.show(true); CW.touch.show(CW.isTouch); upright(); if (document.hidden && !CW.testing) app.pause(); $('view').focus({ preventScroll: true }); }
+  // going to 'play' can pause at once (a phone held upright): then the pause menu has the screen, and Resume comes back here
+  function play() { go('play'); if (state !== 'play') return; last = 0; acc = 0; CW.input.clear(); CW.hud.show(true); CW.touch.show(CW.isTouch); upright(); if (lost || document.hidden && !CW.testing) app.pause(); $('view').focus({ preventScroll: true }); }
   app.pause = function () { if (state !== 'play') return; go('paused'); CW.input.clear(); CW.touch.show(false); CW.audio.silence(); CW.menus.show('pause'); };
   app.resume = function () { if (state !== 'paused' || lost) return; CW.menus.hide(); play(); };
   app.restart = () => app.start(sim.opts);
@@ -131,6 +132,7 @@
   // the title's picture: an aircraft standing on a field. o: { craft, field, weather, time }; also called as the free flight screen changes its choices
   app.preview = function (o) {
     if (state !== 'menu' && state !== 'boot') return Promise.resolve(); o = Object.assign({ craft: 'primer', field: 'alder', weather: 'scattered', time: 'day' }, o || {});
+    if (CW.CRAFT_IDS.indexOf(o.craft) < 0) o.craft = 'primer'; if (CW.FIELD_IDS.indexOf(o.field) < 0) o.field = 'alder';      // a save can name one this version does not have
     CW.setWeather(o); build(o.craft, false); const at = CW.place({ craft: o.craft, field: o.field, start: 'park' }), n = ++starting;
     return CW.World.ready(at).then(() => { if (n === starting) stand(at); });
   };
@@ -138,7 +140,15 @@
   function standing() { const o = sim.opts || {}; stand(CW.place({ craft: sim.built, field: sim.field ? sim.field.id : o.field, start: 'park' })); }
   // a mode says it is over (js/flights.js): r is the result the report shows
   CW.on('modeEnd', r => { if (state !== 'play' && state !== 'paused') return; sim.result = r; sim.said = true; go('report'); CW.input.clear(); CW.hud.show(false); CW.touch.show(false); CW.audio.silence(); CW.menus.show('report', r); });
-  CW.on('crash', e => { if (sim.dead || !sim.craft) return; sim.dead = { why: e.why, t: sim.t }; sim.ap.off(); sim.rate = 1; vc.spotOk = false; dress(); });
+  CW.on('crash', e => { if (sim.dead || !sim.craft) return; sim.dead = { why: e.why, t: sim.t }; sim.ap.off(); app.rate(1); vc.spotOk = false; dress();
+    const s = sim.spec.jet ? 3 : 1, P = sim.craft.pos; if (e.why === 'water') { CW.World.fx('spray', P, null, 3 * s); CW.World.fx('spray', P, null, 5 * s); } else { CW.World.fx('crash', P, null, 2 * s); for (let n = 0; n < 4; n++) CW.World.fx('smoke', P, null, 2 * s); } });
+  // tyre smoke or dust where the main wheels touch, and time back to normal for the roll-out
+  CW.on('touchdown', () => {
+    if (!sim.craft || sim.dead) return; if (sim.rate > 1) app.rate(1); const c = sim.craft; if (c.out.gs < 12) return;
+    const hard = c.out.surface === 'asphalt'; for (const w of sim.spec.gear) if (w.main) { v1.set(w.x || 0, w.y + 0.1, w.z || 0).applyQuaternion(c.quat).add(c.pos); CW.World.fx(hard ? 'tyre' : 'dust', v1, c.vel, sim.spec.jet ? 2 : 1); }
+  });
+  // Help changed during a flight counts from the next start, and Restart is one
+  CW.on('settings', e => { if (e.key === 'assist' && sim.opts) sim.opts.assist = CW.S.assist; });
   app.rate = r => { sim.rate = r; CW.emit('rate', { rate: r }); };
   CW.on('action', a => {
     const id = a.id;
@@ -146,8 +156,9 @@
     if (state !== 'play') return;
     if (id === 'view') setView(CW.VIEWS[(CW.VIEWS.indexOf(sim.view) + 1) % CW.VIEWS.length]); else if (/^view\d$/.test(id)) setView(CW.VIEWS[+id[4] - 1]);
     else if (id === 'lookReset') { look.tYaw = look.tPitch = 0; look.dist = 1; }
-    else if (id === 'rate' && !sim.craft.out.onGround && sim.opts.mode === 'free') app.rate(sim.rate >= 4 ? 1 : sim.rate * 2);
-    else if (id === 'nav') { const all = []; for (const f of CW.FIELD_IDS) for (const e of CW.FIELDS[f].ends) if (!e.oneWay) all.push(e); sim.tuned = all[(all.indexOf(sim.tuned) + 1) % all.length]; CW.emit('tuned', { field: sim.tuned.field, end: sim.tuned.id }); }
+    else if (id === 'rate' && (sim.rate > 1 || !sim.craft.out.onGround && !sim.dead && sim.opts.mode === 'free')) app.rate(sim.rate >= 4 || sim.craft.out.onGround ? 1 : sim.rate * 2);
+    else if (id === 'mute') { CW.set('mute', !CW.S.mute); CW.hud.say(CW.t(CW.S.mute ? 'Sound off' : 'Sound on')); }
+    else if (id === 'nav' && !CW.flights.set()) { const all = []; for (const f of CW.FIELD_IDS) for (const e of CW.FIELDS[f].ends) if (!e.oneWay) all.push(e); sim.tuned = all[(all.indexOf(sim.tuned) + 1) % all.length]; CW.emit('tuned', { field: sim.tuned.field, end: sim.tuned.id }); }
   });
 
   // ---------------------------------------------------------------- the loop
@@ -175,20 +186,25 @@
     requestAnimationFrame(frame); if (frozen || lost) return;
     const dt = Math.min(T.maxDt, Math.max(0, (t - (last || t)) / 1000)); last = t; CW.input.frame(dt);
     if (state === 'play') { acc += dt * sim.rate; while (acc >= T.step && state === 'play') { step(); acc -= T.step; } alpha = clamp(acc / T.step, 0, 1); draw(dt); }
-    else if (state === 'menu' || state === 'paused' || state === 'report') draw(state === 'menu' ? dt : 0);
+    else if (state === 'menu' || state === 'paused' || state === 'report') { draw(state === 'menu' ? dt : 0); if (CW.booted) CW.World.mapWork(4); }
   }
 
   // ---------------------------------------------------------------- the page: size, hidden, upright, the graphics card
   function resize() { const w = innerWidth, h = innerHeight; cam.aspect = inner.aspect = w / Math.max(1, h); CW.World.resize(w, h); CW.hud.resize(w, h); CW.emit('resize', { w, h }); upright(); }
   // a phone held upright: the flight waits under a card that says so; menus work upright
-  function upright() { const r = $('rotate'), up = CW.isTouch && innerHeight > innerWidth && (state === 'play' || state === 'paused'); if (up && state === 'play') app.pause(); if (up && !$('rotateTx').textContent) $('rotateTx').textContent = CW.t('Turn your phone sideways to fly.'); r.hidden = !up; }
+  function upright() { const r = $('rotate'), up = CW.isTouch && innerHeight > innerWidth && (state === 'play' || state === 'paused'); if (up && state === 'play') app.pause(); if (up) $('rotateTx').textContent = CW.t('Turn your phone sideways to fly.'); r.hidden = !up; }
+  // The Leaderboard button (stats.js) is put in #board once, but the title is drawn again each time it opens, so #board is moved into each new one.
+  const board = document.getElementById('board'), screens = document.getElementById('screens');
+  if (board) new MutationObserver(() => { const b = screens.querySelector('#title .body'); if (b && board.parentNode !== b) { b.append(board); board.hidden = false; } }).observe(screens, { childList: true, subtree: true });
   addEventListener('resize', resize); CW.on('state', () => upright());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { app.pause(); CW.audio.silence(); } last = 0; });
   addEventListener('blur', () => CW.input.clear());
   addEventListener('error', e => { if (e.message) CW.err('Error: ' + e.message + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
   addEventListener('unhandledrejection', e => CW.err('Promise: ' + (e.reason && e.reason.message || e.reason)));
-  $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; app.pause(); CW.emit('gfx', { ok: false }); });
-  $('view').addEventListener('webglcontextrestored', () => { lost = false; CW.emit('gfx', { ok: true }); });
+  $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; app.pause(); $('gfx').textContent = CW.t('The graphics stopped. The flight waits until they are back.'); $('gfx').hidden = false; CW.emit('gfx', { ok: false }); });
+  $('view').addEventListener('webglcontextrestored', () => setTimeout(() => {      // after three.js has set itself up again: its own listener comes later than this one
+    lost = false; last = 0; $('gfx').hidden = true; if (CW.World.renderer) CW.Sky.rebake(); CW.emit('gfx', { ok: true });
+  }, 0));
 
   async function boot() {
     document.title = CW.NAME; await CW.fonts;
