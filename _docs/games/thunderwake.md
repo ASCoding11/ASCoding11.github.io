@@ -22,7 +22,8 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   comes down to), `es.js` (Spanish), `touch.js` (a phone's buttons; in a scene only the pause and Skip, which is jump), and
   `js/levels/ch1.js` to `ch5.js`, `yard.js` (the practice yard) and `hold.js` (the long night, an endless mode in
   the same yard). `runes.js` is silver, the runes it buys, and the carved stones and chests off the path; `eagle.js`
-  the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
+  the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's braid; `strands.js` everybody's hair
+  and beards. `tools/`
   makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
   copy is its own, so a fix in one doesn't reach the other.
 - **What people are made of close up** (December 2026; `js/skin.js`): the look asked for on 28 December for every realistic person. The light in skin,
@@ -32,6 +33,12 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   somebody new, or their beard turns to wool. Hair painted on a scalp is found and marked when the file loads (`scalp`). Threads, folds and strands are laid
   on by where a point is on the body at rest, not by the picture's own map, whose scale differs from piece to piece. Each person has a material of their own
   (`actor.eyes`), for looking about and blinking: the lids are turned down round the eyeball in the shader. Phones lay each picture on from one side only.
+- **Hair and beards are strands** (December 2026; `js/strands.js`): the models still carry hair and beards as solid shapes. When a kind of person is
+  loaded, `Strands.grow` finds those by their gloss (`_mat.y` 56/255), takes them off the nearest model and grows some thousands of narrow ribbons in
+  their place, over a darker, smaller copy of the shape. Moustaches, cropped hair and hair tied back are found from the picture on the skin. `STYLE` at the top
+  says how each person's hair lies; **somebody new needs a line there**, or keeps the solid shape. `flat` is for hair under an open hood (Modi as the
+  maid), or it comes through the cloth. From further off fewer, wider strands are drawn (`share`, the same sum in the script and the shader), and the second
+  and third models keep the solid shape. Phones grow four in ten. The braid's wisps (`braid.js`) follow the rope as it swings.
 - **Houses nobody goes into are shut** (December 2026; `K.shut` in `js/scene.js`, `tests/shut.js`): the two on the yard, two in chapter 1 and
   three in chapter 2. Foes walk by 1 m squares (`W.buildNav`) and a doorway is narrower than that, so whoever stood inside, or tight against
   the outside of a wall, could never be reached: the long night has no clock, so it could be stood out for ever, and in the fights he could
