@@ -25,6 +25,13 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
   makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
   copy is its own, so a fix in one doesn't reach the other.
+- **What people are made of close up** (December 2026; `js/skin.js`): the look asked for on 28 December for every realistic person. The light in skin,
+  pores, threads and drawn eyes are the shared ones in `../peoplekit/people.js` (`RealPeople.face`), which `index.html` loads before the game;
+  without that file people keep a plain look. The people themselves are still this game's own, so their mouths don't move. The mesh's gloss
+  (`_mat.y`, written by `tools/people/dress.py`) says what a piece is: fleece .02, wool .05, hair .22, leather .3, metal .75. Keep those numbers when making
+  somebody new, or their beard turns to wool. Hair painted on a scalp is found and marked when the file loads (`scalp`). Threads, folds and strands are laid
+  on by where a point is on the body at rest, not by the picture's own map, whose scale differs from piece to piece. Each person has a material of their own
+  (`actor.eyes`), for looking about and blinking: the lids are turned down round the eyeball in the shader. Phones lay each picture on from one side only.
 - **Houses nobody goes into are shut** (December 2026; `K.shut` in `js/scene.js`, `tests/shut.js`): the two on the yard, two in chapter 1 and
   three in chapter 2. Foes walk by 1 m squares (`W.buildNav`) and a doorway is narrower than that, so whoever stood inside, or tight against
   the outside of a wall, could never be reached: the long night has no clock, so it could be stood out for ever, and in the fights he could
