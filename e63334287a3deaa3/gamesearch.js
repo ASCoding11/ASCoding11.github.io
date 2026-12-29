@@ -120,6 +120,7 @@
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
+    'crosswind': 'flight simulator plane airplane aeroplane pilot flying airliner cockpit landing airport',
     'stringwatch': 'horror scary creepy puppets night survive',
     'backrooms-escape': 'horror scary creepy backrooms liminal tapes escape',
     'deepword': 'trivia rare answers obscure daily',
@@ -217,6 +218,7 @@
     'lanternhold': ['bloons', 'btd6', 'plants vs zombies', 'kingdom rush', 'clash royale'],
     'windrow': ['powerwash simulator'],
     'hush-pools': ['phasmophobia'],
+    'crosswind': ['microsoft flight simulator', 'flight sim', 'x plane', 'geofs'],
     'stringwatch': ['fnaf', 'five nights at freddys'],
     'backrooms-escape': ['granny', 'poppy playtime', 'slenderman']
   };
@@ -234,7 +236,7 @@
     'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
-    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's',
+    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
   };
   var HOW_WORDS = { o: 'online multiplayer', s: 'solo', 2: '2p local', c: 'coop', d: 'daily puzzle' };

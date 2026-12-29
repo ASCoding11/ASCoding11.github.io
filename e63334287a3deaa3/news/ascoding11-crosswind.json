@@ -1,0 +1,27 @@
+{
+  "kind": "game",
+  "title": "Crosswind: a realistic flight simulator",
+  "games": [
+    "Crosswind"
+  ],
+  "img": "m/thumbs/crosswind.jpg",
+  "tags": [
+    "Crosswind",
+    "Flight simulator"
+  ],
+  "items": [
+    "Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.",
+    "Learn from scratch in eight lessons, from your first takeoff to an instrument approach.",
+    "Take on six scored challenges, including an engine-out glide and a night landing in low cloud.",
+    "Choose the airfield, the time of day, the clouds and the wind in Free flight."
+  ],
+  "es": {
+    "Crosswind: a realistic flight simulator": "Crosswind: un simulador de vuelo realista",
+    "Crosswind": "Crosswind",
+    "Flight simulator": "Simulador de vuelo",
+    "Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.": "Pilota un avión escuela, un avión de montaña o un avión de pasajeros de dos motores, cada uno con una cabina que funciona.",
+    "Learn from scratch in eight lessons, from your first takeoff to an instrument approach.": "Aprende desde cero en ocho lecciones, desde tu primer despegue hasta una aproximación por instrumentos.",
+    "Take on six scored challenges, including an engine-out glide and a night landing in low cloud.": "Supera seis desafíos con puntuación, como planear sin motor y aterrizar de noche con nubes bajas.",
+    "Choose the airfield, the time of day, the clouds and the wind in Free flight.": "Elige el aeródromo, la hora del día, las nubes y el viento en el Vuelo libre."
+  }
+}
