@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sumo Duel: bots catch on to the sidestep": "Sumo Duel: los bots ya captan el paso lateral",
+    "Sumo Duel": "Sumo Duel",
+    "Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.": "Si esquivas una y otra vez la carga inicial, los bots de nivel Normal, Difícil y Experto dejan de caer. Si paras, pronto vuelven a cargar.",
+    "Easy plays exactly as before.": "Fácil se juega exactamente igual que antes.",
     "Rampline: race Arjun's track Shortcut in Community": "Rampline: corre en Shortcut, la pista de Arjun, en Comunidad",
     "Rampline": "Rampline",
     "Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.": "Shortcut ya está en Comunidad: rueda por las paredes, sube la espiral y llega a lo más alto de su propio top 10.",
