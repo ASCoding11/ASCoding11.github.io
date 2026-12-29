@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Dark Splash: standing still really is safe",
+  "tags": ["Dark Splash"],
+  "items": [
+    "Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you."
+  ],
+  "es": {
+    "Dark Splash: standing still really is safe": "Dark Splash: quedarte quieto ahora sí es seguro",
+    "Dark Splash": "Dark Splash",
+    "Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.": "Quédate quieto y en silencio un segundo y el monstruo pasará de largo, aunque llegue a rozarte."
+  }
+}
