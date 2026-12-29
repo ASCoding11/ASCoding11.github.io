@@ -53,7 +53,7 @@
     var i = G.allies.indexOf(m), j = G.foes.indexOf(m); if (foe) { if (i >= 0) G.allies.splice(i, 1); if (j < 0) G.foes.push(m); m.friend = false; m.brain = m.o.brain2 || E.FIGHT; } else { if (j >= 0) G.foes.splice(j, 1); if (i < 0) G.allies.push(m); m.friend = true; m.brain = E.IDLE; }
   };
   E.IDLE = function (m, dt) { if (m.script && m.script(m, dt)) return; if (m.watch) { var p = typeof m.watch === 'function' ? m.watch() : m.watch; if (p) { if (!m.path && !m.fixed) m.turnTo(p.x, p.z); m.aimYaw = M.clamp(M.wrap(Math.atan2(p.x - m.pos.x, p.z - m.pos.z) - m.yaw), -.9, .9); } } else m.aimYaw = 0; };
-  TW.on('line', function (id, who) { for (var k in E.cast) { var m = E.cast[k]; if (m.gone || !m.alive || m.rag) continue; var on = k === who; if (on !== !!m.talking) { m.talking = on; if (!m.noTalk) m.a.setIdle(on ? (TW.Chars.fem(m.kind) ? 'talkF' : Math.random() < .5 ? 'talk' : 'talk2') : m.idle || null, .3); } } });
+  TW.on('line', function (id, who) { var folk = who === 'folk' && TW.Speech && TW.Speech.actor(who); for (var k in E.cast) { var m = E.cast[k]; if (m.gone || !m.alive || m.rag) continue; var on = folk ? m.a === folk : k === who; if (on !== !!m.talking) { m.talking = on; if (!m.noTalk) m.a.setIdle(on ? (TW.Chars.fem(m.kind) ? 'talkF' : Math.random() < .5 ? 'talk' : 'talk2') : m.idle || null, .3); } } });
 
   // ------------------------------------------------------------------ walking
   MP.go = function (x, z, speed, near) { // a new way there (or the same one again, cheaply)
