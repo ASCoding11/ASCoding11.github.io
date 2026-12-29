@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="../site.css?v=20261229r">
+<link rel="stylesheet" href="../pages.css?v=20261229r"> <!-- the home page's look, black like it (see README) -->
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -35,13 +35,17 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
   </div>
   <main>
-  <header>
-    <p class="kicker">Tools that save time</p>
-    <h1>Productivity</h1>
-    <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Tools that save time</p>
+      <h1>Productivity</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+    </div>
     <nav class="jump" aria-label="On this page">
       <ul class="related">
         <li><a href="#docket"><b>Docket</b><span>Turns school assignments into a study plan</span></a></li>
@@ -66,21 +70,24 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>iCalendar parsing</li><li>Scheduling algorithm</li>
         </ul>
-        <ul class="feats">
-          <li><b>One-click Canvas import:</b> a bookmark button pulls in due dates, points, instructions and what you've already turned in</li>
-          <li><b>Moodle and Schoology too:</b> their calendar files come in as homework to plan, not just dates</li>
-          <li>Reads Google, Apple and Outlook calendars, including repeating events</li>
-          <li>Estimates time and difficulty from the kind of work, word and page counts, points and how hard the class is for you</li>
-          <li>Add your own activities: practices, games, clubs, a job</li>
-          <li>Spreads big projects and test prep over several days and flags anything that won't fit</li>
-          <li>Learns from how long things actually took you</li>
-          <li>Export the plan to your calendar; nothing ever leaves your browser</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../docket/">Open Docket</a>
           <a class="btn" href="../docket/guide/">Study planning guide</a>
         </div>
-        <p class="note">Free. No account needed. Your assignments stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One-click Canvas import:</b> a bookmark button pulls in due dates, points, instructions and what you've already turned in</li>
+            <li><b>Moodle and Schoology too:</b> their calendar files come in as homework to plan, not just dates</li>
+            <li>Reads Google, Apple and Outlook calendars, including repeating events</li>
+            <li>Estimates time and difficulty from the kind of work, word and page counts, points and how hard the class is for you</li>
+            <li>Add your own activities: practices, games, clubs, a job</li>
+            <li>Spreads big projects and test prep over several days and flags anything that won't fit</li>
+            <li>Learns from how long things actually took you</li>
+            <li>Export the plan to your calendar; nothing ever leaves your browser</li>
+          </ul>
+          <p class="note">Free. No account needed. Your assignments stay on your own device.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How Docket works">
@@ -98,21 +105,24 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Text parsing</li><li>Local storage</li>
         </ul>
-        <ul class="feats">
-          <li><b>The top 50 built in:</b> pick schools from the U.S. News top 50 and your intended major, and the 2026–27 prompts, word limits, plans and deadlines fill in, including the ones specific to the college you're applying to</li>
-          <li>For any other school, paste its supplement page and it pulls out each prompt, its limit, and whether it's optional</li>
-          <li>Write in the app with a live count against each school's limit</li>
-          <li>A reuse map groups similar prompts (Why us, community, academic interest…) across all your schools</li>
-          <li>Start a new essay from one you've already written, then tailor it</li>
-          <li>Save versions before big rewrites and restore any of them</li>
-          <li>Deadline timeline with the daily pace you need to finish on time</li>
-          <li>Download every draft as one text file, or a backup to move to another computer</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../prompted/">Open Prompted</a>
           <a class="btn" href="../prompted/guide/">Supplemental essay guide</a>
         </div>
-        <p class="note">Free. No account needed. Your essays stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>The top 50 built in:</b> pick schools from the U.S. News top 50 and your intended major, and the 2026–27 prompts, word limits, plans and deadlines fill in, including the ones specific to the college you're applying to</li>
+            <li>For any other school, paste its supplement page and it pulls out each prompt, its limit, and whether it's optional</li>
+            <li>Write in the app with a live count against each school's limit</li>
+            <li>A reuse map groups similar prompts (Why us, community, academic interest…) across all your schools</li>
+            <li>Start a new essay from one you've already written, then tailor it</li>
+            <li>Save versions before big rewrites and restore any of them</li>
+            <li>Deadline timeline with the daily pace you need to finish on time</li>
+            <li>Download every draft as one text file, or a backup to move to another computer</li>
+          </ul>
+          <p class="note">Free. No account needed. Your essays stay on your own device.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How Prompted works">
@@ -130,17 +140,20 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>SVG and canvas drawing</li>
         </ul>
-        <ul class="feats">
-          <li><b>One bookmark, no password:</b> it reads your courses and submissions from the Canvas you're already signed in to</li>
-          <li>Total turned in, top courses, peak hour, closest call, busiest week and best scores</li>
-          <li>Find out what kind of student you are, from The First Bell to The Night Shift</li>
-          <li>Switch between a year, a term or all time</li>
-          <li>Save a picture to share, with your average left off unless you add it</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../canvas-wrapped/">Open Canvas Wrapped</a>
         </div>
-        <p class="note">Free. No account needed. Your grades stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One bookmark, no password:</b> it reads your courses and submissions from the Canvas you're already signed in to</li>
+            <li>Total turned in, top courses, peak hour, closest call, busiest week and best scores</li>
+            <li>Find out what kind of student you are, from The First Bell to The Night Shift</li>
+            <li>Switch between a year, a term or all time</li>
+            <li>Save a picture to share, with your average left off unless you add it</li>
+          </ul>
+          <p class="note">Free. No account needed. Your grades stay on your own device.</p>
+        </details>
       </div>
     </article>
     <article class="project" id="handwriting">
@@ -153,17 +166,20 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Image processing</li><li>Letter matching</li><li>Font making</li>
         </ul>
-        <ul class="feats">
-          <li><b>One photo to start:</b> it straightens the picture, erases the paper's printed lines and finds each letter</li>
-          <li>Check the matches and fix any it got wrong, or draw a missing letter with your finger</li>
-          <li>Keeps several versions of each letter, so typing looks less repeated</li>
-          <li>Lined, plain, grid, dotted or yellow paper, with six inks</li>
-          <li>Save a page as a PDF or picture, or your letters as a font for other apps</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../handwriting/">Open Handwriting Typewriter</a>
         </div>
-        <p class="note">Free. No account needed. Your photo stays on your own device. Works best with separate letters, not joined-up cursive.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One photo to start:</b> it straightens the picture, erases the paper's printed lines and finds each letter</li>
+            <li>Check the matches and fix any it got wrong, or draw a missing letter with your finger</li>
+            <li>Keeps several versions of each letter, so typing looks less repeated</li>
+            <li>Lined, plain, grid, dotted or yellow paper, with six inks</li>
+            <li>Save a page as a PDF or picture, or your letters as a font for other apps</li>
+          </ul>
+          <p class="note">Free. No account needed. Your photo stays on your own device. Works best with separate letters, not joined-up cursive.</p>
+        </details>
       </div>
     </article>
     </div>

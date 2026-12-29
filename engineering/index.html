@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="../site.css?v=20261229r">
+<link rel="stylesheet" href="../pages.css?v=20261229r"> <!-- the home page's look, black like it (see README) -->
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -35,13 +35,17 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/" aria-current="page">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/" aria-current="page">Engineering</a></nav>
   </div>
   <main>
-  <header>
-    <p class="kicker">Designed, modelled and analysed</p>
-    <h1>Engineering Projects</h1>
-    <p class="intro">Vehicles and machines I design end to end: the concept, the CAD for every part, and the physics that says whether it works. Most open as an interactive workbench in the browser; the newest is a build plan you can follow.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Designed, modelled and analysed</p>
+      <h1>Engineering Projects</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Vehicles and machines I design end to end: the concept, the CAD for every part, and the physics that says whether it works. Most open as an interactive workbench in the browser; the newest is a build plan you can follow.</p>
+    </div>
   </header>
 
   <!-- To add a project, copy a whole <article class="project"> ... </article> block inside the stack and change
@@ -58,17 +62,20 @@
         <ul class="tags" aria-label="Built with">
           <li>ESP32-C6</li><li>Bluetooth LE HID</li><li>Circuit board design</li><li>3D printing</li>
         </ul>
-        <ul class="feats">
-          <li><b>The whole plan on one page:</b> why each part was chosen, a priced parts list, and every pin assignment</li>
-          <li>Arduino firmware you can download: a press is reported on first contact, the stick calibrates itself, and it asks the computer for the fastest link it allows</li>
-          <li>Board and case guidance written for a first-time builder, with step-by-step assembly</li>
-          <li>A printable case you can download and turn in 3D, drawn from the same numbers as the circuit board</li>
-          <li>Honest numbers: $23 to $28 a unit at 30, not the $10 to $15 hoped for, and what it would really cost to sell a Bluetooth product</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../daedalus/">Read the build plan</a>
         </div>
-        <p class="note">Works on phones and computers. A design that has not been built yet; the plan starts with a prototype.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>The whole plan on one page:</b> why each part was chosen, a priced parts list, and every pin assignment</li>
+            <li>Arduino firmware you can download: a press is reported on first contact, the stick calibrates itself, and it asks the computer for the fastest link it allows</li>
+            <li>Board and case guidance written for a first-time builder, with step-by-step assembly</li>
+            <li>A printable case you can download and turn in 3D, drawn from the same numbers as the circuit board</li>
+            <li>Honest numbers: $23 to $28 a unit at 30, not the $10 to $15 hoped for, and what it would really cost to sell a Bluetooth product</li>
+          </ul>
+          <p class="note">Works on phones and computers. A design that has not been built yet; the plan starts with a prototype.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How the controller gets built">
@@ -86,19 +93,22 @@
         <ul class="tags" aria-label="Built with">
           <li>CadQuery / OpenCascade</li><li>Three.js</li><li>Rotor aerodynamics</li><li>Momentum theory</li>
         </ul>
-        <ul class="feats">
-          <li><b>Holographic sequence:</b> watch the car assemble, drive, stand on its legs, open its petals, swing its wheels up into rotors and take off</li>
-          <li>Click any region (a wheel, the battery, the cockpit) to fly in and see it pulled apart, with a live briefing of what it's doing at that moment</li>
-          <li>242 unique parts and 3,607 placed pieces, each with a datasheet, a three-view drawing and its own STEP file</li>
-          <li>Bill of materials, mass roll-up and centre of gravity computed from the CAD</li>
-          <li>Rotor calculator: blade twist and chord, stall margins, edgewise flow, power vs airspeed and hover endurance</li>
-          <li>Honest numbers: the analysis shows where the design falls short and what would fix it</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="https://ascoding11.github.io/Joukowsky-Dynamics/">Open the workbench</a>
           <a class="btn" href="https://github.com/ASCoding11/Joukowsky-Dynamics" target="_blank" rel="noopener">CAD files on GitHub</a>
         </div>
-        <p class="note">Runs in the browser; best on a computer. A concept study, not a flight-qualified design.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Holographic sequence:</b> watch the car assemble, drive, stand on its legs, open its petals, swing its wheels up into rotors and take off</li>
+            <li>Click any region (a wheel, the battery, the cockpit) to fly in and see it pulled apart, with a live briefing of what it's doing at that moment</li>
+            <li>242 unique parts and 3,607 placed pieces, each with a datasheet, a three-view drawing and its own STEP file</li>
+            <li>Bill of materials, mass roll-up and centre of gravity computed from the CAD</li>
+            <li>Rotor calculator: blade twist and chord, stall margins, edgewise flow, power vs airspeed and hover endurance</li>
+            <li>Honest numbers: the analysis shows where the design falls short and what would fix it</li>
+          </ul>
+          <p class="note">Runs in the browser; best on a computer. A concept study, not a flight-qualified design.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How the wheels become rotors">
@@ -116,18 +126,21 @@
         <ul class="tags" aria-label="Built with">
           <li>CadQuery / OpenCascade</li><li>Three.js</li><li>Radar engineering</li><li>Orbital mechanics</li>
         </ul>
-        <ul class="feats">
-          <li><b>Holographic mission:</b> separation, solar wing and radar wings unfolding, a roll to point the beam, imaging a port, and the ship list going down</li>
-          <li>44 unique parts and 1,547 placed pieces, every module, hinge and battery cell modelled, each with a datasheet and STEP file</li>
-          <li>Radar and mission physics calculated live: noise floor, ambiguities, smallest detectable ship, revisit, power, data, slewing and propellant, with 27 pass / fail checks</li>
-          <li>Port analytics: a simulated SAR image of a port where a real detector finds ships, matches AIS and spots congestion and blockages</li>
-          <li>A tabletop prototype you can build for about $400: a 60 GHz radar on a 1 m rail that images a model harbour through a cardboard “cloud”</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/">Open the workbench</a>
           <a class="btn" href="https://github.com/ASCoding11/Joukowsky-Dynamics/tree/main/cad/sat" target="_blank" rel="noopener">CAD files on GitHub</a>
         </div>
-        <p class="note">Runs in the browser; best on a computer. A concept study, not a flight-qualified design.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Holographic mission:</b> separation, solar wing and radar wings unfolding, a roll to point the beam, imaging a port, and the ship list going down</li>
+            <li>44 unique parts and 1,547 placed pieces, every module, hinge and battery cell modelled, each with a datasheet and STEP file</li>
+            <li>Radar and mission physics calculated live: noise floor, ambiguities, smallest detectable ship, revisit, power, data, slewing and propellant, with 27 pass / fail checks</li>
+            <li>Port analytics: a simulated SAR image of a port where a real detector finds ships, matches AIS and spots congestion and blockages</li>
+            <li>A tabletop prototype you can build for about $400: a 60 GHz radar on a 1 m rail that images a model harbour through a cardboard “cloud”</li>
+          </ul>
+          <p class="note">Runs in the browser; best on a computer. A concept study, not a flight-qualified design.</p>
+        </details>
       </div>
     </article>
     <article class="project">
@@ -140,18 +153,21 @@
         <ul class="tags" aria-label="Built with">
           <li>Three.js</li><li>Electromagnetic harvesting</li><li>Power electronics</li><li>Arduino</li>
         </ul>
-        <ul class="feats">
-          <li><b>Step sequence:</b> follow one footstep from heel strike through the gears and generators to the battery, with live force, speed and energy readouts</li>
-          <li>Exploded blueprint of every part, each with its material, size, estimated mass and job</li>
-          <li>Energy physics you can change: walker weight, plate travel, efficiencies and crowd size give joules per step, kWh per market day and pass / fail checks</li>
-          <li>A schematic market day where shoppers light up as they cross the mats, for three levels of coverage</li>
-          <li>A full build guide for a bench prototype (about $127): schematic, a click-through soldering walkthrough on a perfboard layout, multimeter checks, and an Arduino sketch that measures joules per step</li>
-          <li>Honest numbers: about 2 kWh on a busy day, so sponsors and footfall data have to pay for it, not the electricity</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../harvest-steps/">Open the workbench</a>
         </div>
-        <p class="note">Runs in the browser; best on a computer. A concept study, not a tested product.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Step sequence:</b> follow one footstep from heel strike through the gears and generators to the battery, with live force, speed and energy readouts</li>
+            <li>Exploded blueprint of every part, each with its material, size, estimated mass and job</li>
+            <li>Energy physics you can change: walker weight, plate travel, efficiencies and crowd size give joules per step, kWh per market day and pass / fail checks</li>
+            <li>A schematic market day where shoppers light up as they cross the mats, for three levels of coverage</li>
+            <li>A full build guide for a bench prototype (about $127): schematic, a click-through soldering walkthrough on a perfboard layout, multimeter checks, and an Arduino sketch that measures joules per step</li>
+            <li>Honest numbers: about 2 kWh on a busy day, so sponsors and footfall data have to pay for it, not the electricity</li>
+          </ul>
+          <p class="note">Runs in the browser; best on a computer. A concept study, not a tested product.</p>
+        </details>
       </div>
     </article>
     <article class="project">
@@ -164,17 +180,20 @@
         <ul class="tags" aria-label="Built with">
           <li>Circuit design</li><li>Arduino / ESP32</li><li>Power electronics</li><li>SVG schematics</li>
         </ul>
-        <ul class="feats">
-          <li><b>Six schematics</b> with component values, a supply / signal / ground colour code and a title block on every sheet</li>
-          <li>Level shifting done properly: a 5 V ultrasonic sensor read safely by a 3.3 V ESP32</li>
-          <li>Bench calculators for voltage dividers, LED resistors (rounded to standard values) and battery runtime</li>
-          <li>An Arduino sketch that drives both motors with the pins exactly as drawn, plus a parts list and a safe power-up order</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="https://ascoding11.github.io/applied-robotics/">Open the workbench</a>
           <a class="btn" href="https://github.com/ASCoding11/applied-robotics" target="_blank" rel="noopener">Source on GitHub</a>
         </div>
-        <p class="note">Works on phones and computers. A reference design for learning; check each part's datasheet before building.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Six schematics</b> with component values, a supply / signal / ground colour code and a title block on every sheet</li>
+            <li>Level shifting done properly: a 5 V ultrasonic sensor read safely by a 3.3 V ESP32</li>
+            <li>Bench calculators for voltage dividers, LED resistors (rounded to standard values) and battery runtime</li>
+            <li>An Arduino sketch that drives both motors with the pins exactly as drawn, plus a parts list and a safe power-up order</li>
+          </ul>
+          <p class="note">Works on phones and computers. A reference design for learning; check each part's datasheet before building.</p>
+        </details>
       </div>
     </article>
     </div>

@@ -298,3 +298,6 @@ Venus and Roma](https://penelope.uchicago.edu/encyclopaedia_romana/romanurbs/ven
 paving](https://colosseo.it/ambulacri-meridionali/); Smithsonian on [what was under the
 arena](https://www.smithsonianmag.com/history/the-secrets-of-the-colosseum-75827047/); and the Public Domain Review
 on [the plants](https://publicdomainreview.org/collection/richard-deakin-flora-of-the-colosseum-of-rome).
+
+**Look (December 2026):** `explore.css` and the eight place pages use Mona Sans like the rest of the site (wide
+headings), with rounder cards and controls.

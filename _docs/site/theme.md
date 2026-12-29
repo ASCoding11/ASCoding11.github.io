@@ -26,7 +26,7 @@ page has loaded, since the stylesheets may not have arrived when the switch is b
 
 **On phones (December 2026):** where the page's CSS sets `--theme-bar` on `:root` (`pages.css` sets it to `--ground`),
 theme.js keeps `<meta name="theme-color">`, the browser's own bar, on that colour as the theme changes, so Light doesn't
-keep a black bar; the tag in the page's HTML holds the dark colour (`#08090B`, or `#1B1D21` inside a project), used
+keep a black bar; the tag in the page's HTML holds the dark colour (`#0A0808`), used
 until the page has loaded. It also adds an empty `touchstart` listener: iPhones only show `:active` where there is one.
 
 **Storage:** localStorage `theme` (`light` or `dark`; removed for Auto), so the choice carries to every page; pages
@@ -49,3 +49,6 @@ without changes. `SiteTheme.get()` / `.set('auto'|'light'|'dark')` / `.wire(el)`
 **Pages that don't follow it** keep their own look: every game (each has its own fixed look, light or dark), the
 Daily Puzzles page, the admin page, and the pages that follow the device with their own CSS only: the analytics
 dashboard and the privacy policy.
+
+**Also in theme.js (December 2026 redesign):** it rounds the menu, scrolls the current page's link into view in the top
+bar and fades the bar's edges when it scrolls, and builds the contents list on long `.guide` pages (see `pages.md`).

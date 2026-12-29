@@ -36,14 +36,14 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="../site.css?v=20261229r">
+<link rel="stylesheet" href="../pages.css?v=20261229r"> <!-- the home page's look, black like it (see README) -->
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
 <script src="/prefetch.js" defer></script> <!-- Faster opens: a game or page starts loading when its link is pointed at or touched (see README) -->
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -54,13 +54,17 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/" aria-current="page">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/" aria-current="page">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/">Engineering</a></nav>
   </div>
   <main>
-  <header>
-    <p class="kicker">Free in your browser</p>
-    <h1>Web Development Projects</h1>
-    <p class="intro">Web apps we've built and coded ourselves: two classroom games and a way to walk around real places in 3D. Everything runs in the browser on a laptop or a phone, with no download or account needed. Our study tools are on the <a href="../productivity/">Productivity</a> page, and the rest of the games are on the <a href="../play/">Games</a> page.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Free in your browser</p>
+      <h1>Web Development Projects</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Web apps we've built and coded ourselves: two classroom games and a way to walk around real places in 3D. Everything runs in the browser on a laptop or a phone, with no download or account needed. Our study tools are on the <a href="../productivity/">Productivity</a> page, and the rest of the games are on the <a href="../play/">Games</a> page.</p>
+    </div>
     <nav class="jump" aria-label="On this page">
       <ul class="related">
         <li><a href="#hype-cycle-exchange"><b>Hype Cycle Exchange</b><span>A live market simulation a whole class plays at once</span></a></li>
@@ -85,21 +89,24 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Firebase</li><li>Firestore rules</li><li>SVG charts</li><li>Web Audio</li>
         </ul>
-        <ul class="feats">
-          <li><b>Daily Challenge:</b> a new solo market every day, the same for everyone, with shareable scores and streaks</li>
-          <li>Buy, sell and short six stocks, including an index fund</li>
-          <li>Timed rounds, hidden results and a live leaderboard</li>
-          <li>Capital gains taxes: short-term vs long-term, with loss carryforward</li>
-          <li>News and Markets tabs with charts of every stock</li>
-          <li>A game-show podium finale with music and sound effects</li>
-          <li><b>Decades Edition:</b> real companies from 1980–2008 in disguise, with real economic briefings each round and their true names revealed at the end</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../hype-cycle-exchange/?mode=daily">▶ Play today's Daily Challenge</a>
           <a class="btn" href="../hype-cycle-exchange/">Multiplayer: host or join</a>
           <a class="btn" href="../hype-cycle-exchange/guide/">Teacher guide</a>
         </div>
-        <p class="note">Players join with a 5-letter code from the host. Hosting needs a secret results file (one for the AI Hype edition, one for the Decades Edition), which isn't posted here.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Daily Challenge:</b> a new solo market every day, the same for everyone, with shareable scores and streaks</li>
+            <li>Buy, sell and short six stocks, including an index fund</li>
+            <li>Timed rounds, hidden results and a live leaderboard</li>
+            <li>Capital gains taxes: short-term vs long-term, with loss carryforward</li>
+            <li>News and Markets tabs with charts of every stock</li>
+            <li>A game-show podium finale with music and sound effects</li>
+            <li><b>Decades Edition:</b> real companies from 1980–2008 in disguise, with real economic briefings each round and their true names revealed at the end</li>
+          </ul>
+          <p class="note">Players join with a 5-letter code from the host. Hosting needs a secret results file (one for the AI Hype edition, one for the Decades Edition), which isn't posted here.</p>
+        </details>
       </div>
     </article>
 
@@ -119,20 +126,23 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Firebase</li><li>MediaWiki API</li>
         </ul>
-        <ul class="feats">
-          <li><b>Daily five:</b> the same five problems for everyone, climbing from AMC 10 #1–5 to #21–25, with shareable scores and streaks</li>
-          <li>About 1,000 problems: AMC 10 (2010–2025) and the first five AIME problems (2010–2026), checked against the official answer keys</li>
-          <li>Difficulty bands (AMC 10 #1–5 up to the AIME) and four topics (Algebra, Geometry, Number Theory, Counting &amp; Probability) that the host can switch before every problem</li>
-          <li>Answer pads drawn like the real bubble sheets, including the three-digit AIME grid</li>
-          <li>Live leaderboard with a speed bonus and a first-right-answer bonus, answer breakdowns after each problem and a final podium</li>
-          <li>Every answer links to full solutions on the AoPS Wiki</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../boxed/?mode=daily">▶ Play today's five</a>
           <a class="btn" href="../boxed/#mp">Live game: host or join</a>
           <a class="btn" href="../boxed/guide/">AMC &amp; AIME prep guide</a>
         </div>
-        <p class="note">Problem text loads from the AoPS Wiki while you play. Problems © Mathematical Association of America.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Daily five:</b> the same five problems for everyone, climbing from AMC 10 #1–5 to #21–25, with shareable scores and streaks</li>
+            <li>About 1,000 problems: AMC 10 (2010–2025) and the first five AIME problems (2010–2026), checked against the official answer keys</li>
+            <li>Difficulty bands (AMC 10 #1–5 up to the AIME) and four topics (Algebra, Geometry, Number Theory, Counting &amp; Probability) that the host can switch before every problem</li>
+            <li>Answer pads drawn like the real bubble sheets, including the three-digit AIME grid</li>
+            <li>Live leaderboard with a speed bonus and a first-right-answer bonus, answer breakdowns after each problem and a final podium</li>
+            <li>Every answer links to full solutions on the AoPS Wiki</li>
+          </ul>
+          <p class="note">Problem text loads from the AoPS Wiki while you play. Problems © Mathematical Association of America.</p>
+        </details>
       </div>
     </article>
     <article class="project" id="explore">
@@ -145,23 +155,19 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>three.js</li><li>WebGL shaders</li><li>Lidar surveys</li><li>Web Audio</li>
         </ul>
-        <ul class="feats">
-          <li>Two whole campuses, twelve memorials, the Statue of Liberty up to its torch, the Eiffel Tower up to its top floor, and the insides of the Colosseum, the Great Pyramid and the Taj Mahal, each where it really is</li>
-          <li>141 sights to find, each with its story, and tours that fly you to all of them</li>
-          <li>The sun at any hour, in autumn, summer or spring</li>
-          <li>Works with a keyboard and mouse, a game controller or a phone</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../explore/">Choose a place</a>
-          <a class="btn" href="../explore/colosseum/">Colosseum</a>
-          <a class="btn" href="../explore/taj-mahal/">Taj Mahal</a>
-          <a class="btn" href="../explore/giza/">Pyramids of Giza</a>
-          <a class="btn" href="../explore/eiffel-tower/">Eiffel Tower</a>
-          <a class="btn" href="../explore/statue-of-liberty/">Statue of Liberty</a>
-          <a class="btn" href="../explore/national-mall/">National Mall</a>
-          <a class="btn" href="../explore/princeton/">Princeton</a>
-          <a class="btn" href="../explore/chicago/">UChicago</a>
         </div>
+        <details class="more">
+          <summary>What's inside</summary>
+          <p class="places"><a href="../explore/colosseum/">Colosseum</a> <a href="../explore/taj-mahal/">Taj Mahal</a> <a href="../explore/giza/">Pyramids of Giza</a> <a href="../explore/eiffel-tower/">Eiffel Tower</a> <a href="../explore/statue-of-liberty/">Statue of Liberty</a> <a href="../explore/national-mall/">National Mall</a> <a href="../explore/princeton/">Princeton</a> <a href="../explore/chicago/">UChicago</a></p>
+          <ul class="feats">
+            <li>Two whole campuses, twelve memorials, the Statue of Liberty up to its torch, the Eiffel Tower up to its top floor, and the insides of the Colosseum, the Great Pyramid and the Taj Mahal, each where it really is</li>
+            <li>141 sights to find, each with its story, and tours that fly you to all of them</li>
+            <li>The sun at any hour, in autumn, summer or spring</li>
+            <li>Works with a keyboard and mouse, a game controller or a phone</li>
+          </ul>
+        </details>
       </div>
     </article>
 

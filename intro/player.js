@@ -30,8 +30,8 @@
   var PLACES = [
     [0.65, 6.25, 'Hyde Park, Chicago', 'Harper Memorial Library', '#C0392B'],
     [7.65, 12.05, 'Hyde Park, Chicago', 'Rockefeller Chapel', '#C0392B'],
-    [13.45, 18.85, 'Princeton, New Jersey', 'Nassau Hall', '#F58025'],
-    [20.25, 25.25, 'Princeton, New Jersey', 'Blair Arch', '#F58025']
+    [13.45, 18.85, 'Princeton, New Jersey', 'Nassau Hall', '#FF8A1F'],
+    [20.25, 25.25, 'Princeton, New Jersey', 'Blair Arch', '#FF8A1F']
   ];
   // what the narrator says, shown as he says it
   var LINES = [
@@ -45,7 +45,7 @@
   var CLOSING = 26.0, TITLE = 33.1;   // the logo shot: lines sit in the middle; then the site's name comes up
 
   var CSS = [
-    '#as-intro{position:fixed;inset:0;z-index:2147483600;background:#08090B;color:#F1F2F4;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"Inter Tight","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;opacity:1;transition:opacity .9s ease;user-select:none;-webkit-user-select:none;touch-action:none}',
+    '#as-intro{position:fixed;inset:0;z-index:2147483600;background:#0A0808;color:#F5F0EC;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;opacity:1;transition:opacity .9s ease;user-select:none;-webkit-user-select:none;touch-action:none}',
     '#as-intro:focus{outline:none}',
     '#as-intro.out{opacity:0;pointer-events:none}',
     '#as-intro.quick{transition-duration:.4s}',
@@ -57,16 +57,16 @@
     '#as-intro .ai-mark{width:min(34vw,150px);aspect-ratio:1314/1009;background:url(' + SITE + 'logo/as-logo-dark-mode.svg) center/contain no-repeat;animation:ai-breathe 2.4s ease-in-out infinite}',
     '@keyframes ai-breathe{0%,100%{opacity:.5;transform:scale(.985)}50%{opacity:1;transform:none}}',
     '#as-intro .ai-bar{width:min(40vw,180px);height:2px;background:#22262C;border-radius:2px;overflow:hidden}',
-    '#as-intro .ai-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#800000,#F58025);animation:ai-slide 1.5s ease-in-out infinite}',
+    '#as-intro .ai-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#7A0F16,#FF8A1F);animation:ai-slide 1.5s ease-in-out infinite}',
     '@keyframes ai-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}',
     '#as-intro .ai-low{position:absolute;left:clamp(18px,4.2vw,64px);right:clamp(18px,4.2vw,64px);bottom:clamp(18px,7%,58px);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 1px 18px rgba(0,0,0,.55)}',
     '#as-intro .ai-cap{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}',
     '#as-intro .ai-cap.show{opacity:1;transform:none}',
-    '#as-intro .ai-cap small{display:flex;align-items:center;gap:10px;font:600 clamp(10px,1.05vw,13px)/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,242,244,.86)}',
-    '#as-intro .ai-cap small::before{content:"";width:22px;height:2px;background:var(--ai-acc,#F58025)}',
-    '#as-intro .ai-cap b{display:block;margin-top:9px;font:600 clamp(20px,2.7vw,40px)/1.05 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em}',
+    '#as-intro .ai-cap small{display:flex;align-items:center;gap:10px;font:600 clamp(10px,1.05vw,13px)/1 "Mona Sans",system-ui,sans-serif;letter-spacing:0;color:rgba(241,242,244,.86)}',
+    '#as-intro .ai-cap small::before{content:"";width:22px;height:2px;background:var(--ai-acc,#FF8A1F)}',
+    '#as-intro .ai-cap b{display:block;margin-top:9px;font:600 clamp(20px,2.7vw,40px)/1.05 "Mona Sans",system-ui,sans-serif;letter-spacing:-.02em}',
     // the narrator's line, under the name of the place (or by itself in the middle, in the closing shot)
-    '#as-intro .ai-say{margin:clamp(8px,1.1vw,14px) 0 0;max-width:min(44ch,62%);min-height:1.4em;font:500 italic clamp(13px,1.38vw,20px)/1.4 "Inter Tight",system-ui,sans-serif;color:rgba(241,242,244,.94);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}',
+    '#as-intro .ai-say{margin:clamp(8px,1.1vw,14px) 0 0;max-width:min(44ch,62%);min-height:1.4em;font:500 italic clamp(13px,1.38vw,20px)/1.4 "Mona Sans",system-ui,sans-serif;color:rgba(241,242,244,.94);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}',
     '#as-intro .ai-say.show{opacity:1;transform:none}',
     '#as-intro.tall .ai-say{max-width:100%;font-size:clamp(14px,3.9vw,20px)}',
     '#as-intro.tall .ai-low{bottom:clamp(74px,11%,120px)}',   // clear of the buttons, which need the bottom corner on a phone
@@ -77,19 +77,19 @@
     '#as-intro .ai-title{position:absolute;left:0;right:0;bottom:clamp(16px,8.5%,80px);text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}',
     '#as-intro .ai-title.show{opacity:1;transform:none}',
     '#as-intro.tall .ai-title{bottom:auto;top:66%}',
-    '#as-intro .ai-title b{display:block;font:700 clamp(34px,6.4vw,92px)/.95 "Inter Tight",system-ui,sans-serif;letter-spacing:-.045em}',
-    '#as-intro .ai-title span{display:block;margin-top:clamp(8px,1.3vw,16px);font:500 clamp(12px,1.5vw,20px)/1.2 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:#A2A8B0}',
+    '#as-intro .ai-title b{display:block;font:700 clamp(34px,6.4vw,92px)/.95 "Mona Sans",system-ui,sans-serif;letter-spacing:-.045em}',
+    '#as-intro .ai-title span{display:block;margin-top:clamp(8px,1.3vw,16px);font:500 clamp(12px,1.5vw,20px)/1.2 "Mona Sans",system-ui,sans-serif;letter-spacing:-.01em;color:#AFA5A1}',
     '#as-intro.tall .ai-title span{padding:0 18px}',
     '#as-intro .ai-ctl{position:absolute;right:max(clamp(12px,2.4vw,28px),env(safe-area-inset-right,0px));bottom:max(clamp(12px,2.4vw,24px),env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:center;gap:8px}',
-    '#as-intro .ai-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,242,244,.28);background:rgba(8,9,11,.5);color:#F1F2F4;font:600 13px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .16s,border-color .16s,opacity .4s}',
+    '#as-intro .ai-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,242,244,.28);background:rgba(8,9,11,.5);color:#F5F0EC;font:600 13px/1 "Mona Sans",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .16s,border-color .16s,opacity .4s}',
     '#as-intro .ai-btn:hover{background:rgba(241,242,244,.14);border-color:rgba(241,242,244,.6)}',
-    '#as-intro .ai-btn:focus-visible{outline:2px solid #F58025;outline-offset:3px}',
+    '#as-intro .ai-btn:focus-visible{outline:2px solid #FF8A1F;outline-offset:3px}',
     '#as-intro .ai-btn svg{width:16px;height:16px;flex:none}',
     '#as-intro .ai-snd .on,#as-intro .ai-snd.on .off{display:none}',
     '#as-intro .ai-snd.on .on{display:inline}',
     // silent because the browser insisted: the button asks to be pressed
     '#as-intro .ai-snd:not(.on){border-color:rgba(245,128,37,.85);background:rgba(128,0,0,.5)}',
-    '#as-intro .ai-skip kbd{font:600 10px/1 "IBM Plex Mono",ui-monospace,monospace;padding:3px 5px;border-radius:4px;border:1px solid rgba(241,242,244,.3);color:rgba(241,242,244,.75)}',
+    '#as-intro .ai-skip kbd{font:600 10px/1 "Mona Sans",system-ui,sans-serif;padding:3px 5px;border-radius:4px;border:1px solid rgba(241,242,244,.3);color:rgba(241,242,244,.75)}',
     '@media (pointer:coarse){#as-intro .ai-skip kbd{display:none}}',
     '@media (prefers-reduced-motion:reduce){#as-intro .ai-mark,#as-intro .ai-bar i{animation:none}}'
   ].join('\n');

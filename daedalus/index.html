@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B1D21">
+<meta name="theme-color" content="#0A0808">
 <title>Project Daedalus: a one-stick Bluetooth controller to build</title>
 <meta name="description" content="Build a one-stick Bluetooth game controller in a batch of 30: parts list, wiring, firmware, circuit board, case, real costs and honest trade-offs.">
 <link rel="canonical" href="https://ascoding11.github.io/daedalus/">
@@ -17,14 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, in grey (data-look="project" above; see README) -->
+<link rel="stylesheet" href="../site.css?v=20261229r">
+<link rel="stylesheet" href="../pages.css?v=20261229r"> <!-- the home page's look, in grey (data-look="project" above; see README) -->
 <style>
 /* This page only: drawings, wide tables that scroll sideways on a phone, and the code box. */
 .guide{max-width:74ch}
-.dd-fig{margin:22px 0 26px;padding:14px 14px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.dd-fig{margin:22px 0 26px;padding:14px 14px 10px;background:var(--panel);border-radius:24px}
 .dd-fig svg{display:block;width:100%;height:auto}
 .dd-fig figcaption{font-size:14px;line-height:1.5;color:var(--ink-2);margin-top:8px}
 .dd-fig text{font-family:var(--mono);font-size:13px;fill:var(--ink-2)}
@@ -42,6 +42,7 @@
 .dd-wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* the three parts tables: wider than the text column on a laptop, and they scroll sideways inside their box */
 .dd-bom{width:min(1040px,calc(100vw - 32px))}
+.guide > :is(.wb,.dd-bom){margin-left:calc(50% - min(520px,50vw - 16px))} /* centred on the page, not hanging off the text column */
 .dd-bom table{font-size:14px}
 .dd-bom td{padding:7px 9px}
 #ddBomBoard{min-width:1040px}
@@ -59,18 +60,18 @@
 .guide td.num,.guide th.num{text-align:right}
 .guide th.num{white-space:nowrap}
 .guide td.num{min-width:5.5em}
-.guide td code,.guide p code,.guide li code{font-family:var(--mono);font-size:.9em;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.guide td code,.guide p code,.guide li code{font-family:var(--code);font-size:.9em;background:var(--panel-2);border-radius:6px;padding:1px 5px}
 .dd-status{border-left-color:var(--down) !important}
 .dd-code{margin:10px 0 18px}
-.dd-code summary{cursor:pointer;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent)}
-.dd-code pre{margin:10px 0 0;max-height:520px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--ink);tab-size:2}
+.dd-code summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--accent)}
+.dd-code pre{margin:10px 0 0;max-height:520px;overflow:auto;background:var(--panel);border-radius:18px;padding:18px;font-family:var(--code);font-size:12.5px;line-height:1.5;color:var(--ink);tab-size:2}
 .dd-toc{columns:2;column-gap:28px;padding-left:20px}
 .dd-files{columns:2;column-gap:28px;padding-left:20px}
-.dd-btn{font:600 13px var(--mono);letter-spacing:.04em;color:var(--accent);background:var(--panel);border:1px solid var(--accent);border-radius:8px;padding:9px 13px;cursor:pointer;margin:0 6px 8px 0}
+.dd-btn{font:600 14px var(--body);color:var(--ink);background:var(--panel-2);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;margin:0 6px 8px 0}
 .dd-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .dd-view{margin:6px 0 18px}
-.dd-view canvas{display:block;width:100%;aspect-ratio:16/10;background:var(--panel);border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:grab}
-.dd-pad{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0 18px}
+.dd-view canvas{display:block;width:100%;aspect-ratio:16/10;background:var(--panel);border-radius:24px;touch-action:none;cursor:grab}
+.dd-pad{background:var(--panel);border-radius:24px;padding:14px;margin:10px 0 18px}
 .dd-pad p{font-size:15px;margin:0 0 10px}
 .dd-keys{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .dd-keys span{font:600 12px var(--mono);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--ink-2)}
@@ -82,10 +83,10 @@
 /* ---- the workbench: step-by-step build, floor plan and the working. Dark on purpose, like a drawing board. ---- */
 .guide .wb{padding:0}
 .wb{--b0:#06101a;--b1:#0b1826;--b2:#102235;--bl:#1b3a55;--bt:#d9e8f3;--bd:#86a0b5;--bc:#67d9f2;--bg:#63d69c;--bw:#f0c35c;--br:#f58270;
-  width:min(1040px,calc(100vw - 32px));margin:30px 0 34px;background:var(--b0);color:var(--bt);border:1px solid var(--bl);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.5}
+  width:min(1040px,calc(100vw - 32px));margin:30px 0 34px;background:var(--b0);color:var(--bt);border:1px solid var(--bl);border-radius:28px;overflow:hidden;font-size:15px;line-height:1.5}
 .wb *{box-sizing:border-box}
 .wb-head{padding:16px 18px 0;border-bottom:1px solid var(--bl)}
-.wb .wb-kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bc);margin:0 0 4px}
+.wb .wb-kick{font-family:var(--mono);font-size:12px;color:var(--bc);margin:0 0 4px}
 .wb .wb-head h2{margin:0 0 6px;font-size:24px;color:#fff;border:0;padding:0}
 .wb .wb-head p{margin:0 0 12px;color:var(--bd);max-width:70ch}
 .wb-tabs{display:flex;gap:4px;flex-wrap:wrap}
@@ -107,7 +108,7 @@
 .wb .wbtn[aria-pressed=true]{background:var(--bc);color:#04202a;border-color:var(--bc)}
 .wb-stage{position:relative;aspect-ratio:16/10.5;background:radial-gradient(120% 90% at 50% 40%,#0e2233 0%,#06101a 70%)}
 .wb-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.wb .wb-note{position:absolute;left:0;right:0;top:10px;text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bd);pointer-events:none;margin:0}
+.wb .wb-note{position:absolute;left:0;right:0;top:10px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--bd);pointer-events:none;margin:0}
 .wb .wb-legend{position:absolute;left:12px;bottom:10px;right:12px;margin:0;font-family:var(--mono);font-size:12px;color:var(--bc);pointer-events:none}
 .wb-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--bl)}
 .wb-nav span{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--bc)}
@@ -161,13 +162,13 @@
 .wb-ctl output{color:var(--bt)}
 .wb-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .wb-tile{background:var(--b1);border:1px solid var(--bl);border-radius:10px;padding:10px 12px}
-.wb .wb-tile .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bd);margin:0}
+.wb .wb-tile .k{font-family:var(--mono);font-size:11px;color:var(--bd);margin:0}
 .wb .wb-tile .v{font-size:24px;color:#fff;margin:2px 0 0;font-variant-numeric:tabular-nums}
 .wb .wb-tile .s{font-size:12.5px;color:var(--bd);margin:0}
 .wb .wb-sum{font-family:var(--mono);font-size:13px;color:var(--bt);margin:0 0 8px}
 .wb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bl);border-radius:10px}
 .wb table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px;margin:0}
-.wb th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bd);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bl);background:var(--b1)}
+.wb th{font-family:var(--mono);font-size:11.5px;color:var(--bd);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bl);background:var(--b1)}
 .wb td{padding:8px 10px;border-bottom:1px solid #12283b;vertical-align:top;color:var(--bt);background:none}
 .wb tr:last-child td{border-bottom:0}
 .wb td.w{font-family:var(--mono);font-size:12.5px;color:var(--bd)}
@@ -176,7 +177,7 @@
 .wb .wb-foot{color:var(--bd);font-size:13.5px;margin:12px 0 0}
 @media (max-width:860px){.wb .wb-steps{display:none}.wb-two{grid-template-columns:minmax(0,1fr)}.wb-head h2{font-size:21px}.wb-panel{padding:12px}.wb-head{padding:14px 12px 0}}
 /* The workbench is dark in Light mode too, so its links keep the dark theme's orange (Light's is too dim here). */
-.wb .wb-foot a{color:#F58025}
+.wb .wb-foot a{color:#FF8A1F}
 /* Fingers: taller buttons, sliders and lists. 16px in the lists stops iPhones zooming the page when one is opened. */
 @media (pointer:coarse){
  .wb .wbtn{min-height:42px;min-width:42px}
@@ -198,16 +199,20 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/" aria-current="page">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/">Productivity</a><a href="../engineering/" aria-current="page">Engineering</a></nav>
   </div>
   <main>
-  <header>
-    <p class="crumbs"><a href="../">Home</a> / <a href="../engineering/">Engineering Projects</a> / Project Daedalus</p>
-    <p class="kicker">Build plan · hardware, firmware and case</p>
-    <h1>Project Daedalus</h1>
-    <p class="intro">A compact Bluetooth game controller with one drift-free stick, designed from the start to be made in a batch of 30, for $23 to $28 of parts each.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="crumbs"><a href="../">Home</a> / <a href="../engineering/">Engineering Projects</a> / Project Daedalus</p>
+      <p class="kicker">Build plan · hardware, firmware and case</p>
+      <h1>Project Daedalus</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">A compact Bluetooth game controller with one drift-free stick, designed from the start to be made in a batch of 30, for $23 to $28 of parts each.</p>
+    </div>
   </header>
-  <article class="guide">
+  <article class="guide" data-no-toc>
 
 <div class="callout dd-status">
 <p><b>Where this stands: a design, not yet a built controller.</b> No circuit board has been ordered and nothing here has been tested on hardware. The firmware compiles without errors; it has never run on a real board. Prices were looked up in November 2026 and some are marked as unconfirmed. The plan below starts with a breadboard and two prototype boards for exactly that reason: find the mistakes on $50 of parts, not on 30 boards.</p>

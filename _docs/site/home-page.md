@@ -9,10 +9,12 @@ offline use, see `install.js`, and a row of six game pictures) with a live wind 
 applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
 
-**Look:** an inline `<style>` in the `<head>`. The page is dark: Auto and Dark in the theme switch both give the
+**Look (December 2026 redesign):** it loads `site.css` and `pages.css` (see `pages.md`) and adds an inline `<style>`
+of its own in the `<head>`. The page is dark: Auto and Dark in the theme switch both give the
 dark version here, and only an explicit Light choice gives the light one (`:root[data-theme="light"]:has(.hero)`).
 The accents are UChicago maroon (`--maroon`, `--red`) and Princeton orange (`--orange`, `--orange-hi`), used about
-equally; the rest is black, grey and white. Every rule is scoped with `:root:has(.hero)` or `body:has(.hero)`, so
+equally; the rest is warm near-black, grey and white. The name is Mona Sans wide, up to 176 px; the stage glow (`header.hero::before`)
+runs up behind the floating bar and is fainter in Light; the sections below no longer fade up on scroll. Every rule is scoped with `:root:has(.hero)` or `body:has(.hero)`, so
 the styles switch off by themselves once the Back Room opens on the page (`reveal()` replaces the page's first
 `<header>` and `section[aria-label="Sections"]`: keep those two as direct children of `.wrap`, and keep `<script>`
 tags out of `.wrap`).

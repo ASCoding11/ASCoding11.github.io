@@ -80,3 +80,6 @@ its own file), and check that nothing plays until it's pressed. `intro/?film` is
 the logo alone), `&v=0` stands the tiger still and `&ph=0.3` holds its stride (`__film.actors` has both animals),
 `&nopost`, `&noao`, `&nodof`, `&noworker`, `&bench`. Headless Chrome only has a software renderer, so the live
 version is slow there, but a frame at a time is all filming needs.
+
+**Look (December 2026):** the page and the video player's titles use Mona Sans and the site's colours. `film.js` (the
+live camera that visitors never open) keeps its old type.
