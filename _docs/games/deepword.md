@@ -270,7 +270,7 @@ the host also writes the round state as JSON in `rs` with host number `he`. The 
 highest `he` carrying a valid round state, else whoever joined first (`Net.elect`); it runs the phases (`lobby`,
 `count`, `round`, `reveal`, `over`), picks prompts from `brawlCandidates` (plain categories in round 1, then
 letters, word lengths, letter pairs and rhymes, each with enough answers for the room), fills the room to 4 with
-bots when the box is ticked (bots only say hand-written answers), except in a party launch (party.js's room `p` + 6
+bots when the box is ticked (bots only say hand-written answers, spelled the hand-written way: once a big answer list has loaded, `planBots` picks from `listEntries`, not from the merged entries, whose first spelling can be an obscure one from the list), except in a party launch (party.js's room `p` + 6
 characters, `isPartyRoom`), where the box is unticked and locked with "No bots in party games", the host writes
 `set: {bots: 0}` and adds no bots whatever `set` says, so a party of one waits in the lobby ("Waiting for your party
 to join."), and judges (`judge`: answers matched with levels A and B, in timestamp order, so the first sender keeps

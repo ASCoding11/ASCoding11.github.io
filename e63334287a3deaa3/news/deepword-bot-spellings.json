@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Deepword: bots answer like people",
+  "tags": [
+    "Deepword"
+  ],
+  "items": [
+    "In Blowfish Brawl, bots no longer give obscure spellings like \"krung thep\". They say Bangkok."
+  ],
+  "es": {
+    "Deepword: bots answer like people": "Deepword: los bots responden como la gente",
+    "Deepword": "Deepword",
+    "In Blowfish Brawl, bots no longer give obscure spellings like \"krung thep\". They say Bangkok.": "En Blowfish Brawl, los bots ya no dan grafías raras como «krung thep». Dicen Bangkok."
+  }
+}
