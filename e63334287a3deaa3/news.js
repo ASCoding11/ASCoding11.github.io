@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.251.7', title: 'Rampline: race Arjun\'s track Shortcut in Community', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.',
+      'Built a track? Share now has a Put it in Community button, so everyone can race it.']},
     {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
      items: [
       'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',

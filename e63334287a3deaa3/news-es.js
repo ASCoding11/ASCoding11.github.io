@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline: race Arjun's track Shortcut in Community": "Rampline: corre en Shortcut, la pista de Arjun, en Comunidad",
+    "Rampline": "Rampline",
+    "Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.": "Shortcut ya está en Comunidad: rueda por las paredes, sube la espiral y llega a lo más alto de su propio top 10.",
+    "Built a track? Share now has a Put it in Community button, so everyone can race it.": "¿Hiciste una pista? Compartir ahora tiene el botón Ponerla en Comunidad, para que todos la corran.",
     "Battle Royale: cleaner Medkit, aiming and pickup moves": "Battle Royale: botiquín, apuntado y recogida más pulidos",
     "The Medkit's lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.": "La tapa del botiquín ahora se abre a la vista mientras te curas y se cierra al final, sin que los brazos atraviesen la caja.",
     "Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.": "Si cambias de arma mientras apuntas con un rifle, la cámara ahora espera a que el rifle baje y salga de la vista antes de alejarse.",
