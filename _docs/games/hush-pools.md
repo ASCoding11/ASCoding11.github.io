@@ -166,7 +166,10 @@ caught well before the far door unless they get out and go quiet. Memory fades o
 around tiles and pillars on a 0.5 m grid (`gridPath`). A rush takes anyone within 2 m at the end of it, so the way
 to survive one is to be far away or to get moving the moment you hear its shriek; otherwise it only takes someone
 who has just made a noise right next to it (walking into someone makes a bump that counts), so standing still and
-quiet beside a wandering monster is safe. Being grabbed shows a short face-to-face scare (a hard cut to its face
+quiet beside a wandering monster is safe. While it drifts, brushing against someone who hasn't moved half a metre
+(`stillMove`) or made a noise for a second (`stillFor`) isn't a bump: `hostSense` keeps `P.movT`, when they last moved
+themselves. Riding a floating tile counts as still; a turning plank carries you too far, so there it can still bump you,
+and so can a monster that has come to look at a noise (1). Being grabbed shows a short face-to-face scare (a hard cut to its face
 lunging at you, a red strobe and a distorted screech, then black with TAKEN; no blood), with a gentler version in
 Settings.
 

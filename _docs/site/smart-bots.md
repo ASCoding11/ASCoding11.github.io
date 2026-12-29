@@ -24,7 +24,7 @@ Mark each line when it is merged.
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (done; see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (done, #2304; see below).
-6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
+6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash (done; see below), Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
    Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
@@ -170,6 +170,12 @@ Hard bots land a named grind 54% of the time (50-50: 56%). The scripted player's
 200 duels on Easy, 100 on each of the others, new seeds. Speed: 1.05 times the old, middle of 11 pairs. It was dropped once for two limits, one of which
 (no Easy duel past 40 minutes) the old game failed too; the new limits were written before the re-test. Left alone: bots start a
 long line again on every jump. Fixing that took the scripted player's wins on Hard from 16% to 0%. Timed battles are fine.
+
+**Dark Splash** (December 2026): done. The game says standing still and quiet is safe, but a drifting monster that touched a still
+swimmer counted it as their bump and took them, in about one close pass in six. Now it passes by (0 of 753 close passes on new seeds,
+against 118). Walking into it bumps as often as before (669 of 675 walks), and whole runs finish as often (Easy and Normal 100 of 100,
+Hard 79 to 78). A friend riding a floating tile whose reports come 0.15 s late: 1 grab in 180 waits. One limit (Easy clean runs) was
+reworded before the final version ran, because the old game missed it too. Left: turning planks, and a monster that came to look.
 
 **Deepword** (December 2026): done. Once a list's bank file had loaded, bots answered letter questions with obscure bank-only
 spellings ("krung thep" for Bangkok), about 21% of all their answers. `planBots` now picks from `listEntries`, so it is 0 in 12,000
