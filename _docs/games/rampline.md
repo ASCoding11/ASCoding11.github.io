@@ -147,7 +147,11 @@ track (`p: {<trackKey>: [best ms, last played]}`, 150 at most).
 **Community** lists published tracks (newest, most raced, raced this week), with the featured track of the week on
 top (the most raced in the last 7 days, else one picked by the week number), each with its own top 10; names and
 track names go through `/namefilter.js`. Hide and Report hide a track in this browser only (`rampline:hidden`);
-there is no shared report list, so Report tells the player to use Tell us. The list is one big download (every published
+there is no shared report list, so Report tells the player to use Tell us. Tracks the site's owners want there without publishing them
+from a browser are in `HOUSE` in `index.html` (share code, author, date; first one Arjun's Shortcut, December 2026):
+listed for everyone like the rest, with a board under the same `trackKey`, and only a code change takes one out. If
+someone publishes the same track the owner's entry stays, except for whoever published it. The Share window has Put
+it in Community, the same as Publish. The list is one big download (every published
 track and everybody's races), so it is kept for two minutes; publishing or unpublishing fetches it again.
 
 **Replay viewer:** watch any of your last 12 runs (`rampline:runs`) or a board run, with play/pause, frame steps, ¼×
