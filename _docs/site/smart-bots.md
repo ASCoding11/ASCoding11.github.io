@@ -214,13 +214,17 @@ On another 12 and 10 fights Normal had been within its limits, so ten fights are
 the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
 try should start from those two and judge on many more fights.
 
-**Long Hunt** (December 2026, left alone): frightened land animals run into the lake or marsh pools and gallop along the bottom, where the
-player can't see or hit them. `Animal.move` in `js/wild.js` tries left and right in turn for a clear way every 0.12 to 0.2 s, so it keeps
-changing its mind and swings round through the water. In scripted hunts it happened in view for over half a second in 2 to 73% of hunts on the
-missions counted, and in 98% on Heat (m2). Following one side of the water until past it nearly ended that (Heat 11.6 to 0.13 animals a
-hunt) but missed two limits: on Heat animals galloped in circles for 10 s a hunt (0.3 today), and the animals' update cost 8 to 11% more
-(limit 5%). Heat also got much easier (wins 40 to 70%). An untried idea: work out dry routes round the water once a hunt and let
-animals look them up. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run towards it.
+**Long Hunt** (December 2026): frightened land animals ran into the lake or marsh pools and galloped along the bottom, where the
+player can't hit them. `Animal.move` tried left and right in turn for a clear way, so it kept changing its mind. The first study
+followed one side of the water, but animals circled for 10 s a hunt and their update cost 8 to 11% more, so it was dropped. Now dry
+routes round the water are looked up (`js/wild.js`). Scripted hunts, 2,600 pairs: on Heat (m2) animals seen under water fell from 11.1 to 0.45
+a hunt, on the other five hunts pooled from 0.79 to 0.07, circling didn't rise and updates cost 11% less. The first judging missed on cost
+(13 to 15% on two hunts); one fix (reuse the ground under an animal that hasn't moved) and fresh seeds passed every limit.
+Two side effects: Heat is easier (wins 26 to 41%, exactly on its limit of 15 points), and the savanna and other marsh hunts with
+water came out harder. Those five together fell from 66 to 59% in the final judging and by 4.4±1.7 points over both; Long
+shadows (p5) by 12±4.6. The limit for later hunts passed (+0.3±2.3) only because it counted Heat with them. If that proves too hard,
+their time limits are the place to look. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run
+towards it.
 
 **Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
 (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
