@@ -137,6 +137,14 @@ set on the new track has `g: 2`, and an older one from the same day is kept as `
 `max('od-score', score)`, `add('runs', 1)`; the Sloped row in `../leaderboard.js` shows those, with the old
 `distance` and `score` kept as the classic Rollaway boards.
 
+**When a best is saved:** at the end of a run, and also when a live run is left (Restart, R, Quit) or the page is
+hidden or closed (`leaveRun`, on `visibilitychange` and `pagehide`). Leaving keeps only the bests (and so the balls
+they open) and sends the two `max` stats, and only when one went up; shards and `add('runs')` are for a run that ends.
+`keepBests` is the one place that writes them. "New best" at the end compares with the best as the run began. A Daily
+run's day is read once, as it starts (`G.day`): its course and its best are that day's, even if it ends after
+midnight, and it never writes over a `daily` entry of a later day. An older tab cannot undo a newer one
+(`../keepsave.js`).
+
 **Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`,
 including the "BEST" flag on the track, which is painted once when the page loads. In an automated
 browser `window.__ra` drives it (`startRun(daily, seed)`, `bot(true)`, `run(seconds, hz, draw)`, `state()`, `info()`
