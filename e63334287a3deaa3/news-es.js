@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tool": "Herramienta",
+    "New tool: Grade planner": "Nueva herramienta: Grade planner",
+    "Find out what you need on the final to get the grade you want.": "Descubre qué nota necesitas en el examen final para conseguir la que quieres.",
+    "See what each missing assignment is costing you, and what handing it in late would bring back.": "Mira cuánto te cuesta cada tarea sin entregar y cuánto recuperarías al entregarla tarde.",
+    "Type your classes in or bring them over from Canvas. It's on the Productivity page, free, with no account.": "Escribe tus clases o tráelas de Canvas. Está en la página Productivity, gratis y sin cuenta.",
     "Battle Royale: hands that look right": "Battle Royale: manos que se ven bien",
     "Battle Royale": "Battle Royale",
     "Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.": "Recoge algo rampa abajo y sube hasta tu mano y luego a tu pecho, en vez de desaparecer.",

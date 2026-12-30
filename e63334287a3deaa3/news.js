@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.255', title: 'New tool: Grade planner', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Find out what you need on the final to get the grade you want.',
+      'See what each missing assignment is costing you, and what handing it in late would bring back.',
+      'Type your classes in or bring them over from Canvas. It\'s on the Productivity page, free, with no account.']},
     {date: '2026-12-30', version: '2.254.16', title: 'Battle Royale: hands that look right', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.',
