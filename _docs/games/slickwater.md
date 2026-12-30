@@ -74,6 +74,8 @@ lines, and Space or E goes on. Everything the scene does still happens, and a qu
 `js/story/skip.js`; the slide's lines stand in the scenes themselves, with a `!` in front (`js/talk.js`, top). A new scene that holds
 the player needs them, in English and Spanish. `tests/skip-check.js` skips each such scene and compares the game with one that watched it;
 `SKIP=1 node tests/story-play.js <mission> 0` plays a whole mission that way.
+The `!` lines can also be shown first when a scene is watched: a step with `who: T.card` does so with `[do who]` in its lines (mission 1's first step,
+so a new player knows who Jonah, Walter and the Duchess are). The card closes by itself or with a key, and the scene then plays.
 
 **The first version** (an invented port city, eight jobs) is still playable from the title (`old/`, with its own
 `DESIGN.md` and tests) until the new one replaces it; its Locker (`locker.js`, `../shop/catalog/slickwater.js`,

@@ -1,6 +1,6 @@
-# Grand Burglary: stopped 28 December 2026, about 18:00 UTC
+# Grand Burglary: handoff, 30 December 2026
 
-An owner asked for all work to stop. Don't pick it up again until an owner says so.
+Work stopped on 28 December. On 30 December an owner asked for the four things under "In order", and they are done. The rest waits on an owner.
 
 ## Read first
 1. This file. 2. `slickwater-next.md` (state, traps, what is open). 3. `slickwater.md` (the game and its rules).
@@ -8,7 +8,8 @@ An owner asked for all work to stop. Don't pick it up again until an owner says 
 ## Where it stands
 - Branch `claude/ecstatic-allen-1pgd6h`, pull request #1191 (draft), which goes into `claude/peaceful-cori-5rai6h`, pull request #980, which goes into `main`.
 - **Nothing of the rebuild is in `main`.** The admin preview still shows the old game.
-- `main` was 13 commits ahead of the branch when work stopped. They are not merged in.
+- `main` was merged into the branch on 30 December (`fbb069bac`).
+- Size: `main` is about 508 MB, the branch about 874 MB, and this game 368 MB of it (rooms 130, voices 50, people 37, sound 35, city 34). GitHub Pages' limit is about 1 GB.
 
 ## Done, on the branch, tested at `bd35d1f22`
 - All 16 missions replayed and the 210 checks run. Site tests: 315 pass, 0 fail. Long site test: all fine.
@@ -29,11 +30,11 @@ An owner asked for all work to stop. Don't pick it up again until an owner says 
 ## Checks that still fail
 view-check, crowd-stays, street-check (14 things), walk-check and spots-play on Low. They fail on the old code too, and none stops a player.
 
-## Next, in order
-1. Done: people who overlap (above). `tests/peds-play.js` fails by chance in about 1 run of 3, on old code too.
-2. Merge `main` in, run `node --test _tests/*.test.js` and `node _tests/run.mjs slickwater --workers=1`, push.
-3. Mission 1 never says who Jonah, Walter and the Duchess are unless you skip the scene: the two lines that start with `!` in `js/story/lines/borrowed-time.js` show only on the skip slide. Show them when the scene is watched too.
-4. The first hour is slow: a long drive with phone talk, then a bike ride.
+## In order, all done 30 December
+1. People who overlap (above). `tests/peds-play.js` fails by chance in about 1 run of 3, on old code too.
+2. `main` merged in: 315 site tests pass, 0 fail, and the long site test is all fine.
+3. Mission 1 opens with a card that says who Jonah, Walter and the Duchess are (`T.card` in `js/story/skip.js`).
+4. The first hour is shorter: the empty middle of the long rides is left out (`K.hop` in `js/story/kit.js`). Mission 1 took the test player 782 s, now 456. Mission 2 up to the barber's chair took about 860 s, now about 530. All plot talk is still heard, and each shortened step was lost once and tried again.
 
 ## Waiting on an owner
 - Merge #1191 into #980's branch, then #980 into `main`? It replaces the old game in the admin preview. It adds one field to the save (`story.cur.cp`), and still uses surface pictures, sounds and voices made by others.

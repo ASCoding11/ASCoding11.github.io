@@ -149,6 +149,18 @@
     p.yaw = Math.atan2(dx, dz); if (p.face != null) p.face = p.yaw; if (RP.Cam && RP.Cam.reset) RP.Cam.reset(p);
   };
   K.sit = function (v) { var p = G.player, was = car(); if (was === v && !K.going) return; trip({ x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }, function () { if (car() && car() !== v) RP.Vehicles.exit(p); if (was && was !== v && was.left && was.mission && was.mission === v.mission) RP.Vehicles.remove(was); p.st = 1; if (p.state && p.state !== 'move' && !car() && RP.Player.setState) RP.Player.setState(p, 'move'); if (car() !== v) RP.Vehicles.enter(p, v); p.st = 1; }); };
+  // The dull middle of a long way is left out. Ask it on every step of the game: once nobody is speaking, you sit in v and the law is off you, it goes dark and you're at the
+  // wheel further on, at that kerb (at has its yaw). True once that's done, or when you're nearer the goal than that already. A step's enter sets mm.hop: 0, or 2 to begin there.
+  // also(was): what else has to be moved, and where you were
+  K.hop = function (mm, v, at, to, also) {
+    if (mm.hop === 2) return true; to = K.at(to); if (K.to(to) < Math.hypot(at.x - to.x, at.z - to.z) + 60) { mm.hop = 2; return true; }
+    if (mm.hop || !K.in(v) || T.busy() || K.heat() > 0) return false; mm.hop = 1;
+    K.fade(function () {
+      if (K.now !== mm || v.dead) return; var h = here(), was = { x: h.x, z: h.z }; RP.Vehicles.exit(G.player);   // (out of it first: while you sit in it you're where it is, and the city there would never be fetched)
+      K.put(v, K.curb(at, at.yaw)); K.sit(v); mm.hop = 2; if (also) also(was);
+    });
+    return false;
+  };
   K.paint = function (v, c) { v.color = c; if (RP.Vehicles.paint) RP.Vehicles.paint(v, c); };
   // Whoever drives a mission's car. The way there comes from RP.Roads.route, asked again as the goal moves; steering looks a few metres ahead
   // along it; it slows for bends and for what stands in front. wild: how hard they take it (0 like a learner, 1 like the police).

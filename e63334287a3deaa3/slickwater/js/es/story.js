@@ -21,7 +21,7 @@
     'Up South Street': 'Sube por South Street',
     'Under the raised road, with the windows down.': 'Debajo de la autopista elevada, con las ventanas abajo.',
     'Presentable: the Duchess hardly dented': 'Presentable: la Duquesa casi sin golpes',
-    'Late, but not that late: under 8:30': 'Tarde, pero no tanto: menos de 8:30',
+    'Late, but not that late: under 7:00': 'Tarde, pero no tanto: menos de 7:00',
     'Dolores': 'Dolores',
     'Nobody left behind: never lost the others': 'Nadie se queda atrás: nunca perdiste a los demás',
     'Never seen by City Patrol after the first report': 'La Patrulla no te vuelve a ver después del primer aviso',
