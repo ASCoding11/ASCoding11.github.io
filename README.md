@@ -245,6 +245,7 @@ What each part of the site is, in the order it was written.
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
+- `rubric-check/` [notes](_docs/site/rubric-check.md): Rubric check, a rubric and a draft side by side, checked point by point by the student
 - `activities-list/` [notes](_docs/site/activities-list.md): Activities list, college activities and honors written to the Common App's limits
 - `grade-planner/` [notes](_docs/site/grade-planner.md): Grade planner, what you need on the final and what missing work costs
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
