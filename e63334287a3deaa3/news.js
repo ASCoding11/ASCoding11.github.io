@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.4', title: 'Games start right after an update', kind: 'fix',
+     items: [
+      'Over 100 games no longer get stuck on loading because your browser kept an old piece of them.',
+      'Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.']},
     {date: '2026-12-30', version: '2.258.3', title: 'Alone in a lobby? Now it tells you how to play bots', kind: 'fix',
      tags: ['Shell Crackers', 'Props vs Hunters', 'Chromaflage'], items: [
       'Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.',
