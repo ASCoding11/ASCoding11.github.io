@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.7', title: 'Spire: your first finish of the sky obby pays in full', kind: 'fix',
+     tags: ['Spire'], items: [
+      'Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.',
+      'The 20-coin prize for finishing a world comes once, the first time you clear it.']},
     {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
      tags: ['Jarvis'], items: [
       'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},
