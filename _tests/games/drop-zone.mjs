@@ -443,18 +443,28 @@ export default {
       t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, after you came down');
     } },
     'your bot team-mate does not go to and fro at the storm edge for you': { spec: mode('du'), test: async t => {
-      // a circle whose middle is 20 m beyond you: you are inside it, the bot's storm rule keeps it 6 m in from the line
+      // a circle whose middle is 20 m beyond you: you are 2.5 m inside it, and it takes nobody nearer the line than 3 m (2 m for the next circle)
       const circle = (i, r) => t.eval(([i, r]) => { const c = __dz.storm[i], p = window.__at; c.x = p.x; c.z = p.z + 20; c.r = r; }, [i, r]);
       const watch = async () => { const seen = new Set(); for (let i = 0; i < 25; i++) { await t.run(200); seen.add(await goal(t)); } return [seen.has(await t.eval(() => __dz.roster[0])), seen.has('storm')]; };
-      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 24); await circle(1, 24); await down(t, 'me');
+      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 22.5); await circle(1, 22.5); await down(t, 'me');
       t.same(await watch(), [false, false], 'did it set off for you, past the line; was it turned back by the storm');
       // the same with the storm about to move: inside the circle now, outside the next one
-      await circle(0, 150); await circle(1, 22); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; __dz.player.hp = 100; });
+      await circle(0, 150); await circle(1, 21.5); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; __dz.player.hp = 100; });
       t.need(await t.eval(() => { const S = __dz.stormAt(__dz.matchT()); return S.showNext && S.left < 35; }), 'the next circle is not showing, so this shows nothing');
       t.same(await watch(), [false, false], 'with the storm about to move: did it set off for you; was it turned back');
       // and well inside both, it comes as ever
       await circle(0, 150); await circle(1, 30); await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000);
       t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, well inside the next circle');
+    } },
+    'your bot team-mate reaches you close to the storm line, nearer than it goes by itself': { spec: mode('du'), test: async t => {
+      const circle = (i, r) => t.eval(([i, r]) => { const c = __dz.storm[i], p = window.__at; c.x = p.x; c.z = p.z + 20; c.r = r; }, [i, r]);
+      const up = async what => { await down(t, 'me'); let back = 0; for (let i = 0; i < 60 && await t.eval(() => __dz.player.dn && __dz.player.alive); i++) { await t.run(200); back += await goal(t) === 'storm'; }
+        t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]).then(a => [...a, back]), [true, false, 0], `you, ${what}; times it was turned back by the storm`); };
+      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 23.5); await circle(1, 23.5); await up('3.5 m inside the storm line');
+      // the storm about to move, and you 2.5 m inside the next circle
+      await circle(0, 150); await circle(1, 22.5); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; const p = __dz.player; p.pos.copy(__at); p.vel.set(0, 0, 0); p.hp = 100; __put(__mate, __at.x, __at.z + 7); });
+      t.need(await t.eval(() => { const S = __dz.stormAt(__dz.matchT()); return S.showNext && S.left < 35; }), 'the next circle is not showing, so this shows nothing');
+      await up('2.5 m inside the next circle');
     } },
     'with two team-mates down, a bot goes to the one on its level before one far over its head': { spec: mode('tr'), test: async t => {
       await squad(t); const [me, other] = await t.eval(() => [__dz.roster[0], __mates[1].id]);
@@ -1425,8 +1435,10 @@ export default {
     { name: 'a bot only looks again when you have crawled far', find: '(g.rev?.6:4)', put: '4', test: 'your bot team-mate still picks you up when you crawl a little way and stop' },
     { name: 'a bot keeps the height it first saw you at', find: '||Math.abs((o.y||0)-(g.y||0))>1', put: '', test: 'knocked down in mid-air, your bot team-mate heads for the height you come down at' },
     { name: 'a bot waits under you for good', find: 'if((ai.under=(ai.under||0)+dt)<1.5)return;', put: 'return;', test: 'where there is no way up to you, your bot team-mate leaves, tries again, and picks you up once you are down' },
-    { name: 'a bot sets off for a team-mate past the storm line', find: 'Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-5', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
-    { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-3)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot sets off for a team-mate past the storm line', find: 'Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-3', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-2)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot on its way to pick you up is turned back as early as any other', find: 'S.r-(aid?2:6)', put: 'S.r-6', test: 'your bot team-mate reaches you close to the storm line, nearer than it goes by itself' },
+    { name: 'the same at the next circle', find: 'S.nr-(aid?1:well)', put: 'S.nr-well', test: 'your bot team-mate reaches you close to the storm line, nearer than it goes by itself' },
     { name: 'a bot picks between two down by the distance along the ground alone', find: '+(anyY?2*Math.abs(m.pos.y-e.pos.y):0)', put: '', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
     { name: 'a bot only picks up the one it was heading for', find: 'if(m){b.vel.x*=.3;', put: 'if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
     { name: 'a stuck bot turns straight back', find: 'if(ai.det>performance.now())return;', put: '', test: 'a bot stuck on the way to you walks its way round before it heads for you again' },

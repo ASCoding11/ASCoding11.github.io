@@ -684,8 +684,9 @@ nothing new is sent. Online the host runs the bots, so the host's page is the on
 - **No way up** (a tower, a roof): after 1.5 s standing under them (`sqUnder`) it goes back to other things for 8 s, then tries
   again; sooner if they move more than 1.5 m or come down. A bot that cannot get as close as 2.4 m (the edge of a wide roof) is
   handled by the stuck rule below instead.
-- **The storm:** it does not set off for someone outside the line its own storm rule keeps it behind (5 m inside the circle, and in
-  the last 35 s before the storm moves, 3 m inside the next one).
+- **The storm:** it takes anyone at least 3 m inside the circle, and in the last 35 s before the storm moves, at least 2 m inside
+  the next one. On its way it may go 1 m nearer both lines than that (`aid` in `botThink`; otherwise a bot keeps 6 m and 4 m in),
+  so a way round a wall does not turn it back.
 - **Two down (Trios):** the nearer one counts each metre of height as two more (`sqDownMate` with `anyY`), and on the way it picks
   up whichever team-mate is in reach.
 - **Stuck on the way:** `botElse` sends it off to one side for 3 s before it heads for them again.

@@ -6369,7 +6369,8 @@ function botThink(b,t){
   const dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
   // (with the storm about to move: well into the next circle before anything else, and no loot outside it, or the bot walks to and fro over the line)
   const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>(SQ||Math.hypot(q.x-S.x,q.z-S.z)<S.r-2)&&(!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5);
-  const storm=dS>S.r-6||(late&&dN>S.nr-well);
+  // (on its way to pick a team-mate up it goes nearer the lines, 1 m past where sqBotGoal still takes someone: that covers a way round a wall)
+  const aid=SQ&&ai.goal&&ai.goal.rev,storm=dS>S.r-(aid?2:6)||(late&&dN>S.nr-(aid?1:well));
   const c0=SQ?{act:storm?'storm':ai.target?'fight':'go'}:botDecide(b,t,hasGun,storm,q=>Math.hypot(q.x-S.x,q.z-S.z)<S.r-7&&(!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-well));
   if(c0.act==='storm'){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
   if(hasGun&&!heldW(b))botPickWeapon(b,30);
@@ -7481,8 +7482,8 @@ function botDown(b,dt,t){
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
 function sqBotGoal(b,S,late){
   const ai=b.ai,now=performance.now(),m=sqDownMate(b,1e4,true,q=>{const s=ai.skip&&ai.skip.get(sqId(q));if(s&&s.till>=now&&q.pos.distanceTo(s.at)<=1.5)return false;
-    // not one the storm would turn it back from (botThink keeps it inside these lines)
-    return !(Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-5||(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-3))});if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};   // (however far off and on whatever floor: nobody else is coming)
+    // not one the storm would turn it back from (botThink's lines for a pick-up are 1 m further out)
+    return !(Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-3||(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-2))});if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};   // (however far off and on whatever floor: nobody else is coming)
   if(ai.follow){const h=entById(ai.follow);if(h&&h.alive&&(h===player||h.present)&&h.st==='ground'&&!h.dn&&Math.hypot(h.pos.x-b.pos.x,h.pos.z-b.pos.z)>24){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];return{x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}
   return null;
 }
