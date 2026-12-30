@@ -6,6 +6,8 @@
  *                                                    for the whole site, installed app included)
  *   <script src="/offline.js" data-note="Offline · …" defer></script>   on a study tool: its own words for the note,
  *                                                    which fades after 6 seconds there
+ *   <script src="/offline.js" data-game async></script>   on every game (node .claude/scripts/offline_tag.mjs adds it): no
+ *                                                    note over the game, and "old scripts" below
  *
  * - Registers /sw.js for the whole site. From then on, every page and game opened on this device is kept, and opens
  *   again with no internet (see sw.js for what is and isn't kept).
@@ -14,11 +16,18 @@
  * - While the device is offline: a small "Offline" note at the bottom of the page, and game cards (the Back Room's
  *   Play buttons and the phone page's tiles, .tile[data-path]) for games not yet kept on this device are faded with
  *   "Not saved offline". Games kept here play as normal; their online modes wait for the connection to come back.
+ * - Old scripts, on a game's page: ascoding11.com tells browsers to keep scripts for 4 hours and pages not at all, so after an
+ *   update a new page can meet an old script, and the game may not start. The worker prevents that (it checks every script).
+ *   Where it isn't in charge yet, or can't be (some private windows and in-app browsers), freshen() below finds the old ones and
+ *   opens the page again with the new ones. So no game needs version numbers on its files.
  * Nothing is stored online and nothing is sent anywhere.
  */
 (function () {
-  if (window.SiteOffline || !('serviceWorker' in navigator) || !window.isSecureContext) return;
+  if (window.SiteOffline) return;
   window.SiteOffline = true;
+  var GAME = !!document.currentScript && document.currentScript.hasAttribute('data-game');
+  if (GAME) freshen();
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
   var BR = '/e63334287a3deaa3/';
   // A study tool's own words. There the note goes after a few seconds: it would cover the tool's buttons and messages.
   var OWN = document.currentScript && document.currentScript.getAttribute('data-note');
@@ -37,6 +46,7 @@
     try { performance.getEntriesByType('resource').forEach(function (r) { urls.push(r.name); }); } catch (e) {}
     reg.active.postMessage({ cache: urls });
   }).catch(function () {});
+  if (GAME) return;   // the rest is the note and the cards
 
   var css = '.off-note{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);' +
     'z-index:2147483000;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;' +
@@ -130,4 +140,45 @@
   window.addEventListener('online', update);
   window.addEventListener('offline', update);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update); else update();
+
+  // Every script, style and JSON file this page took from the browser's own store without asking the server (one that came over the
+  // network is new, and costs nothing here) is compared with the server's. If one was old, the page opens again: by then the store
+  // holds the new ones. It doesn't pull the page away from somebody who has begun to play, unless a script of the page failed.
+  function freshen() {
+    if (!window.PerformanceObserver || !window.fetch || (navigator.serviceWorker && navigator.serviceWorker.controller)) return;
+    var seen = {}, checking = 0, old = false, used = false, failed = false, late = false, KEY = 'fresh:' + location.pathname;
+    var tag = function (r) { return (r.headers.get('etag') || '').replace(/^W\//, ''); };
+    var drop = function (r) { if (r.body && r.body.cancel) r.body.cancel().catch(function () {}); };
+    function check(url) {
+      return fetch(url, { cache: 'only-if-cached', mode: 'same-origin' }).then(function (a) {
+        if (!a.ok) return;
+        return fetch(url, { cache: 'no-cache' }).then(function (b) {
+          if (!b.ok || (tag(a) && tag(a) === tag(b))) { drop(a); drop(b); return; }
+          return Promise.all([a.text(), b.text()]).then(function (t) { if (t[0] !== t[1]) old = true; });
+        });
+      }).catch(function () { /* no connection, or not in the store after all */ });
+    }
+    function look(list) {
+      list.getEntries().forEach(function (r) {
+        var u = new URL(r.name, location.href);
+        if (seen[u.href] || u.origin !== location.origin || !/\.(m?js|css|json)$/i.test(u.pathname) || r.transferSize > 0 || r.workerStart > 0) return;
+        seen[u.href] = 1; checking++;
+        check(u.href).then(function () { checking--; done(); });
+      });
+    }
+    function done() {
+      if (!old || checking || late || document.readyState !== 'complete' || (used && !failed)) return;
+      try {   // twice a minute at most, whatever the browser's store does
+        var now = Date.now(), before = (sessionStorage.getItem(KEY) || '').split(',').filter(function (t) { return now - t < 6e4; });
+        if (before.length > 1) return;
+        sessionStorage.setItem(KEY, before.concat(now).join(','));
+      } catch (e) { return; }
+      late = true; location.reload();
+    }
+    ['pointerdown', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { used = true; }, { capture: true, once: true }); });
+    window.addEventListener('error', function (e) { if (e.filename && e.filename.indexOf(location.origin) === 0) { failed = true; done(); } });
+    try { new PerformanceObserver(look).observe({ type: 'resource', buffered: true }); } catch (e) { return; }
+    var loaded = function () { setTimeout(done, 0); setTimeout(function () { late = true; }, 1e4); };
+    if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded, { once: true });
+  }
 })();
