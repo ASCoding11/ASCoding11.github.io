@@ -251,6 +251,7 @@ export class Game {
   }
 
   saveHi() {
+    this.hi = Math.max(this.hi, Math.floor(+this.store.get('hi') || 0));   // another tab may have a better one by now
     if (this.score > this.hi) { this.hi = this.score; this.store.set('hi', String(this.hi)); }
     this.onScore(this.score);
   }
