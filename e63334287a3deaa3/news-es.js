@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Nearword: your Unlimited word waits for you": "Nearword: tu palabra ilimitada te espera",
+    "Nearword": "Nearword",
+    "Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.": "Jugar ilimitado, después de la palabra del día, ahora sigue con la palabra que ya habías empezado, con todos tus intentos. Antes empezaba una nueva.",
     "Docket: smarter plans for tests and pasted lists": "Docket: mejores planes para exámenes y listas pegadas",
     "Studying for a test is now planned before the test day, not the evening after it.": "El estudio para un examen ahora se planea antes del día del examen, no la noche después.",
     "Add \"Chem test Friday\" and Docket files it under Chemistry by itself.": "Escribe \"Chem test Friday\" y Docket lo pone solo en Química (Chemistry).",

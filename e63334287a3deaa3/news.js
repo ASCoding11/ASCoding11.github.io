@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.11', title: 'Nearword: your Unlimited word waits for you', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.']},
     {date: '2026-12-30', version: '2.254.10', title: 'Docket: smarter plans for tests and pasted lists', kind: 'fix',
      tags: ['Docket'], items: [
       'Studying for a test is now planned before the test day, not the evening after it.',
