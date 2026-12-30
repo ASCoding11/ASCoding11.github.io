@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire: your first finish of the sky obby pays in full": "Spire: tu primera llegada al final del obby del cielo se paga completa",
+    "Spire": "Spire",
+    "Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.": "Llega por primera vez a la cima del obby y recibes el premio completo: 100 monedas y 300 XP. Antes daba 10 y 40.",
+    "The 20-coin prize for finishing a world comes once, the first time you clear it.": "El premio de 20 monedas por terminar un mundo llega una sola vez, la primera vez que lo superas.",
     "Jarvis always sounds like Jarvis": "Jarvis siempre suena como Jarvis",
     "Jarvis": "Jarvis",
     "Jarvis sometimes spoke in a completely different voice. Now it's always Lewis, and anything he can't say is shown on the screen.": "A veces Jarvis hablaba con una voz completamente distinta. Ahora siempre es Lewis, y lo que no puede decir aparece en la pantalla.",

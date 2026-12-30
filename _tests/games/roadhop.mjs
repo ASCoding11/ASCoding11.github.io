@@ -14,6 +14,8 @@ const hit = async (t, from) => { const r = await G(t, from => { const g = __rh.G
 const before = (t, from, want) => t.eval(([from, want]) => { const g = __rh.G, C = g.Rn.C, f = (0, eval)('(' + want + ')'), free = (l, x) => !(l.b || [])[x + 6]; for (let r = from; r < 600; r++) { const l = C.lane(r), p = C.lane(r - 1); if (!f(l) || p.k !== 'grass' || p.up) continue; const x = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5].find(x => free(p, x) && free(l, x)); if (x === undefined) continue; Object.assign(g.me, { r: r - 1, best: r - 1, x, hop: 0, ride: -1, inv: 1e9 }); g.me.q.length = 0; return r; } return 0; }, [from, String(want)]);
 const saved = t => t.eval(() => JSON.parse(localStorage['roadhop:save'])), go = t => t.needs(() => __rh.G.go && __rh.G.Rn.t >= __rh.G.go, 5000, 'the round never started'), menu = async t => { await (t.touch ? t.press('#pause') : t.key('Escape')); await t.press('#pMenu'); };
 
+const BETTER = 'the ranking keeps the better of your rows, unless it can’t be played back any more, and a best is sent once';
+const OLDTAB = 'a tab left open leaves alone the best of today from another tab or device';
 export default {
   ready: () => window.__rh && __rh.G.Rn && __rh.G.mode === 'menu',
   start: t => t.press('#bPlay'),
@@ -66,8 +68,34 @@ export default {
       const wet = l => l.k === 'water', boat = on => t.needs(on => { const g = __rh.G, R = __rh.R, l = g.Rn.C.lane(g.me.r + 1), n = l.cars.filter((c, i) => Math.abs(R.carX(l, i, g.Rn.t + R.HOP) - g.me.x) < c.n / 2 + (on ? -0.4 : 1)).length; return on ? n > 0 : !n; }, 20000, on ? 'no boat ever came' : 'there is no gap between the boats', on); await t.press('#bPlay'); t.need(await before(t, 5, wet), 'no river'); await boat(true); await press(t, 0); await t.run(200); const at = () => G(t, () => [__rh.G.me.alive, __rh.G.me.x, __rh.G.me.r]), v = await G(t, () => { const l = __rh.G.Rn.C.lane(__rh.G.me.r); return l.v * l.dir; }), a = await at(); await t.run(500); const b = await at(); t.same([a[0], b[0], b[2] - a[2]], [1, 1, 0], 'alive on the boat, still so after half a second, and rows moved'); t.check(Math.abs(b[1] - a[1] - v / 2) < 0.1, `in half a second a boat that goes ${v.toFixed(2)} a second took you ${(b[1] - a[1]).toFixed(2)}`);
       await t.needs(() => !__rh.G.me.alive, 15000, 'the boat never took you out of town'); t.same(await G(t, () => [__rh.G.me.dk, Math.abs(__rh.G.me.x) > 6.5]), ['swept', true], 'how it ended on the boat, and whether that was at the edge'); await t.press('#rAgain'); t.need(await before(t, 5, wet), 'no river in the second run'); await boat(false); await press(t, 0); await t.needs(() => !document.querySelector('#res').hidden, 3000, 'the run goes on in the water'); t.same(await G(t, () => __rh.G.me.dk), 'splash', 'how it ended beside the boats');
     },
+    'a best of today that did not get through is sent again': async t => {
+      const at = () => t.db.at(`rooms/cr-d20261220/players/${t.uid}/s`); await t.page.addInitScript(() => { window.__rhNet = 1; }); await t.load(true);
+      await G(t, () => { __rh.N.postDay = () => new Promise(() => {}); }); await t.press('#bDaily'); await hopTo(t, 6); const n = await G(t, () => __rh.G.me.best); await menu(t); await t.run(500); t.same(at(), null, 'the ranking while nothing gets through');
+      await t.load(true); await t.run(4000); t.same(at(), n, 'the row on the ranking after opening the game again'); await t.needs(() => JSON.parse(localStorage['roadhop:save']).day.sent === 1, 3000, 'it does not know that it was sent');
+    },
     'today’s best is kept when you leave the daily course before it ends': async t => {
       await t.press('#bDaily'); await hopTo(t, 6); const n = await G(t, () => __rh.G.me.best); await menu(t); t.check((await t.text('#dailySub')).includes(n), `you left the daily course on row ${n}, and the menu says: ${await t.text('#dailySub')}`);
+      await t.press('#bDaily'); await hopTo(t, 2); await menu(t); t.check((await t.text('#dailySub')).includes(n), `after a shorter go the menu says: ${await t.text('#dailySub')}, not ${n}`);
+      await t.press('#bDaily'); await hopTo(t, n + 2); const m = await G(t, () => __rh.G.me.best); await t.load(true); t.check((await t.text('#dailySub')).includes(m), `the page was closed on row ${m}, and the menu says: ${await t.text('#dailySub')}`);
+    },
+    [OLDTAB]: async t => {
+      const row = d => `rooms/cr-d${d}/players/${t.uid}`, me = { n: 'Guest', c: '#fff', x: 0, z: 0, h: 0, ts: 1, ch: 0, rp: 'x' }, today = 20261220, day = async () => { const s = await saved(t); return [s.best, s.day.d, s.day.s]; }; await t.page.addInitScript(() => { window.__rhNet = 1; }); await t.load(true);
+      const other = async (d, s) => { await t.eval(([d, s]) => { const o = JSON.parse(localStorage['roadhop:save']); o.best = Math.max(o.best, s); o.day = { d, s, rp: 'x', sent: 1 }; localStorage['roadhop:save'] = JSON.stringify(o); localStorage['roadhop:posted'] = d; }, [d, s]); await t.db.write([[row(d), { ...me, s }]], null); };
+      await t.press('#bDaily'); await hopTo(t, 2); await other(today, 40); await menu(t); await t.run(1000); t.same([await day(), t.db.at(row(today) + '/s')], [[40, today, 40], 40], 'best, day and best of the day in the save, and on the ranking, after leaving a short run here');
+      await t.press('#bDaily'); await hopTo(t, 2); await G(t, () => { __rh.G.day = 20261219; }); await menu(t); await t.run(1000); t.same([await day(), t.db.at(row(today) + '/s'), t.db.at(row(20261219) + '/s')], [[40, today, 40], 40, null], 'the same, and the ranking of yesterday, after leaving a run begun yesterday');
+    },
+    [BETTER]: async t => {
+      const row = `rooms/cr-d20261220/players/${t.uid}`, at = () => t.db.at(row + '/s'), local = o => t.eval(o => { const s = JSON.parse(localStorage['roadhop:save']); Object.assign(s.day, o); localStorage['roadhop:save'] = JSON.stringify(s); }, o); await t.page.addInitScript(() => { window.__rhNet = 1; }); await t.load(true);
+      await t.press('#bDaily'); await hopTo(t, 6); await menu(t); await t.run(1500); const mine = (await saved(t)).day, n = mine.s; t.same([at(), mine.sent], [n, 1], 'your row on the ranking, and whether it is known to be there'); await local({ s: 2, rp: 'x', sent: 0 }); await t.load(true); await t.run(4000); t.same([at(), (await saved(t)).day.sent], [n, 1], `the ranking, where another device put ${n}, after this one sent its 2, and whether that is settled`);
+      await t.db.write([[row, { n: 'Guest', c: '#fff', x: 0, z: 0, h: 0, ts: 1, ch: 0, rp: 'x', s: 90 }]], null); await local({ s: n, rp: mine.rp, sent: 0 }); await t.load(true); await t.run(4000); t.same(at(), n, 'the ranking after a row that can’t be played back any more, and yours sent again');
+      await local({ sent: 0 }); await t.load(true); let posts = 0; await G(t, () => { const N = __rh.N; window.__posts = 0; N.postDay = () => { window.__posts++; return new Promise(() => {}); }; }); await t.run(4000); for (let i = 0; i < 2; i++) { await t.press('#bDaily'); await hopTo(t, 1); await menu(t); } posts = await t.eval(() => window.__posts); t.same(posts, 1, 'times your best was sent while the first was still on its way');
+    },
+    'on a new day the best of yesterday is not the best of today': async t => {
+      await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); Object.assign(o, { best: 40, lastDay: 20261219, streak: 1, day: { d: 20261219, s: 40, rp: 'x', sent: 1 } }); localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await t.run(500); const sign = () => t.eval(() => /daily · best (\d+)/.exec(document.body.textContent)?.[1]);
+      t.same([await sign(), (await saved(t)).streak], ['0', 2], 'today’s best on the sign in the first run of the day, and days in a row'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s, s.best], [20261220, n, 40], 'the day in the save, its best, and the best of all');
+    },
+    'a save from a day that has not come yet does not stand in the way of today': async t => {
+      await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); o.day = { d: 20270301, s: 90, rp: 'x', sent: 0 }; localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s], [20261220, n], 'the day in the save, and its best');
     },
   },
   online: {
@@ -79,6 +107,15 @@ export default {
     },
   },
   breaks: [
+    { name: 'a best that got lost on the way is never sent', file: 'game.js', find: 'if (sv.day && !sv.day.sent && sv.day !== posting && sv.day.d === N.day()) postDay();', put: '', test: 'a best of today that did not get through is sent again' },
+    { name: 'leaving the daily course loses the best', file: 'game.js', find: "|| G.mode === 'daily') keepBest();", put: ') keepBest();', test: 'today’s best is kept when you leave the daily course before it ends' },
+    { name: 'an old tab does not look at the save', file: 'game.js', find: 'if (TR) return; var o = load()', put: 'return; var o = load()', test: OLDTAB },
+    { name: 'a run of yesterday takes today off the ranking', file: 'net.js', find: '&& +old > day && +old <= N.day()) return;', put: '&& false) return;', test: OLDTAB },
+    { name: 'a worse best goes over a better one on the ranking', file: 'net.js', find: 'if (v && v.s > o.s && check(', put: 'if (false && check(', test: BETTER },
+    { name: 'a row that is no good any more stays', file: 'net.js', find: " && check(String(v.rp || '')) >= v.s", put: '', test: BETTER },
+    { name: 'every go sends the best again', file: 'game.js', find: ' && sv.day !== posting', put: '', test: BETTER },
+    { name: 'yesterday comes back as today', file: 'game.js', find: 'd.d === N.day() &&', put: 'd.d <= N.day() &&', test: 'on a new day the best of yesterday is not the best of today' },
+    { name: 'a day to come counts', file: 'game.js', find: 'd.d === N.day() &&', put: 'd.d >= N.day() &&', test: 'a save from a day that has not come yet does not stand in the way of today' },
     { name: 'a hop counts a row too many', file: 'core.js', find: "p.best = p.r; say(p, 'row', p.r);", put: "p.best = p.r + 1; say(p, 'row', p.r);", test: 'each new row is a point, a car ends the run, and the best is kept' },
     { name: 'cars never hit you', file: 'core.js', find: "function die(p, k, t, v) { if (!p.alive) return;", put: "function die(p, k, t, v) { if (!p.alive || k === 'car') return;", test: 'each new row is a point, a car ends the run, and the best is kept' },
     { name: 'swipes do nothing', file: 'game.js', find: 'press(Math.abs(dx) > Math.abs(dy) ?', put: '0 && press(Math.abs(dx) > Math.abs(dy) ?', test: 'each new row is a point, a car ends the run, and the best is kept', size: 'phone' },
@@ -98,5 +135,4 @@ export default {
     { name: 'the pause does not stop the traffic', file: 'game.js', find: 'else if (!G.paused) { G.acc += dt;', put: 'else { G.acc += dt;' },
     { name: 'nothing is saved', file: 'game.js', find: "try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {}", put: '' },
   ],
-  known: [{ test: 'today’s best is kept when you leave the daily course before it ends', has: 'you left the daily course on row', bug: 'your best on today’s course is lost when you leave the run with Menu, or close the page, before it ends' }],
 };
