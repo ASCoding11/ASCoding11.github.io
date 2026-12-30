@@ -15,6 +15,8 @@ const left = (ids, time, retries, tl, id = 'radiomast', st = {}) => ({ last: id,
 const goOn = async t => { await t.eval(() => { const c = MO.save.cp, L = MO.level; c.pos = { x: L.spawn.x, z: L.spawn.z, yaw: L.spawn.yaw || 0 }; }); await t.press('#b-cont'); await inPlay(t); await t.eval(() => { MO.enemies.clear(); }); };
 const fall = async t => { await t.eval(() => { MO.enemies.clear(); MO.player.god = false; MO.player.damage(9999, 0, 0, 'nade'); }); await t.needs(() => MO.screen === 'dead', 4000, 'no death screen'); await t.run(300); };
 
+const OWN = 'your own charge can kill you, and that is a retry too, also when you quit and Continue', TABS = 'a fall in an old tab leaves the checkpoint alone that another tab has reached since';
+const AGAIN = 'a fall is in the save at once, with its rounds and its time, and counts once however you come back';
 export default {
   flags: { 'ironveil:preview': '1' }, limit: 300,
   ready: () => window.__ready === true && ['note', 'title'].includes(MO.screen),
@@ -40,7 +42,7 @@ export default {
       await t.load(true); t.check(/^Cleared/.test((await list(t))[7][0]), 'the mission is not marked Cleared when you open the page again');
     } },
     'falling brings you back in at your last charge, also when the page is opened again': { spec: mast, test: async t => {
-      await deploy(t); await plant(t, 'R'); const there = () => t.eval(() => { const c = MO.level.targets[0].cp, p = MO.player; return [MO.mission.done, MO.level.targets.map(q => !!q.destroyed), p.alive, p.hp === p.cap, Math.hypot(p.pos.x - c.x, p.pos.z - c.z) < 2]; }), want = [1, [true, false, false], true, true, true];
+      await deploy(t); await plant(t, 'R'); const there = () => t.eval(() => { const c = MO.level.targets[0].cp, p = MO.player; return [MO.mission.done, MO.level.targets.map(q => !!q.destroyed), p.alive, p.hp === p.cap, Math.hypot(p.pos.x - c.x, p.pos.z - c.z) < 2]; }), want = [1, [true, false, false], true, true, true]; t.same(await t.eval(() => (JSON.parse(localStorage['ironveil:save']).cp || {}).ids), ['R'], 'the charges in the save as soon as one went off');
       await t.eval(() => { MO.player.god = false; MO.enemies.clear(); MO.player.damage(9999, 0, 0, 'nade'); }); await t.needs(() => MO.screen === 'dead', 4000, 'no death screen'); t.same([await t.text('#d-head'), (await t.text('#d-line')).split('. ')[0]], ['Killed in action', 'A grenade got you'], 'the death screen'); await t.fits('the death screen');
       await t.run(300); await t.press('#b-retry'); await t.needs(() => MO.mission.state === 'play' && !MO.screen, 4000, 'Try again did not bring you back in'); t.same(await there(), want, 'charges, what is destroyed, and you back in where the last one was'); t.same(await t.eval(() => MO.mission.retries), 1, 'retries');
       await t.load(true); await t.press('#b-cont'); await t.needs(() => MO.mission.state === 'play' && !MO.screen, 4000, 'Continue did not begin'); t.same(await there(), want, 'the same after opening the page again and Continue');
@@ -75,14 +77,32 @@ export default {
     'a fall counts as a retry, also when you quit and Continue': { spec: { ...mast, flags: save(left(['R', 'M'], 100, 0, [4, 20, 10])) }, test: async t => {
       await goOn(t); await fall(t); await t.press('#b-dquit'); await goOn(t); await t.eval(() => { const e = MO.level.exit; __mo.tp(e.x, e.z, 0); }); await t.needs(() => MO.screen === 'done', 5000, 'you are at the way out and the mission goes on'); await t.run(200); t.same(await t.text('#g-tries'), '1', 'retries on the last screen after a fall, Quit and Continue');
     } },
+    [AGAIN]: { spec: { ...mast, flags: save(left(['R', 'M'], 100, 0, [4, 20, 10])) }, test: async t => {
+      const cp = () => t.eval(() => { const c = JSON.parse(localStorage['ironveil:save']).cp; return [c.retries, c.tl, c.time > 103]; }), now = () => t.eval(() => [MO.mission.retries, Object.values(MO.mission.tally())]);
+      await goOn(t); await t.run(4000); await t.eval(() => { MO.player.shots += 6; MO.player.hits += 2; }); await fall(t); const want = [1, [4, 26, 12]]; t.same(await cp(), [...want, true], 'retries, men down, rounds and hits, and the time, in the save after a fall'); await t.press('#b-retry'); await inPlay(t); t.same([await now(), (await cp()).slice(0, 2)], [want, want], 'the same after Try again, in the game and in the save');
+      await fall(t); await t.load(true); await goOn(t); t.same(await now(), [2, [4, 26, 12]], 'after a second fall, opening the page again and Continue');
+    } },
+    [OWN]: { spec: { ...mast, flags: save(left(['R'], 100, 0, [4, 20, 10])) }, test: async t => {
+      await goOn(t); await t.eval(() => { MO.enemies.clear(); MO.player.god = true; }); const q = await t.eval(() => MO.level.targets.find(o => o.id === 'M').id); await t.eval(id => { const L = MO.level, q = L.targets.find(o => o.id === id), r = (q.reach || 2.6) - 0.4; for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r; if (MO.phys.walkable(x, z) && MO.mission.clear(q, x, 1.66, z)) { __mo.tp(x, z, Math.atan2(x - q.x, z - q.z)); return; } } }, q); await t.run(200); await t.key('e', 2600);
+      await t.eval(() => { MO.player.god = false; MO.player.hp = 5; }); await t.needs(() => MO.screen === 'dead', 9000, 'your own charge beside you does nothing to you'); t.same(await t.eval(() => { const c = JSON.parse(localStorage['ironveil:save']).cp; return [c.ids, c.retries]; }), [['R', 'M'], 1], 'charges done and retries in the save');
+      await t.run(300); await t.press('#b-dquit'); await goOn(t); t.same(await t.eval(() => MO.mission.retries), 1, 'retries after Quit and Continue');
+    } },
+    [TABS]: { spec: { ...mast, flags: save(left(['R'], 100, 0, [4, 20, 10])) }, test: async t => {
+      const other = cp => t.eval(cp => { const s = JSON.parse(localStorage['ironveil:save']); if (cp) s.cp = { ...s.cp, ...cp }; else delete s.cp; localStorage['ironveil:save'] = JSON.stringify(s); }, cp), now = () => t.eval(() => { const c = JSON.parse(localStorage['ironveil:save']).cp; return c ? [c.ids, c.retries, c.time] : null; });
+      await goOn(t); await other({ ids: ['R', 'M'], retries: 3, time: 400 }); await fall(t); t.same(await now(), [['R', 'M'], 3, 400], 'charges done, retries and seconds of the other tab, after a fall in this one'); await t.press('#b-dquit'); await goOn(t); t.same(await t.eval(() => [MO.mission.done, MO.mission.retries]), [2, 3], 'charges done and retries after Continue'); await other(null); await fall(t); t.same(await now(), null, 'the checkpoint of a mission the other tab has finished');
+    } },
   },
-  known: [{ test: 'a fall counts as a retry, also when you quit and Continue', has: 'retries on the last screen after a fall', bug: 'fall, press Quit and then Continue: the fall is no retry, and its time and shots are not counted either' }],
   breaks: [
+    { name: 'Quit undoes a fall', file: 'js/mission.js', find: 'down = true; keepFall();', put: '', test: 'a fall counts as a retry, also when you quit and Continue' },
+    { name: 'your own charge undoes the fall', file: 'js/mission.js', find: 'down = true; keepFall();', put: 'down = true; keepFall(); down = false;', test: OWN },
+    { name: 'an old tab puts its checkpoint back', file: 'js/mission.js', find: 'if (JSON.stringify(MO.save.cp) === mine) keep();', put: 'keep();', test: TABS },
+    { name: 'Try again counts the fall twice', file: 'js/mission.js', find: '    down = false; const L', put: '    const L', test: AGAIN },
+    { name: 'a fall counts twice after Continue', file: 'js/mission.js', find: 'M.retries + (down ? 1 : 0)', put: 'M.retries + (down ? 2 : 0)', test: AGAIN },
     { name: 'the pause screen does not stop the mission', file: 'js/main.js', find: "M.prev = M.state; M.state = 'pause';", put: 'M.prev = M.state;' },
     { name: 'settings are not kept', file: 'js/core.js', find: 'MO.store = (over) => {', put: 'MO.store = (over) => { return;' },
     { name: 'the way out never opens', file: 'js/mission.js', find: 'if (exitOn && !def.exitHold &&', put: 'if (false &&', test: 'a charge on the radio and one on the mast, then the treeline, finish the mission' },
     { name: 'Try again starts the mission over', file: 'js/main.js', find: "on('b-retry', () => deploy(true));", put: "on('b-retry', () => deploy(false));", test: 'falling brings you back in at your last charge, also when the page is opened again' },
-    { name: 'a checkpoint is not kept for the next visit', file: 'js/mission.js', find: 'tl: Object.values(M.tally()) }; MO.store();', put: 'tl: Object.values(M.tally()) };', test: 'falling brings you back in at your last charge, also when the page is opened again' },
+    { name: 'a checkpoint is not kept for the next visit', file: 'js/mission.js', find: 'mine = JSON.stringify(MO.save.cp); MO.store();', put: 'mine = JSON.stringify(MO.save.cp);', test: 'falling brings you back in at your last charge, also when the page is opened again' },
     { name: 'a reload takes nothing from the pouch', file: 'js/weapon.js', find: 'S.ammo += n; S.reserve -= n; }', put: 'S.ammo += n; }', test: 'a shot in the head kills, every shot costs a round, and R fills the magazine from the pouch' },
     { name: 'a finished mission is not marked done', file: 'js/mission.js', find: 'sv.done = true;', put: '', test: 'holding the cross to the end clears the first mission and opens the second' },
     // (saving also keeps the better of what is stored and what is new, so these two write over what is stored first)
