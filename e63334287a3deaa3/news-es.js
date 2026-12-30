@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: your best stays when you leave a run": "Sloped: tu récord se queda aunque dejes la partida",
+    "A new best is now kept if you quit to the title, restart or press R in the middle of a run, or close the page.": "Un nuevo récord ahora se guarda si sales al inicio, reinicias o pulsas R a mitad de una partida, o si cierras la página.",
+    "A Daily drop that runs past midnight now counts for the day you started it.": "Una bajada diaria que pasa de la medianoche ahora cuenta para el día en que la empezaste.",
     "Games start right after an update": "Los juegos arrancan justo después de una actualización",
     "Over 100 games no longer get stuck on loading because your browser kept an old piece of them.": "Más de 100 juegos ya no se atascan al cargar porque tu navegador guardaba una parte antigua.",
     "Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.": "Los juegos que abres directamente desde su enlace ahora también se guardan para jugar sin internet. Los más grandes pueden necesitar una segunda visita.",
