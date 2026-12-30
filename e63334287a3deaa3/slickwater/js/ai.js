@@ -500,17 +500,24 @@
     if (g.searchT <= 0 || mv.d < 1.5 && g.searchT < 3 && g.aware < 0.2) { g.state = g.patrol ? 'patrol' : 'idle'; g.aware = 0; g.path = null; if (Math.random() < 0.7) say(g, 'calm'); }
     g.searchT -= dt * 0.3;
   }
-  // you are gone: first where you were last seen, then behind the cars and corners round there
+  // the others of his side who look for you too, and fn of each: stops at the first that says yes
+  function mates(g, fn) { return RP.G.guards.some(function (o) { return o !== g && o.alive && !o.ko && o.state === 'search' && o.ty.side === g.ty.side && fn(o); }); }
+  function near2(a, b) { return !!a && Math.hypot(a.x - b.x, a.z - b.z) < 2.5; }
+  // is one of them already looking there?
+  function lookedFor(g, x, z, r) { return mates(g, function (o) { return o.searchPt && Math.hypot(o.searchPt.x - x, o.searchPt.z - z) < r; }); }
+  // is one of them, about to choose too, nearer to where you were last seen? Then he goes there
+  function nearer(g, c) { var d = Math.hypot(g.pos.x - c.x, g.pos.z - c.z); return mates(g, function (o) { return !o.lookedAt && !o.searchPt && near2(o.lastSeen, c) && Math.hypot(o.pos.x - c.x, o.pos.z - c.z) < d; }); }
+  // you are gone: the nearest goes where you were last seen (if he never gets there, another does), the others behind the cars and corners round there, each to a place of his own
   function search(g, dt) {
     g.actor._up = 'aimIdle'; g.crouch = 0;
     if (!g.searchPt || g.searchPtT <= 0 || g.stuckT > 1.5) {
-      var c = g.lastSeen || g.pos, pt = null, L, k; if (!g.lookedAt) { g.lookedAt = true; pt = { x: c.x, z: c.z }; }
-      else { L = W.coverNear(c.x, c.z, 12 + 4 * Math.min(4, g.looks = (g.looks || 0) + 1), _cl); if (L.length) pt = { x: (k = L[Math.floor(Math.random() * L.length)]).x, z: k.z }; }
-      if (!pt) pt = { x: g.pos.x + (Math.random() - 0.5) * 12, z: g.pos.z + (Math.random() - 0.5) * 12 };
+      var c = g.lastSeen || g.pos, pt = null, L, k; g.first = !g.lookedAt && !lookedFor(g, c.x, c.z, 2.5) && !nearer(g, c); if (g.first) { g.lookedAt = true; pt = { x: c.x, z: c.z }; }
+      if (!pt) { L = W.coverNear(c.x, c.z, 12 + 4 * Math.min(4, g.looks = (g.looks || 0) + 1), _cl).filter(function (q) { return !lookedFor(g, q.x, q.z, 3.5); }); if (L.length) { k = L[Math.floor(Math.random() * L.length)]; var k2 = L[Math.floor(Math.random() * L.length)]; if (Math.hypot(k2.x - g.pos.x, k2.z - g.pos.z) < Math.hypot(k.x - g.pos.x, k.z - g.pos.z)) k = k2; pt = { x: k.x, z: k.z }; } }
+      for (k = 0; !pt || k < 6 && lookedFor(g, pt.x, pt.z, 3.5); k++) pt = { x: g.pos.x + (Math.random() - 0.5) * 12, z: g.pos.z + (Math.random() - 0.5) * 12 };
       g.searchPt = pt; g.searchPtT = 4 + Math.random() * 3 + Math.hypot(pt.x - g.pos.x, pt.z - g.pos.z) * 0.9; g.stuckT = 0; g.path = null; g.searchAll = (g.searchAll || 0) + 1;
     }
     g.searchPtT -= dt; var mv = goTo(g, g.searchPt.x, g.searchPt.z, dt);
-    if (mv.d > 1.2) moveBody(g, mv.dx, mv.dz, TU.walk * 1.35, dt, true); else { g.speed = M.approach(g.speed, 0, 8, dt); g.searchPtT -= dt * 2.5; g.yaw += dt * 0.9; }
+    if (mv.d > 1.2) moveBody(g, mv.dx, mv.dz, TU.walk * 1.35, dt, true); else { if (g.first) { g.first = false; mates(g, function (o) { if (near2(o.lastSeen, g.searchPt)) o.lookedAt = true; }); } g.speed = M.approach(g.speed, 0, 8, dt); g.searchPtT -= dt * 2.5; g.yaw += dt * 0.9; }
     if (RP.Alert.level === 0 && g.searchAll > 3) { g.state = g.patrol ? 'patrol' : 'idle'; g.aware = 0; g.path = null; g.lookedAt = false; g.searchAll = g.looks = 0; g.searchPt = null; say(g, 'calm'); }
   }
   var OW = { x: 0, z: 0 };
