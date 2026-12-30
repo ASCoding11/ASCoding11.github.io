@@ -2,10 +2,11 @@
 RP.Talk.write('borrowed-time', `
 # --- 0:00. Black; then Jonah under the dashboard
 == open story
-! Walter has died. His car, the Duchess, is locked in the police tow pound.
-  > Walter murió. Su auto, la Duquesa, está encerrado en el corralón de la policía.
-! He wanted one last ride in it. His son Jonah is taking it back.
-  > Quería un último paseo en él. Su hijo Jonah lo va a sacar.
+! You are Jonah. Your father, Walter, has died, and his funeral is today.
+  > Eres Jonah. Tu padre, Walter, murió, y hoy es su funeral.
+! The Duchess is his old car. He wanted one last ride in it, but the police have it in their tow pound.
+  > La Duquesa es su auto viejo. Quería un último paseo en él, pero la policía lo tiene en su corralón.
+[do who]
 odell phone: Where are you?
   > ¿Dónde estás?
 jonah: Traffic.
