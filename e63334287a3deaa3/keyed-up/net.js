@@ -25,6 +25,8 @@
     // set by the game: node(uid, value), gone(uid), mine() (what my node always carries), tick() (once a second)
     on: { node: function () {}, gone: function () {}, mine: function () { return {}; }, tick: function () {} },
     now: function () { return Date.now() + this.offset; },
+    // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+    ok: Infinity, heard: function () {}, asOf: function () { return this.now(); },
 
     init: async function () {
       if (this.ready) return;
@@ -78,8 +80,10 @@
       this.room = room; this.isPublic = !!isPublic; this.others.clear(); this.rsStr = ''; this.loaded = false; this.upT = performance.now();
       this.refs = { players: roomRef.child('players'), me: roomRef.child('players/' + this.uid) };
       this.j = Math.round(this.now());
-      try { await withTimeout(this.refs.me.set(this.base()), 10000, BLOCKED); }
-      catch (e) { this.refs = null; this.room = null; throw new Error(e.message === BLOCKED ? BLOCKED : 'The game server refused to open the room.'); }
+      if (window.NetRelay && NetRelay.keepUp) NetRelay.keepUp(this);
+      // The check for the last seat is shared (netkeep.js): two people can press Join for it at the same moment.
+      try { await withTimeout(window.NetKeep && NetKeep.enter ? NetKeep.enter(this.refs, this.uid, this.base(), MAX, this.now(), LIVE_MS) : this.refs.me.set(this.base()), 10000, BLOCKED); }
+      catch (e) { this.refs = null; this.room = null; throw new Error(e.message === BLOCKED ? BLOCKED : e.full ? 'That room is full (8 racers). Try another code.' : 'The game server refused to open the room.'); }
       this.joinedAt = performance.now();
       this.refs.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) self.on.node(s.key, s.val()); };
@@ -97,16 +101,18 @@
     again: function () {
       if (!this.refs || !this.loaded) return;
       this.refs.me.onDisconnect().remove(); this.hbT = performance.now();
-      this.refs.me.set(this.base()).catch(function () {});
+      this.sent(this.base(), 'set');
     },
-    upd: function (o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); this.refs.me.update(o).catch(function () {}); },
+    // every write that is answered says how far this page knows the room
+    sent: function (o, how) { var self = this, at = o.ts; this.refs.me[how](o).then(function () { self.heard(at); }).catch(function () {}); },
+    upd: function (o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); this.sent(o, 'update'); },
     pubRS: function (rs, he) { if (!this.refs) return; var s = JSON.stringify(rs); if (s === this.rsStr) return; this.rsStr = s; this.upd({ rs: s, he: he }); },
     // the heartbeat, if none went out for ms. The game's drawing loop calls it too: a page busy drawing can hold up the timer.
     pulse: function (ms) { if (this.refs && performance.now() - this.hbT > ms) this.upd({}); },
     // How long this page has been listening (ms): a stall counts as 1.5 s at most. Nobody is gone because we didn't listen,
     // so somebody whose heartbeat (heard: this clock when it last changed) came in the last 5 s of it is still here.
     awake: function () { var t = performance.now(); this.up += Math.min(1500, t - this.upT); this.upT = t; return this.up; },
-    live: function (uid) { var o = this.others.get(uid); return !!o && (this.now() - o.ts < LIVE_MS || (o.heard > 0 && this.up - o.heard < 5000)); },
+    live: function (uid) { var o = this.others.get(uid); return !!o && (this.asOf() - o.ts < LIVE_MS || (o.heard > 0 && this.up - o.heard < 5000)); },
     liveIds: function () { var a = [this.uid], self = this; this.others.forEach(function (o, k) { if (self.live(k)) a.push(k); }); return a; },
     // The live player with the highest host number (he) that carries a valid round state, else whoever has been here longest.
     elect: function (amHost, myHe) {

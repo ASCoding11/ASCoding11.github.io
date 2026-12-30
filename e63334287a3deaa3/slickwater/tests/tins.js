@@ -1,0 +1,16 @@
+// Dust to Dust: Mara stands on the roof of the car, jumps, and is seen on her knees in the truck's mouth; the press comes down, she finds the tin, and nothing of it is left behind.
+//   TOUCH=1 W=844 H=390 node tests/play.js tests/tins.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1330, 3900, 0); __RP__.sim(5); RP.Run.start('dust-to-dust', 1); for (let i = 0; i < 12; i++) { __RP__.step(2); await new Promise(f => setTimeout(f, 60)); } });
+const st = () => ev(() => { const mm = RP.Run.cur, p = RP.G.player, t = mm && mm.cars.truck, m = mm && mm.men.mara; return !mm ? {} : { step: mm.def.steps[mm.step].id, t: +mm.t.toFixed(1), st: p.state, who: p.who, ghost: !!p.ghost, off: t ? +Math.hypot(p.pos.x - t.pos.x, p.pos.z - t.pos.z).toFixed(1) : -1, y: +p.pos.y.toFixed(2), her: m && [m.pos.x, m.pos.y, m.pos.z].map(v => +v.toFixed(2)), hp: p.hp, press: +(mm.press || 0).toFixed(1), right: !!mm.right, jump: mm.jump, shot: document.body.className }; });
+const go = n => ev(async n => { for (let k = 0; k < n; k++) { __RP__.sim(5); if (k % 8 === 0) await new Promise(f => setTimeout(f, 5)); } __RP__.step(2); }, n);
+const beside = n => ev(async n => { for (let k = 0; k < n; k++) { const mm = RP.Run.cur; if (!mm || mm.step !== 1) return; const v = RP.G.player.vehicle, t = mm.cars.truck; if (v && t) { const s = Math.sin(t.yaw), c = Math.cos(t.yaw); v.pos.x = t.pos.x + 3.1 * c - 2.5 * s; v.pos.z = t.pos.z - 3.1 * s - 2.5 * c; v.yaw = t.yaw; v.vx = t.vx; v.vz = t.vz; } __RP__.sim(3); if (k % 8 === 0) await new Promise(f => setTimeout(f, 5)); } __RP__.step(1); }, n);
+await beside(20); let a = await st(); log(JSON.stringify(a)); await shot('roof'); ok('Mara is on the roof of the car', !!a.her && a.her[1] > 1 && a.her[1] < 2.2, a);
+await ev(() => { RP.Run.cur.held = 9; }); let j = null; for (let i = 0; i < 110 && !j; i++) { await beside(5); const q = await st(); if (q.jump != null) j = q; if (q.step !== 'level' || q.st !== 'drive') break; }
+ok('she jumps', !!j, j); if (j) { await beside(3); await shot('jump'); }
+for (let i = 0; i < 30 && (await st()).step === 'level'; i++) await beside(6);
+await go(20); a = await st(); log(JSON.stringify(a)); await shot('mouth'); ok('she is in the truck and the picture is outside it', a.step === 'tins' && a.who === 'mara' && a.st === 'ride' && /shot goal/.test(a.shot) && a.off > 3.5 && a.off < 5.5, a);
+await ev(() => { RP.Run.cur.press = 15; }); await go(6); await shot('press'); await go(20); a = await st(); ok('nothing hurts her there', a.hp === 100 && a.st === 'ride', a);
+for (let i = 0; i < 40; i++) { const q = await ev(() => [...document.querySelectorAll('button,.ans,.opt')].some(b => b.offsetParent && /stripe/.test(b.textContent))); if (q) { await shot('ask'); await p.locator('text=/stripe/').first().click(); break; } await ev(() => { __RP__.press('interact', true); __RP__.sim(2); __RP__.press('interact', false); }); await go(8); }
+await go(6); await shot('found'); a = await st(); ok('she has him', a.right, a);
+for (let i = 0; i < 30 && (await st()).step === 'tins'; i++) await go(10);
+await go(20); a = await st(); log(JSON.stringify(a)); await shot('after'); ok('Jonah drives on and nothing of it is left', a.step === 'off' && a.who === 'jonah' && a.st === 'drive' && !a.ghost && !/shot/.test(a.shot), a);

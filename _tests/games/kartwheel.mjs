@@ -14,6 +14,7 @@ const finish = async (t, left, his) => { const L = 3 * await t.eval(() => kw.L),
 const hold = (t, item) => t.eval(it => { kw.me().item = it; kw.me().itemN = 1; }, item), hits = (t, seats) => t.eval(l => l.map(s => (s === 'me' ? kw.me() : kw.cars()[s]).hits), seats), two = t => t.eval(() => kw.cars().filter(c => c.ctrl !== 'me').slice(0, 2).map(c => c.seat));
 const ODDS = 'out in front the gems hold nothing strong, and at the back nothing weak', BEHIND = 'oil stays lying behind you for whoever comes over it, and a ball goes ahead, or back with the brake held', STRONG = 'a Comet goes over everybody to the leader, and a Supernova bowls over whom you touch and lets nothing stop you', WEIGHT = 'a light racer is away quicker, a heavy one has more speed and pushes harder';
 const PAD = 'a pad on the road is a boost, and a hop off the top of the ramp is one once you land', GRASS = 'beside the road you are slow without a boost, and R puts you back on it when you go the wrong way', MUD = 'three peppers are three boosts, and mud covers everyone ahead of you and nobody behind', NET = 'online the first home wins in both windows, then it is back to the lobby, and a bot drives on for who leaves';
+const BOTS = 'the bots get round the track by themselves, and use what the gems give them', HOST = 'when the host leaves in the race the bots drive on for the other one, who can still win', TRACK = 'online the race is on the track that the host picked';
 const mine = t => t.eval(() => [...document.querySelectorAll('#resTable tr.me td')].map(c => c.textContent).filter(Boolean));
 
 // (the lap of the first track: online the host picks another one)
@@ -140,6 +141,21 @@ export default {
       // the guest leaves in the race: the kart stays, and is one of the bots
       const left = () => { const c = kw.cars()[4]; return [c.ctrl, c.name === c.ch.n, c.P]; }; await both(500); const was = await a.eval(left); await b.key('Escape'); await b.press('#leave'); await both(3000); const is = await a.eval(left), P = await a.eval(() => kw.me().P); a.log.push(JSON.stringify([was, is, P])); a.same([was.slice(0, 2), is.slice(0, 2)], [['remote', false], ['bot', true]], 'who drives the guest’s kart and whether it has its own name again, before and after the guest left'); a.check(is[2] > was[2] + 20, `three seconds after the guest left the kart got ${(is[2] - was[2]).toFixed(1)} m further`); a.same([await b.seen('#menu'), await a.eval(on)], [true, true], 'the guest is at the menu, and the race goes on for the host');
     } } }, test: onlineTest },
+    [BOTS]: async t => {
+      await single(t); const had = {}; let used = 0; for (let i = 0; i < 140; i++) { await t.run(500); const l = await t.eval(() => kw.cars().filter(c => c.ctrl !== 'me').map(c => [c.seat, c.item + c.itemN])); for (const [s, it] of l) { if (had[s] && had[s] !== it && had[s] !== '0') used++; had[s] = it; } }
+      const [L, P] = await t.eval(() => [kw.L, kw.cars().filter(c => c.ctrl !== 'me').map(c => Math.round(c.P))]); t.log.push(`lap ${Math.round(L)} m, driven ${P.join(' ')}, items used ${used}`); t.same(P.length, 7, 'rivals in the race'); t.check(Math.min(...P) > L, `after 70 seconds the slowest bot has driven ${Math.min(...P)} m, and a lap is ${Math.round(L)}`); t.check(used >= 5, `all bots together used ${used} items in 70 seconds`);
+    },
+    [HOST]: { spec: { online: { ...ROOM, stays: Infinity, then: async (a, b, both) => {
+      const each = async f => [await a.eval(f), await b.eval(f)], all = async (ms, f, why) => a.need(await both(ms, async () => (await each(f)).every(Boolean)), why); await a.press('#ready'); await b.press('#ready'); await all(6000, () => kw.me() && kw.me().P < 0 && document.querySelector('#lobby').hidden, 'both are ready and there is no race'); await b.eval(() => { kw.L = kw.me().s - kw.me().P; }); await all(12000, on, 'the race never started in both windows'); await both(2000);
+      const seat = await a.eval(() => kw.me().seat); await a.key('Escape'); await a.press('#leave'); await both(4000); const at = () => b.eval(() => kw.cars().filter(c => c !== kw.me()).map(c => c.P)), p = await at(); await both(4000); const q = await at(), d = q.map((v, i) => v - p[i]); b.log.push(d.map(v => v.toFixed(0)).join(' ')); a.check(Math.min(...d) > 20, `in four seconds after the host left the slowest of the others got ${Math.min(...d).toFixed(1)} m further`); a.same(await b.eval(s => kw.cars()[s].ctrl, seat), 'bot', 'who drives the kart of the host who left');
+      const L = await b.eval(() => 3 * kw.L); await put(b, { me: [L - 25, 3, 22] }); await b.page.keyboard.down('ArrowUp'); a.need(await both(4000, () => b.eval(() => kw.me().fin)), 'you can not finish after the host left'); await b.page.keyboard.up('ArrowUp'); a.need(await both(9000, () => b.eval(() => !document.querySelector('#results').hidden)), 'no results after the host left'); a.same((await mine(b))[0], '1', 'your place on the results'); a.need(await both(20000, () => b.eval(() => !document.querySelector('#lobby').hidden)), 'the room never goes back to the lobby after the host left');
+    } } }, test: onlineTest },
+    [TRACK]: { spec: { online: { ...ROOM, stays: Infinity, then: async (a, b, both) => {
+      a.need(await both(4000, () => a.eval(() => document.querySelectorAll('#lbTrack button:enabled').length > 1)), 'the host can not pick a track'); const pick = await a.eval(() => document.querySelector('#lbTrack [aria-checked=false]').dataset.v); await a.press(`#lbTrack [data-v="${pick}"]`); await both(1500); await a.press('#ready'); await b.press('#ready');
+      const lap = t => t.eval(() => Math.round(kw.me().s - kw.me().P)); a.need(await both(6000, async () => await a.eval(() => !!kw.me() && kw.me().P < 0) && await b.eval(() => !!kw.me() && kw.me().P < 0)), 'both are ready and there is no race'); const room = [await lap(a), await lap(b)];
+      // the same track alone, and another one
+      await b.key('Escape'); await b.press('#leave'); await b.run(500); const alone = []; for (const v of [pick, pick === '0' ? '1' : '0']) { await b.press(`#trackSeg [data-v="${v}"]`); await single(b); alone.push(await lap(b)); await pause(b); await b.press('#leave'); await b.run(500); } a.log.push(room.join(' ') + ', alone ' + alone.join(' ')); a.check(alone[0] !== alone[1], 'two tracks have a lap of the same length'); a.same(room, [alone[0], alone[0]], 'the lap in the two windows, against the lap of the picked track');
+    } } }, test: onlineTest },
   },
   online: {
     ...ROOM,
@@ -186,6 +202,12 @@ export default {
     { name: 'the last home wins online', file: 'index.html', find: '(a.fin&&b.fin)?a.fin-b.fin', put: '(a.fin&&b.fin)?b.fin-a.fin', test: NET },
     { name: 'the room stays on the results', file: 'index.html', find: 'if(now>(+r.end||0)+RESULTS_MS)newLobbyTx(r);', put: '', test: NET },
     { name: 'nobody drives on for who leaves', file: 'index.html', find: "if(c.ctrl!=='remote')continue;\n    if(c.bot", put: 'continue;\n    if(c.bot', test: NET },
+    { name: 'R does nothing', file: 'index.html', find: 'race.me.safeP=race.me.P;respawn(race.me);return', put: 'return', test: GRASS },
+    { name: 'the guest has other results than the host', file: 'index.html', find: "typeof r.res==='string'&&!Net.amHost)applyHostResults(r.res);", put: 'false);', test: NET },
+    { name: 'the bots stand still', file: 'index.html', find: 'const vt=T.VT[(i+3+Math.round(Math.max(0,c.v)*.08))%N]', put: 'const vt=.1*T.VT[(i+3+Math.round(Math.max(0,c.v)*.08))%N]', test: BOTS },
+    { name: 'the bots keep their items', file: 'index.html', find: 'if(go){inp.item=true;', put: 'if(false){inp.item=true;', test: BOTS },
+    { name: 'nobody takes over the bots of the host', file: 'index.html', find: 'if(c.bot?!settled:(c.owner&&Net.live(c.owner)))continue;', put: 'if(c.bot||(c.owner&&Net.live(c.owner)))continue;', test: HOST },
+    { name: 'the track the host picked is not raced', file: 'index.html', find: 'tr:cur.tr|0,cc:cur.cc|0||100,laps:LAPS,go,gr', put: 'tr:0,cc:cur.cc|0||100,laps:LAPS,go,gr', test: TRACK },
     { name: 'the pause does not stop the race', file: 'index.html', find: "paused=mode==='solo';", put: 'paused=false;' },
     { name: 'choices are not saved', file: 'index.html', find: "set(k,v){try{localStorage.setItem('kw:'+k,JSON.stringify(v))}catch(e){}}", put: 'set(k,v){}' },
     { name: 'karts do not move in the other window', file: 'index.html', find: 'function applySnap(c,s){', put: 'function applySnap(c,s){return;', test: 'online' },

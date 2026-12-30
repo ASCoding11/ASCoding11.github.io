@@ -81,7 +81,14 @@ Credits are only ever earned by driving; nothing is for real money.
   browser writes only its own node: `n, c, x, z, h, ts` (what the shared rules need) plus car, look, speed, turning,
   slide and points. The Ranked switch and Leaderboard button from stats.js sit in the Drive online panel
   (`data-board-in="#netRank"`), so they can never cover the steering. Whoever has been there longest is the host and
-  carries `rd` (round id, place, start time); if they leave, the next one keeps the same round. Other cars are
+  carries `rd` (round id, place, start time); if they leave, the next one keeps the same round. A page that lost its own
+  signal judges who is still here by `Net.asOf()` (`NetRelay.keepUp`), so it doesn't think everyone else left. A host who
+  comes back after the others began the next battle joins theirs (`nextRound`), and a host looking at another tab still
+  starts the next one (`Net.hid`, called from the send timer). A guest looking at another tab takes on the host's new battle
+  there too, so that it carries that one on if the host leaves and it is next in line. The result of a battle is worked out 1.6 s after the end,
+  so everybody's last score has arrived. `G.due` does it at once when the player leaves or the page closes first, and it
+  counts whoever was there at the end, even if they have gone since. The last seat is checked by `NetKeep.enter`, so two
+  people who press Join for it at the same moment don't both get in. Other cars are
   projected forward along their curve (`Net.move`), and cars only nudge each other.
 - **Sheets on a short window:** the last buttons of Settings and How to drift sit in `.acts`, which sticks to the bottom
   of the sheet, so Done is always in view (its offsets are the padding of `.box`). While a sheet is open a message shows
