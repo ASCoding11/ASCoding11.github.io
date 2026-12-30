@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis has a proper voice now": "Jarvis ya tiene su propia voz",
+    "Jarvis": "Jarvis",
+    "Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.": "Jarvis ahora habla con voz de hombre británico en todos los ordenadores. Antes usaba la voz que tuviera tu navegador.",
     "Jarvis: find out if a friend could fool it": "Jarvis: descubre si un amigo podría engañarlo",
     "Jarvis": "Jarvis",
     "After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.": "Cuando otra persona lee 10 líneas, Jarvis dice si bloquearía al menos 99 de cada 100 frases suyas, y se vuelve más estricto si hace falta.",
