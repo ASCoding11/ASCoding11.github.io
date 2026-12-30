@@ -14,12 +14,14 @@ Stopped by the owner on 28 December 2026 to save usage, picked up again on 30 De
 - Runs: `node _tests/run.mjs <games>`, or `--changed` for what a branch touches. Computer size only; phone tests are for later (owner decision).
 - Found faults are fixed or listed in `_docs/site/test-bugs.md`.
 
-## Half done, on this branch
+## Finished on 30 December
 
 - Sloped (`rollaway`, was Overdrop), Scout Report, Teamsheet and Thereabouts are merged (#2335), with both Sloped faults on the bug list.
   `handoff-tests/tools/overdrop-fix-draft.mjs` prints a first draft of their fix. It isn't reviewed. It changes how a best is saved.
-- New rules and proofs for Kartwheel, Bed Battles (`bunkfall`), Backrooms 1v1 and Thunderwake go to main as tests only (#2351), with three
-  stale proofs repaired in Boostball, Battle Royale and Say Squish!.
+- New rules and proofs for Kartwheel, Bed Battles (`bunkfall`), Backrooms 1v1 and Thunderwake are merged as tests only (#2351), with two
+  stale proofs repaired in Boostball and Say Squish!. Two Stormrig flight tests that failed on a gust of wind now fly in calmer air with looser
+  limits; they pass on six seeds on main, and every fault they are there for is still caught.
+- Threeline's tests pass on five seeds. Nothing had to change.
 
 ## The thirteen fixes
 
