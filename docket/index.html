@@ -296,6 +296,7 @@ button.chip{cursor:pointer;min-height:36px;padding:0 14px;font-size:13px}
 .lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#pasteBox{font-size:16px}}
+@media(max-width:600px){.toast{bottom:auto;top:calc(76px + env(safe-area-inset-top))}}   /* at the bottom it sat on the Done buttons */
 /* On paper: the plan and its numbers, without the forms and buttons. Colors come from pages.css. */
 @media print{
   #secAdd,#secTime,#planActs,.pop,.toast,.pm,.exp,.wkbar .muted,footer{display:none !important}
@@ -600,6 +601,28 @@ function guessLevel(n){ return /\b(AP|IB|HL|honou?rs|hon\.?|BC|multivariable|lin
 function cName(n){ const c = S.courses[n]; return (c && c.alias) || n || 'No class'; }
 function cCls(n){ const c = S.courses[n]; return 'c' + (c ? +c.c || 0 : 7); }
 function cLevel(n){ const c = S.courses[n]; return c ? c.level : 3; }
+/* the class a task's own words point to, for work added with no class: one you already have, else the subject. '' when it isn't clear. */
+const NOT_LANG = '(?! (revolution|war|empire|colon\\w*|american?|and indian|toast|kings?|monarchy|inquisition|armada))';
+const SUBJECTS = [
+  ['Pre-Calculus', /\bpre-?calc(ulus)?\b/i], ['Calculus', /\bcalc(ulus)?\b/i], ['Statistics', /\bstat(s|istics)\b/i], ['Geometry', /\bgeo(metry)?\b/i], ['Algebra', /\balgebra( (1|2|I|II)\b)?/i], ['Math', /\bmaths?\b/i],
+  ['Biology', /\bbio(logy)?\b/i], ['Chemistry', /\bchem(istry)?\b/i], ['Physics', /\bphysics\b/i], ['Environmental Science', /\b(apes|enviro|environmental science)\b/i], ['Science', /\bscience\b(?! fiction)/i],
+  ['US History', /\b(apush|u\.?s\.? history)\b/i], ['World History', /\b(apwh|world history)\b/i], ['European History', /\b(ap ?euro|european history)\b/i], ['Government', /\b(ap ?gov|gov(ernment)? (?=quiz|test|exam|hw|homework|frq|reading|notes|project))/i], ['Economics', /\b(econ|economics|macro|micro(?!scope))\b/i], ['History', /\bhistory\b(?! of\b)/i],
+  ['English', /\b(english|ap ?(lang|lit)|ela)\b/i], ['Spanish', new RegExp('\\bspanish\\b' + NOT_LANG, 'i')], ['French', new RegExp('\\bfrench\\b' + NOT_LANG, 'i')], ['Latin', new RegExp('\\blatin\\b' + NOT_LANG, 'i')], ['Mandarin', /\bmandarin\b/i], ['German', new RegExp('\\bgerman\\b' + NOT_LANG, 'i')],
+  ['Computer Science', /\b(comp ?sci|computer science|apcsa?|apcsp)\b/i], ['Psychology', /\bpsych(ology)?\b/i]
+];
+function subjectsIn(text){   // the more exact name wins: "US History" is not also "History"
+  let s = String(text || ''); const out = [];
+  SUBJECTS.forEach(([n, re]) => { const m = re.exec(s); if (m) { out.push({n, at:m.index}); s = s.replace(re, x => ' '.repeat(x.length)); } });
+  return out;
+}
+function guessCourse(title){
+  const low = ' ' + String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ', names = Object.keys(S.courses);
+  const named = names.filter(n => [n, S.courses[n].alias].some(x => { const k = String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return k.length >= 3 && low.includes(' ' + k + ' '); }));
+  if (named.length) return named.length === 1 ? named[0] : '';
+  const found = subjectsIn(title); if (found.length !== 1) return '';
+  const mine = names.filter(n => subjectsIn(n + ' ' + (S.courses[n].alias || '')).some(x => x.n === found[0].n));
+  return mine.length === 1 ? mine[0] : mine.length ? '' : found[0].n;
+}
 
 /* ---------------------------------------------------------------- estimating */
 const TYPES = {
@@ -689,6 +712,8 @@ function estimate(t){
   } else if (type === 'discussion' && h.words) {
     m = h.words / 500 * 60 + 20; specific = true; r.push('~' + h.words + ' words');
   }
+  // the outline of an essay is not the essay
+  if ((type === 'essay' || type === 'research') && !specific && /\b(outline|thesis statement|brainstorm(ing)?)\b/i.test(t.title) && !/\b(draft|final)\b/i.test(t.title)) { m = 40; specific = true; r.push('planning, not the whole paper'); }
   if (type === 'exam' && /\b(final|midterm|cumulative)\b/i.test(t.title)) { m *= 1.6; r.push('big exam'); }
   const med = ptsMedian[t.course];
   if (t.pts > 0 && med > 0 && type !== 'short') {
@@ -910,10 +935,12 @@ function upsertTask(x){
     // a due date or class you changed here stays, unless the teacher has moved the date since
     const keepDue = t.dueEdited && (t.srcDue || 0) === due;
     if (!keepDue) t.dueEdited = false;
-    Object.assign(t, {title:x.title, srcDue:due, due:keepDue ? t.due : due, course:(!t.courseEdited && x.course) || t.course, pts:x.pts != null ? x.pts : t.pts, desc:x.desc != null ? x.desc : t.desc, words:x.words != null ? x.words : t.words, types:x.types || t.types, url:x.url || t.url, quiz:x.quiz || t.quiz});
+    // pasted work is found by its own first words and date, so a title you changed since stays
+    Object.assign(t, {title:x.src === 'paste' ? t.title : x.title, srcDue:due, due:keepDue ? t.due : due, course:(!t.courseEdited && x.course) || t.course, pts:x.pts != null ? x.pts : t.pts, desc:x.desc != null ? x.desc : t.desc, words:x.words != null ? x.words : t.words, types:x.types || t.types, url:x.url || t.url, quiz:x.quiz || t.quiz});
     return 'upd';
   }
   if (x.done) return 'skip';
+  if (!x.course && x.guess) { x.course = x.guess; ensureCourse(x.course); }   // only for new work: a saved task's class is never guessed over
   S.tasks.push({id, src:x.src, title:x.title, course:x.course || '', due, srcDue:due, pts:x.pts || 0, desc:x.desc || '', words:x.words || 0, types:x.types || [], url:x.url || '', quiz:!!x.quiz, doneMin:0, complete:false, added:Date.now()});
   return 'new';
 }
@@ -1123,10 +1150,13 @@ function buildPlan(now){
     const rem = Math.max(0, est.min - (t.doneMin || 0));
     if (rem <= 0) return;
     let due = t.due, overdue = false;
+    // A test typed or pasted with no time is saved as 11:59 PM, but it's sat during the day: plan the studying before that day starts.
+    const dayOf = (est.type === 'exam' || est.type === 'quiz') && (t.src === 'manual' || t.src === 'paste') && new Date(due).getHours() === 23 && new Date(due).getMinutes() === 59 && sod(due) > start;
+    if (dayOf) due = sod(due);
     if (due <= start) { overdue = true; due = addDays(day0, 2) - MIN; }
-    let target = due - bufferFor(est, est.diff);
+    let target = due - (dayOf ? 0 : bufferFor(est, est.diff));
     if (target <= start + rem * MIN) target = due;
-    tasks.push({t, est, rem, due, target, overdue, spread:TYPES[est.type].spread, diff:est.diff, chunks:[]});
+    tasks.push({t, est, rem, due, target, overdue, dayOf, spread:TYPES[est.type].spread, diff:est.diff, chunks:[]});
   });
   const capBetween = (a, b) => {
     let tot = 0;
@@ -1349,7 +1379,7 @@ function agenda(wd, now){
     const busy = P.busy.filter(b => b.e > d0 && b.s < d1);
     const rows = busy.map(b => ({s:b.s, html:`<div class="busyrow"><span class="t">${b.allDay ? 'All day' : fmtTime(b.s)}</span><span>${esc(b.title)}</span></div>`}))
       .concat(dd.chunks.map(c => ({s:c.s, html:`<ul class="sess" style="margin:0">${sessRow(c)}</ul>`}))).sort((a, b) => a.s - b.s);
-    const isOpen = d0 in openDays ? openDays[d0] : n < 2;   // today and tomorrow start open; tap a day to open it
+    const isOpen = d0 in openDays ? openDays[d0] : n === 1 || (n === 0 && weekOff > 0);   // tomorrow starts open; today is already listed in full above. Tap a day to open it
     h += `<details class="day" data-day="${d0}" ${isOpen ? 'open' : ''}><summary>${sod(now) === d0 ? 'Today' : esc(fmtDay(d0))}<small>${dd.used ? fmtDur(dd.used) + ' planned' : (dd.cap ? 'Nothing planned' : 'Day off')}</small>${chev}</summary><div class="rows">${rows.map(r => r.html).join('') || '<span class="muted" style="font-size:14px">Free</span>'}</div></details>`;
   });
   return h + '</div>';
@@ -1379,8 +1409,9 @@ function taskRow(t, now){
     if (tk.rem > 0 && !tk.later) planTxt = `<span class="warn">${fmtDur(tk.rem)} won't fit</span>`;
     else if (tk.later && !tk.chunks.length) planTxt = 'Planned closer to the date';
     else if (tk.chunks.length) { const ds = [...new Set(tk.chunks.map(c => DOW[new Date(c.s).getDay()]))]; planTxt = (tk.chunks.length > 1 ? tk.chunks.length + ' sessions: ' : 'Planned ') + ds.join(', ') + (tk.later ? ', rest later' : ''); }
+    if (tk.dayOf && tk.chunks.length && !(tk.rem > 0)) planTxt += `, done before the ${tk.est.type === 'quiz' ? 'quiz' : 'test'}`;
   }
-  const due = `${t.due < now && !t.complete ? '<span class="warn">Was due</span>' : 'Due'} ${esc(fmtDay(t.due))} ${esc(fmtTime(t.due))}`;
+  const due = `${t.due < now && !t.complete ? '<span class="warn">Was due</span>' : 'Due'} ${esc(fmtDay(t.due))}${tk && tk.dayOf ? '' : ' ' + esc(fmtTime(t.due))}`;
   const dots = [1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= e.diff ? 'on' : ''}" data-act="diff" data-id="${esc(t.id)}" data-n="${n}" aria-label="Difficulty ${n} of 5"></button>`).join('');
   const isOpen = openTask === t.id;
   let more = '';
@@ -1390,6 +1421,7 @@ function taskRow(t, now){
     <div class="row">
       <label class="f">Kind<select data-act="type" data-id="${esc(t.id)}">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === e.type ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
       <label class="f">Due<input type="datetime-local" data-act="due" data-id="${esc(t.id)}" value="${isoDate(t.due)}T${new Date(t.due).toTimeString().slice(0, 5)}"></label>
+      ${t.src === 'manual' || t.src === 'paste' ? `<label class="f">Title<input type="text" maxlength="300" data-act="title" data-id="${esc(t.id)}" value="${esc(t.title)}"></label>` : ''}
       <label class="f">Class<input type="text" list="courseList" data-act="course" data-id="${esc(t.id)}" value="${esc(t.course)}"></label>
     </div>
     ${t.desc ? `<details class="fold" style="margin:0" data-fold="desc-${esc(t.id)}" ${folds['desc-' + t.id] ? 'open' : ''}><summary>${fromCanvas(t) ? 'Instructions from Canvas' : 'Instructions'}</summary><p style="white-space:pre-wrap;max-height:220px;overflow:auto">${esc(t.desc.slice(0, 2500))}</p></details>` : ''}
@@ -1537,7 +1569,7 @@ document.addEventListener('click', ev => {
       const items = (window.__paste || []).filter((_, i) => $('#pp' + i) && $('#pp' + i).checked);
       const course = $('#pasteCourse').value.trim();
       if (S.sample) clearSample();
-      let n = 0; items.forEach(x => { if (upsertTask({ext:'paste-' + hash(x.title + '|' + x.due), src:'paste', title:x.title, course:x.course || course, due:x.due, pts:x.pts}) === 'new') n++; });
+      let n = 0; items.forEach(x => { if (upsertTask({ext:'paste-' + hash(x.title + '|' + x.due), src:'paste', title:x.title, course:x.course || course, guess:x.guess, due:x.due, pts:x.pts}) === 'new') n++; });
       $('#pastePreview').innerHTML = ''; $('#pasteBox').value = ''; window.__paste = null;
       commit(); toast(n ? `Added ${n} assignment${n === 1 ? '' : 's'} to your plan.` : 'Those were already in your plan.'); if (n) $('#secPlan').scrollIntoView({behavior:'smooth'}); break;
     }
@@ -1570,6 +1602,7 @@ document.addEventListener('change', ev => {
   switch (a) {
     case 'type': if (t) { t.typeOverride = b.value; t.estOverride = 0; commit(); } break;
     case 'due': { const v = b.value ? new Date(b.value) : null; if (t && v && v.getFullYear() >= 2000) { t.due = v.getTime(); t.dueEdited = true; commitFrom(b); } break; }
+    case 'title': if (t) { if (b.value.trim()) { t.title = b.value.trim(); commit(); } else b.value = t.title; } break;
     case 'course': if (t) { t.course = b.value.trim(); t.courseEdited = true; ensureCourse(t.course); commit(); } break;
     case 'alias': S.courses[b.dataset.c].alias = b.value.trim(); commit(); break;
     case 'calOn': { const c = S.calendars.find(x => x.id === b.dataset.id); if (c) { c.on = b.checked; commit(); } break; }
@@ -1636,7 +1669,7 @@ $('#manForm').addEventListener('submit', e => {
   const title = $('#manTitle').value.trim(); if (!title || !$('#manDate').value) return;
   if (S.sample) clearSample();
   const due = new Date($('#manDate').value + 'T' + ($('#manTime').value || '23:59')).getTime();
-  const course = $('#manCourse').value.trim(); ensureCourse(course);
+  const course = $('#manCourse').value.trim() || guessCourse(title); ensureCourse(course);
   S.tasks.push({id:'m-' + uid(), src:'manual', manual:true, title, course, due, pts:0, desc:'', words:0, types:[], url:'', doneMin:0, complete:false, typeOverride:$('#manType').value, estOverride:+$('#manEst').value || 0, added:Date.now()});
   $('#manTitle').value = '';
   commit();
@@ -1648,12 +1681,13 @@ $('#manForm').addEventListener('submit', e => {
 $('#pasteGo').addEventListener('click', () => {
   const txt = $('#pasteBox').value;
   const items = parsePaste(txt, Date.now());
+  items.forEach(x => { if (!x.course) x.guess = guessCourse(x.title); });
   window.__paste = items;
   const P2 = $('#pastePreview');
   if (!txt.trim()) { P2.innerHTML = '<div class="msg warn">Paste something first.</div>'; return; }
   if (!items.length) { P2.innerHTML = '<div class="msg warn">I couldn\'t find any due dates in that text. Make sure it includes lines like "Due Oct 8 at 11:59pm" or "Math p. 112 due Friday", or add the work in the Add a task tab.</div>'; return; }
   const nowT = Date.now(), old = items.filter(x => x.due < nowT).length;   // already due: listed, but left unticked
-  P2.innerHTML = `${old ? `<div class="msg">${old === items.length ? 'These are all' : old + (old === 1 ? ' is' : ' are')} already past due, so ${old === 1 ? 'it starts' : 'they start'} unticked. Tick any you still need to do.</div>` : ''}${skippedNote(items.skipped)}<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" ${x.due < nowT ? '' : 'checked'} style="width:20px;height:20px;flex:0 0 auto"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course ? esc(x.course) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
+  P2.innerHTML = `${old ? `<div class="msg">${old === items.length ? 'These are all' : old + (old === 1 ? ' is' : ' are')} already past due, so ${old === 1 ? 'it starts' : 'they start'} unticked. Tick any you still need to do.</div>` : ''}${skippedNote(items.skipped)}<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" ${x.due < nowT ? '' : 'checked'} style="width:20px;height:20px;flex:0 0 auto"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course || x.guess ? esc(cName(x.course || x.guess)) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
     <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" data-act="pasteAdd" id="pasteAdd">Add to my plan</button></div>`;
   pasteCount();
 });
