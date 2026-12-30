@@ -1,6 +1,6 @@
 // Scout Report: a mystery player, compared on six things with every guess
 import { guessGame, name, mode, KIT } from './_football.mjs';
-import { fourInARow, untouched } from './_daily.mjs';
+import { fourInARow, seen, untouched } from './_daily.mjs';
 const who = t => t.eval(() => FBK.PL[__game.S.id].name);
 // so many names that are not his and were not said yet
 const others = (t, n) => t.eval(n => FBK.PL.filter(p => p.id !== __game.S.id && !__game.S.g.includes(p.id) && FBK.resolvePlayer(p.name) === p).slice(0, n).map(p => p.name), n);
@@ -9,6 +9,7 @@ const rows = t => t.eval(() => [...document.querySelectorAll('.grow')].map(r => 
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => { const s = window.__copied; window.__copied = null; return s; }); };
 const SHARE = 'what you share are the colours of every guess, and nothing that gives him away', FREE = 'Unlimited has a streak of its own and keeps a player half found', CLOSE = 'two years or two numbers off are close, three are not, and so is a club he once played for', SECRET = 'nothing on the page tells who he is before the end';
 const TILES = 'the tiles say what the player you guessed is, and the end what the one you looked for is', DAILY = 'every player comes round once before any comes again, and each day keeps its own guesses', TYPED = 'a name will do with or without accents, in capitals or as a nickname, and one nobody knows costs nothing', STATS = 'a missed day ends the streak but not the best one, and a loss counts and is shared as one';
+const NAMED = 'whoever is the mystery player, his own name typed in full finds him', SENT = 'only a player of the day who is found counts for the leaderboards, with the guesses to spare', OVER = 'the player of the day is found for good, and what you share is him, also with an unlimited one half found', MORNING = 'left open overnight, the new player of the day is there, but nobody is taken out of Unlimited';
 export default guessGame('scout-report', {
   max: 8, answer: () => FBK.PL[__game.S.id].name, end: ['Scouted!', 'The mystery player was'],
   hint: async (t, n) => t.same([await t.text('#left'), await t.eval(() => document.querySelectorAll('.grow').length)], [`${8 - n} guesses left`, n], `guesses left and rows after ${n} wrong names`),
@@ -72,8 +73,45 @@ export default guessGame('scout-report', {
     await t.press('#fbStats'); t.same(await shown(), [[6, 83, 0, 4], [0, 4, 1, 0, 0, 0, 0, 0, 1], -1], WHAT + 'after a day missed'); await t.press('#fbSt .x'); await name(t, (await others(t, 1))[0]); await name(t, await who(t)); await opens(); t.same(await shown(), [[7, 86, 1, 4], [0, 5, 1, 0, 0, 0, 0, 0, 1], 1], WHAT + 'after finding him in two');
     t.url += '?day=20261221'; await t.load(); const a = await who(t), l = await others(t, 8); for (const n of l) await name(t, n); await opens(); t.same(await shown(), [[8, 75, 0, 4], [0, 5, 1, 0, 0, 0, 0, 0, 2], 8], WHAT + 'after a loss the day after');
     const text = await share(t, '#fbShare2'), s = text.split('\n'); t.check(/ X\/8$/.test(s[0]), `the first line of a loss that is shared is “${s[0]}”`); t.same(s.slice(1, 9), (await rows(t)).reverse().map(r => r[1]), 'the colours shared, against the ones on the page'); t.same([a, ...l].filter(n => text.includes(n)), [], 'names that are given away');
+  } },
+  [NAMED]: async t => {
+    const [n, lost] = await t.eval(() => {      // everybody who can come, one after the other: his name in the box, and Guess
+      const lost = [], box = document.querySelector('#pick input'), form = document.querySelector('#pick form'); __game.setMode('unl');
+      for (const p of __game.POOL) { localStorage['scout-report:unlcur'] = JSON.stringify({ id: p.id, g: [], done: false, win: false }); __game.load(); const who = FBK.PL[__game.S.id].name; box.value = who; box.dispatchEvent(new Event('input')); form.requestSubmit(); if (who !== p.name || !__game.S.win) lost.push(`${p.name}: ${__game.S.g.map(i => FBK.PL[i].name).join() || 'nobody'}`); box.value = ''; }
+      return [__game.POOL.length, lost];
+    }); t.check(n > 200, `there are only ${n} players to find`); t.same(lost.slice(0, 5), [], 'players whose own name finds somebody else or nobody');
+    // and the longest of them all, on the keyboard
+    const long = await t.eval(() => { const p = [...__game.POOL].sort((a, b) => b.name.length - a.name.length)[0]; localStorage['scout-report:unlcur'] = JSON.stringify({ id: p.id, g: [], done: false, win: false }); __game.load(); return p.name; }); await t.press('#pick input'); await t.page.keyboard.type(long); await t.run(50); t.same(await t.eval(() => document.querySelector('#pick input').value), long, 'the longest name, as it stands in the box'); await t.key('Enter'); await t.run(300); t.same(await t.text('#res .answer'), long, 'the player found with it');
+  },
+  [SENT]: { spec: fourInARow('scout-report'), test: async t => {
+    await t.eval(() => { window.__sent = []; const S = BackRoomStats; for (const k of ['add', 'max', 'min']) { const f = S[k]; S[k] = (...a) => { window.__sent.push(a.join(' ')); return f.apply(S, a); }; } }); const sent = () => t.eval(() => window.__sent.splice(0).sort());
+    await mode(t, 'unl'); await name(t, await who(t)); t.need(await t.eval(() => __game.S.win), 'the right name did not win'); await t.press('#dailyB'); t.same(await sent(), [], 'sent after a player found in Unlimited'); for (const n of await others(t, 3)) await name(t, n); const left = parseInt(await t.text('#left')); t.same(await sent(), [], 'sent before he is found'); await name(t, await who(t)); t.same(await sent(), ['spare ' + left, 'streak 5', 'wins 1'], `sent after finding him with ${left} guesses left`);
+    await t.eval(() => { __fb.setToday('20261221'); __game.load(); }); for (const n of await others(t, 8)) await name(t, n); t.need(await t.eval(() => __game.S.done && !__game.S.win), 'the eighth wrong name did not end it'); t.same(await sent(), [], 'sent after a day he was not found');
+  } },
+  [OVER]: { spec: fourInARow('scout-report'), test: async t => {
+    const a = await who(t), said = await others(t, 1), closed = async when => t.same([await t.text('#left'), await t.text('#res .answer'), await t.seen('#pick input'), (await rows(t)).map(r => r[0])], [end, a, false, [a, ...said]], `the words on top, his name, whether there is a box to guess in, and the rows ${when}`);
+    await name(t, said[0]); await name(t, a); const end = await t.text('#left'), text = await share(t, '#shareB'); t.check(/\b2\b/.test(end), `after two guesses it says “${end}”`); await closed('at the end'); await t.run(4000); await t.press('#fbSt .x');
+    // on to Unlimited from the end, and a few guesses there
+    await t.press('#unlB'); t.same([(await rows(t)).length, await t.seen('#pick input')], [0, true], 'rows, and whether there is a box to guess in, in Unlimited'); for (const n of await others(t, 4)) await name(t, n); await t.press('#fbStats'); t.same(await share(t, '#fbShare2'), text, 'what the stats share with an unlimited player half found'); await t.press('#fbSt .x'); await name(t, await who(t)); t.need(await t.eval(() => __game.S.win), 'the right name did not win in Unlimited'); t.check(!await t.seen('#shareB'), 'a player found in Unlimited can be shared');
+    await t.press('#dailyB'); await closed('when you come back'); await t.load(true); await closed('after opening the game again'); await mode(t, 'unl'); t.same(await t.eval(() => [__game.S.g.length, __game.S.done]), [0, false], 'guesses in Unlimited after opening the game again, and whether it is over: the last one was found');
+  } },
+  [MORNING]: { spec: { flags: seen('scout-report'), date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+    const night = async () => { await t.eval(() => { __clk.away(true); }); await t.run(15000); await t.eval(() => { __clk.away(false); }); await t.run(300); }, now = async () => [(await t.text('#meta')).match(/Dec \d+/)?.[0], await t.eval(() => [__game.S.id, __game.S.g, __game.S.done])], [d, [a]] = await now(); t.same(d, 'Dec 20', 'the day at the start');
+    // nobody guessed yet: the next one. Found: the next one too. (Opening the page again puts its clock back to the evening before)
+    await night(); const [e, [b, ...none]] = await now(); t.same([e, none], ['Dec 21', [[], false]], 'the day, the guesses and whether it is over, after a night away without a guess'); t.check(b !== a, 'the player is still the one of the day before');
+    await t.load(true); await name(t, await who(t)); await t.run(3000); await t.press('#fbSt .x'); await night(); t.same(await now(), ['Dec 21', [b, [], false]], 'the day, the player, the guesses and whether it is over, a night after he was found');
+    await t.load(true); await mode(t, 'unl'); for (const n of await others(t, 2)) await name(t, n); const half = await now(); await night(); t.same(await now(), half, 'the unlimited player half found, after a night away'); await mode(t, 'daily'); t.same(await now(), ['Dec 21', [b, [], false]], 'the day, the player, the guesses and whether it is over, back at the daily one');
   } } },
   breaks: [
+    { name: 'only first names are known', file: KIT, find: 'var n = norm(p.name); p.key = n;', put: "var n = norm(p.name).split(' ')[0]; p.key = n;", test: NAMED },
+    { name: 'a long name does not fit in the box', file: KIT, find: 'maxlength="40"', put: 'maxlength="12"', test: NAMED },
+    { name: 'the guesses that were used are sent', find: "B.max('spare',MAX-n+1)", put: "B.max('spare',n)", test: SENT },
+    { name: 'a loss is sent as a win', file: KIT, find: "if (res.win) S.add('wins', 1);", put: "S.add('wins', 1);", test: SENT },
+    { name: 'the player of the day can be guessed again', find: 'S=sv&&sv.id===id?sv:newState(id)', put: 'S=sv&&sv.id===id&&!sv.done?sv:newState(id)', test: OVER },
+    { name: 'what is shared is the player on the screen', find: "const st=K.store.get(dayKeyS(),null)||S;", put: 'const st=S;', test: OVER },
+    { name: 'the last player of Unlimited comes back', find: 'S=sv&&!sv.done&&POOL.some(', put: 'S=sv&&POOL.some(', test: OVER },
+    { name: 'the new day waits until the page is opened again', find: "newDay:()=>{if(mode==='daily')setMode('daily')}", put: 'newDay:()=>{}', test: MORNING },
+    { name: 'the morning ends an unlimited player', find: "newDay:()=>{if(mode==='daily')setMode('daily')}", put: "newDay:()=>setMode('daily')", test: MORNING },
     { name: 'a wrong guess is thrown away', find: "  S.g.push(id);\n  if(id===S.id)", put: '  if(id!==S.id)return;S.g.push(id);\n  if(id===S.id)', test: 'a wrong name helps, the right one wins' },
     { name: 'a ninth guess', find: 'S.g.length>=MAX', put: 'S.g.length>MAX', test: '8 wrong names lose, the same one twice does not count' },
     { name: 'the arrows point the wrong way', find: "(db>0?'↑':'↓')", put: "(db>0?'↓':'↑')", test: 'the colours and arrows of a guess are right' },
