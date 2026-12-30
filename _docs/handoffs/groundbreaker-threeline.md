@@ -6,7 +6,7 @@ The list from 28 December is done. All of it is on branch `claude/charming-babba
 1. Threeline: hands, feet and body no longer jump in one frame while flying.
 2. Threeline: feet stay planted while lying down and getting up.
 3. Threeline: the front foot goes further out when braking.
-4. Threeline: hips move less on the hurl, haymaker, kick and stomp.
+4. Threeline: hips move less on the hurl, haymaker and kick. The stomp was never used, so it is gone from both games.
 5. Groundbreaker: the clap no longer stands still with the hands together.
 6. Both: a move made in code fades under the next one, unused code taken out of `rag.js`. Groundbreaker: no shape left in memory after a level.
 
