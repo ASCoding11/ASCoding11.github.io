@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Docket: smarter plans for tests and pasted lists": "Docket: mejores planes para exámenes y listas pegadas",
+    "Studying for a test is now planned before the test day, not the evening after it.": "El estudio para un examen ahora se planea antes del día del examen, no la noche después.",
+    "Add \"Chem test Friday\" and Docket files it under Chemistry by itself.": "Escribe \"Chem test Friday\" y Docket lo pone solo en Química (Chemistry).",
+    "Fix the title of anything you typed or pasted, right from its details.": "Corrige el título de lo que escribiste o pegaste, desde sus detalles.",
+    "On phones, today's work is no longer listed twice and messages stay off the Done buttons.": "En el teléfono, el trabajo de hoy ya no sale dos veces y los mensajes no tapan los botones Done.",
+    "Docket": "Docket",
     "Deepword: finishing yesterday's dive leaves today's alone": "Deepword: terminar la inmersión de ayer no toca la de hoy",
     "Deepword": "Deepword",
     "Finish yesterday's dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.": "Si terminas la inmersión de ayer en una pestaña vieja después de medianoche, la que empezaste hoy se conserva, y también sus respuestas cuando ya está terminada.",

@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.10', title: 'Docket: smarter plans for tests and pasted lists', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Studying for a test is now planned before the test day, not the evening after it.',
+      'Add "Chem test Friday" and Docket files it under Chemistry by itself.',
+      'Fix the title of anything you typed or pasted, right from its details.',
+      'On phones, today\'s work is no longer listed twice and messages stay off the Done buttons.']},
     {date: '2026-12-30', version: '2.254.9', title: 'Deepword: finishing yesterday\'s dive leaves today\'s alone', kind: 'fix',
      tags: ['Deepword'], items: [
       'Finish yesterday\'s dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.']},
