@@ -182,7 +182,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **In the air each arm bone also has a top speed of its own** against his heading (`slideArms`, `AIR_V`, `OUT_V`): going into fast flight the body tips, the upper arm
   swings on it and the elbow opens all at once and the same way, and added up the forearm went round 13 to 17 degrees a picture with no joint too fast. Now 11.5 at
   most. **Coming out of flight** the arms go out while the body is still coming up (`leaving()`, `op`): over 48 degrees out from his sides when he is half
-  upright. There only what the arm swings is held, not its turn about its own length, which nobody sees and which made it late.
+  upright. There only what the arm swings is held, not its turn about its own length, which nobody sees and which made it late. When he brakes hard the brake's own pose comes first
+  (`openK * (1 - brA)`): laid over it, the wide arms took his hands up over his head.
 * **A fast turn is led from the top** (`tn`, `tf` in `actor.flex`, bird.js). The chest rolls into it ahead of the hips and curves toward it; a
   slower, looser spring keeps the legs close behind the line and swings them once past straight afterwards. Before, the whole body rolled as one block.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
